@@ -3,14 +3,14 @@ const CELL=Object.freeze({outside:0,masonry:1,air:2});
 import {architectureFor,templateCell} from './architecture.mjs';
 import {themeFor,themeCell} from './themes.mjs';
 import {structureFor,structureCell} from './monuments.mjs';
-import {pitFor,pitCell} from './structural-traps.mjs';
+import {pitFor,pitCell,breakawayFor,breakawayCell} from './structural-traps.mjs';
 
 export function furnishDungeon(base){
  if(!base||base.version!==1||typeof base.cell!=="function"||!Array.isArray(base.rooms)||!Array.isArray(base.stairs)||!Array.isArray(base.corridors))throw Error("invalid geometry");
  const theme=themeFor(base.dungeonId);
- const gates=[],byCell=new Map(),roomSlots=new Map(),templates=[],structures=[],pits=[],b=base.reservation;
+ const gates=[],byCell=new Map(),roomSlots=new Map(),templates=[],structures=[],pits=[],walkways=[],b=base.reservation;
  const key=(x,y,z)=>`${x},${y},${z}`;
- for(const q of base.rooms){const pit=pitFor(q,base.dungeonId),structure=structureFor(q,base.dungeonId),template=architectureFor(q,base.dungeonId);if(pit)pits.push(pit);roomSlots.set(`${q.floor},${q.x},${q.z}`,{room:q,template,structure,pit});if(template)templates.push(Object.freeze({roomId:q.id,templateId:template.id,applied:!structure}));if(structure)structures.push(Object.freeze({roomId:q.id,structureId:structure.id,category:structure.category}));}
+ for(const q of base.rooms){const pit=pitFor(q,base.dungeonId),structure=structureFor(q,base.dungeonId),template=architectureFor(q,base.dungeonId);const walkway=breakawayFor(q,base.dungeonId);if(walkway)walkways.push(walkway);if(pit)pits.push(pit);roomSlots.set(`${q.floor},${q.x},${q.z}`,{room:q,template,structure,pit,walkway});if(template)templates.push(Object.freeze({roomId:q.id,templateId:template.id,applied:!structure}));if(structure)structures.push(Object.freeze({roomId:q.id,structureId:structure.id,category:structure.category}));}
  function add(id,kind,keyId,cells){
   if(gates.some(g=>g.id===id)||cells.length>16)throw Error("invalid gate");
   const frozen=Object.freeze(cells.map(p=>Object.freeze(p)));
@@ -30,6 +30,7 @@ export function furnishDungeon(base){
    const f=Math.floor((b.y1-y)/12),cx=b.x0+16+30*Math.round((x-b.x0-16)/30),cz=b.z0+16+30*Math.round((z-b.z0-16)/30);
    const room=roomSlots.get(`${f},${cx},${cz}`);
    const pit=room?pitCell(room.pit,x,y,z):null;if(pit!==null)return pit?"ordinary-interior":"interior-air";
+   const deck=room?breakawayCell(room.walkway,x,y,z):null;if(deck!==null)return deck?"ordinary-interior":"interior-air";
    if(room&&(room.structure?structureCell(room.room,room.structure,x,y,z):templateCell(room.room,room.template,x,y,z)||themeCell(room.room,theme,x,y,z)))return "ordinary-interior";
    return "interior-air";
   }
@@ -49,7 +50,7 @@ export function furnishDungeon(base){
   }
   return Object.freeze({cell,page,classify,edit,materialAt});
  }
- return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),structures:Object.freeze(structures),pits:Object.freeze(pits),theme,architectureVersion:4,view});
+ return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),structures:Object.freeze(structures),pits:Object.freeze(pits),walkways:Object.freeze(walkways),theme,architectureVersion:4,view});
 }
 
 export function verifyGatePlanes(base,furnished){

@@ -38,6 +38,27 @@ export function bossArena(graph,base,furnished,binding){
  return Object.freeze({plan,admission});
 }
 
+export function bossPath(type,q,target){
+ const [x,y,z]=target,dx=x-q.x,dz=z-q.z,path=[];
+ // Different physical propagation paths: radial axes, ceiling drop, floor piston,
+ // archive beams, dry surge lanes, diagonal oracle rays. Target is always included.
+ const add=(a,b,c)=>path.push([a,b,c]);
+ if(type==="hollow-sovereign"){for(let a=q.x;a!==x;a+=Math.sign(dx))add(a,y,z);}
+ else if(type==="bone-architect"){for(let b=y+4;b>y;b--)add(x,b,z);}
+ else if(type==="iron-colossus"){for(let a=q.x-4;a<x;a++)add(a,y,z);}
+ else if(type==="forbidden-archivist"){for(let b=q.z-4;b<z;b++)add(x,y+1,b);}
+ else if(type==="drowned-monarch"){for(let b=q.z+4;b>z;b--)add(x,y,b);}
+ else{let a=q.x,b=q.z;while(a!==x||b!==z){add(a,y+1,b);a+=Math.sign(x-a);b+=Math.sign(z-b);}}
+ return path;
+}
+export function environmentalCells(plan,move,read){
+ const cells=[];for(const p of move.cells){
+  const lower=read(...p),upper=read(p[0],p[1]+1,p[2]);
+  if(![0,3,4,5,6,8].includes(lower)||![0,3,4,5,6,8].includes(upper))return null;
+  let shield=false;for(const a of bossPath(plan.type.id,plan.room,p)){const id=read(...a);if(![0,3,4,5,6,8].includes(id))return null;if(id!==0)shield=true;}
+  if(!shield&&lower===0){cells.push(p);if(upper===0)cells.push(Object.freeze([p[0],p[1]+1,p[2]]));}
+ }return cells;
+}
 export function initialBossProgress(plan){return Object.freeze({actorId:plan.actorId,phase:0,mode:"ready",until:0,tick:-1,serial:0});}
 
 export function advanceBoss(plan,progress,obs,read,revision){
@@ -58,7 +79,7 @@ export function advanceBoss(plan,progress,obs,read,revision){
  if(mode==="warning"&&obs.tick>=until){
   // Missed activation ticks never replay an attack. Known constructed blocks block individual vertical cells.
   if(obs.tick===until){
-   const cells=[];let unknown=false;for(const p of move.cells){const lower=read(...p),upper=read(p[0],p[1]+1,p[2]);if(![0,3,4,5,6,8].includes(lower)||![0,3,4,5,6,8].includes(upper)){unknown=true;break;}if(lower===0){cells.push(p);if(upper===0)cells.push(Object.freeze([p[0],p[1]+1,p[2]]));}}
+   const resolved=environmentalCells(plan,move,read),unknown=resolved===null,cells=resolved??[];
    if(!unknown&&cells.length){intent=Object.freeze({id:token(),encounterId:plan.id,actorId:plan.actorId,phase,ability:move.name,cells:Object.freeze(cells),revision:obs.revision,tick:obs.tick});reason="owner-hazard-review";}else reason=unknown?"unknown-source":"shielded";
   }else reason="missed-window";
   mode="recovery";until=obs.tick+move.recovery;return output();
