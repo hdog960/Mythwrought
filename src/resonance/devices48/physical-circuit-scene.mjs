@@ -24,7 +24,10 @@ const boxes={
  collector:[[.08,0,.08,.92,.28,.92],[.1,.28,.1,.25,.9,.9],[.75,.28,.1,.9,.9,.9],[.25,.28,.1,.75,.65,.25]],
  processor:[[.08,0,.08,.92,.7,.92],[.23,.7,.23,.77,.91,.77],[.25,.25,.02,.75,.58,.08]],
  proximity:[[.2,0,.2,.8,.24,.8],[.3,.24,.3,.7,.64,.7],[.38,.64,.38,.62,.78,.62]],
- timed:[[.15,0,.15,.85,.3,.85],[.22,.3,.22,.78,.65,.78],[.35,.65,.35,.65,.75,.65]]
+ timed:[[.15,0,.15,.85,.3,.85],[.22,.3,.22,.78,.65,.78],[.35,.65,.35,.65,.75,.65]],
+ transmitter:[[.1,0,.1,.9,.18,.9],[.4,.18,.4,.6,.72,.6],[.16,.72,.16,.84,.83,.84],[.32,.83,.32,.68,.96,.68]],
+ waterwheel:[[.08,0,.08,.92,.18,.92],[.12,.18,.38,.88,.92,.62],[.38,.28,.1,.62,.82,.9]],
+ windmill:[[.18,0,.18,.82,.16,.82],[.39,.16,.39,.61,.83,.61],[.05,.55,.43,.95,.72,.57],[.43,.25,.43,.57,.98,.57]]
 };
 const colors={metal:[.35,.39,.44],dark:[.16,.2,.25],active:[.19,.76,.96],low:[.95,.55,.16]};
 const axisFor=k=>k==='bridge'?0:1;
@@ -62,10 +65,10 @@ function emitBox(out,b,rgb){
    for(const i of [0,1,2,0,2,3])out.push(...verts[indices[i]],...rgb.map(n=>n*shade),...uv[i],0);
  }
 }
-export function createPhysicalCircuitScene({world,isResident,actorBody=null,generators=[],lamps=[],machines=[],channels=[],stores=[],resourceLines=[],poweredControls=[]}={}){
+export function createPhysicalCircuitScene({world,isResident,actorBody=null,generators=[],lamps=[],machines=[],channels=[],stores=[],resourceLines=[],poweredControls=[],transmitters=[]}={}){
  const base=world instanceof Pack2LiveWorld?world.base:world;
  if(!(base instanceof VoxelWorld)||typeof isResident!=='function'||!Number.isSafeInteger(world.seed)||world.seed<0)throw Error('original world and residency required');
- if(![generators,lamps,machines,channels,stores,resourceLines,poweredControls].every(Array.isArray)||generators.length>16||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||channels.length>64||stores.length>16)throw Error('scene roster budget');
+ if(![generators,lamps,machines,channels,stores,resourceLines,poweredControls,transmitters].every(Array.isArray)||transmitters.length>16||generators.length>16||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||channels.length>64||stores.length>16)throw Error('scene roster budget');
  const seed=world.seed,actor=actorBounds(actorBody),objects=[],reservations=new Map(),sources=[];
  const clone=o=>Object.freeze({...o,anchor:Object.freeze([...o.anchor])});
  const reserve=(at,key)=>{const k=at.join(',');if(!worldClear(world,at,isResident)||reservations.has(k)||actor&&intersect(actor,bounds(at)))throw Error('occupied, nonresident or unsafe placement');reservations.set(k,key);};
@@ -83,9 +86,9 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    return a;
  }
  const gs=generators.map(g=>{
-   if(!id(g?.id)||!point(g.anchor)||!['hand','crystal'].includes(g.model))throw Error('unsupported physical generator');
+   if(!id(g?.id)||!point(g.anchor)||!['hand','crystal','waterwheel','windmill'].includes(g.model))throw Error('unsupported physical generator');
    const a=clone(g);
-   if(g.model==='hand')add(a,'hand');
+   if(g.model!=='crystal'){add(a,g.model);sources.push(describeGenerator({...a,seed}));}
    else{
      const k=a.anchor.join(',');
      if(isResident(...a.anchor)!==true||world.get(...a.anchor)!==BLOCK.CRYSTAL||reservations.has(k)||actor&&intersect(actor,bounds(a.anchor)))throw Error('crystal source absent or obstructed');
@@ -100,7 +103,11 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    return Object.freeze({...l,collector:add(l.collector,'collector'),processor:add(l.processor,'processor')});
  });
  const controls=poweredControls.map(c=>add(c,c.kind));
- const all=[...gs,...ls,...ms,...ss,...cs,...lines.flatMap(l=>[l.collector,l.processor]),...controls];
+ const tx=transmitters.map(t=>{
+   if(!t||!Number.isSafeInteger(t.radius)||t.radius<1||t.radius>16)throw Error('invalid physical transmitter radius');
+   const a=add(t,'transmitter');return Object.freeze({id:a.id,x:a.anchor[0],y:a.anchor[1],z:a.anchor[2],radius:t.radius,loaded:true});
+ });
+ const all=[...gs,...ls,...ms,...ss,...cs,...tx,...lines.flatMap(l=>[l.collector,l.processor]),...controls];
  const names=new Set(all.map(o=>o.id));
  if(names.size!==all.length)throw Error('duplicate scene object');
  const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls});
@@ -114,7 +121,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
        const b=shift(boxes[o.kind][i],o.anchor,o.axis,position);
        const state=frame?.states.find(s=>s.id===o.id);
        const grant=frame?.receipt.grants.find(g=>g.id===o.id)?.delivered??0;
-       const powered=state?.mode==='running'||grant>0||(o.kind==='store'&&frame?.stores.some(s=>s.id===o.id&&s.charge>0))||(o.kind==='channel'&&frame?.topology.networks.some(n=>n.channels.includes(o.id)&&frame.allocation.networks.some(a=>a.network===n.id&&a.spent>0)));
+       const powered=state?.mode==='running'||grant>0||(o.kind==='transmitter'&&frame?.topology.transmitters.some(t=>t.id===o.id&&frame.allocation.networks.some(n=>n.network===t.network&&n.spent>0)))||(o.kind==='store'&&frame?.stores.some(s=>s.id===o.id&&s.charge>0))||(o.kind==='channel'&&frame?.topology.networks.some(n=>n.channels.includes(o.id)&&frame.allocation.networks.some(a=>a.network===n.id&&a.spent>0)));
        const color=i===0?colors.metal:powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
        for(const at of cellsOf(b)){
          const k=at.join(',');let entry=data.get(k);
@@ -127,8 +134,9 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    return data;
  }
  const api=Object.freeze({
-   step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null}={}){
+   step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null,environment={}}={}){
      if(typeof operator!=='boolean'||!desired||typeof desired!=='object'||Array.isArray(desired)||Object.keys(desired).some(k=>!ms.some(m=>m.id===k))||Object.values(desired).some(v=>v!==0&&v!==1))throw Error('invalid physical scene input');
+     if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!gs.some(g=>g.id===k&&['waterwheel','windmill'].includes(g.model))))throw Error('unknown mechanical observation');
      const body=actorBounds(currentActor),observations=Object.create(null),commands=Object.create(null),inactiveEndpoints=[],resourceClearance=Object.create(null),poweredInputs=Object.create(null);
      const available=o=>worldClear(world,o.anchor,isResident);
      const center=body?[0,1,2].map(i=>(body[i]+body[i+3])/2):null;
@@ -157,7 +165,11 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      }
      for(const g of gs){
        if(g.model==='crystal'){const s=sources.find(s=>s.id===g.id);const e=observeResidentCrystal(base,s,tick,isResident);if(e&&world.get(...g.anchor)===BLOCK.CRYSTAL)observations[g.id]=e;}
-       else observations[g.id]={operator:operator&&worldClear(world,g.anchor,isResident)};
+       else if(g.model==='hand')observations[g.id]={operator:operator&&worldClear(world,g.anchor,isResident)};
+       else if(Object.hasOwn(environment,g.id)&&worldClear(world,g.anchor,isResident)){
+         // The envelope is an explicit fixture observation, not a live weather/liquid source.
+         observations[g.id]=environment[g.id];
+       }
      }
      for(const m of ms){
        const o=byId.get(m.id);
@@ -166,7 +178,8 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      }
      // A removed/obstructed channel breaks the actual network, not just the picture.
      const connected=cs.filter(c=>worldClear(world,[c.x,c.y,c.z],isResident));
-     frame=circuit.step({tick,channels:connected,observations,commands,resourceClearance,poweredInputs,inactiveEndpoints});
+     const activeTransmitters=tx.filter(t=>worldClear(world,[t.x,t.y,t.z],isResident));
+     frame=circuit.step({tick,channels:connected,transmitters:activeTransmitters,observations,commands,resourceClearance,poweredInputs,inactiveEndpoints});
      return frame;
    },
    meshSection(cx,cz,section){
@@ -188,6 +201,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      if(!entry||terrain&&terrain.distance<=hit.distance+1e-8)return null;
      return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:frame?.motions.find(s=>s.id===entry.id)??null});
    },
+   status(){return frame?.metrics??null;},
    machineBodyFits(body){const data=geometry();return inspectBodyFit(actorBounds(body),(x,y,z)=>data.get([x,y,z].join(','))??null).fits;},
    productionBound:false
  });
