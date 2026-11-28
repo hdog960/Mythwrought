@@ -1,5 +1,5 @@
 // FD8 detached mechanical trap behavior. Observations only: no health, damage, projectile, physics, XP or save authority.
-const FAMILIES=Object.freeze([Object.freeze({"id":"spike-floor","warning":30,"active":20,"cooldown":120}),Object.freeze({"id":"dart-launcher","warning":45,"active":1,"cooldown":150}),Object.freeze({"id":"swinging-blade","warning":60,"active":36,"cooldown":180}),Object.freeze({"id":"crushing-ceiling","warning":60,"active":40,"cooldown":180}),Object.freeze({"id":"rolling-stone","warning":45,"active":42,"cooldown":150}),Object.freeze({"id":"toxic-mist","warning":60,"active":72,"cooldown":180}),Object.freeze({"id":"flame-vent","warning":45,"active":48,"cooldown":150}),Object.freeze({"id":"falling-rubble","warning":60,"active":48,"cooldown":180}),Object.freeze({"id":"crushing-wall","warning":65,"active":48,"cooldown":180}),Object.freeze({"id":"electric-arc","warning":48,"active":36,"cooldown":150}),Object.freeze({"id":"freezing-vent","warning":60,"active":60,"cooldown":180})]);
+const FAMILIES=Object.freeze([Object.freeze({"id":"spike-floor","warning":30,"active":20,"cooldown":120}),Object.freeze({"id":"dart-launcher","warning":45,"active":1,"cooldown":150}),Object.freeze({"id":"swinging-blade","warning":60,"active":36,"cooldown":180}),Object.freeze({"id":"crushing-ceiling","warning":60,"active":40,"cooldown":180}),Object.freeze({"id":"rolling-stone","warning":45,"active":42,"cooldown":150}),Object.freeze({"id":"toxic-mist","warning":60,"active":72,"cooldown":180}),Object.freeze({"id":"flame-vent","warning":45,"active":48,"cooldown":150}),Object.freeze({"id":"falling-rubble","warning":60,"active":48,"cooldown":180}),Object.freeze({"id":"crushing-wall","warning":65,"active":48,"cooldown":180}),Object.freeze({"id":"electric-arc","warning":48,"active":36,"cooldown":150}),Object.freeze({"id":"freezing-vent","warning":60,"active":60,"cooldown":180}),Object.freeze({"id":"cursed-tiles","warning":55,"active":48,"cooldown":150}),Object.freeze({"id":"magical-pulse","warning":65,"active":40,"cooldown":180})]);
 export function trapCatalog(base,furnished){
  const view=furnished.view(furnished.gates.map(g=>g.id)),out=[];
  for(const q of base.rooms){if(q.role!=="trap")continue;
@@ -16,6 +16,7 @@ export function trapCatalog(base,furnished){
   else if(family.id==="crushing-wall"){for(let a=-3;a<=3;a++)for(let c=-1;c<=1;c++)for(let dy=1;dy<=2;dy++)path.push(coord(a,c,dy));}
   else if(family.id==="electric-arc"){for(let a=-3;a<=3;a++)path.push(coord(a,0,2));}
   else if(family.id==="freezing-vent"){for(let a=-3;a<=3;a++)for(let dy=1;dy<=3;dy++)path.push(coord(a,0,dy));}
+  else if(family.id==="cursed-tiles"||family.id==="magical-pulse"){for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)for(let dy=1;dy<=(family.id==="magical-pulse"?2:1);dy++)path.push(coord(a,c,dy));}
   else if(family.id==="crushing-ceiling"){for(let dy=4;dy>=1;dy--)for(let a=-2;a<=2;a++)path.push(coord(a,0,dy));}
   else{for(let a=-3;a<=3;a++)for(let dy=1;dy<=2;dy++)path.push(coord(a,0,dy));}
   if([...trigger,...path].some(p=>view.cell(...p)!==2))throw Error("trap socket obstructed");
@@ -51,6 +52,11 @@ export function advanceTrap(spec,state,{tick,body,readCell,disarmed=false}={}){
    const allowed=new Map(spec.path.map(p=>[p.join(","),p])),source=spec.path.find(p=>p[1]===spec.trigger[0][1]+1&&p[0]===spec.path[0][0]+(spec.axis==="z"?2:0)&&p[2]===spec.path[0][2]+(spec.axis==="x"?2:0));
    const queue=source&&readCell(...source)===0?[[source,0]]:[],seen=new Set(queue.map(([p])=>p.join(","))),radius=Math.floor(elapsed/4);
    for(let i=0;i<queue.length;i++){const [p,d]=queue[i];if(intersects(p))exposure.push(p);if(d>=radius)continue;for(const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){const k=[p[0]+dx,p[1]+dy,p[2]+dz].join(","),q=allowed.get(k);if(q&&!seen.has(k)&&readCell(...q)===0){seen.add(k);queue.push([q,d+1]);}}}
+  }else if(spec.family==="cursed-tiles"||spec.family==="magical-pulse"){
+   const origin=spec.path[0],cx=origin[0]+2,cz=origin[2]+2;
+   for(const p of spec.path){const dx=p[0]-cx,dz=p[2]-cz,active=spec.family==="cursed-tiles"?((dx+dz+Math.floor(elapsed/8))&1)===1:Math.max(Math.abs(dx),Math.abs(dz))===Math.min(2,Math.floor(elapsed/8));
+    if(active&&readCell(...p)===0&&intersects(p))exposure.push(p);
+   }
   }else if(["crushing-wall","electric-arc","freezing-vent"].includes(spec.family)){
    const axis=spec.axis==="x"?0:2,cross=axis===0?2:0,origin=spec.path[0][axis],blocked=new Set();
    for(const p of spec.path){const distance=p[axis]-origin,lane=`${p[cross]},${p[1]}`;if(readCell(...p)!==0){blocked.add(lane);continue;}if(blocked.has(lane))continue;
