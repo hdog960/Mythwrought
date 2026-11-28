@@ -78,7 +78,7 @@ function* editSnapshot(world,x,z){
 // One proxy column samples one actual physical column. Use every occupied
 // layer and material along that column, so cliffs, undercuts and strata are
 // sourced from voxels. Grid footprints still simplify horizontal detail.
-function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1){
+function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1,foliageGrid=0){
   const x0=cx*16,z0=cz*16,half=Math.floor(step/2);
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
@@ -131,9 +131,9 @@ function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1){
         const section=runtimeSectionForY(y);
         const end=runtimeSectionBounds(section).maxY+1;
         let top=y+1;
-        while(top<end&&cells[top]===id&&!neighbor[top])top++;
+        while(top<end&&cells[top]&&!neighbor[top]&&(foliageGrid||cells[top]===id))top++;
         const rect=axis===0?[y,start,top,start+step]:[start,y,start+step,top];
-        face(y,axis,positive,plane,rect,id);
+        face(y,axis,positive,plane,rect,foliageGrid?cells[Math.floor((y+top-1)/2)]:id);
         y=top;
       }
     }
@@ -144,8 +144,13 @@ function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1){
   // owner boundaries before batching so physical publication can hide the
   // matching part of a tree without a second mesh upload.
   const plants=new Map();
+  const samples=new Map();
   for(const {cell:[x,y,z],id,owner:key} of terrain.vegetationCells(cx,cz)){
     if(!leaves.has(id)&&!trunks.has(id))continue;
+    if(foliageGrid){
+      if(!samples.has(key))samples.set(key,terrain.treeRepresentative(key,foliageGrid));
+      if(!samples.get(key))continue;
+    }
     if(readEdits?.cells.has(`${x},${y},${z}`)||terrain.rock(x,y,z))continue;
     const section=runtimeSectionForY(y);
     const leaf=leaves.has(id);
@@ -173,7 +178,7 @@ function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1){
     }
     const bottom=Math.min(...cells.map(c=>c[1])),top=Math.max(...cells.map(c=>c[1]));
     const middle=Math.floor((bottom+top)/2);
-    const bands=leaf&&top-bottom>=2?
+    const bands=!foliageGrid&&leaf&&top-bottom>=2?
       [cells.filter(c=>c[1]<=middle),cells.filter(c=>c[1]>middle)]:[cells];
     for(const band of bands){
       const min=[0,1,2].map(axis=>Math.min(...band.map(c=>c[axis])));
@@ -206,7 +211,7 @@ function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1){
 }
 
 function islandChunks(island,x,z){
-  const span=Math.max(island.rx,island.rz)*1.34+6;
+  const span=(island.reach??Math.max(island.rx,island.rz)*1.34)+6;
   const tiles=[];
   for(let cx=Math.floor((island.x-span)/16);cx<=Math.floor((island.x+span)/16);cx++)
     for(let cz=Math.floor((island.z-span)/16);cz<=Math.floor((island.z+span)/16);cz++)
@@ -241,21 +246,25 @@ function* prepareAtlas(terrain,x,z,world){
   for(const {island,distance} of islands){
     if(count>=maxVertices)break;
     const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
-    const steps=distance<160?[4,8,16]:[8,16];
-    for(const step of steps){
+    const tiers=island.monumental?[[8,12],[16,24],[16,32],[16,48]]:
+      distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
+    for(const [step,forestSpacing] of tiers){
       let groupCount=0;
       const group=[],admitted=[];
       for(const {cx,cz} of tiles){
         const modified=edits.has(cx+','+cz);
-        const tile=yield* chunkMesh(terrain,cx,cz,modified?1:step,edits);
-        if(!modified&&Math.hypot(cx*16+8-x,cz*16+8-z)<=handoffRadius){
+        // Preserve the whole silhouette of a monumental island. Economize
+        // on side stripes and represent each patch with a real native tree.
+        const foliageGrid=modified?0:forestSpacing;
+        const tile=yield* chunkMesh(terrain,cx,cz,modified?1:step,edits,-1,foliageGrid);
+        if(!modified&&!island.monumental&&Math.hypot(cx*16+8-x,cz*16+8-z)<=handoffRadius){
           const covered=tile.reduce((mask,row)=>mask|1<<(row.section-1),0);
           const missing=terrain.sectionMask(cx,cz)&~covered;
           if(missing){
             // A coarse column can miss a thin ledge or the only voxel in a
             // section. Keep those owners from disappearing at handoff.
             yield;
-            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,missing)));
+            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,missing,foliageGrid)));
           }
         }
         groupCount+=tile.reduce((sum,row)=>sum+row.values.length/9,0);
@@ -408,7 +417,7 @@ export function createVeilreachDistanceRenderer(gl){
     if(source!==identity){
       invalidate();
       identity=source;
-      terrain=source?createSkylands(source.seed):null;
+      terrain=source?createSkylands(source.seed,source.sourceVersion):null;
       readRevision=source?createMobSourceRevision(world):null;
       center=null;
     }

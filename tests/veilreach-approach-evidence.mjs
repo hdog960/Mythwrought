@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
-import {createSkylands} from '../src/veilreach/generation.mjs';
+import {createSkylands,VEILREACH_SOURCE_V1,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
+import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
 
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 const out=process.env.VEILREACH_EVIDENCE??'artifacts/veilreach-approach';
@@ -60,6 +61,9 @@ try{
   await page.goto(new URL('?production-ui=1',origin).href,{waitUntil:'domcontentloaded'});
   await wait(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)>=18&&
     Number(document.querySelector('#scene')?.dataset.veilreachDistanceVertices)>0);
+  report.profile=await page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
+  if(process.env.VEILREACH_EXPECT_GENERATOR)
+    assert.equal(report.profile?.generator,process.env.VEILREACH_EXPECT_GENERATOR);
   await page.locator('#menu').click();
   await page.locator('#skySetDay').click();
   await page.locator('#closeHelp').click();
@@ -81,7 +85,8 @@ try{
   await page.locator('#scene').focus();
   await hold('e',y=>window.__mythwroughtTest.flightInfo().position.y>=y,regionRoute?244:127);
   if(regionRoute){
-    const terrain=createSkylands(180);
+    const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
+    const terrain=createSkylands(180,source);
     const targets=[terrain.region(0,0)[0],terrain.region(0,-1)[0],terrain.region(0,-1)[1]];
     report.waypoints=[];
     for(const {id,x,y,z} of targets){

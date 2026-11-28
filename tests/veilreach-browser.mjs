@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
-import {createSkylands} from '../src/veilreach/generation.mjs';
+import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 
@@ -13,7 +13,7 @@ const editReturn=process.env.VEILREACH_EDIT_RETURN==='1';
 const seed=180;
 const oldKey='mythwrought-v002-world-179';
 const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
-const terrain=createSkylands(seed),crown=terrain.region(0,0)[0];
+const terrain=createSkylands(seed,VEILREACH_SOURCE_V2),crown=terrain.region(0,0)[0];
 const top=terrain.topAt(crown.x,crown.z);
 const viewport={width:956,height:440};
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',

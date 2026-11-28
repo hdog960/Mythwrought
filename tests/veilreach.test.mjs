@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
 import {createVeilreachSource} from '../src/veilreach/source.mjs';
-import {createSkylands,SKY_FAMILIES} from '../src/veilreach/generation.mjs';
+import {createSkylands,SKY_FAMILIES,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {FourRegionWorld,fourRegionProfile,M8_MOUNTAIN_GENERATOR} from '../src/manual-biomes/profile-world.mjs';
-import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR} from '../src/environment-ground.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {exportM2World,inspectM2WorldExport} from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import {saveWorldSafe} from '../src/persistence.mjs';
@@ -67,9 +67,77 @@ test('Veilreach v1 preserves released voxels across local and distant seeds',()=
   }
 });
 
+test('Veilreach v2 builds distinct landforms and bounded distant monumental terrain',()=>{
+  const seed=180,terrain=createSkylands(seed,VEILREACH_SOURCE_V2);
+  const forms=new Set();
+  let monumentalCount=0;
+  for(let rx=-5;rx<=5;rx++)for(let rz=-5;rz<=5;rz++){
+    const primary=terrain.region(rx,rz)[0];
+    forms.add(primary.landform);
+    monumentalCount+=Number(primary.monumental);
+  }
+  assert.deepEqual(forms,new Set(['ridge','mesa','fractured','asymmetric']));
+  assert.ok(monumentalCount>=3&&monumentalCount<=18);
+
+  const island=terrain.region(-5,2)[0],restart=createSkylands(seed,VEILREACH_SOURCE_V2);
+  assert.ok(island.monumental);
+  let left=Infinity,right=-Infinity,near=Infinity,far=-Infinity,top=-Infinity,bottom=Infinity,maxDepth=0;
+  for(let x=Math.ceil(island.x-island.reach);x<=island.x+island.reach;x+=4)
+    for(let z=Math.ceil(island.z-island.reach);z<=island.z+island.reach;z+=4){
+      const column=terrain.shapeAt(island,x,z);
+      if(!column)continue;
+      left=Math.min(x,left);right=Math.max(x,right);
+      near=Math.min(z,near);far=Math.max(z,far);
+      top=Math.max(column.top,top);bottom=Math.min(column.top,bottom);
+      maxDepth=Math.max(column.top-column.bottom+1,maxDepth);
+    }
+  assert.ok(Math.max(right-left,far-near)>=230&&top-bottom>=45&&maxDepth>=90);
+  for(const x of [island.x-64,island.x-16,island.x,island.x+31,island.x+64]){
+    const y=terrain.topAt(x,island.z);
+    assert.ok(y!==null&&terrain.get(x,y,island.z)!==BLOCK.AIR);
+    for(let py=y-20;py<=y+8;py++)assert.equal(terrain.get(x,py,island.z),restart.get(x,py,island.z));
+  }
+  const mesh=farSkyMesh(terrain,island.x,island.z);
+  let west=Infinity,east=-Infinity,north=Infinity,south=-Infinity;
+  for(let i=0;i<mesh.length;i+=9){
+    if(Math.abs(mesh[i]-island.x)>island.reach||Math.abs(mesh[i+2]-island.z)>island.reach)continue;
+    west=Math.min(west,mesh[i]);east=Math.max(east,mesh[i]);
+    north=Math.min(north,mesh[i+2]);south=Math.max(south,mesh[i+2]);
+  }
+  assert.ok(Math.max(east-west,south-north)>=230,'the tested monumental terrain is visible at distance');
+  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+test('current and released Veilreach profiles restore their own physical voxels and edits',()=>{
+  const seed=180,terrain=createSkylands(seed,VEILREACH_SOURCE_V2);
+  const {x,z}=terrain.region(0,0)[0];
+  const worlds=[VEILREACH_V1_GENERATOR,VEILREACH_GENERATOR].map(generator=>
+    new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
+  const historicalTerrain=createSkylands(seed);
+  const traces=worlds.map(world=>Array.from({length:39},(_,dy)=>world.get(x-18,94+dy,z+7)));
+  assert.notDeepEqual(traces[0],traces[1]);
+  for(const point of [[0,17,0],[-171,12,-13],[-19,-206,-24]])
+    assert.equal(worlds[0].get(...point),worlds[1].get(...point));
+  for(const [index,base] of worlds.entries()){
+    const expected=index===0?historicalTerrain:terrain;
+    const y=expected.topAt(x,z);
+    const world=new Pack2LiveWorld(base);
+    assert.equal(world.get(x,y,z),expected.get(x,y,z));
+    assert.ok(world.set(x,y,z,BLOCK.AIR));
+    assert.ok(world.set(x,y+12,z,BLOCK.STONE));
+    const restored=inspectM2WorldExport(exportM2World(world)).world;
+    assert.deepEqual(restored.base.upperSourceProfile,base.upperSourceProfile);
+    assert.equal(restored.get(x,y,z),BLOCK.AIR);
+    assert.equal(restored.get(x,y+12,z),BLOCK.STONE);
+    const mesh=meshChunk(restored,Math.floor(x/16),Math.floor(z/16),runtimeSectionForY(y));
+    assert.ok(mesh.length>0);
+    validateUpperSectionGeometry(mesh,new Float32Array());
+  }
+});
+
 test('registered natural source is physical, seam aware and leaves historical terrain and edits intact',()=>{
-  const seed=179,source=createVeilreachSource(seed);
-  const production=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR));
+  const seed=179,source=createVeilreachSource(seed,VEILREACH_V1_GENERATOR);
+  const production=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_V1_GENERATOR));
   const historical=new FourRegionWorld(seed,fourRegionProfile(seed,M8_MOUNTAIN_GENERATOR));
   const world=new Pack2LiveWorld(production),{x,z}=createSkylands(seed).region(0,0)[0];
   for(const cell of [[0,0,0],[16,-35,-16],[-130,12,500],[-19,-209,-24],[0,19,0]])
@@ -108,7 +176,7 @@ test('registered natural source is physical, seam aware and leaves historical te
 
 test('natural island meshes are deferred on the ground and bounded in flight',()=>{
   const seed=179;
-  const world=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR));
+  const world=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_V1_GENERATOR));
   const {x,z,y}=createSkylands(seed).region(0,0)[0];
   const ground=[{cx:Math.floor(x/16),cz:Math.floor(z/16),section:0}];
   assert.deepEqual(planHeightStream(world,{x:x+.5,z:z+.5,feet:9},ground),ground);
@@ -119,7 +187,7 @@ test('natural island meshes are deferred on the ground and bounded in flight',()
 });
 
 test('flight lookahead reserves signed three dimensional body owners within residency limits',()=>{
-  const seed=180,world=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR));
+  const seed=180,world=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_V1_GENERATOR));
   const player={x:-20,feet:100,z:4};
   const section=runtimeSectionForY(100),{maxY}=runtimeSectionBounds(section);
   const point={x:-16.04,y:maxY-.15,z:-.04};
@@ -163,7 +231,7 @@ test('flight retirement keeps required owners and prefers owners with published 
 test('natural trunks and foliage remove transactionally without overwriting player edits',()=>{
   const seed=180,plan=createSkylands(seed);
   const {x,z}=plan.region(0,0)[0];
-  const base=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR));
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_V1_GENERATOR));
   const world=new Pack2LiveWorld(base);
   let root=null,canopy;
   outer:for(let tx=x-12;tx<x+12;tx++)for(let tz=z-12;tz<z+12;tz++){
@@ -241,7 +309,7 @@ test('a distant forest contains trunks at resolved source anchors before physica
 test('signed distant terrain keeps mined and placed blocks authoritative after export',()=>{
   const seed=180,terrain=createSkylands(seed);
   const {x,z}=terrain.region(-1,0)[0],y=terrain.topAt(x,z);
-  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR)));
+  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_V1_GENERATOR)));
   assert.equal(world.get(x,y+1,z),BLOCK.AIR);
   assert.equal(terrain.topAt(x+1,z),y);
   assert.ok(world.set(x,y,z,BLOCK.AIR));
@@ -303,7 +371,7 @@ test('distance publication keeps the previous buffer if a replacement upload fai
     deleteBuffer:buffer=>deleted.add(buffer),vertexAttribPointer:()=>{},
     drawArrays:()=>drawn.push(current)
   };
-  const world=new FourRegionWorld(180,fourRegionProfile(180,VEILREACH_GENERATOR));
+  const world=new FourRegionWorld(180,fourRegionProfile(180,VEILREACH_V1_GENERATOR));
   const renderer=createVeilreachDistanceRenderer(gl);
   const player={x:.5,feet:100,z:.5};
   const draw=()=>{

@@ -9,7 +9,7 @@ import {isPack2LiveId,pack2WorldVertices,pack2ShapeOf,pack2RayHit,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block,biome130Color,isBiome130BlockId} from './biome130-registry.mjs';
 import {isMountainV8Material,isMountainV8Flora,mountainV8Material,mountainV8MaterialColor,mountainV8FoliageFaceCovered} from './manual-biomes/mountain-v8-materials.mjs';
-import {environmentGround,isEnvironmentGenerator,usesMountainV8Terrain,VEILREACH_GENERATOR,SNOW_P1_GENERATOR,SNOW_WIND_RENDER_TAG} from './environment-ground.mjs';
+import {environmentGround,isEnvironmentGenerator,usesMountainV8Terrain,isVeilreachGenerator,SNOW_P1_GENERATOR,SNOW_WIND_RENDER_TAG} from './environment-ground.mjs';
 import {v6BiomeAt} from './manual-biomes/v6-balanced-biomes.mjs';
 import {desertSeamVertexTint,nearestNaturalScreeSquared,canBlendNaturalDesertSurface} from './manual-biomes/desert-seam-vertex-tint.mjs';
 import {canWarmSourceScree,canUseDesertHardpanCue,nearestDesertHardpanSquared,warmScreeVertexColor} from './manual-biomes/desert-bilateral-rgb.mjs';
@@ -217,7 +217,7 @@ export class VoxelWorld{
     if(![x,y,z,id,rotation].every(Number.isSafeInteger)||
        y<DEEP_WORLD_MIN_Y||y>PHYSICAL_MAX_Y||
        !(id>=0&&id<=8||isBiome130BlockId(id)||environmentGround(id)||isMountainV8Material(id)||id===VEILREACH_GRASS_ID&&
-         this.generationProfile?.generator===VEILREACH_GENERATOR&&this.naturalAndLandmarkBlock(x,y,z)===id)||
+         isVeilreachGenerator(this.generationProfile?.generator)&&this.naturalAndLandmarkBlock(x,y,z)===id)||
        rotation<0||rotation>3||rotation!==0&&!isBiome130BlockId(id))return false;
     const key=worldKey(x,y,z),previous=this.edits.get(key);
     markMobSourceMutation(this);
@@ -278,7 +278,7 @@ export function meshChunk(world,cx,cz,upperSection=0){
   cells.fill(65535); // 16-bit sentinel: old 255 remains reserved; biome130 uses 256..312.
   const extra=new Map();
   const profile=world.base?.generationProfile??world.generationProfile;
-  const upperVeilreach=upperSection>0&&profile?.generator===VEILREACH_GENERATOR;
+  const upperVeilreach=upperSection>0&&isVeilreachGenerator(profile?.generator);
   const v8Mountain=!upperVeilreach&&usesMountainV8Terrain(profile?.generator);
   const originalDesertHalo=isEnvironmentGenerator(profile?.generator)||v8Mountain;
   const unifiedTerrain=originalDesertHalo||upperVeilreach;

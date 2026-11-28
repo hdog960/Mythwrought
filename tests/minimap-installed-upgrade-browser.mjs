@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {chromium} from 'playwright';
 import {GAME_RELEASE} from '../src/app-update.mjs';
-import {VEILREACH_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/environment-ground.mjs';
 
 assert.ok(process.env.MINIMAP_PREVIOUS_ROOT,'Exact previous app checkout is required');
 const prior=resolve(process.env.MINIMAP_PREVIOUS_ROOT);
@@ -14,7 +14,8 @@ const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.equal(priorRelease,'20261128-unified-veilreach-v2');
 assert.equal(GAME_RELEASE,'20261128-minimap-flight-v1');
-const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2','20261128-unified-veilreach-v2'].includes(priorRelease)?VEILREACH_GENERATOR:M8_MOUNTAIN_GENERATOR;
+const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
+  '20261128-unified-veilreach-v2'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
