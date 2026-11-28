@@ -228,7 +228,7 @@ function start(nonblockStage=null){
         const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;
         nonblockScene=nonblockGeometry.createCandidateScene(world.seed,worldId,layout,{
           storage:localStorage,
-          residentAt:(x,y,z)=>!streamed||chunks.has(depthMeshKey(chunkCoord(x),chunkCoord(z),sectionForY(y))),
+          residentAt:(x,y,z)=>{if(!streamed)return true;const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
           blockAt:(x,y,z)=>{
             if(manual14.layer.get([x,y,z])||pack3.getAt(x,y,z)||
                 pack5Builder?.layer.cell([x,y,z]))return true;
