@@ -2,6 +2,7 @@
 // movement owner; this module is not installed in main and emits no AV receipt.
 import {resolveDodgeDisplacement} from './dodge-displacement.mjs';
 import {waterImmersion} from '../physics.mjs';
+import {checkGroundAxisSweep,sweptGroundRegionKeys} from './ground-axis-sweep.mjs';
 export const GROUND_DODGE_COMMIT='movement12-ground-dodge-commit-v1';
 const activeActors=new WeakSet();
 const keys=['x','feet','z','vX','vY','vZ','onGround','coyote','jumpBuffer'];
@@ -37,7 +38,9 @@ export function createGroundDodgeCommit({world,actor,readAuthority,regionReady,g
    const revision=a.revision;
    if(!start.onGround||start.vY!==0||waterImmersion(world,start)>=.35||world.stagedNonblockClimb?.(start)===true)
     return result('rejected','not-ground-walking');
-   const proposal=resolveDodgeDisplacement({world,start,desired,regionReady,geometryReady});
+   const proposal=resolveDodgeDisplacement({world,start,desired,
+     regionReady:(a,b)=>regionReady(a,b,sweptGroundRegionKeys(a,b)),
+     geometryReady,segmentCheck:(a,b)=>checkGroundAxisSweep(world,a,b)});
    const b=readAuthority();
    if(!b||b.world!==world||b.actor!==actor||b.mode!=='walking'||!Object.is(b.revision,revision)||!same(start,snapshot(actor)))
     return result('rejected','stale-authority');

@@ -5,10 +5,10 @@ export const DODGE_DISPLACEMENT_CONTRACT='movement12-horizontal-dodge-v1';
 const MIN_FEET=-210, MAX_FEET=255.22, STEP=.05, MAX_DISTANCE=4;
 const axes=['x','z'];
 const valid=p=>p&&['x','feet','z'].every(k=>Number.isFinite(p[k]))&&Math.abs(p.x)<1e7&&Math.abs(p.z)<1e7;
-export function resolveDodgeDisplacement({world,start,desired,regionReady,geometryReady}={}){
+export function resolveDodgeDisplacement({world,start,desired,regionReady,geometryReady,segmentCheck}={}){
   if(!valid(start)||!desired||!axes.every(k=>Number.isFinite(desired[k]))||
     (desired.feet!==undefined&&desired.feet!==0)||Math.hypot(desired.x,desired.z)>MAX_DISTANCE||
-    typeof regionReady!=='function'||typeof geometryReady!=='function'||!world)
+    typeof regionReady!=='function'||typeof geometryReady!=='function'||(segmentCheck!==undefined&&typeof segmentCheck!=='function')||!world)
     throw new TypeError('invalid horizontal displacement request');
   const origin={x:start.x,feet:start.feet,z:start.z}, pose={...origin};
   let reason='clear', queries=0;
@@ -20,6 +20,10 @@ export function resolveDodgeDisplacement({world,start,desired,regionReady,geomet
     if(b.feet<MIN_FEET||b.feet>MAX_FEET)return 'height-bound';
     if(regionReady(a,b)!==true)return 'region-unverified';
     if(geometryReady(a,b)!==true)return 'geometry-unverified';
+    if(segmentCheck){
+      const proof=segmentCheck(a,b);
+      if(proof!=='clear')return ['collision','unsupported','geometry-unverified'].includes(proof)?proof:'geometry-unverified';
+    }
     queries++;
     if(collides(world,b.x,b.feet,b.z))return 'collision';
     // Match the original controller's near-contact grounded probe (.002),
