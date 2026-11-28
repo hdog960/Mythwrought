@@ -57,7 +57,8 @@ async function sampleSettledFrames(page) {
 
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance, admissionRehearsal }) {
   const release = resolve(root, 'release-main');
-  const directory = admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
+  const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
+    admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', measurePerformance ? directory + '-performance' : directory);
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');

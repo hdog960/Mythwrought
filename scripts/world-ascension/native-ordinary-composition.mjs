@@ -5,13 +5,16 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { expandedCompositionPins as pins } from './composition-pins.mjs';
+import { currentCompositionPins, expandedCompositionPins } from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
 import { candidateIdentity, encodeCandidateProfile, openEditableCandidate, replayCandidateProfile } from './candidate-profile-replay.mjs';
+import { prepareCurrentFeatures } from './current-regional-features.mjs';
 
 assert.ok(process.argv[2], 'Pass the directory containing the pinned worktrees');
 const root = resolve(process.argv[2]);
+const latestContent = process.argv.includes('--latest-content');
+const pins = latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   assert.equal(git(['rev-parse', 'HEAD']), head, name);
@@ -62,12 +65,21 @@ function findSurface(world, current, candidate, region, [originX, originZ]) {
   throw Error('No admitted ordinary surface witness in ' + region + ' on seed ' + world.seed);
 }
 
-function openOrdinaryWorld(seed) {
+async function openOrdinaryWorld(seed) {
   assert.ok(P.canAdmitCombinedRandomSeed(seed));
   const current = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR));
   const caveSource = new caveProfile.FourRegionWorld(seed, caveProfile.fourRegionProfile(seed, caveProfile.M7_ENVIRONMENT_GENERATOR));
   const legacy = new caveVoxel.VoxelWorld(seed);
   const originalProtected = (x, y, z) => legacy.naturalAndLandmarkBlock(x, y, z) !== caveVoxel.baseBlock(x, y, z, seed);
+  const surfaces = openCompositionSurfaces(current, V.terrainHeight, { sands, frost, frostProfile, wilds, wildsProfile, peaks },
+    { includeFixedPond: false });
+  const readerOptions = { current, ...surfaces, v6BiomeAt, worldKey: V.worldKey,
+    legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
+  if (latestContent) {
+    const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H);
+    const { fixture, conflicts } = openCompositionReader({ ...readerOptions, cuts: content.cuts, features: content.features });
+    return { current, content, fixture, conflicts, world: new Pack2LiveWorld(fixture) };
+  }
   const portal = cave.surveyCrossRegionGallery(caveSource, { rx: -2, rz: -1, axis: 'x', level: 2, reach: 8,
     originalProtected, followBearing: true });
   assert.ok(portal, 'No source-safe portal on seed ' + seed);
@@ -76,16 +88,15 @@ function openOrdinaryWorld(seed) {
     const point = key.split(',').map(Number);
     assert.equal(current.get(...point), caveSource.get(...point), key);
   }
-  const surfaces = openCompositionSurfaces(current, V.terrainHeight, { sands, frost, frostProfile, wilds, wildsProfile, peaks },
-    { includeFixedPond: false });
-  const { fixture, conflicts } = openCompositionReader({ current, ...surfaces, cuts: portal.cuts, v6BiomeAt,
-    worldKey: V.worldKey, legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR });
+  const { fixture, conflicts } = openCompositionReader({ ...readerOptions, cuts: portal.cuts });
   return { current, portal, sourceCells, surfaces, fixture, conflicts, world: new Pack2LiveWorld(fixture) };
 }
 
 async function verifyProfileReplay(seed, fixture, witnesses) {
   const recipe = createHash('sha256');
-  for (const name of ['composition-reader.mjs', 'native-ordinary-composition.mjs']) {
+  const sources = ['composition-reader.mjs', 'native-ordinary-composition.mjs'];
+  if (latestContent) sources.push('current-regional-features.mjs');
+  for (const name of sources) {
     recipe.update(await readFile(new URL(name, import.meta.url)));
   }
   const identity = candidateIdentity(seed, { ...pins, composition: recipe.digest('hex') }, VEILREACH_GENERATOR);
@@ -95,13 +106,14 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
     assert.ok(candidate.set(...point, before));
     assert.equal(candidate.get(...point), before);
   }
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-candidate-replay');
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', latestContent ?
+    'world-ascension-current-candidate-replay' : 'world-ascension-candidate-replay');
   await mkdir(out, { recursive: true });
   const file = resolve(out, seed + '.json'), raw = encodeCandidateProfile(identity, candidate);
   await writeFile(file, raw);
   const saved = await readFile(file, 'utf8');
   assert.equal(saved, raw);
-  const cold = openOrdinaryWorld(seed), base = JSON.stringify(cold.current.save());
+  const cold = await openOrdinaryWorld(seed), base = JSON.stringify(cold.current.save());
   const reopened = replayCandidateProfile(saved, identity, cold.fixture, V.VoxelWorld);
   assert.equal(encodeCandidateProfile(identity, reopened), saved);
   for (const { point, before, after } of witnesses) {
@@ -119,13 +131,16 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
 }
 
 const worlds = [];
-for (const seed of [42, 10301, -743]) {
-  const { current, portal, sourceCells, surfaces, fixture, conflicts, world } = openOrdinaryWorld(seed);
+for (const seed of latestContent ? [42] : [42, 10301, -743]) {
+  const { current, content, portal, sourceCells, surfaces, fixture, conflicts, world } = await openOrdinaryWorld(seed);
   const save = JSON.stringify(current.save());
   const released = new Pack2LiveWorld(current);
-  const points = Object.entries(regions).map(([region, center]) => [region,
+  const points = content ? content.targets : Object.entries(regions).map(([region, center]) => [region,
     findSurface(world, current, surfaces.surfaceSources[region].candidate, region, center)]);
-  points.push(['underworld', portal.cuts.values().next().value.split(',').map(Number)]);
+  if (portal) {
+    const { x, feet, z } = portal.route[Math.floor(portal.route.length / 2)];
+    points.push(['underworld', portal.cuts.values().next().value.split(',').map(Number), [x, feet, z]]);
+  }
   const witnesses = points.map(([region, point]) => {
     const [x, y, z] = point, cx = Math.floor(x / 16), cz = Math.floor(z / 16), section = H.runtimeSectionForY(y);
     const before = released.get(...point), after = world.get(...point);
@@ -156,20 +171,24 @@ for (const seed of [42, 10301, -743]) {
   }
   assert.equal(transitions.length, 4);
   assert.equal(bytes(V.meshChunk(world, 0, 0)), bytes(V.meshChunk(released, 0, 0)));
-  const forward = caveWalk.traverseRetainedDescent(world, portal.route), reverse = caveWalk.traverseRetainedDescent(world, [...portal.route].reverse());
-  assert.ok(forward.ok && reverse.ok, 'Original controller must cross the portal in both directions');
+  const routes = content?.routes ?? [portal.route];
+  for (const route of routes) {
+    const forward = caveWalk.traverseRetainedDescent(world, route);
+    const reverse = caveWalk.traverseRetainedDescent(world, [...route].reverse());
+    assert.ok(forward.ok && reverse.ok, 'Original controller must cross the cave in both directions');
+  }
   assert.equal(JSON.stringify(current.save()), save);
   assert.throws(() => fixture.save(), /no durable world profile/);
-  const report = { seed, witnesses, transitions, caveSourceCells: sourceCells.length, caveStations: portal.route.length,
+  const report = { seed, witnesses, transitions, caveSourceCells: content?.counts.chamberSourceCells ?? sourceCells.length,
+    caveStations: routes.reduce((length, route) => length + route.length, 0), ...(content ? { features: content.counts } : {}),
     protectedSourceConflicts: conflicts.size, releaseSaveByteExact: true };
   if (replay) report.candidateProfileReplay = await verifyProfileReplay(seed, fixture, witnesses);
   const admissionRehearsal = rehearseAdmission && seed === 42;
   if (webgl || admissionRehearsal) {
-    const { x, feet, z } = portal.route[Math.floor(portal.route.length / 2)];
-    const scenes = witnesses.map(witness => ({ ...witness, region: browserRegions[witness.region],
-      ...(witness.region === 'underworld' ? { camera: [x, feet, z] } : {}) }));
-    const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts: portal.cuts, world, V,
-      features: { ordinary: true, cutCount: portal.cuts.size }, admissionRehearsal });
+    const scenes = witnesses.map((witness, index) => ({ ...witness, region: browserRegions[witness.region], camera: points[index][2] }));
+    const cuts = content?.cuts ?? portal.cuts;
+    const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
+      features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }

@@ -6,3 +6,12 @@ export const expandedCompositionPins = Object.freeze({
   'shattered-peaks': 'ca3aa109dfa9845c094ea579599f89f8962d735d',
   underworld: '8ff36315254d1329fc922013b1a3c55d7a282939'
 });
+
+export const currentCompositionPins = Object.freeze({
+  'release-main': expandedCompositionPins['release-main'],
+  'forgotten-sands': '97b9b64bbb4cc21f75b66b54f1231c2656634788',
+  frostbound: 'b31742954f4cd0a905444e9c7d1871d506151414',
+  'enchanted-wilds': 'ed1299bb41765da552c82266a1b88fa2e4ec59dd',
+  'shattered-peaks': '202a73205aa825a789b31956e6ea6f0c3641fde6',
+  underworld: '130921867fa3d0e690d109a53c344c4c03476f2a'
+});
