@@ -6,3 +6,11 @@
 .pm-tree-graph{position:absolute;left:0;top:0;transform-origin:top left}.pm-links{position:absolute;left:0;top:0;pointer-events:none}.pm-links line{stroke:#bb98ec;stroke-width:2}.pm-panel .pm-node{width:140px;height:48px;min-height:44px;max-width:140px;overflow:hidden;padding:6px 8px;background:#38234e;color:#ffdf8c}.pm-panel .pm-node[data-purchased=true]{border-color:#69f7d1;background:#22544f}
 
 .pm-panel input,.pm-panel select{min-height:44px;min-width:100px;max-width:100%;border:1px solid #866caa;border-radius:8px;color:inherit;background:#25253e;padding:6px 10px;font:inherit}.pm-panel button:disabled{opacity:.55;cursor:default}
+
+/* Node state is derived from the actual compiled allocation policy, not a color-only lock. */
+.pm-list button[data-icon]::before{content:attr(data-icon);display:inline-block;width:1.65em;color:var(--pm-gold);font-weight:700}
+.pm-panel .pm-node[data-state=available]{border-color:#ffd16b;background:#493460;color:#fff2b8;box-shadow:inset 0 0 9px #ffd16b24}
+.pm-panel .pm-node[data-state=locked],.pm-panel .pm-node[data-state=read-only]{border-color:#79748b;background:#282638;color:#c5bdd2}
+.pm-panel .pm-node[data-state=mastered]{border-color:#69f7d1;background:#22544f;color:#e6fff8}
+.pm-panel .pm-node[aria-pressed=true]{outline:2px solid #fff1a6;outline-offset:2px}
+.pm-node-detail{display:block;margin-top:3px}.pm-node-lock{color:#f9c6a4}

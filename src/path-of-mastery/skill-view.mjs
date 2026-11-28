@@ -12,7 +12,7 @@ export function createSkillView({ledger,trees=new Map()}={}){
     const entries=skills.filter(s=>s.category===category),skill=entries.find(s=>s.id===selected)??entries[0],host=catalog.get(skill.id);
     const allocation=host?await host.engine.read():null;
     if(request!==generation)return {ok:false,reason:'stale-view'};
-    return Object.freeze({ok:true,category,skill,entries:Object.freeze(entries),skills:Object.freeze(skills),revision:data.progress.revision,kind:data.kind,tree:host?.tree??null,allocation:allocation?.ok&&allocation.view.level===skill.level?allocation.view:null});
+    return Object.freeze({ok:true,category,skill,entries:Object.freeze(entries),skills:Object.freeze(skills),revision:data.progress.revision,kind:data.kind,tree:host?.tree??null,treeDescriptors:host?.descriptors??null,allocation:allocation?.ok&&allocation.view.level===skill.level?allocation.view:null});
   },invalidate(){generation++;}});
 }
 // Layout uses prerequisite depth; no mutation of the compiled tree.
