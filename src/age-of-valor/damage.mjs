@@ -1,10 +1,12 @@
 import {FAMILIES} from './registry.mjs';
-export function resolveDamage({definition,offense,defense,roll,guard='none',blockable,parryable,chargeMultiplier=1,dodgeReduction=0,dodgeable=false,accuracyPolicy=null},families=FAMILIES){
+export function resolveDamage({definition,offense,defense,roll,guard='none',blockable,parryable,chargeMultiplier=1,dodgeReduction=0,dodgeable=false,accuracyPolicy=null,criticalPolicy=null},families=FAMILIES){
  const within=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
  if(!within(dodgeReduction,0,1)||typeof dodgeable!=='boolean'||(dodgeReduction>0&&(!dodgeable||guard!=='none'))||!within(chargeMultiplier,1,3)||(chargeMultiplier!==1&&(definition?.delivery!=='melee'||definition?.power!=='physical'))||!definition||!Array.isArray(definition.damage)||definition.damage.length>families.length||!['physical','magical','none'].includes(definition.power)||typeof definition.critical!=='boolean'||!offense||!defense||!within(offense.physicalAttack,0,100000)||!within(offense.magicalAttack,0,100000)||!within(offense.criticalChance,0,1)||!within(offense.criticalDamage,1,10)||!within(roll,0,1)||roll===1||!within(defense.mitigation,0,.95)||!['none','block','parry'].includes(guard)||typeof blockable!=='boolean'||typeof parryable!=='boolean'||!within(defense.blockReduction,0,1)||!defense.resistance||families.some(f=>!within(defense.resistance[f],-1,.95)))throw Error('invalid resolution input');
  if(accuracyPolicy!==null&&(!within(accuracyPolicy.baseChance,0,1)||!within(accuracyPolicy.hitRoll,0,1)||accuracyPolicy.hitRoll===1||!within(offense.accuracy,0,4)))throw Error('invalid accuracy policy');
  const chance=accuracyPolicy===null?1:Math.min(1,accuracyPolicy.baseChance*offense.accuracy),hit=accuracyPolicy===null||accuracyPolicy.hitRoll<chance;
- const critical=hit&&definition.critical&&roll<offense.criticalChance;
+ if(criticalPolicy!==null&&(!within(criticalPolicy.minimumChargeMultiplier,1,3)||!within(criticalPolicy.maximumTargetHealthFraction,0,1)||!within(criticalPolicy.targetHealthFraction,0,1)))throw Error('invalid conditional critical policy');
+ const criticalEligible=definition.critical&&(criticalPolicy===null||(chargeMultiplier>=criticalPolicy.minimumChargeMultiplier&&criticalPolicy.targetHealthFraction<=criticalPolicy.maximumTargetHealthFraction));
+ const critical=hit&&criticalEligible&&roll<offense.criticalChance;
  const multiplier=critical?offense.criticalDamage:1;
  const power=definition.power==='physical'?offense.physicalAttack:definition.power==='magical'?offense.magicalAttack:0;
  const defended=dodgeReduction>0?'dodged':guard==='parry'&&parryable?'parried':guard==='block'&&blockable?'blocked':'none';
@@ -21,7 +23,7 @@ export function resolveDamage({definition,offense,defense,roll,guard='none',bloc
  components.sort((a,b)=>families.indexOf(a.family)-families.indexOf(b.family));
  const uncapped=components.reduce((sum,x)=>sum+x.final,0);
  const amount=Math.min(100000,Math.max(0,uncapped));
- return Object.freeze({version:1,definitionId:definition.id,critical,defended,components:Object.freeze(components),uncapped,amount,capped:amount!==uncapped,...(accuracyPolicy!==null?{hit,hitChance:chance}:{}),...(chargeMultiplier!==1?{chargeMultiplier}:{})});
+ return Object.freeze({version:1,definitionId:definition.id,critical,defended,components:Object.freeze(components),uncapped,amount,capped:amount!==uncapped,...(criticalPolicy!==null?{criticalEligible}:{}),...(accuracyPolicy!==null?{hit,hitChance:chance}:{}),...(chargeMultiplier!==1?{chargeMultiplier}:{})});
 }
 export function validateDamageReceipt(request,receipt){
  const id=x=>typeof x==='string'&&x.length>=1&&x.length<=128&&/^[A-Za-z0-9:._-]+$/.test(x);

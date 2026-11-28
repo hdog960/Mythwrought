@@ -61,17 +61,21 @@ export function projectCombatHud({health,resources,mode,clock,ability,target,sta
  if(charge!==null&&(!Number.isSafeInteger(charge.heldMs)||charge.heldMs<0||!Number.isSafeInteger(charge.minMs)||!Number.isSafeInteger(charge.maxMs)||charge.minMs<100||charge.maxMs<charge.minMs||charge.heldMs>charge.maxMs))throw Error('invalid charge feedback');
  const attackCharge=charge===null?null:Object.freeze({percent:Math.round(100*charge.heldMs/charge.maxMs),heavyReady:charge.heldMs>=charge.minMs});
  const combatFeedback=feedback===null?null:projectCombatFeedback({...feedback,clock});
- const locked=target?.visible===true&&typeof target.targetId==='string'?Object.freeze({id:target.targetId,health:target.health?ratio(target.health.current,target.health.max):null,boss:target.boss===true}):null;
+ const locked=target?.visible===true&&typeof target.targetId==='string'?Object.freeze({id:target.targetId,health:target.health?ratio(target.health.current,target.health.max):null,boss:target.boss===true,...(typeof target.name==='string'&&target.name.trim().length>0&&target.name.length<=80?{name:target.name}:{})}):null;
  return Object.freeze({version:1,mode,bars,target:locked,selectedAbility,attackCharge,combatFeedback,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
 }
 
 // AV14 read-only scoped combat-owner feedback. No attack or health mutation.
-export function projectCombatFeedback({clock,worldEpoch,forward,impact=null,telegraphs=[]}){
+export function projectCombatFeedback({clock,worldEpoch,forward,impact=null,telegraphs=[],damageNumbers=[]}){
  const unit=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&Math.abs(Math.hypot(...v)-1)<=.001;
  const int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
- if(!int(clock,0,Number.MAX_SAFE_INTEGER)||!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||!unit(forward)||!Array.isArray(telegraphs)||telegraphs.length>4)throw Error('invalid feedback');
+ if(!int(clock,0,Number.MAX_SAFE_INTEGER)||!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||!unit(forward)||!Array.isArray(telegraphs)||telegraphs.length>4||!Array.isArray(damageNumbers)||damageNumbers.length>32)throw Error('invalid feedback');
  const direction=v=>{const dot=forward[0]*v[0]+forward[1]*v[1],cross=forward[0]*v[1]-forward[1]*v[0];return Math.abs(dot)>=Math.abs(cross)?dot>=0?'front':'rear':cross>=0?'right':'left';};
  let incoming=null;if(impact?.verified===true&&impact.worldEpoch===worldEpoch&&int(impact.at,Math.max(0,clock-1000),clock)&&unit(impact.towardAttacker)&&Number.isFinite(impact.applied)&&impact.applied>0&&impact.applied<=100000)incoming=Object.freeze({direction:direction(impact.towardAttacker),amount:impact.applied});
  const warnings=telegraphs.filter(t=>t?.verified===true&&t.worldEpoch===worldEpoch&&typeof t.sourceId==='string'&&/^[A-Za-z0-9:._-]{1,128}$/.test(t.sourceId)&&int(t.at,Math.max(0,clock-60000),clock)&&int(t.impactAt,clock+1,clock+60000)&&unit(t.towardAttacker)).map(t=>Object.freeze({sourceId:t.sourceId,direction:direction(t.towardAttacker),remainingMs:t.impactAt-clock})).sort((a,b)=>a.remainingMs-b.remainingMs||(a.sourceId<b.sourceId?-1:a.sourceId>b.sourceId?1:0));
- return Object.freeze({incoming,telegraphs:Object.freeze(warnings)});
+ const validId=v=>typeof v==='string'&&/^[A-Za-z0-9:._-]{1,128}$/.test(v);
+ const visible=damageNumbers.filter(v=>v?.verified===true&&v.committed===true&&v.worldEpoch===worldEpoch&&validId(v.transactionId)&&int(v.at,Math.max(0,clock-899),clock)&&Number.isFinite(v.applied)&&v.applied>0&&v.applied<=100000&&typeof v.critical==='boolean'&&Array.isArray(v.screen)&&v.screen.length===2&&v.screen.every(x=>Number.isFinite(x)&&x>=.15&&x<=.85));
+ const ids=new Map();for(const v of visible){const old=ids.get(v.transactionId);if(old===undefined)ids.set(v.transactionId,v);else if(old!==null&&(old.at!==v.at||old.applied!==v.applied||old.critical!==v.critical||old.screen.some((x,i)=>x!==v.screen[i])))ids.set(v.transactionId,null);}
+ const numbers=[...ids.values()].filter(Boolean).sort((a,b)=>b.at-a.at||(a.transactionId<b.transactionId?-1:a.transactionId>b.transactionId?1:0)).slice(0,8).map(v=>{const age=clock-v.at;return Object.freeze({id:v.transactionId,amount:v.applied,critical:v.critical,x:v.screen[0]*100,y:Math.max(12,v.screen[1]*100-age/90),opacity:Math.max(0,1-age/900)});});
+ return Object.freeze({incoming,telegraphs:Object.freeze(warnings),damageNumbers:Object.freeze(numbers)});
 }
