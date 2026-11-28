@@ -48,6 +48,8 @@ export function createRestoredDesertResearchWorld(BaseWorld, terrainHeight) {
   return class RestoredDesertResearchWorld extends BaseWorld {
     #restored = new WeakMap();
 
+    get desertGroundSourceVersion() { return 'restored-desert-ground-v1'; }
+
     _columnPlan(x, z) {
       const original = super._columnPlan(x, z);
       if (this.#restored.has(original)) return this.#restored.get(original);

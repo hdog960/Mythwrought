@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import test from 'node:test';
+import { DESERT_DISCOVERY_TILE_SIZE, surveyDesertDiscoveryTile } from '../../src/manual-biomes/forgotten-sands-discovery-distribution.mjs';
+import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
+import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
+
+const root = process.env.P0_CURRENT_SOURCE;
+assert.ok(root, 'P0_CURRENT_SOURCE must point to the pinned game source checkout');
+assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
+const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
+const [P, V] = await Promise.all(['manual-biomes/profile-world.mjs', 'voxel.mjs'].map(load));
+const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
+const worldAt = seed => new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+
+function finish(world, tx, tz, limit) {
+  let cursor = null, probes = 0;
+  do {
+    const step = surveyDesertDiscoveryTile(world, tx, tz, { cursor, limit });
+    assert.ok(step.probes <= limit);
+    probes += step.probes;
+    assert.ok(probes <= 512);
+    if (step.state !== 'pending') return { ...step, probes };
+    cursor = JSON.parse(JSON.stringify(step.cursor));
+  } while (cursor);
+  throw Error('Pending Desert survey omitted its continuation');
+}
+
+test('signed Desert world seeds reproduce sparse, walkable discovery tiers across slice schedules', () => {
+  const size = DESERT_DISCOVERY_TILE_SIZE, placements = [];
+  for (const [seed, tx, tz, tier, origin] of [
+    [42, 3, -2, 'medium', [467, 7, -165]], [42, 4, -2, 'small', [544, 5, -188]],
+    [10301, 2, -3, 'colossal', [343, 9, -280]], [-743, 11, 6, 'colossal', [1508, 11, 874]]
+  ]) {
+    const world = worldAt(seed), result = finish(world, tx, tz, 7);
+    assert.deepEqual(result, finish(worldAt(seed), tx, tz, 64));
+    assert.equal(result.state, 'admitted');
+    assert.equal(result.tier, tier);
+    assert.deepEqual(result.plan.origin, origin);
+    assert.ok(result.walk.forward > 0 && result.walk.reverse > 0);
+    for (const [x, , z] of [...result.plan.cells, ...(result.plan.route ?? result.plan.approach)]) {
+      assert.ok(x >= tx * size + 5 && x < (tx + 1) * size - 5);
+      assert.ok(z >= tz * size + 5 && z < (tz + 1) * size - 5);
+    }
+    assert.equal(world.edits.size, 0);
+    placements.push({ seed, tile: [tx, tz], origin, tier, probes: result.probes, ...result.walk });
+  }
+
+  const world = worldAt(42), pending = surveyDesertDiscoveryTile(world, 3, -2, { limit: 1 });
+  assert.equal(pending.state, 'pending');
+  assert.throws(() => surveyDesertDiscoveryTile(world, 4, -2, { cursor: pending.cursor }), /Stale Desert discovery cursor/);
+  assert.throws(() => surveyDesertDiscoveryTile(worldAt(-42), 3, -2, { cursor: pending.cursor }), /Stale Desert discovery cursor/);
+  assert.ok(world.set(4, 17, 5, V.BLOCK.WOOD));
+  assert.throws(() => surveyDesertDiscoveryTile(world, 3, -2), /unedited Desert source/);
+
+  const cohort = [];
+  for (const seed of [42, 10301, -743]) {
+    const world = worldAt(seed), counts = { empty: 0, wilderness: 0, small: 0, medium: 0, colossal: 0 };
+    for (let tx = 0; tx < 7; tx++) for (let tz = -4; tz < 3; tz++) {
+      const result = finish(world, tx, tz, 64);
+      if (result.state === 'empty') counts.empty++;
+      if (result.tier === 'wilderness' || result.state === 'admitted') counts[result.tier]++;
+    }
+    assert.ok(counts.empty >= 30 && counts.wilderness >= 24);
+    assert.ok(counts.small + counts.medium + counts.colossal > 0);
+    cohort.push({ seed, tiles: 49, ...counts });
+  }
+  console.log('DESERT DISCOVERY DISTRIBUTION ' + JSON.stringify({ placements, cohort }));
+});
