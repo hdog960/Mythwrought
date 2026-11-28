@@ -66,7 +66,7 @@ function emitBox(out,b,rgb){
    for(const i of [0,1,2,0,2,3])out.push(...verts[indices[i]],...rgb.map(n=>n*shade),...uv[i],0);
  }
 }
-export function createPhysicalCircuitScene({world,isResident,actorBody=null,generators=[],lamps=[],machines=[],channels=[],stores=[],resourceLines=[],poweredControls=[],transmitters=[]}={}){
+export function createPhysicalCircuitScene({world,isResident,actorBody=null,generators=[],lamps=[],machines=[],channels=[],stores=[],resourceLines=[],poweredControls=[],transmitters=[],snapshot=null,minNextTick=0}={}){
  const base=world instanceof Pack2LiveWorld?world.base:world;
  if(!(base instanceof VoxelWorld)||typeof isResident!=='function'||!Number.isSafeInteger(world.seed)||world.seed<0)throw Error('original world and residency required');
  if(![generators,lamps,machines,channels,stores,resourceLines,poweredControls,transmitters].every(Array.isArray)||transmitters.length>16||generators.length>16||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||channels.length>64||stores.length>16)throw Error('scene roster budget');
@@ -93,7 +93,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    if(g.model!=='crystal'){add(a,g.model);sources.push(describeGenerator({...a,seed}));}
    else{
      const k=a.anchor.join(',');
-     if(isResident(...a.anchor)!==true||world.get(...a.anchor)!==BLOCK.CRYSTAL||reservations.has(k)||actor&&intersect(actor,bounds(a.anchor)))throw Error('crystal source absent or obstructed');
+     if(isResident(...a.anchor)!==true||(world.get(...a.anchor)!==BLOCK.CRYSTAL&&!(snapshot!==null&&world.get(...a.anchor)===BLOCK.AIR))||reservations.has(k)||actor&&intersect(actor,bounds(a.anchor)))throw Error('crystal source absent or obstructed');
      reservations.set(k,a.id);sources.push(describeGenerator({...a,seed}));
    }
    return a;
@@ -112,7 +112,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  const all=[...gs,...ls,...ms,...ss,...cs,...tx,...lines.flatMap(l=>[l.collector,l.processor]),...controls];
  const names=new Set(all.map(o=>o.id));
  if(names.size!==all.length)throw Error('duplicate scene object');
- const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls});
+ const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls,snapshot,minNextTick,placementIdentity:{channels:cs,transmitters:tx}});
  let frame=null,geometryCache=null,geometryFrame=undefined,geometryBuilds=0,meshCellVisits=0,stepping=false;
  const sectionKey=at=>[Math.floor(at[0]/CHUNK_SIZE),Math.floor(at[2]/CHUNK_SIZE),runtimeSectionForY(at[1])].join(',');
  const byId=new Map(objects.map(o=>[o.id,o]));
@@ -120,7 +120,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    if(geometryCache&&geometryFrame===frame)return geometryCache;
    const data=new Map(),sections=new Map();
    for(const o of objects){
-     const position=frame?.motions.find(m=>m.id===o.id)?.position??0;
+     const position=circuit.pose().find(m=>m.id===o.id)?.position??0;
      for(let i=0;i<o.shapes.length;i++){
        const b=shift(o.shapes[i],o.anchor,o.axis,position);
        const state=frame?.states.find(s=>s.id===o.id);
@@ -183,7 +183,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      for(const m of ms){
        const o=byId.get(m.id);
        const clear=o.swept.every(at=>clearCell(at)&&(!body||!intersect(body,bounds(at))));
-       commands[m.id]={desired:Object.hasOwn(desired,m.id)?desired[m.id]:(frame?.motions.find(s=>s.id===m.id)?.desired??0),clearance:clear};
+       commands[m.id]={desired:Object.hasOwn(desired,m.id)?desired[m.id]:(circuit.pose().find(s=>s.id===m.id)?.desired??0),clearance:clear};
      }
      // A removed/obstructed channel breaks the actual network, not just the picture.
      const connected=cs.filter(c=>clearCell([c.x,c.y,c.z]));
@@ -209,15 +209,16 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      if(!hit||isResident(...hit.cell)!==true)return null;
      const entry=data.get(hit.cell.join(',')),terrain=raycast(world,eye,direction,limit);
      if(!entry||!worldClear(world,entry.at,isResident)||terrain&&terrain.distance<=hit.distance+1e-8)return null;
-     return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:frame?.motions.find(s=>s.id===entry.id)??null});
+     return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:circuit.pose().find(s=>s.id===entry.id)??null});
    },
+   snapshot(){if(stepping)throw Error('snapshot during tick');return circuit.snapshot();},
    status(){return frame?.metrics??null;},
    diagnostics(){return Object.freeze({geometryBuilds,meshCellVisits,cachedCells:geometryCache?.data.size??0,cachedSections:geometryCache?.sections.size??0});},
    mechanismGeometry(){
      // Immutable actual pose and shape data for a future movement-owned commit.
      // This is not a clearance receipt or a player displacement authorization.
      return Object.freeze(objects.filter(o=>o.travel>0).map(o=>{
-       const position=frame?.motions.find(m=>m.id===o.id)?.position??0;
+       const position=circuit.pose().find(m=>m.id===o.id)?.position??0;
        return Object.freeze({id:o.id,kind:o.kind,axis:o.axis,position,tick:frame?.tick??null,boxes:Object.freeze(o.shapes.map(b=>Object.freeze(shift(b,o.anchor,o.axis,position)))),productionBound:false});
      }));
    },

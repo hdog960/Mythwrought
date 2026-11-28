@@ -19,6 +19,7 @@ import {describeCustomAssembly} from '../devices48/custom-assembly-v1.mjs';
 import {createResourceLine,planResourceLine,settleResourceLine} from '../devices48/resource-line-v1.mjs';
 import {stepProximitySensor} from '../devices48/proximity-sensor-v1.mjs';
 import {stepTimedControl} from '../devices48/timed-control-v1.mjs';
+import {canonical,encodeCircuitSnapshot,decodeCircuitSnapshot,restoreResourceLine} from './private-circuit-snapshot.mjs';
 const NETWORK_ORIGIN='4a83ff51c838a02858dd9fceae980dd3268a573e';
 const RECEIPT='resonance-network36-delivery-circuit-v1';
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
@@ -26,7 +27,7 @@ function freezeFrame(value){if(value&&typeof value==='object'){for(const child o
 const point=a=>Array.isArray(a)&&a.length===3&&a.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=1000000)&&physicalCellY(a[1]);
 const pos=(id,a)=>{if(!point(a))throw Error('invalid physical fixture anchor');return {id,x:a[0],y:a[1],z:a[2],loaded:true}};
 const validStore=s=>s&&typeof s.id==='string'&&s.id.length>0&&s.id.length<=64&&point(s.anchor)&&['capacity','charge','inputRate','outputRate'].every(k=>nat(s[k]))&&s.charge<=s.capacity;
-export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[],controls=[],controlLinks=[],resourceLines=[],poweredControls=[]}={}){
+export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[],controls=[],controlLinks=[],resourceLines=[],poweredControls=[],snapshot=null,minNextTick=0,placementIdentity=null}={}){
  if(!nat(seed)||!Array.isArray(generators)||!Array.isArray(lamps)||!Array.isArray(stores)||!Array.isArray(machines)||!Array.isArray(controls)||controls.length>128||!Array.isArray(controlLinks)||controlLinks.length>128||!Array.isArray(resourceLines)||resourceLines.length>8||!Array.isArray(poweredControls)||poweredControls.length>16||generators.length>128||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||stores.length>16)throw Error('invalid fixture roster');
  const sources=generators.map(g=>{if(!['hand','crystal','waterwheel','windmill'].includes(g?.model)||!point(g.anchor))throw Error('unsupported or fuelled source');return describeGenerator({...g,seed})});
  const devices=lamps.map(l=>{if(!point(l?.anchor)||!/^[a-z0-9_-]{1,48}$/.test(l.id))throw Error('invalid lamp anchor or id');return createDevice({...l,seed,type:'lamp'})});
@@ -65,7 +66,43 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
  if(links.length&&!controlFrame)throw Error('missing controls');
  if(controlFrame)gatedDemand(devices,controlFrame,links);
  let nextTick=0, previous=new Map(),ledger=createReceiptLedger({seed,networkSha:NETWORK_ORIGIN});
- return Object.freeze({step({tick,channels=[],transmitters=[],observations={},commands={},controlEvents=[],resourceClearance={},poweredInputs={},inactiveEndpoints=[]}={}){
+ const identity=canonical({sources,devices,machines,batteries,lines,controlDescriptors,links,powered,endpoints,placementIdentity});
+ function exactRows(rows,expected,key='id'){
+   if(!Array.isArray(rows)||rows.length!==expected.length||new Set(rows.map(r=>r?.[key])).size!==expected.length||expected.some(e=>!rows.some(r=>r?.[key]===e[key])))throw Error('snapshot roster mismatch');
+   return new Map(rows.map(r=>[r[key],r]));
+ }
+ if(snapshot!==null){
+   const s=decodeCircuitSnapshot(snapshot,{seed,identity,minNextTick});
+   const bank=exactRows(s.stores,batteries),mot=exactRows(s.motions,[...motions.values()]),res=exactRows(s.resources,lines);
+   batteries=batteries.map(b=>{const v=bank.get(b.id).charge;if(!nat(v)||v>b.capacity)throw Error('invalid restored charge');return {...b,charge:v};});
+   motions=new Map([...motions].map(([id,m])=>{const v=mot.get(id);if(!Number.isFinite(v.position)||v.position<0||v.position>m.travel||![0,1].includes(v.desired))throw Error('invalid restored pose');return [id,Object.freeze({...m,position:v.position,desired:v.desired,tick:s.nextTick,status:'unpowered'})];}));
+   lines=lines.map(l=>restoreResourceLine(l,res.get(l.id)));
+   const src=exactRows(s.carry,s.nextTick>0?sources.map(x=>({id:x.instanceKey})):[]);
+   for(const x of sources)if(s.nextTick>0){
+     const v=src.get(x.instanceKey);
+     toNetwork36Candidate(evaluateGenerator(x,{}),s.nextTick,v);
+     previous.set(x.instanceKey,Object.freeze({...v}));
+   }
+   if(controlFrame){
+     const rows=exactRows(s.levers,controlDescriptors.filter(c=>c.kind==='lever'));
+     const fresh=createControlFrame(controlDescriptors,{seed,tick:s.nextTick});
+     controlFrame=Object.freeze({...fresh,states:Object.freeze(fresh.states.map(c=>{
+       if(c.kind==='lever'){const enabled=rows.get(c.id).enabled;if(typeof enabled!=='boolean')throw Error('invalid saved lever');return Object.freeze({...c,enabled});}
+       return c.kind==='button'?Object.freeze({...c,enabled:false,pressedAt:null}):c;
+     }))});
+   }else exactRows(s.levers,[]);
+   nextTick=s.nextTick;
+   // Cold restart discards old grants and active sensor/timer output.
+   // A held timer must explicitly release before it can activate again.
+   if(nextTick>0)for(const c of powered)if(c.kind==='timed'){
+     const reset=stepTimedControl(null,{worldId:'fixture-'+seed,controlId:c.id,targetId:c.targetId,tick:nextTick-1,pressed:false,observedGrant:0,durationTicks:c.durationTicks});
+     poweredHistory.set(c.id,Object.freeze({...reset,pressed:true}));
+   }
+ }else if(minNextTick!==0)throw Error('missing required snapshot');
+ return Object.freeze({
+   pose(){return Object.freeze([...motions.values()]);},
+   snapshot(){return encodeCircuitSnapshot({seed,identity,nextTick,stores:batteries.map(b=>({id:b.id,charge:b.charge})),motions:[...motions.values()].map(m=>({id:m.id,position:m.position,desired:m.desired})),carry:[...previous.values()],resources:lines.map(l=>({id:l.id,remaining:l.drops.map(d=>d.id),inputs:l.inputs.map(i=>({id:i.id,units:i.units})),outputUnits:l.outputUnits})),levers:controlFrame?.states.filter(s=>s.kind==='lever').map(s=>({id:s.id,enabled:s.enabled}))??[]});},
+   step({tick,channels=[],transmitters=[],observations={},commands={},controlEvents=[],resourceClearance={},poweredInputs={},inactiveEndpoints=[]}={}){
    if(tick!==nextTick||!nat(tick+1)||!Array.isArray(channels)||!Array.isArray(transmitters)||!observations||typeof observations!=='object'||Array.isArray(observations))throw Error('invalid or stale tick');
    if(Object.keys(observations).some(id=>!roster.has(id)))throw Error('unknown observation');
    if(!commands||typeof commands!=='object'||Array.isArray(commands)||Object.keys(commands).some(id=>!motions.has(id)))throw Error('unknown machine command');
@@ -131,7 +168,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
        state=stepProximitySensor(valid&&old?.observedGrant===1?old:null,{worldId:'fixture-'+seed,sensorId:c.id,tick,distance:valid?input.distance:256,observedGrant:grant,enterRadius:c.enterRadius,exitRadius:c.exitRadius,stableTicks:c.stableTicks});
        active=valid&&state.output;
      }else{
-       state=stepTimedControl(old,{worldId:'fixture-'+seed,controlId:c.id,targetId:c.targetId,tick,pressed:input?.pressed??false,observedGrant:grant,durationTicks:c.durationTicks});
+       state=stepTimedControl(old,{worldId:'fixture-'+seed,controlId:c.id,targetId:c.targetId,tick,pressed:input?.pressed??old?.pressed??false,observedGrant:grant,durationTicks:c.durationTicks});
        active=input!==null&&state.active;
      }
      // Explicitly linked controls must share a connected network with their target.
