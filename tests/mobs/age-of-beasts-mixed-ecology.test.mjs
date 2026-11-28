@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {BLOCK} from '../../src/voxel.mjs';
+import {MOUNTAIN_V8_MATERIAL as M,mountainV8Material} from '../../src/manual-biomes/mountain-v8-materials.mjs';
 import {sectionForY} from '../../src/depth.mjs';
 import {createExpansionWorldQuery} from '../../src/mobs/age-of-beasts/physical-query.mjs';
 import {createBeastEngineFixture} from '../../src/mobs/age-of-beasts/engine-fixture.mjs';
@@ -9,7 +10,7 @@ import {FIXED_STEP} from '../../src/mobs/engine.mjs';
 import {getSpecies} from '../../src/mobs/species.mjs';
 function fixture(biome,material){
  const get=(x,y,z)=>y===-3?material:BLOCK.AIR;
- const query=createExpansionWorldQuery({get},{resident:()=>true,revision:()=>1,observe:()=>({biome,hazard:false,light:.2,dayPhase:'night'}),extraOverlayBlocked:()=>false});
+ const query=createExpansionWorldQuery({get,mobMountainShape:mountainV8Material},{resident:()=>true,revision:()=>1,observe:()=>({biome,hazard:false,light:.2,dayPhase:'night'}),extraOverlayBlocked:()=>false});
  return {query,revision:()=>1,materialAt:get,generatedMaterialAt:get};
 }
 test('original scheduler reconciles full mixed population nearest-first and retires distant wild actors',()=>{
@@ -43,7 +44,7 @@ test('existing ecology scheduler selects regional expansion candidates with six-
  assert.ok(births.some(id=>!getSpecies(id)),'no expansion candidate born');console.log('AB36 original scheduler births',JSON.stringify(births));f.dispose();
 });
 test('oversized Mammoth ground mounting uses actual body-surface reach, owner identity and walking-only controls',()=>{
- const v=fixture('snow',BLOCK.STONE),f=createBeastEngineFixture(v),p=[.5,-2,.5];
+ const v=fixture('snow',M.snow),f=createBeastEngineFixture(v),p=[.5,-2,.5];
  const id=f.selectAndSpawn({proposals:[{id:'woolly-mammoth',point:p,rarityRoll:0}],observer:[8,-2,.5],homeChunk:'0,0,0'});assert.ok(id);
  const r=f.get(id).species.body.radius;
  let o={id:'mammoth-owner',position:[p[0]-r-.35,p[1],p[2]],height:1.78,alive:true};

@@ -134,11 +134,9 @@ export class PopulationManager {
     // In isolated expansion mode free distant slots before waking nearest
     // dormant creatures; default production ordering remains unchanged.
     if(this.#candidateSpawn){
-      const distance=m=>distanceTo(observer,m.position);
-      entities.sort((a,b)=>{
-        const away=m=>distance(m)>ACTIVE_RADIUS||this.#world.residentAt(m.position)!==true;
-        return Number(away(b))-Number(away(a))||distance(a)-distance(b)||a.id.localeCompare(b.id);
-      });
+      // Snapshot residency/distance once per actor, not per sort comparison.
+      entities=entities.map(m=>{const distance=distanceTo(observer,m.position);return {m,distance,away:distance>ACTIVE_RADIUS||this.#world.residentAt(m.position)!==true};})
+        .sort((a,b)=>Number(b.away)-Number(a.away)||a.distance-b.distance||a.m.id.localeCompare(b.m.id)).map(row=>row.m);
     }
     this.#reconcile(observer, entities);
     if(this.#candidateSpawn)entities=this.#engine.all();
@@ -161,8 +159,10 @@ export class PopulationManager {
       this.#regions.set(name, record);
     }
     const local = entities.filter(mob => mob.homeChunk === name);
+    const mixedCounts=this.#candidateSpawn?new Map():null;
+    if(mixedCounts)for(const mob of local)if(!mob.important&&!this.#isProtected(mob))mixedCounts.set(mob.species.id,(mixedCounts.get(mob.species.id)??0)+1);
     for (const entry of this.#species) {
-      const count = local.filter(mob => mob.species === entry &&
+      const count = mixedCounts?(mixedCounts.get(entry.id)??0):local.filter(mob => mob.species === entry &&
         !mob.important && !this.#isProtected(mob)).length;
       if (count < (record.high.get(entry.id) ?? 0))
         record.next = Math.max(record.next, this.#time + REPLENISH);
@@ -172,28 +172,33 @@ export class PopulationManager {
 
     // Candidate mode selects from the observed regional biome. Default pool
     // and deterministic original production selection remain byte-equivalent.
-    const pool=this.#candidateSpawn?this.#species.filter(s=>s.habitat.biomes.includes(this.#world.environment([cx*CHUNK_SIZE+8.5,feet,cz*CHUNK_SIZE+8.5])?.biome)):this.#species;
-    if(!pool.length)return {evaluated:0,spawned:null};
+    const pools=this.#candidateSpawn?new Map():null;
     for (let evaluated = 1; evaluated <= MAX_TESTS; evaluated++) {
       const random = hash(this.#seed, cx, cz, section, ++record.serial);
-      const species = pool[random % pool.length];
-      const count = record.high.get(species.id);
-      if (count >= species.population.localLimit || (random >>> 16) / 65536 > species.population.rarity)
-        continue;
       // Deep sections use a full-column permutation rather than repeat the
       // same species-coupled X residues. Surface selection stays identical.
       const column = section < 0 ? caveSpawnColumn(this.#seed,cx,cz,section,record.serial) :
         [random & 15,(random >>> 4) & 15];
       const x = cx * CHUNK_SIZE + column[0] + .5;
       const z = cz * CHUNK_SIZE + column[1] + .5;
-      const point = supportedPosition(this.#world, x, z, feet + 1, feet - 1.5, species.body) ??
-        (section < 0 ? caveSupportedFallback(this.#world,x,z,feet,species.body,section,sectionForY) : null);
+      // Select the actual sampled column biome, not an unrelated chunk center.
+      let pool=this.#species;
+      if(pools){
+        const biome=this.#world.environment([x,feet,z])?.biome;
+        if(!pools.has(biome))pools.set(biome,this.#species.filter(s=>s.habitat.biomes.includes(biome)));
+        pool=pools.get(biome);
+      }
+      if(!pool.length)continue;
+      const species=pool[random%pool.length],count=record.high.get(species.id);
+      if(count>=species.population.localLimit||(random>>>16)/65536>species.population.rarity)continue;
+      // Expansion point ownership belongs to the source-backed habitat adapter.
       if(this.#candidateSpawn&&!getSpecies(species.id)){
-        if(!point||sectionForY(Math.floor(point[1]))!==section)continue;
-        const spawned=this.#candidateSpawn({id:species.id,point,rarityRoll:(random>>>16)/65536,observer,homeChunk:name,entities});
+        const spawned=this.#candidateSpawn({id:species.id,x,z,feet,section,serial:record.serial,rarityRoll:(random>>>16)/65536,observer,homeChunk:name,entities});
         if(!spawned)continue;
         record.high.set(species.id,count+1);record.next=this.#time+1.5;return {evaluated,spawned};
       }
+      const point = supportedPosition(this.#world, x, z, feet + 1, feet - 1.5, species.body) ??
+        (section < 0 ? caveSupportedFallback(this.#world,x,z,feet,species.body,section,sectionForY) : null);
       if (!point || sectionForY(Math.floor(point[1])) !== section ||
           !spawnEligible(this.#world, species, point, observer) ||
           entities.some(mob => distanceTo(mob.position, point) < 1.2)) continue;

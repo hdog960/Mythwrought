@@ -11,6 +11,7 @@ import {PopulationManager} from '../ecology.mjs';
 import {getSpecies} from '../species.mjs';
 import {completeBeastCandidateCatalog} from './complete-catalog.mjs';
 import {chooseExpansionSpawn} from './spawn-selection.mjs';
+import {scheduledHabitatPoint} from './scheduled-habitat.mjs';
 import {createPlainsActor,stepPlainsActor,createDesertActor,stepDesertActor,createSnowActor,stepSnowActor,createForestActor,stepForestActor,createAlpineActor,stepAlpineActor,createCaveActor,stepCaveActor} from './plains-execution.mjs';
 import {LocalNavigator} from '../navigation.mjs';
 import {expansionSupport} from './environment-support.mjs';
@@ -32,8 +33,9 @@ export function createBeastEngineFixture(view,seed=179){
     // Observed completed ground motion from the original engine, not an
     // interpolated trajectory. Expire on revision change or skipped tick.
     if(prior?.revision===rev&&prior.tick===tick-1){
+     const previousById=new Map(prior.entities.map(e=>[e.id,e]));
      for(const e of roster){
-      const old=prior.entities.find(x=>x.id===e.id);
+      const old=previousById.get(e.id);
       if(!old||!['active','idle'].includes(e.state)||!['active','idle'].includes(old.state)||!e.grounded||!old.grounded)continue;
       const dx=e.position[0]-old.position[0],dz=e.position[2]-old.position[2],d=Math.hypot(dx,dz);
       if(d<.035||d>.6||Math.abs(e.position[1]-old.position[1])>.25||q.residentAt(e.position)!==true)continue;
@@ -78,8 +80,9 @@ export function createBeastEngineFixture(view,seed=179){
   }
  });
  mounts=createIntegratedMounts(engine,q);
- const ecology=new PopulationManager(engine,q,{seed,species:catalog.index.records.map(s=>s.id),candidateCatalog:catalog.index,spawnOnFirstVisit:true,isProtected:e=>mounts.isProtected(e.id),candidateSpawn:({id,point,rarityRoll,observer,homeChunk,entities})=>{
-  try{pending=chooseExpansionSpawn(view,{proposals:[{id,point,rarityRoll}],observer,homeChunk,entities,isProtected:e=>mounts.isProtected(e.id)});
+ const ecology=new PopulationManager(engine,q,{seed,species:catalog.index.records.map(s=>s.id),candidateCatalog:catalog.index,spawnOnFirstVisit:true,isProtected:e=>mounts.isProtected(e.id),candidateSpawn:({id,x,z,feet,section,serial,rarityRoll,observer,homeChunk,entities})=>{
+  try{const point=scheduledHabitatPoint(view,catalog.get(id),{x,z,feet,section,serial});if(!point)return null;
+   pending=chooseExpansionSpawn(view,{proposals:[{id,point,rarityRoll}],observer,homeChunk,entities,isProtected:e=>mounts.isProtected(e.id)});
    return pending?engine.spawn(id,pending.point,{homeChunk,dormant:pending.dormant}):null;
   }finally{pending=null;}
  }});
@@ -87,7 +90,7 @@ export function createBeastEngineFixture(view,seed=179){
  // the original engine continues to own all identities and state transitions.
  function advanceEcology(seconds,observer,regions){
   if(busy)return {evaluated:0,spawned:null};busy=true;
-  try{return ecology.advance(seconds,observer,regions);}finally{busy=false;}
+  try{const run=()=>ecology.advance(seconds,observer,regions);return typeof view.withSourceReadScope==='function'?view.withSourceReadScope(run):run();}finally{busy=false;}
  }
  // A complete bounded command batch is copied before the engine clock runs.
  // Every pack member observes the same identities/target choices that tick.

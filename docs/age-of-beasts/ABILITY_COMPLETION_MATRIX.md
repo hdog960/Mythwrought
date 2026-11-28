@@ -39,7 +39,7 @@ Native isolated charge, heavy melee, night flight.
 
 | Species | Approved ability scope | Status |
 |---|---|---|
-| Woolly Mammoth | herd, defense, domestication, conditional-ground-mount | Threat-only original-engine defensive damage native PASS session31; conditional ground-only tame/ride through actual surface reach authored session36; herd/native/live pending |
+| Woolly Mammoth | herd, defense, domestication, conditional-ground-mount | Threat-only original-engine defensive damage native PASS session31; conditional ground-only tame/ride authored session36; initial spawn rejected stone instead of snow, corrected fixture session37; herd/native/live pending |
 | Ptarmigan | forage, short-flight, evasion | Autonomous original-engine flight/ground-rest native PASS session33,81 airborne and20 rest ticks; live pending |
 | Ermine | evasion, explore | Autonomous exploration PASS session23 and original-engine threat evasion PASS session32; live pending |
 | Aurora Wisp | float, illumination | Autonomous original-engine air movement native PASS session25; luminous core session35 browser assertion passed before Lantern Beetle failure; live pending |
@@ -90,7 +90,7 @@ Native isolated water-only swimming, ceiling traversal and bat roost/departure P
 | Cave Bat | flight, roost, colony | Isolated roost/departure qualified; staggered actual engine colony sortie and roof return native PASS session27; live pending |
 | Crystal Snail | crawl, illumination, harvest-eligible | Original-engine controlled crystal-floor admission and supported crawl .70 blocks native PASS session33; luminous crystals session35 browser assertion passed before Lantern Beetle failure; harvest owner pending |
 | Blind Cavefish | swim | Isolated swim qualified; autonomous full-water original-engine movement native PASS session25; 8400 actual baseline cave cells sampled session27, zero natural water; cave provider/live pending |
-| Lantern Beetle | crawl, illumination | Original-engine controlled middle/deep floor admission and supported crawl2.80 blocks native PASS session33; luminous abdomen authored session35; zero-ambient front-view assertion failed; rear-facing fixture correction authored session36, native/browser/live pending |
+| Lantern Beetle | crawl, illumination | Original-engine controlled middle/deep floor admission and supported crawl2.80 blocks native PASS session33; luminous abdomen authored session35; zero-ambient rear-facing fixture native-independent browser PASS session36; live pending |
 | Geodeback | defense, walk | Threat-only original-engine defensive damage native PASS session31; independent deep census zero floors, natural provider/live pending |
 | Burrowing Horror | concealment, emergence, pursuit | Original-engine supported emergence and physical damage native PASS session34 (hit tick67) |
 | Abyssal Sentinel | territory, heavy-melee | Territorial return native PASS session20; actual pursuit/damage/cooldown and physical chamber predicate native PASS session31; independent deep census zero floors, natural provider/live pending |
@@ -131,3 +131,5 @@ Session34: session33 native113/114,338 cache assets; three birds and two cave cr
 Session35: exact session34 native119/119 Actions46167497802 job141048175466,338 assets; three refuge predators and five new groups passed. Seven specialized render modes authored; native/browser pending. Luminous surfaces visual only.
 
 Session36: exact session35 native121/121,338 assets, five regional visual jobs successful; snow job failed Lantern Beetle rear emission visibility after earlier specialized assertions. Rear-facing fixture corrected without changing shader or visibility threshold. Existing PopulationManager wired to isolated 100-record candidate source selection and nearest-first lifecycle; Mammoth actual surface reach ground-only tame/ride and walking-only policy authored; three focused mixed lifecycle/scheduler/mount groups pending.
+
+Session37: exact session36 native123/124 (Mammoth habitat fixture used stone instead of required snow), mixed lifecycle p95 9.42662ms at four active, original scheduler Bison/Werewolf births in controlled meadow,338 assets. Corrected Snow visual50 screenshots PASS; all seven specialized visual assertions passed. Actual scheduler now dispatches bounded source-backed ground/ceiling/water/air proposals, per-column biome and indexed regional counts, scoped source reads and prior peer indexing. Three new native groups pending; no new natural species or performance claim.
