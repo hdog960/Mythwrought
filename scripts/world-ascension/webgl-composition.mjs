@@ -55,12 +55,26 @@ async function sampleSettledFrames(page) {
   });
 }
 
+async function surfaceApproachPlanner(release) {
+  const source = await readFile(resolve(release, 'src/world-height-stream.mjs'), 'utf8');
+  const marker = '  const occupied=upperOccupancy(world,key,{natural:natural||nearby||required});';
+  assert.equal(source.split(marker).length, 2);
+  // Rehearse only first-section geometry in the immediate approach window.
+  // The unchanged planner still owns ordering, player coverage and all caps.
+  const injected = source.replace(marker, `  const vista=s===1&&Math.max(Math.abs(a-cx),Math.abs(b-cz))<=1&&
+    world.base?.surfaceApproachUpperOccupied?.(key)===true;
+  const occupied=upperOccupancy(world,key,{natural:natural||nearby||required||vista});`);
+  return { injected, sourceSha256: digest(source), injectedSha256: digest(injected) };
+}
+
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance, admissionRehearsal }) {
   const release = resolve(root, 'release-main');
   const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', measurePerformance ? directory + '-performance' : directory);
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
+    (measurePerformance ? '-performance' : ''));
+  const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');
   const marker = '  function loadWorld(seed){';
   assert.equal(original.split(marker).length, 2);
@@ -93,6 +107,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
   const featuresJson = JSON.stringify(features ?? null);
   const fixtures = new Map(await Promise.all(['composition-reader.mjs', 'composition-browser-source.mjs']
     .map(async file => ['/__wa/' + file, await readFile(new URL(file, import.meta.url))])));
+  if (approach) fixtures.set('/src/world-height-stream.mjs', approach.injected);
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -158,14 +173,15 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
         api.setOrientation(...orientation);
         return previous;
       }, { ...scene, measurePerformance });
-      const settled = await page.waitForFunction(({ camera: [x, , z], frame }) => {
+      const settled = await page.waitForFunction(({ camera: [x, , z], frame, requiredUpper }) => {
         const d = document.querySelector('#scene').dataset;
         const center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
         return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|') ||
           d.chunkCenter?.startsWith(center + ':')) &&
           Number(d.renderedFrames) > frame + 4 && Number(d.pendingChunks) === 0 &&
-          Number(d.loadedChunks) > 0 && Number(d.renderedMeshVertices) > 0;
-      }, { camera: scene.camera, frame }, { timeout: 35000 }).catch(async error => {
+          Number(d.loadedChunks) > 0 && Number(d.renderedMeshVertices) > 0 &&
+          (!requiredUpper || (Number(d.upperGpuOwners) > 0 && window.__mythwroughtTest.snapshot().chunks.includes(requiredUpper)));
+      }, { camera: scene.camera, frame, requiredUpper: scene.requiredUpper }, { timeout: 35000 }).catch(async error => {
         const observation = await page.evaluate(() => {
           const d = document.querySelector('#scene').dataset, api = window.__mythwroughtTest;
           return { pose: api.m5ObservedPose(), center: d.chunkCenter, frames: d.renderedFrames,
@@ -215,6 +231,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: true,
       originalSha256: digest(original), injectedSha256: digest(injected), cutsSha256: digest(cutsJson),
       ...(features ? { featuresSha256: digest(featuresJson) } : {}),
+      ...(approach ? { surfaceApproachPlanner: { sourceSha256: approach.sourceSha256, injectedSha256: approach.injectedSha256 } } : {}),
       ...(admission ? { admission } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');

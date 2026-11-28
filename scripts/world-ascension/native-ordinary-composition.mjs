@@ -14,6 +14,8 @@ import { prepareCurrentFeatures } from './current-regional-features.mjs';
 assert.ok(process.argv[2], 'Pass the directory containing the pinned worktrees');
 const root = resolve(process.argv[2]);
 const latestContent = process.argv.includes('--latest-content');
+const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
+assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 const pins = latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -77,6 +79,7 @@ async function openOrdinaryWorld(seed) {
     legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
   if (latestContent) {
     const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H);
+    if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     const { fixture, conflicts } = openCompositionReader({ ...readerOptions, cuts: content.cuts, features: content.features });
     return { current, content, fixture, conflicts, world: new Pack2LiveWorld(fixture) };
   }
@@ -185,7 +188,8 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
   if (replay) report.candidateProfileReplay = await verifyProfileReplay(seed, fixture, witnesses);
   const admissionRehearsal = rehearseAdmission && seed === 42;
   if (webgl || admissionRehearsal) {
-    const scenes = witnesses.map((witness, index) => ({ ...witness, region: browserRegions[witness.region], camera: points[index][2] }));
+    const scenes = witnesses.map((witness, index) => ({ ...witness, region: browserRegions[witness.region], camera: points[index][2],
+      ...(surfaceApproachVistas && witness.key.startsWith('sky:') ? { requiredUpper: witness.key } : {}) }));
     const cuts = content?.cuts ?? portal.cuts;
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
       features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal });

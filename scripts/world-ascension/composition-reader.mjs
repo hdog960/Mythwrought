@@ -62,6 +62,9 @@ export function openCompositionReader({
     naturalAndLandmarkBlock: { value: read },
     upperNaturalOccupied: { value: key => featureOwners.has(key) || current.upperNaturalOccupied(key) ||
       upperSources.some(source => source.upperNaturalOccupied(key)) },
+    ...(features?.surfaceApproachVistas ? {
+      surfaceApproachUpperOccupied: { value: key => featureOwners.has(key) }
+    } : {}),
     upperNaturalRevision: { value: current.upperNaturalRevision },
     upperSourceProfile: { value: current.upperSourceProfile },
     upperSupportedCells: { value: (...point) => current.upperSupportedCells(...point) },
