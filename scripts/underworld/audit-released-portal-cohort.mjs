@@ -39,7 +39,8 @@ function compareOwners(released, witness, cuts) {
   }
   return { owners: owners.size, addedFaces, bytes };
 }
-const report = { release, generator: VEILREACH_GENERATOR, seeds: [] };
+const followBearing = process.argv.includes('--bearing');
+const report = { release, generator: VEILREACH_GENERATOR, followBearing, seeds: [] };
 for (const seed of [179, 42, 2026]) {
   const original = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
   const released = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR));
@@ -54,7 +55,9 @@ for (const seed of [179, 42, 2026]) {
   for (const { rx, rz, tier, regionCenterBiome } of regions) for (const [level, { name }] of UNDERWORLD_LEVELS.entries()) {
     for (const axis of ['x', 'z']) {
       const row = { rx, rz, tier, regionCenterBiome, level: name, axis };
-      const gallery = surveyCrossRegionGallery(original, { rx, rz, axis, level, reach: 16, originalProtected });
+      const options = { rx, rz, axis, level, reach: 16, originalProtected };
+      const straight = surveyCrossRegionGallery(original, options);
+      const gallery = straight ?? (followBearing ? surveyCrossRegionGallery(original, { ...options, followBearing: true }) : null);
       if (!gallery) { outcomes.push({ ...row, state: 'source-veto' }); continue; }
       const cells = [...gallery.support, ...gallery.clearance];
       if (cells.some(key => released.get(...coordinates(key)) !== original.get(...coordinates(key)))) {
@@ -68,7 +71,7 @@ for (const seed of [179, 42, 2026]) {
       const reverse = traverseRetainedDescent(witness, [...gallery.route].reverse());
       if (!forward.ok || !reverse.ok) { outcomes.push({ ...row, state: 'walk-refused' }); continue; }
       const portal = gallery.portal, surfaceBiome = biomeAt(portal.x, portal.z, seed);
-      const qualified = { ...row, state: 'qualified', portal, surfaceBiome, cells: cells.length, cuts: cuts.size,
+      const qualified = { ...row, state: 'qualified', strategy: straight ? 'straight' : 'bearing', portal, surfaceBiome, cells: cells.length, cuts: cuts.size,
         stations: gallery.route.length, forwardFrames: forward.frames, reverseFrames: reverse.frames };
       if (!materialMeshes.has(regionCenterBiome)) {
         qualified.mesh = compareOwners(released, witness, cuts);
@@ -82,9 +85,10 @@ for (const seed of [179, 42, 2026]) {
   assert.equal(JSON.stringify(released.save()), baseline);
   report.seeds.push({ seed, regions, density, outcomes });
   const qualified = outcomes.filter(row => row.state === 'qualified');
+  if (followBearing) assert.equal(qualified.length, outcomes.length, 'Released crossing sample lost native qualification');
   console.log('RELEASED PORTAL COHORT ' + JSON.stringify({ seed, attempts: outcomes.length, qualified: qualified.length,
     depth: [...new Set(qualified.map(row => row.level))], allRegions: regions.length, baselineAir: density.overall.percentage }));
 }
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'released-portal-cohort');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', followBearing ? 'released-bearing-portal-cohort' : 'released-portal-cohort');
 await mkdir(out, { recursive: true });
 await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');

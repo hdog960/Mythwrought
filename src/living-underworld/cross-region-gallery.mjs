@@ -8,10 +8,23 @@ import { networkAirAt, planUnderworldRegion, UNDERWORLD_LEVELS } from './worldwi
 const keyOf = (x, y, z) => [x, y, z].join(',');
 const coordinates = key => key.split(',').map(Number);
 
-export function surveyCrossRegionGallery(world, { rx, rz, axis, level, reach, originalProtected }) {
+function towardGallery(region, portal, axis, reach, direction) {
+  const incoming = region.capsules.find(tube => tube.b === portal);
+  if (!incoming) return null;
+  const across = axis === 'x' ? 'z' : 'x';
+  const distance = incoming.a[axis] - portal[axis];
+  if (Math.sign(distance) !== direction || Math.abs(distance) < reach) return null;
+  const fraction = reach / Math.abs(distance);
+  const offset = Math.round((incoming.a[across] - portal[across]) * fraction);
+  if (Math.abs(offset) > reach) return null;
+  return { ...portal, [axis]: portal[axis] + direction * reach, [across]: portal[across] + offset,
+    y: Math.round(portal.y + (incoming.a.y - portal.y) * fraction) };
+}
+
+export function surveyCrossRegionGallery(world, { rx, rz, axis, level, reach, originalProtected, followBearing = false }) {
   if (![rx, rz, level, reach].every(Number.isSafeInteger) || !['x', 'z'].includes(axis) ||
       level < 0 || level >= UNDERWORLD_LEVELS.length || reach < 4 || reach > 16 ||
-      typeof originalProtected !== 'function') throw new TypeError('Invalid gallery boundary survey');
+      typeof originalProtected !== 'function' || typeof followBearing !== 'boolean') throw new TypeError('Invalid gallery boundary survey');
   const { seed } = world, acrossX = axis === 'x';
   const region = planUnderworldRegion(seed, rx, rz);
   const neighboring = planUnderworldRegion(seed, rx + Number(acrossX), rz + Number(!acrossX));
@@ -20,7 +33,10 @@ export function surveyCrossRegionGallery(world, { rx, rz, axis, level, reach, or
   if (portal.x !== other.x || portal.y !== other.y || portal.z !== other.z) return null;
   const point = step => ({ x: portal.x + step * Number(acrossX), y: portal.y,
     z: portal.z + step * Number(!acrossX) });
-  const proposal = { ok: true, segments: [{ a: point(-reach), b: point(0) }, { a: point(0), b: point(reach) }] };
+  const from = followBearing ? towardGallery(region, portal, axis, reach, -1) : point(-reach);
+  const to = followBearing ? towardGallery(neighboring, other, axis, reach, 1) : point(reach);
+  if (!from || !to) return null;
+  const proposal = { ok: true, segments: [{ a: from, b: portal }, { a: portal, b: to }] };
   const footprints = compileGalleryConstructionFootprint(proposal);
   if (!footprints.ok || [...footprints.clearance].some(key => !networkAirAt(seed, ...coordinates(key)))) return null;
   const originalAt = (...cell) => world.get(...cell);
@@ -32,9 +48,13 @@ export function surveyCrossRegionGallery(world, { rx, rz, axis, level, reach, or
   const cuts = new Set([...footprints.clearance].filter(key => originalAt(...coordinates(key)) !== BLOCK.AIR));
   const costs = measureGalleryCutUnion(cuts, originalAt);
   if (!costs.ok) return null;
-  const route = Array.from({ length: reach * 2 + 1 }, (_, index) => {
-    const { x, y: feet, z } = point(index - reach);
-    return { x, feet, z };
+  const route = proposal.segments.flatMap(({ a, b }, segment) => {
+    const start = segment === 0 ? 0 : 1;
+    return Array.from({ length: reach + 1 - start }, (_, index) => {
+      const t = (index + start) / reach;
+      return { x: Math.round(a.x + (b.x - a.x) * t), feet: Math.round(a.y + (b.y - a.y) * t),
+        z: Math.round(a.z + (b.z - a.z) * t) };
+    });
   });
   const witness = Object.create(world, {
     get: { value: (x, y, z) => cuts.has(keyOf(x, y, z)) ? BLOCK.AIR : world.get(x, y, z) },
