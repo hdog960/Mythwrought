@@ -3,6 +3,7 @@ import {SKILL_CATEGORIES} from './registry.mjs';
 import {layoutSkillTree} from './skill-view.mjs';
 import {minimumRankPlan} from './rank-plan.mjs';
 import {projectTreeZoom} from './tree-viewport.mjs';
+import {skillSourceStatus,skillEffectStatus} from './skill-source-status.mjs';
 import {createProgressionSession} from './progression-session.mjs';
 import {getCandidateTree} from './candidate-trees.mjs';
 import {masteryDisplay} from './mastery-display.mjs';
@@ -21,6 +22,8 @@ export function mountSkillPanel({root,view,actions=null,onClose=()=>{}}={}){
   close.type='button';close.addEventListener('click',()=>{destroy();onClose();});
   async function refresh(){const token=++epoch;let state;try{state=await view.read(category,selected);}catch{state={ok:false,reason:'unavailable'};}if(disposed||token!==epoch)return;
     if(!state.ok){renderedSkill=null;renderedCategory=null;chosenNode=null;activity.reset();feedback.hidden=true;list.replaceChildren();detail.replaceChildren();notice.textContent='Progression unavailable · no changes made';return;}
+    const persistent=typeof actions?.readPreferences==='function'&&typeof actions?.setPreference==='function';
+    let pref=null;if(persistent){try{pref=await actions.readPreferences();}catch{pref={ok:false};}if(disposed||token!==epoch)return;if(pref?.ok)for(const [key,value] of Object.entries(pref.settings))activity.setPreference(key,value);}
     const active=d.activeElement,focusKey=panel.contains(active)?active.dataset?.pmFocus:null,sameSkill=renderedSkill===state.skill.id,sameCategory=renderedCategory===state.category,oldViewport=detail.querySelector('.pm-tree-viewport');
     const offsets={tabs:tabs.scrollLeft,list:sameCategory?list.scrollTop:0,detail:sameSkill?detail.scrollTop:0,x:sameSkill?oldViewport?.scrollLeft??0:0,y:sameSkill?oldViewport?.scrollTop??0:0};
     const draftName=sameSkill?detail.querySelector('.pm-preset-name')?.value??'':'',draftPreset=sameSkill?detail.querySelector('.pm-presets')?.value??'':'';
@@ -29,8 +32,35 @@ export function mountSkillPanel({root,view,actions=null,onClose=()=>{}}={}){
     list.replaceChildren(...state.entries.map(s=>{const b=button(s.name+' · '+s.level,()=>{selected=s.id;zoom=1;refresh();});b.setAttribute('aria-pressed',String(s.id===selected));b.dataset.pmFocus='skill:'+s.id;b.dataset.icon=skillIcon(s.id);return b;}));
     const s=state.skill,stats=skillStatistics(state),title=make('h3','',s.name+' · Level '+s.level+'/99'),desc=make('p','',s.description),meter=make('progress','pm-xp');meter.max=1;meter.value=s.fraction;meter.setAttribute('aria-label',s.name+' level progress');
     detail.replaceChildren(title,desc,meter,make('p','pm-meta',s.xp.toLocaleString()+' XP · '+(s.maxed?'Mastered':s.xpToNext.toLocaleString()+' to next level')),make('p','pm-deferred','Development preview · gameplay progression deferred'),make('p','pm-meta',stats?'Total level '+stats.totalLevel+' · '+stats.totalXp.toLocaleString()+' XP · '+stats.maxed+' maxed':''));
+    const source=skillSourceStatus(s.id),effect=skillEffectStatus(state.treeDescriptors);if(source)detail.append(make('p','pm-meta','Candidate source: '+source.activity+' · '+(source.verifier==='fixture'?'Fixture verifier only':'Producer not implemented')+' · '+source.owner));if(effect)detail.append(make('p','pm-meta',effect.defined+' candidate effects · '+effect.reviewMapped+' AV review mappings · 0 live'));
     const mastery=masteryDisplay(state);if(mastery){const milestones=make('div','pm-tree-tools');milestones.setAttribute('aria-label',s.name+' mastery milestones');for(const m of mastery.levels){const mark=make('span','pm-meta',(m.earned?'◆ ':'◇ ')+m.level);mark.setAttribute('aria-label','Level '+m.level+' '+(m.earned?'earned':'not earned'));milestones.append(mark);}detail.append(make('p','pm-meta','Mastery · '+mastery.earned+'/'+mastery.maximum+' milestones'),milestones);}
-    const activityControls=make('div','pm-tree-tools');for(const [key,label] of [['xp','XP notices'],['levels','Level notices'],['milestones','Mastery notices']]){const b=button(label+': '+(activity.preferences()[key]?'On':'Off'),()=>{activity.setPreference(key,!activity.preferences()[key]);b.textContent=label+': '+(activity.preferences()[key]?'On':'Off');b.setAttribute('aria-pressed',String(activity.preferences()[key]));feedback.hidden=true;});b.setAttribute('aria-pressed',String(activity.preferences()[key]));activityControls.append(b);}detail.append(make('p','pm-meta','Session feedback settings (not saved)'),activityControls);if(sessionActivity.totals){const a=sessionActivity.totals,local=a.skills.find(x=>x.id===s.id),cat=a.categories.find(x=>x.category===category);detail.append(make('p','pm-meta','This session · '+s.name+' +'+local.xp.toLocaleString()+' XP · '+category+' +'+cat.xp.toLocaleString()+' XP'),make('p','pm-meta','All skills +'+a.xp.toLocaleString()+' XP · +'+a.levels+' levels · '+a.milestones+' new milestones'));}
+    const activityControls=make('div','pm-tree-tools'),prefStatus=make('p','pm-meta',persistent?(pref?.ok?'Saved feedback settings':'Saved settings unavailable'):'Session feedback settings (not saved)');let prefBusy=false;
+    for(const [key,label] of [['xp','XP notices'],['levels','Level notices'],['milestones','Mastery notices']]){
+      const b=button(label+': '+(activity.preferences()[key]?'On':'Off'),async()=>{
+        if(prefBusy||disposed||token!==epoch)return;
+        const value=!activity.preferences()[key];
+        if(persistent){
+          if(!pref?.ok||state.kind==='sealed')return;prefBusy=true;let result;try{result=await actions.setPreference(key,value,pref.revision);}catch{result={ok:false};}finally{prefBusy=false;}
+          if(disposed||token!==epoch)return;
+          if(!result?.ok){prefStatus.textContent='Settings change refused; refresh to retry';return;}
+          pref=result;for(const [k,v] of Object.entries(result.settings))activity.setPreference(k,v);prefStatus.textContent='Feedback settings saved';
+        }else activity.setPreference(key,value);
+        b.textContent=label+': '+(activity.preferences()[key]?'On':'Off');b.setAttribute('aria-pressed',String(activity.preferences()[key]));feedback.hidden=true;
+      });
+      b.dataset.pmFocus='feedback:'+key;b.setAttribute('aria-pressed',String(activity.preferences()[key]));b.disabled=persistent&&(!pref?.ok||state.kind==='sealed');activityControls.append(b);
+    }
+    detail.append(prefStatus,activityControls);
+    if(typeof actions?.readHistory==='function'){
+      const historyBox=make('div','pm-meta',''),historyButton=button('Read receipt history',async()=>{
+        if(historyButton.disabled||disposed||token!==epoch)return;historyButton.disabled=true;let result;try{result=await actions.readHistory();}catch{result={ok:false};}
+        if(disposed||token!==epoch)return;historyButton.disabled=false;historyBox.replaceChildren();
+        if(!result?.ok){historyBox.textContent='Verified receipt history unavailable';return;}
+        const summary=result.summary,rows=summary.sources.filter(x=>x.skill===s.id);historyBox.append(make('p','', 'All sources · '+summary.applied+' applied · '+summary.pending+' pending'),make('p','',s.name+' · '+summary.xp[s.id].toLocaleString()+' verified XP at revision '+summary.revision));
+        for(const row of rows)historyBox.append(make('p','',row.source+' · '+row.applied+' applied · '+row.pending+' pending'));
+        if(!rows.length)historyBox.append(make('p','','No registered receipt source for this skill'));
+      });detail.append(historyButton,historyBox);
+    }
+    if(sessionActivity.totals){const a=sessionActivity.totals,local=a.skills.find(x=>x.id===s.id),cat=a.categories.find(x=>x.category===category);detail.append(make('p','pm-meta','This session · '+s.name+' +'+local.xp.toLocaleString()+' XP · '+category+' +'+cat.xp.toLocaleString()+' XP'),make('p','pm-meta','All skills +'+a.xp.toLocaleString()+' XP · +'+a.levels+' levels · '+a.milestones+' new milestones'));}
     if(state.tree&&state.allocation){const summary=summarizeSpecialization(state);if(summary)detail.append(make('p','pm-meta',summary.allocated+'/'+summary.total+' nodes allocated · '+summary.available+' upgrades available · '+(summary.nextLevel===null?'All level gates reached':'Next level gate: '+summary.nextLevel)));const layout=layoutSkillTree(state.tree),tools=make('div','pm-tree-tools'),viewport=make('div','pm-tree-viewport'),surface=make('div','pm-tree-surface'),graph=make('div','pm-tree-graph'),info=make('p','pm-meta','Select a node to inspect prerequisites');viewport.tabIndex=0;viewport.dataset.pmFocus='tree-viewport';viewport.setAttribute('aria-label','Skill tree; scroll to explore or pinch to zoom');
       graph.style.width=layout.width+'px';graph.style.height=layout.height+'px';const applyZoom=z=>{zoom=z;surface.style.width=layout.width*zoom+'px';surface.style.height=layout.height*zoom+'px';graph.style.transform='scale('+zoom+')';};
       const setZoom=(z,x=viewport.clientWidth/2,y=viewport.clientHeight/2)=>{const plan=projectTreeZoom({oldZoom:zoom,newZoom:z,scrollX:viewport.scrollLeft,scrollY:viewport.scrollTop,anchorX:x,anchorY:y,width:layout.width,height:layout.height,viewportWidth:viewport.clientWidth,viewportHeight:viewport.clientHeight});if(plan){applyZoom(plan.zoom);viewport.scrollTo(plan.x,plan.y);}};

@@ -3,6 +3,7 @@ import {CANDIDATE_CURVE} from './experience.mjs';
 import {SKILLS} from './registry.mjs';
 import {validAllocationSnapshot} from './all-tree-respec.mjs';
 import {boundedBackupRecords,FIXTURE_ARCHIVE_MARKER,FIXTURE_ARCHIVE_LIMITS} from './receipt-backup.mjs';
+import {FEEDBACK_KEY,decodeFeedbackPreferences} from './feedback-preferences.mjs';
 const allocationIds=SKILLS.map(s=>s.id);
 const AWARD_CAP=CANDIDATE_CURVE.at(-1);
 const awardAmount=x=>Number.isSafeInteger(x)&&x>=1&&x<=AWARD_CAP;
@@ -62,6 +63,19 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
         if((v??null)!==expected||!context()){done(false);return;}
         put('ledger',next);done(true);
       }));
+    },
+    feedbackPort(){return Object.freeze({
+      read:()=>transact('readonly',({get,done})=>get(FEEDBACK_KEY,v=>{if(v!==undefined&&(typeof v!=='string'||!decodeFeedbackPreferences(scope,v)))throw Error('Invalid feedback preferences');done(v??null);})),
+      compareExchange(expected,next){
+        const old=decodeFeedbackPreferences(scope,expected),value=decodeFeedbackPreferences(scope,next);
+        if(!old||!value||next===null||value.revision!==old.revision+1)return Promise.reject(Error('Invalid preference CAS'));
+        return transact('readwrite',({get,put,done})=>get(FEEDBACK_KEY,v=>{if((v??null)!==expected||!context()){done(false);return;}put(FEEDBACK_KEY,next);done(true);}));
+      }
+    });},
+    readHistoryRecords(){if(!sharedClaims)return Promise.reject(Error('Shared claims required'));
+      return transact('readonly',({scan,done})=>{const records=[];let chars=2;
+        scan(FIXTURE_ARCHIVE_LIMITS.records+1,(key,value)=>{if(key===FIXTURE_ARCHIVE_MARKER){if(value!==true)throw Error('Invalid archive marker');return;}if(typeof key!=='string')throw Error('Invalid record');const row=[key,value];chars+=JSON.stringify(row).length+1;if(chars>FIXTURE_ARCHIVE_LIMITS.chars||records.length>=FIXTURE_ARCHIVE_LIMITS.records)throw Error('History capacity');records.push(row);},()=>done(records));
+      });
     },
     // Export the whole shared fixture store, never truncate a receipt history.
     readBackupRecords(){if(!sharedClaims)return Promise.reject(Error('Shared claims required'));

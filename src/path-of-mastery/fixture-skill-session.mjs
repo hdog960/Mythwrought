@@ -7,13 +7,14 @@ import {createProtectedFixtureSpecialization} from './protected-specialization.m
 import {createSkillView} from './skill-view.mjs';
 import {createFixtureSkillActions} from './skill-actions.mjs';
 import {createAllTreeRespec} from './all-tree-respec.mjs';
+import {createFeedbackPreferences} from './feedback-preferences.mjs';
 const deny=reason=>({ok:false,reason});
-export function createFixtureSkillSession({scope,ledger,readContext,storageFor,batchStorage=null,definitions=CANDIDATE_TREES}={}){
+export function createFixtureSkillSession({scope,ledger,readContext,storageFor,batchStorage=null,preferencesStorage=null,history=null,definitions=CANDIDATE_TREES}={}){
   if(typeof scope!=='string'||!/^fixture:[a-zA-Z0-9:_./-]{1,80}$/.test(scope)||typeof ledger?.read!=='function'||typeof readContext!=='function'||typeof storageFor!=='function'||!Array.isArray(definitions)||definitions.length!==24)throw Error('Invalid fixture host');
   const trees=new Map(),engines=new Map();let snapshot=null,closed=false,tail=Promise.resolve();
   const context=()=>{const c=readContext();return {...c,writable:!closed&&c?.scope===scope&&c.writable===true&&['empty','ready'].includes(snapshot?.kind)};};
   const valid=data=>['empty','ready','sealed'].includes(data?.kind)&&Number.isSafeInteger(data.progress?.revision)&&SKILLS.every(s=>Number.isSafeInteger(data.progress.xp?.[s.id]));
-  const read=async()=>{const data=await ledger.read();snapshot=valid(data)?data:null;return data;};
+  const read=async()=>{let data=await ledger.read();if(typeof batchStorage?.archiveStatus==='function'&&['empty','ready'].includes(data?.kind)&&await batchStorage.archiveStatus()==='read-only')data={...data,kind:'sealed'};snapshot=valid(data)?data:null;return data;};
   for(const candidate of definitions){const {definition,typedEffects}=candidate,id=definition.skill;if(!getSkill(id)||trees.has(id))throw Error('Invalid skill catalog');
     const compiled=compileTypedFixtureTree(definition,typedEffects),tree=compiled.tree,base=storageFor(id);
     if(typeof base?.read!=='function'||typeof base?.compareExchange!=='function')throw Error('Invalid port');
@@ -29,6 +30,8 @@ export function createFixtureSkillSession({scope,ledger,readContext,storageFor,b
   const view=Object.freeze({read:(...args)=>queue(()=>internal.read(...args)),invalidate:()=>internal.invalidate()});
   const batch=batchStorage?createAllTreeRespec({scope,ledger,storage:batchStorage,readContext:context,definitions}):null;
   const batchOps=batch?[['previewAllRespec',()=>queue(()=>batch.preview())],['confirmAllRespec',p=>queue(()=>batch.confirm(p))],['exportAllocationBackup',()=>queue(()=>batch.exportAllocationBackup())]]:[];
-  const controls=Object.freeze(Object.fromEntries(['purchase','previewRespec','confirmRespec','savePreset','applyPreset','removePreset'].map(op=>[op,(...args)=>queue(()=>actions[op](...args))]).concat(batchOps,[['close',()=>{closed=true;batch?.close();actions.close();internal.invalidate();}]])));
+  const preferences=preferencesStorage?createFeedbackPreferences({scope,storage:preferencesStorage,readContext:context}):null;
+  const extraOps=[...(preferences?[['readPreferences',()=>queue(()=>preferences.read())],['setPreference',(k,v,r)=>queue(()=>preferences.set(k,v,r))]]:[]),...(typeof history?.readHistory==='function'?[['readHistory',()=>queue(()=>history.readHistory())]]:[])];
+  const controls=Object.freeze(Object.fromEntries(['purchase','previewRespec','confirmRespec','savePreset','applyPreset','removePreset'].map(op=>[op,(...args)=>queue(()=>actions[op](...args))]).concat(batchOps,extraOps,[['close',()=>{closed=true;batch?.close();preferences?.close();actions.close();internal.invalidate();}]])));
   return Object.freeze({view,actions:controls,close:controls.close});
 }

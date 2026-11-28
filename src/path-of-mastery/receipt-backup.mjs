@@ -3,6 +3,7 @@ import {SKILLS,getSkill} from './registry.mjs';
 import {CANDIDATE_CURVE,experienceProgress} from './experience.mjs';
 import {createDurableFixtureLedger} from './durable-ledger.mjs';
 import {createProtectedFixtureSpecialization} from './protected-specialization.mjs';
+import {FEEDBACK_KEY,decodeFeedbackPreferences} from './feedback-preferences.mjs';
 const MAX_RECORDS=12000,MAX_CHARS=8*1024*1024,CAP=CANDIDATE_CURVE.at(-1);
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9:_./-]{1,96}$/.test(x);
 const bytes=x=>typeof x==='string'&&x.length<=65536;
@@ -59,11 +60,15 @@ export function createFixtureReceiptBackup({scope,storage,rules,definitions,read
    const {engine,status}=createProtectedFixtureSpecialization({scope,definition:d.definition,typedEffects:d.typedEffects,readContext,readLevel:()=>level,storage:{read:()=>raw,compareExchange:()=>false}});
    if((await status()).kind!=='ready'||!(await engine.read()).ok)throw Error('Invalid or sealed allocation');
   }
+  if(map.has(FEEDBACK_KEY)){const raw=take(FEEDBACK_KEY);if(typeof raw!=='string'||!decodeFeedbackPreferences(scope,raw))throw Error('Invalid feedback preferences');}
   if(used.size!==map.size)throw Error('Unknown or orphaned record');
-  return Object.freeze({revision:v.progress.revision,xp:v.progress.xp,receipts,records:records.length});
+  const sources=Object.freeze(policy.map(r=>{const applied=v.progress.cursors[r.source],retained=history[r.source].length;return Object.freeze({source:r.source,skill:r.skill,applied,pending:retained-applied,retained});}));
+  return Object.freeze({revision:v.progress.revision,xp:v.progress.xp,receipts,records:records.length,sources,applied:sources.reduce((n,r)=>n+r.applied,0),pending:sources.reduce((n,r)=>n+r.pending,0)});
  }
  async function exclusive(fn){if(busy||closed)return deny('busy-or-closed');busy=true;try{return await fn();}catch{return deny('invalid-or-unavailable');}finally{busy=false;}}
  return Object.freeze({
+  // Bounded verified historical counts. No inferred cross-source order or timestamps.
+  readHistory(){return exclusive(async()=>{const c=readContext();if(c?.scope!==scope)return deny('context');const read=storage.readHistoryRecords??storage.readBackupRecords,records=await read.call(storage),summary=await validate(records);if(closed||readContext()?.scope!==scope)return deny('context');return Object.freeze({ok:true,kind:'receipt-history',summary});});},
   exportBackup(){return exclusive(async()=>{if(!context())return deny('context');const records=await storage.readBackupRecords(),summary=await validate(records);if(closed||!context())return deny('context');return Object.freeze({ok:true,kind:'receipt-inclusive-fixture-backup',completeWorldBackup:false,bytes:encode(scope,records),summary});});},
   previewRestore(raw){return exclusive(async()=>{pending=null;if(!context())return deny('context');const records=decode(scope,raw),summary=await validate(records);if(closed||!context())return deny('context');const preview=Object.freeze({ok:true,kind:'read-only-recovery-preview',summary});pending={preview,records};return preview;});},
   confirmRestore(preview){return exclusive(async()=>{const ticket=pending;pending=null;if(!ticket||ticket.preview!==preview)return deny('invalid-preview');if(!context())return deny('context');
