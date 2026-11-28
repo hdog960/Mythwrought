@@ -12,7 +12,7 @@ export function createTargetLock({identity,maxRange,minimumDot,graceMs,readFrame
   if(command==='clear'){selected=null;hiddenSince=null;return snapshot();}
   busy=true;
   try{
-   const f=readFrame();
+   const f=readFrame();if(closed)return snapshot();
    if(!f||!keys.every(k=>f[k]===scope[k])||f.fixture!==scope.fixture||f.alive!==true){closed=true;selected=null;hiddenSince=null;return snapshot();}
    if(f.playable!==true||f.combatMode!==true){selected=null;hiddenSince=null;return snapshot();}
    if(!Number.isSafeInteger(f.at)||f.at<last||!vec(f.eye)||!vec(f.forward)||Math.abs(Math.hypot(...f.forward)-1)>.001||!Array.isArray(f.targets)||f.targets.length>128)throw Error('invalid frame');
@@ -23,7 +23,7 @@ export function createTargetLock({identity,maxRange,minimumDot,graceMs,readFrame
     if(t.id===scope.sourceId||!t.alive||!t.resident||!t.attackable||t.friendly||t.center[1]<-210||t.center[1]>257)continue;
     const ray=t.center.map((x,i)=>x-f.eye[i]),distance=Math.hypot(...ray);if(distance<.01||distance>maxRange)continue;
     const dot=ray.reduce((sum,x,i)=>sum+x*f.forward[i],0)/distance;
-    const visible=lineOfSight(f.eye,t.center)===true;
+    const visible=lineOfSight(f.eye,t.center)===true;if(closed)return snapshot();
     eligible.push({id:t.id,distance,dot,visible});
    }
    const candidates=eligible.filter(t=>t.visible&&t.dot>=minimumDot).sort((a,b)=>b.dot-a.dot||a.distance-b.distance||(a.id<b.id?-1:a.id>b.id?1:0));

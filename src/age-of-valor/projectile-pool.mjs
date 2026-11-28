@@ -12,6 +12,7 @@ export function createProjectilePool({capacity,makeProjectile,authorizeLaunch,re
   busy=true;try{highest=sequence;const key=options.identity.projectileId;if(launchNamespace!==null?key!==launchNamespace+':'+sequence:used.has(key)||used.size>=4096)return false;if(launchNamespace===null)used.add(key);if(entries.size>=capacity||entries.has(key)||authorizeLaunch(options.identity,sequence)!==true||closed)return false;if(readSharedFrame){const id=options.identity;const k=['worldId','profileId','sourceId','fixture'];if(shared&&!k.every(x=>shared[x]===id[x]))return false;shared=Object.freeze(Object.fromEntries(k.map(x=>[x,id[x]])));}
  const p=makeProjectile(readSharedFrame?{...options,launchWorldMs:worldClock,readTargets:()=>{if(!frame)throw Error('missing shared frame');return frame}}:options);if(closed||p.snapshot().terminal){p.close();return false;}entries.set(key,p);return true;}catch{return false;}finally{busy=false;}
  }
+ function retire(){closed=true;frame=null;const active=[...entries.values()];entries.clear();for(const p of active){try{p.close();}catch{}}return snapshot();}
  function advance(ms){
   if(closed||busy||!Number.isInteger(ms)||ms<10||ms>100||ms%10||worldClock>Number.MAX_SAFE_INTEGER-ms)return Object.freeze({ok:false,events:Object.freeze([]),snapshot:snapshot()});
   busy=true;const events=[];
@@ -29,7 +30,7 @@ export function createProjectilePool({capacity,makeProjectile,authorizeLaunch,re
    }
    worldClock+=ms;frame=null;events.sort((a,b)=>a.offsetMs-b.offsetMs||(a.id<b.id?-1:a.id>b.id?1:0));
    return Object.freeze({ok:true,events:Object.freeze(events),snapshot:snapshot()});
-  }catch{closed=true;frame=null;for(const p of entries.values())p.close();entries.clear();return Object.freeze({ok:false,events:Object.freeze([]),snapshot:snapshot()});}finally{busy=false;}
+  }catch{retire();return Object.freeze({ok:false,events:Object.freeze([]),snapshot:snapshot()});}finally{busy=false;}
  }
- return Object.freeze({launch,advance,snapshot,checkpoint,close:()=>{closed=true;for(const p of entries.values())p.close();entries.clear();return snapshot();}});
+ return Object.freeze({launch,advance,snapshot,checkpoint,close:retire});
 }
