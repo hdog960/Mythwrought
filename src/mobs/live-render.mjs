@@ -72,7 +72,7 @@ void main(){
     // Branch claws rise; root pose bends low limbs inward before thrust.
     float hit=step(2.5,abs(aMotion.y));
     if(aMotion.y>0.0&&aJoint==7.0)p.y+=mix(.05,.14+.22*max(0.0,p.z),hit);
-    if(aMotion.y<0.0&&abs(aJoint)==1.0&&p.y<1.15){p.x*=mix(.68,1.0,hit);p.z*=mix(.66,1.0,hit);}
+    if(aMotion.y<0.0&&abs(aJoint)==1.0&&p.y<1.15){p.x*=mix(.68,.91,hit);p.z*=mix(.66,.83,hit);p.y*=mix(1.0,.72,hit);}
   }else if(uBeastStyle==10.0&&abs(aMotion.y)>1.5&&aMotion.z<=.5){
     float hit=step(2.5,abs(aMotion.y));
     if(aMotion.y>0.0&&abs(aJoint)==1.0&&p.z>.55)p.x*=mix(.91,.55,hit);

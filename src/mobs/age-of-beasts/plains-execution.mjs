@@ -101,6 +101,8 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  // original medium-aware movement and final body/revision guards.
  const airEscape=facts.airEscape===true&&obs.ready&&threatVisible&&point(goal)&&r.classification==='passive'&&r.movement.capabilities.includes('fly')&&expansionSupport(query,actor.position,r.body,'air');
  if(airEscape)intent={action:'air-escape',visual:'fly'};
+ const groundEscape=facts.groundEscape===true&&obs.ready&&threatVisible&&!activity&&['flee','evade','herd'].includes(intent.action)&&grounded;
+ if(groundEscape&&intent.action==='herd')intent={action:'flee',visual:'walk'};
  let swoop=null;
  if(r.id==='blizzard-drake'){
   // An already committed physical descent must finish before the normal
@@ -163,6 +165,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  if(swoop)destination=swoop;
  if(intent.action==='leap')destination=actor.leapDestination;
  if(airEscape){destination=goal;away=false;}
+ if(groundEscape){destination=facts.escapeBlocked?null:goal;away=false;}
  let heading=[0,0],vertical=0;
  if(destination){let dx=destination[0]-actor.position[0],dz=destination[2]-actor.position[2],n=Math.hypot(dx,dz);if(n>1e-5)heading=[dx/n*(away?-1:1),dz/n*(away?-1:1)];vertical=Math.sign(destination[1]-actor.position[1]);}
  if(intent.action==='reattach-climb'&&reattachWall)heading=reattachWall;
@@ -192,7 +195,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  if(biome==='cave'&&r.id==='cave-bat'&&obs.ceilingContact&&intent.action==='fly')vertical=-1;
  if(r.id==='cave-bat'&&facts.colonyFlight===true&&intent.action==='fly'&&destination){const delta=destination.map((v,i)=>v-actor.position[i]),d=Math.hypot(...delta),scale=d>0?Math.min(1,d/(r.movement.speed*dt))/d:0;heading=[delta[0]*scale,delta[2]*scale];vertical=delta[1]*scale;}
  if(intent.action==='pack-flank'&&visible&&destination){const [x,z]=heading;const sign=pack?.flank??1;heading=[x*.55-z*.835*sign,z*.55+x*.835*sign];}
- const jump=leapStart||intent.action==='evade'&&r.movement.capabilities.includes('jump')&&grounded;
+ const jump=leapStart||intent.action==='evade'&&r.movement.capabilities.includes('jump')&&grounded&&!(groundEscape&&facts.escapeBlocked);
  if(intent.action==='fly'&&grounded&&vertical<=0)vertical=1;
  try{
   const wading=intent.action==='wade',waterOnly=r.id==='blind-cavefish',roost=intent.action==='roost',climbing=['climb','reattach-climb'].includes(intent.action);
@@ -210,7 +213,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    environment:p=>({...query.environment(p),climbable:climbing&&expansionSupport(query,p,r.body,'climb-surface')})};
   if(intent.action==='perch'&&perchReady){actor.velocity=[0,0,0];actor.motionMode='perch';actor.grounded=true;}
   else if(roost){actor.velocity=[0,0,0];actor.motionMode='roost';actor.grounded=false;}
-  else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='stalk'?.65:intent.action==='swoop'?1.3:intent.action==='leap'?1.5:wading?.55:intent.action==='charge'?1.5:away?1.2:1});
+  else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='stalk'?.65:intent.action==='swoop'?1.3:intent.action==='leap'?1.5:wading?.55:intent.action==='charge'?1.5:away||groundEscape?1.2:1});
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
   if(intent.action==='glide'&&!expansionSupport(query,actor.position,r.body,'air')){Object.assign(actor,start);return false;}
