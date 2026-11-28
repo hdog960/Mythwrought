@@ -25,13 +25,13 @@ export function createFixtureSkillSession({scope,ledger,readContext,storageFor,b
     trees.set(id,{tree,engine,descriptors:compiled.descriptors,pointInterval:3});engines.set(id,engine);
   }
   const internal=createSkillView({ledger:{read},trees});
-  const actions=createFixtureSkillActions({scope,readContext:context,readView:id=>internal.read(getSkill(id)?.category,id),engines});
+  const actions=createFixtureSkillActions({scope,readContext:context,readView:id=>internal.read(getSkill(id)?.category,id),engines,requirePresetConfirmation:true});
   function queue(fn){const task=tail.then(async()=>{if(closed)return deny('closed');try{await read();return await fn();}catch{return deny('unavailable');}});tail=task.catch(()=>{});return task;}
   const view=Object.freeze({read:(...args)=>queue(()=>internal.read(...args)),invalidate:()=>internal.invalidate()});
   const batch=batchStorage?createAllTreeRespec({scope,ledger,storage:batchStorage,readContext:context,definitions}):null;
   const batchOps=batch?[['previewAllRespec',()=>queue(()=>batch.preview())],['confirmAllRespec',p=>queue(()=>batch.confirm(p))],['exportAllocationBackup',()=>queue(()=>batch.exportAllocationBackup())]]:[];
   const preferences=preferencesStorage?createFeedbackPreferences({scope,storage:preferencesStorage,readContext:context}):null;
   const extraOps=[...(preferences?[['readPreferences',()=>queue(()=>preferences.read())],['setPreference',(k,v,r)=>queue(()=>preferences.set(k,v,r))]]:[]),...(typeof history?.readHistory==='function'?[['readHistory',()=>queue(()=>history.readHistory())]]:[])];
-  const controls=Object.freeze(Object.fromEntries(['purchase','previewRespec','confirmRespec','savePreset','applyPreset','removePreset'].map(op=>[op,(...args)=>queue(()=>actions[op](...args))]).concat(batchOps,extraOps,[['close',()=>{closed=true;batch?.close();preferences?.close();actions.close();internal.invalidate();}]])));
+  const controls=Object.freeze(Object.fromEntries(['purchase','previewRespec','confirmRespec','savePreset','applyPreset','removePreset','previewPresetChange','confirmPresetChange'].map(op=>[op,(...args)=>queue(()=>actions[op](...args))]).concat(batchOps,extraOps,[['close',()=>{closed=true;batch?.close();preferences?.close();actions.close();internal.invalidate();}]])));
   return Object.freeze({view,actions:controls,close:controls.close});
 }

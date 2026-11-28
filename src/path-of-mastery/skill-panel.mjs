@@ -78,7 +78,25 @@ export function mountSkillPanel({root,view,actions=null,onClose=()=>{}}={}){
         const respec=button('Preview respec',async()=>{if(pending||disposed||token!==epoch)return;const p=await actions.previewRespec(s.id,state.allocation.revision);if(disposed||token!==epoch)return;preview=p.ok?p:null;confirm.disabled=!preview;status.textContent=p.ok?'Refund '+p.refund+' points · XP and levels retained':'Respec unavailable';});
         const name=make('input','pm-preset-name');name.maxLength=40;name.dataset.pmFocus='preset-name';name.value=draftName;name.placeholder='Preset name';name.setAttribute('aria-label','Preset name');
         const presets=make('select','pm-presets');presets.dataset.pmFocus='preset-select';presets.setAttribute('aria-label','Saved presets');for(const n of state.allocation.presets){const option=make('option','',n);option.value=n;presets.append(option);}if(state.allocation.presets.includes(draftPreset))presets.value=draftPreset;
-        controls.append(buy,respec,confirm,name,button('Save preset',()=>act(()=>actions.savePreset(s.id,state.allocation.revision,name.value))),presets,button('Apply preset',()=>act(()=>actions.applyPreset(s.id,state.allocation.revision,presets.value))),button('Remove preset',()=>act(()=>actions.removePreset(s.id,state.allocation.revision,presets.value))));
+        const hasSafePresets=typeof actions.previewPresetChange==='function'&&typeof actions.confirmPresetChange==='function';
+        let presetPreview=null;
+        const confirmPreset=button('Confirm preset change',()=>{if(!presetPreview)return;const p=presetPreview;presetPreview=null;confirmPreset.disabled=true;act(()=>actions.confirmPresetChange(p));});confirmPreset.disabled=true;
+        const cancelPreset=button('Cancel preset change',()=>{presetPreview=null;confirmPreset.disabled=true;status.textContent='Preset change cancelled';});
+        async function previewPreset(op,n){
+          if(pending||disposed||token!==epoch||!hasSafePresets)return;
+          pending=true;presetPreview=null;confirmPreset.disabled=true;
+          try{const p=await actions.previewPresetChange(s.id,state.allocation.revision,op,n);if(disposed||token!==epoch)return;
+            if(p.ok){presetPreview=p;confirmPreset.disabled=false;status.textContent=(op==='overwrite'?'Replace saved preset "':'Remove saved preset "')+n+'"? Active ranks and XP are not changed.';}
+            else status.textContent='Preset change unavailable';
+          }catch{if(!disposed&&token===epoch)status.textContent='Preset change unavailable';}finally{pending=false;}
+        }
+        const save=button('Save preset',()=>{if(state.allocation.presets.includes(name.value)){if(hasSafePresets)previewPreset('overwrite',name.value);else status.textContent='Overwrite requires confirmation support';}else act(()=>actions.savePreset(s.id,state.allocation.revision,name.value));});
+        const remove=button('Remove preset',()=>{if(hasSafePresets)previewPreset('remove',presets.value);else status.textContent='Removal requires confirmation support';});
+        remove.disabled=!state.allocation.presets.length;
+        const apply=button('Apply preset',()=>act(()=>actions.applyPreset(s.id,state.allocation.revision,presets.value)));apply.disabled=!state.allocation.presets.length;
+        controls.append(buy,respec,confirm,name,save,presets,apply,remove);
+        if(hasSafePresets)controls.append(confirmPreset,cancelPreset);
+        name.addEventListener('input',()=>{presetPreview=null;confirmPreset.disabled=true;});presets.addEventListener('change',()=>{presetPreview=null;confirmPreset.disabled=true;});
         controls.addEventListener('pm-node-selected',()=>{buy.disabled=!chosen||!inspectNodePreview(state,chosen)?.eligible;});
         if(typeof actions.previewAllRespec==='function'&&typeof actions.confirmAllRespec==='function'){
           let allPreview=null;const confirmAll=button('Confirm all-tree respec',()=>{if(allPreview){const p=allPreview;allPreview=null;confirmAll.disabled=true;act(()=>actions.confirmAllRespec(p));}});confirmAll.disabled=true;
