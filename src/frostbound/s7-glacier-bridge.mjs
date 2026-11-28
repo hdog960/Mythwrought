@@ -59,8 +59,10 @@ export function surveyGlacierBridge(world, { x, z, axis, span }) {
 
 export const openGlacierBridgeWitness = openFrostboundIceFormationWitness;
 
-export function inspectGlacierBridgeWalk(source, bridge) {
-  const world = openGlacierBridgeWitness(source, bridge), xAxis = bridge.axis === 'x';
+export const inspectGlacierBridgeWalk = inspectFrostboundFormationWalk;
+
+export function inspectFrostboundFormationWalk(source, formation) {
+  const world = openFrostboundIceFormationWitness(source, formation), xAxis = formation.axis === 'x';
   function walk(route) {
     const [x, feet, z] = route[0], end = route.at(-1), component = xAxis ? 0 : 2;
     const direction = Math.sign(end[component] - route[0][component]);
@@ -77,6 +79,6 @@ export function inspectGlacierBridgeWalk(source, bridge) {
     return frames < 300 && player.onGround && Math.abs(player.feet - end[1]) < .16 &&
       Math.abs(end[component] + .5 - along()) < .5 ? frames : 0;
   }
-  const forward = walk(bridge.route), reverse = walk([...bridge.route].reverse());
+  const forward = walk(formation.route), reverse = walk([...formation.route].reverse());
   return forward && reverse ? { forward, reverse } : null;
 }

@@ -8,26 +8,34 @@ import { extname, resolve, sep } from 'node:path';
 import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwood-barrens.mjs';
 import { surveyGlacierArch } from '../../src/frostbound/s5-glacier-arch.mjs';
 import { surveyGlacierBridge } from '../../src/frostbound/s7-glacier-bridge.mjs';
+import { surveyWhisperingStones } from '../../src/frostbound/s6-whispering-stones.mjs';
 
 const root = process.cwd(), seed = 179, x = -97, z = 364, axis = 'z';
-const bridge = process.argv.includes('--bridge'), mode = bridge ? 'glacier-bridge' : 'glacier-arch';
+const bridge = process.argv.includes('--bridge'), stones = process.argv.includes('--stones');
+assert.ok(!bridge || !stones, 'Choose one Frostbound formation');
+const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : 'glacier-arch';
 const site = { x: -154, z: 332, axis: 'z', span: 9 };
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', bridge ? 'frostbound-s7-bridge' : 'frostbound-s5-arch');
+const stonesSite = { x: 155, z: 481, axis: 'x' };
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', bridge ? 'frostbound-s7-bridge' :
+  stones ? 'frostbound-s6-stones' : 'frostbound-s5-arch');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
-const formation = bridge ? surveyGlacierBridge(terrain, site) : surveyGlacierArch(terrain, x, z, axis);
-assert.equal(formation.cells.length, bridge ? 33 : 44);
+const formation = bridge ? surveyGlacierBridge(terrain, site) :
+  stones ? surveyWhisperingStones(terrain, stonesSite) : surveyGlacierArch(terrain, x, z, axis);
+assert.equal(formation.cells.length, bridge ? 33 : stones ? 26 : 44);
 const start = formation.route[bridge ? 1 : 0], endPoint = formation.route.at(-1);
 const targetCell = bridge ? [site.x, formation.origin[1], site.z + Math.ceil(site.span / 2)] :
-  [x, formation.origin[1] + 7, z];
+  stones ? formation.cells.find(row => row[3] === 276).slice(0, 3) : [x, formation.origin[1] + 7, z];
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 const injected = "import { FrostboundSixRegionsCandidate } from './frostbound/s4-silverwood-barrens.mjs';\n" +
   "import { openFrostboundIceFormationWitness, surveyGlacierArch } from './frostbound/s5-glacier-arch.mjs';\n" +
   "import { surveyGlacierBridge } from './frostbound/s7-glacier-bridge.mjs';\n" +
+  "import { surveyWhisperingStones } from './frostbound/s6-whispering-stones.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('${mode}')){
       const terrain=new FrostboundSixRegionsCandidate(${seed});
-      const formation=${bridge ? `surveyGlacierBridge(terrain,${JSON.stringify(site)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
+      const formation=${bridge ? `surveyGlacierBridge(terrain,${JSON.stringify(site)})` : stones ?
+        `surveyWhisperingStones(terrain,${JSON.stringify(stonesSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
       storageReadOnly=true;return new Pack2LiveWorld(openFrostboundIceFormationWitness(terrain,formation));
     }`);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -109,7 +117,7 @@ try {
     await walk('w', targetCell[2] + .4, formation.origin[1] + 1);
     deckSha256 = digest(await page.screenshot({ path: resolve(out, 'deck.png') }));
   }
-  const end = await walk('w', bridge ? endPoint[2] + .4 : before.x + 8.6, endPoint[1]);
+  const end = await walk('w', bridge ? endPoint[2] + .4 : stones ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
   const returned = await walk('s', bridge ? before.z - .02 : before.x + .35, start[1], true);
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
   const state = await page.evaluate(point => {
