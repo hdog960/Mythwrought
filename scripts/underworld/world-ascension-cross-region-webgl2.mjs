@@ -11,18 +11,23 @@ import { baseBlock, VoxelWorld } from '../../src/voxel.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { surveyCrossRegionGallery } from '../../src/living-underworld/cross-region-gallery.mjs';
 import { surveySupportedNetworkChamber } from '../../src/living-underworld/supported-network-chamber.mjs';
+import { surveyChamberCrystalDiscovery } from '../../src/living-underworld/chamber-crystal-discovery.mjs';
 
 const release = 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
 const root = resolve(process.env.UNIFIED_GAME_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
 const atmosphereMode = process.argv.includes('--atmosphere');
-const chamberMode = atmosphereMode || process.argv.includes('--chamber');
+const crystalMode = process.argv.includes('--crystals');
+assert.ok(!atmosphereMode || !crystalMode, 'Choose one Underworld fixture');
+const chamberMode = atmosphereMode || crystalMode || process.argv.includes('--chamber');
 const seed = chamberMode ? 42 : 179;
 const source = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
 const legacy = new VoxelWorld(seed);
 const originalProtected = (x, y, z) => legacy.naturalAndLandmarkBlock(x, y, z) !== baseBlock(x, y, z, seed);
 const chamberAt = layer => surveySupportedNetworkChamber(source, { rx: -1, rz: -1, layer, originalProtected });
-const proposal = chamberMode ? chamberAt(3) :
+const discovery = crystalMode ? surveyChamberCrystalDiscovery(source, { rx: -1, rz: -1, layer: 3, originalProtected }) : null;
+if (crystalMode) assert.equal(discovery?.cells.length, 40);
+const proposal = chamberMode ? discovery?.chamber ?? chamberAt(3) :
   surveyCrossRegionGallery(source, { rx: -3, rz: -9, level: 0, axis: 'x', reach: 16, originalProtected });
 assert.equal(proposal?.cuts.size, chamberMode ? 2642 : 297);
 const shallow = atmosphereMode ? chamberAt(0) : null;
@@ -40,13 +45,17 @@ const route = chamberMode ? proposal.routes[0] : proposal.route;
 const { x, feet, z } = route[0], start = [x, feet, z];
 const landmark = chamberMode ? proposal.hub : proposal.portal;
 const cuts = JSON.stringify([...proposal.cuts, ...(shallow?.cuts ?? [])]);
+const crystals = JSON.stringify(discovery?.cells.map(([x, y, z, id]) => [[x, y, z].join(','), id]) ?? []);
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 let injected = "import { fourRegionProfile as portalProfile } from './manual-biomes/profile-world.mjs';\n" +
   "const verifiedPortalCuts=new Set(await (await fetch('/__portal/cuts.json')).json());\n" +
+  `const discoveryCrystals=new Map(${crystals});\n` +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('portal-walk')){
       const source=new FourRegionWorld(${seed},portalProfile(${seed},VEILREACH_GENERATOR));
-      const get=(x,y,z)=>verifiedPortalCuts.has([x,y,z].join(','))?0:source.get(x,y,z);
+      const discovery=new URLSearchParams(location.search).get('portal-walk')==='depth-crystals';
+      const get=(x,y,z)=>{const key=[x,y,z].join(',');return (discovery?discoveryCrystals.get(key):undefined)??
+        (verifiedPortalCuts.has(key)?0:source.get(x,y,z));};
       const witness=Object.create(source,{
         get:{value:get},naturalAndLandmarkBlock:{value:get},
         upperSourceProfile:{value:source.upperSourceProfile},
@@ -98,7 +107,8 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', atmosphereMode ? 'underworld-depth-atmosphere' :
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystalMode ? 'underworld-crystal-discovery' :
+  atmosphereMode ? 'underworld-depth-atmosphere' :
   chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -178,7 +188,20 @@ try {
     }
     return pose();
   }
-  if (atmosphereMode) {
+  if (crystalMode) {
+    const target = discovery.cells.reduce((best, row) => row[1] > best[1] ? row : best).slice(0, 3);
+    const camera = [landmark.x, proposal.feet, landmark.z];
+    for (const mode of ['depth-control', 'depth-crystals']) {
+      await open(mode);
+      await positionAt(camera);
+      await page.evaluate(target => window.__mythwroughtTest.aimAt(...target), target);
+      await capture(mode + '.png');
+      const id = await page.evaluate(target => window.__mythwroughtTest.block(...target), target);
+      assert.equal(id, mode === 'depth-control' ? 0 : 5);
+      shots.at(-1).crystalId = id;
+    }
+    assert.notEqual(shots[0].sha256, shots[1].sha256);
+  } else if (atmosphereMode) {
     const { findSafeSpawn } = await load('physics.mjs');
     const spawn = findSafeSpawn(current, 0, 0), startShallow = shallow.routes[0][0];
     const cameras = [['shallow', [startShallow.x, startShallow.feet, startShallow.z]], ['deep', start],
@@ -214,6 +237,7 @@ try {
   }
   assert.deepEqual(errors, []);
   const report = { release, seed, chromium: browser.version(), ...(chamberMode ? { chamber: landmark } : { portal: landmark }),
+    ...(crystalMode ? { crystalCells: discovery.cells.length } : {}),
     verifiedSourceCells: checked.length, cuts: proposal.cuts.size + (shallow?.cuts.size ?? 0), diagnostics: [...diagnostics],
     originalSha256: digest(game), injectedSha256: digest(injected), cutsSha256: digest(cuts), shots };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
