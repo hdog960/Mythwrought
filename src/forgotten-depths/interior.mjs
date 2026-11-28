@@ -1,23 +1,12 @@
 // FD5 preliminary interior voxel features and FD2/FD4 gate sockets. Detached read-only proposal; no live authority.
 const CELL=Object.freeze({outside:0,masonry:1,air:2});
-function roomFeature(room,x,y,z){
- const u=x-room.x,v=z-room.z,w=y-room.y,a=Math.abs(u),b=Math.abs(v);
- if(a<4||b<4||a>room.half-2||b>room.half-2||w<1||w>8)return false;
- switch(room.role){
- case "archive":return (a===room.half-2&&b>=4&&b<=6&&w<=5)||(b===room.half-2&&a>=4&&a<=6&&w<=5);
- case "crypt":return ((a===5||a===7)&&b>=4&&b<=6&&w<=2);
- case "workshop":return (a>=5&&a<=7&&b===5&&w<=2)||(a===7&&b===6&&w<=4);
- case "sanctuary":case "boss":case "hub":return (a===6&&b===6&&w<=7)||(a>=5&&a<=7&&b===6&&w===7);
- case "guardroom":case "treasury":return a>=5&&a<=6&&b>=5&&b<=6&&w<=3;
- default:return false;
- }
-}
+import {architectureFor,templateCell} from './architecture.mjs';
 
 export function furnishDungeon(base){
  if(!base||base.version!==1||typeof base.cell!=="function"||!Array.isArray(base.rooms)||!Array.isArray(base.stairs)||!Array.isArray(base.corridors))throw Error("invalid geometry");
- const gates=[],byCell=new Map(),roomSlots=new Map(),b=base.reservation;
+ const gates=[],byCell=new Map(),roomSlots=new Map(),templates=[],b=base.reservation;
  const key=(x,y,z)=>`${x},${y},${z}`;
- for(const q of base.rooms)roomSlots.set(`${q.floor},${q.x},${q.z}`,q);
+ for(const q of base.rooms){const template=architectureFor(q,base.dungeonId);roomSlots.set(`${q.floor},${q.x},${q.z}`,{room:q,template});if(template)templates.push(Object.freeze({roomId:q.id,templateId:template.id}));}
  function add(id,kind,keyId,cells){
   if(gates.some(g=>g.id===id)||cells.length>16)throw Error("invalid gate");
   const frozen=Object.freeze(cells.map(p=>Object.freeze(p)));
@@ -36,7 +25,7 @@ export function furnishDungeon(base){
    const gate=byCell.get(key(x,y,z));if(gate&&!open.has(gate))return "closed-gate";
    const f=Math.floor((b.y1-y)/12),cx=b.x0+16+30*Math.round((x-b.x0-16)/30),cz=b.z0+16+30*Math.round((z-b.z0-16)/30);
    const room=roomSlots.get(`${f},${cx},${cz}`);
-   if(room&&roomFeature(room,x,y,z))return "ordinary-interior";
+   if(room&&templateCell(room.room,room.template,x,y,z))return "ordinary-interior";
    return "interior-air";
   }
   function cell(x,y,z){const c=classify(x,y,z);return c==="outside"?CELL.outside:c==="interior-air"?CELL.air:CELL.masonry;}
@@ -54,7 +43,7 @@ export function furnishDungeon(base){
   }
   return Object.freeze({cell,page,classify,edit});
  }
- return Object.freeze({gates:Object.freeze(gates),view});
+ return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),view});
 }
 
 export function verifyGatePlanes(base,furnished){
