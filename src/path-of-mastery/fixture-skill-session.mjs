@@ -6,8 +6,9 @@ import {compileTypedFixtureTree} from './typed-tree.mjs';
 import {createProtectedFixtureSpecialization} from './protected-specialization.mjs';
 import {createSkillView} from './skill-view.mjs';
 import {createFixtureSkillActions} from './skill-actions.mjs';
+import {createAllTreeRespec} from './all-tree-respec.mjs';
 const deny=reason=>({ok:false,reason});
-export function createFixtureSkillSession({scope,ledger,readContext,storageFor,definitions=CANDIDATE_TREES}={}){
+export function createFixtureSkillSession({scope,ledger,readContext,storageFor,batchStorage=null,definitions=CANDIDATE_TREES}={}){
   if(typeof scope!=='string'||!/^fixture:[a-zA-Z0-9:_./-]{1,80}$/.test(scope)||typeof ledger?.read!=='function'||typeof readContext!=='function'||typeof storageFor!=='function'||!Array.isArray(definitions)||definitions.length!==24)throw Error('Invalid fixture host');
   const trees=new Map(),engines=new Map();let snapshot=null,closed=false,tail=Promise.resolve();
   const context=()=>{const c=readContext();return {...c,writable:!closed&&c?.scope===scope&&c.writable===true&&['empty','ready'].includes(snapshot?.kind)};};
@@ -26,6 +27,8 @@ export function createFixtureSkillSession({scope,ledger,readContext,storageFor,d
   const actions=createFixtureSkillActions({scope,readContext:context,readView:id=>internal.read(getSkill(id)?.category,id),engines});
   function queue(fn){const task=tail.then(async()=>{if(closed)return deny('closed');try{await read();return await fn();}catch{return deny('unavailable');}});tail=task.catch(()=>{});return task;}
   const view=Object.freeze({read:(...args)=>queue(()=>internal.read(...args)),invalidate:()=>internal.invalidate()});
-  const controls=Object.freeze(Object.fromEntries(['purchase','previewRespec','confirmRespec','savePreset','applyPreset','removePreset'].map(op=>[op,(...args)=>queue(()=>actions[op](...args))]).concat([['close',()=>{closed=true;actions.close();internal.invalidate();}]])));
+  const batch=batchStorage?createAllTreeRespec({scope,ledger,storage:batchStorage,readContext:context,definitions}):null;
+  const batchOps=batch?[['previewAllRespec',()=>queue(()=>batch.preview())],['confirmAllRespec',p=>queue(()=>batch.confirm(p))],['exportAllocationBackup',()=>queue(()=>batch.exportAllocationBackup())]]:[];
+  const controls=Object.freeze(Object.fromEntries(['purchase','previewRespec','confirmRespec','savePreset','applyPreset','removePreset'].map(op=>[op,(...args)=>queue(()=>actions[op](...args))]).concat(batchOps,[['close',()=>{closed=true;batch?.close();actions.close();internal.invalidate();}]])));
   return Object.freeze({view,actions:controls,close:controls.close});
 }

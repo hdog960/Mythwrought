@@ -10,10 +10,10 @@ export function createGuardedAllocationPort({scope,ledger,readLedgerBytes,port,r
 // Adapter for the existing protected session. Bind each CAS to the ledger bytes
 // observed during that session's most recent validated ledger read.
 import {createFixtureSkillSession} from './fixture-skill-session.mjs';
-export function createAtomicFixtureSkillSession({scope,ledger,readLedgerBytes,storageFor,readContext,definitions}={}){
+export function createAtomicFixtureSkillSession({scope,ledger,readLedgerBytes,storageFor,readContext,definitions,batchStorage=null}={}){
  if(typeof readLedgerBytes!=='function'||typeof storageFor!=='function')throw Error('Atomic host required');
  let observed=null,valid=false;
  const read=async()=>{valid=false;const a=await readLedgerBytes(),v=await ledger.read(),b=await readLedgerBytes();if(a!==b)return {kind:'unavailable',progress:null};observed=b;valid=['empty','ready'].includes(v.kind);return v;};
  const wrapped=id=>{const p=storageFor(id);if(typeof p?.compareExchangeWithLedger!=='function')throw Error('Atomic port required');return {read:()=>p.read(),async compareExchange(e,n){const c=readContext();if(!valid||c?.scope!==scope||c.mode!=='survival'||c.writable!==true||c.inCombat!==false||c.hostileEngagement!==false)return false;const expected=observed;valid=false;return p.compareExchangeWithLedger(e,n,expected);}};};
- return createFixtureSkillSession({scope,ledger:{read},readContext,storageFor:wrapped,definitions});
+ return createFixtureSkillSession({scope,ledger:{read},readContext,storageFor:wrapped,definitions,batchStorage});
 }

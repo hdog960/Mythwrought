@@ -1,5 +1,8 @@
 // Isolated real IndexedDB adapter. Never open a production database or save key.
 import {CANDIDATE_CURVE} from './experience.mjs';
+import {SKILLS} from './registry.mjs';
+import {validAllocationSnapshot} from './all-tree-respec.mjs';
+const allocationIds=SKILLS.map(s=>s.id);
 const AWARD_CAP=CANDIDATE_CURVE.at(-1);
 const awardAmount=x=>Number.isSafeInteger(x)&&x>=1&&x<=AWARD_CAP;
 function verifiedAward(value,variable){
@@ -54,6 +57,27 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
         if(v!==undefined&&!validBytes(v))throw Error('Corrupt ledger');
         if((v??null)!==expected||!context()){done(false);return;}
         put('ledger',next);done(true);
+      }));
+    },
+    // One object-store transaction captures or compares every allocation plus ledger.
+    readAllocationSet(){return transact('readonly',({get,done})=>get('ledger',ledger=>{
+      if(ledger!==undefined&&!validBytes(ledger))throw Error('Corrupt ledger');
+      const allocations={};function read(i){if(i===allocationIds.length){done(Object.freeze({ledger:ledger??null,allocations:Object.freeze(allocations)}));return;}
+        const id=allocationIds[i];get('specialization|'+id,v=>{if(v!==undefined&&!validBytes(v))throw Error('Corrupt specialization');allocations[id]=v??null;read(i+1);});}read(0);
+    }));},
+    compareExchangeAllocationSet(expected,next){
+      if(!validAllocationSnapshot(expected)||!validAllocationSnapshot(next)||expected.ledger!==next.ledger||allocationIds.some(id=>next.allocations[id]===null&&expected.allocations[id]!==null))return Promise.reject(Error('Invalid batch CAS'));
+      // Copy trusted inputs synchronously; caller cannot alter them during async reads.
+      const old={...expected.allocations},replacement={...next.allocations},ledgerBytes=expected.ledger;
+      return transact('readwrite',({get,put,done})=>get('ledger',ledger=>{
+        if(ledger!==undefined&&!validBytes(ledger))throw Error('Corrupt ledger');
+        if((ledger??null)!==ledgerBytes){done(false);return;}
+        function check(i){if(i===allocationIds.length){
+          const c=readContext();if(c?.scope!==scope||c.mode!=='survival'||c.writable!==true||c.inCombat!==false||c.hostileEngagement!==false){done(false);return;}
+          for(const id of allocationIds)if(replacement[id]!==old[id])put('specialization|'+id,replacement[id]);done(true);return;
+        }
+        const id=allocationIds[i];get('specialization|'+id,v=>{if(v!==undefined&&!validBytes(v))throw Error('Corrupt specialization');if((v??null)!==old[id]){done(false);return;}check(i+1);});}
+        check(0);
       }));
     },
     specializationPort(skill){
