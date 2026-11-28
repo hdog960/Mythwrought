@@ -35,6 +35,7 @@ const browserRegions = { desert: 'sands', snow: 'frostbound', enchanted: 'wilds'
 const { BLOCK } = V, bytes = vertices => createHash('sha256').update(Buffer.from(vertices.buffer, vertices.byteOffset, vertices.byteLength)).digest('hex');
 const webgl = process.argv.includes('--webgl');
 const replay = process.argv.includes('--profile-replay');
+const rehearseAdmission = process.argv.includes('--admission-rehearsal');
 
 function findSurface(world, current, candidate, region, [originX, originZ]) {
   function hasView(point, after) {
@@ -162,17 +163,19 @@ for (const seed of [42, 10301, -743]) {
   const report = { seed, witnesses, transitions, caveSourceCells: sourceCells.length, caveStations: portal.route.length,
     protectedSourceConflicts: conflicts.size, releaseSaveByteExact: true };
   if (replay) report.candidateProfileReplay = await verifyProfileReplay(seed, fixture, witnesses);
-  if (webgl) {
+  const admissionRehearsal = rehearseAdmission && seed === 42;
+  if (webgl || admissionRehearsal) {
     const { x, feet, z } = portal.route[Math.floor(portal.route.length / 2)];
     const scenes = witnesses.map(witness => ({ ...witness, region: browserRegions[witness.region],
       ...(witness.region === 'underworld' ? { camera: [x, feet, z] } : {}) }));
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts: portal.cuts, world, V,
-      features: { ordinary: true, cutCount: portal.cuts.size } });
+      features: { ordinary: true, cutCount: portal.cuts.size }, admissionRehearsal });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }
     report.originalGame = browser.shots.map(({ region, owners, upperOwners, upperBytes, error }) =>
       ({ region, owners, upperOwners, upperBytes, error }));
+    if (browser.admission) report.stockMenuRehearsal = browser.admission;
   }
   worlds.push(report);
 }

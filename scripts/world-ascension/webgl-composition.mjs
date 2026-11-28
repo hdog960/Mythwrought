@@ -55,9 +55,9 @@ async function sampleSettledFrames(page) {
   });
 }
 
-export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance }) {
+export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance, admissionRehearsal }) {
   const release = resolve(root, 'release-main');
-  const directory = features?.ordinary ? 'world-ascension-ordinary-' + seed :
+  const directory = admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', measurePerformance ? directory + '-performance' : directory);
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');
@@ -67,6 +67,12 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     original.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('world-ascension-proof')){
       storageReadOnly=true;return loadCompositionFixture(${seed});
     }`);
+  let rehearsal;
+  if (admissionRehearsal) {
+    const { prepareAdmissionRehearsal } = await import('./admission-rehearsal.mjs');
+    rehearsal = await prepareAdmissionRehearsal({ release, pins, seed, V, source: injected });
+    injected = rehearsal.injected;
+  }
   if (measurePerformance) {
     const admission = 'import {admitUpperGpuBatch,';
     assert.equal(injected.split(admission).length, 2);
@@ -112,6 +118,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
       args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     const context = await browser.newContext({ viewport: { width: 956, height: 440 }, serviceWorkers: 'block' });
+    if (rehearsal) await rehearsal.prepare(context);
     if (measurePerformance) await context.addInitScript(() => {
       const proto = WebGL2RenderingContext.prototype, upload = proto.bufferData;
       proto.bufferData = function (...args) {
@@ -130,8 +137,10 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     page.on('console', message => {
       if (['warning', 'error'].includes(message.type())) diagnostics.add(message.text());
     });
-    await page.goto('http://127.0.0.1:' + server.address().port + '/?world-ascension-proof=1',
-      { waitUntil: 'domcontentloaded' });
+    const url = 'http://127.0.0.1:' + server.address().port + '/';
+    let originalStorage;
+    if (rehearsal) originalStorage = await rehearsal.start(page, url);
+    else await page.goto(url + '?world-ascension-proof=1', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady,
       null, { timeout: 30000 });
     const loadedProfile = await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
@@ -178,7 +187,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       assert.equal(state.error, 0, scene.region);
       assert.ok(state.owners <= (scene.region === 'underworld' ? 27 : 25), scene.region);
       assert.ok(state.upperOwners <= 8 && state.upperBytes <= 7077888, scene.region);
-      assert.deepEqual(state.worldKeys, []);
+      if (!rehearsal) assert.deepEqual(state.worldKeys, []);
       if (scene.region === 'frostbound' && !features) assert.ok(state.waterOwners > 0);
       let performance;
       if (measurePerformance) {
@@ -201,9 +210,11 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       shots.push({ ...scene, ...state, file, screenshotSha256: digest(bytes), ...(performance ? { performance } : {}) });
     }
     assert.deepEqual(errors, []);
+    const admission = rehearsal ? await rehearsal.verify(page, originalStorage) : null;
     const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: true,
       originalSha256: digest(original), injectedSha256: digest(injected), cutsSha256: digest(cutsJson),
       ...(features ? { featuresSha256: digest(featuresJson) } : {}),
+      ...(admission ? { admission } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     return report;
