@@ -49,7 +49,7 @@ export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHo
  }
  return Object.freeze({dispatch,snapshot});
 }
-export function projectCombatHud({health,resources,mode,clock,ability,target,status,selectedAbilityId=null,charge=null}){
+export function projectCombatHud({health,resources,mode,clock,ability,target,status,selectedAbilityId=null,charge=null,feedback=null}){
  const ratio=(current,max)=>{if(!Number.isFinite(current)||!Number.isFinite(max)||max<=0||current<0||current>max)throw Error('invalid HUD authority');return Object.freeze({current,max,fraction:current/max});};
  if(!['exploration','combat'].includes(mode)||!Number.isSafeInteger(clock)||clock<0||!health||!resources||!Array.isArray(status)||status.length>32)throw Error('invalid HUD snapshot');
  const bars=Object.freeze({health:ratio(health.current,health.max),stamina:ratio(resources.stamina,resources.maxStamina),mana:ratio(resources.mana,resources.maxMana)});
@@ -59,6 +59,18 @@ export function projectCombatHud({health,resources,mode,clock,ability,target,sta
  const selectedAbility=selectedAbilityId===null?null:Object.freeze({id:selectedAbilityId,remainingMs:Math.max(0,(cd.find(([id])=>id===selectedAbilityId)?.[1]??clock)-clock)});
  if(charge!==null&&(!Number.isSafeInteger(charge.heldMs)||charge.heldMs<0||!Number.isSafeInteger(charge.minMs)||!Number.isSafeInteger(charge.maxMs)||charge.minMs<100||charge.maxMs<charge.minMs||charge.heldMs>charge.maxMs))throw Error('invalid charge feedback');
  const attackCharge=charge===null?null:Object.freeze({percent:Math.round(100*charge.heldMs/charge.maxMs),heavyReady:charge.heldMs>=charge.minMs});
+ const combatFeedback=feedback===null?null:projectCombatFeedback({...feedback,clock});
  const locked=target?.visible===true&&typeof target.targetId==='string'?Object.freeze({id:target.targetId,health:target.health?ratio(target.health.current,target.health.max):null,boss:target.boss===true}):null;
- return Object.freeze({version:1,mode,bars,target:locked,selectedAbility,attackCharge,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
+ return Object.freeze({version:1,mode,bars,target:locked,selectedAbility,attackCharge,combatFeedback,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
+}
+
+// AV14 read-only scoped combat-owner feedback. No attack or health mutation.
+export function projectCombatFeedback({clock,worldEpoch,forward,impact=null,telegraphs=[]}){
+ const unit=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&Math.abs(Math.hypot(...v)-1)<=.001;
+ const int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
+ if(!int(clock,0,Number.MAX_SAFE_INTEGER)||!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||!unit(forward)||!Array.isArray(telegraphs)||telegraphs.length>4)throw Error('invalid feedback');
+ const direction=v=>{const dot=forward[0]*v[0]+forward[1]*v[1],cross=forward[0]*v[1]-forward[1]*v[0];return Math.abs(dot)>=Math.abs(cross)?dot>=0?'front':'rear':cross>=0?'right':'left';};
+ let incoming=null;if(impact?.verified===true&&impact.worldEpoch===worldEpoch&&int(impact.at,Math.max(0,clock-1000),clock)&&unit(impact.towardAttacker)&&Number.isFinite(impact.applied)&&impact.applied>0&&impact.applied<=100000)incoming=Object.freeze({direction:direction(impact.towardAttacker),amount:impact.applied});
+ const warnings=telegraphs.filter(t=>t?.verified===true&&t.worldEpoch===worldEpoch&&typeof t.sourceId==='string'&&/^[A-Za-z0-9:._-]{1,128}$/.test(t.sourceId)&&int(t.at,Math.max(0,clock-60000),clock)&&int(t.impactAt,clock+1,clock+60000)&&unit(t.towardAttacker)).map(t=>Object.freeze({sourceId:t.sourceId,direction:direction(t.towardAttacker),remainingMs:t.impactAt-clock})).sort((a,b)=>a.remainingMs-b.remainingMs||(a.sourceId<b.sourceId?-1:a.sourceId>b.sourceId?1:0));
+ return Object.freeze({incoming,telegraphs:Object.freeze(warnings)});
 }

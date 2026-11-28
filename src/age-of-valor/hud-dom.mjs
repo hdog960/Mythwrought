@@ -1,9 +1,9 @@
 // Isolated DOM owner; no shared runtime mounting.
 export function mountCombatHud({root,input,readPresentation,emit,readZoneOptions,now,layout,hostWindow,hostDocument,readLayout}){
  if(!root||!root.ownerDocument||!input||![readPresentation,emit,readZoneOptions,now].every(f=>typeof f==='function')||!layout||!Array.isArray(layout.controls))throw Error('invalid HUD mount');
- const doc=root.ownerDocument,wrap=doc.createElement('section'),rail=doc.createElement('div'),hud=doc.createElement('div'),mode=doc.createElement('button'),target=doc.createElement('div'),targetBar=doc.createElement('progress'),selected=doc.createElement('div'),effects=doc.createElement('div'),cooldowns=doc.createElement('div'),bars=new Map(),buttons=new Map(),captures=new Map(),listeners=[];
+ const doc=root.ownerDocument,wrap=doc.createElement('section'),rail=doc.createElement('div'),hud=doc.createElement('div'),mode=doc.createElement('button'),target=doc.createElement('div'),targetBar=doc.createElement('progress'),selected=doc.createElement('div'),effects=doc.createElement('div'),cooldowns=doc.createElement('div'),feedback=doc.createElement('div'),bars=new Map(),buttons=new Map(),captures=new Map(),listeners=[];
  let disposed=false,keyboardId=1000000000;
- wrap.className='av-shell';wrap.setAttribute('aria-label','Combat interface');rail.className='av-rail';hud.className='av-hud';mode.type='button';mode.className='av-mode';mode.textContent='Combat mode';wrap.append(mode,rail,hud);targetBar.className='av-target-health';targetBar.max=100;targetBar.setAttribute('aria-label','Target health');selected.className='av-selected-ability';hud.append(target,targetBar,selected,effects,cooldowns);
+ wrap.className='av-shell';wrap.setAttribute('aria-label','Combat interface');rail.className='av-rail';hud.className='av-hud';mode.type='button';mode.className='av-mode';mode.textContent='Combat mode';wrap.append(mode,rail,hud);targetBar.className='av-target-health';targetBar.max=100;targetBar.setAttribute('aria-label','Target health');selected.className='av-selected-ability';feedback.className='av-feedback';feedback.setAttribute('aria-label','Combat feedback');hud.append(target,targetBar,selected,effects,cooldowns,feedback);
  const listen=(node,type,fn)=>{node.addEventListener(type,fn);listeners.push(()=>node.removeEventListener(type,fn));};
  const time=()=>Math.max(input.snapshot().clock,Math.floor(now()));
  function releaseCaptures(){for(const [id,p] of captures){captures.delete(id);try{if(p.button.hasPointerCapture?.(id))p.button.releasePointerCapture(id);}catch{}}}
@@ -49,6 +49,7 @@ export function mountCombatHud({root,input,readPresentation,emit,readZoneOptions
   target.textContent=p.target?`${p.target.boss?'Boss · ':''}${p.target.id}${p.target.health?' · '+p.target.health.current+'/'+p.target.health.max:''}`:'No target';
   targetBar.hidden=!p.target?.health;targetBar.value=p.target?.health?Math.round(p.target.health.fraction*100):0;
   selected.textContent=p.selectedAbility?`${p.selectedAbility.id} · ${p.selectedAbility.remainingMs>0?Math.ceil(p.selectedAbility.remainingMs/1000)+'s':'Ready'}`:'No ability selected';
+  const fb=p.combatFeedback;feedback.textContent=[fb?.incoming?'Hit from '+fb.incoming.direction+' · '+fb.incoming.amount:'',...(fb?.telegraphs??[]).map(t=>'Incoming '+t.direction+' · '+Math.ceil(t.remainingMs/100)/10+'s')].filter(Boolean).join(' · ');feedback.hidden=!feedback.textContent;
   effects.textContent=p.effects.map(e=>`${e.id} ×${e.stacks} · ${Math.ceil(e.remainingMs/1000)}s`).join(' · ');
   cooldowns.textContent=p.cooldowns.filter(e=>e.remainingMs>0).map(e=>`${e.id} · ${Math.ceil(e.remainingMs/1000)}s`).join(' · ');
   return true;

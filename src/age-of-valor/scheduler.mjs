@@ -21,6 +21,7 @@ export function createCombatScheduler() {
     else if(['parry','dodge','cast'].includes(kind)){
       if(!validMs(intent.durationMs))return result(false,'invalid-timing');
       p=[[{parry:'parrying',dodge:'dodging',cast:'casting'}[kind],intent.durationMs]];
+      if(kind==='dodge'&&intent.recoveryMs!==undefined){if(!validMs(intent.recoveryMs))return result(false,'invalid-recovery');p.push(['attack-recovery',intent.recoveryMs]);}
     }else return result(false,'unknown-action');
     if(seq===Number.MAX_SAFE_INTEGER||clock>Number.MAX_SAFE_INTEGER-180000)return result(false,'clock-limit');
     let charge=null;if(intent.charge!==undefined){const q=intent.charge;if(kind!=='heavy'||!q||!validMs(q.heldMs)||!Number.isFinite(q.fraction)||q.fraction<0||q.fraction>1||!Number.isFinite(q.damageMultiplier)||q.damageMultiplier<1||q.damageMultiplier>3)return result(false,'invalid-charge');charge=Object.freeze({heldMs:q.heldMs,fraction:q.fraction,damageMultiplier:q.damageMultiplier});}

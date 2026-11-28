@@ -1,12 +1,12 @@
 import {FAMILIES} from './registry.mjs';
-export function resolveDamage({definition,offense,defense,roll,guard='none',blockable,parryable,chargeMultiplier=1},families=FAMILIES){
+export function resolveDamage({definition,offense,defense,roll,guard='none',blockable,parryable,chargeMultiplier=1,dodgeReduction=0,dodgeable=false},families=FAMILIES){
  const within=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
- if(!within(chargeMultiplier,1,3)||(chargeMultiplier!==1&&(definition?.delivery!=='melee'||definition?.power!=='physical'))||!definition||!Array.isArray(definition.damage)||definition.damage.length>families.length||!['physical','magical','none'].includes(definition.power)||typeof definition.critical!=='boolean'||!offense||!defense||!within(offense.physicalAttack,0,100000)||!within(offense.magicalAttack,0,100000)||!within(offense.criticalChance,0,1)||!within(offense.criticalDamage,1,10)||!within(roll,0,1)||roll===1||!within(defense.mitigation,0,.95)||!['none','block','parry'].includes(guard)||typeof blockable!=='boolean'||typeof parryable!=='boolean'||!within(defense.blockReduction,0,1)||!defense.resistance||families.some(f=>!within(defense.resistance[f],-1,.95)))throw Error('invalid resolution input');
+ if(!within(dodgeReduction,0,1)||typeof dodgeable!=='boolean'||(dodgeReduction>0&&(!dodgeable||guard!=='none'))||!within(chargeMultiplier,1,3)||(chargeMultiplier!==1&&(definition?.delivery!=='melee'||definition?.power!=='physical'))||!definition||!Array.isArray(definition.damage)||definition.damage.length>families.length||!['physical','magical','none'].includes(definition.power)||typeof definition.critical!=='boolean'||!offense||!defense||!within(offense.physicalAttack,0,100000)||!within(offense.magicalAttack,0,100000)||!within(offense.criticalChance,0,1)||!within(offense.criticalDamage,1,10)||!within(roll,0,1)||roll===1||!within(defense.mitigation,0,.95)||!['none','block','parry'].includes(guard)||typeof blockable!=='boolean'||typeof parryable!=='boolean'||!within(defense.blockReduction,0,1)||!defense.resistance||families.some(f=>!within(defense.resistance[f],-1,.95)))throw Error('invalid resolution input');
  const critical=definition.critical&&roll<offense.criticalChance;
  const multiplier=critical?offense.criticalDamage:1;
  const power=definition.power==='physical'?offense.physicalAttack:definition.power==='magical'?offense.magicalAttack:0;
- const defended=guard==='parry'&&parryable?'parried':guard==='block'&&blockable?'blocked':'none';
- const guardMultiplier=defended==='parried'?0:defended==='blocked'?1-defense.blockReduction:1;
+ const defended=dodgeReduction>0?'dodged':guard==='parry'&&parryable?'parried':guard==='block'&&blockable?'blocked':'none';
+ const guardMultiplier=defended==='dodged'?1-dodgeReduction:defended==='parried'?0:defended==='blocked'?1-defense.blockReduction:1;
  const seen=new Set(),components=[];
  for(const d of definition.damage){
   if(!d||!families.includes(d.family)||seen.has(d.family)||!within(d.amount,0,100000)||!within(d.scaling,0,10))throw Error('invalid damage component');
