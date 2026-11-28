@@ -70,6 +70,7 @@ export function surveyDesertWorldwyrm(world, { x, z, axis, reservedAt = () => fa
 export function openDesertWorldwyrmWitness(world, formation) {
   const fossils = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
   return Object.create(world, {
+    _columnPlan: { value: (x, z) => world._columnPlan(x, z) },
     get: { value: (x, y, z) => {
       const key = worldKey(x, y, z);
       return !world.edits.has(key) && fossils.has(key) ? fossils.get(key) : world.get(x, y, z);

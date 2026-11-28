@@ -62,6 +62,7 @@ export function surveyDesertDuneRelief(world, x, z, { reservedAt = () => false }
 export function openDesertDuneWitness(world, dunes) {
   const blocks = new Map(dunes.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
   return Object.create(world, {
+    _columnPlan: { value: (x, z) => world._columnPlan(x, z) },
     get: { value: (x, y, z) => blocks.get(worldKey(x, y, z)) ?? world.get(x, y, z) },
     naturalAndLandmarkBlock: { value: (x, y, z) =>
       blocks.get(worldKey(x, y, z)) ?? world.naturalAndLandmarkBlock(x, y, z) },

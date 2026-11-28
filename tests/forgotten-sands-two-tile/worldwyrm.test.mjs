@@ -11,7 +11,9 @@ const root = process.env.P0_CURRENT_SOURCE;
 assert.ok(root, 'P0_CURRENT_SOURCE must point to the pinned game source checkout');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
 const load = path => import(pathToFileURL(resolve(root, path)).href);
-const [P, V, { stepPlayer }] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs', 'src/physics.mjs'].map(load));
+const [P, V, { stepPlayer }, { Pack2LiveWorld }, { pack2WaterSectionVertices }] = await Promise.all([
+  'src/manual-biomes/profile-world.mjs', 'src/voxel.mjs', 'src/physics.mjs', 'src/pack2-world.mjs', 'src/pack2-integration.mjs'
+].map(load));
 const faces = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
 
 function walk(world, route, axis) {
@@ -66,6 +68,15 @@ test('six grounded ribs and an original source fossil bed support a 24-block int
     for (const owner of owners) {
       const chunk = owner.split(',').map(Number);
       assert.notDeepEqual(V.meshChunk(world, ...chunk), V.meshChunk(source, ...chunk));
+    }
+    if (seed === 42) {
+      const live = new Pack2LiveWorld(world);
+      const window = V.chunkWindow(695.5, -242.5, 2);
+      assert.equal(window.length, 25);
+      for (const { cx, cz } of window) {
+        assert.ok(V.meshChunk(live, cx, cz, 0).every(Number.isFinite));
+        assert.ok(pack2WaterSectionVertices(live, cx, cz, 0).every(Number.isFinite));
+      }
     }
     assert.equal(source.edits.size, 0);
     assert.throws(() => world.save(), /separate profile/);

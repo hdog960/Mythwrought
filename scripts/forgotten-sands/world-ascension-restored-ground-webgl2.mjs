@@ -10,20 +10,25 @@ import { pathToFileURL } from 'node:url';
 import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { openDesertDuneWitness, surveyDesertDuneRelief } from '../../src/manual-biomes/forgotten-sands-dune-relief.mjs';
+import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from '../../src/manual-biomes/forgotten-sands-worldwyrm.mjs';
 
 const root = resolve(process.env.P0_CURRENT_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
 const dunes = process.argv.includes('--dunes');
+const fossil = process.argv.includes('--worldwyrm');
+assert.ok(!dunes || !fossil, 'Choose one Desert fixture');
+const landform = dunes || fossil, fossilSite = { x: 711, z: -230, axis: 'z' };
 const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-ground.mjs',
-  '/src/manual-biomes/forgotten-sands-dune-relief.mjs']);
+  '/src/manual-biomes/forgotten-sands-dune-relief.mjs', '/src/manual-biomes/forgotten-sands-worldwyrm.mjs']);
 const [P, V] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
-const seed = 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
+const seed = fossil ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const restored = new Restored(seed, profile);
-const baseline = dunes ? restored : new P.FourRegionWorld(seed, profile);
+const baseline = landform ? restored : new P.FourRegionWorld(seed, profile);
 const relief = dunes ? surveyDesertDuneRelief(restored, 510, -75) : null;
-const candidate = dunes ? openDesertDuneWitness(restored, relief) : restored;
+const formation = fossil ? surveyDesertWorldwyrm(restored, fossilSite) : null;
+const candidate = dunes ? openDesertDuneWitness(restored, relief) : fossil ? openDesertWorldwyrmWitness(restored, formation) : restored;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function cameraFor(cell) {
@@ -62,7 +67,16 @@ if (dunes) {
   }
   assert.equal(scenes.length, 1, 'No supported original camera can see an added dune crest');
 }
-for (const [name, before, after, bounds] of dunes ? [] : [
+if (fossil) {
+  const camera = [695, 9, -243], look = [711, 12, -232];
+  const eye = [camera[0] + .5, camera[1] + 1.55, camera[2] + .5];
+  const direction = look.map((value, index) => value + .5 - eye[index]);
+  const cell = V.raycast(candidate, eye, direction, 30)?.hit;
+  assert.deepEqual(cell, [710, 12, -232]);
+  const [a, b, c] = direction, angles = [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))];
+  scenes.push({ name: 'fossilized-worldwyrm', cell, camera, angles, before: baseline.get(...cell), after: candidate.get(...cell) });
+}
+for (const [name, before, after, bounds] of landform ? [] : [
   ['golden-sandstone', 256, 261, [680, 710, -235, -205]],
   ['red-dune', 259, 257, [447, 569, -110, 110]],
   ['dry-pan', 259, 258, [447, 569, -110, 110]]
@@ -86,12 +100,16 @@ const marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 const injected = "import { createRestoredDesertResearchWorld } from './manual-biomes/forgotten-sands-restored-ground.mjs';\n" +
   "import { openDesertDuneWitness, surveyDesertDuneRelief } from './manual-biomes/forgotten-sands-dune-relief.mjs';\n" +
+  "import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from './manual-biomes/forgotten-sands-worldwyrm.mjs';\n" +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
     if(sandsMode){
-      const World=${dunes}||sandsMode==='candidate'?createRestoredDesertResearchWorld(FourRegionWorld,sandsTerrainHeight):FourRegionWorld;
+      const World=${landform}||sandsMode==='candidate'?createRestoredDesertResearchWorld(FourRegionWorld,sandsTerrainHeight):FourRegionWorld;
       const world=new World(${seed},sandsProfile(${seed},M8_MOUNTAIN_GENERATOR));
+      if(${fossil}&&sandsMode==='candidate'){
+        storageReadOnly=true;return new Pack2LiveWorld(openDesertWorldwyrmWitness(world,surveyDesertWorldwyrm(world,${JSON.stringify(fossilSite)})));
+      }
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75)):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
     }`);
@@ -110,7 +128,8 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' : 'forgotten-sands-restored-ground');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
+  fossil ? 'forgotten-sands-worldwyrm' : 'forgotten-sands-restored-ground');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -142,7 +161,11 @@ try {
         const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
         return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
           Number(d.renderedFrames) > result + 4 && Number(d.loadedChunks) === 25 && Number(d.pendingChunks) === 0;
-      }, { camera: scene.camera, result }, { timeout: 30000 });
+      }, { camera: scene.camera, result }, { timeout: 35000 }).catch(async error => {
+        const state = await page.evaluate(() => ({ pose: window.__mythwroughtTest.m5ObservedPose(),
+          canvas: { ...document.querySelector('#scene').dataset } }));
+        throw new Error('Desert view did not settle in ' + mode + ' mode ' + JSON.stringify({ state, errors }), { cause: error });
+      });
       await settled.dispose();
       const state = await page.evaluate(cell => {
         const canvas = document.querySelector('#scene'), gl = canvas.getContext('webgl2');

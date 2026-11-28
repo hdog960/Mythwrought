@@ -53,6 +53,7 @@ export function surveyDesertCanyon(world, { x, z, axis, reservedAt = () => false
 export function openDesertCanyonWitness(world, canyon) {
   const cuts = new Set(canyon.cells.map(point => worldKey(...point)));
   return Object.create(world, {
+    _columnPlan: { value: (x, z) => world._columnPlan(x, z) },
     get: { value: (x, y, z) => {
       const key = worldKey(x, y, z);
       return cuts.has(key) && !world.edits.has(key) ? BLOCK.AIR : world.get(x, y, z);
