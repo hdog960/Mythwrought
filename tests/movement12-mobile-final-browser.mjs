@@ -15,7 +15,7 @@ try{
  await page.goto('http://127.0.0.1:4173/?production-ui=1',{waitUntil:'domcontentloaded',timeout:120000});
  await page.waitForFunction(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene')?.dataset.loadedChunks)>=18,null,{timeout:120000});
  if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').click();
- const snapshot=()=>page.evaluate(()=>{const c=document.querySelector('#scene'),t=window.__mythwroughtTest;return {x:Number(c.dataset.playerX),feet:Number(c.dataset.playerFeet),z:Number(c.dataset.playerZ),ground:c.dataset.playerGrounded,colliding:c.dataset.playerColliding,chunks:Number(c.dataset.loadedChunks),flight:t.flightInfo()};});
+ const snapshot=()=>page.evaluate(()=>{const c=document.querySelector('#scene'),t=window.__mythwroughtTest;const pose=t.m5ObservedPose(),flight=t.flightInfo();return {x:pose.x,feet:pose.feet,z:pose.z,ground:String(pose.onGround),colliding:String(!flight.bodyClear),chunks:flight.residentChunks,flight,rendered:{feet:Number(c.dataset.playerFeet),ground:c.dataset.playerGrounded,colliding:c.dataset.playerColliding,frame:Number(c.dataset.renderedFrames)}};});
  const measure=async label=>{
   const data=await page.evaluate(()=>new Promise(resolve=>{
    const canvas=document.querySelector('#scene'),times=[];let last=null,start=Number(canvas.dataset.renderedFrames);
@@ -30,8 +30,8 @@ try{
  await measure('idle');
  await page.locator('#scene').focus();
  await page.keyboard.press('Space');
- await page.waitForFunction(y=>Number(document.querySelector('#scene').dataset.playerFeet)>y+.20,report.before.feet,{timeout:15000});
- await page.waitForFunction(()=>document.querySelector('#scene').dataset.playerGrounded==='true',null,{timeout:30000});
+ await page.waitForFunction(y=>window.__mythwroughtTest.m5ObservedPose().feet>y+.20,report.before.feet,{timeout:15000});
+ await page.waitForFunction(()=>window.__mythwroughtTest.m5ObservedPose().onGround,null,{timeout:30000});
  report.walkStart=await snapshot();
  await page.keyboard.down('w');
  try{await measure('walking');}finally{await page.keyboard.up('w');}
@@ -46,10 +46,13 @@ try{
  await measure('flight');
  await page.locator('#g2bFlightEnable').uncheck();
  await page.waitForFunction(()=>!window.__mythwroughtTest.flightInfo().active,null,{timeout:30000});
- report.landed=await snapshot();assert.equal(report.landed.colliding,'false');
+ await page.waitForFunction(()=>{const t=window.__mythwroughtTest;return t.m5ObservedPose().onGround&&t.flightInfo().bodyClear;},null,{timeout:30000});
+ report.landed=await snapshot();assert.equal(report.landed.colliding,'false');assert.equal(report.landed.ground,'true');
  await page.locator('#scene').focus();await page.keyboard.press('Space');
- await page.waitForFunction(y=>Number(document.querySelector('#scene').dataset.playerFeet)>y+.2,report.landed.feet,{timeout:15000});
- await page.waitForFunction(()=>document.querySelector('#scene').dataset.playerGrounded==='true',null,{timeout:30000});
+ await page.waitForFunction(y=>window.__mythwroughtTest.m5ObservedPose().feet>y+.2,report.landed.feet,{timeout:15000});
+ report.postLandingJump=await snapshot();assert.equal(report.postLandingJump.colliding,'false');
+ await page.waitForFunction(()=>window.__mythwroughtTest.m5ObservedPose().onGround,null,{timeout:30000});
+ report.postLandingGround=await snapshot();assert.equal(report.postLandingGround.colliding,'false');
  await page.screenshot({path:dir+'/landed.png'});
  assert.deepEqual(report.errors,[]);
  report.pass=true;
