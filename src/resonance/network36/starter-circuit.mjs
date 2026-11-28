@@ -54,6 +54,14 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
    else stepTimedControl(null,{worldId:'fixture-'+seed,controlId:d.id,targetId:d.targetId,tick:0,pressed:false,observedGrant:0,durationTicks:d.durationTicks});
    return d;
  });
+ const followTargets=new Set();
+ for(const c of powered){
+   if(c.motionMode!==undefined&&c.motionMode!=='follow')throw Error('unknown control motion mode');
+   if(c.motionMode==='follow'){
+     if(!motions.has(c.targetId)||powered.filter(x=>x.targetId===c.targetId).length!==1||controlLinks.some(l=>l.deviceId===c.targetId))throw Error('ambiguous motion control');
+     followTargets.add(c.targetId);
+   }
+ }
  const poweredIds=new Set(powered.map(c=>c.id));
  let poweredHistory=new Map();
  const endpoints=[...powered.map(c=>pos(c.id,c.anchor)),...resourceEndpoints,...sources.map(s=>pos(s.instanceKey,s.anchor)),...devices.map(d=>pos(d.id,d.anchor)),...batteries.map(s=>pos(s.id,s.anchor))];
@@ -155,7 +163,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
    const controlRequests=powered.map(c=>({id:c.id,requested:1,priority:0}));
    const preview=powered.length?allocate(controlRequests):null;
    const supplied=new Set(preview?.networks.flatMap(n=>n.enabled)??[]);
-   const nextPowered=new Map(),targetEnabled=new Map();
+   const nextPowered=new Map(),targetEnabled=new Map(),followDesired=new Map();
    for(const c of powered){
      const input=Object.hasOwn(poweredInputs,c.id)?poweredInputs[c.id]:null;
      if(input!==null&&(!input||typeof input!=='object'||Array.isArray(input)||input.tick!==tick))throw Error('stale powered observation');
@@ -172,8 +180,15 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
        active=input!==null&&state.active;
      }
      // Explicitly linked controls must share a connected network with their target.
-     active=active&&!!network(c.id)&&network(c.id)===network(c.targetId);
-     targetEnabled.set(c.targetId,(targetEnabled.get(c.targetId)??true)&&active);
+     const connected=!!network(c.id)&&network(c.id)===network(c.targetId);
+     active=active&&connected;
+     if(c.motionMode==='follow'){
+       // A known inactive signal commands return; an unknown/unpowered signal
+       // is not a command to close. The motor still needs its own real grant.
+       const known=connected&&grant===1&&input!==null;
+       if(known)followDesired.set(c.targetId,active?1:0);
+       targetEnabled.set(c.targetId,known);
+     }else targetEnabled.set(c.targetId,(targetEnabled.get(c.targetId)??true)&&active);
      nextPowered.set(c.id,state);
    }
    const gated=gatedDemand(manuallyGated.devices.map(d=>Object.freeze({...d,enabled:d.enabled&&(targetEnabled.get(d.id)??true)})),{seed,states:[]},[]);
@@ -200,7 +215,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
      const continuous=state.requested>0&&auditGrantContinuity(nextLedger.frames,{deviceId:id,requiredUnits:state.requested}).transitions.at(-1).enabled;
      const cmd=Object.hasOwn(commands,id)?commands[id]:null;
      // Startup/blocked motors reserve energy but never move on an isolated grant.
-     const motion=commandMotion(m,{seed,tick:tick+1,desired:cmd?.desired??m.desired,allocation:{id,mode:continuous&&state.mode==='running'?'running':'stopped'},clearance:cmd?.clearance===true});
+     const motion=commandMotion(m,{seed,tick:tick+1,desired:followTargets.has(id)?(followDesired.get(id)??m.desired):(cmd?.desired??m.desired),allocation:{id,mode:continuous&&state.mode==='running'?'running':'stopped'},clearance:cmd?.clearance===true});
      nextMotions.set(id,motion);
    }
    const consumed=states.reduce((n,s)=>n+(s.mode==='running'?s.granted:0),0)+settled.reduce((n,s)=>n+s.result.energy,0)+powered.reduce((n,c)=>n+(resourceGrants.get(c.id)??0),0);
@@ -215,7 +230,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
      const delivered=states.find(s=>s.id===id).granted,displacement=Math.abs(m.position-motions.get(id).position);
      return Object.freeze({id,delivered,displacement,actuating:displacement>0?delivered:0,reserved:displacement===0?delivered:0,status:m.status});
    }));
-   const result=freezeFrame({tick,metrics,motionEnergy,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
+   const result=freezeFrame({tick,metrics,motionEnergy,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),...(c.motionMode==='follow'?{motionDesired:followDesired.get(c.targetId)??null}:{}),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
    // Commit only after all validations and conservation checks succeed.
    batteries=updated;previous=current;ledger=nextLedger;motions=nextMotions;controlFrame=nextControl;poweredHistory=nextPowered;lines=settled.map(s=>s.next);nextTick=tick+1;return result;
  }});

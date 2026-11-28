@@ -27,6 +27,8 @@ const boxes={
  processor:[[.08,0,.08,.92,.7,.92],[.23,.7,.23,.77,.91,.77],[.25,.25,.02,.75,.58,.08]],
  proximity:[[.2,0,.2,.8,.24,.8],[.3,.24,.3,.7,.64,.7],[.38,.64,.38,.62,.78,.62]],
  timed:[[.15,0,.15,.85,.3,.85],[.22,.3,.22,.78,.65,.78],[.35,.65,.35,.65,.75,.65]],
+ lever:[[.16,0,.16,.84,.18,.84],[.4,.18,.4,.6,.74,.6]],
+ button:[[.18,0,.18,.82,.24,.82],[.3,.24,.3,.7,.4,.7]],
  transmitter:[[.1,0,.1,.9,.18,.9],[.4,.18,.4,.6,.72,.6],[.16,.72,.16,.84,.83,.84],[.32,.83,.32,.68,.96,.68]],
  waterwheel:[[.08,0,.08,.92,.18,.92],[.12,.18,.38,.88,.92,.62],[.38,.28,.1,.62,.82,.9]],
  windmill:[[.18,0,.18,.82,.16,.82],[.39,.16,.39,.61,.83,.61],[.05,.55,.43,.95,.72,.57],[.43,.25,.43,.57,.98,.57]]
@@ -67,10 +69,10 @@ function emitBox(out,b,rgb){
    for(const i of [0,1,2,0,2,3])out.push(...verts[indices[i]],...rgb.map(n=>n*shade),...uv[i],0);
  }
 }
-export function createPhysicalCircuitScene({world,isResident,actorBody=null,generators=[],lamps=[],machines=[],channels=[],stores=[],resourceLines=[],poweredControls=[],transmitters=[],snapshot=null,minNextTick=0}={}){
+export function createPhysicalCircuitScene({world,isResident,actorBody=null,generators=[],lamps=[],machines=[],channels=[],stores=[],resourceLines=[],poweredControls=[],transmitters=[],manualControls=[],snapshot=null,minNextTick=0}={}){
  const base=world instanceof Pack2LiveWorld?world.base:world;
  if(!(base instanceof VoxelWorld)||typeof isResident!=='function'||!Number.isSafeInteger(world.seed)||world.seed<0)throw Error('original world and residency required');
- if(![generators,lamps,machines,channels,stores,resourceLines,poweredControls,transmitters].every(Array.isArray)||transmitters.length>16||generators.length>16||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||channels.length>64||stores.length>16)throw Error('scene roster budget');
+ if(![generators,lamps,machines,channels,stores,resourceLines,poweredControls,transmitters,manualControls].every(Array.isArray)||manualControls.length>16||transmitters.length>16||generators.length>16||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||channels.length>64||stores.length>16)throw Error('scene roster budget');
  const seed=world.seed,actor=actorBounds(actorBody),objects=[],reservations=new Map(),sources=[];
  const clone=o=>Object.freeze({...o,anchor:Object.freeze([...o.anchor])});
  const reserve=(at,key)=>{if(reservations.size>=2048)throw Error('scene reservation budget');const k=at.join(',');if(!worldClear(world,at,isResident)||reservations.has(k)||actor&&intersect(actor,bounds(at)))throw Error('occupied, nonresident or unsafe placement');reservations.set(k,key);};
@@ -106,14 +108,20 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    return Object.freeze({...l,collector:add(l.collector,'collector'),processor:add(l.processor,'processor')});
  });
  const controls=poweredControls.map(c=>add(c,c.kind));
+ const switches=manualControls.map(c=>{
+   const target=[...ls,...ms].find(d=>d.id===c?.targetId);
+   if(!target||!['lever','button'].includes(c.kind)||!point(c.anchor)||c.anchor.reduce((n,v,i)=>n+Math.abs(v-target.anchor[i]),0)!==1)throw Error('manual switch must adjoin target');
+   return add(c,c.kind);
+ });
+ const controlLinks=switches.map(c=>({controlId:c.id,deviceId:c.targetId}));
  const tx=transmitters.map(t=>{
    if(!t||!Number.isSafeInteger(t.radius)||t.radius<1||t.radius>16)throw Error('invalid physical transmitter radius');
    const a=add(t,'transmitter');return Object.freeze({id:a.id,x:a.anchor[0],y:a.anchor[1],z:a.anchor[2],radius:t.radius,loaded:true});
  });
- const all=[...gs,...ls,...ms,...ss,...cs,...tx,...lines.flatMap(l=>[l.collector,l.processor]),...controls];
+ const all=[...gs,...ls,...ms,...ss,...cs,...tx,...lines.flatMap(l=>[l.collector,l.processor]),...controls,...switches];
  const names=new Set(all.map(o=>o.id));
  if(names.size!==all.length)throw Error('duplicate scene object');
- const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls,snapshot,minNextTick,placementIdentity:{channels:cs,transmitters:tx}});
+ const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls,controls:switches,controlLinks,snapshot,minNextTick,placementIdentity:{channels:cs,transmitters:tx,switches}});
  let frame=null,geometryCache=null,geometryFrame=undefined,geometryBuilds=0,meshCellVisits=0,stepping=false;
  const sectionKey=at=>[Math.floor(at[0]/CHUNK_SIZE),Math.floor(at[2]/CHUNK_SIZE),runtimeSectionForY(at[1])].join(',');
  const byId=new Map(objects.map(o=>[o.id,o]));
@@ -125,8 +133,9 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      for(let i=0;i<o.shapes.length;i++){
        const b=shift(o.shapes[i],o.anchor,o.axis,position);
        const state=frame?.states.find(s=>s.id===o.id);
+       const switchOn=frame?.controls.some(s=>s.id===o.id&&s.enabled);
        const grant=frame?.receipt.grants.find(g=>g.id===o.id)?.delivered??0;
-       const powered=state?.mode==='running'||grant>0||(o.kind==='transmitter'&&frame?.topology.transmitters.some(t=>t.id===o.id&&frame.allocation.networks.some(n=>n.network===t.network&&n.spent>0)))||(o.kind==='store'&&frame?.stores.some(s=>s.id===o.id&&s.charge>0))||(o.kind==='channel'&&frame?.topology.networks.some(n=>n.channels.includes(o.id)&&frame.allocation.networks.some(a=>a.network===n.id&&a.spent>0)));
+       const powered=switchOn||state?.mode==='running'||grant>0||(o.kind==='transmitter'&&frame?.topology.transmitters.some(t=>t.id===o.id&&frame.allocation.networks.some(n=>n.network===t.network&&n.spent>0)))||(o.kind==='store'&&frame?.stores.some(s=>s.id===o.id&&s.charge>0))||(o.kind==='channel'&&frame?.topology.networks.some(n=>n.channels.includes(o.id)&&frame.allocation.networks.some(a=>a.network===n.id&&a.spent>0)));
        const color=i===0&&o.kind!=='assembly'?colors.metal:powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
        for(const at of cellsOf(b)){
          const k=at.join(',');let entry=data.get(k);
@@ -140,7 +149,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    return geometryCache;
  }
  const api=Object.freeze({
-   step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null,environment={}}={}){
+   step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null,environment={},interaction=null}={}){
      if(stepping)throw Error('reentrant physical tick');stepping=true;
      try{
      if(typeof operator!=='boolean'||!desired||typeof desired!=='object'||Array.isArray(desired)||Object.keys(desired).some(k=>!ms.some(m=>m.id===k))||Object.values(desired).some(v=>v!==0&&v!==1))throw Error('invalid physical scene input');
@@ -150,7 +159,16 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      const clearCell=at=>{const k=at.join(',');if(!checked.has(k))checked.set(k,worldClear(world,at,isResident));return checked.get(k);};
      const available=o=>clearCell(o.anchor);
      const center=body?[0,1,2].map(i=>(body[i]+body[i+3])/2):null;
-     let pressedId=null;
+     let pressedId=null,interactionHit=null;
+     if(interaction!==null){
+       if(!interaction||!['use','release'].includes(interaction.action)||!Array.isArray(interaction.eye)||interaction.eye.length!==3||!interaction.eye.every(Number.isFinite)||!Array.isArray(interaction.direction)||interaction.direction.length!==3||!interaction.direction.every(Number.isFinite))throw Error('invalid physical interaction');
+       if(body&&interaction.eye.every((v,i)=>v>=body[i]&&v<=body[i+3]))interactionHit=api.inspect(interaction.eye,interaction.direction,6);
+     }
+     const controlEvents=[];
+     if(interactionHit&&switches.some(c=>c.id===interactionHit.id)){
+       if(interactionHit.kind==='lever'&&interaction.action==='use')controlEvents.push({id:interactionHit.id,action:'toggle'});
+       if(interactionHit.kind==='button')controlEvents.push({id:interactionHit.id,action:interaction.action==='use'?'press':'release'});
+     }
      if(timerRay!==null){
        if(!timerRay||typeof timerRay.pressed!=='boolean'||!Array.isArray(timerRay.eye)||timerRay.eye.length!==3||!timerRay.eye.every(Number.isFinite)||!Array.isArray(timerRay.direction)||timerRay.direction.length!==3||!timerRay.direction.every(Number.isFinite))throw Error('invalid timer interaction');
        if(timerRay.pressed&&body&&timerRay.eye.every((v,i)=>v>=body[i]&&v<=body[i+3])){
@@ -159,13 +177,19 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
        }
      }
      for(const o of [...ls,...ms,...ss,...controls,...lines.flatMap(l=>[l.collector,l.processor])])if(!available(o))inactiveEndpoints.push(o.id);
+     for(const c of switches)if(!available(c)&&!inactiveEndpoints.includes(c.targetId))inactiveEndpoints.push(c.targetId);
      for(const l of lines){
        const collector=available(l.collector),processor=available(l.processor);
        resourceClearance[l.id]={collector:collector&&processor,processor};
      }
      for(const c of controls){
        if(!available(c))continue;
-       if(c.kind==='timed'){poweredInputs[c.id]={tick,pressed:pressedId===c.id};continue;}
+       if(c.kind==='timed'){
+         // An absent actor is not a release. A known actor with no press is idle;
+         // a pressed ray missing its target cannot manufacture a release either.
+         if(body&&(!timerRay||!timerRay.pressed||pressedId!==null))poweredInputs[c.id]={tick,pressed:pressedId===c.id};
+         continue;
+       }
        if(!center)continue;
        const origin=c.anchor.map(n=>n+.5),delta=center.map((v,i)=>v-origin[i]),distance=Math.hypot(...delta);
        if(distance>256)continue;
@@ -175,7 +199,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      }
      for(const g of gs){
        if(g.model==='crystal'){const s=sources.find(s=>s.id===g.id);const e=observeResidentCrystal(base,s,tick,isResident);if(e&&world.get(...g.anchor)===BLOCK.CRYSTAL)observations[g.id]=e;}
-       else if(g.model==='hand')observations[g.id]={operator:operator&&clearCell(g.anchor)};
+       else if(g.model==='hand')observations[g.id]={operator:clearCell(g.anchor)&&(interaction!==null?interaction.action==='use'&&interactionHit?.id===g.id:operator)};
        else if(Object.hasOwn(environment,g.id)&&clearCell(g.anchor)){
          // The envelope is an explicit fixture observation, not a live weather/liquid source.
          observations[g.id]=environment[g.id];
@@ -184,12 +208,14 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      for(const m of ms){
        const o=byId.get(m.id);
        const clear=o.swept.every(at=>clearCell(at)&&(!body||!intersect(body,bounds(at))));
-       commands[m.id]={desired:Object.hasOwn(desired,m.id)?desired[m.id]:(circuit.pose().find(s=>s.id===m.id)?.desired??0),clearance:clear};
+       const prior=circuit.pose().find(s=>s.id===m.id)?.desired??0;
+       const use=interactionHit?.id===m.id&&interaction?.action==='use';
+       commands[m.id]={desired:use?1-prior:Object.hasOwn(desired,m.id)?desired[m.id]:prior,clearance:clear};
      }
      // A removed/obstructed channel breaks the actual network, not just the picture.
      const connected=cs.filter(c=>clearCell([c.x,c.y,c.z]));
      const activeTransmitters=tx.filter(t=>clearCell([t.x,t.y,t.z]));
-     frame=circuit.step({tick,channels:connected,transmitters:activeTransmitters,observations,commands,resourceClearance,poweredInputs,inactiveEndpoints});
+     frame=circuit.step({tick,channels:connected,transmitters:activeTransmitters,observations,commands,controlEvents,resourceClearance,poweredInputs,inactiveEndpoints});
      return frame;
      }finally{stepping=false;}
    },
