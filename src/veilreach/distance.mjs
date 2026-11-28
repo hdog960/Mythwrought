@@ -1,4 +1,4 @@
-import {createSkylands} from './generation.mjs';
+import {createSkylands,VEILREACH_SOURCE_V2} from './generation.mjs';
 import {BLOCK,voxelTerrainAppearance} from '../voxel.mjs';
 import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
 import {runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY} from '../world-height.mjs';
@@ -78,15 +78,26 @@ function* editSnapshot(world,x,z){
 // One proxy column samples one actual physical column. Use every occupied
 // layer and material along that column, so cliffs, undercuts and strata are
 // sourced from voxels. Grid footprints still simplify horizontal detail.
-function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1,foliageGrid=0){
-  const x0=cx*16,z0=cz*16,half=Math.floor(step/2);
+function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt}={}){
+  const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
-  function column(x,z){
-    const key=x+','+z;
+  function column(x,z,width=step){
+    const key=x+','+z+','+width;
     if(columns.has(key))return columns.get(key);
-    const sampleX=x+half,sampleZ=z+half;
-    const span=terrain.rockSpan(sampleX,sampleZ);
+    const half=Math.floor(width/2);
+    let sampleX=x+half,sampleZ=z+half;
+    let span=terrain.rockSpan(sampleX,sampleZ);
+    // Use a real tree's supporting column when the center of its small
+    // sample would otherwise leave the crown visibly stranded above a cliff.
+    if(stepAt&&width>=4&&width<=8){
+      const trunk=terrain.treeSample(x,z,width);
+      if(trunk&&(!span||trunk.top-span.maxY>=3)){
+        sampleX=trunk.x;
+        sampleZ=trunk.z;
+        span=terrain.rockSpan(sampleX,sampleZ);
+      }
+    }
     const outside=edits.get(Math.floor(x/16)+','+Math.floor(z/16));
     const values=new Uint16Array(257);
     let minY=span?.minY??257,maxY=span?.maxY??19;
@@ -122,19 +133,25 @@ function* chunkMesh(terrain,cx,cz,step,edits,sectionMask=-1,foliageGrid=0){
       if(!cells[y-1])face(y,1,false,y,[x,z,x+step,z+step],id);
       if(!cells[y+1])face(y,1,true,y+1,[x,z,x+step,z+step],id);
     }
-    for(const [axis,positive,dx,dz] of [[0,false,-step,0],[0,true,step,0],[2,false,0,-step],[2,true,0,step]]){
-      const neighbor=column(x+dx,z+dz).values;
+    for(const [axis,positive,dx,dz] of [[0,false,-1,0],[0,true,step,0],[2,false,0,-1],[2,true,0,step]]){
       const plane=(axis===0?x:z)+(positive?step:0),start=axis===0?z:x;
-      for(let y=minY;y<=maxY;){
-        const id=cells[y];
-        if(!id||neighbor[y]){y++;continue;}
-        const section=runtimeSectionForY(y);
-        const end=runtimeSectionBounds(section).maxY+1;
-        let top=y+1;
-        while(top<end&&cells[top]&&!neighbor[top]&&(foliageGrid||cells[top]===id))top++;
-        const rect=axis===0?[y,start,top,start+step]:[start,y,start+step,top];
-        face(y,axis,positive,plane,rect,foliageGrid?cells[Math.floor((y+top-1)/2)]:id);
-        y=top;
+      const neighborWidth=stepAt?.(Math.floor((x+dx)/16),Math.floor((z+dz)/16))??step;
+      const span=Math.min(step,neighborWidth);
+      for(let along=start;along<start+step;along+=span){
+        const nx=axis===0?x+dx:along,nz=axis===0?along:z+dz;
+        const neighbor=column(Math.floor(nx/neighborWidth)*neighborWidth,
+          Math.floor(nz/neighborWidth)*neighborWidth,neighborWidth).values;
+        for(let y=minY;y<=maxY;){
+          const id=cells[y];
+          if(!id||neighbor[y]){y++;continue;}
+          const section=runtimeSectionForY(y);
+          const end=runtimeSectionBounds(section).maxY+1;
+          let top=y+1;
+          while(top<end&&cells[top]&&!neighbor[top]&&(foliageGrid||cells[top]===id))top++;
+          const rect=axis===0?[y,along,top,along+span]:[along,y,along+span,top];
+          face(y,axis,positive,plane,rect,foliageGrid?cells[Math.floor((y+top-1)/2)]:id);
+          y=top;
+        }
       }
     }
   }
@@ -222,11 +239,16 @@ function islandChunks(island,x,z){
 
 function* prepareAtlas(terrain,x,z,world){
   const edits=yield* editSnapshot(world,x,z);
+  const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const islands=terrain.nearby(x,z,radius)
-    .map(island=>({island,distance:Math.hypot(island.x-x,island.z-z)}))
+    .map(island=>{
+      const distance=Math.hypot(island.x-x,island.z-z);
+      const extent=adaptiveSource?Math.max(island.rx,island.rz):0;
+      return {island,distance,priority:distance-extent};
+    })
     .filter(row=>row.distance<radius)
-    .sort((a,b)=>a.distance-b.distance).slice(0,14);
-  const rows=[],claimed=new Set();
+    .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
+  const rows=[],claimed=new Map();
   let count=0;
   // Include nearby authored voxel construction outside natural silhouettes.
   // Leave most of the bank available for the islands themselves.
@@ -241,39 +263,53 @@ function* prepareAtlas(terrain,x,z,world){
     if(count+vertices>maxVertices/3)continue;
     count+=vertices;
     rows.push(...tile);
-    claimed.add(key);
+    claimed.set(key,1);
   }
   for(const {island,distance} of islands){
     if(count>=maxVertices)break;
     const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
+    const adaptive=adaptiveSource&&!island.monumental;
     const tiers=island.monumental?[[8,12],[16,24],[16,32],[16,48]]:
-      distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
-    for(const [step,forestSpacing] of tiers){
+      adaptive&&distance<160?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],
+        [16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]]:
+        distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
+    const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
+    for(const [step,forestSpacing,detailRadius=0] of tiers){
       let groupCount=0;
       const group=[],admitted=[];
+      const stepAt=adaptive?(cx,cz)=>{
+        const key=cx+','+cz;
+        if(claimed.has(key))return claimed.get(key);
+        if(edits.has(key))return 1;
+        if(!detailRadius)return step;
+        const proximity=Math.hypot(cx*16+8-detailX,cz*16+8-detailZ);
+        if(proximity<=detailRadius)return 4;
+        return proximity<=detailRadius+24?Math.min(8,step):step;
+      }:undefined;
       for(const {cx,cz} of tiles){
         const modified=edits.has(cx+','+cz);
         // Preserve the whole silhouette of a monumental island. Economize
         // on side stripes and represent each patch with a real native tree.
         const foliageGrid=modified?0:forestSpacing;
-        const tile=yield* chunkMesh(terrain,cx,cz,modified?1:step,edits,-1,foliageGrid);
-        if(!modified&&!island.monumental&&Math.hypot(cx*16+8-x,cz*16+8-z)<=handoffRadius){
+        const tileStep=modified?1:stepAt?.(cx,cz)??step;
+        const tile=yield* chunkMesh(terrain,cx,cz,tileStep,edits,{foliageGrid,stepAt});
+        if(!modified&&!foliageGrid&&Math.hypot(cx*16+8-x,cz*16+8-z)<=handoffRadius){
           const covered=tile.reduce((mask,row)=>mask|1<<(row.section-1),0);
           const missing=terrain.sectionMask(cx,cz)&~covered;
           if(missing){
             // A coarse column can miss a thin ledge or the only voxel in a
             // section. Keep those owners from disappearing at handoff.
             yield;
-            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,missing,foliageGrid)));
+            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,{sectionMask:missing})));
           }
         }
         groupCount+=tile.reduce((sum,row)=>sum+row.values.length/9,0);
         yield;
         if(count+groupCount>maxVertices)break;
-        if(tile.length){group.push(...tile);admitted.push(cx+','+cz);}
+        if(tile.length){group.push(...tile);admitted.push([cx+','+cz,tileStep]);}
       }
       if(count+groupCount>maxVertices)continue;
-      for(const key of admitted)claimed.add(key);
+      for(const [key,tileStep] of admitted)claimed.set(key,tileStep);
       rows.push(...group);count+=groupCount;
       if(group.length)yield rows;
       break;

@@ -18,6 +18,23 @@ import {validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
 import {MOUNTAIN_V8_MATERIAL as M} from '../src/manual-biomes/mountain-v8-materials.mjs';
 import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from '../src/veilreach/flight-stream.mjs';
 
+function terrainTops(mesh){
+  const surfaces=[];
+  for(let i=0;i<mesh.length;i+=54){
+    const tag=mesh[i+8]-VEILREACH_DISTANCE_OFFSET;
+    if(tag===4||tag===18)continue;
+    const face=[0,9,18,27,36,45].map(j=>[mesh[i+j],mesh[i+j+1],mesh[i+j+2]]);
+    const [a,b,c]=face,y=a[1];
+    if(!face.every(cell=>cell[1]===y))continue;
+    const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
+    if(up<=0)continue;
+    const xs=face.map(cell=>cell[0]),zs=face.map(cell=>cell[2]);
+    surfaces.push({y,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)});
+  }
+  return surfaces;
+}
+const topContains=({x0,x1,z0,z1},x,z)=>x>=x0&&x<x1&&z>=z0&&z<z1;
+
 test('signed distant regions grow reproducible clusters and living surfaces',()=>{
   const families=new Set();
   for(const seed of [179,-77,2026]){
@@ -105,6 +122,18 @@ test('Veilreach v2 builds distinct landforms and bounded distant monumental terr
     north=Math.min(north,mesh[i+2]);south=Math.max(south,mesh[i+2]);
   }
   assert.ok(Math.max(east-west,south-north)>=230,'the tested monumental terrain is visible at distance');
+  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+test('Veilreach v2 preserves the approaching Crown surface under atlas pressure',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const mesh=farSkyMesh(terrain,16,16),tops=terrainTops(mesh);
+  for(const [x,z] of [[47,26],[57,39],[63,39],[64,30],[66,51],[69,13],[74,49],[77,26]]){
+    const roof=tops.filter(face=>topContains(face,x+.5,z+.5))
+      .reduce((max,face)=>Math.max(max,face.y),-Infinity);
+    assert.ok(Math.abs(roof-(terrain.topAt(x,z)+1))<=6,
+      'nearby distant terrain must retain the physical contour at '+x+','+z);
+  }
   assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 
@@ -319,18 +348,8 @@ test('signed distant terrain keeps mined and placed blocks authoritative after e
   assert.ok(world.set(...standalone,BLOCK.STONE));
   const restored=inspectM2WorldExport(exportM2World(world)).world;
   const mesh=farSkyMesh(terrain,x,z,[],restored);
-  const hasTop=(px,py,pz)=>{
-    for(let i=0;i<mesh.length;i+=54){
-      const face=[0,9,18,27,36,45].map(j=>[mesh[i+j],mesh[i+j+1],mesh[i+j+2]]);
-      if(!face.every(cell=>cell[1]===py))continue;
-      const [a,b,c]=face;
-      const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
-      const xs=face.map(cell=>cell[0]),zs=face.map(cell=>cell[2]);
-      if(up>0&&px>=Math.min(...xs)&&px<Math.max(...xs)&&pz>=Math.min(...zs)&&pz<Math.max(...zs))
-        return true;
-    }
-    return false;
-  };
+  const tops=terrainTops(mesh);
+  const hasTop=(px,py,pz)=>tops.some(face=>face.y===py&&topContains(face,px,pz));
   assert.ok(!hasTop(x+.5,y+1,z+.5),'the mined surface stays absent');
   assert.ok(hasTop(x+.5,y,z+.5),'the block below the mined surface is exposed');
   assert.ok(hasTop(x+.5,y+5,z+.5),'the placed block remains visible');

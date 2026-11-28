@@ -391,24 +391,26 @@ export function createSkylands(seed,version=VEILREACH_SOURCE_V1){
       cell:key.split(',').map(Number),id:value.id,owner:value.owner
     }));
   }
-  function treeRepresentative(owner,spacing){
-    if(!owner.startsWith('tree:'))return false;
-    const [x,z]=owner.slice(5).split(',').map(Number);
+  function treeSample(x,z,spacing){
     const minX=Math.floor(x/spacing)*spacing,minZ=Math.floor(z/spacing)*spacing;
-    const selected=remember(forestSamples,`${minX},${minZ},${spacing}`,512,()=>{
-      let closest=Infinity,key=null;
+    return remember(forestSamples,`${minX},${minZ},${spacing}`,512,()=>{
+      let closest=Infinity,selected=null;
       for(let gx=Math.floor(minX/5);gx<=Math.floor((minX+spacing-1)/5);gx++)
         for(let gz=Math.floor(minZ/5);gz<=Math.floor((minZ+spacing-1)/5);gz++){
           const tree=treePlan(gx,gz);
           if(!tree?.branch.length||tree.x<minX||tree.x>=minX+spacing||tree.z<minZ||tree.z>=minZ+spacing)continue;
           const distance=(tree.x-minX-spacing/2)**2+(tree.z-minZ-spacing/2)**2;
-          if(distance<closest){closest=distance;key=tree.key;}
+          if(distance<closest){closest=distance;selected={x:tree.x,z:tree.z,top:tree.top,key:tree.key};}
         }
-      return key;
+      return selected;
     });
-    return owner===selected;
   }
-  return Object.freeze({region,nearby,shapeAt,rockMaterial:geology,rock,rockSpan,vegetationCells,treeRepresentative,sectionMask,supportedCells,
+  function treeRepresentative(owner,spacing){
+    if(!owner.startsWith('tree:'))return false;
+    const [x,z]=owner.slice(5).split(',').map(Number);
+    return owner===treeSample(x,z,spacing)?.key;
+  }
+  return Object.freeze({version,region,nearby,shapeAt,rockMaterial:geology,rock,rockSpan,vegetationCells,treeSample,treeRepresentative,sectionMask,supportedCells,
     topAt(x,z){return at(x,z)[0]?.top??null;},
     get(x,y,z){
       if(y<naturalMinY||y>naturalMaxY)return air;
