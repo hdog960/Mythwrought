@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [webkit]
+        engine: [chromium, webkit]
     env:
       PHYSICS_SOURCE_HEAD: dded82d05e96d73cee81db303fb933d8f8a3a21d
       PHYSICS_BROWSER: ${{ matrix.engine }}
@@ -37,14 +37,6 @@ jobs:
           python3 -m http.server 4173 >/tmp/physics-site.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node tests/movement12-mobile-final-browser.mjs
-      - name: Existing landscape movement and two-thumb acceptance
-        if: ${{ !cancelled() && matrix.engine == 'chromium' }}
-        run: |
-          python3 -m http.server 4173 >/tmp/physics-controls-site.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-          node tests/movement-browser.mjs
-          node tests/touch-browser.mjs
-          node tests/layout-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
