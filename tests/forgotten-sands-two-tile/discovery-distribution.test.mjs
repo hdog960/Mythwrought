@@ -15,10 +15,10 @@ const [P, V] = await Promise.all(['manual-biomes/profile-world.mjs', 'voxel.mjs'
 const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const worldAt = seed => new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
 
-function finish(world, tx, tz, limit) {
+function finish(world, tx, tz, limit, catalog = 'original') {
   let cursor = null, probes = 0;
   do {
-    const step = surveyDesertDiscoveryTile(world, tx, tz, { cursor, limit });
+    const step = surveyDesertDiscoveryTile(world, tx, tz, { cursor, limit, catalog });
     assert.ok(step.probes <= limit);
     probes += step.probes;
     assert.ok(probes <= 512);
@@ -68,4 +68,29 @@ test('signed Desert world seeds reproduce sparse, walkable discovery tiers acros
     cohort.push({ seed, tiles: 49, ...counts });
   }
   console.log('DESERT DISCOVERY DISTRIBUTION ' + JSON.stringify({ placements, cohort }));
+});
+
+test('the versioned celestial catalog places all four named families with bounded replay', () => {
+  const catalog = 'celestial', results = [];
+  for (const [seed, tx, tz, name, origin, probes] of [
+    [42, 16, -3, 'Three-Moon Observatory', [2119, 11, -316], 5],
+    [42, 3, -2, 'Hollow Sun', [427, 6, -150], 459],
+    [42, 5, 1, 'Singing Spires', [707, 8, 162], 5],
+    [-743, 15, -7, 'Serpent Altars', [2003, 10, -866], 10]
+  ]) {
+    const found = finish(worldAt(seed), tx, tz, 64, catalog);
+    assert.equal(found.state, 'admitted');
+    assert.equal(found.tier, 'medium');
+    assert.equal(found.plan.name, name);
+    assert.deepEqual(found.plan.origin, origin);
+    assert.equal(found.probes, probes);
+    assert.match(found.identity, /^desert-discovery-tile-v2:/);
+    assert.deepEqual(finish(worldAt(seed), tx, tz, 7, catalog), found);
+    results.push({ seed, tile: [tx, tz], name, origin, probes, ...found.walk });
+  }
+  const world = worldAt(42), pending = surveyDesertDiscoveryTile(world, 3, -2, { catalog, limit: 1 });
+  assert.ok(pending.cursor);
+  assert.throws(() => surveyDesertDiscoveryTile(world, 3, -2, { cursor: pending.cursor }), /Stale Desert discovery cursor/);
+  assert.equal(finish(world, 3, -2, 64).plan.name, 'Three-Moon Observatory');
+  console.log('DESERT CELESTIAL DISCOVERY CATALOG ' + JSON.stringify(results));
 });

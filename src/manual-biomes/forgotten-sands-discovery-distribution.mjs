@@ -4,10 +4,16 @@ import { v6BiomeAt } from './v6-balanced-biomes.mjs';
 import { openDesertDiscoveryWitness, surveyDesertDiscovery } from './forgotten-sands-small-discoveries.mjs';
 import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from './forgotten-sands-three-moon-observatory.mjs';
 import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from './forgotten-sands-worldwyrm.mjs';
+import { openHollowSunWitness, surveyHollowSun } from './forgotten-sands-hollow-sun.mjs';
+import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from './forgotten-sands-celestial-forms.mjs';
 
 export const DESERT_DISCOVERY_TILE_SIZE = 128;
 const margin = 20, width = DESERT_DISCOVERY_TILE_SIZE - margin * 2;
 const maxProbes = 512;
+const observatory = { survey: surveyThreeMoonObservatory, open: openThreeMoonObservatoryWitness };
+const celestial = [observatory, { survey: surveyHollowSun, open: openHollowSunWitness },
+  { survey: (world, site) => surveyDesertCelestialForm(world, { ...site, family: 'singing-spires' }), open: openDesertCelestialFormWitness },
+  { survey: (world, site) => surveyDesertCelestialForm(world, { ...site, family: 'serpent-altars' }), open: openDesertCelestialFormWitness }];
 
 function tileHash(seed, tx, tz) {
   let hash = Math.imul(seed, 0x9e3779b1) ^ Math.imul(tx, 0x7feb352d) ^ Math.imul(tz, 0x846ca68b);
@@ -30,15 +36,18 @@ function walkRoute(world, route, axis) {
   return frames < 400 && actor.onGround && Math.abs(actor.feet - end[1]) < .16 && Math.abs(goal - along()) < .5 ? frames : 0;
 }
 
-export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit = 32 } = {}) {
+export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, catalog = 'original' } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 7800 ||
       !Number.isInteger(limit) || limit < 1 || limit > 64 || world.edits.size !== 0 ||
+      !['original', 'celestial'].includes(catalog) ||
       typeof world.generationProfile?.generator !== 'string' || typeof world.desertGroundSourceVersion !== 'string') {
     throw new TypeError('Expected a bounded unedited Desert source');
   }
-  const identity = ['desert-discovery-tile-v1', world.desertGroundSourceVersion, world.generationProfile.generator, world.seed, tx, tz].join(':');
+  const version = catalog === 'celestial' ? 'desert-discovery-tile-v2' : 'desert-discovery-tile-v1';
+  const identity = [version, world.desertGroundSourceVersion, world.generationProfile.generator, world.seed, tx, tz].join(':');
   const hash = tileHash(world.seed, tx, tz), ticket = hash % 100;
   const tier = ticket < 2 ? 'colossal' : ticket < 12 ? 'medium' : ticket < 37 ? 'small' : 'wilderness';
+  const medium = catalog === 'celestial' ? celestial[(hash >>> 20) & 3] : observatory;
   const start = cursor?.next ?? 0;
   if (cursor && (cursor.identity !== identity || !Number.isInteger(start) || start < 0 || start >= maxProbes || tier === 'wilderness')) {
     throw new TypeError('Stale Desert discovery cursor');
@@ -56,10 +65,10 @@ export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit 
     const family = (hash >>> 16) % 2 === 0 ? 'exposed-fossil' : 'buried-fragment';
     const site = { x, z, axis, family };
     const plan = tier === 'colossal' ? surveyDesertWorldwyrm(world, site) :
-      tier === 'medium' ? surveyThreeMoonObservatory(world, site) : surveyDesertDiscovery(world, site);
+      tier === 'medium' ? medium.survey(world, site) : surveyDesertDiscovery(world, site);
     if (!plan) continue;
     const witness = tier === 'colossal' ? openDesertWorldwyrmWitness(world, plan) :
-      tier === 'medium' ? openThreeMoonObservatoryWitness(world, plan) : openDesertDiscoveryWitness(world, plan);
+      tier === 'medium' ? medium.open(world, plan) : openDesertDiscoveryWitness(world, plan);
     const route = plan.route ?? plan.approach, bearing = plan.axis ?? 'z';
     const forward = walkRoute(witness, route, bearing);
     if (!forward) continue;
