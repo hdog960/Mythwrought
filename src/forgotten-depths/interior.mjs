@@ -1,0 +1,68 @@
+// FD5 preliminary interior voxel features and FD2/FD4 gate sockets. Detached read-only proposal; no live authority.
+const CELL=Object.freeze({outside:0,masonry:1,air:2});
+function roomFeature(room,x,y,z){
+ const u=x-room.x,v=z-room.z,w=y-room.y,a=Math.abs(u),b=Math.abs(v);
+ if(a<4||b<4||a>room.half-2||b>room.half-2||w<1||w>8)return false;
+ switch(room.role){
+ case "archive":return (a===room.half-2&&b>=4&&b<=6&&w<=5)||(b===room.half-2&&a>=4&&a<=6&&w<=5);
+ case "crypt":return ((a===5||a===7)&&b>=4&&b<=6&&w<=2);
+ case "workshop":return (a>=5&&a<=7&&b===5&&w<=2)||(a===7&&b===6&&w<=4);
+ case "sanctuary":case "boss":case "hub":return (a===6&&b===6&&w<=7)||(a>=5&&a<=7&&b===6&&w===7);
+ case "guardroom":case "treasury":return a>=5&&a<=6&&b>=5&&b<=6&&w<=3;
+ default:return false;
+ }
+}
+
+export function furnishDungeon(base){
+ if(!base||base.version!==1||typeof base.cell!=="function"||!Array.isArray(base.rooms)||!Array.isArray(base.stairs)||!Array.isArray(base.corridors))throw Error("invalid geometry");
+ const gates=[],byCell=new Map(),roomSlots=new Map(),b=base.reservation;
+ const key=(x,y,z)=>`${x},${y},${z}`;
+ for(const q of base.rooms)roomSlots.set(`${q.floor},${q.x},${q.z}`,q);
+ function add(id,kind,keyId,cells){
+  if(gates.some(g=>g.id===id)||cells.length>16)throw Error("invalid gate");
+  const frozen=Object.freeze(cells.map(p=>Object.freeze(p)));
+  for(const p of frozen){const k=key(...p);if(byCell.has(k)||base.cell(...p)!==CELL.air)throw Error("gate socket not clear");byCell.set(k,id);}
+  gates.push(Object.freeze({id,kind,keyId,cells:frozen}));
+ }
+ for(const e of base.corridors){if(e.kind!=="hidden")continue;const [x,y,z]=e.gate,c=[];for(let dy=0;dy<4;dy++)for(let side=-1;side<=1;side++)c.push([x+(e.axis==="z"?side:0),y+dy,z+(e.axis==="x"?side:0)]);add(e.id,"concealed-door",null,c);}
+ for(const s of base.stairs){const c=[];for(let i=9;i<=11;i++)for(let side=-1;side<=1;side++)c.push([s.x-7+i,s.y+12,s.z+side]);add(s.id,"stair-hatch",s.keyId,c);}
+ const gateIds=new Set(gates.map(g=>g.id));
+ function view(openIds=[]){
+  if(!Array.isArray(openIds)||openIds.length>gates.length||new Set(openIds).size!==openIds.length||openIds.some(id=>!gateIds.has(id)))throw Error("unknown or duplicate gate");
+  const open=new Set(openIds);
+  function classify(x,y,z){
+   const original=base.cell(x,y,z);if(original===CELL.outside)return "outside";
+   if(original===CELL.masonry)return "protected-masonry";
+   const gate=byCell.get(key(x,y,z));if(gate&&!open.has(gate))return "closed-gate";
+   const f=Math.floor((b.y1-y)/12),cx=b.x0+16+30*Math.round((x-b.x0-16)/30),cz=b.z0+16+30*Math.round((z-b.z0-16)/30);
+   const room=roomSlots.get(`${f},${cx},${cz}`);
+   if(room&&roomFeature(room,x,y,z))return "ordinary-interior";
+   return "interior-air";
+  }
+  function cell(x,y,z){const c=classify(x,y,z);return c==="outside"?CELL.outside:c==="interior-air"?CELL.air:CELL.masonry;}
+  function page(cx,cz,sy){
+   const p=base.page(cx,cz,sy);
+   for(let i=0;i<p.length;i++)if(p[i]===CELL.air){const x=cx*16+i%16,y=sy*16-3+Math.floor(i/256),z=cz*16+Math.floor(i%256/16);p[i]=cell(x,y,z);}
+   return p;
+  }
+  // Proposal only: ordinary construction and player-owned cells go to original authority.
+  function edit(x,y,z,action,playerOwned=false){
+   if(!["mine","place","damage"].includes(action))return "defer";
+   const c=classify(x,y,z);if(c==="protected-masonry"||c==="closed-gate")return "deny";
+   if(playerOwned||c==="ordinary-interior"||c==="interior-air")return "delegate";
+   return "defer";
+  }
+  return Object.freeze({cell,page,classify,edit});
+ }
+ return Object.freeze({gates:Object.freeze(gates),view});
+}
+
+export function verifyGatePlanes(base,furnished){
+ const closed=furnished.view(),open=furnished.view(furnished.gates.map(g=>g.id));let checked=0,planes=0;
+ for(const g of furnished.gates)for(const p of g.cells){if(closed.cell(...p)!==CELL.masonry||open.cell(...p)!==CELL.air||closed.edit(...p,"mine")!=="deny"||open.edit(...p,"place")!=="delegate")throw Error("gate parity");checked++;}
+ for(const s of base.stairs){
+  const q=base.rooms.find(r=>r.id===s.upper),y=q.y;
+  for(let x=q.outer.x0;x<=q.outer.x1;x++)for(let z=q.outer.z0;z<=q.outer.z1;z++){if(closed.cell(x,y,z)!==CELL.masonry)throw Error("closed stair plane bypass");planes++;}
+ }
+ return {gates:furnished.gates.length,checked,planes};
+}
