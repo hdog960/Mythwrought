@@ -13,8 +13,10 @@ import { surveyWildsMonumentTile } from '../../src/manual-biomes/enchanted-wilds
 
 const root = process.cwd(), out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'wilds-original-landmark-walk');
 const workerMode = process.argv.includes('--worker');
+const mining = process.argv.includes('--mine');
 const procedural = workerMode || process.argv.includes('--monuments');
 const monuments = procedural || process.argv.includes('--observatory');
+assert.ok(!mining || !monuments, 'Choose one Wilds fixture');
 const seed = monuments ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
 function findSite(tx, tz, id) {
   let cursor = null;
@@ -37,7 +39,13 @@ function walkSite(world, landmark) {
   return { name: landmark.name, origin: landmark.origin, route,
     direction: directions[landmark.turn], cell: landmark.cells[0] };
 }
-const sites = monuments ? [] : [
+const miningSite = { name: 'Runestone Circle', camera: [-137, 10, -726], cell: [-137, 10, -723], id: 400 };
+if (mining) {
+  const landmark = source.wildsSource.landmark(-9, -46);
+  assert.equal(landmark.name, miningSite.name);
+  assert.ok(landmark.cells.some(row => row.every((value, index) => value === [...miningSite.cell, miningSite.id][index])));
+}
+const sites = monuments || mining ? [] : [
   [-25, -778], [-135, -726], [-136, -697], [-139, -584], [-10, -583], [154, -570]
 ].map(([x, z]) => walkSite(source, source.wildsSource.landmark(Math.floor(x / 16), Math.floor(z / 16))));
 if (monuments) {
@@ -139,6 +147,52 @@ try {
     return pose();
   }
   const results = [];
+  let mined;
+  if (mining) {
+    const { name, camera, cell, id } = miningSite;
+    async function readStage() {
+      return page.evaluate(cell => {
+        const canvas = document.querySelector('#scene'), d = canvas.dataset;
+        return { id: window.__mythwroughtTest.block(...cell), batches: Number(d.meshEditBatches),
+          owners: Number(d.loadedChunks), vertices: Number(d.renderedMeshVertices), editOwners: d.lastEditedChunks.split(';').filter(Boolean),
+          error: canvas.getContext('webgl2').getError(), worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
+      }, cell);
+    }
+    await page.evaluate(({ camera, cell }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(...cell);
+    }, miningSite);
+    const ready = await page.waitForFunction(({ camera: [x, , z], cell }) => {
+      const d = document.querySelector('#scene').dataset;
+      return d.chunkCenter?.startsWith(Math.floor(x / 16) + ',' + Math.floor(z / 16)) && Number(d.pendingChunks) === 0 &&
+        Number(d.loadedChunks) === 25 && d.targetBlock === cell.join(',');
+    }, miningSite, { timeout: 30000 });
+    await ready.dispose();
+    const before = await readStage();
+    assert.equal(before.id, id);
+    await page.screenshot({ path: resolve(out, 'runestone-before.png') });
+    await page.locator('#dig').click();
+    const changed = await page.waitForFunction(({ cell, batches }) => window.__mythwroughtTest.block(...cell) === 0 &&
+      Number(document.querySelector('#scene').dataset.meshEditBatches) > batches, { cell, batches: before.batches });
+    await changed.dispose();
+    const removed = await readStage();
+    assert.notEqual(removed.vertices, before.vertices);
+    assert.ok(removed.editOwners.includes(Math.floor(cell[0] / 16) + ',' + Math.floor(cell[2] / 16)));
+    await page.screenshot({ path: resolve(out, 'runestone-mined.png') });
+    await page.evaluate(({ cell, id }) => window.__mythwroughtTest.placeFixture(...cell, id), miningSite);
+    const repaired = await page.waitForFunction(({ cell, id, batches }) => window.__mythwroughtTest.block(...cell) === id &&
+      Number(document.querySelector('#scene').dataset.meshEditBatches) > batches, { cell, id, batches: removed.batches });
+    await repaired.dispose();
+    const restored = await readStage();
+    assert.equal(restored.vertices, before.vertices);
+    for (const stage of [before, removed, restored]) {
+      assert.equal(stage.owners, 25);
+      assert.equal(stage.error, 0);
+      assert.deepEqual(stage.worldKeys, []);
+    }
+    mined = { name, camera, cell, before, removed, restored };
+  }
   for (const site of sites) {
     const from = await page.evaluate(({ route, direction: [dx, dz] }) => {
       const api = window.__mythwroughtTest;
@@ -168,7 +222,7 @@ try {
     results.push({ name: site.name, from, end, returned, file, sha256: createHash('sha256').update(image).digest('hex'), ...settled });
   }
   assert.deepEqual(errors, []);
-  const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport, diagnostics, results };
+  const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport, mined, diagnostics, results };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } finally {
