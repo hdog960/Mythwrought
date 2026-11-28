@@ -1045,10 +1045,12 @@ Object.assign(CATALOG,{
     ]
   ]
 });
+import {FD_BOSSES,bossArchetype} from './bosses.mjs';
+CATALOG['boss-rooms']=FD_BOSSES.map(b=>[b.id,b.boxes]);
 export function structureFor(room,id){
- const category=["hub","boss"].includes(room.role)?"grand-halls":room.role==="optional-wing"?"prisons":room.role==="archive"?"libraries":["descent","landing"].includes(room.role)?"vertical-rooms":room.role==="crypt"?"crypts":room.role==="workshop"?"workshops":room.role==="treasury"?"treasure-rooms":null;if(!category)return null;
+ const category=room.role==="boss"?"boss-rooms":room.role==="hub"?"grand-halls":room.role==="optional-wing"?"prisons":room.role==="archive"?"libraries":["descent","landing"].includes(room.role)?"vertical-rooms":room.role==="crypt"?"crypts":room.role==="workshop"?"workshops":room.role==="treasury"?"treasure-rooms":null;if(!category)return null;
  let hash=2166136261;for(const c of `${id}/${room.id}/monument-v1`)hash=Math.imul(hash^c.charCodeAt(0),16777619);
- const n=hash>>>0;if(n%3===0)return null;const [name,boxes]=CATALOG[category][Math.floor(n/3)%4];
+ const n=hash>>>0;if(category!=="boss-rooms"&&n%3===0)return null;const [name,boxes]=category==="boss-rooms"?CATALOG[category].find(([name])=>name===bossArchetype(id).id):CATALOG[category][Math.floor(n/3)%4];
  return Object.freeze({id:`fd-structure-v1:${category}:${name}`,category,boxes:Object.freeze(boxes.map(b=>Object.freeze([...b])))});
 }
 export function structureCell(room,structure,x,y,z){
