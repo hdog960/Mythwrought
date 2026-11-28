@@ -14,3 +14,5 @@
 .pm-panel .pm-node[data-state=mastered]{border-color:#69f7d1;background:#22544f;color:#e6fff8}
 .pm-panel .pm-node[aria-pressed=true]{outline:2px solid #fff1a6;outline-offset:2px}
 .pm-node-detail{display:block;margin-top:3px}.pm-node-lock{color:#f9c6a4}
+
+.pm-feedback{margin:0;padding:5px 8px;border:1px solid #8d7954;border-radius:6px;color:#ffe9ac;background:#302940;font-size:12px;max-height:3.5em;overflow:auto;flex-shrink:0}.pm-feedback[hidden]{display:none}

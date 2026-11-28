@@ -20,7 +20,7 @@ export function createFixtureSkillSession({scope,ledger,readContext,storageFor,d
       const c=context();if(c.writable!==true||c.mode!=='survival'||c.inCombat!==false||c.hostileEngagement!==false)return false;
       return base.compareExchange(expected,next);}};
     const {engine}=createProtectedFixtureSpecialization({scope,definition,typedEffects,readContext:context,readLevel:()=>experienceProgress(snapshot.progress.xp[id]).level,storage});
-    trees.set(id,{tree,engine,descriptors:compiled.descriptors});engines.set(id,engine);
+    trees.set(id,{tree,engine,descriptors:compiled.descriptors,pointInterval:3});engines.set(id,engine);
   }
   const internal=createSkillView({ledger:{read},trees});
   const actions=createFixtureSkillActions({scope,readContext:context,readView:id=>internal.read(getSkill(id)?.category,id),engines});
