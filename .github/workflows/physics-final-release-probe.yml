@@ -1,0 +1,130 @@
+name: Physics final release targeted qualification
+on:
+  push:
+    branches: [probe/physics-final-release-20261128]
+permissions:
+  contents: read
+env:
+  PHYSICS_PACKAGE_HEAD: 5f92d3beffcd84df6addeb2c74d0d88e79d80d51
+  PHYSICS_PRIOR_HEAD: aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7
+jobs:
+  installed-upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7
+          path: prior-production
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Authenticate exact candidate and prior source, affected native and cache only
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-final-release-probe.yml'
+          test "$(git -C prior-production rev-parse HEAD)" = "$PHYSICS_PRIOR_HEAD"
+          node scripts/ci/build-stage-cache-manifest.mjs --check
+          (cd prior-production && node scripts/ci/build-stage-cache-manifest.mjs --check)
+          node --check tests/movement12-installed-upgrade-browser.mjs
+          node --test tests/app-update.test.mjs tests/compact-menu.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/ci/nonblock-cache-manifest.test.mjs
+      - name: Install pinned actual browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Exact installed previous release rollback and offline upgrade
+        env:
+          PHYSICS_PREVIOUS_ROOT: prior-production
+        run: node tests/movement12-installed-upgrade-browser.mjs
+  m5-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Authenticate source and corrected offline fixture
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-final-release-probe.yml'
+          node scripts/ci/build-stage-cache-manifest.mjs --check
+          node --check scripts/ci/manual-biomes-m5-offline-pwa-webgl2.mjs
+      - name: Install pinned actual browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Actual network-disabled smallest mobile layout
+        env:
+          M5_VIEWPORT: 667x375
+        run: node scripts/ci/manual-biomes-m5-offline-pwa-webgl2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physics-final-m5-offline
+          path: artifacts/m5-offline-667x375/
+          if-no-files-found: warn
+  recorder-attribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@v4
+        with:
+          ref: aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7
+          path: prior-production
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Authenticate unchanged recorder and exact candidate
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-final-release-probe.yml'
+          test "$(git -C prior-production rev-parse HEAD)" = "$PHYSICS_PRIOR_HEAD"
+          cmp src/gameplay-recorder.mjs prior-production/src/gameplay-recorder.mjs
+          cmp tests/gameplay-recorder-browser.mjs prior-production/tests/gameplay-recorder-browser.mjs
+      - name: Install pinned browser and genuine media decoder
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: One focused candidate capture; prior exact control only if still failing
+        run: |
+          set -e
+          run_capture() (
+            cd "$1"
+            python3 -m http.server 4173 >/tmp/physics-recorder-"$2".log 2>&1 &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+            for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+            curl -fsS http://127.0.0.1:4173/ >/dev/null
+            node tests/gameplay-recorder-browser.mjs
+          )
+          set +e
+          run_capture . candidate
+          candidate=$?
+          baseline=not-needed
+          if [ "$candidate" -ne 0 ]; then
+            run_capture prior-production prior
+            baseline=$?
+          fi
+          set -e
+          mkdir -p artifacts/gameplay-recorder
+          printf 'candidate=%s\nbaseline=%s\n' "$candidate" "$baseline" | tee artifacts/gameplay-recorder/comparison.txt
+          test "$candidate" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physics-final-recorder-comparison
+          path: |
+            artifacts/gameplay-recorder/
+            prior-production/artifacts/gameplay-recorder/
+          if-no-files-found: warn
