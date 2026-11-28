@@ -55,3 +55,14 @@ test('actual world: ground commit stops before entering swimming or ladder conta
   assert.equal(q.status,'committed');assert.equal(q.partial,true);assert.ok(a.actor.x<2);
  }
 });
+
+test('ground actor commit rejects a previously visited region lost later in sweep',()=>{
+ const a=setup();a.actor.x=15.5;
+ for(let x=15;x<=18;x++)for(let z=-1;z<=1;z++)assert.equal(a.world.set(x,199,z,BLOCK.STONE),true);
+ const origin=15.5;let firstKeys,late=false;
+ const q=createGroundDodgeCommit({...a.opts,regionReady:(from,to,keys)=>{
+  firstKeys??=new Set(keys);if(to.x>16.4)late=true;
+  return !(late&&keys.some(k=>firstKeys.has(k)));
+ }})({x:1.5,z:0});
+ assert.equal(q.reason,'region-unverified');assert.equal(a.actor.x,origin);
+});
