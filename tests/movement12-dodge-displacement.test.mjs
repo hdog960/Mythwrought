@@ -38,3 +38,13 @@ test('diagonal path is bounded and deterministic',()=>{
  assert.ok(r.queries<=2+4*Math.ceil(Math.hypot(2,2)/.05));
  assert.equal(collides(a.world,r.pose.x,r.pose.feet,r.pose.z),false);
 });
+
+test('ground dodge rejects airborne clearance within the old stair support probe',()=>{
+ const a=fixture();a.start.feet=1.04;
+ assert.equal(collides(a.world,a.start.x,a.start.feet-.065,a.start.z),true);
+ assert.equal(collides(a.world,a.start.x,a.start.feet-.002,a.start.z),false);
+ const r=resolve(a);assert.equal(r.reason,'unsupported');assert.equal(r.status,'blocked');assert.equal(r.displacement.x,0);
+});
+test('near-exact contact after normal shaped stepping permits ground dodge',()=>{
+ const a=fixture();a.start.feet=1.0006;assert.equal(resolve(a).status,'accepted');
+});

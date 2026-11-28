@@ -22,11 +22,13 @@ export function resolveDodgeDisplacement({world,start,desired,regionReady,geomet
     if(geometryReady(a,b)!==true)return 'geometry-unverified';
     queries++;
     if(collides(world,b.x,b.feet,b.z))return 'collision';
+    // Match the original controller's near-contact grounded probe (.002),
+    // not its wider stair-search support probe (.065).
     // No automatic stepping, jumping or crossing unsupported ledges. Walking
     // retains its original step/ground behavior; Combat may request a new mode
     // only after Movement and creator approve it.
     queries++;
-    if(!collides(world,b.x,b.feet-.065,b.z))return 'unsupported';
+    if(!collides(world,b.x,b.feet-.002,b.z))return 'unsupported';
     return 'clear';
   }
   try{
