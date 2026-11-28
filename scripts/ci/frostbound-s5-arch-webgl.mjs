@@ -13,14 +13,15 @@ import { surveyFrozenWorldwyrm } from '../../src/frostbound/s8-frozen-worldwyrm.
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), seed = 179, x = -97, z = 364, axis = 'z';
-const bridge = process.argv.includes('--bridge'), stones = process.argv.includes('--stones');
+const gameplay = process.argv.includes('--bridge-gameplay');
+const bridge = gameplay || process.argv.includes('--bridge'), stones = process.argv.includes('--stones');
 const worldwyrm = process.argv.includes('--worldwyrm');
 assert.ok([bridge, stones, worldwyrm].filter(Boolean).length <= 1, 'Choose one Frostbound formation');
 const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : worldwyrm ? 'frozen-worldwyrm' : 'glacier-arch';
 const site = { x: -154, z: 332, axis: 'z', span: 9 };
 const stonesSite = { x: 155, z: 481, axis: 'x' };
 const worldwyrmSite = { x: -137, z: 340, axis: 'x' };
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', bridge ? 'frostbound-s7-bridge' :
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', gameplay ? 'frostbound-s11-bridge-gameplay' : bridge ? 'frostbound-s7-bridge' :
   stones ? 'frostbound-s6-stones' : worldwyrm ? 'frostbound-s8-worldwyrm' : 'frostbound-s5-arch');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -39,12 +40,17 @@ const injected = "import { FrostboundSixRegionsCandidate } from './frostbound/s4
   "import { surveyGlacierBridge } from './frostbound/s7-glacier-bridge.mjs';\n" +
   "import { surveyWhisperingStones } from './frostbound/s6-whispering-stones.mjs';\n" +
   "import { surveyFrozenWorldwyrm } from './frostbound/s8-frozen-worldwyrm.mjs';\n" +
+  "import { VoxelWorld as IceVoxelWorld } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('${mode}')){
       const terrain=new FrostboundSixRegionsCandidate(${seed});
       const formation=${bridge ? `surveyGlacierBridge(terrain,${JSON.stringify(site)})` : stones ?
         `surveyWhisperingStones(terrain,${JSON.stringify(stonesSite)})` : worldwyrm ?
         `surveyFrozenWorldwyrm(terrain,${JSON.stringify(worldwyrmSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
-      storageReadOnly=true;return new Pack2LiveWorld(openFrostboundIceFormationWitness(terrain,formation));
+      const witness=openFrostboundIceFormationWitness(terrain,formation);
+      storageReadOnly=true;
+      return new Pack2LiveWorld(${gameplay}?Object.create(witness,{
+        get:{value:IceVoxelWorld.prototype.get},set:{value:IceVoxelWorld.prototype.set}
+      }):witness);
     }`);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml',
@@ -145,9 +151,54 @@ try {
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let edits;
+  if (gameplay) {
+    const camera = [-154, 11, 335], cell = [-154, 10, 333], bank = [-154, 10, 332];
+    async function aimAt(point) {
+      await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), point);
+      const result = await page.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+        point.join(','), { timeout: 10000 });
+      await result.dispose();
+    }
+    const stage = () => page.evaluate(cell => {
+      const api = window.__mythwroughtTest, canvas = document.querySelector('#scene'), d = canvas.dataset;
+      return { id: api.block(...cell), below: api.block(cell[0], cell[1] - 1, cell[2]),
+        owners: Number(d.loadedChunks), batches: Number(d.meshEditBatches), vertices: Number(d.renderedMeshVertices),
+        changedOwners: d.lastEditedChunks.split(';').filter(Boolean), error: canvas.getContext('webgl2').getError(),
+        worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
+    }, cell);
+    async function changed(id, prior) {
+      const result = await page.waitForFunction(({ cell, id, batches }) => window.__mythwroughtTest.block(...cell) === id &&
+        Number(document.querySelector('#scene').dataset.meshEditBatches) > batches,
+      { cell, id, batches: prior.batches }, { timeout: 15000 });
+      await result.dispose();
+      const next = await stage();
+      assert.equal(next.owners, 25);
+      assert.equal(next.error, 0);
+      assert.equal(next.below, 0);
+      assert.ok(next.changedOwners.includes('-10,20'));
+      assert.deepEqual(next.worldKeys, []);
+      return next;
+    }
+    await page.evaluate(camera => window.__mythwroughtTest.teleportCave(...camera), camera);
+    await aimAt(cell);
+    const intact = await stage();
+    assert.equal(intact.id, 275);
+    await page.locator('#dig').click();
+    const mined = await changed(0, intact);
+    assert.notEqual(mined.vertices, intact.vertices);
+    await aimAt(bank);
+    assert.equal(await page.locator('#scene').getAttribute('data-target-place'), cell.join(','));
+    await page.locator('#place').click();
+    const placed = await changed(3, mined);
+    await page.evaluate(cell => window.__mythwroughtTest.placeFixture(...cell, 275), cell);
+    const restored = await changed(275, placed);
+    assert.equal(restored.vertices, intact.vertices);
+    edits = { camera, cell, intact, mined, placed, restored };
+  }
   assert.deepEqual(errors, []);
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
-    diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256 };
+    diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
