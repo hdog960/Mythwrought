@@ -75,6 +75,7 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   const regen=ledger.advance(ms,denied==='exploration'?'exploration':'combat');if(!regen.ok){retired=true;ledger.close();scheduler.abortForLifecycle();return result(false,'resource-clock-fault');}
   return result(true,'advanced',next.events);
  });}
+ function restoreResource({resource,amount,at}={}){return exclusive(()=>{const denied=gate(true);if(denied&&denied!=='exploration')return result(false,denied);const v=ledger.snapshot();if(at!==v.clock||typeof ledger.credit!=='function')return result(false,'invalid-resource-tick');const q=ledger.credit({sequence:v.highest+1,expectedRevision:v.revision,resource,amount});return result(q.ok,q.reason);});}
  function guardCharge({actionId,cost,breakMs}={}){return exclusive(()=>{
   const denied=gate();if(denied)return result(false,denied);
   const s=scheduler.snapshot();
@@ -97,5 +98,5 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
  });}
  function finishAbility(id,recoveryMs){return exclusive(()=>{const g=gate();if(g)return result(false,g);const v=scheduler.finishCast(id,recoveryMs);return result(v.ok,v.reason,v.events);});}
  function reactToPoise(durationMs){return exclusive(()=>{const g=gate(true);if(g&&g!=='exploration')return result(false,g);const s=scheduler.snapshot();if(['stagger','incapacitated','dead'].includes(s.state))return result(false,'already-interrupted');hold=null;dodgeWindow=null;const v=scheduler.interrupt('stagger',durationMs);return result(v.ok,v.reason,v.events);});}
- return Object.freeze({state,request,requestDodge,dodgeDefense,startAttackHold,releaseAttackHold,cancelAttackHold,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{dodgeWindow=null;hold=null;const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
+ return Object.freeze({state,request,requestDodge,dodgeDefense,restoreResource,startAttackHold,releaseAttackHold,cancelAttackHold,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{dodgeWindow=null;hold=null;const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
 }

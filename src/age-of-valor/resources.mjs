@@ -19,6 +19,10 @@ export function createResourceLedger({maximum,initial,regeneration,delayMs,resto
   for(const k of keys)if(cost[k]>0){balance[k]-=cost[k];ready[k]=clock+delay[k];remainder[k]=0;}
   return result(true,'charged');
  }
+ function credit({sequence,expectedRevision,resource,amount}={}){
+  if(closed||!int(sequence,1,Number.MAX_SAFE_INTEGER)||sequence<=highest||expectedRevision!==revision||!keys.includes(resource)||!int(amount,1,8000000)||revision>=Number.MAX_SAFE_INTEGER)return result(false,'stale-or-invalid-credit');
+  highest=sequence;revision++;balance[resource]=Math.min(max[resource],balance[resource]+amount);if(balance[resource]===max[resource])remainder[resource]=0;return result(true,'credited');
+ }
  function advance(ms,mode){
   if(closed||!int(ms,0,60000)||!['combat','exploration','paused'].includes(mode)||clock>Number.MAX_SAFE_INTEGER-ms||revision>=Number.MAX_SAFE_INTEGER)return result(false,'invalid-advance');
   if(mode==='paused'||ms===0)return result(true,'paused-or-zero');
@@ -31,5 +35,5 @@ export function createResourceLedger({maximum,initial,regeneration,delayMs,resto
   }
   clock=end;revision++;return result(true,'advanced');
  }
- return Object.freeze({snapshot,checkpoint,consume,advance,close:()=>{closed=true;return snapshot()}});
+ return Object.freeze({snapshot,checkpoint,consume,credit,advance,close:()=>{closed=true;return snapshot()}});
 }

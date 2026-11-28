@@ -1,7 +1,7 @@
 // AV14 detached intent ownership and read-only HUD projection; no DOM or movement writes.
-export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHoldMs=3000,authoritativeCharge=false}){
+export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHoldMs=3000,authoritativeCharge=false,targetHoldMs=350}){
  const int=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
- if(!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||typeof readContext!=='function'||!int(holdMs,100,2000)||!int(maxHoldMs,holdMs,10000)||typeof authoritativeCharge!=='boolean')throw Error('invalid input policy');
+ if(!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||typeof readContext!=='function'||!int(holdMs,100,2000)||!int(maxHoldMs,holdMs,10000)||typeof authoritativeCharge!=='boolean'||!int(targetHoldMs,100,2000))throw Error('invalid input policy');
  const actions=new Set(['attack','block','parry','dodge','target','next-target','previous-target','ability']);
  let mode='exploration',pending=null,clock=0,generation=0,capture=0,seq=0,retired=false,busy=false;const pointers=new Map();
  const snapshot=()=>Object.freeze({mode,pending,clock,generation,retired,pointers:Object.freeze([...pointers].map(([id,p])=>Object.freeze({id,zone:p.zone,started:p.started,captureToken:p.token})))});
@@ -31,7 +31,7 @@ export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHo
     if(e.zone==='ability'&&(typeof e.abilityId!=='string'||!/^[a-z][a-z0-9_-]{0,31}:[a-z0-9][a-z0-9._-]{0,63}$/.test(e.abilityId)))return result(false);
     let direction=null;if(e.zone==='dodge'){if(!Array.isArray(e.direction)||e.direction.length!==2||e.direction.some(x=>!Number.isFinite(x)||Math.abs(x)>1)||Math.abs(Math.hypot(...e.direction)-1)>.001)return result(false);direction=Object.freeze([...e.direction]);}
     const p={zone:e.zone,started:clock,token:++capture,abilityId:e.abilityId};pointers.set(e.id,p);
-    const kinds={block:'block-start',parry:'parry-request',dodge:'dodge-request',target:'target-toggle','next-target':'target-next','previous-target':'target-previous',ability:'ability-start'};
+    const kinds={block:'block-start',parry:'parry-request',dodge:'dodge-request','next-target':'target-next','previous-target':'target-previous',ability:'ability-start'};
     if(e.zone==='attack'&&authoritativeCharge)return result(true,[intent('attack-hold-start',{pointerId:e.id,captureToken:p.token})]);
     return result(true,kinds[e.zone]?[intent(kinds[e.zone],{pointerId:e.id,...(direction?{direction}:{}),...(e.zone==='ability'?{abilityId:e.abilityId}:{})})]:[]);
    }
@@ -40,6 +40,7 @@ export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHo
    pointers.delete(e.id);
    if(e.type!=='pointerup')return result(true,[intent('cancel-pointer',{pointerId:e.id,zone:p.zone,captureToken:p.token})]);
    const held=clock-p.started;
+   if(p.zone==='target')return result(true,held>maxHoldMs?[]:[intent(held>=targetHoldMs?'target-next':'target-toggle',{pointerId:e.id})]);
    if(p.zone==='attack'&&authoritativeCharge)return result(true,[intent('attack-hold-release',{pointerId:e.id,captureToken:p.token})]);
    if(p.zone==='attack')return result(true,held>maxHoldMs?[intent('cancel-pointer',{pointerId:e.id,zone:p.zone})]:[intent(held>=holdMs?'heavy-request':'light-request',{pointerId:e.id,heldMs:held})]);
    if(p.zone==='block')return result(true,[intent('block-release',{pointerId:e.id})]);
