@@ -47,12 +47,14 @@ export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHo
  }
  return Object.freeze({dispatch,snapshot});
 }
-export function projectCombatHud({health,resources,mode,clock,ability,target,status}){
+export function projectCombatHud({health,resources,mode,clock,ability,target,status,selectedAbilityId=null}){
  const ratio=(current,max)=>{if(!Number.isFinite(current)||!Number.isFinite(max)||max<=0||current<0||current>max)throw Error('invalid HUD authority');return Object.freeze({current,max,fraction:current/max});};
  if(!['exploration','combat'].includes(mode)||!Number.isSafeInteger(clock)||clock<0||!health||!resources||!Array.isArray(status)||status.length>32)throw Error('invalid HUD snapshot');
  const bars=Object.freeze({health:ratio(health.current,health.max),stamina:ratio(resources.stamina,resources.maxStamina),mana:ratio(resources.mana,resources.maxMana)});
  const effects=Object.freeze(status.map(e=>{if(typeof e.id!=='string'||!Number.isSafeInteger(e.stacks)||e.stacks<1||e.stacks>8||!Number.isSafeInteger(e.expires)||e.expires<clock)throw Error('invalid HUD status');return Object.freeze({id:e.id,stacks:e.stacks,remainingMs:e.expires-clock});}));
  const cd=Object.entries(ability?.cooldowns??{});if(cd.length>128||cd.some(([k,v])=>typeof k!=='string'||!Number.isSafeInteger(v)||v<0))throw Error('invalid HUD cooldowns');
+ if(selectedAbilityId!==null&&(typeof selectedAbilityId!=='string'||!/^[a-z][a-z0-9_-]{0,31}:[a-z0-9][a-z0-9._-]{0,63}$/.test(selectedAbilityId)))throw Error('invalid selected ability');
+ const selectedAbility=selectedAbilityId===null?null:Object.freeze({id:selectedAbilityId,remainingMs:Math.max(0,(cd.find(([id])=>id===selectedAbilityId)?.[1]??clock)-clock)});
  const locked=target?.visible===true&&typeof target.targetId==='string'?Object.freeze({id:target.targetId,health:target.health?ratio(target.health.current,target.health.max):null,boss:target.boss===true}):null;
- return Object.freeze({version:1,mode,bars,target:locked,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
+ return Object.freeze({version:1,mode,bars,target:locked,selectedAbility,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
 }

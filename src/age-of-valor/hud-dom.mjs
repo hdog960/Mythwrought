@@ -1,9 +1,9 @@
 // Isolated DOM owner; no shared runtime mounting.
 export function mountCombatHud({root,input,readPresentation,emit,readZoneOptions,now,layout,hostWindow,hostDocument,readLayout}){
  if(!root||!root.ownerDocument||!input||![readPresentation,emit,readZoneOptions,now].every(f=>typeof f==='function')||!layout||!Array.isArray(layout.controls))throw Error('invalid HUD mount');
- const doc=root.ownerDocument,wrap=doc.createElement('section'),rail=doc.createElement('div'),hud=doc.createElement('div'),mode=doc.createElement('button'),target=doc.createElement('div'),effects=doc.createElement('div'),cooldowns=doc.createElement('div'),bars=new Map(),buttons=new Map(),captures=new Map(),listeners=[];
+ const doc=root.ownerDocument,wrap=doc.createElement('section'),rail=doc.createElement('div'),hud=doc.createElement('div'),mode=doc.createElement('button'),target=doc.createElement('div'),targetBar=doc.createElement('progress'),selected=doc.createElement('div'),effects=doc.createElement('div'),cooldowns=doc.createElement('div'),bars=new Map(),buttons=new Map(),captures=new Map(),listeners=[];
  let disposed=false,keyboardId=1000000000;
- wrap.className='av-shell';wrap.setAttribute('aria-label','Combat interface');rail.className='av-rail';hud.className='av-hud';mode.type='button';mode.className='av-mode';mode.textContent='Combat mode';wrap.append(mode,rail,hud);hud.append(target,effects,cooldowns);
+ wrap.className='av-shell';wrap.setAttribute('aria-label','Combat interface');rail.className='av-rail';hud.className='av-hud';mode.type='button';mode.className='av-mode';mode.textContent='Combat mode';wrap.append(mode,rail,hud);targetBar.className='av-target-health';targetBar.max=100;targetBar.setAttribute('aria-label','Target health');selected.className='av-selected-ability';hud.append(target,targetBar,selected,effects,cooldowns);
  const listen=(node,type,fn)=>{node.addEventListener(type,fn);listeners.push(()=>node.removeEventListener(type,fn));};
  const time=()=>Math.max(input.snapshot().clock,Math.floor(now()));
  function releaseCaptures(){for(const [id,p] of captures){captures.delete(id);try{if(p.button.hasPointerCapture?.(id))p.button.releasePointerCapture(id);}catch{}}}
@@ -34,7 +34,7 @@ export function mountCombatHud({root,input,readPresentation,emit,readZoneOptions
  for(const id of ['health','stamina','mana']){
   const group=doc.createElement('div'),label=doc.createElement('span'),bar=doc.createElement('progress');group.className='av-bar av-'+id;bar.setAttribute('aria-label',id);bar.max=100;group.append(label,bar);hud.append(group);bars.set(id,{label,bar});
  }
- function applyLayout(next){if(!next||!['left','right'].includes(next.side)||!Array.isArray(next.controls)||next.controls.length!==buttons.size||!Number.isFinite(next.buttonSize)||next.buttonSize<44||next.buttonSize>55||new Set(next.controls.map(c=>c.zone)).size!==buttons.size||next.controls.some(c=>!buttons.has(c.zone)||c.width!==next.buttonSize||c.height!==next.buttonSize))throw Error('invalid rail layout');for(const c of next.controls){const b=buttons.get(c.zone);b.style.width=c.width+'px';b.style.height=c.height+'px';}rail.style.gridTemplateColumns=`repeat(2, ${next.buttonSize}px)`;wrap.dataset.side=next.side;}
+ function applyLayout(next){const spacing=next?.spacing??6,opacity=next?.opacity??1,visible=next?.hudVisible??true;if(!Number.isInteger(spacing)||spacing<4||spacing>12||!Number.isFinite(opacity)||opacity<.65||opacity>1||typeof visible!=='boolean')throw Error('invalid rail preferences');if(!next||!['left','right'].includes(next.side)||!Array.isArray(next.controls)||next.controls.length!==buttons.size||!Number.isFinite(next.buttonSize)||next.buttonSize<44||next.buttonSize>55||new Set(next.controls.map(c=>c.zone)).size!==buttons.size||next.controls.some(c=>!buttons.has(c.zone)||c.width!==next.buttonSize||c.height!==next.buttonSize))throw Error('invalid rail layout');for(const c of next.controls){const b=buttons.get(c.zone);b.style.width=c.width+'px';b.style.height=c.height+'px';}rail.style.gridTemplateColumns=`repeat(2, ${next.buttonSize}px)`;rail.style.gap=spacing+'px';rail.style.opacity=String(opacity);hud.hidden=!visible;wrap.dataset.side=next.side;}
  applyLayout(layout);
  function resize(){cancel('orientationchange');try{if(typeof readLayout==='function')applyLayout(readLayout());wrap.hidden=false;}catch{wrap.hidden=true;}}
  if(hostWindow&&typeof readLayout==='function')listen(hostWindow,'resize',resize);
@@ -46,6 +46,8 @@ export function mountCombatHud({root,input,readPresentation,emit,readZoneOptions
   rail.hidden=s.mode!=='combat'||s.pending!==null||s.retired;mode.disabled=s.retired||s.pending!==null;mode.textContent=s.pending?'Switching…':s.mode==='combat'?'Exploration mode':'Combat mode';mode.setAttribute('aria-pressed',String(s.mode==='combat'));
   for(const b of p.bars){const n=bars.get(b.id);if(n){n.label.textContent=b.accessibleText;n.bar.value=b.percent;}}
   target.textContent=p.target?`${p.target.boss?'Boss · ':''}${p.target.id}${p.target.health?' · '+p.target.health.current+'/'+p.target.health.max:''}`:'No target';
+  targetBar.hidden=!p.target?.health;targetBar.value=p.target?.health?Math.round(p.target.health.fraction*100):0;
+  selected.textContent=p.selectedAbility?`${p.selectedAbility.id} · ${p.selectedAbility.remainingMs>0?Math.ceil(p.selectedAbility.remainingMs/1000)+'s':'Ready'}`:'No ability selected';
   effects.textContent=p.effects.map(e=>`${e.id} ×${e.stacks} · ${Math.ceil(e.remainingMs/1000)}s`).join(' · ');
   cooldowns.textContent=p.cooldowns.filter(e=>e.remainingMs>0).map(e=>`${e.id} · ${Math.ceil(e.remainingMs/1000)}s`).join(' · ');
   return true;
