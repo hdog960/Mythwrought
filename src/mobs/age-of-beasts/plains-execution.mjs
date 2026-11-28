@@ -80,7 +80,10 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    actor.windupVariant=variant;obs.windupElapsed=0;intent=decide(actor.candidate,obs);
   }
  }
- const activity=obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)?observeWildlife(actor,query,ownerView,{goal,flowerCell,threatVisible,targetVisible:visible,target,revision:rev}):null;
+ let activity=obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)?observeWildlife(actor,query,ownerView,{goal,flowerCell,threatVisible,targetVisible:visible,target,revision:rev}):null;
+ const shoreActivity=r.id==='oasis-ibis'&&obs.ready&&point(goal)&&['shore-rise','shore-flight','shore-rest'].includes(facts.shoreActivity);
+ const forestRest=['sproutling','prismwing'].includes(r.id)&&obs.ready&&!threatVisible&&point(goal)&&['hover-rest','rest-approach','shelter-rest'].includes(facts.forestRest);
+ if(shoreActivity||forestRest)activity={action:shoreActivity?facts.shoreActivity:facts.forestRest,destination:goal};
  if(activity)intent={action:activity.action,visual:activity.action};
  else if(landingBird&&!['golden-eagle','griffin'].includes(r.id)&&landingGoal&&!threatVisible&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness))intent=perchReady?{action:'perch',visual:'idle'}:{action:'perch-approach',visual:'fly'};
  if(landingBird&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)&&point(goal)&&['bird-flight','bird-rest'].includes(facts.birdActivity))intent={action:facts.birdActivity,visual:facts.birdActivity==='bird-flight'?'fly':'idle'};
@@ -187,10 +190,10 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;
  }
  const alpineFlight=facts.alpineFlight===true&&['skyray','griffin'].includes(r.id)&&['fly','glide'].includes(intent.action)&&point(destination);
- if((intent.action==='bird-flight'||airEscape||alpineFlight)&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
+ if((intent.action==='bird-flight'||airEscape||alpineFlight||['shore-rise','shore-flight','rest-approach'].includes(intent.action))&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='swoop'&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*1.3*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='leap'&&destination){const d=Math.hypot(destination[0]-actor.position[0],destination[2]-actor.position[2]),scale=Math.min(1,d/(r.movement.speed*1.5*dt));heading=heading.map(n=>n*scale);}
- const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop','bird-flight','stalk','air-escape'].includes(intent.action));
+ const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop','bird-flight','stalk','air-escape','shore-rise','shore-flight','hover-rest'].includes(intent.action));
  if(intent.action==='land')vertical=-1;
  if(intent.action==='perch-approach'&&landingGoal){const d=Math.hypot(landingGoal[0]-actor.position[0],landingGoal[2]-actor.position[2]);vertical=d>.3&&landingGoal[1]<actor.position[1]?0:Math.max(-.5,Math.min(.5,(landingGoal[1]-actor.position[1])*2));if(d<.16)heading=[0,0];}
  if(intent.action==='glide'&&!alpineFlight)vertical=-.32;
@@ -207,7 +210,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    if(intent.action==='ceiling-crawl'&&obs.ceilingContact){actor.dropState=null;actor.dropTarget=null;}
   }
   const ceilingOnly=r.id==='ceiling-lurker'&&!actor.dropState;
-  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||spectralTravel||airEscape||alpineFlight||['swoop','bird-flight'].includes(intent.action)?'air':null;
+  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||spectralTravel||airEscape||alpineFlight||['swoop','bird-flight','shore-flight','hover-rest'].includes(intent.action)?'air':null;
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(!obs.ready&&biome==='cave'){Object.assign(actor,start);return false;}
   const movementQuery={...query,grounded:(p,b)=>expansionSupport(query,p,b,ceilingOnly||roost?'ceiling':'ground'),
@@ -219,6 +222,9 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
   if(intent.action==='glide'&&!expansionSupport(query,actor.position,r.body,'air')){Object.assign(actor,start);return false;}
+  if(intent.action==='hover-rest')actor.motionMode='hover-rest';
+  if(intent.action==='shore-rest'&&grounded)actor.motionMode='forage';
+  if(intent.action==='shore-rise'||intent.action==='shore-flight')actor.motionMode='fly';
   if(intent.action==='bird-rest'&&grounded){actor.motionMode=['golden-eagle','griffin'].includes(r.id)?'perch':'forage';}
   if(intent.action==='stalk')actor.motionMode='stalk';
   if(intent.action==='glide')actor.motionMode='glide';
