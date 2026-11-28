@@ -13,7 +13,7 @@ Native isolated pursuit, flanking, leap, guarded attack; species-level validatio
 | Honeybee | flight, pollination, hive | Physical blossom contact and pollen transfer native PASS session19; autonomous actual blossom selection native PASS session29; hive/live pending |
 | Golden Antelope | evasion, herd | Original-engine threat evasion/hop and two-creature herd convergence native PASS session32; live pending |
 | Werewolf | pursuit, claw | Original-engine pursuit, windup, actual claw damage and cooldown native PASS session31; live pending |
-| Scarefiend | disguise, awakening, ambush | Original-engine physical disguise and 12-tick target-bound awakening and ambush damage native PASS session28; live and visual pose pending |
+| Scarefiend | disguise, awakening, ambush | Original-engine physical disguise and 12-tick target-bound awakening and ambush damage native PASS session28; committed disguise/awakening renderer authored session35; browser/live pending |
 | Headless Knight | sword, heavy-melee | Original-engine pursuit, windup, actual heavy-melee damage and cooldown native PASS session31; sword visual/live pending |
 | Dire Hound | pack, lunge, bite | Owner-snapshot same-target pack ranks and staggered lunge slots native PASS session20; same-engine isolated damage PASS session21; integrated pack batch session22 admission rejected overlapping bodies; corrected fixture separation and integrated same-engine pack damage native PASS session23; live pending |
 | Gravehand | concealment, emergence, restraint | Physical refuge and emergence traversal native PASS session18; source-known spawn gate native PASS session19; live and restraint owner pending |
@@ -27,11 +27,11 @@ Native isolated pursuit, hop, pincer, night gate.
 | Jerboa | hop, evasion | Original-engine threat evasion and physical hop native PASS session32; live pending |
 | Golden Scarab | crawl, concealment | Physical refuge and autonomous shelter search authored; session29 native/live pending |
 | Oasis Ibis | wade, forage, flight | Supported shallow-water movement native PASS session18; two-sided full-body shoreline search native PASS session20; live pending |
-| Dunewalker | herd, six-legged-walk | Threat-only original-engine defensive damage native PASS session31; herd and six-legged visual/live pending |
+| Dunewalker | herd, six-legged-walk | Threat-only original-engine defensive damage native PASS session31; alternating tripod renderer authored session35; herd/browser/live pending |
 | Mummy | pursuit, melee | Original-engine pursuit, windup, actual melee damage and cooldown native PASS session31; live pending |
 | Giant Scorpion | pincers, tail, venom | Prior pincer native qualified; range-specific windup reset and tail strike native PASS session28; live and venom owner pending |
-| Dune Serpent | serpentine, ambush, emergence | Physical supported refuge emergence and original-engine ambush case passed before Rime Widow failure in session33; full group pending |
-| Mirage Djinn | float, illusion, magic | Existing float intent and precise supported original-engine spatial approach authored session34; native, illusion/magic owner and live pending |
+| Dune Serpent | serpentine, ambush, emergence | Original-engine supported emergence and ambush damage native PASS session34 (hit tick66) |
+| Mirage Djinn | float, illusion, magic | Existing float intent and precise supported original-engine spatial approach authored session34; native PASS session34; illusion/magic owner and live pending |
 | Sand Colossus | territory, heavy-melee | Home radius and return behavior native PASS session20; original-engine pursuit, damage and cooldown native PASS session31; live pending |
 
 ## snow
@@ -42,13 +42,13 @@ Native isolated charge, heavy melee, night flight.
 | Woolly Mammoth | herd, defense, domestication, conditional-ground-mount | Threat-only original-engine defensive damage native PASS session31; herd, domestication and conditional riding policy/live pending |
 | Ptarmigan | forage, short-flight, evasion | Autonomous original-engine flight/ground-rest native PASS session33,81 airborne and20 rest ticks; live pending |
 | Ermine | evasion, explore | Autonomous exploration PASS session23 and original-engine threat evasion PASS session32; live pending |
-| Aurora Wisp | float, illumination | Autonomous original-engine air movement native PASS session25; illumination/live pending |
-| Snowdrifter | walk, roll | Snow-supported bounded accelerated roll native PASS session20; live and rolling renderer animation pending |
+| Aurora Wisp | float, illumination | Autonomous original-engine air movement native PASS session25; luminous core authored session35; browser/live pending |
+| Snowdrifter | walk, roll | Snow-supported bounded accelerated roll native PASS session20; committed rolling renderer authored session35; browser/live pending |
 | Yeti | charge, heavy-melee, ice-projectile | Charge qualified; ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
 | Ice Golem | heavy-melee | Original-engine pursuit, windup, actual heavy-melee damage and cooldown native PASS session31; live pending |
-| Rime Widow | crawl, concealment, freezing-venom | Session33 shelter contact test failed; physical sampling interval corrected session34; actual engine emergence native pending; freezing venom owner-held |
+| Rime Widow | crawl, concealment, freezing-venom | Original-engine supported emergence and physical damage native PASS session34 (hit tick64); freezing venom owner-held |
 | Blizzard Drake | flight, swoop, freezing-breath | Committed physical descent and blocked corridor native PASS session31; freezing breath owner and live pending |
-| Pale Reaper | stalk, supernatural-combat | Night-gated physical reduced-pace stalk authored session34; native and supernatural combat owner pending |
+| Pale Reaper | stalk, supernatural-combat | Night-gated physical reduced-pace stalk authored session34; native PASS session34; supernatural combat owner pending |
 
 ## forest
 Native isolated jump, flower approach, branch strike, night gate.
@@ -59,12 +59,12 @@ Native isolated jump, flower approach, branch strike, night gate.
 | Faerie | flight, flower-visit | Physical blossom visit native PASS session19; autonomous blossom selection authored session29; native/live pending |
 | Sproutling | waddle, concealment, rest | Physical refuge and autonomous shelter search authored; session29 native/live pending |
 | Prismwing | flight, flower-visit, rest | Physical blossom visit and hover rest native PASS session19; physical sunlit clearing native PASS session29; autonomous selection authored, species-specific native/live pending |
-| Glimmerstag | walk, illumination | Supported autonomous walking in non-grass clearing authored session34; native, illumination and live pending |
+| Glimmerstag | walk, illumination | Supported autonomous walking in non-grass clearing authored session34; native PASS session34; luminous antlers authored session35; browser/live pending |
 | Corrupted Treant | branch-attack, root-attack | Prior branch strike native qualified; distinct physical root strike and dense forest gate native PASS session28; live, root animation/effect pending |
-| Nightshade Witch | poison-spell, slow-spell | Existing physical pursuit and guarded original-engine damage qualification authored session34; poison/slow spells owner-held |
-| Sporebeast | spore-cloud | Controlled regional executor physical melee qualification authored session34; mushroom source gate, spore-cloud owner and live pending |
+| Nightshade Witch | poison-spell, slow-spell | Existing physical pursuit and guarded original-engine damage native PASS session34; poison/slow spells owner-held |
+| Sporebeast | spore-cloud | Controlled regional executor physical melee native PASS session34; mushroom source gate, spore-cloud owner and live pending |
 | Chimera | territory, multi-attack | Three guarded timed strikes native PASS session16; home radius/return native PASS session20; live pending |
-| Dreamweaver | float, magic, vision-distortion | Precise supported original-engine floating approach authored session34; native, magic/vision distortion owner and live pending |
+| Dreamweaver | float, magic, vision-distortion | Precise supported original-engine floating approach authored session34; native PASS session34; magic/vision distortion owner and live pending |
 
 ## alpine
 Native isolated charge/aerial pursuit PASS (session12); cliff climb native PASS session13; leap and natural integration pending.
@@ -88,11 +88,11 @@ Native isolated water-only swimming, ceiling traversal and bat roost/departure P
 | Species | Approved ability scope | Status |
 |---|---|---|
 | Cave Bat | flight, roost, colony | Isolated roost/departure qualified; staggered actual engine colony sortie and roof return native PASS session27; live pending |
-| Crystal Snail | crawl, illumination, harvest-eligible | Original-engine controlled crystal-floor admission and supported crawl .70 blocks native PASS session33; illumination and harvest owner pending |
+| Crystal Snail | crawl, illumination, harvest-eligible | Original-engine controlled crystal-floor admission and supported crawl .70 blocks native PASS session33; luminous crystals authored session35; browser/harvest owner pending |
 | Blind Cavefish | swim | Isolated swim qualified; autonomous full-water original-engine movement native PASS session25; 8400 actual baseline cave cells sampled session27, zero natural water; cave provider/live pending |
-| Lantern Beetle | crawl, illumination | Original-engine controlled middle/deep floor admission and supported crawl2.80 blocks native PASS session33; illumination/live pending |
+| Lantern Beetle | crawl, illumination | Original-engine controlled middle/deep floor admission and supported crawl2.80 blocks native PASS session33; luminous abdomen authored session35; browser/live pending |
 | Geodeback | defense, walk | Threat-only original-engine defensive damage native PASS session31; independent deep census zero floors, natural provider/live pending |
-| Burrowing Horror | concealment, emergence, pursuit | Physical emergence route authored session33; native group stopped at Rime Widow before this case; actual engine qualification pending |
+| Burrowing Horror | concealment, emergence, pursuit | Original-engine supported emergence and physical damage native PASS session34 (hit tick67) |
 | Abyssal Sentinel | territory, heavy-melee | Territorial return native PASS session20; actual pursuit/damage/cooldown and physical chamber predicate native PASS session31; independent deep census zero floors, natural provider/live pending |
 | Echo Stalker | sound-perception, pursuit | Original sensing and investigation qualified in isolated native test; actual prior-tick engine ground-motion disturbance fixture session24 failed local navigator range; bounded supported approach native PASS session25; live pending |
 | Ceiling Lurker | ceiling-attachment, drop-attack | Isolated traversal qualified; drop/impact qualified; wall reattachment qualified; independent baseline natural admission3/3 and30-tick ceiling attachment PASS session24; autonomous ceiling crawl native PASS session25; distant-wall navigation/live pending |
@@ -127,3 +127,5 @@ Session32: autonomous bounded bird flight/landing/rest and threat escape selecti
 Session33 — Creator universal directive permanently adopted: independent work remains mandatory, no circular roadmap completion prerequisites. Eagle fixture cliff-edge correction; actual source-checked refuge exits for Dune Serpent/Rime Widow/Burrowing Horror and native groups for their original-engine emergence/damage, enclosed roof rejection and cave crawlers. Native pending. No live combat effect, save, excavation or final natural provider claim.
 
 Session34: session33 native113/114,338 cache assets; three birds and two cave crawlers passed; Dune Serpent case passed before Rime Widow shelter assertion failure; blocked roof passed. Shelter sample spacing .05→.025 to fit .035 contact tolerance, original test unchanged. Six formerly Incomplete rows now have documented partial physical implementation or authored qualification, not complete. Five new native groups pending; no new live effects or natural provenance claims.
+
+Session35: exact session34 native119/119 Actions46167497802 job141048175466,338 assets; three refuge predators and five new groups passed. Seven specialized render modes authored; native/browser pending. Luminous surfaces visual only.
