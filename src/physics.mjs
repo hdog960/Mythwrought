@@ -1,8 +1,37 @@
 // MYTHWROUGHT v0.06 — deterministic AABB voxel walking and jumping.
 // Uses WORLD voxel coordinates; no isolated physics dimension or save-schema changes.
 // An accessible, responsive first-person controller; not a Souls-style stamina system.
-import {BLOCK,BODY_RADIUS,BODY_HEIGHT,WORLD_MAX_Y,WORLD_MIN_Y,collides} from './voxel.mjs';
+import {BLOCK,BODY_RADIUS,BODY_HEIGHT,WORLD_MAX_Y,WORLD_MIN_Y,collides as terrainCollides} from './voxel.mjs';
+import {PHYSICAL_MIN_Y,PHYSICAL_MAX_Y} from './world-height.mjs';
+export const MOVEMENT_MAX_FEET=PHYSICAL_MAX_Y+1-BODY_HEIGHT;
+// Physical envelope belongs to movement, not natural generation or saved voxels.
+function collides(world,x,feet,z){
+  return feet<PHYSICAL_MIN_Y||feet>MOVEMENT_MAX_FEET||terrainCollides(world,x,feet,z);
+}
+import {WATER_CANDIDATE_ID,parseWaterCell,waterSurfaceHeight} from './block-packs/pack-2/water.mjs';
 export const WALK_SPEED=4.25;
+export const SWIM_SPEED=2.6;
+const SWIM_THRESHOLD=.35, SWIM_ASCENT=2.4, SWIM_DESCENT=-1.8;
+// Center-column immersion, measured against the actual sloped fluid surface.
+// No fluid propagation, save mutation or invented state for missing cells.
+// Only the existing owner reader is consulted; dry legacy worlds cost no queries.
+export function waterImmersion(world,p){
+  if(typeof world?.getPack2State!=='function')return 0;
+  const x=Math.floor(p.x),z=Math.floor(p.z),top=p.feet+BODY_HEIGHT;
+  const bottom=Math.floor(p.feet);
+  if(![x,z,bottom].every(Number.isSafeInteger))return 0;
+  let submerged=0;
+  for(let offset=0;offset<3;offset++){
+    const y=bottom+offset;
+    if(y>=top)break;
+    const raw=world.getPack2State(x,y,z);
+    if(raw?.id!==WATER_CANDIDATE_ID)continue;
+    const cell=parseWaterCell(raw);
+    const surface=y+waterSurfaceHeight(cell,p.x-x,p.z-z);
+    submerged+=Math.max(0,Math.min(top,surface)-Math.max(p.feet,y));
+  }
+  return Math.max(0,Math.min(1,submerged/BODY_HEIGHT));
+}
 export const GRAVITY=19.6;
 export const JUMP_VELOCITY=7.2;
 export const STEP_HEIGHT=1.01;
@@ -37,7 +66,7 @@ function resolveAxis(world,p,axis,delta){
   const x=axis==='x'?destination:p.x;
   const z=axis==='z'?destination:p.z;
   if(!collides(world,x,p.feet,z)){p[axis]=destination;return {blocked:false,stepped:false};}
-  if(p.onGround && p.vY<=0){
+  if(p.onGround && p.vY<=0 && collides(world,p.x,p.feet-.002,p.z)){
     // Authored stairs, paving, slabs and gravel have REAL partial-height
     // collision boxes. A fixed +1 voxel "step" can leave the ground probe
     // above their surface, making the player jump over otherwise walkable art.
@@ -102,8 +131,8 @@ export function stepPlayer(world,p,input,dt){
   const out={stepped:false,landed:false,jumped:false,hitWall:false,ceiling:false};
   if(!dt)return out;
   const elapsed=Math.min(MAX_FRAME_DT,dt);
-  const climbing=world?.stagedNonblockClimb?.(p)===true;
-  if(input.jump&&!climbing)p.jumpBuffer=JUMP_BUFFER;
+  const climbAt=()=>world?.stagedNonblockClimb?.(p)===true;
+  if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
   // dt subdivision limits every physics step: never tunnel through a cube on a slow frame.
   const count=Math.max(1,Math.ceil(elapsed/MAX_PHYSICS_DT));
   const h=elapsed/count;
@@ -112,17 +141,24 @@ export function stepPlayer(world,p,input,dt){
   const magnitude=Math.hypot(side,front);
   if(magnitude>1){side/=magnitude;front/=magnitude;}
   const yaw=Number.isFinite(p.yaw)?p.yaw:0;
-  const travel=climbing?0:front;
-  const targetX=(Math.sin(yaw)*travel+Math.cos(yaw)*side)*WALK_SPEED;
-  const targetZ=(Math.cos(yaw)*travel-Math.sin(yaw)*side)*WALK_SPEED;
   for(let i=0;i<count;i++){
+    const climbing=climbAt();
+    const travel=climbing?0:front;
+    const directionX=Math.sin(yaw)*travel+Math.cos(yaw)*side;
+    const directionZ=Math.cos(yaw)*travel-Math.sin(yaw)*side;
+    const immersion=climbing?0:waterImmersion(world,p);
+    const startX=p.x,startZ=p.z,startFeet=p.feet;
+    const swimming=immersion>=SWIM_THRESHOLD;
+    const targetX=directionX*(swimming?SWIM_SPEED:WALK_SPEED);
+    const targetZ=directionZ*(swimming?SWIM_SPEED:WALK_SPEED);
     // A support probe helps with step checks, but it must NOT freeze a falling
     // player several centimeters above the floor. Ground contact is near-exact.
     const touchingFloor=collides(world,p.x,p.feet-.002,p.z);
     if(touchingFloor&&p.vY<=0){p.onGround=true;p.coyote=COYOTE_TIME;}
     else if(!touchingFloor){p.onGround=false;p.coyote=Math.max(0,(p.coyote||0)-h);}
     p.jumpBuffer=Math.max(0,(p.jumpBuffer||0)-h);
-    if(!climbing&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
+    if(swimming){p.jumpBuffer=0;p.coyote=0;}
+    if(!climbing&&!swimming&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
       p.vY=JUMP_VELOCITY;p.onGround=false;p.coyote=0;p.jumpBuffer=0;out.jumped=true;
     }
     // Two-thumb release must stop promptly; gradual build-up is pleasant but
@@ -138,18 +174,39 @@ export function stepPlayer(world,p,input,dt){
       out.hitWall ||= collision.blocked;
       if(collision.blocked)p[velocityAxis]=0;
     }
+    // Horizontal motion can leave support during this very substep. Clear
+    // stale grounded state before gravity, without consuming coyote time twice.
+    if(p.onGround && !collides(world,p.x,p.feet-.002,p.z))p.onGround=false;
+    // A strafe can leave a ladder, or enter/leave water, inside this substep.
+    // Use the actual destination pose before vertical forces, not stale mode.
+    const attached=climbing&&climbAt();
+    if(climbing&&!attached)p.vY=0;
+    const wetAfter=attached?0:(climbing||p.x!==startX||p.z!==startZ||p.feet!==startFeet
+      ?waterImmersion(world,p):immersion);
+    const swimAfter=wetAfter>=SWIM_THRESHOLD;
+    if(swimAfter){p.jumpBuffer=0;p.coyote=0;}
     // Don't repeatedly accelerate downward when standing on a stable surface.
-    if(climbing){
+    if(attached){
       p.vY=front*2.0;
       p.jumpBuffer=0;p.coyote=0;
+    }else if(swimAfter){
+      // Existing two-thumb rails: look above/below the horizon while moving
+      // forward to surface/dive. A dead zone preserves horizontal swimming.
+      // Explicit jump/down wins; simultaneous commands cancel to buoyancy.
+      const pitch=Number.isFinite(p.pitch)?p.pitch:0;
+      const directed=front>.15&&Math.abs(pitch)>.35;
+      const aim=directed?(pitch>0?SWIM_ASCENT:SWIM_DESCENT)*front:0;
+      const neutral=(wetAfter-.5)*4;
+      const target=input.jump&&input.swimDown?neutral:input.jump?SWIM_ASCENT:
+        input.swimDown?SWIM_DESCENT:directed?aim:neutral;
+      p.vY=Math.max(-4,Math.min(3,p.vY));
+      p.vY+=(target-p.vY)*Math.min(1,8*h);
+      if(p.onGround&&p.vY<0)p.vY=0;
     }else if(p.onGround&&p.vY<=0)p.vY=0;
     else p.vY=Math.max(-28,p.vY-GRAVITY*h);
     if(p.vY!==0){
       const vertical=resolveY(world,p,h);
       out.landed ||=vertical.landed;out.ceiling ||=vertical.ceiling;
-    }
-    if(p.onGround && !collides(world,p.x,p.feet-GROUND_PROBE,p.z)){
-      p.onGround=false;
     }
   }
   return out;
