@@ -9,16 +9,19 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const measure=process.argv.includes('--performance');
-const root=process.cwd(),out=measure?path.resolve(process.env.RUNNER_TEMP??'artifacts','shattered-peaks-sp13-performance'):
+const flight=process.argv.includes('--flight');
+assert.ok(!measure||!flight,'Choose one Shattered Peaks control');
+const root=process.cwd(),out=measure||flight?path.resolve(process.env.RUNNER_TEMP??'artifacts',
+ flight?'shattered-peaks-upper-flight':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 await mkdir(out,{recursive:true});
-const range=measure?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
+const range=measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0];
 const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
 const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
-const worldClass=measure?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
-const source=measure?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
+const worldClass=measure||flight?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
+const source=measure||flight?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
 let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
       storageReadOnly=true;return new Pack2LiveWorld(new ${worldClass}(${range.seed}));
@@ -46,7 +49,8 @@ let browser;
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
- const context=await browser.newContext({viewport:{width:956,height:440},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'});
+ const viewport=flight?{width:640,height:300}:{width:956,height:440};
+ const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const page=await context.newPage(),errors=[],diagnostics=new Set();
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('console',message=>{if(['warning','error'].includes(message.type()))diagnostics.add(message.text());});
@@ -54,7 +58,8 @@ try{
  await page.waitForFunction(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>0,null,{timeout:120000});
  if(await page.locator('#help').isVisible())await page.locator('#closeHelp').click();
  const records=[];
- const stops=[['lower-approach',range.approach,range.peak],['summit',range.peak,range.approach]];
+ const stops=[['lower-approach',range.approach,range.peak]];
+ if(!flight)stops.push(['summit',range.peak,range.approach]);
  if(measure)stops.push(['shoulder',range.shoulder,range.peak],['summit-return',range.peak,range.approach]);
  for(const [label,pos,target] of stops){
   const started=performance.now();
@@ -102,13 +107,59 @@ try{
   records.push({label,initialPose:pose,...record,sha256:createHash('sha256').update(png).digest('hex')});
   console.log('SP6_REAL_GAME',JSON.stringify(records.at(-1)));
  }
- assert.deepEqual(errors,[]);
  if(measure){
   const [,summit,shoulder,returned]=records;
   assert.ok(summit.chunks.some(key=>!shoulder.chunks.includes(key))&&shoulder.chunks.some(key=>!summit.chunks.includes(key)));
   assert.deepEqual([...returned.chunks].sort(),[...summit.chunks].sort());
   assert.equal(returned.upperBytes,summit.upperBytes);
  }
+ let flightProof;
+ if(flight){
+  const state=()=>page.evaluate(()=>{
+   const api=window.__mythwroughtTest,canvas=document.querySelector('#scene'),d=canvas.dataset;
+   return {pose:api.m5ObservedPose(),flight:d.g2bFlight,blocked:d.g2bBlocked,paused:d.g2bControlPaused,
+    reason:document.querySelector('#g2bFlightStatus').textContent,owners:api.snapshot().chunks.length,
+    upperOwners:Number(d.upperGpuOwners),error:canvas.getContext('webgl2').getError()};
+  });
+  const start=await state();
+  assert.ok(start.pose.onGround);
+  await page.locator('#g2bFlightEnable').check();
+  await page.locator('#jump').dblclick({delay:20});
+  const armed=await page.waitForFunction(()=>document.querySelector('#scene').dataset.g2bFlight==='true',null,{timeout:15000});
+  await armed.dispose();
+  await page.evaluate(()=>document.activeElement?.blur());
+  async function reach(feet,ascend){
+   const reached=await page.waitForFunction(({feet,ascend})=>{
+    const y=window.__mythwroughtTest.m5ObservedPose().feet;
+    return ascend?y>=feet:y<=feet;
+   },{feet,ascend},{timeout:90000,polling:'raf'}).catch(async error=>{
+    throw Error('Creative flight halted before Y'+feet+' '+JSON.stringify(await state()),{cause:error});
+   });
+   await reached.dispose();
+   const result=await state();
+   assert.equal(result.flight,'true');
+   assert.ok(result.owners<=25&&result.upperOwners<=8&&result.error===0);
+   assert.ok(Math.abs(result.pose.x-start.pose.x)<.02&&Math.abs(result.pose.z-start.pose.z)<.02);
+   return result;
+  }
+  const ascent=[];
+  await page.keyboard.down('e');
+  try{for(const feet of [65,97,129,161,193,225,250])ascent.push(await reach(feet,true));}
+  finally{await page.keyboard.up('e');}
+  await page.keyboard.down('q');
+  let descent;
+  try{descent=await reach(start.pose.feet+3,false);}
+  finally{await page.keyboard.up('q');}
+  await page.locator('#jump').dblclick({delay:20});
+  const landed=await page.waitForFunction(()=>document.querySelector('#scene').dataset.g2bFlight==='false'&&
+   window.__mythwroughtTest.m5ObservedPose().onGround,null,{timeout:15000});
+  await landed.dispose();
+  const landing=await state();
+  assert.ok(Math.abs(landing.pose.feet-start.pose.feet)<.12&&landing.error===0);
+  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.includes('-world-')||k.includes('selected-seed'))),[]);
+  flightProof={start,ascent,descent,landing};
+ }
+ assert.deepEqual(errors,[]);
  await writeFile(path.join(out,'real-game.json'),JSON.stringify({scope:'Original renderer with a read-only loopback source',
-  chromium:browser.version(),mainSha256:createHash('sha256').update(main).digest('hex'),diagnostics:[...diagnostics],records},null,2));
+  chromium:browser.version(),mainSha256:createHash('sha256').update(main).digest('hex'),diagnostics:[...diagnostics],records,flightProof},null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
