@@ -43,10 +43,11 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  const reattachWall=r.id==='ceiling-lurker'&&actor.dropState==='recovering'&&expansionSupport(query,actor.position,r.body,'climb-surface')?
   [[1,0],[-1,0],[0,1],[0,-1]].find(([x,z])=>query.volume([actor.position[0]+x*.18,actor.position[1],actor.position[2]+z*.18],r.body)==='solid'):null;
  const social=typeof readPeers==='function'?observeExpansionSocial(actor,query,ownerView,readPeers,rev):null;
- const landingBird=['golden-eagle','meadowlark','ptarmigan'].includes(r.id);
+ const landingBird=['golden-eagle','meadowlark','ptarmigan'].includes(r.id)||r.id==='griffin'&&['bird-flight','bird-rest'].includes(facts.birdActivity);
  const landingGoal=landingBird&&point(goal)&&expansionSupport(query,goal,r.body,'ground')&&query.revision()===rev?goal:null;
  const perchReady=Boolean(landingGoal&&grounded&&distance(landingGoal)<=.18);
- const glideReady=r.id==='skyray'&&point(goal)&&goal[1]<actor.position[1]-.25&&Math.hypot(goal[0]-actor.position[0],goal[2]-actor.position[2])>.25&&expansionSupport(query,actor.position,r.body,'air');
+ const glideThreshold=facts.alpineFlight===true?.025:.25;
+ const glideReady=r.id==='skyray'&&point(goal)&&goal[1]<actor.position[1]-glideThreshold&&Math.hypot(goal[0]-actor.position[0],goal[2]-actor.position[2])>glideThreshold&&expansionSupport(query,actor.position,r.body,'air');
  const obs={...facts,perchReady,landingSite:landingBird?Boolean(landingGoal):facts.landingSite,glideReady,...(social?{herdSeparated:social.herdSeparated}:{}),heard,reattachWall:Boolean(reattachWall),
   climbContact:r.id==='cliff-reaver'&&expansionSupport(query,actor.position,r.body,'climb-surface'),
   climbGoal:point(goal)&&goal[1]>actor.position[1]+.1,
@@ -81,7 +82,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  }
  const activity=obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)?observeWildlife(actor,query,ownerView,{goal,flowerCell,threatVisible,targetVisible:visible,target,revision:rev}):null;
  if(activity)intent={action:activity.action,visual:activity.action};
- else if(landingBird&&r.id!=='golden-eagle'&&landingGoal&&!threatVisible&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness))intent=perchReady?{action:'perch',visual:'idle'}:{action:'perch-approach',visual:'fly'};
+ else if(landingBird&&!['golden-eagle','griffin'].includes(r.id)&&landingGoal&&!threatVisible&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness))intent=perchReady?{action:'perch',visual:'idle'}:{action:'perch-approach',visual:'fly'};
  if(landingBird&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)&&point(goal)&&['bird-flight','bird-rest'].includes(facts.birdActivity))intent={action:facts.birdActivity,visual:facts.birdActivity==='bird-flight'?'fly':'idle'};
  else if(r.id==='gravehand'&&actor.refugeState==='exposed'&&obs.ready)intent=decide(actor.candidate,{...obs,emerged:true});
  const rangedCandidate=typeof launchProjectile==='function'&&ranged&&obs.ready&&visible&&target?.alive===true&&obs.targetDistance>r.combat.reach&&obs.targetDistance<=ranged.range&&proposeBeastProjectile(actor,target,query,rev);
@@ -185,18 +186,19 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   const pace=intent.action==='stalk'?.65:1,scale=Math.min(1,n/(r.movement.speed*pace*dt));
   heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;
  }
- if((intent.action==='bird-flight'||airEscape)&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
+ const alpineFlight=facts.alpineFlight===true&&['skyray','griffin'].includes(r.id)&&['fly','glide'].includes(intent.action)&&point(destination);
+ if((intent.action==='bird-flight'||airEscape||alpineFlight)&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='swoop'&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*1.3*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='leap'&&destination){const d=Math.hypot(destination[0]-actor.position[0],destination[2]-actor.position[2]),scale=Math.min(1,d/(r.movement.speed*1.5*dt));heading=heading.map(n=>n*scale);}
  const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop','bird-flight','stalk','air-escape'].includes(intent.action));
  if(intent.action==='land')vertical=-1;
  if(intent.action==='perch-approach'&&landingGoal){const d=Math.hypot(landingGoal[0]-actor.position[0],landingGoal[2]-actor.position[2]);vertical=d>.3&&landingGoal[1]<actor.position[1]?0:Math.max(-.5,Math.min(.5,(landingGoal[1]-actor.position[1])*2));if(d<.16)heading=[0,0];}
- if(intent.action==='glide')vertical=-.32;
+ if(intent.action==='glide'&&!alpineFlight)vertical=-.32;
  if(biome==='cave'&&r.id==='cave-bat'&&obs.ceilingContact&&intent.action==='fly')vertical=-1;
  if(r.id==='cave-bat'&&facts.colonyFlight===true&&intent.action==='fly'&&destination){const delta=destination.map((v,i)=>v-actor.position[i]),d=Math.hypot(...delta),scale=d>0?Math.min(1,d/(r.movement.speed*dt))/d:0;heading=[delta[0]*scale,delta[2]*scale];vertical=delta[1]*scale;}
  if(intent.action==='pack-flank'&&visible&&destination){const [x,z]=heading;const sign=pack?.flank??1;heading=[x*.55-z*.835*sign,z*.55+x*.835*sign];}
  const jump=leapStart||intent.action==='evade'&&r.movement.capabilities.includes('jump')&&grounded&&!(groundEscape&&facts.escapeBlocked);
- if(intent.action==='fly'&&grounded&&vertical<=0)vertical=1;
+ if(intent.action==='fly'&&grounded&&vertical<=0&&!alpineFlight)vertical=1;
  try{
   const wading=intent.action==='wade',waterOnly=r.id==='blind-cavefish',roost=intent.action==='roost',climbing=['climb','reattach-climb'].includes(intent.action);
   if(r.id==='ceiling-lurker'){
@@ -205,7 +207,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    if(intent.action==='ceiling-crawl'&&obs.ceilingContact){actor.dropState=null;actor.dropTarget=null;}
   }
   const ceilingOnly=r.id==='ceiling-lurker'&&!actor.dropState;
-  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||spectralTravel||airEscape||['swoop','bird-flight'].includes(intent.action)?'air':null;
+  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||spectralTravel||airEscape||alpineFlight||['swoop','bird-flight'].includes(intent.action)?'air':null;
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(!obs.ready&&biome==='cave'){Object.assign(actor,start);return false;}
   const movementQuery={...query,grounded:(p,b)=>expansionSupport(query,p,b,ceilingOnly||roost?'ceiling':'ground'),
@@ -217,7 +219,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
   if(intent.action==='glide'&&!expansionSupport(query,actor.position,r.body,'air')){Object.assign(actor,start);return false;}
-  if(intent.action==='bird-rest'&&grounded){actor.motionMode=r.id==='golden-eagle'?'perch':'forage';}
+  if(intent.action==='bird-rest'&&grounded){actor.motionMode=['golden-eagle','griffin'].includes(r.id)?'perch':'forage';}
   if(intent.action==='stalk')actor.motionMode='stalk';
   if(intent.action==='glide')actor.motionMode='glide';
   if(intent.action==='swoop')actor.motionMode='swoop';

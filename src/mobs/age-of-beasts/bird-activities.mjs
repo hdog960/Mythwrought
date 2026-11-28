@@ -3,7 +3,7 @@
 import {expansionSupport} from './environment-support.mjs';
 import {planBodyVolume,bodiesOverlap} from './body-contract.mjs';
 import {matchesRequiredTime} from './roster-contract.mjs';
-const ids=new Set(['meadowlark','ptarmigan','golden-eagle']);
+const ids=new Set(['meadowlark','ptarmigan','golden-eagle','griffin']);
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
 const dist=(a,b)=>Math.hypot(...a.map((n,i)=>n-b[i]));
 export function birdActivity(actor,view,roster,tick,threat){
@@ -39,6 +39,9 @@ export function birdActivity(actor,view,roster,tick,threat){
  }
  if(!home)return null;
  const threatNear=threat&&dist(p,threat.position)<5&&q.lineOfSight([p[0],p[1]+b.height*.6,p[2]],threat.position)===true;
+ // Griffin keeps its legitimate close defensive attack. Landing/flight
+ // activity cannot replace that original windup or damage decision.
+ if(r.id==='griffin'&&threatNear&&dist(p,threat.position)<=r.combat.reach)return null;
  if(threatNear){
   const order=[...dirs].sort((a,c)=>dist([p[0]+c[0],p[1],p[2]+c[1]],threat.position)-dist([p[0]+a[0],p[1],p[2]+a[1]],threat.position));
   if(actor.birdPhase!=='escape'||!actor.birdGoal||dist(p,actor.birdGoal)<.1||!route(p,actor.birdGoal)){

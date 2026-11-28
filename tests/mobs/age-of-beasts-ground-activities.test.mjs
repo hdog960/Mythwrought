@@ -15,9 +15,10 @@ function fixture(get,biome,water=()=>undefined){
  return {query,revision:()=>1,materialAt:get,generatedMaterialAt:get};
 }
 test('ground evasion selects a supported alternate direction when direct retreat hits a wall, rejects unknown source',()=>{
- const get=(x,y,z)=>y===-3||x===1&&y>=-2&&y<=1?BLOCK.STONE:BLOCK.AIR;
- const v=fixture(get,'snow'),c=cat.get('ermine'),a=createSnowActor(c,[.5,-2,.5],v.query);a.id='ermine';
- const threat={id:'hostile',position:[-2.5,-2,.5]};
+ const get=(x,y,z)=>y===-3||x===2&&y>=-2&&y<=1?BLOCK.STONE:BLOCK.AIR;
+ const v=fixture(get,'snow'),c=cat.get('ermine'),p=[2-c.record.body.radius-.08,-2,.5],a=createSnowActor(c,p,v.query);a.id='ermine';
+ assert.equal(v.query.volume(p,c.record.body),'clear');
+ const threat={id:'hostile',position:[p[0]-3,-2,.5]};
  const decision=autonomousGroundEscape(a,v,[],threat);
  assert.ok(decision?.goal);assert.ok(Math.abs(decision.goal[2]-.5)>.3);
  assert.equal(autonomousGroundEscape(a,{...v,materialAt:()=>undefined},[],threat).goal,null);

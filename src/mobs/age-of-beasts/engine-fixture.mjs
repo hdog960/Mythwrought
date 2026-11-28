@@ -69,12 +69,13 @@ export function createBeastEngineFixture(view,seed=179){
    const colony=batch&&!target&&!threat&&!command?.goal?colonyFlight(actor,view,roster,tick):null;
    const shelter=batch&&threat&&!command?.goal?autonomousShelter(actor,view,roster,threat,tick):null;
    const flowerCell=command?.flowerCell??(batch&&!target&&!threat?autonomousFlower(actor,view,roster,tick):null);
-   const bird=batch&&!target&&!command?.goal?birdActivity(actor,view,roster,tick,threat):null;
+   const bird=batch&&!target&&!command?.goal&&(actor.species.id!=='griffin'||autonomy)?birdActivity(actor,view,roster,tick,threat):null;
    const airEscape=autonomy&&threat&&!command?.goal?autonomousAirEscape(actor,view,roster,threat):null;
    const groundEscape=autonomy&&threat&&!command?.goal&&!shelter?autonomousGroundEscape(actor,view,roster,threat):undefined;
    const wade=autonomy&&!target&&!threat&&!command?.goal?autonomousWadeGoal(actor,view,roster,tick):null;
    const goal=command?.goal??airEscape??bird?.goal??shelter??groundEscape?.goal??wade??colony?.goal??(batch&&!target&&!threat?(refreshForageGoal(actor,view,roster,tick)??refreshSpatialGoal(actor,view,roster,tick)):null);
-   const ok=step(actor,q,{target,threat,goal,facts:airEscape?{airEscape:true}:bird?{birdActivity:bird.action}:groundEscape?{groundEscape:true,escapeBlocked:!groundEscape.goal}:colony?{departRoost:colony.departRoost,colonyFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
+   const alpineFlight=batch&&!command?.goal&&!bird&&!target&&!threat&&['skyray','griffin'].includes(actor.species.id)&&!!goal;
+   const ok=step(actor,q,{target,threat,goal,facts:airEscape?{airEscape:true}:bird?{birdActivity:bird.action}:groundEscape?{groundEscape:true,escapeBlocked:!groundEscape.goal}:colony?{departRoost:colony.departRoost,colonyFlight:true}:alpineFlight?{alpineFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
     readPeers:()=>peerFrame,
     readDisturbances:()=>({revision:disturbanceFrame.revision,events:disturbanceFrame.events.filter(e=>e.sourceId!==mob.id)}),
     commitDamage:(victim,amount,revision,kind)=>{
