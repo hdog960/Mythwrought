@@ -168,8 +168,9 @@ export function stepPlayer(world,p,input,dt){
     else if(!touchingFloor){p.onGround=false;p.coyote=Math.max(0,(p.coyote||0)-h);}
     p.jumpBuffer=Math.max(0,(p.jumpBuffer||0)-h);
     if(swimming){p.jumpBuffer=0;p.coyote=0;}
+    let jumpedNow=false;
     if(!climbing&&!swimming&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
-      p.vY=JUMP_VELOCITY;p.onGround=false;p.coyote=0;p.jumpBuffer=0;out.jumped=true;
+      p.vY=JUMP_VELOCITY;p.onGround=false;p.coyote=0;p.jumpBuffer=0;out.jumped=true;jumpedNow=true;
     }
     // Two-thumb release must stop promptly; gradual build-up is pleasant but
     // lingering acceleration after finger-up feels like a stuck joystick.
@@ -189,7 +190,9 @@ export function stepPlayer(world,p,input,dt){
     if(p.onGround && !collides(world,p.x,p.feet-.002,p.z))p.onGround=false;
     // A strafe can leave a ladder, or enter/leave water, inside this substep.
     // Use the actual destination pose before vertical forces, not stale mode.
-    const attached=climbing&&climbAt();
+    // Acquire real ladder contact immediately after horizontal movement,
+    // except for a normal jump already consumed in this substep.
+    const attached=climbAt()&&(climbing||!jumpedNow);
     if(climbing&&!attached)p.vY=0;
     const wetAfter=attached?0:(climbing||p.x!==startX||p.z!==startZ||p.feet!==startFeet
       ?waterImmersion(world,p):immersion);
@@ -218,9 +221,9 @@ export function stepPlayer(world,p,input,dt){
       const vertical=resolveY(world,p,h);
       out.landed ||=vertical.landed;out.ceiling ||=vertical.ceiling;
     }
-    if(attached&&p.vY>0){
+    if(attached&&p.vY!==0){
       if(climbAt())climbMomentum.set(p,{world,x:p.x,z:p.z,feet:p.feet,vY:p.vY});
-      else p.vY=0; // leaving the top cannot grant a phantom upward impulse
+      else p.vY=0; // either end of the ladder releases imposed climb velocity
     }
   }
   return out;

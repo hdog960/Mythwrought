@@ -40,7 +40,12 @@ export function createGroundDodgeCommit({world,actor,readAuthority,regionReady,g
     return result('rejected','not-ground-walking');
    const proposal=resolveDodgeDisplacement({world,start,desired,
      regionReady:(a,b)=>regionReady(a,b,sweptGroundRegionKeys(a,b)),
-     geometryReady,segmentCheck:(a,b)=>checkGroundAxisSweep(world,a,b)});
+     geometryReady,segmentCheck:(a,b)=>{
+       // Ground-only displacement must not end a subsegment in another
+       // movement mode. This does not certify continuous fluid/ladder volume.
+       if(waterImmersion(world,b)>=.35||world.stagedNonblockClimb?.(b)===true)return 'unsupported';
+       return checkGroundAxisSweep(world,a,b);
+     }});
    const b=readAuthority();
    if(!b||b.world!==world||b.actor!==actor||b.mode!=='walking'||!Object.is(b.revision,revision)||!same(start,snapshot(actor)))
     return result('rejected','stale-authority');

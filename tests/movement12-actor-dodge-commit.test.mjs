@@ -45,3 +45,13 @@ test('nonwalking, airborne, immersed and reentrant requests do not commit',()=>{
  const outer=createGroundDodgeCommit({...a.opts,regionReady:()=>{rejected??=inner({x:1,z:0});return true;}});
  assert.equal(outer({x:2,z:0}).status,'committed');assert.equal(rejected.reason,'actor-busy');
 });
+
+test('actual world: ground commit stops before entering swimming or ladder contact',()=>{
+ for(const mode of ['water','ladder']){
+  const a=setup();
+  if(mode==='water')for(const y of [200,201])assert.equal(a.world.set(2,y,0,76),true);
+  else a.world.stagedNonblockClimb=p=>p.x>=2;
+  const q=createGroundDodgeCommit(a.opts)({x:3,z:0});
+  assert.equal(q.status,'committed');assert.equal(q.partial,true);assert.ok(a.actor.x<2);
+ }
+});
