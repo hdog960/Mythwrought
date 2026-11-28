@@ -9,6 +9,9 @@ import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const release = 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
+const currentTag = '20261128-minimap-flight-v1';
+const previousRelease = '0dbecd924629973412dfd4965db13ada4b3959af';
+const previousTag = '20261128-unified-veilreach-v2';
 assert.ok(process.argv[2], 'Pass the pinned release checkout');
 const root = resolve(process.argv[2]);
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
@@ -26,22 +29,62 @@ assert.equal(legacy.set(...point, BLOCK.WOOD), true);
 const oldBytes = JSON.stringify(legacy.save()), digest = value => createHash('sha256').update(value).digest('hex');
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const upgradeIndex = process.argv.indexOf('--upgrade-from');
+const matrix = process.argv.includes('--historical-matrix');
+const offline = process.argv.includes('--installed-offline') || upgradeIndex >= 0;
+assert.ok(!matrix || !offline, 'Choose one released-world control');
+let assetRoot = root;
+if (upgradeIndex >= 0) {
+  assert.ok(process.argv[upgradeIndex + 1], 'Pass the pinned previous release checkout');
+  assetRoot = resolve(process.argv[upgradeIndex + 1]);
+  assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: assetRoot, encoding: 'utf8' }).trim(), previousRelease);
+}
+let severNetwork = false;
+const blockedOriginRequests = [];
 const server = createServer(async (req, res) => {
+  if (severNetwork) {
+    blockedOriginRequests.push(req.url);
+    req.socket.destroy();
+    return;
+  }
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
-    if (!file.startsWith(root + sep)) throw Error('Outside pinned release');
+    const source = assetRoot, file = resolve(source, '.' + (path === '/' ? '/index.html' : path));
+    if (!file.startsWith(source + sep)) throw Error('Outside pinned release');
     const bytes = await readFile(file);
-    res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream',
+      'Cache-Control': offline && path === '/sw-m5.js' ? 'public, max-age=300' : 'no-store' });
     res.end(bytes);
   } catch { res.writeHead(404); res.end(); }
 });
-const matrix = process.argv.includes('--historical-matrix');
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', matrix ? 'released-historical-profiles' : 'released-new-world');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', matrix ? 'released-historical-profiles' :
+  upgradeIndex >= 0 ? 'released-same-install-update' : offline ? 'released-installed-offline' : 'released-new-world');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(resolve(root, 'package.json'))('playwright');
 const url = 'http://127.0.0.1:' + server.address().port + '/?production-ui=1';
+
+async function inspectInstalledShell(page, expectedRelease) {
+  const installed = await page.waitForFunction(async release => {
+    const bank = 'mythwrought-m5-shell-' + release;
+    return document.querySelector('meta[name="mythwrought-release"]')?.content === release &&
+      navigator.serviceWorker.controller?.scriptURL.endsWith('/sw-m5.js') && (await caches.keys()).includes(bank);
+  }, expectedRelease, { timeout: 120000 });
+  await installed.dispose();
+  const installation = await page.evaluate(async release => {
+    const bank = 'mythwrought-m5-shell-' + release;
+    const cache = await caches.open(bank), inventory = await cache.keys();
+    const manifest = await (await fetch('/manifest.webmanifest')).json();
+    const coreAssets = ['/index.html', '/src/main.mjs', '/src/voxel.mjs', '/src/manual-biomes/profile-world.mjs'];
+    return { release, bank, cachedAssets: inventory.length, manifest: { display: manifest.display, scope: manifest.scope },
+      worker: new URL(navigator.serviceWorker.controller.scriptURL).pathname,
+      coreAssetsPresent: coreAssets.every(path => inventory.some(entry => new URL(entry.url).pathname === path)) };
+  }, expectedRelease);
+  assert.equal(installation.manifest.display, 'standalone');
+  assert.equal(installation.manifest.scope, './');
+  assert.ok(installation.coreAssetsPresent);
+  return installation;
+}
 
 async function checkHistoricalProfiles(browser, errors) {
   const generators = [profiles.M2_FOUR_REGION_GENERATOR, profiles.M3_FOUR_REGION_GENERATOR,
@@ -111,8 +154,8 @@ try {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [];
   if (matrix) rows.push(...await checkHistoricalProfiles(browser, errors));
-  for (const scenario of matrix ? [] : ['blank-install', 'historical-install']) {
-    const context = await browser.newContext({ viewport: { width: 824, height: 392 }, serviceWorkers: 'block' });
+  for (const scenario of matrix ? [] : offline ? ['historical-install'] : ['blank-install', 'historical-install']) {
+    const context = await browser.newContext({ viewport: { width: 824, height: 392 }, serviceWorkers: offline ? 'allow' : 'block' });
     if (scenario === 'historical-install') await context.addInitScript(({ key, oldBytes, selected, oldSeed }) => {
       if (localStorage.getItem(selected) === null) {
         localStorage.setItem(key, oldBytes);
@@ -156,8 +199,34 @@ try {
     const bytes = await page.evaluate(slot => localStorage.getItem(slot), slot);
     assert.ok(bytes);
     assert.equal(await page.evaluate(key => localStorage.getItem(key), V8_ACTIVE_KEY), '1');
+    let installation, priorInstallation;
+    if (offline) {
+      if (upgradeIndex >= 0) {
+        priorInstallation = await inspectInstalledShell(page, previousTag);
+        await page.evaluate(() => {
+          navigator.serviceWorker.addEventListener('controllerchange', () => { window.__releasedShellUpdated = true; }, { once: true });
+        });
+        assetRoot = root;
+        await page.evaluate(async () => {
+          const registration = await navigator.serviceWorker.getRegistration();
+          if (!registration) throw Error('Missing released service worker');
+          await registration.update();
+        });
+        const updated = await page.waitForFunction(() => window.__releasedShellUpdated === true, null, { timeout: 120000 });
+        await updated.dispose();
+        await page.reload();
+        await ready(true);
+        assert.deepEqual(await cover(), first);
+        assert.equal(await page.evaluate(slot => localStorage.getItem(slot), slot), bytes);
+        assert.equal(await page.evaluate(key => localStorage.getItem(key), key), oldBytes);
+      }
+      installation = await inspectInstalledShell(page, currentTag);
+      severNetwork = true;
+      await context.setOffline(true);
+    }
     await page.reload();
     await ready(true);
+    if (offline) assert.equal(await page.evaluate(() => navigator.onLine), false);
     const reopened = await cover();
     assert.deepEqual(reopened.profile, first.profile);
     assert.equal(reopened.seed, first.seed);
@@ -180,11 +249,14 @@ try {
       assert.equal(await page.evaluate(key => localStorage.getItem(key), key), oldBytes);
       assert.equal(await page.evaluate(slot => localStorage.getItem(slot), slot), bytes);
     }
-    rows.push({ scenario, first, reopened, historicalReopened, saveSha256: digest(bytes) });
+    rows.push({ scenario, first, reopened, historicalReopened, priorInstallation, installation, saveSha256: digest(bytes) });
     await context.close();
   }
   assert.deepEqual(errors, []);
-  const report = { release, chromium: browser.version(), rows, historicalSha256: digest(oldBytes) };
+  if (offline) assert.ok(blockedOriginRequests.every(path => path === '/sw-m5.js'));
+  const report = { release, chromium: browser.version(), rows, historicalSha256: digest(oldBytes),
+    ...(upgradeIndex >= 0 ? { previousRelease } : {}),
+    ...(offline ? { originResponsesSevered: true, blockedOriginRequests } : {}) };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
