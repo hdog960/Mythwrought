@@ -4,7 +4,7 @@ export function validateDungeonState(raw,identity,catalog){
  const keys=["schema","seed","profile","sourceVersion","dungeonId","layoutVersion","layoutDigest",...STATE_FIELDS];
  const token=v=>typeof v==="string"&&v.length>0&&v.length<=160&&/^[a-zA-Z0-9:_./-]+$/.test(v);
  if(!raw||typeof raw!=="object"||Array.isArray(raw)||Object.keys(raw).length!==keys.length||keys.some(k=>!Object.hasOwn(raw,k))||raw.schema!==1||!Number.isInteger(raw.seed)||raw.seed!==(raw.seed|0)||!Number.isSafeInteger(raw.layoutVersion)||raw.layoutVersion<1)throw Error("invalid-state-envelope");
- for(const k of ["seed","profile","sourceVersion","dungeonId","layoutVersion","layoutDigest"])if(raw[k]!==identity?.[k]||(typeof raw[k]!=="number"&&!token(raw[k])))throw Error("state-identity-mismatch");
+ for(const k of ["seed","profile","sourceVersion","dungeonId","layoutVersion","layoutDigest"])if(raw[k]!==identity?.[k]||(["profile","sourceVersion","dungeonId","layoutDigest"].includes(k)&&!token(raw[k])))throw Error("state-identity-mismatch");
  const result={schema:1,seed:raw.seed,profile:raw.profile,sourceVersion:raw.sourceVersion,dungeonId:raw.dungeonId,layoutVersion:raw.layoutVersion,layoutDigest:raw.layoutDigest};
  for(const k of STATE_FIELDS){
   const ids=raw[k],allowed=catalog?.[k],limit=k==="discovered"?180:4096;
