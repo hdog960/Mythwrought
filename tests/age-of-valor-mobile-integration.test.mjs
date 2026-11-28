@@ -35,12 +35,12 @@ function cases(check,input,hud,admission){
  ctx.overlay=false;ctx.worldEpoch=2;check(send('mode',463,{mode:'combat'}).snapshot.retired,'retire world');
  const h=hud({health:{current:50,max:100},resources:{stamina:500,maxStamina:1000,mana:1000,maxMana:1000},mode:'combat',clock:100,ability:{cooldowns:{'fixture:bolt':200}},target:{visible:true,targetId:'mob:1',health:{current:5,max:10}},status:[{id:'fixture:burn',stacks:2,expires:300}]});
  check(h.bars.health.fraction===.5&&h.bars.stamina.fraction===.5,'bars');check(h.cooldowns[0].remainingMs===100&&h.effects[0].remainingMs===200,'timers');check(h.target.health.fraction===.5,'target health');
- const identity={worldId:'world:1',profileId:'profile:1',sourceId:'actor:1',fixture:true},d={id:'fixture:bolt',scope:'fixture',cost:{stamina:1.25,mana:2},timing:{recoveryMs:100}},p={mode:'instant',windupMs:50};
- let calls=0,cast={state:'casting',actionId:7,clock:50};
- const bridge=admission({identity,registry:{get:()=>d},policies:{[d.id]:p},controller:{requestAbility:q=>{calls++;check(q.cost.stamina===1250&&q.cost.mana===2000&&q.durationMs===150,'canonical debit');return{ok:true,state:{scheduler:cast}}},state:()=>({scheduler:cast})}});
+ const identity={worldId:'world:1',profileId:'profile:1',sourceId:'actor:1',fixture:true},d={id:'fixture:bolt',scope:'fixture',cost:{stamina:1.25,mana:2},timing:{recoveryMs:100}},p={mode:'instant',windupMs:50,minChargeMs:0,maxChargeMs:0,pulseMs:0,pulses:1};
+ let calls=0,finished=0,cast={state:'casting',actionId:7,clock:0};
+ const bridge=admission({identity,registry:{get:()=>d},policies:{[d.id]:p},controller:{requestAbility:q=>{calls++;check(q.cost.stamina===1250&&q.cost.mana===2000&&q.durationMs===150,'canonical debit');return{ok:true,state:{scheduler:cast}}},state:()=>({scheduler:cast}),finishAbility:(id,ms)=>{check(id===7&&ms===100,'exact recovery');finished++;cast={...cast,state:'attack-recovery'};return{ok:true}}}});
  const q={...identity,sequence:1,definitionId:d.id,cost:d.cost,mode:'instant'};
  check(bridge.admit(q).accepted&&calls===1,'ability admit');check(!bridge.admit(q).accepted&&calls===1,'replay');
- check(bridge.authorizePulse({...identity,actionId:'7',definitionId:d.id,at:50}),'owned pulse');cast={...cast,state:'stagger'};check(!bridge.authorizePulse({...identity,actionId:'7',definitionId:d.id,at:50}),'interrupted pulse');
+ const pulse={...identity,actionId:'7',definitionId:d.id,at:50,ordinal:1,final:true,chargeFraction:1};check(!bridge.authorizePulse({...pulse,at:0}),'early pulse');cast={...cast,clock:50};check(!bridge.authorizePulse({...pulse,ordinal:undefined}),'incomplete pulse');check(bridge.authorizePulse(pulse)&&finished===1,'owned pulse');cast={...cast,state:'stagger'};check(!bridge.authorizePulse(pulse)&&finished===1,'interrupted pulse');
 }
 test('AV14 mobile input, HUD and admission adapter',()=>cases((ok,name)=>assert.ok(ok,name),createMobileCombatInput,projectCombatHud,createAbilityAdmission));
 test('real scheduler/resource admission and status-before-ability interruption',()=>{

@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as m0 from '../src/age-of-valor/status.mjs';
+import {createCombatSimulation as m1} from '../src/age-of-valor/simulation.mjs';
+import {createAbilityAdmission as m2} from '../src/age-of-valor/ability-admission.mjs';
+import * as m3 from '../src/age-of-valor/mobile-controls.mjs';
+import {createProjectilePool as m4} from '../src/age-of-valor/projectile-pool.mjs';
+import {createActionController as m5} from '../src/age-of-valor/controller.mjs';
+import {createCombatScheduler as m6} from '../src/age-of-valor/scheduler.mjs';
+import {createResourceLedger as m7} from '../src/age-of-valor/resources.mjs';
+import {createAbilityExecutor as m8} from '../src/age-of-valor/ability.mjs';
+import {createGuardDrain as m9} from '../src/age-of-valor/guard-drain.mjs';
+import {createPoiseTracker as m10} from '../src/age-of-valor/poise.mjs';
+import {createDodgeCommand as m11} from '../src/age-of-valor/dodge.mjs';
+import {projectCombatStats as m12} from '../src/age-of-valor/statistics.mjs';
+function exercise(assert,M){
+ const [status,simulation,admission,mobile,pool,controller,scheduler,ledger,ability,guard,poise]=M;
+ const identity={worldId:'world:1',profileId:'profile:1',sourceId:'player:1',fixture:true},ctx={...identity,worldEpoch:1,alive:true,playable:true,combatMode:true,creative:false,mounted:false,readOnly:false};
+ const def={id:'fixture:burn',version:1,scope:'fixture',kind:'burning',durationMs:500,stacking:'replace',maxStacks:1,resistanceFamily:'fire',tickKind:'damage',tickAmount:1,tickMs:100,resource:null,modifiers:[{stat:'physicalAttack',delta:-2}]};
+ const registry=status.createStatusRegistry([def]),ss=status.createStatusSession({registry,worldEpoch:1,targetId:identity.sourceId,fixture:true});
+ const ctl=controller({makeScheduler:scheduler,makeLedger:ledger,worldEpoch:1,readContext:()=>ctx,authorize:()=>true,resourceOptions:{maximum:{stamina:1000,mana:1000},initial:{stamina:1000,mana:1000},regeneration:{combat:{stamina:0,mana:0},exploration:{stamina:0,mana:0}},delayMs:{stamina:0,mana:0}},definitions:{block:{cost:{stamina:0,mana:0}}}});
+ const gd=guard({intervalMs:100,cost:100,breakMs:100,readState:()=>ctl.state().scheduler,charge:ctl.guardCharge}),ps=poise({worldEpoch:1,maximum:1000,regenPerSecond:0,regenDelayMs:0,staggerMs:100,immunityMs:100,criticalMultiplier:2}),ab=ability({registry:{get:()=>null},identity,policies:{},readContext:()=>ctx,readSkills:()=>null,admit:()=>null,validateAim:()=>null,authorizePulse:()=>false});
+ const pp=pool({capacity:1,makeProjectile:()=>{throw Error('not launched')},authorizeLaunch:()=>false});let events=[];
+ const sim=simulation({controller:ctl,guard:gd,poise:ps,status:ss,ability:ab,projectilePool:pp,readContext:()=>ctx,worldEpoch:1,consumeProposal:e=>{events.push(e);return {confirmed:true,accepted:true}}});
+ const apply=sequence=>({worldEpoch:1,targetId:identity.sourceId,sourceId:'mob:1',effectId:def.id,at:sim.snapshot().clock,verified:true,sequence,resistance:0});
+ assert.ok(sim.applyStatus(apply(1)).ok);const old=ss.snapshot().effects[0].instance;assert.ok(sim.applyStatus(apply(2)).ok);const fresh=ss.snapshot().effects[0].instance;assert.ok(fresh!==old);
+ const remove=(extra={})=>({worldEpoch:1,targetId:identity.sourceId,fixture:true,sourceId:'mob:1',effectId:def.id,instance:fresh,at:sim.snapshot().clock,verified:true,sequence:3,reason:'cleanse',...extra});
+ assert.equal(sim.removeStatus(remove({instance:old})).ok,false);assert.equal(sim.removeStatus(remove({fixture:false})).ok,false);assert.equal(sim.removeStatus(remove({verified:false})).ok,false);assert.equal(sim.removeStatus(remove({reason:'unknown'})).ok,false);assert.equal(ss.snapshot().effects.length,1);
+ assert.ok(sim.advance(100).ok);assert.equal(events.length,1);ctx.combatMode=false;const v=sim.removeStatus(remove());assert.ok(v.ok);assert.equal(v.events[0].type,'removed');assert.equal(ss.combatModifiers().layer.length,0);assert.equal(ss.checkpoint().highest,3);
+ assert.equal(sim.removeStatus(remove()).ok,false);assert.equal(sim.applyStatus(apply(3)).ok,false);assert.ok(sim.advance(500).ok);assert.equal(events.length,1);
+ const cp=ss.checkpoint(),rest=status.createStatusSession({registry,worldEpoch:2,targetId:identity.sourceId,fixture:true,restored:cp});assert.equal(rest.apply({...apply(3),worldEpoch:2,at:0}).ok,false);
+ assert.equal(pp.snapshot().closed,false);ctx.alive=false;assert.equal(sim.advance(1).ok,false);assert.equal(pp.snapshot().closed,true);assert.equal(ss.snapshot().closed,true);
+}
+test('AV10 exact-instance status removal and AV15 projectile pool retirement',()=>exercise(assert,[m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12 ]));
