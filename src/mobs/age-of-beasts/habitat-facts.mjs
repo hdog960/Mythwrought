@@ -201,6 +201,18 @@ export function readExpansionHabitatFacts(view,point,capability,requirement){
      });break;
     }
     case 'open-grass':{const at=findLanding();result[tag]=at!==null&&grassAt(at);break;}
+    case 'chamber-clearance':{
+     // A physical room around the entire Sentinel body, not a claim of
+     // Living Underworld's final natural chamber provenance.
+     result[tag]=env.biome==='cave'&&support('ground')&&knownFloor(p)&&knownVolume(p)&&
+      [[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dz])=>{
+       for(let i=1;i<=6;i++){
+        const at=[p[0]+dx*i*.25,p[1],p[2]+dz*i*.25],up=[at[0],at[1]+.75,at[2]];
+        if(!knownVolume(at)||!knownVolume(up)||!knownFloor(at)||!expansionSupport(q,at,body,'ground')||!expansionSupport(q,up,body,'air'))return false;
+       }
+       return true;
+      });break;
+    }
     case 'large-clearance':result[tag]=q.volume(p,body)==='clear';break;
     case 'ceiling':result[tag]=support('ceiling');break;
     case 'submerged-space':result[tag]=support('water');break;

@@ -96,8 +96,21 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  else actor.returningHome=false;
  if(pack&&intent.action==='lunge'&&!pack.mayStrike)intent={action:'prepare-attack',visual:'idle'};
  if(rolling)intent={action:'snow-roll',visual:'walk'};
- const swoop=intent.action==='pursue'&&visible&&obs.ready?swoopGoal(actor,query,target,rev):null;
- if(swoop)intent={action:'swoop',visual:'fly'};
+ let swoop=null;
+ if(r.id==='blizzard-drake'){
+  // An already committed physical descent must finish before the normal
+  // melee windup; entering melee range is not a cancellation condition.
+  const prior=actor.swoop;
+  if(prior){
+   if(visible&&obs.ready&&target===prior.target&&target.alive!==false&&prior.revision===rev&&prior.ticks<48)
+    swoop=swoopGoal(actor,query,target,rev,prior.goal);
+   actor.swoop=swoop?Object.freeze({...prior,ticks:prior.ticks+1}):null;
+  }else if(intent.action==='pursue'&&visible&&obs.ready&&target.alive!==false){
+   swoop=swoopGoal(actor,query,target,rev);
+   if(swoop)actor.swoop=Object.freeze({target,goal:Object.freeze([...swoop]),revision:rev,ticks:1});
+  }
+  if(swoop)intent={action:'swoop',visual:'fly'};
+ }
  let leapStart=false;
  if(r.id==='cliff-reaver'){
   if(actor.leapDestination&&grounded){actor.leapDestination=null;actor.leapTicks=0;}

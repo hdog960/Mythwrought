@@ -47,7 +47,7 @@ Native isolated charge, heavy melee, night flight.
 | Yeti | charge, heavy-melee, ice-projectile | Charge qualified; ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
 | Ice Golem | heavy-melee | Incomplete |
 | Rime Widow | crawl, concealment, freezing-venom | Incomplete |
-| Blizzard Drake | flight, swoop, freezing-breath | Bounded physical descending swoop through original moveBody authored session30; native/live and freezing breath owner pending |
+| Blizzard Drake | flight, swoop, freezing-breath | Session30 descent assertion failed after melee transition; committed target-bound swoop continuation corrected session31, native/live and freezing breath owner pending |
 | Pale Reaper | stalk, supernatural-combat | Incomplete |
 
 ## forest
@@ -78,9 +78,9 @@ Native isolated charge/aerial pursuit PASS (session12); cliff climb native PASS 
 | Griffin | tame, flight, aerial-mount, defense | Aerial mounting still blocked pending movement owner; candidate tame interface authored |
 | Cyclops | club, rock-projectile | Ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
 | Wyvern | flight, pursuit, venom | Isolated aerial pursuit qualified; venom/live integration pending |
-| Avalanche Beast | charge | Isolated charge qualified; physical rocky hillside terrace predicate authored session30; native/live and natural provider coverage pending |
+| Avalanche Beast | charge | Isolated charge qualified; physical rocky hillside terrace predicate native PASS session30; live and natural provider coverage pending |
 | Storm Elemental | float, electric-projectile | Ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
-| Cliff Reaver | climb, leap | Isolated wall climb qualified; supported short physical leap through original jump/gravity authored session30; native/live pending |
+| Cliff Reaver | climb, leap | Isolated wall climb qualified; supported short physical leap through original jump/gravity native PASS session30; live and wall-launch pending |
 
 ## cave
 Native isolated water-only swimming, ceiling traversal and bat roost/departure PASS (session12); guarded ceiling drop/impact native PASS session13; wall reattachment and original-controller hearing native PASS session14.
@@ -93,7 +93,7 @@ Native isolated water-only swimming, ceiling traversal and bat roost/departure P
 | Lantern Beetle | crawl, illumination | Incomplete |
 | Geodeback | defense, walk | Incomplete |
 | Burrowing Horror | concealment, emergence, pursuit | Incomplete |
-| Abyssal Sentinel | territory, heavy-melee | Home radius and return behavior native PASS session20; live pending |
+| Abyssal Sentinel | territory, heavy-melee | Home radius and return behavior native PASS session20; physical chamber gate and integrated damage qualification authored session31; native/live pending |
 | Echo Stalker | sound-perception, pursuit | Original sensing and investigation qualified in isolated native test; actual prior-tick engine ground-motion disturbance fixture session24 failed local navigator range; bounded supported approach native PASS session25; live pending |
 | Ceiling Lurker | ceiling-attachment, drop-attack | Isolated traversal qualified; drop/impact qualified; wall reattachment qualified; independent baseline natural admission3/3 and30-tick ceiling attachment PASS session24; autonomous ceiling crawl native PASS session25; distant-wall navigation/live pending |
 | Abyssal Hydra | multi-attack, heavy-melee | Three guarded timed bites native PASS session16; live pending |
@@ -118,4 +118,6 @@ Session28: Scarefiend awakening, physical strike variant windup and dense forest
 
 Session29: autonomous flower search/contact cycle, small wildlife supported escape shelter selection, Prismwing source-known illuminated clearing, three native test groups PASS session29,101/101. Existing Unicorn and other fixture gates retained. No natural admission count or full species completion claim pending evidence.
 
-Session30: physical Blizzard Drake descending swoop, short supported Cliff Reaver leap, and Avalanche Beast rocky slope predicate authored; three native groups pending. No freezing breath effect, wide gap leap, final terrain provider or complete species claim.
+Session30: physical Blizzard Drake descending swoop, short supported Cliff Reaver leap, and Avalanche Beast rocky slope predicate authored; native103/104 session30: leap and rocky hillside PASS, swoop descent failed. No freezing breath effect, wide gap leap, final terrain provider or complete species claim.
+
+Session31: committed swoop continuation correction, source-known Sentinel chamber gate, integrated pursuit/damage/cooldown for six named species, four passive species threat-only defense and actual deep cave admission census authored. Native pending. No full gameplay completion claim.
