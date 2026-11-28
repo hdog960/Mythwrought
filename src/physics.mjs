@@ -1,7 +1,16 @@
 // MYTHWROUGHT v0.06 — deterministic AABB voxel walking and jumping.
 // Uses WORLD voxel coordinates; no isolated physics dimension or save-schema changes.
 // An accessible, responsive first-person controller; not a Souls-style stamina system.
-import {BLOCK,BODY_RADIUS,BODY_HEIGHT,WORLD_MAX_Y,WORLD_MIN_Y,collides} from './voxel.mjs';
+import {BLOCK,BODY_RADIUS,BODY_HEIGHT,WORLD_MAX_Y,WORLD_MIN_Y,collides as terrainCollides} from './voxel.mjs';
+import {WORLD_MIN_Y as PHYSICAL_MIN_Y} from './depth.mjs';
+// Historical-branch compatibility: #498 upper bound. The current-main
+// integration specimen imports PHYSICAL_MAX_Y from world-height.mjs.
+const PHYSICAL_MAX_Y=256;
+export const MOVEMENT_MAX_FEET=PHYSICAL_MAX_Y+1-BODY_HEIGHT;
+// Physical envelope belongs to movement, not natural generation or saved voxels.
+function collides(world,x,feet,z){
+  return feet<PHYSICAL_MIN_Y||feet>MOVEMENT_MAX_FEET||terrainCollides(world,x,feet,z);
+}
 import {WATER_CANDIDATE_ID,parseWaterCell,waterSurfaceHeight} from './block-packs/pack-2/water.mjs';
 export const WALK_SPEED=4.25;
 export const SWIM_SPEED=2.6;
