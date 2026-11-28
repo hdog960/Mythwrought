@@ -1,9 +1,11 @@
 // FD5 preliminary interior voxel features and FD2/FD4 gate sockets. Detached read-only proposal; no live authority.
 const CELL=Object.freeze({outside:0,masonry:1,air:2});
 import {architectureFor,templateCell} from './architecture.mjs';
+import {themeFor,themeCell} from './themes.mjs';
 
 export function furnishDungeon(base){
  if(!base||base.version!==1||typeof base.cell!=="function"||!Array.isArray(base.rooms)||!Array.isArray(base.stairs)||!Array.isArray(base.corridors))throw Error("invalid geometry");
+ const theme=themeFor(base.dungeonId);
  const gates=[],byCell=new Map(),roomSlots=new Map(),templates=[],b=base.reservation;
  const key=(x,y,z)=>`${x},${y},${z}`;
  for(const q of base.rooms){const template=architectureFor(q,base.dungeonId);roomSlots.set(`${q.floor},${q.x},${q.z}`,{room:q,template});if(template)templates.push(Object.freeze({roomId:q.id,templateId:template.id}));}
@@ -25,10 +27,11 @@ export function furnishDungeon(base){
    const gate=byCell.get(key(x,y,z));if(gate&&!open.has(gate))return "closed-gate";
    const f=Math.floor((b.y1-y)/12),cx=b.x0+16+30*Math.round((x-b.x0-16)/30),cz=b.z0+16+30*Math.round((z-b.z0-16)/30);
    const room=roomSlots.get(`${f},${cx},${cz}`);
-   if(room&&templateCell(room.room,room.template,x,y,z))return "ordinary-interior";
+   if(room&&(templateCell(room.room,room.template,x,y,z)||themeCell(room.room,theme,x,y,z)))return "ordinary-interior";
    return "interior-air";
   }
   function cell(x,y,z){const c=classify(x,y,z);return c==="outside"?CELL.outside:c==="interior-air"?CELL.air:CELL.masonry;}
+  function materialAt(x,y,z){const c=classify(x,y,z);if(c==='outside')return null;if(c==='interior-air')return 0;if(c==='closed-gate')return theme.wall;if(c==='ordinary-interior')return (Math.abs(x+y+z)%5===0)?theme.accent:theme.feature;return theme.wall;}
   function page(cx,cz,sy){
    const p=base.page(cx,cz,sy);
    for(let i=0;i<p.length;i++)if(p[i]===CELL.air){const x=cx*16+i%16,y=sy*16-3+Math.floor(i/256),z=cz*16+Math.floor(i%256/16);p[i]=cell(x,y,z);}
@@ -41,9 +44,9 @@ export function furnishDungeon(base){
    if(playerOwned||c==="ordinary-interior"||c==="interior-air")return "delegate";
    return "defer";
   }
-  return Object.freeze({cell,page,classify,edit});
+  return Object.freeze({cell,page,classify,edit,materialAt});
  }
- return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),view});
+ return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),theme,architectureVersion:2,view});
 }
 
 export function verifyGatePlanes(base,furnished){
