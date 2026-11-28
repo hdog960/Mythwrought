@@ -65,6 +65,7 @@ export class PopulationManager {
   #seed;
   #isProtected;
   #spawnOnFirstVisit;
+  #candidateSpawn = null;
   #cursor = 0;
   #regions = new Map();
   #away = new Map();
@@ -72,11 +73,15 @@ export class PopulationManager {
   #next = INTERVAL;
 
   constructor(engine, world, { seed = 179, species = implementedIds,
-    isProtected = () => false, spawnOnFirstVisit = false } = {}) {
+    isProtected = () => false, spawnOnFirstVisit = false, candidateCatalog = null, candidateSpawn = null } = {}) {
+    const expansion = candidateCatalog !== null;
+    if(expansion && (candidateCatalog.size!==100 || !Array.isArray(candidateCatalog.records) || candidateCatalog.records.length!==100 || typeof candidateCatalog.get!=='function' || speciesRegistry.some(s=>candidateCatalog.get(s.id)!==s) || typeof candidateSpawn!=='function'))throw new TypeError('Invalid isolated ecology catalog');
+    if(!expansion && candidateSpawn!==null)throw new TypeError('Candidate spawn requires catalog');
+    this.#candidateSpawn=candidateSpawn;
     if (typeof isProtected !== 'function' ||
         typeof spawnOnFirstVisit !== 'boolean' ||
         !Number.isSafeInteger(seed) || !Array.isArray(species) ||
-        !species.length || species.length > 40 || new Set(species).size !== species.length)
+        !species.length || species.length > (expansion?100:40) || new Set(species).size !== species.length)
       throw new TypeError('Invalid ecology options');
     this.#engine = engine;
     this.#world = world;
@@ -88,7 +93,7 @@ export class PopulationManager {
     this.#isProtected = isProtected;
     this.#spawnOnFirstVisit = spawnOnFirstVisit;
     this.#species = species.map(id => {
-      const entry = getSpecies(id);
+      const entry = expansion?candidateCatalog.get(id):getSpecies(id);
       if (entry?.implementation !== 'preview') throw new TypeError('Ecology requires an implemented species');
       return entry;
     });
@@ -125,8 +130,18 @@ export class PopulationManager {
     this.#time += Math.min(1, seconds);
     if (this.#time < this.#next) return { evaluated: 0, spawned: null };
     this.#next = this.#time + INTERVAL;
-    const entities = this.#engine.all();
+    let entities = this.#engine.all();
+    // In isolated expansion mode free distant slots before waking nearest
+    // dormant creatures; default production ordering remains unchanged.
+    if(this.#candidateSpawn){
+      const distance=m=>distanceTo(observer,m.position);
+      entities.sort((a,b)=>{
+        const away=m=>distance(m)>ACTIVE_RADIUS||this.#world.residentAt(m.position)!==true;
+        return Number(away(b))-Number(away(a))||distance(a)-distance(b)||a.id.localeCompare(b.id);
+      });
+    }
     this.#reconcile(observer, entities);
+    if(this.#candidateSpawn)entities=this.#engine.all();
     if (!regions.length) return { evaluated: 0, spawned: null };
 
     const region = regions[this.#cursor++ % Math.min(regions.length, MAX_REGIONS)];
@@ -155,9 +170,13 @@ export class PopulationManager {
     }
     if (this.#time < record.next) return { evaluated: 0, spawned: null };
 
+    // Candidate mode selects from the observed regional biome. Default pool
+    // and deterministic original production selection remain byte-equivalent.
+    const pool=this.#candidateSpawn?this.#species.filter(s=>s.habitat.biomes.includes(this.#world.environment([cx*CHUNK_SIZE+8.5,feet,cz*CHUNK_SIZE+8.5])?.biome)):this.#species;
+    if(!pool.length)return {evaluated:0,spawned:null};
     for (let evaluated = 1; evaluated <= MAX_TESTS; evaluated++) {
       const random = hash(this.#seed, cx, cz, section, ++record.serial);
-      const species = this.#species[random % this.#species.length];
+      const species = pool[random % pool.length];
       const count = record.high.get(species.id);
       if (count >= species.population.localLimit || (random >>> 16) / 65536 > species.population.rarity)
         continue;
@@ -169,6 +188,12 @@ export class PopulationManager {
       const z = cz * CHUNK_SIZE + column[1] + .5;
       const point = supportedPosition(this.#world, x, z, feet + 1, feet - 1.5, species.body) ??
         (section < 0 ? caveSupportedFallback(this.#world,x,z,feet,species.body,section,sectionForY) : null);
+      if(this.#candidateSpawn&&!getSpecies(species.id)){
+        if(!point||sectionForY(Math.floor(point[1]))!==section)continue;
+        const spawned=this.#candidateSpawn({id:species.id,point,rarityRoll:(random>>>16)/65536,observer,homeChunk:name,entities});
+        if(!spawned)continue;
+        record.high.set(species.id,count+1);record.next=this.#time+1.5;return {evaluated,spawned};
+      }
       if (!point || sectionForY(Math.floor(point[1])) !== section ||
           !spawnEligible(this.#world, species, point, observer) ||
           entities.some(mob => distanceTo(mob.position, point) < 1.2)) continue;

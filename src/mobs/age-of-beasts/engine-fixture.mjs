@@ -7,6 +7,7 @@ import {createIntegratedMounts} from './integrated-mounts.mjs';
 import {refreshSpatialGoal} from './spatial-roam.mjs';
 import {refreshForageGoal} from './natural-forage.mjs';
 import {MobEngine} from '../engine.mjs';
+import {PopulationManager} from '../ecology.mjs';
 import {getSpecies} from '../species.mjs';
 import {completeBeastCandidateCatalog} from './complete-catalog.mjs';
 import {chooseExpansionSpawn} from './spawn-selection.mjs';
@@ -77,6 +78,17 @@ export function createBeastEngineFixture(view,seed=179){
   }
  });
  mounts=createIntegratedMounts(engine,q);
+ const ecology=new PopulationManager(engine,q,{seed,species:catalog.index.records.map(s=>s.id),candidateCatalog:catalog.index,spawnOnFirstVisit:true,isProtected:e=>mounts.isProtected(e.id),candidateSpawn:({id,point,rarityRoll,observer,homeChunk,entities})=>{
+  try{pending=chooseExpansionSpawn(view,{proposals:[{id,point,rarityRoll}],observer,homeChunk,entities,isProtected:e=>mounts.isProtected(e.id)});
+   return pending?engine.spawn(id,pending.point,{homeChunk,dormant:pending.dormant}):null;
+  }finally{pending=null;}
+ }});
+ // Existing ecology scheduler owns polling, replenishment and retirement;
+ // the original engine continues to own all identities and state transitions.
+ function advanceEcology(seconds,observer,regions){
+  if(busy)return {evaluated:0,spawned:null};busy=true;
+  try{return ecology.advance(seconds,observer,regions);}finally{busy=false;}
+ }
  // A complete bounded command batch is copied before the engine clock runs.
  // Every pack member observes the same identities/target choices that tick.
  function advancePopulation(seconds,commands=[]){
@@ -104,7 +116,7 @@ export function createBeastEngineFixture(view,seed=179){
    return engine.spawn(pending.id,pending.point,{homeChunk:pending.homeChunk,dormant:pending.dormant});
   }finally{pending=null;busy=false;}
  }
- return Object.freeze({selectAndSpawn,advancePopulation,
+ return Object.freeze({selectAndSpawn,advancePopulation,advanceEcology,
   tame:(id,o)=>!busy&&mounts.tame(id,o),mount:(id,o)=>!busy&&mounts.mount(id,o),
   steerMount:(o,d,run=false)=>!busy&&mounts.steer(o,d,run),riderPose:o=>!busy?mounts.riderPose(o):null,
   dismount:o=>!busy?mounts.dismount(o):null,isTamed:(id,o)=>!busy&&mounts.isTamed(id,o),

@@ -90,7 +90,7 @@ try{
    const env=inspectBeastMesh(extra[id]??buildSnowModel(id)),d=Math.max(.8,Math.max(env.radius*2,env.maxY)*1.8);
    gl.viewport(0,0,956,440);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
    gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   const e={species:{id},position:[0,0,0],yaw:Math.PI*.8,velocity:['roll','walk'].includes(mode)?[1.5,0,0]:[0,0,0],state:down?'downed':'active',motionMode:mode};
+   const e={species:{id},position:[0,0,0],yaw:id==='lantern-beetle'?0:Math.PI*.8,velocity:['roll','walk'].includes(mode)?[1.5,0,0]:[0,0,0],state:down?'downed':'active',motionMode:mode};
    const s=renderer.render([e],{eye:[0,env.maxY*.5,-d],forward:[0,0,1],right:[1,0,0],up:[0,1,0],aspect:956/440,light:dark?[0,0,0]:[1,1,1],fog:[0,0,0],time});
    gl.finish();return {...s,error:gl.getError()};
   };

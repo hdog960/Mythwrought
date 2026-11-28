@@ -12,17 +12,18 @@ const seat=m=>[m.position[0],m.position[1]+m.species.body.height,m.position[2]];
 const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const tameable=new Set(['camel','unicorn','yak','griffin','woolly-mammoth']);
 export function createIntegratedMounts(engine,query){
- const animals=new AnimalInteractions(engine,query),bindings=new Map();
+ const animals=new AnimalInteractions(engine,query,{candidateMammothReach:true}),bindings=new Map();
  function prune(){animals.advance(0);for(const [owner,b] of bindings)if(!awake(engine.get(b.id))){bindings.delete(owner);animals.dismount({id:owner});}}
  function near(m,o){
   return awake(m)&&valid(o)&&tameable.has(m.species.id)&&query.residentAt(o.position)===true&&
     query.volume(o.position,body(o.height))==='clear'&&expansionSupport(query,m.position,m.species.body,'ground')&&
-    bodiesOverlap(m.position,m.species.body,o.position,body(o.height))===false;
+    bodiesOverlap(m.position,m.species.body,o.position,body(o.height))===false&&
+    (m.species.id!=='woolly-mammoth'||(Math.abs(m.position[1]-o.position[1])<=.35&&expansionSupport(query,o.position,body(o.height),'ground')&&query.environment(m.position)?.hazard===false&&query.environment(o.position)?.hazard===false));
  }
  function tame(id,o){prune();const m=engine.get(id),rev=query.revision();return near(m,o)&&query.revision()===rev&&animals.tame(id,o);}
  function mount(id,o){
   prune();const m=engine.get(id),rev=query.revision();
-  if(!near(m,o)||!['camel','unicorn'].includes(m.species.id)||bindings.has(o.id)||query.volume(seat(m),body(o.height))!=='clear'||query.revision()!==rev)return false;
+  if(!near(m,o)||!['camel','unicorn','woolly-mammoth'].includes(m.species.id)||bindings.has(o.id)||query.volume(seat(m),body(o.height))!=='clear'||query.revision()!==rev)return false;
   if(!animals.mount(id,o))return false;
   bindings.set(o.id,Object.freeze({id,height:o.height}));return true;
  }
@@ -34,6 +35,8 @@ export function createIntegratedMounts(engine,query){
  function steer(o,dir,run=false){
   const pose=riderPose(o);
   if(!pose||dist(o.position,pose.position)>.25||!Array.isArray(dir)||dir.length!==2||!dir.every(n=>Number.isFinite(n)&&Math.abs(n)<=1)||typeof run!=='boolean')return false;
+  // Mammoth ground riding is deliberately walking-only until live owner acceptance.
+  if(engine.get(pose.id)?.species.id==='woolly-mammoth'&&run)return false;
   return animals.steer(o,dir,run);
  }
  function dismount(o){
@@ -58,8 +61,9 @@ export function createIntegratedMounts(engine,query){
   const movement={...query,grounded:(p,b)=>expansionSupport(query,p,b,'ground'),
    volume:(p,b)=>{const s=query.volume(p,b);return s==='clear'&&!peerClear(p,{...b,collision:'aabb'})?'solid':s;}};
   moveBody(movement,actor,directive.heading.direction,1/30,directive.heading);
+  if(actor.species.id==='woolly-mammoth'&&query.environment(actor.position)?.hazard!==false)return null;
   if(query.revision()!==rev||!expansionSupport(query,actor.position,r,'ground')||query.volume(seat(actor),rb)!=='clear'||!peerClear(actor.position,r)||!peerClear(seat(actor),rb))return null;
   actor.action=directive.state;actor.visual='walk';return {motion:actor,state:actor,hit:null};
  }
- return Object.freeze({tame,mount,steer,dismount,riderPose,step,isTamed:(id,o)=>animals.isTamed(id,o),prune});
+ return Object.freeze({tame,mount,steer,dismount,riderPose,step,isTamed:(id,o)=>animals.isTamed(id,o),isProtected:id=>animals.checkpoint().some(([tamed])=>tamed===id),prune});
 }

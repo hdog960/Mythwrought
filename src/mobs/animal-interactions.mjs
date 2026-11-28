@@ -9,8 +9,10 @@ export class AnimalInteractions {
   #recentParents = new Map();
   #mounts = new Map();
   #time = 0;
+  #candidateMammothReach;
 
-  constructor(engine, world) {
+  constructor(engine, world, {candidateMammothReach=false}={}) {
+    this.#candidateMammothReach=candidateMammothReach===true;
     this.#engine = engine;
     this.#world = world;
   }
@@ -41,9 +43,17 @@ export class AnimalInteractions {
     for (const [owner, mount] of this.#mounts) if (!isAwake(this.#engine.get(mount.id))) this.#mounts.delete(owner);
   }
 
+  #inReach(mob,owner) {
+    if(!this.#candidateMammothReach||mob.species.id!=='woolly-mammoth')return distanceTo(mob.position,owner.position)<=2;
+    // Oversized candidate: measure actual owner-to-body surface, not a
+    // fabricated center position. Adapter requires grounded, clear approach.
+    const [x,y,z]=mob.position,[ox,oy,oz]=owner.position,{radius,height}=mob.species.body;
+    return Math.hypot(Math.max(0,Math.abs(ox-x)-radius),Math.max(0,y-oy,oy-y-height),Math.max(0,Math.abs(oz-z)-radius))<=.75;
+  }
+
   #near(mob, owner) {
     if (!isAwake(mob) || !eligibleTarget(owner) || mob.juvenile ||
-        distanceTo(mob.position, owner.position) > 2) return false;
+        !this.#inReach(mob,owner)) return false;
     const [x, y, z] = mob.position;
     const [ox, oy, oz] = owner.position;
     return this.#world.lineOfSight([x, y + mob.species.body.height * .6, z], [ox, oy + owner.height * .5, oz]);
