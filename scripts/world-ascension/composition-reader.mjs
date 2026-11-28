@@ -2,15 +2,16 @@
 // source choices are explicit so they can be shared by Node and the loopback game.
 export function openCompositionSurfaces(current, terrainHeight, {
   sands, frost, frostProfile, ponds, wilds, wildsProfile, peaks
-}) {
+}, { includeFixedPond = true } = {}) {
   const { seed } = current;
   function historicalSurface(module) {
     return new module.FourRegionWorld(seed, module.fourRegionProfile(seed, module.M8_MOUNTAIN_GENERATOR));
   }
   const Desert = sands.createRestoredDesertResearchWorld(current.constructor, terrainHeight);
-  const snow = new frost.FrostboundSixRegionsCandidate(seed), pond = ponds.surveyMirrorfrostPond(snow, 142, 322);
-  if (pond?.ice.length !== 57) throw Error('Mirrorfrost composition witness changed');
-  const frozen = ponds.openMirrorfrostPondWitness(snow, pond);
+  const snow = new frost.FrostboundSixRegionsCandidate(seed);
+  const pond = includeFixedPond ? ponds.surveyMirrorfrostPond(snow, 142, 322) : null;
+  if (includeFixedPond && pond?.ice.length !== 57) throw Error('Mirrorfrost composition witness changed');
+  const frozen = pond ? ponds.openMirrorfrostPondWitness(snow, pond) : snow;
   const mountain = new peaks.ShatteredPeaksStrataWorld(seed);
   return { pond, frozen, surfaceSources: {
     desert: { candidate: new Desert(seed, current.generationProfile), original: current },
@@ -53,7 +54,7 @@ export function openCompositionReader({
     }
     return candidate;
   }
-  const pondCells = new Set(pond.water.map(point => worldKey(...point)));
+  const pondCells = new Set(pond?.water.map(point => worldKey(...point)));
   const upperSources = Object.values(surfaceSources).map(source => source.candidate)
     .filter(source => typeof source.upperNaturalOccupied === 'function');
   const fixture = Object.create(current, {
@@ -69,7 +70,9 @@ export function openCompositionReader({
       return current.environmentWaterState(x, y, z);
     } },
     environmentOasisWaterEntries: { value(cx, cz) {
-      return [...current.environmentOasisWaterEntries(cx, cz), ...frozen.environmentOasisWaterEntries(cx, cz)
+      const original = current.environmentOasisWaterEntries(cx, cz);
+      if (!pond) return original;
+      return [...original, ...frozen.environmentOasisWaterEntries(cx, cz)
         .filter(([key]) => pondCells.has(key) && read(...key.split(',').map(Number)) === 76)];
     } },
     set: { value() { throw Error('World Ascension source fixture is read-only'); } },

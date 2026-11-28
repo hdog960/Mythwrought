@@ -10,7 +10,7 @@ const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/jav
   '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json' };
 
-function cameraFor(witness, world, { collides, raycast, BLOCK }) {
+export function findCompositionCamera(witness, world, { collides, raycast, BLOCK }, { ordinary = false } = {}) {
   const [x, y, z] = witness.point;
   if (witness.camera) {
     const [a, feet, b] = witness.camera;
@@ -18,7 +18,7 @@ function cameraFor(witness, world, { collides, raycast, BLOCK }) {
     const [dx, dy, dz] = [x - a, y + .5 - feet - 1.55, z - b];
     return { camera: witness.camera, orientation: [Math.atan2(dx, dz), Math.atan2(dy, Math.hypot(dx, dz))] };
   }
-  if (witness.region === 'wilds' &&
+  if (!ordinary && witness.region === 'wilds' &&
       !collides(world, -140.5, 10.01, -724.5) && collides(world, -140.5, 9.98, -724.5)) {
     return { camera: [-141, 10, -725], orientation: [Math.PI / 2, -.12], recordedLandmarkApproach: true };
   }
@@ -39,8 +39,7 @@ function cameraFor(witness, world, { collides, raycast, BLOCK }) {
     if (visible) return shot;
     fallback ??= shot;
   }
-  if (fallback) return fallback;
-  throw Error('No physically supported camera for ' + witness.region);
+  return ordinary ? null : fallback;
 }
 
 async function sampleSettledFrames(page) {
@@ -58,7 +57,8 @@ async function sampleSettledFrames(page) {
 
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance }) {
   const release = resolve(root, 'release-main');
-  const directory = features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
+  const directory = features?.ordinary ? 'world-ascension-ordinary-' + seed :
+    features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', measurePerformance ? directory + '-performance' : directory);
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');
   const marker = '  function loadWorld(seed){';
@@ -77,7 +77,11 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
         return result;
       }`;
   }
-  const scenes = witnesses.map(witness => ({ ...witness, ...cameraFor(witness, world, V) }));
+  const scenes = witnesses.map(witness => {
+    const camera = findCompositionCamera(witness, world, V, { ordinary: features?.ordinary });
+    assert.ok(camera, 'No supported sightline for ' + witness.region);
+    return { ...witness, ...camera };
+  });
   const cutsJson = JSON.stringify([...cuts]);
   const featuresJson = JSON.stringify(features ?? null);
   const fixtures = new Map(await Promise.all(['composition-reader.mjs', 'composition-browser-source.mjs']

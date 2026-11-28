@@ -23,7 +23,7 @@ if (cuts.size !== (features?.cutCount ?? 20328)) throw Error('Verified cave cut 
 export function loadCompositionFixture(seed) {
   const current = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
   const { pond, frozen, surfaceSources } = openCompositionSurfaces(current, terrainHeight,
-    { sands, frost, frostProfile, ponds, wilds, wildsProfile, peaks });
+    { sands, frost, frostProfile, ponds, wilds, wildsProfile, peaks }, { includeFixedPond: !features?.ordinary });
   const { fixture } = openCompositionReader({ current, surfaceSources, pond, frozen, cuts, v6BiomeAt,
     worldKey, legacyCeiling: LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR, features });
   return new Pack2LiveWorld(fixture);
