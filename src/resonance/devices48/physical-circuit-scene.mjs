@@ -13,6 +13,7 @@ import {observeResidentCrystal} from '../generation24/world-observation.mjs';
 import {createStarterCircuit} from '../network36/starter-circuit.mjs';
 import {describeCustomAssembly} from './custom-assembly-v1.mjs';
 import {createRiderTransaction} from './rider-transaction-v1.mjs';
+import {createRiderPhysicsView} from './rider-physics-view.mjs';
 
 const point=a=>Array.isArray(a)&&a.length===3&&a.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1000000)&&physicalCellY(a[1]);
 const id=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_-]{0,47}$/.test(s);
@@ -124,7 +125,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  const names=new Set(all.map(o=>o.id));
  if(names.size!==all.length)throw Error('duplicate scene object');
  const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls,controls:switches,controlLinks,snapshot,minNextTick,placementIdentity:{channels:cs,transmitters:tx,switches}});
- let frame=null,geometryCache=null,geometryFrame=undefined,geometryBuilds=0,meshCellVisits=0,stepping=false;
+ let frame=null,geometryCache=null,geometryFrame=undefined,geometryBuilds=0,meshCellVisits=0,stepping=false,physicsView=null;
  const sectionKey=at=>[Math.floor(at[0]/CHUNK_SIZE),Math.floor(at[2]/CHUNK_SIZE),runtimeSectionForY(at[1])].join(',');
  const byId=new Map(objects.map(o=>[o.id,o]));
  function geometry(){
@@ -158,7 +159,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      if(typeof operator!=='boolean'||!desired||typeof desired!=='object'||Array.isArray(desired)||Object.keys(desired).some(k=>!ms.some(m=>m.id===k))||Object.values(desired).some(v=>v!==0&&v!==1))throw Error('invalid physical scene input');
      if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!gs.some(g=>g.id===k&&['waterwheel','windmill'].includes(g.model))))throw Error('unknown mechanical observation');
      if(rider!==null&&currentActor!==null)throw Error('ambiguous rider body');
-     const riderTx=rider===null?null:createRiderTransaction({world,actor:rider.actor,readAuthority:rider.readAuthority,mechanisms:api.mechanismGeometry(),clearCell:at=>worldClear(world,at,isResident),otherClear:(id,body)=>objects.every(o=>o.id===id||o.swept.every(at=>!intersect(body,bounds(at))))});
+     const riderTx=rider===null?null:createRiderTransaction({world,actor:rider.actor,readAuthority:rider.readAuthority,automatic:rider.automatic??false,mechanisms:api.mechanismGeometry(),clearCell:at=>worldClear(world,at,isResident),supportClear:id=>byId.get(id)?.swept.every(at=>worldClear(world,at,isResident))===true,otherClear:(id,body)=>objects.every(o=>o.id===id||o.swept.every(at=>!intersect(body,bounds(at))))});
      const body=riderTx?.body??actorBounds(currentActor),observations=Object.create(null),commands=Object.create(null),inactiveEndpoints=[],resourceClearance=Object.create(null),poweredInputs=Object.create(null);
      const checked=new Map();
      const clearCell=at=>{const k=at.join(',');if(!checked.has(k))checked.set(k,worldClear(world,at,isResident));return checked.get(k);};
@@ -273,6 +274,9 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      if(!entry||!worldClear(world,entry.at,isResident)||terrain&&terrain.distance<=hit.distance+1e-8)return null;
      return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,source:frame?.sources.find(s=>s.id===entry.id)??null,storage:frame?.stores.find(s=>s.id===entry.id)??null,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:circuit.pose().find(s=>s.id===entry.id)??null});
    },
+   // Stable opt-in host for original stepPlayer. No original world callback
+   // or global object is mutated; caller serializes physics and circuit ticks.
+   movementWorld(){if(!physicsView)physicsView=createRiderPhysicsView(world,api,isResident);return physicsView;},
    snapshot(){if(stepping)throw Error('snapshot during tick');return circuit.snapshot();},
    status(){return frame?.metrics??null;},
    sourceStatus(){return frame?.sources??Object.freeze([]);},
