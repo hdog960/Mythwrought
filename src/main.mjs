@@ -1,6 +1,6 @@
 import {VEILREACH_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
 import {createVeilreachDistanceRenderer,VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
-import {planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
@@ -1528,7 +1528,8 @@ function start(nonblockStage=null){
     const bodyKeys=new Set((physicalBodyRegions(player)??[]).map(r=>r.key));
     const skySource=world.base?.upperSourceProfile;
     if(veilreachStreamStats?.source!==skySource)
-      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,uncovered:0,bodyWaiting:0}:null;
+      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,uncovered:0,
+        lastUncovered:null,bodyWaiting:0,flightWaits:0}:null;
     const bufferedSky=Boolean(skySource&&player.feet>=32);
     const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
     const center=baseCenter+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
@@ -1568,9 +1569,21 @@ function start(nonblockStage=null){
     if(bufferedSky){
       veilreachStreamStats.predicted=Math.max(veilreachStreamStats.predicted,lookahead?.size??0);
       if([...bodyKeys].some(key=>!chunks.has(key)))veilreachStreamStats.bodyWaiting++;
+      if(g2Active()&&g2Flight.reason==='Unloaded region; holding position')veilreachStreamStats.flightWaits++;
     }
     const now=performance.now();
-    const next=queue.find(([k])=>gpuRetry.ready(k,now));
+    const visualPending=bufferedSky&&veilreachDistance.pendingVisuals();
+    const exchange=visualPending&&queue.length?veilreachCoveredExchange(chunks,wanted,veilreachDistance.hasVisual):null;
+    const next=queue.find(([k,[,,section]])=>{
+      if(!gpuRetry.ready(k,now))return false;
+      if(!exchange||bodyKeys.has(k)||lookahead?.has(k))return true;
+      return section>0&&upperOccupancy(world,k)?exchange.occupied:exchange.empty;
+    });
+    function recordRetirement(key,owner){
+      if(!bufferedSky||!owner.count||veilreachDistance.hasVisual(key))return;
+      veilreachStreamStats.uncovered++;
+      veilreachStreamStats.lastUncovered={key,vertices:owner.count,visualPending};
+    }
     if(next&&meshCadence.ready()){
       const [k,[x,z,section]]=next;
       const begin=performance.now();
@@ -1586,7 +1599,7 @@ function start(nonblockStage=null){
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
         for(const key of retiring){
           const old=chunks.get(key);
-          if(old.count&&!veilreachDistance.hasVisual(key))veilreachStreamStats.uncovered++;
+          recordRetirement(key,old);
           deleteChunkBuffers(old);chunks.delete(key);
         }
         if(bufferedSky){
@@ -1606,7 +1619,8 @@ function start(nonblockStage=null){
     }
     if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
       if(!wanted.has(k)){
-        if(bufferedSky&&c.count&&!veilreachDistance.hasVisual(k))veilreachStreamStats.uncovered++;
+        if(visualPending&&c.count&&!veilreachDistance.hasVisual(k))continue;
+        recordRetirement(k,c);
         deleteChunkBuffers(c);chunks.delete(k);
       }
     }
@@ -1833,8 +1847,8 @@ function start(nonblockStage=null){
       canvas.dataset.loadedChunks=String(chunks.size);
       canvas.dataset.pendingChunks=String(pending.size);
       if(veilreachStreamStats){
-        const {predicted,served,swapped,uncovered,bodyWaiting}=veilreachStreamStats;
-        canvas.dataset.veilreachPhysicalStream=JSON.stringify({predicted,served,swapped,uncovered,bodyWaiting});
+        const {source:_source,...stats}=veilreachStreamStats;
+        canvas.dataset.veilreachPhysicalStream=JSON.stringify(stats);
       }else if(canvas.dataset.veilreachPhysicalStream)delete canvas.dataset.veilreachPhysicalStream;
       canvas.dataset.chunkCenter=lastStreamingCenter;
       canvas.dataset.meshEditBatches=String(editMeshBatches);

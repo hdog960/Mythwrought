@@ -66,6 +66,21 @@ export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahea
   return [...selected.values()];
 }
 
+// During atlas replacement, optional physical owners can wait for a safe
+// exchange. Empty collision owners still occupy one residency slot.
+export function veilreachCoveredExchange(chunks,wanted,hasVisual){
+  const upper=upperGpuStats(chunks);
+  let slot=chunks.size<maxOwners,upperSlot=upper.owners<UPPER_GPU_OWNERS;
+  if(slot&&upperSlot)return {empty:true,occupied:true};
+  for(const [key,owner] of chunks){
+    if(wanted.has(key)||owner.count&&!hasVisual(key))continue;
+    slot=true;
+    if(owner.section>0&&owner.count+owner.waterCount>0)upperSlot=true;
+    if(slot&&upperSlot)break;
+  }
+  return {empty:slot,occupied:slot&&upperSlot};
+}
+
 // Keep outgoing buffers resident until replacement geometry uploads. Select
 // only the losses required to fit steady-state limits, preferring owners that
 // already have a visual substitute. Admission still validates staging bytes.
@@ -79,7 +94,7 @@ export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual)
   for(const [key,owner] of chunks){
     if(wanted.has(key))continue;
     const upperBytes=owner.section>0?(owner.count+owner.waterCount)*36:0;
-    outgoing.push({key,upperBytes,safe:!upperBytes||hasVisual(key),
+    outgoing.push({key,upperBytes,safe:!owner.count||hasVisual(key),
       distance:distanceToOwner(player,owner.x,owner.z,owner.section)});
   }
   outgoing.sort((a,b)=>Number(b.safe)-Number(a.safe)||b.distance-a.distance||a.key.localeCompare(b.key));

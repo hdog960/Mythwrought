@@ -16,7 +16,7 @@ import {planHeightStream} from '../src/world-height-stream.mjs';
 import {runtimeSectionForY,runtimeMeshKey,upperOccupancy,runtimeSectionBounds} from '../src/world-height.mjs';
 import {validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
 import {MOUNTAIN_V8_MATERIAL as M} from '../src/manual-biomes/mountain-v8-materials.mjs';
-import {planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from '../src/veilreach/flight-stream.mjs';
+import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from '../src/veilreach/flight-stream.mjs';
 
 test('signed distant regions grow reproducible clusters and living surfaces',()=>{
   const families=new Set();
@@ -146,6 +146,15 @@ test('flight retirement keeps required owners and prefers owners with published 
   const keys=[...chunks.keys()],wanted=new Set(keys.slice(0,6));
   const before=[...chunks];
   const incoming={section,bytes:6912};
+  assert.deepEqual(veilreachCoveredExchange(chunks,wanted,()=>false),{empty:true,occupied:false});
+  assert.deepEqual(veilreachCoveredExchange(chunks,wanted,key=>key===keys[6]),{empty:true,occupied:true});
+  const full=new Map(chunks),fullWanted=new Set(wanted);
+  for(let x=8;x<25;x++){
+    const key=runtimeMeshKey(x,0,section);
+    full.set(key,{x,z:0,section,count:0,waterCount:0});
+    fullWanted.add(key);
+  }
+  assert.deepEqual(veilreachCoveredExchange(full,fullWanted,()=>false),{empty:false,occupied:false});
   assert.deepEqual(planVeilreachRetirement(chunks,wanted,player,incoming,key=>key===keys[6]),[keys[6]]);
   assert.deepEqual([...chunks],before,'the retirement plan leaves visible owners untouched during staging');
   assert.throws(()=>planVeilreachRetirement(chunks,new Set(keys),player,incoming,()=>true),/residency budgets/);

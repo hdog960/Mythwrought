@@ -347,6 +347,7 @@ function stageUpload(gl,{data,owners}){
 export function createVeilreachDistanceRenderer(gl){
   const retry=new GpuUploadRetry();
   let identity=null,terrain=null,readRevision=null,buffer=null,owners=[],drawKey='',job=null;
+  let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
   let fence=null,fenceSince=0,gpuDeferredFrames=0,atlasComplete=false;
   let uploadPhases={};
@@ -385,6 +386,7 @@ export function createVeilreachDistanceRenderer(gl){
     buffer=null;
     job?.upload?.dispose(lost);
     owners=[];
+    visualKeys.clear();
     atlasBytes=0;
     atlasComplete=false;
     drawKey='';
@@ -395,6 +397,7 @@ export function createVeilreachDistanceRenderer(gl){
     if(buffer)gl.deleteBuffer(buffer);
     buffer=next.buffer;
     owners=next.owners;
+    visualKeys=new Set(owners.map(owner=>owner.key));
     atlasBytes=next.bytes;
     atlasComplete=complete;
     rebuilds++;
@@ -459,7 +462,8 @@ export function createVeilreachDistanceRenderer(gl){
     }
   }
 
-  return Object.freeze({invalidate,prepare,finishFrame,hasVisual:key=>owners.some(owner=>owner.key===key),
+  return Object.freeze({invalidate,prepare,finishFrame,pendingVisuals:()=>Boolean(job),
+    hasVisual:key=>visualKeys.has(key),
     draw({world,chunks,caveShade,atPos,atColor,atUv,atMat}){
     if(!terrain||caveShade>.35||gl.isContextLost())return 0;
     const detailed=new Set();
