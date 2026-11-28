@@ -57,3 +57,13 @@ function cases(check,controller,guard,dodge,verify,makeScheduler,makeLedger){
  check(reject(()=>verify({...v,lookupCommitted:()=>({committed:true,requestAmount:6})})),'wrong amount');
 }
 test('AV7 guard, AV8 dodge and atomic admission',()=>cases((ok,name)=>assert.ok(ok,name),createActionController,createGuardResolver,createDodgeCommand,verifyCommittedDamage,createCombatScheduler,createResourceLedger));
+
+test('AV8 movement-owner four-block bound and normalized direction',()=>{
+ const identity={worldId:'world:1',profileId:'profile:1',actionId:'action:1',sourceId:'player:1'};
+ let calls=0,command;
+ const opts={identity,readAuthority:()=>({...identity,active:true,state:'dodging',fixture:false}),move:q=>{calls++;command=q;return {status:'accepted',pose:{x:4,feet:1,z:0},displacement:{x:4,feet:0,z:0}}},durationMs:50};
+ assert.throws(()=>createDodgeCommand({...opts,maxDistance:4.001}),/invalid dodge/);assert.equal(calls,0);
+ assert.equal(createDodgeCommand({...opts,maxDistance:4}).execute([1,.02]).status,'authority-uncertain');
+ assert.equal(calls,1);assert.equal(command.maxDistance,4);assert.ok(Math.hypot(...command.direction)<=1);assert.ok(Math.abs(Math.hypot(...command.direction)-1)<1e-12);assert.ok(command.direction[1]>0);assert.ok(Object.isFrozen(command.direction));
+ assert.equal(createDodgeCommand({...opts,maxDistance:4}).execute([1,.1]).status,'invalid-direction');assert.equal(calls,1);
+});

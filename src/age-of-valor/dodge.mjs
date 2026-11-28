@@ -2,7 +2,7 @@
 export function createDodgeCommand({identity,readAuthority,move,maxDistance,durationMs}){
  const id=x=>typeof x==='string'&&/^[A-Za-z0-9:._-]{1,128}$/.test(x);
  const finite=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
- if(!identity||!['worldId','profileId','actionId','sourceId'].every(k=>id(identity[k]))||typeof readAuthority!=='function'||typeof move!=='function'||!finite(maxDistance,.01,8)||!Number.isSafeInteger(durationMs)||durationMs<1||durationMs>60000)throw Error('invalid dodge');
+ if(!identity||!['worldId','profileId','actionId','sourceId'].every(k=>id(identity[k]))||typeof readAuthority!=='function'||typeof move!=='function'||!finite(maxDistance,.01,4)||!Number.isSafeInteger(durationMs)||durationMs<1||durationMs>60000)throw Error('invalid dodge');
  const scope=Object.freeze(Object.fromEntries(['worldId','profileId','actionId','sourceId'].map(k=>[k,identity[k]])));let used=false;
  const result=(status,extra={})=>Object.freeze({status,...extra});
  function execute(direction){
@@ -12,7 +12,9 @@ export function createDodgeCommand({identity,readAuthority,move,maxDistance,dura
   try{
    const a=readAuthority();
    if(!a||a.active!==true||a.state!=='dodging'||a.fixture!==false||!Object.keys(scope).every(k=>a[k]===scope[k]))return result('not-authorized');
-   const command=Object.freeze({version:1,...scope,direction:Object.freeze([...direction]),maxDistance,durationMs});
+   const magnitude=Math.hypot(...direction),unit=direction.map(x=>x/magnitude);
+   if(Math.hypot(...unit)>1)for(let i=0;i<unit.length;i++)unit[i]*=1-Number.EPSILON;
+   const command=Object.freeze({version:1,...scope,direction:Object.freeze(unit),maxDistance,durationMs});
    const receipt=move(command);
    if(!receipt||receipt.version!==1||!Object.keys(scope).every(k=>receipt[k]===scope[k])||typeof receipt.accepted!=='boolean'||typeof receipt.blocked!=='boolean'||receipt.collisionVerified!==true||!Array.isArray(receipt.displacement)||receipt.displacement.length!==2||receipt.displacement.some(x=>!finite(x,-maxDistance,maxDistance)))return result('authority-uncertain');
    const distance=Math.hypot(...receipt.displacement),forward=receipt.displacement[0]*direction[0]+receipt.displacement[1]*direction[1];
