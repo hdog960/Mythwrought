@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from '../../src/manual-biomes/forgotten-sands-three-moon-observatory.mjs';
 import { openHollowSunWitness, surveyHollowSun } from '../../src/manual-biomes/forgotten-sands-hollow-sun.mjs';
+import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from '../../src/manual-biomes/forgotten-sands-celestial-forms.mjs';
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 
@@ -114,4 +115,40 @@ test('Hollow Sun preserves an open ring and an original ground-level passage', (
     results.push({ seed, center: plan.center, crown, cells: plan.cells.length, owners: owners.size, forward, reverse });
   }
   console.log('HOLLOW SUNS ' + JSON.stringify(results));
+});
+
+test('Singing Spires and Serpent Altars stand beside intact native approaches on two seeds', () => {
+  const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight), results = [];
+  for (const [seed, x, z, family, count, footings] of [
+    [42, 713, -241, 'singing-spires', 81, 14], [42, 714, -241, 'serpent-altars', 62, 21],
+    [10301, 632, -196, 'singing-spires', 77, 14], [10301, 642, -202, 'serpent-altars', 63, 21]
+  ]) {
+    const terrain = new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const site = { x, z, axis: 'z', family }, plan = surveyDesertCelestialForm(terrain, site);
+    assert.equal(plan?.cells.length, count);
+    assert.equal(plan.footings.length, footings);
+    const world = openDesertCelestialFormWitness(terrain, plan), owners = new Set();
+    for (const [a, y, b, id] of plan.cells) {
+      assert.equal(terrain.get(a, y, b), V.BLOCK.AIR);
+      assert.equal(world.get(a, y, b), id);
+      owners.add([Math.floor(a / 16), Math.floor(b / 16)].join(','));
+    }
+    for (const [a, y, b] of plan.footings) {
+      assert.equal(world.get(a, y, b), terrain.get(a, y, b));
+      assert.notEqual(world.get(a, y + 1, b), V.BLOCK.AIR);
+    }
+    const [a, y, b] = plan.crest;
+    assert.deepEqual(V.raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, plan.crest);
+    assert.equal(surveyDesertCelestialForm(terrain, { ...site, reservedAt: (...point) =>
+      point.every((value, index) => value === plan.crest[index]) }), null);
+    const forward = traverse(world, plan.route), reverse = traverse(world, [...plan.route].reverse());
+    for (const key of owners) {
+      const coordinates = key.split(',').map(Number);
+      assert.notDeepEqual(V.meshChunk(world, ...coordinates), V.meshChunk(terrain, ...coordinates));
+    }
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, family, origin: plan.origin, crest: plan.crest, cells: count, footings,
+      owners: owners.size, forward, reverse });
+  }
+  console.log('DESERT CELESTIAL FORMS ' + JSON.stringify(results));
 });
