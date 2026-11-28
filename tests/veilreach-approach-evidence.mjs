@@ -11,7 +11,8 @@ assert.match(revision??'',/^[a-f0-9]{40}$/);
 const recordVideo=process.env.VEILREACH_EVIDENCE_NO_VIDEO!=='1';
 const boundaryRoute=process.env.VEILREACH_BOUNDARY_ROUTE==='1';
 const regionRoute=process.env.VEILREACH_REGION_ROUTE==='1';
-assert.ok(!(boundaryRoute&&regionRoute));
+const slowRoute=process.env.VEILREACH_SLOW_ROUTE==='1';
+assert.ok([boundaryRoute,regionRoute,slowRoute].filter(Boolean).length<=1);
 const viewport={width:844,height:390};
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
@@ -27,7 +28,7 @@ const hold=async(key,fn,arg)=>{
   await page.keyboard.down(key);
   try{await wait(fn,arg);}finally{await page.keyboard.up(key);}
 };
-const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,errors};
+const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,errors};
 try{
   await page.addInitScript(()=>{
     const random=crypto.getRandomValues.bind(crypto);
@@ -45,6 +46,7 @@ try{
           t:now,dt:prior?now-prior:null,segment:window.approachSegment,
           x:+d.playerX,y:+d.playerFeet,z:+d.playerZ,far:+d.veilreachDistanceVertices,
           owners:+d.loadedChunks,upper:+d.upperGpuOwners,upperBytes:+d.upperGpuBytes,queued:+d.pendingChunks,
+          controls:d.g2bInput??null,
           physical:d.veilreachPhysicalStream?JSON.parse(d.veilreachPhysicalStream):null,
           atlas:d.veilreachAtlas?JSON.parse(d.veilreachAtlas):null
         });
@@ -109,10 +111,20 @@ try{
     }
     await tag('approach');
     await aim(57,116,39);
-    await hold('w',()=>{
+    const nearCrown=()=>{
       const p=window.__mythwroughtTest.flightInfo().position;
       return Math.hypot(p.x-57.5,p.z-39.5)<.72;
-    });
+    };
+    if(slowRoute){
+      const pad=await page.locator('#movePad').boundingBox();
+      const y=pad.y+pad.height/2-Math.min(pad.width,pad.height)*.36*.31;
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:7,x:pad.x+pad.width/2,y}]});
+      try{
+        await wait(nearCrown);
+      }finally{
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      }
+    }else await hold('w',nearCrown);
     report.approach=await pose();
     await tag('landing');
     await doubleTap();
@@ -129,6 +141,13 @@ try{
     report.walked=await pose();
   }
   assert.deepEqual(errors,[]);
+  if(slowRoute){
+    const trace=await page.evaluate(()=>window.approachFrames);
+    assert.ok(trace.some(f=>{
+      const input=Number(f.controls?.split(',')[1]);
+      return f.segment==='approach'&&input>=.15&&input<=.35;
+    }),'slow approach must use the original touch stick at a measured partial deflection');
+  }
   if(boundaryRoute||regionRoute){
     const trace=await page.evaluate(()=>window.approachFrames);
     assert.ok(trace.every(f=>f.owners<=25&&f.upper<=8&&f.upperBytes<=7077888));
