@@ -8,30 +8,40 @@ import { extname, resolve, sep } from 'node:path';
 import { ShatteredPeaksStrataWorld } from '../../src/manual-biomes/shattered-peaks-strata.mjs';
 import { surveySkywaterPool } from '../../src/manual-biomes/shattered-peaks-skywater.mjs';
 import { surveySkyshard } from '../../src/manual-biomes/shattered-peaks-skyshard.mjs';
+import { surveyTitansArch } from '../../src/manual-biomes/shattered-peaks-titans-arch.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), seed = 179, x = -361, z = 34;
-const crystal = process.argv.includes('--skyshard');
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystal ? 'shattered-peaks-skyshard' : 'shattered-peaks-skywater');
+const crystal = process.argv.includes('--skyshard'), arch = process.argv.includes('--titans-arch');
+assert.ok(!crystal || !arch, 'Choose one Peaks fixture');
+const solid = crystal || arch;
+const archSite = { x: -656, z: 128, axis: 'x' };
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystal ? 'shattered-peaks-skyshard' :
+  arch ? 'shattered-peaks-titans-arch' : 'shattered-peaks-skywater');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new ShatteredPeaksStrataWorld(seed);
-const study = crystal ? surveySkyshard(terrain, -46, -1) : surveySkywaterPool(terrain, x, z);
-assert.equal(study.cells.length, crystal ? 76 : 9);
-const [sx, sz] = crystal ? [-376, -6] : study.shores[0];
-const camera = [sx, terrain.terraceColumn(sx, sz).topY + 1, sz], target = crystal ? [-366, 49, -6] : study.origin;
-const expectedId = crystal ? 5 : 76;
-const expectedOwners = crystal ? [...new Set(study.cells.map(([a, y, b]) =>
+const study = crystal ? surveySkyshard(terrain, -46, -1) : arch ? surveyTitansArch(terrain, archSite) : surveySkywaterPool(terrain, x, z);
+assert.equal(study.cells.length, crystal ? 76 : arch ? 210 : 9);
+const [sx, sz] = crystal ? [-376, -6] : arch ? [-662, 141] : study.shores[0];
+const camera = [sx, terrain.terraceColumn(sx, sz).topY + 1, sz];
+const target = crystal ? [-366, 49, -6] : arch ? [-656, 49, 128] : study.origin;
+const aim = arch ? [-656, 43, 128] : target;
+const expectedId = crystal ? 5 : arch ? study.cells.find(row => target.every((value, i) => row[i] === value))[3] : 76;
+const expectedOwners = solid ? [...new Set(study.cells.map(([a, y, b]) =>
   runtimeMeshKey(Math.floor(a / 16), Math.floor(b / 16), runtimeSectionForY(y))))].sort() : [];
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 const injected = "import { ShatteredPeaksStrataWorld } from './manual-biomes/shattered-peaks-strata.mjs';\n" +
   "import { surveySkywaterPool, openSkywaterPoolWitness } from './manual-biomes/shattered-peaks-skywater.mjs';\n" +
   "import { openSkyshardWitness, surveySkyshard } from './manual-biomes/shattered-peaks-skyshard.mjs';\n" +
+  "import { openTitansArchWitness, surveyTitansArch } from './manual-biomes/shattered-peaks-titans-arch.mjs';\n" +
   game.replace(marker, marker + `\n    const mode=developerWorldFixtures&&new URLSearchParams(location.search).get('peaks-proof');
     if(mode){
       const terrain=new ShatteredPeaksStrataWorld(${seed});
       storageReadOnly=true;
-      if(mode==='formed')return new Pack2LiveWorld(openSkyshardWitness(terrain,surveySkyshard(terrain,-46,-1)));
+      if(mode==='formed')return new Pack2LiveWorld(${arch ?
+        `openTitansArchWitness(terrain,surveyTitansArch(terrain,${JSON.stringify(archSite)}))` :
+        'openSkyshardWitness(terrain,surveySkyshard(terrain,-46,-1))'});
       return mode==='wet'?openSkywaterPoolWitness(terrain,surveySkywaterPool(terrain,${x},${z})):new Pack2LiveWorld(terrain);
     }`);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -58,8 +68,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [], diagnostics = new Set();
-  for (const mode of crystal ? ['bare', 'formed'] : ['dry', 'wet']) {
-    const viewport = crystal ? { width: 824, height: 392 } : { width: 956, height: 440 };
+  for (const mode of solid ? ['bare', 'formed'] : ['dry', 'wet']) {
+    const viewport = solid ? { width: 824, height: 392 } : { width: 956, height: 440 };
     const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
@@ -75,7 +85,7 @@ try {
       api.teleportCave(...camera);
       api.aimAt(...origin);
       return frame;
-    }, { camera, origin: target });
+    }, { camera, origin: aim });
     const settled = await page.waitForFunction(({ camera: [x, , z], fence, wet }) => {
       const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
       return d.chunkCenter?.startsWith(center + '|') && Number(d.renderedFrames) > fence + 4 &&
