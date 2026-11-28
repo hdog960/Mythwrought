@@ -65,6 +65,23 @@ function stations(segments){
  }
  return freeze(route);
 }
+
+function clearanceWithRetainedRoof(footprint){
+ const floors=new Map();
+ for(const cell of footprint.support){
+  const [x,y,z]=xyz(cell),column=x+','+z;
+  if(floors.has(column))return null;
+  floors.set(column,y);
+ }
+ const clearance=new Set(), offsets=[-1,0,1];
+ for(const cell of footprint.clearance){
+  const [x,y,z]=xyz(cell),floor=floors.get(x+','+z);
+  // Keep the original third clearance cell through a step. Away from a
+  // rise, the exact 1.78-block controller fits under the retained roof.
+  if(y!==floor+3||offsets.some(a=>offsets.some(b=>floors.get((x+a)+','+(z+b))>floor)))clearance.add(cell);
+ }
+ return clearance;
+}
 // One immutable cohort request, one cumulative union, one actual world.
 // Calling again creates a DIFFERENT disposable world; results from separate
 // calls are NOT additive approval for a larger construction.
@@ -75,6 +92,23 @@ export function constructPhysicalGalleryCohort(seed,regions){
   throw TypeError('Explicit bounded isolated region cohort required');
  if(new Set(regions.map(r=>r.rx+','+r.rz)).size!==regions.length)
   throw TypeError('Duplicate gallery region');
+ return buildPhysicalGalleryCohort(seed,regions.flatMap(({rx,rz})=>GALLERY_PAIRS.map(index=>({rx,rz,index}))),false);
+}
+
+// A separate geometry candidate keeps the original routes, ground and caps.
+// Every requested gallery is evaluated under the SAME cumulative limits.
+export function constructRetainedRoofGalleryCohort(seed,galleries,{inspectCandidate=null}={}){
+ if(!Number.isSafeInteger(seed)||seed!==(seed|0)||!Array.isArray(galleries)||
+    !galleries.length||galleries.length>5||galleries.some(row=>!row||
+     ![row.rx,row.rz].every(Number.isSafeInteger)||!GALLERY_PAIRS.includes(row.index))||
+    (inspectCandidate!==null&&typeof inspectCandidate!=='function'))
+  throw TypeError('Explicit bounded gallery selection required');
+ if(new Set(galleries.map(({rx,rz,index})=>key(rx,rz,index))).size!==galleries.length)
+  throw TypeError('Duplicate gallery selection');
+ return buildPhysicalGalleryCohort(seed,galleries,true,inspectCandidate);
+}
+
+function buildPhysicalGalleryCohort(seed,galleries,retainedRoof,inspectCandidate){
  const profile=fourRegionProfile(seed,M7_ENVIRONMENT_GENERATOR);
  const world=new FourRegionWorld(seed,profile),legacy=new VoxelWorld(seed);
  if(world.edits.size||world.rotations.size)throw Error('FRESH_WORLD_REQUIRED');
@@ -100,39 +134,39 @@ export function constructPhysicalGalleryCohort(seed,regions){
  let sourceChecks=0;
  // Stop at first aggregate budget refusal. Do not reset or split the
  // cumulative union to approve the remainder of the requested cohort.
- outer:for(const {rx,rz} of regions){
+ for(const {rx,rz,index} of galleries){
   const region=planUnderworldRegion(seed,rx,rz);
-  for(const index of GALLERY_PAIRS){
-   const proposal={ok:true,segments:[region.capsules[index],region.capsules[index+1]]};
-   const f=compileGalleryConstructionFootprint(proposal);
-   if(!f.ok){refused.push({rx,rz,index,reason:f.reason});break outer;}
-   const proof=auditProtectedSubsurfaceStairs(proposal,{...source,maxCells:20000,minY:-210,maxY:-4});
-   sourceChecks+=proof.sourceChecks;
-   if(!proof.ok){refused.push({rx,rz,index,reason:proof.reason,examples:proof.examples});break outer;}
-   if([...f.support].some(k=>allAir.has(k))||[...f.clearance].some(k=>allFloor.has(k))){
-    refused.push({rx,rz,index,reason:'CROSS_GALLERY_FLOOR_AIR'});break outer;
-   }
-   const next=new Set(cutUnion);
-   for(const k of f.clearance)if(source.naturalAt(...xyz(k))!==BLOCK.AIR)next.add(k);
-   if(next.size>GALLERY_CONSTRUCTION_LIMITS.ownedCarves){
-    refused.push({rx,rz,index,reason:'CUMULATIVE_CARVE_BUDGET',requestedCuts:next.size});break outer;
-   }
-   let projected;
-   try{projected=measureGalleryCutUnion(next,source.naturalAt);}
-   catch(error){
-    if(error.message!=='GALLERY_ORIGINAL_READ_BUDGET')throw error;
-    refused.push({rx,rz,index,reason:error.message});break outer;
-   }
-   if(!projected.ok){refused.push({rx,rz,index,reason:'CUMULATIVE_FACE_OR_CARVE_BUDGET',
-    requestedCuts:projected.ownedCarves,requestedFaceGrowth:projected.faceGrowth,
-    requestedMaxChunkFaces:projected.maxChunkFaces});break outer;}
-   const route=stations(proposal.segments);
-   accepted.push({rx,rz,index,route,footprint:f,sourceChecks:proof.sourceChecks,
-    addedCuts:next.size-cutUnion.size});
-   for(const k of f.support)allFloor.add(k);
-   for(const k of f.clearance)allAir.add(k);
-   cutUnion=next;budget=projected;
+  const proposal={ok:true,segments:[region.capsules[index],region.capsules[index+1]]};
+  const f=compileGalleryConstructionFootprint(proposal);
+  if(!f.ok){refused.push({rx,rz,index,reason:f.reason});break;}
+  const clearance=retainedRoof?clearanceWithRetainedRoof(f):f.clearance;
+  if(!clearance){refused.push({rx,rz,index,reason:'OVERLAPPING_FLOOR_LEVELS'});break;}
+  const proof=auditProtectedSubsurfaceStairs(proposal,{...source,maxCells:20000,minY:-210,maxY:-4});
+  sourceChecks+=proof.sourceChecks;
+  if(!proof.ok){refused.push({rx,rz,index,reason:proof.reason,examples:proof.examples});break;}
+  if([...f.support].some(k=>allAir.has(k))||[...clearance].some(k=>allFloor.has(k))){
+   refused.push({rx,rz,index,reason:'CROSS_GALLERY_FLOOR_AIR'});break;
   }
+  const next=new Set(cutUnion);
+  for(const k of clearance)if(source.naturalAt(...xyz(k))!==BLOCK.AIR)next.add(k);
+  if(next.size>GALLERY_CONSTRUCTION_LIMITS.ownedCarves){
+   refused.push({rx,rz,index,reason:'CUMULATIVE_CARVE_BUDGET',requestedCuts:next.size});break;
+  }
+  let projected;
+  try{projected=measureGalleryCutUnion(next,source.naturalAt);}
+  catch(error){
+   if(error.message!=='GALLERY_ORIGINAL_READ_BUDGET')throw error;
+   refused.push({rx,rz,index,reason:error.message});break;
+  }
+  if(!projected.ok){refused.push({rx,rz,index,reason:'CUMULATIVE_FACE_OR_CARVE_BUDGET',
+   requestedCuts:projected.ownedCarves,requestedFaceGrowth:projected.faceGrowth,
+   requestedMaxChunkFaces:projected.maxChunkFaces});break;}
+  const route=stations(proposal.segments);
+  accepted.push({rx,rz,index,route,footprint:{support:f.support,clearance},sourceChecks:proof.sourceChecks,
+   addedCuts:next.size-cutUnion.size,retainedRoofCells:f.clearance.size-clearance.size});
+  for(const k of f.support)allFloor.add(k);
+  for(const k of clearance)allAir.add(k);
+  cutUnion=next;budget=projected;
  }
  if(JSON.stringify(world.save())!==initialSave)throw Error('PREFLIGHT_MUTATED_WORLD');
  // Genuine physical edits in the fresh, disposable M7 instance; the native
@@ -160,12 +194,15 @@ export function constructPhysicalGalleryCohort(seed,regions){
   rows.push(freeze({rx:g.rx,rz:g.rz,index:g.index,stations:g.route.length,
    supportCells:g.footprint.support.size,clearanceCells:g.footprint.clearance.size,
    addedCuts:g.addedCuts,sourceChecks:g.sourceChecks,forward,reverse,
+   ...(retainedRoof?{retainedRoofCells:g.retainedRoofCells}:{}),
    physicallyBuilt:true,controllerAccepted:forward.ok&&reverse.ok}));
  }
  const walked=rows.filter(r=>r.controllerAccepted).length;
- return freeze({seed,requestedGalleries:regions.length*16,
+ if(inspectCandidate)inspectCandidate({cuts:new Set(cutUnion),support:new Set(allFloor),clearance:new Set(allAir),
+  routes:accepted.map(({rx,rz,index,route})=>({rx,rz,index,route}))});
+ return freeze({seed,requestedGalleries:galleries.length,
   physicallyBuiltGalleries:rows.length,walkedGalleries:walked,
-  completeCohort:walked===regions.length*16,
+  completeCohort:walked===galleries.length,
   rows:freeze(rows),refused:freeze(refused.map(freeze)),
   budget,limits:GALLERY_CONSTRUCTION_LIMITS,sourceChecks,
   originalRoleCalls:freeze({...counts}),actualPhysicalEdits:world.edits.size,

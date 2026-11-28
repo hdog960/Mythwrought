@@ -12,6 +12,7 @@ import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '..
 import { surveyCrossRegionGallery } from '../../src/living-underworld/cross-region-gallery.mjs';
 import { surveySupportedNetworkChamber } from '../../src/living-underworld/supported-network-chamber.mjs';
 import { surveyChamberCrystalDiscovery } from '../../src/living-underworld/chamber-crystal-discovery.mjs';
+import { constructRetainedRoofGalleryCohort } from '../../src/living-underworld/physical-gallery-construction.mjs';
 
 const release = 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
 const root = resolve(process.env.UNIFIED_GAME_SOURCE ?? '');
@@ -19,7 +20,9 @@ assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: '
 const atmosphereMode = process.argv.includes('--atmosphere');
 const crystalMode = process.argv.includes('--crystals');
 const wideMode = process.argv.includes('--wide');
-assert.ok([atmosphereMode, crystalMode, wideMode].filter(Boolean).length <= 1, 'Choose one Underworld fixture');
+const roofMode = process.argv.includes('--retained-roof');
+assert.ok([atmosphereMode, crystalMode, wideMode, roofMode, process.argv.includes('--chamber')].filter(Boolean).length <= 1,
+  'Choose one Underworld fixture');
 const chamberMode = atmosphereMode || crystalMode || wideMode || process.argv.includes('--chamber');
 const seed = chamberMode ? 42 : 179;
 const source = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
@@ -29,9 +32,15 @@ const chamberAt = layer => surveySupportedNetworkChamber(source, { rx: -1, rz: -
   size: wideMode ? 'wide' : 'standard' });
 const discovery = crystalMode ? surveyChamberCrystalDiscovery(source, { rx: -1, rz: -1, layer: 3, originalProtected }) : null;
 if (crystalMode) assert.equal(discovery?.cells.length, 40);
-const proposal = chamberMode ? discovery?.chamber ?? chamberAt(3) :
+let roof;
+if (roofMode) {
+  const sites = [{ rx: -9, rz: -6, index: 21 }, { rx: -3, rz: -9, index: 6 }, { rx: -6, rz: 3, index: 4 }];
+  const built = constructRetainedRoofGalleryCohort(seed, sites, { inspectCandidate: value => { roof = value; } });
+  assert.ok(built.completeCohort && built.budget.faceGrowth === 3412);
+}
+const proposal = roofMode ? roof : chamberMode ? discovery?.chamber ?? chamberAt(3) :
   surveyCrossRegionGallery(source, { rx: -3, rz: -9, level: 0, axis: 'x', reach: 16, originalProtected });
-assert.equal(proposal?.cuts.size, wideMode ? 6935 : chamberMode ? 2642 : 297);
+assert.equal(proposal?.cuts.size, roofMode ? 1923 : wideMode ? 6935 : chamberMode ? 2642 : 297);
 const shallow = atmosphereMode ? chamberAt(0) : null;
 if (atmosphereMode) assert.equal(shallow?.cuts.size, 2642);
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
@@ -43,7 +52,7 @@ const checked = chamberMode ? [proposal, ...(shallow ? [shallow] : [])].flatMap(
 for (const point of checked) {
   assert.equal(current.get(...point), source.get(...point), point.join(','));
 }
-const route = chamberMode ? proposal.routes[0] : proposal.route;
+const route = roofMode ? roof.routes[0].route : chamberMode ? proposal.routes[0] : proposal.route;
 const { x, feet, z } = route[0], start = [x, feet, z];
 const landmark = chamberMode ? proposal.hub : proposal.portal;
 const cuts = JSON.stringify([...proposal.cuts, ...(shallow?.cuts ?? [])]);
@@ -111,7 +120,8 @@ const server = createServer(async (req, res) => {
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystalMode ? 'underworld-crystal-discovery' :
   atmosphereMode ? 'underworld-depth-atmosphere' :
-  wideMode ? 'underworld-wide-chamber' : chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
+  wideMode ? 'underworld-wide-chamber' : roofMode ? 'underworld-retained-roof' :
+    chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -119,7 +129,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = atmosphereMode || wideMode ? { width: 640, height: 300 } : { width: 956, height: 440 };
+  const viewport = atmosphereMode || wideMode || roofMode ? { width: 640, height: 300 } : { width: 956, height: 440 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   if (atmosphereMode) await context.addInitScript(() => {
     const gl = WebGL2RenderingContext.prototype, names = new WeakMap();
@@ -190,7 +200,23 @@ try {
     }
     return pose();
   }
-  if (crystalMode) {
+  if (roofMode) {
+    await open('retained-roof');
+    for (const { index, route } of roof.routes) {
+      for (const [label, at] of [['approach', 5], ['bend', Math.floor(route.length / 2)], ['exit', route.length - 7]]) {
+        const station = route[at], aim = route[at + 4];
+        await positionAt([station.x, station.feet, station.z]);
+        await page.evaluate(({ x, feet, z }) => window.__mythwroughtTest.aimAt(x, feet + 1, z), aim);
+        await capture('gallery-' + index + '-' + label + '.png');
+        const reads = await page.evaluate(({ x, feet, z }) => {
+          const api = window.__mythwroughtTest;
+          return [api.block(x, feet - 1, z), api.block(x, feet, z), api.block(x, feet + 1, z)];
+        }, station);
+        assert.deepEqual(reads, [current.get(station.x, station.feet - 1, station.z), 0, 0]);
+        shots.at(-1).supportAndHeadroom = reads;
+      }
+    }
+  } else if (crystalMode) {
     const target = discovery.cells.reduce((best, row) => row[1] > best[1] ? row : best).slice(0, 3);
     const camera = [landmark.x, proposal.feet, landmark.z];
     for (const mode of ['depth-control', 'depth-crystals']) {
@@ -238,7 +264,8 @@ try {
     assert.ok(Math.abs(far.feet - before.feet) < .12 && Math.abs(returned.feet - before.feet) < .12);
   }
   assert.deepEqual(errors, []);
-  const report = { release, seed, chromium: browser.version(), ...(chamberMode ? { chamber: landmark } : { portal: landmark }),
+  const report = { release, seed, chromium: browser.version(), ...(roofMode ? { galleries: roof.routes.map(row =>
+    ({ region: [row.rx, row.rz], index: row.index, stations: row.route.length })) } : chamberMode ? { chamber: landmark } : { portal: landmark }),
     ...(wideMode ? { floorCells: proposal.deck.length, routeStations: route.length } : {}),
     ...(crystalMode ? { crystalCells: discovery.cells.length } : {}),
     verifiedSourceCells: checked.length, cuts: proposal.cuts.size + (shallow?.cuts.size ?? 0), diagnostics: [...diagnostics],
