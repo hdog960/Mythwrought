@@ -115,6 +115,23 @@ export function createDurableFixtureLedger({scope, rules, storage, readContext}=
       return result.ok?Object.freeze({ok:true,skill:rule.skill,applied:after.xp[rule.skill]-before.xp[rule.skill],
         progress:experienceProgress(after.xp[rule.skill]),revision:next.revision}):result;
     });},
+    // Read-only consistency review of a complete retained outbox, including unapplied receipts.
+    reviewReceiptHistory(raw,history){
+      try{
+        const x=inspect(raw);
+        if(!['ready','empty'].includes(x.kind)||!exact(history,names))return null;
+        for(const n of names){const r=sources.get(n),a=history[n];
+          if(!Array.isArray(a)||a.length>1000000||!Array.from(a).every(v=>natural(v)&&v>=1&&(Object.hasOwn(r,'amount')?v===r.amount:v<=r.maxAmount)))return null;
+        }
+        for(const state of [x.state,x.backup].filter(Boolean)){
+          for(let i=0;i<names.length;i++){const a=history[names[i]],cursor=state.cursors[i];
+            if(cursor>a.length)return null;
+            if(state.version===3){let sum=0;for(let j=0;j<cursor;j++)sum=Math.min(CAP,sum+a[j]);if(sum!==state.totals[i])return null;}
+          }
+        }
+        return Object.freeze({kind:x.kind,progress:view(x.state)});
+      }catch{return null;}
+    },
     // Explicit v2 -> v3 conversion; exact old policy, original bytes and backup are retained by the caller.
     // No implicit migration, no source renames, no conversion of corrupt/sealed records.
     async previewFixedUpgrade(){

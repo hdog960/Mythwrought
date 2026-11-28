@@ -2,6 +2,7 @@
 import {CANDIDATE_CURVE} from './experience.mjs';
 import {SKILLS} from './registry.mjs';
 import {validAllocationSnapshot} from './all-tree-respec.mjs';
+import {boundedBackupRecords,FIXTURE_ARCHIVE_MARKER,FIXTURE_ARCHIVE_LIMITS} from './receipt-backup.mjs';
 const allocationIds=SKILLS.map(s=>s.id);
 const AWARD_CAP=CANDIDATE_CURVE.at(-1);
 const awardAmount=x=>Number.isSafeInteger(x)&&x>=1&&x<=AWARD_CAP;
@@ -30,7 +31,7 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
   });
   db.onversionchange=()=>db.close();
   const context=()=>{const c=readContext();return c?.scope===scope&&c.mode==='survival'&&c.writable===true;};
-  function transact(mode,work){
+  function transact(mode,work,archiveImport=false){
     return new Promise((resolve,reject)=>{
       const tx=db.transaction('records',mode), store=tx.objectStore('records');let value, failure;
       tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(failure??tx.error??Error('Aborted'));
@@ -38,7 +39,10 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
       const get=(key,next)=>{const req=store.get(key);req.onsuccess=()=>{try{next(req.result);}catch(e){abort(e);}};};
       const put=(key,v)=>store.put(v,key);
       const done=v=>{value=v;};
-      try{work({get,put,done});}catch(e){abort(e);}
+      const scan=(limit,onRow,finish)=>{let count=0;const req=store.openCursor();req.onsuccess=()=>{try{const cursor=req.result;if(!cursor){finish();return;}if(++count>limit)throw Error('Archive capacity');onRow(cursor.key,cursor.value);cursor.continue();}catch(e){abort(e);}};};
+      const count=next=>{const req=store.count();req.onsuccess=()=>{try{next(req.result);}catch(e){abort(e);}};};
+      const execute=()=>work({get,put,done,scan,count});
+      try{if(mode==='readwrite'&&!archiveImport)get(FIXTURE_ARCHIVE_MARKER,marker=>{if(marker!==undefined)throw Error('Read-only recovery archive');execute();});else execute();}catch(e){abort(e);}
     });
   }
   const prefix='producer|'+producer+'|';
@@ -59,6 +63,21 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
         put('ledger',next);done(true);
       }));
     },
+    // Export the whole shared fixture store, never truncate a receipt history.
+    readBackupRecords(){if(!sharedClaims)return Promise.reject(Error('Shared claims required'));
+      return transact('readonly',({scan,done})=>{const records=[];let chars=2;
+        scan(FIXTURE_ARCHIVE_LIMITS.records,(key,value)=>{if(typeof key!=='string'||key===FIXTURE_ARCHIVE_MARKER)throw Error('Archive or invalid record');const row=[key,value];chars+=JSON.stringify(row).length+1;if(chars>FIXTURE_ARCHIVE_LIMITS.chars)throw Error('Archive capacity');records.push(row);},()=>done(records));
+      });
+    },
+    restoreReadOnlyArchive(records){if(!sharedClaims||!boundedBackupRecords(records))return Promise.reject(Error('Invalid archive'));
+      // Snapshot trusted controller inputs before the transaction; guard persists across reopen.
+      const rows=JSON.parse(JSON.stringify(records));
+      return transact('readwrite',({count,put,done})=>count(n=>{
+        const c=readContext();if(n!==0||c?.scope!==scope||c.mode!=='survival'||c.writable!==true||c.inCombat!==false||c.hostileEngagement!==false){done(false);return;}
+        for(const [key,value] of rows)put(key,value);put(FIXTURE_ARCHIVE_MARKER,true);done(true);
+      }),true);
+    },
+    archiveStatus(){return transact('readonly',({get,done})=>get(FIXTURE_ARCHIVE_MARKER,v=>done(v!==undefined?'read-only':'normal')));},
     // One object-store transaction captures or compares every allocation plus ledger.
     readAllocationSet(){return transact('readonly',({get,done})=>get('ledger',ledger=>{
       if(ledger!==undefined&&!validBytes(ledger))throw Error('Corrupt ledger');
