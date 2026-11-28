@@ -62,7 +62,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
  if(links.length&&!controlFrame)throw Error('missing controls');
  if(controlFrame)gatedDemand(devices,controlFrame,links);
  let nextTick=0, previous=new Map(),ledger=createReceiptLedger({seed,networkSha:NETWORK_ORIGIN});
- return Object.freeze({step({tick,channels=[],transmitters=[],observations={},commands={},controlEvents=[],resourceClearance={},poweredInputs={}}={}){
+ return Object.freeze({step({tick,channels=[],transmitters=[],observations={},commands={},controlEvents=[],resourceClearance={},poweredInputs={},inactiveEndpoints=[]}={}){
    if(tick!==nextTick||!nat(tick+1)||!Array.isArray(channels)||!Array.isArray(transmitters)||!observations||typeof observations!=='object'||Array.isArray(observations))throw Error('invalid or stale tick');
    if(Object.keys(observations).some(id=>!roster.has(id)))throw Error('unknown observation');
    if(!commands||typeof commands!=='object'||Array.isArray(commands)||Object.keys(commands).some(id=>!motions.has(id)))throw Error('unknown machine command');
@@ -72,7 +72,9 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
    const nextControl=controlFrame?stepControlFrame(controlDescriptors,controlFrame,{tick:tick+1,events:controlEvents}):null;
    const manuallyGated=gatedDemand(devices,nextControl??{seed,states:[]},links);
    checkPositions([...endpoints,...channels,...transmitters]);
-   const topology=deriveSpatialWirelessAdmission({channels,transmitters,endpoints});
+   if(!Array.isArray(inactiveEndpoints)||inactiveEndpoints.length>endpoints.length||new Set(inactiveEndpoints).size!==inactiveEndpoints.length||inactiveEndpoints.some(id=>!endpoints.some(e=>e.id===id)))throw Error('invalid unavailable endpoints');
+   const inactive=new Set(inactiveEndpoints);
+   const topology=deriveSpatialWirelessAdmission({channels,transmitters,endpoints:endpoints.filter(e=>!inactive.has(e.id))});
    const attached=new Map(topology.endpoints.map(e=>[e.id,e]));
    const network=id=>attached.get(id)?.network;
    const current=new Map(),generation=[];let disconnectedAvailable=0;
