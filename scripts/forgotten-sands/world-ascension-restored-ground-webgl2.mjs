@@ -11,24 +11,32 @@ import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { openDesertDuneWitness, surveyDesertDuneRelief } from '../../src/manual-biomes/forgotten-sands-dune-relief.mjs';
 import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from '../../src/manual-biomes/forgotten-sands-worldwyrm.mjs';
+import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from '../../src/manual-biomes/forgotten-sands-three-moon-observatory.mjs';
 
 const root = resolve(process.env.P0_CURRENT_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
 const dunes = process.argv.includes('--dunes');
 const fossil = process.argv.includes('--worldwyrm');
-assert.ok(!dunes || !fossil, 'Choose one Desert fixture');
-const landform = dunes || fossil, fossilSite = { x: 711, z: -230, axis: 'z' };
+const observatory = process.argv.includes('--observatory');
+assert.ok([dunes, fossil, observatory].filter(Boolean).length <= 1, 'Choose one Desert fixture');
+const landform = dunes || fossil || observatory, fossilSite = { x: 711, z: -230, axis: 'z' };
+const observatorySite = { x: 700, z: -241 };
 const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-ground.mjs',
-  '/src/manual-biomes/forgotten-sands-dune-relief.mjs', '/src/manual-biomes/forgotten-sands-worldwyrm.mjs']);
+  '/src/manual-biomes/forgotten-sands-dune-relief.mjs', '/src/manual-biomes/forgotten-sands-worldwyrm.mjs',
+  '/src/manual-biomes/forgotten-sands-three-moon-observatory.mjs']);
 const [P, V] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
-const seed = fossil ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
+const seed = fossil || observatory ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const restored = new Restored(seed, profile);
 const baseline = landform ? restored : new P.FourRegionWorld(seed, profile);
 const relief = dunes ? surveyDesertDuneRelief(restored, 510, -75) : null;
 const formation = fossil ? surveyDesertWorldwyrm(restored, fossilSite) : null;
-const candidate = dunes ? openDesertDuneWitness(restored, relief) : fossil ? openDesertWorldwyrmWitness(restored, formation) : restored;
+const monument = observatory ? surveyThreeMoonObservatory(restored, observatorySite) : null;
+let candidate = restored;
+if (dunes) candidate = openDesertDuneWitness(restored, relief);
+if (fossil) candidate = openDesertWorldwyrmWitness(restored, formation);
+if (observatory) candidate = openThreeMoonObservatoryWitness(restored, monument);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function cameraFor(cell) {
@@ -76,6 +84,17 @@ if (fossil) {
   const [a, b, c] = direction, angles = [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))];
   scenes.push({ name: 'fossilized-worldwyrm', cell, camera, angles, before: baseline.get(...cell), after: candidate.get(...cell) });
 }
+if (observatory) {
+  const camera = monument.route.at(-1), eye = [camera[0] + .5, camera[1] + 1.55, camera[2] + .5];
+  for (const [bay, aperture] of monument.apertures.entries()) {
+    const cell = [aperture[0], aperture[1] + 2, aperture[2]];
+    const [a, b, c] = cell.map((value, index) => value + .5 - eye[index]);
+    assert.deepEqual(V.raycast(candidate, eye, [a, b, c], 10)?.hit, cell);
+    assert.equal(V.raycast(candidate, eye, [a, Math.max(0, aperture[1] + .5 - eye[1]), c], 7), null);
+    scenes.push({ name: 'observatory-bay-' + (bay + 1), cell, camera,
+      angles: [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))], before: baseline.get(...cell), after: candidate.get(...cell) });
+  }
+}
 for (const [name, before, after, bounds] of landform ? [] : [
   ['golden-sandstone', 256, 261, [680, 710, -235, -205]],
   ['red-dune', 259, 257, [447, 569, -110, 110]],
@@ -101,6 +120,7 @@ assert.equal(game.split(marker).length, 2);
 const injected = "import { createRestoredDesertResearchWorld } from './manual-biomes/forgotten-sands-restored-ground.mjs';\n" +
   "import { openDesertDuneWitness, surveyDesertDuneRelief } from './manual-biomes/forgotten-sands-dune-relief.mjs';\n" +
   "import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from './manual-biomes/forgotten-sands-worldwyrm.mjs';\n" +
+  "import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from './manual-biomes/forgotten-sands-three-moon-observatory.mjs';\n" +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
@@ -109,6 +129,9 @@ const injected = "import { createRestoredDesertResearchWorld } from './manual-bi
       const world=new World(${seed},sandsProfile(${seed},M8_MOUNTAIN_GENERATOR));
       if(${fossil}&&sandsMode==='candidate'){
         storageReadOnly=true;return new Pack2LiveWorld(openDesertWorldwyrmWitness(world,surveyDesertWorldwyrm(world,${JSON.stringify(fossilSite)})));
+      }
+      if(${observatory}&&sandsMode==='candidate'){
+        storageReadOnly=true;return new Pack2LiveWorld(openThreeMoonObservatoryWitness(world,surveyThreeMoonObservatory(world,${JSON.stringify(observatorySite)})));
       }
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75)):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
@@ -129,7 +152,7 @@ const server = createServer(async (req, res) => {
   }
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
-  fossil ? 'forgotten-sands-worldwyrm' : 'forgotten-sands-restored-ground');
+  fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' : 'forgotten-sands-restored-ground');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -148,6 +171,10 @@ try {
     await page.goto('http://127.0.0.1:' + server.address().port + '/?sands-ground=' + mode);
     await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
     assert.equal(await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose().seed), seed);
+    if (observatory) {
+      if (!await page.locator('#skySetNight').isVisible()) await page.locator('#menu').click();
+      await page.locator('#skySetNight').click();
+    }
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
     for (const scene of scenes) {
       const result = await page.evaluate(({ camera, angles }) => {
@@ -172,12 +199,18 @@ try {
         return { id: window.__mythwroughtTest.block(...cell), pose: window.__mythwroughtTest.m5ObservedPose(),
           target: document.querySelector('#targetInfo').textContent,
           error: gl.getError(), owners: Number(canvas.dataset.loadedChunks),
+          ...(canvas.dataset.skyMoonPhases ? { skyTime: canvas.dataset.skyClockTime,
+            moonPhases: JSON.parse(canvas.dataset.skyMoonPhases) } : {}),
           worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
       }, scene.cell);
       assert.equal(state.id, mode === 'baseline' ? scene.before : scene.after);
       assert.ok(state.pose.onGround && Math.abs(state.pose.feet - scene.camera[1]) < .12);
       assert.equal(state.error, 0);
       assert.deepEqual(state.worldKeys, []);
+      if (observatory) {
+        assert.match(state.skyTime, /^00:/);
+        assert.equal(state.moonPhases?.length, 3);
+      }
       const file = mode + '-' + scene.name + '.png';
       const image = await page.screenshot({ path: resolve(out, file) });
       rows.push({ mode, ...scene, file, sha256: digest(image), ...state });
