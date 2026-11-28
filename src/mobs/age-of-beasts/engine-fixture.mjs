@@ -1,5 +1,6 @@
 // AB13 isolated original-engine integration, never imported by production.
 // No separate scheduler, identity, health, population, or persistent save.
+import {birdActivity} from './bird-activities.mjs';
 import {autonomousFlower,autonomousShelter} from './autonomous-activities.mjs';
 import {colonyFlight} from './colony-flight.mjs';
 import {createIntegratedMounts} from './integrated-mounts.mjs';
@@ -61,8 +62,9 @@ export function createBeastEngineFixture(view,seed=179){
    const colony=batch&&!target&&!threat&&!command?.goal?colonyFlight(actor,view,roster,tick):null;
    const shelter=batch&&threat&&!command?.goal?autonomousShelter(actor,view,roster,threat,tick):null;
    const flowerCell=command?.flowerCell??(batch&&!target&&!threat?autonomousFlower(actor,view,roster,tick):null);
-   const goal=command?.goal??shelter??colony?.goal??(batch&&!target&&!threat?(refreshForageGoal(actor,view,roster,tick)??refreshSpatialGoal(actor,view,roster,tick)):null);
-   const ok=step(actor,q,{target,threat,goal,facts:colony?{departRoost:colony.departRoost,colonyFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
+   const bird=batch&&!target&&!command?.goal?birdActivity(actor,view,roster,tick,threat):null;
+   const goal=command?.goal??bird?.goal??shelter??colony?.goal??(batch&&!target&&!threat?(refreshForageGoal(actor,view,roster,tick)??refreshSpatialGoal(actor,view,roster,tick)):null);
+   const ok=step(actor,q,{target,threat,goal,facts:bird?{birdActivity:bird.action}:colony?{departRoost:colony.departRoost,colonyFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
     readPeers:()=>peerFrame,
     readDisturbances:()=>({revision:disturbanceFrame.revision,events:disturbanceFrame.events.filter(e=>e.sourceId!==mob.id)}),
     commitDamage:(victim,amount,revision,kind)=>{

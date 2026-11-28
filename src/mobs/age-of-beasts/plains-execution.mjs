@@ -82,6 +82,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  const activity=obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)?observeWildlife(actor,query,ownerView,{goal,flowerCell,threatVisible,targetVisible:visible,target,revision:rev}):null;
  if(activity)intent={action:activity.action,visual:activity.action};
  else if(landingBird&&r.id!=='golden-eagle'&&landingGoal&&!threatVisible&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness))intent=perchReady?{action:'perch',visual:'idle'}:{action:'perch-approach',visual:'fly'};
+ if(landingBird&&obs.ready&&matchesRequiredTime(actor.candidate.requirement,obs.dayPhase,obs.darkness)&&point(goal)&&['bird-flight','bird-rest'].includes(facts.birdActivity))intent={action:facts.birdActivity,visual:facts.birdActivity==='bird-flight'?'fly':'idle'};
  else if(r.id==='gravehand'&&actor.refugeState==='exposed'&&obs.ready)intent=decide(actor.candidate,{...obs,emerged:true});
  const rangedCandidate=typeof launchProjectile==='function'&&ranged&&obs.ready&&visible&&target?.alive===true&&obs.targetDistance>r.combat.reach&&obs.targetDistance<=ranged.range&&proposeBeastProjectile(actor,target,query,rev);
  if(rangedCandidate)intent=obs.cooldownRemaining>0?{action:'recover',visual:'idle'}:obs.windupElapsed<r.combat.windup?{action:'prepare-attack',visual:'idle'}:{action:'launch-projectile',visual:'attack'};
@@ -134,7 +135,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  let destination=null,away=false;
  if(['pursue','pack-flank','charge'].includes(intent.action)&&visible)destination=target.position;
  if(['flee','evade'].includes(intent.action)&&threatVisible){destination=threat.position;away=true;}
- if(['herd','forage','fly','land','return-hive','flower-visit','swim','ceiling-crawl','climb','glide','perch-approach'].includes(intent.action)&&point(goal))destination=goal;
+ if(['herd','forage','fly','land','return-hive','flower-visit','swim','ceiling-crawl','climb','glide','perch-approach','bird-flight'].includes(intent.action)&&point(goal))destination=goal;
  if(intent.action==='investigate'&&heard){
   destination=heard;
   // A distant sound is not a target within the bounded original navigator's
@@ -166,9 +167,10 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  }
  if(activity?.action==='flower-contact'){heading=[0,0];vertical=0;}
  if(activity?.action==='flower-approach'&&destination){const delta=destination.map((v,i)=>v-actor.position[i]),scale=Math.min(1,Math.hypot(...delta)/(r.movement.speed*dt));const n=Math.hypot(...delta)||1;heading=[delta[0]/n*scale,delta[2]/n*scale];vertical=delta[1]/n*scale;}
+ if(intent.action==='bird-flight'&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='swoop'&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*1.3*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='leap'&&destination){const d=Math.hypot(destination[0]-actor.position[0],destination[2]-actor.position[2]),scale=Math.min(1,d/(r.movement.speed*1.5*dt));heading=heading.map(n=>n*scale);}
- const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop'].includes(intent.action));
+ const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop','bird-flight'].includes(intent.action));
  if(intent.action==='land')vertical=-1;
  if(intent.action==='perch-approach'&&landingGoal){const d=Math.hypot(landingGoal[0]-actor.position[0],landingGoal[2]-actor.position[2]);vertical=d>.3&&landingGoal[1]<actor.position[1]?0:Math.max(-.5,Math.min(.5,(landingGoal[1]-actor.position[1])*2));if(d<.16)heading=[0,0];}
  if(intent.action==='glide')vertical=-.32;
@@ -185,7 +187,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    if(intent.action==='ceiling-crawl'&&obs.ceilingContact){actor.dropState=null;actor.dropTarget=null;}
   }
   const ceilingOnly=r.id==='ceiling-lurker'&&!actor.dropState;
-  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||intent.action==='swoop'?'air':null;
+  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||['swoop','bird-flight'].includes(intent.action)?'air':null;
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(!obs.ready&&biome==='cave'){Object.assign(actor,start);return false;}
   const movementQuery={...query,grounded:(p,b)=>expansionSupport(query,p,b,ceilingOnly||roost?'ceiling':'ground'),
@@ -197,6 +199,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
   if(intent.action==='glide'&&!expansionSupport(query,actor.position,r.body,'air')){Object.assign(actor,start);return false;}
+  if(intent.action==='bird-rest'&&grounded){actor.motionMode=r.id==='golden-eagle'?'perch':'forage';}
   if(intent.action==='glide')actor.motionMode='glide';
   if(intent.action==='swoop')actor.motionMode='swoop';
   if(intent.action==='leap'){actor.motionMode='leap';if(actor.grounded){actor.leapDestination=null;actor.leapTicks=0;}}

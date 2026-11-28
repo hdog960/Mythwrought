@@ -7,14 +7,14 @@ Native isolated pursuit, flanking, leap, guarded attack; species-level validatio
 
 | Species | Approved ability scope | Status |
 |---|---|---|
-| Bison | herd, grazing, defense | Peer-based herd and actual grass grazing native PASS session15; live integration pending |
+| Bison | herd, grazing, defense | Peer-based herd and actual grass grazing native PASS session15; threat-only actual original-engine defense PASS session31; live pending |
 | Badger | forage, burrow | Existing refuge execution and autonomous shelter search authored; session29 native/live pending; excavation not authorized |
-| Meadowlark | flight, forage, landing | Supported landing and threat takeoff native PASS session19; live pending |
+| Meadowlark | flight, forage, landing | Supported landing and threat takeoff native PASS session19; autonomous flight/ground-rest cycle authored session32; native/live pending |
 | Honeybee | flight, pollination, hive | Physical blossom contact and pollen transfer native PASS session19; autonomous actual blossom selection native PASS session29; hive/live pending |
-| Golden Antelope | evasion, herd | Incomplete |
-| Werewolf | pursuit, claw | Incomplete |
+| Golden Antelope | evasion, herd | Autonomous herd separation and observed-threat evasion native qualification authored session32; native/live pending |
+| Werewolf | pursuit, claw | Original-engine pursuit, windup, actual claw damage and cooldown native PASS session31; live pending |
 | Scarefiend | disguise, awakening, ambush | Original-engine physical disguise and 12-tick target-bound awakening and ambush damage native PASS session28; live and visual pose pending |
-| Headless Knight | sword, heavy-melee | Incomplete |
+| Headless Knight | sword, heavy-melee | Original-engine pursuit, windup, actual heavy-melee damage and cooldown native PASS session31; sword visual/live pending |
 | Dire Hound | pack, lunge, bite | Owner-snapshot same-target pack ranks and staggered lunge slots native PASS session20; same-engine isolated damage PASS session21; integrated pack batch session22 admission rejected overlapping bodies; corrected fixture separation and integrated same-engine pack damage native PASS session23; live pending |
 | Gravehand | concealment, emergence, restraint | Physical refuge and emergence traversal native PASS session18; source-known spawn gate native PASS session19; live and restraint owner pending |
 
@@ -24,30 +24,30 @@ Native isolated pursuit, hop, pincer, night gate.
 | Species | Approved ability scope | Status |
 |---|---|---|
 | Camel | tame, ground-mount | Original candidate tame/mount/steer/dismount native PASS session16; same-engine mounted control native PASS session26; live player and persistence pending |
-| Jerboa | hop, evasion | Incomplete |
+| Jerboa | hop, evasion | Observed-threat evasion and physical hop original-engine qualification authored session32; native/live pending |
 | Golden Scarab | crawl, concealment | Physical refuge and autonomous shelter search authored; session29 native/live pending |
 | Oasis Ibis | wade, forage, flight | Supported shallow-water movement native PASS session18; two-sided full-body shoreline search native PASS session20; live pending |
-| Dunewalker | herd, six-legged-walk | Incomplete |
-| Mummy | pursuit, melee | Incomplete |
+| Dunewalker | herd, six-legged-walk | Threat-only original-engine defensive damage native PASS session31; herd and six-legged visual/live pending |
+| Mummy | pursuit, melee | Original-engine pursuit, windup, actual melee damage and cooldown native PASS session31; live pending |
 | Giant Scorpion | pincers, tail, venom | Prior pincer native qualified; range-specific windup reset and tail strike native PASS session28; live and venom owner pending |
 | Dune Serpent | serpentine, ambush, emergence | Incomplete |
 | Mirage Djinn | float, illusion, magic | Incomplete |
-| Sand Colossus | territory, heavy-melee | Home radius and return behavior native PASS session20; live pending |
+| Sand Colossus | territory, heavy-melee | Home radius and return behavior native PASS session20; original-engine pursuit, damage and cooldown native PASS session31; live pending |
 
 ## snow
 Native isolated charge, heavy melee, night flight.
 
 | Species | Approved ability scope | Status |
 |---|---|---|
-| Woolly Mammoth | herd, defense, domestication, conditional-ground-mount | Incomplete |
-| Ptarmigan | forage, short-flight, evasion | Supported landing and threat takeoff native PASS session19; live pending |
-| Ermine | evasion, explore | Incomplete |
+| Woolly Mammoth | herd, defense, domestication, conditional-ground-mount | Threat-only original-engine defensive damage native PASS session31; herd, domestication and conditional riding policy/live pending |
+| Ptarmigan | forage, short-flight, evasion | Supported landing and threat takeoff native PASS session19; autonomous flight/ground-rest cycle authored session32; native/live pending |
+| Ermine | evasion, explore | Autonomous exploration native PASS session23; integrated threat-evasion qualification authored session32; native/live pending |
 | Aurora Wisp | float, illumination | Autonomous original-engine air movement native PASS session25; illumination/live pending |
 | Snowdrifter | walk, roll | Snow-supported bounded accelerated roll native PASS session20; live and rolling renderer animation pending |
 | Yeti | charge, heavy-melee, ice-projectile | Charge qualified; ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
-| Ice Golem | heavy-melee | Incomplete |
+| Ice Golem | heavy-melee | Original-engine pursuit, windup, actual heavy-melee damage and cooldown native PASS session31; live pending |
 | Rime Widow | crawl, concealment, freezing-venom | Incomplete |
-| Blizzard Drake | flight, swoop, freezing-breath | Session30 descent assertion failed after melee transition; committed target-bound swoop continuation corrected session31, native/live and freezing breath owner pending |
+| Blizzard Drake | flight, swoop, freezing-breath | Committed physical descent and blocked corridor native PASS session31; freezing breath owner and live pending |
 | Pale Reaper | stalk, supernatural-combat | Incomplete |
 
 ## forest
@@ -72,7 +72,7 @@ Native isolated charge/aerial pursuit PASS (session12); cliff climb native PASS 
 | Species | Approved ability scope | Status |
 |---|---|---|
 | Yak | herd, grazing, domestication | Original candidate taming native PASS session16; integrated original-engine taming and mount denial native PASS session26; live pending |
-| Golden Eagle | soar, perch | Physical approach/perch/departure native PASS session17; actual ledge positive/flat negative cases passed session24; corrected unknown-source fixture native PASS session25; live pending |
+| Golden Eagle | soar, perch | Physical approach/perch/departure native PASS session17; ledge predicates native PASS sessions24–25; autonomous flight/perch cycle authored session32; native/live pending |
 | Pika | gather, evasion, shelter | Autonomous physical shelter selection native PASS session29; live and gathering owner pending |
 | Skyray | glide, flight | Original movement glide native PASS session17; actual baseline high-elevation admitted Skyrays in session24; unknown-source negative PASS session25; autonomous air movement authored, live pending |
 | Griffin | tame, flight, aerial-mount, defense | Aerial mounting still blocked pending movement owner; candidate tame interface authored |
@@ -91,9 +91,9 @@ Native isolated water-only swimming, ceiling traversal and bat roost/departure P
 | Crystal Snail | crawl, illumination, harvest-eligible | Incomplete |
 | Blind Cavefish | swim | Isolated swim qualified; autonomous full-water original-engine movement native PASS session25; 8400 actual baseline cave cells sampled session27, zero natural water; cave provider/live pending |
 | Lantern Beetle | crawl, illumination | Incomplete |
-| Geodeback | defense, walk | Incomplete |
+| Geodeback | defense, walk | Threat-only original-engine defensive damage native PASS session31; independent deep census zero floors, natural provider/live pending |
 | Burrowing Horror | concealment, emergence, pursuit | Incomplete |
-| Abyssal Sentinel | territory, heavy-melee | Home radius and return behavior native PASS session20; physical chamber gate and integrated damage qualification authored session31; native/live pending |
+| Abyssal Sentinel | territory, heavy-melee | Territorial return native PASS session20; actual pursuit/damage/cooldown and physical chamber predicate native PASS session31; independent deep census zero floors, natural provider/live pending |
 | Echo Stalker | sound-perception, pursuit | Original sensing and investigation qualified in isolated native test; actual prior-tick engine ground-motion disturbance fixture session24 failed local navigator range; bounded supported approach native PASS session25; live pending |
 | Ceiling Lurker | ceiling-attachment, drop-attack | Isolated traversal qualified; drop/impact qualified; wall reattachment qualified; independent baseline natural admission3/3 and30-tick ceiling attachment PASS session24; autonomous ceiling crawl native PASS session25; distant-wall navigation/live pending |
 | Abyssal Hydra | multi-attack, heavy-melee | Three guarded timed bites native PASS session16; live pending |
@@ -120,4 +120,6 @@ Session29: autonomous flower search/contact cycle, small wildlife supported esca
 
 Session30: physical Blizzard Drake descending swoop, short supported Cliff Reaver leap, and Avalanche Beast rocky slope predicate authored; native103/104 session30: leap and rocky hillside PASS, swoop descent failed. No freezing breath effect, wide gap leap, final terrain provider or complete species claim.
 
-Session31: committed swoop continuation correction, source-known Sentinel chamber gate, integrated pursuit/damage/cooldown for six named species, four passive species threat-only defense and actual deep cave admission census authored. Native pending. No full gameplay completion claim.
+Session31: committed swoop continuation correction, source-known Sentinel chamber gate, integrated pursuit/damage/cooldown for six named species, four passive species threat-only defense and actual deep cave admission census authored. Native PASS session31,108/108; six hostile and four passive cases passed, swoop correction and chamber gate passed; 48-column deep cave census zero floors/proposals/admissions. No full gameplay completion claim.
+
+Session32: autonomous bounded bird flight/landing/rest and threat escape selection authored for Meadowlark/Ptarmigan/Golden Eagle, original-engine evasion qualification authored for Golden Antelope/Jerboa/Ermine and actual antelope herd convergence. Three new native groups pending. No species declared fully complete.
