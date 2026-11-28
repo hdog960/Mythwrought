@@ -89,3 +89,42 @@ test('two supported Wilds monuments share one read-only world without claiming o
   assert.equal(world.edits.size, 0);
   console.log('WILDS MONUMENT INVENTORY ' + JSON.stringify({ cells: original.cells, plans: results }));
 });
+
+test('the Sanctuary and Library retain original slopes below short physical footings', () => {
+  const world = new WildsFamilyResearchWorld(42), results = [];
+  const sanctuary = { id: 14, x: -198, z: -575, turn: 0 };
+  const library = { id: 16, x: -206, z: -579, turn: 0 };
+  const withRelief = site => ({ ...site, allowFootingRelief: true });
+  for (const [site, count, footings] of [[sanctuary, 134, 2], [library, 172, 9]]) {
+    assert.equal(surveyWildsMonumentSite(world, site), null);
+    const entry = surveyWildsMonumentSite(world, withRelief(site));
+    assert.equal(entry?.plan.cells.length, count);
+    const { plan, witness } = entry, floor = plan.origin[1];
+    const extensions = plan.cells.filter(row => row[1] <= floor);
+    assert.equal(extensions.length, footings);
+    for (const [x, y, z, id] of extensions) {
+      const native = Math.max(...world._columnPlan(x, z).keys());
+      assert.ok(floor - native <= 2 && native < y);
+      assert.equal(witness.get(x, native, z), world.get(x, native, z));
+      assert.notEqual(witness.get(x, y - 1, z), BLOCK.AIR);
+      assert.equal(world.get(x, y, z), BLOCK.AIR);
+      assert.equal(witness.get(x, y, z), id);
+    }
+    assert.ok(plan.approach.every(point => witness.get(...point) === BLOCK.AIR));
+    const walk = inspectWildsLandmarkWalk(witness, plan);
+    assert.equal(walk?.distance, 13);
+    const [x, y, z, id] = extensions[0];
+    assert.ok(world.set(x, y, z, BLOCK.WOOD));
+    assert.equal(witness.get(x, y, z), BLOCK.WOOD);
+    assert.equal(surveyWildsMonumentSite(world, withRelief(site)), null);
+    assert.ok(world.set(x, y, z, BLOCK.AIR));
+    assert.equal(witness.get(x, y, z), id);
+    const mesh = meshChunk(witness, Math.floor(x / 16), Math.floor(z / 16));
+    assert.notDeepEqual(mesh, meshChunk(world, Math.floor(x / 16), Math.floor(z / 16)));
+    results.push({ name: plan.name, origin: plan.origin, cells: count, extraFootingCells: footings,
+      upperOwners: entry.upperOwners, walk: walk.distance, forward: walk.forward, reverse: walk.reverse });
+  }
+  assert.equal(composeWildsMonumentSurveys(world, [withRelief(sanctuary), withRelief(library)]), null);
+  assert.equal(world.edits.size, 0);
+  console.log('WILDS GRADED MONUMENTS ' + JSON.stringify(results));
+});

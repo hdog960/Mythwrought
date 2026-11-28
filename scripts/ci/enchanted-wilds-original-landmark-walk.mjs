@@ -10,12 +10,17 @@ import { WildsFamilyResearchWorld } from '../../src/manual-biomes/enchanted-wild
 import { inspectWildsLandmarkWalk } from '../../src/manual-biomes/enchanted-wilds-landmark-walk.mjs';
 import { composeWildsMonumentSurveys } from '../../src/manual-biomes/enchanted-wilds-monument-site.mjs';
 import { surveyWildsMonumentTile } from '../../src/manual-biomes/enchanted-wilds-monument-tiles.mjs';
+import { physicalRegionAt } from '../../src/world-height.mjs';
 
 const root = process.cwd(), out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'wilds-original-landmark-walk');
 const workerMode = process.argv.includes('--worker');
 const mining = process.argv.includes('--mine');
 const procedural = workerMode || process.argv.includes('--monuments');
-const monuments = procedural || process.argv.includes('--observatory');
+const sanctuary = process.argv.includes('--sanctuary'), library = process.argv.includes('--library');
+const graded = sanctuary || library;
+assert.ok([procedural, sanctuary, library, process.argv.includes('--observatory')].filter(Boolean).length <= 1,
+  'Choose one Wilds monument fixture');
+const monuments = procedural || graded || process.argv.includes('--observatory');
 assert.ok(!mining || !monuments, 'Choose one Wilds fixture');
 const seed = monuments ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
 function findSite(tx, tz, id) {
@@ -31,13 +36,18 @@ function findSite(tx, tz, id) {
   throw new Error('No admissible native monument on the requested tile');
 }
 const monumentSites = procedural ? [findSite(-2, -5, 12), findSite(12, -2, 15)] :
-  monuments ? [{ id: 12, x: -204, z: -580, turn: 0 }] : [];
+  sanctuary ? [{ id: 14, x: -198, z: -575, turn: 0, allowFootingRelief: true }] :
+    library ? [{ id: 16, x: -206, z: -579, turn: 0, allowFootingRelief: true }] :
+      monuments ? [{ id: 12, x: -204, z: -580, turn: 0 }] : [];
 const directions = [[0, 1], [-1, 0], [0, -1], [1, 0]];
 function walkSite(world, landmark) {
   const route = inspectWildsLandmarkWalk(world, landmark);
   assert.ok(route);
+  const upperOwners = [...new Set(landmark.cells.map(cell => physicalRegionAt(...cell.slice(0, 3)))
+    .filter(row => row.kind === 'upper').map(row => row.key))].sort();
   return { name: landmark.name, origin: landmark.origin, route,
-    direction: directions[landmark.turn], cell: landmark.cells[0] };
+    direction: directions[landmark.turn], cell: landmark.cells[0], upperOwners,
+    foundations: landmark.cells.filter(row => row[1] <= landmark.origin[1]).length };
 }
 const miningSite = { name: 'Runestone Circle', camera: [-137, 10, -726], cell: [-137, 10, -723], id: 400 };
 if (mining) {
@@ -87,7 +97,8 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const browserContext = await browser.newContext({ viewport: { width: 956, height: 440 }, serviceWorkers: 'block' });
+  const viewport = graded ? { width: 640, height: 300 } : { width: 956, height: 440 };
+  const browserContext = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await browserContext.newPage(), errors = [], diagnostics = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text()); });
@@ -136,11 +147,14 @@ try {
   async function walk(key, from, direction, distance, returning = false) {
     await page.keyboard.down(key);
     try {
-      await page.waitForFunction(({ from, direction: [dx, dz], distance, returning }) => {
+      const reached = await page.waitForFunction(({ from, direction: [dx, dz], distance, returning }) => {
         const p = window.__mythwroughtTest.m5ObservedPose();
         const progress = (p.x - from.x) * dx + (p.z - from.z) * dz;
         return returning ? progress <= .42 : progress >= distance - .25;
-      }, { from, direction, distance, returning }, { timeout: 20000, polling: 'raf' });
+      }, { from, direction, distance, returning }, { timeout: graded ? 75000 : 20000, polling: 'raf' });
+      await reached.dispose();
+    } catch (error) {
+      throw new Error('Wilds walk did not reach the ' + (returning ? 'approach' : 'interior') + ' at ' + JSON.stringify(await pose()), { cause: error });
     } finally {
       await page.keyboard.up(key);
     }
@@ -214,12 +228,16 @@ try {
     const settled = await page.evaluate(() => {
       const canvas = document.querySelector('#scene'), gl = canvas.getContext('webgl2');
       return { glError: gl.getError(), owners: Number(canvas.dataset.loadedChunks),
+        chunks: window.__mythwroughtTest.snapshot().chunks, upperBytes: Number(canvas.dataset.upperGpuBytes),
+        upperOwners: Number(canvas.dataset.upperGpuOwners),
         worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
     });
     assert.equal(settled.glError, 0);
     assert.ok(settled.owners <= 25);
     assert.deepEqual(settled.worldKeys, []);
-    results.push({ name: site.name, from, end, returned, file, sha256: createHash('sha256').update(image).digest('hex'), ...settled });
+    if (graded) assert.ok(site.upperOwners.every(key => settled.chunks.includes(key)) && settled.upperOwners <= 8);
+    results.push({ name: site.name, from, end, returned, file, sha256: createHash('sha256').update(image).digest('hex'), ...settled,
+      foundations: site.foundations, structureUpperOwners: site.upperOwners });
   }
   assert.deepEqual(errors, []);
   const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport, mined, diagnostics, results };

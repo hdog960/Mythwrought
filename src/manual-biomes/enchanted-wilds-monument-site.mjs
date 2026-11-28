@@ -1,6 +1,6 @@
 // Read-only E7 survey of an existing monument plan against the active Wilds
 // source. Failed surveys never reserve or modify an owner.
-import { BLOCK } from '../voxel.mjs';
+import { BLOCK, worldKey } from '../voxel.mjs';
 import { ENVIRONMENT_GROUND as ground } from '../environment-ground.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
 import { v6BiomeAt } from './v6-balanced-biomes.mjs';
@@ -10,7 +10,10 @@ const soil = new Set([ground.woodlandLoam, ground.woodlandPeat, ground.woodlandM
 
 function openMonumentWitness(world, cells, upper) {
   return Object.create(world, {
-    get: { value: (a, b, c) => cells.get([a, b, c].join(',')) ?? world.get(a, b, c) },
+    get: { value: (a, b, c) => {
+      const key = worldKey(a, b, c);
+      return world.edits.has(key) ? world.get(a, b, c) : cells.get(key) ?? world.get(a, b, c);
+    } },
     naturalAndLandmarkBlock: { value: (a, b, c) =>
       cells.get([a, b, c].join(',')) ?? world.naturalAndLandmarkBlock(a, b, c) },
     upperNaturalOccupied: { value: key => upper.has(key) || world.upperNaturalOccupied(key) },
@@ -19,7 +22,8 @@ function openMonumentWitness(world, cells, upper) {
   });
 }
 
-export function surveyWildsMonumentSite(world, { id, x, z, turn }) {
+export function surveyWildsMonumentSite(world, { id, x, z, turn, allowFootingRelief = false }) {
+  if (typeof allowFootingRelief !== 'boolean') return null;
   const biome = v6BiomeAt(x, z, world.seed);
   if (biome?.name !== 'enchanted' || biome.weight < .90) return null;
   const center = world._columnPlan(x, z);
@@ -28,25 +32,30 @@ export function surveyWildsMonumentSite(world, { id, x, z, turn }) {
   const plan = buildWildsMonument(id, x, floor, z, turn);
   if (!plan) return null;
 
-  const feet = new Map(plan.footprint.map(point => [point.join(','), point]));
-  for (const [a, b, c] of plan.approach) if (b === floor + 1) feet.set(a + ',' + c, [a, c]);
-  const caveAt = (a, b, c) => world.environmentCaves.get(a, b, c) !== undefined;
-  for (const [a, c] of feet.values()) {
+  const feet = new Map(plan.footprint.map(([a, c]) => [a + ',' + c, { a, c, route: false }]));
+  for (const [a, b, c] of plan.approach) if (b === floor + 1) feet.set(a + ',' + c, { a, c, route: true });
+  const protectedAt = (a, b, c) => world.environmentCaves.get(a, b, c) !== undefined || world.edits.has(worldKey(a, b, c));
+  const foundations = [];
+  for (const { a, c, route } of feet.values()) {
     const column = world._columnPlan(a, c);
-    if (v6BiomeAt(a, c, world.seed)?.name !== 'enchanted' || Math.max(...column.keys()) !== floor ||
-        !soil.has(column.get(floor)) || !soil.has(world.get(a, floor, c)) ||
-        world.get(a, floor - 1, c) === BLOCK.AIR || caveAt(a, floor, c) || caveAt(a, floor - 1, c)) return null;
+    const top = Math.max(...column.keys()), relief = floor - top;
+    if (v6BiomeAt(a, c, world.seed)?.name !== 'enchanted' || relief < 0 ||
+        relief > (allowFootingRelief && !route ? 2 : 0) || !soil.has(column.get(top)) || !soil.has(world.get(a, top, c)) ||
+        world.get(a, top - 1, c) === BLOCK.AIR || protectedAt(a, top, c) || protectedAt(a, top - 1, c)) return null;
+    for (let b = top + 1; b <= floor; b++) foundations.push(Object.freeze([a, b, c, ground.slate]));
   }
+  if (plan.cells.length + foundations.length > 2400) return null;
   const cells = new Map(), upper = new Set();
-  for (const [a, b, c, id] of [...plan.cells, ...plan.approach]) {
+  for (const [a, b, c, id] of [...plan.cells, ...foundations, ...plan.approach]) {
     if (v6BiomeAt(a, c, world.seed)?.name !== 'enchanted' ||
-        world.wildsSource.reserved(a, b, c) || caveAt(a, b, c) || world.get(a, b, c) !== BLOCK.AIR) return null;
+        world.wildsSource.reserved(a, b, c) || protectedAt(a, b, c) || world.get(a, b, c) !== BLOCK.AIR) return null;
     if (id === undefined) continue;
     cells.set([a, b, c].join(','), id);
     const owner = physicalRegionAt(a, b, c);
     if (owner.kind === 'upper') upper.add(owner.key);
   }
-  return { plan, witness: openMonumentWitness(world, cells, upper), upperOwners: [...upper].sort(), support: feet.size };
+  const supported = foundations.length ? Object.freeze({ ...plan, cells: Object.freeze([...plan.cells, ...foundations]) }) : plan;
+  return { plan: supported, witness: openMonumentWitness(world, cells, upper), upperOwners: [...upper].sort(), support: feet.size };
 }
 
 // All sites must pass against the same unchanged terrain. Footings, body
