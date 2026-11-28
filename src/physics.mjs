@@ -40,6 +40,15 @@ export const JUMP_BUFFER=.115;
 export const COYOTE_TIME=.09;
 const MAX_FRAME_DT=.05;
 const MAX_PHYSICS_DT=1/90;
+// Ephemeral movement-owned attachment history; never written to player saves.
+// Match exact world, pose and velocity so teleport/flight cannot reuse a stale climb.
+const climbMomentum=new WeakMap();
+function releaseClimbMomentum(world,p,attached){
+  const prior=climbMomentum.get(p);
+  if(!attached&&prior?.world===world&&prior.x===p.x&&prior.z===p.z&&
+     prior.feet===p.feet&&prior.vY===p.vY)p.vY=0;
+  climbMomentum.delete(p);
+}
 
 export function findSafeSpawn(world,originX=0,originZ=0){
   const candidates=[];
@@ -143,6 +152,7 @@ export function stepPlayer(world,p,input,dt){
   const yaw=Number.isFinite(p.yaw)?p.yaw:0;
   for(let i=0;i<count;i++){
     const climbing=climbAt();
+    releaseClimbMomentum(world,p,climbing);
     const travel=climbing?0:front;
     const directionX=Math.sin(yaw)*travel+Math.cos(yaw)*side;
     const directionZ=Math.cos(yaw)*travel-Math.sin(yaw)*side;
@@ -207,6 +217,10 @@ export function stepPlayer(world,p,input,dt){
     if(p.vY!==0){
       const vertical=resolveY(world,p,h);
       out.landed ||=vertical.landed;out.ceiling ||=vertical.ceiling;
+    }
+    if(attached&&p.vY>0){
+      if(climbAt())climbMomentum.set(p,{world,x:p.x,z:p.z,feet:p.feet,vY:p.vY});
+      else p.vY=0; // leaving the top cannot grant a phantom upward impulse
     }
   }
   return out;

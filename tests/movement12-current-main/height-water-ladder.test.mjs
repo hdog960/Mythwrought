@@ -40,5 +40,18 @@ test('actual original staged ladder attachment, movement, then support removal',
  stepPlayer(world,p,{forward:1},dt);assert.ok(p.feet>100.1);assert.equal(p.vY,2);
  for(const cell of obj.supports)assert.equal(world.set(...cell,BLOCK.AIR),true);
  assert.equal(scene.climbableAt(p),false);
- stepPlayer(world,p,{},dt);assert.ok(p.vY<2);
+ stepPlayer(world,p,{},dt);assert.ok(p.vY<0);
+});
+
+test('actual ladder top disengages without carrying ascent momentum',()=>{
+ const placement={sceneId:'scene36:ladder-assembly',anchor:[0,100,0],orientation:0};
+ const obj=describeCandidateObject(179,placement),world=new VoxelWorld(179);
+ for(const cell of obj.supports)assert.equal(world.set(...cell,BLOCK.STONE),true);
+ const scene=createCandidateScene(179,'physics-top-fixture',[placement],{storage:{getItem:()=>null,setItem:()=>{}},blockAt:(...c)=>world.get(...c)!==BLOCK.AIR,voxelPick:()=>null});
+ world.stagedNonblockClimb=p=>scene.climbableAt(p);
+ world.stagedNonblockCollision=b=>scene.bodyIntersects(b);
+ const p=actor({x:.5,z:.30,feet:100.1});let frames=0;
+ while(scene.climbableAt(p)&&frames++<180){stepPlayer(world,p,{forward:1},dt);assert.equal(collides(world,p.x,p.feet,p.z),false);}
+ assert.ok(frames<180);assert.equal(p.vY,0);
+ const y=p.feet;stepPlayer(world,p,{},dt);assert.ok(p.feet<y);
 });
