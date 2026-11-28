@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from '../../src/manual-biomes/forgotten-sands-three-moon-observatory.mjs';
+import { openHollowSunWitness, surveyHollowSun } from '../../src/manual-biomes/forgotten-sands-hollow-sun.mjs';
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 
@@ -70,4 +71,47 @@ test('the Three-Moon Observatory admits real approaches and three clear sighting
       forward, reverse });
   }
   console.log('THREE-MOON OBSERVATORIES ' + JSON.stringify(results));
+});
+
+test('Hollow Sun preserves an open ring and an original ground-level passage', () => {
+  const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight), results = [];
+  for (const [seed, x, z] of [[42, 705, -238], [10301, 630, -185]]) {
+    const terrain = new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const site = { x, z, axis: 'z' }, plan = surveyHollowSun(terrain, site);
+    assert.equal(plan?.cells.length, 120);
+    assert.equal(plan.footings.length, 4);
+    const world = openHollowSunWitness(terrain, plan), owners = new Set();
+    const connected = new Set(plan.cells.map(row => row.slice(0, 3).join(',')));
+    const queue = [plan.cells[0].slice(0, 3)];
+    connected.delete(queue[0].join(','));
+    for (let index = 0; index < queue.length; index++) {
+      const [a, y, b] = queue[index];
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+        const next = [a + dx, y + dy, b + dz];
+        if (connected.delete(next.join(','))) queue.push(next);
+      }
+    }
+    assert.equal(queue.length, plan.cells.length);
+    for (const [a, y, b, id] of plan.cells) {
+      assert.equal(terrain.get(a, y, b), V.BLOCK.AIR);
+      assert.equal(world.get(a, y, b), id);
+      owners.add([Math.floor(a / 16), Math.floor(b / 16)].join(','));
+    }
+    for (const [a, y, b] of plan.footings) {
+      assert.equal(world.get(a, y, b), terrain.get(a, y, b));
+      assert.notEqual(world.get(a, y + 1, b), V.BLOCK.AIR);
+    }
+    const [, mid] = plan.center, crown = [x, mid + 5, z];
+    assert.equal(V.raycast(world, [x + .5, mid + .5, z - 6.5], [0, 0, 1], 14), null);
+    assert.deepEqual(V.raycast(world, [x + .5, mid + 8, z + .5], [0, -1, 0], 7)?.hit, crown);
+    assert.equal(surveyHollowSun(terrain, { ...site, reservedAt: (...point) => point.every((value, index) => value === crown[index]) }), null);
+    for (const key of owners) {
+      const coordinates = key.split(',').map(Number);
+      assert.notDeepEqual(V.meshChunk(world, ...coordinates), V.meshChunk(terrain, ...coordinates));
+    }
+    const forward = traverse(world, plan.route), reverse = traverse(world, [...plan.route].reverse());
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, center: plan.center, crown, cells: plan.cells.length, owners: owners.size, forward, reverse });
+  }
+  console.log('HOLLOW SUNS ' + JSON.stringify(results));
 });

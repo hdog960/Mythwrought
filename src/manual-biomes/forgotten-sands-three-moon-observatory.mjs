@@ -54,7 +54,11 @@ export function surveyThreeMoonObservatory(world, { x, z, reservedAt = () => fal
 }
 
 export function openThreeMoonObservatoryWitness(world, observatory) {
-  const blocks = new Map(observatory.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
+  return openDesertCelestialWitness(world, observatory, 'Three-Moon Observatory');
+}
+
+export function openDesertCelestialWitness(world, plan, name) {
+  const blocks = new Map(plan.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
   return Object.create(world, {
     _columnPlan: { value: (x, z) => world._columnPlan(x, z) },
     get: { value: (x, y, z) => {
@@ -62,7 +66,7 @@ export function openThreeMoonObservatoryWitness(world, observatory) {
       return world.edits.has(key) ? world.get(x, y, z) : blocks.get(key) ?? world.get(x, y, z);
     } },
     naturalAndLandmarkBlock: { value: (x, y, z) => blocks.get(worldKey(x, y, z)) ?? world.naturalAndLandmarkBlock(x, y, z) },
-    set: { value() { throw Error('Read-only Three-Moon Observatory witness'); } },
-    save: { value() { throw Error('Observatory research requires a separate world profile'); } }
+    set: { value() { throw Error('Read-only ' + name + ' witness'); } },
+    save: { value() { throw Error(name + ' research requires a separate world profile'); } }
   });
 }

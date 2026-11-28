@@ -13,6 +13,7 @@ import { openDesertDuneWitness, surveyDesertDuneRelief } from '../../src/manual-
 import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from '../../src/manual-biomes/forgotten-sands-worldwyrm.mjs';
 import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from '../../src/manual-biomes/forgotten-sands-three-moon-observatory.mjs';
 import { openDesertDiscoveryWitness, surveyDesertDiscovery } from '../../src/manual-biomes/forgotten-sands-small-discoveries.mjs';
+import { openHollowSunWitness, surveyHollowSun } from '../../src/manual-biomes/forgotten-sands-hollow-sun.mjs';
 
 const root = resolve(process.env.P0_CURRENT_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
@@ -20,17 +21,20 @@ const dunes = process.argv.includes('--dunes');
 const fossil = process.argv.includes('--worldwyrm');
 const observatory = process.argv.includes('--observatory');
 const discoveries = process.argv.includes('--discoveries');
-assert.ok([dunes, fossil, observatory, discoveries].filter(Boolean).length <= 1, 'Choose one Desert fixture');
-const landform = dunes || fossil || observatory || discoveries, fossilSite = { x: 711, z: -230, axis: 'z' };
+const hollow = process.argv.includes('--hollow-sun');
+assert.ok([dunes, fossil, observatory, discoveries, hollow].filter(Boolean).length <= 1, 'Choose one Desert fixture');
+const landform = dunes || fossil || observatory || discoveries || hollow, fossilSite = { x: 711, z: -230, axis: 'z' };
 const observatorySite = { x: 700, z: -241 };
+const sunSite = { x: 705, z: -238, axis: 'z' };
 const discoverySites = [{ x: 693, z: -222, axis: 'x', family: 'exposed-fossil' },
   { x: 714, z: -222, axis: 'z', family: 'buried-fragment' }];
 const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-ground.mjs',
   '/src/manual-biomes/forgotten-sands-dune-relief.mjs', '/src/manual-biomes/forgotten-sands-worldwyrm.mjs',
-  '/src/manual-biomes/forgotten-sands-three-moon-observatory.mjs', '/src/manual-biomes/forgotten-sands-small-discoveries.mjs']);
+  '/src/manual-biomes/forgotten-sands-three-moon-observatory.mjs', '/src/manual-biomes/forgotten-sands-small-discoveries.mjs',
+  '/src/manual-biomes/forgotten-sands-hollow-sun.mjs']);
 const [P, V] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
-const seed = fossil || observatory || discoveries ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
+const seed = fossil || observatory || discoveries || hollow ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const restored = new Restored(seed, profile);
 const baseline = landform ? restored : new P.FourRegionWorld(seed, profile);
@@ -38,11 +42,13 @@ const relief = dunes ? surveyDesertDuneRelief(restored, 510, -75) : null;
 const formation = fossil ? surveyDesertWorldwyrm(restored, fossilSite) : null;
 const monument = observatory ? surveyThreeMoonObservatory(restored, observatorySite) : null;
 const finds = discoveries ? discoverySites.map(site => surveyDesertDiscovery(restored, site)) : [];
+const sun = hollow ? surveyHollowSun(restored, sunSite) : null;
 let candidate = restored;
 if (dunes) candidate = openDesertDuneWitness(restored, relief);
 if (fossil) candidate = openDesertWorldwyrmWitness(restored, formation);
 if (observatory) candidate = openThreeMoonObservatoryWitness(restored, monument);
 if (discoveries) candidate = openDesertDiscoveryWitness(restored, { cells: finds.flatMap(find => find.cells) });
+if (hollow) candidate = openHollowSunWitness(restored, sun);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function cameraFor(cell) {
@@ -101,6 +107,17 @@ if (observatory) {
       angles: [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))], before: baseline.get(...cell), after: candidate.get(...cell) });
   }
 }
+if (hollow) {
+  const [x, mid, z] = sun.center, cell = [x, mid + 5, z];
+  const feet = Math.max(...restored._columnPlan(x, z - 10).keys()) + 1;
+  const camera = !V.collides(candidate, x + .5, feet + .01, z - 9.5) && V.collides(candidate, x + .5, feet - .02, z - 9.5) ?
+    [x, feet, z - 10] : sun.route[0];
+  const eye = [camera[0] + .5, camera[1] + 1.55, camera[2] + .5];
+  const [a, b, c] = [x + .5, mid - 1, z + .5].map((value, index) => value - eye[index]);
+  assert.equal(V.raycast(candidate, eye, [a, b, c], Math.hypot(a, b, c) + 1.8), null);
+  scenes.push({ name: 'hollow-sun', cell, camera, angles: [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))],
+    before: baseline.get(...cell), after: candidate.get(...cell) });
+}
 for (const find of finds) {
   let scene;
   for (const camera of find.approach) {
@@ -144,6 +161,7 @@ const injected = "import { createRestoredDesertResearchWorld } from './manual-bi
   "import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from './manual-biomes/forgotten-sands-worldwyrm.mjs';\n" +
   "import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from './manual-biomes/forgotten-sands-three-moon-observatory.mjs';\n" +
   "import { openDesertDiscoveryWitness, surveyDesertDiscovery } from './manual-biomes/forgotten-sands-small-discoveries.mjs';\n" +
+  "import { openHollowSunWitness, surveyHollowSun } from './manual-biomes/forgotten-sands-hollow-sun.mjs';\n" +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
@@ -159,6 +177,9 @@ const injected = "import { createRestoredDesertResearchWorld } from './manual-bi
       if(${discoveries}&&sandsMode==='candidate'){
         const cells=${JSON.stringify(discoverySites)}.flatMap(site=>surveyDesertDiscovery(world,site).cells);
         storageReadOnly=true;return new Pack2LiveWorld(openDesertDiscoveryWitness(world,{cells}));
+      }
+      if(${hollow}&&sandsMode==='candidate'){
+        storageReadOnly=true;return new Pack2LiveWorld(openHollowSunWitness(world,surveyHollowSun(world,${JSON.stringify(sunSite)})));
       }
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75)):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
@@ -180,7 +201,7 @@ const server = createServer(async (req, res) => {
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
   fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' :
-    discoveries ? 'forgotten-sands-small-discoveries' : 'forgotten-sands-restored-ground');
+    discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' : 'forgotten-sands-restored-ground');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
