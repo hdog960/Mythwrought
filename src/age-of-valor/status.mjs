@@ -63,5 +63,6 @@ export function createStatusSession({registry,worldEpoch,targetId,fixture,restor
  function modifiers(){
   return Object.freeze(ordered().flatMap(e=>e.d.modifiers.map((m,i)=>Object.freeze({id:'status:'+e.instance+':'+i,stat:m.stat,delta:m.delta*e.stacks}))));
  }
- return Object.freeze({snapshot,checkpoint,apply,advance,modifiers,close:()=>{closed=true;effects.clear();return snapshot()}});
+ function combatModifiers(){if(closed)throw Error('closed status');const sums=new Map();for(const m of modifiers())sums.set(m.stat,(sums.get(m.stat)??0)+m.delta);const movementMultiplier=Math.min(4,Math.max(0,1+(sums.get('movementMultiplier')??0)));sums.delete('movementMultiplier');return Object.freeze({movementMultiplier,layer:Object.freeze([...sums].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([stat,delta])=>Object.freeze({id:'status:sum:'+stat.toLowerCase(),stat,delta:Math.min(100000,Math.max(-100000,delta))}))) });}
+ return Object.freeze({snapshot,checkpoint,apply,advance,modifiers,combatModifiers,close:()=>{closed=true;effects.clear();return snapshot()}});
 }

@@ -8,10 +8,10 @@ export function projectCombatStats({base,health,resources,layers={}}){
   const record=obj=>obj!==null&&typeof obj==='object'&&!Array.isArray(obj)&&[Object.prototype,null].includes(Object.getPrototypeOf(obj));
   const within=(x,lo,hi)=>typeof x==='number'&&Number.isFinite(x)&&x>=lo&&x<=hi;
   if(!record(base)||Object.keys(base).length!==keys.length||keys.some(k=>!own(base,k)||!within(base[k],...bounds[k])))throw Error('invalid base stats');
-  if(!record(layers)||Object.keys(layers).some(k=>!['skill','equipment','temporary'].includes(k)))throw Error('invalid modifier layers');
+  if(!record(layers)||Object.keys(layers).some(k=>!['skill','equipment','temporary','status'].includes(k)))throw Error('invalid modifier layers');
   const sums={...base};
   const used=new Set();
-  for(const layer of ['skill','equipment','temporary']){
+  for(const layer of ['skill','equipment','temporary','status']){
     const entries=own(layers,layer)?layers[layer]:[];
     if(!Array.isArray(entries)||entries.length>32)throw Error('invalid modifier count');
     const ordered=[...entries];

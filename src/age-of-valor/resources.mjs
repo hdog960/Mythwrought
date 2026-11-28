@@ -23,13 +23,13 @@ export function createResourceLedger({maximum,initial,regeneration,delayMs,resto
   if(closed||!int(sequence,1,Number.MAX_SAFE_INTEGER)||sequence<=highest||expectedRevision!==revision||!keys.includes(resource)||!int(amount,1,8000000)||revision>=Number.MAX_SAFE_INTEGER)return result(false,'stale-or-invalid-credit');
   highest=sequence;revision++;balance[resource]=Math.min(max[resource],balance[resource]+amount);if(balance[resource]===max[resource])remainder[resource]=0;return result(true,'credited');
  }
- function advance(ms,mode){
-  if(closed||!int(ms,0,60000)||!['combat','exploration','paused'].includes(mode)||clock>Number.MAX_SAFE_INTEGER-ms||revision>=Number.MAX_SAFE_INTEGER)return result(false,'invalid-advance');
+ function advance(ms,mode,offset={stamina:0,mana:0}){
+  if(closed||!offset||!keys.every(k=>int(offset[k],-10000000,10000000))||!int(ms,0,60000)||!['combat','exploration','paused'].includes(mode)||clock>Number.MAX_SAFE_INTEGER-ms||revision>=Number.MAX_SAFE_INTEGER)return result(false,'invalid-advance');
   if(mode==='paused'||ms===0)return result(true,'paused-or-zero');
   const end=clock+ms;
   for(const k of keys){
    const elapsed=Math.max(0,end-Math.max(clock,ready[k]));
-   const numerator=elapsed*rates[mode][k]+remainder[k];
+   const numerator=elapsed*Math.max(0,Math.min(10000000,rates[mode][k]+offset[k]))+remainder[k];
    const gain=Math.floor(numerator/1000);
    balance[k]=Math.min(max[k],balance[k]+gain);remainder[k]=balance[k]===max[k]?0:numerator%1000;
   }

@@ -1,7 +1,9 @@
+import {projectCombatStats} from './statistics.mjs';
 import {createDodgeCommand} from './dodge.mjs';
 // AV1/AV6 isolated synchronous admission; factories must be trusted and private.
-export function createActionController({makeScheduler,makeLedger,resourceOptions,definitions,readContext,authorize,worldEpoch,chargePolicy=null,dodgePolicy=null}){
+export function createActionController({makeScheduler,makeLedger,resourceOptions,definitions,readContext,authorize,worldEpoch,chargePolicy=null,dodgePolicy=null,statusSession=null,readStatContext=null}){
  if(![makeScheduler,makeLedger,readContext,authorize].every(f=>typeof f==='function')||!Number.isSafeInteger(worldEpoch)||worldEpoch<0||!definitions||typeof definitions!=='object')throw Error('invalid controller');
+ if((statusSession===null)!==(readStatContext===null)||statusSession!==null&&(typeof statusSession.combatModifiers!=='function'||typeof statusSession.snapshot!=='function'||typeof readStatContext!=='function'))throw Error('invalid status binding');
  const scheduler=makeScheduler(),ledger=makeLedger(resourceOptions),catalog=new Map();
  const integer=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
  for(const [kind,d] of Object.entries(definitions)){
@@ -30,9 +32,12 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   return null;
  }
  function exclusive(fn){if(busy)return result(false,'busy');busy=true;try{return fn();}finally{busy=false;}}
+ function projected(){if(!statusSession)return null;const ss=statusSession.snapshot(),rs=ledger.snapshot();if(ss.closed||rs.closed||ss.clock!==rs.clock)throw Error('status clock mismatch');const v=readStatContext();if(!v||!v.base||!v.health||v.layers?.status!==undefined)throw Error('invalid stat authority');const mods=statusSession.combatModifiers(),input={base:v.base,health:v.health,resources:{stamina:rs.stamina/1000,mana:rs.mana/1000},layers:v.layers??{}};const neutral=projectCombatStats(input),actual=projectCombatStats({...input,layers:{...input.layers,status:mods.layer}});return Object.freeze({actual,neutral,movementMultiplier:mods.movementMultiplier});}
  function debit(cost){
-  const s=ledger.snapshot();
-  return ledger.consume({sequence:s.highest+1,expectedRevision:s.revision,cost});
+  const p=projected(),s=ledger.snapshot(),eff=p?.actual.stats.actionEfficiency??1;
+  const adjusted=Object.fromEntries(['stamina','mana'].map(k=>[k,Math.ceil(cost[k]/eff)]));
+  if(Object.values(adjusted).some(v=>!integer(v,0,100000000)))return {ok:false,reason:'invalid-adjusted-cost'};
+  return ledger.consume({sequence:s.highest+1,expectedRevision:s.revision,cost:adjusted});
  }
  function admitAction(kind,charge=null,dodgeAuthorized=false){
   const denied=gate();if(denied)return result(false,denied);
@@ -72,8 +77,9 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   const denied=gate(true);if(denied&&denied!=='exploration')return result(false,denied);
   const a=scheduler.snapshot(),b=ledger.snapshot();
   if(!integer(ms,0,60000)||a.clock!==b.clock||a.clock>Number.MAX_SAFE_INTEGER-ms||b.revision>=Number.MAX_SAFE_INTEGER||b.closed)return result(false,'invalid-advance');
+  const p=projected(),offset=p?{stamina:Math.round(1000*(p.actual.stats.staminaRegen-p.neutral.stats.staminaRegen)),mana:Math.round(1000*(p.actual.stats.manaRegen-p.neutral.stats.manaRegen))}:undefined;
   const next=scheduler.advance(ms);if(!next.ok)return result(false,next.reason);if(hold&&scheduler.snapshot().clock-hold.at>policy.maxMs)hold=null;if(dodgeWindow&&scheduler.snapshot().clock>=dodgeWindow.until)dodgeWindow=null;
-  const regen=ledger.advance(ms,denied==='exploration'?'exploration':'combat');if(!regen.ok){retired=true;ledger.close();scheduler.abortForLifecycle();return result(false,'resource-clock-fault');}
+  const regen=ledger.advance(ms,denied==='exploration'?'exploration':'combat',offset);if(!regen.ok){retired=true;ledger.close();scheduler.abortForLifecycle();return result(false,'resource-clock-fault');}
   return result(true,'advanced',next.events);
  });}
  function restoreResource({resource,amount,at}={}){return exclusive(()=>{const denied=gate(true);if(denied&&denied!=='exploration')return result(false,denied);const v=ledger.snapshot();if(at!==v.clock||typeof ledger.credit!=='function')return result(false,'invalid-resource-tick');const q=ledger.credit({sequence:v.highest+1,expectedRevision:v.revision,resource,amount});return result(q.ok,q.reason);});}
@@ -97,7 +103,8 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   const charged=debit(d.cost);if(!charged.ok){scheduler.abortForLifecycle();return result(false,charged.reason);}
   return result(true,'admitted',started.events);
  });}
+ function cancelAbility(id){return exclusive(()=>{const q=scheduler.snapshot();if(q.state!=='casting'||String(q.actionId)!==id)return result(false,'not-owned-cast');const v=scheduler.cancel(q.actionId);return result(v.ok,v.reason,v.events);});}
  function finishAbility(id,recoveryMs){return exclusive(()=>{const g=gate();if(g)return result(false,g);const v=scheduler.finishCast(id,recoveryMs);return result(v.ok,v.reason,v.events);});}
  function reactToPoise(durationMs){return exclusive(()=>{const g=gate(true);if(g&&g!=='exploration')return result(false,g);const s=scheduler.snapshot();if(['stagger','incapacitated','dead'].includes(s.state))return result(false,'already-interrupted');hold=null;dodgeWindow=null;const v=scheduler.interrupt('stagger',durationMs);return result(v.ok,v.reason,v.events);});}
- return Object.freeze({state,retire,request,requestDodge,dodgeDefense,restoreResource,startAttackHold,releaseAttackHold,cancelAttackHold,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{dodgeWindow=null;hold=null;const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
+ return Object.freeze({state,retire,combatStats:()=>projected(),statusBinding:session=>statusSession===null||session===statusSession,cancelAbility,request,requestDodge,dodgeDefense,restoreResource,startAttackHold,releaseAttackHold,cancelAttackHold,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{dodgeWindow=null;hold=null;const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
 }
