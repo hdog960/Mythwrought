@@ -17,7 +17,7 @@ export function createAbilityExecutor({registry,identity,policies,readContext,re
  const snapshot=()=>Object.freeze({clock,highest,closed,active:active?Object.freeze({id:active.d.id,actionId:active.actionId,next:active.next,count:active.count}):null,cooldowns:Object.freeze(Object.fromEntries(cooldowns))});
  const out=(ok,reason,events=[])=>Object.freeze({ok,reason,events:Object.freeze(events),snapshot:snapshot()});
  const same=x=>x&&keys.every(k=>x[k]===scope[k])&&x.fixture===scope.fixture;
- function context(){const c=readContext();if(!same(c)||c.alive!==true){closed=true;active=null;return false;}if(c.playable!==true||c.combatMode!==true||c.creative!==false||c.readOnly!==false||c.mounted!==false){active=null;return false;}return true;}
+ function context(allowExploration=false){const c=readContext();if(!same(c)||c.alive!==true){closed=true;active=null;return false;}if(c.playable!==true||(c.combatMode!==true&&!(allowExploration&&c.combatMode===false))||c.creative!==false||c.readOnly!==false||c.mounted!==false){active=null;return false;}if(c.combatMode===false)active=null;return true;}
  function unlocked(d){const s=readSkills(Object.freeze({...scope,definitionId:d.id}));return same(s)&&s.verified===true&&s.unlocked===true&&d.requirements.every(q=>int(s.levels?.[q.skillId],q.level,99));}
  function aim(d,input){
   if(d.delivery==='self')return Object.freeze({targetId:scope.sourceId});
@@ -49,7 +49,7 @@ export function createAbilityExecutor({registry,identity,policies,readContext,re
   return active.next===clock?emit():out(true,'admitted');
  });}
  function advance(ms){return exclusive(()=>{
-  if(!context())return out(false,'context-blocked');
+  if(!context(true))return out(false,'context-blocked');
   if(!int(ms,0,1000)||clock>Number.MAX_SAFE_INTEGER-ms)return out(false,'invalid-delta');
   const end=clock+ms;
   if(active?.p.mode==='charged'&&end>active.started+active.p.maxChargeMs){clock=end;active=null;return out(false,'charge-expired');}

@@ -13,12 +13,13 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
  let retired=false,busy=false;
  const state=()=>Object.freeze({scheduler:scheduler.snapshot(),resources:ledger.snapshot(),retired});
  const result=(ok,reason,events=[])=>Object.freeze({ok,reason,events:Object.freeze([...events]),state:state()});
- function gate(){
+ function gate(allowExploration=false){
   let c;try{c=readContext();}catch{}
   if(c&&Number.isSafeInteger(c.worldEpoch)&&c.worldEpoch!==worldEpoch)retired=true;
   if(retired){scheduler.abortForLifecycle();ledger.close();return 'retired';}
   if(c?.worldEpoch===worldEpoch&&c.alive===false){scheduler.interrupt('dead');return 'dead';}
-  if(c?.worldEpoch!==worldEpoch||c.alive!==true||c.playable!==true||c.combatMode!==true||c.creative!==false||c.mounted!==false||c.readOnly!==false){scheduler.abortForLifecycle();return 'blocked';}
+  if(c?.worldEpoch!==worldEpoch||c.alive!==true||c.playable!==true||(c.combatMode!==true&&!(allowExploration&&c.combatMode===false))||c.creative!==false||c.mounted!==false||c.readOnly!==false){scheduler.abortForLifecycle();return 'blocked';}
+  if(c.combatMode===false){scheduler.abortForLifecycle();return 'exploration';}
   return null;
  }
  function exclusive(fn){if(busy)return result(false,'busy');busy=true;try{return fn();}finally{busy=false;}}
@@ -41,11 +42,11 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   return result(true,'admitted',started.events);
  });}
  function advance(ms){return exclusive(()=>{
-  const denied=gate();if(denied)return result(false,denied);
+  const denied=gate(true);if(denied&&denied!=='exploration')return result(false,denied);
   const a=scheduler.snapshot(),b=ledger.snapshot();
   if(!integer(ms,0,60000)||a.clock!==b.clock||a.clock>Number.MAX_SAFE_INTEGER-ms||b.revision>=Number.MAX_SAFE_INTEGER||b.closed)return result(false,'invalid-advance');
   const next=scheduler.advance(ms);if(!next.ok)return result(false,next.reason);
-  const regen=ledger.advance(ms,'combat');if(!regen.ok){retired=true;ledger.close();scheduler.abortForLifecycle();return result(false,'resource-clock-fault');}
+  const regen=ledger.advance(ms,denied==='exploration'?'exploration':'combat');if(!regen.ok){retired=true;ledger.close();scheduler.abortForLifecycle();return result(false,'resource-clock-fault');}
   return result(true,'advanced',next.events);
  });}
  function guardCharge({actionId,cost,breakMs}={}){return exclusive(()=>{
@@ -69,6 +70,6 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   return result(true,'admitted',started.events);
  });}
  function finishAbility(id,recoveryMs){return exclusive(()=>{const g=gate();if(g)return result(false,g);const v=scheduler.finishCast(id,recoveryMs);return result(v.ok,v.reason,v.events);});}
- function reactToPoise(durationMs){return exclusive(()=>{const g=gate();if(g)return result(false,g);const s=scheduler.snapshot();if(['stagger','incapacitated','dead'].includes(s.state))return result(false,'already-interrupted');const v=scheduler.interrupt('stagger',durationMs);return result(v.ok,v.reason,v.events);});}
+ function reactToPoise(durationMs){return exclusive(()=>{const g=gate(true);if(g&&g!=='exploration')return result(false,g);const s=scheduler.snapshot();if(['stagger','incapacitated','dead'].includes(s.state))return result(false,'already-interrupted');const v=scheduler.interrupt('stagger',durationMs);return result(v.ok,v.reason,v.events);});}
  return Object.freeze({state,request,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
 }
