@@ -21,12 +21,14 @@ export function openCompositionSurfaces(current, terrainHeight, {
 }
 
 export function openCompositionReader({
-  current, surfaceSources, pond, frozen, cuts, v6BiomeAt, worldKey, legacyCeiling, air
+  current, surfaceSources, pond, frozen, cuts, v6BiomeAt, worldKey, legacyCeiling, air, features
 }) {
   const conflicts = new Set();
+  const featureCells = new Map(features?.cells ?? []), featureOwners = new Set(features?.upperOwners ?? []);
   function read(x, y, z) {
     const value = current.get(x, y, z), key = worldKey(x, y, z);
     if (current.edits.has(key)) return value;
+    if (featureCells.has(key)) return featureCells.get(key);
     if (y < 0) return cuts.has(key) ? air : value;
     if (y > legacyCeiling && value !== air) return value;
     if (current.environmentCaves.get(x, y, z) !== undefined) return value;
@@ -46,7 +48,7 @@ export function openCompositionReader({
   const fixture = Object.create(current, {
     get: { value: read },
     naturalAndLandmarkBlock: { value: read },
-    upperNaturalOccupied: { value: key => current.upperNaturalOccupied(key) ||
+    upperNaturalOccupied: { value: key => featureOwners.has(key) || current.upperNaturalOccupied(key) ||
       upperSources.some(source => source.upperNaturalOccupied(key)) },
     upperNaturalRevision: { value: current.upperNaturalRevision },
     upperSourceProfile: { value: current.upperSourceProfile },

@@ -12,6 +12,12 @@ const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/jav
 
 function cameraFor(witness, world, { collides, raycast, BLOCK }) {
   const [x, y, z] = witness.point;
+  if (witness.camera) {
+    const [a, feet, b] = witness.camera;
+    assert.ok(!collides(world, a + .5, feet + .01, b + .5) && collides(world, a + .5, feet - .02, b + .5), witness.region);
+    const [dx, dy, dz] = [x - a, y + .5 - feet - 1.55, z - b];
+    return { camera: witness.camera, orientation: [Math.atan2(dx, dz), Math.atan2(dy, Math.hypot(dx, dz))] };
+  }
   if (witness.region === 'wilds' &&
       !collides(world, -140.5, 10.01, -724.5) && collides(world, -140.5, 9.98, -724.5)) {
     return { camera: [-141, 10, -725], orientation: [Math.PI / 2, -.12], recordedLandmarkApproach: true };
@@ -37,9 +43,9 @@ function cameraFor(witness, world, { collides, raycast, BLOCK }) {
   throw Error('No physically supported camera for ' + witness.region);
 }
 
-export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V }) {
+export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features }) {
   const release = resolve(root, 'release-main');
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-composition');
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', features ? 'world-ascension-feature-composition' : 'world-ascension-composition');
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');
   const marker = '  function loadWorld(seed){';
   assert.equal(original.split(marker).length, 2);
@@ -49,6 +55,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     }`);
   const scenes = witnesses.map(witness => ({ ...witness, ...cameraFor(witness, world, V) }));
   const cutsJson = JSON.stringify([...cuts]);
+  const featuresJson = JSON.stringify(features ?? null);
   const fixtures = new Map(await Promise.all(['composition-reader.mjs', 'composition-browser-source.mjs']
     .map(async file => ['/__wa/' + file, await readFile(new URL(file, import.meta.url))])));
   const server = createServer(async (req, res) => {
@@ -60,6 +67,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       const file = resolve(base, match ? match[2] : '.' + (pathname === '/' ? '/index.html' : pathname));
       if (!file.startsWith(base + sep)) throw Error('Outside the fixture checkout');
       const bytes = pathname === '/src/main.mjs' ? injected : pathname === '/__wa/cuts.json' ? cutsJson :
+        pathname === '/__wa/features.json' ? featuresJson :
         fixtures.get(pathname) ?? await readFile(file);
       res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
       res.end(bytes);
@@ -128,13 +136,14 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       assert.ok(state.owners <= (scene.region === 'underworld' ? 27 : 25), scene.region);
       assert.ok(state.upperOwners <= 8 && state.upperBytes <= 7077888, scene.region);
       assert.deepEqual(state.worldKeys, []);
-      if (scene.region === 'frostbound') assert.ok(state.waterOwners > 0);
+      if (scene.region === 'frostbound' && !features) assert.ok(state.waterOwners > 0);
       const file = scene.region + '.png', bytes = await page.screenshot({ path: resolve(out, file) });
       shots.push({ ...scene, ...state, file, screenshotSha256: digest(bytes) });
     }
     assert.deepEqual(errors, []);
     const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: true,
       originalSha256: digest(original), injectedSha256: digest(injected), cutsSha256: digest(cutsJson),
+      ...(features ? { featuresSha256: digest(featuresJson) } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     return report;

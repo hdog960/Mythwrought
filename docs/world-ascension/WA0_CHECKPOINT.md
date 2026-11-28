@@ -19,6 +19,14 @@
 
 Candidate counts apply to the five expansion programs. Combined game integration and physical iPhone gates remain open. The release baseline remains independently scoped. The latest regional results use focused local qualification and the ledger retains inherited terminal runs.
 
+## WA1 expanded five-region composition on the released source
+
+One read-only seed-179 world mounted the 155-cell fossilized Worldwyrm, 26-cell Whispering Stones, 11-cell Fallen Sacred Arch, 210-cell Titan’s Arch and 40-cell deep crystal discovery. Every new additive cell was clear on the composed parent source. The native proof matched 3,692 additional chamber body, floor and roof cells against released Veilreach, retained the 211-station joined route and used 22,665 distinct cuts across both cave envelopes. Existing player edits won over both the fossil and crystal. The three released control meshes and save bytes remained exact.
+
+The original game drew all five cameras in one Chromium session. The four surface views used 25 owners each. The Titan view used eight upper owners and 650,376 bytes. The crystal chamber used 27 depth owners and grounded the camera at Y−186. All five read the expected native material, settled with zero GL errors and produced no world save keys. The first native composition fixture also replayed byte-for-byte. New World admission and durable profile storage remain separate gates.
+
+Run `node scripts/world-ascension/native-composition.mjs /path/to/latest-pinned-worktree-parent --features --webgl` in the listed six exact worktrees. The runner validates each commit before importing source. Expanded native report SHA-256 `b191a7a3674e49f4d438884a84ae8bb9e292e78484aa6d5d769530beffc90822`. Original-game report SHA-256 `180c99c4a46fface471fd55372372db6decd7ac99bbf3703b9e31ac59f01a460`. [Released Veilreach source](https://github.com/hdog960/Mythwrought/commit/aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7)
+
 ## WA1 Glass Scar, physical discoveries and aligned cave portals
 
 **Forgotten Sands.** The original game drew the fossilized Worldwyrm in a paired supported view at 25 terrain owners with zero GL errors. The witness now delegates protected source-column reads to the original world. This fixed an original renderer retry in five neighboring chunks. The six-rib native case also passed finite terrain and water geometry for its full 25-owner window. A separate Glass Scar trial used original obsidian ID 362 and varnished shoulders in two 227-cell footprints. Each retained the underlying terrain and supported a 12-block native player crossing. Worldwyrm browser report SHA-256 `06c92b654729f24bbe6570a9c30b9eb9e65fd6e9953d260d057142a3558fff39`. Glass Scar log SHA-256 `fa8745f72a0a95ac08880e8eeba2e571befd5771ad4f40a6ff7c1853789f85de`. [Rendered fossil](https://github.com/hdog960/Mythwrought/commit/fc702da7ff932a5b2e2f5a142a561e9ffbb5636e) · [Glass Scar](https://github.com/hdog960/Mythwrought/commit/5eda238870cd52d9f94d25cc436da2f1c701e4b6)
@@ -323,10 +331,10 @@ A local follow-up measured two narrower upper hall/collar profiles. They reduced
 
 | Work | Range | Confidence and basis |
 | --- | --- | --- |
-| Forgotten Sands | 16–30 | Low, planning range. D0 renderer/persistence clearance precedes eleven mostly open content and regional phases. |
-| Frostbound Expanse | 15–23 | Low, inherited Session 5 range. Four ground families, hydrology, ordinary-world integration and 20 landmarks remain. |
-| Enchanted Wilds | 8–16 | Low, planning range. Twenty designs exist. Natural owner admission of eight monuments, palette integration, forest visuals and durable identity remain. |
-| Shattered Peaks | 18–30 | Low, planning range. Connected silhouette and admission precede large environmental and landmark rosters. |
+| Forgotten Sands | 13–25 | Low. Dune, canyon, fossil and volcanic-glass trials reduce the first terrain passes. Major monument families, bounded effects, performance and durable integration remain. |
+| Frostbound Expanse | 14–23 | Low. Glacier Bridge and Whispering Stones qualify two named families at candidate scope. Eighteen landmark families, four ground families and wider playable distribution remain. |
+| Enchanted Wilds | 7–15 | Low. Two large proposals, local fog, landmark mining and off-thread placement have browser evidence. Frozen roster recovery, luminous scenery, mobile forest loads and durable identity remain. |
+| Shattered Peaks | 17–29 | Low. Titan’s Arch and Skyshard now draw. Continuous upper silhouettes, environment rosters, the other wonders and ordinary admission dominate the remainder. |
 | Living Underworld | 9–16 | Low, updated planning range. The preceding Phase 50 7–11 estimate predated the measured resident and staged overages. Seventy-eight galleries and worldwide integration remain sensitive to renderer and generation throughput. |
 | Shared world composition and qualification | 5–10 | Low, one combined range after regional source freeze. Creator device availability and required external approvals are separate. |
 

@@ -17,13 +17,14 @@ import { openCompositionReader, openCompositionSurfaces } from './composition-re
 const response = await fetch('/__wa/cuts.json');
 if (!response.ok) throw Error('Missing verified cave cuts');
 const cuts = new Set(await response.json());
-if (cuts.size !== 20328) throw Error('Verified cave cut count changed');
+const features = await (await fetch('/__wa/features.json')).json();
+if (cuts.size !== (features?.cutCount ?? 20328)) throw Error('Verified cave cut count changed');
 
 export function loadCompositionFixture(seed) {
   const current = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
   const { pond, frozen, surfaceSources } = openCompositionSurfaces(current, terrainHeight,
     { sands, frost, frostProfile, ponds, wilds, wildsProfile, peaks });
   const { fixture } = openCompositionReader({ current, surfaceSources, pond, frozen, cuts, v6BiomeAt,
-    worldKey, legacyCeiling: LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR });
+    worldKey, legacyCeiling: LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR, features });
   return new Pack2LiveWorld(fixture);
 }

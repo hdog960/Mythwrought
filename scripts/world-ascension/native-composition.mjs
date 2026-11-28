@@ -7,7 +7,15 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 
-const pins = {
+const recent = process.argv.includes('--features');
+const pins = recent ? {
+  'release-main': 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7',
+  'forgotten-sands': '5eda238870cd52d9f94d25cc436da2f1c701e4b6',
+  frostbound: '9226ed78b5799b8f0bebcf431a48db471bb7cfb2',
+  'enchanted-wilds': '7f288633515129eb502f9a18155f5f6740e93253',
+  'shattered-peaks': 'ca3aa109dfa9845c094ea579599f89f8962d735d',
+  underworld: '8ff36315254d1329fc922013b1a3c55d7a282939'
+} : {
   'release-main': 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7',
   'forgotten-sands': '610f18959b59cb17c61d4cbabadb5cdc7650e307',
   frostbound: 'a85fb52c8c1bb00ec78d90c1a8583f13ecdb035e',
@@ -69,10 +77,17 @@ for (const [key, expected] of capture.halo) {
 const caveBelowSurface = [...cuts].filter(key => Number(key.split(',')[1]) < 0);
 assert.equal(caveBelowSurface.length, cuts.size);
 
-const { fixture, conflicts } = openCompositionReader({
+const readerOptions = {
   current, surfaceSources, pond, frozen, cuts, v6BiomeAt, worldKey: V.worldKey,
   legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR
-});
+};
+let recentProof;
+if (recent) {
+  const { assembleCompositionFeatures } = await import('./composition-feature-set.mjs');
+  recentProof = await assembleCompositionFeatures({ load, current, surfaceSources, cuts,
+    baseline: openCompositionReader(readerOptions).fixture, V, H });
+}
+const { fixture, conflicts } = openCompositionReader({ ...readerOptions, features: recentProof?.features });
 const world = new Pack2LiveWorld(fixture), released = new Pack2LiveWorld(current);
 assert.strictEqual(fixture.upperSourceProfile, current.upperSourceProfile);
 let desertCap;
@@ -89,13 +104,13 @@ const cut = caveBelowSurface.find(key => {
   const [x, y, z] = key.split(',').map(Number);
   return y < -24 && current.get(x, y, z) !== BLOCK.AIR;
 }).split(',').map(Number);
-const points = [
+const points = recentProof?.points ?? [
   ['sands', desertCap], ['frostbound', [142, pond.iceY, 322]],
   ['wilds', circle.cells[0].slice(0, 3)], ['peaks', [-548, peaksCap.topY, 17]], ['underworld', cut]
 ];
 const digest = array => createHash('sha256').update(Buffer.from(array.buffer, array.byteOffset, array.byteLength)).digest('hex');
 const witnesses = [];
-for (const [region, point] of points) {
+for (const [region, point, camera] of points) {
   const [x, y, z] = point, before = released.get(...point), after = world.get(...point);
   assert.notEqual(before, after, region);
   const section = H.runtimeSectionForY(y), cx = Math.floor(x / 16), cz = Math.floor(z / 16);
@@ -103,15 +118,18 @@ for (const [region, point] of points) {
   const oldVertices = mesh(released, cx, cz, section), vertices = mesh(world, cx, cz, section);
   assert.notEqual(digest(oldVertices), digest(vertices), region);
   witnesses.push({ region, point, before, after, owner: H.runtimeMeshKey(cx, cz, section),
-    bytes: vertices.byteLength, hash: digest(vertices) });
+    bytes: vertices.byteLength, hash: digest(vertices), ...(camera ? { camera } : {}) });
 }
 const water = liquids.pack2WaterSectionVertices(world, 8, 20, 0);
 assert.ok(water.byteLength > 0);
 assert.deepEqual(world.getPack2State(142, pond.iceY - 1, 322), { id: 76, level: 0, flow: 'still', source: true });
 
 const windows = [];
-for (const [region, x, feet, z] of [['sands', desertCap[0] + .5, desertCap[1] + 1, desertCap[2] + .5],
-  ['frostbound', 145.5, 8, 323.5], ['wilds', -140.5, 10, -724.5], ['peaks', -547.5, peaksCap.topY + 1, 17.5]]) {
+const windowCenters = recentProof ? points.filter(([region]) => region !== 'underworld')
+  .map(([region, [x, y, z], camera = [x, y + 1, z]]) => [region, camera[0] + .5, camera[1], camera[2] + .5]) :
+  [['sands', desertCap[0] + .5, desertCap[1] + 1, desertCap[2] + .5], ['frostbound', 145.5, 8, 323.5],
+    ['wilds', -140.5, 10, -724.5], ['peaks', -547.5, peaksCap.topY + 1, 17.5]];
+for (const [region, x, feet, z] of windowCenters) {
   const visible = stream.planHeightStream(world, { x, feet, z },
     V.chunkWindow(x, z, 2).map(row => ({ ...row, section: 0 })));
   assert.ok(visible.length <= 25);
@@ -128,7 +146,7 @@ for (const [region, x, feet, z] of [['sands', desertCap[0] + .5, desertCap[1] + 
 for (const [cx, cz] of [[0, 0], [1, 0], [0, -1]]) {
   assert.equal(digest(V.meshChunk(world, cx, cz, 0)), digest(V.meshChunk(released, cx, cz, 0)));
 }
-for (const point of [desertCap, cut]) {
+for (const point of [desertCap, cut, ...(recentProof ? [points[0][1], points.at(-1)[1]] : [])]) {
   const natural = current.get(...point), candidate = world.get(...point);
   assert.ok(current.set(...point, BLOCK.WOOD));
   assert.equal(world.get(...point), BLOCK.WOOD);
@@ -141,10 +159,11 @@ console.log(JSON.stringify({ seed, pins, witnesses, pondBytes: water.byteLength,
   caveCells: capture.halo.size, cuts: cuts.size, protectedFloors: capture.floors.size,
   caveJoinedStations: caveProof.joinedReplay.stations,
   windows, disposableEditPrecedence: true,
-  historicalSourceConflicts: conflicts.size, releasedSaveUnchanged: true }, null, 2));
+  historicalSourceConflicts: conflicts.size, releasedSaveUnchanged: true,
+  ...(recentProof ? { features: recentProof.counts } : {}) }, null, 2));
 
 if (process.argv.includes('--webgl')) {
   const { qualifyCompositionWebGL } = await import('./webgl-composition.mjs');
-  const report = await qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V });
+  const report = await qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features: recentProof?.features });
   console.log(JSON.stringify(report, null, 2));
 }
