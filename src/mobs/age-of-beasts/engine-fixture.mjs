@@ -80,7 +80,7 @@ export function createBeastEngineFixture(view,seed=179){
    const climb=autonomy&&!command?.goal&&(!target||actor.species.id==='ceiling-lurker'&&actor.dropState==='recovering')?autonomousClimbGoal(actor,view,roster,tick):null;
    const goal=command?.goal??climb?.goal??airEscape??bird?.goal??shelter??groundEscape?.goal??shore?.goal??rest?.goal??wade??colony?.goal??(batch&&!target&&!threat?(refreshForageGoal(actor,view,roster,tick)??refreshSpatialGoal(actor,view,roster,tick)):null);
    const alpineFlight=batch&&!command?.goal&&!bird&&!target&&!threat&&['skyray','griffin'].includes(actor.species.id)&&!!goal;
-   const ok=step(actor,q,{target,threat,goal,facts:climb?{climbActivity:climb.action}:airEscape?{airEscape:true}:bird?{birdActivity:bird.action}:groundEscape?{groundEscape:true,escapeBlocked:!groundEscape.goal}:shore?{shoreActivity:shore.action}:rest?{forestRest:rest.action}:colony?{departRoost:colony.departRoost,colonyFlight:true}:alpineFlight?{alpineFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
+   const ok=step(actor,q,{target,threat,goal,facts:climb?{climbActivity:climb.action,wallDeparture:climb.departure}:airEscape?{airEscape:true}:bird?{birdActivity:bird.action}:groundEscape?{groundEscape:true,escapeBlocked:!groundEscape.goal}:shore?{shoreActivity:shore.action}:rest?{forestRest:rest.action}:colony?{departRoost:colony.departRoost,colonyFlight:true}:alpineFlight?{alpineFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
     readPeers:()=>peerFrame,
     readDisturbances:()=>({revision:disturbanceFrame.revision,events:disturbanceFrame.events.filter(e=>e.sourceId!==mob.id)}),
     commitDamage:(victim,amount,revision,kind)=>{

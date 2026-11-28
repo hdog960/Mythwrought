@@ -1,7 +1,7 @@
 // AB4 isolated execution of a single candidate using the ORIGINAL moveBody.
 // Not a new population manager. Only owner-provided target damage commit;
 // no world edits or production admission. Special abilities not yet executed.
-import {swoopGoal,leapGoal,climbDirection} from './physical-maneuvers.mjs';
+import {swoopGoal,leapGoal,climbDirection,wallDeparture} from './physical-maneuvers.mjs';
 import {territoryDecision,observeDirePack,snowRollSurface} from './advanced-tactics.mjs';
 import {moveBody} from '../movement.mjs';
 import {nextPlainsIntent} from './plains-intents.mjs';
@@ -16,6 +16,7 @@ import {multiHitProfile} from './multi-hit.mjs';
 import {observeExpansionSocial} from './social-behavior.mjs';
 import {hearExpansionDisturbance} from './sound-perception.mjs';
 import {expansionSupport} from './environment-support.mjs';
+import {planBodyVolume} from './body-contract.mjs';
 const dt=1/30;
 const attackActions=new Set(['claw','ambush','heavy-melee','lunge','restrain','defend','melee','pincer','tail-strike','branch-strike','root-strike','drop-attack','combo-strike']);
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<2**26);
@@ -124,8 +125,17 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  }
  const wallApproach=facts.climbActivity==='approach'&&obs.ready&&grounded&&point(goal)&&!reattachWall&&(r.id==='ceiling-lurker'&&actor.dropState==='recovering'||r.id==='cliff-reaver'&&!visible);
  if(wallApproach)intent={action:'wall-approach',visual:'walk'};
+ // Recompute the initial departure against the actual owner view. A
+ // supplied fact alone is not permission to launch from a wall.
+ if(r.id==='cliff-reaver'&&facts.climbActivity==='wall-release'&&ownerView?.query===query&&obs.ready&&!visible&&!actor.wallFlight){
+  const plan=wallDeparture(actor,ownerView,readPeers?.()?.entities??[]);
+  if(plan)actor.wallFlight=Object.freeze({...plan,remaining:plan.ticks});
+ }
+ let wallFlight=actor.wallFlight;
+ if(wallFlight&&(r.id!=='cliff-reaver'||wallFlight.revision!==rev||!obs.ready||wallFlight.remaining<=0||grounded))actor.wallFlight=wallFlight=null;
+ if(wallFlight)intent={action:'wall-release',visual:'walk'};
  let leapStart=false;
- if(r.id==='cliff-reaver'){
+ if(r.id==='cliff-reaver'&&!wallFlight){
   if(actor.leapDestination&&grounded){actor.leapDestination=null;actor.leapTicks=0;}
   if(!actor.leapDestination&&obs.ready&&!visible&&intent.action==='idle'){
    const p=leapGoal(actor,query,goal,rev);
@@ -173,8 +183,10 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  if(airEscape){destination=goal;away=false;}
  if(groundEscape){destination=facts.escapeBlocked?null:goal;away=false;}
  if(wallApproach)destination=goal;
+ if(wallFlight)destination=wallFlight.landing;
  let heading=[0,0],vertical=0;
  if(destination){let dx=destination[0]-actor.position[0],dz=destination[2]-actor.position[2],n=Math.hypot(dx,dz);if(n>1e-5)heading=[dx/n*(away?-1:1),dz/n*(away?-1:1)];vertical=Math.sign(destination[1]-actor.position[1]);}
+ if(wallFlight)heading=wallFlight.direction;
  if(intent.action==='reattach-climb'&&reattachWall)heading=reattachWall;
  if(intent.action==='climb'&&facts.climbActivity==='climb')heading=climbDirection(query,actor.position,r.body)??[0,0];
  if(wallApproach&&destination){const d=Math.hypot(destination[0]-actor.position[0],destination[2]-actor.position[2]);heading=heading.map(n=>n*Math.min(1,d/(r.movement.speed*dt)));}
@@ -218,12 +230,14 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||spectralTravel||airEscape||alpineFlight||['swoop','bird-flight','shore-flight','hover-rest'].includes(intent.action)?'air':null;
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(!obs.ready&&biome==='cave'){Object.assign(actor,start);return false;}
+  const releasePeers=wallFlight?(readPeers?.()?.entities??[]).filter(e=>e.id!==actor.id&&['active','idle'].includes(e.state)).map(e=>planBodyVolume(e.position,e.species.body)):[];
+  const releaseClear=(p,b)=>{const plan=planBodyVolume(p,b),env=query.environment(p);return !!plan&&ownerView?.query===query&&ownerView.revision()===rev&&env?.biome==='alpine'&&env.hazard===false&&plan.cells.every(c=>ownerView.materialAt(c.x,c.y,c.z)!==undefined)&&releasePeers.every(v=>v&&![0,1,2].every(i=>plan.bounds[i+3]>v.bounds[i]+1e-5&&v.bounds[i+3]>plan.bounds[i]+1e-5));};
   const movementQuery={...query,grounded:(p,b)=>expansionSupport(query,p,b,ceilingOnly||roost?'ceiling':'ground'),
-   volume:(p,b)=>{const state=query.volume(p,b);return state==='clear'&&((support&&!expansionSupport(query,p,b,support))||(wading&&!shallowWade(query,p,b)))?'solid':state;},
+   volume:(p,b)=>{if(wallFlight&&!releaseClear(p,b))return 'unknown';const state=query.volume(p,b);return state==='clear'&&((support&&!expansionSupport(query,p,b,support))||(wading&&!shallowWade(query,p,b)))?'solid':state;},
    environment:p=>({...query.environment(p),climbable:climbing&&expansionSupport(query,p,r.body,'climb-surface')})};
   if(intent.action==='perch'&&perchReady){actor.velocity=[0,0,0];actor.motionMode='perch';actor.grounded=true;}
   else if(roost){actor.velocity=[0,0,0];actor.motionMode='roost';actor.grounded=false;}
-  else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='stalk'?.65:intent.action==='swoop'?1.3:intent.action==='leap'?1.5:wading?.55:intent.action==='charge'?1.5:away||groundEscape?1.2:1});
+  else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='stalk'?.65:intent.action==='swoop'?1.3:['leap','wall-release'].includes(intent.action)?1.5:wading?.55:intent.action==='charge'?1.5:away||groundEscape?1.2:1});
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(wallApproach&&!expansionSupport(query,actor.position,r.body,'ground')){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
@@ -235,6 +249,12 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   if(intent.action==='stalk')actor.motionMode='stalk';
   if(intent.action==='glide')actor.motionMode='glide';
   if(intent.action==='swoop')actor.motionMode='swoop';
+  if(wallFlight){
+   if(!releaseClear(actor.position,r.body)){Object.assign(actor,start);return false;}
+   actor.motionMode='leap';
+   const moved=Math.hypot(actor.position[0]-start.position[0],actor.position[2]-start.position[2]);
+   actor.wallFlight=actor.grounded||moved<.02?null:Object.freeze({...wallFlight,remaining:wallFlight.remaining-1});
+  }
   if(intent.action==='leap'){actor.motionMode='leap';if(actor.grounded){actor.leapDestination=null;actor.leapTicks=0;}}
   if(waterOnly&&actor.motionMode!=='swim'){Object.assign(actor,start);return false;}
   if(ceilingOnly||intent.action==='reattach-climb'&&expansionSupport(query,actor.position,r.body,'ceiling')){actor.dropState=null;actor.dropTarget=null;actor.motionMode='ceiling-crawl';actor.velocity=[0,0,0];actor.grounded=false;}

@@ -2,6 +2,7 @@
 // No combat effect, second clock, position commit or terrain mutation.
 import {expansionSupport} from './environment-support.mjs';
 import {planBodyVolume} from './body-contract.mjs';
+import {moveBody} from '../movement.mjs';
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const safe=(q,p,b,biome,kind)=>{const env=q.environment(p);return env?.biome===biome&&env.hazard===false&&expansionSupport(q,p,b,kind);};
@@ -45,6 +46,7 @@ export function climbDirection(q,p,b){
 export function autonomousClimbGoal(actor,view,roster,tick){
  const id=actor.species.id,p=actor.position,b=actor.species.body,q=view.query,rev=view.revision(),biome=actor.candidate.requirement.biome;
  const lurker=id==='ceiling-lurker';
+ if(actor.wallFlight)return null;
  if(!Number.isSafeInteger(tick)||(!lurker&&id!=='cliff-reaver')||(lurker&&actor.dropState!=='recovering'))return null;
  const env=q.environment(p);
  if(env?.biome!==biome||env.hazard!==false)return null;
@@ -61,6 +63,11 @@ export function autonomousClimbGoal(actor,view,roster,tick){
  if(climb){
   if(lurker)return {action:'climb',goal:[p[0],p[1]+.5,p[2]]};
   // Limit the independent climb to a short real attached ascent.
+  if(p[1]>=actor.home[1]+1.0&&tick>=(actor.wallDepartureUntil??0)){
+   actor.wallDepartureUntil=tick+30;
+   const departure=wallDeparture(actor,view,roster);
+   if(departure)return {action:'wall-release',goal:departure.landing,departure};
+  }
   if(p[1]<actor.home[1]+1.2&&wall([p[0],p[1]+.15,p[2]]))return {action:'climb',goal:[p[0],p[1]+.5,p[2]]};
   return null;
  }
@@ -124,6 +131,38 @@ export function autonomousClimbGoal(actor,view,roster,tick){
     const n=9;
     if(Array.from({length:n},(_,i)=>p.map((v,j)=>v+(goal[j]-v)*(i+1)/n)).every(at=>known(at)&&known([at[0],at[1]+.72,at[2]])))return {action:'leap',goal:Object.freeze(goal)};
    }
+  }
+ }
+ return null;
+}
+
+ // A wall departure uses the actual upward velocity from the original climb.
+ // The original integrator predicts the landing on a copy; no synthetic
+ // grounded state, impulse, changed gravity, or alternative position commit.
+export function wallDeparture(actor,view,roster){
+ const q=view.query,rev=view.revision(),p=actor.position,b=actor.species.body;
+ if(actor.species.id!=='cliff-reaver'||actor.motionMode!=='climb'||actor.velocity[1]<=0||
+  expansionSupport(q,p,b,'ground')||actor.position[1]<actor.home[1]+.9)return null;
+ const normal=climbDirection(q,p,b);if(!normal)return null;
+ const direction=Object.freeze(normal.map(v=>-v));
+ const probe={...actor,position:[...p],velocity:[...actor.velocity]};
+ const peers=roster.filter(e=>e.id!==actor.id&&['active','idle'].includes(e.state)).map(e=>planBodyVolume(e.position,e.species.body));
+ const clear=at=>{
+  const plan=planBodyVolume(at,b),env=q.environment(at);
+  return !!plan&&env?.hazard===false&&env.biome==='alpine'&&plan.cells.every(c=>view.materialAt(c.x,c.y,c.z)!==undefined)&&
+   peers.every(v=>v&&![0,1,2].every(i=>plan.bounds[i+3]>v.bounds[i]+1e-5&&v.bounds[i+3]>plan.bounds[i]+1e-5));
+ };
+ const guarded={...q,grounded:(at,body)=>expansionSupport(q,at,body,'ground'),volume:(at,body)=>clear(at)?q.volume(at,body):'unknown'};
+ let peak=p[1];
+ for(let i=0;i<30;i++){
+  const before=[...probe.position];
+  moveBody(guarded,probe,direction,1/30,{mode:'walk',pace:1.5});
+  if(!clear(probe.position)||view.revision()!==rev||Math.hypot(probe.position[0]-before[0],probe.position[2]-before[2])<.02)return null;
+  peak=Math.max(peak,probe.position[1]);
+  if(probe.grounded){
+   const d=Math.hypot(probe.position[0]-p[0],probe.position[2]-p[2]);
+   if(d<1.1||d>3.8||p[1]-probe.position[1]>2||peak<=p[1]||dist(probe.position,actor.home)>5)return null;
+   return Object.freeze({revision:rev,direction,landing:Object.freeze([...probe.position]),ticks:i+1});
   }
  }
  return null;
