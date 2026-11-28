@@ -1,7 +1,7 @@
 // Supported short autonomous bird flights within the original engine fixture.
 // No separate population, clock, terrain edits, peck rewards or player state.
 import {expansionSupport} from './environment-support.mjs';
-import {planBodyVolume,bodiesOverlap} from './body-contract.mjs';
+import {planBodyVolume,plannedBodiesOverlap} from './body-contract.mjs';
 import {matchesRequiredTime} from './roster-contract.mjs';
 const ids=new Set(['meadowlark','ptarmigan','golden-eagle','griffin']);
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
@@ -10,11 +10,12 @@ export function birdActivity(actor,view,roster,tick,threat){
  const r=actor.species,p=actor.position,b=r.body,q=view.query,rev=view.revision(),env=q.environment(p);
  if(!ids.has(r.id)||!Number.isSafeInteger(tick)||env?.hazard!==false||env.biome!==actor.candidate.requirement.biome||
   !matchesRequiredTime(actor.candidate.requirement,env.dayPhase,env.light<=.3))return null;
+ const peers=roster.filter(other=>other.id!==actor.id&&['active','idle'].includes(other.state)).map(other=>planBodyVolume(other.position,other.species.body));
  const safe=(at,kind='air')=>{
   const plan=planBodyVolume(at,b),e=q.environment(at);
   return !!plan&&e?.hazard===false&&e.biome===env.biome&&
     expansionSupport(q,at,b,kind)&&plan.cells.every(({x,y,z})=>view.materialAt(x,y,z)!==undefined)&&
-    roster.every(other=>other.id===actor.id||!['active','idle'].includes(other.state)||bodiesOverlap(at,b,other.position,other.species.body)===false);
+    peers.every(other=>plannedBodiesOverlap(plan,other)===false);
  };
  const route=(from,to)=>{
   const d=dist(from,to);if(d>6)return false;

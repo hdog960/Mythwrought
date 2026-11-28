@@ -56,8 +56,12 @@ export function inspectBodyVolume(point,body,authority){
   return solid||overlay?'solid':'clear';
  }catch{return 'unknown';}
 }
-export function bodiesOverlap(a,ab,b,bb){
- const ap=planBodyVolume(a,ab),bp=planBodyVolume(b,bb);
+// Reuse full validated plans inside a single immutable roster search.
+// Null continues to mean unknown; callers must not treat it as clear.
+export function plannedBodiesOverlap(ap,bp){
  if(!ap||!bp)return null;
  return [0,1,2].every(i=>ap.bounds[i+3]>bp.bounds[i]+EPS&&bp.bounds[i+3]>ap.bounds[i]+EPS);
+}
+export function bodiesOverlap(a,ab,b,bb){
+ return plannedBodiesOverlap(planBodyVolume(a,ab),planBodyVolume(b,bb));
 }

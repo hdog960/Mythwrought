@@ -3,7 +3,7 @@
 import {sense,distanceTo} from '../behavior.mjs';
 import {matchesRequiredTime} from './roster-contract.mjs';
 import {expansionSupport} from './environment-support.mjs';
-import {planBodyVolume,bodiesOverlap} from './body-contract.mjs';
+import {planBodyVolume,plannedBodiesOverlap} from './body-contract.mjs';
 const awake=e=>e&&['idle','active'].includes(e.state)&&e.health>0;
 // Provisional conservative wild-prey policy; humanoids and magical bosses
 // do not acquire arbitrary livestock targets. No player target is fabricated.
@@ -66,17 +66,19 @@ export function autonomousAirEscape(actor,view,roster,threat){
  if(!airEscapeIds.has(actor.species.id)||!threat||distanceTo(actor.position,threat.position)>=5)return null;
  const p=actor.position,b=actor.species.body,q=view.query,rev=view.revision(),env=q.environment(p);
  if(env?.hazard!==false||!expansionSupport(q,p,b,'air'))return null;
+ const peers=roster.filter(other=>other.id!==actor.id&&awake(other)).map(other=>planBodyVolume(other.position,other.species.body));
+ const initialDistance=distanceTo(p,threat.position);
  const away=[p[0]-threat.position[0],p[2]-threat.position[2]],n=Math.hypot(...away);
  const dir=n>1e-5?away.map(v=>v/n):[1,0];
  const dirs=[dir,[-dir[1],dir[0]],[dir[1],-dir[0]]];
  const vertical=actor.species.id==='cave-bat'?[-.5,0,.5]:[.5,0,-.5];
  for(const dy of vertical)for(const [dx,dz] of dirs){
   const at=[p[0]+dx*1.25,p[1]+dy,p[2]+dz*1.25];
-  if(distanceTo(at,threat.position)<=distanceTo(p,threat.position))continue;
+  if(distanceTo(at,threat.position)<=initialDistance)continue;
   let valid=true;
   for(let i=1;i<=5;i++){
    const next=p.map((v,j)=>v+(at[j]-v)*i/5),plan=planBodyVolume(next,b),e=q.environment(next);
-   if(!plan||e?.hazard!==false||e.biome!==env.biome||!expansionSupport(q,next,b,'air')||plan.cells.some(({x,y,z})=>view.materialAt(x,y,z)===undefined)||roster.some(other=>other.id!==actor.id&&awake(other)&&bodiesOverlap(next,b,other.position,other.species.body)!==false)){valid=false;break;}
+   if(!plan||e?.hazard!==false||e.biome!==env.biome||!expansionSupport(q,next,b,'air')||plan.cells.some(({x,y,z})=>view.materialAt(x,y,z)===undefined)||peers.some(other=>plannedBodiesOverlap(plan,other)!==false)){valid=false;break;}
   }
   if(valid&&view.revision()===rev)return Object.freeze(at);
  }
