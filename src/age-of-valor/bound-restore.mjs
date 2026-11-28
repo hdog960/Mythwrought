@@ -12,16 +12,22 @@ export async function bindCombatRestore({identity,revision,config,digest,ledger,
  if(quiescent!==true||typeof makeEnvelope!=='function')throw Error('not quiescent');
  const r=ledger.snapshot(),s=status.snapshot(),a=ability.snapshot();
  if(r.closed||s.closed||a.closed||a.active||r.clock!==s.clock||r.clock!==a.clock)throw Error('nonquiescent clocks');
+ const before=[ledger.checkpoint(),status.checkpoint(),ability.checkpoint()].map(canonicalCombatDefinition);
  const saved={stamina:r.stamina,mana:r.mana,maxStamina:r.maxStamina,maxMana:r.maxMana};
  const core=makeEnvelope({identity,revision,definitionVersion:'bound:v3',resource:ledger.checkpoint(),status:status.checkpoint(),ability:ability.checkpoint(),settings,quiescent:true});
  const definitionDigest=await combatDefinitionDigest(config,digest);
- if(ledger.snapshot().revision!==r.revision||status.snapshot().clock!==s.clock||status.snapshot().highest!==s.highest||ability.snapshot().clock!==a.clock||ability.snapshot().highest!==a.highest)throw Error('changed while hashing');
+ const rr=ledger.snapshot(),ss=status.snapshot(),aa=ability.snapshot();
+ if(rr.closed||ss.closed||aa.closed||aa.active||rr.clock!==r.clock||rr.revision!==r.revision||ss.clock!==s.clock||ss.highest!==s.highest||aa.clock!==a.clock||aa.highest!==a.highest||[ledger.checkpoint(),status.checkpoint(),ability.checkpoint()].some((v,i)=>canonicalCombatDefinition(v)!==before[i]))throw Error('changed while hashing');
  return Object.freeze({version:3,definitionDigest,core,balances:Object.freeze(saved)});
 }
 export async function restoreBoundCombat({record,identity,config,digest,minimumRevision=0,restoreParts,options}){
  try{
   if(record==null)return Object.freeze({status:'legacy-absent'});
-  if(record.version!==3||!record.core||record.core.revision<minimumRevision||record.definitionDigest!==await combatDefinitionDigest(config,digest)||typeof restoreParts!=='function')throw Error('invalid version/digest/revision');
+  if(!Number.isSafeInteger(minimumRevision)||minimumRevision<0||!identity||typeof restoreParts!=='function')throw Error('invalid restore authority');
+  const raw=canonicalCombatDefinition(record);if(raw.length>65536+2048)throw Error('restore record too large');
+  const saved=JSON.parse(raw),scope=Object.freeze({...identity});
+  if(saved.version!==3||!saved.core||!Number.isSafeInteger(saved.core.revision)||saved.core.revision<minimumRevision||saved.definitionDigest!==await combatDefinitionDigest(config,digest)||canonicalCombatDefinition(record)!==raw||['worldId','profileId','sourceId','fixture'].some(k=>identity[k]!==scope[k]))throw Error('invalid or changed restore');
+  record=saved;identity=scope;
   const b=record.balances,m=options.resourceOptions.maximum;
   if(!b||![b.stamina,b.mana,b.maxStamina,b.maxMana].every(Number.isSafeInteger)||b.maxStamina!==m.stamina||b.maxMana!==m.mana||b.stamina<0||b.mana<0||b.stamina>b.maxStamina||b.mana>b.maxMana)throw Error('invalid balances');
   return restoreParts({...options,record:record.core,identity,definitionVersion:'bound:v3',resourceOptions:{...options.resourceOptions,initial:{stamina:b.stamina,mana:b.mana}}});

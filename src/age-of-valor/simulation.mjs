@@ -4,7 +4,7 @@ export function createCombatSimulation({controller,guard,poise,status,ability,re
  let clock=0,closed=false,busy=false,lastTargetSequence=0;
  const snapshot=()=>Object.freeze({clock,closed,controller:controller.state(),poise:poise.snapshot(),status:status.snapshot(),ability:ability.snapshot(),...(targetLock?{target:targetLock.snapshot()}:{})});
  const out=(ok,reason,events=[])=>Object.freeze({ok,reason,events:Object.freeze(events),snapshot:snapshot()});
- function retire(){closed=true;controller.cancel();guard.close();poise.close();status.close();ability.close();targetLock?.close();}
+ function retire(){if(closed)return;closed=true;for(const close of [()=>typeof controller.retire==='function'?controller.retire():controller.cancel(),()=>guard.close(),()=>poise.close(),()=>status.close(),()=>ability.close(),()=>targetLock?.close()]){try{close();}catch{}}}
  function context(){const c=readContext();if(!c||c.worldEpoch!==worldEpoch||c.alive!==true){retire();return 'retired';}if(c.playable!==true||typeof c.combatMode!=='boolean'||c.creative!==false||c.mounted!==false||c.readOnly!==false){controller.cancel();ability.cancel();guard.synchronize();targetLock?.update('clear');return 'paused';}if(c.combatMode===false){controller.cancel();ability.cancel();guard.synchronize();targetLock?.update('clear');return 'exploration';}return 'combat';}
  const runnable=mode=>mode==='combat'||mode==='exploration';
  function clocks(){const s=controller.state();return [s.scheduler.clock,s.resources.clock,poise.snapshot().clock,status.snapshot().clock,ability.snapshot().clock].every(t=>t===clock);}

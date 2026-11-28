@@ -1,16 +1,32 @@
 // AV15 owner-confirmed lifecycle and detached versioned data codec; no storage writes.
 export function createCombatLifecycle({identity,readOwner,retireSession,requestRespawn,createSession}){
  const keys=['worldId','profileId','sourceId'];
- if(!identity||!keys.every(k=>typeof identity[k]==='string'&&identity[k].length>0&&identity[k].length<=128)||!Number.isSafeInteger(identity.worldEpoch)||typeof identity.fixture!=='boolean'||![readOwner,retireSession,requestRespawn,createSession].every(f=>typeof f==='function'))throw Error('invalid lifecycle');
- const scope=Object.freeze({...identity});let phase='alive',revision=-1,deathRevision=null,busy=false;
+ if(!identity||!keys.every(k=>typeof identity[k]==='string'&&identity[k].length>0&&identity[k].length<=128)||!Number.isSafeInteger(identity.worldEpoch)||identity.worldEpoch<0||typeof identity.fixture!=='boolean'||![readOwner,retireSession,requestRespawn,createSession].every(f=>typeof f==='function'))throw Error('invalid lifecycle');
+ const scope=Object.freeze({...identity});let phase='alive',revision=-1,deathRevision=null,busy=false,retiredSession=false,lastAlive=null;
  const snapshot=()=>Object.freeze({phase,revision,deathRevision});
+ const same=v=>!!v&&keys.every(k=>v[k]===scope[k])&&v.worldEpoch===scope.worldEpoch&&v.fixture===scope.fixture;
+ function retireOnce(){if(retiredSession)return;retiredSession=true;retireSession();}
+ function uncertain(){phase='uncertain';try{retireOnce();}catch{}return snapshot();}
  function observe(){
   if(busy||phase==='retired'||phase==='uncertain')return snapshot();
-  busy=true;try{const v=readOwner();if(!v||!keys.every(k=>v[k]===scope[k])||v.worldEpoch!==scope.worldEpoch||v.fixture!==scope.fixture){phase='retired';retireSession();return snapshot();}if(!Number.isSafeInteger(v.revision)||v.revision<revision||typeof v.alive!=='boolean')throw Error('invalid health owner');revision=v.revision;if(!v.alive&&phase==='alive'){phase='dead';deathRevision=revision;retireSession();}else if(v.alive&&phase==='dead')throw Error('unacknowledged respawn');return snapshot();}catch{phase='uncertain';return snapshot();}finally{busy=false;}
+  busy=true;try{
+   const v=readOwner();if(!same(v)){phase='retired';retireOnce();return snapshot();}
+   if(!Number.isSafeInteger(v.revision)||v.revision<0||v.revision<revision||typeof v.alive!=='boolean'||(v.revision===revision&&lastAlive!==null&&lastAlive!==v.alive))throw Error('invalid health owner');
+   if(v.alive&&phase==='dead')throw Error('unacknowledged respawn');
+   revision=v.revision;lastAlive=v.alive;if(!v.alive){if(phase==='alive'){phase='dead';deathRevision=revision;retireOnce();}else if(phase==='dead')deathRevision=revision;}
+   return snapshot();
+  }catch{return uncertain();}finally{busy=false;}
  }
  function respawn(){
   if(busy||phase!=='dead')return snapshot();busy=true;
-  try{phase='respawn-requested';const q=Object.freeze({...scope,deathRevision});const v=requestRespawn(q);if(!v||!keys.every(k=>v[k]===scope[k])||v.worldEpoch!==scope.worldEpoch||v.fixture!==scope.fixture||v.deathRevision!==deathRevision||v.accepted!==true||v.alive!==true||v.safePlacement!==true||!Number.isSafeInteger(v.revision)||v.revision<=deathRevision)throw Error('unconfirmed respawn');const owner=readOwner();if(!owner||!keys.every(k=>owner[k]===scope[k])||owner.worldEpoch!==scope.worldEpoch||owner.fixture!==scope.fixture||owner.revision!==v.revision||owner.alive!==true)throw Error('owner mismatch');if(createSession(v)!==true)throw Error('session activation failed');revision=v.revision;phase='alive';deathRevision=null;return snapshot();}catch{phase='uncertain';return snapshot();}finally{busy=false;}
+  try{
+   const before=readOwner();if(!same(before)||before.alive!==false||before.revision!==deathRevision)throw Error('stale death authority');
+   phase='respawn-requested';const q=Object.freeze({...scope,deathRevision});const v=requestRespawn(q);
+   if(!same(v)||v.deathRevision!==deathRevision||v.accepted!==true||v.alive!==true||v.safePlacement!==true||!Number.isSafeInteger(v.revision)||v.revision<=deathRevision)throw Error('unconfirmed respawn');
+   const owner=readOwner();if(!same(owner)||owner.revision!==v.revision||owner.alive!==true)throw Error('owner mismatch');
+   retiredSession=false;if(createSession(v)!==true)throw Error('session activation failed');
+   revision=v.revision;lastAlive=true;phase='alive';deathRevision=null;return snapshot();
+  }catch{return uncertain();}finally{busy=false;}
  }
  return Object.freeze({observe,respawn,snapshot});
 }
