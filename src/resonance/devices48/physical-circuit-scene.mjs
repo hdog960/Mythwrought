@@ -127,16 +127,17 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  const byId=new Map(objects.map(o=>[o.id,o]));
  function geometry(){
    if(geometryCache&&geometryFrame===frame)return geometryCache;
-   const data=new Map(),sections=new Map(),poses=new Map(circuit.pose().map(m=>[m.id,m.position]));
+   const data=new Map(),sections=new Map(),poses=new Map(circuit.pose().map(m=>[m.id,m]));
+   const generationById=new Map((frame?.sources??[]).map(s=>[s.id,s]));
    for(const o of objects){
-     const position=poses.get(o.id)??0;
+     const motion=poses.get(o.id),position=motion?.position??0,source=generationById.get(o.id);
      for(let i=0;i<o.shapes.length;i++){
        const b=shift(o.shapes[i],o.anchor,o.axis,position);
        const state=frame?.states.find(s=>s.id===o.id);
        const switchOn=frame?.controls.some(s=>s.id===o.id&&s.enabled);
        const grant=frame?.receipt.grants.find(g=>g.id===o.id)?.delivered??0;
        const powered=switchOn||state?.mode==='running'||grant>0||(o.kind==='transmitter'&&frame?.topology.transmitters.some(t=>t.id===o.id&&frame.allocation.networks.some(n=>n.network===t.network&&n.spent>0)))||(o.kind==='store'&&frame?.stores.some(s=>s.id===o.id&&s.charge>0))||(o.kind==='channel'&&frame?.topology.networks.some(n=>n.channels.includes(o.id)&&frame.allocation.networks.some(a=>a.network===n.id&&a.spent>0)));
-       const color=i===0&&o.kind!=='assembly'?colors.metal:powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
+       const color=motion?(motion.status==='blocked'||motion.status==='unpowered'?colors.low:powered?colors.active:colors.dark):i===0?colors.metal:source?(source.generated>0?(source.connected?colors.active:colors.low):colors.dark):powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
        for(const at of cellsOf(b)){
          const k=at.join(',');let entry=data.get(k);
          if(!entry){entry={at,id:o.id,boxes:[],parts:[]};data.set(k,entry);const section=sectionKey(at);if(!sections.has(section))sections.set(section,[]);sections.get(section).push(entry);}
@@ -256,13 +257,21 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      if(!Number.isFinite(limit)||limit<0||limit>6)throw Error('invalid inspection reach');
      const {data}=geometry();
      const hit=raycastShapes(eye,direction,(x,y,z)=>isResident(x,y,z)!==true?FULL_CUBE:data.get([x,y,z].join(','))??null,limit);
+     const terrain=raycast(world,eye,direction,limit);
+     // The original crystal voxel remains owned by the world, not the scene.
+     // Honor the first nonresident/shape hit before exposing source telemetry.
+     if(terrain&&(!hit||terrain.distance<hit.distance-1e-8)&&isResident(...terrain.hit)===true&&world.get(...terrain.hit)===BLOCK.CRYSTAL){
+       const source=gs.find(g=>g.model==='crystal'&&g.anchor.every((v,i)=>v===terrain.hit[i]));
+       if(source)return Object.freeze({id:source.id,kind:'crystal',cell:Object.freeze([...terrain.hit]),distance:terrain.distance,delivered:0,source:frame?.sources.find(s=>s.id===source.id)??null,productionBound:false});
+     }
      if(!hit||isResident(...hit.cell)!==true)return null;
-     const entry=data.get(hit.cell.join(',')),terrain=raycast(world,eye,direction,limit);
+     const entry=data.get(hit.cell.join(','));
      if(!entry||!worldClear(world,entry.at,isResident)||terrain&&terrain.distance<=hit.distance+1e-8)return null;
-     return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:circuit.pose().find(s=>s.id===entry.id)??null});
+     return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,source:frame?.sources.find(s=>s.id===entry.id)??null,storage:frame?.stores.find(s=>s.id===entry.id)??null,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:circuit.pose().find(s=>s.id===entry.id)??null});
    },
    snapshot(){if(stepping)throw Error('snapshot during tick');return circuit.snapshot();},
    status(){return frame?.metrics??null;},
+   sourceStatus(){return frame?.sources??Object.freeze([]);},
    diagnostics(){return Object.freeze({geometryBuilds,meshCellVisits,cachedCells:geometryCache?.data.size??0,cachedSections:geometryCache?.sections.size??0});},
    mechanismGeometry(){
      // Immutable actual pose and shape data for a future movement-owned commit.

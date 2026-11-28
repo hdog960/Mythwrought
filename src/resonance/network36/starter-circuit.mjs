@@ -125,7 +125,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
    const topology=deriveSpatialWirelessAdmission({channels,transmitters,endpoints:endpoints.filter(e=>!inactive.has(e.id))});
    const attached=new Map(topology.endpoints.map(e=>[e.id,e]));
    const network=id=>attached.get(id)?.network;
-   const current=new Map(),generation=[];let disconnectedAvailable=0;
+   const current=new Map(),generation=[],sourceStatus=[];let disconnectedAvailable=0;
    for(const s of sources){
      const observed=Object.hasOwn(observations,s.id)?observations[s.id]:null;
      const mechanical=s.model==='waterwheel'||s.model==='windmill';
@@ -139,7 +139,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
          if(typeof present!=='boolean'||!Number.isFinite(amount)||amount<0||amount>1)throw Error('invalid normalized mechanical observation');
        }
        const out=exportGeneratorOutput(s,{verified:true,observedTick:tick,values:v},tick);
-       e={contract:out.sourceContract,instanceKey:out.instanceKey,availablePerTick:out.availablePerTick,capacityPerTick:out.capacityPerTick};
+       e={contract:out.sourceContract,instanceKey:out.instanceKey,availablePerTick:out.availablePerTick,capacityPerTick:out.capacityPerTick,status:out.status,reason:out.reason};
      }else{
        // Only legacy hand/crystal fixture inputs accept bare values. Missing
        // mechanical evidence produces zero, never invented wind or flow.
@@ -150,6 +150,7 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
      const candidate=toNetwork36Candidate(e,tick,previous.get(s.instanceKey)??null);
      current.set(s.instanceKey,candidate.checkpoint);
      const n=network(s.instanceKey);if(n)generation.push({id:s.instanceKey,network:n,available:candidate.output});else disconnectedAvailable+=candidate.output;
+     sourceStatus.push({id:s.id,instanceKey:s.instanceKey,model:s.model,level:s.level,tick,network:n??null,generated:candidate.output,capacity:s.capacity,ratedOutput:s.ratedOutput,status:e.status,reason:e.reason,connected:n!=null});
    }
    if(!resourceClearance||typeof resourceClearance!=='object'||Array.isArray(resourceClearance)||Object.keys(resourceClearance).some(id=>!lineIds.has(id)))throw Error('invalid resource clearance');
    for(const c of Object.values(resourceClearance))if(!c||typeof c.collector!=='boolean'||typeof c.processor!=='boolean')throw Error('invalid resource clearance frame');
@@ -230,7 +231,8 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
      const delivered=states.find(s=>s.id===id).granted,displacement=Math.abs(m.position-motions.get(id).position);
      return Object.freeze({id,delivered,displacement,actuating:displacement>0?delivered:0,reserved:displacement===0?delivered:0,status:m.status});
    }));
-   const result=freezeFrame({tick,metrics,motionEnergy,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),...(c.motionMode==='follow'?{motionDesired:followDesired.get(c.targetId)??null}:{}),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
+   if(sourceStatus.reduce((sum,s)=>sum+s.generated,0)!==metrics.produced)throw Error('source status accounting mismatch');
+   const result=freezeFrame({tick,metrics,motionEnergy,sources:sourceStatus,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),...(c.motionMode==='follow'?{motionDesired:followDesired.get(c.targetId)??null}:{}),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
    // Commit only after all validations and conservation checks succeed.
    batteries=updated;previous=current;ledger=nextLedger;motions=nextMotions;controlFrame=nextControl;poweredHistory=nextPowered;lines=settled.map(s=>s.next);nextTick=tick+1;return result;
  }});

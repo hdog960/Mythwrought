@@ -18,8 +18,9 @@ test('physical timed follow extends then retracts after expiry, no motion on los
  const step=(tick,ray=null,body=actor)=>scene.step({tick,timerRay:ray,actorBody:body});
  step(0,timerRay);assert.equal(step(1).motions[0].position,.5);assert.equal(step(2).motions[0].position,1);
  assert.equal(step(3).motions[0].position,.5);assert.equal(step(4).motions[0].position,0);
- step(5,timerRay);assert.equal(step(6).motions[0].position,.5);
- spec.world.set(-1,y,0,BLOCK.AIR);assert.equal(step(7).motions[0].position,.5);
+ const restart=step(5,timerRay);assert.equal(restart.motions[0].position,.5);assert.equal(restart.poweredControls[0].motionDesired,1);
+ assert.equal(step(6).motions[0].position,1);
+ spec.world.set(-1,y,0,BLOCK.AIR);const outage=step(7);assert.equal(outage.receipt.total,0);assert.equal(outage.motions[0].position,1);
 });
 test('reachable physical hand use operates only the selected generator; terrain and missing actor deny',()=>{
  const world=new VoxelWorld(179),scene=createPhysicalCircuitScene({world,isResident:()=>true,generators:[{id:'hand',model:'hand',anchor:[-1,y,0]},{id:'other',model:'hand',anchor:[0,y,-1]}],channels:[{id:'wire',x:0,y,z:0}],lamps:[{id:'lamp',anchor:[1,y,0]}]});
@@ -45,5 +46,8 @@ test('physical gate toggle uses actual ray and keeps motion grant continuity',()
  const actor=[1.2,y,-3.3,1.8,y+1.7,-2.7],interaction={action:'use',eye:[1.5,y+.5,-3],direction:[0,0,1]};
  assert.equal(scene.step({tick:0,interaction,actorBody:actor}).motions[0].desired,1);
  assert.equal(scene.step({tick:1,actorBody:actor}).motions[0].position,.5);
- assert.equal(scene.step({tick:2,actorBody:actor,interaction}).motions[0].position,0);
+ // Old low ray now passes beneath the raised gate. It must not toggle it.
+ const miss=scene.step({tick:2,actorBody:actor,interaction});assert.equal(miss.motions[0].desired,1);assert.equal(miss.motions[0].position,1);
+ const high={...interaction,eye:[1.5,y+1.5,-3]};const hit=scene.step({tick:3,actorBody:actor,interaction:high});assert.equal(hit.motions[0].desired,0);assert.equal(hit.motions[0].position,.5);
+ assert.equal(scene.step({tick:4,actorBody:actor}).motions[0].position,0);
 });

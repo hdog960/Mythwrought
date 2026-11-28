@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
+import {runtimeSectionForY} from '../src/world-height.mjs';
+import {createPhysicalCircuitScene} from '../src/resonance/devices48/physical-circuit-scene.mjs';
+const y=240,section=runtimeSectionForY(y);
+test('actual generator output is inspectable and reconciles connected and disconnected generation',()=>{
+ const world=new VoxelWorld(179);world.set(-1,y,0,BLOCK.CRYSTAL);
+ let resident=true;
+ const s=createPhysicalCircuitScene({world,isResident:(x,Y,z)=>resident||!(x===-1&&Y===y&&z===-1),generators:[{id:'crystal',model:'crystal',anchor:[-1,y,0],level:1},{id:'hand',model:'hand',anchor:[2,y,0]}],lamps:[{id:'lamp',anchor:[0,y,1]}],channels:[{id:'wire',x:0,y,z:0},{id:'wire2',x:1,y,z:0}],stores:[{id:'bank',anchor:[0,y,-1],capacity:8,charge:0,inputRate:2,outputRate:1}]});
+ const before=s.meshSection(0,0,section);
+ const a=s.step({tick:0,operator:true});assert.equal(a.metrics.produced,5);assert.equal(a.sources.reduce((n,g)=>n+g.generated,0),5);
+ assert.equal(s.inspect([-.5,y+.5,-3],[0,0,1]).source.generated,4);
+ assert.equal(s.inspect([2.5,y+.5,-3],[0,0,1]).source.generated,1);
+ assert.equal(s.inspect([.5,y+.5,-3],[0,0,1]).storage.charge,2);
+ assert.notDeepEqual(s.meshSection(0,0,section),before);
+ resident=false;assert.equal(s.inspect([-.5,y+.5,-3],[0,0,1]),null);resident=true;
+ world.set(0,y,0,BLOCK.STONE);world.set(1,y,0,BLOCK.STONE);
+ const b=s.step({tick:1,operator:true});assert.equal(b.metrics.produced,5);assert.equal(b.metrics.connectedProduction,0);
+ assert.ok(b.sources.every(g=>!g.connected));assert.equal(b.metrics.unused,5);
+ world.set(-1,y,0,BLOCK.AIR);const c=s.step({tick:2});assert.equal(c.sources.reduce((n,g)=>n+g.generated,0),0);
+ assert.equal(s.inspect([-.5,y+.5,-3],[0,0,1]),null);
+});
+test('one-piece gate packed colors expose actual blocked and running state without fake motion',()=>{
+ const world=new VoxelWorld(179);world.set(-1,y,0,BLOCK.CRYSTAL);
+ const s=createPhysicalCircuitScene({world,isResident:()=>true,generators:[{id:'crystal',model:'crystal',anchor:[-1,y,0],level:1}],machines:[{id:'gate',kind:'gate',anchor:[1,y,0],travel:2,speed:.5}],channels:[{id:'wire',x:0,y,z:0}]});
+ s.step({tick:0,desired:{gate:1}});const b=s.step({tick:1});assert.equal(b.motions[0].position,.5);
+ const rgb=()=>{const m=s.meshSection(0,0,section),colors=[];for(let i=0;i<m.length;i+=9)if(m[i]>=1.07&&m[i]<=1.93)colors.push(...m.slice(i+3,i+6));return colors;};
+ const moving=rgb();assert.ok(moving.length>0);
+ world.set(1,y+2,0,BLOCK.STONE);const c=s.step({tick:2});assert.equal(c.motions[0].position,.5);assert.equal(c.motions[0].status,'blocked');
+ assert.notDeepEqual(rgb(),moving);assert.equal(c.motionEnergy[0].actuating,0);
+});
