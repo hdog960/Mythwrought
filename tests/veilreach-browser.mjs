@@ -9,6 +9,7 @@ import {GAME_RELEASE} from '../src/app-update.mjs';
 
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 const out=process.env.VEILREACH_EVIDENCE??'artifacts/veilreach';
+const editReturn=process.env.VEILREACH_EDIT_RETURN==='1';
 const seed=180;
 const oldKey='mythwrought-v002-world-179';
 const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
@@ -18,11 +19,12 @@ const viewport={width:956,height:440};
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 await mkdir(out,{recursive:true});
-const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:1});
+const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:1,
+  ...(editReturn?{recordVideo:{dir:out,size:viewport}}:{})});
 const page=await context.newPage();
 page.setDefaultTimeout(20000);
 const report={revision:process.env.VEILREACH_SOURCE??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  seed,crown,viewport,checks:{},errors:[]};
+  seed,crown,viewport,editReturn,checks:{},errors:[]};
 const accept=(name,value)=>{report.checks[name]=value;console.log(name,JSON.stringify(value));};
 const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:80});
 const flight=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
@@ -164,6 +166,7 @@ try{
   const before=await chooseTarget(false);
   await page.locator('#dig').tap();
   await wait(hit=>window.__mythwroughtTest.block(...hit)===0,before.hit);
+  const minedOwners=(await snapshot()).lastEditMeshKeys;
   accept('mined',{cell:before.hit});
   const placement=await chooseTarget(true,before.hit);
   await page.locator('#place').tap();
@@ -172,6 +175,37 @@ try{
   assert.ok(edited.lastEditMeshKeys.some(k=>k.startsWith('sky:')));
   accept('minedAndPlaced',{removed:before.hit,placed:placement.adjacent,owners:edited.lastEditMeshKeys});
   await shot('05-edited-crown.png');
+  const verifyEdits=()=>page.evaluate(([removed,placed])=>
+    [window.__mythwroughtTest.block(...removed),window.__mythwroughtTest.block(...placed)],
+    [before.hit,placement.adjacent]);
+
+  if(editReturn){
+    const editedOwners=[...new Set([...minedOwners,...edited.lastEditMeshKeys])].filter(key=>key.startsWith('sky:'));
+    await doubleTap();
+    await wait(()=>window.__mythwroughtTest.flightInfo().active);
+    await page.locator('#scene').focus();
+    await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,130);
+    await flyTo(-38,2,130);
+    await aim(placement.adjacent[0],placement.adjacent[1],placement.adjacent[2]);
+    await wait(keys=>{
+      const {chunks}=window.__mythwroughtTest.snapshot();
+      const d=document.querySelector('#scene').dataset;
+      return keys.every(key=>!chunks.includes(key))&&Number(d.veilreachDistanceVertices)>0&&
+        d.veilreachAtlas&&JSON.parse(d.veilreachAtlas).pending===false;
+    },editedOwners);
+    assert.deepEqual(await verifyEdits(),[0,3]);
+    accept('editedOwnersRetired',{position:(await flight()).position,editedOwners,...await stats()});
+    await shot('06-edits-from-distance.png');
+
+    await flyTo(crown.x,crown.z,top);
+    await doubleTap();
+    await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
+    await wait(keys=>keys.every(key=>window.__mythwroughtTest.snapshot().chunks.includes(key)),editedOwners);
+    assert.deepEqual(await verifyEdits(),[0,3]);
+    await aim(placement.adjacent[0],placement.adjacent[1],placement.adjacent[2]);
+    accept('returnedToEdits',{position:(await flight()).position,edits:await verifyEdits()});
+    await shot('07-edits-after-return.png');
+  }
 
   const hasLossExtension=await page.evaluate(()=>{
     const gl=document.querySelector('#scene').getContext('webgl2');
@@ -191,9 +225,6 @@ try{
 
   await page.reload({waitUntil:'domcontentloaded'});
   await start();
-  const verifyEdits=()=>page.evaluate(([removed,placed])=>
-    [window.__mythwroughtTest.block(...removed),window.__mythwroughtTest.block(...placed)],
-    [before.hit,placement.adjacent]);
   assert.deepEqual(await verifyEdits(),[0,3]);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
   accept('reload',{edits:await verifyEdits(),historicalSaveUnchanged:true});
@@ -213,5 +244,10 @@ try{
 }finally{
   report.final=await flight().catch(()=>null);
   await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+  if(editReturn){
+    const clip=page.video();
+    await context.close();
+    await clip.saveAs(join(out,'edit-return.webm'));
+  }
   await browser.close();
 }
