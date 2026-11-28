@@ -3,7 +3,8 @@
 // moves an actor, or mounts a production renderer/collision callback.
 import {VoxelWorld,BLOCK,raycast,CHUNK_SIZE} from '../../voxel.mjs';
 import {Pack2LiveWorld} from '../../pack2-world.mjs';
-import {physicalCellY,runtimeSectionForY} from '../../world-height.mjs';
+import {physicalCellY,runtimeSectionForY,runtimeMeshKey} from '../../world-height.mjs';
+import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,UPPER_GPU_OWNERS,admitUpperGpuBatch} from '../../world-height-budget.mjs';
 import {raycastShapes,FULL_CUBE} from '../../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../../voxel-shape-fit.mjs';
 import {describeGenerator} from '../generation24/index.mjs';
@@ -72,7 +73,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  if(![generators,lamps,machines,channels,stores,resourceLines,poweredControls,transmitters].every(Array.isArray)||transmitters.length>16||generators.length>16||lamps.length+machines.length+2*resourceLines.length+poweredControls.length>16||channels.length>64||stores.length>16)throw Error('scene roster budget');
  const seed=world.seed,actor=actorBounds(actorBody),objects=[],reservations=new Map(),sources=[];
  const clone=o=>Object.freeze({...o,anchor:Object.freeze([...o.anchor])});
- const reserve=(at,key)=>{const k=at.join(',');if(!worldClear(world,at,isResident)||reservations.has(k)||actor&&intersect(actor,bounds(at)))throw Error('occupied, nonresident or unsafe placement');reservations.set(k,key);};
+ const reserve=(at,key)=>{if(reservations.size>=2048)throw Error('scene reservation budget');const k=at.join(',');if(!worldClear(world,at,isResident)||reservations.has(k)||actor&&intersect(actor,bounds(at)))throw Error('occupied, nonresident or unsafe placement');reservations.set(k,key);};
  function add(o,kind,travel=0){
    if(!id(o.id)||!point(o.anchor)||!(Object.hasOwn(boxes,kind)||kind==='assembly')||!Number.isFinite(travel)||travel<0||travel>8)throw Error('invalid physical object');
    const custom=kind==='assembly'?describeCustomAssembly(o,seed):null;
@@ -118,9 +119,9 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  const byId=new Map(objects.map(o=>[o.id,o]));
  function geometry(){
    if(geometryCache&&geometryFrame===frame)return geometryCache;
-   const data=new Map(),sections=new Map();
+   const data=new Map(),sections=new Map(),poses=new Map(circuit.pose().map(m=>[m.id,m.position]));
    for(const o of objects){
-     const position=circuit.pose().find(m=>m.id===o.id)?.position??0;
+     const position=poses.get(o.id)??0;
      for(let i=0;i<o.shapes.length;i++){
        const b=shift(o.shapes[i],o.anchor,o.axis,position);
        const state=frame?.states.find(s=>s.id===o.id);
@@ -193,14 +194,37 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      }finally{stepping=false;}
    },
    meshSection(cx,cz,section){
-     if(![cx,cz,section].every(Number.isSafeInteger))throw Error('invalid section');
-     const out=[];
-     for(const e of geometry().sections.get([cx,cz,section].join(','))??[]){
-       meshCellVisits++;
-       if(!worldClear(world,e.at,isResident))continue;
-       for(const part of e.parts){emitBox(out,part.b,part.color);if(out.length>12000*9)throw Error('scene mesh budget');}
+     return api.meshBatch([{cx,cz,section}]).batch[0].vertices;
+   },
+   // Isolated scene-only batch. The shared renderer must combine this with
+   // all existing terrain/overlay bytes before any production GPU admission.
+   meshBatch(requests){
+     if(!Array.isArray(requests)||requests.length>25)throw Error('scene owner budget');
+     const seen=new Set(),plans=[];let bytes=0,upperOwners=0;
+     for(const req of requests){
+       if(!req||![req.cx,req.cz,req.section].every(Number.isSafeInteger))throw Error('invalid section');
+       const {cx,cz,section}=req,key=runtimeMeshKey(cx,cz,section);
+       if(seen.has(key))throw Error('duplicate scene owner');seen.add(key);
+       const parts=[];
+       for(const e of geometry().sections.get([cx,cz,section].join(','))??[]){
+         meshCellVisits++;
+         if(worldClear(world,e.at,isResident))for(const part of e.parts)parts.push(part);
+       }
+       const n=parts.length*36*36;
+       if(n>12000*36||(section>0&&n>UPPER_SECTION_BYTES))throw Error('scene mesh budget');
+       bytes+=n;if(section>0&&n>0)upperOwners++;
+       if(bytes>UPPER_STAGE_BYTES||upperOwners>UPPER_GPU_OWNERS)throw Error('scene batch budget');
+       plans.push({key,cx,cz,section,parts,n});
      }
-     return new Float32Array(out);
+     // Allocate only after the complete requested batch has passed preflight.
+     const batch=plans.map(({key,cx,cz,section,parts,n})=>{
+       const out=[];for(const part of parts)emitBox(out,part.b,part.color);
+       const vertices=new Float32Array(out);
+       if(vertices.byteLength!==n)throw Error('scene vertex accounting mismatch');
+       return Object.freeze({key,cx,cz,section,vertices,water:new Float32Array(0)});
+     });
+     const upper=admitUpperGpuBatch(new Map(),batch);
+     return Object.freeze({batch:Object.freeze(batch),bytes,upper:Object.freeze(upper),productionBound:false});
    },
    inspect(eye,direction,limit=6){
      if(!Number.isFinite(limit)||limit<0||limit>6)throw Error('invalid inspection reach');
