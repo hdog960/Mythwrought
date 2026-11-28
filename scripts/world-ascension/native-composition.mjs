@@ -164,6 +164,7 @@ console.log(JSON.stringify({ seed, pins, witnesses, pondBytes: water.byteLength,
 
 if (process.argv.includes('--webgl')) {
   const { qualifyCompositionWebGL } = await import('./webgl-composition.mjs');
-  const report = await qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features: recentProof?.features });
+  const report = await qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V,
+    features: recentProof?.features, measurePerformance: process.argv.includes('--performance') });
   console.log(JSON.stringify(report, null, 2));
 }

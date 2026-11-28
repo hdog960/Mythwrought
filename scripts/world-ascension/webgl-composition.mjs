@@ -43,16 +43,40 @@ function cameraFor(witness, world, { collides, raycast, BLOCK }) {
   throw Error('No physically supported camera for ' + witness.region);
 }
 
-export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features }) {
+async function sampleSettledFrames(page) {
+  return page.evaluate(async () => {
+    const { FrameHistory } = await import('/src/preflight.mjs');
+    const history = new FrameHistory(60), canvas = document.querySelector('#scene');
+    const firstFrame = Number(canvas.dataset.renderedFrames);
+    for (let i = 0; i <= 60; i++) {
+      const now = await new Promise(resolve => requestAnimationFrame(resolve));
+      history.frame(now, !document.hidden && document.querySelector('#help').hidden);
+    }
+    return { ...history.stats(), renderedFrameDelta: Number(canvas.dataset.renderedFrames) - firstFrame };
+  });
+}
+
+export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance }) {
   const release = resolve(root, 'release-main');
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', features ? 'world-ascension-feature-composition' : 'world-ascension-composition');
+  const directory = features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', measurePerformance ? directory + '-performance' : directory);
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');
   const marker = '  function loadWorld(seed){';
   assert.equal(original.split(marker).length, 2);
-  const injected = "import { loadCompositionFixture } from '/__wa/composition-browser-source.mjs';\n" +
+  let injected = "import { loadCompositionFixture } from '/__wa/composition-browser-source.mjs';\n" +
     original.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('world-ascension-proof')){
       storageReadOnly=true;return loadCompositionFixture(${seed});
     }`);
+  if (measurePerformance) {
+    const admission = 'import {admitUpperGpuBatch,';
+    assert.equal(injected.split(admission).length, 2);
+    injected = injected.replace(admission, 'import {admitUpperGpuBatch as originalUpperAdmission,') + `
+      function admitUpperGpuBatch(chunks,batch){
+        const result=originalUpperAdmission(chunks,batch);
+        if(result.staged>0)window.__waUploads?.upperAdmissions.push(result);
+        return result;
+      }`;
+  }
   const scenes = witnesses.map(witness => ({ ...witness, ...cameraFor(witness, world, V) }));
   const cutsJson = JSON.stringify([...cuts]);
   const featuresJson = JSON.stringify(features ?? null);
@@ -84,6 +108,19 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
       args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     const context = await browser.newContext({ viewport: { width: 956, height: 440 }, serviceWorkers: 'block' });
+    if (measurePerformance) await context.addInitScript(() => {
+      const proto = WebGL2RenderingContext.prototype, upload = proto.bufferData;
+      proto.bufferData = function (...args) {
+        const capture = window.__waUploads;
+        if (!capture) return Reflect.apply(upload, this, args);
+        const start = performance.now();
+        const result = Reflect.apply(upload, this, args);
+        if (args[0] === this.ARRAY_BUFFER && args[2] === this.STATIC_DRAW && args[1] instanceof Float32Array) {
+          capture.submissions.push({ bytes: args[1].byteLength, ms: performance.now() - start });
+        }
+        return result;
+      };
+    });
     const page = await context.newPage(), errors = [], diagnostics = new Set(), shots = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
@@ -98,13 +135,15 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     assert.match(loadedProfile.generator, /veilreach/);
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
     for (const scene of scenes) {
-      const frame = await page.evaluate(({ camera, orientation }) => {
+      const frame = await page.evaluate(({ camera, orientation, measurePerformance }) => {
         const api = window.__mythwroughtTest;
         const previous = Number(document.querySelector('#scene').dataset.renderedFrames ?? 0);
+        if (measurePerformance) window.__waUploads = { start: performance.now(), submissions: [], upperAdmissions: [],
+          beforeCadence: api.snapshot().meshCadence };
         api.teleportCave(...camera);
         api.setOrientation(...orientation);
         return previous;
-      }, scene);
+      }, { ...scene, measurePerformance });
       const settled = await page.waitForFunction(({ camera: [x, , z], frame }) => {
         const d = document.querySelector('#scene').dataset;
         const center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
@@ -137,8 +176,25 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       assert.ok(state.upperOwners <= 8 && state.upperBytes <= 7077888, scene.region);
       assert.deepEqual(state.worldKeys, []);
       if (scene.region === 'frostbound' && !features) assert.ok(state.waterOwners > 0);
+      let performance;
+      if (measurePerformance) {
+        const uploads = await page.evaluate(() => {
+          const { start, submissions, upperAdmissions, beforeCadence } = window.__waUploads;
+          delete window.__waUploads;
+          return { settleMs: window.performance.now() - start, submissions, upperAdmissions, beforeCadence,
+            afterCadence: window.__mythwroughtTest.snapshot().meshCadence };
+        });
+        assert.ok(uploads.submissions.some(row => row.bytes > 0), scene.region);
+        for (const admission of uploads.upperAdmissions) {
+          assert.ok(admission.staged <= 2097152 && admission.bytes <= 7077888 && admission.owners <= 8, scene.region);
+        }
+        if (scene.region === 'peaks') assert.ok(uploads.upperAdmissions.length > 0);
+        const frames = await sampleSettledFrames(page);
+        assert.ok(frames.frames >= 50 && frames.renderedFrameDelta >= 50, scene.region);
+        performance = { ...uploads, frames };
+      }
       const file = scene.region + '.png', bytes = await page.screenshot({ path: resolve(out, file) });
-      shots.push({ ...scene, ...state, file, screenshotSha256: digest(bytes) });
+      shots.push({ ...scene, ...state, file, screenshotSha256: digest(bytes), ...(performance ? { performance } : {}) });
     }
     assert.deepEqual(errors, []);
     const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: true,

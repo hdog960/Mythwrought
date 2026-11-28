@@ -33,6 +33,20 @@ The original game drew all five cameras in one Chromium session. The four surfac
 
 Run `node scripts/world-ascension/native-composition.mjs /path/to/latest-pinned-worktree-parent --features --webgl` in the listed six exact worktrees. The runner validates each commit before importing source. Expanded native report SHA-256 `b191a7a3674e49f4d438884a84ae8bb9e292e78484aa6d5d769530beffc90822`. Original-game report SHA-256 `180c99c4a46fface471fd55372372db6decd7ac99bbf3703b9e31ac59f01a460`. [Released Veilreach source](https://github.com/hdog960/Mythwrought/commit/aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7)
 
+### WA6 desktop renderer baseline
+
+The optional `--performance` run records 60 settled foreground frame intervals per view, CPU wall time in `bufferData`, real upper-batch admission and resident geometry. The original renderer settled every view and reported zero GL errors. Chromium with SwiftShader at 956×440 measured the following.
+
+| View | Frame p50 | Frame p95 | Owners | Stream settle |
+| --- | ---: | ---: | ---: | ---: |
+| Forgotten Sands | 149.9 ms | 299.9 ms | 25 | 9.82 s |
+| Frostbound | 133.3 ms | 233.4 ms | 25 | 9.43 s |
+| Enchanted Wilds | 133.4 ms | 300.0 ms | 25 | 9.29 s |
+| Shattered Peaks | 83.3 ms | 116.7 ms | 25 | 7.44 s |
+| Living Underworld | 66.7 ms | 100.0 ms | 27 | 4.78 s |
+
+At Titan’s Arch the largest staged upper batch was 111,672 bytes, and the highest resident allocation was 650,376 bytes across eight upper owners. Synchronous upload calls reached 0.3 ms at the browser timer resolution. Frame-time, GPU completion latency and installed iPhone performance remain open. The report records the frame gaps and each staging and upload observation. Browser report SHA-256 `aca30071bdbecdd43553af493250daf011bb3a221adf6663ea0451a1320b0e3c`.
+
 ## WA1 Glass Scar, physical discoveries and aligned cave portals
 
 **Forgotten Sands.** The original game drew the fossilized Worldwyrm in a paired supported view at 25 terrain owners with zero GL errors. The witness now delegates protected source-column reads to the original world. This fixed an original renderer retry in five neighboring chunks. The six-rib native case also passed finite terrain and water geometry for its full 25-owner window. A separate Glass Scar trial used original obsidian ID 362 and varnished shoulders in two 227-cell footprints. Each retained the underlying terrain and supported a 12-block native player crossing. Worldwyrm browser report SHA-256 `06c92b654729f24bbe6570a9c30b9eb9e65fd6e9953d260d057142a3558fff39`. Glass Scar log SHA-256 `fa8745f72a0a95ac08880e8eeba2e571befd5771ad4f40a6ff7c1853789f85de`. [Rendered fossil](https://github.com/hdog960/Mythwrought/commit/fc702da7ff932a5b2e2f5a142a561e9ffbb5636e) · [Glass Scar](https://github.com/hdog960/Mythwrought/commit/5eda238870cd52d9f94d25cc436da2f1c701e4b6)
