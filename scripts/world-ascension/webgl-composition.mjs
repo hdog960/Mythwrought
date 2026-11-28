@@ -67,14 +67,21 @@ async function surfaceApproachPlanner(release) {
   return { injected, sourceSha256: digest(source), injectedSha256: digest(injected) };
 }
 
-export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance, admissionRehearsal }) {
+export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance,
+  admissionRehearsal, gameplayTargets }) {
   const release = resolve(root, 'release-main');
   const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
-    (measurePerformance ? '-performance' : ''));
+    (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
+  const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
+  const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
+  if (gameplayTargets) fixtureNames.push('candidate-edit-snapshot.mjs', 'candidate-gameplay-source.mjs');
+  const fixtures = new Map(await Promise.all(fixtureNames
+    .map(async file => ['/__wa/' + file, await readFile(new URL(file, import.meta.url))])));
+  if (approach) fixtures.set('/src/world-height-stream.mjs', approach.injected);
   const original = await readFile(resolve(release, 'src/main.mjs'), 'utf8');
   const marker = '  function loadWorld(seed){';
   assert.equal(original.split(marker).length, 2);
@@ -85,7 +92,14 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
   let rehearsal;
   if (admissionRehearsal) {
     const { prepareAdmissionRehearsal } = await import('./admission-rehearsal.mjs');
-    rehearsal = await prepareAdmissionRehearsal({ release, pins, seed, V, source: injected });
+    let gameplayIdentity;
+    if (gameplayTargets) {
+      const { candidateIdentity } = await import('./candidate-profile-replay.mjs');
+      const recipe = createHash('sha256').update(cutsJson).update(featuresJson);
+      for (const [file, bytes] of fixtures) recipe.update(file).update(bytes);
+      gameplayIdentity = candidateIdentity(seed, { ...pins, composition: recipe.digest('hex') }, world.base.generationProfile.generator);
+    }
+    rehearsal = await prepareAdmissionRehearsal({ release, pins, seed, V, source: injected, gameplayIdentity });
     injected = rehearsal.injected;
   }
   if (measurePerformance) {
@@ -103,11 +117,6 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     assert.ok(camera, 'No supported sightline for ' + witness.region);
     return { ...witness, ...camera };
   });
-  const cutsJson = JSON.stringify([...cuts]);
-  const featuresJson = JSON.stringify(features ?? null);
-  const fixtures = new Map(await Promise.all(['composition-reader.mjs', 'composition-browser-source.mjs']
-    .map(async file => ['/__wa/' + file, await readFile(new URL(file, import.meta.url))])));
-  if (approach) fixtures.set('/src/world-height-stream.mjs', approach.injected);
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -226,13 +235,19 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       const file = scene.region + '.png', bytes = await page.screenshot({ path: resolve(out, file) });
       shots.push({ ...scene, ...state, file, screenshotSha256: digest(bytes), ...(performance ? { performance } : {}) });
     }
+    let gameplay;
+    if (gameplayTargets) {
+      const { rehearseCandidateGameplay } = await import('./candidate-gameplay-replay.mjs');
+      gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed);
+    }
     assert.deepEqual(errors, []);
     const admission = rehearsal ? await rehearsal.verify(page, originalStorage) : null;
-    const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: true,
+    const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: !gameplay,
       originalSha256: digest(original), injectedSha256: digest(injected), cutsSha256: digest(cutsJson),
       ...(features ? { featuresSha256: digest(featuresJson) } : {}),
       ...(approach ? { surfaceApproachPlanner: { sourceSha256: approach.sourceSha256, injectedSha256: approach.injectedSha256 } } : {}),
       ...(admission ? { admission } : {}),
+      ...(gameplay ? { gameplay } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     return report;

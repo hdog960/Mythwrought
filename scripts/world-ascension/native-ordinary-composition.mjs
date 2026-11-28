@@ -9,13 +9,15 @@ import { currentCompositionPins, expandedCompositionPins } from './composition-p
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
 import { candidateIdentity, encodeCandidateProfile, openEditableCandidate, replayCandidateProfile } from './candidate-profile-replay.mjs';
-import { prepareCurrentFeatures } from './current-regional-features.mjs';
+import { findCandidateGameplayTargets, prepareCurrentFeatures } from './current-regional-features.mjs';
 
 assert.ok(process.argv[2], 'Pass the directory containing the pinned worktrees');
 const root = resolve(process.argv[2]);
 const latestContent = process.argv.includes('--latest-content');
 const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
+const candidateGameplay = process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
+assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
 const pins = latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -40,7 +42,7 @@ const browserRegions = { desert: 'sands', snow: 'frostbound', enchanted: 'wilds'
 const { BLOCK } = V, bytes = vertices => createHash('sha256').update(Buffer.from(vertices.buffer, vertices.byteOffset, vertices.byteLength)).digest('hex');
 const webgl = process.argv.includes('--webgl');
 const replay = process.argv.includes('--profile-replay');
-const rehearseAdmission = process.argv.includes('--admission-rehearsal');
+const rehearseAdmission = candidateGameplay || process.argv.includes('--admission-rehearsal');
 
 function findSurface(world, current, candidate, region, [originX, originZ]) {
   function hasView(point, after) {
@@ -97,7 +99,7 @@ async function openOrdinaryWorld(seed) {
 
 async function verifyProfileReplay(seed, fixture, witnesses) {
   const recipe = createHash('sha256');
-  const sources = ['composition-reader.mjs', 'native-ordinary-composition.mjs'];
+  const sources = ['composition-reader.mjs', 'native-ordinary-composition.mjs', 'candidate-edit-snapshot.mjs'];
   if (latestContent) sources.push('current-regional-features.mjs');
   for (const name of sources) {
     recipe.update(await readFile(new URL(name, import.meta.url)));
@@ -192,13 +194,15 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
       ...(surfaceApproachVistas && witness.key.startsWith('sky:') ? { requiredUpper: witness.key } : {}) }));
     const cuts = content?.cuts ?? portal.cuts;
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
-      features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal });
+      features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal,
+      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content) : null });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }
     report.originalGame = browser.shots.map(({ region, owners, upperOwners, upperBytes, error }) =>
       ({ region, owners, upperOwners, upperBytes, error }));
     if (browser.admission) report.stockMenuRehearsal = browser.admission;
+    if (browser.gameplay) report.candidateGameplay = browser.gameplay;
   }
   worlds.push(report);
 }

@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+
+export async function rehearseCandidateGameplay(page, rehearsal, targets, V, seed) {
+  const { gameplayKey, historicalPoint, historicalSeed } = rehearsal;
+  const candidateSlot = () => page.evaluate(key => localStorage.getItem(key), gameplayKey);
+  const readBlock = point => page.evaluate(point => window.__mythwroughtTest.block(...point), point);
+  const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  const closeMenu = async () => {
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+  };
+  async function waitForSeed(expected) {
+    const ready = await page.waitForFunction(seed => window.__mythwroughtTest?.m5ObservedPose()?.seed === seed &&
+      window.__mythwroughtTest.snapshot().graphics.shaderReady, expected, { timeout: 30000 });
+    await ready.dispose();
+  }
+  async function switchWorld(expected) {
+    if (!await page.locator('#switchWorld').isVisible()) await page.locator('#menu').click();
+    await page.locator('#seedInput').fill(String(expected));
+    await page.locator('#switchWorld').click();
+    await waitForSeed(expected);
+    await closeMenu();
+  }
+  function durableEdit(raw, point, id) {
+    const { payload, checksum } = JSON.parse(raw);
+    assert.equal(typeof checksum, 'string');
+    const stored = JSON.parse(payload);
+    assert.equal(stored.world.seed, seed);
+    assert.ok(stored.world.edits.some(row => row.join(',') === [...point, id].join(',')));
+    return stored.world.edits;
+  }
+  const observed = [];
+  for (const target of targets) {
+    const { point, camera, id, replace, placeOnly } = target, key = point.join(',');
+    assert.equal(await readBlock(point), id, target.name);
+    const start = await page.evaluate(({ point, aim, camera }) => {
+      const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+      api.teleportCave(...camera);
+      api.aimAt(...(aim ?? point));
+      return Number(d.renderedFrames);
+    }, target);
+    const ready = await page.waitForFunction(({ key, start, placeOnly, camera: [x, , z] }) => {
+      const d = document.querySelector('#scene').dataset, pose = window.__mythwroughtTest.m5ObservedPose();
+      const center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
+      return d[placeOnly ? 'targetPlace' : 'targetBlock'] === key && pose.onGround && Number(d.renderedFrames) > start + 4 &&
+        (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|') || d.chunkCenter?.startsWith(center + ':')) &&
+        Number(d.pendingChunks) === 0;
+    }, { key, start, camera, placeOnly }, { timeout: 30000 }).catch(async error => {
+      throw Error('Candidate target ' + target.name + ' did not settle at ' + JSON.stringify(await pose()), { cause: error });
+    });
+    await ready.dispose();
+    const before = await page.locator('#scene').getAttribute('data-mesh-edit-batches');
+    if (!placeOnly) {
+      await page.locator('#dig').click();
+      assert.equal(await readBlock(point), V.BLOCK.AIR, target.name);
+      durableEdit(await candidateSlot(), point, V.BLOCK.AIR);
+    }
+    let settledId = V.BLOCK.AIR;
+    if (replace || placeOnly) {
+      const placement = await page.waitForFunction(key => document.querySelector('#scene').dataset.targetPlace === key,
+        key, { timeout: 10000 });
+      await placement.dispose();
+      await page.locator('[data-block="3"]').click();
+      await page.locator('#place').click();
+      settledId = V.BLOCK.STONE;
+      assert.equal(await readBlock(point), settledId, target.name);
+      durableEdit(await candidateSlot(), point, settledId);
+    }
+    const result = await page.evaluate(() => {
+      const canvas = document.querySelector('#scene'), d = canvas.dataset;
+      return { batches: Number(d.meshEditBatches), editOwners: d.lastEditedChunks.split(';').filter(Boolean),
+        owners: Number(d.loadedChunks), upperOwners: Number(d.upperGpuOwners), error: canvas.getContext('webgl2').getError() };
+    });
+    assert.ok(result.batches >= Number(before) + 1 + (replace ? 1 : 0), target.name);
+    assert.ok(result.editOwners.length > 0 && result.owners <= (placeOnly ? 27 : 25) && result.upperOwners <= 8, target.name);
+    assert.equal(result.error, 0, target.name);
+    observed.push({ ...target, settledId, ...result });
+  }
+  const saved = await candidateSlot(), editCount = durableEdit(saved, observed[0].point, observed[0].settledId).length;
+  assert.equal(editCount, targets.length);
+  async function verifyCandidate() {
+    for (const { point, settledId, name } of observed) assert.equal(await readBlock(point), settledId, name);
+    assert.equal(await candidateSlot(), saved);
+  }
+  await page.reload();
+  await waitForSeed(seed);
+  await closeMenu();
+  await verifyCandidate();
+  await switchWorld(historicalSeed);
+  assert.equal(await readBlock(historicalPoint), V.BLOCK.WOOD);
+  assert.equal(await candidateSlot(), saved);
+  await switchWorld(seed);
+  await verifyCandidate();
+  return { observed, editCount, coldReopened: true, historicalSwitchRoundTrip: true,
+    saveSha256: createHash('sha256').update(saved).digest('hex') };
+}

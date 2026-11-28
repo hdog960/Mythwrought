@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export async function prepareAdmissionRehearsal({ release, pins, seed, V, source }) {
+export async function prepareAdmissionRehearsal({ release, pins, seed, V, source, gameplayIdentity }) {
   const load = file => import(pathToFileURL(resolve(release, 'src', file)).href);
   const [{ DEFAULT_WORLD_SEED, SELECTED_SEED_KEY, worldSlotKey }, { V8_STORAGE_PREFIX }] = await Promise.all([
     load('seeds.mjs'), load('manual-biomes/mountain-v8-isolated-storage.mjs')
@@ -13,21 +13,36 @@ export async function prepareAdmissionRehearsal({ release, pins, seed, V, source
   assert.ok(historical.set(...point, V.BLOCK.WOOD));
   const oldSlot = worldSlotKey(DEFAULT_WORLD_SEED), oldBytes = JSON.stringify(historical.save());
   const newSlot = V8_STORAGE_PREFIX + worldSlotKey(seed), marker = 'mythwrought-world-ascension-admission-proof:' + seed;
+  const gameplayKey = 'mythwrought-wa-candidate-edits-v1:' + seed;
   const profile = JSON.stringify({ kind: 'mythwrought-world-ascension-admission-proof', version: 1, seed, sources: pins });
   const query = '?production-ui=1&world-ascension-admission-proof=1';
   const optedIn = "location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).has('world-ascension-admission-proof')";
   const boot = '  function loadWorld(seed){', saved = "    if(!stored.ok)throw Error('New world save not verified: '+stored.reason);";
   assert.equal(source.split(boot).length, 2);
   assert.equal(source.split(saved).length, 2);
-  const injected = source.replace(boot, boot + `
+  let injected = source.replace(boot, boot + `
     if(${optedIn}&&seed===${seed}&&rawStorage.getItem(${JSON.stringify(marker)})===${JSON.stringify(profile)}){
-      storageReadOnly=true;
-      return loadCompositionFixture(seed);
+      ${gameplayIdentity ? `return openCandidateGameplay(${JSON.stringify(gameplayIdentity)},rawStorage,${JSON.stringify(gameplayKey)});` :
+        'storageReadOnly=true;\n      return loadCompositionFixture(seed);'}
     }`).replace(saved, saved + `
     if(${optedIn}&&next===${seed}){
       rawStorage.setItem(${JSON.stringify(marker)},${JSON.stringify(profile)});
       if(rawStorage.getItem(${JSON.stringify(marker)})!==${JSON.stringify(profile)})throw Error('Candidate proof receipt changed');
     }`);
+  if (gameplayIdentity) {
+    const save = '  function saveOriginal(){';
+    assert.equal(injected.split(save).length, 2);
+    injected = "import {openCandidateGameplay,saveCandidateGameplay} from '/__wa/candidate-gameplay-source.mjs';\n" +
+      injected.replace(save, save + `
+    if(!storageReadOnly){
+      const candidateSaved=saveCandidateGameplay(world);
+      if(candidateSaved!==null){
+        if(candidateSaved){changed=false;saveHealth.textContent='Verified loopback candidate edits.';}
+        else {storageReadOnly=true;saveHealth.textContent='Loopback candidate edits could not be verified.';}
+        return candidateSaved;
+      }
+    }`);
+  }
 
   async function prepare(context) {
     await context.addInitScript(({ oldSlot, oldBytes, selected, oldSeed, seed }) => {
@@ -71,6 +86,7 @@ export async function prepareAdmissionRehearsal({ release, pins, seed, V, source
     assert.equal(original[2], profile);
     assert.ok(original[1]);
     await page.reload();
+    if (gameplayIdentity) assert.equal(await page.evaluate(key => localStorage.getItem(key), gameplayKey), null);
     return original;
   }
 
@@ -86,5 +102,5 @@ export async function prepareAdmissionRehearsal({ release, pins, seed, V, source
       proofReceiptSha256: createHash('sha256').update(original[2]).digest('hex') };
   }
 
-  return { injected, prepare, start, verify };
+  return { injected, prepare, start, verify, gameplayKey, historicalPoint: point, historicalSeed: DEFAULT_WORLD_SEED };
 }
