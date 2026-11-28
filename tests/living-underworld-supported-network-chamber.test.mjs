@@ -4,7 +4,7 @@ import { BLOCK, baseBlock, VoxelWorld, worldKey } from '../src/voxel.mjs';
 import { sectionForY } from '../src/depth.mjs';
 import { meshDepthSection } from '../src/depth-mesh.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../src/manual-biomes/profile-world.mjs';
-import { engineWantedSections } from '../src/living-underworld/gallery-streaming-working-set.mjs';
+import { actualGallerySectionCosts, engineWantedSections } from '../src/living-underworld/gallery-streaming-working-set.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { surveySupportedChamberAccess, surveySupportedNetworkChamber } from '../src/living-underworld/supported-network-chamber.mjs';
 import { networkAirAt, planUnderworldRegion } from '../src/living-underworld/worldwide-network.mjs';
@@ -98,4 +98,49 @@ test('supported chamber decks connect both ways to the planned gallery tubes', (
     results.push({ seed, layer, cuts: access.cuts.size, faces: access.costs.faceGrowth, corridors });
   }
   console.log('LIVING UNDERWORLD CHAMBER ACCESS ' + JSON.stringify(results));
+});
+
+test('wide chambers across the five original biome cohorts retain native floors and both walking axes', () => {
+  const sites = [['plains', -9, 0, 0, 1063], ['desert', -3, -9, 0, 1063],
+    ['snow', -6, 3, 1, 993], ['mountain', 6, 9, 2, 901], ['enchanted', -9, -6, 3, 1063]];
+  const seed = 179, results = [];
+  for (const [biome, rx, rz, layer, floorCells] of sites) {
+    const source = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
+    const legacy = new VoxelWorld(seed), save = JSON.stringify(source.save());
+    const originalProtected = (x, y, z) => legacy.naturalAndLandmarkBlock(x, y, z) !== baseBlock(x, y, z, seed);
+    const options = { rx, rz, layer, originalProtected, size: 'wide' };
+    const chamber = surveySupportedNetworkChamber(source, options);
+    assert.equal(chamber?.deck.length, floorCells);
+    assert.ok(chamber.costs.ok);
+    for (const { x, feet, z, headroom, support } of chamber.deck) {
+      assert.equal(chamber.witness.get(x, feet - 1, z), support);
+      assert.notEqual(support, BLOCK.AIR);
+      assert.equal(chamber.witness.get(x, feet + headroom, z), source.get(x, feet + headroom, z));
+      assert.notEqual(source.get(x, feet + headroom, z), BLOCK.AIR);
+      for (let dy = 0; dy < headroom; dy++) assert.equal(chamber.witness.get(x, feet + dy, z), BLOCK.AIR);
+    }
+    for (const route of chamber.routes) {
+      assert.ok(traverseRetainedDescent(chamber.witness, route).ok);
+      assert.ok(traverseRetainedDescent(chamber.witness, [...route].reverse()).ok);
+    }
+    const { x, z } = chamber.hub, target = [x, chamber.feet, z], original = source.get(...target);
+    assert.notEqual(original, BLOCK.AIR);
+    assert.ok(source.set(...target, BLOCK.WOOD));
+    assert.equal(chamber.witness.get(...target), BLOCK.WOOD);
+    assert.equal(surveySupportedNetworkChamber(source, options), null);
+    assert.ok(source.set(...target, original));
+    assert.equal(chamber.witness.get(...target), BLOCK.AIR);
+    assert.equal(JSON.stringify(source.save()), save);
+    const owners = actualGallerySectionCosts(chamber.cuts, (...cell) => source.get(...cell));
+    let changedFaces = 0;
+    for (const { cx, cz, s, delta } of owners) {
+      const added = (meshDepthSection(chamber.witness, cx, cz, s).length - meshDepthSection(source, cx, cz, s).length) / 54;
+      assert.equal(added, delta);
+      changedFaces += Math.max(0, added);
+    }
+    assert.equal(changedFaces, chamber.costs.faceGrowth);
+    results.push({ biome, feet: chamber.feet, floorCells, cuts: chamber.cuts.size, faces: changedFaces,
+      ceiling: Math.max(...chamber.deck.map(row => row.headroom)), routes: chamber.routes.map(route => route.length) });
+  }
+  console.log('LIVING UNDERWORLD WIDE CHAMBERS ' + JSON.stringify(results));
 });

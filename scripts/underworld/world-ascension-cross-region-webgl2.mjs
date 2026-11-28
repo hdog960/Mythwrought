@@ -18,18 +18,20 @@ const root = resolve(process.env.UNIFIED_GAME_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
 const atmosphereMode = process.argv.includes('--atmosphere');
 const crystalMode = process.argv.includes('--crystals');
-assert.ok(!atmosphereMode || !crystalMode, 'Choose one Underworld fixture');
-const chamberMode = atmosphereMode || crystalMode || process.argv.includes('--chamber');
+const wideMode = process.argv.includes('--wide');
+assert.ok([atmosphereMode, crystalMode, wideMode].filter(Boolean).length <= 1, 'Choose one Underworld fixture');
+const chamberMode = atmosphereMode || crystalMode || wideMode || process.argv.includes('--chamber');
 const seed = chamberMode ? 42 : 179;
 const source = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
 const legacy = new VoxelWorld(seed);
 const originalProtected = (x, y, z) => legacy.naturalAndLandmarkBlock(x, y, z) !== baseBlock(x, y, z, seed);
-const chamberAt = layer => surveySupportedNetworkChamber(source, { rx: -1, rz: -1, layer, originalProtected });
+const chamberAt = layer => surveySupportedNetworkChamber(source, { rx: -1, rz: -1, layer, originalProtected,
+  size: wideMode ? 'wide' : 'standard' });
 const discovery = crystalMode ? surveyChamberCrystalDiscovery(source, { rx: -1, rz: -1, layer: 3, originalProtected }) : null;
 if (crystalMode) assert.equal(discovery?.cells.length, 40);
 const proposal = chamberMode ? discovery?.chamber ?? chamberAt(3) :
   surveyCrossRegionGallery(source, { rx: -3, rz: -9, level: 0, axis: 'x', reach: 16, originalProtected });
-assert.equal(proposal?.cuts.size, chamberMode ? 2642 : 297);
+assert.equal(proposal?.cuts.size, wideMode ? 6935 : chamberMode ? 2642 : 297);
 const shallow = atmosphereMode ? chamberAt(0) : null;
 if (atmosphereMode) assert.equal(shallow?.cuts.size, 2642);
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
@@ -109,7 +111,7 @@ const server = createServer(async (req, res) => {
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystalMode ? 'underworld-crystal-discovery' :
   atmosphereMode ? 'underworld-depth-atmosphere' :
-  chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
+  wideMode ? 'underworld-wide-chamber' : chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -117,7 +119,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = atmosphereMode ? { width: 640, height: 300 } : { width: 956, height: 440 };
+  const viewport = atmosphereMode || wideMode ? { width: 640, height: 300 } : { width: 956, height: 440 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   if (atmosphereMode) await context.addInitScript(() => {
     const gl = WebGL2RenderingContext.prototype, names = new WeakMap();
@@ -181,7 +183,7 @@ try {
       const result = await page.waitForFunction(({ key, target }) => {
         const p = window.__mythwroughtTest.m5ObservedPose();
         return p.onGround && (key === 'w' ? p.x >= target : p.x <= target);
-      }, { key, target }, { timeout: 20000, polling: 'raf' });
+      }, { key, target }, { timeout: wideMode ? 75000 : 20000, polling: 'raf' });
       await result.dispose();
     } finally {
       await page.keyboard.up(key);
@@ -237,6 +239,7 @@ try {
   }
   assert.deepEqual(errors, []);
   const report = { release, seed, chromium: browser.version(), ...(chamberMode ? { chamber: landmark } : { portal: landmark }),
+    ...(wideMode ? { floorCells: proposal.deck.length, routeStations: route.length } : {}),
     ...(crystalMode ? { crystalCells: discovery.cells.length } : {}),
     verifiedSourceCells: checked.length, cuts: proposal.cuts.size + (shallow?.cuts.size ?? 0), diagnostics: [...diagnostics],
     originalSha256: digest(game), injectedSha256: digest(injected), cutsSha256: digest(cuts), shots };

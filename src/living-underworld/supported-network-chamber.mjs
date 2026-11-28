@@ -11,7 +11,10 @@ const keyOf = (x, y, z) => [x, y, z].join(',');
 const coordinates = key => key.split(',').map(Number);
 
 function openChamberWitness(world, cuts) {
-  const read = (x, y, z) => cuts.has(keyOf(x, y, z)) ? BLOCK.AIR : world.get(x, y, z);
+  const read = (x, y, z) => {
+    const key = keyOf(x, y, z);
+    return !world.edits.has(key) && cuts.has(key) ? BLOCK.AIR : world.get(x, y, z);
+  };
   return Object.create(world, {
     get: { value: read },
     naturalAndLandmarkBlock: { value: read },
@@ -20,20 +23,24 @@ function openChamberWitness(world, cuts) {
   });
 }
 
-export function surveySupportedNetworkChamber(world, { rx, rz, layer, originalProtected }) {
+export function surveySupportedNetworkChamber(world, { rx, rz, layer, originalProtected, size = 'standard' }) {
   if (![rx, rz, layer].every(Number.isSafeInteger) || layer < 0 || layer > 3 ||
-      typeof originalProtected !== 'function') throw new TypeError('Invalid supported chamber survey');
-  const { seed } = world, { hub } = planUnderworldRegion(seed, rx, rz).layers[layer];
+      typeof originalProtected !== 'function' || !['standard', 'wide'].includes(size)) throw new TypeError('Invalid supported chamber survey');
+  const { seed } = world, { hub, room } = planUnderworldRegion(seed, rx, rz).layers[layer];
+  const wide = size === 'wide';
+  const radiusX = wide ? Math.min(20, room.rx - 2) : 14;
+  const radiusZ = wide ? Math.min(17, room.rz - 2) : 12;
+  const rise = wide ? Math.min(room.ry - 1, 8) : 5;
   const feet = hub.y - 3, deck = [], clearance = [], cuts = new Set();
   const eligible = (x, y, z) => !world.edits.has(keyOf(x, y, z)) &&
     world.environmentCaves.get(x, y, z) === undefined && !originalProtected(x, y, z);
-  for (let dz = -12; dz <= 12; dz++) for (let dx = -14; dx <= 14; dx++) {
-    const distance = (dx / 14) ** 2 + (dz / 12) ** 2;
+  for (let dz = -radiusZ; dz <= radiusZ; dz++) for (let dx = -radiusX; dx <= radiusX; dx++) {
+    const distance = (dx / radiusX) ** 2 + (dz / radiusZ) ** 2;
     if (distance > 1) continue;
     const x = hub.x + dx, z = hub.z + dz;
     const support = world.get(x, feet - 1, z);
     if (!eligible(x, feet - 1, z) || support === BLOCK.AIR || !isCandidateGeologyMaterial(support)) return null;
-    const headroom = 3 + Math.floor((1 - distance) * 5);
+    const headroom = 3 + Math.floor((1 - distance) * rise);
     deck.push({ x, feet, z, headroom, support });
     for (let y = feet; y < feet + headroom; y++) {
       if (!networkAirAt(seed, x, y, z) || !eligible(x, y, z)) return null;
@@ -46,8 +53,8 @@ export function surveySupportedNetworkChamber(world, { rx, rz, layer, originalPr
   const costs = measureGalleryCutUnion(cuts, (...point) => world.get(...point));
   if (!costs.ok) return null;
   const routes = [
-    Array.from({ length: 27 }, (_, i) => ({ x: hub.x + i - 13, feet, z: hub.z })),
-    Array.from({ length: 23 }, (_, i) => ({ x: hub.x, feet, z: hub.z + i - 11 }))
+    Array.from({ length: radiusX * 2 - 1 }, (_, i) => ({ x: hub.x + i - radiusX + 1, feet, z: hub.z })),
+    Array.from({ length: radiusZ * 2 - 1 }, (_, i) => ({ x: hub.x, feet, z: hub.z + i - radiusZ + 1 }))
   ];
   return { hub, feet, deck, clearance, cuts, costs, routes, witness: openChamberWitness(world, cuts) };
 }
