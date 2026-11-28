@@ -13,11 +13,14 @@ export function observeExpansionSocial(actor,query,view,readPeers,revision){
   if(s?.revision!==revision||!Array.isArray(s.entities)||s.entities.length>32||query.revision()!==revision)return result;
   const distance=e=>Math.hypot(...e.position.map((n,i)=>n-actor.position[i]));
   const peers=s.entities.filter(e=>e!==actor&&e.id!==actor.id&&e.species===r&&['idle','active'].includes(e.state)&&point(e.position)&&query.residentAt(e.position)===true&&distance(e)<=r.perception.sight).sort((a,b)=>distance(a)-distance(b));
-  if(peers.length){
-   const nearest=peers[0],dx=nearest.position[0]-actor.position[0],dz=nearest.position[2]-actor.position[2],d=Math.hypot(dx,dz),separation=r.body.radius*2+.5;
+  // In autonomous mode only the deterministic follower converges toward
+  // its stable local leader; the leader does not chase the follower back.
+  const leader=s.autonomous===true?[actor,...peers].sort((a,b)=>a.id.localeCompare(b.id))[0]:null;
+  if(peers.length&&(!leader||leader.id!==actor.id)){
+   const nearest=leader??peers[0],dx=nearest.position[0]-actor.position[0],dz=nearest.position[2]-actor.position[2],d=Math.hypot(dx,dz),separation=r.body.radius*2+.5;
    if(d>separation+.5){
     const goal=[nearest.position[0]-dx/d*separation,actor.position[1],nearest.position[2]-dz/d*separation];
-    if(expansionSupport(query,goal,r.body,'ground')&&peers.every(e=>bodiesOverlap(goal,r.body,e.position,e.species.body)===false)){
+    if(expansionSupport(query,goal,r.body,'ground')&&(s.autonomous===true?s.entities.filter(e=>e.id!==actor.id&&['idle','active'].includes(e.state)):peers).every(e=>bodiesOverlap(goal,r.body,e.position,e.species.body)===false)){
      result.herdSeparated=true;result.goal=Object.freeze(goal);
     }
    }

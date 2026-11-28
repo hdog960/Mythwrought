@@ -12,6 +12,7 @@ import {getSpecies} from '../species.mjs';
 import {completeBeastCandidateCatalog} from './complete-catalog.mjs';
 import {chooseExpansionSpawn} from './spawn-selection.mjs';
 import {scheduledHabitatPoint} from './scheduled-habitat.mjs';
+import {autonomousEncounterCommands,autonomousAirEscape} from './autonomous-encounters.mjs';
 import {createPlainsActor,stepPlainsActor,createDesertActor,stepDesertActor,createSnowActor,stepSnowActor,createForestActor,stepForestActor,createAlpineActor,stepAlpineActor,createCaveActor,stepCaveActor} from './plains-execution.mjs';
 import {LocalNavigator} from '../navigation.mjs';
 import {expansionSupport} from './environment-support.mjs';
@@ -20,7 +21,7 @@ export function createBeastEngineFixture(view,seed=179){
  const q=view?.query,catalog=completeBeastCandidateCatalog();
  if(!q||typeof view.generatedMaterialAt!=='function'||typeof view.revision!=='function')throw TypeError('Explicit fixture source required');
  let pending=null,busy=false,lastTick=-1,batch=null,peerFrame=null,disturbanceFrame=null;
- const targets=new Map();let mounts;
+ const targets=new Map();let mounts,autonomy=false,autoFrame=new Map();
  const navigator=new LocalNavigator({...q,grounded:(p,b)=>expansionSupport(q,p,b,'ground')});
  const engine=MobEngine.createExpansionFixture(q,seed,{
   catalog:catalog.index,
@@ -44,7 +45,8 @@ export function createBeastEngineFixture(view,seed=179){
     }
     sounds.sort((a,b)=>b.loudness-a.loudness||a.sourceId.localeCompare(b.sourceId));
     disturbanceFrame=Object.freeze({revision:rev,events:Object.freeze(sounds.slice(0,8))});
-    peerFrame=Object.freeze({revision:rev,tick,entities:Object.freeze(roster.map(e=>Object.freeze({...e,targetId:batch?.get(e.id)?.targetId??null})))});
+    autoFrame=autonomy?autonomousEncounterCommands(view,catalog,roster,prior?.revision===rev&&prior?.tick===tick-1?autoFrame:new Map(),batch,e=>mounts.isProtected(e)):new Map();
+    peerFrame=Object.freeze({revision:rev,tick,autonomous:autonomy,entities:Object.freeze(roster.map(e=>Object.freeze({...e,targetId:(batch?.get(e.id)??autoFrame.get(e.id))?.targetId??null})))});
     const alive=new Set(roster.filter(e=>['idle','active'].includes(e.state)).map(e=>e.id));
     for(const id of targets.keys())if(!alive.has(id))targets.delete(id);
     for(const e of roster)if(alive.has(e.id)){
@@ -60,14 +62,16 @@ export function createBeastEngineFixture(view,seed=179){
    const mounted=mounts.step(actor,roster);if(mounted!==undefined)return mounted;
    // Stable tick snapshot; only awake actual engine entities can be targets.
    const targetFor=id=>id!==mob.id?targets.get(id):undefined;
+   if(autonomy)command=command??autoFrame.get(mob.id);
    const target=targetFor(command?.targetId),threat=targetFor(command?.threatId);
    let hit=null;
    const colony=batch&&!target&&!threat&&!command?.goal?colonyFlight(actor,view,roster,tick):null;
    const shelter=batch&&threat&&!command?.goal?autonomousShelter(actor,view,roster,threat,tick):null;
    const flowerCell=command?.flowerCell??(batch&&!target&&!threat?autonomousFlower(actor,view,roster,tick):null);
    const bird=batch&&!target&&!command?.goal?birdActivity(actor,view,roster,tick,threat):null;
-   const goal=command?.goal??bird?.goal??shelter??colony?.goal??(batch&&!target&&!threat?(refreshForageGoal(actor,view,roster,tick)??refreshSpatialGoal(actor,view,roster,tick)):null);
-   const ok=step(actor,q,{target,threat,goal,facts:bird?{birdActivity:bird.action}:colony?{departRoost:colony.departRoost,colonyFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
+   const airEscape=autonomy&&threat&&!command?.goal?autonomousAirEscape(actor,view,roster,threat):null;
+   const goal=command?.goal??airEscape??bird?.goal??shelter??colony?.goal??(batch&&!target&&!threat?(refreshForageGoal(actor,view,roster,tick)??refreshSpatialGoal(actor,view,roster,tick)):null);
+   const ok=step(actor,q,{target,threat,goal,facts:airEscape?{airEscape:true}:bird?{birdActivity:bird.action}:colony?{departRoost:colony.departRoost,colonyFlight:true}:{},flowerCell,ownerView:view,navigator,controllerTick:tick,
     readPeers:()=>peerFrame,
     readDisturbances:()=>({revision:disturbanceFrame.revision,events:disturbanceFrame.events.filter(e=>e.sourceId!==mob.id)}),
     commitDamage:(victim,amount,revision,kind)=>{
@@ -94,7 +98,7 @@ export function createBeastEngineFixture(view,seed=179){
  }
  // A complete bounded command batch is copied before the engine clock runs.
  // Every pack member observes the same identities/target choices that tick.
- function advancePopulation(seconds,commands=[]){
+ function advancePopulation(seconds,commands=[],autonomous=false){
   if(busy||!Array.isArray(commands)||commands.length>32)return 0;
   const ids=new Set(engine.all().map(e=>e.id)),next=new Map();
   const validPoint=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
@@ -107,9 +111,9 @@ export function createBeastEngineFixture(view,seed=179){
    next.set(c.id,Object.freeze({targetId:c.targetId??null,threatId:c.threatId??null,
     goal:c.goal?Object.freeze([...c.goal]):undefined,flowerCell:c.flowerCell?Object.freeze([...c.flowerCell]):undefined}));
   }
-  busy=true;batch=next;
+  busy=true;batch=next;autonomy=autonomous===true;
   try{const run=()=>engine.advance(seconds,m=>batch.get(m.id));return typeof view.withSourceReadScope==='function'?view.withSourceReadScope(run):run();}
-  finally{batch=null;busy=false;}
+  finally{batch=null;autonomy=false;busy=false;}
  }
  function selectAndSpawn({proposals,observer,homeChunk}){
   if(busy)return null;busy=true;
@@ -119,7 +123,7 @@ export function createBeastEngineFixture(view,seed=179){
    return engine.spawn(pending.id,pending.point,{homeChunk:pending.homeChunk,dormant:pending.dormant});
   }finally{pending=null;busy=false;}
  }
- return Object.freeze({selectAndSpawn,advancePopulation,advanceEcology,
+ return Object.freeze({selectAndSpawn,advancePopulation:(s,c)=>advancePopulation(s,c),advanceAutonomousPopulation:(s,c)=>advancePopulation(s,c,true),advanceEcology,
   tame:(id,o)=>!busy&&mounts.tame(id,o),mount:(id,o)=>!busy&&mounts.mount(id,o),
   steerMount:(o,d,run=false)=>!busy&&mounts.steer(o,d,run),riderPose:o=>!busy?mounts.riderPose(o):null,
   dismount:o=>!busy?mounts.dismount(o):null,isTamed:(id,o)=>!busy&&mounts.isTamed(id,o),
