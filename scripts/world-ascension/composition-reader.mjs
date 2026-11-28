@@ -25,6 +25,17 @@ export function openCompositionReader({
 }) {
   const conflicts = new Set();
   const featureCells = new Map(features?.cells ?? []), featureOwners = new Set(features?.upperOwners ?? []);
+  // The owning biome depends only on this world's seed and column. Keep the
+  // lookup bounded independently of world travel, and still read each voxel.
+  const columns = new Map(), maxColumns = 4096;
+  function surfaceAt(x, z) {
+    const column = x + ',' + z;
+    if (columns.has(column)) return columns.get(column);
+    const source = surfaceSources[v6BiomeAt(x, z, current.seed)?.name];
+    if (columns.size === maxColumns) columns.delete(columns.keys().next().value);
+    columns.set(column, source);
+    return source;
+  }
   function read(x, y, z) {
     const value = current.get(x, y, z), key = worldKey(x, y, z);
     if (current.edits.has(key)) return value;
@@ -32,7 +43,7 @@ export function openCompositionReader({
     if (y < 0) return cuts.has(key) ? air : value;
     if (y > legacyCeiling && value !== air) return value;
     if (current.environmentCaves.get(x, y, z) !== undefined) return value;
-    const source = surfaceSources[v6BiomeAt(x, z, current.seed)?.name];
+    const source = surfaceAt(x, z);
     if (!source) return value;
     const candidate = source.candidate.get(x, y, z);
     if (candidate === value) return value;
