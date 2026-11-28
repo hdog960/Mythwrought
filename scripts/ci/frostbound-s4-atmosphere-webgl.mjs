@@ -14,11 +14,15 @@ import { collides } from '../../src/voxel.mjs';
 
 const root = process.cwd();
 const aurora = process.argv.includes('--aurora');
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', aurora ? 'frostbound-s10-aurora' : 'frostbound-s4-atmosphere');
+const measure = process.argv.includes('--performance');
+assert.ok(!aurora || !measure, 'Choose one Frostbound test mode');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', measure ? 'frostbound-s12-performance' :
+  aurora ? 'frostbound-s10-aurora' : 'frostbound-s4-atmosphere');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const source = new FrostboundSixRegionsCandidate(42);
 const glacier = ['glacierlands', -160, 352, glacierlandsWeight], control = ['plains-control', 0, 0];
-const cameras = (aurora ? [glacier, control] : [
+const dense = [['dense-frostwood', 37, 565, frostwoodWeight], ['north-frostwood', 37, 549, frostwoodWeight]];
+const cameras = (measure ? [...dense, glacier, control] : aurora ? [glacier, control] : [
   ['frostwood', 0, 512, frostwoodWeight], ['white-expanse', -84, 659, whiteExpanseWeight], glacier,
   ['mirrorfrost', 135, 379, mirrorfrostWeight], ['silverwood', 166, 557, silverwoodWeight],
   ['blackfrost', -184, 628, blackfrostWeight], control
@@ -26,7 +30,15 @@ const cameras = (aurora ? [glacier, control] : [
   if (weight) assert.ok(weight(x, z, 42) > .9, 'Camera is outside the ' + name + ' core');
   for (let y = 1; y <= 20; y++) {
     if (!collides(source, x + .5, y + .01, z + .5) && collides(source, x + .5, y - .02, z + .5)) {
-      return { name, position: [x, y, z] };
+      const cx = Math.floor(x / 16), cz = Math.floor(z / 16);
+      let trees = 0, treeCells = 0;
+      if (measure) for (let a = cx - 2; a <= cx + 2; a++) for (let b = cz - 2; b <= cz + 2; b++) {
+        const tree = source.forestChunk(a, b);
+        if (tree.site) trees++;
+        treeCells += tree.cells.size;
+      }
+      if (measure && name.includes('frostwood')) assert.ok(trees >= 20 && treeCells >= 1800);
+      return { name, position: [x, y, z], ...(measure ? { trees, treeCells } : {}) };
     }
   }
   throw Error('No supported camera for ' + name);
@@ -39,7 +51,11 @@ function inject(before, after) {
 }
 const boot = '  function loadWorld(seed){';
 inject(boot, "  const frostboundFixture=developerWorldFixtures&&new URLSearchParams(location.search).get('frostbound-atmosphere');\n" +
-  boot + "\n    if(frostboundFixture){storageReadOnly=true;return new Pack2LiveWorld(new FrostboundSixRegionsCandidate(42));}");
+  boot + `\n    if(frostboundFixture){
+      const terrain=new FrostboundSixRegionsCandidate(42);
+      if(${measure})window.__frostForestCache=()=>terrain._forest.size;
+      storageReadOnly=true;return new Pack2LiveWorld(terrain);
+    }`);
 inject('const atmosphere=sampleSkyAtmosphere(sampleSkyClock(skyClock,now));',
   `const atmosphere=sampleSkyAtmosphere(frostboundFixture?SKY_DAY_MS*${aurora ? .125 : .5}:sampleSkyClock(skyClock,now));`);
 if (aurora) {
@@ -80,7 +96,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  for (const mode of ['baseline', 'candidate']) {
+  for (const mode of measure ? ['candidate'] : ['baseline', 'candidate']) {
     const context = await browser.newContext({ viewport: { width: 640, height: 300 }, serviceWorkers: 'block' });
     await context.addInitScript(() => {
       const gl = WebGL2RenderingContext.prototype;
@@ -106,7 +122,8 @@ try {
       { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
-    for (const { name, position } of cameras) {
+    for (const { name, position, trees, treeCells } of cameras) {
+      const started = performance.now();
       const fence = await page.evaluate(({ at, aurora }) => {
         const frame = Number(document.querySelector('#scene').dataset.renderedFrames);
         window.__mythwroughtTest.teleportCave(...at);
@@ -121,6 +138,7 @@ try {
           Number(data.loadedChunks) === 25;
       }, { position, fence }, { timeout: 30000 });
       await settled.dispose();
+      const settleMs = Math.round(performance.now() - started);
       const state = await page.evaluate(() => {
         const canvas = document.querySelector('#scene'), gl = canvas.getContext('webgl2');
         const d = canvas.dataset;
@@ -139,14 +157,32 @@ try {
       }
       assert.deepEqual(state.worldKeys, []);
       assert.ok(state.uFog.every((value, i) => Math.abs(value - state.fog[i]) <= .00005));
+      let performanceSample;
+      if (measure) {
+        const sample = await page.evaluate(async () => {
+          const { FrameHistory } = await import('/src/preflight.mjs');
+          const history = new FrameHistory(60), d = document.querySelector('#scene').dataset;
+          const first = Number(d.renderedFrames);
+          for (let i = 0; i <= 60; i++) {
+            const now = await new Promise(resolve => requestAnimationFrame(resolve));
+            history.frame(now, !document.hidden && document.querySelector('#help').hidden);
+          }
+          return { ...history.stats(), frameDelta: Number(d.renderedFrames) - first, vertices: Number(d.renderedMeshVertices),
+            upperOwners: Number(d.upperGpuOwners), upperBytes: Number(d.upperGpuBytes), cacheEntries: window.__frostForestCache(),
+            meshCadence: window.__mythwroughtTest.snapshot().meshCadence };
+        });
+        assert.ok(sample.frames >= 50 && sample.frameDelta >= 50 && sample.vertices > 0);
+        assert.ok(sample.cacheEntries <= 64 && sample.upperOwners <= 8 && sample.upperBytes <= 7077888);
+        performanceSample = { ...sample, settleMs, trees, treeCells };
+      }
       const file = mode + '-' + name + '.png';
       const image = await page.screenshot({ path: resolve(out, file) });
-      rows.push({ mode, name, position, file, sha256: digest(image), ...state });
+      rows.push({ mode, name, position, file, sha256: digest(image), ...state, performance: performanceSample });
     }
     await context.close();
   }
   const palettes = new Set();
-  for (const [index, camera] of cameras.entries()) {
+  for (const [index, camera] of (measure ? [] : cameras).entries()) {
     const baseline = rows[index], candidate = rows[index + cameras.length];
     assert.deepEqual(candidate.uSkyLight, baseline.uSkyLight);
     const field = aurora ? 'uS5EventColor' : 'uFog';
@@ -161,7 +197,7 @@ try {
       palettes.add(candidate[field].join(','));
     }
   }
-  assert.equal(palettes.size, aurora ? 1 : 6);
+  if (!measure) assert.equal(palettes.size, aurora ? 1 : 6);
   assert.deepEqual(errors, []);
   const report = { chromium: browser.version(), mainSha256: digest(original), injectedSha256: digest(injected),
     seed: 42, readOnly: true, phase: aurora ? .125 : .5, diagnostics: [...diagnostics], rows };
