@@ -2,7 +2,7 @@
 // navigation engine, rewards, block mutations or artificial terrain.
 import {expansionSupport} from './environment-support.mjs';
 import {planBodyVolume,bodiesOverlap} from './body-contract.mjs';
-const ids=new Set(['badger','jerboa','golden-scarab','ermine','sproutling','pika','crystal-snail','lantern-beetle','geodeback']);
+const ids=new Set(['badger','jerboa','golden-scarab','ermine','sproutling','pika','crystal-snail','lantern-beetle','geodeback','glimmerstag']);
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
 export function chooseForageGoal(actor,view,roster,tick){
  const q=view.query,r=actor.species,p=actor.position;

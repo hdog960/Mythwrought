@@ -3,7 +3,7 @@
 import {expansionSupport} from './environment-support.mjs';
 import {planBodyVolume,bodiesOverlap} from './body-contract.mjs';
 import {matchesRequiredTime} from './roster-contract.mjs';
-const modes=Object.freeze({'blind-cavefish':'water','ceiling-lurker':'ceiling','skyray':'air','aurora-wisp':'air','storm-elemental':'air','dreamweaver':'air','mirage-djinn':'air','wyvern':'air','blizzard-drake':'air'});
+const modes=Object.freeze({'blind-cavefish':'water','ceiling-lurker':'ceiling','skyray':'air','aurora-wisp':'air','storm-elemental':'air','dreamweaver':'air','mirage-djinn':'air','pale-reaper':'air','wyvern':'air','blizzard-drake':'air'});
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
 const distance=(a,b)=>Math.hypot(...a.map((n,i)=>n-b[i]));
 export function chooseSpatialGoal(actor,view,roster,tick){

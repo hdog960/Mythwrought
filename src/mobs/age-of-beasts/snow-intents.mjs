@@ -16,7 +16,7 @@ export function nextSnowIntent(c,o){
  case 'ice-golem':return close?attack('heavy-melee'):o.targetVisible?out('pursue'):out('idle');
  case 'rime-widow':return close?attack('melee'):o.targetVisible?out('pursue'):out('conceal');
  case 'blizzard-drake':return close?attack('melee'):o.targetVisible?out('pursue'):out('fly');
- case 'pale-reaper':return close?attack('melee'):o.targetVisible?out('pursue'):out('fly');
+ case 'pale-reaper':return close?attack('melee'):o.targetVisible?out('stalk','fly'):out('fly');
  default:return out('idle');
  }
 }

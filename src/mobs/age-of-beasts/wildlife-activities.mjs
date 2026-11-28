@@ -17,8 +17,10 @@ export function shallowWade(query,p,body){
 export function shelteredAt(query,p,body){
  if(!point(p)||!expansionSupport(query,p,body,'ground'))return false;
  // Search only a one-block gap for full overhead physical support.
- for(let i=0;i<=20;i++){
-  const at=[p[0],p[1]+i*.05,p[2]];
+ // Step smaller than the .035 physical contact tolerance, otherwise a
+ // narrow valid contact interval can be skipped immediately into solid.
+ for(let i=0;i<=40;i++){
+  const at=[p[0],p[1]+i*.025,p[2]];
   if(query.volume(at,body)!=='clear')return false;
   if(expansionSupport(query,at,body,'ceiling'))return true;
  }

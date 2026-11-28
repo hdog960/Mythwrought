@@ -131,9 +131,9 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  actor.windupTarget=intent.action==='prepare-attack'?attackTarget:null;
  actor.action=intent.action;actor.visual=intent.visual;
  if(['honeybee','faerie','prismwing'].includes(r.id)&&activity?.action!=='flower-contact'){actor.flowerKey=null;actor.flowerTicks=0;}
- if(social&&intent.action==='graze'){actor.action=social.grazing?'graze':'forage';actor.visual=social.grazing?'graze':'idle';}
+ if(social&&intent.action==='graze'){actor.action=social.grazing?'graze':'forage';actor.visual=social.grazing?'graze':'idle';if(r.id==='glimmerstag'&&!social.grazing&&point(goal)&&obs.ready){intent={action:'forage',visual:'walk'};actor.visual='walk';}}
  let destination=null,away=false;
- if(['pursue','pack-flank','charge'].includes(intent.action)&&visible)destination=target.position;
+ if(['pursue','pack-flank','charge','stalk'].includes(intent.action)&&visible)destination=target.position;
  if(['flee','evade'].includes(intent.action)&&threatVisible){destination=threat.position;away=true;}
  if(['herd','forage','fly','land','return-hive','flower-visit','swim','ceiling-crawl','climb','glide','perch-approach','bird-flight'].includes(intent.action)&&point(goal))destination=goal;
  if(intent.action==='investigate'&&heard){
@@ -167,10 +167,20 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  }
  if(activity?.action==='flower-contact'){heading=[0,0];vertical=0;}
  if(activity?.action==='flower-approach'&&destination){const delta=destination.map((v,i)=>v-actor.position[i]),scale=Math.min(1,Math.hypot(...delta)/(r.movement.speed*dt));const n=Math.hypot(...delta)||1;heading=[delta[0]/n*scale,delta[2]/n*scale];vertical=delta[1]/n*scale;}
+ // Physical floating approach for the three spectral creatures. The
+ // exact spatial direction avoids overshoot; only the original integrator
+ // commits position. No invisibility, spell, light or vision effect.
+ const spectral=['mirage-djinn','dreamweaver','pale-reaper'].includes(r.id);
+ const spectralTravel=spectral&&destination&&['fly','pursue','stalk'].includes(intent.action);
+ if(spectralTravel){
+  const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1;
+  const pace=intent.action==='stalk'?.65:1,scale=Math.min(1,n/(r.movement.speed*pace*dt));
+  heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;
+ }
  if(intent.action==='bird-flight'&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='swoop'&&destination){const d=destination.map((v,i)=>v-actor.position[i]),n=Math.hypot(...d)||1,scale=Math.min(1,n/(r.movement.speed*1.3*dt));heading=[d[0]/n*scale,d[2]/n*scale];vertical=d[1]/n*scale;}
  if(intent.action==='leap'&&destination){const d=Math.hypot(destination[0]-actor.position[0],destination[2]-actor.position[2]),scale=Math.min(1,d/(r.movement.speed*1.5*dt));heading=heading.map(n=>n*scale);}
- const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop','bird-flight'].includes(intent.action));
+ const flying=r.movement.capabilities.includes('fly')&&(!grounded||['fly','land','evade','return-hive','pursue','flower-visit','glide','perch-approach','flower-approach','flower-contact','swoop','bird-flight','stalk'].includes(intent.action));
  if(intent.action==='land')vertical=-1;
  if(intent.action==='perch-approach'&&landingGoal){const d=Math.hypot(landingGoal[0]-actor.position[0],landingGoal[2]-actor.position[2]);vertical=d>.3&&landingGoal[1]<actor.position[1]?0:Math.max(-.5,Math.min(.5,(landingGoal[1]-actor.position[1])*2));if(d<.16)heading=[0,0];}
  if(intent.action==='glide')vertical=-.32;
@@ -187,7 +197,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    if(intent.action==='ceiling-crawl'&&obs.ceilingContact){actor.dropState=null;actor.dropTarget=null;}
   }
   const ceilingOnly=r.id==='ceiling-lurker'&&!actor.dropState;
-  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||['swoop','bird-flight'].includes(intent.action)?'air':null;
+  const support=waterOnly?'water':ceilingOnly||roost?'ceiling':r.id==='cave-bat'&&facts.colonyFlight===true||spectralTravel||['swoop','bird-flight'].includes(intent.action)?'air':null;
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(!obs.ready&&biome==='cave'){Object.assign(actor,start);return false;}
   const movementQuery={...query,grounded:(p,b)=>expansionSupport(query,p,b,ceilingOnly||roost?'ceiling':'ground'),
@@ -195,11 +205,12 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    environment:p=>({...query.environment(p),climbable:climbing&&expansionSupport(query,p,r.body,'climb-surface')})};
   if(intent.action==='perch'&&perchReady){actor.velocity=[0,0,0];actor.motionMode='perch';actor.grounded=true;}
   else if(roost){actor.velocity=[0,0,0];actor.motionMode='roost';actor.grounded=false;}
-  else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='swoop'?1.3:intent.action==='leap'?1.5:wading?.55:intent.action==='charge'?1.5:away?1.2:1});
+  else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='stalk'?.65:intent.action==='swoop'?1.3:intent.action==='leap'?1.5:wading?.55:intent.action==='charge'?1.5:away?1.2:1});
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
   if(intent.action==='glide'&&!expansionSupport(query,actor.position,r.body,'air')){Object.assign(actor,start);return false;}
   if(intent.action==='bird-rest'&&grounded){actor.motionMode=r.id==='golden-eagle'?'perch':'forage';}
+  if(intent.action==='stalk')actor.motionMode='stalk';
   if(intent.action==='glide')actor.motionMode='glide';
   if(intent.action==='swoop')actor.motionMode='swoop';
   if(intent.action==='leap'){actor.motionMode='leap';if(actor.grounded){actor.leapDestination=null;actor.leapTicks=0;}}
