@@ -10,18 +10,21 @@ import path from 'node:path';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const measure=process.argv.includes('--performance');
 const flight=process.argv.includes('--flight');
-assert.ok(!measure||!flight,'Choose one Shattered Peaks control');
-const root=process.cwd(),out=measure||flight?path.resolve(process.env.RUNNER_TEMP??'artifacts',
- flight?'shattered-peaks-upper-flight':'shattered-peaks-sp13-performance'):
+const groundRoute=process.argv.includes('--ground-route');
+assert.ok([measure,flight,groundRoute].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+const study=measure||flight||groundRoute;
+const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
+ flight?'shattered-peaks-upper-flight':groundRoute?'shattered-peaks-ground-route':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 await mkdir(out,{recursive:true});
-const range=measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
+const range=groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:{x:-3082,y:204,z:-3059}}:
+ measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0];
 const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
 const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
-const worldClass=measure||flight?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
-const source=measure||flight?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
+const worldClass=study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
+const source=study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
 let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
       storageReadOnly=true;return new Pack2LiveWorld(new ${worldClass}(${range.seed}));
@@ -49,7 +52,7 @@ let browser;
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
- const viewport=flight?{width:640,height:300}:{width:956,height:440};
+ const viewport=groundRoute?{width:544,height:256}:flight?{width:640,height:300}:{width:956,height:440};
  const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const page=await context.newPage(),errors=[],diagnostics=new Set();
  page.on('pageerror',e=>errors.push(String(e)));
@@ -59,7 +62,7 @@ try{
  if(await page.locator('#help').isVisible())await page.locator('#closeHelp').click();
  const records=[];
  const stops=[['lower-approach',range.approach,range.peak]];
- if(!flight)stops.push(['summit',range.peak,range.approach]);
+ if(!flight&&!groundRoute)stops.push(['summit',range.peak,range.approach]);
  if(measure)stops.push(['shoulder',range.shoulder,range.peak],['summit-return',range.peak,range.approach]);
  for(const [label,pos,target] of stops){
   const started=performance.now();
@@ -114,6 +117,48 @@ try{
   assert.equal(returned.upperBytes,summit.upperBytes);
  }
  let flightProof;
+ let groundProof;
+ if(groundRoute){
+  const {ShatteredPeaksColossalWorld}=await import('../../src/manual-biomes/shattered-peaks-colossal.mjs');
+  const {surveyShatteredPeaksGroundRoute}=await import('../../src/manual-biomes/shattered-peaks-ground-route.mjs');
+  const trail=surveyShatteredPeaksGroundRoute(new ShatteredPeaksColossalWorld(range.seed),
+   [range.approach.x,range.approach.z],[range.peak.x,range.peak.z],{margin:10});
+  assert.ok(trail.ok);
+  async function walk(route){
+   await page.evaluate(()=>document.activeElement?.blur());
+   await page.keyboard.down('w');
+   try{
+    return await page.evaluate(route=>new Promise((resolve,reject)=>{
+     const api=window.__mythwroughtTest,canvas=document.querySelector('#scene'),d=canvas.dataset;
+     let index=1,deadline=performance.now()+7000;
+     const observations=[];
+     function steer(now){
+      const p=api.m5ObservedPose(),next=route[index],dx=next.x+.5-p.x,dz=next.z+.5-p.z;
+      if(Math.hypot(dx,dz)<.29&&p.onGround&&Math.abs(p.feet-next.feet)<.12){
+       if(index%10===0||index===route.length-1)observations.push({index,pose:p,owners:Number(d.loadedChunks),
+        upperOwners:Number(d.upperGpuOwners),upperBytes:Number(d.upperGpuBytes),error:canvas.getContext('webgl2').getError()});
+       if(++index===route.length){resolve(observations);return;}
+       deadline=now+7000;
+      }else if(now>deadline){reject(Error('Original ridge movement halted at '+JSON.stringify({index,next,pose:p})));return;}
+      const target=route[index];
+      api.setOrientation(Math.atan2(target.x+.5-p.x,target.z+.5-p.z),-.12);
+      requestAnimationFrame(steer);
+     }
+     requestAnimationFrame(steer);
+    }),route);
+   }finally{await page.keyboard.up('w');}
+  }
+  const uphill=await walk(trail.route);
+  await page.screenshot({path:path.join(out,'ridge-high.png')});
+  const downhill=await walk([...trail.route].reverse());
+  await page.screenshot({path:path.join(out,'approach-return.png')});
+  for(const row of [...uphill,...downhill]){
+   assert.ok(row.pose.onGround&&row.owners<=25&&row.upperOwners<=8&&row.upperBytes<=7077888&&row.error===0);
+  }
+  assert.ok(Math.abs(uphill.at(-1).pose.feet-205)<.12&&Math.abs(downhill.at(-1).pose.feet-160)<.12);
+  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.includes('-world-')||k.includes('selected-seed'))),[]);
+  groundProof={stations:trail.route.length,uphill,downhill};
+ }
  if(flight){
   const state=()=>page.evaluate(()=>{
    const api=window.__mythwroughtTest,canvas=document.querySelector('#scene'),d=canvas.dataset;
@@ -161,5 +206,5 @@ try{
  }
  assert.deepEqual(errors,[]);
  await writeFile(path.join(out,'real-game.json'),JSON.stringify({scope:'Original renderer with a read-only loopback source',
-  chromium:browser.version(),mainSha256:createHash('sha256').update(main).digest('hex'),diagnostics:[...diagnostics],records,flightProof},null,2));
+  chromium:browser.version(),mainSha256:createHash('sha256').update(main).digest('hex'),diagnostics:[...diagnostics],records,flightProof,groundProof},null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

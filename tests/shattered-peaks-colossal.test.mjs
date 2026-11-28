@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ShatteredPeaksColossalWorld } from '../src/manual-biomes/shattered-peaks-colossal.mjs';
 import { ShatteredPeaksTerraceWorld, SP2_SLOPE } from '../src/manual-biomes/shattered-peaks-terrace.mjs';
 import { inspectPhysicalMountainRange } from '../src/manual-biomes/shattered-peaks-range-connectivity.mjs';
+import { surveyShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
 import { chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { physicalBodyRegions, runtimeMeshKey } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
@@ -60,4 +61,17 @@ test('rare connected Y220 crests keep original basal protection and native owner
       protectedChecks: candidate.protectedChecks, owners: plan.length, upperOwners, upperBytes });
   }
   console.log('SHATTERED PEAKS COLOSSAL ' + JSON.stringify(results));
+});
+
+test('original ground controller climbs and returns across the naturally supported alpine ridge', () => {
+  const world = new ShatteredPeaksColossalWorld(33571);
+  const report = surveyShatteredPeaksGroundRoute(world, [-3123, -3077], [-3082, -3059], { margin: 10 });
+  assert.ok(report.ok, JSON.stringify({ reason: report.reason, forward: report.forward, reverse: report.reverse }));
+  assert.equal(report.route[0].feet, 160);
+  assert.equal(report.route.at(-1).feet, 205);
+  assert.ok(report.route.length > 55 && report.surveyed <= 4096);
+  assert.ok(report.forward.rises >= 45);
+  assert.equal(world.edits.size, 0);
+  console.log('SHATTERED PEAKS ALPINE RIDGE ' + JSON.stringify({ seed: world.seed, surveyed: report.surveyed,
+    stations: report.route.length, start: report.route[0], end: report.route.at(-1), forward: report.forward, reverse: report.reverse }));
 });
