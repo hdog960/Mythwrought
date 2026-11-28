@@ -9,24 +9,28 @@ import { ShatteredPeaksStrataWorld } from '../../src/manual-biomes/shattered-pea
 import { surveySkywaterPool } from '../../src/manual-biomes/shattered-peaks-skywater.mjs';
 import { surveySkyshard } from '../../src/manual-biomes/shattered-peaks-skyshard.mjs';
 import { surveyTitansArch } from '../../src/manual-biomes/shattered-peaks-titans-arch.mjs';
+import { surveyKingsCairn } from '../../src/manual-biomes/shattered-peaks-kings-cairn.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), seed = 179, x = -361, z = 34;
 const crystal = process.argv.includes('--skyshard'), arch = process.argv.includes('--titans-arch');
-assert.ok(!crystal || !arch, 'Choose one Peaks fixture');
-const solid = crystal || arch;
+const cairn = process.argv.includes('--kings-cairn');
+assert.ok([crystal, arch, cairn].filter(Boolean).length <= 1, 'Choose one Peaks fixture');
+const solid = crystal || arch || cairn;
 const archSite = { x: -656, z: 128, axis: 'x' };
+const cairnSite = { x: -661, z: 109, axis: 'z' };
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystal ? 'shattered-peaks-skyshard' :
-  arch ? 'shattered-peaks-titans-arch' : 'shattered-peaks-skywater');
+  arch ? 'shattered-peaks-titans-arch' : cairn ? 'shattered-peaks-kings-cairn' : 'shattered-peaks-skywater');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new ShatteredPeaksStrataWorld(seed);
-const study = crystal ? surveySkyshard(terrain, -46, -1) : arch ? surveyTitansArch(terrain, archSite) : surveySkywaterPool(terrain, x, z);
-assert.equal(study.cells.length, crystal ? 76 : arch ? 210 : 9);
-const [sx, sz] = crystal ? [-376, -6] : arch ? [-662, 141] : study.shores[0];
+const study = crystal ? surveySkyshard(terrain, -46, -1) : arch ? surveyTitansArch(terrain, archSite) :
+  cairn ? surveyKingsCairn(terrain, cairnSite) : surveySkywaterPool(terrain, x, z);
+assert.equal(study.cells.length, crystal ? 76 : arch ? 210 : cairn ? 48 : 9);
+const [sx, sz] = crystal ? [-376, -6] : arch ? [-662, 141] : cairn ? [study.route[5][0], study.route[5][2]] : study.shores[0];
 const camera = [sx, terrain.terraceColumn(sx, sz).topY + 1, sz];
-const target = crystal ? [-366, 49, -6] : arch ? [-656, 49, 128] : study.origin;
+const target = crystal ? [-366, 49, -6] : arch ? [-656, 49, 128] : cairn ? study.crown : study.origin;
 const aim = arch ? [-656, 43, 128] : target;
-const expectedId = crystal ? 5 : arch ? study.cells.find(row => target.every((value, i) => row[i] === value))[3] : 76;
+const expectedId = solid ? study.cells.find(row => target.every((value, i) => row[i] === value))[3] : 76;
 const expectedOwners = solid ? [...new Set(study.cells.map(([a, y, b]) =>
   runtimeMeshKey(Math.floor(a / 16), Math.floor(b / 16), runtimeSectionForY(y))))].sort() : [];
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
@@ -35,13 +39,15 @@ const injected = "import { ShatteredPeaksStrataWorld } from './manual-biomes/sha
   "import { surveySkywaterPool, openSkywaterPoolWitness } from './manual-biomes/shattered-peaks-skywater.mjs';\n" +
   "import { openSkyshardWitness, surveySkyshard } from './manual-biomes/shattered-peaks-skyshard.mjs';\n" +
   "import { openTitansArchWitness, surveyTitansArch } from './manual-biomes/shattered-peaks-titans-arch.mjs';\n" +
+  "import { openKingsCairnWitness, surveyKingsCairn } from './manual-biomes/shattered-peaks-kings-cairn.mjs';\n" +
   game.replace(marker, marker + `\n    const mode=developerWorldFixtures&&new URLSearchParams(location.search).get('peaks-proof');
     if(mode){
       const terrain=new ShatteredPeaksStrataWorld(${seed});
       storageReadOnly=true;
       if(mode==='formed')return new Pack2LiveWorld(${arch ?
         `openTitansArchWitness(terrain,surveyTitansArch(terrain,${JSON.stringify(archSite)}))` :
-        'openSkyshardWitness(terrain,surveySkyshard(terrain,-46,-1))'});
+        cairn ? `openKingsCairnWitness(terrain,surveyKingsCairn(terrain,${JSON.stringify(cairnSite)}))` :
+          'openSkyshardWitness(terrain,surveySkyshard(terrain,-46,-1))'});
       return mode==='wet'?openSkywaterPoolWitness(terrain,surveySkywaterPool(terrain,${x},${z})):new Pack2LiveWorld(terrain);
     }`);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -96,6 +102,7 @@ try {
       const canvas = document.querySelector('#scene'), d = canvas.dataset, api = window.__mythwroughtTest;
       return { id: api.block(...origin), pose: api.m5ObservedPose(), owners: Number(d.loadedChunks),
         waterOwners: Number(d.waterSections), upperOwners: Number(d.upperGpuOwners), upperBytes: Number(d.upperGpuBytes),
+        targetText: document.querySelector('#targetInfo').textContent,
         witnessOwners: api.snapshot().chunks.filter(key => expectedOwners.includes(key)).sort(),
         error: canvas.getContext('webgl2').getError(), worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
     }, { origin: target, expectedOwners });

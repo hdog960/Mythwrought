@@ -7,6 +7,7 @@ import { validateUpperSectionGeometry, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } 
 import { planHeightStream } from '../src/world-height-stream.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { openTitansArchWitness, surveyTitansArch } from '../src/manual-biomes/shattered-peaks-titans-arch.mjs';
+import { openKingsCairnWitness, surveyKingsCairn } from '../src/manual-biomes/shattered-peaks-kings-cairn.mjs';
 
 const cardinal = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
 
@@ -69,4 +70,42 @@ test('two Titan arches stay attached to eight native footings with original-play
     results.push({ origin: arch.origin, crown, owners: [...ownerKeys], upperOwners, upperBytes, forward, reverse });
   }
   console.log('SHATTERED PEAKS TITAN ARCHES ' + JSON.stringify(results));
+});
+
+test('the King’s Cairn retains thirteen original footings and a walkable mountain shoulder', () => {
+  const terrain = new ShatteredPeaksStrataWorld(179), results = [];
+  for (const [site, count] of [[{ x: -661, z: 109, axis: 'z' }, 48], [{ x: -663, z: 127, axis: 'z' }, 44]]) {
+    const cairn = surveyKingsCairn(terrain, site);
+    assert.equal(cairn?.cells.length, count);
+    assert.equal(cairn.footings.length, 13);
+    const world = openKingsCairnWitness(terrain, cairn), owners = new Map();
+    for (const [x, y, z, id] of cairn.cells) {
+      assert.equal(terrain.get(x, y, z), BLOCK.AIR);
+      assert.equal(world.get(x, y, z), id);
+      const a = Math.floor(x / 16), b = Math.floor(z / 16), section = runtimeSectionForY(y);
+      owners.set(runtimeMeshKey(a, b, section), [a, b, section]);
+    }
+    for (const [x, y, z] of cairn.footings) {
+      assert.equal(world.get(x, y, z), terrain.get(x, y, z));
+      assert.equal(world.get(x, y + 1, z), 506);
+    }
+    const [x, y, z] = cairn.crown;
+    assert.deepEqual(raycast(world, [x + .5, y + 4, z + .5], [0, -1, 0], 7)?.hit, cairn.crown);
+    assert.equal(surveyKingsCairn(terrain, { ...site, reservedAt: (a, b, c) => a === x && b === y && c === z }), null);
+    const forward = walk(world, cairn.route, false), reverse = walk(world, [...cairn.route].reverse(), false);
+    const [a, feet, b] = cairn.route[5], pose = { x: a + .5, feet, z: b + .5 };
+    const streaming = planHeightStream(world, pose, chunkWindow(pose.x, pose.z, 2).map(row => ({ ...row, section: 0 })));
+    assert.ok([...owners.keys()].every(key => streaming.some(row => runtimeMeshKey(row.cx, row.cz, row.section) === key)));
+    let upperBytes = 0;
+    for (const coords of owners.values()) {
+      const mesh = meshChunk(world, ...coords);
+      assert.notDeepEqual(mesh, meshChunk(terrain, ...coords));
+      upperBytes += validateUpperSectionGeometry(mesh, new Float32Array());
+    }
+    assert.equal(terrain.edits.size, 0);
+    assert.throws(() => world.save(), /separate save profile/);
+    results.push({ origin: cairn.origin, crown: cairn.crown, footings: cairn.footings.length, cells: count,
+      owners: owners.size, upperBytes, forward, reverse });
+  }
+  console.log('SHATTERED PEAKS KING’S CAIRNS ' + JSON.stringify(results));
 });
