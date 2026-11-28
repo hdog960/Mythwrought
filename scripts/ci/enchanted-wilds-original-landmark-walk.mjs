@@ -6,15 +6,20 @@ import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { WildsFamilyResearchWorld } from '../../src/manual-biomes/enchanted-wilds-family-source.mjs';
+import { WildsFamilyResearchWorld, wildsRegionAt } from '../../src/manual-biomes/enchanted-wilds-family-source.mjs';
+import { openWildsScenery, WILDS_SCENERY_WORLD_ID } from '../../src/manual-biomes/enchanted-wilds-scenery.mjs';
+import { BLOCK, VoxelWorld } from '../../src/voxel.mjs';
+import { worldSlotKey } from '../../src/seeds.mjs';
 import { inspectWildsLandmarkWalk } from '../../src/manual-biomes/enchanted-wilds-landmark-walk.mjs';
 import { composeWildsMonumentSurveys } from '../../src/manual-biomes/enchanted-wilds-monument-site.mjs';
 import { surveyWildsMonumentTile } from '../../src/manual-biomes/enchanted-wilds-monument-tiles.mjs';
 import { physicalRegionAt } from '../../src/world-height.mjs';
 
-const root = process.cwd(), out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'wilds-original-landmark-walk');
+const root = process.cwd();
 const workerMode = process.argv.includes('--worker');
 const mining = process.argv.includes('--mine');
+const scenery = process.argv.includes('--scenery-removal');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', scenery ? 'wilds-original-scenery-removal' : 'wilds-original-landmark-walk');
 const procedural = workerMode || process.argv.includes('--monuments');
 const sanctuary = process.argv.includes('--sanctuary'), library = process.argv.includes('--library');
 const graded = sanctuary || library;
@@ -22,7 +27,23 @@ assert.ok([procedural, sanctuary, library, process.argv.includes('--observatory'
   'Choose one Wilds monument fixture');
 const monuments = procedural || graded || process.argv.includes('--observatory');
 assert.ok(!mining || !monuments, 'Choose one Wilds fixture');
+assert.ok(!scenery || !(mining || monuments), 'Choose one Wilds fixture');
 const seed = monuments ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
+const scenerySite = { camera: [-37, 8, -524], anchor: [-37, 8, -526],
+  aim: [-36.546000162760414, 8.082500139872232, -525.4455159505209] };
+let sceneryKey, historicalBytes;
+if (scenery) {
+  const { camera: [x, feet, z], anchor, aim } = scenerySite;
+  const native = openWildsScenery(source, Math.floor(x / 16), Math.floor(z / 16), wildsRegionAt, { storage: { getItem: () => null } });
+  const eye = [x + .5, feet + 1.55, z + .5];
+  const target = native.pick(eye, aim.map((value, index) => value - eye[index]));
+  assert.equal(target?.sceneId, 'scene48:enchanted-flower');
+  assert.deepEqual(native.visible().find(object => object.instanceKey === target.instanceKey).anchor, anchor);
+  sceneryKey = target.instanceKey;
+  const old = new VoxelWorld(seed);
+  assert.ok(old.set(4, 17, 5, BLOCK.WOOD));
+  historicalBytes = JSON.stringify(old.save());
+}
 function findSite(tx, tz, id) {
   let cursor = null;
   do {
@@ -55,7 +76,7 @@ if (mining) {
   assert.equal(landmark.name, miningSite.name);
   assert.ok(landmark.cells.some(row => row.every((value, index) => value === [...miningSite.cell, miningSite.id][index])));
 }
-const sites = monuments || mining ? [] : [
+const sites = monuments || mining || scenery ? [] : [
   [-25, -778], [-135, -726], [-136, -697], [-139, -584], [-10, -583], [154, -570]
 ].map(([x, z]) => walkSite(source, source.wildsSource.landmark(Math.floor(x / 16), Math.floor(z / 16))));
 if (monuments) {
@@ -66,14 +87,25 @@ if (monuments) {
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
 const marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
-const injected = "import { WildsFamilyResearchWorld } from './manual-biomes/enchanted-wilds-family-source.mjs';\n" +
+let injected = "import { WildsFamilyResearchWorld, wildsRegionAt } from './manual-biomes/enchanted-wilds-family-source.mjs';\n" +
   "import { composeWildsMonumentSurveys } from './manual-biomes/enchanted-wilds-monument-site.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('wilds-walk-fixture')){
-      storageReadOnly=true;
+      storageReadOnly=${!scenery};
       const fixture=new WildsFamilyResearchWorld(${seed});
       const sites=${JSON.stringify(monumentSites)};
       return new Pack2LiveWorld(sites.length ? composeWildsMonumentSurveys(fixture,sites).witness : fixture);
     }`);
+if (scenery) {
+  const layout = 'const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;';
+  const identity = "const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';";
+  assert.equal(injected.split(layout).length, 2);
+  assert.equal(injected.split(identity).length, 2);
+  injected = "import { planWildsScenery, WILDS_SCENERY_WORLD_ID } from './manual-biomes/enchanted-wilds-scenery.mjs';\n" +
+    injected.replace(identity, "const wildsScenery=world.base instanceof WildsFamilyResearchWorld;\n" +
+      identity.replace('caveSession?.profile', 'wildsScenery?WILDS_SCENERY_WORLD_ID:caveSession?.profile'))
+      .replace(layout, "const layout=wildsScenery?(caveSection===null?planWildsScenery(world.base,cx,cz,wildsRegionAt):[]):" +
+        layout.slice('const layout='.length));
+}
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
@@ -99,6 +131,9 @@ try {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const viewport = graded ? { width: 640, height: 300 } : { width: 956, height: 440 };
   const browserContext = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  if (scenery) await browserContext.addInitScript(({ key, raw }) => {
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, raw);
+  }, { key: worldSlotKey(seed), raw: historicalBytes });
   const page = await browserContext.newPage(), errors = [], diagnostics = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (['warning', 'error'].includes(message.type())) diagnostics.push(message.text()); });
@@ -162,6 +197,59 @@ try {
   }
   const results = [];
   let mined;
+  let sceneryRemoval;
+  if (scenery) {
+    const saveKey = 'mythwrought:nonblock-stage:v1:' + encodeURIComponent(WILDS_SCENERY_WORLD_ID) + ':' + seed;
+    const stage = () => page.evaluate(({ anchor, key, saveKey }) => {
+      const api = window.__mythwroughtTest, canvas = document.querySelector('#scene'), d = canvas.dataset;
+      return { id: api.block(...anchor), pose: api.m5ObservedPose(), owners: Number(d.loadedChunks), target: d.nonblockTarget,
+        instances: Number(d.nonblockInstances), vertices: Number(d.nonblockVertices), effects: Number(d.nonblockEffects),
+        error: canvas.getContext('webgl2').getError(), saved: localStorage.getItem(saveKey),
+        backup: localStorage.getItem(saveKey + ':previous-good'), released: localStorage.getItem(key),
+        worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
+    }, { anchor: scenerySite.anchor, key: worldSlotKey(seed), saveKey });
+    async function view(removed) {
+      const fence = await page.evaluate(({ camera, aim }) => {
+        const api = window.__mythwroughtTest, data = document.querySelector('#scene').dataset;
+        api.teleportCave(...camera);
+        api.aimAtStagedPoint(...aim);
+        return Number(data.renderedFrames);
+      }, scenerySite);
+      const ready = await page.waitForFunction(({ key, fence, removed }) => {
+        const d = document.querySelector('#scene').dataset;
+        return d.chunkCenter?.startsWith('-3,-33') && Number(d.renderedFrames) > fence + 4 && d.pendingChunks === '0' &&
+          d.loadedChunks === '25' && Number(d.nonblockInstances) > 0 && (d.nonblockTarget === key) !== removed;
+      }, { key: sceneryKey, fence, removed }, { timeout: 30000 });
+      await ready.dispose();
+      return stage();
+    }
+    const before = await view(false);
+    assert.equal(before.saved, null);
+    await page.screenshot({ path: resolve(out, 'flower-before.png') });
+    await page.locator('#dig').click();
+    const removed = await view(true);
+    assert.deepEqual(JSON.parse(removed.saved).tombstones, [sceneryKey]);
+    assert.equal(removed.backup, removed.saved);
+    assert.equal(removed.instances, before.instances - 1);
+    assert.ok(removed.vertices < before.vertices);
+    await page.reload();
+    await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+    const restored = await view(true);
+    assert.equal(restored.instances, removed.instances);
+    assert.equal(restored.vertices, removed.vertices);
+    assert.equal(restored.saved, removed.saved);
+    assert.equal(restored.backup, removed.backup);
+    for (const state of [before, removed, restored]) {
+      assert.equal(state.id, BLOCK.AIR);
+      assert.ok(state.pose.onGround);
+      assert.equal(state.error, 0);
+      assert.equal(state.released, historicalBytes);
+      assert.deepEqual(state.worldKeys, [worldSlotKey(seed)]);
+    }
+    await page.screenshot({ path: resolve(out, 'flower-removed.png') });
+    sceneryRemoval = { ...scenerySite, key: sceneryKey, before, removed, restored };
+  }
   if (mining) {
     const { name, camera, cell, id } = miningSite;
     async function readStage() {
@@ -240,7 +328,7 @@ try {
       foundations: site.foundations, structureUpperOwners: site.upperOwners });
   }
   assert.deepEqual(errors, []);
-  const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport, mined, diagnostics, results };
+  const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport, mined, sceneryRemoval, diagnostics, results };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } finally {
