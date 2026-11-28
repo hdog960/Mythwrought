@@ -64,6 +64,25 @@ const MAX_PHYSICS_DT=1/90;
 // Ephemeral movement-owned attachment history; never written to player saves.
 // Match exact world, pose and velocity so teleport/flight cannot reuse a stale climb.
 const climbMomentum=new WeakMap();
+// One previous frame, not a saved teleport history. Recovery is allowed only
+// when the actual previous end pose became embedded (e.g. a source edit).
+const clearFrame=new WeakMap();
+const RECOVERY_LIMIT=.25;
+function recoverEmbedded(world,p){
+ const previous=clearFrame.get(p);
+ clearFrame.delete(p);climbMomentum.delete(p);
+ const atPreviousEnd=previous?.world===world&&previous.end.x===p.x&&
+   previous.end.feet===p.feet&&previous.end.z===p.z;
+ if(atPreviousEnd){
+  const q=previous.start;
+  const distance=Math.hypot(q.x-p.x,q.feet-p.feet,q.z-p.z);
+  if(distance>0&&distance<=RECOVERY_LIMIT&&!collides(world,q.x,q.feet,q.z)){
+   p.x=q.x;p.feet=q.feet;p.z=q.z;
+  }
+ }
+ p.vX=p.vY=p.vZ=0;p.jumpBuffer=0;p.coyote=0;
+ p.onGround=!collides(world,p.x,p.feet,p.z)&&collides(world,p.x,p.feet-.002,p.z);
+}
 function releaseClimbMomentum(world,p,attached){
   const prior=climbMomentum.get(p);
   if(!attached&&prior?.world===world&&prior.x===p.x&&prior.z===p.z&&
@@ -160,6 +179,10 @@ export function stepPlayer(world,p,input,dt){
   if(!Number.isFinite(p.x)||!Number.isFinite(p.z)||!Number.isFinite(p.feet))throw Error('Invalid player position');
   const out={stepped:false,landed:false,jumped:false,hitWall:false,ceiling:false};
   if(!dt)return out;
+  if(collides(world,p.x,p.feet,p.z)){
+    recoverEmbedded(world,p);out.hitWall=true;return out;
+  }
+  const frameStart={x:p.x,feet:p.feet,z:p.z};
   const elapsed=Math.min(MAX_FRAME_DT,dt);
   const climbAt=()=>world?.stagedNonblockClimb?.(p)===true;
   if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
@@ -247,5 +270,6 @@ export function stepPlayer(world,p,input,dt){
       else p.vY=0; // either end of the ladder releases imposed climb velocity
     }
   }
+  clearFrame.set(p,{world,start:frameStart,end:{x:p.x,feet:p.feet,z:p.z}});
   return out;
 }
