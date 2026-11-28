@@ -1,10 +1,20 @@
 // Detached Frostbound landmark survey with bounded, resumable tile probes.
 import { glacierlandsWeight } from './s4-glacierlands.mjs';
-import { inspectGlacierBridgeWalk, surveyGlacierBridge } from './s7-glacier-bridge.mjs';
+import { silverwoodWeight } from './s4-silverwood-barrens.mjs';
+import { whiteExpanseWeight } from './s4-white-expanse.mjs';
+import { inspectFrostboundFormationWalk, surveyGlacierBridge } from './s7-glacier-bridge.mjs';
+import { surveyWhisperingStones } from './s6-whispering-stones.mjs';
+import { surveyFrozenWorldwyrm } from './s8-frozen-worldwyrm.mjs';
+import { surveyCrownOfWinter } from './s8-crown-of-winter.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
-const variants = [['x', 7], ['z', 7], ['x', 9], ['z', 9], ['x', 11], ['z', 11], ['x', 5], ['z', 5]];
-const endOfTile = area * variants.length;
+const axes = [{ axis: 'x' }, { axis: 'z' }];
+const bridge = { name: 'Glacier Bridge', weight: glacierlandsWeight, survey: surveyGlacierBridge,
+  variants: [7, 9, 11, 5].flatMap(span => axes.map(({ axis }) => ({ axis, span }))) };
+const catalog = [bridge,
+  { name: 'Whispering Stones', weight: silverwoodWeight, survey: surveyWhisperingStones, variants: axes },
+  { name: 'Frozen Worldwyrm', weight: glacierlandsWeight, survey: surveyFrozenWorldwyrm, variants: axes },
+  { name: 'Crown of Winter', weight: whiteExpanseWeight, survey: surveyCrownOfWinter, variants: [0, 1, 2, 3].map(turn => ({ turn })) }];
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -13,29 +23,43 @@ function tileHash(seed, x, z) {
 }
 
 export function surveyGlacierBridgeTile(world, tx, tz, { cursor = null, limit = 32 } = {}) {
+  return surveyTile(world, tx, tz, cursor, limit, false);
+}
+
+export function surveyFrostboundLandmarkTile(world, tx, tz, { cursor = null, limit = 32 } = {}) {
+  return surveyTile(world, tx, tz, cursor, limit, true);
+}
+
+function surveyTile(world, tx, tz, cursor, limit, useCatalog) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78_000 ||
       !Number.isInteger(limit) || limit < 1 || limit > 64 ||
       typeof world.forestSourceVersion !== 'string' || world.edits.size !== 0) {
-    throw new TypeError('Glacier Bridge survey needs a bounded unedited Frostbound source');
+    throw new TypeError('Landmark survey needs a bounded unedited Frostbound source');
   }
-  const identity = ['glacier-bridge-tile-v1', world.forestSourceVersion, world.seed, tx, tz].join(':');
   const start = cursor?.next ?? 0, offset = tileHash(world.seed, tx, tz);
+  const identity = [useCatalog ? 'frostbound-landmark-tile-v2' : 'glacier-bridge-tile-v1',
+    world.forestSourceVersion, world.seed, tx, tz].join(':');
+  const source = useCatalog ? catalog[(offset >>> 20) & 3] : bridge;
+  const { variants } = source;
+  const endOfTile = useCatalog ? 4096 : area * variants.length;
+  const family = useCatalog ? { family: source.name } : {};
   if (cursor && (cursor.identity !== identity || !Number.isInteger(start) || start < 0 || start >= endOfTile || offset % 4 !== 0)) {
-    throw new TypeError('Stale Glacier Bridge survey cursor');
+    throw new TypeError('Stale Frostbound landmark survey cursor');
   }
-  if (offset % 4 !== 0) return { state: 'empty', identity, probes: 0, cursor: null };
+  if (offset % 4 !== 0) return { state: 'empty', identity, probes: 0, cursor: null, ...family };
   const end = Math.min(start + limit, endOfTile);
   for (let probe = start; probe < end; probe++) {
     const slot = Math.floor(probe / variants.length), variant = (probe + (offset >>> 8)) % variants.length;
     // 191 is coprime to the 96×96 interior, so every coordinate occurs once.
     const cell = (offset + slot * 191) % area;
     const x = tx * size + margin + cell % width, z = tz * size + margin + Math.floor(cell / width);
-    if (glacierlandsWeight(x, z, world.seed) < .72) continue;
-    const [axis, span] = variants[variant], bridge = surveyGlacierBridge(world, { x, z, axis, span });
-    const walk = bridge ? inspectGlacierBridgeWalk(world, bridge) : null;
-    if (walk) return { state: 'admitted', identity, probes: probe - start + 1, bridge, walk };
+    if (source.weight(x, z, world.seed) < .72) continue;
+    const formation = source.survey(world, { x, z, ...variants[variant] });
+    const walk = formation ? inspectFrostboundFormationWalk(world, formation) : null;
+    if (walk) return { state: 'admitted', identity, probes: probe - start + 1,
+      ...(useCatalog ? { formation, ...family } : { bridge: formation }), walk };
   }
   const pending = end < endOfTile;
   return { state: pending ? 'pending' : 'empty', identity, probes: end - start,
-    cursor: pending ? Object.freeze({ identity, next: end }) : null };
+    cursor: pending ? Object.freeze({ identity, next: end }) : null, ...family };
 }

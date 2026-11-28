@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BLOCK } from '../../src/voxel.mjs';
 import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwood-barrens.mjs';
-import { surveyGlacierBridgeTile } from '../../src/frostbound/s9-landmark-tiles.mjs';
+import { surveyFrostboundLandmarkTile, surveyGlacierBridgeTile } from '../../src/frostbound/s9-landmark-tiles.mjs';
 
-function survey(world, tx, tz, limit) {
+function survey(world, tx, tz, limit, surveyTile = surveyGlacierBridgeTile) {
   let cursor = null, probes = 0, slices = 0;
   for (;;) {
-    const result = surveyGlacierBridgeTile(world, tx, tz, { cursor, limit });
+    const result = surveyTile(world, tx, tz, { cursor, limit });
     assert.ok(result.probes >= 0 && result.probes <= limit);
     probes += result.probes;
     slices++;
@@ -45,4 +45,42 @@ test('Glacier Bridge placement is sparse and stable across tiles, seeds and work
   assert.throws(() => surveyGlacierBridgeTile(world, -1, 2, { cursor: initial.cursor }), /unedited/);
   console.log('FROSTBOUND BRIDGE TILE PLACEMENTS ' + JSON.stringify([first, resumed, neighbor, other].map(result =>
     ({ origin: result.bridge.origin, probes: result.probes, slices: result.slices, walk: result.walk }))));
+});
+
+test('the four-family Frostbound catalog replays signed seeds without filling every tile', () => {
+  const results = [];
+  for (const [seed, tx, tz, family, origin, probes] of [
+    [-743, -2, 4, 'Frozen Worldwyrm', [-176, 9, 545], 138],
+    [-743, 1, 5, 'Crown of Winter', [149, 9, 658], 1056],
+    [19777, -2, 3, 'Glacier Bridge', [-145, 10, 438], 108],
+    [19777, -3, 7, 'Whispering Stones', [-320, 7, 1003], 3842]
+  ]) {
+    const first = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 13, surveyFrostboundLandmarkTile);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, surveyFrostboundLandmarkTile);
+    assert.equal(first.state, 'admitted');
+    assert.match(first.identity, /^frostbound-landmark-tile-v2:/);
+    assert.equal(first.family, family);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.deepEqual(first.walk, replay.walk);
+    assert.ok(first.walk.forward > 0 && first.walk.reverse > 0);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    results.push({ seed, tile: [tx, tz], family, origin, probes, walk: first.walk });
+  }
+  const world = new FrostboundSixRegionsCandidate(19777);
+  const initial = surveyFrostboundLandmarkTile(world, -3, 7, { limit: 1 });
+  assert.ok(initial.cursor);
+  assert.throws(() => surveyGlacierBridgeTile(world, -3, 7, { cursor: initial.cursor }), /Stale/);
+  const empty = [];
+  for (let tx = -3; tx <= 3; tx++) for (let tz = 1; tz <= 7; tz++) {
+    const first = surveyFrostboundLandmarkTile(world, tx, tz, { limit: 1 });
+    if (first.state === 'empty' && first.probes === 0) empty.push([tx, tz]);
+  }
+  assert.ok(empty.length >= 32);
+  console.log('FROSTBOUND LANDMARK CATALOG ' + JSON.stringify({ results, unassignedTerritories: empty.length, territories: 49 }));
 });
