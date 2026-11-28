@@ -14,12 +14,13 @@ import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), seed = 179, x = -361, z = 34;
 const crystal = process.argv.includes('--skyshard'), arch = process.argv.includes('--titans-arch');
-const cairn = process.argv.includes('--kings-cairn');
+const gameplay = process.argv.includes('--cairn-gameplay');
+const cairn = gameplay || process.argv.includes('--kings-cairn');
 assert.ok([crystal, arch, cairn].filter(Boolean).length <= 1, 'Choose one Peaks fixture');
 const solid = crystal || arch || cairn;
 const archSite = { x: -656, z: 128, axis: 'x' };
 const cairnSite = { x: -661, z: 109, axis: 'z' };
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystal ? 'shattered-peaks-skyshard' :
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', gameplay ? 'shattered-peaks-cairn-gameplay' : crystal ? 'shattered-peaks-skyshard' :
   arch ? 'shattered-peaks-titans-arch' : cairn ? 'shattered-peaks-kings-cairn' : 'shattered-peaks-skywater');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new ShatteredPeaksStrataWorld(seed);
@@ -40,13 +41,21 @@ const injected = "import { ShatteredPeaksStrataWorld } from './manual-biomes/sha
   "import { openSkyshardWitness, surveySkyshard } from './manual-biomes/shattered-peaks-skyshard.mjs';\n" +
   "import { openTitansArchWitness, surveyTitansArch } from './manual-biomes/shattered-peaks-titans-arch.mjs';\n" +
   "import { openKingsCairnWitness, surveyKingsCairn } from './manual-biomes/shattered-peaks-kings-cairn.mjs';\n" +
+  "import { VoxelWorld as CairnVoxelWorld } from './voxel.mjs';\n" +
+  `function openCairnFixture(terrain,site){
+    const witness=openKingsCairnWitness(terrain,surveyKingsCairn(terrain,site));
+    if(!${gameplay})return witness;
+    return Object.create(witness,{
+      get:{value:CairnVoxelWorld.prototype.get},set:{value:CairnVoxelWorld.prototype.set}
+    });
+  }\n` +
   game.replace(marker, marker + `\n    const mode=developerWorldFixtures&&new URLSearchParams(location.search).get('peaks-proof');
     if(mode){
       const terrain=new ShatteredPeaksStrataWorld(${seed});
       storageReadOnly=true;
       if(mode==='formed')return new Pack2LiveWorld(${arch ?
         `openTitansArchWitness(terrain,surveyTitansArch(terrain,${JSON.stringify(archSite)}))` :
-        cairn ? `openKingsCairnWitness(terrain,surveyKingsCairn(terrain,${JSON.stringify(cairnSite)}))` :
+        cairn ? `openCairnFixture(terrain,${JSON.stringify(cairnSite)})` :
           'openSkyshardWitness(terrain,surveySkyshard(terrain,-46,-1))'});
       return mode==='wet'?openSkywaterPoolWitness(terrain,surveySkywaterPool(terrain,${x},${z})):new Pack2LiveWorld(terrain);
     }`);
@@ -74,7 +83,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [], diagnostics = new Set();
-  for (const mode of solid ? ['bare', 'formed'] : ['dry', 'wet']) {
+  let edits;
+  for (const mode of gameplay ? ['formed'] : solid ? ['bare', 'formed'] : ['dry', 'wet']) {
     const viewport = solid ? { width: 824, height: 392 } : { width: 956, height: 440 };
     const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -115,12 +125,61 @@ try {
     assert.deepEqual(state.worldKeys, []);
     const file = mode + '.png', screenshot = await page.screenshot({ path: resolve(out, file) });
     rows.push({ mode, file, sha256: digest(screenshot), ...state });
+    if (gameplay) {
+      const stage = cell => page.evaluate(cell => {
+        const canvas = document.querySelector('#scene'), d = canvas.dataset;
+        return { id: window.__mythwroughtTest.block(...cell), batches: Number(d.meshEditBatches),
+          upperBytes: Number(d.upperGpuBytes), upperOwners: Number(d.upperGpuOwners), owners: Number(d.loadedChunks),
+          changedOwners: d.lastEditedChunks.split(';').filter(Boolean), error: canvas.getContext('webgl2').getError(),
+          worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
+      }, cell);
+      async function aimAt(cell) {
+        await page.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), cell);
+        const ready = await page.waitForFunction(key => document.querySelector('#scene').dataset.targetBlock === key,
+          cell.join(','), { timeout: 10000 });
+        await ready.dispose();
+      }
+      async function changed(cell, id, prior) {
+        const ready = await page.waitForFunction(({ cell, id, batches }) =>
+          window.__mythwroughtTest.block(...cell) === id && Number(document.querySelector('#scene').dataset.meshEditBatches) > batches,
+        { cell, id, batches: prior.batches }, { timeout: 15000 });
+        await ready.dispose();
+        const next = await stage(cell);
+        const [x, y, z] = cell, owner = runtimeMeshKey(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y));
+        assert.ok(next.changedOwners.includes(owner));
+        assert.equal(next.owners, 25);
+        assert.equal(next.error, 0);
+        assert.deepEqual(next.worldKeys, []);
+        assert.ok(next.upperOwners <= 8 && next.upperBytes <= 7077888);
+        return next;
+      }
+      await aimAt(target);
+      const before = await stage(target);
+      await page.locator('#dig').click();
+      const mined = await changed(target, 0, before);
+      assert.notEqual(mined.upperBytes, before.upperBytes);
+      await aimAt([target[0], target[1] - 1, target[2]]);
+      const placement = await page.locator('#scene').getAttribute('data-target-place');
+      assert.match(placement, /^-?\d+,-?\d+,-?\d+$/);
+      const cell = placement.split(',').map(Number);
+      assert.equal((await stage(cell)).id, 0);
+      await page.locator('#place').click();
+      const placed = await changed(cell, 3, mined);
+      await aimAt(cell);
+      await page.locator('#dig').click();
+      const cleared = await changed(cell, 0, placed);
+      assert.equal(cleared.upperBytes, mined.upperBytes);
+      await page.evaluate(({ target, expectedId }) => window.__mythwroughtTest.placeFixture(...target, expectedId), { target, expectedId });
+      const restored = await changed(target, expectedId, cleared);
+      assert.equal(restored.upperBytes, before.upperBytes);
+      edits = { before, mined, cell, placed, cleared, restored };
+    }
     await context.close();
   }
   assert.deepEqual(errors, []);
-  assert.notEqual(rows[0].sha256, rows[1].sha256);
+  if (!gameplay) assert.notEqual(rows[0].sha256, rows[1].sha256);
   const report = { seed, chromium: browser.version(), origin: study.origin, target, camera,
-    originalSha256: digest(game), injectedSha256: digest(injected), diagnostics: [...diagnostics], rows };
+    originalSha256: digest(game), injectedSha256: digest(injected), diagnostics: [...diagnostics], rows, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
