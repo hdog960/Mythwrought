@@ -1047,8 +1047,9 @@ Object.assign(CATALOG,{
 });
 import {FD_BOSSES,bossArchetype} from './bosses.mjs';
 CATALOG['boss-rooms']=FD_BOSSES.map(b=>[b.id,b.boxes]);
+CATALOG['secret-rooms']=[["sealed-reliquary",[[4,1,4,7,1,6],[4,2,4,4,5,4],[7,2,6,7,5,6],[-7,1,-7,-5,3,-6]]],["forgotten-cache",[[4,1,-7,7,2,-6],[6,3,-7,7,4,-7],[-7,1,4,-7,5,7],[-6,1,7,-4,2,7]]],["hidden-observatory",[[4,1,4,4,6,7],[5,1,7,7,2,7],[7,3,7,7,5,7],[-7,1,-6,-5,1,-4]]],["pilgrim-vault",[[4,1,-7,7,1,-4],[5,2,-6,6,4,-5],[-7,1,4,-6,6,4],[-7,6,5,-7,6,7]]]];
 export function structureFor(room,id){
- const category=room.role==="boss"?"boss-rooms":room.role==="hub"?"grand-halls":room.role==="optional-wing"?"prisons":room.role==="archive"?"libraries":["descent","landing"].includes(room.role)?"vertical-rooms":room.role==="crypt"?"crypts":room.role==="workshop"?"workshops":room.role==="treasury"?"treasure-rooms":null;if(!category)return null;
+ const category=room.role==="boss"?"boss-rooms":room.role==="hub"?"grand-halls":room.role==="optional-wing"?"prisons":room.role==="archive"?"libraries":["descent","landing"].includes(room.role)?"vertical-rooms":room.role==="crypt"?"crypts":room.role==="workshop"?"workshops":room.role==="treasury"?"treasure-rooms":room.role==="secret"?"secret-rooms":null;if(!category)return null;
  let hash=2166136261;for(const c of `${id}/${room.id}/monument-v1`)hash=Math.imul(hash^c.charCodeAt(0),16777619);
  const n=hash>>>0;if(category!=="boss-rooms"&&n%3===0)return null;const [name,boxes]=category==="boss-rooms"?CATALOG[category].find(([name])=>name===bossArchetype(id).id):CATALOG[category][Math.floor(n/3)%4];
  return Object.freeze({id:`fd-structure-v1:${category}:${name}`,category,boxes:Object.freeze(boxes.map(b=>Object.freeze([...b])))});
