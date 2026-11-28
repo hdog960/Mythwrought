@@ -1,0 +1,139 @@
+name: Physics remaining release checks only
+on:
+  push:
+    branches: [probe/physics-release-remainder-20261128]
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSICS_PACKAGE_HEAD: 7240ffe307f401c57dd23ec229f0bd58c1b78b64
+jobs:
+  staged-remainder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Verify exact source closure
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-release-remainder.yml' ':!tests/movement12-save-isolation-probe.mjs'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Authenticate and reuse completed staged evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15281180953/zip > /tmp/prior-stage.zip
+          echo 'dbe3a9680379b2bfaa02c0d580b8d51fc2261c6a420a45676edaec8af03fb784  /tmp/prior-stage.zip' | sha256sum -c -
+          mkdir -p artifacts
+          unzip -q /tmp/prior-stage.zip -d artifacts
+          node --input-type=module -e 'import {verifyStageEvidenceGroup} from "./scripts/ci/verify-nonblock-evidence.mjs"; for(const g of ["nonblock-runtime","nonblock-catalog","nonblock-meadow-woodland","nonblock-enchanted-fungi","nonblock-caves","nonblock-inherited-extra","nonblock-world-props","nonblock-physical-fittings","nonblock-effects"]) {const v=await verifyStageEvidenceGroup(process.cwd(),g); console.log("REUSED",g,v.screenshots.length);}'
+      - name: Finish interrupted groups and verify changed stage version only
+        run: |
+          python3 -m http.server 4173 >/tmp/physics-stage-remainder.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node tests/nonblock-offline-browser.mjs
+          node tests/nonblock-cache-recovery-browser.mjs
+          node tests/nonblock-habitat-browser.mjs
+          NONBLOCK_REVIEW_SET=forest-floor NONBLOCK_REVIEW_LABEL=after NONBLOCK_REVIEW_ORIGIN=http://127.0.0.1:4173 node tests/nonblock-foliage-review-browser.mjs
+          node tests/nonblock-lod-browser.mjs
+          NONBLOCK_EXTRA_COMPARISON=after node tests/nonblock-inherited-extra-browser.mjs
+          node tests/nonblock-parity-browser.mjs
+          node scripts/ci/verify-nonblock-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physics-staged-remainder
+          path: artifacts/
+  unified-world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Verify exact source closure
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-release-remainder.yml' ':!tests/movement12-save-isolation-probe.mjs'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Previously unexecuted unified default world and backups
+        run: |
+          python3 -m http.server 4173 >/tmp/physics-unified.log 2>&1 &
+          node tests/nonblock-unified-world-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physics-unified-world
+          path: artifacts/unified-world/
+  historical-upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Verify exact source closure
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-release-remainder.yml' ':!tests/movement12-save-isolation-probe.mjs'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Exact historical REC-less upgrade with current version pins
+        run: node tests/app-update-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physics-historical-upgrade
+          path: artifacts/
+          if-no-files-found: ignore
+  save-isolation-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Verify exact source closure
+        run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSICS_PACKAGE_HEAD"
+          git diff --exit-code "$PHYSICS_PACKAGE_HEAD" HEAD -- . ':!.github/workflows/physics-release-remainder.yml' ':!tests/movement12-save-isolation-probe.mjs'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - uses: actions/checkout@v4
+        with:
+          ref: aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7
+          path: prior-production
+      - name: Actual old and new seed-switch and save assertions, no long-walk repeat
+        run: |
+          test "$(git -C prior-production rev-parse HEAD)" = "aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7"
+          node tests/movement12-save-isolation-probe.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physics-save-isolation-diagnostic
+          path: artifacts/physics-save-diagnostic/
