@@ -3,6 +3,7 @@ import {SKILL_CATEGORIES} from './registry.mjs';
 import {layoutSkillTree} from './skill-view.mjs';
 import {minimumRankPlan} from './rank-plan.mjs';
 import {projectTreeZoom} from './tree-viewport.mjs';
+import {createConfirmationPreview} from './confirmation-preview.mjs';
 import {skillSourceStatus,skillEffectStatus} from './skill-source-status.mjs';
 import {createProgressionSession} from './progression-session.mjs';
 import {getCandidateTree} from './candidate-trees.mjs';
@@ -70,25 +71,30 @@ export function mountSkillPanel({root,view,actions=null,onClose=()=>{}}={}){
       const svg=d.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',layout.width);svg.setAttribute('height',layout.height);svg.setAttribute('aria-hidden','true');svg.classList.add('pm-links');
       for(const p of layout.nodes){const n=state.tree.nodes.find(n=>n.id===p.id);for(const req of n.requires){const from=layout.nodes.find(q=>q.id===req.id),line=d.createElementNS('http://www.w3.org/2000/svg','line');for(const [key,value] of Object.entries({x1:from.x+140,y1:from.y+24,x2:p.x,y2:p.y+24}))line.setAttribute(key,value);svg.append(line);}}graph.append(svg);
       const controls=make('div','pm-tree-tools'),status=make('p','pm-meta',''),label=id=>getCandidateTree(s.id)?.labels[id]??id;
-      let pending=false,chosen=null,preview=null;const nodeButtons=[];const reasonText=r=>r.node?(r.kind==='exclusive'?'Exclusive with '+label(r.node):'Requires '+label(r.node)+' rank '+r.rank):r.text;
-      async function act(fn){if(pending||disposed||token!==epoch)return;pending=true;let result;try{result=await fn();}catch{result={ok:false,reason:'unavailable'};}finally{pending=false;}if(disposed||token!==epoch)return;await refresh();if(!disposed&&token+1===epoch)notice.textContent=result.ok?'Specialization updated':'Change refused · '+result.reason;}
+      let pending=false,chosen=null;const confirmations=createConfirmationPreview(),confirmButtons=[];const nodeButtons=[];const reasonText=r=>r.node?(r.kind==='exclusive'?'Exclusive with '+label(r.node):'Requires '+label(r.node)+' rank '+r.rank):r.text;
+      const clearConfirmations=()=>{confirmations.cancel();for(const b of confirmButtons)b.disabled=true;};
+      function cancelPresetTicket(){try{Promise.resolve(actions?.cancelPresetChange?.()).catch(()=>{});}catch{}}
+      async function act(fn){if(pending||disposed||token!==epoch)return;clearConfirmations();pending=true;let result;try{result=await fn();}catch{result={ok:false,reason:'unavailable'};}finally{pending=false;}if(disposed||token!==epoch)return;await refresh();if(!disposed&&token+1===epoch)notice.textContent=result.ok?'Specialization updated':'Change refused · '+result.reason;}
       if(actions&&state.kind!=='sealed'){
         const buy=button('Purchase rank',()=>{if(chosen&&inspectNodePreview(state,chosen)?.eligible)act(()=>actions.purchase(s.id,state.allocation.revision,chosen));});buy.disabled=true;
-        const confirm=button('Confirm free respec',()=>{if(preview)act(()=>actions.confirmRespec(preview));});confirm.disabled=true;
-        const respec=button('Preview respec',async()=>{if(pending||disposed||token!==epoch)return;const p=await actions.previewRespec(s.id,state.allocation.revision);if(disposed||token!==epoch)return;preview=p.ok?p:null;confirm.disabled=!preview;status.textContent=p.ok?'Refund '+p.refund+' points · XP and levels retained':'Respec unavailable';});
+        const confirm=button('Confirm free respec',()=>{if(pending||disposed||token!==epoch)return;const p=confirmations.take('respec');if(p)act(()=>actions.confirmRespec(p));});confirm.disabled=true;confirmButtons.push(confirm);
+        const respec=button('Preview respec',async()=>{if(pending||disposed||token!==epoch)return;clearConfirmations();cancelPresetTicket();const request=confirmations.begin('respec');pending=true;
+          try{const p=await actions.previewRespec(s.id,state.allocation.revision);if(disposed||token!==epoch||!confirmations.current(request))return;
+            confirm.disabled=!confirmations.accept(request,p);status.textContent=p?.ok?'Refund '+p.refund+' points · XP and levels retained':'Respec unavailable';
+          }catch{if(!disposed&&token===epoch&&confirmations.current(request))status.textContent='Respec unavailable';}finally{pending=false;}
+        });
         const name=make('input','pm-preset-name');name.maxLength=40;name.dataset.pmFocus='preset-name';name.value=draftName;name.placeholder='Preset name';name.setAttribute('aria-label','Preset name');
         const presets=make('select','pm-presets');presets.dataset.pmFocus='preset-select';presets.setAttribute('aria-label','Saved presets');for(const n of state.allocation.presets){const option=make('option','',n);option.value=n;presets.append(option);}if(state.allocation.presets.includes(draftPreset))presets.value=draftPreset;
         const hasSafePresets=typeof actions.previewPresetChange==='function'&&typeof actions.confirmPresetChange==='function';
-        let presetPreview=null;
-        const confirmPreset=button('Confirm preset change',()=>{if(!presetPreview)return;const p=presetPreview;presetPreview=null;confirmPreset.disabled=true;act(()=>actions.confirmPresetChange(p));});confirmPreset.disabled=true;
-        const cancelPreset=button('Cancel preset change',()=>{presetPreview=null;confirmPreset.disabled=true;status.textContent='Preset change cancelled';});
+        const confirmPreset=button('Confirm preset change',()=>{if(pending||disposed||token!==epoch)return;const p=confirmations.take('preset');if(p)act(()=>actions.confirmPresetChange(p));});confirmPreset.disabled=true;confirmButtons.push(confirmPreset);
+        const cancelPreset=button('Cancel preset change',()=>{clearConfirmations();cancelPresetTicket();status.textContent='Preset change cancelled';});
         async function previewPreset(op,n){
           if(pending||disposed||token!==epoch||!hasSafePresets)return;
-          pending=true;presetPreview=null;confirmPreset.disabled=true;
-          try{const p=await actions.previewPresetChange(s.id,state.allocation.revision,op,n);if(disposed||token!==epoch)return;
-            if(p.ok){presetPreview=p;confirmPreset.disabled=false;status.textContent=(op==='overwrite'?'Replace saved preset "':'Remove saved preset "')+n+'"? Active ranks and XP are not changed.';}
+          clearConfirmations();const request=confirmations.begin('preset');pending=true;
+          try{const p=await actions.previewPresetChange(s.id,state.allocation.revision,op,n);if(disposed||token!==epoch||!confirmations.current(request))return;
+            if(confirmations.accept(request,p)){confirmPreset.disabled=false;status.textContent=(op==='overwrite'?'Replace saved preset "':'Remove saved preset "')+n+'"? Active ranks and XP are not changed.';}
             else status.textContent='Preset change unavailable';
-          }catch{if(!disposed&&token===epoch)status.textContent='Preset change unavailable';}finally{pending=false;}
+          }catch{if(!disposed&&token===epoch&&confirmations.current(request))status.textContent='Preset change unavailable';}finally{pending=false;}
         }
         const save=button('Save preset',()=>{if(state.allocation.presets.includes(name.value)){if(hasSafePresets)previewPreset('overwrite',name.value);else status.textContent='Overwrite requires confirmation support';}else act(()=>actions.savePreset(s.id,state.allocation.revision,name.value));});
         const remove=button('Remove preset',()=>{if(hasSafePresets)previewPreset('remove',presets.value);else status.textContent='Removal requires confirmation support';});
@@ -96,11 +102,15 @@ export function mountSkillPanel({root,view,actions=null,onClose=()=>{}}={}){
         const apply=button('Apply preset',()=>act(()=>actions.applyPreset(s.id,state.allocation.revision,presets.value)));apply.disabled=!state.allocation.presets.length;
         controls.append(buy,respec,confirm,name,save,presets,apply,remove);
         if(hasSafePresets)controls.append(confirmPreset,cancelPreset);
-        name.addEventListener('input',()=>{presetPreview=null;confirmPreset.disabled=true;});presets.addEventListener('change',()=>{presetPreview=null;confirmPreset.disabled=true;});
+        const editPreset=()=>{clearConfirmations();cancelPresetTicket();status.textContent='Confirmation cleared';};name.addEventListener('input',editPreset);presets.addEventListener('change',editPreset);
         controls.addEventListener('pm-node-selected',()=>{buy.disabled=!chosen||!inspectNodePreview(state,chosen)?.eligible;});
         if(typeof actions.previewAllRespec==='function'&&typeof actions.confirmAllRespec==='function'){
-          let allPreview=null;const confirmAll=button('Confirm all-tree respec',()=>{if(allPreview){const p=allPreview;allPreview=null;confirmAll.disabled=true;act(()=>actions.confirmAllRespec(p));}});confirmAll.disabled=true;
-          controls.append(button('Preview all-tree respec',async()=>{if(pending||disposed||token!==epoch)return;pending=true;allPreview=null;confirmAll.disabled=true;try{const p=await actions.previewAllRespec();if(disposed||token!==epoch)return;if(p.ok){allPreview=p;confirmAll.disabled=p.trees===0;status.textContent='Refund '+p.refund+' points across '+p.trees+' trees · XP, levels and presets retained';}else status.textContent='All-tree respec unavailable';}catch{if(!disposed&&token===epoch)status.textContent='All-tree respec unavailable';}finally{pending=false;}}),confirmAll);
+          const confirmAll=button('Confirm all-tree respec',()=>{if(pending||disposed||token!==epoch)return;const p=confirmations.take('all-respec');if(p)act(()=>actions.confirmAllRespec(p));});confirmAll.disabled=true;confirmButtons.push(confirmAll);
+          controls.append(button('Preview all-tree respec',async()=>{if(pending||disposed||token!==epoch)return;clearConfirmations();cancelPresetTicket();const request=confirmations.begin('all-respec');pending=true;
+            try{const p=await actions.previewAllRespec();if(disposed||token!==epoch||!confirmations.current(request))return;
+              if(p?.ok){confirmAll.disabled=!(p.trees>0&&confirmations.accept(request,p));status.textContent='Refund '+p.refund+' points across '+p.trees+' trees · XP, levels and presets retained';}else status.textContent='All-tree respec unavailable';
+            }catch{if(!disposed&&token===epoch&&confirmations.current(request))status.textContent='All-tree respec unavailable';}finally{pending=false;}
+          }),confirmAll);
         }
       }
       for(const p of layout.nodes){const n=state.tree.nodes.find(n=>n.id===p.id),rank=state.allocation.ranks[n.id]??0,review=inspectNodePreview(state,n.id);const e=button(label(n.id)+' · '+rank+'/'+n.costs.length,()=>{chosen=n.id;chosenNode=n.id;for(const b of nodeButtons)b.setAttribute('aria-pressed',String(b===e));controls.dispatchEvent(new d.defaultView.Event('pm-node-selected'));info.replaceChildren(make('strong','',label(n.id)+' · Level '+n.level+' · Rank '+rank+'/'+n.costs.length));if(review){info.append(make('span','pm-node-detail','Current: '+review.currentEffect));if(review.nextEffect!==null){info.append(make('span','pm-node-detail','Next: '+review.nextEffect+' · '+review.cost+' points'));const route=state.pointInterval===null?null:minimumRankPlan(state.tree,n.id,rank+1,state.pointInterval);if(route)info.append(make('span','pm-node-detail','From empty tree: '+route.totalCost+' total points · earliest level '+route.level));}if(review.eligible)info.append(make('span','pm-node-detail','After purchase: '+review.projectedRemaining+' points remaining'));else for(const reason of review.reasons)info.append(make('span','pm-node-detail pm-node-lock',reasonText(reason)));}else info.append(make('span','pm-node-detail','Allocation preview unavailable'));});e.className='pm-node';e.dataset.pmFocus='node:'+n.id;e.style.left=p.x+'px';e.style.top=p.y+'px';e.setAttribute('aria-label',label(n.id)+' rank '+rank+' of '+n.costs.length+' · '+(review?.status??'unavailable'));e.setAttribute('aria-pressed','false');e.dataset.purchased=String(rank>0);e.dataset.state=review?.status??'locked';nodeButtons.push(e);graph.append(e);}surface.append(graph);applyZoom(zoom);viewport.append(surface);detail.append(tools,viewport,info,controls,status);if(chosenNode)nodeButtons.find(b=>b.dataset.pmFocus==='node:'+chosenNode)?.click();viewport.scrollTo(offsets.x,offsets.y);

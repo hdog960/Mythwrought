@@ -78,7 +78,7 @@ export function createDurableFixtureLedger({scope, rules, storage, readContext}=
     if(primary) {
       if((p.backup!==null&&!backup)||(!primary.sealed&&p.archived!==null)||
         (backup&&backup.revision>=primary.revision)||
-        (primary.version===3&&!primary.sealed&&backup&&(backup.sealed||backup.cursors.some((c,i)=>c>primary.cursors[i]||backup.totals[i]>primary.totals[i])))) return {kind:'corrupt',raw};
+        (!primary.sealed&&backup&&(backup.sealed||backup.cursors.some((c,i)=>c>primary.cursors[i]||(primary.version===3&&backup.totals[i]>primary.totals[i]))))) return {kind:'corrupt',raw};
       return {kind:primary.sealed?'sealed':'ready',raw,p,state:primary,backup};
     }
     return backup?{kind:'recovery',raw,p,state:backup,backup}:{kind:'corrupt',raw};
