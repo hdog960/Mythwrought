@@ -1,0 +1,7 @@
+# SKY DEV — intake, 2026-11-28
+
+Business owner under #535; #511 is historical and protected read-only. Base and observed newly created branch head: aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7; base tree 2485f26809d8e2ce131b36c089d9d2367e27e841. No prior checkpoint or same-lane branch existed; verified new ref at base. Canonical #535 assigns exclusive src/polish/sky/**, tests/polish/sky/**, docs/polish/sky/**, assets/polish/sky/**. No global IDs or shared writes. Existing S0–S6 owners #269/#277 and current render/release owners retain source and integration; no overlapping appearance-polish assignment found. No release slot requested.
+
+Read main AGENTS, efficiency procedure, devkit registry, #492/#498/#501/#509/#535, #269/#277/#503/#534 and main sky samplers. Preserve 24-minute day, three moons and existing lighting, physical height, saves, normal Create World, offline. Devkit connector-only read procedure; direct git ls-remote failed DNS, native Node v22.16.0 available. No qualification reused or claimed; no source changes yet. No CI dispatch.
+
+Next: pure opt-in twilight and star appearance composition of existing outputs, bounded inputs and identity fallback, focused native tests; then lunar appearance and isolated visual fixture/handoff. Estimate 3–5 sessions total. Host renderer integration is proposal only. Browser/device gates outstanding. This checkpoint commit's exact resulting head is its containing commit (avoid self-referential SHA); parent/tree above.
