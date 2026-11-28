@@ -56,7 +56,9 @@ export function createMeleeExecution({definition,identity,activeFrom,activeUntil
     const transactionId=scope.actionId+'.'+attempted.size;
     if(!id(transactionId)){closed=true;throw Error('transaction identity overflow');}
     try{
-     const result=resolve(definition,hit);
+     const a=readAuthority();if(!a||a.active!==true||a.worldId!==scope.worldId||a.profileId!==scope.profileId||a.actionId!==scope.actionId||a.sourceId!==scope.sourceId||a.definitionId!==definition.id||a.fixture!==(definition.scope==='fixture'))throw Error('authority lost');
+     const chargeMultiplier=a.chargeMultiplier??1;if(!Number.isFinite(chargeMultiplier)||chargeMultiplier<1||chargeMultiplier>3)throw Error('invalid charge');
+     const result=resolve(definition,hit,Object.freeze({chargeMultiplier}));if(chargeMultiplier!==1&&result?.chargeMultiplier!==chargeMultiplier)throw Error('unapplied charge');
      if(!result||result.definitionId!==definition.id||typeof result.amount!=='number'||!Number.isFinite(result.amount)||result.amount<0||result.amount>100000)throw Error('invalid damage calculation');
      if(result.amount===0){outcomes.push(Object.freeze({hit,status:'no-damage'}));continue;}
      if(!permitted()){closed=true;break;}

@@ -1,5 +1,5 @@
 // AV1/AV6 isolated synchronous admission; factories must be trusted and private.
-export function createActionController({makeScheduler,makeLedger,resourceOptions,definitions,readContext,authorize,worldEpoch}){
+export function createActionController({makeScheduler,makeLedger,resourceOptions,definitions,readContext,authorize,worldEpoch,chargePolicy=null}){
  if(![makeScheduler,makeLedger,readContext,authorize].every(f=>typeof f==='function')||!Number.isSafeInteger(worldEpoch)||worldEpoch<0||!definitions||typeof definitions!=='object')throw Error('invalid controller');
  const scheduler=makeScheduler(),ledger=makeLedger(resourceOptions),catalog=new Map();
  const integer=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
@@ -10,16 +10,18 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   else if(kind!=='block'){if(!integer(d.durationMs,1,60000))throw Error('invalid timing');timing.durationMs=d.durationMs;}
   catalog.set(kind,Object.freeze({timing:Object.freeze(timing),cost:Object.freeze({stamina:d.cost.stamina,mana:d.cost.mana})}));
  }
+ if(chargePolicy!==null&&(!catalog.has('light')||!catalog.has('heavy')||!integer(chargePolicy.minMs,100,2000)||!integer(chargePolicy.maxMs,chargePolicy.minMs,10000)||!Number.isFinite(chargePolicy.maxMultiplier)||chargePolicy.maxMultiplier<1||chargePolicy.maxMultiplier>3))throw Error('invalid charge policy');
+ const policy=chargePolicy===null?null:Object.freeze({...chargePolicy});let hold=null,highestHold=0;
  let retired=false,busy=false;
- const state=()=>Object.freeze({scheduler:scheduler.snapshot(),resources:ledger.snapshot(),retired});
+ const state=()=>Object.freeze({scheduler:scheduler.snapshot(),resources:ledger.snapshot(),retired,...(policy?{charge:hold?Object.freeze({token:hold.token,heldMs:scheduler.snapshot().clock-hold.at,minMs:policy.minMs,maxMs:policy.maxMs,fraction:Math.min(1,(scheduler.snapshot().clock-hold.at)/policy.maxMs)}):null}:{})});
  const result=(ok,reason,events=[])=>Object.freeze({ok,reason,events:Object.freeze([...events]),state:state()});
  function gate(allowExploration=false){
   let c;try{c=readContext();}catch{}
   if(c&&Number.isSafeInteger(c.worldEpoch)&&c.worldEpoch!==worldEpoch)retired=true;
-  if(retired){scheduler.abortForLifecycle();ledger.close();return 'retired';}
-  if(c?.worldEpoch===worldEpoch&&c.alive===false){scheduler.interrupt('dead');return 'dead';}
-  if(c?.worldEpoch!==worldEpoch||c.alive!==true||c.playable!==true||(c.combatMode!==true&&!(allowExploration&&c.combatMode===false))||c.creative!==false||c.mounted!==false||c.readOnly!==false){scheduler.abortForLifecycle();return 'blocked';}
-  if(c.combatMode===false){scheduler.abortForLifecycle();return 'exploration';}
+  if(retired){hold=null;scheduler.abortForLifecycle();ledger.close();return 'retired';}
+  if(c?.worldEpoch===worldEpoch&&c.alive===false){hold=null;scheduler.interrupt('dead');return 'dead';}
+  if(c?.worldEpoch!==worldEpoch||c.alive!==true||c.playable!==true||(c.combatMode!==true&&!(allowExploration&&c.combatMode===false))||c.creative!==false||c.mounted!==false||c.readOnly!==false){hold=null;scheduler.abortForLifecycle();return 'blocked';}
+  if(c.combatMode===false){hold=null;scheduler.abortForLifecycle();return 'exploration';}
   return null;
  }
  function exclusive(fn){if(busy)return result(false,'busy');busy=true;try{return fn();}finally{busy=false;}}
@@ -27,25 +29,30 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   const s=ledger.snapshot();
   return ledger.consume({sequence:s.highest+1,expectedRevision:s.revision,cost});
  }
- function request(kind){return exclusive(()=>{
+ function admitAction(kind,charge=null){
   const denied=gate();if(denied)return result(false,denied);
-  if(scheduler.snapshot().state!=='idle')return result(false,'not-idle');
+  if(scheduler.snapshot().state!=='idle'||hold)return result(false,'not-idle');
+  if(policy&&kind==='heavy'&&!charge)return result(false,'charge-required');
   const d=catalog.get(kind);if(!d)return result(false,'undefined-action');
-  let permitted=false;try{permitted=authorize(d,scheduler.snapshot())===true;}catch{}
+  let permitted=false;try{permitted=authorize(charge?Object.freeze({...d,charge}):d,scheduler.snapshot())===true;}catch{}
   if(!permitted)return result(false,'not-authorized');
   const second=gate();if(second)return result(false,second);
   // Both engines are private, synchronous and have no callbacks during mutation.
   // Provisional start is never published unless debit succeeds.
-  const started=scheduler.begin(d.timing);if(!started.ok)return result(false,started.reason);
+  const started=scheduler.begin(charge?{...d.timing,charge}:d.timing);if(!started.ok)return result(false,started.reason);
   const charged=debit(d.cost);
   if(!charged.ok){scheduler.abortForLifecycle();return result(false,charged.reason);}
   return result(true,'admitted',started.events);
- });}
+ }
+ function request(kind){return exclusive(()=>admitAction(kind));}
+ function startAttackHold(token){return exclusive(()=>{const denied=gate();if(denied)return result(false,denied);if(!policy||!integer(token,1,Number.MAX_SAFE_INTEGER)||token<=highestHold)return result(false,'invalid-or-stale-hold');highestHold=token;if(hold||scheduler.snapshot().state!=='idle')return result(false,'not-idle');hold={token,at:scheduler.snapshot().clock};return result(true,'charging');});}
+ function releaseAttackHold(token){return exclusive(()=>{const denied=gate();if(denied)return result(false,denied);if(!hold||token!==hold.token)return result(false,'stale-hold');const elapsed=scheduler.snapshot().clock-hold.at;hold=null;if(elapsed>policy.maxMs)return result(false,'charge-expired');if(elapsed<policy.minMs)return admitAction('light');const fraction=policy.maxMs===policy.minMs?1:(elapsed-policy.minMs)/(policy.maxMs-policy.minMs);return admitAction('heavy',Object.freeze({heldMs:elapsed,fraction,damageMultiplier:1+(policy.maxMultiplier-1)*fraction}));});}
+ function cancelAttackHold(token){return exclusive(()=>{if(!hold||token!==hold.token)return result(false,'stale-hold');hold=null;return result(true,'charge-cancelled');});}
  function advance(ms){return exclusive(()=>{
   const denied=gate(true);if(denied&&denied!=='exploration')return result(false,denied);
   const a=scheduler.snapshot(),b=ledger.snapshot();
   if(!integer(ms,0,60000)||a.clock!==b.clock||a.clock>Number.MAX_SAFE_INTEGER-ms||b.revision>=Number.MAX_SAFE_INTEGER||b.closed)return result(false,'invalid-advance');
-  const next=scheduler.advance(ms);if(!next.ok)return result(false,next.reason);
+  const next=scheduler.advance(ms);if(!next.ok)return result(false,next.reason);if(hold&&scheduler.snapshot().clock-hold.at>policy.maxMs)hold=null;
   const regen=ledger.advance(ms,denied==='exploration'?'exploration':'combat');if(!regen.ok){retired=true;ledger.close();scheduler.abortForLifecycle();return result(false,'resource-clock-fault');}
   return result(true,'advanced',next.events);
  });}
@@ -61,7 +68,7 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
  });}
  function requestAbility({definitionId,durationMs,cost}={}){return exclusive(()=>{
   const denied=gate();if(denied)return result(false,denied);
-  if(scheduler.snapshot().state!=='idle'||typeof definitionId!=='string'||!/^[a-z][a-z0-9_-]{0,31}:[a-z0-9][a-z0-9._-]{0,63}$/.test(definitionId)||!integer(durationMs,1,60000)||!integer(cost?.stamina,0,100000000)||!integer(cost?.mana,0,100000000))return result(false,'invalid-or-busy');
+  if(hold||scheduler.snapshot().state!=='idle'||typeof definitionId!=='string'||!/^[a-z][a-z0-9_-]{0,31}:[a-z0-9][a-z0-9._-]{0,63}$/.test(definitionId)||!integer(durationMs,1,60000)||!integer(cost?.stamina,0,100000000)||!integer(cost?.mana,0,100000000))return result(false,'invalid-or-busy');
   const d=Object.freeze({definitionId,timing:Object.freeze({kind:'cast',durationMs}),cost:Object.freeze({stamina:cost.stamina,mana:cost.mana})});
   let permitted=false;try{permitted=authorize(d,scheduler.snapshot())===true;}catch{}if(!permitted)return result(false,'not-authorized');
   const second=gate();if(second)return result(false,second);
@@ -70,6 +77,6 @@ export function createActionController({makeScheduler,makeLedger,resourceOptions
   return result(true,'admitted',started.events);
  });}
  function finishAbility(id,recoveryMs){return exclusive(()=>{const g=gate();if(g)return result(false,g);const v=scheduler.finishCast(id,recoveryMs);return result(v.ok,v.reason,v.events);});}
- function reactToPoise(durationMs){return exclusive(()=>{const g=gate(true);if(g&&g!=='exploration')return result(false,g);const s=scheduler.snapshot();if(['stagger','incapacitated','dead'].includes(s.state))return result(false,'already-interrupted');const v=scheduler.interrupt('stagger',durationMs);return result(v.ok,v.reason,v.events);});}
- return Object.freeze({state,request,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
+ function reactToPoise(durationMs){return exclusive(()=>{const g=gate(true);if(g&&g!=='exploration')return result(false,g);const s=scheduler.snapshot();if(['stagger','incapacitated','dead'].includes(s.state))return result(false,'already-interrupted');hold=null;const v=scheduler.interrupt('stagger',durationMs);return result(v.ok,v.reason,v.events);});}
+ return Object.freeze({state,request,startAttackHold,releaseAttackHold,cancelAttackHold,requestAbility,finishAbility,reactToPoise,advance,guardCharge,releaseBlock:id=>exclusive(()=>{const g=gate();if(g)return result(false,g);const x=scheduler.releaseBlock(id);return result(x.ok,x.reason,x.events);}),cancel:()=>exclusive(()=>{hold=null;const x=scheduler.abortForLifecycle();return result(x.ok,x.reason,x.events);})});
 }

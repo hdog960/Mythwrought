@@ -44,6 +44,7 @@ export function mountCombatHud({root,input,readPresentation,emit,readZoneOptions
  function render(){
   if(disposed)return false;const s=input.snapshot(),p=readPresentation();if(!p||!Array.isArray(p.bars))throw Error('invalid presentation');
   rail.hidden=s.mode!=='combat'||s.pending!==null||s.retired;mode.disabled=s.retired||s.pending!==null;mode.textContent=s.pending?'Switching…':s.mode==='combat'?'Exploration mode':'Combat mode';mode.setAttribute('aria-pressed',String(s.mode==='combat'));
+  const attack=buttons.get('attack');if(attack){const q=p.attackCharge;attack.textContent=q?(q.heavyReady?'HEAVY '+q.percent+'%':'HOLD '+q.percent+'%'):'ATTACK';attack.setAttribute('aria-label',q?(q.heavyReady?'Heavy attack ready, '+q.percent+' percent charged':'Charging attack, '+q.percent+' percent'):'Attack: tap light, hold heavy');}
   for(const b of p.bars){const n=bars.get(b.id);if(n){n.label.textContent=b.accessibleText;n.bar.value=b.percent;}}
   target.textContent=p.target?`${p.target.boss?'Boss · ':''}${p.target.id}${p.target.health?' · '+p.target.health.current+'/'+p.target.health.max:''}`:'No target';
   targetBar.hidden=!p.target?.health;targetBar.value=p.target?.health?Math.round(p.target.health.fraction*100):0;

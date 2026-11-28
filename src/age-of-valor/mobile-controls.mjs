@@ -1,7 +1,7 @@
 // AV14 detached intent ownership and read-only HUD projection; no DOM or movement writes.
-export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHoldMs=3000}){
+export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHoldMs=3000,authoritativeCharge=false}){
  const int=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
- if(!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||typeof readContext!=='function'||!int(holdMs,100,2000)||!int(maxHoldMs,holdMs,10000))throw Error('invalid input policy');
+ if(!int(worldEpoch,0,Number.MAX_SAFE_INTEGER)||typeof readContext!=='function'||!int(holdMs,100,2000)||!int(maxHoldMs,holdMs,10000)||typeof authoritativeCharge!=='boolean')throw Error('invalid input policy');
  const actions=new Set(['attack','block','parry','dodge','target','next-target','previous-target','ability']);
  let mode='exploration',pending=null,clock=0,generation=0,capture=0,seq=0,retired=false,busy=false;const pointers=new Map();
  const snapshot=()=>Object.freeze({mode,pending,clock,generation,retired,pointers:Object.freeze([...pointers].map(([id,p])=>Object.freeze({id,zone:p.zone,started:p.started,captureToken:p.token})))});
@@ -32,13 +32,15 @@ export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHo
     let direction=null;if(e.zone==='dodge'){if(!Array.isArray(e.direction)||e.direction.length!==2||e.direction.some(x=>!Number.isFinite(x)||Math.abs(x)>1)||Math.abs(Math.hypot(...e.direction)-1)>.001)return result(false);direction=Object.freeze([...e.direction]);}
     const p={zone:e.zone,started:clock,token:++capture,abilityId:e.abilityId};pointers.set(e.id,p);
     const kinds={block:'block-start',parry:'parry-request',dodge:'dodge-request',target:'target-toggle','next-target':'target-next','previous-target':'target-previous',ability:'ability-start'};
+    if(e.zone==='attack'&&authoritativeCharge)return result(true,[intent('attack-hold-start',{pointerId:e.id,captureToken:p.token})]);
     return result(true,kinds[e.zone]?[intent(kinds[e.zone],{pointerId:e.id,...(direction?{direction}:{}),...(e.zone==='ability'?{abilityId:e.abilityId}:{})})]:[]);
    }
    if(!['pointerup','pointercancel','lostpointercapture'].includes(e.type))return result(false);
    const p=pointers.get(e.id);if(!p||e.captureToken!==p.token)return result(false);
    pointers.delete(e.id);
-   if(e.type!=='pointerup')return result(true,[intent('cancel-pointer',{pointerId:e.id,zone:p.zone})]);
+   if(e.type!=='pointerup')return result(true,[intent('cancel-pointer',{pointerId:e.id,zone:p.zone,captureToken:p.token})]);
    const held=clock-p.started;
+   if(p.zone==='attack'&&authoritativeCharge)return result(true,[intent('attack-hold-release',{pointerId:e.id,captureToken:p.token})]);
    if(p.zone==='attack')return result(true,held>maxHoldMs?[intent('cancel-pointer',{pointerId:e.id,zone:p.zone})]:[intent(held>=holdMs?'heavy-request':'light-request',{pointerId:e.id,heldMs:held})]);
    if(p.zone==='block')return result(true,[intent('block-release',{pointerId:e.id})]);
    if(p.zone==='ability')return result(true,[intent('ability-release',{pointerId:e.id,abilityId:p.abilityId})]);
@@ -47,7 +49,7 @@ export function createMobileCombatInput({worldEpoch,readContext,holdMs=350,maxHo
  }
  return Object.freeze({dispatch,snapshot});
 }
-export function projectCombatHud({health,resources,mode,clock,ability,target,status,selectedAbilityId=null}){
+export function projectCombatHud({health,resources,mode,clock,ability,target,status,selectedAbilityId=null,charge=null}){
  const ratio=(current,max)=>{if(!Number.isFinite(current)||!Number.isFinite(max)||max<=0||current<0||current>max)throw Error('invalid HUD authority');return Object.freeze({current,max,fraction:current/max});};
  if(!['exploration','combat'].includes(mode)||!Number.isSafeInteger(clock)||clock<0||!health||!resources||!Array.isArray(status)||status.length>32)throw Error('invalid HUD snapshot');
  const bars=Object.freeze({health:ratio(health.current,health.max),stamina:ratio(resources.stamina,resources.maxStamina),mana:ratio(resources.mana,resources.maxMana)});
@@ -55,6 +57,8 @@ export function projectCombatHud({health,resources,mode,clock,ability,target,sta
  const cd=Object.entries(ability?.cooldowns??{});if(cd.length>128||cd.some(([k,v])=>typeof k!=='string'||!Number.isSafeInteger(v)||v<0))throw Error('invalid HUD cooldowns');
  if(selectedAbilityId!==null&&(typeof selectedAbilityId!=='string'||!/^[a-z][a-z0-9_-]{0,31}:[a-z0-9][a-z0-9._-]{0,63}$/.test(selectedAbilityId)))throw Error('invalid selected ability');
  const selectedAbility=selectedAbilityId===null?null:Object.freeze({id:selectedAbilityId,remainingMs:Math.max(0,(cd.find(([id])=>id===selectedAbilityId)?.[1]??clock)-clock)});
+ if(charge!==null&&(!Number.isSafeInteger(charge.heldMs)||charge.heldMs<0||!Number.isSafeInteger(charge.minMs)||!Number.isSafeInteger(charge.maxMs)||charge.minMs<100||charge.maxMs<charge.minMs||charge.heldMs>charge.maxMs))throw Error('invalid charge feedback');
+ const attackCharge=charge===null?null:Object.freeze({percent:Math.round(100*charge.heldMs/charge.maxMs),heavyReady:charge.heldMs>=charge.minMs});
  const locked=target?.visible===true&&typeof target.targetId==='string'?Object.freeze({id:target.targetId,health:target.health?ratio(target.health.current,target.health.max):null,boss:target.boss===true}):null;
- return Object.freeze({version:1,mode,bars,target:locked,selectedAbility,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
+ return Object.freeze({version:1,mode,bars,target:locked,selectedAbility,attackCharge,effects,cooldowns:Object.freeze(cd.map(([id,at])=>Object.freeze({id,remainingMs:Math.max(0,at-clock)})))});
 }

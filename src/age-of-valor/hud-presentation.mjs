@@ -8,5 +8,5 @@ export function projectHudPresentation(view){
  if(view?.version!==1||!view.bars||!Array.isArray(view.effects)||!Array.isArray(view.cooldowns))throw Error('invalid HUD view');
  const labels={health:'Health',stamina:'Stamina',mana:'Mana'};
  const bars=Object.entries(labels).map(([id,label])=>{const b=view.bars[id];if(!b||!Number.isFinite(b.fraction)||b.fraction<0||b.fraction>1)throw Error('invalid bar');const scale=id==='health'?1:1000;return Object.freeze({id,label,value:b.current/scale,max:b.max/scale,percent:Math.round(b.fraction*100),accessibleText:label+' '+b.current/scale+' of '+b.max/scale});});
- return Object.freeze({mode:view.mode,bars:Object.freeze(bars),target:view.target,selectedAbility:view.selectedAbility??null,effects:view.effects,cooldowns:view.cooldowns});
+ return Object.freeze({mode:view.mode,bars:Object.freeze(bars),target:view.target,attackCharge:view.attackCharge??null,selectedAbility:view.selectedAbility??null,effects:view.effects,cooldowns:view.cooldowns});
 }

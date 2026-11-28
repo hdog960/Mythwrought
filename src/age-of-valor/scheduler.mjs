@@ -2,12 +2,12 @@
 export function createCombatScheduler() {
   const states = Object.freeze(['idle','attack-windup','attack-active','attack-recovery','blocking','parrying','dodging','casting','stagger','incapacitated','dead']);
   let state='idle', clock=0, seq=0, action=null, deadline=null, phases=[];
-  const snapshot=()=>Object.freeze({version:1,state,clock,actionId:action?.id??null,kind:action?.kind??null,deadline});
+  const snapshot=()=>Object.freeze({version:1,state,clock,actionId:action?.id??null,kind:action?.kind??null,deadline,...(action?.charge?{charge:action.charge}:{})});
   const validMs=x=>Number.isSafeInteger(x)&&x>=1&&x<=60000;
   const result=(ok,reason,events=[])=>({ok,reason,events,snapshot:snapshot()});
   function transition(next,at,events) {
     const previous=state;state=next;
-    events.push(Object.freeze({type:'transition',from:previous,to:next,at,actionId:action?.id??null,kind:action?.kind??null}));
+    events.push(Object.freeze({type:'transition',from:previous,to:next,at,actionId:action?.id??null,kind:action?.kind??null,...(action?.charge?{charge:action.charge}:{})}));
   }
   function finish(at,events) {transition('idle',at,events);action=null;deadline=null;phases=[];}
   function begin(intent) {
@@ -23,7 +23,8 @@ export function createCombatScheduler() {
       p=[[{parry:'parrying',dodge:'dodging',cast:'casting'}[kind],intent.durationMs]];
     }else return result(false,'unknown-action');
     if(seq===Number.MAX_SAFE_INTEGER||clock>Number.MAX_SAFE_INTEGER-180000)return result(false,'clock-limit');
-    action={id:++seq,kind};const [next,duration]=p.shift();phases=p;
+    let charge=null;if(intent.charge!==undefined){const q=intent.charge;if(kind!=='heavy'||!q||!validMs(q.heldMs)||!Number.isFinite(q.fraction)||q.fraction<0||q.fraction>1||!Number.isFinite(q.damageMultiplier)||q.damageMultiplier<1||q.damageMultiplier>3)return result(false,'invalid-charge');charge=Object.freeze({heldMs:q.heldMs,fraction:q.fraction,damageMultiplier:q.damageMultiplier});}
+    action={id:++seq,kind,charge};const [next,duration]=p.shift();phases=p;
     deadline=duration===null?null:clock+duration;
     const events=[];transition(next,clock,events);return result(true,'started',events);
   }
