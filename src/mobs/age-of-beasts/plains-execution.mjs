@@ -1,7 +1,7 @@
 // AB4 isolated execution of a single candidate using the ORIGINAL moveBody.
 // Not a new population manager. Only owner-provided target damage commit;
 // no world edits or production admission. Special abilities not yet executed.
-import {swoopGoal,leapGoal} from './physical-maneuvers.mjs';
+import {swoopGoal,leapGoal,climbDirection} from './physical-maneuvers.mjs';
 import {territoryDecision,observeDirePack,snowRollSurface} from './advanced-tactics.mjs';
 import {moveBody} from '../movement.mjs';
 import {nextPlainsIntent} from './plains-intents.mjs';
@@ -122,6 +122,8 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   }
   if(swoop)intent={action:'swoop',visual:'fly'};
  }
+ const wallApproach=facts.climbActivity==='approach'&&obs.ready&&grounded&&point(goal)&&!reattachWall&&(r.id==='ceiling-lurker'&&actor.dropState==='recovering'||r.id==='cliff-reaver'&&!visible);
+ if(wallApproach)intent={action:'wall-approach',visual:'walk'};
  let leapStart=false;
  if(r.id==='cliff-reaver'){
   if(actor.leapDestination&&grounded){actor.leapDestination=null;actor.leapTicks=0;}
@@ -170,9 +172,12 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
  if(intent.action==='leap')destination=actor.leapDestination;
  if(airEscape){destination=goal;away=false;}
  if(groundEscape){destination=facts.escapeBlocked?null:goal;away=false;}
+ if(wallApproach)destination=goal;
  let heading=[0,0],vertical=0;
  if(destination){let dx=destination[0]-actor.position[0],dz=destination[2]-actor.position[2],n=Math.hypot(dx,dz);if(n>1e-5)heading=[dx/n*(away?-1:1),dz/n*(away?-1:1)];vertical=Math.sign(destination[1]-actor.position[1]);}
  if(intent.action==='reattach-climb'&&reattachWall)heading=reattachWall;
+ if(intent.action==='climb'&&facts.climbActivity==='climb')heading=climbDirection(query,actor.position,r.body)??[0,0];
+ if(wallApproach&&destination){const d=Math.hypot(destination[0]-actor.position[0],destination[2]-actor.position[2]);heading=heading.map(n=>n*Math.min(1,d/(r.movement.speed*dt)));}
  // Existing LocalNavigator supplied and tick-budgeted by controller owner.
  if(destination&&!away&&grounded&&r.movement.capabilities.includes('walk')&&typeof actor.id==='string'&&typeof navigator?.steer==='function'&&['herd','investigate','pursue','forage','return-territory'].includes(intent.action)){
   const steer=navigator.steer(actor,destination);if(Array.isArray(steer)&&steer.length===2&&steer.every(Number.isFinite))heading=steer;
@@ -220,6 +225,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   else if(roost){actor.velocity=[0,0,0];actor.motionMode='roost';actor.grounded=false;}
   else moveBody(movementQuery,actor,heading,dt,{mode:waterOnly?'swim':flying?'fly':'walk',vertical:ceilingOnly?0:vertical,jump,climb:climbing,pace:rolling?1.6:intent.action==='stalk'?.65:intent.action==='swoop'?1.3:intent.action==='leap'?1.5:wading?.55:intent.action==='charge'?1.5:away||groundEscape?1.2:1});
   if(support&&!expansionSupport(query,actor.position,r.body,support)){Object.assign(actor,start);return false;}
+  if(wallApproach&&!expansionSupport(query,actor.position,r.body,'ground')){Object.assign(actor,start);return false;}
   if(climbing&&(!expansionSupport(query,actor.position,r.body,'climb-surface')||actor.motionMode!=='climb')){Object.assign(actor,start);return false;}
   if(intent.action==='glide'&&!expansionSupport(query,actor.position,r.body,'air')){Object.assign(actor,start);return false;}
   if(intent.action==='hover-rest')actor.motionMode='hover-rest';
@@ -240,6 +246,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   }
   if(activity&&!settleWildlife(actor,query,ownerView,activity,rev,commitPollination)){Object.assign(actor,start);return false;}
   if(wading)actor.motionMode='wade';
+  if(r.id==='dune-serpent'&&actor.motionMode==='walk'&&Math.hypot(actor.position[0]-start.position[0],actor.position[2]-start.position[2])>1e-5)actor.motionMode='slither';
   // Publish only successfully committed original-engine physical phases.
   // Windup is variant-bound; impacts become visible only after damage commits.
   const physicalPose=r.id==='headless-knight'?'sword':r.id==='corrupted-treant'?(variant==='root-strike'?'root':'branch'):r.id==='giant-scorpion'?(variant==='pincer'?'pincer':'tail'):null;

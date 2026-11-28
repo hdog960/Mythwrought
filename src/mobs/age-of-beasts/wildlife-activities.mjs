@@ -68,8 +68,10 @@ export function observeWildlife(actor,query,view,{goal,flowerCell,threatVisible,
   return {action:arrived?'flower-contact':'flower-approach',destination:at,flower:Object.freeze([...flowerCell])};
  }
  if(!refuges.has(r.id))return null;
- const covered=shelteredAt(query,p,r.body),safeGoal=point(goal)&&expansionSupport(query,goal,r.body,'ground');
  const hostile=r.classification==='hostile';
+ if(!hostile&&!threatVisible&&r.id!=='golden-scarab')return null;
+ if(hostile&&targetVisible&&actor.refugeState!=='concealed'&&actor.refugeState!=='emerging')return null;
+ const covered=shelteredAt(query,p,r.body),safeGoal=point(goal)&&expansionSupport(query,goal,r.body,'ground');
  if(hostile&&targetVisible){
   if(actor.refugeState==='concealed'||actor.refugeState==='emerging'){
    if(emergenceIds.has(r.id)){
@@ -80,7 +82,6 @@ export function observeWildlife(actor,query,view,{goal,flowerCell,threatVisible,
   }
   return null;
  }
- if(!hostile&&!threatVisible&&r.id!=='golden-scarab')return null;
  if(covered)return {action:'shelter-rest',destination:null};
  if(safeGoal&&shelteredAt(query,goal,r.body))return {action:'shelter-approach',destination:goal};
  return null;

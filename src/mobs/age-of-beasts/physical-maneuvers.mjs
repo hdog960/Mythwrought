@@ -1,6 +1,7 @@
 // Bounded physical maneuvers using the original moveBody integrator.
 // No combat effect, second clock, position commit or terrain mutation.
 import {expansionSupport} from './environment-support.mjs';
+import {planBodyVolume} from './body-contract.mjs';
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const safe=(q,p,b,biome,kind)=>{const env=q.environment(p);return env?.biome===biome&&env.hazard===false&&expansionSupport(q,p,b,kind);};
@@ -31,4 +32,99 @@ export function leapGoal(actor,q,goal,revision){
   if(!safe(q,at,b,'alpine','air')||!safe(q,[at[0],at[1]+.72,at[2]],b,'alpine','air'))return null;
  }
  return q.revision()===revision?Object.freeze([...goal]):null;
+}
+
+const directions=[[1,0],[-1,0],[0,1],[0,-1]];
+export function climbDirection(q,p,b){
+ if(!expansionSupport(q,p,b,'climb-surface'))return null;
+ return directions.find(([x,z])=>q.volume([p[0]+x*.18,p[1],p[2]+z*.18],b)==='solid')??null;
+}
+// Candidate-only bounded ground approach to a continuous real wall.
+// Coarse corridor scan, then binary refinement to the actual contact band.
+// No teleport or change to the original climb/gravity integrator.
+export function autonomousClimbGoal(actor,view,roster,tick){
+ const id=actor.species.id,p=actor.position,b=actor.species.body,q=view.query,rev=view.revision(),biome=actor.candidate.requirement.biome;
+ const lurker=id==='ceiling-lurker';
+ if(!Number.isSafeInteger(tick)||(!lurker&&id!=='cliff-reaver')||(lurker&&actor.dropState!=='recovering'))return null;
+ const env=q.environment(p);
+ if(env?.biome!==biome||env.hazard!==false)return null;
+ const peers=roster.filter(e=>e.id!==actor.id&&['active','idle'].includes(e.state)).map(e=>planBodyVolume(e.position,e.species.body));
+ const known=at=>{
+  const plan=planBodyVolume(at,b),e=q.environment(at);
+  return !!plan&&e?.biome===biome&&e.hazard===false&&plan.cells.every(c=>view.materialAt(c.x,c.y,c.z)!==undefined)&&
+   peers.every(v=>v&&![0,1,2].every(i=>plan.bounds[i+3]>v.bounds[i]+1e-5&&v.bounds[i+3]>plan.bounds[i]+1e-5));
+ };
+ const ground=at=>known(at)&&expansionSupport(q,at,b,'ground');
+ const wall=at=>known(at)&&climbDirection(q,at,b)!==null;
+ if(lurker&&expansionSupport(q,p,b,'ceiling'))return null;
+ const climb=climbDirection(q,p,b);
+ if(climb){
+  if(lurker)return {action:'climb',goal:[p[0],p[1]+.5,p[2]]};
+  // Limit the independent climb to a short real attached ascent.
+  if(p[1]<actor.home[1]+1.2&&wall([p[0],p[1]+.15,p[2]]))return {action:'climb',goal:[p[0],p[1]+.5,p[2]]};
+  return null;
+ }
+ if(!ground(p))return null;
+ const corridor=at=>{
+  const d=dist(p,at),n=Math.max(1,Math.ceil(d/.25));
+  for(let i=1;i<=n;i++)if(!ground(p.map((v,j)=>v+(at[j]-v)*i/n)))return false;
+  return true;
+ };
+ const viable=at=>{
+  if(!wall(at)||!ground(at))return false;
+  if(!lurker)return wall([at[0],at[1]+.25,at[2]]);
+  // Only recover toward a wall which actually meets a supported ceiling.
+  let low=0;
+  for(let i=1;i<=40;i++){
+   const h=i*.125,pos=[at[0],at[1]+h,at[2]];
+   if(!known(pos))return false;
+   if(expansionSupport(q,pos,b,'ceiling'))return true;
+   const volume=q.volume(pos,b);
+   if(volume==='solid'){
+    let hi=h;
+    for(let j=0;j<10;j++){
+     const mid=(low+hi)/2,probe=[at[0],at[1]+mid,at[2]];
+     if(q.volume(probe,b)==='clear')low=mid;else hi=mid;
+    }
+    const top=[at[0],at[1]+low,at[2]];
+    return known(top)&&wall(top)&&expansionSupport(q,top,b,'ceiling');
+   }
+   if(volume!=='clear'||!wall(pos))return false;
+   low=h;
+  }
+  return false;
+ };
+ if(actor.wallGoalRevision===rev&&actor.wallGoal&&dist(p,actor.wallGoal)<=4&&corridor(actor.wallGoal)&&wall(actor.wallGoal))return {action:'approach',goal:actor.wallGoal};
+ actor.wallGoal=null;actor.wallGoalRevision=rev;
+ if(tick<(actor.wallSearchUntil??0)&&actor.wallSearchRevision===rev)return null;
+ actor.wallSearchRevision=rev;actor.wallSearchUntil=tick+15;
+ for(const [dx,dz] of directions){
+  const at=d=>[p[0]+dx*d,p[1],p[2]+dz*d];let low=0;
+  for(let i=1;i<=16;i++){
+   const d=i*.25,pos=at(d),status=q.volume(pos,b);
+   if(status==='solid'){
+    let hi=d;
+    for(let j=0;j<10;j++){const m=(low+hi)/2;if(q.volume(at(m),b)==='clear')low=m;else hi=m;}
+    const goal=at(Math.max(0,low-.008));
+    if(dist(p,goal)>.025&&corridor(goal)&&viable(goal)&&view.revision()===rev){actor.wallGoal=Object.freeze(goal);return {action:'approach',goal:actor.wallGoal};}
+    break;
+   }
+   if(status!=='clear'||!ground(pos))break;
+   if(viable(pos)&&view.revision()===rev){actor.wallGoal=Object.freeze(pos);return {action:'approach',goal:actor.wallGoal};}
+   low=d;
+  }
+ }
+ // Reaver also independently chooses an existing short supported leap.
+ // No wall launch or unsupported landing is inferred.
+ if(!lurker&&tick>=(actor.autoLeapUntil??0)){
+  actor.autoLeapUntil=tick+50;
+  for(const [dx,dz] of directions){
+   const goal=[p[0]+dx*1.8,p[1],p[2]+dz*1.8];
+   if(dist(goal,actor.home)<=5&&known(goal)&&leapGoal(actor,q,goal,rev)){
+    const n=9;
+    if(Array.from({length:n},(_,i)=>p.map((v,j)=>v+(goal[j]-v)*(i+1)/n)).every(at=>known(at)&&known([at[0],at[1]+.72,at[2]])))return {action:'leap',goal:Object.freeze(goal)};
+   }
+  }
+ }
+ return null;
 }

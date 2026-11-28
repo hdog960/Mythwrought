@@ -82,7 +82,7 @@ try{
   const {buildCaveModel}=await import('/src/mobs/age-of-beasts/cave-models.mjs');
   const {buildSnowModel}=await import('/src/mobs/age-of-beasts/snow-models.mjs');
   const {inspectBeastMesh}=await import('/src/mobs/age-of-beasts/mesh-contract.mjs');
-  const extra={'scarefiend':buildPlainsModel('scarefiend'),'dunewalker':buildDesertModel('dunewalker'),'glimmerstag':buildForestModel('glimmerstag'),'crystal-snail':buildCaveModel('crystal-snail'),'lantern-beetle':buildCaveModel('lantern-beetle'),'headless-knight':buildPlainsModel('headless-knight'),'corrupted-treant':buildForestModel('corrupted-treant'),'giant-scorpion':buildDesertModel('giant-scorpion')};
+  const extra={'scarefiend':buildPlainsModel('scarefiend'),'dunewalker':buildDesertModel('dunewalker'),'glimmerstag':buildForestModel('glimmerstag'),'crystal-snail':buildCaveModel('crystal-snail'),'lantern-beetle':buildCaveModel('lantern-beetle'),'headless-knight':buildPlainsModel('headless-knight'),'corrupted-treant':buildForestModel('corrupted-treant'),'giant-scorpion':buildDesertModel('giant-scorpion'),'dune-serpent':buildDesertModel('dune-serpent')};
   const c=document.querySelector('canvas');c.width=956;c.height=440;
   const gl=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
   const renderer=createLiveMobRenderer(gl,{candidateModels:extra});
@@ -90,13 +90,13 @@ try{
    const env=inspectBeastMesh(extra[id]??buildSnowModel(id)),d=Math.max(.8,Math.max(env.radius*2,env.maxY)*1.8);
    gl.viewport(0,0,956,440);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
    gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   const e={species:{id},position:[0,0,0],yaw:id==='lantern-beetle'?0:Math.PI*.8,velocity:['roll','walk'].includes(mode)?[1.5,0,0]:[0,0,0],state:down?'downed':'active',motionMode:mode};
+   const e={species:{id},position:[0,0,0],yaw:id==='lantern-beetle'?0:Math.PI*.8,velocity:['roll','walk','slither'].includes(mode)?[1.5,0,0]:[0,0,0],state:down?'downed':'active',motionMode:mode};
    const s=renderer.render([e],{eye:[0,env.maxY*.5,-d],forward:[0,0,1],right:[1,0,0],up:[0,1,0],aspect:956/440,light:dark?[0,0,0]:[1,1,1],fog:[0,0,0],time});
    gl.finish();return {...s,error:gl.getError()};
   };
   window.specialDispose=()=>{renderer.dispose();return renderer.stats();};
  });
- for(const [id,a,b,t1,t2] of [['snowdrifter','roll','roll',.2,.55],['scarefiend','disguise','awaken',.2,.2],['dunewalker','walk','walk',.2,.55]]){
+ for(const [id,a,b,t1,t2] of [['snowdrifter','roll','roll',.2,.55],['scarefiend','disguise','awaken',.2,.2],['dunewalker','walk','walk',.2,.55],['dune-serpent','slither','slither',.2,.55]]){
   const hashes=[];
   for(const [mode,time] of [[a,t1],[b,t2]]){
    const s=await p.evaluate(({id,mode,time})=>window.special(id,mode,time,false),{id,mode,time});
