@@ -48,6 +48,10 @@ export function resolveDodgeDisplacement({world,start,desired,regionReady,geomet
     // request. Never issue partial motion from incomplete authority.
     Object.assign(pose,origin);reason='authority-error';
   }
+  // Unknown authority invalidates the whole request, not merely the last
+  // segment. A certified-prefix commit protocol has not been authorized.
+  if(reason==='region-unverified'||reason==='geometry-unverified')
+    Object.assign(pose,origin);
   const displacement={x:pose.x-origin.x,feet:0,z:pose.z-origin.z};
   return Object.freeze({contract:DODGE_DISPLACEMENT_CONTRACT,
     status:reason==='clear'?'accepted':displacement.x||displacement.z?'partial':'blocked',

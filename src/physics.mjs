@@ -12,8 +12,12 @@ const SWIM_THRESHOLD=.35, SWIM_ASCENT=2.4, SWIM_DESCENT=-1.8;
 export function waterImmersion(world,p){
   if(typeof world?.getPack2State!=='function')return 0;
   const x=Math.floor(p.x),z=Math.floor(p.z),top=p.feet+BODY_HEIGHT;
+  const bottom=Math.floor(p.feet);
+  if(![x,z,bottom].every(Number.isSafeInteger))return 0;
   let submerged=0;
-  for(let y=Math.floor(p.feet);y<top;y++){
+  for(let offset=0;offset<3;offset++){
+    const y=bottom+offset;
+    if(y>=top)break;
     const raw=world.getPack2State(x,y,z);
     if(raw?.id!==WATER_CANDIDATE_ID)continue;
     const cell=parseWaterCell(raw);
@@ -121,8 +125,8 @@ export function stepPlayer(world,p,input,dt){
   const out={stepped:false,landed:false,jumped:false,hitWall:false,ceiling:false};
   if(!dt)return out;
   const elapsed=Math.min(MAX_FRAME_DT,dt);
-  const climbing=world?.stagedNonblockClimb?.(p)===true;
-  if(input.jump&&!climbing)p.jumpBuffer=JUMP_BUFFER;
+  const climbAt=()=>world?.stagedNonblockClimb?.(p)===true;
+  if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
   // dt subdivision limits every physics step: never tunnel through a cube on a slow frame.
   const count=Math.max(1,Math.ceil(elapsed/MAX_PHYSICS_DT));
   const h=elapsed/count;
@@ -131,11 +135,13 @@ export function stepPlayer(world,p,input,dt){
   const magnitude=Math.hypot(side,front);
   if(magnitude>1){side/=magnitude;front/=magnitude;}
   const yaw=Number.isFinite(p.yaw)?p.yaw:0;
-  const travel=climbing?0:front;
-  const directionX=Math.sin(yaw)*travel+Math.cos(yaw)*side;
-  const directionZ=Math.cos(yaw)*travel-Math.sin(yaw)*side;
   for(let i=0;i<count;i++){
+    const climbing=climbAt();
+    const travel=climbing?0:front;
+    const directionX=Math.sin(yaw)*travel+Math.cos(yaw)*side;
+    const directionZ=Math.cos(yaw)*travel-Math.sin(yaw)*side;
     const immersion=climbing?0:waterImmersion(world,p);
+    const startX=p.x,startZ=p.z,startFeet=p.feet;
     const swimming=immersion>=SWIM_THRESHOLD;
     const targetX=directionX*(swimming?SWIM_SPEED:WALK_SPEED);
     const targetZ=directionZ*(swimming?SWIM_SPEED:WALK_SPEED);
@@ -165,15 +171,28 @@ export function stepPlayer(world,p,input,dt){
     // Horizontal motion can leave support during this very substep. Clear
     // stale grounded state before gravity, without consuming coyote time twice.
     if(p.onGround && !collides(world,p.x,p.feet-.002,p.z))p.onGround=false;
+    // A strafe can leave a ladder, or enter/leave water, inside this substep.
+    // Use the actual destination pose before vertical forces, not stale mode.
+    const attached=climbing&&climbAt();
+    if(climbing&&!attached)p.vY=0;
+    const wetAfter=attached?0:(climbing||p.x!==startX||p.z!==startZ||p.feet!==startFeet
+      ?waterImmersion(world,p):immersion);
+    const swimAfter=wetAfter>=SWIM_THRESHOLD;
+    if(swimAfter){p.jumpBuffer=0;p.coyote=0;}
     // Don't repeatedly accelerate downward when standing on a stable surface.
-    if(climbing){
+    if(attached){
       p.vY=front*2.0;
       p.jumpBuffer=0;p.coyote=0;
-    }else if(swimming){
-      // Jump becomes sustained ascent; optional descent is a host intent,
-      // not a new touch control. Neutral input settles toward half immersion.
-      const target=input.jump&&!input.swimDown?SWIM_ASCENT:
-        input.swimDown&&!input.jump?SWIM_DESCENT:(immersion-.5)*4;
+    }else if(swimAfter){
+      // Existing two-thumb rails: look above/below the horizon while moving
+      // forward to surface/dive. A dead zone preserves horizontal swimming.
+      // Explicit jump/down wins; simultaneous commands cancel to buoyancy.
+      const pitch=Number.isFinite(p.pitch)?p.pitch:0;
+      const directed=front>.15&&Math.abs(pitch)>.35;
+      const aim=directed?(pitch>0?SWIM_ASCENT:SWIM_DESCENT)*front:0;
+      const neutral=(wetAfter-.5)*4;
+      const target=input.jump&&input.swimDown?neutral:input.jump?SWIM_ASCENT:
+        input.swimDown?SWIM_DESCENT:directed?aim:neutral;
       p.vY=Math.max(-4,Math.min(3,p.vY));
       p.vY+=(target-p.vY)*Math.min(1,8*h);
       if(p.onGround&&p.vY<0)p.vY=0;
