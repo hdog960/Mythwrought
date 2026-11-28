@@ -3,7 +3,7 @@ export const MOTION_CONTRACT=Object.freeze({id:'resonance-motion-v1',productionB
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
 const bounded=n=>Number.isFinite(n)&&n>=0&&n<=8;
 export function createMotion({id,seed,travel,speed=0.125,kind='gate'}){
- if(typeof id!=='string'||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(id)||!nat(seed)||!bounded(travel)||travel===0||!Number.isFinite(speed)||speed<=0||speed>0.5||!['gate','lift','bridge','platform'].includes(kind))throw Error('invalid motion configuration');
+ if(typeof id!=='string'||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(id)||!nat(seed)||!bounded(travel)||travel===0||!Number.isFinite(speed)||speed<=0||speed>0.5||!['gate','lift','bridge','platform','assembly'].includes(kind))throw Error('invalid motion configuration');
  return Object.freeze({id,seed,travel,speed,kind,position:0,desired:0,tick:0});
 }
 export function commandMotion(state,{desired,seed,tick,allocation,clearance}){

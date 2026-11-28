@@ -15,6 +15,7 @@ import {mapNetwork36Candidate} from '../devices48/network36-candidate-v1.mjs';
 import {createReceiptLedger,appendReceiptFrame} from '../devices48/receipt-ledger-v1.mjs';
 import {auditGrantContinuity} from '../devices48/grant-continuity-admission-v1.mjs';
 import {createMotion,commandMotion} from '../devices48/motion-v1.mjs';
+import {describeCustomAssembly} from '../devices48/custom-assembly-v1.mjs';
 import {createResourceLine,planResourceLine,settleResourceLine} from '../devices48/resource-line-v1.mjs';
 import {stepProximitySensor} from '../devices48/proximity-sensor-v1.mjs';
 import {stepTimedControl} from '../devices48/timed-control-v1.mjs';
@@ -30,8 +31,9 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
  const devices=lamps.map(l=>{if(!point(l?.anchor)||!/^[a-z0-9_-]{1,48}$/.test(l.id))throw Error('invalid lamp anchor or id');return createDevice({...l,seed,type:'lamp'})});
  let motions=new Map();
  for(const m of machines){
-   if(!point(m?.anchor)||!/^[a-z0-9_-]{1,48}$/.test(m.id)||!['gate','lift','bridge','platform'].includes(m.kind)||motions.has(m.id))throw Error('invalid machine');
-   devices.push(createDevice({...m,seed,type:m.kind==='gate'||m.kind==='bridge'?'gate':'platform'}));
+   if(!point(m?.anchor)||!/^[a-z0-9_-]{1,48}$/.test(m.id)||!['gate','lift','bridge','platform','assembly'].includes(m.kind)||motions.has(m.id))throw Error('invalid machine');
+   const assembly=m.kind==='assembly'?describeCustomAssembly(m,seed):null;
+   devices.push(createDevice({...m,seed,...(assembly?{type:'assembly',partCount:assembly.partCount}:{type:m.kind==='gate'||m.kind==='bridge'?'gate':'platform'})}));
    motions.set(m.id,createMotion({...m,seed}));
  }
  let batteries=stores.map(s=>{if(!validStore(s))throw Error('invalid storage');return {...s,anchor:[...s.anchor]}});

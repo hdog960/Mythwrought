@@ -9,6 +9,7 @@ import {inspectBodyFit} from '../../voxel-shape-fit.mjs';
 import {describeGenerator} from '../generation24/index.mjs';
 import {observeResidentCrystal} from '../generation24/world-observation.mjs';
 import {createStarterCircuit} from '../network36/starter-circuit.mjs';
+import {describeCustomAssembly} from './custom-assembly-v1.mjs';
 
 const point=a=>Array.isArray(a)&&a.length===3&&a.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1000000)&&physicalCellY(a[1]);
 const id=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_-]{0,47}$/.test(s);
@@ -73,16 +74,17 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  const clone=o=>Object.freeze({...o,anchor:Object.freeze([...o.anchor])});
  const reserve=(at,key)=>{const k=at.join(',');if(!worldClear(world,at,isResident)||reservations.has(k)||actor&&intersect(actor,bounds(at)))throw Error('occupied, nonresident or unsafe placement');reservations.set(k,key);};
  function add(o,kind,travel=0){
-   if(!id(o.id)||!point(o.anchor)||!Object.hasOwn(boxes,kind)||!Number.isFinite(travel)||travel<0||travel>8)throw Error('invalid physical object');
-   const a=clone(o),axis=axisFor(kind);
+   if(!id(o.id)||!point(o.anchor)||!(Object.hasOwn(boxes,kind)||kind==='assembly')||!Number.isFinite(travel)||travel<0||travel>8)throw Error('invalid physical object');
+   const custom=kind==='assembly'?describeCustomAssembly(o,seed):null;
+   const a=clone(custom?{...o,parts:Object.freeze(o.parts.map(p=>Object.freeze({...p,offset:Object.freeze([...p.offset])})))}:o),axis=custom?.axis??axisFor(kind),shapes=custom?.shapes??boxes[kind];
    const swept=new Map();
-   for(const b of boxes[kind]){
+   for(const b of shapes){
      const from=shift(b,a.anchor,axis,0),to=shift(b,a.anchor,axis,travel);
      const sweep=from.map((n,i)=>i<3?Math.min(n,to[i]):Math.max(n,to[i]));
      for(const cell of cellsOf(sweep))swept.set(cell.join(','),cell);
    }
    for(const cell of swept.values())reserve(cell,a.id);
-   objects.push(Object.freeze({id:a.id,kind,anchor:a.anchor,axis,travel,swept:Object.freeze([...swept.values()].map(c=>Object.freeze(c)))}));
+   objects.push(Object.freeze({id:a.id,kind,anchor:a.anchor,axis,travel,shapes,swept:Object.freeze([...swept.values()].map(c=>Object.freeze(c)))}));
    return a;
  }
  const gs=generators.map(g=>{
@@ -117,12 +119,12 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    const data=new Map();
    for(const o of objects){
      const position=frame?.motions.find(m=>m.id===o.id)?.position??0;
-     for(let i=0;i<boxes[o.kind].length;i++){
-       const b=shift(boxes[o.kind][i],o.anchor,o.axis,position);
+     for(let i=0;i<o.shapes.length;i++){
+       const b=shift(o.shapes[i],o.anchor,o.axis,position);
        const state=frame?.states.find(s=>s.id===o.id);
        const grant=frame?.receipt.grants.find(g=>g.id===o.id)?.delivered??0;
        const powered=state?.mode==='running'||grant>0||(o.kind==='transmitter'&&frame?.topology.transmitters.some(t=>t.id===o.id&&frame.allocation.networks.some(n=>n.network===t.network&&n.spent>0)))||(o.kind==='store'&&frame?.stores.some(s=>s.id===o.id&&s.charge>0))||(o.kind==='channel'&&frame?.topology.networks.some(n=>n.channels.includes(o.id)&&frame.allocation.networks.some(a=>a.network===n.id&&a.spent>0)));
-       const color=i===0?colors.metal:powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
+       const color=i===0&&o.kind!=='assembly'?colors.metal:powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
        for(const at of cellsOf(b)){
          const k=at.join(',');let entry=data.get(k);
          if(!entry){entry={at,id:o.id,boxes:[],parts:[]};data.set(k,entry);}
@@ -202,6 +204,14 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:frame?.motions.find(s=>s.id===entry.id)??null});
    },
    status(){return frame?.metrics??null;},
+   mechanismGeometry(){
+     // Immutable actual pose and shape data for a future movement-owned commit.
+     // This is not a clearance receipt or a player displacement authorization.
+     return Object.freeze(objects.filter(o=>o.travel>0).map(o=>{
+       const position=frame?.motions.find(m=>m.id===o.id)?.position??0;
+       return Object.freeze({id:o.id,kind:o.kind,axis:o.axis,position,tick:frame?.tick??null,boxes:Object.freeze(o.shapes.map(b=>Object.freeze(shift(b,o.anchor,o.axis,position)))),productionBound:false});
+     }));
+   },
    machineBodyFits(body){const data=geometry();return inspectBodyFit(actorBounds(body),(x,y,z)=>data.get([x,y,z].join(','))??null).fits;},
    productionBound:false
  });
