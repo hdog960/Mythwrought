@@ -13,7 +13,8 @@ const recordVideo=process.env.VEILREACH_EVIDENCE_NO_VIDEO!=='1';
 const boundaryRoute=process.env.VEILREACH_BOUNDARY_ROUTE==='1';
 const regionRoute=process.env.VEILREACH_REGION_ROUTE==='1';
 const slowRoute=process.env.VEILREACH_SLOW_ROUTE==='1';
-assert.ok([boundaryRoute,regionRoute,slowRoute].filter(Boolean).length<=1);
+const monumentRoute=process.env.VEILREACH_MONUMENT_ROUTE==='1';
+assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute].filter(Boolean).length<=1);
 const viewport={width:844,height:390};
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
@@ -29,7 +30,7 @@ const hold=async(key,fn,arg)=>{
   await page.keyboard.down(key);
   try{await wait(fn,arg);}finally{await page.keyboard.up(key);}
 };
-const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,errors};
+const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,errors};
 try{
   await page.addInitScript(()=>{
     const random=crypto.getRandomValues.bind(crypto);
@@ -78,30 +79,65 @@ try{
     }
   };
   const tag=segment=>page.evaluate(segment=>{window.approachSegment=segment;},segment);
+  const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
+  const terrain=regionRoute||monumentRoute?createSkylands(180,source):null;
+  const monument=monumentRoute?terrain.region(-5,2)[0]:null;
+  if(monument){
+    assert.equal(source,VEILREACH_SOURCE_V2);
+    assert.ok(monument.monumental);
+    const start=[monument.x-Math.ceil(monument.reach)-20,monument.z+4];
+    const clear=[-1,0,1].every(dx=>[-1,0,1].every(dz=>{
+      for(let y=35;y<=232;y++)if(terrain.get(start[0]+dx,y,start[1]+dz))return false;
+      return true;
+    }));
+    assert.ok(clear,'the selected approach has a clear vertical flight corridor');
+    report.monument={id:monument.id,start,localPositionFixture:true,landform:monument.landform};
+    await tag('monument ground');
+    const priorAtlas=await page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.veilreachAtlas).rebuilds);
+    await page.evaluate(start=>window.__mythwroughtTest.teleport(...start),start);
+    await wait(prior=>{
+      const d=document.querySelector('#scene').dataset,atlas=JSON.parse(d.veilreachAtlas);
+      return window.__mythwroughtTest.flightInfo().resident&&atlas.rebuilds>prior&&Number(d.veilreachDistanceVertices)>0;
+    },priorAtlas);
+  }
+  const travel=async({x,y,z})=>{
+    const start=(await pose()).position,target={x:x+.5,z:z+.5};
+    await aim(x,y,z);
+    await hold('w',({start,target})=>{
+      const p=window.__mythwroughtTest.flightInfo().position;
+      const dx=p.x-target.x,dz=p.z-target.z;
+      return Math.hypot(dx,dz)<.72||dx*(target.x-start.x)+dz*(target.z-start.z)>=0;
+    },{start,target});
+    const reached=await pose();
+    assert.ok(reached.resident&&reached.active&&reached.bodyClear);
+    assert.ok(Math.hypot(reached.position.x-target.x,reached.position.z-target.z)<3);
+    return {target,reached};
+  };
   await tag('ascent');
-  await aim(57,99,39);
+  if(monument)await aim(monument.x,monument.y-35,monument.z);
+  else await aim(57,99,39);
   await doubleTap();
   await wait(()=>window.__mythwroughtTest.flightInfo().active);
   await page.locator('#scene').focus();
-  await hold('e',y=>window.__mythwroughtTest.flightInfo().position.y>=y,regionRoute?244:127);
-  if(regionRoute){
-    const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
-    const terrain=createSkylands(180,source);
+  await hold('e',y=>window.__mythwroughtTest.flightInfo().position.y>=y,regionRoute||monumentRoute?244:127);
+  if(monument){
+    const top=terrain.topAt(monument.x,monument.z);
+    assert.ok(Number.isInteger(top));
+    await tag('monument approach');
+    report.monument.approach=await travel({...monument,y:top});
+    await tag('monument descent');
+    await hold('q',target=>window.__mythwroughtTest.flightInfo().position.y<=target,top+12);
+    await doubleTap();
+    await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
+    report.landed=await pose();
+    assert.ok(report.landed.position.y>top-6&&report.landed.resident);
+  }else if(regionRoute){
     const targets=[terrain.region(0,0)[0],terrain.region(0,-1)[0],terrain.region(0,-1)[1]];
     report.waypoints=[];
-    for(const {id,x,y,z} of targets){
-      const start=(await pose()).position,target={x:x+.5,z:z+.5};
+    for(const island of targets){
+      const {id}=island;
       await tag('island '+id);
-      await aim(x,y,z);
-      await hold('w',({start,target})=>{
-        const p=window.__mythwroughtTest.flightInfo().position;
-        const dx=p.x-target.x,dz=p.z-target.z;
-        return Math.hypot(dx,dz)<.72||dx*(target.x-start.x)+dz*(target.z-start.z)>=0;
-      },{start,target});
-      const reached=await pose();
-      assert.ok(reached.resident&&reached.active&&reached.bodyClear);
-      assert.ok(Math.hypot(reached.position.x-target.x,reached.position.z-target.z)<3);
-      report.waypoints.push({id,target,reached});
+      report.waypoints.push({id,...await travel(island)});
     }
   }else{
     if(boundaryRoute){
@@ -152,6 +188,11 @@ try{
       const input=Number(f.controls?.split(',')[1]);
       return f.segment==='approach'&&input>=.15&&input<=.35;
     }),'slow approach must use the original touch stick at a measured partial deflection');
+  }
+  if(monumentRoute){
+    const trace=await page.evaluate(()=>window.approachFrames);
+    assert.ok(trace.every(f=>f.owners<=25&&f.upper<=8&&f.upperBytes<=7077888));
+    assert.ok(trace.some(f=>f.segment==='monument approach'&&f.far>6000));
   }
   if(boundaryRoute||regionRoute){
     const trace=await page.evaluate(()=>window.approachFrames);
