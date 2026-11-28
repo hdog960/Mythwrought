@@ -20,7 +20,7 @@ export function breakawayFor(room,id){
  let n=2166136261;for(const c of id+"/"+room.id+"/walkway-v1")n=Math.imul(n^c.charCodeAt(0),16777619);
  if((n>>>0)%2!==0)return null;
  const {x,y,z}=room,deck=[];for(let u=4;u<=6;u++)for(let v=-6;v<=-5;v++)deck.push(Object.freeze([x+u,y+2,z+v]));
- return Object.freeze({id:`walkway:${room.id}`,roomId:room.id,x,y,z,deck:Object.freeze(deck)});
+ return Object.freeze({id:`walkway:${room.id}`,dungeonId:id,roomId:room.id,x,y,z,deck:Object.freeze(deck)});
 }
 
 export function breakawayCell(p,x,y,z){
@@ -36,4 +36,31 @@ export function breakawayIntent(spec,obs,read,revision){
  if(!touch||spec.deck.some(p=>read(...p)!=="generated-deck")||revision()!==obs.revision)return null;
  // Proposal for atomic removal of generated deck only; no player edits or forced movement.
  return Object.freeze({id:spec.id,revision:obs.revision,tick:obs.tick,remove:spec.deck});
+}
+
+export function initialWalkway(spec){return Object.freeze({id:spec.id,phase:"ready",tick:-1,until:0,serial:0,proposalId:null});}
+export function advanceWalkway(spec,state,obs,read,revision,verifyReceipt){
+ const none=reason=>Object.freeze({state,reason,cue:null,intent:null});
+ if(!spec||!state||state.id!==spec.id||!["ready","warning","pending","collapsed"].includes(state.phase)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER||state.phase==="pending"&&typeof state.proposalId!=="string")throw Error("invalid walkway state");
+ if(!obs||obs.id!==spec.id||!Number.isSafeInteger(obs.tick)||obs.tick<=state.tick||obs.tick<0||obs.tick>Number.MAX_SAFE_INTEGER-100||typeof obs.revision!=="string"||!obs.revision||typeof read!=="function"||typeof revision!=="function"||revision()!==obs.revision)return none("stale");
+ let {phase,until,serial,proposalId}=state,cue=null,intent=null,reason="idle";
+ const out=()=>revision()!==obs.revision?none("stale"):Object.freeze({state:Object.freeze({id:spec.id,phase,until,serial,proposalId,tick:obs.tick}),reason,cue,intent});
+ if(phase==="collapsed")return none("already-collapsed");
+ if(phase==="pending"){
+  const receipt=obs.receipt;
+  if(!receipt||receipt.proposalId!==proposalId||receipt.id!==spec.id||!["committed","rejected"].includes(receipt.status)||typeof verifyReceipt!=="function"||verifyReceipt(receipt)!==true)return none("await-owner");
+  phase=receipt.status==="committed"?"collapsed":"ready";until=0;proposalId=null;reason=receipt.status==="committed"?"collapsed":"rejected";return out();
+ }
+ // All six must remain generated. No removal of player-owned edits or partially replaced decks.
+ if(spec.deck.some(p=>read(...p)!=="generated-deck")){phase="ready";until=0;proposalId=null;reason="deck-altered";return out();}
+ if(phase==="warning"){
+  if(obs.tick<until)return out();
+  // A missed activation frame never silently collapses during reload. Re-arm on another contact.
+  if(obs.tick!==until){phase="ready";until=0;reason="missed-window";return out();}
+  proposalId=`${spec.dungeonId}/${spec.id}:${serial}`;phase="pending";until=0;
+  intent=Object.freeze({id:spec.id,proposalId,revision:obs.revision,tick:obs.tick,remove:spec.deck});reason="owner-review";return out();
+ }
+ if(!breakawayIntent(spec,obs,read,revision))return out();
+ serial++;phase="warning";until=obs.tick+45;reason="warning";
+ cue=Object.freeze({id:spec.id,kind:"cracking-deck",cells:spec.deck,activateTick:until});return out();
 }
