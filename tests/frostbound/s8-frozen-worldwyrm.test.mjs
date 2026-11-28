@@ -6,6 +6,7 @@ import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
 import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwood-barrens.mjs';
 import { inspectFrostboundFormationWalk } from '../../src/frostbound/s7-glacier-bridge.mjs';
 import { openFrozenWorldwyrmWitness, surveyFrozenWorldwyrm } from '../../src/frostbound/s8-frozen-worldwyrm.mjs';
+import { openCrownOfWinterWitness, surveyCrownOfWinter } from '../../src/frostbound/s8-crown-of-winter.mjs';
 
 const adjacent = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
@@ -65,4 +66,45 @@ test('Frozen Worldwyrm ice ribs connect original caps to a visible upper spine',
     results.push({ seed, origin: plan.origin, high, cells, footings: plan.footings.length, upperOwners, upperBytes, ...walk });
   }
   console.log('FROSTBOUND FROZEN WORLDWYRMS ' + JSON.stringify(results));
+});
+
+test('the Crown of Winter leaves an open White Expanse approach under seven rooted pinnacles', () => {
+  const results = [];
+  for (const [seed, site, cells, tipY] of [[179, { x: 95, z: 611, turn: 2 }, 113, 18],
+    [42, { x: 104, z: 611, turn: 2 }, 159, 20], [10301, { x: 113, z: 611, turn: 0 }, 161, 23]]) {
+    const terrain = new FrostboundSixRegionsCandidate(seed), plan = surveyCrownOfWinter(terrain, site);
+    assert.equal(plan?.cells.length, cells);
+    assert.equal(plan.footings.length, 21);
+    assert.equal(plan.tip[1], tipY);
+    const world = openCrownOfWinterWitness(terrain, plan), owners = new Map();
+    assert.equal(new Set(plan.cells.map(cell => worldKey(...cell.slice(0, 3)))).size, cells);
+    for (const [x, y, z, id] of plan.cells) {
+      assert.equal(terrain.get(x, y, z), BLOCK.AIR);
+      assert.equal(world.get(x, y, z), id);
+      const a = Math.floor(x / 16), b = Math.floor(z / 16), section = runtimeSectionForY(y);
+      owners.set(runtimeMeshKey(a, b, section), [a, b, section]);
+    }
+    for (const [x, y, z] of plan.footings) {
+      assert.equal(world.get(x, y, z), terrain.get(x, y, z));
+      assert.notEqual(world.get(x, y + 1, z), BLOCK.AIR);
+    }
+    const [x, y, z] = plan.tip;
+    assert.equal(world.get(x, y, z), 279);
+    assert.deepEqual(raycast(world, [x + .5, y + 3, z + .5], [0, -1, 0], 5)?.hit, plan.tip);
+    assert.equal(surveyCrownOfWinter(terrain, { ...site, reservedAt: (a, b, c) => a === x && b === y && c === z }), null);
+    assert.deepEqual(inspectFrostboundFormationWalk(terrain, plan), { forward: 157, reverse: 157 });
+    let upperOwners = 0, upperBytes = 0;
+    for (const [key, coords] of owners) {
+      const mesh = meshChunk(world, ...coords);
+      assert.notDeepEqual(mesh, meshChunk(terrain, ...coords));
+      if (coords[2] > 0) {
+        assert.ok(world.upperNaturalOccupied(key) && mesh.byteLength <= UPPER_SECTION_BYTES);
+        upperOwners++;
+        upperBytes += mesh.byteLength;
+      }
+    }
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, origin: plan.origin, tip: plan.tip, cells, footings: plan.footings.length, upperOwners, upperBytes });
+  }
+  console.log('FROSTBOUND CROWNS OF WINTER ' + JSON.stringify(results));
 });

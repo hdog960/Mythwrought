@@ -10,29 +10,34 @@ import { surveyGlacierArch } from '../../src/frostbound/s5-glacier-arch.mjs';
 import { surveyGlacierBridge } from '../../src/frostbound/s7-glacier-bridge.mjs';
 import { surveyWhisperingStones } from '../../src/frostbound/s6-whispering-stones.mjs';
 import { surveyFrozenWorldwyrm } from '../../src/frostbound/s8-frozen-worldwyrm.mjs';
+import { surveyCrownOfWinter } from '../../src/frostbound/s8-crown-of-winter.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
-const root = process.cwd(), seed = 179, x = -97, z = 364, axis = 'z';
+const root = process.cwd(), x = -97, z = 364, axis = 'z';
 const gameplay = process.argv.includes('--bridge-gameplay');
 const bridge = gameplay || process.argv.includes('--bridge'), stones = process.argv.includes('--stones');
 const worldwyrm = process.argv.includes('--worldwyrm');
-assert.ok([bridge, stones, worldwyrm].filter(Boolean).length <= 1, 'Choose one Frostbound formation');
-const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : worldwyrm ? 'frozen-worldwyrm' : 'glacier-arch';
+const crown = process.argv.includes('--crown');
+assert.ok([bridge, stones, worldwyrm, crown].filter(Boolean).length <= 1, 'Choose one Frostbound formation');
+const seed = crown ? 42 : 179, alongZ = bridge || crown;
+const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : worldwyrm ? 'frozen-worldwyrm' :
+  crown ? 'crown-of-winter' : 'glacier-arch';
 const site = { x: -154, z: 332, axis: 'z', span: 9 };
 const stonesSite = { x: 155, z: 481, axis: 'x' };
 const worldwyrmSite = { x: -137, z: 340, axis: 'x' };
+const crownSite = { x: 104, z: 611, turn: 2 };
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', gameplay ? 'frostbound-s11-bridge-gameplay' : bridge ? 'frostbound-s7-bridge' :
-  stones ? 'frostbound-s6-stones' : worldwyrm ? 'frostbound-s8-worldwyrm' : 'frostbound-s5-arch');
+  stones ? 'frostbound-s6-stones' : worldwyrm ? 'frostbound-s8-worldwyrm' : crown ? 'frostbound-s8-crown' : 'frostbound-s5-arch');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
 const formation = bridge ? surveyGlacierBridge(terrain, site) :
   stones ? surveyWhisperingStones(terrain, stonesSite) :
-  worldwyrm ? surveyFrozenWorldwyrm(terrain, worldwyrmSite) : surveyGlacierArch(terrain, x, z, axis);
-assert.equal(formation.cells.length, bridge ? 33 : stones ? 26 : worldwyrm ? 255 : 44);
+  worldwyrm ? surveyFrozenWorldwyrm(terrain, worldwyrmSite) : crown ? surveyCrownOfWinter(terrain, crownSite) : surveyGlacierArch(terrain, x, z, axis);
+assert.equal(formation.cells.length, bridge ? 33 : stones ? 26 : worldwyrm ? 255 : crown ? 159 : 44);
 const start = formation.route[bridge ? 1 : 0], endPoint = formation.route.at(-1);
 const targetCell = bridge ? [site.x, formation.origin[1], site.z + Math.ceil(site.span / 2)] :
   stones ? formation.cells.find(row => row[3] === 276).slice(0, 3) : worldwyrm ?
-  [worldwyrmSite.x + 1, formation.origin[1] + 11, worldwyrmSite.z] : [x, formation.origin[1] + 7, z];
+  [worldwyrmSite.x + 1, formation.origin[1] + 11, worldwyrmSite.z] : crown ? formation.tip : [x, formation.origin[1] + 7, z];
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 const injected = "import { FrostboundSixRegionsCandidate } from './frostbound/s4-silverwood-barrens.mjs';\n" +
@@ -40,12 +45,14 @@ const injected = "import { FrostboundSixRegionsCandidate } from './frostbound/s4
   "import { surveyGlacierBridge } from './frostbound/s7-glacier-bridge.mjs';\n" +
   "import { surveyWhisperingStones } from './frostbound/s6-whispering-stones.mjs';\n" +
   "import { surveyFrozenWorldwyrm } from './frostbound/s8-frozen-worldwyrm.mjs';\n" +
+  "import { surveyCrownOfWinter } from './frostbound/s8-crown-of-winter.mjs';\n" +
   "import { VoxelWorld as IceVoxelWorld } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('${mode}')){
       const terrain=new FrostboundSixRegionsCandidate(${seed});
       const formation=${bridge ? `surveyGlacierBridge(terrain,${JSON.stringify(site)})` : stones ?
         `surveyWhisperingStones(terrain,${JSON.stringify(stonesSite)})` : worldwyrm ?
-        `surveyFrozenWorldwyrm(terrain,${JSON.stringify(worldwyrmSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
+        `surveyFrozenWorldwyrm(terrain,${JSON.stringify(worldwyrmSite)})` : crown ?
+        `surveyCrownOfWinter(terrain,${JSON.stringify(crownSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
       const witness=openFrostboundIceFormationWitness(terrain,formation);
       storageReadOnly=true;
       return new Pack2LiveWorld(${gameplay}?Object.create(witness,{
@@ -75,7 +82,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = bridge || worldwyrm ? { width: 640, height: 300 } : { width: 844, height: 390 };
+  const viewport = alongZ || worldwyrm ? { width: 640, height: 300 } : { width: 844, height: 390 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await context.newPage(), errors = [], diagnostics = new Set();
   page.on('pageerror', error => errors.push(error.message));
@@ -85,13 +92,13 @@ try {
   await page.goto('http://127.0.0.1:' + server.address().port + '/?' + mode + '=1');
   await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
-  const fence = await page.evaluate(({ start, bridge, worldwyrm }) => {
+  const fence = await page.evaluate(({ start, bridge, worldwyrm, alongZ }) => {
     const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
     const frame = Number(canvas.dataset.renderedFrames ?? 0);
     api.teleportCave(...start);
-    api.setOrientation(bridge ? 0 : Math.PI / 2, bridge ? -.20 : worldwyrm ? .38 : .09);
+    api.setOrientation(alongZ ? 0 : Math.PI / 2, bridge ? -.20 : worldwyrm ? .38 : alongZ ? .28 : .09);
     return frame;
-  }, { start, bridge, worldwyrm });
+  }, { start, bridge, worldwyrm, alongZ });
   const ready = await page.waitForFunction(({ start: [x, , z], fence }) => {
     const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
     return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
@@ -105,11 +112,11 @@ try {
   async function walk(key, target, feet, returning = false) {
     await page.keyboard.down(key);
     try {
-      const result = await page.waitForFunction(({ target, feet, returning, bridge }) => {
+      const result = await page.waitForFunction(({ target, feet, returning, alongZ }) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
-        const along = bridge ? pose.z : pose.x;
-        return (bridge || pose.onGround && Math.abs(pose.feet - feet) < .12) && (returning ? along <= target : along >= target);
-      }, { target, feet, returning, bridge }, { timeout: bridge || worldwyrm ? 75000 : 20000, polling: 'raf' });
+        const along = alongZ ? pose.z : pose.x;
+        return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (returning ? along <= target : along >= target);
+      }, { target, feet, returning, alongZ }, { timeout: alongZ || worldwyrm ? 75000 : 20000, polling: 'raf' });
       await result.dispose();
     } catch (error) {
       throw new Error('Glacier walk stopped at ' + JSON.stringify(await pose()) +
@@ -117,7 +124,7 @@ try {
     } finally {
       await page.keyboard.up(key);
     }
-    if (bridge) {
+    if (alongZ) {
       const landed = await page.waitForFunction(feet => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         return pose.onGround && Math.abs(pose.feet - feet) < .12;
@@ -131,8 +138,8 @@ try {
     await walk('w', targetCell[2] + .4, formation.origin[1] + 1);
     deckSha256 = digest(await page.screenshot({ path: resolve(out, 'deck.png') }));
   }
-  const end = await walk('w', bridge ? endPoint[2] + .4 : stones || worldwyrm ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
-  const returned = await walk('s', bridge ? before.z - .02 : before.x + .35, start[1], true);
+  const end = await walk('w', alongZ ? endPoint[2] + .4 : stones || worldwyrm ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
+  const returned = await walk('s', alongZ ? before.z - .02 : before.x + .35, start[1], true);
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
   const state = await page.evaluate(point => {
     const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
@@ -142,10 +149,10 @@ try {
       error: canvas.getContext('webgl2').getError(),
       worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
   }, targetCell);
-  assert.equal(state.targetId, bridge ? 275 : 276);
+  assert.equal(state.targetId, bridge ? 275 : crown ? 279 : 276);
   assert.equal(state.error, 0);
   assert.ok(state.owners <= 25);
-  if (worldwyrm) {
+  if (worldwyrm || crown) {
     const [x, y, z] = targetCell, key = runtimeMeshKey(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y));
     assert.ok(state.chunks.includes(key) && state.upperOwners > 0 && state.upperOwners <= 8);
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
