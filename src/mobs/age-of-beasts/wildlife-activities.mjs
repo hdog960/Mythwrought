@@ -1,5 +1,6 @@
 // Candidate-only physical wildlife activities. Existing movement and world
 // owners stay authoritative; no new blocks, pollination rewards or save keys.
+import {planBodyVolume} from './body-contract.mjs';
 import {expansionSupport} from './environment-support.mjs';
 import {MOUNTAIN_V8_MATERIAL as M} from '../../manual-biomes/mountain-v8-materials.mjs';
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
@@ -22,6 +23,23 @@ export function shelteredAt(query,p,body){
   if(expansionSupport(query,at,body,'ceiling'))return true;
  }
  return false;
+}
+const emergenceIds=new Set(['dune-serpent','rime-widow','burrowing-horror']);
+// A physical exit is sampled along a supported corridor, never an excavation
+// or teleport. Revalidate against actual geometry and source each tick.
+function refugeExit(actor,q,view,target,revision){
+ const p=actor.position,b=actor.species.body,dx=target.position[0]-p[0],dz=target.position[2]-p[2],n=Math.hypot(dx,dz);
+ if(n<.01)return null;
+ const dirs=[[dx/n,dz/n],[1,0],[-1,0],[0,1],[0,-1]];
+ for(const [x,z] of dirs){
+  for(let i=1;i<=16;i++){
+   const at=[p[0]+x*i*.25,p[1],p[2]+z*i*.25],env=q.environment(at),plan=planBodyVolume(at,b);
+   if(!plan||env?.biome!==actor.candidate.requirement.biome||env.hazard!==false||
+     !expansionSupport(q,at,b,'ground')||plan.cells.some(c=>view.materialAt(c.x,c.y,c.z)===undefined))break;
+   if(!shelteredAt(q,at,b)&&q.revision()===revision&&view.revision()===revision)return at;
+  }
+ }
+ return null;
 }
 function flowerAt(view,cell){
  if(!Array.isArray(cell)||cell.length!==3||!cell.every(Number.isSafeInteger))return null;
@@ -52,6 +70,10 @@ export function observeWildlife(actor,query,view,{goal,flowerCell,threatVisible,
  const hostile=r.classification==='hostile';
  if(hostile&&targetVisible){
   if(actor.refugeState==='concealed'||actor.refugeState==='emerging'){
+   if(emergenceIds.has(r.id)){
+    const exit=refugeExit(actor,query,view,target,revision);
+    return exit?{action:'emerge-walk',destination:exit}:{action:'shelter-rest',destination:null};
+   }
    return {action:'emerge-walk',destination:safeGoal?goal:target.position};
   }
   return null;
@@ -71,7 +93,9 @@ export function settleWildlife(actor,query,view,activity,revision,commitPollinat
   actor.refugeState='concealed';actor.motionMode='shelter';return true;
  }
  if(activity.action==='emerge-walk'){
-  actor.refugeState=shelteredAt(query,p,b)?'emerging':'exposed';return true;
+  if(emergenceIds.has(actor.species.id)&&!expansionSupport(query,p,b,'ground'))return false;
+  actor.refugeState=shelteredAt(query,p,b)?'emerging':'exposed';
+  if(emergenceIds.has(actor.species.id))actor.motionMode='emerge';return true;
  }
  if(activity.action==='flower-contact'){
   const f=flowerAt(view,activity.flower);

@@ -18,7 +18,7 @@ test('three autonomous birds fly and return to actual supported ground without a
  for(const [id,biome,y,get] of [
  ['meadowlark','meadow',-2,(x,y,z)=>y===-3?BLOCK.GRASS:BLOCK.AIR],
  ['ptarmigan','snow',-2,(x,y,z)=>y===-3?M.snow:BLOCK.AIR],
- ['golden-eagle','alpine',11,(x,y,z)=>y===10&&x<=2?BLOCK.STONE:BLOCK.AIR]]){
+ ['golden-eagle','alpine',11,(x,y,z)=>y===10&&x<=1?BLOCK.STONE:BLOCK.AIR]]){
   const v=fixture(biome,get),f=createBeastEngineFixture(v),p=[.5,y,.5],c=cat.get(id),born=spawn(f,id,p);assert.ok(born,id);
   let air=0,rest=0,returned=false,peak=y;
   for(let i=0;i<120;i++){
