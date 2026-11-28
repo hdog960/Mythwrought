@@ -22,6 +22,7 @@ import {stepTimedControl} from '../devices48/timed-control-v1.mjs';
 const NETWORK_ORIGIN='4a83ff51c838a02858dd9fceae980dd3268a573e';
 const RECEIPT='resonance-network36-delivery-circuit-v1';
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
+function freezeFrame(value){if(value&&typeof value==='object'){for(const child of Object.values(value))freezeFrame(child);Object.freeze(value);}return value;}
 const point=a=>Array.isArray(a)&&a.length===3&&a.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=1000000)&&physicalCellY(a[1]);
 const pos=(id,a)=>{if(!point(a))throw Error('invalid physical fixture anchor');return {id,x:a[0],y:a[1],z:a[2],loaded:true}};
 const validStore=s=>s&&typeof s.id==='string'&&s.id.length>0&&s.id.length<=64&&point(s.anchor)&&['capacity','charge','inputRate','outputRate'].every(k=>nat(s[k]))&&s.charge<=s.capacity;
@@ -173,7 +174,11 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
    const requested=requests.reduce((n,r)=>n+r.requested,0);
    const metrics=Object.freeze({produced:allocation.totals.produced+disconnectedAvailable,connectedProduction:allocation.totals.produced,used:delivered.total,stored:newCharge,missing:requested-delivered.total,discharged:allocation.totals.drawn,charged:allocation.totals.charged,unused:allocation.totals.unused+disconnectedAvailable});
    if(metrics.produced+metrics.discharged!==metrics.used+metrics.charged+metrics.unused||metrics.missing<0)throw Error('whole circuit energy imbalance');
-   const result=Object.freeze({tick,metrics,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
+   const motionEnergy=Object.freeze([...nextMotions].map(([id,m])=>{
+     const delivered=states.find(s=>s.id===id).granted,displacement=Math.abs(m.position-motions.get(id).position);
+     return Object.freeze({id,delivered,displacement,actuating:displacement>0?delivered:0,reserved:displacement===0?delivered:0,status:m.status});
+   }));
+   const result=freezeFrame({tick,metrics,motionEnergy,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
    // Commit only after all validations and conservation checks succeed.
    batteries=updated;previous=current;ledger=nextLedger;motions=nextMotions;controlFrame=nextControl;poweredHistory=nextPowered;lines=settled.map(s=>s.next);nextTick=tick+1;return result;
  }});

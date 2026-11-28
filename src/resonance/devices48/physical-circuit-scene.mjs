@@ -113,10 +113,12 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
  const names=new Set(all.map(o=>o.id));
  if(names.size!==all.length)throw Error('duplicate scene object');
  const circuit=createStarterCircuit({seed,generators:gs,lamps:ls,machines:ms,stores:ss,resourceLines:lines,poweredControls:controls});
- let frame=null;
+ let frame=null,geometryCache=null,geometryFrame=undefined,geometryBuilds=0,meshCellVisits=0,stepping=false;
+ const sectionKey=at=>[Math.floor(at[0]/CHUNK_SIZE),Math.floor(at[2]/CHUNK_SIZE),runtimeSectionForY(at[1])].join(',');
  const byId=new Map(objects.map(o=>[o.id,o]));
  function geometry(){
-   const data=new Map();
+   if(geometryCache&&geometryFrame===frame)return geometryCache;
+   const data=new Map(),sections=new Map();
    for(const o of objects){
      const position=frame?.motions.find(m=>m.id===o.id)?.position??0;
      for(let i=0;i<o.shapes.length;i++){
@@ -127,20 +129,25 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
        const color=i===0&&o.kind!=='assembly'?colors.metal:powered?colors.active:state?.mode==='stopped'?colors.low:colors.dark;
        for(const at of cellsOf(b)){
          const k=at.join(',');let entry=data.get(k);
-         if(!entry){entry={at,id:o.id,boxes:[],parts:[]};data.set(k,entry);}
+         if(!entry){entry={at,id:o.id,boxes:[],parts:[]};data.set(k,entry);const section=sectionKey(at);if(!sections.has(section))sections.set(section,[]);sections.get(section).push(entry);}
          if(entry.id!==o.id)throw Error('physical scene overlap');
          const local=clip(b,at);entry.boxes.push(local);entry.parts.push({b:local.map((v,i)=>v+at[i%3]),color});
        }
      }
    }
-   return data;
+   geometryBuilds++;geometryFrame=frame;geometryCache={data,sections};
+   return geometryCache;
  }
  const api=Object.freeze({
    step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null,environment={}}={}){
+     if(stepping)throw Error('reentrant physical tick');stepping=true;
+     try{
      if(typeof operator!=='boolean'||!desired||typeof desired!=='object'||Array.isArray(desired)||Object.keys(desired).some(k=>!ms.some(m=>m.id===k))||Object.values(desired).some(v=>v!==0&&v!==1))throw Error('invalid physical scene input');
      if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!gs.some(g=>g.id===k&&['waterwheel','windmill'].includes(g.model))))throw Error('unknown mechanical observation');
      const body=actorBounds(currentActor),observations=Object.create(null),commands=Object.create(null),inactiveEndpoints=[],resourceClearance=Object.create(null),poweredInputs=Object.create(null);
-     const available=o=>worldClear(world,o.anchor,isResident);
+     const checked=new Map();
+     const clearCell=at=>{const k=at.join(',');if(!checked.has(k))checked.set(k,worldClear(world,at,isResident));return checked.get(k);};
+     const available=o=>clearCell(o.anchor);
      const center=body?[0,1,2].map(i=>(body[i]+body[i+3])/2):null;
      let pressedId=null;
      if(timerRay!==null){
@@ -167,28 +174,29 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      }
      for(const g of gs){
        if(g.model==='crystal'){const s=sources.find(s=>s.id===g.id);const e=observeResidentCrystal(base,s,tick,isResident);if(e&&world.get(...g.anchor)===BLOCK.CRYSTAL)observations[g.id]=e;}
-       else if(g.model==='hand')observations[g.id]={operator:operator&&worldClear(world,g.anchor,isResident)};
-       else if(Object.hasOwn(environment,g.id)&&worldClear(world,g.anchor,isResident)){
+       else if(g.model==='hand')observations[g.id]={operator:operator&&clearCell(g.anchor)};
+       else if(Object.hasOwn(environment,g.id)&&clearCell(g.anchor)){
          // The envelope is an explicit fixture observation, not a live weather/liquid source.
          observations[g.id]=environment[g.id];
        }
      }
      for(const m of ms){
        const o=byId.get(m.id);
-       const clear=o.swept.every(at=>worldClear(world,at,isResident)&&(!body||!intersect(body,bounds(at))));
+       const clear=o.swept.every(at=>clearCell(at)&&(!body||!intersect(body,bounds(at))));
        commands[m.id]={desired:Object.hasOwn(desired,m.id)?desired[m.id]:(frame?.motions.find(s=>s.id===m.id)?.desired??0),clearance:clear};
      }
      // A removed/obstructed channel breaks the actual network, not just the picture.
-     const connected=cs.filter(c=>worldClear(world,[c.x,c.y,c.z],isResident));
-     const activeTransmitters=tx.filter(t=>worldClear(world,[t.x,t.y,t.z],isResident));
+     const connected=cs.filter(c=>clearCell([c.x,c.y,c.z]));
+     const activeTransmitters=tx.filter(t=>clearCell([t.x,t.y,t.z]));
      frame=circuit.step({tick,channels:connected,transmitters:activeTransmitters,observations,commands,resourceClearance,poweredInputs,inactiveEndpoints});
      return frame;
+     }finally{stepping=false;}
    },
    meshSection(cx,cz,section){
      if(![cx,cz,section].every(Number.isSafeInteger))throw Error('invalid section');
      const out=[];
-     for(const e of geometry().values()){
-       if(Math.floor(e.at[0]/CHUNK_SIZE)!==cx||Math.floor(e.at[2]/CHUNK_SIZE)!==cz||runtimeSectionForY(e.at[1])!==section)continue;
+     for(const e of geometry().sections.get([cx,cz,section].join(','))??[]){
+       meshCellVisits++;
        if(!worldClear(world,e.at,isResident))continue;
        for(const part of e.parts){emitBox(out,part.b,part.color);if(out.length>12000*9)throw Error('scene mesh budget');}
      }
@@ -196,14 +204,15 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    },
    inspect(eye,direction,limit=6){
      if(!Number.isFinite(limit)||limit<0||limit>6)throw Error('invalid inspection reach');
-     const data=geometry();
+     const {data}=geometry();
      const hit=raycastShapes(eye,direction,(x,y,z)=>isResident(x,y,z)!==true?FULL_CUBE:data.get([x,y,z].join(','))??null,limit);
      if(!hit||isResident(...hit.cell)!==true)return null;
      const entry=data.get(hit.cell.join(',')),terrain=raycast(world,eye,direction,limit);
-     if(!entry||terrain&&terrain.distance<=hit.distance+1e-8)return null;
+     if(!entry||!worldClear(world,entry.at,isResident)||terrain&&terrain.distance<=hit.distance+1e-8)return null;
      return Object.freeze({id:entry.id,kind:byId.get(entry.id).kind,cell:Object.freeze([...hit.cell]),distance:hit.distance,delivered:frame?.receipt.grants.find(g=>g.id===entry.id)?.delivered??0,resource:frame?.resources.find(r=>lines.some(l=>l.id===r.id&&(l.collector.id===entry.id||l.processor.id===entry.id)))??null,control:frame?.poweredControls.find(c=>c.id===entry.id)??null,state:frame?.states.find(s=>s.id===entry.id)??null,motion:frame?.motions.find(s=>s.id===entry.id)??null});
    },
    status(){return frame?.metrics??null;},
+   diagnostics(){return Object.freeze({geometryBuilds,meshCellVisits,cachedCells:geometryCache?.data.size??0,cachedSections:geometryCache?.sections.size??0});},
    mechanismGeometry(){
      // Immutable actual pose and shape data for a future movement-owned commit.
      // This is not a clearance receipt or a player displacement authorization.
@@ -212,7 +221,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
        return Object.freeze({id:o.id,kind:o.kind,axis:o.axis,position,tick:frame?.tick??null,boxes:Object.freeze(o.shapes.map(b=>Object.freeze(shift(b,o.anchor,o.axis,position)))),productionBound:false});
      }));
    },
-   machineBodyFits(body){const data=geometry();return inspectBodyFit(actorBounds(body),(x,y,z)=>data.get([x,y,z].join(','))??null).fits;},
+   machineBodyFits(body){const {data}=geometry();return inspectBodyFit(actorBounds(body),(x,y,z)=>data.get([x,y,z].join(','))??null).fits;},
    productionBound:false
  });
  return api;
