@@ -55,3 +55,18 @@ test('actual ladder top disengages without carrying ascent momentum',()=>{
  assert.ok(frames<180);assert.equal(p.vY,0);
  const y=p.feet;stepPlayer(world,p,{},dt);assert.ok(p.feet<y);
 });
+
+test('actual staged ladder all four rotations and resident-owner unload',()=>{
+ for(let orientation=0;orientation<4;orientation++){
+  const placement={sceneId:'scene36:ladder-assembly',anchor:[0,100,0],orientation};
+  const obj=describeCandidateObject(179,placement),world=new VoxelWorld(179);
+  for(const cell of obj.supports)assert.equal(world.set(...cell,BLOCK.STONE),true);
+  const scene=createCandidateScene(179,'physics-rotated-'+orientation,[placement],{storage:{getItem:()=>null,setItem:()=>{}},blockAt:(...c)=>world.get(...c)!==BLOCK.AIR,voxelPick:()=>null});
+  const [dx,dz]=[[0,-.20],[.20,0],[0,.20],[-.20,0]][orientation];
+  let resident=true;world.stagedNonblockClimb=p=>resident&&scene.climbableAt(p);world.stagedNonblockCollision=b=>resident&&scene.bodyIntersects(b);
+  const p=actor({x:.5+dx,z:.5+dz,feet:100.1});
+  assert.equal(scene.climbableAt(p),true);assert.equal(collides(world,p.x,p.feet,p.z),false);
+  stepPlayer(world,p,{forward:1},dt);assert.equal(p.vY,2);
+  resident=false;const feet=p.feet;stepPlayer(world,p,{},dt);assert.ok(p.feet<feet&&p.vY<0);
+ }
+});

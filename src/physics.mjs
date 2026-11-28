@@ -12,25 +12,46 @@ import {WATER_CANDIDATE_ID,parseWaterCell,waterSurfaceHeight} from './block-pack
 export const WALK_SPEED=4.25;
 export const SWIM_SPEED=2.6;
 const SWIM_THRESHOLD=.35, SWIM_ASCENT=2.4, SWIM_DESCENT=-1.8;
-// Center-column immersion, measured against the actual sloped fluid surface.
-// No fluid propagation, save mutation or invented state for missing cells.
-// Only the existing owner reader is consulted; dry legacy worlds cost no queries.
-export function waterImmersion(world,p){
-  if(typeof world?.getPack2State!=='function')return 0;
-  const x=Math.floor(p.x),z=Math.floor(p.z),top=p.feet+BODY_HEIGHT;
-  const bottom=Math.floor(p.feet);
-  if(![x,z,bottom].every(Number.isSafeInteger))return 0;
-  let submerged=0;
+// Integrate the original water prism over the actual rectangular body footprint.
+// Original fluid surface is affine along one horizontal axis, so integrating
+// the positive part of a linear height is exact (no corner-sample bias).
+function positiveMean(a,b){
+ if(a>=0&&b>=0)return (a+b)*.5;
+ if(a<=0&&b<=0)return 0;
+ const hi=Math.max(a,b);return hi*hi/(2*Math.abs(a-b));
+}
+function waterFraction(world,p,base,height){
+ if(typeof world?.getPack2State!=='function')return 0;
+ if(![p.x,p.z,base,height].every(Number.isFinite)||height<=0)return 0;
+ const x0=p.x-BODY_RADIUS,x1=p.x+BODY_RADIUS,z0=p.z-BODY_RADIUS,z1=p.z+BODY_RADIUS;
+ const minX=Math.floor(x0),maxX=Math.floor(x1),minZ=Math.floor(z0),maxZ=Math.floor(z1),bottom=Math.floor(base),top=base+height;
+ if(![minX,maxX,minZ,maxZ,bottom,Math.floor(top)].every(Number.isSafeInteger)||maxX-minX>1||maxZ-minZ>1)return 0;
+ let volume=0;
+ for(let ix=0;ix<=maxX-minX;ix++)for(let iz=0;iz<=maxZ-minZ;iz++){
+  const x=minX+ix,z=minZ+iz;
+  const left=Math.max(x0,x)-x,right=Math.min(x1,x+1)-x,back=Math.max(z0,z)-z,front=Math.min(z1,z+1)-z;
+  const area=(right-left)*(front-back);
+  if(area<=0)continue;
   for(let offset=0;offset<3;offset++){
-    const y=bottom+offset;
-    if(y>=top)break;
-    const raw=world.getPack2State(x,y,z);
-    if(raw?.id!==WATER_CANDIDATE_ID)continue;
-    const cell=parseWaterCell(raw);
-    const surface=y+waterSurfaceHeight(cell,p.x-x,p.z-z);
-    submerged+=Math.max(0,Math.min(top,surface)-Math.max(p.feet,y));
+   const y=bottom+offset;
+   if(y>=top)break;
+   const raw=world.getPack2State(x,y,z);
+   if(raw?.id!==WATER_CANDIDATE_ID)continue;
+   const cell=parseWaterCell(raw),lo=Math.max(base,y),hi=Math.min(top,y+1);
+   if(hi<=lo)continue;
+   const a=y+waterSurfaceHeight(cell,left,back),b=y+waterSurfaceHeight(cell,right,front);
+   volume+=area*(positiveMean(a-lo,b-lo)-positiveMean(a-hi,b-hi));
   }
-  return Math.max(0,Math.min(1,submerged/BODY_HEIGHT));
+ }
+ const fraction=volume/((2*BODY_RADIUS)**2*height);
+ return fraction>1-1e-12?1:Math.max(0,Math.min(1,fraction));
+}
+export function waterImmersion(world,p){
+ return waterFraction(world,p,p.feet,BODY_HEIGHT);
+}
+// Read-only occupancy of the uppermost 0.28 body units; no breathing mechanics.
+export function waterHeadImmersion(world,p){
+ return waterFraction(world,p,p.feet+BODY_HEIGHT-.28,.28);
 }
 export const GRAVITY=19.6;
 export const JUMP_VELOCITY=7.2;

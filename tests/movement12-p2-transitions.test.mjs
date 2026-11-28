@@ -21,11 +21,12 @@ function room(mode='all',wall=false){
  return world;
 }
 test('actual world: horizontal water entry and exit update forces in same substep',()=>{
- const a=actor({x:.99,vX:3,vY:-20,yaw:Math.PI/2});
- const b=actor({x:.99,vX:3,yaw:Math.PI/2});
+ const a=actor({x:.90,vX:3,vY:-20,yaw:Math.PI/2});
+ const b=actor({x:1.07,vX:3,yaw:Math.PI/2});
  const entry=room('right'),exit=room('left');
+ assert.ok(waterImmersion(entry,a)<.35&&waterImmersion(exit,b)>=.35);
  stepPlayer(entry,a,{forward:1},dt);stepPlayer(exit,b,{forward:1},dt);
- assert.ok(a.x>1&&a.vY>=-4);assert.ok(b.x>1&&b.vY<0);
+ assert.ok(a.x>.916&&a.vY>=-4);assert.ok(b.x>1.084&&b.vY<0);
  assert.equal(collides(entry,a.x,a.feet,a.z),false);
  assert.equal(collides(exit,b.x,b.feet,b.z),false);
 });
