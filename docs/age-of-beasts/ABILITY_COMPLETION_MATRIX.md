@@ -10,7 +10,7 @@ Native isolated pursuit, flanking, leap, guarded attack; species-level validatio
 | Bison | herd, grazing, defense | Peer-based herd and actual grass grazing native PASS session15; live integration pending |
 | Badger | forage, burrow | Existing refuge execution and autonomous shelter search authored; session29 native/live pending; excavation not authorized |
 | Meadowlark | flight, forage, landing | Supported landing and threat takeoff native PASS session19; live pending |
-| Honeybee | flight, pollination, hive | Physical blossom contact and pollen transfer native PASS session19; autonomous actual blossom selection authored session29; native, hive/live pending |
+| Honeybee | flight, pollination, hive | Physical blossom contact and pollen transfer native PASS session19; autonomous actual blossom selection native PASS session29; hive/live pending |
 | Golden Antelope | evasion, herd | Incomplete |
 | Werewolf | pursuit, claw | Incomplete |
 | Scarefiend | disguise, awakening, ambush | Original-engine physical disguise and 12-tick target-bound awakening and ambush damage native PASS session28; live and visual pose pending |
@@ -47,7 +47,7 @@ Native isolated charge, heavy melee, night flight.
 | Yeti | charge, heavy-melee, ice-projectile | Charge qualified; ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
 | Ice Golem | heavy-melee | Incomplete |
 | Rime Widow | crawl, concealment, freezing-venom | Incomplete |
-| Blizzard Drake | flight, swoop, freezing-breath | Incomplete |
+| Blizzard Drake | flight, swoop, freezing-breath | Bounded physical descending swoop through original moveBody authored session30; native/live and freezing breath owner pending |
 | Pale Reaper | stalk, supernatural-combat | Incomplete |
 
 ## forest
@@ -58,7 +58,7 @@ Native isolated jump, flower approach, branch strike, night gate.
 | Unicorn | tame, ground-mount | Original candidate tame and ground mount native PASS session16; physical clearing admission and same-engine mounted control native PASS session26; 10 actual baseline natural admissions PASS session27; live player and persistence pending |
 | Faerie | flight, flower-visit | Physical blossom visit native PASS session19; autonomous blossom selection authored session29; native/live pending |
 | Sproutling | waddle, concealment, rest | Physical refuge and autonomous shelter search authored; session29 native/live pending |
-| Prismwing | flight, flower-visit, rest | Physical blossom visit and hover rest native PASS session19; autonomous blossom selection and physical sunlit clearing authored session29; native/live pending |
+| Prismwing | flight, flower-visit, rest | Physical blossom visit and hover rest native PASS session19; physical sunlit clearing native PASS session29; autonomous selection authored, species-specific native/live pending |
 | Glimmerstag | walk, illumination | Incomplete |
 | Corrupted Treant | branch-attack, root-attack | Prior branch strike native qualified; distinct physical root strike and dense forest gate native PASS session28; live, root animation/effect pending |
 | Nightshade Witch | poison-spell, slow-spell | Incomplete |
@@ -73,14 +73,14 @@ Native isolated charge/aerial pursuit PASS (session12); cliff climb native PASS 
 |---|---|---|
 | Yak | herd, grazing, domestication | Original candidate taming native PASS session16; integrated original-engine taming and mount denial native PASS session26; live pending |
 | Golden Eagle | soar, perch | Physical approach/perch/departure native PASS session17; actual ledge positive/flat negative cases passed session24; corrected unknown-source fixture native PASS session25; live pending |
-| Pika | gather, evasion, shelter | Autonomous physical shelter selection authored session29; native/live and gathering owner pending |
+| Pika | gather, evasion, shelter | Autonomous physical shelter selection native PASS session29; live and gathering owner pending |
 | Skyray | glide, flight | Original movement glide native PASS session17; actual baseline high-elevation admitted Skyrays in session24; unknown-source negative PASS session25; autonomous air movement authored, live pending |
 | Griffin | tame, flight, aerial-mount, defense | Aerial mounting still blocked pending movement owner; candidate tame interface authored |
 | Cyclops | club, rock-projectile | Ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
 | Wyvern | flight, pursuit, venom | Isolated aerial pursuit qualified; venom/live integration pending |
-| Avalanche Beast | charge | Isolated charge qualified; habitat/live integration pending |
+| Avalanche Beast | charge | Isolated charge qualified; physical rocky hillside terrace predicate authored session30; native/live and natural provider coverage pending |
 | Storm Elemental | float, electric-projectile | Ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
-| Cliff Reaver | climb, leap | Isolated wall climb qualified; leap/live integration pending |
+| Cliff Reaver | climb, leap | Isolated wall climb qualified; supported short physical leap through original jump/gravity authored session30; native/live pending |
 
 ## cave
 Native isolated water-only swimming, ceiling traversal and bat roost/departure PASS (session12); guarded ceiling drop/impact native PASS session13; wall reattachment and original-controller hearing native PASS session14.
@@ -116,4 +116,6 @@ Session27: physical colony bat sorties and return, original flight integration w
 
 Session28: Scarefiend awakening, physical strike variant windup and dense forest qualification authored, three new native groups native PASS session28,98/98. Cumulative17 distinct natural baseline species; no full gameplay completion claim.
 
-Session29: autonomous flower search/contact cycle, small wildlife supported escape shelter selection, Prismwing source-known illuminated clearing, three native test groups authored. Existing Unicorn and other fixture gates retained. No natural admission count or full species completion claim pending evidence.
+Session29: autonomous flower search/contact cycle, small wildlife supported escape shelter selection, Prismwing source-known illuminated clearing, three native test groups PASS session29,101/101. Existing Unicorn and other fixture gates retained. No natural admission count or full species completion claim pending evidence.
+
+Session30: physical Blizzard Drake descending swoop, short supported Cliff Reaver leap, and Avalanche Beast rocky slope predicate authored; three native groups pending. No freezing breath effect, wide gap leap, final terrain provider or complete species claim.

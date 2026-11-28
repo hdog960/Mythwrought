@@ -125,6 +125,22 @@ export function readExpansionHabitatFacts(view,point,capability,requirement){
     case 'snow-or-vegetation':result[tag]=floorIs(snow)||(!localMaterials().includes(undefined)&&localMaterials().some(id=>plants.has(id)));break;
     case 'rock-or-sand':result[tag]=floorIs(sand)||(!localMaterials().includes(undefined)&&localMaterials().some(id=>rock.has(id)));break;
     case 'magical-or-dark-forest':result[tag]=env.biome==='forest'&&Number.isFinite(env.light)&&env.light<=.3;break;
+    case 'rocky-slope':{
+     // Baseline rocky hillside: real supported rock at the spawn and at
+     // a second full-footprint terrace of different elevation nearby.
+     let slope=false;
+     if(env.biome==='alpine'&&floorIs(rock)){
+      const d=Math.ceil(body.radius*2+1);
+      for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])for(const dy of [-2,-1,1,2]){
+       const at=[p[0]+dx*d,p[1]+dy,p[2]+dz*d],b=planBodyVolume(at,body)?.bounds;
+       if(!b||!knownVolume(at)||!knownFloor(at)||!expansionSupport(q,at,body,'ground'))continue;
+       let rocky=true;const y=Math.floor(b[1]-.035);
+       for(let x=Math.floor(b[0]+1e-5);x<=Math.floor(b[3]-1e-5);x++)for(let z=Math.floor(b[2]+1e-5);z<=Math.floor(b[5]-1e-5);z++)if(!rock.has(read(x,y,z)))rocky=false;
+       if(rocky)slope=true;
+      }
+     }
+     result[tag]=slope;break;
+    }
     case 'high-elevation':result[tag]=highElevation();break;
     case 'cliff-ledge':case 'perch-site':result[tag]=ledgeSite();break;
     case 'high-meadow':result[tag]=p[1]>=10&&floorIs(new Set([M['alpine-grass']]));break;
