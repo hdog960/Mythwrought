@@ -174,11 +174,13 @@ export function readExpansionHabitatFacts(view,point,capability,requirement){
      }
      result[tag]=env.biome==='forest'&&support('ground')&&known&&directions.size>=2;break;
     }
+    case 'sunlit-clearing':
     case 'clearing':{
      // Conservative forest clearing: real ground and a full body-height
      // ring of clear air with source-known support; no tree deletion.
-     result[tag]=env.biome==='forest'&&support('ground')&&[[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dz])=>{
-      for(let i=1;i<=4;i++){const at=[p[0]+dx*i*.25,p[1],p[2]+dz*i*.25];if(!knownVolume(at)||!knownFloor(at)||!expansionSupport(q,at,body,'ground')||!expansionSupport(q,at,body,'air'))return false;}
+     const atGround=findLanding();
+     result[tag]=env.biome==='forest'&&atGround!==null&&(tag!=='sunlit-clearing'||Number.isFinite(env.light)&&env.light>=.6&&[.5,1,1.5,2,2.5,3].every(d=>{const at=[p[0],p[1]+d,p[2]];return knownVolume(at)&&expansionSupport(q,at,body,'air');}))&&[[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dz])=>{
+      for(let i=1;i<=4;i++){const at=[atGround[0]+dx*i*.25,atGround[1],atGround[2]+dz*i*.25];if(!knownVolume(at)||!knownFloor(at)||!expansionSupport(q,at,body,'ground')||!expansionSupport(q,at,body,'air'))return false;}
       return true;
      });break;
     }

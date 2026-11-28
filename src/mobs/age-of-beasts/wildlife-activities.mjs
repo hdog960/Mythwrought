@@ -5,7 +5,7 @@ import {MOUNTAIN_V8_MATERIAL as M} from '../../manual-biomes/mountain-v8-materia
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const flowers=new Set([M['flower-petal'],M['heather-tip']]);
-const refuges=new Set(['badger','gravehand','dune-serpent','burrowing-horror','sproutling','rime-widow','golden-scarab']);
+const refuges=new Set(['badger','gravehand','dune-serpent','burrowing-horror','sproutling','rime-widow','golden-scarab','pika']);
 export function shallowWade(query,p,body){
  if(!point(p)||!body||!expansionSupport(query,p,body,'ground'))return false;
  const lower=Math.min(.2,body.height*.25),top=body.height*.5;

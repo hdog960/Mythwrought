@@ -8,12 +8,12 @@ Native isolated pursuit, flanking, leap, guarded attack; species-level validatio
 | Species | Approved ability scope | Status |
 |---|---|---|
 | Bison | herd, grazing, defense | Peer-based herd and actual grass grazing native PASS session15; live integration pending |
-| Badger | forage, burrow | Incomplete |
+| Badger | forage, burrow | Existing refuge execution and autonomous shelter search authored; session29 native/live pending; excavation not authorized |
 | Meadowlark | flight, forage, landing | Supported landing and threat takeoff native PASS session19; live pending |
-| Honeybee | flight, pollination, hive | Physical blossom contact and pollen transfer native PASS session19; hive/live pending |
+| Honeybee | flight, pollination, hive | Physical blossom contact and pollen transfer native PASS session19; autonomous actual blossom selection authored session29; native, hive/live pending |
 | Golden Antelope | evasion, herd | Incomplete |
 | Werewolf | pursuit, claw | Incomplete |
-| Scarefiend | disguise, awakening, ambush | Original-engine physical disguise and 12-tick target-bound awakening before ambush authored session28; native/live and visual pose pending |
+| Scarefiend | disguise, awakening, ambush | Original-engine physical disguise and 12-tick target-bound awakening and ambush damage native PASS session28; live and visual pose pending |
 | Headless Knight | sword, heavy-melee | Incomplete |
 | Dire Hound | pack, lunge, bite | Owner-snapshot same-target pack ranks and staggered lunge slots native PASS session20; same-engine isolated damage PASS session21; integrated pack batch session22 admission rejected overlapping bodies; corrected fixture separation and integrated same-engine pack damage native PASS session23; live pending |
 | Gravehand | concealment, emergence, restraint | Physical refuge and emergence traversal native PASS session18; source-known spawn gate native PASS session19; live and restraint owner pending |
@@ -25,11 +25,11 @@ Native isolated pursuit, hop, pincer, night gate.
 |---|---|---|
 | Camel | tame, ground-mount | Original candidate tame/mount/steer/dismount native PASS session16; same-engine mounted control native PASS session26; live player and persistence pending |
 | Jerboa | hop, evasion | Incomplete |
-| Golden Scarab | crawl, concealment | Incomplete |
+| Golden Scarab | crawl, concealment | Physical refuge and autonomous shelter search authored; session29 native/live pending |
 | Oasis Ibis | wade, forage, flight | Supported shallow-water movement native PASS session18; two-sided full-body shoreline search native PASS session20; live pending |
 | Dunewalker | herd, six-legged-walk | Incomplete |
 | Mummy | pursuit, melee | Incomplete |
-| Giant Scorpion | pincers, tail, venom | Prior pincer native qualified; range-specific windup reset and tail strike authored session28; native/live and venom owner pending |
+| Giant Scorpion | pincers, tail, venom | Prior pincer native qualified; range-specific windup reset and tail strike native PASS session28; live and venom owner pending |
 | Dune Serpent | serpentine, ambush, emergence | Incomplete |
 | Mirage Djinn | float, illusion, magic | Incomplete |
 | Sand Colossus | territory, heavy-melee | Home radius and return behavior native PASS session20; live pending |
@@ -56,11 +56,11 @@ Native isolated jump, flower approach, branch strike, night gate.
 | Species | Approved ability scope | Status |
 |---|---|---|
 | Unicorn | tame, ground-mount | Original candidate tame and ground mount native PASS session16; physical clearing admission and same-engine mounted control native PASS session26; 10 actual baseline natural admissions PASS session27; live player and persistence pending |
-| Faerie | flight, flower-visit | Physical blossom visit native PASS session19; live pending |
-| Sproutling | waddle, concealment, rest | Incomplete |
-| Prismwing | flight, flower-visit, rest | Physical blossom visit and hover rest native PASS session19; live pending |
+| Faerie | flight, flower-visit | Physical blossom visit native PASS session19; autonomous blossom selection authored session29; native/live pending |
+| Sproutling | waddle, concealment, rest | Physical refuge and autonomous shelter search authored; session29 native/live pending |
+| Prismwing | flight, flower-visit, rest | Physical blossom visit and hover rest native PASS session19; autonomous blossom selection and physical sunlit clearing authored session29; native/live pending |
 | Glimmerstag | walk, illumination | Incomplete |
-| Corrupted Treant | branch-attack, root-attack | Prior branch strike native qualified; distinct physical root strike and dense forest gate authored session28; native/live, root animation/effect pending |
+| Corrupted Treant | branch-attack, root-attack | Prior branch strike native qualified; distinct physical root strike and dense forest gate native PASS session28; live, root animation/effect pending |
 | Nightshade Witch | poison-spell, slow-spell | Incomplete |
 | Sporebeast | spore-cloud | Incomplete |
 | Chimera | territory, multi-attack | Three guarded timed strikes native PASS session16; home radius/return native PASS session20; live pending |
@@ -73,7 +73,7 @@ Native isolated charge/aerial pursuit PASS (session12); cliff climb native PASS 
 |---|---|---|
 | Yak | herd, grazing, domestication | Original candidate taming native PASS session16; integrated original-engine taming and mount denial native PASS session26; live pending |
 | Golden Eagle | soar, perch | Physical approach/perch/departure native PASS session17; actual ledge positive/flat negative cases passed session24; corrected unknown-source fixture native PASS session25; live pending |
-| Pika | gather, evasion, shelter | Incomplete |
+| Pika | gather, evasion, shelter | Autonomous physical shelter selection authored session29; native/live and gathering owner pending |
 | Skyray | glide, flight | Original movement glide native PASS session17; actual baseline high-elevation admitted Skyrays in session24; unknown-source negative PASS session25; autonomous air movement authored, live pending |
 | Griffin | tame, flight, aerial-mount, defense | Aerial mounting still blocked pending movement owner; candidate tame interface authored |
 | Cyclops | club, rock-projectile | Ranged windup/launch native PASS session17, AV pool fixture impact passed; live pending |
@@ -114,4 +114,6 @@ Session26: integrated original AnimalInteractions with actual MobEngine fixture 
 
 Session27: physical colony bat sorties and return, original flight integration with exact destination control and full-air checks; independent actual forest unicorn and underground water census tests authored. Native PASS session27 95/95; 10 Unicorn admissions across75 columns, zero natural water across8400 cave cells. Prior integrated mount native PASS. No species marked fully complete.
 
-Session28: Scarefiend awakening, physical strike variant windup and dense forest qualification authored, three new native groups pending. Cumulative17 distinct natural baseline species; no full gameplay completion claim.
+Session28: Scarefiend awakening, physical strike variant windup and dense forest qualification authored, three new native groups native PASS session28,98/98. Cumulative17 distinct natural baseline species; no full gameplay completion claim.
+
+Session29: autonomous flower search/contact cycle, small wildlife supported escape shelter selection, Prismwing source-known illuminated clearing, three native test groups authored. Existing Unicorn and other fixture gates retained. No natural admission count or full species completion claim pending evidence.
