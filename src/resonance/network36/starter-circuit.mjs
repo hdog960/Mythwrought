@@ -110,7 +110,8 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
  return Object.freeze({
    pose(){return Object.freeze([...motions.values()]);},
    snapshot(){return encodeCircuitSnapshot({seed,identity,nextTick,stores:batteries.map(b=>({id:b.id,charge:b.charge})),motions:[...motions.values()].map(m=>({id:m.id,position:m.position,desired:m.desired})),carry:[...previous.values()],resources:lines.map(l=>({id:l.id,remaining:l.drops.map(d=>d.id),inputs:l.inputs.map(i=>({id:i.id,units:i.units})),outputUnits:l.outputUnits})),levers:controlFrame?.states.filter(s=>s.kind==='lever').map(s=>({id:s.id,enabled:s.enabled}))??[]});},
-   step({tick,channels=[],transmitters=[],observations={},commands={},controlEvents=[],resourceClearance={},poweredInputs={},inactiveEndpoints=[]}={}){
+   step({tick,channels=[],transmitters=[],observations={},commands={},controlEvents=[],resourceClearance={},poweredInputs={},inactiveEndpoints=[],motionGuard=null,beforeCommit=null}={}){
+   if((motionGuard!==null&&typeof motionGuard!=='function')||(beforeCommit!==null&&typeof beforeCommit!=='function'))throw Error('invalid motion transaction hooks');
    if(tick!==nextTick||!nat(tick+1)||!Array.isArray(channels)||!Array.isArray(transmitters)||!observations||typeof observations!=='object'||Array.isArray(observations))throw Error('invalid or stale tick');
    if(Object.keys(observations).some(id=>!roster.has(id)))throw Error('unknown observation');
    if(!commands||typeof commands!=='object'||Array.isArray(commands)||Object.keys(commands).some(id=>!motions.has(id)))throw Error('unknown machine command');
@@ -216,7 +217,9 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
      const continuous=state.requested>0&&auditGrantContinuity(nextLedger.frames,{deviceId:id,requiredUnits:state.requested}).transitions.at(-1).enabled;
      const cmd=Object.hasOwn(commands,id)?commands[id]:null;
      // Startup/blocked motors reserve energy but never move on an isolated grant.
-     const motion=commandMotion(m,{seed,tick:tick+1,desired:followTargets.has(id)?(followDesired.get(id)??m.desired):(cmd?.desired??m.desired),allocation:{id,mode:continuous&&state.mode==='running'?'running':'stopped'},clearance:cmd?.clearance===true});
+     const input={seed,tick:tick+1,desired:followTargets.has(id)?(followDesired.get(id)??m.desired):(cmd?.desired??m.desired),allocation:{id,mode:continuous&&state.mode==='running'?'running':'stopped'},clearance:cmd?.clearance===true};
+     let motion=commandMotion(m,input);
+     if(motionGuard&&motion.position!==m.position&&motionGuard(motion)!==true)motion=commandMotion(m,{...input,clearance:false});
      nextMotions.set(id,motion);
    }
    const consumed=states.reduce((n,s)=>n+(s.mode==='running'?s.granted:0),0)+settled.reduce((n,s)=>n+s.result.energy,0)+powered.reduce((n,c)=>n+(resourceGrants.get(c.id)??0),0);
@@ -234,6 +237,8 @@ export function createStarterCircuit({seed,generators,lamps,stores=[],machines=[
    if(sourceStatus.reduce((sum,s)=>sum+s.generated,0)!==metrics.produced)throw Error('source status accounting mismatch');
    const result=freezeFrame({tick,metrics,motionEnergy,sources:sourceStatus,productionBound:false,authoritativeWorldDelivery:false,topology,allocation,states,consumed,disconnectedAvailable,receipt:delivered,resources:Object.freeze(settled.map(s=>s.result)),controls:nextControl?.states??Object.freeze([]),poweredControls:Object.freeze(powered.map(c=>Object.freeze({id:c.id,targetId:c.targetId,kind:c.kind,state:nextPowered.get(c.id),targetEnabled:targetEnabled.get(c.targetId),...(c.motionMode==='follow'?{motionDesired:followDesired.get(c.targetId)??null}:{}),delivered:resourceGrants.get(c.id)??0}))),motions:Object.freeze([...nextMotions.values()]),stores:updated.map(s=>Object.freeze({id:s.id,charge:s.charge}))});
    // Commit only after all validations and conservation checks succeed.
-   batteries=updated;previous=current;ledger=nextLedger;motions=nextMotions;controlFrame=nextControl;poweredHistory=nextPowered;lines=settled.map(s=>s.next);nextTick=tick+1;return result;
+   const nextLines=settled.map(s=>s.next);
+   if(beforeCommit)beforeCommit(result);
+   batteries=updated;previous=current;ledger=nextLedger;motions=nextMotions;controlFrame=nextControl;poweredHistory=nextPowered;lines=nextLines;nextTick=tick+1;return result;
  }});
 }

@@ -1,6 +1,7 @@
 // Physical, isolated Resonance scene on actual original VoxelWorld/Pack2LiveWorld.
 // Owns ONLY private machine objects. Never registers a block, writes a save,
-// moves an actor, or mounts a production renderer/collision callback.
+// moves a production actor, or mounts a production renderer/collision callback.
+// Optional explicitly authorized isolated rider transaction moves a fixture actor.
 import {VoxelWorld,BLOCK,raycast,CHUNK_SIZE} from '../../voxel.mjs';
 import {Pack2LiveWorld} from '../../pack2-world.mjs';
 import {physicalCellY,runtimeSectionForY,runtimeMeshKey} from '../../world-height.mjs';
@@ -11,6 +12,7 @@ import {describeGenerator} from '../generation24/index.mjs';
 import {observeResidentCrystal} from '../generation24/world-observation.mjs';
 import {createStarterCircuit} from '../network36/starter-circuit.mjs';
 import {describeCustomAssembly} from './custom-assembly-v1.mjs';
+import {createRiderTransaction} from './rider-transaction-v1.mjs';
 
 const point=a=>Array.isArray(a)&&a.length===3&&a.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1000000)&&physicalCellY(a[1]);
 const id=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_-]{0,47}$/.test(s);
@@ -150,12 +152,14 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
    return geometryCache;
  }
  const api=Object.freeze({
-   step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null,environment={},interaction=null}={}){
+   step({tick,operator=false,desired={},actorBody:currentActor=null,timerRay=null,environment={},interaction=null,rider=null}={}){
      if(stepping)throw Error('reentrant physical tick');stepping=true;
      try{
      if(typeof operator!=='boolean'||!desired||typeof desired!=='object'||Array.isArray(desired)||Object.keys(desired).some(k=>!ms.some(m=>m.id===k))||Object.values(desired).some(v=>v!==0&&v!==1))throw Error('invalid physical scene input');
      if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!gs.some(g=>g.id===k&&['waterwheel','windmill'].includes(g.model))))throw Error('unknown mechanical observation');
-     const body=actorBounds(currentActor),observations=Object.create(null),commands=Object.create(null),inactiveEndpoints=[],resourceClearance=Object.create(null),poweredInputs=Object.create(null);
+     if(rider!==null&&currentActor!==null)throw Error('ambiguous rider body');
+     const riderTx=rider===null?null:createRiderTransaction({world,actor:rider.actor,readAuthority:rider.readAuthority,mechanisms:api.mechanismGeometry(),clearCell:at=>worldClear(world,at,isResident),otherClear:(id,body)=>objects.every(o=>o.id===id||o.swept.every(at=>!intersect(body,bounds(at))))});
+     const body=riderTx?.body??actorBounds(currentActor),observations=Object.create(null),commands=Object.create(null),inactiveEndpoints=[],resourceClearance=Object.create(null),poweredInputs=Object.create(null);
      const checked=new Map();
      const clearCell=at=>{const k=at.join(',');if(!checked.has(k))checked.set(k,worldClear(world,at,isResident));return checked.get(k);};
      const available=o=>clearCell(o.anchor);
@@ -208,7 +212,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      }
      for(const m of ms){
        const o=byId.get(m.id);
-       const clear=o.swept.every(at=>clearCell(at)&&(!body||!intersect(body,bounds(at))));
+       const clear=o.swept.every(at=>clearCell(at)&&(!body||riderTx?.supportId===m.id||!intersect(body,bounds(at))));
        const prior=circuit.pose().find(s=>s.id===m.id)?.desired??0;
        const use=interactionHit?.id===m.id&&interaction?.action==='use';
        commands[m.id]={desired:use?1-prior:Object.hasOwn(desired,m.id)?desired[m.id]:prior,clearance:clear};
@@ -216,7 +220,7 @@ export function createPhysicalCircuitScene({world,isResident,actorBody=null,gene
      // A removed/obstructed channel breaks the actual network, not just the picture.
      const connected=cs.filter(c=>clearCell([c.x,c.y,c.z]));
      const activeTransmitters=tx.filter(t=>clearCell([t.x,t.y,t.z]));
-     frame=circuit.step({tick,channels:connected,transmitters:activeTransmitters,observations,commands,controlEvents,resourceClearance,poweredInputs,inactiveEndpoints});
+     frame=circuit.step({tick,channels:connected,transmitters:activeTransmitters,observations,commands,controlEvents,resourceClearance,poweredInputs,inactiveEndpoints,motionGuard:riderTx?.guard??null,beforeCommit:riderTx?.commit??null});
      return frame;
      }finally{stepping=false;}
    },
