@@ -9,33 +9,41 @@ import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwoo
 import { surveyGlacierArch } from '../../src/frostbound/s5-glacier-arch.mjs';
 import { surveyGlacierBridge } from '../../src/frostbound/s7-glacier-bridge.mjs';
 import { surveyWhisperingStones } from '../../src/frostbound/s6-whispering-stones.mjs';
+import { surveyFrozenWorldwyrm } from '../../src/frostbound/s8-frozen-worldwyrm.mjs';
+import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), seed = 179, x = -97, z = 364, axis = 'z';
 const bridge = process.argv.includes('--bridge'), stones = process.argv.includes('--stones');
-assert.ok(!bridge || !stones, 'Choose one Frostbound formation');
-const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : 'glacier-arch';
+const worldwyrm = process.argv.includes('--worldwyrm');
+assert.ok([bridge, stones, worldwyrm].filter(Boolean).length <= 1, 'Choose one Frostbound formation');
+const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : worldwyrm ? 'frozen-worldwyrm' : 'glacier-arch';
 const site = { x: -154, z: 332, axis: 'z', span: 9 };
 const stonesSite = { x: 155, z: 481, axis: 'x' };
+const worldwyrmSite = { x: -137, z: 340, axis: 'x' };
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', bridge ? 'frostbound-s7-bridge' :
-  stones ? 'frostbound-s6-stones' : 'frostbound-s5-arch');
+  stones ? 'frostbound-s6-stones' : worldwyrm ? 'frostbound-s8-worldwyrm' : 'frostbound-s5-arch');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
 const formation = bridge ? surveyGlacierBridge(terrain, site) :
-  stones ? surveyWhisperingStones(terrain, stonesSite) : surveyGlacierArch(terrain, x, z, axis);
-assert.equal(formation.cells.length, bridge ? 33 : stones ? 26 : 44);
+  stones ? surveyWhisperingStones(terrain, stonesSite) :
+  worldwyrm ? surveyFrozenWorldwyrm(terrain, worldwyrmSite) : surveyGlacierArch(terrain, x, z, axis);
+assert.equal(formation.cells.length, bridge ? 33 : stones ? 26 : worldwyrm ? 255 : 44);
 const start = formation.route[bridge ? 1 : 0], endPoint = formation.route.at(-1);
 const targetCell = bridge ? [site.x, formation.origin[1], site.z + Math.ceil(site.span / 2)] :
-  stones ? formation.cells.find(row => row[3] === 276).slice(0, 3) : [x, formation.origin[1] + 7, z];
+  stones ? formation.cells.find(row => row[3] === 276).slice(0, 3) : worldwyrm ?
+  [worldwyrmSite.x + 1, formation.origin[1] + 11, worldwyrmSite.z] : [x, formation.origin[1] + 7, z];
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 const injected = "import { FrostboundSixRegionsCandidate } from './frostbound/s4-silverwood-barrens.mjs';\n" +
   "import { openFrostboundIceFormationWitness, surveyGlacierArch } from './frostbound/s5-glacier-arch.mjs';\n" +
   "import { surveyGlacierBridge } from './frostbound/s7-glacier-bridge.mjs';\n" +
   "import { surveyWhisperingStones } from './frostbound/s6-whispering-stones.mjs';\n" +
+  "import { surveyFrozenWorldwyrm } from './frostbound/s8-frozen-worldwyrm.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('${mode}')){
       const terrain=new FrostboundSixRegionsCandidate(${seed});
       const formation=${bridge ? `surveyGlacierBridge(terrain,${JSON.stringify(site)})` : stones ?
-        `surveyWhisperingStones(terrain,${JSON.stringify(stonesSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
+        `surveyWhisperingStones(terrain,${JSON.stringify(stonesSite)})` : worldwyrm ?
+        `surveyFrozenWorldwyrm(terrain,${JSON.stringify(worldwyrmSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
       storageReadOnly=true;return new Pack2LiveWorld(openFrostboundIceFormationWitness(terrain,formation));
     }`);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -61,7 +69,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = bridge ? { width: 640, height: 300 } : { width: 844, height: 390 };
+  const viewport = bridge || worldwyrm ? { width: 640, height: 300 } : { width: 844, height: 390 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await context.newPage(), errors = [], diagnostics = new Set();
   page.on('pageerror', error => errors.push(error.message));
@@ -71,13 +79,13 @@ try {
   await page.goto('http://127.0.0.1:' + server.address().port + '/?' + mode + '=1');
   await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
-  const fence = await page.evaluate(({ start, bridge }) => {
+  const fence = await page.evaluate(({ start, bridge, worldwyrm }) => {
     const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
     const frame = Number(canvas.dataset.renderedFrames ?? 0);
     api.teleportCave(...start);
-    api.setOrientation(bridge ? 0 : Math.PI / 2, bridge ? -.20 : .09);
+    api.setOrientation(bridge ? 0 : Math.PI / 2, bridge ? -.20 : worldwyrm ? .38 : .09);
     return frame;
-  }, { start, bridge });
+  }, { start, bridge, worldwyrm });
   const ready = await page.waitForFunction(({ start: [x, , z], fence }) => {
     const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
     return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
@@ -95,7 +103,7 @@ try {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         const along = bridge ? pose.z : pose.x;
         return (bridge || pose.onGround && Math.abs(pose.feet - feet) < .12) && (returning ? along <= target : along >= target);
-      }, { target, feet, returning, bridge }, { timeout: bridge ? 75000 : 20000, polling: 'raf' });
+      }, { target, feet, returning, bridge }, { timeout: bridge || worldwyrm ? 75000 : 20000, polling: 'raf' });
       await result.dispose();
     } catch (error) {
       throw new Error('Glacier walk stopped at ' + JSON.stringify(await pose()) +
@@ -117,18 +125,25 @@ try {
     await walk('w', targetCell[2] + .4, formation.origin[1] + 1);
     deckSha256 = digest(await page.screenshot({ path: resolve(out, 'deck.png') }));
   }
-  const end = await walk('w', bridge ? endPoint[2] + .4 : stones ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
+  const end = await walk('w', bridge ? endPoint[2] + .4 : stones || worldwyrm ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
   const returned = await walk('s', bridge ? before.z - .02 : before.x + .35, start[1], true);
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
   const state = await page.evaluate(point => {
     const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
     return { targetId: api.block(...point), owners: Number(canvas.dataset.loadedChunks),
+      upperOwners: Number(canvas.dataset.upperGpuOwners), upperBytes: Number(canvas.dataset.upperGpuBytes),
+      chunks: api.snapshot().chunks,
       error: canvas.getContext('webgl2').getError(),
       worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
   }, targetCell);
   assert.equal(state.targetId, bridge ? 275 : 276);
   assert.equal(state.error, 0);
   assert.ok(state.owners <= 25);
+  if (worldwyrm) {
+    const [x, y, z] = targetCell, key = runtimeMeshKey(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y));
+    assert.ok(state.chunks.includes(key) && state.upperOwners > 0 && state.upperOwners <= 8);
+    assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
+  }
   assert.deepEqual(state.worldKeys, []);
   assert.deepEqual(errors, []);
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
