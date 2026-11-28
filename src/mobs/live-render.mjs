@@ -13,7 +13,7 @@ if(modelIds.size!==40 || [...renderIds].some(id=>!(meshes[id] instanceof Float32
   throw Error('Incomplete original 40-creature 3D model registry');
 
 // Expansion presentation only: no creature or world-light authority.
-const beastStyles=Object.freeze({'snowdrifter':1,'scarefiend':2,'dunewalker':3,'aurora-wisp':4,'glimmerstag':5,'crystal-snail':6,'lantern-beetle':7});
+const beastStyles=Object.freeze({'snowdrifter':1,'scarefiend':2,'dunewalker':3,'aurora-wisp':4,'glimmerstag':5,'crystal-snail':6,'lantern-beetle':7,'headless-knight':8,'corrupted-treant':9,'giant-scorpion':10});
 export function beastRenderPresentation(entity){
  const style=Object.hasOwn(beastStyles,entity.species.id)?beastStyles[entity.species.id]:0;
  const visual=entity.visual||'',foraging=['graze','forage','peck','browse','sniff','scent','stalk'].includes(visual);
@@ -22,6 +22,14 @@ export function beastRenderPresentation(entity){
   if(style===1&&entity.motionMode==='roll'&&motion>0)intent=2;
   if(style===2&&entity.motionMode==='disguise'){motion=0;intent=-2;}
   if(style===2&&entity.motionMode==='awaken'){motion=0;intent=2;}
+  if(style>=8){
+   const mode=entity.motionMode;
+   if(['sword-windup','branch-windup','pincer-windup'].includes(mode))intent=2;
+   else if(['sword-strike','branch-strike','pincer-strike'].includes(mode))intent=3;
+   else if(['root-windup','tail-windup'].includes(mode))intent=-2;
+   else if(['root-strike','tail-strike'].includes(mode))intent=-3;
+   if(Math.abs(intent)>1.5)motion=0;
+  }
  }
  return {style,motion,intent};
 }
@@ -54,6 +62,22 @@ void main(){
     float stride=aJoint*cycle;
     p.z+=stride*aMotion.x*.16*max(0.0,1.0-p.y/1.6);
     p.y+=max(0.0,-stride)*aMotion.x*.095*max(0.0,1.0-p.y/1.6);
+  }else if(uBeastStyle==8.0&&abs(aMotion.y)>1.5&&aMotion.z<=.5){
+    // Arm and attached blade share a bounded pitch/guard pose. Reduce
+    // radial coordinates and keep blade lift within legacy joint5 bound.
+    float strike=step(2.5,aMotion.y);
+    if(aJoint==5.0){p.y+=mix(.20,.035,strike);p.z*=mix(.30,.94,strike);}
+    else if(aJoint==1.0&&p.x>.30&&p.y>.83){p.z*=mix(.30,.94,strike);}
+  }else if(uBeastStyle==9.0&&abs(aMotion.y)>1.5&&aMotion.z<=.5){
+    // Branch claws rise; root pose bends low limbs inward before thrust.
+    float hit=step(2.5,abs(aMotion.y));
+    if(aMotion.y>0.0&&aJoint==7.0)p.y+=mix(.05,.14+.22*max(0.0,p.z),hit);
+    if(aMotion.y<0.0&&abs(aJoint)==1.0&&p.y<1.15){p.x*=mix(.68,1.0,hit);p.z*=mix(.66,1.0,hit);}
+  }else if(uBeastStyle==10.0&&abs(aMotion.y)>1.5&&aMotion.z<=.5){
+    float hit=step(2.5,abs(aMotion.y));
+    if(aMotion.y>0.0&&abs(aJoint)==1.0&&p.z>.55)p.x*=mix(.91,.55,hit);
+    if(aMotion.y<0.0&&aJoint==2.0&&p.z<-.4){p.x*=.9;p.z*=mix(1.0,.70,hit);}
+    if(aMotion.y<0.0&&aJoint==7.0){p.z*=mix(1.0,.55,hit);p.y+=mix(.12,.22,hit);}
   }else if(aJoint>6.5) p.y+=max(0.0,aMotion.y)*(.14+.22*max(0.0,p.z));
   else if(aJoint>5.5){
     float stretch=sin(uTime*9.0)*aMotion.x*.19;

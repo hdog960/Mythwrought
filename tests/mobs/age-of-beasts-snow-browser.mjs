@@ -82,7 +82,7 @@ try{
   const {buildCaveModel}=await import('/src/mobs/age-of-beasts/cave-models.mjs');
   const {buildSnowModel}=await import('/src/mobs/age-of-beasts/snow-models.mjs');
   const {inspectBeastMesh}=await import('/src/mobs/age-of-beasts/mesh-contract.mjs');
-  const extra={'scarefiend':buildPlainsModel('scarefiend'),'dunewalker':buildDesertModel('dunewalker'),'glimmerstag':buildForestModel('glimmerstag'),'crystal-snail':buildCaveModel('crystal-snail'),'lantern-beetle':buildCaveModel('lantern-beetle')};
+  const extra={'scarefiend':buildPlainsModel('scarefiend'),'dunewalker':buildDesertModel('dunewalker'),'glimmerstag':buildForestModel('glimmerstag'),'crystal-snail':buildCaveModel('crystal-snail'),'lantern-beetle':buildCaveModel('lantern-beetle'),'headless-knight':buildPlainsModel('headless-knight'),'corrupted-treant':buildForestModel('corrupted-treant'),'giant-scorpion':buildDesertModel('giant-scorpion')};
   const c=document.querySelector('canvas');c.width=956;c.height=440;
   const gl=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
   const renderer=createLiveMobRenderer(gl,{candidateModels:extra});
@@ -114,6 +114,17 @@ try{
   const name=id+'-zero-ambient.png';await writeFile(resolve(out,name),bytes);report.screenshots.push({id,name,sha256:sha(bytes),litPixels:lit,stats:s});
   await p.evaluate(id=>window.special(id,'idle',.3,true,true),id);
   const down=PNG.sync.read(await p.locator('canvas').screenshot());assert.ok(down.data.every((v,i)=>i%4===3||v===0),id+' downed emission not cleared');
+ }
+ // Fixed camera/time and zero velocity isolate geometry from gait or tint.
+ for(const [id,modes] of [['headless-knight',['idle','sword-windup','sword-strike']],['corrupted-treant',['idle','branch-windup','branch-strike','root-windup','root-strike']],['giant-scorpion',['idle','pincer-windup','pincer-strike','tail-windup','tail-strike']]]){
+  const hashes=new Set();
+  for(const mode of modes){
+   const s=await p.evaluate(({id,mode})=>window.special(id,mode,.3,false),{id,mode});
+   assert.equal(s.actors,1);assert.equal(s.draws,1);assert.equal(s.error,0);assert.ok(s.models<=12);
+   const bytes=await p.locator('canvas').screenshot(),digest=sha(bytes),name=id+'-'+mode+'.png';
+   assert.ok(!hashes.has(digest),id+' repeated geometry pose '+mode);hashes.add(digest);
+   await writeFile(resolve(out,name),bytes);report.screenshots.push({id,mode,name,sha256:digest,stats:s});
+  }
  }
  const disposed=await p.evaluate(()=>window.specialDispose());assert.equal(disposed.bytes,0);assert.equal(disposed.models,0);await p.close();
  report.status='passed';console.log('AB3 original renderer fixture screenshots',report.screenshots.length);

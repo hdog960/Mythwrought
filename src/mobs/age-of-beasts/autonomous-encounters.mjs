@@ -25,17 +25,22 @@ export function autonomousEncounterCommands(view,catalog,roster,previous=new Map
  try{
   const q=view.query,rev=view.revision(),active=roster.filter(awake);
   if(active.length>8||new Set(active.map(e=>e.id)).size!==active.length)return out;
-  const envs=new Map(),byId=new Map(active.map(e=>[e.id,e]));
-  for(const e of active)if(q.residentAt(e.position)===true)envs.set(e.id,q.environment(e.position));
-  const ready=e=>{const env=envs.get(e.id),c=catalog.get(e.species.id);return env?.hazard===false&&e.species.habitat.biomes.includes(env.biome)&&(!c||matchesRequiredTime(c.requirement,env.dayPhase,env.light<=.3));};
+  const envs=new Map(),byId=new Map(active.map(e=>[e.id,e])),readyIds=new Set(),protectedIds=new Set();
+  for(const e of active){
+   if(isProtected(e.id)||e.important)protectedIds.add(e.id);
+   if(q.residentAt(e.position)!==true)continue;
+   const env=q.environment(e.position),c=catalog.get(e.species.id);envs.set(e.id,env);
+   if(env?.hazard===false&&e.species.habitat.biomes.includes(env.biome)&&(!c||matchesRequiredTime(c.requirement,env.dayPhase,env.light<=.3)))readyIds.add(e.id);
+  }
+  const ready=e=>readyIds.has(e.id);
   const visible=(a,b)=>ready(a)&&ready(b)&&envs.get(a.id).biome===envs.get(b.id).biome&&sense(q,a,{target:target(b)}).visible===true&&q.lineOfSight(eye(a),b.position)===true;
   const ranked=(a,rows)=>rows.map(b=>({b,d:distanceTo(a.position,b.position)})).filter(x=>x.d<=a.species.perception.sight).sort((x,y)=>x.d-y.d||x.b.id.localeCompare(y.b.id));
   const targets=new Map();
   for(const a of active){
    if(manual.has(a.id)){const id=manual.get(a.id)?.targetId;if(byId.has(id))targets.set(a.id,id);continue;}
    const allowed=prey[a.species.id];
-   if(!catalog.get(a.species.id)||a.species.classification!=='hostile'||!allowed||!ready(a)||isProtected(a.id))continue;
-   const choices=ranked(a,active.filter(b=>b.id!==a.id&&b.species.classification==='passive'&&allowed.includes(b.species.id)&&!b.important&&!isProtected(b.id)&&distanceTo(a.origin,b.position)<=a.species.behavior.territory));
+   if(!catalog.get(a.species.id)||a.species.classification!=='hostile'||!allowed||!ready(a)||protectedIds.has(a.id))continue;
+   const choices=ranked(a,active.filter(b=>b.id!==a.id&&b.species.classification==='passive'&&allowed.includes(b.species.id)&&!b.important&&!protectedIds.has(b.id)&&distanceTo(a.origin,b.position)<=a.species.behavior.territory));
    if(distanceTo(a.origin,a.position)>a.species.behavior.territory)continue;
    const prior=choices.find(x=>x.b.id===previous.get(a.id)?.targetId);
    // Retain a currently visible target across ticks so windup identity
@@ -45,11 +50,11 @@ export function autonomousEncounterCommands(view,catalog,roster,previous=new Map
    if(chosen){targets.set(a.id,chosen.b.id);out.set(a.id,Object.freeze({targetId:chosen.b.id}));}
   }
   for(const a of active){
-   if(manual.has(a.id)||!catalog.get(a.species.id)||a.species.classification!=='passive'||!ready(a)||isProtected(a.id))continue;
+   if(manual.has(a.id)||!catalog.get(a.species.id)||a.species.classification!=='passive'||!ready(a)||protectedIds.has(a.id))continue;
    // Defensive species retaliate only against a real current pursuer;
    // avoidance species can also fear nearby observed hostile creatures.
    const defensive=a.species.perception.threat==='defend';
-   const options=ranked(a,active.filter(b=>b.species.classification==='hostile'&&!isProtected(b.id)&&(!defensive||targets.get(b.id)===a.id))).filter(x=>x.d<5).slice(0,3);
+   const options=ranked(a,active.filter(b=>b.species.classification==='hostile'&&!protectedIds.has(b.id)&&(!defensive||targets.get(b.id)===a.id))).filter(x=>x.d<5).slice(0,3);
    const chosen=options.find(x=>visible(a,x.b));
    if(chosen)out.set(a.id,Object.freeze({threatId:chosen.b.id}));
   }

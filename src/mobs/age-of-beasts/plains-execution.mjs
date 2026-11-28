@@ -229,6 +229,10 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
   }
   if(activity&&!settleWildlife(actor,query,ownerView,activity,rev,commitPollination)){Object.assign(actor,start);return false;}
   if(wading)actor.motionMode='wade';
+  // Publish only successfully committed original-engine physical phases.
+  // Windup is variant-bound; impacts become visible only after damage commits.
+  const physicalPose=r.id==='headless-knight'?'sword':r.id==='corrupted-treant'?(variant==='root-strike'?'root':'branch'):r.id==='giant-scorpion'?(variant==='pincer'?'pincer':'tail'):null;
+  if(physicalPose&&intent.action==='prepare-attack')actor.motionMode=physicalPose+'-windup';
   if(r.id==='scarefiend'&&['disguise','awaken'].includes(intent.action)&&expansionSupport(query,actor.position,r.body,'ground'))actor.motionMode=intent.action;
   if(intent.action==='launch-projectile'){
    const proposal=proposeBeastProjectile(actor,target,query,rev);
@@ -244,6 +248,7 @@ function stepActor(actor,query,{target,threat,goal,facts={},commitDamage,readDis
    const amount=strike===null?r.combat.damage:profile.amounts[strike];
    const kind=strike===null?intent.action:profile.prefix+'-'+(strike+1);
    if(commitDamage(victim,amount,rev,kind)!==true){Object.assign(actor,start);return false;}
+   if(physicalPose)actor.motionMode=physicalPose+'-strike';
    if(!follow)actor.cooldown=r.combat.cooldown;
    if(variant)actor.windupVariant=null;
    if(strike!==null)actor.combo=strike===2?null:Object.freeze({target:victim,index:strike+1,ticks:profile.interval});
