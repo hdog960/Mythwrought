@@ -7,6 +7,7 @@ import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwoo
 import { inspectFrostboundFormationWalk } from '../../src/frostbound/s7-glacier-bridge.mjs';
 import { openFrozenWorldwyrmWitness, surveyFrozenWorldwyrm } from '../../src/frostbound/s8-frozen-worldwyrm.mjs';
 import { openCrownOfWinterWitness, surveyCrownOfWinter } from '../../src/frostbound/s8-crown-of-winter.mjs';
+import { openSleepingTitanWitness, surveySleepingTitan } from '../../src/frostbound/s8-sleeping-titan.mjs';
 
 const adjacent = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
@@ -107,4 +108,55 @@ test('the Crown of Winter leaves an open White Expanse approach under seven root
     results.push({ seed, origin: plan.origin, tip: plan.tip, cells, footings: plan.footings.length, upperOwners, upperBytes });
   }
   console.log('FROSTBOUND CROWNS OF WINTER ' + JSON.stringify(results));
+});
+
+test('Sleeping Titan stands on native snow with a walkable approach and a connected figure', () => {
+  const results = [];
+  for (const [seed, x, z, turn, count, high] of [[42, 104, 606, 1, 676, 21], [-743, 114, 624, 2, 644, 20]]) {
+    const terrain = new FrostboundSixRegionsCandidate(seed), site = { x, z, turn };
+    const plan = surveySleepingTitan(terrain, site), world = openSleepingTitanWitness(terrain, plan);
+    assert.equal(plan.cells.length, count);
+    assert.equal(plan.footings.length, 105);
+    assert.equal(plan.crest[1], high);
+    const cells = new Set(), owners = new Map();
+    for (const [a, y, b, id] of plan.cells) {
+      assert.equal(terrain.get(a, y, b), BLOCK.AIR);
+      assert.equal(world.get(a, y, b), id);
+      cells.add(worldKey(a, y, b));
+      const cx = Math.floor(a / 16), cz = Math.floor(b / 16), section = runtimeSectionForY(y);
+      owners.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+    }
+    assert.equal(cells.size, count);
+    const queue = [plan.crest];
+    cells.delete(worldKey(...plan.crest));
+    for (const [a, y, b] of queue) for (const [da, dy, db] of adjacent) {
+      const next = [a + da, y + dy, b + db];
+      if (cells.delete(worldKey(...next))) queue.push(next);
+    }
+    assert.equal(queue.length, count);
+    for (const [a, y, b] of plan.footings) {
+      assert.equal(world.get(a, y, b), terrain.get(a, y, b));
+      assert.ok([276, 278, 279].includes(world.get(a, y + 1, b)));
+    }
+    const [a, y, b] = plan.crest;
+    assert.deepEqual(raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, plan.crest);
+    assert.equal(surveySleepingTitan(terrain, { ...site, reservedAt: (p, q, r) => p === a && q === y && r === b }), null);
+    const walk = inspectFrostboundFormationWalk(terrain, plan);
+    assert.deepEqual(walk, { forward: 256, reverse: 256 });
+    let upperOwners = 0, upperBytes = 0;
+    for (const [key, coords] of owners) {
+      const mesh = meshChunk(world, ...coords);
+      assert.notDeepEqual(mesh, meshChunk(terrain, ...coords));
+      if (coords[2] > 0) {
+        assert.ok(world.upperNaturalOccupied(key) && mesh.byteLength <= UPPER_SECTION_BYTES);
+        upperOwners++;
+        upperBytes += mesh.byteLength;
+      }
+    }
+    assert.ok(upperOwners > 0 && upperOwners <= 8);
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, origin: plan.origin, crest: plan.crest, count, footings: plan.footings.length,
+      upperOwners, upperBytes, ...walk });
+  }
+  console.log('FROSTBOUND SLEEPING TITANS ' + JSON.stringify(results));
 });
