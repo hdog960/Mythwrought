@@ -17,6 +17,7 @@ function compileGeometry(candidate,graph){
  if(!Array.isArray(graph.rooms)||graph.rooms.length<80||graph.rooms.length>180||!Array.isArray(graph.edges)||graph.edges.length>540)throw Error("geometry graph budget");
  const rooms=[],corridors=[],stairs=[],roomById=new Map(),slots=new Set(),buckets=new Map(),primitives=[];let refs=0;
  const reservation=box(b.minX,b.minY,b.minZ,b.maxX,b.maxY,b.maxZ);
+ const occupied=new Set(graph.rooms.map(q=>`${q.floor},${q.x},${q.z}`));
  function register(p){
   if(!inside(reservation,p.outer.x0,p.outer.y0,p.outer.z0)||!inside(reservation,p.outer.x1,p.outer.y1,p.outer.z1))throw Error("primitive outside reservation");
   const i=primitives.length;primitives.push(p);
@@ -30,8 +31,12 @@ function compileGeometry(candidate,graph){
   slots.add(`${q.floor},${q.x},${q.z}`);
   const x=b.minX+16+SPACE*q.x,z=b.minZ+16+SPACE*q.z,y=b.maxY-11-LEVEL*q.floor;
   // Wider boss, hub and stair rooms; variable smaller wings. All retain safe central sockets.
-  const half=["boss","hub","descent","landing","entrance"].includes(q.role)?HALF:9+(q.x+q.z+q.floor)%3;
-  const outer=box(x-half,y,z-half,x+half,y+11,z+half),inner=box(x-half+1,y+1,z-half+1,x+half-1,y+8,z+half-1);
+  const half=["boss","hub","archive","optional-wing"].includes(q.role)?13:["descent","landing","entrance"].includes(q.role)?HALF:9+(q.x+q.z+q.floor)%3;
+  const grand=["boss","hub"].includes(q.role),wide=grand||q.role==="archive",ext=[half,half,half,half];
+  // Extend only toward a vacant three-slot strip. This excludes perpendicular annex conflicts and preserves gate gaps.
+  if(wide){const dirs=[[-1,0],[1,0],[0,-1],[0,1]];for(let i=0;i<4;i++){const j=(i+q.x+q.z+q.floor)%4,[dx,dz]=dirs[j];if(q.x+dx<0||q.x+dx>=6||q.z+dz<0||q.z+dz>=5)continue;
+   if([-1,0,1].every(t=>!occupied.has(`${q.floor},${q.x+dx+dz*t},${q.z+dz+dx*t}`))){ext[j]=24;break;}}}
+  const outer=box(x-ext[0],y,z-ext[2],x+ext[1],y+11,z+ext[3]),inner=box(outer.x0+1,y+1,outer.z0+1,outer.x1-1,y+(grand?10:8),outer.z1-1);
   const row=Object.freeze({id:q.id,floor:q.floor,role:q.role,x,y,z,half,outer,inner});rooms.push(row);roomById.set(q.id,row);register(Object.freeze({kind:"room",outer,inner,id:q.id}));
  }
  const pairs=new Set(),stairFloors=new Set();
@@ -81,19 +86,20 @@ function compileGeometry(candidate,graph){
   return bytes;
  }
  const stats=Object.freeze({rooms:rooms.length,corridors:corridors.length,stairs:stairs.length,indexedSections:buckets.size,primitiveRefs:refs,maxLocalRefs:Math.max(0,...[...buckets.values()].map(a=>a.length)),pageBytes:4096});
- return Object.freeze({version:1,dungeonId:graph.dungeonId,layoutDigest:graph.digest,reservation,rooms:Object.freeze(rooms),corridors:Object.freeze(corridors),stairs:Object.freeze(stairs),entrySocket,stats,cell,page});
+ return Object.freeze({version:1,geometryVersion:2,dungeonId:graph.dungeonId,layoutDigest:graph.digest,reservation,rooms:Object.freeze(rooms),corridors:Object.freeze(corridors),stairs:Object.freeze(stairs),entrySocket,stats,cell,page});
 }
 
 export function verifyGeometry(geo){
  const {cell,rooms,corridors,stairs}=geo,byId=new Map(rooms.map(q=>[q.id,q]));let stations=0,roomPairs=0;
  const check=(x,s,z)=>{if(cell(x,s,z)!==CELLS.masonry||cell(x,s+1,z)!==CELLS.air||cell(x,s+2,z)!==CELLS.air)throw Error(`unsupported geometry station ${x},${s},${z}`);stations++;};
  for(const q of rooms){check(q.x,q.y,q.z);for(const [dx,dz] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
-  const x=q.x+dx*q.half,z=q.z+dz*q.half;if(cell(x,q.y+1,z)!==CELLS.masonry||cell(x,q.y+9,z)!==CELLS.masonry)throw Error("room corner shell");
+  const x=dx<0?q.outer.x0:q.outer.x1,z=dz<0?q.outer.z0:q.outer.z1;if(cell(x,q.y+1,z)!==CELLS.masonry||cell(x,q.y+9,z)!==CELLS.masonry)throw Error("room corner shell");
  }}
  for(let i=0;i<rooms.length;i++)for(let j=i+1;j<rooms.length;j++){const a=rooms[i].outer,b=rooms[j].outer;roomPairs++;if(a.x0<=b.x1&&a.x1>=b.x0&&a.y0<=b.y1&&a.y1>=b.y0&&a.z0<=b.z1&&a.z1>=b.z0)throw Error("overlapping room envelopes");}
  for(const e of corridors){const a=byId.get(e.a),b=byId.get(e.b),dx=Math.sign(b.x-a.x),dz=Math.sign(b.z-a.z);
   // Test the full shared gap and doorway, not a path through the furnished interior.
-  for(let i=a.half-1;i<=SPACE-b.half+1;i++)for(let side=-1;side<=1;side++)check(a.x+dx*i+dz*side,a.y,a.z+dz*i+dx*side);
+  const ae=dx>0?a.outer.x1-a.x:dx<0?a.x-a.outer.x0:dz>0?a.outer.z1-a.z:a.z-a.outer.z0,be=dx>0?b.x-b.outer.x0:dx<0?b.outer.x1-b.x:dz>0?b.z-b.outer.z0:b.outer.z1-b.z;
+  for(let i=ae-1;i<=SPACE-be+1;i++)for(let side=-1;side<=1;side++)check(a.x+dx*i+dz*side,a.y,a.z+dz*i+dx*side);
  }
  for(const s of stairs){
   for(let i=0;i<=LEVEL;i++)for(let side=-1;side<=1;side++)check(s.x-7+i,s.y+i,s.z+side);
