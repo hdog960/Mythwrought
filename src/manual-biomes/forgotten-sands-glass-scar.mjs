@@ -1,6 +1,7 @@
 // D7 fused surface trial using the original shaped volcanic-glass material.
 import { BLOCK, worldKey } from '../voxel.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
+import { prepareCandidateEffects } from '../nonblock/candidate-effects.mjs';
 import { M3_DESERT_IDS as rock } from './desert-m3.mjs';
 import { v6BiomeAt } from './v6-balanced-biomes.mjs';
 
@@ -47,4 +48,32 @@ export function openDesertGlassScarWitness(world, scar) {
     set: { value() { throw Error('Read-only Glass Scar witness'); } },
     save: { value() { throw Error('Glass Scar research requires a separate world profile'); } }
   });
+}
+
+// Only these three grounded pockets can emit. The existing particle renderer
+// supplies distance culling and finite lifetimes. Each sample is read-only.
+export function prepareDesertGlassScarFlames(world, scar) {
+  const glass = new Map(scar.cells.filter(cell => cell[3] === obsidian.blockId)
+    .map(([x, y, z]) => [x + ',' + z, [x, y, z]]));
+  const anchors = [];
+  for (const [fraction, side] of [[.19, -1], [.48, 1], [.82, -1]]) {
+    const [x, , z] = scar.core[Math.floor(scar.core.length * fraction)];
+    const support = glass.get((x + (scar.axis === 'z' ? side : 0)) + ',' + (z + (scar.axis === 'x' ? side : 0)));
+    if (!support) continue;
+    const [a, y, b] = support, anchor = [a, y + 1, b];
+    if (anchor.every(n => Math.abs(n) < 10000)) anchors.push(anchor);
+  }
+  const layout = anchors.flatMap(anchor => ['flame', 'embers'].map(effect => ({
+    sceneId: 'scene48:' + effect, anchor, parentKey: worldKey(...anchor)
+  })));
+  const render = prepareCandidateEffects(layout);
+  function sample(state) {
+    const parents = new Set();
+    for (const [x, y, z] of anchors) {
+      if (world.get(x, y - 1, z) === obsidian.blockId && world.get(x, y, z) === BLOCK.AIR &&
+          world.get(x, y + 1, z) === BLOCK.AIR) parents.add(worldKey(x, y, z));
+    }
+    return render({ ...state, parents });
+  }
+  return { anchors, sample };
 }

@@ -15,6 +15,8 @@ import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from '../
 import { openDesertDiscoveryWitness, surveyDesertDiscovery } from '../../src/manual-biomes/forgotten-sands-small-discoveries.mjs';
 import { openHollowSunWitness, surveyHollowSun } from '../../src/manual-biomes/forgotten-sands-hollow-sun.mjs';
 import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from '../../src/manual-biomes/forgotten-sands-celestial-forms.mjs';
+import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertGlassScar }
+  from '../../src/manual-biomes/forgotten-sands-glass-scar.mjs';
 
 const root = resolve(process.env.P0_CURRENT_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
@@ -24,9 +26,11 @@ const observatory = process.argv.includes('--observatory');
 const discoveries = process.argv.includes('--discoveries');
 const hollow = process.argv.includes('--hollow-sun');
 const spires = process.argv.includes('--singing-spires'), altar = process.argv.includes('--serpent-altars');
+const glass = process.argv.includes('--glass-scar');
 const celestialFamily = spires ? 'singing-spires' : altar ? 'serpent-altars' : null;
-assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar].filter(Boolean).length <= 1, 'Choose one Desert fixture');
-const landform = dunes || fossil || observatory || discoveries || hollow || celestialFamily !== null;
+assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass].filter(Boolean).length <= 1, 'Choose one Desert fixture');
+const landform = dunes || fossil || observatory || discoveries || hollow || glass || celestialFamily !== null;
+const scarSite = { x: 510, z: -75, axis: 'x' };
 const fossilSite = { x: 711, z: -230, axis: 'z' };
 const celestialSite = { x: spires ? 713 : 714, z: -241, axis: 'z', family: celestialFamily };
 const observatorySite = { x: 700, z: -241 };
@@ -36,7 +40,8 @@ const discoverySites = [{ x: 693, z: -222, axis: 'x', family: 'exposed-fossil' }
 const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-ground.mjs',
   '/src/manual-biomes/forgotten-sands-dune-relief.mjs', '/src/manual-biomes/forgotten-sands-worldwyrm.mjs',
   '/src/manual-biomes/forgotten-sands-three-moon-observatory.mjs', '/src/manual-biomes/forgotten-sands-small-discoveries.mjs',
-  '/src/manual-biomes/forgotten-sands-hollow-sun.mjs', '/src/manual-biomes/forgotten-sands-celestial-forms.mjs']);
+  '/src/manual-biomes/forgotten-sands-hollow-sun.mjs', '/src/manual-biomes/forgotten-sands-celestial-forms.mjs',
+  '/src/manual-biomes/forgotten-sands-glass-scar.mjs']);
 const [P, V] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
 const seed = landform && !dunes ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
@@ -49,6 +54,7 @@ const monument = observatory ? surveyThreeMoonObservatory(restored, observatoryS
 const finds = discoveries ? discoverySites.map(site => surveyDesertDiscovery(restored, site)) : [];
 const sun = hollow ? surveyHollowSun(restored, sunSite) : null;
 const celestial = celestialFamily ? surveyDesertCelestialForm(restored, celestialSite) : null;
+const scar = glass ? surveyDesertGlassScar(restored, scarSite) : null;
 let candidate = restored;
 if (dunes) candidate = openDesertDuneWitness(restored, relief);
 if (fossil) candidate = openDesertWorldwyrmWitness(restored, formation);
@@ -56,6 +62,7 @@ if (observatory) candidate = openThreeMoonObservatoryWitness(restored, monument)
 if (discoveries) candidate = openDesertDiscoveryWitness(restored, { cells: finds.flatMap(find => find.cells) });
 if (hollow) candidate = openHollowSunWitness(restored, sun);
 if (celestialFamily) candidate = openDesertCelestialFormWitness(restored, celestial);
+if (glass) candidate = openDesertGlassScarWitness(restored, scar);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function cameraFor(cell) {
@@ -75,6 +82,17 @@ function cameraFor(cell) {
   return null;
 }
 const scenes = [];
+if (glass) {
+  const { anchors } = prepareDesertGlassScarFlames(candidate, scar), [x, y, z] = anchors[1];
+  const cell = [x, y - 1, z], before = baseline.get(...cell), after = candidate.get(...cell);
+  const view = cameraFor(cell);
+  assert.ok(view && before !== after && anchors.length === 3);
+  scenes.push({ name: 'flaming-wastes', cell, ...view, before, after, flameCount: 6 });
+  const farCell = [0, V.terrainHeight(0, 0, seed), 0], far = cameraFor(farCell);
+  assert.ok(far);
+  const id = baseline.get(...farCell);
+  scenes.push({ name: 'culled-flames', cell: farCell, ...far, before: id, after: id, flameCount: 0 });
+}
 if (dunes) {
   for (const [x, z, bottom, top] of relief.columns) {
     if (top - bottom < 5) continue;
@@ -173,13 +191,14 @@ for (const [name, before, after, bounds] of landform ? [] : [
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
 const marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
-const injected = "import { createRestoredDesertResearchWorld } from './manual-biomes/forgotten-sands-restored-ground.mjs';\n" +
+let injected = "import { createRestoredDesertResearchWorld } from './manual-biomes/forgotten-sands-restored-ground.mjs';\n" +
   "import { openDesertDuneWitness, surveyDesertDuneRelief } from './manual-biomes/forgotten-sands-dune-relief.mjs';\n" +
   "import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from './manual-biomes/forgotten-sands-worldwyrm.mjs';\n" +
   "import { openThreeMoonObservatoryWitness, surveyThreeMoonObservatory } from './manual-biomes/forgotten-sands-three-moon-observatory.mjs';\n" +
   "import { openDesertDiscoveryWitness, surveyDesertDiscovery } from './manual-biomes/forgotten-sands-small-discoveries.mjs';\n" +
   "import { openHollowSunWitness, surveyHollowSun } from './manual-biomes/forgotten-sands-hollow-sun.mjs';\n" +
   "import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from './manual-biomes/forgotten-sands-celestial-forms.mjs';\n" +
+  "import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertGlassScar } from './manual-biomes/forgotten-sands-glass-scar.mjs';\n" +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
@@ -202,9 +221,21 @@ const injected = "import { createRestoredDesertResearchWorld } from './manual-bi
       if(${Boolean(celestialFamily)}&&sandsMode==='candidate'){
         storageReadOnly=true;return new Pack2LiveWorld(openDesertCelestialFormWitness(world,surveyDesertCelestialForm(world,${JSON.stringify(celestialSite)})));
       }
+      if(${glass}&&sandsMode==='candidate'){
+        const scar=surveyDesertGlassScar(world,${JSON.stringify(scarSite)});
+        const witness=openDesertGlassScarWitness(world,scar);
+        const live=new Pack2LiveWorld(witness);
+        live.scarFlames=prepareDesertGlassScarFlames(witness,scar).sample;
+        storageReadOnly=true;return live;
+      }
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75)):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
     }`);
+if (glass) {
+  const renderEffects = 'const effects=nonblockStage?.effects??worldEffects;';
+  assert.equal(injected.split(renderEffects).length, 2);
+  injected = injected.replace(renderEffects, 'const effects=world.scarFlames??nonblockStage?.effects??worldEffects;');
+}
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
@@ -223,7 +254,7 @@ const server = createServer(async (req, res) => {
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
   fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' :
     discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' :
-      'forgotten-sands-' + (celestialFamily ?? 'restored-ground'));
+      'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : 'restored-ground')));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -255,29 +286,38 @@ try {
         game.setOrientation(...angles);
         return frame;
       }, scene);
-      const settled = await page.waitForFunction(({ camera: [x, , z], result }) => {
+      const settled = await page.waitForFunction(({ camera: [x, , z], result, flameCount }) => {
         const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
         return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
-          Number(d.renderedFrames) > result + 4 && Number(d.loadedChunks) === 25 && Number(d.pendingChunks) === 0;
-      }, { camera: scene.camera, result }, { timeout: 35000 }).catch(async error => {
+          Number(d.renderedFrames) > result + 4 && Number(d.loadedChunks) === 25 && Number(d.pendingChunks) === 0 &&
+          (flameCount === undefined || Number(d.nonblockEffects ?? 0) === flameCount);
+      }, { camera: scene.camera, result, flameCount: mode === 'candidate' ? scene.flameCount : undefined }, { timeout: 35000 }).catch(async error => {
         const state = await page.evaluate(() => ({ pose: window.__mythwroughtTest.m5ObservedPose(),
           canvas: { ...document.querySelector('#scene').dataset } }));
         throw new Error('Desert view did not settle in ' + mode + ' mode ' + JSON.stringify({ state, errors }), { cause: error });
       });
       await settled.dispose();
-      const state = await page.evaluate(cell => {
+      const state = await page.evaluate(({ cell, glass }) => {
         const canvas = document.querySelector('#scene'), gl = canvas.getContext('webgl2');
         return { id: window.__mythwroughtTest.block(...cell), pose: window.__mythwroughtTest.m5ObservedPose(),
           target: document.querySelector('#targetInfo').textContent,
           error: gl.getError(), owners: Number(canvas.dataset.loadedChunks),
+          ...(glass ? { effectCount: Number(canvas.dataset.nonblockEffects ?? 0),
+            effectVertices: Number(canvas.dataset.nonblockEffectVertices ?? 0) } : {}),
           ...(canvas.dataset.skyMoonPhases ? { skyTime: canvas.dataset.skyClockTime,
             moonPhases: JSON.parse(canvas.dataset.skyMoonPhases) } : {}),
           worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
-      }, scene.cell);
+      }, { cell: scene.cell, glass });
       assert.equal(state.id, mode === 'baseline' ? scene.before : scene.after);
       assert.ok(state.pose.onGround && Math.abs(state.pose.feet - scene.camera[1]) < .12);
       assert.equal(state.error, 0);
       assert.deepEqual(state.worldKeys, []);
+      if (glass) {
+        const expected = mode === 'candidate' ? scene.flameCount : 0;
+        assert.equal(state.effectCount, expected);
+        assert.equal(state.effectVertices > 0, expected > 0);
+        assert.ok(state.effectVertices <= 540);
+      }
       if (observatory) {
         assert.match(state.skyTime, /^00:/);
         assert.equal(state.moonPhases?.length, 3);

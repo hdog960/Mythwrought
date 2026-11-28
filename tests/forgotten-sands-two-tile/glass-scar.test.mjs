@@ -3,7 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
-import { openDesertGlassScarWitness, surveyDesertGlassScar } from '../../src/manual-biomes/forgotten-sands-glass-scar.mjs';
+import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertGlassScar }
+  from '../../src/manual-biomes/forgotten-sands-glass-scar.mjs';
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 
@@ -68,4 +69,36 @@ test('existing obsidian geometry follows the dry scar and preserves traversable 
     results.push({ seed, axis, core: scar.core.length, cells: scar.cells.length, owners: owners.size, target, crossing });
   }
   console.log('FORGOTTEN SANDS GLASS SCAR ' + JSON.stringify(results));
+});
+
+test('Glass Scar flames have a fixed budget and disappear without their native support', () => {
+  const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight), results = [];
+  for (const [seed, axis] of [[42, 'x'], [10301, 'z']]) {
+    const source = new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const scar = surveyDesertGlassScar(source, { x: 510, z: -75, axis });
+    const world = openDesertGlassScarWitness(source, scar);
+    const effects = prepareDesertGlassScarFlames(world, scar), { anchors, sample } = effects;
+    assert.equal(anchors.length, 3);
+    assert.deepEqual(prepareDesertGlassScarFlames(world, scar).anchors, anchors);
+    const viewer = anchors[1], seconds = 8.5, state = { seed, seconds, viewer };
+    assert.ok(anchors.every(([x, y, z]) => world.get(x, y - 1, z) === 362 && world.get(x, y, z) === V.BLOCK.AIR));
+    for (const anchor of anchors) assert.ok(!scar.core.some(([x, , z]) => x === anchor[0] && z === anchor[2]));
+    const first = sample(state);
+    assert.equal(first.instances, 6);
+    assert.ok(first.vertices.length > 0 && first.vertices.length <= 540 * 9);
+    assert.deepEqual(sample(state), first);
+    assert.notDeepEqual(sample({ ...state, seconds: seconds + .5 }).vertices, first.vertices);
+    assert.equal(sample({ ...state, viewer: [0, 17, 0] }).vertices.length, 0);
+    const [x, y, z] = anchors[0], [a, b, c] = anchors[2];
+    assert.ok(source.set(x, y - 1, z, V.BLOCK.AIR));
+    assert.ok(source.set(a, b, c, V.BLOCK.WOOD));
+    assert.equal(sample(state).instances, 2);
+    assert.equal(source.edits.size, 2);
+    assert.ok(source.set(x, y - 1, z, source.naturalAndLandmarkBlock(x, y - 1, z)));
+    assert.ok(source.set(a, b, c, V.BLOCK.AIR));
+    assert.deepEqual(sample(state), first);
+    assert.equal(source.edits.size, 0);
+    results.push({ seed, anchors, instances: first.instances, vertices: first.vertices.length / 9 });
+  }
+  console.log('FORGOTTEN SANDS FLAMING WASTES ' + JSON.stringify(results));
 });
