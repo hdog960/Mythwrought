@@ -61,6 +61,27 @@ const mapBytes=()=>page.evaluate(async()=>{
  const s=mountainV8Storage(localStorage),seed=2026;
  return [s.getItem('mythwrought-exploration-v1-'+seed),s.getItem('mythwrought-navigation00-observations-v1-'+seed)];
 });
+// Discovery is intentionally monotonic during normal live reloads. Preserve
+// every previous exact observation; never require a live map to stop growing.
+function assertMapPreserved(before,after){
+ assert.equal(before.length,2);assert.equal(after.length,2);
+ const [fog0,map0]=before.map(JSON.parse),[fog1,map1]=after.map(JSON.parse);
+ for(const fog of [fog0,fog1]){
+  assert.equal(fog.version,1);assert.equal(fog.seed,2026);assert.equal(fog.cellSize,4);
+  assert.ok(Array.isArray(fog.cells)&&fog.cells.every(c=>typeof c==='string'));
+  assert.equal(new Set(fog.cells).size,fog.cells.length);
+ }
+ for(const map of [map0,map1]){
+  assert.equal(map.version,1);assert.equal(map.seed,2026);
+  assert.ok(Array.isArray(map.tiles)&&Array.isArray(map.marks));
+  assert.ok(map.tiles.every(t=>Array.isArray(t)&&t.length===4&&Number.isInteger(t[0])&&Number.isInteger(t[1])));
+  assert.equal(new Set(map.tiles.map(t=>t[0]+','+t[1])).size,map.tiles.length);
+ }
+ const cells=new Set(fog1.cells),tiles=new Map(map1.tiles.map(t=>[t[0]+','+t[1],t]));
+ for(const cell of fog0.cells)assert.ok(cells.has(cell),'Historical fog cell lost: '+cell);
+ for(const tile of map0.tiles)assert.deepEqual(tiles.get(tile[0]+','+tile[1]),tile,'Historical observed color/height changed');
+ assert.deepEqual(map1.marks,map0.marks,'Unexpected historical landmark changes in this fixture');
+}
 try{
   await page.addInitScript(()=>{
     const original=crypto.getRandomValues.bind(crypto);
@@ -100,6 +121,8 @@ try{
   assert.ok(priorFiles.length>320);
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+  const settledPriorMap=await mapBytes();
+  assertMapPreserved(historicalMap,settledPriorMap);
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
   // A normal launch boots the old shell first. The game's startup check
@@ -117,7 +140,10 @@ try{
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
   await context.setOffline(true);await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
-  assert.deepEqual(await oldSave(),saved);assert.deepEqual(await mapBytes(),historicalMap);
+  assert.deepEqual(await oldSave(),saved);
+  const rollbackMap=await mapBytes();
+  assertMapPreserved(historicalMap,rollbackMap);
+  assertMapPreserved(settledPriorMap,rollbackMap);
   console.log('PASS missing map module rolls back to previous-good installed shell');
   await context.setOffline(false);rejectMap=false;
   await page.reload({waitUntil:'domcontentloaded'});
@@ -159,10 +185,8 @@ try{
   assert.deepEqual(await oldSave(),saved);
   assert.equal((await state()).generator,priorGenerator);
   const upgradedMap=await mapBytes();
-  const oldCells=JSON.parse(historicalMap[0]).cells,nowCells=JSON.parse(upgradedMap[0]).cells;
-  assert.ok(oldCells.every(c=>nowCells.includes(c)),'historical fog cells lost');
-  const oldTiles=JSON.parse(historicalMap[1]).tiles,nowTiles=JSON.parse(upgradedMap[1]).tiles;
-  assert.ok(oldTiles.every(t=>nowTiles.some(n=>JSON.stringify(n)===JSON.stringify(t))),'historical colors/heights lost');
+  assertMapPreserved(historicalMap,upgradedMap);
+  assertMapPreserved(rollbackMap,upgradedMap);
   console.log('PASS historical fog and observed heights retained');
   console.log('Upgraded same installation and preserved historical edit bytes offline',verified);
 
@@ -193,6 +217,7 @@ try{
   assert.equal((await state()).seed,180);
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   assert.deepEqual(await oldSave(),saved);
+  assertMapPreserved(upgradedMap,await mapBytes());
   assert.deepEqual(errors,[]);
   console.log('PASS Veilreach from normal New World and offline Home Screen reload',visible);
   const cacheMix=await browser.newContext({viewport:{width:956,height:440},serviceWorkers:'block'});
