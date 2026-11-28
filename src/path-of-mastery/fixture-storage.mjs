@@ -1,4 +1,12 @@
 // Isolated real IndexedDB adapter. Never open a production database or save key.
+import {CANDIDATE_CURVE} from './experience.mjs';
+const AWARD_CAP=CANDIDATE_CURVE.at(-1);
+const awardAmount=x=>Number.isSafeInteger(x)&&x>=1&&x<=AWARD_CAP;
+function verifiedAward(value,variable){
+ if(!variable)return id(value)?{semantic:value}:null;
+ if(!value||typeof value!=='object'||Object.keys(value).length!==2||!Object.hasOwn(value,'semantic')||!Object.hasOwn(value,'amount')||!id(value.semantic)||!awardAmount(value.amount))return null;
+ return {semantic:value.semantic,amount:value.amount};
+}
 const id = x => typeof x === 'string' && /^[a-zA-Z0-9:_./-]{1,96}$/.test(x);
 const sequence = x => Number.isSafeInteger(x) && x > 0;
 const MAX_BYTES = 65536, MAX_EVENTS = 1000000;
@@ -8,8 +16,8 @@ export function classifyFixtureClaim(existing,producer){
   if(!existing||!id(existing.producer)||!sequence(existing.sequence)||existing.sequence>MAX_EVENTS)throw Error('Corrupt shared claim');
   return existing.producer===producer?{ok:false,reason:'duplicate',sequence:existing.sequence}:{ok:false,reason:'claimed-by-other-source'};
 }
-export async function openFixtureStorage({indexedDB, scope, producer, verify, readContext, sharedClaims=false}={}) {
-  if (typeof sharedClaims!=='boolean' || !indexedDB || !id(scope) || !/^fixture:.+$/.test(scope) || !id(producer) ||
+export async function openFixtureStorage({indexedDB, scope, producer, verify, readContext, sharedClaims=false, variableAwards=false}={}) {
+  if (typeof sharedClaims!=='boolean' || typeof variableAwards!=='boolean' || variableAwards&&!sharedClaims || !indexedDB || !id(scope) || !/^fixture:.+$/.test(scope) || !id(producer) ||
       typeof verify !== 'function' || typeof readContext !== 'function') throw Error('Invalid fixture host');
   const db = await new Promise((resolve,reject)=>{
     const req=indexedDB.open((sharedClaims?'mythwrought-pm4-shared-fixture:':'mythwrought-pm4-fixture:')+scope,1); let blocked=false;
@@ -31,6 +39,12 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
     });
   }
   const prefix='producer|'+producer+'|';
+  // Variable event format is permanently bound to a fresh producer ID, not a new database.
+  const checkFormat=(get,next)=>get(prefix+'format',format=>{
+    if(format!==undefined&&format!=='variable-v1')throw Error('Unknown producer format');
+    if(!variableAwards&&format!==undefined)throw Error('Variable producer requires its policy');
+    next(format);
+  });
   return Object.freeze({
     close:()=>db.close(),
     read:()=>transact('readonly',({get,done})=>get('ledger',v=>{if(v!==undefined&&!validBytes(v))throw Error('Corrupt ledger');done(v??null);})),
@@ -70,26 +84,31 @@ export async function openFixtureStorage({indexedDB, scope, producer, verify, re
     // Sequence allocation and semantic uniqueness are committed in ONE transaction.
     record(evidence){return transact('readwrite',({get,put,done})=>{
       if(!context()){done({ok:false,reason:'context'});return;}
-      const semantic=verify(evidence);if(!id(semantic)){done({ok:false,reason:'unverified'});return;}
-      const admit=()=>get(prefix+'semantic|'+semantic,existing=>{
+      const award=verifiedAward(verify(evidence),variableAwards);if(!award){done({ok:false,reason:'unverified'});return;}
+      const {semantic}=award;
+      const admit=format=>get(prefix+'semantic|'+semantic,existing=>{
         if(existing!==undefined){if(!sequence(existing))throw Error('Corrupt semantic index');done({ok:false,reason:'duplicate',sequence:existing});return;}
         get(prefix+'cursor',cursor=>{
           const last=cursor??0;if(!Number.isSafeInteger(last)||last<0||last>MAX_EVENTS)throw Error('Corrupt producer cursor');
           if(last===MAX_EVENTS||!context()){done({ok:false,reason:'capacity-or-context'});return;}
-          const seq=last+1;put(prefix+'cursor',seq);put(prefix+'semantic|'+semantic,seq);put(prefix+'event|'+seq,semantic);
+          if(variableAwards&&format===undefined&&last!==0)throw Error('Existing fixed producer cannot change format');
+          const seq=last+1;if(variableAwards&&format===undefined)put(prefix+'format','variable-v1');
+          put(prefix+'cursor',seq);put(prefix+'semantic|'+semantic,seq);put(prefix+'event|'+seq,variableAwards?award:semantic);
           if(sharedClaims)put('claim|'+semantic,{producer,sequence:seq});
           done({ok:true,sequence:seq});
         });
       });
-      if(sharedClaims)get('claim|'+semantic,existing=>{const result=classifyFixtureClaim(existing,producer);if(result)done(result);else admit();});else admit();
+      checkFormat(get,format=>{if(sharedClaims)get('claim|'+semantic,existing=>{const result=classifyFixtureClaim(existing,producer);if(result)done(result);else admit(format);});else admit(format);});
     });},
     // Retained outbox; recovery can replay against ledger's durable cursor.
     event(seq){if(!sequence(seq)||seq>MAX_EVENTS)return Promise.reject(Error('Invalid sequence'));
-      return transact('readonly',({get,done})=>get(prefix+'event|'+seq,semantic=>{
-        if(semantic!==undefined&&!id(semantic))throw Error('Corrupt event');
-        if(semantic===undefined){get(prefix+'cursor',cursor=>{if(cursor!==undefined&&(!Number.isSafeInteger(cursor)||cursor<0||cursor>MAX_EVENTS||seq<=cursor))throw Error('Missing committed event');done(null);});return;}
+      return transact('readonly',({get,done})=>checkFormat(get,format=>get(prefix+'event|'+seq,record=>{
+        if(record===undefined){get(prefix+'cursor',cursor=>{if(cursor!==undefined&&(!Number.isSafeInteger(cursor)||cursor<0||cursor>MAX_EVENTS||seq<=cursor||variableAwards&&format===undefined&&cursor>0))throw Error('Missing committed event');done(null);});return;}
+        if(variableAwards&&format!=='variable-v1')throw Error('Missing variable producer format');
+        const award=verifiedAward(record,variableAwards);if(!award)throw Error('Corrupt event');
+        const {semantic}=award;
         get(prefix+'semantic|'+semantic,reverse=>{if(reverse!==seq)throw Error('Corrupt reverse index');
-          get(prefix+'cursor',cursor=>{if(!Number.isSafeInteger(cursor)||cursor<seq||cursor>MAX_EVENTS)throw Error('Corrupt producer cursor');const finish=()=>done(Object.freeze({producer,sequence:seq,semantic}));if(sharedClaims)get('claim|'+semantic,claim=>{if(claim?.producer!==producer||claim.sequence!==seq)throw Error('Corrupt shared claim');finish();});else finish();});});
-      }));},
+          get(prefix+'cursor',cursor=>{if(!Number.isSafeInteger(cursor)||cursor<seq||cursor>MAX_EVENTS)throw Error('Corrupt producer cursor');const finish=()=>done(Object.freeze({producer,sequence:seq,...award}));if(sharedClaims)get('claim|'+semantic,claim=>{if(claim?.producer!==producer||claim.sequence!==seq)throw Error('Corrupt shared claim');finish();});else finish();});});
+      })));},
   });
 }

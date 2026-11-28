@@ -29,32 +29,42 @@ export function createDurableFixtureLedger({scope, rules, storage, readContext}=
     throw Error('Invalid fixture host');
   const sources=new Map();
   for(const r of rules) {
-    if(!exact(r,['source','skill','amount','verify'])||!id(r.source)||sources.has(r.source)||
-       !getSkill(r.skill)||!natural(r.amount)||r.amount<1||r.amount>CAP||typeof r.verify!=='function') throw Error('Invalid rule');
+    const variable=exact(r,['source','skill','maxAmount','verify']),fixed=exact(r,['source','skill','amount','verify']);
+    const amount=variable?r.maxAmount:r?.amount;
+    if((!variable&&!fixed)||!id(r.source)||sources.has(r.source)||!getSkill(r.skill)||
+       !natural(amount)||amount<1||amount>CAP||typeof r.verify!=='function')throw Error('Invalid rule');
     sources.set(r.source,Object.freeze({...r}));
   }
   const names=[...sources.keys()].sort();
-  const policy=JSON.stringify(names.map(n=>{const {skill,amount}=sources.get(n);return [n,skill,amount];}));
-  const fresh=()=>({version:2,scope,curve:'pm-cubic-candidate-v1',policy,revision:0,sealed:false,
-    cursors:names.map(()=>0)});
-  function decode(raw) {
+  const variable=names.some(n=>Object.hasOwn(sources.get(n),'maxAmount'));
+  const fixedNames=names.filter(n=>Object.hasOwn(sources.get(n),'amount'));
+  const fixedPolicy=JSON.stringify(fixedNames.map(n=>{const {skill,amount}=sources.get(n);return [n,skill,amount];}));
+  const policy=variable?JSON.stringify(names.map(n=>{const r=sources.get(n);return [n,r.skill,Object.hasOwn(r,'amount')?'fixed':'variable',r.amount??r.maxAmount];})):fixedPolicy;
+  const fresh=()=>({version:variable?3:2,scope,curve:'pm-cubic-candidate-v1',policy,revision:0,sealed:false,
+    cursors:names.map(()=>0),...(variable?{totals:names.map(()=>0)}:{})});
+  const capped=(count,amount)=>Number(BigInt(count)*BigInt(amount)>BigInt(CAP)?BigInt(CAP):BigInt(count)*BigInt(amount));
+  function decode(raw,legacy=false) {
     const e=parse(raw);
     if(!exact(e,['body','checksum'])||typeof e.body!=='string'||e.checksum!==fingerprint(e.body)) throw Error('Checksum');
     const s=parse(e.body);
-    if(!exact(s,['version','scope','curve','policy','revision','sealed','cursors'])||s.version!==2||s.scope!==scope||
-       s.curve!=='pm-cubic-candidate-v1'||s.policy!==policy||!natural(s.revision)||typeof s.sealed!=='boolean'||
-       !Array.isArray(s.cursors)||s.cursors.length!==names.length||!s.cursors.every(natural)||
+    const v3=variable&&!legacy,keys=legacy?fixedNames:names;
+    if(!exact(s,['version','scope','curve','policy','revision','sealed','cursors',...(v3?['totals']:[])])||s.version!==(v3?3:2)||s.scope!==scope||
+       s.curve!=='pm-cubic-candidate-v1'||s.policy!==(legacy?fixedPolicy:policy)||!natural(s.revision)||typeof s.sealed!=='boolean'||
+       !Array.isArray(s.cursors)||s.cursors.length!==keys.length||!s.cursors.every(natural)||
        (!s.sealed&&s.cursors.reduce((sum,n)=>sum+BigInt(n),0n)!==BigInt(s.revision))) throw Error('Invalid state');
+    if(v3&&(!Array.isArray(s.totals)||s.totals.length!==keys.length||!s.totals.every((v,i)=>{
+      const r=sources.get(keys[i]),cursor=s.cursors[i];return natural(v)&&(Object.hasOwn(r,'amount')?v===capped(cursor,r.amount):v>=capped(cursor,1)&&v<=capped(cursor,r.maxAmount));
+    })))throw Error('Invalid award totals');
     return s;
   }
   function view(s) {
     const xp=Object.fromEntries(SKILLS.map(k=>[k.id,0n]));
-    names.forEach((n,i)=>{const r=sources.get(n);xp[r.skill]+=BigInt(s.cursors[i])*BigInt(r.amount);});
+    names.forEach((n,i)=>{const r=sources.get(n);xp[r.skill]+=s.version===3?BigInt(s.totals[i]):BigInt(s.cursors[i])*BigInt(r.amount);});
     return Object.freeze({revision:s.revision,sealed:s.sealed,
       cursors:Object.freeze(Object.fromEntries(names.map((n,i)=>[n,s.cursors[i]]))),
       xp:Object.freeze(Object.fromEntries(Object.entries(xp).map(([k,v])=>[k,Number(v>BigInt(CAP)?BigInt(CAP):v)])))});
   }
-  function inspect(raw) {
+  function inspect(raw,legacy=false) {
     if(raw===null) return {kind:'empty',raw,state:fresh()};
     let p;
     try {
@@ -63,11 +73,12 @@ export function createDurableFixtureLedger({scope, rules, storage, readContext}=
          !(p.backup===null||typeof p.backup==='string')||!(p.archived===null||typeof p.archived==='string')) throw Error('Invalid pair');
     } catch { return {kind:'corrupt',raw}; }
     let primary,backup;
-    try{primary=decode(p.primary);}catch{}
-    try{if(p.backup!==null)backup=decode(p.backup);}catch{}
+    try{primary=decode(p.primary,legacy);}catch{}
+    try{if(p.backup!==null)backup=decode(p.backup,legacy);}catch{}
     if(primary) {
       if((p.backup!==null&&!backup)||(!primary.sealed&&p.archived!==null)||
-        (backup&&backup.revision>=primary.revision)) return {kind:'corrupt',raw};
+        (backup&&backup.revision>=primary.revision)||
+        (primary.version===3&&!primary.sealed&&backup&&(backup.sealed||backup.cursors.some((c,i)=>c>primary.cursors[i]||backup.totals[i]>primary.totals[i])))) return {kind:'corrupt',raw};
       return {kind:primary.sealed?'sealed':'ready',raw,p,state:primary,backup};
     }
     return backup?{kind:'recovery',raw,p,state:backup,backup}:{kind:'corrupt',raw};
@@ -91,15 +102,39 @@ export function createDurableFixtureLedger({scope, rules, storage, readContext}=
     award(source,evidence){return exclusive(async()=>{
       const rule=sources.get(source);if(!rule||!context())return deny('context-or-source');
       const x=inspect(await storage.read());if(!['ready','empty'].includes(x.kind))return deny(x.kind);
-      const i=names.indexOf(source),seq=rule.verify(evidence),old=x.state.cursors[i];
+      const i=names.indexOf(source),proof=rule.verify(evidence),isVariable=Object.hasOwn(rule,'maxAmount');
+      const seq=isVariable?proof?.sequence:proof,amount=isVariable?proof?.amount:rule.amount,old=x.state.cursors[i];
+      if(isVariable&&(!exact(proof,['sequence','amount'])||!natural(amount)||amount<1||amount>rule.maxAmount))return deny('unverified');
       if(!natural(seq)||seq<1)return deny('unverified');
       if(seq<=old)return deny('duplicate');if(seq!==old+1)return deny('gap');
       if(!natural(x.state.revision+1)||!context())return deny('context-or-capacity');
       const next={...x.state,revision:x.state.revision+1,cursors:[...x.state.cursors]};next.cursors[i]=seq;
+      if(variable){next.totals=[...x.state.totals];next.totals[i]=Math.min(CAP,next.totals[i]+amount);}
       const before=view(x.state),after=view(next);
       const result=await publish(x.raw,JSON.stringify({primary:seal(next),backup:x.p?.primary??null,archived:null}));
       return result.ok?Object.freeze({ok:true,skill:rule.skill,applied:after.xp[rule.skill]-before.xp[rule.skill],
         progress:experienceProgress(after.xp[rule.skill]),revision:next.revision}):result;
+    });},
+    // Explicit v2 -> v3 conversion; exact old policy, original bytes and backup are retained by the caller.
+    // No implicit migration, no source renames, no conversion of corrupt/sealed records.
+    async previewFixedUpgrade(){
+      try{
+        if(!variable||!fixedNames.length)return deny('not-variable-policy');
+        const raw=await storage.read(),x=inspect(raw,true);
+        if(x.kind!=='ready')return deny('legacy-not-ready');
+        return Object.freeze({ok:true,original:raw,revision:x.state.revision});
+      }catch{return deny('unavailable');}
+    },
+    upgradeFixed(expected){return exclusive(async()=>{
+      if(!variable||!fixedNames.length||typeof expected!=='string'||!context())return deny('confirmation-or-context');
+      const raw=await storage.read();if(raw!==expected)return deny('conflict');
+      const x=inspect(raw,true);if(x.kind!=='ready')return deny('legacy-not-ready');
+      const convert=old=>{const next={...fresh(),revision:old.revision};
+        fixedNames.forEach((n,i)=>{const j=names.indexOf(n),cursor=old.cursors[i];next.cursors[j]=cursor;next.totals[j]=capped(cursor,sources.get(n).amount);});return next;};
+      const primary=convert(x.state),backup=x.backup?convert(x.backup):null;
+      const next=JSON.stringify({primary:seal(primary),backup:backup?seal(backup):null,archived:null});
+      if(inspect(next).kind!=='ready'||!context())return deny('invalid-conversion');
+      const result=await publish(raw,next);return result.ok?Object.freeze({ok:true,original:raw,progress:view(primary)}):result;
     });},
     // Restore is deliberately sealed: rolling back cursors cannot authorize new XP.
     restoreBackup(confirm){return exclusive(async()=>{
