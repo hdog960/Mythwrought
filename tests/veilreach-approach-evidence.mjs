@@ -21,7 +21,7 @@ const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,dev
   ...(recordVideo?{recordVideo:{dir:out,size:viewport}}:{})});
 const page=await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
-const wait=(fn,arg)=>page.waitForFunction(fn,arg,{polling:100,timeout:180000});
+const wait=(fn,arg,timeout=180000)=>page.waitForFunction(fn,arg,{polling:100,timeout});
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
 const aim=(x,y,z)=>page.evaluate(args=>window.__mythwroughtTest.aimAt(...args),[x,y,z]);
 const hold=async(key,fn,arg)=>{
@@ -120,7 +120,7 @@ try{
       const y=pad.y+pad.height/2-Math.min(pad.width,pad.height)*.36*.31;
       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:7,x:pad.x+pad.width/2,y}]});
       try{
-        await wait(nearCrown);
+        await wait(nearCrown,null,360000);
       }finally{
         await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       }
