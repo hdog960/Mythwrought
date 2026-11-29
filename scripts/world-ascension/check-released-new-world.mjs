@@ -8,10 +8,12 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const release = 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
-const currentTag = '20261128-minimap-flight-v1';
-const previousRelease = '0dbecd924629973412dfd4965db13ada4b3959af';
-const previousTag = '20261128-unified-veilreach-v2';
+const physicsRelease = process.argv.includes('--physics-release');
+const minimapRelease = 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7', minimapTag = '20261128-minimap-flight-v1';
+const release = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : minimapRelease;
+const currentTag = physicsRelease ? '20261128-physics-v1' : minimapTag;
+const previousRelease = physicsRelease ? minimapRelease : '0dbecd924629973412dfd4965db13ada4b3959af';
+const previousTag = physicsRelease ? minimapTag : '20261128-unified-veilreach-v2';
 assert.ok(process.argv[2], 'Pass the pinned release checkout');
 const root = resolve(process.argv[2]);
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
