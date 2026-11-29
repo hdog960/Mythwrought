@@ -12,6 +12,7 @@ import { constructRetainedRoofGalleryCohort, GALLERY_CONSTRUCTION_LIMITS, GALLER
   from '../../src/living-underworld/physical-gallery-construction.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { meshReadOnlySharedBatch } from '../../src/living-underworld/shared-native-mesh-snapshot.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 
 const physicsRelease = process.argv.includes('--physics-release'), seed = 179;
 const release = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
@@ -22,6 +23,8 @@ const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
 const [P, { VEILREACH_GENERATOR }] = await Promise.all([load('manual-biomes/profile-world.mjs'), load('environment-ground.mjs')]);
 const original = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR));
 const regional = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
+const compareMovement = process.argv.includes('--replay-current-movement');
+const controller = compareMovement ? { collides: (await load('voxel.mjs')).collides, stepPlayer: (await load('physics.mjs')).stepPlayer } : null;
 const options = { clearance: 'swept-body' }, roster = [], observed = new Set(), cuts = new Set(), floors = new Set();
 let totalStations = 0;
 for (const site of GALLERY_CENSUS_SITES) for (const index of GALLERY_PAIRS) {
@@ -45,9 +48,20 @@ for (const site of GALLERY_CENSUS_SITES) for (const index of GALLERY_PAIRS) {
     assert.equal(original.get(...point), regional.get(...point), 'Released source diverges at ' + cell);
     observed.add(cell);
   }
+  let releasedWalk;
+  if (controller) {
+    const [{ route }] = footprint.routes;
+    const originalView = { get: (x, y, z) => footprint.cuts.has([x, y, z].join(',')) ? 0 : original.get(x, y, z),
+      hasNaturalNonCubeShapes: original.hasNaturalNonCubeShapes,
+      getPack2State: (x, y, z) => original.environmentWaterState(x, y, z) };
+    const forward = traverseRetainedDescent(originalView, route, controller);
+    const reverse = traverseRetainedDescent(originalView, [...route].reverse(), controller);
+    assert.ok(forward.ok && reverse.ok, JSON.stringify({ target, forward, reverse }));
+    releasedWalk = { forwardFrames: forward.frames, reverseFrames: reverse.frames };
+  }
   totalStations += route.stations;
   roster.push({ ...target, stations: route.stations, cuts: route.addedCuts, faces: report.budget.faceGrowth,
-    reads: report.originalRoleCalls.naturalAt, walkedBothWays: true });
+    reads: report.originalRoleCalls.naturalAt, walkedBothWays: true, releasedWalk });
 }
 assert.equal(roster.length, 80);
 assert.equal(original.edits.size, 0);
