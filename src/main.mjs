@@ -712,6 +712,7 @@ function start(nonblockStage=null){
     // A planner can never clear shared production GPU queues.
   }
   function g2NewWorld(){
+    polishCall(p=>p.interruptPhoto('Photo mode closed: world changed.'));
     // The original world-change code immediately installs a safe newPlayer.
     g2CreativeEnabled=false;g2Flight=null;g2Controls=createG2ControlState();
     creativeActivationEpoch++;creativeSpawnSpecies=null;creativeHistory.reset();
@@ -2010,6 +2011,8 @@ function start(nonblockStage=null){
       canvas.dataset.playerColliding=String(collides(world,player.x,player.feet,player.z));
       canvas.dataset.lookMode=lookMode;
       canvas.dataset.precision=String(precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight'));
+      // Capture only after the complete original canvas draw, before its next clear.
+      polishCall(p=>p.confirmPhoto());
     }
   }
   const frameDriver=new ForegroundFrameDriver(
@@ -2796,6 +2799,7 @@ function start(nonblockStage=null){
     help.querySelector('.helpbody').scrollTop=0;help.hidden=false;
   };
   document.getElementById('closeHelp').onclick=()=>{
+    polishCall(p=>p.interruptPhoto('Photo mode closed.'));
     cancelAllPointers();document.getElementById('advancedMenu').open=false;help.hidden=true;
     if(g2CreativeEnabled)creativeInventory?.syncSelection();
     // Return keyboard/gamepad-like input focus to world after closing modal.
@@ -4003,7 +4007,7 @@ function start(nonblockStage=null){
     saveLink:document.getElementById('captureSave'),
     shareButton:document.getElementById('captureShare'),
     closeButton:document.getElementById('captureClose'),
-    canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost
+    canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost&&!livingPolish?.photoActive()
   });
   // Candidate-only lazy mount. Offline asset pinning must be reconciled before release.
   void import('./polish/live/host.mjs').then(({mountLivingPolish})=>{
@@ -4012,6 +4016,9 @@ function start(nonblockStage=null){
       settingsContainer:help.querySelector('.helpbody'),
       mediaQuery:window.matchMedia?.('(prefers-reduced-motion: reduce)'),
       canUnlock:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen(),
-      contextFactory:()=>{const Audio=window.AudioContext||window.webkitAudioContext;return Audio?new Audio():null;}});
+      contextFactory:()=>{const Audio=window.AudioContext||window.webkitAudioContext;return Audio?new Audio():null;},
+      photo:{canvas,urls:URL,worldToken:()=>world,recorderState:()=>gameplayRecorder?.state()??'unavailable',
+        canEnter:()=>!document.hidden&&!graphicsLost&&!help.hidden&&!exploration.isOpen()&&
+          !help.classList.contains('mw-inventory-paused')&&!g2Active()&&document.getElementById('capturePanel').hidden}});
   }).catch(error=>console.warn('Optional polish mount unavailable',error));
 }

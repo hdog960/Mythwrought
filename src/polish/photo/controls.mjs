@@ -1,12 +1,13 @@
 // Mount only inside a host-owned, non-HUD overlay. No global selectors or IDs.
-export function mountPhotoControls({root,session,exporter,canvas,doc=root.ownerDocument,win=doc.defaultView}){
+export function mountPhotoControls({root,session,exporter,canvas,doc=root.ownerDocument,win=doc.defaultView,fixedFov=null}){
   const make=(tag,text)=>{const e=doc.createElement(tag);if(text)e.textContent=text;return e;};
   const button=text=>{const e=make('button',text);e.type='button';return e;};
   const panel=make('section');panel.setAttribute('aria-label','Photo mode');
   const enter=button('Photo mode'),exit=button('Exit photo mode'),capture=button('Capture photo');
   const label=make('label','Field of view '),fov=make('input'),value=make('output');
+  label.hidden=Number.isFinite(fixedFov);
   fov.type='range';fov.min='50';fov.max='90';fov.step='1';label.append(fov,value);
-  const preview=make('img');preview.alt='Captured game frame';preview.hidden=true;
+  const preview=make('img');preview.alt='Captured game frame';preview.hidden=true;preview.style.maxWidth='100%';preview.style.height='auto';
   const save=button('Save photo'),share=button('Share photo'),status=make('p');
   status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   panel.append(exit,capture,label,preview,save,share);root.append(enter,panel,status);
@@ -27,7 +28,7 @@ export function mountPhotoControls({root,session,exporter,canvas,doc=root.ownerD
     else if(s.state!=='capturing'&&frame!==null){win.cancelAnimationFrame(frame);frame=null;}
   }
   function interrupt(reason){if(dead||!wasOpen)return;session.interrupt(reason);refresh();}
-  on(enter,'click',()=>{if(doc.hidden)return;if(session.enter()){epoch++;say('Photo mode open.');refresh();exit.focus();}else{say(session.snapshot().error||'Photo mode unavailable.');refresh();}});
+  on(enter,'click',()=>{if(doc.hidden)return;if(session.enter()){epoch++;say(Number.isFinite(fixedFov)?'Photo mode open · original field of view.':'Photo mode open.');refresh();exit.focus();}else{say(session.snapshot().error||'Photo mode unavailable.');refresh();}});
   on(exit,'click',()=>{session.exit();refresh();});
   on(capture,'click',()=>{if(session.capture())say(session.snapshot().state==='ready'?'Photo ready.':'Capturing photo...');else say(session.snapshot().error||'Capture unavailable.');refresh();});
   on(fov,'input',()=>{session.setFov(Number(fov.value));refresh();});

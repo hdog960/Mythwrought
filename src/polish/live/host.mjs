@@ -10,9 +10,10 @@ import {CUE_NAMES} from '../ambience/cues.mjs';
 import {createCameraEffects} from '../camera/effects.mjs';
 import {createImmersionSettings} from '../immersion/settings.mjs';
 import {installImmersionPanel} from '../immersion/panel.mjs';
+import {mountFixedPhoto} from '../photo/live.mjs';
 
 // One lifetime per existing game host. No save, inventory, world or movement writes.
-export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer,mediaQuery,canUnlock,contextFactory}={}){
+export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer,mediaQuery,canUnlock,contextFactory,photo}={}){
  if(!gl||typeof gestureTarget?.addEventListener!=='function'||typeof gestureTarget?.removeEventListener!=='function'||typeof contextFactory!=='function'||typeof canUnlock!=='function')throw new TypeError('polish host required');
  const pool=createParticlePool(),materialForBlock=createMaterialResolver(blockNames);
  const observations=createParticleObservations({pool,materialForBlock});
@@ -23,6 +24,8 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
  const routeProxy={setRoute(route,next){if(!Object.hasOwn(routes,route))return false;if(bus&&!bus.setRoute(route,next))return false;routes[route]={...next};return true;}};
  const settings=createImmersionSettings({bus:routeProxy,pool,camera,systemReducedMotion:mediaQuery?.matches===true});
  const panel=settingsContainer?installImmersionPanel({container:settingsContainer,controller:settings,mediaQuery}):null;
+ let photoMode=null;
+ if(photo&&settingsContainer){try{photoMode=mountFixedPhoto({...photo,root:settingsContainer,camera});}catch(error){console.warn('Photo mode unavailable',error);}}
  function gesture(e){
   if(disposed||e?.isTrusted!==true||!canUnlock())return;
   if(!attempted){attempted=true;try{
@@ -72,10 +75,10 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
   return observations.canopy({epoch:token,eye,points:[{at,color:[.29,.57,.23],visible:true,resident:true,foliage:true}]});
  }
  function draw(view){return !disposed&&active?renderer.draw(view):0;}
- function pause(){active=false;resetMovement();observations.begin({active:false});camera.reset();ambience?.clear();if(bus)void bus.suspend().catch(()=>{});}
+ function pause(){photoMode?.interrupt('Photo mode closed: game suspended.');active=false;resetMovement();observations.begin({active:false});camera.reset();ambience?.clear();if(bus)void bus.suspend().catch(()=>{});}
  function contextLost(){pause();renderer.contextLost();}
  // Recreate lazily on the first nonempty draw, not during mandatory terrain recovery.
  function contextRestored(){pool.clear();}
- function dispose(){if(disposed)return;disposed=true;safe(pause);safe(()=>gestureTarget.removeEventListener('pointerdown',gesture,true));safe(()=>gestureTarget.removeEventListener('keydown',gesture,true));safe(()=>panel?.dispose());safe(()=>settings.dispose());safe(()=>ambience?.dispose());safe(()=>mixer?.dispose());safe(()=>bus?.dispose());safe(()=>renderer.dispose());safe(()=>{void context?.close?.().catch(()=>{});});}
- return Object.freeze({begin,edit,movement,resetMovement,environment,canopy,draw,pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
+ function dispose(){if(disposed)return;disposed=true;safe(pause);safe(()=>gestureTarget.removeEventListener('pointerdown',gesture,true));safe(()=>gestureTarget.removeEventListener('keydown',gesture,true));safe(()=>photoMode?.dispose());safe(()=>panel?.dispose());safe(()=>settings.dispose());safe(()=>ambience?.dispose());safe(()=>mixer?.dispose());safe(()=>bus?.dispose());safe(()=>renderer.dispose());safe(()=>{void context?.close?.().catch(()=>{});});}
+ return Object.freeze({begin,edit,movement,resetMovement,environment,canopy,draw,photoActive:()=>photoMode?.active()===true,confirmPhoto:()=>photoMode?.confirm()??false,interruptPhoto:reason=>photoMode?.interrupt(reason),pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
 }
