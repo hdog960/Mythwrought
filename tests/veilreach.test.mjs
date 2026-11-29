@@ -632,6 +632,9 @@ test('distance publication keeps the previous buffer if a replacement upload fai
   assert.equal(failures,0,'a slow frame does not force a staged transfer');
   assert.equal(drawn.at(-1),visible);
   busy=false;
+  for(let i=0;i<800&&allocations===beforeReplacement;i++)draw();
+  assert.equal(allocations,beforeReplacement+1);
+  busy=true;
   for(let i=0;i<800&&!failures;i++)draw();
   assert.equal(failures,1);
   assert.equal(largestTransfer,65536);

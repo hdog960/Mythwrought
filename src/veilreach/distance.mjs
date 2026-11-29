@@ -563,8 +563,8 @@ export function createVeilreachDistanceRenderer(gl){
   }
   function finishFrame(){
     // First visibility uploads immediately. With a drawable atlas available,
-    // a replacement waits for GPU readiness even after a slow frame.
-    if(buffer&&job?.ready&&!fence&&!gl.isContextLost()&&typeof gl.fenceSync==='function')markFence();
+    // a replacement waits for GPU readiness before allocating its buffer.
+    if(buffer&&job?.ready&&!job.upload&&!fence&&!gl.isContextLost()&&typeof gl.fenceSync==='function')markFence();
   }
   function cancelPreparation(){
     if(preparationTimer!==null)clearTimeout(preparationTimer);
@@ -657,13 +657,20 @@ export function createVeilreachDistanceRenderer(gl){
         if(job.ready){
           const beginUpload=performance.now();
           try{
-            if(rendererReady()){
+            if(job.upload||rendererReady()){
+              // Once staging owns a validated buffer, finish in bounded slices.
+              // Dropping a fresh fence between slices can leave a ready area
+              // uncovered while the player crosses several streaming boundaries.
+              let slices=job.upload?3:1;
               if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,pack(job.ready,true),ensureIndices));
-              if(job.upload.slice(measureUpload)){
-                publish(job.upload.finish());
-                job.upload=null;job.ready=null;
-                retry.success(retryKey);
-              }
+              do{
+                if(job.upload.slice(measureUpload)){
+                  publish(job.upload.finish());
+                  job.upload=null;job.ready=null;
+                  retry.success(retryKey);
+                  break;
+                }
+              }while(--slices&&performance.now()-beginUpload<4);
             }
           }finally{
             lastUploadMs=performance.now()-beginUpload;
