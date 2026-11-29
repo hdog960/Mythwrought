@@ -47,13 +47,13 @@ function flag(value, field) {
   return value;
 }
 
-export function normalizeSpecies(input) {
+export function normalizeSpecies(input, { dungeon = false } = {}) {
   const {
     id, displayName, classification, body, movement, habitat, combat, perception,
     population, behavior, bonding, breeding, riding, taming, interactions: permissions,
     render, lifecycle, implementation
   } = object(input, 'record');
-  check(typeof id === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id) && id.length <= 40, 'id');
+  check(typeof id === 'string' && (dungeon ? /^(?:fd-species:)?[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id) : /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)) && id.length <= 64 && (dungeon || id.length <= 40), 'id');
   check(typeof displayName === 'string' && displayName.trim().length > 0 && displayName.trim().length <= 48, 'name');
   for (const [key, value] of Object.entries({ body, movement, habitat, combat, perception,
     population, behavior, bonding, breeding, riding, render, lifecycle })) object(value, key);
