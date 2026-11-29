@@ -47,14 +47,27 @@ export function compileRewardSites(graph,base,furnished,binding){
   if(revision()!==event.revision)return none("stale-source");
   return Object.freeze({reason:"owner-review",request:Object.freeze({authority:"dungeon-proposal",identity,claimId:site.claimId,fullKey:site.fullKey,sourceRef:site.sourceRef,seed:site.seed,rewardId:site.id,sourceRevision:event.revision})});
  }
+ function reachable(current,site){
+  const opened=new Set(current.openDoors),reach=new Set([graph.entrance]);
+  for(const here of reach)for(const [next,e] of adj.get(here))if(!["stair","hidden"].includes(e.kind)||opened.has(e.id))reach.add(next);
+  return current.discovered.includes(site.roomId)&&reach.has(site.roomId)&&(!site.defeat||current.defeatedBosses.includes(site.defeat));
+ }
+ function validReceipt(site,receipt,verifyReceipt){return !!receipt&&receipt.claimId===site.claimId&&receipt.fullKey===site.fullKey&&receipt.sourceRef===site.sourceRef&&receipt.status==="committed"&&typeof receipt.receiptId==="string"&&receipt.receiptId.length>0&&receipt.receiptId.length<=160&&typeof verifyReceipt==="function"&&verifyReceipt(receipt,identity)===true;}
  // Reflect only a durable receipt already committed by the shared owner. No inventory write or award.
  function reflectCommitted(state,rewardId,receipt,verifyReceipt){
   const current=validateDungeonState(state,identity,binding.catalog),site=byId.get(rewardId),none=reason=>Object.freeze({state:current,reason,changed:false});
   if(!site)return none("unknown-reward");
   if(current.claimedRewards.includes(site.id))return none("already-claimed");
-  if(!current.discovered.includes(site.roomId)||site.defeat&&!current.defeatedBosses.includes(site.defeat))return none("progression-locked");
-  if(!receipt||receipt.claimId!==site.claimId||receipt.fullKey!==site.fullKey||receipt.sourceRef!==site.sourceRef||receipt.status!=="committed"||typeof receipt.receiptId!=="string"||!receipt.receiptId||typeof verifyReceipt!=="function"||verifyReceipt(receipt,identity)!==true)return none("unverified-receipt");
+  if(!reachable(current,site))return none("progression-locked");
+  if(!validReceipt(site,receipt,verifyReceipt))return none("unverified-receipt");
   return Object.freeze({state:validateDungeonState({...current,claimedRewards:[...current.claimedRewards,site.id]},identity,binding.catalog),reason:"reflected",changed:true});
  }
- return Object.freeze({rows:Object.freeze(rows),proposal,reflectCommitted});
+ // Historical claims require the existing owner's durable receipt lookup.
+ function restore(raw,lookup,verifyReceipt){
+  const s=validateDungeonState(raw,identity,binding.catalog);
+  if(typeof lookup!=="function"||typeof verifyReceipt!=="function")throw Error("missing reward recovery authority");
+  for(const id of s.claimedRewards){const site=byId.get(id);if(!site||!reachable(s,site)||!validReceipt(site,lookup(site.claimId),verifyReceipt))throw Error("unverified restored reward");}
+  return s;
+ }
+ return Object.freeze({rows:Object.freeze(rows),proposal,reflectCommitted,restore});
 }

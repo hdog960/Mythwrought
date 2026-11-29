@@ -37,5 +37,5 @@ function exercise(c,report){
 test('v6 sequential physical progression invokes discovery at each arrival and restores admitted hatches',()=>{
  const report={layouts:0,keys:0,frames:0,legs:0,closed:0,restores:0,discoveries:0,maps:0},seen=new Set();
  for(let seed=-4;seed<=4;seed++)for(let rx=-3;rx<=3;rx++)for(let rz=-3;rz<=3;rz++){const c=candidateForRegion(seed,rx,rz);if(!c||![4,5,6].includes(c.floors)||seen.has(c.floors))continue;seen.add(c.floors);exercise(c,report)}
- assert.deepEqual(report,{layouts:3,keys:12,frames:101099,legs:208,closed:24,restores:12,discoveries:114,maps:15});
+ assert.deepEqual(report,{layouts:3,keys:12,frames:101123,legs:208,closed:24,restores:12,discoveries:114,maps:15});
 });

@@ -66,3 +66,14 @@ export function advanceDeception(s,state,event,read,ownership,revision,verify,ve
  const a=s.socket;if(Math.hypot(p[0]-a.center[0],p[1]-a.center[1],p[2]-a.center[2])<2||Math.hypot(p[0]-a.center[0],p[1]-a.center[1],p[2]-a.center[2])>8||a.air.some(x=>read(...x)!==0)||a.support.some(x=>![3,8].includes(read(...x)))||o.occupied.some(b=>a.body.slice(0,3).every((n,i)=>n<b[i+3]&&a.body[i+3]>b[i])))return out();
  proposal=JSON.stringify([s.identity,s.id,serial,"admit"]);phase="pending-actor";actor=Object.freeze({id:proposal,actorId,speciesId:s.speciesId,roomId:s.roomId,center:a.center,body:a.body,sourceRevision:event.revision,tick:event.tick});reason="owner-review";return out();
 }
+
+// Owner-facing recovery; the existing detached codec remains a shape-only
+// preview. A terminal actor state requires a canonical committed admission.
+export function restoreDeceptionWithReceipt(s,bytes,lookup,verify){
+ const state=restoreDeception(s,bytes);
+ if(state.phase!=="spent")return state;
+ if(typeof lookup!=="function"||typeof verify!=="function")throw Error("missing actor recovery authority");
+ const operationId=JSON.stringify([s.identity,s.id,state.serial,"admit"]),actorId=JSON.stringify([s.identity,s.id,"actor"]),rec=lookup(operationId);
+ if(!rec||rec.id!==operationId||rec.actorId!==actorId||rec.speciesId!==s.speciesId||rec.status!=="committed"||typeof rec.receiptId!=="string"||!rec.receiptId||rec.receiptId.length>160||verify(rec,s.identity)!==true)throw Error("unverified restored actor admission");
+ return state;
+}

@@ -52,3 +52,43 @@ export function commitPuzzleSolution(graph,base,furnished,state,binding,puzzleId
  const next=validateDungeonState({...current,solvedPuzzles:[...current.solvedPuzzles,puzzleId]},binding.identity,binding.catalog);
  return Object.freeze({state:next,progress:result.state,reason:"solved",solvedNow:true});
 }
+
+// Receipt-backed admission/recovery for concealed doors. Legacy detached
+// revealSecret remains a preview; it is never a substitute for settlement.
+export function compileSecretProgression(graph,base,furnished,binding){
+ const identity=Object.freeze({...binding.identity});
+ if(identity.dungeonId!==graph.dungeonId||identity.layoutDigest!==graph.digest||identity.seed!==graph.seed)throw Error("secret identity");
+ const rows=secretCatalog(graph,base,furnished),byId=new Map(rows.map(s=>[s.id,s]));
+ const scope=Object.freeze([identity.seed,identity.profile,identity.sourceVersion,identity.dungeonId,identity.layoutVersion,identity.layoutDigest]);
+ const operationId=s=>JSON.stringify([...scope,"secret",s.id]);
+ const state=raw=>validateDungeonState(raw,identity,binding.catalog);
+ function eligible(s,row){return s.discovered.includes(row.from)&&reachableRooms(graph,s.openDoors.filter(id=>id!==row.id)).has(row.from)&&(!row.requiredPuzzle||s.solvedPuzzles.includes(row.requiredPuzzle));}
+ function validReceipt(row,rec,verify){return !!rec&&rec.operationId===operationId(row)&&rec.edgeId===row.id&&Array.isArray(rec.scope)&&rec.scope.length===scope.length&&scope.every((v,i)=>v===rec.scope[i])&&rec.status==="committed"&&typeof rec.receiptId==="string"&&rec.receiptId.length>0&&rec.receiptId.length<=160&&typeof rec.settledRevision==="string"&&rec.settledRevision.length>0&&typeof verify==="function"&&verify(rec,identity)===true;}
+ function proposal(raw,event,read,revision,verify){
+  const s=state(raw),row=byId.get(event?.edgeId),none=reason=>Object.freeze({reason,request:null});
+  if(!row||s.openDoors.includes(row.id)||!eligible(s,row))return none("progression-locked");
+  if(!event||Object.keys(identity).some(k=>event[k]!==identity[k])||typeof event.revision!=="string"||!event.revision||typeof revision!=="function"||revision()!==event.revision||typeof read!=="function"||typeof verify!=="function"||verify(event,identity)!==true)return none("unverified-observation");
+  const p=event.body,a=row.anchor;
+  if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||Math.abs(p[1]-a[1])>.08||Math.hypot(p[0]-a[0]-.5,p[2]-a[2]-.5)>.24||![3,8].includes(read(a[0],a[1]-1,a[2])))return none("out-of-reach");
+  if(!revealSecret(graph,base,furnished,s,binding,event,read).opened||revision()!==event.revision)return none("blocked-or-stale");
+  return Object.freeze({reason:"owner-review",request:Object.freeze({operationId:operationId(row),scope,edgeId:row.id,sourceRevision:event.revision,remove:row.gate.cells})});
+ }
+ function reflect(raw,id,rec,read,revision,verify){
+  const s=state(raw),row=byId.get(id),same=reason=>Object.freeze({state:s,reason,changed:false});
+  if(!row||s.openDoors.includes(id)||!eligible(s,row))return same("progression-locked");
+  if(!validReceipt(row,rec,verify)||typeof read!=="function"||typeof revision!=="function"||revision()!==rec.settledRevision)return same("unverified-receipt");
+  if(row.gate.cells.some(p=>read(...p)!==0)||revision()!==rec.settledRevision)return same("unsettled-gate");
+  return Object.freeze({state:state({...s,openDoors:[...s.openDoors,id]}),reason:"reflected",changed:true});
+ }
+ function restore(raw,lookup,read,revision,verify){
+  const s=state(raw);
+  if(typeof lookup!=="function"||typeof read!=="function"||typeof revision!=="function")throw Error("missing secret recovery authority");
+  const start=revision();if(typeof start!=="string"||!start)throw Error("unknown recovery revision");
+  for(const row of rows)if(s.openDoors.includes(row.id)){
+   if(!eligible(s,row)||!validReceipt(row,lookup(operationId(row)),verify)||row.gate.cells.some(p=>read(...p)!==0))throw Error("unverified restored secret");
+  }
+  if(revision()!==start)throw Error("stale secret recovery");
+  return s;
+ }
+ return Object.freeze({rows,proposal,reflect,restore,operationId:id=>{const row=byId.get(id);if(!row)throw Error("unknown secret");return operationId(row);}});
+}
