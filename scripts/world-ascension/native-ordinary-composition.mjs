@@ -15,7 +15,8 @@ assert.ok(process.argv[2], 'Pass the directory containing the pinned worktrees')
 const root = resolve(process.argv[2]);
 const latestContent = process.argv.includes('--latest-content');
 const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
-const candidateGameplay = process.argv.includes('--candidate-gameplay');
+const installedCandidate = process.argv.includes('--installed-candidate');
+const candidateGameplay = installedCandidate || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
 const pins = latestContent ? currentCompositionPins : expandedCompositionPins;
@@ -195,7 +196,7 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
     const cuts = content?.cuts ?? portal.cuts;
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
       features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal,
-      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content) : null });
+      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content) : null, installedCandidate });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }
@@ -203,6 +204,7 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
       ({ region, owners, upperOwners, upperBytes, error }));
     if (browser.admission) report.stockMenuRehearsal = browser.admission;
     if (browser.gameplay) report.candidateGameplay = browser.gameplay;
+    if (browser.installation) report.candidateInstallation = browser.installation;
   }
   worlds.push(report);
 }

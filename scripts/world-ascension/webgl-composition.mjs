@@ -68,13 +68,13 @@ async function surfaceApproachPlanner(release) {
 }
 
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance,
-  admissionRehearsal, gameplayTargets }) {
+  admissionRehearsal, gameplayTargets, installedCandidate }) {
   const release = resolve(root, 'release-main');
   const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
-    (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : ''));
+    (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
@@ -117,7 +117,14 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     assert.ok(camera, 'No supported sightline for ' + witness.region);
     return { ...witness, ...camera };
   });
+  let shell = 'warm', shellFiles = new Map(), originSevered = false;
+  const requested = new Set(), blocked = [];
   const server = createServer(async (req, res) => {
+    if (originSevered) {
+      blocked.push(req.url);
+      req.socket.destroy();
+      return;
+    }
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
       const match = /^\/regions\/([a-z-]+)\/(src\/.*\.mjs)$/.exec(pathname);
@@ -125,9 +132,11 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       if (match && (!Object.hasOwn(pins, match[1]) || match[1] === 'release-main')) throw Error('Unknown regional source');
       const file = resolve(base, match ? match[2] : '.' + (pathname === '/' ? '/index.html' : pathname));
       if (!file.startsWith(base + sep)) throw Error('Outside the fixture checkout');
-      const bytes = pathname === '/src/main.mjs' ? injected : pathname === '/__wa/cuts.json' ? cutsJson :
+      const bytes = shell === 'released' ? await readFile(file) :
+        shellFiles.get(pathname === '/' ? '/index.html' : pathname) ??
+        (pathname === '/src/main.mjs' ? injected : pathname === '/__wa/cuts.json' ? cutsJson :
         pathname === '/__wa/features.json' ? featuresJson :
-        fixtures.get(pathname) ?? await readFile(file);
+        fixtures.get(pathname) ?? await readFile(file));
       res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
       res.end(bytes);
     } catch {
@@ -158,6 +167,10 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       };
     });
     const page = await context.newPage(), errors = [], diagnostics = new Set(), shots = [];
+    if (installedCandidate) page.on('response', response => {
+      const { hostname, pathname } = new URL(response.url());
+      if (response.ok() && hostname === '127.0.0.1' && /^\/(regions|__wa)\//.test(pathname)) requested.add(pathname);
+    });
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
       if (['warning', 'error'].includes(message.type())) diagnostics.add(message.text());
@@ -240,14 +253,26 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       const { rehearseCandidateGameplay } = await import('./candidate-gameplay-replay.mjs');
       gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed);
     }
-    assert.deepEqual(errors, []);
     const admission = rehearsal ? await rehearsal.verify(page, originalStorage) : null;
+    let installation;
+    if (installedCandidate) {
+      await context.close();
+      const { rehearseInstalledCandidate } = await import('./installed-candidate-rehearsal.mjs');
+      installation = await rehearseInstalledCandidate({ browser, url, release, requested, rehearsal, targets: gameplayTargets,
+        V, seed, errors, buildFingerprint: digest(injected),
+        switchShell(mode, files = new Map()) { shell = mode; shellFiles = files; },
+        cutOrigin() { originSevered = true; } });
+      assert.ok(blocked.every(path => path === '/sw-m5.js'), JSON.stringify(blocked));
+      installation.blockedOriginRequests = blocked;
+    }
+    assert.deepEqual(errors, []);
     const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: !gameplay,
       originalSha256: digest(original), injectedSha256: digest(injected), cutsSha256: digest(cutsJson),
       ...(features ? { featuresSha256: digest(featuresJson) } : {}),
       ...(approach ? { surfaceApproachPlanner: { sourceSha256: approach.sourceSha256, injectedSha256: approach.injectedSha256 } } : {}),
       ...(admission ? { admission } : {}),
       ...(gameplay ? { gameplay } : {}),
+      ...(installation ? { installation } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     return report;
