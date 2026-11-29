@@ -24,13 +24,17 @@ export function floodCatalog(base,furnished,binding){
  if(binding?.identity?.dungeonId!==base.dungeonId||binding.identity.layoutDigest!==base.layoutDigest)throw Error("flood identity");
  const v=furnished.view(),out=[];
  for(const p of furnished.pits){
- const cells=[],rim=new Map();
- for(let u=4;u<=7;u++)for(let z=4;z<=7;z++)for(let y=1;y<=2;y++){const a=[p.x+u,p.y+y,p.z+z];if(v.cell(...a)===2)cells.push(Object.freeze(a));}
+ const cells=[],rim=new Map(),depth=["drowned-kingdom","sunken-treasury"].includes(furnished.theme.id)?3:2;
+ for(let u=4;u<=7;u++)for(let z=4;z<=7;z++)for(let y=1;y<=depth;y++){const a=[p.x+u,p.y+y,p.z+z];if(v.cell(...a)===2)cells.push(Object.freeze(a));}
  const allowed=new Set(cells.map(a=>a.join(",")));let valid=cells.length>=16;
  for(const [x,y,z] of cells)for(const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,-1,0]]){const a=[x+dx,y+dy,z+dz],key=a.join(",");if(!allowed.has(key)){if(v.cell(...a)!==1){valid=false;break;}rim.set(key,Object.freeze(a));}}
  if(!valid)continue;
  const trigger=Object.freeze([p.x+1,p.y+1,p.z+2]);if(v.cell(...trigger)!==2||v.cell(trigger[0],trigger[1]+1,trigger[2])!==2||v.cell(trigger[0],trigger[1]-1,trigger[2])!==1)continue;
- out.push(Object.freeze({id:"flood:"+p.roomId,identity:binding.identity,roomId:p.roomId,trigger,cells:Object.freeze(cells),rim:Object.freeze([...rim.values()]),warning:60,hold:180,swimStart:Object.freeze([p.x+5.5,p.y+1,p.z+5.5])}));}
+ // Separate the deeper, unreleased footprint from prior detached checkpoint identities.
+ const escape=Object.freeze({approach:Object.freeze([p.x+4.5,p.y+1,p.z+5.5]),stair:Object.freeze([p.x+4.5,p.y+2,p.z+7.5]),exit:Object.freeze([p.x+8.5,p.y+4,p.z+7.5]),wetControl:"descend-while-moving"});
+ const stations=[escape.approach,...[4,5,6,7,8].map(u=>[p.x+u+.5,p.y+Math.min(4,u-2),p.z+7.5])];
+ if(stations.some(a=>{const [x,y,z]=a.map(Math.floor);return v.cell(x,y-1,z)!==1||v.cell(x,y,z)!==2||v.cell(x,y+1,z)!==2;}))continue;
+ out.push(Object.freeze({id:"flood:"+p.roomId+(depth===3?":deep-v1":""),identity:binding.identity,roomId:p.roomId,trigger,cells:Object.freeze(cells),rim:Object.freeze([...rim.values()]),warning:60,hold:180,depth,escape,swimStart:Object.freeze([p.x+5.5,p.y+1,p.z+5.5])}));}
  return Object.freeze(out);
 }
 
@@ -83,7 +87,7 @@ export function advanceFlood(s,state,event,read,ownership,waterAt,revision,verif
  if(phase==="ready"){
  const b=event.body,p=s.trigger;if(!Array.isArray(b)||b.length!==3||!b.every(Number.isFinite)||Math.abs(b[1]-p[1])>.08||Math.abs(b[0]-p[0]-.5)>.49||Math.abs(b[2]-p[2]-.5)>.49||read(...p)!==0||read(p[0],p[1]+1,p[2])!==0||![3,4,5,6,8].includes(read(p[0],p[1]-1,p[2])))return no("no-contact");
  if(serial>=Number.MAX_SAFE_INTEGER-1)return no("serial-exhausted");
- serial++;phase="warning";until=event.tick+s.warning;cue=Object.freeze({kind:"flood-rumble",cells:s.cells,activateTick:until});reason="warning";return out();}
+ serial++;phase="warning";until=event.tick+s.warning;cue=Object.freeze({kind:"flood-rumble",cells:s.cells,escape:s.escape??null,activateTick:until});reason="warning";return out();}
  if(event.tick<until)return out();if(event.tick!==until){phase="ready";until=0;reason="missed-window";return out();}
  pending=floodTransaction(s,serial,"fill");phase="pending-fill";until=0;intent=Object.freeze({id:pending,kind:"fill-contained-basin",place:Object.freeze(s.cells.map(cell=>Object.freeze({cell,state:waterCell()}))),revision:event.revision,tick:event.tick,requiresAtomicTerrain:true});reason="owner-review";return out();
 }
