@@ -23,7 +23,7 @@ export async function tests(transition,assert){
  const doc={createElement:t=>new N(t,doc)},root=new N("root",doc);
  const controller=openQuestActionController({host,actorId:"a",transition,ports:controllerPorts});
  let tradeCalls=0,tradeRecover=0,common=true;
- const hub=mountCanonicalAdventureHub(root,{journal:{readJournal:()=>({ok:true,rows:[]}),onTrack:()=>{}},overview:()=>({ok:false}),commerce:{readOffers:()=>({ok:true,rows:[{offerId:"fixture:trade",label:"Trade"}]}),requestQuote:()=>({ok:true,quoteId:"fixture:q",totalUnits:1,currencyLabel:"test"}),submitTrade:async()=>{tradeCalls++;return {committed:true}},recoverTrade:async()=>{tradeRecover++;return {verified:true}}},readQuestOffers:()=>({ok:true,rows:[{actionId:"fixture:offer",revision:"r1",kind:"complete",label:"Complete quest"}]}),questController:controller,readCommonPending:()=>common?{ok:true,attempt:JSON.parse(JSON.parse(raw).state).adventure.pendingTrade}:{ok:false},onClose:()=>{}});
+ const hub=mountCanonicalAdventureHub(root,{journal:{readJournal:()=>({ok:true,rows:[]}),onTrack:()=>{}},overview:()=>({ok:false}),commerce:{readOffers:()=>({ok:true,rows:[{offerId:"fixture:trade",label:"Trade"}]}),requestQuote:()=>({ok:true,quoteId:"fixture:q",totalUnits:1,currencyLabel:"test"}),submitTrade:async()=>{tradeCalls++;return {committed:true}},recoverTrade:async()=>{tradeRecover++;return {verified:true}}},readQuestOffers:()=>({ok:true,rows:[{actionId:"fixture:offer",revision:"r1",kind:"complete",label:"Complete quest"}]}),questController:controller,ownsQuestController:true,readCommonPending:()=>common?{ok:true,attempt:JSON.parse(JSON.parse(raw).state).adventure.pendingTrade}:{ok:false},onClose:()=>{}});
  const body=root.children[0].children[1];hub.select("quests");assert(body.children[0].children[0].children.length===0,"initial locked");
  await hub.refresh();let [offers,status,confirm,recover]=body.children[0].children;assert(offers.children.length===1,"verified initial offer");
  allow=false;offers.children[0].events.click();await confirm.events.click();assert(count===1&&offers.children.length===0,"actual reserved quest locks");
@@ -31,5 +31,8 @@ export async function tests(transition,assert){
  hub.select("quests");[offers,status,confirm,recover]=body.children[0].children;allow=true;await recover.events.click();assert(count===3&&JSON.parse(JSON.parse(raw).state).items===1,"actual controller recovered through UI");assert(offers.children.length===1,"quest UI unlocked");
  hub.select("commerce");assert(body.children[0].children[2].children.length===1,"commerce unlocked");
  common=false;await hub.refresh();assert(body.children[0].children[2].children.length===0,"common guard unavailable locks");
- hub.dispose();assert(root.children.length===0,"hub disposed");
+ assert(root.children[0].children[0].children.some(n=>n.textContent==="Refresh Adventure"),"explicit refresh control");
+ common=true;await hub.refresh();assert(body.children[0].children[2].children.length===1,"refresh restores access");
+ const ongoing=hub.refresh();assert(!(await hub.refresh()).ok,"concurrent refresh denied");await ongoing;
+ hub.dispose();assert(root.children.length===0,"hub disposed");assert(!controller.readPending().ok,"owned controller disposed");assert(!(await hub.refresh()).ok,"disposed refresh denied");
 }
