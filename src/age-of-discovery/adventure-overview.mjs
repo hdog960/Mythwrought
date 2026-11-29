@@ -7,7 +7,7 @@ export function buildAdventureOverview({scope,state,host}){
  const same=(a,b)=>a&&b&&["worldId","profileId","generation","actorId"].every(k=>token(a[k])&&a[k]===b[k]);
  if(!same(scope,state?.scope)||!validateCompleteRuns(scope,state.runs,(rows,s)=>host.verifyRuns(rows,s)===true)||!Array.isArray(state.claims)||state.claims.length>512||host.verifyState(state,scope)!==true)return fail("unverified-overview");
  const original=JSON.stringify(state);
- const known=new Map(),counts={caves:0,biomes:0,landmarks:0,islands:0,dungeonRooms:0,creatures:0},types={"legacy-natural-cave":"caves","v6-surface-biome":"biomes","legacy-voxel-landmark":"landmarks","veilreach-island":"islands","dungeon-room":"dungeonRooms","original-creature":"creatures"};
+ const known=new Map(),counts={caves:0,biomes:0,landmarks:0,islands:0,dungeonRooms:0,creatures:0,monuments:0},types={"legacy-natural-cave":"caves","v6-surface-biome":"biomes","legacy-voxel-landmark":"landmarks","veilreach-island":"islands","dungeon-room":"dungeonRooms","original-creature":"creatures","dungeon-monument":"monuments"};
  for(const c of state.claims){
  if(!token(c.sourceType)||!token(c.semanticId)||known.has(JSON.stringify([c.sourceType,c.semanticId])))return fail("invalid-claim");
  known.set(JSON.stringify([c.sourceType,c.semanticId]),c);
@@ -45,7 +45,7 @@ export function mountAdventureOverview(root,readOverview){
  let v;try{v=readOverview();}catch{v=null;}
  if(!v?.ok){body.textContent="Overview unavailable.";return;}
  const section=(title,lines)=>{const item=d.createElement("article"),h=d.createElement("h3");h.textContent=title;item.append(h);for(const line of lines){const p=d.createElement("p");p.textContent=line;item.append(p);}body.append(item);};
- section("Discoveries",["Caves: "+v.counts.caves,"Biomes: "+v.counts.biomes,"Landmarks: "+v.counts.landmarks,...[["Islands","islands"],["Dungeon rooms","dungeonRooms"],["Creature species","creatures"]].filter(([,key])=>Number.isSafeInteger(v.counts[key])&&v.counts[key]>=0).map(([label,key])=>label+": "+v.counts[key])]);
+ section("Discoveries",["Caves: "+v.counts.caves,"Biomes: "+v.counts.biomes,"Landmarks: "+v.counts.landmarks,...[["Islands","islands"],["Dungeon rooms","dungeonRooms"],["Creature species","creatures"],["Monuments","monuments"]].filter(([,key])=>Number.isSafeInteger(v.counts[key])&&v.counts[key]>=0).map(([label,key])=>label+": "+v.counts[key])]);
  section("Completed quests",v.achievements.length?v.achievements.map(a=>a.title+" — attempt "+a.attempt):["No completed quests yet."]);
  section("Balance",v.wallet?[String(v.wallet.units)+" "+v.wallet.label]:["Balance unavailable."]);
  };
