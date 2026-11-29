@@ -1,0 +1,25 @@
+name: Liquid one-shot water qualification
+on:
+  push:
+    branches:
+      - dev/liquid-targeted-water-qualification-20261128
+permissions:
+  contents: read
+jobs:
+  targeted-water:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 92d06f4a41433af1ec93d0bedeeb1160b8b2e298
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and run only new water gates
+        run: |
+          test "$(git rev-parse HEAD)" = "92d06f4a41433af1ec93d0bedeeb1160b8b2e298"
+          test "$(git hash-object tests/liquids/water-content/original-oasis-fishing.test.mjs)" = "e0cd258207a4bceb7d7ea10da3192c85bd4b448f"
+          test "$(git hash-object src/liquids/water/content/prepared-water-stage.mjs)" = "a644918ec6979e723da28f6036efcdc4fb173a81"
+          node --test tests/liquids/water-content/original-oasis-fishing.test.mjs tests/liquids/water-content/prepared-water-stage.test.mjs
