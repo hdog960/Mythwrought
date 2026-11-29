@@ -8,7 +8,7 @@ export function dungeonExplorationCatalog(){
 export function observeDungeonRoom({graph,binding,host,roomId}){
  const fail=reason=>({ok:false,reason});
  try{
- if(validateGraph(graph)!==true&&validateGraph(graph)===false)return fail("invalid-graph");
+ validateGraph(graph);
  const room=graph.rooms.find(r=>r.id===roomId);
  if(!room||binding.identity.dungeonId!==graph.dungeonId||binding.identity.layoutDigest!==graph.digest||host.verifyBinding(graph,binding)!==true)return fail("unverified-layout");
  const a=host.read(),before=JSON.stringify(a),scope=a.scope;
