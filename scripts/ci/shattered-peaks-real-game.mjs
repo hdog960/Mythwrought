@@ -11,25 +11,38 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const measure=process.argv.includes('--performance');
 const flight=process.argv.includes('--flight');
 const ascentMode=process.argv.includes('--forgotten-ascent'), ridgeMode=process.argv.includes('--ground-route');
-const groundRoute=ascentMode||ridgeMode;
-assert.ok([measure,flight,ascentMode,ridgeMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+const brokenMode=process.argv.includes('--broken-stair');
+const groundRoute=ascentMode||ridgeMode||brokenMode;
+assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
 const study=measure||flight||groundRoute;
 const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
  flight?'shattered-peaks-upper-flight':ascentMode?'shattered-peaks-forgotten-ascent':
-  ridgeMode?'shattered-peaks-ground-route':'shattered-peaks-sp13-performance'):
+  ridgeMode?'shattered-peaks-ground-route':brokenMode?'shattered-peaks-broken-stair':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 await mkdir(out,{recursive:true});
 const ridge={x:-3082,y:204,z:-3059},crest={x:-3083,y:220,z:-3049};
-const range=groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
+let broken,brokenRange;
+if(brokenMode){
+ const seed=179,site={x:-433,z:-141,turn:0};
+ const [{ShatteredPeaksStrataWorld},{surveyBrokenStair}]=await Promise.all([
+  import('../../src/manual-biomes/shattered-peaks-strata.mjs'),
+  import('../../src/manual-biomes/shattered-peaks-broken-stair.mjs')
+ ]);
+ broken=surveyBrokenStair(new ShatteredPeaksStrataWorld(seed),site);
+ assert.equal(broken?.steps,4);
+ const landmark=({x,feet,z})=>({x,y:feet-1,z});
+ brokenRange={seed,approach:landmark(broken.route[0]),peak:landmark(broken.route.at(-1))};
+}
+const range=brokenRange??(groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
  measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
- JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0];
+ JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0]);
 const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
 const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
-const worldClass=study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
-const source=study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
-let route, ascent;
-if(groundRoute){
+const worldClass=brokenMode?'ShatteredPeaksStrataWorld':study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
+const source=brokenMode?'shattered-peaks-strata.mjs':study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
+let route=broken?.route,ascent;
+if(groundRoute&&!brokenMode){
  const {ShatteredPeaksColossalWorld}=await import('../../src/manual-biomes/shattered-peaks-colossal.mjs');
  const {surveyShatteredPeaksGroundRoute,replayShatteredPeaksGroundRoute}=await import('../../src/manual-biomes/shattered-peaks-ground-route.mjs');
  const world=new ShatteredPeaksColossalWorld(range.seed), start=[range.approach.x,range.approach.z], ridgeEnd=[ridge.x,ridge.z];
@@ -45,12 +58,15 @@ if(groundRoute){
   assert.ok(replayShatteredPeaksGroundRoute(witness,route).ok&&replayShatteredPeaksGroundRoute(witness,[...route].reverse()).ok);
  }
 }
+const formation=broken??ascent;
+const open=brokenMode?'openBrokenStairWitness':'openForgottenAscentWitness';
+const formationFile=brokenMode?'shattered-peaks-broken-stair.mjs':'shattered-peaks-forgotten-ascent.mjs';
 let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
- (ascent?"import {openForgottenAscentWitness} from './manual-biomes/shattered-peaks-forgotten-ascent.mjs';\n":'')+
+ (formation?`import {${open}} from './manual-biomes/${formationFile}';\n`:'')+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
       const terrain=new ${worldClass}(${range.seed});
       storageReadOnly=true;
-      return new Pack2LiveWorld(${ascent?`openForgottenAscentWitness(terrain,${JSON.stringify({cells:ascent.cells})})`:'terrain'});
+      return new Pack2LiveWorld(${formation?`${open}(terrain,${JSON.stringify({cells:formation.cells})})`:'terrain'});
     }`);
 if(measure){
  const admission='import {admitUpperGpuBatch,';
@@ -175,7 +191,14 @@ try{
   }
   assert.ok(Math.abs(uphill.at(-1).pose.feet-range.peak.y-1)<.12&&Math.abs(downhill.at(-1).pose.feet-range.approach.y-1)<.12);
   assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.includes('-world-')||k.includes('selected-seed'))),[]);
-  groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{})};
+  let stair;
+  if(broken){
+   const ids=await page.evaluate(cells=>cells.map(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)),broken.cells);
+   assert.deepEqual(ids,broken.cells.map(cell=>cell[3]));
+   stair={rise:broken.rise,treadCells:broken.steps,fragments:broken.fragments.length,ids};
+  }
+  groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{}),
+   ...(stair?{stair}:{})};
  }
  if(flight){
   const state=()=>page.evaluate(()=>{
