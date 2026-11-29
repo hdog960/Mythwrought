@@ -58,3 +58,30 @@ export function surveyVolume(candidate,world,{profile,revision,newWorldEligible,
  if(revision()!==begin||world.generationProfile?.generator!==profile||world.seed!==candidate.seed)return {...out,reason:"stale-source"};
  return {...out,revision:begin,profile,reason:"samples-only-no-reservation-authority"};
 }
+
+// Observe the *actual* sealed room aperture, not merely a point on the
+// rectangular reservation boundary. The intervening natural strip must be
+// a supported 3x3 passage all the way to three cells beyond the reservation.
+// This is local evidence only: no carve, reservation, or cave graph authority.
+export function surveyEntrance(candidate,geometry,world,{profile,revision,newWorldEligible}={}){
+ const out={status:"hold",reason:"source-identity",reads:0,blocked:0,unsupported:0,nonRockAperture:0};
+ const b=candidate?.bounds,s=geometry?.entrySocket,p=s?.cell;
+ if(!b||!isCell(p)||geometry.dungeonId!==candidate.id||typeof geometry.cell!=="function"||s.face!=="west"||s.width!==3||s.height!==3||p[0]!==b.minX+5||p[1]!==b.maxY-10||p[2]!==b.minZ+76||!world||world.seed!==candidate.seed||typeof profile!=="string"||!profile||world.generationProfile?.generator!==profile||typeof world.naturalAndLandmarkBlock!=="function"||typeof revision!=="function")return out;
+ if(newWorldEligible!==true)return {...out,reason:"historical-or-unknown-world"};
+ const begin=revision();if(typeof begin!=="string"||!begin)return {...out,reason:"unknown-revision"};
+ const edits=scanEdits(b,world.edits);if(edits.status!=="observed-clear")return {...out,status:edits.status,reason:edits.reason};
+ const [x,y,z]=p,read=(...a)=>{out.reads++;const id=world.naturalAndLandmarkBlock(...a);if(!Number.isSafeInteger(id)||id<0||id>65534)throw Error("unknown-cell");return id;};
+ try{
+  for(let dz=-1;dz<=1;dz++)for(let dy=0;dy<3;dy++){
+   if(geometry.cell(x,y+dy,z+dz)!==1||geometry.cell(x+1,y+dy,z+dz)!==2)throw Error("unsealed-or-obstructed-room-socket");
+   if(![3,8].includes(read(x,y+dy,z+dz)))out.nonRockAperture++;
+  }
+  for(let xx=x-1;xx>=b.minX-3;xx--)for(let dz=-1;dz<=1;dz++){
+   if(xx>=b.minX&&geometry.cell(xx,y,z+dz)!==0)throw Error("approach-overlaps-dungeon");
+   if(![3,8].includes(read(xx,y-1,z+dz)))out.unsupported++;
+   for(let dy=0;dy<3;dy++)if(read(xx,y+dy,z+dz)!==0)out.blocked++;
+  }
+ }catch(e){return {...out,reason:"source-observation-incomplete",detail:String(e)};}
+ if(revision()!==begin||world.generationProfile?.generator!==profile||world.seed!==candidate.seed)return {...out,reason:"stale-source"};
+ return {...out,revision:begin,profile,aperture:Object.freeze([...p]),localApproachClear:out.blocked===0&&out.unsupported===0&&out.nonRockAperture===0,reason:out.blocked||out.unsupported||out.nonRockAperture?"local-approach-obstructed":"local-approach-only-no-reservation-authority"};
+}
