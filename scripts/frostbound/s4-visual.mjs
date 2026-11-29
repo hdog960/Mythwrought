@@ -1,30 +1,34 @@
 // Targeted read-only loopback comparison. The original renderer/physics stay
 // intact. Test server injects only the selected candidate world at boot.
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
-import {FrostboundSceneryCandidate} from '../../src/frostbound/s3-scenery.mjs';
+import {FrostboundSceneryCandidate,SNOW_SCENERY} from '../../src/frostbound/s3-scenery.mjs';
 import {FourRegionWorld,fourRegionProfile,M8_MOUNTAIN_GENERATOR} from '../../src/manual-biomes/profile-world.mjs';
-const root=process.cwd(),out=path.join(root,'artifacts/frostbound-s4');
+import {collides,raycast} from '../../src/voxel.mjs';
+const canopy=process.argv.includes('--canopy-icicle');
+const root=process.cwd(),out=path.resolve(process.env.RUNNER_TEMP??'artifacts',canopy?'frostbound-canopy-icicle':'frostbound-s4');
+const {chromium}=createRequire(import.meta.url)('playwright');
 await mkdir(out,{recursive:true});
 const original=await readFile(path.join(root,'src/main.mjs'),'utf8');
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const anchor='  let pack3=createPack3LiveBridge(world,localStorage);';
 assert.equal(original.split(anchor).length,2);
-const patch="  if(developerWorldFixtures){const mode=new URLSearchParams(location.search).get('frostbound-test');if(mode==='candidate'||mode==='baseline'){world=new Pack2LiveWorld(mode==='candidate'?new FrostboundSceneryCandidate(179):new FourRegionWorld(179,frostboundProfile(179,M8_MOUNTAIN_GENERATOR)));storageReadOnly=true;}}\n";
+const patch=`  if(developerWorldFixtures){const mode=new URLSearchParams(location.search).get('frostbound-test');if(mode==='candidate'||mode==='baseline'){world=new Pack2LiveWorld(mode==='candidate'||${canopy}?new FrostboundSceneryCandidate(179):new FourRegionWorld(179,frostboundProfile(179,M8_MOUNTAIN_GENERATOR)));storageReadOnly=true;}}\n`;
 // Only the loopback test server is patched. Read-only candidate scenery uses
 // the existing renderer and scene attachment logic with isolated empty storage.
 let boot=original.replace(anchor,patch+anchor);
 function replaceOnce(before,after){assert.equal(boot.split(before).length,2,before);boot=boot.replace(before,after);}
 replaceOnce('    if(storageReadOnly)return null;\n    const streamed=', '    const frostboundReadOnly=storageReadOnly&&world.base instanceof FrostboundSceneryCandidate;\n    if(storageReadOnly&&!frostboundReadOnly)return null;\n    const streamed=');
 replaceOnce('const worldId=caveSession?.profile??world.base?.generationProfile?.generator??\'legacy\';', "const worldId=frostboundReadOnly?'frostbound-scenery-research':(caveSession?.profile??world.base?.generationProfile?.generator??'legacy');");
-replaceOnce('const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;', 'const layout=frostboundReadOnly?(caveSection===null?world.base.sceneryLayout(cx,cz):[]):streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;');
+replaceOnce('const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;', `const layout=frostboundReadOnly?(caveSection===null?world.base.sceneryLayout(cx,cz).filter(p=>!frostboundCanopyControl||p.sceneId!==${JSON.stringify(SNOW_SCENERY.canopyIcicle)}):[]):streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;`);
 replaceOnce('storage:localStorage,\n          residentAt:', 'storage:frostboundReadOnly?{getItem:()=>null}:localStorage,\n          residentAt:');
-const injected="import {FrostboundSceneryCandidate} from './frostbound/s3-scenery.mjs';\nimport {fourRegionProfile as frostboundProfile} from './manual-biomes/profile-world.mjs';\n"+boot;
+const injected="import {FrostboundSceneryCandidate} from './frostbound/s3-scenery.mjs';\nimport {fourRegionProfile as frostboundProfile} from './manual-biomes/profile-world.mjs';\n"+
+ `const frostboundCanopyControl=${canopy}&&new URLSearchParams(location.search).get('frostbound-test')==='baseline';\n`+boot;
 const source=new FrostboundSceneryCandidate(179),base=new FourRegionWorld(179,fourRegionProfile(179,M8_MOUNTAIN_GENERATOR));
 const ancient=source.forestChunk(-13,23).site;
 assert.deepEqual(ancient,{family:'frostfather',x:-200,floor:10,z:376,height:44,reservation:'ancient'});
@@ -32,6 +36,7 @@ const detail=[-180,10,371];assert.equal(source.get(...detail),281);assert.equal(
 const witness=[-232,7,452],upper=[ancient.x,ancient.floor+ancient.height,ancient.z];
 assert.notEqual(base.get(...witness),source.get(...witness));
 assert.equal(base.get(...upper),0);assert.ok(source.get(...upper)>0);
+const canopyScene=canopy?canopyWitness(source):null;
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1'),rel=decodeURIComponent(u.pathname),file=path.resolve(root,'.'+(rel==='/'?'/index.html':rel));assert.ok(file.startsWith(root+path.sep));const bytes=rel==='/src/main.mjs'?injected:await readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store'});res.end(bytes);}catch(e){res.writeHead(404);res.end(String(e));}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -57,7 +62,7 @@ async function settled(page,requireUpper,requireScenery,frameFence){
 }
 
 try{
- browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--no-sandbox']});
+ browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--no-sandbox']});
  for(const mode of ['baseline','candidate']){
   ctx=await browser.newContext({viewport:{width:956,height:440},deviceScaleFactor:1,isMobile:true,hasTouch:true,serviceWorkers:'block'});
   const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));
@@ -65,20 +70,47 @@ try{
   await page.waitForFunction(()=>!!window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady||!document.querySelector('#notice')?.hidden,null,{timeout:90000});
   assert.ok(await page.evaluate(()=>!!window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady),'Boot failed: '+await page.locator('#notice').textContent());
   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').click();
-  for(const scene of [{name:'s1-shelf',camera:[-228,442],aim:[-232,7,452],cell:witness},{name:'s3-ice-spike',camera:[-180,365],aim:detail,cell:detail},{name:'s2-frostfather',camera:[-200,350],aim:[-200,28,376],cell:upper}]){
+  for(const scene of canopy?[canopyScene]:[{name:'s1-shelf',camera:[-228,442],aim:[-232,7,452],cell:witness},{name:'s3-ice-spike',camera:[-180,365],aim:detail,cell:detail},{name:'s2-frostfather',camera:[-200,350],aim:[-200,28,376],cell:upper}]){
    if(mode==='baseline'&&scene.name==='s1-shelf')continue; // already authenticated exact baseline
-   const fence=await page.evaluate(({camera,aim})=>{const a=window.__mythwroughtTest,n=Number(document.querySelector('#scene').dataset.renderedFrames);a.teleport(...camera);a.aimAt(...aim);return n;},scene);
-   const row=await settled(page,mode==='candidate'&&scene.name==='s2-frostfather',mode==='candidate',fence);
+   const fence=await page.evaluate(({camera,aim})=>{const a=window.__mythwroughtTest,n=Number(document.querySelector('#scene').dataset.renderedFrames);if(camera.length===3){a.teleportCave(...camera);a.aimAtStagedPoint(...aim);}else{a.teleport(...camera);a.aimAt(...aim);}return n;},scene);
+   const row=await settled(page,mode==='candidate'&&scene.name==='s2-frostfather',canopy||mode==='candidate',fence);
    const id=await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),scene.cell);
-   assert.equal(id,(mode==='candidate'?source:base).get(...scene.cell));
+   assert.equal(id,(canopy||mode==='candidate'?source:base).get(...scene.cell));
+   if(canopy){
+    assert.ok(row.pose.onGround&&Math.abs(row.pose.feet-scene.camera[1])<.12);
+    row.target=await page.locator('#targetInfo').textContent();
+    assert.equal(/ICICLE SPEAR/.test(row.target),mode==='candidate',row.target);
+   }
    const filename=mode+'-'+scene.name+'.png';const bytes=await page.screenshot({path:path.join(out,filename)});const afterCapture=await page.evaluate(()=>{const d=document.querySelector('#scene').dataset;return {center:d.chunkCenter,pending:Number(d.pendingChunks),owners:Number(d.loadedChunks)};});assert.deepEqual(afterCapture,{center:row.center,pending:0,owners:25});report.shots.push({mode,scene:scene.name,file:filename,sha256:digest(bytes),cell:scene.cell,id,...row});console.log('FROSTBOUND VISUAL '+JSON.stringify(report.shots.at(-1)));
   }
-  if(mode==='candidate'){
+  if(mode==='candidate'&&!canopy){
    const before=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());await page.keyboard.down('KeyW');await page.waitForTimeout(600);await page.keyboard.up('KeyW');const fence=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));const after=await settled(page,true,true,fence);
    assert.ok(Math.hypot(after.pose.x-before.x,after.pose.z-before.z)>.1,'Actual keyboard movement required');report.walk={before,after};
   }
   await ctx.close();ctx=null;
  }
- assert.equal(new Set(report.shots.map(s=>s.sha256)).size,5);assert.deepEqual(report.errors,[]);report.success=true;
+ assert.equal(new Set(report.shots.map(s=>s.sha256)).size,canopy?2:5);
+ if(canopy){
+  const [control,active]=report.shots;
+  assert.equal(active.vertices,control.vertices);
+  assert.equal(active.sceneryInstances,control.sceneryInstances+1);
+  report.canopy=canopyScene;
+ }
+ assert.deepEqual(report.errors,[]);report.success=true;
 }catch(e){report.error=String(e);report.stack=e.stack;throw e;}
 finally{await writeFile(path.join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');if(ctx)await ctx.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
+
+function canopyWitness(world){
+ const cx=-16,cz=23;
+ const scene=world.sceneryScene(cx,cz,{voxelPick:(...ray)=>raycast(world,...ray)});
+ const object=scene.visible().find(row=>row.sceneId===SNOW_SCENERY.canopyIcicle&&Math.floor(row.anchor[0]/16)===cx&&Math.floor(row.anchor[2]/16)===cz);
+ assert.ok(object);
+ const [x,,z]=object.anchor,aim=object.min.map((v,i)=>(v+object.max[i])/2);
+ for(const dx of [-2,2,-3,3,-4,4])for(const dz of [0,-2,2,-3,3])for(let feet=9;feet>=3;feet--){
+  const a=x+dx,b=z+dz,eye=[a+.5,feet+1.55,b+.5];
+  if(collides(world,eye[0],feet+.01,eye[2])||!collides(world,eye[0],feet-.02,eye[2]))continue;
+  const hit=scene.pick(eye,aim.map((v,i)=>v-eye[i]),6);
+  if(hit?.instanceKey===object.instanceKey)return {name:'canopy-icicle',camera:[a,feet,b],aim,cell:object.supports[0],anchor:object.anchor};
+ }
+ throw Error('No supported camera selects the natural canopy icicle');
+}
