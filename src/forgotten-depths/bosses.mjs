@@ -61,9 +61,31 @@ export function environmentalCells(plan,move,read){
 }
 export function initialBossProgress(plan){return Object.freeze({actorId:plan.actorId,phase:0,mode:"ready",until:0,tick:-1,serial:0});}
 
+function validateBossProgress(plan,progress){
+ const fields=["actorId","phase","mode","until","tick","serial"];
+ if(!plan||!progress||Object.keys(progress).length!==fields.length||fields.some(k=>!Object.hasOwn(progress,k))||progress.actorId!==plan.actorId||!Number.isInteger(progress.phase)||progress.phase<0||progress.phase>2||!["ready","warning","recovery","defeated"].includes(progress.mode)||!Number.isSafeInteger(progress.tick)||progress.tick< -1||!Number.isSafeInteger(progress.until)||progress.until<0||!Number.isSafeInteger(progress.serial)||progress.serial<0||progress.serial>=Number.MAX_SAFE_INTEGER)throw Error("invalid boss progress");
+ const {phase,mode,until,tick,serial}=progress,move=plan.patterns[phase];
+ if(["ready","defeated"].includes(mode)?until!==0:serial<1||tick<0||until<=tick||until-tick>(mode==="warning"?move.warning:move.recovery))throw Error("boss progress clock");
+ if(tick===-1&&(phase!==0||mode!=="ready"||serial!==0)||mode==="defeated"&&(phase!==2||tick<0))throw Error("boss progress phase");
+ return Object.freeze({...progress});
+}
+const bossBinding=plan=>JSON.stringify([plan.dungeonId,plan.layoutDigest,plan.profile,plan.sourceVersion,plan.actorId,plan.type.id,plan.patterns.map(p=>[p.name,p.warning,p.recovery,p.cells,p.safe])]);
+export function encodeBossCheckpoint(plan,progress){
+ const bytes=JSON.stringify({binding:bossBinding(plan),progress:validateBossProgress(plan,progress)});
+ if(bytes.length>32768)throw Error("boss checkpoint size");return bytes;
+}
+export function restoreBoss(plan,bytes,receipt,verifyReceipt){
+ if(typeof bytes!=="string"||bytes.length>32768)throw Error("boss checkpoint size");
+ const raw=JSON.parse(bytes);if(!raw||Object.keys(raw).length!==2||raw.binding!==bossBinding(plan))throw Error("boss checkpoint binding");
+ const p=validateBossProgress(plan,raw.progress);
+ // A detached terminal snapshot is not proof of defeat.
+ if(p.mode==="defeated"&&(!receipt||receipt.actorId!==plan.actorId||receipt.encounterId!==plan.id||receipt.tick!==p.tick||typeof receipt.receiptId!=="string"||!receipt.receiptId||typeof verifyReceipt!=="function"||verifyReceipt(receipt,plan)!==true))throw Error("unverified boss defeat");
+ return p;
+}
 export function advanceBoss(plan,progress,obs,read,revision){
  const none=reason=>Object.freeze({progress,reason,cue:null,intent:null});
- if(!progress||progress.actorId!==plan.actorId||!Number.isInteger(progress.phase)||progress.phase<0||progress.phase>2||!["ready","warning","recovery","defeated"].includes(progress.mode)||!Number.isSafeInteger(progress.tick)||!Number.isSafeInteger(progress.until)||!Number.isSafeInteger(progress.serial)||progress.serial<0||progress.serial>=Number.MAX_SAFE_INTEGER||typeof read!=="function"||typeof revision!=="function")throw Error("invalid boss progress");
+ validateBossProgress(plan,progress);
+ if(typeof read!=="function"||typeof revision!=="function")throw Error("invalid boss observation");
  if(!obs||obs.actorId!==plan.actorId||obs.dungeonId!==plan.dungeonId||obs.layoutDigest!==plan.layoutDigest||obs.profile!==plan.profile||obs.sourceVersion!==plan.sourceVersion||!Number.isSafeInteger(obs.tick)||obs.tick<=progress.tick||obs.tick<0||obs.tick>Number.MAX_SAFE_INTEGER-1000||!Number.isFinite(obs.healthFraction)||obs.healthFraction<0||obs.healthFraction>1||typeof obs.revision!=="string"||!obs.revision||revision()!==obs.revision)return none("stale-or-invalid");
  if(progress.mode==="defeated")return none("already-defeated");
  let phase=Math.max(progress.phase,obs.healthFraction<=.33?2:obs.healthFraction<=.66?1:0),mode=progress.mode,until=progress.until,serial=progress.serial,cue=null,intent=null,reason="idle";
@@ -73,7 +95,11 @@ export function advanceBoss(plan,progress,obs,read,revision){
   if(obs.defeat?.actorId!==plan.actorId||obs.defeat?.encounterId!==plan.id||obs.defeat?.tick!==obs.tick||typeof obs.defeat?.receiptId!=="string"||!obs.defeat.receiptId)return none("defeat-unconfirmed");
   mode="defeated";until=0;reason="owner-defeat-observed";return output();
  }
- if(!Array.isArray(obs.player)||obs.player.length!==3||!obs.player.every(Number.isFinite)||!insideBossRoom(plan,obs.player)){mode="ready";until=0;reason="suspended";return output();}
+ if(!Array.isArray(obs.player)||obs.player.length!==3||!obs.player.every(Number.isFinite)||!insideBossRoom(plan,obs.player)){
+  // Leaving the arena cancels a telegraph, not an already consumed attack's recovery.
+  if(mode==="recovery"&&obs.tick<until){phase=progress.phase;reason="suspended-recovery";return output();}
+  mode="ready";until=0;reason="suspended";return output();
+ }
  if(phase!==progress.phase){mode="ready";until=0;} // fresh warning on phase changes
  const move=plan.patterns[phase],token=()=>`${plan.actorId}:${serial}`;
  if(mode==="warning"&&obs.tick>=until){
@@ -85,6 +111,6 @@ export function advanceBoss(plan,progress,obs,read,revision){
   mode="recovery";until=obs.tick+move.recovery;return output();
  }
  if(mode==="recovery"&&obs.tick>=until){mode="ready";until=0;}
- if(mode==="ready"){serial++;mode="warning";until=obs.tick+move.warning;cue=Object.freeze({id:token(),phase,ability:move.name,cells:move.cells,activateTick:until});reason="telegraph";}
+ if(mode==="ready"){if(serial>=Number.MAX_SAFE_INTEGER-1)throw Error("boss serial exhausted");serial++;mode="warning";until=obs.tick+move.warning;cue=Object.freeze({id:token(),phase,ability:move.name,cells:move.cells,activateTick:until});reason="telegraph";}
  return output();
 }
