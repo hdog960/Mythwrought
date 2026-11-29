@@ -3,7 +3,7 @@ import {mountAdventureJournal} from './adventure-interface.mjs';
 import {mountCommercePanel} from './commerce-interface.mjs';
 import {mountAdventureOverview} from './adventure-overview.mjs';
 import {mountQuestActions} from './quest-action-interface.mjs';
-export function mountAdventureHub(root,{journal,commerce,overview,questActions,onClose}={}){
+export function mountAdventureHub(root,{journal,commerce,overview,questActions,onClose,onRefresh}={}){
  if(!root?.ownerDocument||!journal||!commerce||typeof overview!=="function"||typeof onClose!=="function")throw Error("Missing hub host");
  const d=root.ownerDocument,hub=d.createElement("section"),nav=d.createElement("nav"),body=d.createElement("div"),buttons=new Map();
  hub.className="adventure-hub";nav.setAttribute("aria-label","Adventure sections");
@@ -24,6 +24,7 @@ export function mountAdventureHub(root,{journal,commerce,overview,questActions,o
  for(const [k,b] of buttons)b.setAttribute("aria-pressed",String(k===active));
  };
  for(const key of sections){const button=d.createElement("button");button.type="button";button.textContent=key[0].toUpperCase()+key.slice(1);button.addEventListener("click",()=>select(key));nav.append(button);buttons.set(key,button);}
+ if(typeof onRefresh==="function"){const reload=d.createElement("button");reload.type="button";reload.textContent="Refresh Adventure";reload.addEventListener("click",()=>{if(!disposed)onRefresh();});nav.append(reload);}
  const exit=d.createElement("button");exit.type="button";exit.textContent="Close adventure";exit.addEventListener("click",close);nav.append(exit);
  hub.append(nav,body);root.append(hub);select("journal");
  return {select,refresh:()=>{if(!disposed)panel?.refresh();},dispose};
