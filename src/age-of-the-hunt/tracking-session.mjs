@@ -10,7 +10,7 @@ export function createTrackingSession({scope,readMovement,readTerrain,readPlayer
   const same=o=>o&&o.version===1&&fields.every(k=>o[k]===s[k]);
   const read=(f,...a)=>{try{return f(...a)}catch{return null}};
   const no=()=>Object.freeze({ok:false,reason:"clue-unavailable"});
-  const rows=new Map(),tails=new Map(),used=new Set(),attempts=new Set();
+  const rows=new Map(),tails=new Map(),used=new Set(),attempts=new Set(),claimed=new Set();
   let tick=-1,closed=false,active=null;
   const clock=t=>{if(closed||!n(t)||t<tick)return false;tick=t;return true};
   const fresh=(t,at)=>n(at)&&at<=t&&t-at<=maxAge;
@@ -24,7 +24,7 @@ export function createTrackingSession({scope,readMovement,readTerrain,readPlayer
   }
   function ground(row,t){
     const g=read(readTerrain,row.end,t);
-    return same(g)&&g.tick===t&&g.revision===row.revision&&g.resident===true&&g.supported===true&&g.traceable===true&&g.reachable===true&&point(g.position)&&distance(g.position,row.end)<.00001;
+    return same(g)&&g.tick===t&&g.revision===row.revision&&g.resident===true&&g.supported===true&&g.traceable===true&&g.reachable===true&&point(g.position)&&distance(g.position,row.end)<.00001?g:null;
   }
   function purge(t){
     for(const [k,v] of rows)if(!fresh(t,v.endTick))rows.delete(k);
@@ -50,9 +50,9 @@ export function createTrackingSession({scope,readMovement,readTerrain,readPlayer
       if(!clock(now)||!id(attemptId)||!id(movementId))return no();
       purge(now);
       const row=rows.get(movementId),p=player(now);
-      if(!row||!p||!lifetime(row,now)||!ground(row,now)||distance(p.position,row.end)>2)return no();
-      // Visibility/reachability is an owner observation of this clue, not of the hidden target.
-      if(read(readTerrain,row.end,now)?.visibleToPlayer!==true)return no();
+      if(!row||claimed.has(movementId)||!p||!lifetime(row,now)||distance(p.position,row.end)>2)return no();
+      // One coherent terrain read includes the visible/reachable witness.
+      if(ground(row,now)?.visibleToPlayer!==true)return no();
       if(active){
         if(active.attemptId!==attemptId||active.lifetimeId!==row.lifetimeId||row.previous!==active.lastId||row.endTick<=active.lastTick||active.refs.length>=8)return no();
         active.refs.push(movementId);active.lastId=movementId;active.lastTick=row.endTick;
@@ -68,14 +68,16 @@ export function createTrackingSession({scope,readMovement,readTerrain,readPlayer
       if(!clock(now)||!active||active.attemptId!==attemptId||active.refs.length<2)return no();
       purge(now);
       const row=rows.get(active.lastId);
-      if(!row||!player(now)||!lifetime(row,now)||!active.refs.every(k=>rows.has(k))||!ground(row,now))return no();
+      const p=player(now);
+      if(!row||!p||distance(p.position,row.end)>2||!lifetime(row,now)||!active.refs.every(k=>rows.has(k)&&!claimed.has(k))||ground(row,now)?.visibleToPlayer!==true)return no();
       const refs=Object.freeze([...active.refs]);
+      for(const ref of refs)claimed.add(ref);
       const result=Object.freeze({version:1,...s,kind:"trail-followed",attemptId,lifetimeId:active.lifetimeId,speciesId:active.speciesId,observationIds:refs,tick:now,reviewOnly:true,durable:false});
       active=null;
       // Producer review receipt, not a player-facing payload or an XP grant.
       return Object.freeze({ok:true,receipt:result});
     },
     cancel(){active=null;return Object.freeze({ok:true})},
-    invalidate(){active=null;closed=true;rows.clear();tails.clear();used.clear();attempts.clear()}
+    invalidate(){active=null;closed=true;rows.clear();tails.clear();used.clear();attempts.clear();claimed.clear()}
   });
 }

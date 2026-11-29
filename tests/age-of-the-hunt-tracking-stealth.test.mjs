@@ -14,10 +14,15 @@ function trackingTests(assert,create){
  for(const patch of [{position:[30,0,0]},{creative:true},{active:false},{alive:false},{resident:false},{profileId:"other"}]){const t=make({},patch);assert.equal(record(t).ok,true);assert.equal(discover(t).ok,false)}
  const invisible=make({}, {},{visibleToPlayer:false});assert.equal(record(invisible).ok,true);assert.equal(discover(invisible).ok,false);
  const t=make();assert.equal(record(t).ok,true);assert.equal(record(t,2,6).ok,true);const d=discover(t);assert.equal(d.ok,true);assert.equal(d.clue.position[0],2);assert.equal("lifetimeId" in d.clue,false);assert.equal("speciesId" in d.clue,false);assert.equal(t.finish({attemptId:"a",now:6}).ok,false);assert.equal(discover(t).ok,false);assert.equal(discover(t,2).ok,true);const f=t.finish({attemptId:"a",now:6});assert.equal(f.ok,true);assert.equal(f.receipt.kind,"trail-followed");assert.equal(f.receipt.observationIds.length,2);assert.equal(f.receipt.durable,false);assert.equal(t.finish({attemptId:"a",now:6}).ok,false);assert.equal(discover(t).ok,false);
+ assert.equal(t.discover({attemptId:'fresh',movementId:'m1',now:6}).ok,false);
+ assert.equal(t.discover({attemptId:'fresh',movementId:'m2',now:6}).ok,false);
  const stale=make();assert.equal(record(stale).ok,true);assert.equal(discover(stale,1,95).ok,false);
  const gap=make();assert.equal(record(gap).ok,true);assert.equal(record(gap,3,8).ok,false);
  const invalid=make();assert.equal(record(invalid).ok,true);invalid.invalidate();assert.equal(discover(invalid).ok,false);
  const cancel=make();assert.equal(record(cancel).ok,true);assert.equal(discover(cancel).ok,true);cancel.cancel();assert.equal(discover(cancel).ok,false);
+ let pos=[2,0,0],visible=true;
+ const remote=create({scope:s,readMovement:id=>row(+id.slice(1)),readTerrain:(position,tick)=>({...s,tick,revision:7,resident:true,supported:true,traceable:true,reachable:true,visibleToPlayer:visible,position}),readPlayer:tick=>({...s,tick,alive:true,active:true,creative:false,resident:true,position:pos}),readLifetime:(lifetimeId,tick)=>({...s,lifetimeId,tick,speciesId:'deer',provenance:'natural',resident:true,state:'active'})});
+ assert.equal(record(remote).ok,true);assert.equal(record(remote,2,6).ok,true);assert.equal(discover(remote).ok,true);assert.equal(discover(remote,2).ok,true);pos=[20,0,0];assert.equal(remote.finish({attemptId:'a',now:7}).ok,false);pos=[3,0,0];visible=false;assert.equal(remote.finish({attemptId:'a',now:7}).ok,false);visible=true;assert.equal(remote.finish({attemptId:'a',now:7}).ok,true);
 }
 function stealthTests(assert,create){
  const s={worldId:"w",profileId:"p",generationId:"g",playerId:"player",version:1};
