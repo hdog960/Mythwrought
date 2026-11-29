@@ -19,6 +19,10 @@ export function openQuestActionController({host,actorId,transition,ports}){
  if(!tracked)return locked();
  const p=tracked.pending,rev=p.request.expectedRevision;
  let h=history(v,rev);
+ if(!h.ok&&tracked.reserve){
+ const q=tracked.reserve,rec=transition(v.raw,{kind:"recover",request:q},host).result;
+ if(rec.reason==="not-committed"&&v.s.revision>q.expectedRevision&&ports.verifyReservationDenial?.(clone(q),clone(p),v.s)===true){tracked=null;return {verified:true,status:"denied"};}
+ }
  if(!h.ok||JSON.stringify(h.pending)!==JSON.stringify(p))return locked();
  if(!h.clearance&&!h.result&&allowSubmit&&v.s.revision===rev&&ports.verifyExecution(p,v.s)===true){
  v=await send(p.request);h=history(v,rev);
@@ -27,7 +31,7 @@ export function openQuestActionController({host,actorId,transition,ports}){
  if(!h.clearance){
  if(JSON.stringify(v.pending)!==JSON.stringify(p))return locked();
  const q=await ports.prepareClear(clone(p),clone(h.result),v.s);
- if(!q||q.expectedRevision!==v.s.revision||q.actorId!==actorId||ports.verifyClearRequest(q,p,h.result,v.s)!==true)return locked();
+ if(closed||!q||q.expectedRevision!==v.s.revision||q.actorId!==actorId||ports.verifyClearRequest(q,p,h.result,v.s)!==true)return locked();
  v=await send(q);h=history(v,rev);
  }
  if(!h.ok||!h.clearance||!h.result||JSON.stringify(h.pending)!==JSON.stringify(p))return locked();
@@ -35,13 +39,14 @@ export function openQuestActionController({host,actorId,transition,ports}){
  }
  async function exclusive(fn){if(busy||closed)return locked();busy=true;try{return await fn();}catch{view=null;return locked();}finally{busy=false;}}
  return {
- readPending:()=>closed||busy||!view?{ok:false}:{ok:true,attempt:view.pending??tracked?.pending??null},
+ readPending:()=>closed||busy||!view?{ok:false}:{ok:true,attempt:clone(view.pending??tracked?.pending??null)},
  refresh:()=>exclusive(async()=>{await snapshot();return {ok:true};}),
  submit:action=>exclusive(async()=>{
  const v=await snapshot();if(v.pending!==null||tracked)return locked();
  const made=await ports.prepareReservation(clone(action),v.s);
  if(!made?.pending||!made.request||made.pending.actionKind!=="quest"||made.pending.request?.expectedRevision!==v.s.revision+1||made.request.expectedRevision!==v.s.revision||made.request.actorId!==actorId||ports.verifyPrepared(action,made,v.s)!==true)return locked();
- tracked={pending:clone(made.pending)};
+ if(closed)return locked();
+ tracked={pending:clone(made.pending),reserve:clone(made.request)};
  return finish(await send(made.request),true);
  }),
  recover:()=>exclusive(async()=>finish(await snapshot(),true)),
