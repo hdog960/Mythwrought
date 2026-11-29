@@ -7,7 +7,14 @@ import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 
 export const VEILREACH_DISTANCE_OFFSET=512;
 export const VEILREACH_DISTANCE_MAX_BYTES=24_576*36;
-const maxVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
+const standardVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
+// A face's two triangles use four unique vertices and six unsigned indices.
+// Keep the shared index upload to one existing 64 KiB slice.
+const faceIndexBytes=6*Uint16Array.BYTES_PER_ELEMENT;
+const indexFaces=Math.floor(65_536/faceIndexBytes);
+const indexBytes=indexFaces*faceIndexBytes;
+const monumentalVertices=indexFaces*6;
+const quadCorners=[0,1,2,5];
 const radius=420;
 const handoffRadius=112;
 const atlasMoveThreshold=64;
@@ -30,7 +37,7 @@ function pushFace(vertices,axis,positive,plane,[u0,v0,u1,v1],id){
   const [u,v]=planes[axis].axes;
   const {rgb,tag}=appearance(id);
   const color=rgb.map(n=>n*light[axis][Number(positive)]);
-  const indices=positive===(axis!==1)?[0,1,2,0,2,3]:[0,2,1,0,3,2];
+  const indices=positive===(axis!==1)?[0,1,2,0,2,3]:[0,3,2,0,2,1];
   const corners=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
   for(const index of indices){
     const [a,b]=corners[index],position=[];
@@ -322,6 +329,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
     .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
   const nearbyMonument=adaptiveSource?islands.find(({island,distance})=>
     island.monumental&&distance<island.reach+32)?.island:null;
+  const maxVertices=nearbyMonument?monumentalVertices:standardVertices;
   const contourBudget=maxVertices-(nearbyMonument?localCoverageVertices:0);
   const rows=[],claimed=new Map();
   let count=0;
@@ -409,12 +417,23 @@ function* prepareAtlas(terrain,x,z,world,feet){
   return rows;
 }
 
-function pack(rows){
-  const data=new Float32Array(rows.reduce((n,row)=>n+row.values.length,0));
+export function veilreachAtlasStorageBytes(triangleVertices){
+  return triangleVertices/6*4*36+indexBytes;
+}
+
+function pack(rows,indexed=false){
+  const length=rows.reduce((n,row)=>n+row.values.length,0);
+  const data=new Float32Array(indexed?length*2/3:length);
   const owners=[];
   let offset=0;
   for(const row of rows){
-    data.set(row.values,offset);
+    if(indexed){
+      let next=offset*2/3;
+      for(let i=0;i<row.values.length;i+=54)for(const corner of quadCorners){
+        const start=i+corner*9;
+        for(let component=0;component<9;component++)data[next++]=row.values[start+component];
+      }
+    }else data.set(row.values,offset);
     owners.push({key:row.key,first:offset/9,count:row.values.length/9});
     offset+=row.values.length;
   }
@@ -446,10 +465,10 @@ export function farSkyMesh(terrain,x,z,detail=[],world){
   return pack(rows).data;
 }
 
-// The staging buffer is private until all bounded writes have succeeded.
-// The 864 KiB visual cap leaves room for both old and new visual allocations.
-function stageUpload(gl,{data,owners}){
-  const bytes=validateChunkUploadBytes(data,VEILREACH_DISTANCE_MAX_BYTES);
+// The staging vertex buffer stays private until all bounded writes succeed.
+// The index buffer is shared by both published and staged vertices.
+function stageUpload(gl,{data,owners},ensureIndices){
+  const bytes=validateChunkUploadBytes(data,VEILREACH_DISTANCE_MAX_BYTES-indexBytes);
   let buffer=null,offset=0;
   const check=measure=>{
     const error=measure('check',()=>gl.getError());
@@ -462,6 +481,7 @@ function stageUpload(gl,{data,owners}){
         if(measure('drain',()=>gl.getError())===gl.NO_ERROR)break;
         if(i===7)throw Error('Veilreach upload error queue did not clear');
       }
+      ensureIndices(measure,check);
       buffer=measure('create',()=>gl.createBuffer());
       if(!buffer)throw Error('Veilreach visual buffer unavailable');
       measure('bind',()=>gl.bindBuffer(gl.ARRAY_BUFFER,buffer));
@@ -483,6 +503,7 @@ function stageUpload(gl,{data,owners}){
 export function createVeilreachDistanceRenderer(gl){
   const retry=new GpuUploadRetry();
   let identity=null,terrain=null,readRevision=null,buffer=null,owners=[],drawKey='',job=null;
+  let indexBuffer=null;
   let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
   let fence=null,fenceSince=0,gpuDeferredFrames=0,atlasComplete=false;
@@ -492,6 +513,25 @@ export function createVeilreachDistanceRenderer(gl){
     const started=performance.now();
     try{return action();}
     finally{uploadPhases[name]=(uploadPhases[name]??0)+performance.now()-started;}
+  }
+  function ensureIndices(measure,check){
+    if(indexBuffer)return;
+    const indices=new Uint16Array(indexFaces*6);
+    for(let face=0;face<indexFaces;face++){
+      const base=face*4;
+      indices.set([base,base+1,base+2,base,base+2,base+3],face*6);
+    }
+    const next=measure('create',()=>gl.createBuffer());
+    if(!next)throw Error('Veilreach index buffer unavailable');
+    try{
+      measure('bind',()=>gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,next));
+      measure('indices',()=>gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW));
+      check(measure);
+      indexBuffer=next;
+    }catch(error){
+      if(!gl.isContextLost())gl.deleteBuffer(next);
+      throw error;
+    }
   }
   function releaseFence(lost=false){
     if(fence&&!lost)gl.deleteSync(fence);
@@ -549,7 +589,9 @@ export function createVeilreachDistanceRenderer(gl){
     releaseFence(lost);
     cancelPreparation();
     if(buffer&&!lost)gl.deleteBuffer(buffer);
+    if(indexBuffer&&!lost)gl.deleteBuffer(indexBuffer);
     buffer=null;
+    indexBuffer=null;
     job?.upload?.dispose(lost);
     owners=[];
     visualKeys.clear();
@@ -565,7 +607,7 @@ export function createVeilreachDistanceRenderer(gl){
     buffer=next.buffer;
     owners=next.owners;
     visualKeys=new Set(owners.map(owner=>owner.key));
-    atlasBytes=next.bytes;
+    atlasBytes=next.bytes+(indexBuffer?indexBytes:0);
     atlasComplete=complete;
     rebuilds++;
   }
@@ -609,7 +651,7 @@ export function createVeilreachDistanceRenderer(gl){
           const beginUpload=performance.now();
           try{
             if(rendererReady()){
-              if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,pack(job.ready)));
+              if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,pack(job.ready,true),ensureIndices));
               if(job.upload.slice(measureUpload)){
                 publish(job.upload.finish(),job.done);
                 job.upload=null;job.ready=null;
@@ -645,12 +687,16 @@ export function createVeilreachDistanceRenderer(gl){
     }
     if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
     gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
     gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
     gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
     gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
     let visible=0;
-    for(const {first,count} of ranges){gl.drawArrays(gl.TRIANGLES,first,count);visible+=count;}
+    for(const {first,count} of ranges){
+      gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,first*Uint16Array.BYTES_PER_ELEMENT);
+      visible+=count*2/3;
+    }
     return visible;
   }});
 }

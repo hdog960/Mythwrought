@@ -1,4 +1,4 @@
-import {createVeilreachDistanceRenderer,farSkyMesh,veilreachDrawRanges,VEILREACH_DISTANCE_MAX_BYTES,VEILREACH_DISTANCE_OFFSET} from '../src/veilreach/distance.mjs';
+import {createVeilreachDistanceRenderer,farSkyMesh,veilreachAtlasStorageBytes,veilreachDrawRanges,VEILREACH_DISTANCE_MAX_BYTES,VEILREACH_DISTANCE_OFFSET} from '../src/veilreach/distance.mjs';
 import {VEILREACH_GRASS_ID} from '../src/veilreach/flora.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -122,7 +122,21 @@ test('Veilreach v2 builds distinct landforms and bounded distant monumental terr
     north=Math.min(north,mesh[i+2]);south=Math.max(south,mesh[i+2]);
   }
   assert.ok(Math.max(east-west,south-north)>=230,'the tested monumental terrain is visible at distance');
-  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+  assert.ok(veilreachAtlasStorageBytes(mesh.length/9)<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+test('the monumental landing approach follows physical surface contours at useful detail',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const tops=terrainTops(farSkyMesh(terrain,-3376,1712));
+  let close=0;
+  for(let x=-3386;x<=-3346;x+=4)for(let z=1688;z<=1728;z+=4){
+    const top=terrain.topAt(x,z);
+    assert.ok(Number.isInteger(top));
+    const visible=tops.filter(face=>topContains(face,x+.5,z+.5))
+      .reduce((highest,face)=>Math.max(highest,face.y),-Infinity);
+    close+=Number(Math.abs(visible-top-1)<=4);
+  }
+  assert.ok(close>=90,`${close} of 121 sample roofs are within four blocks of the physical surface`);
 });
 
 test('Veilreach v2 preserves the approaching Crown surface under atlas pressure',()=>{
@@ -173,12 +187,19 @@ test('monumental approach retains exposed cliff sections in the published distan
   const source=createVeilreachSource(180,VEILREACH_GENERATOR);
   const terrain=createSkylands(180,VEILREACH_SOURCE_V2),monument=terrain.region(-5,2)[0];
   const world={upperSourceProfile:source.profile,get:source.get};
-  let uploaded;
-  const gl={ARRAY_BUFFER:1,STATIC_DRAW:2,NO_ERROR:0,isContextLost:()=>false,
+  let uploaded,indexSize=0;
+  const gl={ARRAY_BUFFER:1,ELEMENT_ARRAY_BUFFER:2,STATIC_DRAW:3,NO_ERROR:0,isContextLost:()=>false,
     createBuffer:()=>({}),bindBuffer(){},deleteBuffer(){},getError:()=>0,
     bufferSubData(_target,offset,vertices){uploaded.set(vertices,offset/4);},
-    bufferData(_target,bytes){
-      assert.ok(bytes<=VEILREACH_DISTANCE_MAX_BYTES);
+    bufferData(target,bytes){
+      if(target===gl.ELEMENT_ARRAY_BUFFER){
+        assert.ok(bytes instanceof Uint16Array);
+        assert.ok(bytes.byteLength<=65536);
+        assert.deepEqual([...bytes.slice(0,12)],[0,1,2,0,2,3,4,5,6,4,6,7]);
+        indexSize=bytes.byteLength;
+        return;
+      }
+      assert.ok(bytes+indexSize<=VEILREACH_DISTANCE_MAX_BYTES);
       uploaded=new Float32Array(bytes/4);
     }};
   // Exact atlas centers that precede recorded cliff and canopy retirements
@@ -515,7 +536,8 @@ test('distance publication keeps the previous buffer if a replacement upload fai
   let current=null,error=0,reject=false,busy=true,failures=0,largestTransfer=0;
   const deleted=new Set(),drawn=[],fences=new Set();
   const gl={
-    canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLES:3,FLOAT:4,NO_ERROR:0,
+    canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLES:3,FLOAT:4,ELEMENT_ARRAY_BUFFER:5,
+    UNSIGNED_SHORT:6,NO_ERROR:0,
     SYNC_GPU_COMMANDS_COMPLETE:37143,ALREADY_SIGNALED:37146,TIMEOUT_EXPIRED:37147,
     isContextLost:()=>false,createBuffer:()=>({}),
     fenceSync:()=>{const sync={};fences.add(sync);return sync;},
@@ -524,15 +546,23 @@ test('distance publication keeps the previous buffer if a replacement upload fai
       return busy?gl.TIMEOUT_EXPIRED:gl.ALREADY_SIGNALED;
     },
     deleteSync:sync=>fences.delete(sync),flush:()=>{},
-    bindBuffer:(_target,buffer)=>{current=buffer;},
-    bufferData:(_target,size)=>assert.equal(typeof size,'number'),
+    bindBuffer:(target,buffer)=>{if(target===gl.ARRAY_BUFFER)current=buffer;},
+    bufferData:(target,size)=>{
+      if(target===gl.ARRAY_BUFFER)assert.equal(typeof size,'number');
+      else assert.ok(size instanceof Uint16Array);
+    },
     bufferSubData:(_target,_offset,piece)=>{
       largestTransfer=Math.max(largestTransfer,piece.byteLength);
       if(reject){error=1285;failures++;}
     },
     getError:()=>{const result=error;error=0;return result;},
     deleteBuffer:buffer=>deleted.add(buffer),vertexAttribPointer:()=>{},
-    drawArrays:()=>drawn.push(current)
+    drawElements:(_mode,count,type,offset)=>{
+      assert.equal(count%6,0);
+      assert.equal(offset%12,0);
+      assert.equal(type,gl.UNSIGNED_SHORT);
+      drawn.push(current);
+    }
   };
   const world=new FourRegionWorld(180,fourRegionProfile(180,VEILREACH_V1_GENERATOR));
   const renderer=createVeilreachDistanceRenderer(gl);
