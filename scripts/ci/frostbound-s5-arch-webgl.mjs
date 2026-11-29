@@ -22,6 +22,7 @@ import { surveyFrozenLeviathan } from '../../src/frostbound/s8-frozen-leviathan.
 import { surveyGiantsStairway } from '../../src/frostbound/s7-giants-stairway.mjs';
 import { surveyCrystalLabyrinth } from '../../src/frostbound/s7-crystal-labyrinth.mjs';
 import { surveyShatteredSpire } from '../../src/frostbound/s7-shattered-spire.mjs';
+import { surveyWinterKingsTomb } from '../../src/frostbound/s7-winter-kings-tomb.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -64,7 +65,9 @@ const fixtures = [
   { flags: ['--crystal-labyrinth'], mode: 'crystal-labyrinth', file: 's7-crystal-labyrinth', directory: 's7-crystal-labyrinth',
     survey: surveyCrystalLabyrinth, params: [{ x: -137, z: 340, turn: 0 }], count: 166, id: 275, target: p => p.crest },
   { flags: ['--shattered-spire'], mode: 'shattered-spire', file: 's7-shattered-spire', directory: 's7-shattered-spire',
-    survey: surveyShatteredSpire, params: [{ x: -137, z: 340, turn: 0 }], count: 117, id: 275, target: p => p.crest }
+    survey: surveyShatteredSpire, params: [{ x: -137, z: 340, turn: 0 }], count: 117, id: 275, target: p => p.crest },
+  { flags: ['--winter-kings-tomb'], mode: 'winter-kings-tomb', file: 's7-winter-kings-tomb', directory: 's7-winter-kings-tomb',
+    survey: surveyWinterKingsTomb, params: [{ x: 103, z: 610, turn: 0 }], seed: 42, count: 173, id: 275, target: p => p.casket }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -81,6 +84,7 @@ const leviathan = mode === 'frozen-leviathan';
 const stairway = mode === 'giants-stairway';
 const labyrinth = mode === 'crystal-labyrinth';
 const spire = mode === 'shattered-spire';
+const tomb = mode === 'winter-kings-tomb';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -140,7 +144,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = alongZ || worldwyrm || grove || leviathan || labyrinth || spire ? { width: 640, height: 300 } : { width: 844, height: 390 };
+  const viewport = alongZ || worldwyrm || grove || leviathan || labyrinth || spire || tomb ? { width: 640, height: 300 } : { width: 844, height: 390 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await context.newPage(), errors = [], diagnostics = new Set();
   page.on('pageerror', error => errors.push(error.message));
@@ -174,7 +178,7 @@ try {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         const along = alongZ ? pose.z : pose.x;
         return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (along - target) * direction * (returning ? -1 : 1) >= 0;
-      }, { target, feet, returning, alongZ, direction }, { timeout: alongZ || worldwyrm || grove || leviathan || spire ? 75000 : 20000, polling: 'raf' });
+      }, { target, feet, returning, alongZ, direction }, { timeout: alongZ || worldwyrm || grove || leviathan || spire || tomb ? 75000 : 20000, polling: 'raf' });
       await result.dispose();
     } catch (error) {
       throw new Error('Glacier walk stopped at ' + JSON.stringify(await pose()) +
@@ -258,7 +262,7 @@ try {
       interior: digest(await page.screenshot({ path: resolve(out, 'interior.png') })) };
   } else {
     end = await walk('w', alongZ ? endPoint[2] + .5 - .1 * direction :
-      stones || worldwyrm || grove || leviathan || spire ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
+      stones || worldwyrm || grove || leviathan || spire || tomb ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
     returned = await walk('s', alongZ ? before.z - .02 * direction : before.x + .35, start[1], true);
   }
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
@@ -279,6 +283,29 @@ try {
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let tombProof;
+  if (tomb) {
+    const camera = formation.route[7];
+    await page.evaluate(({ camera, casket }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(...casket);
+    }, { camera, casket: formation.casket });
+    const selected = await page.waitForFunction(key => {
+      const d = document.querySelector('#scene').dataset;
+      return window.__mythwroughtTest.m5ObservedPose().onGround && d.targetBlock === key &&
+        d.loadedChunks === '25' && d.pendingChunks === '0';
+    }, formation.casket.join(','), { timeout: 45000 });
+    await selected.dispose();
+    const covered = await page.evaluate(({ camera: [x, feet, z], roof }) => {
+      const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
+      return { air: [0, 1, 2].map(dy => api.block(x, feet + dy, z)), roof: api.block(...roof),
+        error: canvas.getContext('webgl2').getError() };
+    }, { camera, roof: formation.crest });
+    assert.deepEqual(covered, { air: [0, 0, 0], roof: 275, error: 0 });
+    tombProof = { camera, casket: formation.casket, crest: formation.crest, ...covered,
+      sha256: digest(await page.screenshot({ path: resolve(out, 'tomb-interior.png') })) };
+  }
   let spireProof;
   if (spire) {
     const camera = formation.route[1], [x, floor, z] = formation.origin;
@@ -497,7 +524,7 @@ try {
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
     titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof,
-    stairwayProof, labyrinthProof, spireProof, edits };
+    stairwayProof, labyrinthProof, spireProof, tombProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
