@@ -22,6 +22,8 @@ export function applyPuzzle(spec,state,event,readCell){
  const idx=spec.stations.findIndex(s=>s.id===event.station);
  if(spec.kind==="weighted-pedestals"){
   if(event.type!=="inspect-weights")return same("wrong-action");
+  const center=[(spec.stations[0].cell[0]+spec.stations[2].cell[0])/2,spec.stations[0].cell[1],(spec.stations[1].cell[2]+spec.stations[3].cell[2])/2],p=event.body;
+  if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||Math.hypot(p[0]-center[0]-.5,p[1]-center[1],p[2]-center[2]-.5)>1.25||readCell(Math.floor(p[0]),Math.floor(p[1]),Math.floor(p[2]))!==0||readCell(Math.floor(p[0]),Math.floor(p[1])+1,Math.floor(p[2]))!==0)return same("out-of-reach");
   const ids=spec.stations.map(s=>readCell(...s.cell));
   if(ids.some(id=>![0,3,4,8].includes(id)))return same("unknown-weight");
   solved=ids.every((id,i)=>spec.target.slice(0,2).includes(i)?id!==0:id===0);
@@ -34,4 +36,14 @@ export function applyPuzzle(spec,state,event,readCell){
   else return same("unknown-kind");
  }
  return Object.freeze({state:Object.freeze({id:spec.id,step,dials:Object.freeze(dials),solved,revision:state.revision+1}),reason:solved?"solved":"progress",solvedNow:solved});
+}
+
+const PUZZLE_CLUES=Object.freeze({"forgotten-prison":"The gaoler's tally","forbidden-archives":"The index of seals","eternal-catacombs":"The funeral procession","fallen-sanctuary":"The votive rite","abandoned-foundry":"The forge sequence","sunken-treasury":"The tribute ledger","drowned-kingdom":"The tidekeeper's record","shattered-conclave":"The fractured prophecy"});
+export function inspectPuzzleClue(spec,theme,event,read){
+ const title=PUZZLE_CLUES[theme?.id],idx=spec?.stations.findIndex(s=>s.id===event?.station);
+ if(!title||idx<0||typeof read!=="function"||!Array.isArray(event?.body)||event.body.length!==3||!event.body.every(Number.isFinite))return null;
+ const p=spec.stations[idx].cell,b=event.body;if(Math.hypot(b[0]-p[0]-.5,b[1]-p[1],b[2]-p[2]-.5)>2.5||read(Math.floor(b[0]),Math.floor(b[1]),Math.floor(b[2]))!==0||read(Math.floor(b[0]),Math.floor(b[1])+1,Math.floor(b[2]))!==0)return null;
+ if(![0,3,4,8].includes(read(...p)))return null;
+ const clue=spec.kind==="rune-sequence"?`Rite position ${spec.target.indexOf(idx)+1} of four`:spec.kind==="weighted-pedestals"?(spec.target.slice(0,2).includes(idx)?"This pedestal bears an offering mark.":"This pedestal bears an empty mark."):`Align this dial to ${spec.target[idx]} marks.`;
+ return Object.freeze({station:spec.stations[idx].id,title,clue});
 }
