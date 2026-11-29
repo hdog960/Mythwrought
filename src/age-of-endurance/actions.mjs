@@ -39,7 +39,7 @@ export function planRecovery(s,a,h,policy,enabled=false){
   const reason=check(s,a,h,enabled); if(reason)return deny(reason);
   const p=policy;
   if(!p||p.version!==1||!id(p.revision)||h.policyRevision!==p.revision||!int(p.maxRecovery,1,100000)||!int(p.minActiveMs,1,600000)||!int(h.completedActiveMs,p.minActiveMs,600000)||h.completedActiveMs>h.activeMs||h.safeRest!==true||h.inCombat!==false||h.continuous!==true)return deny('unsafe-or-incomplete-recovery');
-  if(!id(h.healthRevision)||!int(h.healthMax,1,100000)||!int(h.health,0,h.healthMax)||h.health===0||h.health===h.healthMax)return deny('no-eligible-deficit');
+  if(!id(h.healthRevision)||!int(h.healthMax,1,100000)||!Number.isFinite(h.health)||h.health<=0||h.health>=h.healthMax)return deny('no-eligible-deficit');
   if(!int(p.minFood,0,CAP)||!int(p.minWater,0,CAP)||s.food<p.minFood||s.water<p.minWater)return deny('insufficient-nourishment');
   if(a.kind!=='rest')return deny('unsupported-recovery-source');
   return proposal(a,'ordinary-rest',{policyRevision:p.revision,healthRevision:h.healthRevision,requestedRecovery:Math.min(p.maxRecovery,h.healthMax-h.health),completedActiveMs:h.completedActiveMs});
