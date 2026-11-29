@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHarvestActivity,HARVEST_VERSION} from '../src/age-of-harvest/activity.mjs';
 const a={world:'world-1',profile:'profile-1',actor:'player-1',attempt:'attempt-1',source:'water-1',kind:'fishing',cell:[1,2,3],biteDelayMs:500};
 function fixture(overrides={}) {
- let observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,eligible:true,toolEligible:true,available:true,obstructed:false,distance:5,water:true,baitEligible:true,...overrides},calls=[];
+ let observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,creative:false,placed:false,eligible:true,toolEligible:true,available:true,obstructed:false,distance:5,water:true,baitEligible:true,...overrides},calls=[];
  const activity=createHarvestActivity({observe:()=>observation,submit:r=>{calls.push(r);return {status:'pending'};}});
  return {activity,calls,change:p=>{observation={...observation,...p};}};
 }
@@ -26,12 +26,12 @@ test('early, expired, unobserved and cancelled attempts cannot submit',()=>{
  const {activity:g,calls}=fixture();g.start(a,0);assert.equal(action(g).ok,false);assert.equal(calls.length,0);}
 });
 test('invalid identity, clock, height and bounded timing',()=>{
- for(const patch of [{cell:[1,257,3]},{cell:[1,-211,3]},{attempt:''},{biteDelayMs:0},{biteDelayMs:10001},{kind:'foraging'}]){
+ for(const patch of [{cell:[1,257,3]},{cell:[1,-211,3]},{attempt:''},{kind:'foraging'}]){
  const {activity:g}=fixture();assert.equal(g.start({...a,...patch},0).ok,false);}
  const {activity:g,calls}=fixture();g.start(a,100);assert.equal(g.advance(99).reason,'invalid-clock');assert.equal(calls.length,0);
 });
 test('submission uncertainty cannot be retried or silently cancelled',()=>{
- let n=0;const observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,eligible:true,toolEligible:true,available:true,obstructed:false,distance:1,water:true,baitEligible:true};
+ let n=0;const observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,creative:false,placed:false,eligible:true,toolEligible:true,available:true,obstructed:false,distance:1,water:true,baitEligible:true};
  const g=createHarvestActivity({observe:()=>observation,submit:()=>{n++;throw Error('ambiguous host result');}});
  g.start(a,0);g.advance(500);assert.equal(g.reel(500).reason,'owner-result-unknown');assert.equal(g.reel(501).reason,'await-owner-recovery');assert.equal(g.cancel().reason,'await-owner-recovery');assert.equal(n,1);
 });
@@ -41,7 +41,7 @@ test('pending transaction survives source unload, revision change and bad clock'
  change({resident:false,revision:2});assert.equal(g.advance(499).reason,'await-owner-recovery');assert.equal(g.advance(501).reason,'await-owner-recovery');assert.equal(g.snapshot().stage,'submitted');assert.equal(g.cancel().reason,'await-owner-recovery');assert.equal(calls.length,1);
 });
 test('explicit matching owner denial clears pending without award',()=>{
- const observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,eligible:true,toolEligible:true,available:true,obstructed:false,distance:1,water:true,baitEligible:true};
+ const observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,creative:false,placed:false,eligible:true,toolEligible:true,available:true,obstructed:false,distance:1,water:true,baitEligible:true};
  const g=createHarvestActivity({observe:()=>observation,submit:r=>({...r,status:'denied',committed:false})});
  g.start(a,0);g.advance(500);assert.equal(g.reel(500).reason,'owner-denied');assert.equal(g.snapshot(),null);
 });

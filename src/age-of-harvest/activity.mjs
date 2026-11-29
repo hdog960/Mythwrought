@@ -14,6 +14,7 @@ const freeze = a => Object.freeze({...a,cell:Object.freeze([...a.cell])});
 function validate(a,o) {
   if(!o || !binding(a,o) || !integer(o.revision)) return 'unknown-source';
   if(o.resident!==true) return 'unloaded';
+  if(o.creative!==false || o.placed!==false) return 'non-natural-or-creative';
   if(o.allowed!==true || o.protected!==false || o.natural!==true) return 'source-denied';
   if(o.eligible!==true || o.toolEligible!==true || o.available!==true) return 'ineligible';
   if(o.obstructed!==false || !Number.isFinite(o.distance) || o.distance<0 || o.distance>6) return 'reach-or-obstruction';
@@ -28,7 +29,8 @@ function validate(a,o) {
 // durable replay ledger. Host must own attempt allocation and recovery.
 export function createHarvestActivity({observe,submit}={}) {
   if(typeof observe!=='function'||typeof submit!=='function') throw TypeError('Owner observation and transaction ports required');
-  let active=null, lastTime=-1;
+  let active=null, lastTime=-1, executing=false;
+  const guarded=fn=>(...args)=>{if(executing)return fail('reentrant-action');executing=true;try{return fn(...args);}finally{executing=false;}};
   const read = (a) => {try{return observe(freeze(a));}catch{return null;}};
   const timeOK = now => integer(now) && now>=lastTime;
   const snapshot = () => active ? freeze(active) : null;
@@ -46,21 +48,21 @@ export function createHarvestActivity({observe,submit}={}) {
     const request=freeze({version:HARVEST_VERSION,world:active.world,profile:active.profile,actor:active.actor,attempt:active.attempt,source:active.source,kind:active.kind,cell:active.cell,expectedRevision:active.revision,outcome});
     active=freeze({...active,stage:'submitted'});
     let receipt;try{receipt=submit(request);}catch{return fail('owner-result-unknown');}
-    if(receipt?.status==='denied'&&binding(request,receipt)&&receipt.committed===false)return terminal('owner-denied');
+    if(receipt?.status==='denied'&&binding(request,receipt)&&receipt.committed===false&&receipt.version===request.version&&receipt.expectedRevision===request.expectedRevision&&receipt.outcome===request.outcome)return terminal('owner-denied');
     return Object.freeze({ok:true,stage:'submitted',request});
   }
-  return Object.freeze({
+  const actions={
     snapshot,
     start(a,now) {
       if(active) return fail('busy');
       if(!validIdentity(a)||!timeOK(now)||now>Number.MAX_SAFE_INTEGER-32000) return fail('invalid-start');
-      if(a.kind==='fishing' && (!integer(a.biteDelayMs)||a.biteDelayMs<300||a.biteDelayMs>10000))return fail('invalid-start');
       lastTime=now;
       const id=freeze({world:a.world,profile:a.profile,actor:a.actor,attempt:a.attempt,source:a.source,kind:a.kind,cell:a.cell});
       const o=read(id),error=validate(id,o);
       if(error) return fail(error);
       if(a.kind==='fishing') {
-        active=freeze({...id,revision:o.revision,stage:'cast',biteAt:now+a.biteDelayMs,expiresAt:now+a.biteDelayMs+2000});
+        if(!integer(o.biteDelayMs)||o.biteDelayMs<300||o.biteDelayMs>10000)return fail('invalid-bite-delay');
+        active=freeze({...id,revision:o.revision,stage:'cast',biteAt:now+o.biteDelayMs,expiresAt:now+o.biteDelayMs+2000});
       } else {
         // Timing is supplied by the observation owner, not the action caller.
         if(!integer(o.durationMs)||o.durationMs<250||o.durationMs>30000)return fail('invalid-duration');
@@ -103,5 +105,6 @@ export function createHarvestActivity({observe,submit}={}) {
       if(now<active.readyAt||active.stage!=='ready')return fail('work-incomplete');
       return submitActive(({foraging:'harvest-request',excavation:'extraction-request',woodcutting:'timber-request',mining:'mining-request'})[active.kind]);
     }
-  });
+  };
+  return Object.freeze({...actions,start:guarded(actions.start),advance:guarded(actions.advance),cancel:guarded(actions.cancel),reel:guarded(actions.reel),finish:guarded(actions.finish)});
 }

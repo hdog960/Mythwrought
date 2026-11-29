@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHarvestActivity} from '../src/age-of-harvest/activity.mjs';
 function fixture(kind,patch={},submitOverride) {
  const attempt={world:'world-1',profile:'profile-1',actor:'player-1',attempt:'a-1',source:'source-1',kind,cell:[4,1,8]};
- let o={...attempt,revision:5,resident:true,allowed:true,protected:false,natural:true,eligible:true,toolEligible:true,available:true,obstructed:false,distance:4,sourceClass:'herb',harvestable:true,buried:true,surveyed:true,extractionAllowed:true,durationMs:1000,...patch};
+ let o={...attempt,revision:5,resident:true,allowed:true,protected:false,natural:true,creative:false,placed:false,eligible:true,toolEligible:true,available:true,obstructed:false,distance:4,sourceClass:'herb',harvestable:true,buried:true,surveyed:true,extractionAllowed:true,durationMs:1000,...patch};
  const calls=[];
  const g=createHarvestActivity({observe:()=>o,submit:r=>{calls.push(r);return submitOverride?submitOverride(r):{status:'pending'};}});
  return {g,attempt,calls,change:p=>{o={...o,...p};}};

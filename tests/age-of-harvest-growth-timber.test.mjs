@@ -4,7 +4,7 @@ import {createHarvestActivity} from '../src/age-of-harvest/activity.mjs';
 import {projectCropGrowth} from '../src/age-of-harvest/growth.mjs';
 function extraction(kind,patch={}){
  const a={world:'w',profile:'p',actor:'a',attempt:'t',source:'s',kind,cell:[0,1,0]};
- let o={...a,revision:3,resident:true,allowed:true,protected:false,natural:true,eligible:true,toolEligible:true,available:true,obstructed:false,distance:4,durationMs:500,sourceClass:kind==='woodcutting'?'timber':'ore',extractionAllowed:true,creative:false,...patch};
+ let o={...a,revision:3,resident:true,allowed:true,protected:false,natural:true,placed:false,eligible:true,toolEligible:true,available:true,obstructed:false,distance:4,durationMs:500,sourceClass:kind==='woodcutting'?'timber':'ore',extractionAllowed:true,creative:false,...patch};
  const calls=[];return {a,calls,change:p=>o={...o,...p},g:createHarvestActivity({observe:()=>o,submit:r=>{calls.push(r);return {status:'pending'};}})};
 }
 for(const kind of ['woodcutting','mining']){
