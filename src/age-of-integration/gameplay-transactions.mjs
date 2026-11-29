@@ -24,7 +24,7 @@ function decode(raw,host){
  const r=JSON.parse(raw);
  const extended=r.version===2;
  if(!exact(r,['version','scope','revision','state','receipts',...(extended?['consumers','acknowledgments']:[])])||(!extended&&r.version!==1)||r.scope!==scopeKey(host.scope)||
-    (!extended&&raw.length>MAX_BYTES)||(extended&&!validAcks(r))||
+    (!extended&&raw.length>MAX_BYTES)||(extended&&(!validAcks(r)||((raw.length>MAX_BYTES||r.revision>MAX_RECEIPTS)&&r.acknowledgments.some(a=>a.through<MAX_RECEIPTS))))||
     !Number.isSafeInteger(r.revision)||r.revision<0||r.revision>(extended?EXT_RECEIPTS:MAX_RECEIPTS)||!bytes(r.state)||host.validateState(r.state)!==true||
     !Array.isArray(r.receipts)||r.receipts.length!==r.revision)throw Error('invalid aggregate');
  const attempts=new Set(),claims=new Set();
