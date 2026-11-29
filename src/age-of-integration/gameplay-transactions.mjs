@@ -81,6 +81,8 @@ export function gameplayTransition(raw,command,host){
    if(host.verifyAcknowledgment(Object.freeze({...a}),raw)!==true||!allowed(host))return unchanged(fail('acknowledgment-denied'));
    acknowledgments[i]={consumer:a.consumer,through:a.through,witness:a.witness};
    const next=JSON.stringify({...r,version:2,consumers,acknowledgments});
+   if(host.commitGuard!==undefined&&(typeof host.commitGuard!=='function'||host.commitGuard(raw,next,null)!==true))return unchanged(fail('commit-guard-denied'));
+   if(host.commitGuard!==undefined&&!allowed(host))return unchanged(fail('context-changed'));
    if(next.length>(acknowledgments.every(a=>a.through>=MAX_RECEIPTS)?EXT_BYTES:MAX_BYTES))return unchanged(fail('byte-capacity'));
    return {next,result:{ok:true,replayed:false,through:a.through}};
   }
@@ -101,15 +103,19 @@ export function gameplayTransition(raw,command,host){
   if(!allowed(host,q.actorId))return unchanged(fail('context-changed'));
   const receipt={revision:r.revision+1,request:{...q},claim:plan.claim,outcome:plan.outcome};
   const next=JSON.stringify({...r,revision:receipt.revision,state:plan.state,receipts:[...r.receipts,receipt]});
+  if(host.commitGuard!==undefined&&(typeof host.commitGuard!=='function'||host.commitGuard(raw,next,Object.freeze({...q}))!==true))return unchanged(fail('commit-guard-denied'));
+  if(host.commitGuard!==undefined&&!allowed(host,q.actorId))return unchanged(fail('context-changed'));
   if(next.length>(r.version===2&&r.acknowledgments.every(a=>a.through>=MAX_RECEIPTS)?EXT_BYTES:MAX_BYTES))return unchanged(fail('byte-capacity'));
   return {next,result:{ok:true,replayed:false,receipt}};
  }catch{return unchanged(fail('invalid-or-unavailable'));}
 }
-export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment}={}){
+export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment,commitGuard}={}){
  if(!indexedDB||typeof indexedDB.open!=='function'||!validScope(scope)||![readContext,canInitialize,validateState,plan].every(f=>typeof f==='function'))
   throw Error('Invalid trusted gameplay host');
  if(receiptConsumers!==undefined&&(!validConsumers(receiptConsumers)||typeof verifyAcknowledgment!=='function'))throw Error('Invalid receipt consumer policy');
+ if(commitGuard!==undefined&&typeof commitGuard!=='function')throw Error('Invalid commit guard');
  const host=Object.freeze({scope:Object.freeze({...scope}),readContext,canInitialize,initialState,validateState,plan,
+  ...(commitGuard===undefined?{}:{commitGuard}),
   ...(receiptConsumers===undefined?{}:{receiptConsumers:Object.freeze([...receiptConsumers]),verifyAcknowledgment})});
  const db=await new Promise((resolve,reject)=>{
   let abandoned=false;const req=indexedDB.open(GAMEPLAY_DB,1);

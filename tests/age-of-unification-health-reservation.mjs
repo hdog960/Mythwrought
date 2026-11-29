@@ -1,0 +1,33 @@
+// Actual GI2 atomic transition and health reducer; controlled owner/transport.
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createPlayerHealthLifecyclePlan} from '../src/age-of-integration/player-health-lifecycle.mjs';
+import {createHealthReservationHost,healthReservationEvidence,healthClearanceEvidence} from '../src/age-of-integration/health-reservation.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'};let raw,activeMs=1000,allowReserve=true,allowClear=true;
+const health=createPlayerHealthLifecyclePlan({scope,resolveEvent:q=>({...scope,actorId:q.actorId,sourceId:q.source,attemptId:q.attemptId,healthRevision:q.sourceRevision,authorized:true,active:true,creative:false,claim:'damage:'+q.attemptId,activeMs,kind:'damage',amount:10})});
+const base={scope,readContext:()=>({...scope,actorId:'player',mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0}}),validateState:s=>!!JSON.parse(s).health};
+const policy=createHealthReservationHost({plan:(q,s)=>q.source==='other'?{claim:'other:'+q.attemptId,state:s,outcome:'{}'}:health(q,s),authorizeReserve:()=>allowReserve,authorizeClear:()=>allowClear});
+const host={...base,...policy};const run=(kind,request,h=host)=>{const t=gameplayTransition(raw,{kind,request},h);if(Object.hasOwn(t,'next'))raw=t.next;return t.result;};
+eq(run('initialize').ok,true);
+const q=(source,attemptId,expectedRevision,sourceRevision='initial',evidence='')=>({actorId:'player',source,sourceRevision,attemptId,expectedRevision,evidence});
+const action=q('health:event','a',1),reserve=q('health:reserve','r',0,'initial',healthReservationEvidence('damage',action));
+allowReserve=false;eq(run('commit',reserve).reason,'owner-denied');allowReserve=true;
+eq(run('commit',reserve).ok,true);eq(run('read').revision,1);eq(JSON.parse(run('read').state).healthPending.request.attemptId,'a');
+eq(run('commit',reserve).replayed,true);
+eq(run('commit',q('other','o',1)).reason,'owner-denied');
+eq(run('commit',{...action,evidence:'changed'}).reason,'owner-denied');
+eq(run('commit',action).ok,true);eq(JSON.parse(run('read').state).health.health,90);
+eq(run('commit',action).replayed,true);eq(run('read').revision,2);
+const clear=q('health:clear','c',2,'initial',healthClearanceEvidence(action));
+allowClear=false;eq(run('commit',clear).reason,'owner-denied');allowClear=true;
+eq(run('commit',clear).ok,true);eq(JSON.parse(run('read').state).healthPending,null);eq(run('recover',action).ok,true);eq(run('read').revision,3);
+const retained=JSON.parse(run('snapshot').raw).receipts;eq(retained.length,3);eq(JSON.parse(retained[0].outcome).pending.request.attemptId,'a');
+activeMs=2000;const a2=q('health:event','a2',4,'health:2'),r2=q('health:reserve','r2',3,'health:2',healthReservationEvidence('damage',a2));
+eq(run('commit',r2).ok,true);
+const c2=q('health:clear','c2',4,'health:2',healthClearanceEvidence(a2));eq(run('commit',c2).ok,true);eq(run('commit',a2).reason,'stale-revision');eq(run('recover',a2).reason,'not-committed');eq(JSON.parse(run('read').state).health.health,90);
+eq(run('commit',q('health:event','unreserved',5,'health:2')).reason,'owner-denied');
+// Simulate authentic bounded historical capacity using valid canonical rows.
+let history=JSON.parse(raw);for(let i=history.revision;i<2046;i++)history.receipts.push({revision:i+1,request:q('other','h'+i,i,'health:2'),claim:'history:'+i,outcome:'{}'});history.revision=2046;raw=JSON.stringify(history);
+const a3=q('health:event','a3',2047,'health:2'),r3=q('health:reserve','r3',2046,'health:2',healthReservationEvidence('damage',a3));
+eq(run('read').ok,true);eq(run('commit',r3).reason,'commit-guard-denied');eq(run('read').revision,2046);
+console.log('AU2 durable health reservation:',n);
