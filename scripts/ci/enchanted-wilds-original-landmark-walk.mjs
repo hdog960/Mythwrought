@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { WildsFamilyResearchWorld, wildsRegionAt } from '../../src/manual-biomes/enchanted-wilds-family-source.mjs';
-import { openWildsScenery, WILDS_SCENERY_WORLD_ID } from '../../src/manual-biomes/enchanted-wilds-scenery.mjs';
+import { openWildsScenery, planWildsScenery, WILDS_SCENERY_WORLD_ID } from '../../src/manual-biomes/enchanted-wilds-scenery.mjs';
 import { BLOCK, VoxelWorld } from '../../src/voxel.mjs';
 import { worldSlotKey } from '../../src/seeds.mjs';
 import { inspectWildsLandmarkWalk } from '../../src/manual-biomes/enchanted-wilds-landmark-walk.mjs';
@@ -19,7 +19,9 @@ const root = process.cwd();
 const workerMode = process.argv.includes('--worker');
 const mining = process.argv.includes('--mine');
 const scenery = process.argv.includes('--scenery-removal');
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', scenery ? 'wilds-original-scenery-removal' : 'wilds-original-landmark-walk');
+const dense = process.argv.includes('--dense-touch');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', scenery ? 'wilds-original-scenery-removal' :
+  dense ? 'wilds-dense-touch-walk' : 'wilds-original-landmark-walk');
 const procedural = workerMode || process.argv.includes('--monuments');
 const sanctuary = process.argv.includes('--sanctuary'), library = process.argv.includes('--library');
 const graded = sanctuary || library;
@@ -28,7 +30,24 @@ assert.ok([procedural, sanctuary, library, process.argv.includes('--observatory'
 const monuments = procedural || graded || process.argv.includes('--observatory');
 assert.ok(!mining || !monuments, 'Choose one Wilds fixture');
 assert.ok(!scenery || !(mining || monuments), 'Choose one Wilds fixture');
-const seed = monuments ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
+assert.ok(!dense || !(scenery || mining || monuments), 'Choose one Wilds fixture');
+const seed = monuments || dense ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
+const denseRoute = { from: [-202, 7, -701], end: [-202, 7, -667] };
+let denseCoverage;
+if (dense) {
+  const cx = Math.floor(denseRoute.from[0] / 16);
+  const start = Math.floor(denseRoute.from[2] / 16), end = Math.floor(denseRoute.end[2] / 16);
+  denseCoverage = [];
+  for (let cz = start; cz <= end; cz++) {
+    const scenery = planWildsScenery(source, cx, cz, wildsRegionAt);
+    const trees = new Set();
+    for (let x = cx - 1; x <= cx + 1; x++) for (let z = cz - 1; z <= cz + 1; z++) {
+      for (const plan of source.wildsSource.plans(x, z)) trees.add(plan.origin.join(','));
+    }
+    assert.ok(scenery.length >= 21 && trees.size >= 3);
+    denseCoverage.push({ center: [cx, cz], scenery: scenery.length, trees: trees.size });
+  }
+}
 const scenerySite = { camera: [-37, 8, -524], anchor: [-37, 8, -526],
   aim: [-36.546000162760414, 8.082500139872232, -525.4455159505209] };
 let sceneryKey, historicalBytes;
@@ -76,7 +95,7 @@ if (mining) {
   assert.equal(landmark.name, miningSite.name);
   assert.ok(landmark.cells.some(row => row.every((value, index) => value === [...miningSite.cell, miningSite.id][index])));
 }
-const sites = monuments || mining || scenery ? [] : [
+const sites = monuments || mining || scenery || dense ? [] : [
   [-25, -778], [-135, -726], [-136, -697], [-139, -584], [-10, -583], [154, -570]
 ].map(([x, z]) => walkSite(source, source.wildsSource.landmark(Math.floor(x / 16), Math.floor(z / 16))));
 if (monuments) {
@@ -90,12 +109,12 @@ assert.equal(game.split(marker).length, 2);
 let injected = "import { WildsFamilyResearchWorld, wildsRegionAt } from './manual-biomes/enchanted-wilds-family-source.mjs';\n" +
   "import { composeWildsMonumentSurveys } from './manual-biomes/enchanted-wilds-monument-site.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('wilds-walk-fixture')){
-      storageReadOnly=${!scenery};
+      storageReadOnly=${!(scenery || dense)};
       const fixture=new WildsFamilyResearchWorld(${seed});
       const sites=${JSON.stringify(monumentSites)};
       return new Pack2LiveWorld(sites.length ? composeWildsMonumentSurveys(fixture,sites).witness : fixture);
     }`);
-if (scenery) {
+if (scenery || dense) {
   const layout = 'const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;';
   const identity = "const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';";
   assert.equal(injected.split(layout).length, 2);
@@ -105,6 +124,11 @@ if (scenery) {
       identity.replace('caveSession?.profile', 'wildsScenery?WILDS_SCENERY_WORLD_ID:caveSession?.profile'))
       .replace(layout, "const layout=wildsScenery?(caveSection===null?planWildsScenery(world.base,cx,cz,wildsRegionAt):[]):" +
         layout.slice('const layout='.length));
+}
+if (dense) {
+  const save = '  function saveOriginal(){';
+  assert.equal(injected.split(save).length, 2);
+  injected = injected.replace(save, save + '\n    if(world.base instanceof WildsFamilyResearchWorld)return false;');
 }
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -129,8 +153,9 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = graded ? { width: 640, height: 300 } : { width: 956, height: 440 };
-  const browserContext = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const viewport = graded || dense ? { width: 640, height: 300 } : { width: 956, height: 440 };
+  const browserContext = await browser.newContext({ viewport, serviceWorkers: 'block',
+    ...(dense ? { hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : {}) });
   if (scenery) await browserContext.addInitScript(({ key, raw }) => {
     if (localStorage.getItem(key) === null) localStorage.setItem(key, raw);
   }, { key: worldSlotKey(seed), raw: historicalBytes });
@@ -140,6 +165,7 @@ try {
   await page.goto('http://127.0.0.1:' + server.address().port + '/?wilds-walk-fixture=1', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+  const denseTouch = dense ? await rehearseDenseTouch(page, browserContext, denseRoute, denseCoverage) : undefined;
   const workerReport = workerMode ? await page.evaluate(async seed => {
     const worker = new Worker('/src/manual-biomes/enchanted-wilds-monument-worker.mjs', { type: 'module' });
     const canvas = document.querySelector('#scene'), before = Number(canvas.dataset.renderedFrames), started = performance.now();
@@ -328,10 +354,95 @@ try {
       foundations: site.foundations, structureUpperOwners: site.upperOwners });
   }
   assert.deepEqual(errors, []);
-  const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport, mined, sceneryRemoval, diagnostics, results };
+  const report = { seed, chromium: browser.version(), procedural, monumentSites, worker: workerReport,
+    mined, sceneryRemoval, denseTouch, diagnostics, results };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+async function rehearseDenseTouch(page, context, { from, end }, coverage) {
+  await page.evaluate(from => {
+    const api = window.__mythwroughtTest;
+    api.teleportCave(...from);
+    api.setOrientation(0, -.12);
+  }, from);
+  async function settled(point) {
+    const [x, feet, z] = point, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
+    const ready = await page.waitForFunction(({ center, feet }) => {
+      const d = document.querySelector('#scene').dataset, p = window.__mythwroughtTest.m5ObservedPose();
+      return d.chunkCenter?.split('|')[0] === center && Number(d.pendingChunks) === 0 &&
+        Number(d.loadedChunks) === 25 && Number(d.nonblockInstances) >= 21 && p.onGround && Math.abs(p.feet - feet) < .12;
+    }, { center, feet }, { timeout: 30000 });
+    await ready.dispose();
+    return page.evaluate(() => {
+      const canvas = document.querySelector('#scene'), d = canvas.dataset, p = window.__mythwroughtTest.m5ObservedPose();
+      return { ...p, center: d.chunkCenter, owners: Number(d.loadedChunks), instances: Number(d.nonblockInstances),
+        viewport: [innerWidth, innerHeight], error: canvas.getContext('webgl2').getError() };
+    });
+  }
+  const start = await settled(from), states = [];
+  const pad = await page.locator('#movePad').boundingBox();
+  assert.ok(pad && pad.width >= 44 && pad.height >= 44);
+  const x = pad.x + pad.width / 2, y = pad.y + pad.height / 2;
+  const touch = await context.newCDPSession(page);
+  const send = (type, touchPoints) => touch.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await page.evaluate(() => {
+    const time = [], centers = new Set();
+    let previous, raf;
+    let peakOwners = 0, peakUpperOwners = 0, peakUpperBytes = 0, peakScenery = 0;
+    function record(now) {
+      const d = document.querySelector('#scene').dataset;
+      if (previous !== undefined) time.push(now - previous);
+      previous = now;
+      if (d.chunkCenter) centers.add(d.chunkCenter);
+      peakOwners = Math.max(peakOwners, Number(d.loadedChunks ?? 0));
+      peakUpperOwners = Math.max(peakUpperOwners, Number(d.upperGpuOwners ?? 0));
+      peakUpperBytes = Math.max(peakUpperBytes, Number(d.upperGpuBytes ?? 0));
+      peakScenery = Math.max(peakScenery, Number(d.nonblockInstances ?? 0));
+      raf = requestAnimationFrame(record);
+    }
+    raf = requestAnimationFrame(record);
+    window.finishWildsTouchSample = () => {
+      cancelAnimationFrame(raf);
+      const sorted = [...time].sort((a, b) => a - b);
+      return { sampledFrames: sorted.length, p95Ms: sorted[Math.floor(sorted.length * .95)],
+        maxMs: sorted.at(-1), centers: [...centers], peakOwners, peakUpperOwners, peakUpperBytes, peakScenery };
+    };
+  });
+  for (const [target, direction] of [[end, 1], [from, -1]]) {
+    await send('touchStart', [{ x, y, id: 1 }]);
+    try {
+      await send('touchMove', [{ x, y: y - direction * pad.height * .43, id: 1 }]);
+      const arrived = await page.waitForFunction(({ z, direction }) => {
+        const p = window.__mythwroughtTest.m5ObservedPose();
+        return (z + .5 - p.z) * direction < .25;
+      }, { z: target[2], direction }, { timeout: 85000 });
+      await arrived.dispose();
+    } catch (error) {
+      const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+      throw Error('Wilds touch travel stopped at ' + JSON.stringify(pose), { cause: error });
+    } finally {
+      await send('touchEnd', []);
+    }
+    const state = await settled(target);
+    assert.ok(Math.abs(state.x - start.x) < .05 && Math.abs(state.z - target[2] - .5) < .6);
+    assert.equal(await page.locator('#moveKnob').evaluate(knob => knob.style.transform), '');
+    states.push(state);
+  }
+  const timing = await page.evaluate(() => window.finishWildsTouchSample());
+  await touch.detach();
+  for (const state of [start, ...states]) {
+    assert.equal(state.error, 0);
+    assert.equal(state.creative, false);
+    assert.deepEqual(state.viewport, [640, 300]);
+  }
+  assert.ok(timing.sampledFrames > 30 && timing.peakOwners <= 25 && timing.peakUpperOwners <= 8 &&
+    timing.peakUpperBytes <= 7077888 && timing.peakScenery <= 27);
+  for (const { center } of coverage) assert.ok(timing.centers.some(key => key.split('|')[0] === center.join(',')));
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('-world-'))), []);
+  await page.screenshot({ path: resolve(out, 'dense-touch.png') });
+  return { start, end: states[0], returned: states[1], coverage, timing };
 }
