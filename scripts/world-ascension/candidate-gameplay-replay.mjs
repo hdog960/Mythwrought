@@ -21,13 +21,17 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
     await waitForSeed(expected);
     await closeMenu();
   }
-  function durableEdit(raw, point, id) {
+  function editRows(raw) {
     const { payload, checksum } = JSON.parse(raw);
     assert.equal(typeof checksum, 'string');
     const stored = JSON.parse(payload);
     assert.equal(stored.world.seed, seed);
-    assert.ok(stored.world.edits.some(row => row.join(',') === [...point, id].join(',')));
     return stored.world.edits;
+  }
+  function durableEdit(raw, point, id) {
+    const rows = editRows(raw);
+    assert.ok(rows.some(row => row.join(',') === [...point, id].join(',')));
+    return rows;
   }
   const observed = [];
   for (const target of targets) {
@@ -66,6 +70,7 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
       assert.equal(await readBlock(point), settledId, target.name);
       durableEdit(await candidateSlot(), point, settledId);
     }
+    const repeatProof = target.repeat ? await replayBoundaryEdits(target, settledId) : null;
     const result = await page.evaluate(() => {
       const canvas = document.querySelector('#scene'), d = canvas.dataset;
       return { batches: Number(d.meshEditBatches), editOwners: d.lastEditedChunks.split(';').filter(Boolean),
@@ -74,13 +79,45 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
     assert.ok(result.batches >= Number(before) + 1 + (replace ? 1 : 0), target.name);
     assert.ok(result.editOwners.length > 0 && result.owners <= (placeOnly ? 27 : 25) && result.upperOwners <= 8, target.name);
     assert.equal(result.error, 0, target.name);
-    observed.push({ ...target, settledId, ...result });
+    observed.push({ ...target, settledId, ...result, ...(repeatProof ? { repeatProof } : {}) });
   }
   const saved = await candidateSlot(), editCount = durableEdit(saved, observed[0].point, observed[0].settledId).length;
   assert.equal(editCount, targets.length);
   async function verifyCandidate() {
     for (const { point, settledId, name } of observed) assert.equal(await readBlock(point), settledId, name);
     assert.equal(await candidateSlot(), saved);
+  }
+  async function replayBoundaryEdits(target, id) {
+    const { point, repeat, editOwners } = target, key = point.join(',');
+    const initial = await candidateSlot(), expectedOwners = [...editOwners].sort();
+    const changed = [];
+    const measure = () => page.evaluate(() => {
+      const api = window.__mythwroughtTest, snapshot = api.snapshot(), d = document.querySelector('#scene').dataset;
+      return { batches: snapshot.editMeshBatches, keys: [...snapshot.lastEditMeshKeys].sort(),
+        owners: snapshot.chunks.length, vertices: Number(d.renderedMeshVertices) };
+    });
+    const first = await measure();
+    assert.deepEqual(first.keys, expectedOwners);
+    async function act(field, button, material) {
+      const ready = await page.waitForFunction(({ field, key }) => document.querySelector('#scene').dataset[field] === key,
+        { field, key }, { timeout: 15000 });
+      await ready.dispose();
+      await page.locator(button).click();
+      assert.equal(await readBlock(point), material);
+      const sample = await measure();
+      assert.deepEqual(sample.keys, expectedOwners);
+      assert.equal(sample.owners, 27);
+      assert.equal(sample.batches, first.batches + changed.length + 1);
+      changed.push(sample);
+    }
+    for (let cycle = 0; cycle < repeat; cycle++) {
+      await act('targetBlock', '#dig', V.BLOCK.AIR);
+      const without = editRows(await candidateSlot());
+      assert.ok(without.every(row => row.slice(0, 3).join(',') !== key));
+      await act('targetPlace', '#place', id);
+      assert.equal(await candidateSlot(), initial);
+    }
+    return { first, changed, exactReplacementSave: true };
   }
   await page.reload();
   await waitForSeed(seed);

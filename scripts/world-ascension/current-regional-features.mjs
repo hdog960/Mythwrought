@@ -51,7 +51,7 @@ export async function prepareCurrentFeatures(load, readerOptions, caveSource, or
   return { cuts, features, targets, counts, chamber, routes: chamber.routes, surfaceShapes: [sun, crown, sanctuary, shard] };
 }
 
-export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber }) {
+export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber }, caveEdits = null) {
   const surface = surfaceShapes.map((shape, index) => {
     const replace = index === surfaceShapes.length - 1;
     for (const [x, y, z, id] of shape.cells) {
@@ -73,15 +73,18 @@ export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber 
     }
     throw Error('No original gameplay target for ' + shape.name);
   });
-  for (const { x, feet, z } of chamber.routes[0]) {
+  for (const { x, feet, z } of caveEdits ? chamber.deck : chamber.routes[0]) {
     const point = [x, feet, z], key = V.worldKey(...point);
     if (!chamber.cuts.has(key)) continue;
+    const owners = caveEdits?.owners(x, feet, z);
+    if (caveEdits && owners.length !== 6) continue;
     for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
       const a = x + dx + .5, b = z + dz + .5;
       if (V.collides(world, a, feet + .01, b) || !V.collides(world, a, feet - .02, b)) continue;
       const direction = [-dx, -2.05, -dz], hit = V.raycast(world, [a, feet + 1.55, b], direction, 6);
       if (hit?.adjacent?.join(',') === key) return [...surface, { name: 'Wide cavern', point,
-        camera: [x + dx, feet, z + dz], aim: [x, feet - 1, z], id: V.BLOCK.AIR, placeOnly: true }];
+        camera: [x + dx, feet, z + dz], aim: [x, feet - 1, z], id: V.BLOCK.AIR, placeOnly: true,
+        ...(caveEdits ? { editOwners: owners, repeat: 3 } : {}) }];
     }
   }
   throw Error('No original placement target on the wide cavern floor');

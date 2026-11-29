@@ -18,10 +18,12 @@ const latestContent = physicsRelease || process.argv.includes('--latest-content'
 const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
 const installedCandidate = process.argv.includes('--installed-candidate');
 const wildsScenery = process.argv.includes('--wilds-scenery');
-const candidateGameplay = installedCandidate || wildsScenery || process.argv.includes('--candidate-gameplay');
+const caveEditReplay = process.argv.includes('--cave-edit-replay');
+const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
 assert.ok(!wildsScenery || physicsRelease, 'Combined Wilds scenery requires the released scenery residency contract');
+assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Physics P1–P4 engine');
 const pins = physicsRelease ? physicsCompositionPins : latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -47,6 +49,12 @@ const { BLOCK } = V, bytes = vertices => createHash('sha256').update(Buffer.from
 const webgl = process.argv.includes('--webgl');
 const replay = process.argv.includes('--profile-replay');
 const rehearseAdmission = candidateGameplay || process.argv.includes('--admission-rehearsal');
+let caveEdits;
+if (caveEditReplay) {
+  const { editAffectedChunks } = await load('release-main', 'chunks.mjs');
+  caveEdits = { owners: (x, y, z) => H.runtimeEditSections(y).flatMap(section =>
+    editAffectedChunks(x, z).map(({ cx, cz }) => H.runtimeMeshKey(cx, cz, section))) };
+}
 
 function findSurface(world, current, candidate, region, [originX, originZ]) {
   function hasView(point, after) {
@@ -207,7 +215,8 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
     }
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
       features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal,
-      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content) : null, installedCandidate, sceneryTarget });
+      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content, caveEdits) : null,
+      installedCandidate, sceneryTarget });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }
