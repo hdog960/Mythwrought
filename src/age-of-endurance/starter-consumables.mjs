@@ -2,7 +2,7 @@
 const prefix='artifice:consumable:';
 const make=(slug,name,description,food,water)=>Object.freeze({
  schemaVersion:1,id:prefix+slug,name,description,category:'food',rarity:'common',tier:0,stackMax:16,
- icon:'assets/age-of-endurance/consumables/'+slug+'.svg',tags:Object.freeze(['starter',food?'food':'drink']),
+ icon:'assets/age-of-artifice/tc/endurance-'+slug+'.svg',tags:Object.freeze(['starter',food?'food':'drink']),
  acquisition:Object.freeze({status:'pending-owner-mapping'}),authority:'candidate-only',
  effect:Object.freeze({version:1,kind:'item',sourceId:prefix+slug,revision:'endurance-starter-v1',units:1,food,water})
 });
