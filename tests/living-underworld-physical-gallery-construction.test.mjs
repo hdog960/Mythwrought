@@ -74,3 +74,27 @@ test('three complete gallery approaches share one unraised excavation and reside
    ({rx,rz,index,stations,retainedRoofCells,forward:forward.ok,reverse:reverse.ok})),refused:broader.refused[0]
  }));
 });
+
+test('four compact galleries preserve the exact original walks within one fixed excavation budget',()=>{
+ const sites=[{rx:-9,rz:-6,index:21},{rx:-3,rz:-9,index:6},{rx:-6,rz:3,index:4},{rx:-9,rz:-6,index:30}];
+ const options={clearance:'swept-body'};
+ const exact=constructRetainedRoofGalleryCohort(179,sites,options);
+ assert.ok(exact.completeCohort);
+ assert.deepEqual(exact.rows.map(row=>row.stations),[103,103,112,110]);
+ assert.deepEqual(exact.rows.map(row=>row.addedCuts),[277,280,242,286]);
+ assert.equal(exact.rows.reduce((n,row)=>n+row.retainedClearanceCells,0),2767);
+ assert.equal(exact.retainedFloorCells,1284);
+ assert.equal(exact.actualPhysicalEdits,1085);
+ assert.equal(exact.budget.faceGrowth,3054);
+ assert.ok(exact.rows.every(row=>row.forward.ok&&row.reverse.ok));
+ assert.ok(exact.originalRoleCalls.naturalAt<=GALLERY_CONSTRUCTION_LIMITS.originalNaturalReads);
+ assert.equal(exact.historicalSaveWrites,0);
+ const fifth={rx:-9,rz:0,index:30},broad=constructRetainedRoofGalleryCohort(179,[...sites,fifth],options);
+ assert.equal(broad.walkedGalleries,4);
+ assert.deepEqual(broad.budget,exact.budget);
+ assert.equal(broad.refused[0].requestedFaceGrowth,3882);
+ assert.equal(broad.refused[0].reason,'CUMULATIVE_FACE_OR_CARVE_BUDGET');
+ console.log('LIVING UNDERWORLD SWEPT-BODY GALLERIES '+JSON.stringify({stations:428,floors:exact.retainedFloorCells,
+  cuts:exact.actualPhysicalEdits,faces:exact.budget.faceGrowth,reads:exact.originalRoleCalls.naturalAt,
+  rows:exact.rows,refused:broad.refused[0]}));
+});

@@ -82,6 +82,24 @@ function clearanceWithRetainedRoof(footprint){
  }
  return clearance;
 }
+
+function clearanceAlongSweptBody(footprint,route,naturalAt){
+ const touched=new Set();
+ const survey={get(x,y,z){
+  const k=key(x,y,z);
+  if(!footprint.clearance.has(k))return naturalAt(x,y,z);
+  touched.add(k);
+  return BLOCK.AIR;
+ }};
+ const reverse=[...route].reverse();
+ const forwardCheck=traverseRetainedDescent(survey,route),reverseCheck=traverseRetainedDescent(survey,reverse);
+ if(!forwardCheck.ok||!reverseCheck.ok)return null;
+ const replay={get:(x,y,z)=>touched.has(key(x,y,z))?BLOCK.AIR:naturalAt(x,y,z)};
+ const forwardReplay=traverseRetainedDescent(replay,route),reverseReplay=traverseRetainedDescent(replay,reverse);
+ if(!forwardReplay.ok||!reverseReplay.ok||forwardReplay.frames!==forwardCheck.frames||reverseReplay.frames!==reverseCheck.frames)
+  return null;
+ return touched;
+}
 // One immutable cohort request, one cumulative union, one actual world.
 // Calling again creates a DIFFERENT disposable world; results from separate
 // calls are NOT additive approval for a larger construction.
@@ -92,23 +110,23 @@ export function constructPhysicalGalleryCohort(seed,regions){
   throw TypeError('Explicit bounded isolated region cohort required');
  if(new Set(regions.map(r=>r.rx+','+r.rz)).size!==regions.length)
   throw TypeError('Duplicate gallery region');
- return buildPhysicalGalleryCohort(seed,regions.flatMap(({rx,rz})=>GALLERY_PAIRS.map(index=>({rx,rz,index}))),false);
+ return buildPhysicalGalleryCohort(seed,regions.flatMap(({rx,rz})=>GALLERY_PAIRS.map(index=>({rx,rz,index}))),'full');
 }
 
-// A separate geometry candidate keeps the original routes, ground and caps.
-// Every requested gallery is evaluated under the SAME cumulative limits.
-export function constructRetainedRoofGalleryCohort(seed,galleries,{inspectCandidate=null}={}){
+// These geometry alternatives keep the original routes, ground and caps.
+// Every requested gallery is evaluated under the same cumulative limits.
+export function constructRetainedRoofGalleryCohort(seed,galleries,{inspectCandidate=null,clearance='retained-roof'}={}){
  if(!Number.isSafeInteger(seed)||seed!==(seed|0)||!Array.isArray(galleries)||
     !galleries.length||galleries.length>5||galleries.some(row=>!row||
      ![row.rx,row.rz].every(Number.isSafeInteger)||!GALLERY_PAIRS.includes(row.index))||
-    (inspectCandidate!==null&&typeof inspectCandidate!=='function'))
+    (inspectCandidate!==null&&typeof inspectCandidate!=='function')||!['retained-roof','swept-body'].includes(clearance))
   throw TypeError('Explicit bounded gallery selection required');
  if(new Set(galleries.map(({rx,rz,index})=>key(rx,rz,index))).size!==galleries.length)
   throw TypeError('Duplicate gallery selection');
- return buildPhysicalGalleryCohort(seed,galleries,true,inspectCandidate);
+ return buildPhysicalGalleryCohort(seed,galleries,clearance,inspectCandidate);
 }
 
-function buildPhysicalGalleryCohort(seed,galleries,retainedRoof,inspectCandidate){
+function buildPhysicalGalleryCohort(seed,galleries,clearanceMode,inspectCandidate){
  const profile=fourRegionProfile(seed,M7_ENVIRONMENT_GENERATOR);
  const world=new FourRegionWorld(seed,profile),legacy=new VoxelWorld(seed);
  if(world.edits.size||world.rotations.size)throw Error('FRESH_WORLD_REQUIRED');
@@ -139,11 +157,20 @@ function buildPhysicalGalleryCohort(seed,galleries,retainedRoof,inspectCandidate
   const proposal={ok:true,segments:[region.capsules[index],region.capsules[index+1]]};
   const f=compileGalleryConstructionFootprint(proposal);
   if(!f.ok){refused.push({rx,rz,index,reason:f.reason});break;}
-  const clearance=retainedRoof?clearanceWithRetainedRoof(f):f.clearance;
+  let clearance=clearanceMode==='retained-roof'?clearanceWithRetainedRoof(f):f.clearance;
   if(!clearance){refused.push({rx,rz,index,reason:'OVERLAPPING_FLOOR_LEVELS'});break;}
+  const route=stations(proposal.segments);
   const proof=auditProtectedSubsurfaceStairs(proposal,{...source,maxCells:20000,minY:-210,maxY:-4});
   sourceChecks+=proof.sourceChecks;
   if(!proof.ok){refused.push({rx,rz,index,reason:proof.reason,examples:proof.examples});break;}
+  if(clearanceMode==='swept-body'){
+   try{clearance=clearanceAlongSweptBody(f,route,source.naturalAt);}
+   catch(error){
+    if(error.message!=='GALLERY_ORIGINAL_READ_BUDGET')throw error;
+    refused.push({rx,rz,index,reason:error.message});break;
+   }
+   if(!clearance){refused.push({rx,rz,index,reason:'SWEPT_BODY_REPLAY_BLOCKED'});break;}
+  }
   if([...f.support].some(k=>allAir.has(k))||[...clearance].some(k=>allFloor.has(k))){
    refused.push({rx,rz,index,reason:'CROSS_GALLERY_FLOOR_AIR'});break;
   }
@@ -161,9 +188,8 @@ function buildPhysicalGalleryCohort(seed,galleries,retainedRoof,inspectCandidate
   if(!projected.ok){refused.push({rx,rz,index,reason:'CUMULATIVE_FACE_OR_CARVE_BUDGET',
    requestedCuts:projected.ownedCarves,requestedFaceGrowth:projected.faceGrowth,
    requestedMaxChunkFaces:projected.maxChunkFaces});break;}
-  const route=stations(proposal.segments);
   accepted.push({rx,rz,index,route,footprint:{support:f.support,clearance},sourceChecks:proof.sourceChecks,
-   addedCuts:next.size-cutUnion.size,retainedRoofCells:f.clearance.size-clearance.size});
+   addedCuts:next.size-cutUnion.size,retainedClearanceCells:f.clearance.size-clearance.size});
   for(const k of f.support)allFloor.add(k);
   for(const k of clearance)allAir.add(k);
   cutUnion=next;budget=projected;
@@ -194,7 +220,8 @@ function buildPhysicalGalleryCohort(seed,galleries,retainedRoof,inspectCandidate
   rows.push(freeze({rx:g.rx,rz:g.rz,index:g.index,stations:g.route.length,
    supportCells:g.footprint.support.size,clearanceCells:g.footprint.clearance.size,
    addedCuts:g.addedCuts,sourceChecks:g.sourceChecks,forward,reverse,
-   ...(retainedRoof?{retainedRoofCells:g.retainedRoofCells}:{}),
+   ...(clearanceMode==='retained-roof'?{retainedRoofCells:g.retainedClearanceCells}:{}),
+   ...(clearanceMode==='swept-body'?{retainedClearanceCells:g.retainedClearanceCells}:{}),
    physicallyBuilt:true,controllerAccepted:forward.ok&&reverse.ok}));
  }
  const walked=rows.filter(r=>r.controllerAccepted).length;

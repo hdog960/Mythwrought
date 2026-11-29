@@ -20,8 +20,9 @@ assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: '
 const atmosphereMode = process.argv.includes('--atmosphere');
 const crystalMode = process.argv.includes('--crystals');
 const wideMode = process.argv.includes('--wide');
-const roofMode = process.argv.includes('--retained-roof');
-assert.ok([atmosphereMode, crystalMode, wideMode, roofMode, process.argv.includes('--chamber')].filter(Boolean).length <= 1,
+const retainedRoof = process.argv.includes('--retained-roof'), compactMode = process.argv.includes('--swept-gallery');
+const roofMode = retainedRoof || compactMode;
+assert.ok([atmosphereMode, crystalMode, wideMode, retainedRoof, compactMode, process.argv.includes('--chamber')].filter(Boolean).length <= 1,
   'Choose one Underworld fixture');
 const chamberMode = atmosphereMode || crystalMode || wideMode || process.argv.includes('--chamber');
 const seed = chamberMode ? 42 : 179;
@@ -35,12 +36,14 @@ if (crystalMode) assert.equal(discovery?.cells.length, 40);
 let roof;
 if (roofMode) {
   const sites = [{ rx: -9, rz: -6, index: 21 }, { rx: -3, rz: -9, index: 6 }, { rx: -6, rz: 3, index: 4 }];
-  const built = constructRetainedRoofGalleryCohort(seed, sites, { inspectCandidate: value => { roof = value; } });
-  assert.ok(built.completeCohort && built.budget.faceGrowth === 3412);
+  if (compactMode) sites.push({ rx: -9, rz: -6, index: 30 });
+  const built = constructRetainedRoofGalleryCohort(seed, sites, { clearance: compactMode ? 'swept-body' : 'retained-roof',
+    inspectCandidate: value => { roof = value; } });
+  assert.ok(built.completeCohort && built.budget.faceGrowth === (compactMode ? 3054 : 3412));
 }
 const proposal = roofMode ? roof : chamberMode ? discovery?.chamber ?? chamberAt(3) :
   surveyCrossRegionGallery(source, { rx: -3, rz: -9, level: 0, axis: 'x', reach: 16, originalProtected });
-assert.equal(proposal?.cuts.size, roofMode ? 1923 : wideMode ? 6935 : chamberMode ? 2642 : 297);
+assert.equal(proposal?.cuts.size, compactMode ? 1085 : roofMode ? 1923 : wideMode ? 6935 : chamberMode ? 2642 : 297);
 const shallow = atmosphereMode ? chamberAt(0) : null;
 if (atmosphereMode) assert.equal(shallow?.cuts.size, 2642);
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
@@ -120,7 +123,7 @@ const server = createServer(async (req, res) => {
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystalMode ? 'underworld-crystal-discovery' :
   atmosphereMode ? 'underworld-depth-atmosphere' :
-  wideMode ? 'underworld-wide-chamber' : roofMode ? 'underworld-retained-roof' :
+  wideMode ? 'underworld-wide-chamber' : compactMode ? 'underworld-swept-gallery' : roofMode ? 'underworld-retained-roof' :
     chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
