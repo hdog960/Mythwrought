@@ -48,7 +48,8 @@ export async function openReservedMobHealth({transactions,host,lease,makeRequest
   if(!current())return deny('lease');
   if(ack.status!=='committed'&&!cancel)return deny('action-unresolved');
   const after=await read();if(!after||!same(after.pending,p))return deny('pending-changed');
-  const clear=book('health:clear',p,after);if(!clear)return deny('clear-owner');
+  const clear=unknownClear?.request??book('health:clear',p,after);
+  if(!clear||clear.expectedRevision!==after.revision||(unknownClear&&!same(unknownClear.pending,p)))return deny('clear-owner');
   unknownClear=Object.freeze({request:clear,pending:p,ack:ack.status==='committed'?ack:null});
   const reply=await submit(clear);
   const last=await read();if(!await verifyClear(p,last,clear))return deny('clear-unresolved');
@@ -65,9 +66,10 @@ export async function openReservedMobHealth({transactions,host,lease,makeRequest
    else if(r.reason==='not-committed'&&s.revision>unknownReserve.request.expectedRevision&&s.pending===null)unknownReserve=null;
    else return null;
   }
-  if(unknownClear&&s.pending===null){
-   const u=unknownClear;if(!await verifyClear(u.pending,s,u.request))return null;
-   unknownClear=null;
+  if(unknownClear){
+   const u=unknownClear;
+   if(s.pending===null){if(!await verifyClear(u.pending,s,u.request))return null;unknownClear=null;}
+   else if(!same(s.pending,u.pending)||s.revision!==u.request.expectedRevision)return null;
   }
   return s;
  }
