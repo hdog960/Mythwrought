@@ -1,0 +1,2 @@
+# Session14 architecture and wildlife
+{"checks":35485,"cells":35300,"walk":11342,"structures":24,"creatures":102}. Initial isolated building check failed 249 vs215 accessible cells; corrected storage platforms and interior pillar setback to preserve circulation. 24 additional distinct within-batch structures, 18 surface and 6 underground, 12 balanced creature bodies/context intents, 18 local symbolic material proposals. Not native ESM, actual placement, combat, or final quota.
