@@ -1,0 +1,22 @@
+import {MobEngine} from '../src/mobs/engine.mjs';
+import {PopulationManager} from '../src/mobs/ecology.mjs';
+import {createExpansionWorldQuery} from '../src/mobs/age-of-beasts/physical-query.mjs';
+import {completeBeastCandidateCatalog} from '../src/mobs/age-of-beasts/complete-catalog.mjs';
+import {chooseExpansionSpawn} from '../src/mobs/age-of-beasts/spawn-selection.mjs';
+import {BLOCK} from '../src/voxel.mjs';
+let checks=0;const eq=(a,b)=>{checks++;if(!Object.is(a,b))throw Error(JSON.stringify({checks,a,b}));};
+let rev=1,biome='meadow',resident=true,edited=false,mutate=false,ground=BLOCK.GRASS;
+const material=(x,y,z)=>y<0?ground:BLOCK.AIR;
+const query=createExpansionWorldQuery({get:material},{resident:()=>resident,revision:()=>rev,observe:()=>({biome,light:1,hazard:false,dayPhase:'day'}),extraOverlayBlocked:()=>false});
+const view={query,revision:()=>rev,generatedMaterialAt:(x,y,z)=>{if(mutate)rev++;return edited?undefined:material(x,y,z);}};
+const catalog=completeBeastCandidateCatalog().index;let pending=null;
+const engine=MobEngine.createExpansionFixture(query,179,{catalog,admit:(id,p,h)=>pending?.id===id&&pending.homeChunk===h&&pending.revision===rev&&p.every((v,i)=>v===pending.point[i]),step:()=>null});
+const p=[10.5,0,10.5],observer=[0,0,0],opts={proposals:[{id:'bison',point:p,rarityRoll:0}],observer,homeChunk:'0,0,0'};
+const pick=()=>chooseExpansionSpawn(view,{...opts,entities:engine.all()});
+eq(pick()?.id,'bison');edited=true;eq(pick(),null);edited=false;biome='forest';eq(pick(),null);biome='meadow';resident=false;eq(pick(),null);resident=true;ground=BLOCK.DIRT;eq(pick(),null);ground=BLOCK.GRASS;mutate=true;eq(pick(),null);mutate=false;
+eq(engine.spawn('bison',p,{homeChunk:opts.homeChunk}),null);
+pending=pick();const id=engine.spawn('bison',p,{homeChunk:opts.homeChunk});pending=null;eq(typeof id,'string');eq(pick(),null);
+let calls=0,spawned=0;const ecology=new PopulationManager(engine,query,{species:['bison'],candidateCatalog:catalog,spawnOnFirstVisit:true,candidateSpawn:({id,x,z,rarityRoll,observer,homeChunk,entities})=>{calls++;try{pending=chooseExpansionSpawn(view,{proposals:[{id,point:[x,0,z],rarityRoll}],observer,homeChunk,entities});return pending?engine.spawn(id,pending.point,{homeChunk,dormant:pending.dormant}):null;}finally{pending=null;}}});
+for(let i=0;i<30;i++){const a=ecology.advance(1,observer,[{cx:0,cz:0,section:0,feet:0}]);if(a.spawned)spawned++;}
+eq(calls>0,true);eq(spawned>0,true);eq(engine.all().every(m=>m.species.id==='bison'),true);eq(engine.all().length<=catalog.get('bison').population.localLimit,true);eq(engine.counts().awake<=8,true);
+console.log('AU6 original habitat selector and ecology checks:',checks);
