@@ -1,6 +1,6 @@
 // AW01/AW02 candidate: independent natural provider, not mounted into the host.
 export const DIMENSION='aetherwilds_v1';
-export const REVISION=1;
+export const REVISION=2;
 export const BIOMES=Object.freeze(['verdant-highlands','elderwood','fungal-expanse','dreadmire','prismatic-valley','golden-savannah']);
 export const BOUNDS=Object.freeze({minY:-210,maxY:256});
 const LIMIT=2**30-1, SIZE=768;
@@ -37,11 +37,12 @@ export function createAetherwildsProvider({worldSeed,isolatedCandidate=false}={}
   if(isolatedCandidate!==true)throw Error('candidate not enabled');
   const metadata=candidateMetadata(worldSeed),s=metadata.seed;
   function surface(x,z){coord(x);coord(z);
-    const rows=nearest(s,x,z),a=rows[0],b=rows[1],p=profiles[a.biome],q=profiles[b.biome];
-    const gap=Math.sqrt(b.d)-Math.sqrt(a.d),t=.5*(1-smooth(Math.min(1,gap/100)));
+    const rows=nearest(s,x,z),a=rows[0],p=profiles[a.biome];
+    const near=Math.sqrt(a.d),weights=rows.map(v=>smooth(Math.max(0,1-(Math.sqrt(v.d)-near)/100)));
+    const total=weights.reduce((a,b)=>a+b,0),blend=k=>rows.reduce((sum,v,i)=>sum+weights[i]*profiles[v.biome][k],0)/total;
     const large=noise(s,x,z,164,0x51c930c5)*2-1,small=noise(s,x,z,27,0x22b4a713)*2-1;
-    const height=Math.floor(lerp(p[2],q[2],t)+large*lerp(p[3],q[3],t)+small*lerp(p[4],q[4],t));
-    return Object.freeze({biome:BIOMES[a.biome],region:[a.i,a.j].join(':'),height,top:'aw:'+p[0],stone:'aw:'+p[1]});}
+    const elevation=blend(2)+large*blend(3)+small*blend(4),height=Math.floor(elevation);
+    return Object.freeze({biome:BIOMES[a.biome],region:[a.i,a.j].join(':'),height,elevation,top:'aw:'+p[0],stone:'aw:'+p[1]});}
   function cell(x,y,z){coord(y);if(y<BOUNDS.minY||y>BOUNDS.maxY)throw RangeError('outside physical height');const p=surface(x,z);
     if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
     if(y>p.height)return 'aw:air';
