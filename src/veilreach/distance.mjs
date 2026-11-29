@@ -507,7 +507,7 @@ export function createVeilreachDistanceRenderer(gl){
   let indexBuffer=null;
   let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
-  let fence=null,fenceSince=0,gpuDeferredFrames=0,atlasComplete=false;
+  let fence=null,gpuDeferredFrames=0;
   let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
   function measureUpload(name,action){
@@ -538,25 +538,32 @@ export function createVeilreachDistanceRenderer(gl){
     if(fence&&!lost)gl.deleteSync(fence);
     fence=null;
   }
+  function markFence(){
+    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    if(fence)gl.flush();
+  }
   function rendererReady(){
-    if(!fence)return true;
+    if(!buffer||typeof gl.fenceSync!=='function')return true;
+    if(!fence){
+      measureUpload('fenceSubmit',markFence);
+      if(!fence)throw Error('Veilreach GPU readiness fence unavailable');
+      gpuDeferredFrames++;
+      return false;
+    }
     const status=measureUpload('fencePoll',()=>gl.clientWaitSync(fence,0,0));
-    if(status===gl.TIMEOUT_EXPIRED&&performance.now()-fenceSince<32){
+    if(status===gl.TIMEOUT_EXPIRED){
       gpuDeferredFrames++;
       return false;
     }
     releaseFence(gl.isContextLost());
-    if(status!==gl.ALREADY_SIGNALED&&status!==gl.CONDITION_SATISFIED&&status!==gl.TIMEOUT_EXPIRED)
+    if(status!==gl.ALREADY_SIGNALED&&status!==gl.CONDITION_SATISFIED)
       throw Error('Veilreach GPU readiness check failed');
     return true;
   }
   function finishFrame(){
-    // Defer only a replacement of a complete atlas. Waiting for GPU slack
-    // during bootstrap delayed first sight of the islands on a busy driver.
-    if(atlasComplete&&job?.ready&&!fence&&!gl.isContextLost()&&typeof gl.fenceSync==='function'){
-      fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
-      if(fence){fenceSince=performance.now();gl.flush();}
-    }
+    // First visibility uploads immediately. With a drawable atlas available,
+    // a replacement waits for GPU readiness even after a slow frame.
+    if(buffer&&job?.ready&&!fence&&!gl.isContextLost()&&typeof gl.fenceSync==='function')markFence();
   }
   function cancelPreparation(){
     if(preparationTimer!==null)clearTimeout(preparationTimer);
@@ -597,19 +604,17 @@ export function createVeilreachDistanceRenderer(gl){
     owners=[];
     visualKeys.clear();
     atlasBytes=0;
-    atlasComplete=false;
     backgroundPreparationMs=0;
     drawKey='';
     job=null;
     retry.clear();
   }
-  function publish(next,complete){
+  function publish(next){
     if(buffer)gl.deleteBuffer(buffer);
     buffer=next.buffer;
     owners=next.owners;
     visualKeys=new Set(owners.map(owner=>owner.key));
     atlasBytes=next.bytes+(indexBuffer?indexBytes:0);
-    atlasComplete=complete;
     rebuilds++;
   }
 
@@ -654,7 +659,7 @@ export function createVeilreachDistanceRenderer(gl){
             if(rendererReady()){
               if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,pack(job.ready,true),ensureIndices));
               if(job.upload.slice(measureUpload)){
-                publish(job.upload.finish(),job.done);
+                publish(job.upload.finish());
                 job.upload=null;job.ready=null;
                 retry.success(retryKey);
               }

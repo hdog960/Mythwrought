@@ -551,8 +551,8 @@ test('cold v2 background preparation cancels cleanly and leaves uploads in the r
   }
 });
 
-test('distance publication keeps the previous buffer if a replacement upload fails',()=>{
-  let current=null,error=0,reject=false,busy=true,failures=0,largestTransfer=0;
+test('distance publication keeps the previous buffer if a replacement upload fails',async()=>{
+  let current=null,error=0,reject=false,busy=true,failures=0,largestTransfer=0,allocations=0;
   const deleted=new Set(),drawn=[],fences=new Set();
   const gl={
     canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLES:3,FLOAT:4,ELEMENT_ARRAY_BUFFER:5,
@@ -567,7 +567,7 @@ test('distance publication keeps the previous buffer if a replacement upload fai
     deleteSync:sync=>fences.delete(sync),flush:()=>{},
     bindBuffer:(target,buffer)=>{if(target===gl.ARRAY_BUFFER)current=buffer;},
     bufferData:(target,size)=>{
-      if(target===gl.ARRAY_BUFFER)assert.equal(typeof size,'number');
+      if(target===gl.ARRAY_BUFFER){assert.equal(typeof size,'number');allocations++;}
       else assert.ok(size instanceof Uint16Array);
     },
     bufferSubData:(_target,_offset,piece)=>{
@@ -593,11 +593,18 @@ test('distance publication keeps the previous buffer if a replacement upload fai
   };
   for(let i=0;i<800;i++){
     draw();
+    if(JSON.parse(gl.canvas.dataset.veilreachAtlas).rebuilds>0)break;
+  }
+  const first=JSON.parse(gl.canvas.dataset.veilreachAtlas);
+  assert.ok(first.bytes>0);
+  assert.equal(first.gpuDeferredFrames,0,'first visibility does not wait for replacement headroom');
+  busy=false;
+  for(let i=0;i<800;i++){
+    draw();
     if(JSON.parse(gl.canvas.dataset.veilreachAtlas).pending===false)break;
   }
   const before=JSON.parse(gl.canvas.dataset.veilreachAtlas);
   assert.equal(before.pending,false);
-  assert.equal(before.gpuDeferredFrames,0,'cold visibility does not wait for replacement headroom');
   assert.ok(before.bytes>0&&before.bytes<=VEILREACH_DISTANCE_MAX_BYTES);
   for(const [cx,cz,section] of [[2,4,5],[3,4,5]]){
     assert.ok(meshChunk(world,cx,cz,section).length>900*9);
@@ -609,12 +616,20 @@ test('distance publication keeps the previous buffer if a replacement upload fai
   player.x=90;
   reject=true;
   busy=true;
+  const beforeReplacement=allocations;
   for(let i=0;i<800;i++){
     draw();
-    if(JSON.parse(gl.canvas.dataset.veilreachAtlas).gpuDeferredFrames)break;
+    if(JSON.parse(gl.canvas.dataset.veilreachAtlas).gpuDeferredFrames>before.gpuDeferredFrames)break;
   }
-  assert.ok(JSON.parse(gl.canvas.dataset.veilreachAtlas).gpuDeferredFrames>0);
+  assert.ok(JSON.parse(gl.canvas.dataset.veilreachAtlas).gpuDeferredFrames>before.gpuDeferredFrames);
+  assert.equal(allocations,beforeReplacement,'a replacement waits before allocating its staged vertex buffer');
   assert.equal(failures,0);
+  assert.equal(drawn.at(-1),visible);
+  const beforeWait=allocations;
+  await new Promise(resolve=>setTimeout(resolve,40));
+  draw();
+  assert.equal(allocations,beforeWait,'a pending GPU fence stays authoritative across a slow frame');
+  assert.equal(failures,0,'a slow frame does not force a staged transfer');
   assert.equal(drawn.at(-1),visible);
   busy=false;
   for(let i=0;i<800&&!failures;i++)draw();
