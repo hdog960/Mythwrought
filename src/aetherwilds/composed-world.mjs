@@ -1,9 +1,10 @@
-// Candidate revision 8. Uses original AW terrain, never an Overworld content generator.
+// Candidate revision 9. Uses original AW terrain, never an Overworld content generator.
 import {DIMENSION,BIOMES,BOUNDS} from './provider.mjs';
 import {regionalElevation,regionalCave,secondAerial,REGIONAL_FORMS} from './regional-geometry.mjs';
 import {extraElevation,thirdAerial,deepAnomaly,elderFlora} from './regional-content.mjs';
 import {fourthAerial,moreFlora,anomalyRoute,anomalyStair} from './content-seven.mjs';
 import {alternateAnomalyRoutes,wonderGeometry,WONDER_NAMES,flora8} from './content-eight.mjs';
+import {flora9,mountedElevation9,mountedCave9} from './content-nine.mjs';
 import {treePlan,treeCell} from './verdant-trees.mjs';
 import {extraFlora} from './verdant-flora.mjs';
 import {verdantLandform,verdantFlora,caveVoid} from './native-geometry.mjs';
@@ -12,14 +13,14 @@ const mix3=v=>{v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca
 const hash3=(s,x,z,k)=>mix3(s^Math.imul(x,0x9e3779b1)^Math.imul(z,0x85ebca77)^k);
 const deepY=(s,i,j)=>-57+hash3(s,i,j,0x52)%25;
 const frozen=Object.freeze;
-export function createComposedWorld(base){
- const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:8});
+export function createComposedWorld(base,{expandedMorphology=false}={}){
+ const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:9,expandedMorphology:expandedMorphology===true});
  const cache=new Map(),treeCache=new Map(),deepCache=new Map();
  function surface(x,z){
   const k=x+','+z;if(cache.has(k))return cache.get(k);
   const p=base.surface(x,z),f=verdantLandform(seed,x,z);
   // Fade formations with continuous regional weights, not the categorical label.
-  const result=frozen({...p,height:Math.floor(p.elevation+f.delta*p.verdantWeight+regionalElevation(p,x,z)+extraElevation(p,x,z)),formation:p.biome===BIOMES[0]?f.kind:REGIONAL_FORMS[BIOMES.indexOf(p.biome)-1]});
+  const result=frozen({...p,height:Math.floor(p.elevation+f.delta*p.verdantWeight+regionalElevation(p,x,z)+extraElevation(p,x,z)+(expandedMorphology===true?mountedElevation9(p,x,z):0)),formation:p.biome===BIOMES[0]?f.kind:REGIONAL_FORMS[BIOMES.indexOf(p.biome)-1]});
   if(cache.size>=2048)cache.delete(cache.keys().next().value);cache.set(k,result);return result;
  }
  function treeAt(x,y,z){const i=Math.floor(x/16),j=Math.floor(z/16),k=i+','+j;if(!treeCache.has(k)){if(treeCache.size>=256)treeCache.delete(treeCache.keys().next().value);treeCache.set(k,treePlan(seed,i,j,surface));}return treeCell(treeCache.get(k),x,y,z);}
@@ -27,7 +28,7 @@ export function createComposedWorld(base){
   if(hash3(seed,i,j,0x8102)%4!==0)return null;
   const x=i*256+32,z=j*256+32,end=x+192,start=x-8,from=surface(start-1,z).height,to=deepY(seed,Math.floor(end/64),Math.floor(z/64))-9;
   const approach=surface(start-1,z);
-  if(from<to||from-to>200||verdantFlora(seed,start-1,from+1,z,approach)||extraFlora(seed,start-1,from+1,z,approach)||elderFlora(seed,start-1,from+1,z,approach)||moreFlora(seed,start-1,from+1,z,approach)||flora8(seed,start-1,from+1,z,approach))return null;
+  if(from<to||from-to>200||verdantFlora(seed,start-1,from+1,z,approach)||extraFlora(seed,start-1,from+1,z,approach)||elderFlora(seed,start-1,from+1,z,approach)||moreFlora(seed,start-1,from+1,z,approach)||flora8(seed,start-1,from+1,z,approach)||flora9(seed,start-1,from+1,z,approach))return null;
   return frozen({x,z,start,end,from,to});
  }
  function ramp(x,z){
@@ -69,9 +70,9 @@ export function createComposedWorld(base){
    if(!f.edge&&y>floor&&y<=floor+3)return 'aw:air';
   }
   const d=deepStep(x,z);if(d&&y>=d.y-2&&y<=d.y)return p.stone;if(d&&y>d.y&&y<=d.y+3)return 'aw:air';
-  if(y>p.height)return aerial(x,y,z)??treeAt(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??elderFlora(seed,x,y,z,p)??moreFlora(seed,x,y,z,p)??flora8(seed,x,y,z,p)??'aw:air';
+  if(y>p.height)return aerial(x,y,z)??treeAt(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??elderFlora(seed,x,y,z,p)??moreFlora(seed,x,y,z,p)??flora8(seed,x,y,z,p)??flora9(seed,x,y,z,p)??'aw:air';
   if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
-  return (caveVoid(seed,x,y,z,p.height)||regionalCave(seed,x,y,z,p.biome,p.height)||deepAnomaly(seed,x,y,z))?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
+  return (caveVoid(seed,x,y,z,p.height)||regionalCave(seed,x,y,z,p.biome,p.height)||deepAnomaly(seed,x,y,z)||(expandedMorphology===true&&mountedCave9(seed,x,y,z,p.height,base.surface)))?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
  }
  function arrival(){
   const a=base.arrival(),ax=Math.floor(a.x),az=Math.floor(a.z);
