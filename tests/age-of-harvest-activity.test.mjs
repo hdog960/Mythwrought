@@ -35,3 +35,13 @@ test('submission uncertainty cannot be retried or silently cancelled',()=>{
  const g=createHarvestActivity({observe:()=>observation,submit:()=>{n++;throw Error('ambiguous host result');}});
  g.start(a,0);g.advance(500);assert.equal(g.reel(500).reason,'owner-result-unknown');assert.equal(g.reel(501).reason,'await-owner-recovery');assert.equal(g.cancel().reason,'await-owner-recovery');assert.equal(n,1);
 });
+
+test('pending transaction survives source unload, revision change and bad clock',()=>{
+ const {activity:g,calls,change}=fixture();g.start(a,0);g.advance(500);g.reel(500);
+ change({resident:false,revision:2});assert.equal(g.advance(499).reason,'await-owner-recovery');assert.equal(g.advance(501).reason,'await-owner-recovery');assert.equal(g.snapshot().stage,'submitted');assert.equal(g.cancel().reason,'await-owner-recovery');assert.equal(calls.length,1);
+});
+test('explicit matching owner denial clears pending without award',()=>{
+ const observation={...a,revision:1,resident:true,allowed:true,protected:false,natural:true,eligible:true,toolEligible:true,available:true,obstructed:false,distance:1,water:true,baitEligible:true};
+ const g=createHarvestActivity({observe:()=>observation,submit:r=>({...r,status:'denied',committed:false})});
+ g.start(a,0);g.advance(500);assert.equal(g.reel(500).reason,'owner-denied');assert.equal(g.snapshot(),null);
+});
