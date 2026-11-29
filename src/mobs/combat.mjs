@@ -206,7 +206,7 @@ export class MobCombat {
 
   advance(seconds, target = null, context = {}) {
     this.#events = [];
-    if (this.#target !== target) { if(this.#pendingDamage)this.#pendingDamage.cancelled=true; this.#target=target; this.#settledDamage=null; }
+    if (this.#target !== target) { if(this.#pendingDamage)this.#pendingDamage.cancelled=true; this.#projectiles.length=0; this.#target=target; this.#settledDamage=null; }
     if (this.#settledDamage) {
       if (this.#settledDamage.target===target) this.#events.push(this.#settledDamage.event);
       this.#settledDamage=null;
