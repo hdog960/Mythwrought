@@ -19,9 +19,10 @@ const root = process.cwd();
 const workerMode = process.argv.includes('--worker');
 const mining = process.argv.includes('--mine');
 const scenery = process.argv.includes('--scenery-removal');
-const dense = process.argv.includes('--dense-touch');
+const economy = process.argv.includes('--dense-touch-economy');
+const dense = economy || process.argv.includes('--dense-touch');
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', scenery ? 'wilds-original-scenery-removal' :
-  dense ? 'wilds-dense-touch-walk' : 'wilds-original-landmark-walk');
+  dense ? (economy ? 'wilds-dense-touch-economy' : 'wilds-dense-touch-walk') : 'wilds-original-landmark-walk');
 const procedural = workerMode || process.argv.includes('--monuments');
 const sanctuary = process.argv.includes('--sanctuary'), library = process.argv.includes('--library');
 const graded = sanctuary || library;
@@ -165,6 +166,12 @@ try {
   await page.goto('http://127.0.0.1:' + server.address().port + '/?wilds-walk-fixture=1', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+  if (economy) {
+    await page.locator('#menu').click();
+    await page.locator('#advancedMenu > summary').click();
+    await page.locator('#renderPreset').selectOption('economy');
+    await page.locator('#closeHelp').click();
+  }
   const denseTouch = dense ? await rehearseDenseTouch(page, browserContext, denseRoute, denseCoverage) : undefined;
   const workerReport = workerMode ? await page.evaluate(async seed => {
     const worker = new Worker('/src/manual-biomes/enchanted-wilds-monument-worker.mjs', { type: 'module' });
@@ -380,7 +387,8 @@ async function rehearseDenseTouch(page, context, { from, end }, coverage) {
     return page.evaluate(() => {
       const canvas = document.querySelector('#scene'), d = canvas.dataset, p = window.__mythwroughtTest.m5ObservedPose();
       return { ...p, center: d.chunkCenter, owners: Number(d.loadedChunks), instances: Number(d.nonblockInstances),
-        viewport: [innerWidth, innerHeight], error: canvas.getContext('webgl2').getError() };
+        viewport: [innerWidth, innerHeight], framebuffer: [canvas.width, canvas.height], preset: d.renderPreset,
+        error: canvas.getContext('webgl2').getError() };
     });
   }
   const start = await settled(from), states = [];
@@ -438,6 +446,7 @@ async function rehearseDenseTouch(page, context, { from, end }, coverage) {
     assert.equal(state.error, 0);
     assert.equal(state.creative, false);
     assert.deepEqual(state.viewport, [640, 300]);
+    assert.equal(state.preset, economy ? 'economy' : 'balanced');
   }
   assert.ok(timing.sampledFrames > 30 && timing.peakOwners <= 25 && timing.peakUpperOwners <= 8 &&
     timing.peakUpperBytes <= 7077888 && timing.peakScenery <= 27);
