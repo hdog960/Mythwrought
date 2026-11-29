@@ -18,6 +18,7 @@ import { surveyCrystalLabyrinth } from './s7-crystal-labyrinth.mjs';
 import { surveyShatteredSpire } from './s7-shattered-spire.mjs';
 import { surveyWinterKingsTomb } from './s7-winter-kings-tomb.mjs';
 import { surveyIceboundFortress } from './s7-icebound-fortress.mjs';
+import { surveyCathedralOfEternalWinter } from './s8-cathedral-of-eternal-winter.mjs';
 import { frozenLeviathanWeight, surveyFrozenLeviathan } from './s8-frozen-leviathan.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
@@ -51,6 +52,8 @@ const spireCatalog = [...labyrinthCatalog,
   { name: 'Shattered Spire', weight: glacierlandsWeight, survey: surveyShatteredSpire, variants: turns }];
 const tombCatalog = [...spireCatalog,
   { name: "Winter King's Tomb", weight: whiteExpanseWeight, survey: surveyWinterKingsTomb, variants: turns }];
+const fortressCatalog = [...tombCatalog,
+  { name: 'Icebound Fortress', weight: whiteExpanseWeight, survey: surveyIceboundFortress, variants: turns }];
 const catalogs = new Map([
   [2, catalog],
   [3, extended],
@@ -64,8 +67,9 @@ const catalogs = new Map([
   [11, labyrinthCatalog],
   [12, spireCatalog],
   [13, tombCatalog],
-  [14, [...tombCatalog,
-    { name: 'Icebound Fortress', weight: whiteExpanseWeight, survey: surveyIceboundFortress, variants: turns }]]
+  [14, fortressCatalog],
+  [15, [...fortressCatalog,
+    { name: 'Cathedral of Eternal Winter', weight: whiteExpanseWeight, survey: surveyCathedralOfEternalWinter, variants: turns }]]
 ]);
 
 function tileHash(seed, x, z) {

@@ -24,6 +24,7 @@ import { surveyCrystalLabyrinth } from '../../src/frostbound/s7-crystal-labyrint
 import { surveyShatteredSpire } from '../../src/frostbound/s7-shattered-spire.mjs';
 import { surveyWinterKingsTomb } from '../../src/frostbound/s7-winter-kings-tomb.mjs';
 import { surveyIceboundFortress } from '../../src/frostbound/s7-icebound-fortress.mjs';
+import { surveyCathedralOfEternalWinter } from '../../src/frostbound/s8-cathedral-of-eternal-winter.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -70,7 +71,10 @@ const fixtures = [
   { flags: ['--winter-kings-tomb'], mode: 'winter-kings-tomb', file: 's7-winter-kings-tomb', directory: 's7-winter-kings-tomb',
     survey: surveyWinterKingsTomb, params: [{ x: 103, z: 610, turn: 0 }], seed: 42, count: 173, id: 275, target: p => p.casket },
   { flags: ['--icebound-fortress'], mode: 'icebound-fortress', file: 's7-icebound-fortress', directory: 's7-icebound-fortress',
-    survey: surveyIceboundFortress, params: [{ x: 103, z: 612, turn: 0 }], seed: 42, count: 226, id: 275, target: p => p.gates[0] }
+    survey: surveyIceboundFortress, params: [{ x: 103, z: 612, turn: 0 }], seed: 42, count: 226, id: 275, target: p => p.gates[0] },
+  { flags: ['--cathedral-of-eternal-winter'], mode: 'cathedral-of-eternal-winter', file: 's8-cathedral-of-eternal-winter',
+    directory: 's8-cathedral-of-eternal-winter', survey: surveyCathedralOfEternalWinter,
+    params: [{ x: 104, z: 611, turn: 3 }], seed: 42, count: 174, alongZ: true, id: 275, target: p => p.crest }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -89,6 +93,7 @@ const labyrinth = mode === 'crystal-labyrinth';
 const spire = mode === 'shattered-spire';
 const tomb = mode === 'winter-kings-tomb';
 const fortress = mode === 'icebound-fortress';
+const cathedral = mode === 'cathedral-of-eternal-winter';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -284,12 +289,36 @@ try {
   assert.equal(state.targetId, fixture.id);
   assert.equal(state.error, 0);
   assert.ok(state.owners <= 25);
-  if (worldwyrm || crown || titan || grove || leviathan || spire) {
+  if (worldwyrm || crown || titan || grove || leviathan || spire || cathedral) {
     const [x, y, z] = targetCell, key = runtimeMeshKey(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y));
     assert.ok(state.chunks.includes(key) && state.upperOwners > 0 && state.upperOwners <= 8);
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let cathedralProof;
+  if (cathedral) {
+    const camera = formation.route[9];
+    const fence = await page.evaluate(({ camera, nave }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(nave[0], nave[1], nave[2] - 1);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, { camera, nave: formation.nave });
+    const ready = await page.waitForFunction(frame => {
+      const d = document.querySelector('#scene').dataset;
+      return Number(d.renderedFrames) > frame + 3 && d.loadedChunks === '25' && d.pendingChunks === '0' &&
+        window.__mythwroughtTest.m5ObservedPose().onGround;
+    }, fence, { timeout: 45000 });
+    await ready.dispose();
+    const nave = await page.evaluate(({ camera: [x, feet, z], roof, crest }) => {
+      const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
+      return { air: [0, 1, 2].map(dy => api.block(x, feet + dy, z)), roof: api.block(...roof), crest: api.block(...crest),
+        owners: Number(canvas.dataset.loadedChunks), error: canvas.getContext('webgl2').getError() };
+    }, { camera, roof: formation.nave, crest: formation.crest });
+    assert.deepEqual(nave, { air: [0, 0, 0], roof: 276, crest: 275, owners: 25, error: 0 });
+    cathedralProof = { camera, spire: formation.crest, nave,
+      sha256: digest(await page.screenshot({ path: resolve(out, 'nave.png') })) };
+  }
   let fortressProof;
   if (fortress) {
     const camera = formation.route[8];
@@ -553,7 +582,7 @@ try {
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
     titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof,
-    stairwayProof, labyrinthProof, spireProof, tombProof, fortressProof, edits };
+    stairwayProof, labyrinthProof, spireProof, tombProof, fortressProof, cathedralProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();

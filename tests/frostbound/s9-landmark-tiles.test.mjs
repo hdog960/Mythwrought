@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 15 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 16 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -431,4 +431,35 @@ test('the Icebound Fortress atlas preserves four towers and two approaches on si
     placements.push({ seed, tile: [tx, tz], probes, origin, towers: first.formation.crests });
   }
   console.log('ICEBOUND FORTRESS ATLAS ' + JSON.stringify(placements));
+});
+
+test('the Eternal Winter cathedral atlas replays its spire and nave on signed seeds', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 15 });
+  const placements = [];
+  for (const [seed, tx, tz, origin, probes] of [[24, 0, 4, [62, 9, 610], 89],
+    [-110, 0, 5, [107, 8, 657], 85]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Cathedral of Eternal Winter');
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.equal(first.formation.crest[1], origin[1] + 16);
+    assert.equal(first.formation.route.length, 19);
+    assert.deepEqual(first.walk, { forward: 256, reverse: 256 });
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 14, cursor: pending.cursor }), /Stale/);
+    placements.push({ seed, tile: [tx, tz], probes, origin, crest: first.formation.crest });
+  }
+  console.log('ETERNAL WINTER CATHEDRAL ATLAS ' + JSON.stringify(placements));
 });
