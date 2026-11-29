@@ -1,8 +1,58 @@
 // MYTHWROUGHT v0.06 — deterministic AABB voxel walking and jumping.
 // Uses WORLD voxel coordinates; no isolated physics dimension or save-schema changes.
 // An accessible, responsive first-person controller; not a Souls-style stamina system.
-import {BLOCK,BODY_RADIUS,BODY_HEIGHT,WORLD_MAX_Y,WORLD_MIN_Y,collides} from './voxel.mjs';
+import {BLOCK,BODY_RADIUS,BODY_HEIGHT,WORLD_MAX_Y,WORLD_MIN_Y,collides as terrainCollides} from './voxel.mjs';
+import {PHYSICAL_MIN_Y,PHYSICAL_MAX_Y} from './world-height.mjs';
+export const MOVEMENT_MAX_FEET=PHYSICAL_MAX_Y+1-BODY_HEIGHT;
+// Physical envelope belongs to movement, not natural generation or saved voxels.
+function collides(world,x,feet,z){
+  return feet<PHYSICAL_MIN_Y||feet>MOVEMENT_MAX_FEET||terrainCollides(world,x,feet,z);
+}
+import {WATER_CANDIDATE_ID,parseWaterCell,waterSurfaceHeight} from './block-packs/pack-2/water.mjs';
 export const WALK_SPEED=4.25;
+export const SWIM_SPEED=2.6;
+const SWIM_THRESHOLD=.35, SWIM_ASCENT=2.4, SWIM_DESCENT=-1.8;
+// Integrate the original water prism over the actual rectangular body footprint.
+// Original fluid surface is affine along one horizontal axis, so integrating
+// the positive part of a linear height is exact (no corner-sample bias).
+function positiveMean(a,b){
+ if(a>=0&&b>=0)return (a+b)*.5;
+ if(a<=0&&b<=0)return 0;
+ const hi=Math.max(a,b);return hi*hi/(2*Math.abs(a-b));
+}
+function waterFraction(world,p,base,height){
+ if(typeof world?.getPack2State!=='function')return 0;
+ if(![p.x,p.z,base,height].every(Number.isFinite)||height<=0)return 0;
+ const x0=p.x-BODY_RADIUS,x1=p.x+BODY_RADIUS,z0=p.z-BODY_RADIUS,z1=p.z+BODY_RADIUS;
+ const minX=Math.floor(x0),maxX=Math.floor(x1),minZ=Math.floor(z0),maxZ=Math.floor(z1),bottom=Math.floor(base),top=base+height;
+ if(![minX,maxX,minZ,maxZ,bottom,Math.floor(top)].every(Number.isSafeInteger)||maxX-minX>1||maxZ-minZ>1)return 0;
+ let volume=0;
+ for(let ix=0;ix<=maxX-minX;ix++)for(let iz=0;iz<=maxZ-minZ;iz++){
+  const x=minX+ix,z=minZ+iz;
+  const left=Math.max(x0,x)-x,right=Math.min(x1,x+1)-x,back=Math.max(z0,z)-z,front=Math.min(z1,z+1)-z;
+  const area=(right-left)*(front-back);
+  if(area<=0)continue;
+  for(let offset=0;offset<3;offset++){
+   const y=bottom+offset;
+   if(y>=top)break;
+   const raw=world.getPack2State(x,y,z);
+   if(raw?.id!==WATER_CANDIDATE_ID)continue;
+   const cell=parseWaterCell(raw),lo=Math.max(base,y),hi=Math.min(top,y+1);
+   if(hi<=lo)continue;
+   const a=y+waterSurfaceHeight(cell,left,back),b=y+waterSurfaceHeight(cell,right,front);
+   volume+=area*(positiveMean(a-lo,b-lo)-positiveMean(a-hi,b-hi));
+  }
+ }
+ const fraction=volume/((2*BODY_RADIUS)**2*height);
+ return fraction>1-1e-12?1:Math.max(0,Math.min(1,fraction));
+}
+export function waterImmersion(world,p){
+ return waterFraction(world,p,p.feet,BODY_HEIGHT);
+}
+// Read-only occupancy of the uppermost 0.28 body units; no breathing mechanics.
+export function waterHeadImmersion(world,p){
+ return waterFraction(world,p,p.feet+BODY_HEIGHT-.28,.28);
+}
 export const GRAVITY=19.6;
 export const JUMP_VELOCITY=7.2;
 export const STEP_HEIGHT=1.01;
@@ -11,6 +61,34 @@ export const JUMP_BUFFER=.115;
 export const COYOTE_TIME=.09;
 const MAX_FRAME_DT=.05;
 const MAX_PHYSICS_DT=1/90;
+// Ephemeral movement-owned attachment history; never written to player saves.
+// Match exact world, pose and velocity so teleport/flight cannot reuse a stale climb.
+const climbMomentum=new WeakMap();
+// One previous frame, not a saved teleport history. Recovery is allowed only
+// when the actual previous end pose became embedded (e.g. a source edit).
+const clearFrame=new WeakMap();
+const RECOVERY_LIMIT=.25;
+function recoverEmbedded(world,p){
+ const previous=clearFrame.get(p);
+ clearFrame.delete(p);climbMomentum.delete(p);
+ const atPreviousEnd=previous?.world===world&&previous.end.x===p.x&&
+   previous.end.feet===p.feet&&previous.end.z===p.z;
+ if(atPreviousEnd){
+  const q=previous.start;
+  const distance=Math.hypot(q.x-p.x,q.feet-p.feet,q.z-p.z);
+  if(distance>0&&distance<=RECOVERY_LIMIT&&!collides(world,q.x,q.feet,q.z)){
+   p.x=q.x;p.feet=q.feet;p.z=q.z;
+  }
+ }
+ p.vX=p.vY=p.vZ=0;p.jumpBuffer=0;p.coyote=0;
+ p.onGround=!collides(world,p.x,p.feet,p.z)&&collides(world,p.x,p.feet-.002,p.z);
+}
+function releaseClimbMomentum(world,p,attached){
+  const prior=climbMomentum.get(p);
+  if(!attached&&prior?.world===world&&prior.x===p.x&&prior.z===p.z&&
+     prior.feet===p.feet&&prior.vY===p.vY)p.vY=0;
+  climbMomentum.delete(p);
+}
 
 export function findSafeSpawn(world,originX=0,originZ=0){
   const candidates=[];
@@ -37,7 +115,7 @@ function resolveAxis(world,p,axis,delta){
   const x=axis==='x'?destination:p.x;
   const z=axis==='z'?destination:p.z;
   if(!collides(world,x,p.feet,z)){p[axis]=destination;return {blocked:false,stepped:false};}
-  if(p.onGround && p.vY<=0){
+  if(p.onGround && p.vY<=0 && collides(world,p.x,p.feet-.002,p.z)){
     // Authored stairs, paving, slabs and gravel have REAL partial-height
     // collision boxes. A fixed +1 voxel "step" can leave the ground probe
     // above their surface, making the player jump over otherwise walkable art.
@@ -101,9 +179,13 @@ export function stepPlayer(world,p,input,dt){
   if(!Number.isFinite(p.x)||!Number.isFinite(p.z)||!Number.isFinite(p.feet))throw Error('Invalid player position');
   const out={stepped:false,landed:false,jumped:false,hitWall:false,ceiling:false};
   if(!dt)return out;
+  if(collides(world,p.x,p.feet,p.z)){
+    recoverEmbedded(world,p);out.hitWall=true;return out;
+  }
+  const frameStart={x:p.x,feet:p.feet,z:p.z};
   const elapsed=Math.min(MAX_FRAME_DT,dt);
-  const climbing=world?.stagedNonblockClimb?.(p)===true;
-  if(input.jump&&!climbing)p.jumpBuffer=JUMP_BUFFER;
+  const climbAt=()=>world?.stagedNonblockClimb?.(p)===true;
+  if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
   // dt subdivision limits every physics step: never tunnel through a cube on a slow frame.
   const count=Math.max(1,Math.ceil(elapsed/MAX_PHYSICS_DT));
   const h=elapsed/count;
@@ -112,18 +194,27 @@ export function stepPlayer(world,p,input,dt){
   const magnitude=Math.hypot(side,front);
   if(magnitude>1){side/=magnitude;front/=magnitude;}
   const yaw=Number.isFinite(p.yaw)?p.yaw:0;
-  const travel=climbing?0:front;
-  const targetX=(Math.sin(yaw)*travel+Math.cos(yaw)*side)*WALK_SPEED;
-  const targetZ=(Math.cos(yaw)*travel-Math.sin(yaw)*side)*WALK_SPEED;
   for(let i=0;i<count;i++){
+    const climbing=climbAt();
+    releaseClimbMomentum(world,p,climbing);
+    const travel=climbing?0:front;
+    const directionX=Math.sin(yaw)*travel+Math.cos(yaw)*side;
+    const directionZ=Math.cos(yaw)*travel-Math.sin(yaw)*side;
+    const immersion=climbing?0:waterImmersion(world,p);
+    const startX=p.x,startZ=p.z,startFeet=p.feet;
+    const swimming=immersion>=SWIM_THRESHOLD;
+    const targetX=directionX*(swimming?SWIM_SPEED:WALK_SPEED);
+    const targetZ=directionZ*(swimming?SWIM_SPEED:WALK_SPEED);
     // A support probe helps with step checks, but it must NOT freeze a falling
     // player several centimeters above the floor. Ground contact is near-exact.
     const touchingFloor=collides(world,p.x,p.feet-.002,p.z);
     if(touchingFloor&&p.vY<=0){p.onGround=true;p.coyote=COYOTE_TIME;}
     else if(!touchingFloor){p.onGround=false;p.coyote=Math.max(0,(p.coyote||0)-h);}
     p.jumpBuffer=Math.max(0,(p.jumpBuffer||0)-h);
-    if(!climbing&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
-      p.vY=JUMP_VELOCITY;p.onGround=false;p.coyote=0;p.jumpBuffer=0;out.jumped=true;
+    if(swimming){p.jumpBuffer=0;p.coyote=0;}
+    let jumpedNow=false;
+    if(!climbing&&!swimming&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
+      p.vY=JUMP_VELOCITY;p.onGround=false;p.coyote=0;p.jumpBuffer=0;out.jumped=true;jumpedNow=true;
     }
     // Two-thumb release must stop promptly; gradual build-up is pleasant but
     // lingering acceleration after finger-up feels like a stuck joystick.
@@ -138,19 +229,47 @@ export function stepPlayer(world,p,input,dt){
       out.hitWall ||= collision.blocked;
       if(collision.blocked)p[velocityAxis]=0;
     }
+    // Horizontal motion can leave support during this very substep. Clear
+    // stale grounded state before gravity, without consuming coyote time twice.
+    if(p.onGround && !collides(world,p.x,p.feet-.002,p.z))p.onGround=false;
+    // A strafe can leave a ladder, or enter/leave water, inside this substep.
+    // Use the actual destination pose before vertical forces, not stale mode.
+    // Acquire real ladder contact immediately after horizontal movement,
+    // except for a normal jump already consumed in this substep.
+    const attached=climbAt()&&(climbing||!jumpedNow);
+    if(climbing&&!attached)p.vY=0;
+    const wetAfter=attached?0:(climbing||p.x!==startX||p.z!==startZ||p.feet!==startFeet
+      ?waterImmersion(world,p):immersion);
+    const swimAfter=wetAfter>=SWIM_THRESHOLD;
+    if(swimAfter){p.jumpBuffer=0;p.coyote=0;}
     // Don't repeatedly accelerate downward when standing on a stable surface.
-    if(climbing){
+    if(attached){
       p.vY=front*2.0;
       p.jumpBuffer=0;p.coyote=0;
+    }else if(swimAfter){
+      // Existing two-thumb rails: look above/below the horizon while moving
+      // forward to surface/dive. A dead zone preserves horizontal swimming.
+      // Explicit jump/down wins; simultaneous commands cancel to buoyancy.
+      const pitch=Number.isFinite(p.pitch)?p.pitch:0;
+      const directed=front>.15&&Math.abs(pitch)>.35;
+      const aim=directed?(pitch>0?SWIM_ASCENT:SWIM_DESCENT)*front:0;
+      const neutral=(wetAfter-.5)*4;
+      const target=input.jump&&input.swimDown?neutral:input.jump?SWIM_ASCENT:
+        input.swimDown?SWIM_DESCENT:directed?aim:neutral;
+      p.vY=Math.max(-4,Math.min(3,p.vY));
+      p.vY+=(target-p.vY)*Math.min(1,8*h);
+      if(p.onGround&&p.vY<0)p.vY=0;
     }else if(p.onGround&&p.vY<=0)p.vY=0;
     else p.vY=Math.max(-28,p.vY-GRAVITY*h);
     if(p.vY!==0){
       const vertical=resolveY(world,p,h);
       out.landed ||=vertical.landed;out.ceiling ||=vertical.ceiling;
     }
-    if(p.onGround && !collides(world,p.x,p.feet-GROUND_PROBE,p.z)){
-      p.onGround=false;
+    if(attached&&p.vY!==0){
+      if(climbAt())climbMomentum.set(p,{world,x:p.x,z:p.z,feet:p.feet,vY:p.vY});
+      else p.vY=0; // either end of the ladder releases imposed climb velocity
     }
   }
+  clearFrame.set(p,{world,start:frameStart,end:{x:p.x,feet:p.feet,z:p.z}});
   return out;
 }
