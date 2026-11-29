@@ -5,11 +5,13 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { currentCompositionPins, expandedCompositionPins, physicsCompositionPins, regionalCompositionPins } from './composition-pins.mjs';
+import { atlasCompositionPins, currentCompositionPins, expandedCompositionPins, physicsCompositionPins, regionalCompositionPins }
+  from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
 import { candidateIdentity, encodeCandidateProfile, openEditableCandidate, replayCandidateProfile } from './candidate-profile-replay.mjs';
 import { findCandidateGameplayTargets, prepareCurrentFeatures } from './current-regional-features.mjs';
+import { landmarkAtlasSeeds, prepareLandmarkAtlasFeatures } from './landmark-atlas-composition.mjs';
 
 assert.ok(process.argv[2], 'Pass the directory containing the pinned worktrees');
 const root = resolve(process.argv[2]);
@@ -23,6 +25,7 @@ const caveEditReplay = process.argv.includes('--cave-edit-replay');
 const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const caveTransitReplay = process.argv.includes('--cave-transit-replay');
 const regionalLandmarks = process.argv.includes('--regional-landmarks');
+const landmarkAtlas = process.argv.includes('--landmark-atlas-replay');
 const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
@@ -32,7 +35,9 @@ assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Phys
 assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
 assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal uses the 25-owner window');
 assert.ok(!regionalLandmarks || physicsRelease, 'Current regional landmarks use the released Physics P1–P4 source');
-const pins = regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
+assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && !candidateGameplay,
+  'The signed atlas replay uses the released physics and its own landmark scenes');
+const pins = landmarkAtlas ? atlasCompositionPins : regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
   latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -102,7 +107,8 @@ async function openOrdinaryWorld(seed) {
   const readerOptions = { current, ...surfaces, v6BiomeAt, worldKey: V.worldKey,
     legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
   if (latestContent) {
-    const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
+    const prepare = landmarkAtlas ? prepareLandmarkAtlasFeatures : prepareCurrentFeatures;
+    const content = await prepare(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
     if (strictCaveResidency) content.features.strictCaveResidency = true;
@@ -127,6 +133,7 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
   const recipe = createHash('sha256');
   const sources = ['composition-reader.mjs', 'native-ordinary-composition.mjs', 'candidate-edit-snapshot.mjs'];
   if (latestContent) sources.push('current-regional-features.mjs');
+  if (landmarkAtlas) sources.push('landmark-atlas-composition.mjs');
   for (const name of sources) {
     recipe.update(await readFile(new URL(name, import.meta.url)));
   }
@@ -137,8 +144,8 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
     assert.ok(candidate.set(...point, before));
     assert.equal(candidate.get(...point), before);
   }
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', latestContent ?
-    'world-ascension-current-candidate-replay' : 'world-ascension-candidate-replay');
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', landmarkAtlas ? 'world-ascension-atlas-candidate-replay' :
+    latestContent ? 'world-ascension-current-candidate-replay' : 'world-ascension-candidate-replay');
   await mkdir(out, { recursive: true });
   const file = resolve(out, seed + '.json'), raw = encodeCandidateProfile(identity, candidate);
   await writeFile(file, raw);
@@ -162,7 +169,7 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
 }
 
 const worlds = [];
-for (const seed of latestContent ? [42] : [42, 10301, -743]) {
+for (const seed of landmarkAtlas ? landmarkAtlasSeeds : latestContent ? [42] : [42, 10301, -743]) {
   const { current, content, portal, sourceCells, surfaces, fixture, conflicts, world } = await openOrdinaryWorld(seed);
   const save = JSON.stringify(current.save());
   const released = new Pack2LiveWorld(current);
@@ -213,6 +220,7 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
   const report = { seed, witnesses, transitions, caveSourceCells: content?.counts.chamberSourceCells ?? sourceCells.length,
     caveStations: routes.reduce((length, route) => length + route.length, 0), ...(content ? { features: content.counts } : {}),
     protectedSourceConflicts: conflicts.size, releaseSaveByteExact: true };
+  if (content?.placements) report.placements = content.placements;
   if (content?.regionalRoutes) {
     const { stepPlayer } = await load('release-main', 'physics.mjs');
     const controller = { collides: V.collides, stepPlayer };

@@ -26,22 +26,9 @@ export async function prepareCurrentFeatures(load, readerOptions, caveSource, or
     [[x, feet - 1, z], [x, feet + headroom, z]])];
   for (const point of checked) assert.equal(current.get(...point), caveSource.get(...point), point.join(','));
 
-  const additions = new Map(), upper = new Set();
   const originalShapes = [sun, crown, sanctuary, shard];
-  for (const shape of [...originalShapes, ...(regional?.additions ?? [])]) {
-    for (const point of shape.footings ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
-    for (const point of shape.backing ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
-    for (const [x, y, z, id] of shape.cells) {
-      const key = V.worldKey(x, y, z);
-      assert.equal(baseline.get(x, y, z), V.BLOCK.AIR, shape.name + ' at ' + key);
-      assert.equal(current.environmentCaves.get(x, y, z), undefined);
-      assert.equal(additions.has(key), false);
-      additions.set(key, id);
-      const owner = H.physicalRegionAt(x, y, z);
-      if (owner.kind === 'upper') upper.add(owner.key);
-    }
-  }
-  const features = { ordinary: true, current: true, cutCount: cuts.size, cells: [...additions], upperOwners: [...upper].sort(),
+  const geometry = compositionFeatureCells([...originalShapes, ...(regional?.additions ?? [])], baseline, current, V, H);
+  const features = { ordinary: true, current: true, cutCount: cuts.size, ...geometry,
     ...(regional ? { regionalLandmarks: true } : {}) };
   const targets = regional ? regional.targets : [
     ['desert', [sun.center[0], sun.center[1] + 5, sun.center[2]], sun.route[0]],
@@ -54,6 +41,24 @@ export async function prepareCurrentFeatures(load, readerOptions, caveSource, or
     skyshard: shard.cells.length, chamberFloor: chamber.deck.length, chamberSourceCells: checked.length, ...regional?.counts };
   return { cuts, features, targets, counts, chamber, routes: chamber.routes, surfaceShapes: originalShapes,
     regionalRoutes: regional?.routes };
+}
+
+export function compositionFeatureCells(shapes, baseline, current, V, H) {
+  const additions = new Map(), upper = new Set();
+  for (const shape of shapes) {
+    for (const point of shape.footings ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
+    for (const point of shape.backing ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
+    for (const [x, y, z, id] of shape.cells) {
+      const key = V.worldKey(x, y, z);
+      assert.equal(baseline.get(x, y, z), V.BLOCK.AIR, shape.name + ' at ' + key);
+      assert.equal(current.environmentCaves.get(x, y, z), undefined);
+      assert.equal(additions.has(key), false);
+      additions.set(key, id);
+      const owner = H.physicalRegionAt(x, y, z);
+      if (owner.kind === 'upper') upper.add(owner.key);
+    }
+  }
+  return { cells: [...additions], upperOwners: [...upper].sort() };
 }
 
 async function prepareRegionalLandmarks(load, sources) {

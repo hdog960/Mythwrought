@@ -77,7 +77,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : '') +
     (features?.physicsRelease ? '-physics' : '') + (sceneryTarget ? '-scenery' : '') +
     (features?.strictCaveResidency ? '-cave-25' : '') + (features?.regionalLandmarks ? '-regional' : '') +
-    (wildsTouchRoute ? '-touch' : ''));
+    (wildsTouchRoute ? '-touch' : '') + (features?.landmarkAtlas ? '-atlas' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
@@ -216,6 +216,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     assert.match(loadedProfile.generator, /veilreach/);
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
     for (const scene of scenes) {
+      const started = features?.landmarkAtlas ? globalThis.performance.now() : 0;
       const frame = await page.evaluate(({ camera, orientation, measurePerformance }) => {
         const api = window.__mythwroughtTest;
         const previous = Number(document.querySelector('#scene').dataset.renderedFrames ?? 0);
@@ -233,7 +234,8 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
           Number(d.renderedFrames) > frame + 4 && Number(d.pendingChunks) === 0 &&
           Number(d.loadedChunks) > 0 && Number(d.renderedMeshVertices) > 0 &&
           (!requiredUpper || (Number(d.upperGpuOwners) > 0 && window.__mythwroughtTest.snapshot().chunks.includes(requiredUpper)));
-      }, { camera: scene.camera, frame, requiredUpper: scene.requiredUpper }, { timeout: 35000 }).catch(async error => {
+      }, { camera: scene.camera, frame, requiredUpper: scene.requiredUpper },
+      { timeout: features?.landmarkAtlas ? 90000 : 35000 }).catch(async error => {
         const observation = await page.evaluate(() => {
           const d = document.querySelector('#scene').dataset, api = window.__mythwroughtTest;
           return { pose: api.m5ObservedPose(), center: d.chunkCenter, frames: d.renderedFrames,
@@ -252,6 +254,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
           waterOwners: Number(d.waterSections), error: gl.getError(),
           worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
       }, scene.point);
+      if (features?.landmarkAtlas) state.settleMs = Math.round(globalThis.performance.now() - started);
       assert.equal(state.id, scene.after, scene.region);
       assert.equal(state.error, 0, scene.region);
       const cap = scene.region === 'underworld' && !features?.strictCaveResidency ? 27 : 25;

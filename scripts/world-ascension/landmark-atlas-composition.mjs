@@ -1,0 +1,90 @@
+// Survey representative territories on signed seeds with the regional atlases.
+import assert from 'node:assert/strict';
+import { compositionFeatureCells } from './current-regional-features.mjs';
+import { openCompositionReader } from './composition-reader.mjs';
+
+const territories = new Map([
+  [-743, { desert: [13, -18], frost: [10, -3, 9, 'Frozen Leviathan'], forest: [-12, -37], mountain: [-4, -2] }],
+  [10301, { desert: [12, 10], frost: [18, 8, 8, 'Frostbound Gateway'], forest: [-13, -37], mountain: [-4, -1] }]
+]);
+export const landmarkAtlasSeeds = [...territories.keys()];
+
+function surveyTerritory(world, [tx, tz], survey, options = {}) {
+  let cursor = null, probes = 0;
+  do {
+    const result = survey(world, tx, tz, { ...options, cursor, limit: 64 });
+    probes += result.probes;
+    assert.ok(result.probes <= 64 && probes <= 8192);
+    cursor = result.cursor;
+    if (!cursor) {
+      assert.equal(result.state, 'admitted', JSON.stringify({ seed: world.seed, territory: [tx, tz], probes }));
+      return { ...result, probes };
+    }
+    assert.equal(cursor.next, probes);
+  } while (cursor);
+}
+
+const groundStations = route => route.map(([x, feet, z]) => ({ x, feet, z }));
+
+export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H) {
+  const [desert, frost, forest, peaks, caves] = await Promise.all([
+    load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
+    load('frostbound', 'frostbound/s9-landmark-tiles.mjs'),
+    load('enchanted-wilds', 'manual-biomes/enchanted-wilds-landmark-walk.mjs'),
+    load('shattered-peaks', 'manual-biomes/shattered-peaks-discovery-tiles.mjs'),
+    load('underworld', 'living-underworld/cross-region-gallery.mjs')
+  ]);
+  const { current, surfaceSources: sources } = readerOptions, region = territories.get(current.seed);
+  assert.ok(region);
+  const sands = surveyTerritory(sources.desert.candidate, region.desert, desert.surveyDesertDiscoveryTile, { catalog: 'monuments' });
+  const [tx, tz, version, frostFamily] = region.frost;
+  const winter = surveyTerritory(sources.snow.candidate, [tx, tz], frost.surveyFrostboundLandmarkTile, { version });
+  const mountain = surveyTerritory(sources.mountain.candidate, region.mountain, peaks.surveyShatteredPeaksDiscoveryTile);
+  const circle = sources.enchanted.candidate.wildsSource.landmark(...region.forest);
+  assert.equal(sands.plan.name, 'Twin-Maw Sentinel');
+  assert.equal(winter.family, frostFamily);
+  assert.equal(circle?.name, 'Runestone Circle');
+  assert.equal(mountain.family, 'The Broken Stair');
+  const portal = caves.surveyCrossRegionGallery(caveSource, { rx: -2, rz: -1, axis: 'x', level: 2, reach: 8,
+    originalProtected, followBearing: true });
+  assert.equal(portal?.route.length, 17);
+  const sourceCells = new Set([...portal.support, ...portal.clearance]);
+  for (const key of sourceCells) {
+    const point = key.split(',').map(Number);
+    assert.equal(current.get(...point), caveSource.get(...point), key);
+  }
+  const { cuts } = portal, { fixture: baseline } = openCompositionReader({ ...readerOptions, cuts });
+  const { plan: sentinel } = sands, { formation: ice } = winter, { discovery: stair } = mountain;
+  const geometry = compositionFeatureCells([sentinel, ice, stair], baseline, current, V, H);
+  const walk = forest.inspectWildsLandmarkWalk(sources.enchanted.candidate, circle, { centered: true });
+  assert.ok(walk);
+  const from = [Math.floor(walk.from.x), walk.from.feet, Math.floor(walk.from.z)];
+  const [dx, dz] = [[0, 1], [-1, 0], [0, -1], [1, 0]][circle.turn];
+  const forestRoute = Array.from({ length: walk.distance + 1 }, (_, index) =>
+    ({ x: from[0] + dx * index, feet: from[1], z: from[2] + dz * index }));
+  const { x, feet, z } = portal.route[8], stairEntry = stair.route[0];
+  const targets = [
+    ['desert', sentinel.crests[0], sentinel.routes[0][2]],
+    ['snow', ice.crest, ice.route[Math.floor(ice.route.length / 2)]],
+    ['enchanted', circle.cells[0].slice(0, 3), from],
+    ['mountain', stair.cells[0].slice(0, 3), [stairEntry.x, stairEntry.feet, stairEntry.z]],
+    ['underworld', cuts.values().next().value.split(',').map(Number), [x, feet, z]]
+  ];
+  return {
+    cuts, targets,
+    features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true, cutCount: cuts.size, ...geometry },
+    counts: { twinMaw: sentinel.cells.length, frost: ice.cells.length, runestoneCircle: circle.cells.length,
+      brokenStair: stair.cells.length, chamberSourceCells: sourceCells.size },
+    routes: [portal.route],
+    regionalRoutes: [['Twin-Maw Sentinel first passage', groundStations(sentinel.routes[0])],
+      ['Twin-Maw Sentinel second passage', groundStations(sentinel.routes[1])], [ice.name, groundStations(ice.route)],
+      [circle.name, forestRoute], [stair.name, stair.route]],
+    placements: [
+      { name: sentinel.name, point: sentinel.origin, tile: region.desert, probes: sands.probes },
+      { name: ice.name, point: ice.origin, tile: [tx, tz], probes: winter.probes },
+      { name: circle.name, point: circle.origin, chunk: region.forest },
+      { name: stair.name, point: stair.origin, tile: region.mountain, probes: mountain.probes },
+      { name: 'Cross-region gallery', point: [x, feet, z], cells: cuts.size }
+    ]
+  };
+}
