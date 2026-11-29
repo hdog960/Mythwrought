@@ -452,6 +452,26 @@ test('signed distant terrain keeps mined and placed blocks authoritative after e
   assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 
+test('a busy v2 distance atlas keeps the nearest saved build and mine cut',()=>{
+  const seed=180,terrain=createSkylands(seed,VEILREACH_SOURCE_V2);
+  const {x,z}=terrain.region(0,0)[0],y=terrain.topAt(x,z);
+  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR)));
+  assert.ok(world.set(x,y,z,BLOCK.AIR));
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)
+    assert.ok(world.set(x+dx,y+16,z+dz,BLOCK.STONE));
+  // Compete with thirty distinct authored tiles within the atlas radius.
+  for(let cx=-5;cx<=0;cx++)for(let cz=-5;cz<=-1;cz++)
+    assert.ok(world.set(cx*16+8,222,cz*16+8,BLOCK.STONE));
+  const restored=inspectM2WorldExport(exportM2World(world)).world;
+  const mesh=farSkyMesh(terrain,x,z,[],restored),tops=terrainTops(mesh);
+  const topAt=(px,py,pz)=>tops.some(face=>face.y===py&&topContains(face,px+.5,pz+.5));
+  assert.ok(!topAt(x,y+1,z),'the nearest mined block remains absent');
+  assert.ok(topAt(x,y,z),'the cut exposes its actual underlying surface');
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)
+    assert.ok(topAt(x+dx,y+17,z+dz),'the full nearby build retains a visible top');
+  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
 test('visual ownership changes only change draw ranges, retaining the staged section data',()=>{
   const owners=[{key:'a',first:0,count:6},{key:'b',first:6,count:18},{key:'c',first:24,count:6}];
   assert.deepEqual(veilreachDrawRanges(owners,new Set()),[{first:0,count:30}]);
