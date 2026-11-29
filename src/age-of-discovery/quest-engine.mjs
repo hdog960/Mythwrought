@@ -23,10 +23,10 @@ export function validateQuest(def){
 export function startQuest(def,scope,attempt,history,verifyHistory){
  validateQuest(def);
  requireQuest(sameScope(scope,scope)&&Number.isSafeInteger(attempt)&&attempt>=1,"invalid scope or attempt");
- requireQuest(typeof verifyHistory==="function"&&verifyHistory(history,scope,def.id,attempt)===true&&Array.isArray(history?.completed),"unverified history");
+ requireQuest(typeof verifyHistory==="function"&&verifyHistory(history,scope,def.id,attempt)===true&&Array.isArray(history?.completed)&&Number.isSafeInteger(history.acceptedAfterRevision)&&history.acceptedAfterRevision>=0,"unverified history");
  requireQuest(def.prerequisites.every(k=>history.completed.includes(k)),"missing prerequisite");
  requireQuest(def.repeatable||!history.completed.includes(def.id),"unique quest already completed");
- return {version:1,questId:def.id,definitionVersion:def.version,scope:{worldId:scope.worldId,profileId:scope.profileId,generation:scope.generation,actorId:scope.actorId},attempt,status:"active",stage:0,counts:Object.fromEntries(def.stages.flat().map(o=>[o.id,0])),lastRevision:0,seen:[]};
+ return {version:1,questId:def.id,definitionVersion:def.version,scope:{worldId:scope.worldId,profileId:scope.profileId,generation:scope.generation,actorId:scope.actorId},attempt,status:"active",stage:0,counts:Object.fromEntries(def.stages.flat().map(o=>[o.id,0])),lastRevision:history.acceptedAfterRevision,seen:[]};
 }
 
 function checkRun(def,run){
