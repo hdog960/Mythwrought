@@ -19,8 +19,12 @@ import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertG
   from '../../src/manual-biomes/forgotten-sands-glass-scar.mjs';
 import { openLostOasisWitness, surveyLostOasis } from '../../src/manual-biomes/forgotten-sands-lost-oasis.mjs';
 
-const root = resolve(process.env.P0_CURRENT_SOURCE ?? '');
-assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
+const swim = process.argv.includes('--lost-oasis-swim');
+const sourceCommit = swim ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
+const source = swim ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
+assert.ok(source, swim ? 'Set UNIFIED_GAME_SOURCE to the pinned Physics P1–P4 release' : 'Set P0_CURRENT_SOURCE');
+const root = resolve(source);
+assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceCommit);
 const dunes = process.argv.includes('--dunes');
 const fossil = process.argv.includes('--worldwyrm');
 const observatory = process.argv.includes('--observatory');
@@ -28,7 +32,7 @@ const discoveries = process.argv.includes('--discoveries');
 const hollow = process.argv.includes('--hollow-sun');
 const spires = process.argv.includes('--singing-spires'), altar = process.argv.includes('--serpent-altars');
 const glass = process.argv.includes('--glass-scar');
-const lostOasis = process.argv.includes('--lost-oasis');
+const lostOasis = swim || process.argv.includes('--lost-oasis');
 const celestialFamily = spires ? 'singing-spires' : altar ? 'serpent-altars' : null;
 assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass, lostOasis].filter(Boolean).length <= 1,
   'Choose one Desert fixture');
@@ -70,6 +74,62 @@ if (celestialFamily) candidate = openDesertCelestialFormWitness(restored, celest
 if (glass) candidate = openDesertGlassScarWitness(restored, scar);
 if (lostOasis) candidate = openLostOasisWitness(restored, oasis);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+const swimFixtures = [
+  { seed, site: oasisSite, banks: [[568, 5, 29], [568, 5, 39]] },
+  { seed: -2026, site: { x: 1021, z: -1497, turn: 1 }, banks: [[1018, 6, -1500], [1018, 6, -1492]] }
+];
+const nativeSwims = swim ? await verifyOasisSwimming() : [];
+
+async function verifyOasisSwimming() {
+  const [{ Pack2LiveWorld }, { stepPlayer, waterImmersion, waterHeadImmersion }] = await Promise.all(
+    ['src/pack2-world.mjs', 'src/physics.mjs'].map(file => import(pathToFileURL(resolve(root, file)).href)));
+  const rows = [];
+  for (const fixture of swimFixtures) {
+    const { seed, site, banks } = fixture;
+    const terrain = new Restored(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const plan = surveyLostOasis(terrain, site), wetCells = plan.water;
+    const released = new Pack2LiveWorld(new P.FourRegionWorld(seed, terrain.generationProfile));
+    const before = new Pack2LiveWorld(terrain), after = new Pack2LiveWorld(openLostOasisWitness(terrain, plan));
+    assert.equal(wetCells.length, 49);
+    for (const point of wetCells) {
+      assert.equal(after.get(...point), 76);
+      assert.deepEqual(after.getPack2State(...point), released.getPack2State(...point));
+    }
+    for (const [column, cells] of terrain._oasisNear(site.x, site.z).columns) {
+      const [x, z] = column.split(',').map(Number);
+      for (const y of cells.keys()) assert.equal(after.get(x, y, z), released.get(x, y, z));
+    }
+    const results = [before, after].map(world => [banks, [...banks].reverse()].map(([start, end]) => {
+      const direction = Math.sign(end[2] - start[2]);
+      const [x, feet, z] = start;
+      const player = { x: x + .5, feet, z: z + .5, yaw: direction > 0 ? 0 : Math.PI, pitch: 0,
+        onGround: true, vX: 0, vY: 0, vZ: 0, coyote: 0, jumpBuffer: 0 };
+      assert.equal(waterImmersion(world, player), 0);
+      assert.ok(V.collides(world, player.x, feet - .02, player.z));
+      let frames = 0, wetFrames = 0, peak = 0;
+      while ((end[2] + .5 - player.z) * direction > .12 && frames < 340) {
+        if (wetFrames && Math.abs(player.z - end[2] - .5) < 4) player.pitch = -.55;
+        stepPlayer(world, player, { forward: 1 }, 1 / 60);
+        const immersion = waterImmersion(world, player);
+        if (immersion >= .35) wetFrames++;
+        peak = Math.max(peak, immersion);
+        assert.equal(waterHeadImmersion(world, player), 0);
+        assert.equal(V.collides(world, player.x, player.feet, player.z), false);
+        frames++;
+      }
+      for (let settle = 0; settle < 20; settle++) stepPlayer(world, player, {}, 1 / 60);
+      assert.ok(frames < 340 && wetFrames >= 70 && peak > .5);
+      assert.ok(player.onGround && Math.abs(player.feet - end[1]) < .12 && Math.abs(player.z - end[2] - .5) < .24);
+      assert.equal(waterImmersion(world, player), 0);
+      return { frames, wetFrames, peak };
+    }));
+    assert.deepEqual(results[0], results[1]);
+    assert.equal(terrain.edits.size, 0);
+    rows.push({ seed, banks, water: wetCells.length, traversals: results[1] });
+  }
+  return rows;
+}
 
 function cameraFor(cell) {
   const [x, y, z] = cell;
@@ -255,6 +315,13 @@ if (glass) {
   assert.equal(injected.split(renderEffects).length, 2);
   injected = injected.replace(renderEffects, 'const effects=world.scarFlames??nonblockStage?.effects??worldEffects;');
 }
+if (swim) {
+  const pose = '      m5ObservedPose(){';
+  assert.equal(injected.split(pose).length, 2);
+  injected = "import { waterImmersion, waterHeadImmersion } from './physics.mjs';\n" +
+    injected.replace(pose, `      sandsSwimPose(){return {...this.m5ObservedPose(), immersion:waterImmersion(world,player),
+        head:waterHeadImmersion(world,player), speed:Math.hypot(player.vX,player.vZ)};},\n` + pose);
+}
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
@@ -273,7 +340,8 @@ const server = createServer(async (req, res) => {
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
   fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' :
     discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' :
-      'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : lostOasis ? 'lost-oasis' : 'restored-ground')));
+      'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : swim ? 'lost-oasis-swim' :
+        lostOasis ? 'lost-oasis' : 'restored-ground')));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -283,7 +351,8 @@ try {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [], diagnostics = new Set();
   for (const mode of ['baseline', 'candidate']) {
-    const context = await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' });
+    const viewport = swim ? { width: 640, height: 300 } : { width: 844, height: 390 };
+    const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
@@ -347,13 +416,64 @@ try {
       const image = await page.screenshot({ path: resolve(out, file) });
       rows.push({ mode, ...scene, file, sha256: digest(image), ...state });
     }
+    if (swim) rows.push({ mode, ...await crossOasis(page, swimFixtures[0].banks, mode) });
     await context.close();
   }
   assert.deepEqual(errors, []);
-  const report = { game: P0_TILE_BASE, chromium: browser.version(), mainSha256: digest(game), injectedSha256: digest(injected),
-    seed, readOnly: true, diagnostics: [...diagnostics], rows };
+  const report = { game: sourceCommit, chromium: browser.version(), mainSha256: digest(game), injectedSha256: digest(injected),
+    seed, readOnly: true, diagnostics: [...diagnostics], ...(swim ? { nativeSwims } : {}), rows };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+async function crossOasis(page, banks, mode) {
+  await page.evaluate(start => window.__mythwroughtTest.teleportCave(...start), banks[0]);
+  const observed = () => page.evaluate(() => window.__mythwroughtTest.sandsSwimPose());
+  const traversals = [];
+  for (const [start, end] of [banks, [...banks].reverse()]) {
+    const yaw = end[2] > start[2] ? 0 : Math.PI;
+    const startPose = await observed();
+    assert.ok(startPose.onGround && !startPose.creative && startPose.immersion === 0);
+    assert.ok(Math.abs(startPose.z - start[2] - .5) < .3 && Math.abs(startPose.feet - start[1]) < .12);
+    await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), yaw);
+    await page.keyboard.down('w');
+    let inWater;
+    try {
+      const wet = await page.waitForFunction(() => {
+        const pose = window.__mythwroughtTest.sandsSwimPose();
+        return pose.immersion >= .45 && pose.speed > 2 && pose.speed < 2.9 && pose;
+      }, null, { timeout: 60000 });
+      inWater = await wet.jsonValue();
+      await wet.dispose();
+      const nearBank = await page.waitForFunction(z => Math.abs(window.__mythwroughtTest.sandsSwimPose().z - z) < 4,
+        end[2] + .5, { timeout: 60000 });
+      await nearBank.dispose();
+      await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, -.55), yaw);
+      const landed = await page.waitForFunction(({ direction, z, feet }) => {
+        const pose = window.__mythwroughtTest.sandsSwimPose();
+        return pose.onGround && pose.immersion === 0 && Math.abs(pose.feet - feet) < .12 && (z - pose.z) * direction < .12;
+      }, { direction: Math.sign(end[2] - start[2]), z: end[2] + .5, feet: end[1] }, { timeout: 60000 });
+      await landed.dispose();
+    } catch (error) {
+      throw new Error('Oasis traversal stopped in ' + mode + ' at ' + JSON.stringify(await observed()), { cause: error });
+    } finally {
+      await page.keyboard.up('w');
+    }
+    assert.equal(inWater.head, 0);
+    const still = await page.waitForFunction(() => window.__mythwroughtTest.sandsSwimPose().speed < .01);
+    await still.dispose();
+    traversals.push({ start: startPose, inWater, end: await observed() });
+  }
+  const state = await page.evaluate(() => {
+    const canvas = document.querySelector('#scene');
+    return { error: canvas.getContext('webgl2').getError(), owners: Number(canvas.dataset.loadedChunks),
+      waterOwners: Number(canvas.dataset.waterSections), worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
+  });
+  assert.equal(state.error, 0);
+  assert.equal(state.owners, 25);
+  assert.ok(state.waterOwners > 0);
+  assert.deepEqual(state.worldKeys, []);
+  return { name: 'oasis-swim', traversals, ...state };
 }

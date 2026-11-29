@@ -53,6 +53,10 @@ export function openDesertDiscoveryWitness(world, plan) {
       return world.edits.has(key) ? world.get(x, y, z) : cells.get(key) ?? world.get(x, y, z);
     } },
     naturalAndLandmarkBlock: { value: (x, y, z) => cells.get(worldKey(x, y, z)) ?? world.naturalAndLandmarkBlock(x, y, z) },
+    upperSourceProfile: { get: () => world.upperSourceProfile },
+    upperNaturalRevision: { get: () => world.upperNaturalRevision },
+    upperNaturalOccupied: { value: key => world.upperNaturalOccupied?.(key) ?? false },
+    upperSupportedCells: { value: (...point) => world.upperSupportedCells?.(...point) ?? [] },
     set: { value() { throw Error('Read-only Desert discovery witness'); } },
     save: { value() { throw Error('Desert discovery research requires an approved save profile'); } }
   });
