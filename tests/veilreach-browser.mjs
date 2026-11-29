@@ -113,6 +113,31 @@ try{
     assert.ok(Math.hypot(p.x-target.x,p.z-target.z)<3,'flight passed the target at an unexpected offset');
   };
   if(editStance){
+    // Exercise a real shared face between the Crown's X=63 and X=64
+    // cliff sections through the same raycast, touch controls and GPU edits.
+    const seamOwners=['sky:3,1,6','sky:4,1,6'];
+    await page.evaluate(()=>window.__mythwroughtTest.teleportCave(63,123,26));
+    await wait(keys=>window.__mythwroughtTest.m5ObservedPose().onGround&&
+      keys.every(key=>window.__mythwroughtTest.snapshot().chunks.includes(key)),seamOwners);
+    const edge=(await flight()).position;
+    assert.ok(terrain.topAt(63,26)-terrain.topAt(62,26)>=4,'stance remains beside the natural ledge');
+    await aim(64,121,24);
+    const target=()=>page.evaluate(()=>window.__mythwroughtTest.heightTarget());
+    const across=await target();
+    assert.ok(across.canPlace);
+    assert.deepEqual(across.hit,[64,123,25]);
+    assert.deepEqual(across.adjacent,[63,123,25]);
+    await page.locator('#place').tap();
+    await wait(cell=>window.__mythwroughtTest.block(...cell)===3,across.adjacent);
+    const placedSeam=(await snapshot()).lastEditMeshKeys;
+    assert.ok(seamOwners.every(key=>placedSeam.includes(key)));
+    await shot('04-cliff-seam.png');
+    assert.deepEqual((await target()).hit,across.adjacent);
+    await page.locator('#dig').tap();
+    await wait(cell=>window.__mythwroughtTest.block(...cell)===0,across.adjacent);
+    const minedSeam=(await snapshot()).lastEditMeshKeys;
+    assert.ok(seamOwners.every(key=>minedSeam.includes(key)));
+    accept('cliffSeam',{edge,placed:across.adjacent,removed:across.adjacent,owners:minedSeam});
     // The continuous approach and landing have their own recording. Start
     // this focused replay at the generated Crown to exercise the edit path.
     await page.evaluate(()=>window.__mythwroughtTest.teleportCave(57,118,39));
@@ -291,6 +316,7 @@ try{
   await wait(()=>Number(document.querySelector('#scene').dataset.veilreachDistanceVertices)>0);
   accept('offlineColdBoot',{assets:cached.length,edits:await verifyEdits()});
   assert.deepEqual(report.errors,[]);
+  report.pass=true;
 }finally{
   report.final=await flight().catch(()=>null);
   await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
