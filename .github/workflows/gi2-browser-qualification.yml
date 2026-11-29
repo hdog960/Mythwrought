@@ -1,0 +1,55 @@
+name: GI2 isolated IndexedDB browser qualification
+on:
+  push:
+    branches: [probe/gi2-browser-qualification-20261128]
+    paths: ['.github/workflows/gi2-browser-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  exact-idb-chromium-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GI_CANDIDATE: 6665f98f1061a32223843edb5555cfcfe8582afd
+      GI_TEST_ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6665f98f1061a32223843edb5555cfcfe8582afd
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Verify exact candidate and dependency closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GI_CANDIDATE"
+          test "$(git rev-parse HEAD^{tree})" = b497c1211bd05ebeb76db62c6ee9a5423f833fbc
+          test "$(git hash-object src/age-of-integration/gameplay-transactions.mjs)" = 334dc6050829019ee828d3083cc07bf136cc9a02
+          test "$(git hash-object tests/age-of-integration-transactions-browser.mjs)" = 405207505851df99c6376d4eb13781cebd9edcd6
+          git rev-parse HEAD HEAD^{tree}
+          git hash-object src/age-of-integration/gameplay-transactions.mjs tests/age-of-integration-transactions-browser.mjs
+          node --version
+          node --check src/age-of-integration/gameplay-transactions.mjs
+          node --check tests/age-of-integration-transactions-browser.mjs
+      - name: Install pinned real browser engines
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
+          npx playwright install --with-deps chromium webkit
+          npx playwright --version
+          node --input-type=module -e 'import {chromium,webkit} from "playwright"; for(const e of [chromium,webkit]){const b=await e.launch(); console.log(e.name(), b.version()); await b.close();}'
+      - name: Run exact existing strict IndexedDB race abort restart replay harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$(mktemp -d)"
+          mkdir -p "$site/src/age-of-integration"
+          cp src/age-of-integration/gameplay-transactions.mjs "$site/src/age-of-integration/"
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>GI2 isolated IndexedDB fixture</title>' > "$site/index.html"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$site" > "$RUNNER_TEMP/gi2-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$site"' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 "$GI_TEST_ORIGIN/" > /dev/null
+          test "$(git hash-object "$site/src/age-of-integration/gameplay-transactions.mjs")" = 334dc6050829019ee828d3083cc07bf136cc9a02
+          node tests/age-of-integration-transactions-browser.mjs
