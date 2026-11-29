@@ -9,11 +9,14 @@ import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openP0TileWorld, P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 import { qualifyP0LargeRelease } from '../../src/manual-biomes/forgotten-sands-large-release-witness.mjs';
+import { createP0FastVista } from '../../src/manual-biomes/forgotten-sands-fast-vista.mjs';
 
 const physicsRelease = process.argv.includes('--physics-release');
 const approachVistas = process.argv.includes('--surface-approach-vistas');
 const largePyramid = process.argv.includes('--large-pyramid');
+const distantPyramid = process.argv.includes('--distant-pyramid');
 assert.ok(!largePyramid || physicsRelease, 'Use --physics-release for the large pyramid');
+assert.ok(!distantPyramid || largePyramid, 'Use --large-pyramid for the distant view');
 assert.ok(!approachVistas || physicsRelease && process.env.ASCENSION_SOURCE,
   'Use --physics-release and set ASCENSION_SOURCE for low approach views');
 const gameRevision = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
@@ -34,6 +37,7 @@ if (approachVistas) {
 const { VEILREACH_GENERATOR: generator } = largePyramid ? await import(pathToFileURL(resolve(root, 'src/environment-ground.mjs')).href) : {};
 const large = largePyramid ? qualifyP0LargeRelease({ P, V, F, H, generator }) : null;
 const largeCells = large ? JSON.stringify(large.cells) : null;
+const distant = distantPyramid ? await prepareDistantVista() : null;
 let native;
 if (large) {
   const lower = large.cells.find(([, y]) => y < 20), upper = large.cells.find(([, y]) => y >= 20);
@@ -91,7 +95,18 @@ const sandsTour = await openP0TileWorld(${seed}, ${JSON.stringify(tiles)}, {
   P:sandsProfiles, V:sandsVoxel, F:sandsPhysics, H:sandsHeight, N:sandsNatural,
   reserved:()=>false,revision:()=>${JSON.stringify(revision)}
 });`;
-const injected = files.map((file, index) => `import * as ${modules[index]} from '/src/${file}';\n`).join('') + fixtureSource + `
+const distantSource = distant ? `
+const sandsDistantPacket = new Float32Array(await (await fetch('${assets}distant.bin')).arrayBuffer());
+let sandsDistantEnabled = false;
+Object.defineProperty(sandsTour.world, 'sandsDistantVista', { value: {
+  use(player){
+    const distance = Math.hypot(player.x - ${large?.site.x}, player.z - ${large?.site.z});
+    return sandsDistantEnabled && player.feet >= 3 && distance >= 32 && distance <= 88;
+  },
+  packed: sandsDistantPacket, ranges: ${JSON.stringify(distant?.ranges)}
+}});
+` : '';
+const injected = files.map((file, index) => `import * as ${modules[index]} from '/src/${file}';\n`).join('') + fixtureSource + distantSource + `
 if(${approachVistas})Object.defineProperty(sandsTour.world,'surfaceApproachUpperOccupied',{
   value:key=>sandsTour.world.upperNaturalOccupied(key)
 });
@@ -104,8 +119,10 @@ if(${approachVistas})Object.defineProperty(sandsTour.world,'surfaceApproachUpper
         const body=sandsHeight.physicalBodyRegions(player)??[];
         return {manifest:sandsTour.identity.manifestSha,
           floor:chunks.has(floor.key),body:body.every(({key})=>chunks.has(key)),
+          ${distant ? 'distant:veilreachDistance.sandsStats(),' : ''}
           sections:[...chunks].filter(([,mesh])=>mesh.count>0).map(([key])=>key)};
       },
+      ${distant ? 'sandsDistantEnabled(value){sandsDistantEnabled=value===true;},' : ''}
 ` + pose);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -116,6 +133,8 @@ const server = createServer(async (req, res) => {
     const file = resolve(base, isResearch ? path.slice(assets.length) : '.' + (path === '/' ? '/index.html' : path));
     if (!file.startsWith(base + sep)) throw Error('Outside fixture checkout');
     const bytes = path === '/src/main.mjs' ? injected : path === assets + 'large-cells.json' && large ? largeCells :
+      path === assets + 'distant.bin' && distant ? distant.packed :
+      path === '/src/veilreach/distance.mjs' && distant ? distant.injected :
       path === '/src/world-height-stream.mjs' && approachPlanner ? approachPlanner.injected : await readFile(file);
     res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(bytes);
@@ -125,7 +144,7 @@ const server = createServer(async (req, res) => {
   }
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', (large ? 'forgotten-sands-large-pyramid' : 'forgotten-sands-tile-world') + (physicsRelease ? '-physics' : '') +
-  (approachVistas ? '-vistas' : ''));
+  (approachVistas ? '-vistas' : '') + (distant ? '-distance' : ''));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -167,6 +186,10 @@ try {
     });
     const result = await ready.jsonValue();
     await ready.dispose();
+    if (distant) Object.assign(result, await page.evaluate(() => {
+      const api = window.__mythwroughtTest, evidence = api.sandsTileEvidence(), d = document.querySelector('#scene').dataset;
+      return { distant: evidence.distant, nearKeys: api.snapshot().chunks.toSorted(), drawnFar: Number(d.veilreachDistanceVertices) };
+    }));
     assert.equal(result.manifest, native.identity.manifestSha);
     assert.equal(result.actor.seed, seed);
     assert.equal(result.error, 0);
@@ -191,7 +214,7 @@ try {
         if (!actor.onGround || actor.creative || Math.abs(actor.feet - feet) >= .12 ||
             Math.abs(actor.z - z - .5) >= .12 || (x + .5 - actor.x) * sign > .14) return false;
         return { actor, owners, error: canvas.getContext('webgl2').getError(), ...samples, centers: [...samples.centers] };
-      }, { target, sign }, { timeout: 45000 });
+      }, { target, sign }, { timeout: distant ? 120000 : 45000 });
       const result = await ready.jsonValue();
       await ready.dispose();
       assert.ok(result.owners <= 25 && result.owners > 0);
@@ -205,7 +228,36 @@ try {
       await page.keyboard.up(key);
     }
   }
-  for (const [index, scene] of scenes.entries()) {
+  let distantProof;
+  if (distant) {
+    const { camera, intermediate, yaw, pitch } = distant;
+    const without = await view('distant-control', camera, { yaw, pitch });
+    await page.evaluate(() => window.__mythwroughtTest.sandsDistantEnabled(true));
+    const withVista = await view('distant-pyramid', camera, { yaw, pitch });
+    assert.equal(without.distant.landmarkVertices, 0);
+    assert.ok(withVista.distant.landmarkVertices > 0, JSON.stringify(withVista));
+    assert.equal(withVista.distant.skyVertices, without.distant.skyVertices);
+    assert.equal(withVista.drawnFar, withVista.distant.skyVertices + withVista.distant.landmarkVertices);
+    assert.ok(withVista.distant.bytes <= distant.maxBytes);
+    assert.equal(withVista.upperOwners, without.upperOwners);
+    assert.equal(withVista.upperBytes, without.upperBytes);
+    assert.deepEqual(withVista.nearKeys, without.nearKeys);
+    await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, 0), heading);
+    const forward = await walk('w', intermediate, 1);
+    const closer = await view('distant-closer', null, { yaw, pitch });
+    assert.ok(closer.distant.landmarkVertices > 0 && closer.distant.landmarkVertices !== withVista.distant.landmarkVertices);
+    assert.ok(closer.distant.bytes <= distant.maxBytes);
+    assert.notDeepEqual(closer.nearKeys, withVista.nearKeys);
+    await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, 0), heading);
+    const reverse = await walk('s', camera, -1);
+    await page.evaluate(() => window.__mythwroughtTest.sandsDistantEnabled(false));
+    const returned = await view('distant-return', camera, { yaw, pitch });
+    assert.deepEqual(returned.distant, without.distant);
+    assert.deepEqual(returned.nearKeys, without.nearKeys);
+    distantProof = { camera, intermediate, without, withVista, closer, returned, forward, reverse, cached: distant.stats,
+      packetSha256: sha(distant.packed), sourceSha256: distant.sourceSha256, injectedSha256: sha(distant.injected) };
+  }
+  for (const [index, scene] of (distant ? [] : scenes).entries()) {
     let lowView;
     if (scene.overview) {
       const { camera, yaw, pitch, owner } = scene.overview;
@@ -228,11 +280,62 @@ try {
   await writeFile(resolve(out, 'report.json'), JSON.stringify({ original: gameRevision, profileBase: native.identity.sourceBase, seed,
     ...(large ? { site: large.site, nativeMovement: large.movement, baseProfile: large.baseProfile } : { tiles }),
     manifest: native.identity.manifestSha, counts: native.counts, originalSha256: sha(original), injectedSha256: sha(injected),
+    ...(distantProof ? { distantProof } : {}),
     ...(approachPlanner ? { approachPlanner: { source: approachPlanner.sourceSha256, candidate: approachPlanner.injectedSha256 } } : {}),
     chromium: browser.version(), diagnostics: [...diagnostics], results }, null, 2) + '\n');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+async function prepareDistantVista() {
+  const { x, z } = large.site, { maxY } = large;
+  const baseline = new P.FourRegionWorld(seed, large.baseProfile), baseSave = JSON.stringify(baseline.save());
+  let camera;
+  for (const dx of [-64, -62, -66, -60, -68]) {
+    for (const dz of [0, -3, 3, -6, 6, -9, 9]) {
+      for (let feet = 17; feet >= 5; feet--) {
+        const a = x + dx, b = z + dz;
+        if (V.collides(large.world, a + .5, feet + .01, b + .5) || !V.collides(large.world, a + .5, feet - .02, b + .5)) continue;
+        camera = [a, feet, b];
+        break;
+      }
+      if (camera) break;
+    }
+    if (camera) break;
+  }
+  assert.ok(camera, 'No supported distant pyramid vista');
+  const [a, feet, b] = camera, eye = [a + .5, feet + 1.55, b + .5];
+  const intermediate = [x - 47, 11, z];
+  assert.ok(!V.collides(large.world, intermediate[0] + .5, intermediate[1] + .01, b + .5));
+  assert.ok(V.collides(large.world, intermediate[0] + .5, intermediate[1] - .02, b + .5));
+  const yaw = Math.atan2(x - a, z - b), pitch = Math.atan2((maxY + feet) / 2 - eye[1], Math.hypot(x - a, z - b));
+  const vista = createP0FastVista(baseline, large.world, [large.site], { eye, snapshotCurrent: () => baseline.edits.size === 0 });
+  const packed = Buffer.from(vista.copyVertices().buffer);
+  assert.equal(JSON.stringify(baseline.save()), baseSave);
+  const source = await readFile(resolve(root, 'src/veilreach/distance.mjs'), 'utf8');
+  const { VEILREACH_DISTANCE_MAX_BYTES: maxBytes } = await import(pathToFileURL(resolve(root, 'src/veilreach/distance.mjs')).href);
+  const replacements = new Map([
+    ["  let identity=null,terrain=null,buffer=null,count=0,drawKey='';", `  let identity=null,terrain=null,buffer=null,count=0,drawKey='';
+  const emptyStats={skyVertices:0,landmarkVertices:0,landmarkBytes:0,bytes:0};
+  let sandsStats=emptyStats;`],
+    ["    drawKey='';", "    drawKey='';\n    sandsStats=emptyStats;"],
+    ['Object.freeze({invalidate,draw(', 'Object.freeze({invalidate,sandsStats:()=>sandsStats,draw('],
+    ["    const key=[cx,cz,...detailed.map(c=>c.key).sort()].join('|');", `    const vista=world.sandsDistantVista,useVista=vista?.use(player)===true;
+    const key=[cx,cz,...detailed.map(c=>c.key).sort(),...(useVista?['sands',...[...chunks.keys()].sort()]:[])].join('|');`],
+    ['        const mesh=farSkyMesh(terrain,cx*16+8,cz*16+8,detailed);', `        const sky=farSkyMesh(terrain,cx*16+8,cz*16+8,detailed);
+        const {mesh,landmarkVertices,landmarkBytes}=useVista?composeP0VeilreachVista({sky,packed:vista.packed,ranges:vista.ranges,
+          chunks,maxBytes:VEILREACH_DISTANCE_MAX_BYTES,material:VEILREACH_DISTANCE_OFFSET}):{mesh:sky,landmarkVertices:0,landmarkBytes:0};`],
+    ['        drawKey=key;', '        drawKey=key;\n        sandsStats={skyVertices:sky.length/9,landmarkVertices,landmarkBytes,bytes:mesh.byteLength};'],
+    ['    if(!buffer||!count)return 0;', '    if(drawKey!==key&&sandsStats.landmarkVertices)return 0;\n    if(!buffer||!count)return 0;']
+  ]);
+  let injected = source;
+  for (const [from, to] of replacements) {
+    assert.equal(injected.split(from).length, 2, from);
+    injected = injected.replace(from, to);
+  }
+  injected = `import { composeP0VeilreachVista } from '${assets}src/manual-biomes/forgotten-sands-veilreach-vista.mjs';\n` + injected;
+  return { camera, intermediate, yaw, pitch, packed, ranges: vista.ranges, stats: vista.stats, maxBytes, injected, sourceSha256: sha(source) };
 }
 
 function findLowPyramidView(world, x, z, V, H, width) {
