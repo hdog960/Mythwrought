@@ -1,22 +1,27 @@
 // Render the same Mirrorfrost bank and native water with and without ice.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwood-barrens.mjs';
 import { openMirrorfrostPondWitness, surveyMirrorfrostPond } from '../../src/frostbound/s5-frozen-pond.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { collides, raycast } from '../../src/voxel.mjs';
 
 const root = process.cwd(), seed = 179, center = [142, 322];
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-s5-pond');
+const crossing = process.argv.includes('--crossing');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crossing ? 'frostbound-s5-pond-crossing' : 'frostbound-s5-pond');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed), pond = surveyMirrorfrostPond(terrain, ...center);
 assert.equal(pond.ice.length, 57);
 const frozen = new Pack2LiveWorld(openMirrorfrostPondWitness(terrain, pond));
 const thawed = new Pack2LiveWorld(openMirrorfrostPondWitness(terrain, pond, { iceCover: false }));
+const banks = [[139, 8, 319], [151, 8, 319]];
+const nativeCrossing = crossing ? await verifyPondPhysics() : null;
 const target = [center[0], pond.iceY, center[1]];
 let camera, orientation;
 for (const [x, y, z] of pond.shore) {
@@ -65,6 +70,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [], diagnostics = new Set();
+  let crossingProof;
   for (const mode of ['thawed', 'frozen']) {
     const context = await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -107,14 +113,83 @@ try {
     const file = mode + '.png';
     const screenshot = await page.screenshot({ path: resolve(out, file) });
     rows.push({ mode, file, sha256: digest(screenshot), ...state });
+    if (crossing && mode === 'frozen') crossingProof = await crossIce(page);
     await context.close();
   }
   assert.notEqual(rows[0].sha256, rows[1].sha256);
   assert.deepEqual(errors, []);
   const report = { chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
-    seed, target, camera, readOnly: true, diagnostics: [...diagnostics], rows };
+    seed, target, camera, readOnly: true, diagnostics: [...diagnostics], rows,
+    ...(crossing ? { nativeCrossing, crossing: crossingProof } : {}) };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+async function verifyPondPhysics() {
+  const release = 'e237994d21538461584ce29cffd3ba770f8c71a4';
+  const source = process.env.UNIFIED_GAME_SOURCE;
+  assert.ok(source, 'Pass the pinned Physics P1–P4 source in UNIFIED_GAME_SOURCE');
+  assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8' }).trim(), release);
+  const { stepPlayer, waterImmersion } = await import(pathToFileURL(resolve(source, 'src/physics.mjs')).href);
+  for (const point of pond.water) assert.deepEqual(frozen.getPack2State(...point), thawed.getPack2State(...point));
+  const immersion = waterImmersion(thawed, { x: center[0] + .5, feet: pond.iceY - 1, z: center[1] + .5 });
+  assert.ok(immersion > .5);
+  const frames = [banks, [...banks].reverse()].map(([start, end]) => {
+    const direction = Math.sign(end[0] - start[0]);
+    const player = { x: start[0] + .5, feet: start[1], z: start[2] + .5, yaw: direction * Math.PI / 2,
+      vX: 0, vY: 0, vZ: 0, onGround: true };
+    let steps = 0;
+    while ((end[0] + .5 - player.x) * direction > .12 && steps < 250) {
+      assert.equal(stepPlayer(frozen, player, { forward: 1 }, 1 / 60).hitWall, false);
+      assert.ok(Math.abs(player.feet - end[1]) < .12);
+      assert.equal(waterImmersion(frozen, player), 0);
+      steps++;
+    }
+    assert.ok(steps < 250 && player.onGround);
+    return steps;
+  });
+  return { release, banks, frames, originalWaterStates: pond.water.length, thawedBodyImmersion: immersion };
+}
+
+async function crossIce(page) {
+  await page.evaluate(from => {
+    const api = window.__mythwroughtTest;
+    api.teleportCave(...from);
+    api.setOrientation(Math.PI / 2, 0);
+    document.activeElement?.blur();
+  }, banks[0]);
+  async function grounded(point) {
+    const ready = await page.waitForFunction(([x, feet, z]) => {
+      const p = window.__mythwroughtTest.m5ObservedPose(), d = document.querySelector('#scene').dataset;
+      return p.onGround && !p.creative && Math.abs(p.x - x - .5) < .45 && Math.abs(p.feet - feet) < .12 &&
+        Math.abs(p.z - z - .5) < .05 && Number(d.pendingChunks) === 0 && Number(d.loadedChunks) === 25;
+    }, point, { timeout: 30000 });
+    await ready.dispose();
+    return page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  }
+  const start = await grounded(banks[0]);
+  async function walk(key, point, direction) {
+    await page.keyboard.down(key);
+    try {
+      const arrived = await page.waitForFunction(({ x, direction }) =>
+        (x + .5 - window.__mythwroughtTest.m5ObservedPose().x) * direction < .23,
+        { x: point[0], direction }, { timeout: 75000 });
+      await arrived.dispose();
+    } finally {
+      await page.keyboard.up(key);
+    }
+    return grounded(point);
+  }
+  const middle = await walk('w', [145, 8, 319], 1);
+  const surface = await page.evaluate(() => {
+    const api = window.__mythwroughtTest, p = api.m5ObservedPose(), canvas = document.querySelector('#scene');
+    return { cap: api.block(Math.floor(p.x), 7, Math.floor(p.z)),
+      water: api.block(Math.floor(p.x), 6, Math.floor(p.z)), error: canvas.getContext('webgl2').getError() };
+  });
+  assert.deepEqual(surface, { cap: 275, water: 76, error: 0 });
+  const screenshot = await page.screenshot({ path: resolve(out, 'over-physical-ice.png') });
+  const end = await walk('w', banks[1], 1), returned = await walk('s', banks[0], -1);
+  return { start, middle, end, returned, surface, screenshotSha256: digest(screenshot) };
 }
