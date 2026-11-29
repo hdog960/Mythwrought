@@ -7,7 +7,7 @@ import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { validateUpperSectionGeometry, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
-import { openSkywaterPoolWitness, surveySkywaterPool } from '../src/manual-biomes/shattered-peaks-skywater.mjs';
+import { openSkywaterPoolWitness, surveyEmeraldEye, surveySkywaterPool } from '../src/manual-biomes/shattered-peaks-skywater.mjs';
 
 test('Skywater headwater pools use native upper water with a fully sealed rocky bank', () => {
   const results = [];
@@ -65,4 +65,54 @@ test('Skywater headwater pools use native upper water with a fully sealed rocky 
       upperOwners, upperBytes, waterBytes, waterKeys: [...waterKeys] });
   }
   console.log('SHATTERED PEAKS SKYWATER POOLS ' + JSON.stringify(results));
+});
+
+test('the Emerald Eye fits its alpine water lens to either side of a chunk seam', () => {
+  const summaries = [];
+  for (const [seed, x, z, waterCount, feet, cameraX, cameraZ] of [
+    [-743, -388, 63, 23, 62, -391, 63],
+    [19777, -388, 93, 13, 63, -387, 91]
+  ]) {
+    const terrain = new ShatteredPeaksStrataWorld(seed);
+    const site = { x, z, axis: 'z', offset: -1 }, pool = surveyEmeraldEye(terrain, site);
+    assert.equal(pool?.name, 'The Emerald Eye');
+    assert.equal(pool.cells.length, waterCount);
+    assert.ok(pool.sill.length <= 12 && pool.shores.length >= 10);
+    assert.deepEqual(surveyEmeraldEye(new ShatteredPeaksStrataWorld(seed), site), pool);
+    const world = openSkywaterPoolWitness(terrain, pool);
+    for (const [a, y, b] of pool.cells) {
+      assert.equal(world.get(a, y, b), 76);
+      assert.deepEqual(world.getPack2State(a, y, b), { id: 76, level: 0, flow: 'still', source: true });
+      assert.notEqual(world.get(a, y - 1, b), BLOCK.AIR);
+      for (const [dx, dz] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) assert.notEqual(world.get(a + dx, y, b + dz), BLOCK.AIR);
+    }
+    for (const point of [...pool.cuts, ...pool.sill]) assert.equal(terrain.originalNatural(...point), BLOCK.AIR);
+    const player = { x: cameraX + .5, z: cameraZ + .5, feet };
+    assert.ok(!collides(world, player.x, feet + .01, player.z) && collides(world, player.x, feet - .02, player.z));
+    const lower = chunkWindow(player.x, player.z, 2).map(owner => ({ ...owner, section: 0 }));
+    const plan = planHeightStream(world, player, lower);
+    const owners = new Set(pool.cells.map(([a, y, b]) => runtimeMeshKey(Math.floor(a / 16), Math.floor(b / 16), runtimeSectionForY(y))));
+    assert.equal(owners.size, 2);
+    let waterBytes = 0, upperBytes = 0, upperOwners = 0;
+    for (const { cx, cz, section } of plan.filter(row => row.section > 0)) {
+      const fluid = pack2WaterSectionVertices(world, cx, cz, section);
+      const bytes = validateUpperSectionGeometry(meshChunk(world, cx, cz, section), fluid);
+      upperBytes += bytes;
+      if (bytes) upperOwners++;
+      if (fluid.length) {
+        const key = runtimeMeshKey(cx, cz, section);
+        assert.ok(owners.delete(key));
+        assert.equal(pack2WaterSectionVertices(new Pack2LiveWorld(terrain), cx, cz, section).length, 0);
+        waterBytes += fluid.byteLength;
+      }
+    }
+    assert.equal(owners.size, 0);
+    assert.ok(waterBytes > 0 && plan.length <= 25 && upperOwners <= UPPER_GPU_OWNERS && upperBytes <= UPPER_RESIDENT_BYTES);
+    assert.equal(terrain.edits.size, 0);
+    assert.ok(terrain.set(...pool.origin, BLOCK.WOOD));
+    assert.equal(surveyEmeraldEye(terrain, site), null);
+    summaries.push({ seed, origin: pool.origin, cuts: pool.cuts.length, sill: pool.sill.length, waterCount,
+      nativeShore: pool.shores.length, upperOwners, upperBytes, waterBytes });
+  }
+  console.log('SHATTERED PEAKS EMERALD EYE ' + JSON.stringify(summaries));
 });
