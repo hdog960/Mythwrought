@@ -18,10 +18,14 @@ const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
-let source=prior;
+let source=prior,withholdDistance=false,withheldRequests=0;
 const server=createServer(async(req,res)=>{
   try{
     const path=new URL(req.url,'http://localhost').pathname;
+    if(source===candidate&&withholdDistance&&path==='/src/veilreach/distance.mjs'){
+      withheldRequests++;
+      return res.writeHead(404).end();
+    }
     const file=resolve(source,path==='/'?'index.html':'.'+decodeURIComponent(path));
     if(!file.startsWith(source+sep))return res.writeHead(404).end();
     const bytes=await readFile(file);
@@ -88,10 +92,36 @@ try{
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
-  // A normal launch boots the old shell first. The game's startup check
-  // requests an update, then the next launch uses the activated worker.
+  // An incomplete atlas package must preserve the previous-good shell.
   source=candidate;
+  withholdDistance=true;
   await page.reload({waitUntil:'domcontentloaded'});
+  const failureDeadline=Date.now()+120000;
+  while(Date.now()<failureDeadline){
+    const retained=await page.evaluate(async release=>{
+      const worker=await navigator.serviceWorker.getRegistration();
+      return !await caches.has('mythwrought-m5-shell-'+release)&&!worker?.installing&&!worker?.waiting;
+    },GAME_RELEASE);
+    if(withheldRequests&&retained)break;
+    await page.waitForTimeout(450);
+  }
+  assert.ok(withheldRequests>0,'the incomplete renderer package was requested');
+  assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
+  assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
+  await context.setOffline(true);
+  await reload();
+  assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+  assert.deepEqual(await oldSave(),saved);
+  console.log('PASS missing renderer dependency preserves the previous offline installation');
+
+  // The complete package can now activate through the same installation.
+  withholdDistance=false;
+  await context.setOffline(false);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.evaluate(async()=>{
+    const worker=await navigator.serviceWorker.getRegistration();
+    await worker?.update();
+  });
   // A new script byte starts the install while this launch can still render
   // the previous shell. Wait for the candidate cache, then cold-open it.
   const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
