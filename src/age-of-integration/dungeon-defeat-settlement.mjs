@@ -40,7 +40,7 @@ export function createDungeonDefeatSettlement({scope,progression,encounters=null
    if(!scopeKeys.every(k=>host.scope[k]===scope[k]))return null;
    const current=gameplayTransition(raw,{kind:'read'},host).result;
    if(!current.ok)return null;
-   const state=JSON.parse(current.state).dungeon,byOperation=new Map(),byActor=new Set();
+   const state=JSON.parse(current.state).dungeon,byOperation=new Map(),byActor=new Set(),verifiedRows=new Map();
    let cursor=0;
    do{
     const page=gameplayTransition(raw,{kind:'receiptPage',actorId,afterRevision:cursor,limit:64},host).result;
@@ -53,6 +53,7 @@ export function createDungeonDefeatSettlement({scope,progression,encounters=null
      if(o.kind!=='dungeon-defeat'||!rec||rec.operationId!==operation(r)||rec.encounterId!==r.id||
         rec.status!=='committed'||rec.outcome!=='defeated'||!Number.isSafeInteger(rec.tick)||rec.tick<0||rec.receiptId!=='gi2:'+String(e.revision)||!same(rec.actorIds,r.actorIds)||byOperation.has(rec.operationId))return null;
      byOperation.set(rec.operationId,rec);
+     verifiedRows.set(e.revision,JSON.stringify(e));
      for(const id of rec.actorIds)byActor.add(id);
     }
     cursor=page.nextRevision;
@@ -76,7 +77,7 @@ export function createDungeonDefeatSettlement({scope,progression,encounters=null
     }
     return Object.freeze({checkpoint:{...checkpoint,entities},removed:Object.freeze(removed)});
    };
-   return Object.freeze({revision:current.revision,state:verified,terminal:(id,encounterId)=>{const r=rows.get(encounterId)??ordinary.get(id);return r?.id===encounterId&&r.actorIds.includes(id)?byActor.has(id):null;},reconcileCheckpoint});
+   return Object.freeze({revision:current.revision,state:verified,terminal:(id,encounterId)=>{const r=rows.get(encounterId)??ordinary.get(id);return r?.id===encounterId&&r.actorIds.includes(id)?byActor.has(id):null;},reconcileCheckpoint,verifyReceipt:e=>typeof e?.revision==='number'&&verifiedRows.get(e.revision)===JSON.stringify(e)});
   }catch{return null;}
  };
  return Object.freeze({plan,recover});
