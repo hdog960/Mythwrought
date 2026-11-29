@@ -16,78 +16,68 @@ import { surveyFrostfireShrine } from '../../src/frostbound/s7-frostfire-shrine.
 import { surveyFrostfatherGrove } from '../../src/frostbound/s7-frostfather-grove.mjs';
 import { surveyBrokenCrown } from '../../src/frostbound/s7-broken-crown.mjs';
 import { surveyEverfrozenFalls } from '../../src/frostbound/s5-everfrozen-falls.mjs';
+import { surveyMammothGraveyard } from '../../src/frostbound/s6-mammoth-graveyard.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
 const gameplay = process.argv.includes('--bridge-gameplay');
-const bridge = gameplay || process.argv.includes('--bridge'), stones = process.argv.includes('--stones');
-const worldwyrm = process.argv.includes('--worldwyrm');
-const crown = process.argv.includes('--crown');
-const titan = process.argv.includes('--sleeping-titan');
-const frostfire = process.argv.includes('--frostfire');
-const grove = process.argv.includes('--frostfather-grove');
-const broken = process.argv.includes('--broken-crown');
-const falls = process.argv.includes('--everfrozen-falls');
-assert.ok([bridge, stones, worldwyrm, crown, titan, frostfire, grove, broken, falls].filter(Boolean).length <= 1,
-  'Choose one Frostbound formation');
-const seed = crown || titan || frostfire ? 42 : 179, alongZ = bridge || crown || titan || frostfire || broken || falls;
-const mode = bridge ? 'glacier-bridge' : stones ? 'whispering-stones' : worldwyrm ? 'frozen-worldwyrm' :
-  crown ? 'crown-of-winter' : titan ? 'sleeping-titan' : frostfire ? 'frostfire-shrine' :
-    grove ? 'frostfather-grove' : broken ? 'broken-crown' : falls ? 'everfrozen-falls' : 'glacier-arch';
 const site = { x: -154, z: 332, axis: 'z', span: 9 };
-const stonesSite = { x: 155, z: 481, axis: 'x' };
 const worldwyrmSite = { x: -137, z: 340, axis: 'x' };
-const crownSite = { x: 104, z: 611, turn: 2 };
-const titanSite = { x: 104, z: 606, turn: 1 };
 const shrineSite = { x: 88, z: 598, turn: 1 };
-const brokenSite = { x: 1438, z: 1637, turn: 1 };
-const fallsSite = { x: -151, z: 336, turn: 2 };
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', gameplay ? 'frostbound-s11-bridge-gameplay' : bridge ? 'frostbound-s7-bridge' :
-  stones ? 'frostbound-s6-stones' : worldwyrm ? 'frostbound-s8-worldwyrm' : crown ? 'frostbound-s8-crown' :
-    titan ? 'frostbound-s8-titan' : frostfire ? 'frostbound-s7-frostfire' :
-      grove ? 'frostbound-s7-grove' : broken ? 'frostbound-s7-broken-crown' :
-        falls ? 'frostbound-s5-everfrozen-falls' : 'frostbound-s5-arch');
+const fixtures = [
+  { flags: ['--bridge', '--bridge-gameplay'], mode: 'glacier-bridge', file: 's7-glacier-bridge',
+    directory: 's7-bridge', survey: surveyGlacierBridge, params: [site], count: 33, alongZ: true, id: 275,
+    target: formation => [site.x, formation.origin[1], site.z + Math.ceil(site.span / 2)] },
+  { flags: ['--stones'], mode: 'whispering-stones', file: 's6-whispering-stones', directory: 's6-stones',
+    survey: surveyWhisperingStones, params: [{ x: 155, z: 481, axis: 'x' }], count: 26, id: 276,
+    target: formation => formation.cells.find(row => row[3] === 276).slice(0, 3) },
+  { flags: ['--worldwyrm'], mode: 'frozen-worldwyrm', file: 's8-frozen-worldwyrm', directory: 's8-worldwyrm',
+    survey: surveyFrozenWorldwyrm, params: [worldwyrmSite], count: 255, id: 276,
+    target: formation => [worldwyrmSite.x + 1, formation.origin[1] + 11, worldwyrmSite.z] },
+  { flags: ['--crown'], mode: 'crown-of-winter', file: 's8-crown-of-winter', directory: 's8-crown', seed: 42,
+    survey: surveyCrownOfWinter, params: [{ x: 104, z: 611, turn: 2 }], count: 159, alongZ: true, id: 279, target: p => p.tip },
+  { flags: ['--sleeping-titan'], mode: 'sleeping-titan', file: 's8-sleeping-titan', directory: 's8-titan', seed: 42,
+    survey: surveySleepingTitan, params: [{ x: 104, z: 606, turn: 1 }], count: 676, alongZ: true, id: 279, target: p => p.crest },
+  { flags: ['--frostfire'], mode: 'frostfire-shrine', file: 's7-frostfire-shrine', directory: 's7-frostfire', seed: 42,
+    survey: surveyFrostfireShrine, params: [shrineSite], count: 48, alongZ: true, id: 275,
+    target: p => [shrineSite.x, p.anchor[1] - 1, shrineSite.z] },
+  { flags: ['--frostfather-grove'], mode: 'frostfather-grove', file: 's7-frostfather-grove', directory: 's7-grove',
+    survey: surveyFrostfatherGrove, params: [-13, 23], count: 128, id: 4, target: p => p.high },
+  { flags: ['--broken-crown'], mode: 'broken-crown', file: 's7-broken-crown', directory: 's7-broken-crown',
+    survey: surveyBrokenCrown, params: [{ x: 1438, z: 1637, turn: 1 }], count: 56, alongZ: true, id: 279, target: p => p.tip },
+  { flags: ['--everfrozen-falls'], mode: 'everfrozen-falls', file: 's5-everfrozen-falls', directory: 's5-everfrozen-falls',
+    survey: surveyEverfrozenFalls, params: [{ x: -151, z: 336, turn: 2 }], count: 21, alongZ: true, id: 275, target: p => p.crest },
+  { flags: ['--mammoth-graveyard'], mode: 'mammoth-graveyard', file: 's6-mammoth-graveyard', directory: 's6-mammoth-graveyard',
+    survey: surveyMammothGraveyard, params: [{ x: 86, z: 599, turn: 1 }], count: 198, alongZ: true, id: 275, seed: 42,
+    target: p => p.skulls[1] }
+];
+const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
+assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
+const arch = { mode: 'glacier-arch', file: 's5-glacier-arch', directory: 's5-arch', survey: surveyGlacierArch,
+  params: [x, z, axis], count: 44, id: 276, target: p => [x, p.origin[1] + 7, z] };
+const fixture = selected[0] ?? arch;
+const { seed = 179, mode, alongZ = false } = fixture;
+const bridge = mode === 'glacier-bridge', stones = mode === 'whispering-stones', worldwyrm = mode === 'frozen-worldwyrm';
+const crown = mode === 'crown-of-winter', titan = mode === 'sleeping-titan', frostfire = mode === 'frostfire-shrine';
+const grove = mode === 'frostfather-grove', broken = mode === 'broken-crown', falls = mode === 'everfrozen-falls';
+const mammoth = mode === 'mammoth-graveyard';
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
-const formation = bridge ? surveyGlacierBridge(terrain, site) :
-  stones ? surveyWhisperingStones(terrain, stonesSite) :
-  worldwyrm ? surveyFrozenWorldwyrm(terrain, worldwyrmSite) : crown ? surveyCrownOfWinter(terrain, crownSite) :
-    titan ? surveySleepingTitan(terrain, titanSite) : frostfire ? surveyFrostfireShrine(terrain, shrineSite) :
-      grove ? surveyFrostfatherGrove(terrain, -13, 23) : broken ? surveyBrokenCrown(terrain, brokenSite) :
-        falls ? surveyEverfrozenFalls(terrain, fallsSite) : surveyGlacierArch(terrain, x, z, axis);
-assert.equal(formation.cells.length,
-  bridge ? 33 : stones ? 26 : worldwyrm ? 255 : crown ? 159 : titan ? 676 : frostfire ? 48 :
-    grove ? 128 : broken ? 56 : falls ? 21 : 44);
+const formation = fixture.survey(terrain, ...fixture.params);
+assert.equal(formation?.cells.length, fixture.count);
 const start = formation.route[bridge ? 1 : 0], endPoint = formation.route.at(-1);
-const targetCell = bridge ? [site.x, formation.origin[1], site.z + Math.ceil(site.span / 2)] :
-  stones ? formation.cells.find(row => row[3] === 276).slice(0, 3) : worldwyrm ?
-  [worldwyrmSite.x + 1, formation.origin[1] + 11, worldwyrmSite.z] : crown ? formation.tip :
-    titan ? formation.crest : frostfire ? [shrineSite.x, formation.anchor[1] - 1, shrineSite.z] :
-      grove ? formation.high : broken ? formation.tip : falls ? formation.crest : [x, formation.origin[1] + 7, z];
+const targetCell = fixture.target(formation);
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 let injected = "import { FrostboundSixRegionsCandidate } from './frostbound/s4-silverwood-barrens.mjs';\n" +
-  "import { openFrostboundIceFormationWitness, surveyGlacierArch } from './frostbound/s5-glacier-arch.mjs';\n" +
-  "import { surveyGlacierBridge } from './frostbound/s7-glacier-bridge.mjs';\n" +
-  "import { surveyWhisperingStones } from './frostbound/s6-whispering-stones.mjs';\n" +
-  "import { surveyFrozenWorldwyrm } from './frostbound/s8-frozen-worldwyrm.mjs';\n" +
-  "import { surveyCrownOfWinter } from './frostbound/s8-crown-of-winter.mjs';\n" +
-  "import { surveySleepingTitan } from './frostbound/s8-sleeping-titan.mjs';\n" +
-  "import { surveyFrostfireShrine, prepareFrostfireShrineEffects } from './frostbound/s7-frostfire-shrine.mjs';\n" +
-  "import { surveyFrostfatherGrove } from './frostbound/s7-frostfather-grove.mjs';\n" +
-  "import { surveyBrokenCrown } from './frostbound/s7-broken-crown.mjs';\n" +
-  "import { surveyEverfrozenFalls } from './frostbound/s5-everfrozen-falls.mjs';\n" +
+  "import { openFrostboundIceFormationWitness } from './frostbound/s5-glacier-arch.mjs';\n" +
+  `import { ${fixture.survey.name} } from './frostbound/${fixture.file}.mjs';\n` +
+  (frostfire ? "import { prepareFrostfireShrineEffects } from './frostbound/s7-frostfire-shrine.mjs';\n" : '') +
   "import { VoxelWorld as IceVoxelWorld } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('${mode}')){
       const terrain=new FrostboundSixRegionsCandidate(${seed});
-      const formation=${bridge ? `surveyGlacierBridge(terrain,${JSON.stringify(site)})` : stones ?
-        `surveyWhisperingStones(terrain,${JSON.stringify(stonesSite)})` : worldwyrm ?
-        `surveyFrozenWorldwyrm(terrain,${JSON.stringify(worldwyrmSite)})` : crown ?
-        `surveyCrownOfWinter(terrain,${JSON.stringify(crownSite)})` : titan ?
-        `surveySleepingTitan(terrain,${JSON.stringify(titanSite)})` : frostfire ?
-        `surveyFrostfireShrine(terrain,${JSON.stringify(shrineSite)})` : grove ? 'surveyFrostfatherGrove(terrain,-13,23)' :
-          broken ? `surveyBrokenCrown(terrain,${JSON.stringify(brokenSite)})` :
-          falls ? `surveyEverfrozenFalls(terrain,${JSON.stringify(fallsSite)})` : `surveyGlacierArch(terrain,${x},${z},'${axis}')`};
+      const formation=${fixture.survey.name}(terrain,...${JSON.stringify(fixture.params)});
       const witness=openFrostboundIceFormationWitness(terrain,formation);
       storageReadOnly=true;
       if(${frostfire}){
@@ -194,7 +184,7 @@ try {
       error: canvas.getContext('webgl2').getError(),
       worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
   }, targetCell);
-  assert.equal(state.targetId, bridge || frostfire || falls ? 275 : crown || titan || broken ? 279 : grove ? 4 : 276);
+  assert.equal(state.targetId, fixture.id);
   assert.equal(state.error, 0);
   assert.ok(state.owners <= 25);
   if (worldwyrm || crown || titan || grove) {
@@ -243,6 +233,30 @@ try {
     const file = 'frozen-curtain.png';
     fallsProof = { camera, drop: formation.drop, backing: formation.backing.length, file,
       sha256: digest(await page.screenshot({ path: resolve(out, file) })) };
+  }
+  let mammothProof;
+  if (mammoth) {
+    const ids = await page.evaluate(skulls => skulls.map(point => window.__mythwroughtTest.block(...point)), formation.skulls);
+    assert.deepEqual(ids, [275, 275, 275]);
+    const views = [];
+    for (const [index, skull] of formation.skulls.entries()) {
+      const camera = formation.route.reduce((closest, point) =>
+        Math.abs(point[2] - skull[2]) < Math.abs(closest[2] - skull[2]) ? point : closest);
+      const first = await page.evaluate(({ camera, skull }) => {
+        const api = window.__mythwroughtTest;
+        api.teleportCave(...camera);
+        api.aimAt(...skull);
+        return Number(document.querySelector('#scene').dataset.renderedFrames);
+      }, { camera, skull });
+      const settled = await page.waitForFunction(first => {
+        const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+        return api.m5ObservedPose().onGround && Number(d.renderedFrames) > first + 3 && Number(d.pendingChunks) === 0;
+      }, first, { timeout: 30000 });
+      await settled.dispose();
+      const file = 'mammoth-' + (index + 1) + '.png';
+      views.push({ camera, file, sha256: digest(await page.screenshot({ path: resolve(out, file) })) });
+    }
+    mammothProof = { skulls: formation.skulls, ids, views };
   }
   let shrineProof;
   if (frostfire) {
@@ -324,7 +338,7 @@ try {
   assert.deepEqual(errors, []);
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
-    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, edits };
+    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
