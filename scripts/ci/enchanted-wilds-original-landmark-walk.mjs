@@ -19,10 +19,12 @@ const root = process.cwd();
 const workerMode = process.argv.includes('--worker');
 const mining = process.argv.includes('--mine');
 const scenery = process.argv.includes('--scenery-removal');
+const signedLandmarks = process.argv.includes('--signed-landmarks');
 const economy = process.argv.includes('--dense-touch-economy');
 const dense = economy || process.argv.includes('--dense-touch');
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', scenery ? 'wilds-original-scenery-removal' :
-  dense ? (economy ? 'wilds-dense-touch-economy' : 'wilds-dense-touch-walk') : 'wilds-original-landmark-walk');
+  dense ? (economy ? 'wilds-dense-touch-economy' : 'wilds-dense-touch-walk') :
+    signedLandmarks ? 'wilds-signed-landmark-walk' : 'wilds-original-landmark-walk');
 const procedural = workerMode || process.argv.includes('--monuments');
 const sanctuary = process.argv.includes('--sanctuary'), library = process.argv.includes('--library');
 const graded = sanctuary || library;
@@ -32,7 +34,8 @@ const monuments = procedural || graded || process.argv.includes('--observatory')
 assert.ok(!mining || !monuments, 'Choose one Wilds fixture');
 assert.ok(!scenery || !(mining || monuments), 'Choose one Wilds fixture');
 assert.ok(!dense || !(scenery || mining || monuments), 'Choose one Wilds fixture');
-const seed = monuments || dense ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
+assert.ok(!signedLandmarks || !(scenery || mining || monuments || dense), 'Choose one Wilds fixture');
+const seed = signedLandmarks ? -743 : monuments || dense ? 42 : 179, source = new WildsFamilyResearchWorld(seed);
 const denseRoute = { from: [-202, 7, -701], end: [-202, 7, -667] };
 let denseCoverage;
 if (dense) {
@@ -82,7 +85,7 @@ const monumentSites = procedural ? [findSite(-2, -5, 12), findSite(12, -2, 15)] 
       monuments ? [{ id: 12, x: -204, z: -580, turn: 0 }] : [];
 const directions = [[0, 1], [-1, 0], [0, -1], [1, 0]];
 function walkSite(world, landmark) {
-  const route = inspectWildsLandmarkWalk(world, landmark);
+  const route = inspectWildsLandmarkWalk(world, landmark, { centered: signedLandmarks });
   assert.ok(route);
   const upperOwners = [...new Set(landmark.cells.map(cell => physicalRegionAt(...cell.slice(0, 3)))
     .filter(row => row.kind === 'upper').map(row => row.key))].sort();
@@ -96,9 +99,14 @@ if (mining) {
   assert.equal(landmark.name, miningSite.name);
   assert.ok(landmark.cells.some(row => row.every((value, index) => value === [...miningSite.cell, miningSite.id][index])));
 }
-const sites = monuments || mining || scenery || dense ? [] : [
+const landmarkChunks = signedLandmarks ? [[-12, -37], [-6, -43], [-12, -44], [-2, -32], [-9, -44], [1, -48]] : [
   [-25, -778], [-135, -726], [-136, -697], [-139, -584], [-10, -583], [154, -570]
-].map(([x, z]) => walkSite(source, source.wildsSource.landmark(Math.floor(x / 16), Math.floor(z / 16))));
+].map(([x, z]) => [Math.floor(x / 16), Math.floor(z / 16)]);
+const sites = monuments || mining || scenery || dense ? [] : landmarkChunks.map(([cx, cz], index) => {
+  const plan = source.wildsSource.landmark(cx, cz);
+  if (signedLandmarks) assert.equal(plan?.id, index);
+  return walkSite(source, plan);
+});
 if (monuments) {
   const entry = composeWildsMonumentSurveys(source, monumentSites);
   assert.ok(entry);

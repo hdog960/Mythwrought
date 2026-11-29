@@ -1,14 +1,17 @@
 // Read-only E7 fixture admission. Run the existing player controller through
 // the actual wilderness source and the landmark's reserved natural corridor.
-import { collides } from '../voxel.mjs';
-import { stepPlayer } from '../physics.mjs';
+import { collides as originalCollides } from '../voxel.mjs';
+import { stepPlayer as originalStepPlayer } from '../physics.mjs';
 
 const directions = [[0, 1], [-1, 0], [0, -1], [1, 0]];
-export function inspectWildsLandmarkWalk(world, landmark) {
+export function inspectWildsLandmarkWalk(world, landmark, {
+  collides = originalCollides, stepPlayer = originalStepPlayer, centered = false
+} = {}) {
   if (!world?.wildsSource || !landmark || !directions[landmark.turn]) throw TypeError('Expected a natural Wilds landmark');
   const [x, floor, z] = landmark.origin, feet = floor + 1, [dx, dz] = directions[landmark.turn];
   const radius = landmark.radius ?? 4, limit = 160 + 20 * radius;
-  for (const lane of [-.5, -1, 0]) for (const start of [-radius - 2, -radius - 1]) {
+  const lanes = centered ? [-1, 0] : [-.5, -1, 0];
+  for (const lane of lanes) for (const start of [-radius - 2, -radius - 1]) {
     const from = { x: x + .5 + lane * dz + start * dx, z: z + .5 - lane * dx + start * dz, feet };
     if (collides(world, from.x, feet, from.z) || !collides(world, from.x, feet - .065, from.z)) continue;
     const actor = { ...from, yaw: Math.atan2(dx, dz), vX: 0, vY: 0, vZ: 0, onGround: true, coyote: .09, jumpBuffer: 0 };
