@@ -9,7 +9,7 @@ export function planPendingReservation(request,rawState,pending,host){
  const claim=host.reservationClaim(request,p);if(!tok(claim)||JSON.stringify(pending)!==original)return null;
  const next=JSON.stringify({...st,adventure:{...st.adventure,pendingTrade:p}});
  if(next.length>65536||host.validateState(next)!==true)return null;
- return {claim,state:next,outcome:JSON.stringify({kind:"trade-pending",pendingRevision:p.pendingRevision,attemptId:q.attemptId})};
+ return {claim,state:next,outcome:JSON.stringify({kind:"trade-pending",pendingRevision:p.pendingRevision,attemptId:q.attemptId,...(p.actionKind==="quest"?{version:1,pending:p}:{})})};
  }catch{return null;}
 }
 
