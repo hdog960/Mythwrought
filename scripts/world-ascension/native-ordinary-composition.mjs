@@ -18,6 +18,7 @@ const latestContent = physicsRelease || process.argv.includes('--latest-content'
 const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
 const installedCandidate = process.argv.includes('--installed-candidate');
 const wildsScenery = process.argv.includes('--wilds-scenery');
+const wildsTouchReplay = process.argv.includes('--wilds-touch-replay');
 const caveEditReplay = process.argv.includes('--cave-edit-replay');
 const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const caveTransitReplay = process.argv.includes('--cave-transit-replay');
@@ -26,6 +27,7 @@ const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay |
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
 assert.ok(!wildsScenery || physicsRelease, 'Combined Wilds scenery requires the released scenery residency contract');
+assert.ok(!wildsTouchReplay || wildsScenery && installedCandidate, 'Use --wilds-scenery and --installed-candidate for touch replay');
 assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Physics P1–P4 engine');
 assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
 assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal uses the 25-owner window');
@@ -227,15 +229,24 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
     const scenes = witnesses.map((witness, index) => ({ ...witness, region: browserRegions[witness.region], camera: points[index][2],
       ...(surfaceApproachVistas && witness.key.startsWith('sky:') ? { requiredUpper: witness.key } : {}) }));
     const cuts = content?.cuts ?? portal.cuts;
-    let sceneryTarget;
+    let sceneryTarget, wildsTouchRoute;
     if (wildsScenery) {
       const { findWildsSceneryTarget } = await import('./candidate-scenery-replay.mjs');
       sceneryTarget = await findWildsSceneryTarget(load, world, surfaces.surfaceSources.enchanted.candidate, content.features.wildsScenery, V);
     }
+    if (wildsTouchReplay) {
+      const [{ verifyWildsTouchRoute }, { stepPlayer }, { planWildsScenery }] = await Promise.all([
+        import('./candidate-wilds-touch-replay.mjs'), load('release-main', 'physics.mjs'),
+        load('enchanted-wilds', 'manual-biomes/enchanted-wilds-scenery.mjs')
+      ]);
+      wildsTouchRoute = verifyWildsTouchRoute(world, surfaces.surfaceSources.enchanted.candidate,
+        { collides: V.collides, stepPlayer, planWildsScenery, wildsRegionAt: wilds.wildsRegionAt });
+      report.wildsTouchRoute = wildsTouchRoute;
+    }
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
       features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal,
       gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content, caveEdits) : null,
-      installedCandidate, sceneryTarget });
+      installedCandidate, sceneryTarget, wildsTouchRoute });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }
@@ -244,6 +255,7 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
     if (browser.admission) report.stockMenuRehearsal = browser.admission;
     if (browser.gameplay) report.candidateGameplay = browser.gameplay;
     if (browser.scenery) report.candidateScenery = browser.scenery;
+    if (browser.wildsTouch) report.candidateWildsTouch = browser.wildsTouch;
     if (browser.installation) report.candidateInstallation = browser.installation;
   }
   worlds.push(report);

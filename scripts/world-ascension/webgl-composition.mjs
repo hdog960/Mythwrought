@@ -55,7 +55,7 @@ async function sampleSettledFrames(page) {
   });
 }
 
-async function surfaceApproachPlanner(release) {
+export async function surfaceApproachPlanner(release) {
   const source = await readFile(resolve(release, 'src/world-height-stream.mjs'), 'utf8');
   const marker = '  const occupied=upperOccupancy(world,key,{natural:natural||nearby||required});';
   assert.equal(source.split(marker).length, 2);
@@ -68,7 +68,7 @@ async function surfaceApproachPlanner(release) {
 }
 
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance,
-  admissionRehearsal, gameplayTargets, installedCandidate, sceneryTarget }) {
+  admissionRehearsal, gameplayTargets, installedCandidate, sceneryTarget, wildsTouchRoute }) {
   const release = resolve(root, 'release-main');
   const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
@@ -76,7 +76,8 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
     (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : '') +
     (features?.physicsRelease ? '-physics' : '') + (sceneryTarget ? '-scenery' : '') +
-    (features?.strictCaveResidency ? '-cave-25' : '') + (features?.regionalLandmarks ? '-regional' : ''));
+    (features?.strictCaveResidency ? '-cave-25' : '') + (features?.regionalLandmarks ? '-regional' : '') +
+    (wildsTouchRoute ? '-touch' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
@@ -177,7 +178,10 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
   try {
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
       args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-    const context = await browser.newContext({ viewport: { width: 956, height: 440 }, serviceWorkers: 'block' });
+    const touchReplay = wildsTouchRoute ? await import('./candidate-wilds-touch-replay.mjs') : null;
+    const context = await browser.newContext({
+      ...(touchReplay?.wildsTouchViewport ?? { viewport: { width: 956, height: 440 } }), serviceWorkers: 'block'
+    });
     if (rehearsal) await rehearsal.prepare(context);
     if (measurePerformance) await context.addInitScript(() => {
       const proto = WebGL2RenderingContext.prototype, upload = proto.bufferData;
@@ -275,6 +279,11 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       const file = scene.region + '.png', bytes = await page.screenshot({ path: resolve(out, file) });
       shots.push({ ...scene, ...state, file, screenshotSha256: digest(bytes), ...(performance ? { performance } : {}) });
     }
+    let wildsTouch;
+    if (touchReplay) {
+      wildsTouch = await touchReplay.rehearseWildsTouch(page, wildsTouchRoute, rehearsal.gameplayKey, resolve(out, 'wilds-touch-online.png'));
+      assert.equal(wildsTouch.start.online, true);
+    }
     let gameplay;
     if (gameplayTargets) {
       const { rehearseCandidateGameplay } = await import('./candidate-gameplay-replay.mjs');
@@ -292,6 +301,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       const { rehearseInstalledCandidate } = await import('./installed-candidate-rehearsal.mjs');
       installation = await rehearseInstalledCandidate({ browser, url, release, requested, rehearsal, targets: gameplayTargets,
         V, seed, errors, buildFingerprint: digest(injected), sceneryTarget,
+        ...(wildsTouchRoute ? { wildsTouchRoute, touchScreenshot: resolve(out, 'wilds-touch-offline.png') } : {}),
         switchShell(mode, files = new Map()) { shell = mode; shellFiles = files; },
         cutOrigin() { originSevered = true; } });
       assert.ok(blocked.every(path => path === '/sw-m5.js'), JSON.stringify(blocked));
@@ -305,6 +315,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       ...(admission ? { admission } : {}),
       ...(gameplay ? { gameplay } : {}),
       ...(scenery ? { scenery } : {}),
+      ...(wildsTouch ? { wildsTouch } : {}),
       ...(installation ? { installation } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');

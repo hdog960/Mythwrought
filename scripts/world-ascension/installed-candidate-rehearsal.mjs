@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { rehearseCandidateGameplay } from './candidate-gameplay-replay.mjs';
 
 export async function rehearseInstalledCandidate({ browser, url, release, requested, switchShell, cutOrigin,
-  rehearsal, targets, V, seed, errors, buildFingerprint, sceneryTarget }) {
+  rehearsal, targets, V, seed, errors, buildFingerprint, sceneryTarget, wildsTouchRoute, touchScreenshot }) {
   assert.equal(new URL(url).hostname, '127.0.0.1');
   const [index, originalWorker] = await Promise.all(['index.html', 'sw-m5.js'].map(file => readFile(resolve(release, file), 'utf8')));
   const tag = index.match(/data-mw-release="([^"]+)"/)?.[1];
@@ -24,7 +24,10 @@ export async function rehearseInstalledCandidate({ browser, url, release, reques
     ['/index.html', index.replaceAll(tag, proofTag)],
     ['/sw-m5.js', originalWorker.replaceAll(tag, proofTag).replace(manifest, JSON.stringify(paths, null, 2))]
   ]);
-  const context = await browser.newContext({ viewport: { width: 640, height: 300 }, serviceWorkers: 'allow' });
+  const touchReplay = wildsTouchRoute ? await import('./candidate-wilds-touch-replay.mjs') : null;
+  const context = await browser.newContext({
+    ...(touchReplay?.wildsTouchViewport ?? { viewport: { width: 640, height: 300 } }), serviceWorkers: 'allow'
+  });
   try {
     await rehearsal.prepare(context);
     const page = await context.newPage();
@@ -83,6 +86,11 @@ export async function rehearseInstalledCandidate({ browser, url, release, reques
       window.__mythwroughtTest.snapshot().graphics.shaderReady, seed, { timeout: 30000 });
     await ready.dispose();
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+    let wildsTouch;
+    if (touchReplay) {
+      wildsTouch = await touchReplay.rehearseWildsTouch(page, wildsTouchRoute, rehearsal.gameplayKey, touchScreenshot);
+      assert.equal(wildsTouch.start.online, false);
+    }
     const gameplay = await rehearseCandidateGameplay(page, rehearsal, targets, V, seed);
     let scenery;
     if (sceneryTarget) {
@@ -91,7 +99,8 @@ export async function rehearseInstalledCandidate({ browser, url, release, reques
     }
     const admission = await rehearsal.verify(page, storage);
     return { prior, candidate, addedAssets: extras.length, addedPathsSha256: pathDigest, manifest,
-      priorCacheRetained: true, originSevered: true, gameplay, ...(scenery ? { scenery } : {}), admission };
+      priorCacheRetained: true, originSevered: true, gameplay, ...(scenery ? { scenery } : {}),
+      ...(wildsTouch ? { wildsTouch } : {}), admission };
   } finally {
     await context.close();
   }
