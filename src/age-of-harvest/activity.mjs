@@ -1,4 +1,4 @@
-// GH0/GH1 isolated candidate. No item, XP, terrain or persistence mutations.
+// GH0–GH3 isolated candidate. No item, XP, terrain or persistence mutations.
 export const HARVEST_VERSION = 'harvest-activity-v1';
 const kinds = new Set(['fishing','foraging','excavation']);
 const token = v => typeof v === 'string' && v.length > 0 && v.length <= 160 && /^[A-Za-z0-9:_./-]+$/.test(v);
@@ -18,6 +18,8 @@ function validate(a,o) {
   if(o.eligible!==true || o.toolEligible!==true || o.available!==true) return 'ineligible';
   if(o.obstructed!==false || !Number.isFinite(o.distance) || o.distance<0 || o.distance>6) return 'reach-or-obstruction';
   if(a.kind==='fishing' && (o.water!==true || o.baitEligible!==true)) return 'not-fishable';
+  if(a.kind==='foraging' && (!['edible','herb','fungal'].includes(o.sourceClass) || o.harvestable!==true)) return 'not-forageable';
+  if(a.kind==='excavation' && (o.buried!==true || o.surveyed!==true || o.extractionAllowed!==true)) return 'not-excavatable';
   return null;
 }
 // One active action per instance; instances are session-local and not a
@@ -38,24 +40,44 @@ export function createHarvestActivity({observe,submit}={}) {
     if(o.revision!==active.revision) return 'stale-source';
     return null;
   }
+  function submitActive(outcome) {
+    const request=freeze({version:HARVEST_VERSION,world:active.world,profile:active.profile,actor:active.actor,attempt:active.attempt,source:active.source,kind:active.kind,cell:active.cell,expectedRevision:active.revision,outcome});
+    active=freeze({...active,stage:'submitted'});
+    let receipt;try{receipt=submit(request);}catch{return fail('owner-result-unknown');}
+    if(receipt?.status==='denied'&&binding(request,receipt)&&receipt.committed===false)return terminal('owner-denied');
+    return Object.freeze({ok:true,stage:'submitted',request});
+  }
   return Object.freeze({
     snapshot,
     start(a,now) {
       if(active) return fail('busy');
-      if(!validIdentity(a)||!timeOK(now)||a.kind!=='fishing'||!integer(a.biteDelayMs)||a.biteDelayMs<300||a.biteDelayMs>10000||now>Number.MAX_SAFE_INTEGER-12000) return fail('invalid-start');
+      if(!validIdentity(a)||!timeOK(now)||now>Number.MAX_SAFE_INTEGER-32000) return fail('invalid-start');
+      if(a.kind==='fishing' && (!integer(a.biteDelayMs)||a.biteDelayMs<300||a.biteDelayMs>10000))return fail('invalid-start');
       lastTime=now;
       const id=freeze({world:a.world,profile:a.profile,actor:a.actor,attempt:a.attempt,source:a.source,kind:a.kind,cell:a.cell});
       const o=read(id),error=validate(id,o);
       if(error) return fail(error);
-      active=freeze({...id,revision:o.revision,stage:'cast',biteAt:now+a.biteDelayMs,expiresAt:now+a.biteDelayMs+2000});
-      return Object.freeze({ok:true,stage:'cast'});
+      if(a.kind==='fishing') {
+        active=freeze({...id,revision:o.revision,stage:'cast',biteAt:now+a.biteDelayMs,expiresAt:now+a.biteDelayMs+2000});
+      } else {
+        // Timing is supplied by the observation owner, not the action caller.
+        if(!integer(o.durationMs)||o.durationMs<250||o.durationMs>30000)return fail('invalid-duration');
+        active=freeze({...id,revision:o.revision,stage:'working',startedAt:now,readyAt:now+o.durationMs,expiresAt:now+o.durationMs+2000});
+      }
+      return Object.freeze({ok:true,stage:active.stage});
     },
     advance(now) {
       if(active?.stage==='submitted')return fail('await-owner-recovery');
       const error=check(now);if(error)return terminal(error);
-      if(now>active.expiresAt)return terminal('missed-bite');
-      if(now>=active.biteAt)active=freeze({...active,stage:'bite'});
-      return Object.freeze({ok:true,stage:active.stage});
+      if(active.kind==='fishing'){
+        if(now>active.expiresAt)return terminal('missed-bite');
+        if(now>=active.biteAt)active=freeze({...active,stage:'bite'});
+        return Object.freeze({ok:true,stage:active.stage});
+      }
+      if(now>active.expiresAt)return terminal('work-expired');
+      if(now>=active.readyAt)active=freeze({...active,stage:'ready'});
+      const progress=Math.min(1,(now-active.startedAt)/(active.readyAt-active.startedAt));
+      return Object.freeze({ok:true,stage:active.stage,progress});
     },
     cancel() {
       if(!active)return fail('no-active-attempt');
@@ -64,18 +86,20 @@ export function createHarvestActivity({observe,submit}={}) {
     },
     reel(now) {
       if(active?.stage==='submitted')return fail('await-owner-recovery');
+      if(active && active.kind!=='fishing')return fail('wrong-action');
       const error=check(now);if(error)return terminal(error);
       if(now<active.biteAt)return terminal('early-reel');
       if(now>active.expiresAt)return terminal('missed-bite');
       if(active.stage!=='bite')return terminal('bite-not-observed');
-      const request=freeze({version:HARVEST_VERSION,world:active.world,profile:active.profile,actor:active.actor,attempt:active.attempt,source:active.source,kind:active.kind,cell:active.cell,expectedRevision:active.revision,outcome:'catch-request'});
-      active=freeze({...active,stage:'submitted'});
-      // Never auto-retry a potentially committed submission. No local award.
-      let receipt;try{receipt=submit(request);}catch{return fail('owner-result-unknown');}
-      if(receipt?.status==='denied'&&binding(request,receipt)&&receipt.committed===false)return terminal('owner-denied');
-      // Remain pending even on a response: only the durable owner can resolve
-      // it. An echoed fixture or arbitrary item identifier is not a catch.
-      return Object.freeze({ok:true,stage:'submitted',request});
+      return submitActive('catch-request');
+    },
+    finish(now) {
+      if(active?.stage==='submitted')return fail('await-owner-recovery');
+      if(active?.kind==='fishing')return fail('wrong-action');
+      const error=check(now);if(error)return terminal(error);
+      if(now>active.expiresAt)return terminal('work-expired');
+      if(now<active.readyAt||active.stage!=='ready')return fail('work-incomplete');
+      return submitActive(active.kind==='foraging'?'harvest-request':'extraction-request');
     }
   });
 }
