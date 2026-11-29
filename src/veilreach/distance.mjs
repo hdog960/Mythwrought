@@ -358,14 +358,15 @@ function* prepareAtlas(terrain,x,z,world,feet){
     // first useful upload. Start with the successful contour/detail split.
     const nearTiers=[[16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]];
     const fullForest=Math.max(island.rx,island.rz)<48&&count<selectionVertices*.75;
-    const monumentTiers=nearMonument?[[16,32,22],[16,40,22],[16,48,16],[16,48]]:
+    // Keep fine landing contours when a narrower transition band can pay for them.
+    const monumentTiers=nearMonument?[[16,32,22],[16,40,22],[16,48,22,12],[16,48,16],[16,48]]:
       [[8,12],[16,24],[16,32],[16,48]];
     const tiers=island.monumental?monumentTiers:
       adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
         distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
     const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
     for(const tier of tiers){
-      const [step,forestSpacing,detailRadius=0]=tier;
+      const [step,forestSpacing,detailRadius=0,transitionBand=24]=tier;
       // The coarsest contour for the foreground landmass can borrow from
       // the reserve. Never drop the whole island to protect secondary detail.
       const minimumMonument=island===nearbyMonument&&tier===tiers.at(-1);
@@ -379,7 +380,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
         if(!detailRadius)return step;
         const proximity=Math.hypot(cx*16+8-detailX,cz*16+8-detailZ);
         if(proximity<=detailRadius)return 4;
-        return proximity<=detailRadius+24?Math.min(8,step):step;
+        return proximity<=detailRadius+transitionBand?Math.min(8,step):step;
       }:undefined;
       for(const {cx,cz} of tiles){
         const modified=edits.has(cx+','+cz);

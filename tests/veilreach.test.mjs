@@ -136,7 +136,7 @@ test('the monumental landing approach follows physical surface contours at usefu
       .reduce((highest,face)=>Math.max(highest,face.y),-Infinity);
     close+=Number(Math.abs(visible-top-1)<=4);
   }
-  assert.ok(close>=90,`${close} of 121 sample roofs are within four blocks of the physical surface`);
+  assert.ok(close>=100,`${close} of 121 sample roofs are within four blocks of the physical surface`);
 });
 
 test('Veilreach v2 preserves the approaching Crown surface under atlas pressure',()=>{
