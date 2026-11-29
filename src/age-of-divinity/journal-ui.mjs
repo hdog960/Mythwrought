@@ -12,7 +12,10 @@ export function mountReligionJournal(container,{readJournal,onRequest,onClose,re
   if(!r?.active)return [];
   try{const rows=readActions(r.id);if(!Array.isArray(rows)||rows.length>32)return [];const seen=new Set(),out=[];
    for(const a of rows){if(!a||a.covenant!==r.id||!token(a.id)||!token(a.revision)||a.available!==true||seen.has(a.id))return [];seen.add(a.id);
-    if(a.kind==='prayer'&&r.prayer&&r.prayer.cooldownRemaining===0||a.kind==='offer'&&r.offering||a.kind==='reward'&&r.rewards.some(x=>x.id===a.id&&x.status==='eligible-pending-authority'))out.push({kind:a.kind,id:a.id,covenant:a.covenant,revision:a.revision});
+    if(a.kind==='offer'){
+     if(!r.offering||!token(a.itemId)||typeof a.itemName!=='string'||!a.itemName.trim()||a.itemName.length>96||!Number.isSafeInteger(a.quantity)||a.quantity!==r.offering.quantity||!Number.isSafeInteger(a.ownedQuantity)||a.ownedQuantity<a.quantity||!Number.isSafeInteger(a.quality)||a.quality<2||a.quality>3)continue;
+     out.push({kind:a.kind,id:a.id,covenant:a.covenant,revision:a.revision,itemId:a.itemId,itemName:a.itemName,quantity:a.quantity,ownedQuantity:a.ownedQuantity,quality:a.quality});
+    }else if(a.kind==='prayer'&&r.prayer&&r.prayer.cooldownRemaining===0||a.kind==='reward'&&r.rewards.some(x=>x.id===a.id&&x.status==='eligible-pending-authority'))out.push({kind:a.kind,id:a.id,covenant:a.covenant,revision:a.revision});
    }return out;
   }catch{return []}
  }
@@ -34,7 +37,7 @@ export function mountReligionJournal(container,{readJournal,onRequest,onClose,re
   if(r.blessings.length){detail.append(el('h4','Active blessings'));for(const b of r.blessings)detail.append(el('p',b.metric+' • '+(b.basisPoints/100)+'% proposed modifier'))}
   const caps=capabilities(r);
   if(r.prayer){detail.append(el('p',r.prayer.name+' • '+r.prayer.cooldownRemaining+'s cooldown'));for(const a of caps.filter(x=>x.kind==='prayer'))detail.append(action('Invoke '+r.prayer.name,a))}
-  if(r.offering){detail.append(el('p','Offering: '+r.offering.quantity+' '+r.offering.category));for(const a of caps.filter(x=>x.kind==='offer'))detail.append(action('Offer '+r.offering.quantity+' '+r.offering.category,a))}
+  if(r.offering){detail.append(el('p','Offering: '+r.offering.quantity+' '+r.offering.category));for(const a of caps.filter(x=>x.kind==='offer'))detail.append(action('Offer '+a.quantity+' × '+a.itemName+' ('+a.itemId+', quality '+a.quality+', owned '+a.ownedQuantity+')',a))}
   detail.append(el('h4','Sacred trial'),el('p',r.trial.status==='unmapped'?'No verified trial available':r.trial.status+' '+r.trial.progress+'/'+r.trial.target),el('h4','Covenant rewards'));
   for(const reward of r.rewards){detail.append(el('p',reward.name+' • '+reward.rank+' • '+reward.status));const a=caps.find(x=>x.kind==='reward'&&x.id===reward.id);if(a)detail.append(action('Claim '+reward.name,a))}
   body.append(detail);
