@@ -6,8 +6,25 @@ export function dungeonModelAuthors(species){
   result[c.id]=box=>{for(const [x,y,z,w,h,d,color,joint=0,tilt=0,taper=1] of parts)box(x*c.radius,y*c.height,z*c.radius,w*c.radius,h*c.height,d*c.radius,color,joint,tilt,taper);};
  }return Object.freeze(result);
 }
+// Supercover of the center-to-center horizontal path at the emitted hit
+// height. At exact corner crossings both touching cells must be known AIR.
+// Existing ability reach, height, timing and owner admission stay unchanged.
+function unobstructedHit(origin,target,read){
+ let [x,,z]=origin;const [tx,y,tz]=target,dx=tx-x,dz=tz-z,ax=Math.abs(dx),az=Math.abs(dz),sx=Math.sign(dx),sz=Math.sign(dz);
+ let ix=0,iz=0;
+ while(ix<ax||iz<az){
+  const a=(2*ix+1)*az,b=(2*iz+1)*ax;
+  if(ix<ax&&iz<az&&a===b){
+   if(read(x+sx,y,z)!==0||read(x,y,z+sz)!==0)return false;
+   x+=sx;z+=sz;ix++;iz++;
+  }else if(ix<ax&&(iz===az||a<b)){x+=sx;ix++;}
+  else{z+=sz;iz++;}
+  if(read(x,y,z)!==0)return false;
+ }
+ return true;
+}
 export function creatureHazard(spec,obs,read,revision){
- if(!spec||!obs||obs.speciesId!==spec.id||obs.ability!==spec.ability||obs.phase!=="strike"||typeof obs.actorId!=="string"||!obs.actorId||typeof obs.actionId!=="string"||!obs.actionId||!Number.isSafeInteger(obs.tick)||obs.tick<0||typeof obs.revision!=="string"||!obs.revision||revision()!==obs.revision||!Array.isArray(obs.origin)||obs.origin.length!==3||!obs.origin.every(Number.isSafeInteger)||![[1,0],[-1,0],[0,1],[0,-1]].some(a=>a.every((n,i)=>n===obs.facing?.[i])))return null;
+ if(typeof read!=="function"||typeof revision!=="function"||!spec||!obs||obs.speciesId!==spec.id||obs.ability!==spec.ability||obs.phase!=="strike"||typeof obs.actorId!=="string"||!obs.actorId||typeof obs.actionId!=="string"||!obs.actionId||!Number.isSafeInteger(obs.tick)||obs.tick<0||typeof obs.revision!=="string"||!obs.revision||revision()!==obs.revision||!Array.isArray(obs.origin)||obs.origin.length!==3||!obs.origin.every(Number.isSafeInteger)||obs.origin.some(n=>Math.abs(n)>Number.MAX_SAFE_INTEGER-8)||obs.origin[1]< -210||obs.origin[1]>256||!Array.isArray(obs.facing)||obs.facing.length!==2||![[1,0],[-1,0],[0,1],[0,-1]].some(a=>a.every((n,i)=>n===obs.facing?.[i])))return null;
  const [x,y,z]=obs.origin,[dx,dz]=obs.facing,cells=[],seen=new Set();
  const add=(a,b,c)=>{const p=[a,b,c],key=p.join(",");if(!seen.has(key)){seen.add(key);cells.push(Object.freeze(p));}};
  if(spec.ability==="guarded-lunge"||spec.ability==="low-pounce"){
@@ -53,6 +70,7 @@ export function creatureHazard(spec,obs,read,revision){
  }else if(spec.ability==="silk-field"){
   for(let i=1;i<=3;i++)for(let lane=-1;lane<=1;lane++){let clear=true;for(let j=1;j<=i;j++)if(read(x+dx*j-dz*lane,y,z+dz*j+dx*lane)!==0){clear=false;break;}if(clear)add(x+dx*i-dz*lane,y,z+dz*i+dx*lane);}
  }else return null;
- if(!cells.length||revision()!==obs.revision)return null;
- return Object.freeze({actorId:obs.actorId,actionId:obs.actionId,ability:spec.ability,revision:obs.revision,tick:obs.tick,cells:Object.freeze(cells)});
+ const visible=cells.filter(p=>p[1]>= -210&&p[1]<=256&&unobstructedHit(obs.origin,p,read));
+ if(!visible.length||revision()!==obs.revision)return null;
+ return Object.freeze({actorId:obs.actorId,actionId:obs.actionId,ability:spec.ability,revision:obs.revision,tick:obs.tick,cells:Object.freeze(visible)});
 }
