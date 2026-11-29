@@ -5,13 +5,13 @@ export function mountReligionJournal(container,{readJournal,onRequest,onClose}){
  const doc=container.ownerDocument,root=doc.createElement("section");
  root.className="divinity-journal";root.setAttribute("aria-label","Religion journal");
  const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
- const header=el("header",undefined,"divinity-heading"),title=el("h2","The Age of Divinity"),close=el("button","Close");close.type="button";close.onclick=onClose;header.append(title,close);
+ const header=el("header",undefined,"divinity-heading"),title=el("h2","The Age of Divinity"),close=el("button","Close");close.type="button";close.onclick=()=>{if(!disposed)onClose()};header.append(title,close);
  const body=el("div",undefined,"divinity-scroll");root.append(header,body);container.append(root);
- let selected=null,pending=false;
- async function request(kind,id){if(pending)return;pending=true;refresh();try{await onRequest({kind,id})}finally{pending=false;refresh()}}
+ let selected=null,pending=false,disposed=false,message='';
+ async function request(kind,id){if(pending||disposed)return;pending=true;message='';refresh();try{const result=await onRequest({kind,id});message=result?.ok===true?'Request accepted.':'Request denied. No change assumed.'}catch{message='Request unavailable. Try again.'}finally{pending=false;if(!disposed)refresh()}}
  function action(label,kind,id){const b=el("button",label);b.type="button";b.disabled=pending;b.onclick=()=>void request(kind,id).catch(()=>{});return b}
  function refresh(){
-  const j=readJournal();body.replaceChildren();body.append(el("p",j.unaffiliated?"Unaffiliated":"One active covenant"),el("p",j.undiscovered+" undiscovered faiths"),el("p",j.rollingDevotionRemaining+" devotion available in rolling window"));
+  if(disposed)return;body.replaceChildren();root.setAttribute('aria-busy',String(pending));const status=el('p',pending?'Request pending…':message);status.setAttribute('role','status');status.setAttribute('aria-live','polite');body.append(status);let j;try{j=readJournal();if(!j||!Array.isArray(j.rows))throw Error('invalid journal')}catch{body.append(el('p','Religion journal unavailable.'));return}body.append(el("p",j.unaffiliated?"Unaffiliated":"One active covenant"),el("p",j.undiscovered+" undiscovered faiths"),el("p",j.rollingDevotionRemaining+" devotion available in rolling window"));
   const nav=el("nav",undefined,"divinity-faiths");
   if(!j.rows.some(r=>r.id===selected))selected=j.rows.find(r=>r.active)?.id??j.rows[0]?.id??null;
   for(const r of j.rows){const b=el("button",r.name+(r.active?" • Active":""));b.type="button";b.setAttribute("aria-pressed",String(r.id===selected));b.onclick=()=>{selected=r.id;refresh()};nav.append(b)}
@@ -25,5 +25,5 @@ export function mountReligionJournal(container,{readJournal,onRequest,onClose}){
   for(const reward of r.rewards)detail.append(el("p",reward.name+" • "+reward.rank+" • "+reward.status));
   body.append(detail);
  }
- refresh();return {refresh,destroy(){root.remove()}};
+ refresh();return {refresh,destroy(){disposed=true;root.remove()}};
 }
