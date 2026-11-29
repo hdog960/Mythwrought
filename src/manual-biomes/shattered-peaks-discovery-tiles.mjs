@@ -1,5 +1,6 @@
 // Sparse, resumable surveys of the existing mountain source.
 import { surveyBrokenStair } from './shattered-peaks-broken-stair.mjs';
+import { surveyFrozenCascade } from './shattered-peaks-frozen-cascade.mjs';
 import { surveyEmeraldEye } from './shattered-peaks-skywater.mjs';
 import { planMountainSubregionAt } from './shattered-peaks-subregions.mjs';
 
@@ -10,6 +11,8 @@ const families = [
     variants: [0, 1, 2, 3].map(turn => ({ turn })) }
 ];
 const byRegion = new Map(families.map(recipe => [recipe.region, recipe]));
+const cascade = { name: 'The Frozen Cascade', survey: surveyFrozenCascade,
+  variants: [0, 1, 2, 3].map(turn => ({ turn })) };
 const variantsPerSite = Math.max(...families.map(recipe => recipe.variants.length));
 const size = 128, margin = 3, width = size - margin * 2, maxProbes = 8192;
 
@@ -19,12 +22,12 @@ function tileHash(seed, tx, tz) {
   return (hash ^ (hash >>> 16)) >>> 0;
 }
 
-export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32 } = {}) {
+export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, version = 1 } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78000 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 64 || typeof world?.terraceSourceVersion !== 'string' ||
+      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
       world.edits.size) throw TypeError('Expected an unedited mountain source and bounded tile survey');
   const roll = tileHash(world.seed, tx, tz);
-  const identity = ['shattered-peaks-discovery-tile-v1', world.terraceSourceVersion, world.seed, tx, tz].join(':');
+  const identity = [`shattered-peaks-discovery-tile-v${version}`, world.terraceSourceVersion, world.seed, tx, tz].join(':');
   const start = cursor?.next ?? 0;
   const assigned = ((roll >>> 20) & 3) === 0;
   if (cursor && (!assigned || cursor.identity !== identity || !Number.isInteger(start) || start < 1 || start >= maxProbes)) {
@@ -38,14 +41,16 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
     // A coprime stride visits each interior coordinate once.
     const index = (roll + slot * 191) % (width * width);
     const x = tx * size + margin + index % width, z = tz * size + margin + Math.floor(index / width);
-    const recipe = byRegion.get(planMountainSubregionAt(x, z, world.seed));
+    const region = planMountainSubregionAt(x, z, world.seed);
+    const frozen = version === 2 && (region === 'crown-peaks' || (region === 'broken-ridges' && (roll & 1) === 1));
+    const recipe = frozen ? cascade : byRegion.get(region);
     const variant = recipe?.variants[(probe + (roll >>> 13)) % variantsPerSite];
     if (!variant) continue;
     const discovery = recipe.survey(world, { x, z, ...variant });
     if (!discovery) continue;
     const cells = [...discovery.cells, ...(discovery.cuts ?? []), ...(discovery.sill ?? []), ...(discovery.footings ?? [])];
     if (!cells.every(([x, , z]) => inside(x, z)) ||
-      !(discovery.route ?? []).every(({ x, z }) => inside(x, z)) ||
+      !(discovery.route ?? []).every(point => Array.isArray(point) ? inside(point[0], point[2]) : inside(point.x, point.z)) ||
       !(discovery.shores ?? []).every(([x, z]) => inside(x, z))) continue;
     return { state: 'admitted', family: recipe.name, identity, probes: probe - start + 1, discovery, cursor: null };
   }

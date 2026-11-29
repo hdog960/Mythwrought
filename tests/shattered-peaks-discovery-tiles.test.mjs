@@ -4,10 +4,10 @@ import { BLOCK } from '../src/voxel.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { surveyShatteredPeaksDiscoveryTile } from '../src/manual-biomes/shattered-peaks-discovery-tiles.mjs';
 
-function scan(world, tx, tz, limit) {
+function scan(world, tx, tz, limit, version = 1) {
   let cursor = null, probes = 0;
   for (;;) {
-    const result = surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor, limit });
+    const result = surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor, limit, version });
     assert.ok(result.probes >= 0 && result.probes <= limit);
     probes += result.probes;
     if (result.state !== 'pending') return { ...result, probes };
@@ -51,4 +51,25 @@ test('mountain discoveries select their native subregions and repeat across work
   assert.ok(world.set(0, 19, 0, BLOCK.WOOD) && world.edits.size === 1);
   assert.throws(() => surveyShatteredPeaksDiscoveryTile(world, -4, 0), /unedited/);
   console.log('SHATTERED PEAKS DISCOVERY TILES ' + JSON.stringify({ placed, unassigned, sampled: 49 }));
+});
+
+test('the version 2 atlas reproduces frozen cascades on signed seeds and rejects a version 1 cursor', () => {
+  for (const [seed, tx, tz, origin, probes] of [
+    [-743, -6, -2, [-661, 46, -143], 205], [10301, -5, -1, [-528, 81, -103], 19]
+  ]) {
+    const world = new ShatteredPeaksStrataWorld(seed), first = scan(world, tx, tz, 7, 2);
+    assert.equal(first.family, 'The Frozen Cascade');
+    assert.deepEqual(first.discovery.origin, origin);
+    assert.equal(first.probes, probes);
+    assert.deepEqual(first, scan(new ShatteredPeaksStrataWorld(seed), tx, tz, 64, 2));
+    const { cells, footings, route } = first.discovery;
+    for (const [x, , z] of [...cells, ...footings, ...route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const prior = surveyShatteredPeaksDiscoveryTile(world, tx, tz, { limit: 1 });
+    assert.ok(prior.cursor);
+    assert.throws(() => surveyShatteredPeaksDiscoveryTile(world, tx, tz, { version: 2, cursor: prior.cursor }), /Stale/);
+    assert.equal(world.edits.size, 0);
+  }
 });
