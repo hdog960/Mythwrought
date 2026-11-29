@@ -92,3 +92,18 @@ export function compileSecretProgression(graph,base,furnished,binding){
  }
  return Object.freeze({rows,proposal,reflect,restore,operationId:id=>{const row=byId.get(id);if(!row)throw Error("unknown secret");return operationId(row);}});
 }
+
+// A historical solved bit is not proof of a committed puzzle outcome.
+// This is a read-only owner receipt adapter; existing detached preview and
+// schema-1 state are unchanged. Ordinary edits after completion are allowed.
+export function restorePuzzleSolutions(graph,base,furnished,raw,binding,lookup,verify){
+ if(binding?.identity?.dungeonId!==graph.dungeonId||binding.identity.layoutDigest!==graph.digest||base.layoutDigest!==graph.digest||typeof lookup!=="function"||typeof verify!=="function")throw Error("puzzle recovery authority");
+ const identity=binding.identity,s=validateDungeonState(raw,identity,binding.catalog),byId=new Map(puzzleCatalog(base,furnished).map(p=>[p.id,p])),reachable=reachableRooms(graph,s.openDoors);
+ for(const id of s.solvedPuzzles){
+  const spec=byId.get(id),rec=lookup(identity,id),p=rec?.progress;
+  if(!spec||!s.discovered.includes(spec.roomId)||!reachable.has(spec.roomId)||!rec||rec.puzzleId!==id||rec.status!=="committed"||typeof rec.receiptId!=="string"||!rec.receiptId||rec.receiptId.length>160||!rec.identity||Object.keys(rec.identity).length!==Object.keys(identity).length||Object.keys(identity).some(k=>rec.identity[k]!==identity[k])||!p||Object.keys(p).length!==5||p.id!==id||p.solved!==true||!Number.isSafeInteger(p.revision)||p.revision<1||!Array.isArray(p.dials)||p.dials.length!==4||p.dials.some(n=>!Number.isInteger(n)||n<0||n>3))throw Error("unverified puzzle outcome");
+  if(spec.kind==="rune-sequence"?(p.step!==4||p.revision<4||p.dials.some(n=>n!==0)):p.step!==0||(spec.kind==="weighted-pedestals"?p.dials.some(n=>n!==0):p.dials.some((n,i)=>n!==spec.target[i])))throw Error("invalid solved puzzle");
+  if(verify(rec,identity)!==true)throw Error("unverified puzzle receipt");
+ }
+ return s;
+}

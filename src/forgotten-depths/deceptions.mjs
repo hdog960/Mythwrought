@@ -77,3 +77,20 @@ export function restoreDeceptionWithReceipt(s,bytes,lookup,verify){
  if(!rec||rec.id!==operationId||rec.actorId!==actorId||rec.speciesId!==s.speciesId||rec.status!=="committed"||typeof rec.receiptId!=="string"||!rec.receiptId||rec.receiptId.length>160||verify(rec,s.identity)!==true)throw Error("unverified restored actor admission");
  return state;
 }
+
+// The door operation serial can precede the actor serial after a rejected
+// admission. The owner must look up its canonical committed door receipt by
+// stable deception identity, not infer it from the latest actor serial.
+export function restoreAmbushWithReceipts(s,bytes,lookupDoor,lookupActor,read,ownership,revision,verify){
+ if(s?.kind!=="ambush-door")throw Error("ambush recovery kind");
+ const state=restoreDeception(s,bytes);
+ if(!["ready-actor","pending-actor","spent"].includes(state.phase))return state;
+ if(typeof lookupDoor!=="function"||typeof read!=="function"||typeof ownership!=="function"||typeof revision!=="function"||typeof verify!=="function")throw Error("missing ambush recovery authority");
+ const start=revision(),rec=lookupDoor(s.identity,s.id);
+ if(typeof start!=="string"||!start||!rec||typeof rec.id!=="string"||rec.status!=="committed"||typeof rec.receiptId!=="string"||!rec.receiptId||rec.receiptId.length>160||!Number.isSafeInteger(rec.tick)||rec.tick<0||rec.tick>state.tick||JSON.stringify(rec.remove)!==JSON.stringify(s.door))throw Error("unverified ambush door");
+ let key;try{key=JSON.parse(rec.id)}catch{throw Error("invalid door identity")}
+ if(!Array.isArray(key)||key.length!==4||!Number.isSafeInteger(key[2])||key[2]<1||key[2]>state.serial||rec.id!==JSON.stringify([s.identity,s.id,key[2],"door"])||verify(rec,s.identity)!==true||s.door.some(p=>read(...p)!==0||ownership(...p)!=="unmodified-air"))throw Error("unverified ambush door");
+ const actor=restoreDeceptionWithReceipt(s,bytes,lookupActor,verify);
+ if(revision()!==start)throw Error("stale ambush recovery");
+ return actor;
+}
