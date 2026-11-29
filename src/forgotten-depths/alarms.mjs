@@ -12,14 +12,27 @@ export function alarmCatalog(base,furnished){
 
 export function initialAlarm(spec){return Object.freeze({id:spec.id,phase:"ready",tick:-1,until:0,serial:0});}
 
+function validateAlarm(spec,state){
+ const fields=["id","phase","tick","until","serial"];
+ if(!spec||!state||Object.keys(state).length!==fields.length||fields.some(k=>!Object.hasOwn(state,k))||state.id!==spec.id||!["ready","warning","cooldown"].includes(state.phase)||!Number.isSafeInteger(state.tick)||state.tick< -1||!Number.isSafeInteger(state.until)||state.until<0||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("alarm state");
+ const {phase,tick,until,serial}=state;
+ if(phase==="ready"?until!==0:serial<1||tick<0||until<=tick||until-tick>(phase==="warning"?spec.warning:spec.cooldown))throw Error("alarm clock");
+ if(tick===-1&&(phase!=="ready"||serial!==0))throw Error("alarm phase");
+ return Object.freeze({...state});
+}
+const binding=spec=>JSON.stringify([spec.dungeonId,spec.layoutDigest,spec.id,spec.plates,spec.warning,spec.cooldown]);
+export function encodeAlarmCheckpoint(spec,state){const bytes=JSON.stringify({binding:binding(spec),state:validateAlarm(spec,state)});if(bytes.length>4096)throw Error("alarm checkpoint size");return bytes;}
+export function restoreAlarm(spec,bytes){if(typeof bytes!=="string"||bytes.length>4096)throw Error("alarm checkpoint size");const raw=JSON.parse(bytes);if(!raw||Object.keys(raw).length!==2||raw.binding!==binding(spec))throw Error("alarm checkpoint binding");return validateAlarm(spec,raw.state);}
 export function advanceAlarm(spec,state,obs,read,revision,verify){
  const none=reason=>Object.freeze({state,reason,cue:null,alert:null});
- if(!spec||!state||state.id!==spec.id||!["ready","warning","cooldown"].includes(state.phase)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("alarm state");
+ validateAlarm(spec,state);
  if(!obs||obs.id!==spec.id||obs.dungeonId!==spec.dungeonId||obs.layoutDigest!==spec.layoutDigest||!Number.isSafeInteger(obs.tick)||obs.tick<=state.tick||obs.tick<0||obs.tick>Number.MAX_SAFE_INTEGER-1000||typeof obs.revision!=="string"||!obs.revision||typeof read!=="function"||typeof revision!=="function"||revision()!==obs.revision||typeof verify!=="function"||verify(obs)!==true)return none("unverified");
  if(obs.body!==null&&(!Array.isArray(obs.body)||obs.body.length!==6||!obs.body.every(Number.isFinite)||obs.body.slice(0,3).some((n,i)=>n>=obs.body[i+3])))return none("invalid-body");
  let {phase,until,serial}=state,cue=null,alert=null,reason="idle";
  const out=()=>revision()!==obs.revision?none("stale"):Object.freeze({state:Object.freeze({id:spec.id,phase,until,serial,tick:obs.tick}),reason,cue,alert});
  const usable=spec.plates.every(p=>read(...p)===0&&[3,8].includes(read(p[0],p[1]-1,p[2])));
+ // Cover cancels a warning, but cannot erase a previously emitted alert's cooldown.
+ if(phase==="cooldown"&&obs.tick<until){reason="cooldown";return out();}
  if(!usable){phase="ready";until=0;reason="covered-or-unknown";return out();}
  if(phase==="warning"&&obs.tick>=until){
   if(obs.tick===until){alert=Object.freeze({id:`${spec.dungeonId}/${spec.layoutDigest}/${spec.id}:${serial}`,roomId:spec.roomId,sourceRevision:obs.revision,tick:obs.tick,kind:"attention-request"});reason="owner-review";}
