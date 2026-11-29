@@ -5,7 +5,7 @@ async function tests(assert){
  class Node{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.events={};this.textContent="";}setAttribute(){}append(...ns){for(const n of ns){n.parent=this;this.children.push(n);}}replaceChildren(){this.children=[];}addEventListener(k,v){this.events[k]=v;}remove(){this.parent.children=this.parent.children.filter(n=>n!==this);}}
  const doc={createElement:t=>new Node(t,doc)},root=new Node("root",doc);
  let submitted=0,closed=0,allow=true;
- const ui=mountCommercePanel(root,{readOffers:()=>({ok:true,rows:[{offerId:"fixture:offer",label:"Controlled offer"}]}),requestQuote:()=>allow?{ok:true,quoteId:"fixture:q",totalUnits:12,currencyLabel:"fixture units"}:{ok:false},submitTrade:async q=>{submitted++;return {committed:q.quoteId==="fixture:q"}},onClose:()=>closed++});
+ const ui=mountCommercePanel(root,{readOffers:()=>({ok:true,rows:[{offerId:"fixture:offer",label:"Controlled offer"}]}),requestQuote:()=>allow?{ok:true,quoteId:"fixture:q",totalUnits:12,currencyLabel:"fixture units"}:{ok:false},readPending:()=>({ok:true,attempt:null}),recoverTrade:async()=>({verified:false}),submitTrade:async q=>{submitted++;return {committed:q.quoteId==="fixture:q"}},onClose:()=>closed++});
  const [title,close,body,status,confirm]=root.children[0].children;
  assert(title.textContent==="Commerce","mount");
  await confirm.events.click();assert(submitted===0,"no quote no trade");
