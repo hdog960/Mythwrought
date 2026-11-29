@@ -23,7 +23,8 @@ export function routeAdventureReceipt(scope,receipt,runs,host){
  "biome-observed":["v6-surface-biome","biome-discovered"],
  "landmark-observed":["legacy-voxel-landmark","landmark-discovered"],
  "harvest-settled":[["fishing","foraging","excavation"],"harvest-settled"],
- "hunt-settled":["natural-wildlife","hunt-settled"]};
+ "hunt-settled":["natural-wildlife","hunt-settled"],
+ "dungeon-boss-settled":["dungeon-boss","dungeon-boss-settled"]};
  if(!Object.hasOwn(mappings,receipt.kind))return fail("unknown-source");
  const [allowed,kind]=mappings[receipt.kind];
  if(!(Array.isArray(allowed)?allowed.includes(receipt.sourceType):allowed===receipt.sourceType))return fail("wrong-source");
