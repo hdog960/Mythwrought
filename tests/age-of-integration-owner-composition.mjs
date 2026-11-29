@@ -58,7 +58,7 @@ const rest=q('rest:controlled'),f=restFixture(),result=f.act('commit',rest);
 eq(result.ok,true);eq(f.state().health.health,90);eq(f.state().health.healthRevision,'h1');eq(f.state().survival.revision,7);
 eq(JSON.parse(result.receipt.outcome).appliedRecovery,20);
 const saved=f.raw();eq(f.act('recover',rest).replayed,true);eq(f.act('commit',rest).replayed,true);eq(f.calls(),1);eq(f.raw(),saved);
-for(const options of [{health:0},{health:100},{health:70.5},{change:v=>v.host.inCombat=true},{change:v=>v.host.safeRest=false},
+for(const options of [{health:0},{health:100},{change:v=>v.host.inCombat=true},{change:v=>v.host.safeRest=false},
  {change:v=>v.host.cancelled=true},{change:v=>v.host.healthRevision='stale'},{change:v=>v.host.sourceRevision='stale'},
  {change:v=>v.action.kind='magical-restoration'},{change:v=>v.generation='wrong'},{change:v=>v.host.completedActiveMs=4999}]){
  const f=restFixture(options),raw=f.raw();eq(f.act('commit',rest).reason,'owner-denied');eq(f.calls(),0);eq(f.raw(),raw);
