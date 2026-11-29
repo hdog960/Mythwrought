@@ -187,6 +187,13 @@ export class MobEngine {
     const mob = this.#entities.get(id);
     if (!mob || !transitions[mob.state].includes(state) ||
         (state === 'removed' && mob.important)) return false;
+    // Encounter identities may sleep without a lease; wake and retirement require
+    // their compiled owner. Never treat ordinary ecology removal as defeat.
+    if(mob.encounter===true && (state==='removed'||(mob.state==='dormant'&&state==='idle'))){
+      try{if(this.#encounterAuthority?.lifecycle?.(snapshot(mob),state)!==true)return false;}
+      catch{return false;}
+      if(this.#entities.get(id)!==mob)return false;
+    }
     const wasAwake = awake.has(mob.state);
     const willBeAwake = awake.has(state);
     if (willBeAwake && !wasAwake && !this.#canWake(mob, false)) return false;
@@ -203,13 +210,13 @@ export class MobEngine {
     if (!mob || !awake.has(mob.state) || !Number.isFinite(amount) || amount <= 0) return false;
     mob.health = Math.max(0, mob.health - amount);
     this.#emit({ type: 'hurt', id, health: mob.health });
-    if (!mob.health) this.transition(id, recoverable || mob.important ? 'downed' : 'removed');
+    if (!mob.health) this.transition(id, recoverable || mob.important || mob.encounter===true ? 'downed' : 'removed');
     return true;
   }
 
   recover(id, fraction = .5) {
     const mob = this.#entities.get(id);
-    if (mob?.state !== 'downed' || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1 ||
+    if (mob?.encounter===true || mob?.state !== 'downed' || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1 ||
         !this.#canWake(mob, true))
       return false;
     mob.health = mob.species.combat.health * fraction;

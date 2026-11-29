@@ -18,6 +18,7 @@ export function createDungeonEncounterAuthority({scope,encounters,arena,readLeas
  if(!keys.slice(0,4).every(k=>p[k]===scope[k])||p.actorId!==prefix+p.id+':boss'||!FD_BOSSES.some(b=>b.id===p.type.id)||allowed.has(p.actorId))throw Error('Invalid compiled boss');
  allowed.set(p.actorId,{row:{id:p.id,roomId:p.roomId},modelId:p.type.id,sockets:[p.center],boss:true});
  const lease=()=>{const l=readLease();return l?.authorized===true&&l.active===true&&keys.every(k=>l[k]===identity[k])&&l.revision===readRevision()?l:null;};
+ const sameLease=(l,n)=>!!l&&!!n&&l.revision===n.revision&&l.roomId===n.roomId&&same(l.player,n.player);
  const profile=(id,modelId)=>{
   const a=allowed.get(id),d=roster.get(modelId);
   if(!a||a.modelId!==modelId||!d)return null;
@@ -37,10 +38,34 @@ export function createDungeonEncounterAuthority({scope,encounters,arena,readLeas
    const obs={...identity,revision:l.revision,roomId:l.roomId,player:l.player,live:counts.total,awake:counts.awake,existingIds:all.map(m=>m.id),occupied};
    const state=readState(),result=a.boss?arena.admission(state,obs,readCell,readRevision):encounters.propose(state,obs,readCell,readRevision);
    const requests=a.boss?[result.request]:result.requests;
-   return Array.isArray(requests)&&requests.some(r=>r?.id===q.id&&(r.speciesId??r.archetype)===q.modelId&&same(r.center,q.center)&&(r.sourceRevision??r.revision)===q.revision)&&!!lease()&&readTerminal(q.id,a.row.id)===false;
+   return Array.isArray(requests)&&requests.some(r=>r?.id===q.id&&(r.speciesId??r.archetype)===q.modelId&&same(r.center,q.center)&&(r.sourceRevision??r.revision)===q.revision)&&sameLease(l,lease())&&readTerminal(q.id,a.row.id)===false&&sameLease(l,lease());
   }catch{return false;}
  };
- const restore=row=>{try{const a=allowed.get(row.id);return !!lease()&&!!a&&!!profile(row.id,row.species)&&readTerminal(row.id,a.row.id)===false&&a.sockets.some(p=>same(p,row.origin))&&verifyRestore(row,identity)===true&&!!lease();}catch{return false;}};
+ const restore=row=>{try{const l=lease(),a=allowed.get(row.id);return !!l&&!!a&&!!profile(row.id,row.species)&&readTerminal(row.id,a.row.id)===false&&a.sockets.some(p=>same(p,row.origin))&&verifyRestore(row,identity)===true&&sameLease(l,lease())&&readTerminal(row.id,a.row.id)===false&&sameLease(l,lease());}catch{return false;}};
+ // Terminal truth comes from the owner's committed receipt reader, not the
+ // creature's health or a local defeat flag. No receipt store is created here.
+ const lifecycle=(mob,next)=>{
+  try{
+   const l=lease(),a=allowed.get(mob.id);
+   if(!l||!a||mob.encounter!==true||mob.species.id!==a.modelId)return false;
+   if(next==='removed')return mob.state==='downed'&&mob.health===0&&readTerminal(mob.id,a.row.id)===true&&sameLease(l,lease());
+   if(next!=='idle'||mob.state!=='dormant'||l.roomId!==a.row.roomId||readTerminal(mob.id,a.row.id)!==false||l.residentAt?.(mob.position)!==true)return false;
+   return sameLease(l,lease());
+  }catch{return false;}
+ };
+ const reconcile=()=>{
+  const engine=readEngine();if(!engine)return 0;let changed=0;
+  for(const mob of engine.all()){
+   if(mob.encounter!==true||!allowed.has(mob.id))continue;
+   if(mob.state==='downed'){if(lifecycle(mob,'removed')&&engine.transition(mob.id,'removed'))changed++;continue;}
+   if(mob.state==='dormant'){if(lifecycle(mob,'idle')&&engine.transition(mob.id,'idle'))changed++;continue;}
+   const l=lease(),a=allowed.get(mob.id);
+   if(!l||l.roomId!==a.row.roomId||l.residentAt?.(mob.position)!==true||readTerminal(mob.id,a.row.id)!==false||!sameLease(l,lease())){
+    if(engine.transition(mob.id,'dormant'))changed++;
+   }
+  }
+  return changed;
+ };
  const readOwnerFrame=()=>{
   const l=lease();if(!l)return null;
   const engine=readEngine();if(!engine)return null;
@@ -52,7 +77,7 @@ export function createDungeonEncounterAuthority({scope,encounters,arena,readLeas
    if(m.state!=='dormant'&&!resident)continue;
    actors.push({id:m.id,encounterId:a.row.id,modelId:a.modelId,revision:l.revision,admitted:true,resident,position:m.position,velocity:m.velocity,yaw:m.yaw,state:m.state,visual:readVisual(m.id)});
   }
-  return lease()?{...identity,authorized:true,active:true,revision:l.revision,actors}:null;
+  return sameLease(l,lease())?{...identity,authorized:true,active:true,revision:l.revision,actors}:null;
  };
- return Object.freeze({profile,authorize,restore,readOwnerFrame});
+ return Object.freeze({profile,authorize,restore,readOwnerFrame,lifecycle,reconcile});
 }
