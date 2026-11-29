@@ -17,9 +17,11 @@ const physicsRelease = process.argv.includes('--physics-release');
 const latestContent = physicsRelease || process.argv.includes('--latest-content');
 const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
 const installedCandidate = process.argv.includes('--installed-candidate');
-const candidateGameplay = installedCandidate || process.argv.includes('--candidate-gameplay');
+const wildsScenery = process.argv.includes('--wilds-scenery');
+const candidateGameplay = installedCandidate || wildsScenery || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
+assert.ok(!wildsScenery || physicsRelease, 'Combined Wilds scenery requires the released scenery residency contract');
 const pins = physicsRelease ? physicsCompositionPins : latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -85,8 +87,10 @@ async function openOrdinaryWorld(seed) {
     const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
+    if (wildsScenery) content.features.wildsScenery = 'mythwrought-wa-wilds-proof-' +
+      createHash('sha256').update(JSON.stringify(pins)).digest('hex').slice(0, 12);
     const { fixture, conflicts } = openCompositionReader({ ...readerOptions, cuts: content.cuts, features: content.features });
-    return { current, content, fixture, conflicts, world: new Pack2LiveWorld(fixture) };
+    return { current, content, surfaces, fixture, conflicts, world: new Pack2LiveWorld(fixture) };
   }
   const portal = cave.surveyCrossRegionGallery(caveSource, { rx: -2, rz: -1, axis: 'x', level: 2, reach: 8,
     originalProtected, followBearing: true });
@@ -196,9 +200,14 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
     const scenes = witnesses.map((witness, index) => ({ ...witness, region: browserRegions[witness.region], camera: points[index][2],
       ...(surfaceApproachVistas && witness.key.startsWith('sky:') ? { requiredUpper: witness.key } : {}) }));
     const cuts = content?.cuts ?? portal.cuts;
+    let sceneryTarget;
+    if (wildsScenery) {
+      const { findWildsSceneryTarget } = await import('./candidate-scenery-replay.mjs');
+      sceneryTarget = await findWildsSceneryTarget(load, world, surfaces.surfaceSources.enchanted.candidate, content.features.wildsScenery, V);
+    }
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
       features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal,
-      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content) : null, installedCandidate });
+      gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content) : null, installedCandidate, sceneryTarget });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }
@@ -206,6 +215,7 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
       ({ region, owners, upperOwners, upperBytes, error }));
     if (browser.admission) report.stockMenuRehearsal = browser.admission;
     if (browser.gameplay) report.candidateGameplay = browser.gameplay;
+    if (browser.scenery) report.candidateScenery = browser.scenery;
     if (browser.installation) report.candidateInstallation = browser.installation;
   }
   worlds.push(report);

@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { rehearseCandidateGameplay } from './candidate-gameplay-replay.mjs';
 
 export async function rehearseInstalledCandidate({ browser, url, release, requested, switchShell, cutOrigin,
-  rehearsal, targets, V, seed, errors, buildFingerprint }) {
+  rehearsal, targets, V, seed, errors, buildFingerprint, sceneryTarget }) {
   assert.equal(new URL(url).hostname, '127.0.0.1');
   const [index, originalWorker] = await Promise.all(['index.html', 'sw-m5.js'].map(file => readFile(resolve(release, file), 'utf8')));
   const tag = index.match(/data-mw-release="([^"]+)"/)?.[1];
@@ -84,9 +84,14 @@ export async function rehearseInstalledCandidate({ browser, url, release, reques
     await ready.dispose();
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
     const gameplay = await rehearseCandidateGameplay(page, rehearsal, targets, V, seed);
+    let scenery;
+    if (sceneryTarget) {
+      const { rehearseWildsSceneryRemoval } = await import('./candidate-scenery-replay.mjs');
+      scenery = await rehearseWildsSceneryRemoval(page, sceneryTarget, rehearsal.gameplayKey);
+    }
     const admission = await rehearsal.verify(page, storage);
     return { prior, candidate, addedAssets: extras.length, addedPathsSha256: pathDigest, manifest,
-      priorCacheRetained: true, originSevered: true, gameplay, admission };
+      priorCacheRetained: true, originSevered: true, gameplay, ...(scenery ? { scenery } : {}), admission };
   } finally {
     await context.close();
   }

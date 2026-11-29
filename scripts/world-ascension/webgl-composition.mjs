@@ -68,18 +68,19 @@ async function surfaceApproachPlanner(release) {
 }
 
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance,
-  admissionRehearsal, gameplayTargets, installedCandidate }) {
+  admissionRehearsal, gameplayTargets, installedCandidate, sceneryTarget }) {
   const release = resolve(root, 'release-main');
   const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
     (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : '') +
-    (features?.physicsRelease ? '-physics' : ''));
+    (features?.physicsRelease ? '-physics' : '') + (sceneryTarget ? '-scenery' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
   if (gameplayTargets) fixtureNames.push('candidate-edit-snapshot.mjs', 'candidate-gameplay-source.mjs');
+  if (sceneryTarget) fixtureNames.push('composition-scenery.mjs');
   const fixtures = new Map(await Promise.all(fixtureNames
     .map(async file => ['/__wa/' + file, await readFile(new URL(file, import.meta.url))])));
   if (approach) fixtures.set('/src/world-height-stream.mjs', approach.injected);
@@ -90,6 +91,17 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     original.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('world-ascension-proof')){
       storageReadOnly=true;return loadCompositionFixture(${seed});
     }`);
+  if (sceneryTarget) {
+    const id = "const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';";
+    const layout = 'const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;';
+    assert.equal(injected.split(id).length, 2);
+    assert.equal(injected.split(layout).length, 2);
+    injected = "import { mergeWildsScenery } from '/__wa/composition-scenery.mjs';\n" + injected
+      .replace(id, id.replace('caveSession?.profile', 'world.base?.wildsSceneryWorldId??caveSession?.profile'))
+      .replace(layout, `const releasedLayout=${layout.slice('const layout='.length)}
+        const proposals=streamed&&caveSection===null?world.base?.wildsSceneryLayout?.(cx,cz):null;
+        const layout=proposals?.length?mergeWildsScenery(world.seed,releasedLayout,proposals,nonblockGeometry.describeCandidateObject).layout:releasedLayout;`);
+  }
   let rehearsal;
   if (admissionRehearsal) {
     const { prepareAdmissionRehearsal } = await import('./admission-rehearsal.mjs');
@@ -254,13 +266,18 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       const { rehearseCandidateGameplay } = await import('./candidate-gameplay-replay.mjs');
       gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed);
     }
+    let scenery;
+    if (sceneryTarget) {
+      const { rehearseWildsSceneryRemoval } = await import('./candidate-scenery-replay.mjs');
+      scenery = await rehearseWildsSceneryRemoval(page, sceneryTarget, rehearsal.gameplayKey);
+    }
     const admission = rehearsal ? await rehearsal.verify(page, originalStorage) : null;
     let installation;
     if (installedCandidate) {
       await context.close();
       const { rehearseInstalledCandidate } = await import('./installed-candidate-rehearsal.mjs');
       installation = await rehearseInstalledCandidate({ browser, url, release, requested, rehearsal, targets: gameplayTargets,
-        V, seed, errors, buildFingerprint: digest(injected),
+        V, seed, errors, buildFingerprint: digest(injected), sceneryTarget,
         switchShell(mode, files = new Map()) { shell = mode; shellFiles = files; },
         cutOrigin() { originSevered = true; } });
       assert.ok(blocked.every(path => path === '/sw-m5.js'), JSON.stringify(blocked));
@@ -273,6 +290,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       ...(approach ? { surfaceApproachPlanner: { sourceSha256: approach.sourceSha256, injectedSha256: approach.injectedSha256 } } : {}),
       ...(admission ? { admission } : {}),
       ...(gameplay ? { gameplay } : {}),
+      ...(scenery ? { scenery } : {}),
       ...(installation ? { installation } : {}),
       diagnostics: [...diagnostics], shots };
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
