@@ -1,6 +1,6 @@
 import {FD_SPECIES,footprint} from './encounters.mjs';
 import {initialWalkway,advanceWalkway,encodeWalkwayCheckpoint,restoreWalkway} from './structural-traps.mjs';
-import {initialDeception,advanceDeception,encodeDeceptionCheckpoint,restoreDeception} from './deceptions.mjs';
+import {initialDeception,advanceDeception,encodeDeceptionCheckpoint,restoreDeception,restoreDeceptionWithReceipt} from './deceptions.mjs';
 // Detached owner proposals; one walkway scheduler per mimic variant. No rider movement or actual spawn.
 export function platformCatalog(base,furnished,binding){
  if(binding?.identity?.dungeonId!==base.dungeonId||binding.identity.layoutDigest!==base.layoutDigest)throw Error("platform identity");
@@ -92,4 +92,17 @@ export function restoreMimicBridge(s,bytes){
  const deck=restoreWalkway(s.walkway,raw.deck),actor=raw.actor===null?null:restoreDeception(s,raw.actor);
  if((deck.phase==="collapsed")!==(actor!==null)||actor&&actor.tick<deck.tick)throw Error("bridge checkpoint phase");
  return Object.freeze({id:s.id,deck,actor});
+}
+
+// Owner-facing composition: a collapsed deck and terminal actor must both
+// reconcile with their existing authoritative receipts. No terrain writes.
+export function restoreMimicBridgeWithReceipts(s,bytes,lookup,read,ownership,revision,verify){
+ const state=restoreMimicBridge(s,bytes);
+ if(state.deck.phase!=="collapsed")return state;
+ if(typeof lookup!=="function"||typeof read!=="function"||typeof ownership!=="function"||typeof revision!=="function"||typeof verify!=="function")throw Error("missing bridge recovery authority");
+ const start=revision(),proposalId=`${s.walkway.dungeonId}/${s.walkway.id}:${state.deck.serial}`,rec=lookup(proposalId);
+ if(typeof start!=="string"||!start||!rec||rec.id!==s.walkway.id||rec.proposalId!==proposalId||rec.status!=="committed"||typeof rec.receiptId!=="string"||!rec.receiptId||rec.receiptId.length>160||verify(rec,s.identity)!==true||s.walkway.deck.some(p=>read(...p)!==0||ownership(...p)!=="unmodified-air"))throw Error("unverified bridge collapse");
+ const actor=restoreDeceptionWithReceipt(s,JSON.parse(bytes).actor,lookup,verify);
+ if(revision()!==start)throw Error("stale bridge recovery");
+ return Object.freeze({id:s.id,deck:state.deck,actor});
 }
