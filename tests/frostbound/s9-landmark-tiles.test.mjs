@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 12 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 13 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -338,4 +338,35 @@ test('the Crystal Labyrinth atlas replays a winding route across signed seeds an
     placements.push({ seed, tile: [tx, tz], probes, origin, walk: first.walk });
   }
   console.log('CRYSTAL LABYRINTH ATLAS ' + JSON.stringify(placements));
+});
+
+test('the Shattered Spire atlas replays both shards under two probe schedules', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 12 });
+  const placements = [];
+  for (const [seed, tx, tz, origin, probes] of [[179, 18, 8, [2386, 7, 1041], 121],
+    [-77, 18, 0, [2403, 7, 16], 69]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Shattered Spire');
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.equal(first.formation.tips.length, 2);
+    assert.equal(first.formation.crest[1], 20);
+    assert.deepEqual(first.walk, { forward: 200, reverse: 200 });
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 11, cursor: pending.cursor }), /Stale/);
+    placements.push({ seed, tile: [tx, tz], probes, origin, tips: first.formation.tips });
+  }
+  console.log('SHATTERED SPIRE ATLAS ' + JSON.stringify(placements));
 });
