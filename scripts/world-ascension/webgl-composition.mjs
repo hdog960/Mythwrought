@@ -77,7 +77,8 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : '') +
     (features?.physicsRelease ? '-physics' : '') + (sceneryTarget ? '-scenery' : '') +
     (features?.strictCaveResidency ? '-cave-25' : '') + (features?.regionalLandmarks ? '-regional' : '') +
-    (wildsTouchRoute ? '-touch' : '') + (features?.landmarkAtlas ? '-atlas' : ''));
+    (wildsTouchRoute ? '-touch' : '') + (features?.landmarkAtlas ? '-atlas' : '') +
+    (features?.frostboundRoster ? '-frostbound-roster' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];

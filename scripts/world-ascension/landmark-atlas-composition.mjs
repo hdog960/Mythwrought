@@ -7,6 +7,10 @@ const territories = new Map([
   [-743, { desert: [13, -18], frost: [10, -3, 9, 'Frozen Leviathan'], forest: [-12, -37], mountain: [-4, -2] }],
   [10301, { desert: [12, 10], frost: [18, 8, 8, 'Frostbound Gateway'], forest: [-13, -37], mountain: [-4, -1] }]
 ]);
+const rosterFrostTerritories = new Map([
+  [-743, [-26, 8, 17, 'Shattered Spire']],
+  [10301, [-22, 10, 17, 'Hollow Glacier']]
+]);
 export const landmarkAtlasSeeds = [...territories.keys()];
 
 function surveyTerritory(world, [tx, tz], survey, options = {}) {
@@ -26,7 +30,8 @@ function surveyTerritory(world, [tx, tz], survey, options = {}) {
 
 const groundStations = route => route.map(([x, feet, z]) => ({ x, feet, z }));
 
-export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H) {
+export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
+  { frostboundRoster = false } = {}) {
   const [desert, frost, forest, peaks, caves] = await Promise.all([
     load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
     load('frostbound', 'frostbound/s9-landmark-tiles.mjs'),
@@ -37,7 +42,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
   const { current, surfaceSources: sources } = readerOptions, region = territories.get(current.seed);
   assert.ok(region);
   const sands = surveyTerritory(sources.desert.candidate, region.desert, desert.surveyDesertDiscoveryTile, { catalog: 'monuments' });
-  const [tx, tz, version, frostFamily] = region.frost;
+  const [tx, tz, version, frostFamily] = frostboundRoster ? rosterFrostTerritories.get(current.seed) : region.frost;
   const winter = surveyTerritory(sources.snow.candidate, [tx, tz], frost.surveyFrostboundLandmarkTile, { version });
   const mountain = surveyTerritory(sources.mountain.candidate, region.mountain, peaks.surveyShatteredPeaksDiscoveryTile);
   const circle = sources.enchanted.candidate.wildsSource.landmark(...region.forest);
@@ -72,7 +77,8 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
   ];
   return {
     cuts, targets,
-    features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true, cutCount: cuts.size, ...geometry },
+    features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true,
+      ...(frostboundRoster ? { frostboundRoster: true } : {}), cutCount: cuts.size, ...geometry },
     counts: { twinMaw: sentinel.cells.length, frost: ice.cells.length, runestoneCircle: circle.cells.length,
       brokenStair: stair.cells.length, chamberSourceCells: sourceCells.size },
     routes: [portal.route],

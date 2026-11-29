@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { atlasCompositionPins, currentCompositionPins, expandedCompositionPins, physicsCompositionPins, regionalCompositionPins }
+import { atlasCompositionPins, currentCompositionPins, expandedCompositionPins, physicsCompositionPins, regionalCompositionPins,
+  rosterAtlasCompositionPins }
   from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
@@ -26,6 +27,7 @@ const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const caveTransitReplay = process.argv.includes('--cave-transit-replay');
 const regionalLandmarks = process.argv.includes('--regional-landmarks');
 const landmarkAtlas = process.argv.includes('--landmark-atlas-replay');
+const frostboundRoster = process.argv.includes('--frostbound-roster');
 const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
@@ -37,7 +39,9 @@ assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal 
 assert.ok(!regionalLandmarks || physicsRelease, 'Current regional landmarks use the released Physics P1–P4 source');
 assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && !candidateGameplay,
   'The signed atlas replay uses the released physics and its own landmark scenes');
-const pins = landmarkAtlas ? atlasCompositionPins : regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
+assert.ok(!frostboundRoster || landmarkAtlas, 'The Frostbound roster replay uses the signed landmark atlas');
+const pins = frostboundRoster ? rosterAtlasCompositionPins : landmarkAtlas ? atlasCompositionPins :
+  regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
   latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -107,8 +111,8 @@ async function openOrdinaryWorld(seed) {
   const readerOptions = { current, ...surfaces, v6BiomeAt, worldKey: V.worldKey,
     legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
   if (latestContent) {
-    const prepare = landmarkAtlas ? prepareLandmarkAtlasFeatures : prepareCurrentFeatures;
-    const content = await prepare(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
+    const content = landmarkAtlas ? await prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
+      { frostboundRoster }) : await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
     if (strictCaveResidency) content.features.strictCaveResidency = true;
@@ -144,7 +148,8 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
     assert.ok(candidate.set(...point, before));
     assert.equal(candidate.get(...point), before);
   }
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', landmarkAtlas ? 'world-ascension-atlas-candidate-replay' :
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', frostboundRoster ? 'world-ascension-atlas-roster-candidate-replay' :
+    landmarkAtlas ? 'world-ascension-atlas-candidate-replay' :
     latestContent ? 'world-ascension-current-candidate-replay' : 'world-ascension-candidate-replay');
   await mkdir(out, { recursive: true });
   const file = resolve(out, seed + '.json'), raw = encodeCandidateProfile(identity, candidate);

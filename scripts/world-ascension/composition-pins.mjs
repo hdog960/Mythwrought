@@ -42,3 +42,12 @@ export const atlasCompositionPins = Object.freeze({
   'shattered-peaks': '6ba4837b622201d6dfdab91e21d3a37f1af514ac',
   underworld: '69ea2ee305e73916c6083ed9cc8e67f66a8da51e'
 });
+
+export const rosterAtlasCompositionPins = Object.freeze({
+  'release-main': physicsCompositionPins['release-main'],
+  'forgotten-sands': '54fe32a4f11ba0b9d1cce9f5af91a1fb8c1aa3cb',
+  frostbound: 'e42bccc372b1d80cf562cb22f037dc26380aff0c',
+  'enchanted-wilds': 'b4f8fccada3ca17936320d31748bbf3850712cab',
+  'shattered-peaks': 'bfdd2f3ad5873136c6749cf2c1f3a6e173a48034',
+  underworld: 'b20000ed0a8e1712d91dcfe7e8da59def53cdcf6'
+});
