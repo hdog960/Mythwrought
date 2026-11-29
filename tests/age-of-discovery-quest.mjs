@@ -4,10 +4,12 @@ import {startQuest,applyQuestReceipt,questCompletionPlan,confirmQuestCompletion,
 function questTests(assert){
  const scope={worldId:"world-1",profileId:"p1",generation:"g1",actorId:"player"};
  const def={id:"discovery:quest:fixture",version:1,repeatable:false,prerequisites:[],stages:[[{id:"discovery:objective:optional",kind:"observe",sourceRef:"fixture:a",target:1,optional:true},{id:"discovery:objective:first",kind:"observe",sourceRef:"fixture:b",target:2,optional:false}],[{id:"discovery:objective:last",kind:"observe",sourceRef:"fixture:c",target:1,optional:false}]]};
- const history={completed:[]};const vh=h=>h===history;const trusted=new Set();const verify=e=>trusted.has(e);
+ const history={completed:[],acceptedAfterRevision:10};const vh=h=>h===history;const trusted=new Set();const verify=e=>trusted.has(e);
  const mk=(id,revision,sourceRef,quantity=1,s=scope)=>({id,revision,sourceRef,quantity,scope:s,kind:"observe"});
  const admit=e=>{trusted.add(e);return e};
- let r=startQuest(def,scope,1,history,vh);
+ let r=startQuest(def,scope,1,{...history,acceptedAfterRevision:10},()=>true);
+ assert(!applyQuestReceipt(def,r,admit(mk("historic",10,"fixture:b")),verify).ok,"pre-acceptance receipt denied");
+ r=startQuest(def,scope,1,{...history,acceptedAfterRevision:0},()=>true);
  assert(r.status==="active","start");assert(r.stage===0,"initial stage");
  assert(!applyQuestReceipt(def,r,mk("fake",1,"fixture:b"),verify).ok,"fake");
  assert(!applyQuestReceipt(def,r,admit(mk("other",1,"fixture:b",1,{...scope,worldId:"world-2"})),verify).ok,"wrong world");
@@ -30,8 +32,8 @@ function questTests(assert){
  const settled=confirmQuestCompletion(def,r,{claim:"fixture:claim"},(receipt,plan)=>receipt.claim==="fixture:claim"&&plan.scope.worldId==="world-1");
  assert(settled.ok&&settled.run.status==="completed","verified completion");
  assert(!applyQuestReceipt(def,settled.run,e,verify).ok,"completed locked");
- let rejected=false;try{startQuest(def,scope,2,{completed:[def.id]},()=>true)}catch{rejected=true}assert(rejected,"unique repeat denied");
- assert(startQuest({...def,repeatable:true},scope,2,{completed:[def.id]},()=>true).attempt===2,"repeat allowed");
+ let rejected=false;try{startQuest(def,scope,2,{completed:[def.id],acceptedAfterRevision:0},()=>true)}catch{rejected=true}assert(rejected,"unique repeat denied");
+ assert(startQuest({...def,repeatable:true},scope,2,{completed:[def.id],acceptedAfterRevision:0},()=>true).attempt===2,"repeat allowed");
  rejected=false;try{startQuest({...def,prerequisites:["discovery:quest:prior"]},scope,1,history,vh)}catch{rejected=true}assert(rejected,"prerequisite");
  rejected=false;try{applyQuestReceipt(def,{...r,counts:{}},e,verify)}catch{rejected=true}assert(rejected,"corrupt state");
 }
