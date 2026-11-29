@@ -8,6 +8,9 @@ function parse(raw){
  if(typeof raw!=='string'||raw.length>128)return null;
  const m=/^nb1:scene48%3A([a-z-]+):([^:]+):([^:]+):([0-3])(?::r([0-3]))?$/.exec(raw);
  if(!m||!scenes.has(m[1])||!integer(m[2]))return null;
+ // Exact original lane48 family rules: only shelf fungus is wall-mounted.
+ // Reject alternate claim identities for ground fungi and missing wall orientation.
+ if((m[1]==='shelf-fungus')!==(m[5]!==undefined))return null;
  const parts=m[3].split(',');if(parts.length!==3||!parts.every(integer))return null;
  const anchor=parts.map(Number);if(!coords(anchor))return null;
  const canonical='nb1:scene48%3A'+m[1]+':'+m[2]+':'+parts.join(',')+':'+m[4]+(m[5]===undefined?'':':r'+m[5]);
