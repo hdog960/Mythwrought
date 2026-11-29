@@ -1,3 +1,4 @@
+import {EXTRA_VERDANT} from './verdant-flora.mjs';
 // Dimension-native candidate geometry and art; IDs are symbolic, not global registrations.
 const box=(...v)=>Object.freeze(v);
 const freeze=Object.freeze;
@@ -12,10 +13,11 @@ const materials=[
  ['aw:living-bark','#795239','#af895a'],['aw:rootstone','#837b66','#b9ac83'],['aw:cyan-mycelium','#35c9b7','#d97de5'],['aw:glowing-fungal-stone','#b379d8','#f2a6b9'],
  ['aw:bog-clay','#4b5353','#6a6759'],['aw:cursed-stone','#3b3549','#746782'],['aw:radiant-moss','#96dba7','#63bcc5'],['aw:refracted-marble','#a4d9e6','#e4b9ee'],
  ['aw:woven-grass','#d5ae50','#e3c778'],['aw:gold-sandstone','#c99250','#edcc8d'],['aw:verdant-island-turf','#80b859','#c4e1a2'],['aw:root-island-bark','#9c683e','#d6a16a'],
- ['aw:prism-island-crystal','#8acbdc','#e8d1ff'],['aw:sky-rock','#8c9cb0','#b8c6d7']
+ ['aw:prism-island-crystal','#8acbdc','#e8d1ff'],['aw:sky-rock','#8c9cb0','#b8c6d7'],
+ ['aw:fungal-island-cap','#e85eb7','#8fe9ca'],['aw:dread-island-slate','#41424e','#786080'],['aw:savannah-island-sandstone','#cc9950','#f3d389']
 ];
 export const CANDIDATE_MATERIALS=freeze(materials.map(([id,a,b])=>freeze({id,palette:freeze([a,b]),boxes:freeze([box(0,0,0,1,1,1)]),solid:true})));
-export const SYMBOLS=freeze(['aw:air',...CANDIDATE_MATERIALS.map(v=>v.id),...VERDANT_PLANTS.map(v=>v.id)]);
+export const SYMBOLS=freeze(['aw:air',...CANDIDATE_MATERIALS.map(v=>v.id),...VERDANT_PLANTS.map(v=>v.id),...EXTRA_VERDANT.map(v=>v.id)]);
 export function createNumericReader(world,mapping,{approved=false}={}){
  if(approved!==true||!mapping||typeof mapping!=='object')throw Error('owner mapping required');
  const codes=new Map(),seen=new Set();

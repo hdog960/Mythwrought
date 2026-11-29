@@ -1,5 +1,6 @@
 // Candidate revision 3. Uses original AW terrain, never an Overworld content generator.
 import {DIMENSION,BIOMES,BOUNDS} from './provider.mjs';
+import {extraFlora} from './verdant-flora.mjs';
 import {verdantLandform,verdantFlora,caveVoid} from './native-geometry.mjs';
 const m3=(x,n)=>((x%n)+n)%n;
 const mix3=v=>{v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return(v^(v>>>16))>>>0;};
@@ -7,7 +8,7 @@ const hash3=(s,x,z,k)=>mix3(s^Math.imul(x,0x9e3779b1)^Math.imul(z,0x85ebca77)^k)
 const deepY=(s,i,j)=>-57+hash3(s,i,j,0x52)%25;
 const frozen=Object.freeze;
 export function createComposedWorld(base){
- const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:3});
+ const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:4});
  const cache=new Map();
  function surface(x,z){
   const k=x+','+z;if(cache.has(k))return cache.get(k);
@@ -18,14 +19,15 @@ export function createComposedWorld(base){
  }
  function entrance(i,j){
   if(hash3(seed,i,j,0x8102)%4!==0)return null;
-  const x=i*256+32,z=j*256+32,end=x+192,from=surface(x,z).height,to=deepY(seed,Math.floor(end/64),Math.floor(z/64))-1;
-  if(from<to||from-to>192)return null;
-  return frozen({x,z,end,from,to});
+  const x=i*256+32,z=j*256+32,end=x+192,start=x-8,from=surface(start-1,z).height,to=deepY(seed,Math.floor(end/64),Math.floor(z/64))-9;
+  const approach=surface(start-1,z);
+  if(from<to||from-to>200||verdantFlora(seed,start-1,from+1,z,approach)||extraFlora(seed,start-1,from+1,z,approach))return null;
+  return frozen({x,z,start,end,from,to});
  }
  function ramp(x,z){
   const e=entrance(Math.floor(x/256),Math.floor(z/256));
-  if(!e||x<e.x||x>e.end||Math.abs(z-e.z)>1)return null;
-  return Math.floor(e.from+(e.to-e.from)*(x-e.x)/192);
+  if(!e||x<e.start||x>e.end||Math.abs(z-e.z)>2)return null;
+  return {floor:Math.floor(e.from+(e.to-e.from)*(x-e.start)/200),edge:Math.abs(z-e.z)===2};
  }
  function aerial(x,y,z){
   if(y<120||y>212)return null;
@@ -36,6 +38,9 @@ export function createComposedWorld(base){
   if(biome===BIOMES[0]){q=(u/32)**2+(v/24)**2;roof=top-2*Math.floor(q*3);bottom=top-8-Math.floor(18*(1-q));mat='aw:verdant-island-turf';}
   else if(biome===BIOMES[1]){q=(u/24)**2+(v/34)**2;roof=top+Math.floor(4*Math.cos(v/9));bottom=top-9-Math.floor(22*(1-q));mat='aw:root-island-bark';}
   else if(biome===BIOMES[4]){q=Math.abs(u)/31+Math.abs(v)/31;roof=top+Math.floor(9*(1-q));bottom=top-12-Math.floor(24*(1-q));mat='aw:prism-island-crystal';}
+  else if(biome===BIOMES[2]){q=Math.min(((u-12)/23)**2+(v/20)**2,((u+12)/23)**2+((v-5)/25)**2);roof=top+Math.floor(5*(1-q));bottom=top-4-Math.floor(13*(1-q));mat='aw:fungal-island-cap';}
+  else if(biome===BIOMES[3]){q=(u/34)**2+(v/21)**2;roof=top+Math.floor(3*Math.sin(u/5));bottom=top-10-Math.floor(23*(1-q));mat='aw:dread-island-slate';if(Math.abs(u)<3&&Math.abs(v)>7&&y>top-9)return null;}
+  else if(biome===BIOMES[5]){q=Math.max(Math.abs(u)/34,Math.abs(v)/23);roof=top-3*Math.floor(q*3);bottom=top-8-Math.floor(17*(1-q));mat='aw:savannah-island-sandstone';}
   else return null;
   if(q>=1||y<bottom||y>roof)return null;
   if(biome===BIOMES[4]&&q<.5&&y>bottom+3&&y<roof-3)return null;
@@ -44,8 +49,13 @@ export function createComposedWorld(base){
  function cell(x,y,z){
   if(!Number.isSafeInteger(y)||y<BOUNDS.minY||y>BOUNDS.maxY)throw RangeError('physical height');
   const p=surface(x,z),f=ramp(x,z);
-  if(f!==null){if(y>=f-1&&y<=f)return p.stone;if(y>f&&y<=f+3)return 'aw:air';}
-  if(y>p.height)return aerial(x,y,z)??verdantFlora(seed,x,y,z,p)??'aw:air';
+  if(f!==null){const floor=f.floor;
+   // Join fill to natural ground and extend below the known cave chamber void envelope.
+   if(y>=Math.min(p.height,floor-20)&&y<=floor)return p.stone;
+   if(f.edge&&y>floor&&y<=floor+2)return p.stone;
+   if(!f.edge&&y>floor&&y<=floor+3)return 'aw:air';
+  }
+  if(y>p.height)return aerial(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??'aw:air';
   if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
   return caveVoid(seed,x,y,z,p.height)?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
  }
