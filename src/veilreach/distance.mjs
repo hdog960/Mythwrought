@@ -253,6 +253,33 @@ function islandChunks(island,x,z){
     Math.hypot(b.cx*16+8-x,b.cz*16+8-z));
 }
 
+function* fillLocalCoverage(terrain,x,z,rows,edits,budget){
+  const ownership=new Map(),tiles=[];
+  for(const {cx,cz,section} of rows){
+    const key=cx+','+cz;
+    ownership.set(key,(ownership.get(key)??0)|1<<(section-1));
+  }
+  for(let cx=Math.floor((x-64)/16);cx<=Math.floor((x+64)/16);cx++)
+    for(let cz=Math.floor((z-64)/16);cz<=Math.floor((z+64)/16);cz++){
+      const distance=Math.hypot(cx*16+8-x,cz*16+8-z);
+      if(distance<=64)tiles.push({cx,cz,distance});
+    }
+  tiles.sort((a,b)=>a.distance-b.distance||a.cx-b.cx||a.cz-b.cz);
+  for(const {cx,cz} of tiles){
+    if(budget<6)break;
+    const missing=terrain.sectionMask(cx,cz)&~(ownership.get(cx+','+cz)??0);
+    yield;
+    if(!missing)continue;
+    const repairs=yield* chunkMesh(terrain,cx,cz,1,edits,{sectionMask:missing});
+    for(const row of repairs){
+      const count=row.values.length/9;
+      if(count>budget)continue;
+      rows.push(row);
+      budget-=count;
+    }
+  }
+}
+
 function* prepareAtlas(terrain,x,z,world){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
@@ -337,6 +364,10 @@ function* prepareAtlas(terrain,x,z,world){
       break;
     }
   }
+  // Coarse contours can miss a thin ledge or isolated cliff slice. Spend
+  // remaining vertices on exact nearby owners before the final publication.
+  if(adaptiveSource&&count<=maxVertices-6)
+    yield* fillLocalCoverage(terrain,x,z,rows,edits,Math.min(maxVertices-count,2048));
   return rows;
 }
 
@@ -463,16 +494,16 @@ export function createVeilreachDistanceRenderer(gl){
     }
     return performance.now()-begin;
   }
-  function prepareColdBetweenFrames(current){
+  function prepareBetweenFrames(current){
     // RAF can be paced by the GPU even while the event loop is free. Use one
-    // bounded CPU task at a time while the first visual atlas is still absent.
+    // bounded CPU task at a time and keep GL allocations in the render loop.
     if(preparationTimer!==null||current.ready||current.done||current.error||document.hidden)return;
     preparationTimer=setTimeout(()=>{
       preparationTimer=null;
       if(job!==current||document.hidden)return;
       try{
         backgroundPreparationMs+=prepareSlice(current);
-        prepareColdBetweenFrames(current);
+        prepareBetweenFrames(current);
       }catch(error){current.error=error;}
     },0);
   }
@@ -534,7 +565,7 @@ export function createVeilreachDistanceRenderer(gl){
           job.prep=prepareAtlas(terrain,center.x,center.z,world);
           throw error;
         }
-        if(!buffer&&terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareColdBetweenFrames(job);
+        if(terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareBetweenFrames(job);
         else if(!job.done&&!job.ready)lastPreparationMs=prepareSlice(job);
         if(job.ready){
           const beginUpload=performance.now();

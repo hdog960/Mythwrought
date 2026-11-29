@@ -95,6 +95,7 @@ try{
     await tag('monument ground');
     const priorAtlas=await page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.veilreachAtlas).rebuilds);
     await page.evaluate(start=>window.__mythwroughtTest.teleport(...start),start);
+    await aim(monument.x,monument.y-35,monument.z);
     await wait(prior=>{
       const d=document.querySelector('#scene').dataset,atlas=JSON.parse(d.veilreachAtlas);
       return window.__mythwroughtTest.flightInfo().resident&&atlas.rebuilds>prior&&Number(d.veilreachDistanceVertices)>0;
@@ -114,8 +115,7 @@ try{
     return {target,reached};
   };
   await tag('ascent');
-  if(monument)await aim(monument.x,monument.y-35,monument.z);
-  else await aim(57,99,39);
+  if(!monument)await aim(57,99,39);
   await doubleTap();
   await wait(()=>window.__mythwroughtTest.flightInfo().active);
   await page.locator('#scene').focus();
