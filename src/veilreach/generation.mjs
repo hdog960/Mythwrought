@@ -391,24 +391,50 @@ export function createSkylands(seed,version=VEILREACH_SOURCE_V1){
       cell:key.split(',').map(Number),id:value.id,owner:value.owner
     }));
   }
+  function* treesWithin(minX,minZ,spacing){
+    for(let gx=Math.floor(minX/5);gx<=Math.floor((minX+spacing-1)/5);gx++)
+      for(let gz=Math.floor(minZ/5);gz<=Math.floor((minZ+spacing-1)/5);gz++){
+        const tree=treePlan(gx,gz);
+        if(tree?.branch.length&&tree.x>=minX&&tree.x<minX+spacing&&tree.z>=minZ&&tree.z<minZ+spacing)
+          yield tree;
+      }
+  }
   function treeSample(x,z,spacing){
     const minX=Math.floor(x/spacing)*spacing,minZ=Math.floor(z/spacing)*spacing;
     return remember(forestSamples,`${minX},${minZ},${spacing}`,512,()=>{
       let closest=Infinity,selected=null;
-      for(let gx=Math.floor(minX/5);gx<=Math.floor((minX+spacing-1)/5);gx++)
-        for(let gz=Math.floor(minZ/5);gz<=Math.floor((minZ+spacing-1)/5);gz++){
-          const tree=treePlan(gx,gz);
-          if(!tree?.branch.length||tree.x<minX||tree.x>=minX+spacing||tree.z<minZ||tree.z>=minZ+spacing)continue;
-          const distance=(tree.x-minX-spacing/2)**2+(tree.z-minZ-spacing/2)**2;
-          if(distance<closest){closest=distance;selected={x:tree.x,z:tree.z,top:tree.top,key:tree.key};}
-        }
+      for(const {x,z,top,key} of treesWithin(minX,minZ,spacing)){
+        const distance=(x-minX-spacing/2)**2+(z-minZ-spacing/2)**2;
+        if(distance<closest){closest=distance;selected={x,z,top,key};}
+      }
       return selected;
+    });
+  }
+  const treeOrder=(a,b)=>a.rank-b.rank||a.x-b.x||a.z-b.z;
+  function forestWinner(x,z,width){
+    return remember(forestSamples,`winner:${x},${z},${width}`,512,()=>{
+      let first=null;
+      for(const tree of treesWithin(x,z,width)){
+        const ranked={key:tree.key,x:tree.x,z:tree.z,rank:roll(seed,tree.x,tree.z,311)};
+        if(!first||treeOrder(ranked,first)<0)first=ranked;
+      }
+      return first;
     });
   }
   function treeRepresentative(owner,spacing){
     if(!owner.startsWith('tree:'))return false;
     const [x,z]=owner.slice(5).split(',').map(Number);
-    return owner===treeSample(x,z,spacing)?.key;
+    const child=2**Math.floor(Math.log2(spacing)),width=child*2;
+    const minX=Math.floor(x/width)*width,minZ=Math.floor(z/width)*width;
+    const representatives=remember(forestSamples,`forest:${minX},${minZ},${spacing}`,512,()=>{
+      // Each coarse winner is also a winner in one of its four child cells.
+      // The same seed rank keeps existing trunks as the display adds trees.
+      const groups=[[0,0],[child,0],[0,child],[child,child]]
+        .map(([dx,dz])=>forestWinner(minX+dx,minZ+dz,child)).filter(Boolean).sort(treeOrder);
+      const count=Math.floor((width/spacing)**2+roll(seed,minX,minZ,312));
+      return new Set(groups.slice(0,count).map(tree=>tree.key));
+    });
+    return representatives.has(owner);
   }
   return Object.freeze({version,region,nearby,shapeAt,rockMaterial:geology,rock,rockSpan,vegetationCells,treeSample,treeRepresentative,sectionMask,supportedCells,
     topAt(x,z){return at(x,z)[0]?.top??null;},

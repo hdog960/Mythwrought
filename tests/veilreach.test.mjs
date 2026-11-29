@@ -412,6 +412,23 @@ test('a distant forest contains trunks at resolved source anchors before physica
   assert.ok(canopyVertices>500);
 });
 
+test('finer distance tiers keep the same native trees already visible at lower detail',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const onlyTrees=new Set();
+  for(let cx=0;cx<=7;cx++)for(let cz=-1;cz<=6;cz++){
+    for(const {owner} of terrain.vegetationCells(cx,cz))if(owner.startsWith('tree:'))onlyTrees.add(owner);
+  }
+  const trees=[...onlyTrees];
+  let previous=[];
+  for(const spacing of [48,40,32,24,16,12]){
+    const present=new Set(trees.filter(tree=>terrain.treeRepresentative(tree,spacing)));
+    assert.ok(present.size>0,`forest still represented at spacing ${spacing}`);
+    assert.deepEqual(previous.filter(tree=>!present.has(tree)),[],`trees lost at finer spacing ${spacing}`);
+    previous=[...present];
+  }
+  assert.ok(previous.length>=20);
+});
+
 test('signed distant terrain keeps mined and placed blocks authoritative after export',()=>{
   const seed=180,terrain=createSkylands(seed);
   const {x,z}=terrain.region(-1,0)[0],y=terrain.topAt(x,z);
