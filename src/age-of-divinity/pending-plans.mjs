@@ -14,7 +14,7 @@ function makePendingPlans(){
    if(!validQ(q)||q.source!=="divinity-reserve"||q.actorId!==host.scope.actorId||q.expectedRevision>=4096)return null;
    const a=read(raw,host);if(a.divinityPending!==null)return null;
    const p=copy(host.resolveReservation(Object.freeze({...q}),raw));
-   if(!validPending(p,host)||p.pendingRevision!==q.expectedRevision+1||host.verifyReservation(q,copy(p),raw)!==true)return null;
+   if(!validPending(p,host)||p.pendingRevision!==q.expectedRevision+1||host.verifyReservation(q,copy(p),raw)!==true||host.verifyHeadroom(q,raw,copy(p))!==true)return null;
    return output({...a,divinityPending:p},host.reservationClaim(q,copy(p)),{kind:"divinity-pending",pendingRevision:p.pendingRevision,attemptId:p.request.attemptId},host);
   }catch{return null}
  }
