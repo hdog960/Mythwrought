@@ -14,6 +14,7 @@ import {planHeightStream} from './world-height-stream.mjs';
 import {admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER} from './sky.mjs';
+import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
 import {loadLunarEpoch,sampleLunarAge,sampleThreeMoons,S3_LUNAR_CONTRACT} from './sky-moons.mjs';
 import {sampleS4Sky,SKY_S4_CONTRACT} from './sky-stars.mjs';
@@ -477,13 +478,15 @@ function start(nonblockStage=null){
   function initializeGpuPipeline(){
     const resources=buildGpuPipeline(gl,{
       terrainVertex:VS,terrainFragment:FS,
-      skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER
+      skyVertex:SKY_VERTEX_SHADER,skyFragment:SKY_FRAGMENT_SHADER,
+      skyFragmentOverride:refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true})
     });
     program=resources.terrainProgram;skyProgram=resources.skyProgram;
     atPos=resources.atPos;atColor=resources.atColor;
     atUv=resources.atUv;atMat=resources.atMat;
     U=resources.uniforms;skyU=resources.skyUniforms;
     outlineBuffer=resources.outlineBuffer;
+    canvas.dataset.polishLunar=resources.skyRefined?'refined':'original';
     gl.viewport(0,0,canvas.width,canvas.height);
   }
   try{initializeGpuPipeline();}
@@ -1941,6 +1944,13 @@ function start(nonblockStage=null){
         resolution:[w,h],tan:Math.tan(72*Math.PI/360)}));
       // A faint world-space targeted-block outline, never a HUD covering the scene.
       const focused=help.hidden&&!sceneryHit?inspectBlockTarget(world,eye(),facing(),selected,player,selectedRotation):null;
+      // A confirmed first-hit, resident leaf face is the only current canopy source.
+      // Reuse existing targeting; no extra raycast or terrain scan.
+      if(livingPolish&&focused?.block===BLOCK.LEAVES&&focused.hit&&focused.adjacent&&
+          focused.distance<=6&&polishResident(...focused.hit)&&world.get(...focused.hit)===BLOCK.LEAVES&&
+          world.get(...focused.adjacent)===BLOCK.AIR){
+        polishCall(p=>p.canopy({epoch:world,eye:eye(),hit:focused.hit,adjacent:focused.adjacent}));
+      }
       const focusKey=focused?.hit?.join(',')||'';
       const placeKey=focused?.canPlace?focused.adjacent.join(','):'';
       canvas.dataset.targetBlock=focusKey;

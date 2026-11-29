@@ -65,11 +65,17 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
   if(sound&&mixer)mixer.play(sound,listener);return 1;
  }
  function environment(observation,dt){if(disposed||!active||observation?.epoch!==epoch){ambience?.clear();return false;}return ambience?.update(observation,dt)??false;}
+ function canopy({epoch:token,eye,hit,adjacent}={}){
+  if(disposed||!active||token!==epoch||!Array.isArray(hit)||!Array.isArray(adjacent)||hit.length!==3||adjacent.length!==3||![...hit,...adjacent].every(Number.isSafeInteger))return 0;
+  const delta=adjacent.map((v,i)=>v-hit[i]);if(delta.reduce((sum,v)=>sum+Math.abs(v),0)!==1)return 0;
+  const at=hit.map((v,i)=>v+.5+.53*delta[i]);
+  return observations.canopy({epoch:token,eye,points:[{at,color:[.29,.57,.23],visible:true,resident:true,foliage:true}]});
+ }
  function draw(view){return !disposed&&active?renderer.draw(view):0;}
  function pause(){active=false;resetMovement();observations.begin({active:false});camera.reset();ambience?.clear();if(bus)void bus.suspend().catch(()=>{});}
  function contextLost(){pause();renderer.contextLost();}
  // Recreate lazily on the first nonempty draw, not during mandatory terrain recovery.
  function contextRestored(){pool.clear();}
  function dispose(){if(disposed)return;disposed=true;safe(pause);safe(()=>gestureTarget.removeEventListener('pointerdown',gesture,true));safe(()=>gestureTarget.removeEventListener('keydown',gesture,true));safe(()=>panel?.dispose());safe(()=>settings.dispose());safe(()=>ambience?.dispose());safe(()=>mixer?.dispose());safe(()=>bus?.dispose());safe(()=>renderer.dispose());safe(()=>{void context?.close?.().catch(()=>{});});}
- return Object.freeze({begin,edit,movement,resetMovement,environment,draw,pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
+ return Object.freeze({begin,edit,movement,resetMovement,environment,canopy,draw,pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
 }

@@ -33,13 +33,17 @@ function linkedProgram(gl,vs,fs){
     if(fragment)gl.deleteShader(fragment);
   }
 }
-export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment}){
+export function buildGpuPipeline(gl,{terrainVertex,terrainFragment,skyVertex,skyFragment,skyFragmentOverride}){
   if(!gl||[terrainVertex,terrainFragment,skyVertex,skyFragment].some(v=>typeof v!=='string'||!v.length))
     throw Error('Invalid WebGL pipeline sources');
   const resources={terrainProgram:null,skyProgram:null,outlineBuffer:null};
   try{
     resources.terrainProgram=linkedProgram(gl,terrainVertex,terrainFragment);
-    resources.skyProgram=linkedProgram(gl,skyVertex,skyFragment);
+    resources.skyRefined=false;
+    if(typeof skyFragmentOverride==='string'&&skyFragmentOverride!==skyFragment&&skyFragmentOverride.length){
+      try{resources.skyProgram=linkedProgram(gl,skyVertex,skyFragmentOverride);resources.skyRefined=true;}catch{/* Retry the original sky only; mandatory terrain errors still fail closed. */}
+    }
+    if(!resources.skyProgram)resources.skyProgram=linkedProgram(gl,skyVertex,skyFragment);
     gl.useProgram(resources.terrainProgram);
     resources.atPos=gl.getAttribLocation(resources.terrainProgram,'aPos');
     resources.atColor=gl.getAttribLocation(resources.terrainProgram,'aColor');
