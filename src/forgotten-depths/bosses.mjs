@@ -1,5 +1,6 @@
 // FD11 detached arena content and owner-observed phase orchestration. No attack, actor, health, clock, reward or save authority.
 import {validateDungeonState} from './state.mjs';
+import {compileEncounters} from './encounters.mjs';
 export const FD_BOSSES=Object.freeze([["hollow-sovereign","Hollow Sovereign",0.8,3.4,[["royal-cleave","cross",50,64],["sovereign-ring","ring",45,56],["last-command","checker",36,46]],[[4,1,4,7,3,5],[-7,1,-7,-5,6,-6],[7,1,6,7,5,7]]],["bone-architect","Bone Architect",0.9,3.6,[["bone-rows","stripe",55,60],["ossuary-collapse","corners",45,55],["rib-cage","ring",40,44]],[[4,1,-7,4,7,-4],[7,1,-7,7,5,-4],[4,7,-7,6,7,-7],[-7,1,4,-5,2,6]]],["iron-colossus","Iron Colossus",1.1,4.2,[["forge-piston","line",60,70],["iron-quake","cross",50,60],["overheat","stripe",35,50]],[[4,1,4,8,2,6],[7,3,4,8,6,5],[-8,1,-7,-7,8,-4]]],["forbidden-archivist","Forbidden Archivist",0.65,2.9,[["sealed-page","checker",48,60],["glyph-lattice","cross",40,50],["forbidden-index","corners",32,42]],[[4,1,-8,8,5,-8],[4,1,-7,4,5,-4],[-8,1,4,-6,3,7],[-8,4,7,-8,7,7]]],["drowned-monarch","Drowned Monarch",0.85,3.5,[["tidal-lane","line",55,65],["undertow","ring",48,55],["royal-deluge","stripe",38,48]],[[4,1,4,8,1,8],[5,2,5,8,2,7],[7,3,6,8,4,7],[-8,1,-7,-6,5,-6]]],["shattered-oracle","Shattered Oracle",0.72,3.1,[["fracture-field","corners",52,60],["prophetic-grid","checker",42,50],["shattered-ray","line",34,44]],[[4,1,-8,5,7,-7],[7,1,-6,8,4,-4],[-8,1,4,-8,8,6],[-7,2,6,-5,3,6]]]].map(([id,name,radius,height,moves,boxes])=>Object.freeze({id,name,radius,height,moves:Object.freeze(moves.map(([name,pattern,warning,recovery])=>Object.freeze({name,pattern,warning,recovery}))),boxes:Object.freeze(boxes.map(b=>Object.freeze(b)))})));
 export function bossArchetype(dungeonId){let hash=2166136261;for(const c of dungeonId+"/boss-v1")hash=Math.imul(hash^c.charCodeAt(0),16777619);return FD_BOSSES[(hash>>>0)%FD_BOSSES.length];}
 
@@ -113,4 +114,28 @@ export function advanceBoss(plan,progress,obs,read,revision){
  if(mode==="recovery"&&obs.tick>=until){mode="ready";until=0;}
  if(mode==="ready"){if(serial>=Number.MAX_SAFE_INTEGER-1)throw Error("boss serial exhausted");serial++;mode="warning";until=obs.tick+move.warning;cue=Object.freeze({id:token(),phase,ability:move.name,cells:move.cells,activateTick:until});reason="telegraph";}
  return output();
+}
+
+// Reflect only committed outcomes from the existing combat/actor owner.
+// This is not a health calculation, XP grant, or a persistent store.
+export function compileDefeatProgression(graph,base,furnished,binding){
+ const identity=Object.freeze({...binding.identity}),boss=bossArena(graph,base,furnished,binding).plan;
+ const rows=[{id:boss.id,roomId:boss.roomId,kind:"boss",actorIds:[boss.actorId]},...compileEncounters(graph,base,furnished,binding).rows.filter(e=>e.kind==="miniboss").map(e=>({id:e.id,roomId:e.roomId,kind:e.kind,actorIds:e.members.map(m=>`${graph.dungeonId}/${graph.digest}/${m.id}`)}))].map(e=>Object.freeze({...e,actorIds:Object.freeze(e.actorIds)}));
+ const byId=new Map(rows.map(e=>[e.id,e])),scope=Object.freeze([identity.seed,identity.profile,identity.sourceVersion,identity.dungeonId,identity.layoutVersion,identity.layoutDigest]),adj=new Map(graph.rooms.map(q=>[q.id,[]]));
+ for(const e of graph.edges){adj.get(e.a).push([e.b,e]);adj.get(e.b).push([e.a,e]);}
+ const operationId=e=>JSON.stringify([...scope,"defeat",e.id]);
+ const state=raw=>validateDungeonState(raw,identity,binding.catalog);
+ function eligible(s,e){const open=new Set(s.openDoors),reach=new Set([graph.entrance]);for(const id of reach)for(const [next,edge] of adj.get(id))if(!["stair","hidden"].includes(edge.kind)||open.has(edge.id))reach.add(next);return s.discovered.includes(e.roomId)&&reach.has(e.roomId);}
+ function valid(e,rec,verify){return !!rec&&rec.operationId===operationId(e)&&rec.encounterId===e.id&&rec.status==="committed"&&rec.outcome==="defeated"&&Array.isArray(rec.actorIds)&&rec.actorIds.length===e.actorIds.length&&e.actorIds.every((id,i)=>rec.actorIds[i]===id)&&Number.isSafeInteger(rec.tick)&&rec.tick>=0&&typeof rec.receiptId==="string"&&rec.receiptId.length>0&&rec.receiptId.length<=160&&typeof verify==="function"&&verify(rec,identity)===true;}
+ function reflect(raw,id,rec,verify){
+  const s=state(raw),e=byId.get(id),none=reason=>Object.freeze({state:s,changed:false,reason});
+  if(!e||s.defeatedBosses.includes(id)||!eligible(s,e))return none("progression-locked");
+  if(!valid(e,rec,verify))return none("unverified-defeat");
+  return Object.freeze({state:state({...s,defeatedBosses:[...s.defeatedBosses,id]}),changed:true,reason:"reflected"});
+ }
+ function restore(raw,lookup,verify){const s=state(raw);if(typeof lookup!=="function"||typeof verify!=="function")throw Error("missing defeat recovery authority");
+  for(const id of s.defeatedBosses){const e=byId.get(id);if(!e||!eligible(s,e)||!valid(e,lookup(operationId(e)),verify))throw Error("unverified restored defeat");}
+  return s;
+ }
+ return Object.freeze({rows:Object.freeze(rows),scope,reflect,restore,operationId:id=>{const e=byId.get(id);if(!e)throw Error("unknown defeat");return operationId(e);}});
 }
