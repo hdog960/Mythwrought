@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ShatteredPeaksColossalWorld } from '../src/manual-biomes/shattered-peaks-colossal.mjs';
 import { ShatteredPeaksTerraceWorld, SP2_SLOPE } from '../src/manual-biomes/shattered-peaks-terrace.mjs';
+import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { inspectPhysicalMountainRange } from '../src/manual-biomes/shattered-peaks-range-connectivity.mjs';
-import { surveyShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
+import { replayShatteredPeaksGroundRoute, surveyShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
 import { openForgottenAscentWitness, surveyForgottenAscent } from '../src/manual-biomes/shattered-peaks-forgotten-ascent.mjs';
-import { chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
-import { physicalBodyRegions, runtimeMeshKey } from '../src/world-height.mjs';
+import { openSkywardShrineWitness, surveySkywardShrine } from '../src/manual-biomes/shattered-peaks-skyward-shrine.mjs';
+import { BLOCK, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
+import { physicalBodyRegions, runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
 
@@ -97,4 +99,52 @@ test('the Forgotten Ascent keeps the summit native and connects it with supporte
   assert.equal(world.edits.size, 0);
   console.log('SHATTERED PEAKS FORGOTTEN ASCENT ' + JSON.stringify({ seed: world.seed, cells: plan.cells.length,
     stations: plan.route.length, original, forward: plan.forward, reverse: plan.reverse, expanded: plan.expanded }));
+});
+
+test('the Skyward Shrine joins a natural six-block grade and preserves every alpine footing', () => {
+  const terrain = new ShatteredPeaksStrataWorld(33571), site = { x: -3138, z: -3088, axis: 'x' };
+  const shrine = surveySkywardShrine(terrain, site), world = openSkywardShrineWitness(terrain, shrine);
+  assert.deepEqual(shrine.origin, [-3138, 149, -3088]);
+  assert.deepEqual(shrine.crest, [-3138, 156, -3088]);
+  assert.equal(shrine.cells.length, 40);
+  assert.equal(shrine.footings.length, 9);
+  const owners = new Map();
+  for (const [x, y, z, id] of shrine.cells) {
+    assert.equal(terrain.get(x, y, z), BLOCK.AIR);
+    assert.equal(world.get(x, y, z), id);
+    const cx = Math.floor(x / 16), cz = Math.floor(z / 16), section = runtimeSectionForY(y);
+    owners.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+  }
+  for (const [x, y, z] of shrine.footings) {
+    assert.equal(world.get(x, y, z), terrain.get(x, y, z));
+    assert.notEqual(world.get(x, y + 1, z), BLOCK.AIR);
+  }
+  for (const [x, feet, z] of shrine.route) for (let dy = -1; dy <= 2; dy++) {
+    assert.equal(world.get(x, feet + dy, z), terrain.get(x, feet + dy, z));
+  }
+  for (const point of [shrine.crest, shrine.altar]) {
+    const [x, y, z] = point;
+    assert.deepEqual(raycast(world, [x + .5, y + 3, z + .5], [0, -1, 0], 7)?.hit, point);
+    assert.equal(world.get(...point), BLOCK.CRYSTAL);
+  }
+  assert.equal(surveySkywardShrine(terrain, { ...site, reservedAt: (x, y, z) => x === -3138 && y === 156 && z === -3088 }), null);
+  const route = shrine.route.toReversed().map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = replayShatteredPeaksGroundRoute(world, route), reverse = replayShatteredPeaksGroundRoute(world, route.toReversed());
+  assert.ok(forward.ok && reverse.ok && forward.rises === 6 && route.length === 11);
+  assert.deepEqual(forward, replayShatteredPeaksGroundRoute(terrain, route));
+  assert.deepEqual(reverse, replayShatteredPeaksGroundRoute(terrain, route.toReversed()));
+  const view = route[5], player = { x: view.x + .5, feet: view.feet, z: view.z + .5 };
+  const selected = planHeightStream(world, player, chunkWindow(player.x, player.z, 2).map(owner => ({ ...owner, section: 0 })));
+  const keys = selected.map(({ cx, cz, section }) => runtimeMeshKey(cx, cz, section));
+  assert.ok(selected.length <= 25 && [...owners.keys()].every(key => keys.includes(key)));
+  let changedBytes = 0;
+  for (const coords of owners.values()) {
+    const mesh = meshChunk(world, ...coords);
+    assert.notDeepEqual(mesh, meshChunk(terrain, ...coords));
+    changedBytes += validateUpperSectionGeometry(mesh, new Float32Array());
+  }
+  assert.ok(owners.size <= UPPER_GPU_OWNERS && changedBytes <= UPPER_RESIDENT_BYTES);
+  assert.equal(terrain.edits.size, 0);
+  console.log('SHATTERED PEAKS SKYWARD SHRINE ' + JSON.stringify({ seed: terrain.seed, origin: shrine.origin,
+    crest: shrine.crest, changedBytes, owners: [...owners.keys()], forward, reverse }));
 });

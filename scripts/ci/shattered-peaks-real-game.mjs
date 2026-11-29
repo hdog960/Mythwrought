@@ -12,16 +12,19 @@ const measure=process.argv.includes('--performance');
 const flight=process.argv.includes('--flight');
 const ascentMode=process.argv.includes('--forgotten-ascent'), ridgeMode=process.argv.includes('--ground-route');
 const brokenMode=process.argv.includes('--broken-stair');
-const groundRoute=ascentMode||ridgeMode||brokenMode;
-assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+const shrineMode=process.argv.includes('--skyward-shrine');
+const groundRoute=ascentMode||ridgeMode||brokenMode||shrineMode;
+assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
 const study=measure||flight||groundRoute;
 const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
  flight?'shattered-peaks-upper-flight':ascentMode?'shattered-peaks-forgotten-ascent':
-  ridgeMode?'shattered-peaks-ground-route':brokenMode?'shattered-peaks-broken-stair':'shattered-peaks-sp13-performance'):
+  ridgeMode?'shattered-peaks-ground-route':brokenMode?'shattered-peaks-broken-stair':
+   shrineMode?'shattered-peaks-skyward-shrine':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 await mkdir(out,{recursive:true});
 const ridge={x:-3082,y:204,z:-3059},crest={x:-3083,y:220,z:-3049};
-let broken,brokenRange;
+let broken,shrine,shapeRange;
+const landmark=({x,feet,z})=>({x,y:feet-1,z});
 if(brokenMode){
  const seed=179,site={x:-433,z:-141,turn:0};
  const [{ShatteredPeaksStrataWorld},{surveyBrokenStair}]=await Promise.all([
@@ -30,19 +33,31 @@ if(brokenMode){
  ]);
  broken=surveyBrokenStair(new ShatteredPeaksStrataWorld(seed),site);
  assert.equal(broken?.steps,4);
- const landmark=({x,feet,z})=>({x,y:feet-1,z});
- brokenRange={seed,approach:landmark(broken.route[0]),peak:landmark(broken.route.at(-1))};
+ shapeRange={seed,approach:landmark(broken.route[0]),peak:landmark(broken.route.at(-1))};
 }
-const range=brokenRange??(groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
+if(shrineMode){
+ const seed=33571,site={x:-3138,z:-3088,axis:'x'};
+ const [{ShatteredPeaksStrataWorld},{surveySkywardShrine}]=await Promise.all([
+  import('../../src/manual-biomes/shattered-peaks-strata.mjs'),
+  import('../../src/manual-biomes/shattered-peaks-skyward-shrine.mjs')
+ ]);
+ shrine=surveySkywardShrine(new ShatteredPeaksStrataWorld(seed),site);
+ assert.equal(shrine?.cells.length,40);
+ const station=([x,feet,z])=>({x,feet,z});
+ shrine={...shrine,route:shrine.route.toReversed().map(station)};
+ shapeRange={seed,approach:landmark(shrine.route[0]),peak:landmark(shrine.route.at(-1))};
+}
+const range=shapeRange??(groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
  measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0]);
 const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
 const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
-const worldClass=brokenMode?'ShatteredPeaksStrataWorld':study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
-const source=brokenMode?'shattered-peaks-strata.mjs':study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
-let route=broken?.route,ascent;
-if(groundRoute&&!brokenMode){
+const localShape=broken??shrine;
+const worldClass=localShape?'ShatteredPeaksStrataWorld':study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
+const source=localShape?'shattered-peaks-strata.mjs':study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
+let route=localShape?.route,ascent;
+if(groundRoute&&!localShape){
  const {ShatteredPeaksColossalWorld}=await import('../../src/manual-biomes/shattered-peaks-colossal.mjs');
  const {surveyShatteredPeaksGroundRoute,replayShatteredPeaksGroundRoute}=await import('../../src/manual-biomes/shattered-peaks-ground-route.mjs');
  const world=new ShatteredPeaksColossalWorld(range.seed), start=[range.approach.x,range.approach.z], ridgeEnd=[ridge.x,ridge.z];
@@ -58,9 +73,10 @@ if(groundRoute&&!brokenMode){
   assert.ok(replayShatteredPeaksGroundRoute(witness,route).ok&&replayShatteredPeaksGroundRoute(witness,[...route].reverse()).ok);
  }
 }
-const formation=broken??ascent;
-const open=brokenMode?'openBrokenStairWitness':'openForgottenAscentWitness';
-const formationFile=brokenMode?'shattered-peaks-broken-stair.mjs':'shattered-peaks-forgotten-ascent.mjs';
+const formation=localShape??ascent;
+const open=brokenMode?'openBrokenStairWitness':shrineMode?'openSkywardShrineWitness':'openForgottenAscentWitness';
+const formationFile=brokenMode?'shattered-peaks-broken-stair.mjs':shrineMode?'shattered-peaks-skyward-shrine.mjs':
+ 'shattered-peaks-forgotten-ascent.mjs';
 let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
  (formation?`import {${open}} from './manual-biomes/${formationFile}';\n`:'')+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
@@ -197,8 +213,27 @@ try{
    assert.deepEqual(ids,broken.cells.map(cell=>cell[3]));
    stair={rise:broken.rise,treadCells:broken.steps,fragments:broken.fragments.length,ids};
   }
+  let shrineProof;
+  if(shrine){
+   const ids=await page.evaluate(points=>points.map(point=>window.__mythwroughtTest.block(...point)),[shrine.altar,shrine.crest]);
+   assert.deepEqual(ids,[5,5]);
+   const camera=route[5];
+   const frame=await page.evaluate(({camera,altar})=>{
+    const api=window.__mythwroughtTest;
+    api.teleportCave(camera.x,camera.feet,camera.z);
+    api.aimAt(...altar);
+    return Number(document.querySelector('#scene').dataset.renderedFrames);
+   },{camera,altar:shrine.altar});
+   const visible=await page.waitForFunction(frame=>{
+    const d=document.querySelector('#scene').dataset;
+    return Number(d.renderedFrames)>frame+3&&Number(d.pendingChunks)===0&&window.__mythwroughtTest.m5ObservedPose().onGround;
+   },frame,{timeout:35000});
+   await visible.dispose();
+   const file='skyward-shrine.png',png=await page.screenshot({path:path.join(out,file)});
+   shrineProof={camera,altar:shrine.altar,crest:shrine.crest,ids,file,sha256:createHash('sha256').update(png).digest('hex')};
+  }
   groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{}),
-   ...(stair?{stair}:{})};
+   ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{})};
  }
  if(flight){
   const state=()=>page.evaluate(()=>{
