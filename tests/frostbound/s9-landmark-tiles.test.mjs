@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 14 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 15 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -400,4 +400,35 @@ test('the Winter King’s Tomb atlas preserves its covered passage under signed-
     placements.push({ seed, tile: [tx, tz], probes, origin, casket: first.formation.casket });
   }
   console.log('WINTER KING TOMB ATLAS ' + JSON.stringify(placements));
+});
+
+test('the Icebound Fortress atlas preserves four towers and two approaches on signed seeds', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 14 });
+  const placements = [];
+  for (const [seed, tx, tz, origin, probes] of [[20, 0, 4, [107, 13, 604], 101],
+    [-24, 1, 5, [144, 7, 662], 513]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Icebound Fortress');
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.equal(first.formation.crests.length, 4);
+    assert.equal(first.formation.gates.length, 2);
+    assert.deepEqual(first.walk, { forward: 228, reverse: 228 });
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 13, cursor: pending.cursor }), /Stale/);
+    placements.push({ seed, tile: [tx, tz], probes, origin, towers: first.formation.crests });
+  }
+  console.log('ICEBOUND FORTRESS ATLAS ' + JSON.stringify(placements));
 });

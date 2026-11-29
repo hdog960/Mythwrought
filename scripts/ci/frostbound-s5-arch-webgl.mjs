@@ -23,6 +23,7 @@ import { surveyGiantsStairway } from '../../src/frostbound/s7-giants-stairway.mj
 import { surveyCrystalLabyrinth } from '../../src/frostbound/s7-crystal-labyrinth.mjs';
 import { surveyShatteredSpire } from '../../src/frostbound/s7-shattered-spire.mjs';
 import { surveyWinterKingsTomb } from '../../src/frostbound/s7-winter-kings-tomb.mjs';
+import { surveyIceboundFortress } from '../../src/frostbound/s7-icebound-fortress.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -67,7 +68,9 @@ const fixtures = [
   { flags: ['--shattered-spire'], mode: 'shattered-spire', file: 's7-shattered-spire', directory: 's7-shattered-spire',
     survey: surveyShatteredSpire, params: [{ x: -137, z: 340, turn: 0 }], count: 117, id: 275, target: p => p.crest },
   { flags: ['--winter-kings-tomb'], mode: 'winter-kings-tomb', file: 's7-winter-kings-tomb', directory: 's7-winter-kings-tomb',
-    survey: surveyWinterKingsTomb, params: [{ x: 103, z: 610, turn: 0 }], seed: 42, count: 173, id: 275, target: p => p.casket }
+    survey: surveyWinterKingsTomb, params: [{ x: 103, z: 610, turn: 0 }], seed: 42, count: 173, id: 275, target: p => p.casket },
+  { flags: ['--icebound-fortress'], mode: 'icebound-fortress', file: 's7-icebound-fortress', directory: 's7-icebound-fortress',
+    survey: surveyIceboundFortress, params: [{ x: 103, z: 612, turn: 0 }], seed: 42, count: 226, id: 275, target: p => p.gates[0] }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -85,6 +88,7 @@ const stairway = mode === 'giants-stairway';
 const labyrinth = mode === 'crystal-labyrinth';
 const spire = mode === 'shattered-spire';
 const tomb = mode === 'winter-kings-tomb';
+const fortress = mode === 'icebound-fortress';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -144,7 +148,8 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = alongZ || worldwyrm || grove || leviathan || labyrinth || spire || tomb ? { width: 640, height: 300 } : { width: 844, height: 390 };
+  const viewport = alongZ || worldwyrm || grove || leviathan || labyrinth || spire || tomb || fortress ?
+    { width: 640, height: 300 } : { width: 844, height: 390 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await context.newPage(), errors = [], diagnostics = new Set();
   page.on('pageerror', error => errors.push(error.message));
@@ -178,7 +183,9 @@ try {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         const along = alongZ ? pose.z : pose.x;
         return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (along - target) * direction * (returning ? -1 : 1) >= 0;
-      }, { target, feet, returning, alongZ, direction }, { timeout: alongZ || worldwyrm || grove || leviathan || spire || tomb ? 75000 : 20000, polling: 'raf' });
+      }, { target, feet, returning, alongZ, direction }, {
+        timeout: alongZ || worldwyrm || grove || leviathan || spire || tomb || fortress ? 75000 : 20000, polling: 'raf'
+      });
       await result.dispose();
     } catch (error) {
       throw new Error('Glacier walk stopped at ' + JSON.stringify(await pose()) +
@@ -262,7 +269,7 @@ try {
       interior: digest(await page.screenshot({ path: resolve(out, 'interior.png') })) };
   } else {
     end = await walk('w', alongZ ? endPoint[2] + .5 - .1 * direction :
-      stones || worldwyrm || grove || leviathan || spire || tomb ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
+      stones || worldwyrm || grove || leviathan || spire || tomb || fortress ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
     returned = await walk('s', alongZ ? before.z - .02 * direction : before.x + .35, start[1], true);
   }
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
@@ -283,6 +290,28 @@ try {
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let fortressProof;
+  if (fortress) {
+    const camera = formation.route[8];
+    const fence = await page.evaluate(({ camera, target }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(...target);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, { camera, target: formation.gates[1] });
+    const ready = await page.waitForFunction(frame => {
+      const d = document.querySelector('#scene').dataset;
+      return Number(d.renderedFrames) > frame + 3 && d.loadedChunks === '25' && d.pendingChunks === '0' &&
+        window.__mythwroughtTest.m5ObservedPose().onGround;
+    }, fence, { timeout: 45000 });
+    await ready.dispose();
+    const ids = await page.evaluate(points => points.map(point => window.__mythwroughtTest.block(...point)),
+      [...formation.gates, ...formation.crests]);
+    assert.deepEqual(ids, [275, 275, 275, 275, 275, 275]);
+    assert.equal(await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError()), 0);
+    fortressProof = { camera, gates: formation.gates, towers: formation.crests, ids,
+      sha256: digest(await page.screenshot({ path: resolve(out, 'courtyard.png') })) };
+  }
   let tombProof;
   if (tomb) {
     const camera = formation.route[7];
@@ -524,7 +553,7 @@ try {
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
     titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof,
-    stairwayProof, labyrinthProof, spireProof, tombProof, edits };
+    stairwayProof, labyrinthProof, spireProof, tombProof, fortressProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
