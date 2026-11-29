@@ -25,6 +25,7 @@ import { surveyShatteredSpire } from '../../src/frostbound/s7-shattered-spire.mj
 import { surveyWinterKingsTomb } from '../../src/frostbound/s7-winter-kings-tomb.mjs';
 import { surveyIceboundFortress } from '../../src/frostbound/s7-icebound-fortress.mjs';
 import { surveyCathedralOfEternalWinter } from '../../src/frostbound/s8-cathedral-of-eternal-winter.mjs';
+import { surveyHollowGlacier } from '../../src/frostbound/s8-hollow-glacier.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -74,7 +75,10 @@ const fixtures = [
     survey: surveyIceboundFortress, params: [{ x: 103, z: 612, turn: 0 }], seed: 42, count: 226, id: 275, target: p => p.gates[0] },
   { flags: ['--cathedral-of-eternal-winter'], mode: 'cathedral-of-eternal-winter', file: 's8-cathedral-of-eternal-winter',
     directory: 's8-cathedral-of-eternal-winter', survey: surveyCathedralOfEternalWinter,
-    params: [{ x: 104, z: 611, turn: 3 }], seed: 42, count: 174, alongZ: true, id: 275, target: p => p.crest }
+    params: [{ x: 104, z: 611, turn: 3 }], seed: 42, count: 174, alongZ: true, id: 275, target: p => p.crest },
+  { flags: ['--hollow-glacier'], mode: 'hollow-glacier', file: 's8-hollow-glacier', directory: 's8-hollow-glacier',
+    survey: surveyHollowGlacier, params: [{ x: -138, z: 341, turn: 3 }], count: 504,
+    alongZ: true, id: 275, target: p => p.crest }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -94,6 +98,7 @@ const spire = mode === 'shattered-spire';
 const tomb = mode === 'winter-kings-tomb';
 const fortress = mode === 'icebound-fortress';
 const cathedral = mode === 'cathedral-of-eternal-winter';
+const hollow = mode === 'hollow-glacier';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -175,7 +180,14 @@ try {
     const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
     return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
       Number(d.renderedFrames) > fence + 4 && Number(d.pendingChunks) === 0 && Number(d.loadedChunks) === 25;
-  }, { start, fence }, { timeout: 30000 });
+  }, { start, fence }, { timeout: hollow ? 90000 : 30000 }).catch(async error => {
+    const scene = await page.evaluate(() => {
+      const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+      return { pose: api.m5ObservedPose(), center: d.chunkCenter, owners: d.loadedChunks, pending: d.pendingChunks,
+        frames: d.renderedFrames };
+    });
+    throw new Error('Frostbound approach did not settle ' + JSON.stringify({ mode, scene, errors }), { cause: error });
+  });
   await ready.dispose();
   const startView = await page.screenshot({ path: resolve(out, 'approach.png') });
   const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
@@ -189,7 +201,7 @@ try {
         const along = alongZ ? pose.z : pose.x;
         return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (along - target) * direction * (returning ? -1 : 1) >= 0;
       }, { target, feet, returning, alongZ, direction }, {
-        timeout: alongZ || worldwyrm || grove || leviathan || spire || tomb || fortress ? 75000 : 20000, polling: 'raf'
+        timeout: hollow ? 120000 : alongZ || worldwyrm || grove || leviathan || spire || tomb || fortress ? 75000 : 20000, polling: 'raf'
       });
       await result.dispose();
     } catch (error) {
@@ -289,21 +301,21 @@ try {
   assert.equal(state.targetId, fixture.id);
   assert.equal(state.error, 0);
   assert.ok(state.owners <= 25);
-  if (worldwyrm || crown || titan || grove || leviathan || spire || cathedral) {
+  if (worldwyrm || crown || titan || grove || leviathan || spire || cathedral || hollow) {
     const [x, y, z] = targetCell, key = runtimeMeshKey(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y));
     assert.ok(state.chunks.includes(key) && state.upperOwners > 0 && state.upperOwners <= 8);
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
-  let cathedralProof;
-  if (cathedral) {
-    const camera = formation.route[9];
+  let cathedralProof, hollowProof;
+  if (cathedral || hollow) {
+    const camera = formation.route[cathedral ? 9 : 10], roof = cathedral ? formation.nave : formation.ceiling;
     const fence = await page.evaluate(({ camera, nave }) => {
       const api = window.__mythwroughtTest;
       api.teleportCave(...camera);
       api.aimAt(nave[0], nave[1], nave[2] - 1);
       return Number(document.querySelector('#scene').dataset.renderedFrames);
-    }, { camera, nave: formation.nave });
+    }, { camera, nave: roof });
     const ready = await page.waitForFunction(frame => {
       const d = document.querySelector('#scene').dataset;
       return Number(d.renderedFrames) > frame + 3 && d.loadedChunks === '25' && d.pendingChunks === '0' &&
@@ -314,10 +326,11 @@ try {
       const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
       return { air: [0, 1, 2].map(dy => api.block(x, feet + dy, z)), roof: api.block(...roof), crest: api.block(...crest),
         owners: Number(canvas.dataset.loadedChunks), error: canvas.getContext('webgl2').getError() };
-    }, { camera, roof: formation.nave, crest: formation.crest });
+    }, { camera, roof, crest: formation.crest });
     assert.deepEqual(nave, { air: [0, 0, 0], roof: 276, crest: 275, owners: 25, error: 0 });
-    cathedralProof = { camera, spire: formation.crest, nave,
-      sha256: digest(await page.screenshot({ path: resolve(out, 'nave.png') })) };
+    const shot = await page.screenshot({ path: resolve(out, cathedral ? 'nave.png' : 'ice-hall.png') });
+    if (cathedral) cathedralProof = { camera, spire: formation.crest, nave, sha256: digest(shot) };
+    else hollowProof = { camera, crest: formation.crest, ceiling: roof, hall: nave, sha256: digest(shot) };
   }
   let fortressProof;
   if (fortress) {
@@ -582,7 +595,7 @@ try {
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
     titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof,
-    stairwayProof, labyrinthProof, spireProof, tombProof, fortressProof, cathedralProof, edits };
+    stairwayProof, labyrinthProof, spireProof, tombProof, fortressProof, cathedralProof, hollowProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();

@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 16 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 18 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -462,4 +462,76 @@ test('the Eternal Winter cathedral atlas replays its spire and nave on signed se
     placements.push({ seed, tile: [tx, tz], probes, origin, crest: first.formation.crest });
   }
   console.log('ETERNAL WINTER CATHEDRAL ATLAS ' + JSON.stringify(placements));
+});
+
+test('the Sunken Temple atlas preserves the natural shelves and basin identity on signed seeds', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 16 });
+  const placements = [];
+  for (const [seed, tx, tz, origin, probes, water] of [[86, 0, 3, [112, 7, 406], 95, 62],
+    [-31, 1, 3, [154, 9, 440], 569, 21]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Sunken Temple');
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.equal(first.formation.bankSteps.length, 2);
+    assert.equal(first.formation.pond.water.length, water);
+    assert.ok(first.walk.forward > 80 && first.walk.reverse > 80);
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route, ...first.formation.pond.water]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 15, cursor: pending.cursor }), /Stale/);
+    placements.push({ seed, tile: [tx, tz], probes, origin, water, steps: first.formation.bankSteps });
+  }
+  console.log('SUNKEN TEMPLE ATLAS ' + JSON.stringify(placements));
+});
+
+test('the Hollow Glacier atlas retains both openings under signed-seed replay', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 17 });
+  const placements = [];
+  for (const [seed, tx, tz, origin, probes, walk] of [[5, -1, 2, [-108, 9, 363], 417, { forward: 284, reverse: 285 }],
+    [-84, -2, 3, [-183, 11, 471], 142, { forward: 284, reverse: 284 }]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Hollow Glacier');
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.equal(first.formation.footings.length, 34);
+    assert.equal(first.formation.route.length, 21);
+    assert.deepEqual(first.walk, walk);
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 16, cursor: pending.cursor }), /Stale/);
+    placements.push({ seed, tile: [tx, tz], origin, probes, crest: first.formation.crest });
+  }
+  console.log('HOLLOW GLACIER ATLAS ' + JSON.stringify(placements));
+});
+
+test('the current atlas carries all twenty approved Frostbound landmark families', () => {
+  const approved = ['Frozen Worldwyrm', 'Sleeping Titan', 'Cathedral of Eternal Winter', 'Everfrozen Falls',
+    'Crown of Winter', 'Frostbound Gateway', 'Mammoth Graveyard', 'Crystal Labyrinth', 'Frozen Leviathan',
+    'Glacier Bridge', "Winter King's Tomb", 'Broken Crown', 'Icebound Fortress', 'Frostfather Grove',
+    'Shattered Spire', 'Whispering Stones', 'Sunken Temple', "Giant's Stairway", 'Frostfire Shrine', 'Hollow Glacier'];
+  const world = new FrostboundSixRegionsCandidate(42), names = new Set();
+  for (let x = 0; x < 128; x++) names.add(surveyFrostboundLandmarkTile(world, x, 0, { version: 17, limit: 1 }).family);
+  assert.deepEqual([...names].sort(), approved.sort());
 });
