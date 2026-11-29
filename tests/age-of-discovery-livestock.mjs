@@ -10,7 +10,7 @@ function tests(assert){
  assert(command({...req,command:"release",confirmed:true}).plan.ownerMutation==="release","release plan");assert(!command({...req,command:"release",confirmed:true},{...frame,safeRelease:false}).ok,"unsafe release");assert(!command(req,{...frame,ownerId:"other"}).ok,"owner");assert(!command(req,{...frame,resident:false}).ok,"unloaded");
  const a={...frame,mature:true,careReady:true,breedingPending:false,nextBreedingTick:0},b={...a,animalId:"cow2"};
  const p={speciesId:"cow",revision:"b1",cooldownTicks:100,gestationTicks:50,feedItemId:"fixture:feed",feedPerParent:2};
- const c={scope,mode:"survival",active:true,tick:100,population:2,populationLimit:4,populationRevision:"p1",feedAvailable:4,safeBirthSpace:true,compatiblePair:true};
+ const c={scope,mode:"survival",active:true,tick:100,population:2,reservedSlots:0,populationLimit:4,populationRevision:"p1",feedAvailable:4,safeBirthSpace:true,compatiblePair:true};
  const br={scope,attemptId:"b1",parentIds:["cow1","cow2"]};
  const breed=(parents=[a,b],policy=p,context=c)=>planBreeding(br,parents,policy,context,()=>true);
  const result=breed();assert(result.ok,"eligible breeding");assert(result.plan.reserveBirthSlots===1&&result.plan.birthNotBefore===150,"bounded birth");assert(result.plan.nextBreedingTick===200,"cooldown");assert(result.plan.feedCost.quantity===4,"resource cost");
