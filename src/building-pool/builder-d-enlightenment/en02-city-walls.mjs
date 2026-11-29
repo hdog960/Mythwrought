@@ -317,7 +317,7 @@ export const EN02_WALL_PLANS=Object.freeze([
     "trim": "pack3:071",
     "shelter": 12,
     "secondShelter": 429,
-    "crest": 5,
+    "crest": 4,
     "inside": [
       231,
       197
