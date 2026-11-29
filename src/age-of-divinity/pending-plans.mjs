@@ -15,7 +15,7 @@ function makePendingPlans(){
    const a=read(raw,host);if(a.divinityPending!==null)return null;
    const p=copy(host.resolveReservation(Object.freeze({...q}),raw));
    if(!validPending(p,host)||p.pendingRevision!==q.expectedRevision+1||host.verifyReservation(q,copy(p),raw)!==true||host.verifyHeadroom(q,raw,copy(p))!==true)return null;
-   return output({...a,divinityPending:p},host.reservationClaim(q,copy(p)),{kind:"divinity-pending",pendingRevision:p.pendingRevision,attemptId:p.request.attemptId},host);
+   return output({...a,divinityPending:p},host.reservationClaim(q,copy(p)),{kind:"divinity-pending",pendingRevision:p.pendingRevision,attemptId:p.request.attemptId,envelopeVersion:1,pending:copy(p)},host);
   }catch{return null}
  }
  function execute(q,raw,host,settlement){

@@ -21,7 +21,7 @@ function makeCanonicalActionPort(plans){
   const row=view.record.receipts[p.pendingRevision-1];
   if(!row||row.request.source!=="divinity-reserve"||row.request.actorId!==p.scope.actorId||row.revision!==p.pendingRevision)return null;
   const o=JSON.parse(row.outcome);
-  if(o.kind!=="divinity-pending"||o.pendingRevision!==p.pendingRevision||o.attemptId!==p.request.attemptId||!token(row.claim)||host.verifyReservationReceipt(copy(p),copy(row),copy(view.snapshot))!==true)return null;
+  if(o.kind!=="divinity-pending"||o.pendingRevision!==p.pendingRevision||o.attemptId!==p.request.attemptId||(o.envelopeVersion!==undefined&&(o.envelopeVersion!==1||JSON.stringify(o.pending)!==JSON.stringify(p)))||!token(row.claim)||host.verifyReservationReceipt(copy(p),copy(row),copy(view.snapshot))!==true)return null;
   return row;
  }
  function reviewClear(view,p,q,host){
