@@ -8,8 +8,9 @@ import {FROST_BERRY_SCENE,registerFrostBerryCandidate} from './frost-berries.mjs
 import {FROST_ROOT_SCENE,FROST_BRANCH_SCENE,FROST_LOG_SCENE,registerFrostForestDebris} from './forest-debris.mjs';
 import {FROST_ICICLE_SCENE,placeFrostboundCanopyDecoration} from './canopy-decorations.mjs';
 import {FROST_BOUGH_SCENE,registerFrostboundBough} from './snow-laden-bough.mjs';
+import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from './winter-ground-cover.mjs';
 const inheritedScenery={fern:'nonblock:d:frost-fern',grass:'nonblock:d:snowgrass',flower:'nonblock:d:alpine-wildflower',juniper:'nonblock:d:dwarf-juniper',pebbles:'nonblock:e:pebble-scatter',button:'scene48:button-mushroom',frostcap:'scene48:cavecap',toadstools:'scene48:clustered-toadstools',shrub:'scene48:woodland-shrub'};
-export const SNOW_SCENERY=Object.freeze({...inheritedScenery,frostBerry:FROST_BERRY_SCENE,exposedRoot:FROST_ROOT_SCENE,fallenBranch:FROST_BRANCH_SCENE,fallenLog:FROST_LOG_SCENE,canopyIcicle:FROST_ICICLE_SCENE,snowLadenBough:FROST_BOUGH_SCENE});
+export const SNOW_SCENERY=Object.freeze({...inheritedScenery,frostBerry:FROST_BERRY_SCENE,exposedRoot:FROST_ROOT_SCENE,fallenBranch:FROST_BRANCH_SCENE,fallenLog:FROST_LOG_SCENE,canopyIcicle:FROST_ICICLE_SCENE,snowLadenBough:FROST_BOUGH_SCENE,frostLichen:FROST_LICHEN_SCENE,rimedSeedheads:RIMED_SEEDHEADS_SCENE});
 const kinds=Object.values(inheritedScenery),winter=new Set([272,276,279]);
 const emptyStorage={getItem:()=>null};
 const scenerySlots=[
@@ -18,6 +19,10 @@ const scenerySlots=[
  [6,12,FROST_ROOT_SCENE,.8,30],
  [11,10,FROST_BRANCH_SCENE,.8,30],
  [5,5,FROST_LOG_SCENE,.8,30],
+];
+const groundCoverSlots=[
+ [6,8,FROST_LICHEN_SCENE,.8,42],
+ [10,7,RIMED_SEEDHEADS_SCENE,.8,38],
 ];
 function hash(x,z,seed,salt){let h=Math.imul(x^salt,0x7feb352d)^Math.imul(z^seed,0x846ca68b);h=Math.imul(h^(h>>>16),0x45d9f3b);return (h^(h>>>16))>>>0;}
 function snowContact(world,x,y,z){
@@ -28,13 +33,8 @@ function snowContact(world,x,y,z){
 }
 // Distinct bounded positions from the existing physical S3 pockets and center tree.
 // The centered log rests across three snow caps and uses the scene collision interface.
-export function snowSceneryChunk(world,cx,cz){
- // Sidecar identities must resolve even in chunks with no local witnesses.
- registerFrostBerryCandidate();
- registerFrostForestDebris();
- registerFrostboundBough();
- const result=[];
- for(const [dx,dz,family,minWeight=.72,rate=76] of scenerySlots){
+function appendGroundScenery(world,cx,cz,slots,result){
+ for(const [dx,dz,family,minWeight=.72,rate=76] of slots){
   if(result.length===3)break;
   const x=cx*16+dx,z=cz*16+dz,region=v6BiomeAt(x,z,world.seed);
   if(region?.name!=='snow'||region.weight<minWeight||Math.abs(x)>=9999||Math.abs(z)>=9999)continue;
@@ -52,10 +52,20 @@ export function snowSceneryChunk(world,cx,cz){
   if(createCandidateScene(world.seed,'frostbound-scenery-research',[placement],{storage:emptyStorage,blockAt:natural,voxelPick:()=>null}).visible().length!==1)continue;
   result.push(Object.freeze({...placement,anchor:Object.freeze(anchor)}));
  }
+}
+export function snowSceneryChunk(world,cx,cz){
+ // Sidecar identities must resolve even in chunks with no local witnesses.
+ registerFrostBerryCandidate();
+ registerFrostForestDebris();
+ registerFrostboundBough();
+ registerWinterGroundCover();
+ const result=[];
+ appendGroundScenery(world,cx,cz,scenerySlots,result);
  if(result.length<3){
   const canopy=placeFrostboundCanopyDecoration(world,cx,cz);
   if(canopy)result.push(canopy);
  }
+ appendGroundScenery(world,cx,cz,groundCoverSlots,result);
  return Object.freeze(result);
 }
 export class FrostboundSceneryCandidate extends FrostboundS3Candidate{

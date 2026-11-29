@@ -9,6 +9,8 @@ const newScenery=new Map([
  [SNOW_SCENERY.exposedRoot,{offset:[6,12],materials:[0,1],wood:true}],
  [SNOW_SCENERY.fallenBranch,{offset:[11,10],materials:[0,1,2],wood:true}],
  [SNOW_SCENERY.fallenLog,{offset:[5,5],materials:[0,1,2,3],solid:true}],
+ ['frostbound:s3:frost-lichen',{offset:[6,8],materials:[0,1,2,3],maxHeight:.06}],
+ ['frostbound:s3:rimed-seedheads',{offset:[10,7],materials:[0,1,3,4],maxHeight:.525}],
 ]);
 test('a cold Frostbound scene reads a log tombstone outside the snow region',()=>{
  const id=SNOW_SCENERY.fallenLog,worldId='frostbound-scenery-research',seed=179;
@@ -52,6 +54,10 @@ test('actual source scenery census, contact, placement safety, deterministic bou
       }
       assert.ok(o.colliders.some(([x0,y0,z0,x1,,z1])=>y0===y&&x0<x+.5&&x1>x+.5&&z0<z+.5&&z1>z+.5));
      }else assert.ok(o.min[0]>=x&&o.max[0]<=x+1&&o.min[2]>=z&&o.max[2]<=z+1);
+     if(family.maxHeight){
+      for(const height of [y-2,y-1,y,y+1])assert.equal(w.environmentCaves.get(x,height,z),undefined);
+      assert.ok(o.max[1]-y<=family.maxHeight,`${row.sceneId} at ${row.anchor.join(',')} on seed ${seed}`);
+     }
      if(family.wood){
       assert.ok(Math.max(o.max[0]-o.min[0],o.max[2]-o.min[2])>.6);
       assert.ok(o.max[1]-y<.35);
@@ -69,6 +75,8 @@ test('actual source scenery census, contact, placement safety, deterministic bou
  }
  assert.equal(placements-counts[SNOW_SCENERY.canopyIcicle]-counts[SNOW_SCENERY.snowLadenBough]-
   [...newScenery.keys()].reduce((sum,id)=>sum+counts[id],0),5004);
+ assert.equal(counts[SNOW_SCENERY.canopyIcicle],74);
+ assert.equal(counts[SNOW_SCENERY.snowLadenBough],72);
  assert.equal(counts[SNOW_SCENERY.frostBerry],547);
  assert.equal(counts[SNOW_SCENERY.exposedRoot],287);
  assert.equal(counts[SNOW_SCENERY.fallenBranch],231);
