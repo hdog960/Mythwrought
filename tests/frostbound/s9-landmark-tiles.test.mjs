@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 9 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 10 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -254,4 +254,32 @@ test('the Frostbound Gateway atlas replays its glacial passage on signed seeds',
     observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND GATEWAY ATLAS ' + JSON.stringify(observations));
+});
+
+test('the Frozen Leviathan atlas places whole silhouettes with open signed-seed approaches', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 9 });
+  const observations = [];
+  for (const [seed, tx, tz, origin, probes] of [[179, -4, 13, [-452, 10, 1683], 33], [-28480, 2, 15, [335, 8, 1938], 296]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 11, atlas), replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Frozen Leviathan');
+    assert.match(first.identity, /^frostbound-landmark-tile-v9:/);
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.deepEqual(first.walk, { forward: 284, reverse: 284 });
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 8, cursor: pending.cursor }), /Stale/);
+    observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
+  }
+  console.log('FROZEN LEVIATHAN ATLAS ' + JSON.stringify(observations));
 });

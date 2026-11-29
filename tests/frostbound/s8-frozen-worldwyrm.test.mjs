@@ -8,8 +8,64 @@ import { inspectFrostboundFormationWalk } from '../../src/frostbound/s7-glacier-
 import { openFrozenWorldwyrmWitness, surveyFrozenWorldwyrm } from '../../src/frostbound/s8-frozen-worldwyrm.mjs';
 import { openCrownOfWinterWitness, surveyCrownOfWinter } from '../../src/frostbound/s8-crown-of-winter.mjs';
 import { openSleepingTitanWitness, surveySleepingTitan } from '../../src/frostbound/s8-sleeping-titan.mjs';
+import { openFrozenLeviathanWitness, surveyFrozenLeviathan } from '../../src/frostbound/s8-frozen-leviathan.mjs';
 
 const adjacent = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+
+test('Frozen Leviathan retains native footings and a complete twenty-block winter route', () => {
+  const results = [];
+  for (const [seed, site, count, height] of [
+    [179, { x: -138, z: 341, turn: 0 }, 533, 21], [-2026, { x: 1614, z: 1680, turn: 1 }, 534, 19]
+  ]) {
+    const terrain = new FrostboundSixRegionsCandidate(seed), plan = surveyFrozenLeviathan(terrain, site);
+    assert.equal(plan.cells.length, count);
+    assert.equal(plan.footings.length, 10);
+    assert.equal(plan.route.length, 21);
+    assert.equal(plan.crest[1], height);
+    const world = openFrozenLeviathanWitness(terrain, plan), cells = new Set(), owners = new Map();
+    for (const [x, y, z, id] of plan.cells) {
+      assert.equal(terrain.get(x, y, z), BLOCK.AIR);
+      assert.equal(world.get(x, y, z), id);
+      cells.add(worldKey(x, y, z));
+      const cx = Math.floor(x / 16), cz = Math.floor(z / 16), section = runtimeSectionForY(y);
+      owners.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+    }
+    assert.equal(cells.size, count);
+    const queue = [plan.crest];
+    cells.delete(worldKey(...plan.crest));
+    for (const [x, y, z] of queue) for (const [dx, dy, dz] of adjacent) {
+      const next = [x + dx, y + dy, z + dz];
+      if (cells.delete(worldKey(...next))) queue.push(next);
+    }
+    assert.equal(queue.length, count);
+    for (const [x, y, z] of plan.footings) {
+      assert.equal(world.get(x, y, z), terrain.get(x, y, z));
+      assert.equal(world.get(x, y + 1, z), 276);
+    }
+    for (const [x, feet, z] of plan.route) for (let dy = -1; dy <= 2; dy++) {
+      assert.equal(world.get(x, feet + dy, z), terrain.get(x, feet + dy, z));
+    }
+    const [a, y, b] = plan.crest;
+    assert.deepEqual(raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, plan.crest);
+    assert.equal(surveyFrozenLeviathan(terrain, { ...site, reservedAt: (x, h, z) => x === a && h === y && z === b }), null);
+    const walk = inspectFrostboundFormationWalk(terrain, plan);
+    assert.deepEqual(walk, { forward: 284, reverse: 284 });
+    let upperOwners = 0, upperBytes = 0;
+    for (const [key, coords] of owners) {
+      const mesh = meshChunk(world, ...coords);
+      assert.notDeepEqual(mesh, meshChunk(terrain, ...coords));
+      if (coords[2] > 0) {
+        assert.ok(world.upperNaturalOccupied(key) && mesh.byteLength <= UPPER_SECTION_BYTES);
+        upperOwners++;
+        upperBytes += mesh.byteLength;
+      }
+    }
+    assert.ok(upperOwners <= 8 && (height >= 20) === (upperOwners > 0));
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, origin: plan.origin, crest: plan.crest, count, owners: owners.size, upperOwners, upperBytes, walk });
+  }
+  console.log('FROSTBOUND FROZEN LEVIATHANS ' + JSON.stringify(results));
+});
 
 test('Frozen Worldwyrm ice ribs connect original caps to a visible upper spine', () => {
   const results = [];

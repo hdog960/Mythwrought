@@ -18,6 +18,7 @@ import { surveyBrokenCrown } from '../../src/frostbound/s7-broken-crown.mjs';
 import { surveyEverfrozenFalls } from '../../src/frostbound/s5-everfrozen-falls.mjs';
 import { surveyMammothGraveyard } from '../../src/frostbound/s6-mammoth-graveyard.mjs';
 import { surveyFrostboundGateway } from '../../src/frostbound/s7-frostbound-gateway.mjs';
+import { surveyFrozenLeviathan } from '../../src/frostbound/s8-frozen-leviathan.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -52,7 +53,9 @@ const fixtures = [
     survey: surveyMammothGraveyard, params: [{ x: 86, z: 599, turn: 1 }], count: 198, alongZ: true, id: 275, seed: 42,
     target: p => p.skulls[1] },
   { flags: ['--frostbound-gateway'], mode: 'frostbound-gateway', file: 's7-frostbound-gateway', directory: 's7-frostbound-gateway',
-    survey: surveyFrostboundGateway, params: [{ x: -152, z: 346, turn: 1 }], count: 54, alongZ: true, id: 275, target: p => p.crest }
+    survey: surveyFrostboundGateway, params: [{ x: -152, z: 346, turn: 1 }], count: 54, alongZ: true, id: 275, target: p => p.crest },
+  { flags: ['--frozen-leviathan'], mode: 'frozen-leviathan', file: 's8-frozen-leviathan', directory: 's8-frozen-leviathan',
+    survey: surveyFrozenLeviathan, params: [{ x: -138, z: 341, turn: 0 }], count: 533, id: 275, target: p => p.crest }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -65,6 +68,7 @@ const crown = mode === 'crown-of-winter', titan = mode === 'sleeping-titan', fro
 const grove = mode === 'frostfather-grove', broken = mode === 'broken-crown', falls = mode === 'everfrozen-falls';
 const mammoth = mode === 'mammoth-graveyard';
 const gateway = mode === 'frostbound-gateway';
+const leviathan = mode === 'frozen-leviathan';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -121,7 +125,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const viewport = alongZ || worldwyrm || grove ? { width: 640, height: 300 } : { width: 844, height: 390 };
+  const viewport = alongZ || worldwyrm || grove || leviathan ? { width: 640, height: 300 } : { width: 844, height: 390 };
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await context.newPage(), errors = [], diagnostics = new Set();
   page.on('pageerror', error => errors.push(error.message));
@@ -155,7 +159,7 @@ try {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         const along = alongZ ? pose.z : pose.x;
         return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (returning ? along <= target : along >= target);
-      }, { target, feet, returning, alongZ }, { timeout: alongZ || worldwyrm || grove ? 75000 : 20000, polling: 'raf' });
+      }, { target, feet, returning, alongZ }, { timeout: alongZ || worldwyrm || grove || leviathan ? 75000 : 20000, polling: 'raf' });
       await result.dispose();
     } catch (error) {
       throw new Error('Glacier walk stopped at ' + JSON.stringify(await pose()) +
@@ -177,7 +181,8 @@ try {
     await walk('w', targetCell[2] + .4, formation.origin[1] + 1);
     deckSha256 = digest(await page.screenshot({ path: resolve(out, 'deck.png') }));
   }
-  const end = await walk('w', alongZ ? endPoint[2] + .4 : stones || worldwyrm || grove ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
+  const end = await walk('w', alongZ ? endPoint[2] + .4 : stones || worldwyrm || grove || leviathan ? endPoint[0] + .36 : before.x + 8.6,
+    endPoint[1]);
   const returned = await walk('s', alongZ ? before.z - .02 : before.x + .35, start[1], true);
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
   const state = await page.evaluate(point => {
@@ -191,12 +196,29 @@ try {
   assert.equal(state.targetId, fixture.id);
   assert.equal(state.error, 0);
   assert.ok(state.owners <= 25);
-  if (worldwyrm || crown || titan || grove) {
+  if (worldwyrm || crown || titan || grove || leviathan) {
     const [x, y, z] = targetCell, key = runtimeMeshKey(Math.floor(x / 16), Math.floor(z / 16), runtimeSectionForY(y));
     assert.ok(state.chunks.includes(key) && state.upperOwners > 0 && state.upperOwners <= 8);
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let leviathanProof;
+  if (leviathan) {
+    const camera = formation.route[10], [x, floor, z] = formation.origin;
+    const frame = await page.evaluate(({ camera, aim }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(...aim);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, { camera, aim: [x, floor + 6, z] });
+    const ready = await page.waitForFunction(frame => {
+      const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+      return api.m5ObservedPose().onGround && Number(d.renderedFrames) > frame + 3 && Number(d.pendingChunks) === 0;
+    }, frame, { timeout: 30000 });
+    await ready.dispose();
+    const file = 'leviathan-side.png';
+    leviathanProof = { camera, file, sha256: digest(await page.screenshot({ path: resolve(out, file) })) };
+  }
   let gatewayProof;
   if (gateway) {
     const camera = formation.route[2], [x, floor, z] = formation.origin, lintel = [x, floor + 5, z];
@@ -359,7 +381,7 @@ try {
   assert.deepEqual(errors, []);
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
-    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, edits };
+    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
