@@ -25,6 +25,7 @@ export function routeAdventureReceipt(scope,receipt,runs,host){
  "harvest-settled":[["fishing","foraging","excavation"],"harvest-settled"],
  "hunt-settled":["natural-wildlife","hunt-settled"],
  "dungeon-boss-settled":["dungeon-boss","dungeon-boss-settled"],
+ "dungeon-room-observed":["dungeon-room","dungeon-room-discovered"],
  "survival-consumption-settled":["survival-consumption","survival-consumption-settled"]};
  if(!Object.hasOwn(mappings,receipt.kind))return fail("unknown-source");
  const [allowed,kind]=mappings[receipt.kind];
