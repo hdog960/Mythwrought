@@ -3,9 +3,11 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261129-polish-candidate-v2';
-const ASSET_RELEASE='20261129-polish-candidate-v2';
+const CACHE_NAME=CACHE_PREFIX+'20261129-polish-candidate-v3';
+const ASSET_RELEASE='20261129-polish-candidate-v3';
 const SOURCE_ASSETS=[
+  "./src/polish/camera/view-guard.mjs",
+  "./src/polish/particle/nonblock-canopy.mjs",
   "./src/polish/photo/live.mjs",
   "./src/polish/photo/session.mjs",
   "./src/polish/photo/draw-bridge.mjs",
