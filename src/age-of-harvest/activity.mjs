@@ -51,8 +51,8 @@ export function createHarvestActivity({observe,submit}={}) {
       return Object.freeze({ok:true,stage:'cast'});
     },
     advance(now) {
+      if(active?.stage==='submitted')return fail('await-owner-recovery');
       const error=check(now);if(error)return terminal(error);
-      if(active.stage==='submitted')return fail('await-owner-recovery');
       if(now>active.expiresAt)return terminal('missed-bite');
       if(now>=active.biteAt)active=freeze({...active,stage:'bite'});
       return Object.freeze({ok:true,stage:active.stage});
