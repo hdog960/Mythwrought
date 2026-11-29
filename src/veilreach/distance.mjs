@@ -284,12 +284,15 @@ function* prepareAtlas(terrain,x,z,world){
   for(const {island,distance} of islands){
     if(count>=maxVertices)break;
     const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
-    const adaptive=adaptiveSource&&!island.monumental;
+    const nearMonument=island.monumental&&distance<144;
+    const adaptive=adaptiveSource&&(!island.monumental||nearMonument);
     // Large v2 landforms repeatedly exceeded the full-forest tiers before the
     // first useful upload. Start with the successful contour/detail split.
     const nearTiers=[[16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]];
     const fullForest=Math.max(island.rx,island.rz)<48&&count<maxVertices*.75;
-    const tiers=island.monumental?[[8,12],[16,24],[16,32],[16,48]]:
+    const monumentTiers=nearMonument?[[16,32,22],[16,40,22],[16,48,16],[16,48]]:
+      [[8,12],[16,24],[16,32],[16,48]];
+    const tiers=island.monumental?monumentTiers:
       adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
         distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
     const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
@@ -414,6 +417,7 @@ export function createVeilreachDistanceRenderer(gl){
   let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
   let fence=null,fenceSince=0,gpuDeferredFrames=0,atlasComplete=false;
+  let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
   function measureUpload(name,action){
     const started=performance.now();
@@ -444,8 +448,37 @@ export function createVeilreachDistanceRenderer(gl){
       if(fence){fenceSince=performance.now();gl.flush();}
     }
   }
+  function cancelPreparation(){
+    if(preparationTimer!==null)clearTimeout(preparationTimer);
+    preparationTimer=null;
+  }
+  function prepareSlice(current){
+    const begin=performance.now();
+    let work=0;
+    while(!current.done&&!current.ready&&work<6&&performance.now()-begin<4){
+      const result=current.prep.next();
+      current.done=result.done;
+      if(result.done||!buffer&&result.value?.length)current.ready=result.value.slice();
+      else if(!result.value){preparedTiles++;work++;}
+    }
+    return performance.now()-begin;
+  }
+  function prepareColdBetweenFrames(current){
+    // RAF can be paced by the GPU even while the event loop is free. Use one
+    // bounded CPU task at a time while the first visual atlas is still absent.
+    if(preparationTimer!==null||current.ready||current.done||current.error||document.hidden)return;
+    preparationTimer=setTimeout(()=>{
+      preparationTimer=null;
+      if(job!==current||document.hidden)return;
+      try{
+        backgroundPreparationMs+=prepareSlice(current);
+        prepareColdBetweenFrames(current);
+      }catch(error){current.error=error;}
+    },0);
+  }
   function invalidate(lost=false){
     releaseFence(lost);
+    cancelPreparation();
     if(buffer&&!lost)gl.deleteBuffer(buffer);
     buffer=null;
     job?.upload?.dispose(lost);
@@ -453,6 +486,7 @@ export function createVeilreachDistanceRenderer(gl){
     visualKeys.clear();
     atlasBytes=0;
     atlasComplete=false;
+    backgroundPreparationMs=0;
     drawKey='';
     job=null;
     retry.clear();
@@ -476,7 +510,7 @@ export function createVeilreachDistanceRenderer(gl){
       readRevision=source?createMobSourceRevision(world):null;
       center=null;
     }
-    if(!terrain||caveShade>.35||gl.isContextLost())return;
+    if(!terrain||caveShade>.35||gl.isContextLost()){cancelPreparation();return;}
     lastPreparationMs=0;
     lastUploadMs=0;
     uploadPhases={};
@@ -485,6 +519,7 @@ export function createVeilreachDistanceRenderer(gl){
     const key=[center.x,center.z,readRevision()].join('|');
     if(key!==drawKey){
       releaseFence();
+      cancelPreparation();
       job?.upload?.dispose(false);
       drawKey=key;
       job={prep:prepareAtlas(terrain,center.x,center.z,world),ready:null,upload:null,done:false};
@@ -493,15 +528,14 @@ export function createVeilreachDistanceRenderer(gl){
     const now=performance.now();
     if(job&&retry.ready(retryKey,now)){
       try{
-        const begin=performance.now();
-        let work=0;
-        while(!job.done&&!job.ready&&work<6&&performance.now()-begin<4){
-          const result=job.prep.next();
-          job.done=result.done;
-          if(result.done||!buffer&&result.value?.length)job.ready=result.value.slice();
-          else if(!result.value){preparedTiles++;work++;}
+        if(job.error){
+          const error=job.error;
+          job.error=null;
+          job.prep=prepareAtlas(terrain,center.x,center.z,world);
+          throw error;
         }
-        lastPreparationMs=performance.now()-begin;
+        if(!buffer&&terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareColdBetweenFrames(job);
+        else if(!job.done&&!job.ready)lastPreparationMs=prepareSlice(job);
         if(job.ready){
           const beginUpload=performance.now();
           try{
@@ -537,7 +571,8 @@ export function createVeilreachDistanceRenderer(gl){
     const ranges=veilreachDrawRanges(owners,detailed);
     if(gl.canvas?.dataset){
       gl.canvas.dataset.veilreachAtlas=JSON.stringify({bytes:atlasBytes,rebuilds,preparedTiles,
-        pending:Boolean(job),drawCalls:ranges.length,prepareMs:lastPreparationMs,uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames});
+        pending:Boolean(job),drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
+        uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames});
     }
     if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);

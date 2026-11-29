@@ -382,6 +382,36 @@ test('visual ownership changes only change draw ranges, retaining the staged sec
   assert.deepEqual(veilreachDrawRanges(owners,new Set()),[{first:0,count:30}]);
 });
 
+test('cold v2 background preparation cancels cleanly and leaves uploads in the render loop',async()=>{
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
+  Object.defineProperty(globalThis,'document',{configurable:true,value:{hidden:false}});
+  let allocations=0;
+  const gl={canvas:{dataset:{}},isContextLost:()=>false,createBuffer(){allocations++;return {};}};
+  const renderer=createVeilreachDistanceRenderer(gl);
+  const source=createVeilreachSource(180,VEILREACH_GENERATOR);
+  const world={upperSourceProfile:source.profile,get:source.get,upperNaturalOccupied:source.occupied};
+  const options={world,player:{x:.5,feet:100,z:.5},caveShade:0};
+  const draw=()=>{
+    renderer.draw({...options,chunks:new Map()});
+    return JSON.parse(gl.canvas.dataset.veilreachAtlas);
+  };
+  const allowTasks=()=>new Promise(resolve=>setTimeout(resolve,25));
+  try{
+    renderer.prepare(options);
+    renderer.invalidate();
+    await allowTasks();
+    assert.equal(draw().preparedTiles,0);
+    renderer.prepare(options);
+    await allowTasks();
+    assert.ok(draw().backgroundPreparationMs>0);
+    assert.equal(allocations,0);
+  }finally{
+    renderer.invalidate();
+    if(prior)Object.defineProperty(globalThis,'document',prior);
+    else delete globalThis.document;
+  }
+});
+
 test('distance publication keeps the previous buffer if a replacement upload fails',()=>{
   let current=null,error=0,reject=false,busy=true,failures=0,largestTransfer=0;
   const deleted=new Set(),drawn=[],fences=new Set();
