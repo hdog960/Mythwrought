@@ -7,9 +7,10 @@ import {structureFor,structureCell} from './monuments.mjs';
 import {pitFor,pitCell,breakawayFor,breakawayCell,falseFloorFor,falseFloorCell} from './structural-traps.mjs';
 
 import {ceilingRelief} from './ceiling-reliefs.mjs';
+import {corridorReliefs} from './corridor-reliefs.mjs';
 
 export function furnishDungeon(base,{architectureVersion=4}={}){
- if(![4,5].includes(architectureVersion))throw Error("unknown architecture version");
+ if(![4,5,6].includes(architectureVersion))throw Error("unknown architecture version");
  if(!base||base.version!==1||typeof base.cell!=="function"||!Array.isArray(base.rooms)||!Array.isArray(base.stairs)||!Array.isArray(base.corridors))throw Error("invalid geometry");
  const theme=themeFor(base.dungeonId);
  const gates=[],byCell=new Map(),roomSlots=new Map(),templates=[],structures=[],pits=[],walkways=[],falseFloors=[],ambushes=[],b=base.reservation;
@@ -24,7 +25,7 @@ export function furnishDungeon(base,{architectureVersion=4}={}){
  for(const e of base.corridors){if(e.kind!=="hidden")continue;const [x,y,z]=e.gate,c=[];for(let dy=0;dy<4;dy++)for(let side=-1;side<=1;side++)c.push([x+(e.axis==="z"?side:0),y+dy,z+(e.axis==="x"?side:0)]);add(e.id,"concealed-door",null,c);}
  for(const s of base.stairs){const c=[];for(let i=9;i<=11;i++)for(let side=-1;side<=1;side++)c.push([s.x-7+i,s.y+12,s.z+side]);add(s.id,"stair-hatch",s.keyId,c);}
  const gateIds=new Set(gates.map(g=>g.id)),reliefs=[],reliefCells=new Map();
- if(architectureVersion===5)for(const q of base.rooms){
+ if(architectureVersion>=5)for(const q of base.rooms){
   const room=roomSlots.get(`${q.floor},${q.x},${q.z}`);
   // Preserve every authored monument and trap footprint. Only unused overhead
   // cells are added; existing lower furnishings and all protected cells win.
@@ -34,6 +35,12 @@ export function furnishDungeon(base,{architectureVersion=4}={}){
   if(!rows.length)continue;
   for(const row of rows)reliefCells.set(key(...row.cell),row.material);
   reliefs.push(Object.freeze({...spec,cells:Object.freeze(rows)}));
+ }
+ const vaults=architectureVersion===6?corridorReliefs(base,theme):Object.freeze([]);
+ for(const vault of vaults)for(const row of vault.cells){
+  const k=key(...row.cell);
+  if(byCell.has(k)||reliefCells.has(k))throw Error("corridor relief overlap");
+  reliefCells.set(k,row.material);
  }
  function view(openIds=[]){
   if(!Array.isArray(openIds)||openIds.length>gates.length||new Set(openIds).size!==openIds.length||openIds.some(id=>!gateIds.has(id)))throw Error("unknown or duplicate gate");
@@ -68,7 +75,7 @@ export function furnishDungeon(base,{architectureVersion=4}={}){
   }
   return Object.freeze({cell,page,classify,edit,materialAt});
  }
- return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),structures:Object.freeze(structures),pits:Object.freeze(pits),walkways:Object.freeze(walkways),falseFloors:Object.freeze(falseFloors),ambushes:Object.freeze(ambushes),theme,architectureVersion,reliefs:Object.freeze(reliefs),view});
+ return Object.freeze({gates:Object.freeze(gates),templates:Object.freeze(templates),structures:Object.freeze(structures),pits:Object.freeze(pits),walkways:Object.freeze(walkways),falseFloors:Object.freeze(falseFloors),ambushes:Object.freeze(ambushes),theme,architectureVersion,reliefs:Object.freeze(reliefs),vaults,view});
 }
 
 export function verifyGatePlanes(base,furnished){
