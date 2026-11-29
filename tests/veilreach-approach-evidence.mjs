@@ -14,7 +14,8 @@ const boundaryRoute=process.env.VEILREACH_BOUNDARY_ROUTE==='1';
 const regionRoute=process.env.VEILREACH_REGION_ROUTE==='1';
 const slowRoute=process.env.VEILREACH_SLOW_ROUTE==='1';
 const monumentRoute=process.env.VEILREACH_MONUMENT_ROUTE==='1';
-assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute].filter(Boolean).length<=1);
+const orbitRoute=process.env.VEILREACH_ORBIT_ROUTE==='1';
+assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute].filter(Boolean).length<=1);
 const viewport={width:844,height:390};
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
@@ -30,7 +31,7 @@ const hold=async(key,fn,arg)=>{
   await page.keyboard.down(key);
   try{await wait(fn,arg);}finally{await page.keyboard.up(key);}
 };
-const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,errors};
+const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,errors};
 try{
   await page.addInitScript(()=>{
     const random=crypto.getRandomValues.bind(crypto);
@@ -44,6 +45,16 @@ try{
     function track(now){
       const d=document.querySelector('#scene')?.dataset;
       if(d?.renderedFrames&&d.renderedFrames!==last&&window.approachFrames.length<20000){
+        const orbit=window.orbitCapture;
+        if(orbit){
+          const dx=+d.playerX-orbit.x-.5,dz=+d.playerZ-orbit.z-.5;
+          const angle=Math.atan2(dz,dx),radius=Math.hypot(dx,dz);
+          if(orbit.angle!==null)orbit.arc+=Math.atan2(Math.sin(angle-orbit.angle),Math.cos(angle-orbit.angle));
+          orbit.angle=angle;
+          orbit.minRadius=Math.min(orbit.minRadius,radius);
+          orbit.maxRadius=Math.max(orbit.maxRadius,radius);
+          window.__mythwroughtTest.aimAt(orbit.x,orbit.y,orbit.z);
+        }
         window.approachFrames.push({
           t:now,dt:prior?now-prior:null,segment:window.approachSegment,
           x:+d.playerX,y:+d.playerFeet,z:+d.playerZ,far:+d.veilreachDistanceVertices,
@@ -80,7 +91,7 @@ try{
   };
   const tag=segment=>page.evaluate(segment=>{window.approachSegment=segment;},segment);
   const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
-  const terrain=regionRoute||monumentRoute?createSkylands(180,source):null;
+  const terrain=regionRoute||monumentRoute||orbitRoute?createSkylands(180,source):null;
   const monument=monumentRoute?terrain.region(-5,2)[0]:null;
   if(monument){
     assert.equal(source,VEILREACH_SOURCE_V2);
@@ -119,7 +130,7 @@ try{
   await doubleTap();
   await wait(()=>window.__mythwroughtTest.flightInfo().active);
   await page.locator('#scene').focus();
-  await hold('e',y=>window.__mythwroughtTest.flightInfo().position.y>=y,regionRoute||monumentRoute?244:127);
+  await hold('e',y=>window.__mythwroughtTest.flightInfo().position.y>=y,regionRoute||monumentRoute?244:orbitRoute?180:127);
   if(monument){
     const top=terrain.topAt(monument.x,monument.z);
     assert.ok(Number.isInteger(top));
@@ -131,6 +142,31 @@ try{
     await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
     report.landed=await pose();
     assert.ok(report.landed.position.y>top-6&&report.landed.resident);
+  }else if(orbitRoute){
+    const crown=terrain.region(0,0)[0];
+    const center={x:crown.x,y:terrain.topAt(crown.x,crown.z),z:crown.z};
+    await tag('orbit entry');
+    await travel({x:center.x-82,y:center.y,z:center.z});
+    const arc=async segment=>{
+      await tag(segment);
+      await aim(center.x,center.y,center.z);
+      await page.evaluate(center=>{
+        window.orbitCapture={...center,angle:null,arc:0,minRadius:Infinity,maxRadius:0};
+      },center);
+      await hold('d',()=>window.orbitCapture.arc>=Math.PI);
+      return page.evaluate(()=>window.orbitCapture);
+    };
+    report.farOrbit=await arc('far orbit');
+    await tag('orbit closing distance');
+    await hold('w',center=>{
+      const p=window.__mythwroughtTest.flightInfo().position;
+      return Math.hypot(p.x-center.x-.5,p.z-center.z-.5)<55;
+    },center);
+    report.nearOrbit=await arc('near orbit');
+    await page.evaluate(()=>{window.orbitCapture=null;});
+    assert.ok(report.farOrbit.arc>=Math.PI&&report.nearOrbit.arc>=Math.PI);
+    assert.ok(report.farOrbit.minRadius-report.nearOrbit.maxRadius>=18);
+    assert.ok((await pose()).resident);
   }else if(regionRoute){
     const targets=[terrain.region(0,0)[0],terrain.region(0,-1)[0],terrain.region(0,-1)[1]];
     report.waypoints=[];
@@ -194,15 +230,17 @@ try{
     assert.ok(trace.every(f=>f.owners<=25&&f.upper<=8&&f.upperBytes<=7077888));
     assert.ok(trace.some(f=>f.segment==='monument approach'&&f.far>6000));
   }
-  if(boundaryRoute||regionRoute){
+  if(boundaryRoute||regionRoute||orbitRoute){
     const trace=await page.evaluate(()=>window.approachFrames);
     assert.ok(trace.every(f=>f.owners<=25&&f.upper<=8&&f.upperBytes<=7077888));
     if(boundaryRoute){
       assert.ok(report.outbound.resident&&report.inbound.resident);
       assert.ok(report.outbound.position.x<-33&&report.inbound.position.x>=-.7);
       assert.ok(trace.some(f=>f.physical?.served>0),'the prediction reached the production mesh queue');
-    }else{
+    }else if(regionRoute){
       assert.ok(report.waypoints.every(w=>trace.some(f=>f.segment==='island '+w.id&&f.far>0)));
+    }else{
+      assert.ok(['far orbit','near orbit'].every(segment=>trace.some(f=>f.segment===segment&&f.far>0)));
     }
   }
   report.pass=true;
@@ -216,6 +254,7 @@ try{
   report.approachFrameMs=timing('approach');
   if(regionRoute)report.regionFrameMs=Object.fromEntries((report.waypoints??[])
     .map(({id})=>[id,timing('island '+id)]));
+  if(orbitRoute)report.orbitFrameMs={far:timing('far orbit'),near:timing('near orbit')};
   await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
   const clip=page.video();
   await context.close();
