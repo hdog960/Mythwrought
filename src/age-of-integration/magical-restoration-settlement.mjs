@@ -2,6 +2,7 @@
 // Owner-provided ports must be pure and inspect the same canonical aggregate.
 // No acquisition, grant, spell rules, new health state, or live mounting here.
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x);
+const sameLifecycle=(a,b)=>['lastActiveMs','cooldownUntilMs'].every(k=>Object.hasOwn(a,k)===Object.hasOwn(b,k)&&Object.is(a[k],b[k]));
 const ITEM='artifice:consumable:menders-sigil';
 export function createMagicalRestorationPlan({scope,readState,resolveAttempt,reduceMagicalRestoration,applyRestoration,catalyst}={}){
  if(!scope||!['worldId','profileId','generation'].every(k=>id(scope[k]))||![readState,resolveAttempt,reduceMagicalRestoration,applyRestoration].every(f=>typeof f==='function'))throw Error('Missing owner ports');
@@ -32,7 +33,7 @@ export function createMagicalRestorationPlan({scope,readState,resolveAttempt,red
    if(typeof next!=='string'||next===raw)return null;
    const a=readState(next,q.actorId,ITEM);
    if(!a||!a.health||!id(a.health.healthRevision)||a.health.healthRevision===b.health.healthRevision||a.health.health!==e.healthAfter||
-      a.health.healthMax!==b.health.healthMax||!id(a.inventoryRevision)||a.inventoryRevision===b.inventoryRevision||a.units!==b.units-units)return null;
+      a.health.healthMax!==b.health.healthMax||!sameLifecycle(a.health,b.health)||!id(a.inventoryRevision)||a.inventoryRevision===b.inventoryRevision||a.units!==b.units-units)return null;
    return {claim:v.claim,state:next,outcome:JSON.stringify({version:1,kind:'magical-restoration',itemId:ITEM,units,
       healthBefore:e.healthBefore,healthAfter:e.healthAfter,healthMax:e.healthMax,appliedRecovery:e.appliedRecovery,
       healthRevision:a.health.healthRevision,inventoryRevision:a.inventoryRevision,policyRevision:p.policyRevision,sourceRevision:q.sourceRevision})};

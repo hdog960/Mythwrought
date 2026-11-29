@@ -2,6 +2,7 @@
 // Trusted owner ports are pure; state is decoded from the same aggregate bytes.
 // No health store, magical restoration, inventory debit or runtime mounting.
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x);
+const sameLifecycle=(a,b)=>['lastActiveMs','cooldownUntilMs'].every(k=>Object.hasOwn(a,k)===Object.hasOwn(b,k)&&Object.is(a[k],b[k]));
 const sameSurvival=(a,b)=>a&&b&&['version','sessionId','revision','food','water','foodCarry','waterCarry','lastEndMs'].every(k=>a[k]===b[k]);
 export function createOrdinaryRestPlan({scope,readState,resolveAttempt,planRecovery,reduceOrdinaryRecovery,validSurvivalState,applyRecovery}={}){
  if(!scope||!['worldId','profileId','generation'].every(k=>id(scope[k]))||![readState,resolveAttempt,planRecovery,reduceOrdinaryRecovery,validSurvivalState,applyRecovery].every(f=>typeof f==='function'))throw Error('Missing owner ports');
@@ -29,7 +30,7 @@ export function createOrdinaryRestPlan({scope,readState,resolveAttempt,planRecov
    if(typeof next!=='string'||next===raw)return null;
    const a=readState(next,q.actorId);
    if(!a||!a.health||!id(a.health.healthRevision)||a.health.healthRevision===b.health.healthRevision||
-      a.health.health!==effect.healthAfter||a.health.healthMax!==b.health.healthMax||validSurvivalState(a.survival)!==true||!sameSurvival(a.survival,b.survival))return null;
+      a.health.health!==effect.healthAfter||a.health.healthMax!==b.health.healthMax||!sameLifecycle(a.health,b.health)||validSurvivalState(a.survival)!==true||!sameSurvival(a.survival,b.survival))return null;
    return {claim:v.claim,state:next,outcome:JSON.stringify({version:1,kind:'ordinary-rest',healthBefore:effect.healthBefore,healthAfter:effect.healthAfter,
      healthMax:effect.healthMax,appliedRecovery:effect.appliedRecovery,healthRevision:a.health.healthRevision,policyRevision:p.policyRevision,
      completedActiveMs:p.completedActiveMs,sessionId:b.survival.sessionId})};
