@@ -43,7 +43,8 @@ export function compileRewardSites(graph,base,furnished,binding){
   const p=event.player,c=site.cell;
   if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||Math.abs(p[1]-c[1])>.25||Math.hypot(p[0]-c[0]-.5,p[2]-c[2]-.5)>1.25)return none("out-of-reach");
   if(read(...site.cell)!==0||read(...site.head)!==0||![3,8].includes(read(...site.support)))return none("blocked-site");
-  const playerCell=[Math.floor(p[0]),Math.floor(p[1]),Math.floor(p[2])];if(read(...playerCell)!==0||read(playerCell[0],playerCell[1]+1,playerCell[2])!==0)return none("blocked-approach");
+  // Match the original voxel AABB's vertical contact tolerance, not a larger reach allowance.
+  const playerCell=[Math.floor(p[0]),Math.floor(p[1]+1e-5),Math.floor(p[2])];if(read(...playerCell)!==0||read(playerCell[0],playerCell[1]+1,playerCell[2])!==0)return none("blocked-approach");
   if(revision()!==event.revision)return none("stale-source");
   return Object.freeze({reason:"owner-review",request:Object.freeze({authority:"dungeon-proposal",identity,claimId:site.claimId,fullKey:site.fullKey,sourceRef:site.sourceRef,seed:site.seed,rewardId:site.id,sourceRevision:event.revision})});
  }
