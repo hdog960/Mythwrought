@@ -203,7 +203,9 @@ try{
       const y=pad.y+pad.height/2-Math.min(pad.width,pad.height)*.36*.31;
       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:7,x:pad.x+pad.width/2,y}]});
       try{
-        await wait(nearCrown,null,360000);
+        // Keep the real partial stick input fixed even when the recording
+        // host advances capped flight steps slowly under software rendering.
+        await wait(nearCrown,null,480000);
       }finally{
         await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       }
