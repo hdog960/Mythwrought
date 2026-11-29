@@ -1,0 +1,2 @@
+# Session09 additional deep anomaly prototypes
+{"checks":10,"connected":107969,"shapes":3}. Three independent local cavity models with six-neighbor connectivity, not mounted in world, not linked to stair routes or qualified as completed anomalies. No changes to existing generator or host.
