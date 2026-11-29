@@ -1,0 +1,179 @@
+// Render two native Desert tile sites in one pinned original game.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { openP0TileWorld, P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
+
+const physicsRelease = process.argv.includes('--physics-release');
+const gameRevision = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
+const source = physicsRelease ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
+assert.ok(source, 'Set ' + (physicsRelease ? 'UNIFIED_GAME_SOURCE' : 'P0_CURRENT_SOURCE') + ' to the pinned game checkout');
+const root = resolve(source), research = process.cwd(), assets = '/__sands/';
+assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), gameRevision);
+const seed = 10301, tiles = [[1, -1], [1, 0]], revision = 'two-tile-replay-v1';
+const files = ['manual-biomes/profile-world.mjs', 'voxel.mjs', 'physics.mjs', 'world-height.mjs', 'world-height-natural-contract.mjs'];
+const [P, V, F, H, N] = await Promise.all(files.map(file => import(pathToFileURL(resolve(root, 'src', file)).href)));
+const native = await openP0TileWorld(seed, tiles, { P, V, F, H, N, reserved: () => false, revision: () => revision });
+assert.equal(native.identity.manifestSha, 'a4f9c90de15992a2c4d9833ec18af316101ead86c0485227a42057b475e33249');
+assert.deepEqual(native.identity.outcomes.map(row => row.reason), ['admitted', 'admitted']);
+const scenes = native.witnesses.map(({ site, approachStart, lower, upper }) => {
+  const { x, z, height } = site;
+  const entry = [Math.floor(approachStart.x), approachStart.feet, Math.floor(approachStart.z)];
+  assert.equal(entry[0] - x, 17);
+  assert.equal(entry[2], z);
+  const chamber = [x, approachStart.feet + 2, z];
+  let top = height + 17;
+  while (top >= 20 && native.world.get(x, top, z) === V.BLOCK.AIR) top--;
+  assert.ok(top >= 20);
+  for (const [a, feet, b] of [entry, chamber, [x, top + 1, z]]) {
+    assert.equal(V.collides(native.world, a + .5, feet + .01, b + .5), false);
+    assert.equal(V.collides(native.world, a + .5, feet - .02, b + .5), true);
+  }
+  const owner = H.physicalRegionAt(x, top, z);
+  assert.equal(owner.kind, 'upper');
+  return { entry, chamber, crest: [x, top + 1, z], crestOwner: owner.key, lower, upper };
+});
+const original = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
+const marker = '  function loadWorld(seed){', pose = '      m5ObservedPose(){';
+for (const hook of [marker, pose]) assert.equal(original.split(hook).length, 2, hook);
+const modules = ['sandsProfiles', 'sandsVoxel', 'sandsPhysics', 'sandsHeight', 'sandsNatural'];
+const injected = files.map((file, index) => `import * as ${modules[index]} from '/src/${file}';\n`).join('') +
+  `import { openP0TileWorld } from '${assets}src/manual-biomes/forgotten-sands-tile-world.mjs';
+const sandsTour = await openP0TileWorld(${seed}, ${JSON.stringify(tiles)}, {
+  P:sandsProfiles, V:sandsVoxel, F:sandsPhysics, H:sandsHeight, N:sandsNatural,
+  reserved:()=>false,revision:()=>${JSON.stringify(revision)}
+});
+` + original.replace(marker, marker + `
+    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sands-tile-tour')){
+      storageReadOnly=true;
+      return new Pack2LiveWorld(sandsTour.world);
+    }`).replace(pose, `      sandsTileEvidence(){
+        const floor=sandsHeight.physicalRegionAt(Math.floor(player.x),Math.floor(player.feet-.02),Math.floor(player.z));
+        const body=sandsHeight.physicalBodyRegions(player)??[];
+        return {manifest:sandsTour.identity.manifestSha,
+          floor:chunks.has(floor.key),body:body.every(({key})=>chunks.has(key)),
+          sections:[...chunks].filter(([,mesh])=>mesh.count>0).map(([key])=>key)};
+      },
+` + pose);
+const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const server = createServer(async (req, res) => {
+  try {
+    const path = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    const isResearch = path.startsWith(assets), base = isResearch ? research : root;
+    const file = resolve(base, isResearch ? path.slice(assets.length) : '.' + (path === '/' ? '/index.html' : path));
+    if (!file.startsWith(base + sep)) throw Error('Outside fixture checkout');
+    const bytes = path === '/src/main.mjs' ? injected : await readFile(file);
+    res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(bytes);
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+});
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'forgotten-sands-tile-world' + (physicsRelease ? '-physics' : ''));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+await mkdir(out, { recursive: true });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const { chromium } = createRequire(import.meta.url)('playwright');
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await browser.newPage({ viewport: { width: 640, height: 320 }, serviceWorkers: 'block' });
+  const errors = [], diagnostics = new Set(), results = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (['warning', 'error'].includes(message.type())) diagnostics.add(message.text());
+  });
+  await page.goto('http://127.0.0.1:' + server.address().port + '/?sands-tile-tour=1', { timeout: 60000 });
+  await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 60000 })
+    .catch(error => { throw new Error('Desert tile game did not start ' + JSON.stringify(errors), { cause: error }); });
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+  await page.locator('#scene').focus();
+  const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  async function view(name, camera, { yaw = -Math.PI / 2, pitch = 0, owner } = {}) {
+    const frame = await page.evaluate(({ camera, yaw, pitch }) => {
+      const api = window.__mythwroughtTest;
+      if (camera) api.teleportCave(...camera);
+      api.setOrientation(yaw, pitch);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, { camera, yaw, pitch });
+    const ready = await page.waitForFunction(({ frame, owner }) => {
+      const api = window.__mythwroughtTest, canvas = document.querySelector('#scene'), d = canvas.dataset;
+      const coverage = api.sandsTileEvidence(), actor = api.m5ObservedPose();
+      if (Number(d.renderedFrames) <= frame + 3 || Number(d.pendingChunks) !== 0 || Number(d.loadedChunks) !== 25 ||
+          !actor.onGround || !coverage.floor || !coverage.body || (owner && !coverage.sections.includes(owner))) return false;
+      return { actor, manifest: coverage.manifest, owners: Number(d.loadedChunks), upperOwners: Number(d.upperGpuOwners),
+        upperBytes: Number(d.upperGpuBytes), error: canvas.getContext('webgl2').getError() };
+    }, { frame, owner }, { timeout: 35000 }).catch(async error => {
+      const coverage = await page.evaluate(() => ({ evidence: window.__mythwroughtTest.sandsTileEvidence(),
+        stream: { ...document.querySelector('#scene').dataset } }));
+      throw new Error('Desert tile view stopped ' + JSON.stringify({ name, actor: await pose(), coverage, errors }), { cause: error });
+    });
+    const result = await ready.jsonValue();
+    await ready.dispose();
+    assert.equal(result.manifest, native.identity.manifestSha);
+    assert.equal(result.actor.seed, seed);
+    assert.equal(result.error, 0);
+    assert.ok(result.upperOwners <= 8 && result.upperBytes <= 7077888);
+    if (camera) assert.ok(Math.abs(result.actor.feet - camera[1]) < .12);
+    const file = name + '.png';
+    return { ...result, file, sha256: sha(await page.screenshot({ path: resolve(out, file) })) };
+  }
+  async function walk(key, target, sign) {
+    await page.evaluate(() => {
+      window.__sandsWalkSamples = { frames: 0, missingSupport: 0, maximumOwners: 0, centers: new Set() };
+    });
+    await page.keyboard.down(key);
+    try {
+      const ready = await page.waitForFunction(({ target: [x, feet, z], sign }) => {
+        const api = window.__mythwroughtTest, actor = api.m5ObservedPose(), canvas = document.querySelector('#scene');
+        const coverage = api.sandsTileEvidence(), owners = Number(canvas.dataset.loadedChunks), samples = window.__sandsWalkSamples;
+        samples.frames++;
+        samples.missingSupport += Number(!coverage.floor || !coverage.body);
+        samples.maximumOwners = Math.max(samples.maximumOwners, owners);
+        samples.centers.add(Math.floor(actor.x / 16) + ',' + Math.floor(actor.z / 16));
+        if (!actor.onGround || actor.creative || Math.abs(actor.feet - feet) >= .12 ||
+            Math.abs(actor.z - z - .5) >= .12 || (x + .5 - actor.x) * sign > .14) return false;
+        return { actor, owners, error: canvas.getContext('webgl2').getError(), ...samples, centers: [...samples.centers] };
+      }, { target, sign }, { timeout: 45000 });
+      const result = await ready.jsonValue();
+      await ready.dispose();
+      assert.ok(result.owners <= 25 && result.owners > 0);
+      assert.ok(result.frames > 5 && result.centers.length >= 2 && result.maximumOwners === 25);
+      assert.equal(result.missingSupport, 0);
+      assert.equal(result.error, 0);
+      return result;
+    } catch (error) {
+      throw new Error('Desert tile walk stopped ' + JSON.stringify({ key, target, actor: await pose() }), { cause: error });
+    } finally {
+      await page.keyboard.up(key);
+    }
+  }
+  for (const [index, scene] of scenes.entries()) {
+    const entry = await view('entry-' + index, scene.entry, { pitch: .24 });
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, 0));
+    const forward = await walk('w', scene.chamber, -1);
+    const chamber = await view('chamber-' + index, null);
+    const reverse = await walk('s', scene.entry, 1);
+    const crest = await view('crest-' + index, scene.crest, { owner: scene.crestOwner, pitch: -.35 });
+    const ids = await page.evaluate(points => points.map(point => window.__mythwroughtTest.block(...point)),
+      [scene.lower.slice(0, 3), scene.upper.slice(0, 3)]);
+    assert.deepEqual(ids, [scene.lower[3], scene.upper[3]]);
+    results.push({ scene, entry, forward, chamber, reverse, crest, ids });
+  }
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('-world-'))), []);
+  assert.deepEqual(errors, []);
+  await writeFile(resolve(out, 'report.json'), JSON.stringify({ original: gameRevision, profileBase: native.identity.sourceBase, seed, tiles,
+    manifest: native.identity.manifestSha, counts: native.counts, originalSha256: sha(original), injectedSha256: sha(injected),
+    chromium: browser.version(), diagnostics: [...diagnostics], results }, null, 2) + '\n');
+} finally {
+  await browser?.close();
+  await new Promise(resolve => server.close(resolve));
+}

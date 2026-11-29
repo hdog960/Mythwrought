@@ -88,7 +88,8 @@ export async function researchP0TileSite(current,tx,tz,{P,V,F,H,reserved,revisio
    const occupied=new Set(rows.filter(v=>v[1]>=20).map(([x,y,z])=>H.physicalRegionAt(x,y,z).key));
    const identity=Object.freeze({kind:P0_SITE_POLICY,version:1,seed,tx,tz,baseProfile:current.generationProfile,revision:epoch,site:Object.freeze(site),turn:d.approach.turn,geometrySha:await digest(rows),cells:rows.length});
    if(!still()||!d.sourceSnapshotUnchanged())return denied('stale-source',attempts);
-   return Object.freeze({accepted:true,identity,walk:Object.freeze(walk),sourceReads,upperOwners:occupied.size,upperCells:rows.filter(v=>v[1]>=20).length,
+   return Object.freeze({accepted:true,identity,walk:Object.freeze(walk),approachStart:Object.freeze({...d.approach.start}),
+    sourceReads,upperOwners:occupied.size,upperCells:rows.filter(v=>v[1]>=20).length,
     attempts:Object.freeze(attempts),placementAuthority:false,get:(x,y,z)=>{if(!still())throw Error('Stale research source');return view.get(x,y,z);}});
   }
   attempts.push({size,x:site.x,z:site.z,reason:'no-current-source-walkable-orientation'});

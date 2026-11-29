@@ -43,7 +43,8 @@ export async function openP0TileWorld(seed,tiles,{P,V,F,H,N,reserved,revision,yi
   }
   if(rows.length!==p.identity.cells||await digest(rows)!==p.identity.geometrySha)throw Error('Tile geometry digest mismatch');
   sites.push(p.identity);outcomes.push({tx,tz,reason:'admitted'});
-  witnesses.push({site:s,turn:p.identity.turn,lower:rows.find(r=>r[1]<20)??null,upper:rows.find(r=>r[1]>=20)??null});
+  witnesses.push({site:s,turn:p.identity.turn,approachStart:p.approachStart,
+   lower:rows.find(r=>r[1]<20)??null,upper:rows.find(r=>r[1]>=20)??null});
  }
  assertCurrent();
  const manifest={kind:P0_TILE_WORLD_KIND,version:1,sourceBase:P0_TILE_BASE,sitePolicy:P0_SITE_POLICY,baseProfile:{...profile},reservationRevision:epoch,tiles:ordered,outcomes,sites};
