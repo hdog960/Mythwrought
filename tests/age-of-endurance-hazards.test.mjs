@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planSubmersionConsequence} from '../src/age-of-endurance/hazards.mjs';
+const a={worldId:'w',profileId:'p',actorId:'a',sessionId:'s',attemptId:'t',geometryRevision:'g',healthRevision:'h',policyRevision:'p1',equipmentRevision:'e'};
+const o={...a,active:true,visible:true,creative:false,cancelled:false,interrupted:false,contactKnown:true,continuous:true,ownerDecision:'eligible',replayStatus:'unused',headImmersionPermille:1000,contactMs:5000,activeMs:6000,lastConsequenceActiveMs:null,protectionKnown:true,resistancePermille:0,health:100};
+const p={version:1,kind:'submersion',revision:'p1',headThresholdPermille:950,minContactMs:5000,cooldownMs:2000,maxAmount:10};
+const run=(x={},y={},z={})=>planSubmersionConsequence({...a,...z},{...o,...x},{...p,...y},true);
+test('bounded review-only consequence, no damage or mutation',()=>{const r=run();assert.equal(r.requestedAmount,10);assert.equal(r.committed,false);assert.equal(r.reviewOnly,true);assert.equal(o.health,100);assert.equal(run({health:3}).requestedAmount,3);assert.ok(Object.isFrozen(r.scope));});
+test('disabled and unknown policy deny',()=>{assert.equal(planSubmersionConsequence(a,o,p).ok,false);for(const y of [{version:2},{kind:'acid'},{revision:'old'},{maxAmount:0},{cooldownMs:0},{minContactMs:0},{headThresholdPermille:0}])assert.equal(run({},y).ok,false);});
+test('body wetness alone, short and unknown head contact deny',()=>{for(const x of [{headImmersionPermille:0,bodyImmersionPermille:1000},{headImmersionPermille:949},{headImmersionPermille:1001},{headImmersionPermille:NaN},{contactMs:4999},{contactMs:6001},{continuous:false},{contactKnown:false}])assert.equal(run(x).ok,false);});
+test('all identity and revision mismatches deny',()=>{for(const k of Object.keys(a))assert.equal(run({[k]:'other'}).ok,false);});
+test('inactive creative interrupted owner refusal and replay deny',()=>{for(const x of [{active:false},{visible:false},{creative:true},{cancelled:true},{interrupted:true},{ownerDecision:'denied'},{replayStatus:'used'},{replayStatus:'unknown'}])assert.equal(run(x).ok,false);});
+test('cooldown exact boundary and invalid active time',()=>{assert.equal(run({lastConsequenceActiveMs:4000}).ok,true);for(const x of [{lastConsequenceActiveMs:4001},{lastConsequenceActiveMs:6001},{activeMs:NaN},{activeMs:4999}])assert.equal(run(x).ok,false);});
+test('equipment resistance requires known owner observation',()=>{assert.equal(run({resistancePermille:300}).requestedAmount,7);for(const x of [{protectionKnown:false},{resistancePermille:-1},{resistancePermille:1001},{resistancePermille:1000},{health:0}])assert.equal(run(x).ok,false);});
