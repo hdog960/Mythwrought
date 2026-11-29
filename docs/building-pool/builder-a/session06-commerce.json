@@ -1,0 +1,45 @@
+{
+  "reservation": 7264715635,
+  "protectedSource": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "originalCatalogBlob": "c109f5349cc5aa32fac39e029109da837912cb08",
+  "originalSchemaBlob": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+  "repair": {
+    "id": "r2:bookshop:desert:small:04",
+    "originalSourceBlob": "146d45c039174b92820b5bb356d37b4a3acc12ff",
+    "originalPreserved": true,
+    "quotaDelta": 0,
+    "originalComparison": 0.46678023850085176
+  },
+  "newOriginal": "r2:butcher:temperate:medium:04",
+  "metrics": [
+    {
+      "id": "r2:bookshop:desert:small:04",
+      "cells": 1879,
+      "walkable": 251,
+      "rooms": 4,
+      "windows": 13,
+      "doors": 12,
+      "foundation": 409,
+      "piers": 8
+    },
+    {
+      "id": "r2:butcher:temperate:medium:04",
+      "cells": 4859,
+      "walkable": 906,
+      "rooms": 6,
+      "windows": 16,
+      "doors": 16,
+      "foundation": 1205,
+      "piers": 10
+    }
+  ],
+  "scopedAssertions": 11526,
+  "originalD4": {
+    "testBlob": "fc2b6314469cfd417b55a1f012f1bcf94defb882",
+    "threshold": 0.85,
+    "comparisonCount": 16,
+    "max": 0.5096322241681261,
+    "scope": "S02–S05 and S06 sibling, old Sunquill superseded for new original comparison"
+  },
+  "qualification": "Isolated V8 source geometry only; historic repair validation pending; not accepted."
+}
