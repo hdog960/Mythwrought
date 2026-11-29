@@ -1,6 +1,6 @@
-// GH0–GH3 isolated candidate. No item, XP, terrain or persistence mutations.
+// GH0–GH4 isolated candidate. No item, XP, terrain or persistence mutations.
 export const HARVEST_VERSION = 'harvest-activity-v1';
-const kinds = new Set(['fishing','foraging','excavation']);
+const kinds = new Set(['fishing','foraging','excavation','woodcutting','mining']);
 const token = v => typeof v === 'string' && v.length > 0 && v.length <= 160 && /^[A-Za-z0-9:_./-]+$/.test(v);
 const integer = v => Number.isSafeInteger(v) && v >= 0;
 const cellOK = c => Array.isArray(c) && c.length === 3 && c.every(Number.isSafeInteger) && c[1] >= -210 && c[1] <= 256;
@@ -20,6 +20,8 @@ function validate(a,o) {
   if(a.kind==='fishing' && (o.water!==true || o.baitEligible!==true)) return 'not-fishable';
   if(a.kind==='foraging' && (!['edible','herb','fungal'].includes(o.sourceClass) || o.harvestable!==true)) return 'not-forageable';
   if(a.kind==='excavation' && (o.buried!==true || o.surveyed!==true || o.extractionAllowed!==true)) return 'not-excavatable';
+  if(a.kind==='woodcutting' && (o.sourceClass!=='timber'||o.extractionAllowed!==true||o.creative!==false))return 'not-timber';
+  if(a.kind==='mining' && (!['stone','ore'].includes(o.sourceClass)||o.extractionAllowed!==true||o.creative!==false))return 'not-mineable';
   return null;
 }
 // One active action per instance; instances are session-local and not a
@@ -99,7 +101,7 @@ export function createHarvestActivity({observe,submit}={}) {
       const error=check(now);if(error)return terminal(error);
       if(now>active.expiresAt)return terminal('work-expired');
       if(now<active.readyAt||active.stage!=='ready')return fail('work-incomplete');
-      return submitActive(active.kind==='foraging'?'harvest-request':'extraction-request');
+      return submitActive(({foraging:'harvest-request',excavation:'extraction-request',woodcutting:'timber-request',mining:'mining-request'})[active.kind]);
     }
   });
 }
