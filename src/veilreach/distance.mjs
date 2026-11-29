@@ -10,6 +10,8 @@ export const VEILREACH_DISTANCE_MAX_BYTES=24_576*36;
 const maxVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
 const radius=420;
 const handoffRadius=112;
+const monumentCoverageVertices=3072;
+const monumentSectionVertices=384;
 const uploadFloats=16_384;
 const light=[[.73,.77],[.48,1],[.67,.85]];
 const planes=[
@@ -253,29 +255,39 @@ function islandChunks(island,x,z){
     Math.hypot(b.cx*16+8-x,b.cz*16+8-z));
 }
 
-function* fillLocalCoverage(terrain,x,z,rows,edits,budget){
+function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentNearby){
   const ownership=new Map(),tiles=[];
   for(const {cx,cz,section} of rows){
     const key=cx+','+cz;
     ownership.set(key,(ownership.get(key)??0)|1<<(section-1));
   }
-  for(let cx=Math.floor((x-64)/16);cx<=Math.floor((x+64)/16);cx++)
-    for(let cz=Math.floor((z-64)/16);cz<=Math.floor((z+64)/16);cz++){
+  const reach=monumentNearby?handoffRadius:64;
+  for(let cx=Math.floor((x-reach)/16);cx<=Math.floor((x+reach)/16);cx++)
+    for(let cz=Math.floor((z-reach)/16);cz<=Math.floor((z+reach)/16);cz++){
       const distance=Math.hypot(cx*16+8-x,cz*16+8-z);
-      if(distance<=64)tiles.push({cx,cz,distance});
+      if(distance<=reach)tiles.push({cx,cz,distance});
     }
   tiles.sort((a,b)=>a.distance-b.distance||a.cx-b.cx||a.cz-b.cz);
   for(const {cx,cz} of tiles){
     if(budget<6)break;
-    const missing=terrain.sectionMask(cx,cz)&~(ownership.get(cx+','+cz)??0);
+    const key=cx+','+cz;
+    let missing=terrain.sectionMask(cx,cz)&~(ownership.get(key)??0);
     yield;
     if(!missing)continue;
-    const repairs=yield* chunkMesh(terrain,cx,cz,1,edits,{sectionMask:missing});
-    for(const row of repairs){
-      const count=row.values.length/9;
-      if(count>budget)continue;
-      rows.push(row);
-      budget-=count;
+    // Keep expensive cliff columns eligible at a source-sampled resolution.
+    // Edited owners always retain their exact authored cells.
+    const compact=monumentNearby&&!edits.has(key);
+    const steps=compact?[4,8,2,1]:[1];
+    for(const step of steps){
+      const repairs=yield* chunkMesh(terrain,cx,cz,step,edits,{sectionMask:missing});
+      for(const row of repairs){
+        const count=row.values.length/9;
+        if(count>budget||compact&&count>monumentSectionVertices)continue;
+        rows.push(row);
+        budget-=count;
+        missing&=~(1<<(row.section-1));
+      }
+      if(!missing||budget<6)break;
     }
   }
 }
@@ -291,6 +303,9 @@ function* prepareAtlas(terrain,x,z,world){
     })
     .filter(row=>row.distance<radius)
     .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
+  const monumentNearby=adaptiveSource&&islands.some(({island,distance})=>
+    island.monumental&&distance<island.reach+32);
+  const contourBudget=maxVertices-(monumentNearby?monumentCoverageVertices:0);
   const rows=[],claimed=new Map();
   let count=0;
   // Include nearby authored voxel construction outside natural silhouettes.
@@ -309,7 +324,7 @@ function* prepareAtlas(terrain,x,z,world){
     claimed.set(key,1);
   }
   for(const {island,distance} of islands){
-    if(count>=maxVertices)break;
+    if(count>=contourBudget)break;
     const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
     const nearMonument=island.monumental&&distance<144;
     const adaptive=adaptiveSource&&(!island.monumental||nearMonument);
@@ -354,20 +369,21 @@ function* prepareAtlas(terrain,x,z,world){
         }
         groupCount+=tile.reduce((sum,row)=>sum+row.values.length/9,0);
         yield;
-        if(count+groupCount>maxVertices)break;
+        if(count+groupCount>contourBudget)break;
         if(tile.length){group.push(...tile);admitted.push([cx+','+cz,tileStep]);}
       }
-      if(count+groupCount>maxVertices)continue;
+      if(count+groupCount>contourBudget)continue;
       for(const [key,tileStep] of admitted)claimed.set(key,tileStep);
       rows.push(...group);count+=groupCount;
       if(group.length)yield rows;
       break;
     }
   }
-  // Coarse contours can miss a thin ledge or isolated cliff slice. Spend
-  // remaining vertices on exact nearby owners before the final publication.
+  // Coarse contours can miss a thin ledge or isolated cliff slice. Fill
+  // nearby owners before the final publication and preserve the bank cap.
   if(adaptiveSource&&count<=maxVertices-6)
-    yield* fillLocalCoverage(terrain,x,z,rows,edits,Math.min(maxVertices-count,2048));
+    yield* fillLocalCoverage(terrain,x,z,rows,edits,
+      Math.min(maxVertices-count,monumentNearby?monumentCoverageVertices:2048),monumentNearby);
   return rows;
 }
 
