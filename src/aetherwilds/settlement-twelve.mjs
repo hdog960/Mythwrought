@@ -7,7 +7,7 @@ export function planAdaptiveTree12(world,i,j,{experimental=false}={}){
  if(experimental!==true||world?.metadata?.compositionRevision!==11||![i,j].every(Number.isSafeInteger)||Math.abs(i)>100000||Math.abs(j)>100000)return null;
  const h=hash12(world.metadata.seed,i,j);if(h%7!==0)return null;const b=(h>>>9)%6,r=[7,8,9,7,8,9][b];
  for(const [ox,oz] of [[0,0],[-32,0],[32,0],[0,-32],[0,32],[-32,-32],[32,32],[-32,32],[32,-32]]){
- const x=i*192+64+ox,z=j*192+64+oz,L=x-r-7,R=x+r+28,F=z-r-7,B=z+r+7;if(world.surface(x,z).biome!=='elderwood')continue;
+ const x=i*192+64+ox,z=j*192+64+oz,L=x-r-Math.max(7,5+b),R=x+r+28,F=z-r-Math.max(7,5+b),B=z+r+Math.max(7,5+b);if(world.surface(x,z).biome!=='elderwood')continue;
  let low=Infinity,high=-Infinity,ok=true;
  for(let zz=F;zz<=B&&ok;zz+=4)for(let xx=L;xx<=R;xx+=4){const p=world.surface(xx,zz);if(p.biome!=='elderwood'){ok=false;break;}low=Math.min(low,p.height);high=Math.max(high,p.height);}
  if(!ok||high-low>12)continue;
@@ -19,7 +19,7 @@ export function planAdaptiveTree12(world,i,j,{experimental=false}={}){
  const tree=tree12(b),approach=[];
  for(const v of tree.cells.filter(v=>v.y===0)){const p=world.surface(x+v.x,z+v.z);if(world.cell(x+v.x,p.height,z+v.z)==='aw:air'){ok=false;break;}}
  if(!ok)continue;
- let prev=y;for(let d=1;d<=20;d++){const xx=x+r+d,p=world.surface(xx,z),fy=d===1?y:Math.max(p.height,prev-1);
+ let prev=y;for(let d=1;d<=26;d++){const xx=x+r+d,p=world.surface(xx,z),fy=d<=5+b?y:Math.max(p.height,prev-1);
  if(Math.abs(fy-prev)>1||world.cell(xx,p.height,z)==='aw:air'||world.cell(xx,fy+1,z)!=='aw:air'||world.cell(xx,fy+2,z)!=='aw:air'){ok=false;break;}approach.push(Object.freeze({x:xx,y:fy,z,natural:p.height}));prev=fy;}
  if(!ok||approach.at(-1).y!==approach.at(-1).natural)continue;
  const end=approach.at(-1),next=world.surface(end.x+1,z);if(Math.abs(next.height-end.y)>1||world.cell(end.x+1,next.height,z)==='aw:air'||world.cell(end.x+1,next.height+1,z)!=='aw:air'||world.cell(end.x+1,next.height+2,z)!=='aw:air')continue;
