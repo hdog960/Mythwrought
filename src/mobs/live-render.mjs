@@ -80,7 +80,22 @@ function makeProgram(gl){
   }finally{for(const shader of shaders)gl.deleteShader(shader);}
 }
 
-export function createLiveMobRenderer(gl){
+// The explicit extension is supplied only by an authorized encounter host.
+export function createLiveMobRenderer(gl,{dungeonModels=null}={}){
+  const extra=new Map();
+  if(dungeonModels!==null){
+    if(typeof dungeonModels!=='object'||Array.isArray(dungeonModels))throw TypeError('Invalid Dungeon model admission');
+    const entries=Object.entries(dungeonModels);
+    if(entries.length>26)throw RangeError('Dungeon model budget');
+    for(const [id,data] of entries){
+      if(!/^(?:fd-species:)?[a-z][a-z0-9-]{0,79}$/.test(id)||Object.hasOwn(meshes,id)||
+         !(data instanceof Float32Array)||data.length===0||data.length%21!==0||
+         data.length>64*36*7||!data.every(Number.isFinite))
+        throw TypeError('Invalid or conflicting Dungeon model: '+id);
+      extra.set(id,data);
+    }
+  }
+  const admittedIds=new Set([...renderIds,...extra.keys()]);
   if(!gl || typeof gl.drawArraysInstanced!=='function')
     throw TypeError('Real WebGL2 instancing required for live mobs');
   const program=makeProgram(gl),cache=new Map();
@@ -96,8 +111,8 @@ export function createLiveMobRenderer(gl){
   function geometry(id){
     let item=cache.get(id);
     if(item){item.last=frame;return item;}
-    const data=meshes[id];
-    if(!renderIds.has(id)||!data||data.length%7!==0) return null;
+    const data=extra.get(id)??meshes[id];
+    if(!admittedIds.has(id)||!data||data.length%7!==0) return null;
     if(cache.size===MAX_GPU_MODELS){
       const old=[...cache].sort((a,b)=>a[1].last-b[1].last)[0][0];
       evict(old);
@@ -136,7 +151,7 @@ export function createLiveMobRenderer(gl){
     frame++;
     const groups=new Map(),selected=[];
     for(const e of entities){
-      if(!renderIds.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
+      if(!admittedIds.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
       const dx=e.position[0]-eye[0],dy=e.position[1]-eye[1],dz=e.position[2]-eye[2];
       if(dx*dx+dy*dy+dz*dz>MAX_DISTANCE*MAX_DISTANCE)continue;
       selected.push({e,d:dx*dx+dy*dy+dz*dz});
