@@ -98,6 +98,8 @@ export class PopulationManager {
     const live = new Set();
     for (const mob of entities) {
       live.add(mob.id);
+      // Dungeon lifecycle belongs to its encounter owner, not natural ecology.
+      if(mob.encounter===true){this.#away.delete(mob.id);continue;}
       const nearby = distanceTo(observer, mob.position) <= ACTIVE_RADIUS;
       const resident = this.#world.residentAt(mob.position);
       if (nearby && resident) {

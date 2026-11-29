@@ -63,7 +63,8 @@ export function normalizeSpecies(input, { dungeon = false } = {}) {
     classification: choice(classification, ['passive', 'hostile'], 'classification'),
     body: Object.freeze({
       radius: number(body.radius, .08, 1.25, 'radius'),
-      height: number(body.height, .12, 3.5, 'height'),
+      height: number(body.height, .12, dungeon ? 4.2 : 3.5, 'height'),
+      ...(dungeon ? {dungeon:true} : {}),
       collision: choice(body.collision, ['aabb'], 'collision profile')
     }),
     movement: Object.freeze({
