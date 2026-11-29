@@ -16,6 +16,10 @@ import { meshReadOnlySharedBatch } from '../../src/living-underworld/shared-nati
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { auditCandidateDepthFaces, depthPlannerSha256, openCandidateDepthProjection, physicsSourceRevision } from './ascension-depth-projection.mjs';
 
+const strictResidency = process.argv.includes('--strict-cave-residency');
+const releasedWalk = process.argv.includes('--with-released-route-webgl2');
+assert.ok(!releasedWalk || strictResidency, 'Use --strict-cave-residency with --with-released-route-webgl2');
+
 const extraOwners = [];
 for (let cx = -41; cx <= -39; cx++) {
   for (let cz = -136; cz <= -134; cz++) extraOwners.push(`${cx},${cz},-5`);
@@ -127,15 +131,23 @@ const budgetPassed = residentBudgetPassed && result.peakCost.withinLimits && res
 const output = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-interlayer-union');
 await mkdir(output, { recursive: true });
 const report = { ...result, workingSet, nativeBatch, editReuse, faceDelta, residentBudgetPassed, budgetPassed };
-if (process.argv.includes('--strict-cave-residency')) {
+if (strictResidency) {
   const release = process.env.UNIFIED_GAME_SOURCE, master = process.env.ASCENSION_SOURCE;
   assert.ok(release && master, 'Set UNIFIED_GAME_SOURCE and ASCENSION_SOURCE to the pinned checkouts');
   assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: release, encoding: 'utf8' }).trim(), physicsSourceRevision);
   const planner = await readFile(resolve(master, 'scripts/world-ascension/composition-depth-residency.mjs'), 'utf8');
-  const projection = await openCandidateDepthProjection(release, planner);
+  const depthProjection = await openCandidateDepthProjection(release, planner);
   report.cappedDepthResidency = { plannerSha256: depthPlannerSha256, release: physicsSourceRevision,
-    ...auditCandidateDepthFaces(geometry, projection, limits) };
+    ...auditCandidateDepthFaces(geometry, depthProjection, limits) };
   report.releasedRoutes = await verifyReleasedRoutes(release);
+  if (releasedWalk) {
+    const { walkReleasedInterlayer } = await import('./world-ascension-interlayer-walk-webgl2.mjs');
+    const route = projection.joinedRoute.slice(38, 107);
+    assert.equal(route.length, 69);
+    report.releasedRouteWebGL2 = await walkReleasedInterlayer({ root: release, planner, output, route, limits,
+      seed: projection.original.seed, cuts: new Set([...capture.cuts, ...projection.future]),
+      costs: new Map(geometry.map(({ key, faces }) => [key, faces])), ownerLimit: depthProjection.limit });
+  }
 }
 if (process.argv.includes('--with-geology-native')) {
   const { qualifyGalleryWallGeology } = await import('./world-ascension-gallery-geology-native.mjs');
