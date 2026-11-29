@@ -3,6 +3,39 @@ export function craftPreview(state,request,recipes,knownIds){const err=reason=>(
 export const recipes=[
   {
     "schemaVersion": 1,
+    "id": "artifice:recipe:bound-wedge",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 3
+      },
+      {
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      },
+      {
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:tool:bound-wedge",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 16,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:recipe:clay-blank",
     "stationRef": "artifice:candidate-station:handcraft",
     "ingredients": [
@@ -18,6 +51,31 @@ export const recipes=[
       }
     ],
     "durationTicks": 7,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:clay-coil",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:clay-lump",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:clay-coil",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 8,
     "requirements": {
       "status": "pending-owner-mapping"
     },
@@ -86,6 +144,64 @@ export const recipes=[
   },
   {
     "schemaVersion": 1,
+    "id": "artifice:recipe:fiber-mat",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 4
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:fiber-mat",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 12,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:flint-dirk",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 2
+      },
+      {
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 1
+      },
+      {
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:equipment:flint-dirk",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 14,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:recipe:flint-edge-chisel",
     "stationRef": "artifice:candidate-station:handcraft",
     "ingredients": [
@@ -140,6 +256,39 @@ export const recipes=[
   },
   {
     "schemaVersion": 1,
+    "id": "artifice:recipe:flint-point-pick",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 2
+      },
+      {
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 3
+      },
+      {
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:tool:flint-point-pick",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 19,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:recipe:knapped-flint-knife",
     "stationRef": "artifice:candidate-station:handcraft",
     "ingredients": [
@@ -155,6 +304,31 @@ export const recipes=[
     "outputs": [
       {
         "itemId": "artifice:equipment:flint-knife",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 9,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:splitwood-slat",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:splitwood-slat",
         "quantity": 1
       }
     ],
@@ -198,6 +372,64 @@ export const recipes=[
   },
   {
     "schemaVersion": 1,
+    "id": "artifice:recipe:stone-grit",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:material:stone-grit",
+        "quantity": 3
+      }
+    ],
+    "durationTicks": 7,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:recipe:stoneback-seax",
+    "stationRef": "artifice:candidate-station:handcraft",
+    "ingredients": [
+      {
+        "itemId": "artifice:material:flint-shard",
+        "quantity": 4
+      },
+      {
+        "itemId": "artifice:material:dry-twig",
+        "quantity": 2
+      },
+      {
+        "itemId": "artifice:material:plant-fiber",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "artifice:equipment:stoneback-seax",
+        "quantity": 1
+      }
+    ],
+    "durationTicks": 22,
+    "requirements": {
+      "status": "pending-owner-mapping"
+    },
+    "unlock": {
+      "kind": "candidate-starter"
+    },
+    "authority": "isolated-candidate"
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:recipe:wooden-peg",
     "stationRef": "artifice:candidate-station:handcraft",
     "ingredients": [
@@ -228,12 +460,16 @@ export const known=[
   "artifice:equipment:splitwood-sword",
   "artifice:equipment:stoneback-seax",
   "artifice:material:clay-blank",
+  "artifice:material:clay-coil",
   "artifice:material:clay-lump",
   "artifice:material:cordage",
   "artifice:material:dry-twig",
+  "artifice:material:fiber-mat",
   "artifice:material:flint-flake",
   "artifice:material:flint-shard",
   "artifice:material:plant-fiber",
+  "artifice:material:splitwood-slat",
+  "artifice:material:stone-grit",
   "artifice:material:wooden-peg",
   "artifice:tool:bound-wedge",
   "artifice:tool:clay-faced-mallet",
