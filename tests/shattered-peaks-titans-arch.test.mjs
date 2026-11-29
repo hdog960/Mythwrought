@@ -8,6 +8,8 @@ import { planHeightStream } from '../src/world-height-stream.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { openTitansArchWitness, surveyTitansArch } from '../src/manual-biomes/shattered-peaks-titans-arch.mjs';
 import { openKingsCairnWitness, surveyKingsCairn } from '../src/manual-biomes/shattered-peaks-kings-cairn.mjs';
+import { replayShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
+import { openThreeSentinelsWitness, surveyThreeSentinels } from '../src/manual-biomes/shattered-peaks-three-sentinels.mjs';
 
 const cardinal = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
 
@@ -70,6 +72,52 @@ test('two Titan arches stay attached to eight native footings with original-play
     results.push({ origin: arch.origin, crown, owners: [...ownerKeys], upperOwners, upperBytes, forward, reverse });
   }
   console.log('SHATTERED PEAKS TITAN ARCHES ' + JSON.stringify(results));
+});
+
+test('the Three Sentinels stay separated, grounded and visible above an unchanged ridge', () => {
+  const results = [];
+  for (const [seed, x, z, count] of [[179, -658, 105, 88], [-743, -662, 115, 90]]) {
+    const terrain = new ShatteredPeaksStrataWorld(seed), site = { x, z, axis: 'z' };
+    const plan = surveyThreeSentinels(terrain, site), world = openThreeSentinelsWitness(terrain, plan);
+    assert.equal(plan.cells.length, count);
+    assert.equal(plan.footings.length, 15);
+    assert.equal(new Set(plan.cells.map(cell => cell.slice(0, 3).join(','))).size, count);
+    const remaining = new Set(plan.cells.map(cell => cell.slice(0, 3).join(','))), owners = new Map();
+    for (const [a, y, b, id] of plan.cells) {
+      assert.equal(terrain.get(a, y, b), BLOCK.AIR);
+      assert.equal(world.get(a, y, b), id);
+      const cx = Math.floor(a / 16), cz = Math.floor(b / 16), section = runtimeSectionForY(y);
+      owners.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+    }
+    for (const point of plan.footings) assert.equal(world.get(...point), terrain.get(...point));
+    const groups = [];
+    for (const head of plan.heads) {
+      const [a, y, b] = head;
+      assert.deepEqual(raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, head);
+      assert.ok(remaining.delete(head.join(',')));
+      const queue = [head];
+      for (const cell of queue) for (const delta of cardinal) {
+        const next = cell.map((value, i) => value + delta[i]);
+        if (remaining.delete(next.join(','))) queue.push(next);
+      }
+      assert.ok(queue.length >= 14);
+      groups.push(queue.length);
+    }
+    assert.equal(remaining.size, 0);
+    const forward = replayShatteredPeaksGroundRoute(world, plan.route), reverse = replayShatteredPeaksGroundRoute(world, [...plan.route].reverse());
+    assert.ok(forward.ok && reverse.ok && forward.reached === 17 && reverse.reached === 17);
+    const peak = plan.heads[1];
+    assert.equal(surveyThreeSentinels(terrain, { ...site, reservedAt: (...point) => point.join(',') === peak.join(',') }), null);
+    let bytes = 0;
+    for (const coords of owners.values()) {
+      const verts = meshChunk(world, ...coords);
+      assert.notDeepEqual(verts, meshChunk(terrain, ...coords));
+      bytes += validateUpperSectionGeometry(verts, new Float32Array());
+    }
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, origin: plan.origin, heads: plan.heads, count, groups, owners: [...owners.keys()], bytes, forward, reverse });
+  }
+  console.log('SHATTERED PEAKS THREE SENTINELS ' + JSON.stringify(results));
 });
 
 test('the King’s Cairn retains thirteen original footings and a walkable mountain shoulder', () => {
