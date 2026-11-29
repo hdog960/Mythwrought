@@ -59,7 +59,7 @@ export function createLiveMobSession({
     typeof skyAt!=='function'||typeof caveAt!=='function'||
     typeof playerAt!=='function')
     throw TypeError('Invalid live mob host');
-  if(canonicalHealth!==null&&(!['isCurrent','project','settleDamage','revive','recover','retire'].every(k=>typeof canonicalHealth?.[k]==='function')||canonicalHealth.isCurrent()!==true||!canonicalHealth.project()))throw TypeError('Invalid canonical health lease');
+  if(canonicalHealth!==null&&(!['isCurrent','project','settleDamage','revive','recover','refresh','retire'].every(k=>typeof canonicalHealth?.[k]==='function')||canonicalHealth.isCurrent()!==true||!canonicalHealth.project()))throw TypeError('Invalid canonical health lease');
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
@@ -417,7 +417,7 @@ export function createLiveMobSession({
     engine.dispose();
   }
   return {advance,drawEntities,attack,interact,spawnCreative,save,dispose,status,revive,
-    ...(canonicalHealth===null?{}:{recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null)}),
+    ...(canonicalHealth===null?{}:{recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false)}),
     toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
     get query(){return query;}, get engine(){return engine;}};
 }

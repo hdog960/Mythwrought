@@ -1,0 +1,26 @@
+// AU2 changed target/lease delta. Actual combat and GI2; controlled behavior and owner storage.
+import {MobCombat} from '../src/mobs/combat.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createPlayerHealthLifecyclePlan} from '../src/age-of-integration/player-health-lifecycle.mjs';
+import {openCanonicalMobHealth} from '../src/age-of-integration/canonical-mob-health.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'};
+let raw,lease=true,activeMs=1000,release,submits=0,requests=0,attack=true;
+const plan=createPlayerHealthLifecyclePlan({scope,resolveEvent:q=>({...scope,actorId:q.actorId,sourceId:q.source,attemptId:q.attemptId,healthRevision:q.sourceRevision,authorized:true,active:true,creative:false,claim:'claim:'+q.attemptId,activeMs,kind:'damage',amount:10})});
+const host={scope,readContext:()=>({...scope,actorId:'player',mode:'survival',active:lease,writable:lease}),canInitialize:()=>true,initialState:JSON.stringify({health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0}}),validateState:s=>!!JSON.parse(s).health,plan};
+const run=(kind,request)=>{const r=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(r,'next'))raw=r.next;return r.result;};
+eq(run('initialize').ok,true);
+const transactions={commit:q=>new Promise(resolve=>{submits++;release=()=>resolve(run('commit',q));}),snapshot:async()=>run('snapshot')};
+const p=await openCanonicalMobHealth({transactions,host,lease:()=>lease,makeRequest:(_e,_k,s,h)=>({actorId:'player',source:'health:event',sourceRevision:h.healthRevision,attemptId:'a'+(++requests),expectedRevision:s.revision,evidence:'controlled'})});
+const target={id:'player',position:[0,0,0],height:1.72,settleDamage:e=>p.settleDamage(e)};
+const alt={...target,id:'other'};
+const mob={id:'z',position:[1,0,0],state:'active',species:{id:'zombie',body:{height:1.7},combat:{reach:2,damage:10}}};
+const combat=new MobCombat({get:()=>mob},{lineOfSight:()=>true,residentAt:()=>true},{advance(_s,c){if(attack)c.onAttack(mob,c.target);return 1;}});
+const flush=async()=>{for(let i=0;i<25;i++)await Promise.resolve();};
+combat.advance(.03,target);await flush();eq(submits,1);eq(p.pending,true);
+combat.advance(.03,alt);combat.advance(.03,target);combat.clearProjectiles();combat.advance(.03,target);await flush();eq(submits,1);
+eq(await p.refresh(),false);release();await flush();attack=false;combat.advance(.03,target);eq(combat.events.length,0);eq(p.project().health,90);eq(p.pending,false);
+activeMs=2000;const q={actorId:'player',source:'health:event',sourceRevision:'health:1',attemptId:'external',expectedRevision:1,evidence:'controlled'};
+eq(run('commit',q).ok,true);eq(p.project().health,90);eq(await p.refresh(),true);eq(p.project().health,80);
+lease=false;eq(p.isCurrent(),false);lease=true;eq(p.isCurrent(),false);eq(p.project(),null);eq(await p.refresh(),false);
+console.log('AU2 changed target and health lease delta:',n);

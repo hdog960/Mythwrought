@@ -95,7 +95,7 @@ export class MobCombat {
 
   clearProjectiles() {
     this.#projectiles.length = 0;
-    this.#pendingDamage = null;
+    if(this.#pendingDamage)this.#pendingDamage.cancelled=true;
     this.#settledDamage = null;
     this.#target = null;
   }
@@ -112,12 +112,12 @@ export class MobCombat {
     const token = { target, event };
     this.#pendingDamage = token;
     Promise.resolve().then(() => {
-      if (this.#pendingDamage !== token || this.#target !== target) return null;
+      if (this.#pendingDamage !== token || token.cancelled || this.#target !== target) return null;
       return target.settleDamage(event);
     }).then(ack => {
       if (this.#pendingDamage !== token) return;
       this.#pendingDamage = null;
-      if (this.#target === target && ack?.status === 'committed' && ack.playEffect === true &&
+      if (!token.cancelled && this.#target === target && ack?.status === 'committed' && ack.playEffect === true &&
           ack.outcome?.kind === 'damage' && Number.isSafeInteger(ack.receiptRevision) &&
           ack.receiptRevision > 0 && ack.outcome.healthBefore > ack.outcome.healthAfter &&
           ack.outcome.healthBefore - ack.outcome.healthAfter <= event.amount)
@@ -206,7 +206,7 @@ export class MobCombat {
 
   advance(seconds, target = null, context = {}) {
     this.#events = [];
-    if (this.#target !== target) { this.#target=target; this.#settledDamage=null; }
+    if (this.#target !== target) { if(this.#pendingDamage)this.#pendingDamage.cancelled=true; this.#target=target; this.#settledDamage=null; }
     if (this.#settledDamage) {
       if (this.#settledDamage.target===target) this.#events.push(this.#settledDamage.event);
       this.#settledDamage=null;

@@ -7,7 +7,7 @@ const healthValid=h=>h&&Number.isFinite(h.health)&&Number.isSafeInteger(h.health
 export async function openCanonicalMobHealth({transactions,host,lease,makeRequest}={}){
  if(typeof transactions?.snapshot!=='function'||typeof transactions.commit!=='function'||typeof lease!=='function'||typeof makeRequest!=='function')throw Error('Missing canonical health authority');
  let retired=false,projection=null,pending=null,busy=false;
- const current=()=>{try{return !retired&&lease()===true;}catch{return false;}};
+ const current=()=>{if(retired)return false;try{if(lease()===true)return true;}catch{}retired=true;projection=null;return false;};
  async function read(){
   if(!current())return null;
   const snap=await transactions.snapshot();
@@ -51,6 +51,11 @@ export async function openCanonicalMobHealth({transactions,host,lease,makeReques
   settleDamage:event=>settle(event,'damage'),
   revive:()=>settle({type:'revive'},'revive'),
   recover:()=>settle(null,null,true),
+  async refresh(){
+   if(!current()||busy||pending)return false;
+   busy=true;
+   try{const r=await read();if(!r)return false;projection=r.health;return true;}catch{return false;}finally{busy=false;}
+  },
   get pending(){return busy||pending!==null;},
   retire(){retired=true;projection=null;}
  });
