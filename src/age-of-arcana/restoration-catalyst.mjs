@@ -4,7 +4,7 @@ export const MENDERS_SIGIL=Object.freeze({
  schemaVersion:1,id:'artifice:consumable:menders-sigil',name:"Mender's Sigil",
  description:'A single-use inscribed catalyst for a deliberate noncombat self-restoration.',
  category:'healing',rarity:'common',tier:0,stackMax:16,
- icon:'assets/age-of-arcana/consumables/menders-sigil.svg',
+ icon:'assets/age-of-artifice/tc/arcana-menders-sigil.svg',
  tags:Object.freeze(['magic','restoration','catalyst','starter']),
  cost:Object.freeze({quantity:1,settlement:'only-on-positive-committed-effect'}),
  candidateEffect:Object.freeze({kind:'magical-restoration',target:'self',maxHealthPoints:20,noncombat:true,requiresLivingDeficit:true}),
