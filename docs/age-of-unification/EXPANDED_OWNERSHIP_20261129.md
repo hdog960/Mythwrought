@@ -1,0 +1,27 @@
+# UNI expanded ownership and exact source vector — Session 21
+Creator directive 2026-11-29, #553 notice7264559142, #521 notice7264558806, HQ notice7264559498. Incoming assignment notices #523/7264557080, #525/7264557372, #526/7264557722, #554/7264558119, #555/7264558510. Original three Personal automations reported disabled by creator directive (:08 WA,:39 LR,:51 TC); do not reactivate. No independently observable process status in this session; verified all five incoming remote branches unchanged between intake and post-notice check, Adventure latest corrected to Session16. This is evidence of no observed intervening committed writes, not proof every in-flight process stopped. Old lanes forbidden to resume, report any unpublished work. HQ Lead/Review unchanged. All immutable source refs preserved. No shared unowned writes.
+## Exact inherited references (original AU0 vector retained)
+| Program | Exact original HEAD | Candidate / source notes |
+|---|---|---|
+| Gameplay #538 PR543 | 6665f98f1061a32223843edb5555cfcfe8582afd | 47251a65e6d349bdf1e957ce773955f0ede13dff |
+| Survival #539 PR545 | 7ea7daf7dddc3e601df746154847328fbfa9fab2 | c2a73238207cd9f30eb53b028d2e2763d02ad2af; subsequent reserved source notes #521 |
+| Gathering #540 PR547 | 57ea93a6d9a225cb60fc9162f0497d50c6891b91 | original preserved |
+| Magic #541 PR546 | fdfdce76632465709f8b659c8a7d3fa6767e246c | 882f46e275e8a0b3c5174792d556f6f89ed8f723 |
+| Wildlife #542 PR544 | e856cc48f21dbddafcf77064005d9c3504cb74a9 | original preserved |
+| Liquid #550 PR551 | 92d06f4a41433af1ec93d0bedeeb1160b8b2e298 | 197/197 additive |
+| Polish #548 PR549 | bff576d3681dc86ddb442f32a54b5c5aafc09834 | e37986930755a3058987b3b40e4fe7f991539d80;68/68 additive,7 shared unresolved |
+| Artifice #552 RM #522 PR527 | 215d137ef6dacfb056354d73c71eb40f4fa1397e | original 12 candidate RM |
+| Artifice #552 CP #524 PR529 | 5e2db4d64ebee72f54ad093774e39a25cf737991 | original 16 candidate CP |
+| MOB #502 | dfac603fe10131505db91f71e1428a65989be941 |80/165 additive;85 outstanding |
+| Resonance #532 PR533 | 33f22953fb6424474b9ba22e5aec171c854d16cd | original packages retained |
+| Ascension #536 PR537 | 00fbffb7f97cc0b001feb19b39a79f1065fd6cfc |106/187 additive;81 outstanding |
+| Dungeon #519 PR520 | 4267b2c3ebc5c7771df5ca709eb1e2a6e881505a | all gates retained |
+| WA #523 PR528 | 58e41e8ff7ddda54975b9a964020af7f7b765ab1 | dev/personal/artifice-wa-20261128;7/7 paths recovered |
+| LR #525 PR530 | 8623375f5c32af5d6c3f8bae7547216f631f9ba2 | dev/personal/artifice-lr-20261128;3/3 paths recovered |
+| TC #526 PR531 | 008dc24b279bb72ba2059d11689ce1229f8261ff | dev/personal/artifice-tc-20261128;7/7 paths recovered |
+| Adventure #554 PR556 | a2cc8fba061f8365bc1a3ab65346550a665210a6 | dev/age-of-discovery-20261129; checkpoint7264267863; replaces supplied a9b09da70be50d124efb95ae7c1745167f696c90 only as intake tip, not history;114 additive paths,9 adopted in session,105 remaining pending reconciliation |
+| Religion #555 | 0b2c6fbcdfa4ec9972e3a973edf7b282356dad21 | dev/age-of-divinity-20261129;checkpoint7264184233;58 additive paths,3 adopted,55 remaining pending reconciliation |
+## Reserved transfer identities (do not duplicate)
+#521 original contract and amendments remain normative, including exact original asset paths and narrow owner exceptions. Known reservations: TC5 artifice:consumable:trail-ration, sealed-water-flask; TC6 artifice:consumable:menders-sigil; TC3 artifice:tool:reed-fishing-rod and artifice:consumable:fiber-lure; TC4 artifice:tool:foragers-sickle, excavation-trowel. CP reserved artifice:recipe:trail-ration, sealed-water-flask, menders-sigil plus all Harvest recipes documented in #521/#540; reconcile exact IDs and actual rows before further catalog authoring. RM artifice:material:oasis-perch, wild-mint-leaf, button-mushroom, buried-pottery-fragment, prepared-water-portion and any additional documented Arcana/Gathering reservations. Prepared potable water only, never raw world water. Preserve compatible reserved asset filenames (arcana-menders-sigil.svg, harvest-*.svg, endurance-prepared-water-portion.svg and exact Survival transfers). These are reservations, not necessarily committed catalog rows or live acquisition. Original source paths and evidence kept. #521 amendments/comments7250157251,7250410142,7250431825,7250870905 and original source owner assignments govern unresolved details.
+## Session21 source recovery and evidence
+WA/LR/TC exact sources/tests/icons/checkpoints 17/17. Adventure9 and Divinity3 exact paths. 87 new controlled transformed V8 actual inherited catalog/craft/loot functions; 20 new controlled transformed V8 actual GI2, health guard, Adventure guard/pending plan, Divinity pending plans and new unified guard (controlled owner and settlement proposal). No native/IDB/GL/production claim. Retain earlier WA8/LR13/TC8, Session20 native65 and Adventure/Religion historical scoped results; no reruns or new counts of inherited tests. Shared guard is candidate, no actual exclusive all-writer install, owner facts or final byte policy. 1M char/two-receipt conservative headroom inherited provisional policy. No live item grants or religion effect mapping. Existing candidate catalog view only starter rows, no second registry/engine or save key. Candidate totals not whole quota completion; full quota and historical requirement audit outstanding. No estimate of remaining sessions until inventory and executable host audit is complete.

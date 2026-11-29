@@ -1,0 +1,32 @@
+# Age of Unification — expanded AU0–AU13 (creator directive 2026-11-29)
+Canonical assignment #553. Preserve original twelve workstreams and permanently add WA, LR, TC, AD, DV (creator's seventeen-workstream accounting). This is not replacement of any original roadmap. Original assignments and every acceptance gate remain normative; see ownership/source ledger. No merge/deploy or Codex. Rules #492/#498/#501/#509 and Universal Creator Dependency Elimination apply.
+## Dynamic execution map
+| AU phase | Integrated scope and mandatory outcomes |
+|---|---|
+| AU0 | Exclusive owner transition, authenticate original and unpublished heads, reconcile every stable ID, source, asset, checkpoint and pending dependency; retain old branches and draft PRs. |
+| AU1 | Requirement-by-requirement audit of all original roadmaps; exact evidence, quota and reservation reconciliation; actual remaining estimates only after audit. |
+| AU2 | GI0–GI9 canonical inventory, health, transactions, persistence, recovery and live host. Compose guarded health, Adventure and Divinity reservation/action/clear; one exclusive all-writer owner and authentic event/receipt proof. No competing store. |
+| AU3 | Full Artifice RM0–RM8, WA0–WA10, CP0–CP10, LR0–LR9, TC0–TC9; unchanged artifice-item-v1 #521. Authentic acquisition, equipment, durability, recipe, loot, consumption and progression. |
+| AU4 | L0–L15/LG0–LG4, GH0–GH9, SE0–SE9: liquids, fishing, harvesting, survival, food/drink and genuine vessel/heat/station source authority. |
+| AU5 | Original Magic MA roadmap, Mysticism/Attunement/Restoration, canonical effects, crafting, reagents and prayer compatibility. |
+| AU6 | AB0–AB18 and WH0–WH9; original40+60 expansion, source-backed six-region habitat, wildlife, actual reward source identities, taming, husbandry, breeding and persistent roster. No fake mobs. |
+| AU7 | R0–R5 and inherited G/N/D Resonance packages; actual fuels/materials/machines, integration and all original gates. |
+| AU8 | AA0–AA16 and original Combat #513/Skill #512: 24 skills, level99, free unlimited out-of-combat respec, XP retained, equipment/loot/skills/Divinity bounded modifier composition. |
+| AU9 | FD0–FD18, all seven Forgotten Depths gates; 204 architectural forms, 28 traps, actual terminal mount, authentic dungeon rewards, one natural entrance, indestructible exterior and ordinary interior building. No separate world mode. |
+| AU10 | P0–P12 Polish; protected original shared edits, visual/interaction/audio/performance, mobile, offline and installed PWA. |
+| AU11 | AD0–AD13 and DV0–DV13 in full; shared quests, exploration, commerce, funded noncombat wealth, animal lifecycle, faith progression, blessings/prayers/offering/sacred trials, authentic rewards and UI. Cross-system journeys, no waiting for entire external civilization roadmap. |
+| AU12 | Eliminate genuine internal dependency barriers, verify actual shared runtime, canonical effects, all original end-to-end gates, exact transitive source closure and physical installed iPhone PWA qualification; independent work continues whenever possible. |
+| AU13 | Protect independent World Ascension, Living Underworld, Master Builder/four successors, Floating Islands, Aetherwilds and HQ; only individually authorized handoffs, no release without creator authorization. |
+## Original Artifice targets and phases (#521)
+- RM 240: RM0–RM8; 40 foundational,30 ores,30 refined,30 gemstones,40 botanical,40 creature,30 mythical. Retain exact original RM phases and qualification.
+- WA 320: WA0 schema/contracts; WA1 40 swords/daggers (4 inherited,36 additional); WA2 30 axes/heavy; WA3 30 polearms; WA4 30 ranged; WA5 30 magic; WA6 30 offhand; WA7 80 armor; WA8 30 accessories; WA9 20 legendary; WA10 qualification.
+- CP 400: CP0–CP10; 40 basic,40 wood/construction,50 refinement,70 equipment,40 tools,50 cooking,40 alchemy,40 magic,30 advanced. Retain original phases and qualification.
+- LR 250: LR0 deterministic settlement; LR1 20 passive; LR2 20 hostile (4 inherited,16 additional); LR3 60 expanded; LR4 40 regional exploration; LR5 40 dungeon; LR6 30 chest; LR7 20 boss; LR8 20 legendary/special; LR9 probability/balance/persistence/qualification. All sources genuine, OSRS-inspired common and rare drops.
+- TC 220: TC0 contracts; TC1 25 mining (4 inherited,21 additional); TC2 25 woodcutting; TC3 20 fishing; TC4 20 farming/gathering; TC5 40 food/drink; TC6 30 healing; TC7 40 potions; TC8 20 utility; TC9 qualification. Count transferred slots once, no duplicate definitions.
+- Total 1430. Candidate rows never imply live eligibility. Existing core source 12 RM,4 WA,16 CP,4 LR,4 TC =40; gross gap 1390 before reconciliation of already-transferred descriptors/recipes/materials; not a certified remaining quota or time estimate.
+## Adventure original phases
+AD0 audit; AD1 universal quests; AD2 exploration/discovery; AD3 contracts; AD4 mobile journal; AD5 currency/economy; AD6 trading/merchants; AD7 noncombat wealth; AD8 taming; AD9 husbandry; AD10 breeding/renewable production; AD11 future civilization integration; AD12 presentation/balance/persistence; AD13 full qualification. Preserve 16 candidate quests, latest Session16 source and evidence. Prioritize atomic terminal cancellation, protected commerce, exact material prefix, artifact acquisition and actual animal/funding mappings.
+## Religion original phases
+DV0 audit/foundation; DV1 identities/lore; DV2 discovery; DV3 allegiance; DV4 devotion; DV5 blessings; DV6 prayers; DV7 offerings; DV8 trials; DV9 rewards; DV10 temples/sites; DV11 presentation/UI; DV12 balance/persistence/performance; DV13 full qualification. Eternal Flame, Verdant Covenant, Veiled Order, Astral Communion, Iron Oath, Deepward Faith, Tidal Circle, Wandering Light. Five ranks, one active covenant, optional unaffiliated play, historical devotion retained; 24 reward policies,33 historical temple identities,15 compiled temples. Real mappings/effects required; no invented activities, receipts or temple placements.
+## Priority order
+Authenticate inherited sources and reservations, canonical shared runtime, authentic starter acquisition and crafting, actual creature rewards and equipment/skill progression, Adventure/commerce/animal lifecycle, religion, catalog breadth, authentic cross-system journeys and all original acceptance. Dynamic, not sequential dependency barriers. Maintain meaningful independent implementation. No artificial HOLD or redundant CI; genuine blockers recorded. Final acceptance still includes installed physical iPhone PWA.
