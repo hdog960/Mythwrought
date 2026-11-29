@@ -1,6 +1,6 @@
 import {religionSettlement} from './settlement.mjs';
 function makeRecovery(settlement){
- const token=x=>typeof x==="string"&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x),own=new Set(["divinity","divinity-discovery","divinity-recovery"]),fail=reason=>({ok:false,reason});
+ const token=x=>typeof x==="string"&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x),own=new Set(["divinity","divinity-discovery","divinity-recovery","divinity-reserve","divinity-clear"]),fail=reason=>({ok:false,reason});
  // The GI2 decoder authenticates the entire bounded retained history once.
  // Scan all global rows in 64-row batches without repeatedly decoding it.
  // No caller-supplied receipt list, no alternate store, no read-cursor acknowledgment.
