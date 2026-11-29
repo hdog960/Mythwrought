@@ -31,7 +31,7 @@ export function readQuestReservation({raw,host,transition,actorId,reservationRev
  let result=rec.ok?rec:null;
  if(!result){
  const missing=transition(raw,{kind:"recover",request:q},host).result;
- if(missing.reason==="not-committed"&&(c?c.request.expectedRevision>q.expectedRevision:s.revision>q.expectedRevision)&&ports.verifyFinalDenial(p,s,c)===true)result={ok:true,status:"denied"};
+ if(missing.reason==="not-committed"&&((c&&x.atomicCancellation===true&&c.request.expectedRevision===q.expectedRevision&&c.request.evidence===JSON.stringify(q)&&ports.verifyAtomicCancellationRow?.(c,p,s)===true)||(c?c.request.expectedRevision>q.expectedRevision:s.revision>q.expectedRevision)&&ports.verifyFinalDenial(p,s,c)===true))result={ok:true,status:"denied"};
  }
  if(c){
  if(!result||c.request.actorId!==actorId||x.version!==1||x.pendingRevision!==p.pendingRevision||x.attemptId!==q.attemptId||x.status!==result.status||x.actionRevision!==(result.receiptRevision??null)||c.revision<=(result.receiptRevision??reservationRevision)||ports.verifyClearanceRow(c,p,result,s)!==true)return {ok:false};
