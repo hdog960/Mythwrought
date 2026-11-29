@@ -146,6 +146,13 @@ try{
   },landing);
   const standing=(await flight()).position;
   accept('landAndWalk',{landing,standing});
+  if(editReturn){
+    await page.keyboard.press('Space');
+    await wait(feet=>window.__mythwroughtTest.flightInfo().position.y>feet+.3,standing.y);
+    const jump=(await flight()).position;
+    await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+    accept('jumped',{from:standing.y,airborneAt:jump.y,landedAt:(await flight()).position.y});
+  }
   await aim(crown.x-12,top+1,crown.z-14);
   await shot('04-surface.png');
 
