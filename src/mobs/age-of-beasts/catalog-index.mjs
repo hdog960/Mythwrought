@@ -63,8 +63,9 @@ export function regionalWildCounts(index,entities,homeChunk,isProtected=()=>fals
  typeof homeChunk!=='string'||homeChunk.length>64||typeof isProtected!=='function')throw TypeError('Invalid population query');
  const result=new Map(),seen=new Set();
  for(const mob of entities){
-  if(!mob||typeof mob.id!=='string'||seen.has(mob.id)||index.get(mob.species?.id)!==mob.species)throw TypeError('Unknown or duplicate live entity');
+  if(!mob||typeof mob.id!=='string'||seen.has(mob.id)||(!mob.encounter&&index.get(mob.species?.id)!==mob.species))throw TypeError('Unknown or duplicate live entity');
   seen.add(mob.id);
+  if(mob.encounter===true){if(mob.homeChunk!==null||index.get(mob.species?.id))throw TypeError('Invalid encounter identity');continue;}
   if(mob.homeChunk===homeChunk&&!mob.important&&!isProtected(mob))result.set(mob.species.id,(result.get(mob.species.id)??0)+1);
  }
  return result;

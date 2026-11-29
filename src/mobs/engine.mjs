@@ -1,6 +1,7 @@
 import { getSpecies, normalizeSpecies, speciesRegistry } from './species.mjs';
 import { moveBody } from './movement.mjs';
 import { validPoint } from './world-query.mjs';
+import {completeBeastCandidateCatalog} from './age-of-beasts/complete-catalog.mjs';
 
 export const FIXED_STEP = 1 / 30;
 export const DEFAULT_ACTIVE_MOBS = 8;
@@ -69,10 +70,10 @@ export class MobEngine {
     this.#maxActive = Math.min(maxActive, maxEntities);
   }
 
-  static createExpansionFixture(world, seed, {catalog, admit, step, encounterAuthority=null} = {}) {
-    if (catalog?.size!==100 || !Array.isArray(catalog.records) ||
+  static createExpansionFixture(world, seed, {catalog, admit, step, restore=null, encounterAuthority=null} = {}) {
+    if (catalog!==completeBeastCandidateCatalog().index || catalog?.size!==100 || !Array.isArray(catalog.records) ||
         catalog.records.length!==100 || typeof catalog.get!=='function' ||
-        typeof admit!=='function' || typeof step!=='function' ||
+        typeof admit!=='function' || typeof step!=='function' || (restore!==null&&typeof restore!=='function') ||
         speciesRegistry.some((s,i)=>catalog.records[i]!==s||catalog.get(s.id)!==s) ||
         new Set(catalog.records.map(s=>s?.id)).size!==100 ||
         catalog.records.some(s=>!Object.isFrozen(s)||s.implementation!=='preview'||catalog.get(s.id)!==s))
@@ -80,7 +81,7 @@ export class MobEngine {
     const engine=new MobEngine(world,seed,{maxEntities:32,maxActive:8,encounterAuthority});
     const records=new Map(catalog.records.map(s=>[s.id,s]));
     engine.#resolveSpecies=id=>records.get(id);
-    engine.#expansionFixture=Object.freeze({admit,step});
+    engine.#expansionFixture=Object.freeze({admit,step,restore});
     return engine;
   }
 
@@ -255,7 +256,7 @@ export class MobEngine {
       this.#time = Math.max(0, this.#time - FIXED_STEP);
       // An event or controller may alter admission. Snapshot the bounded roster
       // so entities created by a controller do not receive a same-tick step.
-      const fixtureRoster=this.#expansionFixture?Object.freeze(this.all()):null;
+      const fixtureRoster=this.#expansionFixture?Object.freeze(this.all().filter(m=>!m.encounter)):null;
       const fixtureTick=this.#expansionFixture?++this.#fixtureTick:0;
       for (const mob of [...this.#entities.values()]) {
         if (this.#entities.get(mob.id) !== mob) continue;
@@ -290,7 +291,7 @@ export class MobEngine {
           // Damage stays in this same engine, only after all motion checks.
           // The fixture has no durable receipt or production authority.
           const victim=h&&this.#entities.get(h.targetId);
-          if(h&&(!victim||victim===mob||!awake.has(victim.state)||!Number.isFinite(h.amount)||h.amount<=0||
+          if(h&&(!victim||victim.encounter===true||victim===mob||!awake.has(victim.state)||!Number.isFinite(h.amount)||h.amount<=0||
              h.amount>mob.species.combat.damage||h.revision!==rev))continue;
           if(h&&!this.damage(h.targetId,h.amount))continue;
           mob.position=[...m.position];mob.velocity=[...m.velocity];mob.yaw=m.yaw;
@@ -328,11 +329,13 @@ export class MobEngine {
     };
   }
 
-  static fromCheckpoint(world, state, {encounterAuthority=null}={}) {
+  static fromCheckpoint(world, state, {encounterAuthority=null,expansion=null}={}) {
     if (!state || !limits(state.seed,-2147483648,2147483647) ||
         !limits(state.next,0,Number.MAX_SAFE_INTEGER-1) || !Array.isArray(state.entities) ||
         state.entities.length > state.maxEntities) throw TypeError('Invalid mob engine checkpoint');
-    const engine=new MobEngine(world,state.seed,{maxEntities:state.maxEntities,maxActive:state.maxActive,encounterAuthority});
+    if(expansion!==null&&(state.maxEntities!==32||state.maxActive!==8||typeof expansion.restore!=='function'))throw TypeError('Invalid expansion checkpoint authority');
+    const engine=expansion===null?new MobEngine(world,state.seed,{maxEntities:state.maxEntities,maxActive:state.maxActive,encounterAuthority}):
+      MobEngine.createExpansionFixture(world,state.seed,{...expansion,encounterAuthority});
     const identityPrefix='mob-'+(state.seed>>>0).toString(36)+'-';
     engine.#next=state.next;
     for (const row of state.entities) {
@@ -344,7 +347,9 @@ export class MobEngine {
           !encounterIdentity(row.id) || !encounterAuthority || encounterAuthority.restore(row)!==true :
           Object.hasOwn(row??{},'encounter') || !limits(serial,1,state.next) || serial.toString(36)!==key))
         throw TypeError('Invalid or duplicate mob identity');
-      const species=encounter ? encounterProfile(encounterAuthority,row.id,row.species) : getSpecies(row.species);
+      const species=encounter ? encounterProfile(encounterAuthority,row.id,row.species) : engine.#resolveSpecies(row.species);
+      const expanded=!encounter&&!getSpecies(row.species);
+      if(expanded&&(!species||engine.#expansionFixture?.restore?.(Object.freeze({...row,origin:Object.freeze([...row.origin]),position:Object.freeze([...row.position]),velocity:Object.freeze([...row.velocity])}))!==true))throw TypeError('Unverified expansion checkpoint');
       if (encounter && (row.important!==false || row.juvenile!==false || row.homeChunk!==null))
         throw TypeError('Invalid encounter lifecycle');
       if (species?.implementation!=='preview' || !Object.hasOwn(transitions,row.state) ||
@@ -357,7 +362,8 @@ export class MobEngine {
           (row.juvenile&&!species.breeding.eligible) ||
           (row.homeChunk!==null && (typeof row.homeChunk!=='string' || !/^-?\d+,-?\d+,-?\d+$/.test(row.homeChunk) ||
             row.homeChunk.length>64))) throw TypeError('Invalid mob state');
-      let nextState=row.state;
+      // Original fixture motion/attack windup is not persisted. Restore expansion actors asleep, never replay an attack.
+      let nextState=expanded&&awake.has(row.state)?'dormant':row.state;
       const resident=world.volume(row.position,species.body)==='clear';
       if (awake.has(nextState) && !resident) nextState='dormant';
       if (awake.has(nextState) && ++engine.#awake > engine.#maxActive)
