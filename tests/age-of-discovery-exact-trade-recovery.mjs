@@ -18,4 +18,10 @@ export function tests(transition,assert){
  assert(!check({pending:{...pending,scope:{...scope,generation:"other"}}}).ok,"foreign scope");
  assert(!check({pending:{...pending,request:{...q,attemptId:"t2"}}}).ok,"unknown attempt");
  assert(!check({pending:{...pending,request:{...q,extra:true}}}).ok,"exact request fields");
+ let mutable={...pending,request:{...q},scope:{...scope}};
+ assert(!check({pending:mutable,verifyPending:()=>{mutable.pendingRevision="changed";return true;}}).ok,"pending mutation");
+ mutable={...pending,request:{...q},scope:{...scope}};
+ assert(!check({pending:mutable,verifyOutcome:()=>{mutable.request.evidence="changed";return true;}}).ok,"request mutation during recovery");
+ mutable={...pending,request:{...q},scope:{...scope}};
+ assert(!check({pending:mutable,verifySnapshot:()=>{mutable.scope.generation="changed";return true;}}).ok,"scope mutation");
 }
