@@ -255,44 +255,53 @@ function islandChunks(island,x,z){
     Math.hypot(b.cx*16+8-x,b.cz*16+8-z));
 }
 
-function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentNearby){
-  const ownership=new Map(),tiles=[];
+function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
+  const ownership=new Map(),missingOwners=[];
   for(const {cx,cz,section} of rows){
     const key=cx+','+cz;
     ownership.set(key,(ownership.get(key)??0)|1<<(section-1));
   }
-  const reach=monumentNearby?handoffRadius:64;
+  const compact=monumentY!==undefined;
+  const reach=compact?handoffRadius:64;
   for(let cx=Math.floor((x-reach)/16);cx<=Math.floor((x+reach)/16);cx++)
     for(let cz=Math.floor((z-reach)/16);cz<=Math.floor((z+reach)/16);cz++){
       const distance=Math.hypot(cx*16+8-x,cz*16+8-z);
-      if(distance<=reach)tiles.push({cx,cz,distance});
-    }
-  tiles.sort((a,b)=>a.distance-b.distance||a.cx-b.cx||a.cz-b.cz);
-  for(const {cx,cz} of tiles){
-    if(budget<6)break;
-    const key=cx+','+cz;
-    let missing=terrain.sectionMask(cx,cz)&~(ownership.get(key)??0);
-    yield;
-    if(!missing)continue;
-    // Keep expensive cliff columns eligible at a source-sampled resolution.
-    // Edited owners always retain their exact authored cells.
-    const compact=monumentNearby&&!edits.has(key);
-    const steps=compact?[4,8,2,1]:[1];
-    for(const step of steps){
-      const repairs=yield* chunkMesh(terrain,cx,cz,step,edits,{sectionMask:missing});
-      for(const row of repairs){
-        const count=row.values.length/9;
-        if(count>budget||compact&&count>monumentSectionVertices)continue;
-        rows.push(row);
-        budget-=count;
-        missing&=~(1<<(row.section-1));
+      if(distance>reach)continue;
+      const key=cx+','+cz,mask=terrain.sectionMask(cx,cz)&~(ownership.get(key)??0);
+      yield;
+      if(!mask)continue;
+      const tile={cx,cz,mask,replicas:new Map(),sample:compact&&!edits.has(key)};
+      for(let section=1;(1<<(section-1))<=mask;section++){
+        if(!(mask&1<<(section-1)))continue;
+        const {minY,maxY}=runtimeSectionBounds(section);
+        const vertical=compact?Math.max(minY-monumentY,0,monumentY-maxY):0;
+        missingOwners.push({tile,section,distance:Math.hypot(distance,vertical)});
       }
-      if(!missing||budget<6)break;
+    }
+  missingOwners.sort((a,b)=>a.distance-b.distance||a.tile.cx-b.tile.cx||a.tile.cz-b.tile.cz||a.section-b.section);
+  for(const {tile,section} of missingOwners){
+    if(budget<6)break;
+    const {cx,cz,mask,replicas,sample}=tile;
+    // Restore the owners closest to the flight path first. Compact samples
+    // leave room for more sections. Authored owners keep their exact cells.
+    const steps=sample?[8,4,2,1]:[1];
+    for(const step of steps){
+      if(!replicas.has(step)){
+        replicas.set(step,yield* chunkMesh(terrain,cx,cz,step,edits,{sectionMask:mask}));
+        yield;
+      }
+      const row=replicas.get(step).find(row=>row.section===section);
+      if(!row)continue;
+      const count=row.values.length/9;
+      if(count>budget||sample&&count>monumentSectionVertices)continue;
+      rows.push(row);
+      budget-=count;
+      break;
     }
   }
 }
 
-function* prepareAtlas(terrain,x,z,world){
+function* prepareAtlas(terrain,x,z,world,feet){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const islands=terrain.nearby(x,z,radius)
@@ -303,9 +312,9 @@ function* prepareAtlas(terrain,x,z,world){
     })
     .filter(row=>row.distance<radius)
     .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
-  const monumentNearby=adaptiveSource&&islands.some(({island,distance})=>
-    island.monumental&&distance<island.reach+32);
-  const contourBudget=maxVertices-(monumentNearby?monumentCoverageVertices:0);
+  const nearbyMonument=adaptiveSource?islands.find(({island,distance})=>
+    island.monumental&&distance<island.reach+32)?.island:null;
+  const contourBudget=maxVertices-(nearbyMonument?monumentCoverageVertices:0);
   const rows=[],claimed=new Map();
   let count=0;
   // Include nearby authored voxel construction outside natural silhouettes.
@@ -338,7 +347,12 @@ function* prepareAtlas(terrain,x,z,world){
       adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
         distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
     const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
-    for(const [step,forestSpacing,detailRadius=0] of tiers){
+    for(const tier of tiers){
+      const [step,forestSpacing,detailRadius=0]=tier;
+      // The coarsest contour for the foreground landmass can borrow from
+      // the reserve. Never drop the whole island to protect secondary detail.
+      const minimumMonument=island===nearbyMonument&&tier===tiers.at(-1);
+      const budget=minimumMonument?maxVertices:contourBudget;
       let groupCount=0;
       const group=[],admitted=[];
       const stepAt=adaptive?(cx,cz)=>{
@@ -369,10 +383,10 @@ function* prepareAtlas(terrain,x,z,world){
         }
         groupCount+=tile.reduce((sum,row)=>sum+row.values.length/9,0);
         yield;
-        if(count+groupCount>contourBudget)break;
+        if(count+groupCount>budget)break;
         if(tile.length){group.push(...tile);admitted.push([cx+','+cz,tileStep]);}
       }
-      if(count+groupCount>contourBudget)continue;
+      if(count+groupCount>budget)continue;
       for(const [key,tileStep] of admitted)claimed.set(key,tileStep);
       rows.push(...group);count+=groupCount;
       if(group.length)yield rows;
@@ -383,7 +397,8 @@ function* prepareAtlas(terrain,x,z,world){
   // nearby owners before the final publication and preserve the bank cap.
   if(adaptiveSource&&count<=maxVertices-6)
     yield* fillLocalCoverage(terrain,x,z,rows,edits,
-      Math.min(maxVertices-count,monumentNearby?monumentCoverageVertices:2048),monumentNearby);
+      Math.min(maxVertices-count,nearbyMonument?monumentCoverageVertices:2048),
+      nearbyMonument?(feet??nearbyMonument.y+48):undefined);
   return rows;
 }
 
@@ -562,14 +577,14 @@ export function createVeilreachDistanceRenderer(gl){
     lastUploadMs=0;
     uploadPhases={};
     if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>64)
-      center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16};
+      center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
     const key=[center.x,center.z,readRevision()].join('|');
     if(key!==drawKey){
       releaseFence();
       cancelPreparation();
       job?.upload?.dispose(false);
       drawKey=key;
-      job={prep:prepareAtlas(terrain,center.x,center.z,world),ready:null,upload:null,done:false};
+      job={prep:prepareAtlas(terrain,center.x,center.z,world,center.feet),ready:null,upload:null,done:false};
     }
     const retryKey='veilreach-distance';
     const now=performance.now();
@@ -578,7 +593,7 @@ export function createVeilreachDistanceRenderer(gl){
         if(job.error){
           const error=job.error;
           job.error=null;
-          job.prep=prepareAtlas(terrain,center.x,center.z,world);
+          job.prep=prepareAtlas(terrain,center.x,center.z,world,center.feet);
           throw error;
         }
         if(terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareBetweenFrames(job);

@@ -158,25 +158,41 @@ test('Veilreach v2 preserves the approaching Crown surface under atlas pressure'
 
 test('monumental approach retains exposed cliff sections in the published distance atlas',()=>{
   const source=createVeilreachSource(180,VEILREACH_GENERATOR);
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2),monument=terrain.region(-5,2)[0];
   const world={upperSourceProfile:source.profile,get:source.get};
+  let uploaded;
   const gl={ARRAY_BUFFER:1,STATIC_DRAW:2,NO_ERROR:0,isContextLost:()=>false,
-    createBuffer:()=>({}),bindBuffer(){},bufferSubData(){},deleteBuffer(){},getError:()=>0,
-    bufferData(_target,bytes){assert.ok(bytes<=VEILREACH_DISTANCE_MAX_BYTES);}};
-  const renderer=createVeilreachDistanceRenderer(gl);
-  // These two atlas centers precede the recorded retirements while flying
-  // across seed 180's fractured monument. One minor grass-only owner is omitted.
+    createBuffer:()=>({}),bindBuffer(){},deleteBuffer(){},getError:()=>0,
+    bufferSubData(_target,offset,vertices){uploaded.set(vertices,offset/4);},
+    bufferData(_target,bytes){
+      assert.ok(bytes<=VEILREACH_DISTANCE_MAX_BYTES);
+      uploaded=new Float32Array(bytes/4);
+    }};
+  // Exact atlas centers that precede recorded cliff and canopy retirements
+  // on the approach and descent across seed 180's fractured monument.
   const witnesses=[[-3504,['sky:-216,106,6','sky:-215,105,7']],
-    [-3440,['sky:-215,107,7','sky:-215,108,8','sky:-214,108,8','sky:-214,107,8']]];
+    [-3440,['sky:-215,107,7','sky:-215,108,8','sky:-214,108,8','sky:-214,107,8',
+      'sky:-212,108,8','sky:-213,108,8']],
+    [-3376,['sky:-208,108,9','sky:-209,108,9','sky:-210,108,9','sky:-210,108,8']]];
   for(const [x,keys] of witnesses){
+    const renderer=createVeilreachDistanceRenderer(gl);
     const options={world,player:{x,feet:244,z:1712},caveShade:0};
     for(let i=0;i<4000;i++){
       renderer.prepare(options);
       if(!renderer.pendingVisuals())break;
     }
     assert.equal(renderer.pendingVisuals(),false);
+    let west=Infinity,east=-Infinity,north=Infinity,south=-Infinity;
+    for(let i=0;i<uploaded.length;i+=9){
+      const px=uploaded[i],pz=uploaded[i+2];
+      if(!terrain.shapeAt(monument,px,pz))continue;
+      west=Math.min(west,px);east=Math.max(east,px);
+      north=Math.min(north,pz);south=Math.max(south,pz);
+    }
+    assert.ok(Math.max(east-west,south-north)>=230,`incomplete monumental silhouette at atlas center ${x}`);
     assert.deepEqual(keys.filter(key=>!renderer.hasVisual(key)),[],`uncovered cliffs at atlas center ${x}`);
+    renderer.invalidate();
   }
-  renderer.invalidate();
 });
 
 test('current and released Veilreach profiles restore their own physical voxels and edits',()=>{
