@@ -3,14 +3,16 @@ export function reviewPendingTrade({raw,host,transition,pending,verifySnapshot,v
  const fail=reason=>({ok:false,status:"unresolved",reason});
  try{
  const token=v=>typeof v==="string"&&/^[A-Za-z0-9:._/-]{1,128}$/.test(v);
- const q=pending?.request,scope=pending?.scope;
- if(!q||!scope||!["worldId","profileId","generation"].every(k=>token(scope[k])&&scope[k]===host.scope[k])||!["actorId","source","sourceRevision","attemptId"].every(k=>token(q[k]))||!Number.isSafeInteger(q.expectedRevision)||q.expectedRevision<0||typeof q.evidence!=="string"||q.evidence.length>65536||Object.keys(q).length!==6||!token(pending.quoteId)||!token(pending.pendingRevision)||verifyPending(pending)!==true)return fail("unverified-pending");
+ const original=JSON.stringify(pending),copy=JSON.parse(original),q=Object.freeze(copy.request),scope=Object.freeze(copy.scope);
+ Object.freeze(copy);
+ const unchanged=()=>JSON.stringify(pending)===original;
+ if(!q||!scope||!["worldId","profileId","generation"].every(k=>token(scope[k])&&scope[k]===host.scope[k])||!["actorId","source","sourceRevision","attemptId"].every(k=>token(q[k]))||!Number.isSafeInteger(q.expectedRevision)||q.expectedRevision<0||typeof q.evidence!=="string"||q.evidence.length>65536||Object.keys(q).length!==6||!token(pending.quoteId)||!token(pending.pendingRevision)||verifyPending(copy)!==true||!unchanged())return fail("unverified-pending");
  const exact=JSON.stringify(q),snap=transition(raw,{kind:"snapshot"},host).result;
- if(!snap.ok||snap.raw!==raw||verifySnapshot(snap,scope,q.actorId)!==true||JSON.stringify(pending.request)!==exact)return fail("unverified-snapshot");
+ if(!snap.ok||snap.raw!==raw||verifySnapshot(snap,scope,q.actorId)!==true||!unchanged())return fail("unverified-snapshot");
  const result=transition(raw,{kind:"recover",request:JSON.parse(exact)},host).result;
- if(result.ok&&result.replayed===true&&result.receipt&&verifyOutcome(result.receipt,pending,snap)===true&&JSON.stringify(pending.request)===exact)return {ok:true,status:"committed",expectedPendingRevision:pending.pendingRevision,receiptRevision:result.receipt.revision,attemptId:q.attemptId};
+ if(result.ok&&result.replayed===true&&result.receipt&&verifyOutcome(result.receipt,copy,snap)===true&&unchanged())return {ok:true,status:"committed",expectedPendingRevision:copy.pendingRevision,receiptRevision:result.receipt.revision,attemptId:q.attemptId};
  // Missing receipt alone does not prove that a concurrent or retrying submit cannot commit.
- if(result.reason==="not-committed"&&verifyFinalDenial(pending,snap)===true&&JSON.stringify(pending.request)===exact)return {ok:true,status:"denied",expectedPendingRevision:pending.pendingRevision,attemptId:q.attemptId};
+ if(result.reason==="not-committed"&&verifyFinalDenial(copy,snap)===true&&unchanged())return {ok:true,status:"denied",expectedPendingRevision:copy.pendingRevision,attemptId:q.attemptId};
  return fail(result.reason??"unverified-outcome");
  }catch{return fail("unavailable");}
 }
