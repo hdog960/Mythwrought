@@ -16,6 +16,7 @@ function solveLinked(m,g,b,f,s,binding,id){
  const clear=()=>0,interact=i=>({type:"interact",station:p.stations[i].id,body:p.stations[i].cell.map((v,j)=>v+(j===1?0:.5))});
  if(p.kind==="weighted-pedestals"){invoke({type:"inspect-weights",body:[p.stations[1].cell[0]+.5,p.stations[1].cell[1],p.stations[0].cell[2]+.5]},(...a)=>p.target.slice(0,2).some(i=>p.stations[i].cell.every((v,j)=>v===a[j]))?4:0);}
  else if(p.kind==="rune-sequence"){for(const i of p.target)invoke(interact(i),clear);}
+ else if(p.kind==="paired-switches"){const i=p.target.indexOf(1);invoke(interact(i),clear);invoke(interact((i+1)%4),clear);}
  else for(let i=0;i<4&&!progress.solved;i++)for(let k=0;k<p.target[i]&&!progress.solved;k++)invoke(interact(i),clear);
  check(progress.solved&&s.solvedPuzzles.includes(id),"linked puzzle not solved");return s;
 }

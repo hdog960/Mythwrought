@@ -2,12 +2,13 @@
 export function puzzleCatalog(base,furnished){
  const v=furnished.view(furnished.gates.map(g=>g.id)),out=[];
  for(const q of base.rooms){if(q.role!=="puzzle")continue;let h=2166136261;for(const c of `${base.dungeonId}/${q.id}/puzzle-v1`)h=Math.imul(h^c.charCodeAt(0),16777619);
-  const kind=["rune-sequence","weighted-pedestals","dial-alignment"][(h>>>0)%3];
+  const kind=((h>>>8)%4===0)?"paired-switches":["rune-sequence","weighted-pedestals","dial-alignment"][(h>>>0)%3];
   const stations=[[-3,0],[0,-3],[3,0],[0,3]].map(([x,z],i)=>Object.freeze({id:`s${i}`,cell:Object.freeze([q.x+x,q.y+1,q.z+z])}));
   if(stations.some(s=>v.cell(...s.cell)!==2||v.cell(s.cell[0],s.cell[1]+1,s.cell[2])!==2||v.cell(s.cell[0],s.cell[1]-1,s.cell[2])!==1))throw Error("puzzle socket obstructed");
   const order=[0,1,2,3];let n=h>>>0;for(let i=3;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;const j=n%(i+1);[order[i],order[j]]=[order[j],order[i]];}
   // Permutation of 0..3 cannot be the all-zero initial dial configuration.
-  out.push(Object.freeze({id:`puzzle:${q.id}`,roomId:q.id,kind,stations:Object.freeze(stations),target:Object.freeze(order)}));
+  const target=kind==="paired-switches"?((h>>>16)&1?[0,1,0,1]:[1,0,1,0]):order;
+  out.push(Object.freeze({id:`puzzle:${q.id}`,roomId:q.id,kind,stations:Object.freeze(stations),target:Object.freeze(target)}));
  }return Object.freeze(out);
 }
 
@@ -42,6 +43,7 @@ export function applyPuzzle(spec,state,event,readCell){
   const p=spec.stations[idx].cell;if(Math.hypot(event.body[0]-p[0]-.5,event.body[1]-p[1],event.body[2]-p[2]-.5)>2.5)return same("out-of-reach");
   if(!clearPuzzleSight(event.body,p,readCell))return same("blocked-sight");
   if(spec.kind==="rune-sequence"){step=idx===spec.target[step]?step+1:idx===spec.target[0]?1:0;solved=step===4;}
+  else if(spec.kind==="paired-switches"){if(dials.some(n=>n>1))return same("invalid-switch-state");dials[idx]^=1;dials[(idx+1)%4]^=1;solved=dials.every((n,i)=>n===spec.target[i]);}
   else if(spec.kind==="dial-alignment"){dials[idx]=(dials[idx]+1)%4;solved=dials.every((n,i)=>n===spec.target[i]);}
   else return same("unknown-kind");
  }
@@ -54,6 +56,6 @@ export function inspectPuzzleClue(spec,theme,event,read){
  if(!title||idx<0||typeof read!=="function"||!Array.isArray(event?.body)||event.body.length!==3||!event.body.every(Number.isFinite))return null;
  const p=spec.stations[idx].cell,b=event.body;if(Math.hypot(b[0]-p[0]-.5,b[1]-p[1],b[2]-p[2]-.5)>2.5||read(Math.floor(b[0]),Math.floor(b[1]),Math.floor(b[2]))!==0||read(Math.floor(b[0]),Math.floor(b[1])+1,Math.floor(b[2]))!==0)return null;
  if(![0,3,4,8].includes(read(...p))||!clearPuzzleSight(b,p,read,true))return null;
- const clue=spec.kind==="rune-sequence"?`Rite position ${spec.target.indexOf(idx)+1} of four`:spec.kind==="weighted-pedestals"?(spec.target.slice(0,2).includes(idx)?"This pedestal bears an offering mark.":"This pedestal bears an empty mark."):`Align this dial to ${spec.target[idx]} marks.`;
+ const clue=spec.kind==="rune-sequence"?`Rite position ${spec.target.indexOf(idx)+1} of four`:spec.kind==="weighted-pedestals"?(spec.target.slice(0,2).includes(idx)?"This pedestal bears an offering mark.":"This pedestal bears an empty mark."):spec.kind==="paired-switches"?`Set lamp ${idx+1} ${spec.target[idx]?"lit":"dark"}; this switch toggles lamps ${idx+1} and ${(idx+1)%4+1}.`:`Align this dial to ${spec.target[idx]} marks.`;
  return Object.freeze({station:spec.stations[idx].id,title,clue});
 }
