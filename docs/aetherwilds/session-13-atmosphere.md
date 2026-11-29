@@ -1,0 +1,2 @@
+# Session13 atmosphere and influence candidates
+{"checks":5282,"minAmbient":0.28,"maxParticles":48,"profiles":6,"effects":6}. Original host-phase driven ringed celestial design, six blended fog/audio cue profiles, bounded particle counts and reduced motion/flash; six optional local effect contracts with conservative default, no new clock, solver, real audio assets, renderer, collision or owner application. Values are provisional design defaults, not tuned gameplay acceptance. Transformed V8 only.
