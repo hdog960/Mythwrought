@@ -14,7 +14,7 @@ const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
 const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
-  '20261128-unified-veilreach-v2','20261128-minimap-flight-v1'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
+  '20261128-unified-veilreach-v2','20261128-minimap-flight-v1','20261128-physics-v1'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
@@ -145,6 +145,8 @@ try{
   },{generator:VEILREACH_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
+  await page.waitForFunction(()=>+document.querySelector('#scene')?.dataset.veilreachDistanceVertices>0,
+    undefined,{timeout:120000});
   const visible=await page.evaluate(()=>{
     const d=document.querySelector('#scene').dataset;
     return [+d.veilreachDistanceVertices,+d.upperMeshVertices];

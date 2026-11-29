@@ -84,7 +84,7 @@ export function veilreachCoveredExchange(chunks,wanted,hasVisual){
 // Keep outgoing buffers resident until replacement geometry uploads. Select
 // only the losses required to fit steady-state limits, preferring owners that
 // already have a visual substitute. Admission still validates staging bytes.
-export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual){
+export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual,protectedKeys=null){
   const upper=upperGpuStats(chunks);
   const incomingUpper=incoming.section>0?incoming.bytes:0;
   let total=chunks.size+1,owners=upper.owners+Number(incomingUpper>0),bytes=upper.bytes+incomingUpper;
@@ -92,12 +92,15 @@ export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual)
   if(fits())return [];
   const outgoing=[];
   for(const [key,owner] of chunks){
-    if(wanted.has(key))continue;
+    if(protectedKeys?.has(key))continue;
+    const optional=wanted.has(key);
+    const safe=!owner.count||hasVisual(key);
+    if(optional&&(!protectedKeys||!safe))continue;
     const upperBytes=owner.section>0?(owner.count+owner.waterCount)*36:0;
-    outgoing.push({key,upperBytes,safe:!owner.count||hasVisual(key),
+    outgoing.push({key,upperBytes,rank:safe?Number(optional):2,
       distance:distanceToOwner(player,owner.x,owner.z,owner.section)});
   }
-  outgoing.sort((a,b)=>Number(b.safe)-Number(a.safe)||b.distance-a.distance||a.key.localeCompare(b.key));
+  outgoing.sort((a,b)=>a.rank-b.rank||b.distance-a.distance||a.key.localeCompare(b.key));
   const retiring=[];
   for(const candidate of outgoing){
     if(!candidate.upperBytes&&(owners>UPPER_GPU_OWNERS||bytes>UPPER_RESIDENT_BYTES))continue;

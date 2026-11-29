@@ -113,13 +113,16 @@ try{
     const p=(await flight()).position;
     assert.ok(Math.hypot(p.x-target.x,p.z-target.z)<3,'flight passed the target at an unexpected offset');
   };
-  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,77);
-  await flyTo(42,28,77);
+  // V2's deeper physical keel intersects the former Y77 approach. This
+  // corridor was checked against the actual V2 body collision envelope.
+  const undersideHeight=49;
+  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,undersideHeight);
+  await flyTo(42,28,undersideHeight);
   await aim(crown.x,103,crown.z);
   await wait(()=>Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
   accept('underside',{position:(await flight()).position,...await stats()});
   await shot('02-underside.png');
-  await flyTo(0,0,77);
+  await flyTo(0,0,undersideHeight);
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
   accept('ascent',await flight());
   await flyTo(crown.x,crown.z,top);

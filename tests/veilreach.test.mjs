@@ -253,6 +253,12 @@ test('flight retirement keeps required owners and prefers owners with published 
   }
   assert.deepEqual(veilreachCoveredExchange(full,fullWanted,()=>false),{empty:false,occupied:false});
   assert.deepEqual(planVeilreachRetirement(chunks,wanted,player,incoming,key=>key===keys[6]),[keys[6]]);
+  assert.deepEqual(planVeilreachRetirement(chunks,new Set([...wanted,keys[6]]),player,incoming,
+    key=>key===keys[6],new Set([keys[0],keys[1]])),[keys[6]],
+    'critical incoming work may use a covered speculative slot before uncovered rock');
+  assert.deepEqual(planVeilreachRetirement(chunks,new Set([...wanted,keys[6]]),player,incoming,
+    key=>key===keys[6],new Set([keys[0],keys[1],keys[6]])),[keys[7]],
+    'the currently protected body and lookahead retain absolute priority');
   assert.deepEqual([...chunks],before,'the retirement plan leaves visible owners untouched during staging');
   assert.throws(()=>planVeilreachRetirement(chunks,new Set(keys),player,incoming,()=>true),/residency budgets/);
 });

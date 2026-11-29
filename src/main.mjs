@@ -1590,8 +1590,12 @@ function start(nonblockStage=null){
       try{
         const data=meshPlayableChunk(x,z,section);
         const water=meshPlayableWater(x,z,section);
+        // While the atlas stages, an urgent body or flight request can use a
+        // speculative resident slot before retiring exposed unrepresented rock.
+        const protectedKeys=visualPending&&(bodyKeys.has(k)||lookahead?.has(k))?
+          new Set([...bodyKeys,...(lookahead?.keys()??[])]):null;
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
-          {section,bytes:data.byteLength+water.byteLength},veilreachDistance.hasVisual):[];
+          {section,bytes:data.byteLength+water.byteLength},veilreachDistance.hasVisual,protectedKeys):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
         admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);

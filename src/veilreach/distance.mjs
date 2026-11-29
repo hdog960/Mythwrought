@@ -269,9 +269,12 @@ function* prepareAtlas(terrain,x,z,world){
     if(count>=maxVertices)break;
     const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
     const adaptive=adaptiveSource&&!island.monumental;
+    // Large v2 landforms repeatedly exceeded the full-forest tiers before the
+    // first useful upload. Start with the successful contour/detail split.
+    const nearTiers=[[16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]];
+    const fullForest=Math.max(island.rx,island.rz)<48&&count<maxVertices*.75;
     const tiers=island.monumental?[[8,12],[16,24],[16,32],[16,48]]:
-      adaptive&&distance<160?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],
-        [16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]]:
+      adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
         distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
     const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
     for(const [step,forestSpacing,detailRadius=0] of tiers){
