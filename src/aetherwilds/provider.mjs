@@ -42,7 +42,7 @@ export function createAetherwildsProvider({worldSeed,isolatedCandidate=false}={}
     const total=weights.reduce((a,b)=>a+b,0),blend=k=>rows.reduce((sum,v,i)=>sum+weights[i]*profiles[v.biome][k],0)/total;
     const large=noise(s,x,z,164,0x51c930c5)*2-1,small=noise(s,x,z,27,0x22b4a713)*2-1;
     const elevation=blend(2)+large*blend(3)+small*blend(4),height=Math.floor(elevation);
-    return Object.freeze({biome:BIOMES[a.biome],region:[a.i,a.j].join(':'),height,elevation,top:'aw:'+p[0],stone:'aw:'+p[1]});}
+    return Object.freeze({biome:BIOMES[a.biome],region:[a.i,a.j].join(':'),height,elevation,verdantWeight:rows.reduce((sum,v,i)=>sum+(v.biome===0?weights[i]:0),0)/total,top:'aw:'+p[0],stone:'aw:'+p[1]});}
   function cell(x,y,z){coord(y);if(y<BOUNDS.minY||y>BOUNDS.maxY)throw RangeError('outside physical height');const p=surface(x,z);
     if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
     if(y>p.height)return 'aw:air';
