@@ -20,7 +20,7 @@ function lifecycle(m,s,report){
  check(!advance(pending.state,46).intent,"no replay");
  const receipt={id:s.id,proposalId:pending.intent.proposalId,status:"committed"};check(advance(pending.state,46,{receipt}).reason==="await-owner","unverified receipt");
  check(advance(pending.state,46,{receipt:{...receipt,proposalId:"wrong"}},read,rev,()=>true).reason==="await-owner","wrong receipt");
- const done=advance(pending.state,46,{receipt},read,rev,()=>true);check(done.state.phase==="collapsed","committed reflection");
+ const done=advance(pending.state,46,{receipt},()=> "unmodified-air",rev,()=>true);check(done.state.phase==="collapsed","committed reflection");
  check(advance(done.state,47).reason==="already-collapsed","terminal");
  const rejected=advance(pending.state,46,{receipt:{...receipt,status:"rejected"}},read,rev,()=>true);check(rejected.state.phase==="ready","owner rejection recovery");
  report.lifecycle++;report.denials+=9;return pending.intent;

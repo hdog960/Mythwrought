@@ -17,9 +17,23 @@ export function deceptionCatalog(base,furnished,binding){
 
 export function initialDeception(s){return Object.freeze({id:s.id,phase:"ready",tick:-1,until:0,serial:0,proposal:null});}
 
+function validateDeception(s,state){
+ const fields=["id","phase","tick","until","serial","proposal"];
+ if(!s||!state||Object.keys(state).length!==fields.length||fields.some(k=>!Object.hasOwn(state,k))||state.id!==s.id||!["ready","warning","pending-door","ready-actor","pending-actor","spent"].includes(state.phase)||!Number.isSafeInteger(state.tick)||state.tick< -1||!Number.isSafeInteger(state.until)||state.until<0||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("deception state");
+ const {phase,tick,until,serial,proposal}=state;
+ if(s.kind==="mimic-bridge"&&["ready","warning","pending-door"].includes(phase)||phase==="pending-door"&&s.kind!=="ambush-door")throw Error("deception phase");
+ if(phase==="warning"?(serial<1||tick<0||until<=tick||until-tick>s.warning):until!==0)throw Error("deception clock");
+ const pending=phase==="pending-door"||phase==="pending-actor";
+ if(pending?(serial<1||tick<0||proposal!==JSON.stringify([s.identity,s.id,serial,phase==="pending-door"?"door":"admit"])):proposal!==null)throw Error("deception proposal");
+ if(["ready-actor","spent"].includes(phase)&&(serial<1||tick<0)||tick===-1&&(phase!=="ready"||serial!==0))throw Error("deception phase");
+ return Object.freeze({...state});
+}
+const deceptionBinding=s=>JSON.stringify([s.identity,s.id,s.kind,s.speciesId,s.socket,s.door??null,s.approach??null]);
+export function encodeDeceptionCheckpoint(s,state){const bytes=JSON.stringify({binding:deceptionBinding(s),state:validateDeception(s,state)});if(bytes.length>8192)throw Error("deception checkpoint size");return bytes;}
+export function restoreDeception(s,bytes){if(typeof bytes!=="string"||bytes.length>8192)throw Error("deception checkpoint size");const raw=JSON.parse(bytes);if(!raw||Object.keys(raw).length!==2||raw.binding!==deceptionBinding(s))throw Error("deception checkpoint binding");return validateDeception(s,raw.state);}
 export function advanceDeception(s,state,event,read,ownership,revision,verify,verifyReceipt){
  const none=reason=>Object.freeze({state,reason,cue:null,terrain:null,actor:null});
- if(!s||state?.id!==s.id||!["ready","warning","pending-door","ready-actor","pending-actor","spent"].includes(state.phase)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("deception state");
+ validateDeception(s,state);
  if(!event||event.id!==s.id||Object.keys(s.identity).some(k=>event[k]!==s.identity[k])||!Number.isSafeInteger(event.tick)||event.tick<=state.tick||event.tick<0||event.tick>Number.MAX_SAFE_INTEGER-100||typeof event.revision!=="string"||!event.revision||typeof read!=="function"||typeof ownership!=="function"||typeof revision!=="function"||revision()!==event.revision||typeof verify!=="function"||verify(event,s.identity)!==true)return none("unverified");
  if(state.phase==="spent")return none("spent");
  let {phase,until,serial,proposal}=state,cue=null,terrain=null,actor=null,reason="idle";
@@ -30,6 +44,8 @@ export function advanceDeception(s,state,event,read,ownership,revision,verify,ve
  if(phase==="pending-door"||phase==="pending-actor"){
   const rec=event.receipt;if(!rec||rec.id!==proposal||!["committed","rejected"].includes(rec.status)||typeof verifyReceipt!=="function"||verifyReceipt(rec,s.identity)!==true)return none("await-owner");
   if(phase==="pending-door"&&rec.status==="committed"&&!doorClear())return none("door-not-open");
+  if(phase==="pending-door"&&rec.status==="rejected"&&s.door.some(a=>ownership(...a)!=="generated-ambush-door"||![3,4,5,6,8].includes(read(...a))))return none("door-not-restored");
+  if(phase==="pending-actor"&&rec.status==="rejected")serial++;
   phase=rec.status==="committed"?(phase==="pending-door"?"ready-actor":"spent"):(phase==="pending-door"?"ready":"ready-actor");proposal=null;reason=phase;return out();
  }
  if(phase==="ready"){

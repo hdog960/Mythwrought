@@ -39,9 +39,21 @@ export function breakawayIntent(spec,obs,read,revision){
 }
 
 export function initialWalkway(spec){return Object.freeze({id:spec.id,phase:"ready",tick:-1,until:0,serial:0,proposalId:null});}
+function validateWalkway(spec,state){
+ const fields=["id","phase","tick","until","serial","proposalId"];
+ if(!spec||!state||Object.keys(state).length!==fields.length||fields.some(k=>!Object.hasOwn(state,k))||state.id!==spec.id||!["ready","warning","pending","collapsed"].includes(state.phase)||!Number.isSafeInteger(state.tick)||state.tick< -1||!Number.isSafeInteger(state.until)||state.until<0||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("invalid walkway state");
+ const {phase,tick,until,serial,proposalId}=state;
+ if(phase==="warning"?(serial<1||tick<0||until<=tick||until-tick>45):until!==0)throw Error("walkway clock");
+ if(phase==="pending"?(serial<1||tick<0||proposalId!==`${spec.dungeonId}/${spec.id}:${serial}`):proposalId!==null)throw Error("walkway proposal");
+ if(phase==="collapsed"&&(serial<1||tick<0)||tick===-1&&(phase!=="ready"||serial!==0))throw Error("walkway phase");
+ return Object.freeze({...state});
+}
+const walkwayBinding=spec=>JSON.stringify([spec.dungeonId,spec.id,spec.deck]);
+export function encodeWalkwayCheckpoint(spec,state){const bytes=JSON.stringify({binding:walkwayBinding(spec),state:validateWalkway(spec,state)});if(bytes.length>4096)throw Error("walkway checkpoint size");return bytes;}
+export function restoreWalkway(spec,bytes){if(typeof bytes!=="string"||bytes.length>4096)throw Error("walkway checkpoint size");const raw=JSON.parse(bytes);if(!raw||Object.keys(raw).length!==2||raw.binding!==walkwayBinding(spec))throw Error("walkway checkpoint binding");return validateWalkway(spec,raw.state);}
 export function advanceWalkway(spec,state,obs,read,revision,verifyReceipt){
  const none=reason=>Object.freeze({state,reason,cue:null,intent:null});
- if(!spec||!state||state.id!==spec.id||!["ready","warning","pending","collapsed"].includes(state.phase)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER||state.phase==="pending"&&typeof state.proposalId!=="string")throw Error("invalid walkway state");
+ validateWalkway(spec,state);
  if(!obs||obs.id!==spec.id||!Number.isSafeInteger(obs.tick)||obs.tick<=state.tick||obs.tick<0||obs.tick>Number.MAX_SAFE_INTEGER-100||typeof obs.revision!=="string"||!obs.revision||typeof read!=="function"||typeof revision!=="function"||revision()!==obs.revision)return none("stale");
  let {phase,until,serial,proposalId}=state,cue=null,intent=null,reason="idle";
  const out=()=>revision()!==obs.revision?none("stale"):Object.freeze({state:Object.freeze({id:spec.id,phase,until,serial,proposalId,tick:obs.tick}),reason,cue,intent});
@@ -49,6 +61,7 @@ export function advanceWalkway(spec,state,obs,read,revision,verifyReceipt){
  if(phase==="pending"){
   const receipt=obs.receipt;
   if(!receipt||receipt.proposalId!==proposalId||receipt.id!==spec.id||!["committed","rejected"].includes(receipt.status)||typeof verifyReceipt!=="function"||verifyReceipt(receipt)!==true)return none("await-owner");
+  if(spec.deck.some(p=>read(...p)!==(receipt.status==="committed"?"unmodified-air":"generated-deck")))return none("terrain-not-settled");
   phase=receipt.status==="committed"?"collapsed":"ready";until=0;proposalId=null;reason=receipt.status==="committed"?"collapsed":"rejected";return out();
  }
  // All six must remain generated. No removal of player-owned edits or partially replaced decks.

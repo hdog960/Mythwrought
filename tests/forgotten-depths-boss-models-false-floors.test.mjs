@@ -25,7 +25,7 @@ function falseFloorExercise(m,s,v,report){
  check(!m.advanceWalkway(s,active.state,obs(46),read,rev).intent,"replay");
  const receipt={id:s.id,proposalId:active.intent.proposalId,status:"committed"};
  check(m.advanceWalkway(s,active.state,obs(46,{receipt}),read,rev,()=>false).state.phase==="pending","unverified");
- check(m.advanceWalkway(s,active.state,obs(46,{receipt}),read,rev,()=>true).state.phase==="collapsed","reflected");
+ check(m.advanceWalkway(s,active.state,obs(46,{receipt}),()=> "unmodified-air",rev,()=>true).state.phase==="collapsed","reflected");
  report.floors++;report.denials+=7;return active.intent;
 }
 function dropRoute(s,world,set,stepPlayer,collides,intent){

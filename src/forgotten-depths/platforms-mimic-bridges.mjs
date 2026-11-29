@@ -1,6 +1,6 @@
 import {FD_SPECIES,footprint} from './encounters.mjs';
-import {initialWalkway,advanceWalkway} from './structural-traps.mjs';
-import {initialDeception,advanceDeception} from './deceptions.mjs';
+import {initialWalkway,advanceWalkway,encodeWalkwayCheckpoint,restoreWalkway} from './structural-traps.mjs';
+import {initialDeception,advanceDeception,encodeDeceptionCheckpoint,restoreDeception} from './deceptions.mjs';
 // Detached owner proposals; one walkway scheduler per mimic variant. No rider movement or actual spawn.
 export function platformCatalog(base,furnished,binding){
  if(binding?.identity?.dungeonId!==base.dungeonId||binding.identity.layoutDigest!==base.layoutDigest)throw Error("platform identity");
@@ -71,10 +71,25 @@ export function advanceMimicBridge(s,state,event,read,ownership,revision,verify,
  const no=reason=>Object.freeze({state,reason,cue:null,terrain:null,actor:null});
  if(state?.id!==s.id||!event||event.id!==s.id||Object.keys(s.identity).some(k=>event[k]!==s.identity[k])||typeof verify!=="function"||verify(event,s.identity)!==true||typeof revision!=="function"||revision()!==event.revision)return no("unverified");
  if(state.deck.phase!=="collapsed"){
- const a=advanceWalkway(s.walkway,state.deck,{...event,id:s.walkway.id,body:event.bodyBounds},ownership,revision,rec=>typeof verifyReceipt==="function"&&verifyReceipt(rec,s.identity)===true&&(rec.status!=="committed"||s.walkway.deck.every(p=>read(...p)===0)));
+ const a=advanceWalkway(s.walkway,state.deck,{...event,id:s.walkway.id,body:event.bodyBounds},(...p)=>{const own=ownership(...p),id=read(...p);return own==="unmodified-air"&&id===0?own:own==="generated-deck"&&[3,4,5,6,8].includes(id)?own:"unknown";},revision,rec=>typeof verifyReceipt==="function"&&verifyReceipt(rec,s.identity)===true&&(rec.status!=="committed"||s.walkway.deck.every(p=>read(...p)===0)));
  const next=Object.freeze({id:s.id,deck:a.state,actor:a.state.phase==="collapsed"?Object.freeze({...initialDeception(s),phase:"ready-actor",tick:event.tick,serial:1}):null});
  return Object.freeze({state:next,reason:a.reason,cue:a.cue?Object.freeze({...a.cue,kind:"mimic-bridge-twitch"}):null,terrain:a.intent,actor:null});}
  if(!s.walkway.deck.every(p=>read(...p)===0))return no("bridge-rebuilt");
  const a=advanceDeception(s,state.actor,event,read,ownership,revision,verify,verifyReceipt);
  return Object.freeze({state:Object.freeze({id:s.id,deck:state.deck,actor:a.state}),reason:a.reason,cue:a.cue,terrain:null,actor:a.actor});
+}
+
+// Bridge recovery composes the existing deck and actor codecs. No actor may be
+// restored before committed deck collapse; no replacement world save.
+export function encodeMimicBridgeCheckpoint(s,state){
+ if(!state||Object.keys(state).length!==3||state.id!==s.id||!state.deck||(state.deck.phase==="collapsed")!==(state.actor!==null))throw Error("bridge checkpoint phase");
+ const bytes=JSON.stringify({id:s.id,deck:encodeWalkwayCheckpoint(s.walkway,state.deck),actor:state.actor===null?null:encodeDeceptionCheckpoint(s,state.actor)});
+ if(bytes.length>16384)throw Error("bridge checkpoint size");return bytes;
+}
+export function restoreMimicBridge(s,bytes){
+ if(typeof bytes!=="string"||bytes.length>16384)throw Error("bridge checkpoint size");const raw=JSON.parse(bytes);
+ if(!raw||Object.keys(raw).length!==3||raw.id!==s.id)throw Error("bridge checkpoint identity");
+ const deck=restoreWalkway(s.walkway,raw.deck),actor=raw.actor===null?null:restoreDeception(s,raw.actor);
+ if((deck.phase==="collapsed")!==(actor!==null)||actor&&actor.tick<deck.tick)throw Error("bridge checkpoint phase");
+ return Object.freeze({id:s.id,deck,actor});
 }
