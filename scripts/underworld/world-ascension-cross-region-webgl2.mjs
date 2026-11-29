@@ -17,6 +17,11 @@ import { constructRetainedRoofGalleryCohort, GALLERY_CONSTRUCTION_LIMITS as limi
 import { actualGallerySectionCosts, engineWantedSections } from '../../src/living-underworld/gallery-streaming-working-set.mjs';
 
 const editMode = process.argv.includes('--swept-gallery-edit');
+const strictDepth = process.argv.includes('--strict-cave-residency');
+assert.ok(!strictDepth || editMode, 'Use --swept-gallery-edit with --strict-cave-residency');
+const depthSource = strictDepth ? process.env.ASCENSION_SOURCE : null;
+assert.ok(!strictDepth || depthSource, 'Set ASCENSION_SOURCE to the World Ascension master checkpoint');
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const release = editMode ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
 const root = resolve(process.env.UNIFIED_GAME_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
@@ -59,6 +64,18 @@ const shallow = atmosphereMode ? chamberAt(0) : null;
 if (atmosphereMode) assert.equal(shallow?.cuts.size, 2642);
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
 const [P, { VEILREACH_GENERATOR }] = await Promise.all(['manual-biomes/profile-world.mjs', 'environment-ground.mjs'].map(load));
+const depthAsset = '/__portal/composition-depth-residency.mjs';
+const depthPlanner = strictDepth ? await readFile(resolve(depthSource,
+  'scripts/world-ascension/composition-depth-residency.mjs'), 'utf8') : null;
+const depthProjection = strictDepth ? await loadDepthProjection() : null;
+const depthLimit = depthProjection?.limit ?? 27;
+const cappedRoutes = strictDepth ? [[30, 5, 14], [32, 69, 80], [28, 47, 58]].map(([index, first, last]) => {
+  const { route } = roof.routes.find(row => row.index === index);
+  return { index, from: route[first], to: route[last] };
+}) : [];
+const depthCensus = strictDepth ? {
+  plannerSha256: digest(depthPlanner), windows: 0, maximumOwners: 0, maximumResidentFaces: 0
+} : null;
 const current = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR));
 const editPoint = [-3712, -180, 144], editCamera = [-3712, -183, 144];
 const editOwners = ['-232,9,-12', '-233,9,-12', '-232,8,-12', '-232,9,-11', '-233,9,-11', '-232,8,-11'];
@@ -70,7 +87,8 @@ if (editMode) {
   assert.ok(roof.routes.some(({ route }) => route.some(({ x, feet, z }) =>
     x === editCamera[0] && feet === editCamera[1] && z === editCamera[2])));
   const section = (await load('depth.mjs')).sectionForY(editCamera[1]);
-  const wanted = engineWantedSections(Math.floor(editCamera[0] / 16), Math.floor(editCamera[2] / 16), section);
+  const wanted = depthProjection ? depthProjection.owners({ x: editCamera[0] + .5, feet: editCamera[1], z: editCamera[2] + .5 }) :
+    engineWantedSections(Math.floor(editCamera[0] / 16), Math.floor(editCamera[2] / 16), section);
   assert.ok(editOwners.every(key => wanted.includes(key)));
   const stagedCuts = new Set([...proposal.cuts, editPoint.join(',')]);
   const costs = actualGallerySectionCosts(proposal.cuts, (...point) => current.get(...point));
@@ -81,6 +99,17 @@ if (editMode) {
   assert.ok(residentFaces + stagedFaces <= limits.faceGrowth && residentCuts + stagedOwnedCuts <= limits.ownedCarves);
   assert.ok([...costs, ...staged].every(({ faces }) => faces <= limits.perChunkFaceGrowth));
   editCohort = { ...editCohort, residentFaces, stagedFaces, residentCuts, stagedOwnedCuts };
+  if (depthProjection) {
+    for (const { route } of roof.routes) for (const { x, feet, z } of route) {
+      const player = { x: x + .5, feet, z: z + .5 }, keys = depthProjection.owners(player);
+      const required = depthProjection.bodyAndFloor(player);
+      assert.ok(required.every(key => keys.includes(key)));
+      depthCensus.windows++;
+      depthCensus.maximumOwners = Math.max(depthCensus.maximumOwners, keys.length);
+      depthCensus.maximumResidentFaces = Math.max(depthCensus.maximumResidentFaces, sum(costs, keys, 'faces'));
+    }
+    assert.ok(depthCensus.maximumOwners <= depthLimit && depthCensus.maximumResidentFaces <= limits.faceGrowth);
+  }
 }
 const checked = chamberMode ? [proposal, ...(shallow ? [shallow] : [])].flatMap(({ clearance, deck }) =>
   [...clearance, ...deck.flatMap(({ x, feet, z, headroom }) => [[x, feet - 1, z], [x, feet + headroom, z]])]) :
@@ -168,6 +197,26 @@ if (editMode) {
       },
 ` + pose);
 }
+if (strictDepth) {
+  const center = '    const center=baseCenter+';
+  const stream = '    if(center!==lastStreamingCenter){';
+  const plan = '      const desired=planHeightStream(world,player,legacy);';
+  const pose = '      m5ObservedPose(){';
+  for (const marker of [center, stream, plan, pose]) assert.equal(injected.split(marker).length, 2);
+  injected = `import { limitCompositionDepthWindow } from '${depthAsset}';\n` + injected
+    .replace(center, '    const heightCenter=baseCenter+')
+    .replace(stream, `    const cappedPortal=portalEdit&&player.feet<3;
+    const center=cappedPortal?heightCenter+'|depth-half:'+Math.floor(player.x/8)+','+Math.floor(player.z/8):heightCenter;
+` + stream)
+    .replace(plan, '      const desired=cappedPortal?limitCompositionDepthWindow(player,legacy):planHeightStream(world,player,legacy);')
+    .replace(pose, `      portalDepthCoverage(){
+        const body=physicalBodyRegions(player)??[];
+        const floor=runtimeMeshKey(Math.floor(player.x/16),Math.floor(player.z/16),runtimeSectionForY(Math.floor(player.feet-.02)));
+        return {count:chunks.size,body:body.length>0&&body.every(({key})=>chunks.has(key)),floor:chunks.has(floor),
+          half:Math.floor(player.x/8)+','+Math.floor(player.z/8)};
+      },
+` + pose);
+}
 if (atmosphereMode) {
   atmosphereSource = (await readFile(new URL('../../src/living-underworld/depth-atmosphere.mjs', import.meta.url), 'utf8'))
     .replace("'./worldwide-network.mjs'", "'/__portal/worldwide-network.mjs'");
@@ -184,7 +233,6 @@ if (atmosphereMode) {
     '      const caveFog=caveMood?.fog??[.053,.068,.088];');
   hook('skyLight:atmosphere.light,[.76,.81,.91]));', 'skyLight:atmosphere.light,caveMood?.light??[.76,.81,.91]));');
 }
-const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json' };
@@ -196,6 +244,7 @@ const server = createServer(async (req, res) => {
     let bytes;
     if (path === '/src/main.mjs') bytes = injected;
     else if (path === '/__portal/cuts.json') bytes = cuts;
+    else if (path === depthAsset && strictDepth) bytes = depthPlanner;
     else if (path === atmosphereAsset && atmosphereMode) bytes = atmosphereSource;
     else if (path === '/__portal/worldwide-network.mjs' && atmosphereMode) {
       bytes = await readFile(new URL('../../src/living-underworld/worldwide-network.mjs', import.meta.url));
@@ -209,7 +258,7 @@ const server = createServer(async (req, res) => {
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystalMode ? 'underworld-crystal-discovery' :
   atmosphereMode ? 'underworld-depth-atmosphere' :
-  wideMode ? 'underworld-wide-chamber' : editMode ? 'underworld-swept-gallery-edit' :
+  wideMode ? 'underworld-wide-chamber' : editMode ? 'underworld-swept-gallery-edit' + (strictDepth ? '-25' : '') :
     compactMode ? 'underworld-swept-gallery' : roofMode ? 'underworld-retained-roof' :
     chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
 await mkdir(out, { recursive: true });
@@ -256,14 +305,14 @@ try {
   async function capture(file) {
     const position = await pose();
     assert.equal(position.seed, seed);
-    const settled = await page.waitForFunction(({ x, feet, z }) => {
+    const settled = await page.waitForFunction(({ x, feet, z, depthLimit }) => {
       const d = document.querySelector('#scene').dataset;
       const center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
       const current = window.__mythwroughtTest.m5ObservedPose();
       return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
-        Number(d.loadedChunks) === (feet < 0 ? 27 : 25) && Number(d.pendingChunks) === 0 &&
+        Number(d.loadedChunks) === (feet < 0 ? depthLimit : 25) && Number(d.pendingChunks) === 0 &&
         Number(d.renderedMeshVertices) > 0 && current.onGround;
-    }, position, { timeout: 30000 });
+    }, { ...position, depthLimit }, { timeout: 30000 });
     await settled.dispose();
     const state = await page.evaluate(() => {
       const canvas = document.querySelector('#scene');
@@ -302,9 +351,57 @@ try {
     });
     assert.deepEqual([...result.keys].sort(), [...editOwners].sort());
     assert.ok(result.reads.calls <= limits.originalNaturalReads && result.reads.unique > 0);
-    assert.equal(result.owners, 27);
+    assert.equal(result.owners, depthLimit);
     assert.equal(result.error, 0);
     return result;
+  }
+  async function walkCappedGallery({ index, from, to }) {
+    await positionAt([from.x, from.feet, from.z]);
+    const axis = from.x === to.x ? 'z' : 'x';
+    const lateral = axis === 'x' ? 'z' : 'x';
+    const yaw = Math.atan2(to.x - from.x, to.z - from.z);
+    await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), yaw);
+    await capture('gallery-' + index + '-capped-walk.png');
+    await page.locator('#scene').focus();
+    const legs = [];
+    for (const [start, end] of [[from, to], [to, from]]) {
+      const sign = Math.sign(end[axis] - start[axis]);
+      const actorBefore = await pose();
+      assert.ok(actorBefore.onGround && Math.abs(actorBefore[axis] - start[axis] - .5) < .75);
+      await page.evaluate(yaw => {
+        window.__mythwroughtTest.setOrientation(yaw, 0);
+        window.__portalTravel = { frames: 0, maximumOwners: 0, missingSupport: 0, windows: new Set() };
+      }, Math.atan2(end.x - start.x, end.z - start.z));
+      await page.keyboard.down('w');
+      let result;
+      try {
+        const arrival = await page.waitForFunction(({ end, axis, lateral, sign }) => {
+          const api = window.__mythwroughtTest, actor = api.m5ObservedPose();
+          const coverage = api.portalDepthCoverage(), samples = window.__portalTravel;
+          samples.frames++;
+          samples.maximumOwners = Math.max(samples.maximumOwners, coverage.count);
+          samples.missingSupport += Number(!coverage.body || !coverage.floor);
+          samples.windows.add(coverage.half);
+          if (!actor.onGround || Math.abs(actor[lateral] - end[lateral] - .5) > .12 ||
+              Math.abs(actor.feet - end.feet) > .12 || (end[axis] + .5 - actor[axis]) * sign > .14) return false;
+          const gl = document.querySelector('#scene').getContext('webgl2');
+          return { ...samples, windows: [...samples.windows], actor, error: gl.getError() };
+        }, { end, axis, lateral, sign }, { timeout: 45000 });
+        result = await arrival.jsonValue();
+        await arrival.dispose();
+      } catch (error) {
+        const controls = await page.evaluate(() => ({ focus: document.activeElement?.id, hidden: document.hidden,
+          coverage: window.__mythwroughtTest.portalDepthCoverage() }));
+        throw new Error('Gallery ' + index + ' stopped at ' + JSON.stringify({ actor: await pose(), controls }), { cause: error });
+      } finally {
+        await page.keyboard.up('w');
+      }
+      assert.ok(result.frames > 1 && result.windows.length >= 2 && result.maximumOwners === depthLimit);
+      assert.equal(result.missingSupport, 0);
+      assert.equal(result.error, 0);
+      legs.push(result);
+    }
+    return { index, from, to, legs };
   }
   let galleryEdit;
   if (editMode) {
@@ -346,8 +443,11 @@ try {
     assert.equal(restored.reads.edits, 0);
     assert.equal(restored.vertices, baseline.vertices);
     assert.deepEqual(restored.gpu, baseline.gpu);
+    const walks = [];
+    for (const route of cappedRoutes) walks.push(await walkCappedGallery(route));
     assert.equal(await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('-world-')).length), 0);
-    galleryEdit = { point: editPoint, camera: editCamera, id: editMaterial, faceAndCarveBudget: editCohort, baseline, mined, restored };
+    galleryEdit = { point: editPoint, camera: editCamera, id: editMaterial, faceAndCarveBudget: editCohort, baseline, mined, restored,
+      ...(strictDepth ? { depthCensus, walks } : {}) };
   } else if (roofMode) {
     await open('retained-roof');
     for (const { index, route } of roof.routes) {
@@ -423,4 +523,26 @@ try {
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+async function loadDepthProjection() {
+  assert.equal(digest(depthPlanner), '3226656db5cea3879579d446a8e96eb8afcdb232d64401ae2764050b365d0da6');
+  const [{ chunkWindow }, { sectionWindow, sectionChunkRadius }, H] =
+    await Promise.all(['voxel.mjs', 'depth.mjs', 'world-height.mjs'].map(load));
+  const localized = depthPlanner.replace("'/src/world-height.mjs'", JSON.stringify(pathToFileURL(resolve(root, 'src/world-height.mjs')).href));
+  const { CAVE_RESIDENT_LIMIT, limitCompositionDepthWindow } = await import(
+    'data:text/javascript;base64,' + Buffer.from(localized).toString('base64'));
+  return {
+    limit: CAVE_RESIDENT_LIMIT,
+    owners(player) {
+      const sections = sectionWindow(player.feet, false);
+      const stock = sections.flatMap(section => chunkWindow(player.x, player.z, sectionChunkRadius(section, sections[0]))
+        .map(row => ({ ...row, section })));
+      return limitCompositionDepthWindow(player, stock).map(({ cx, cz, section }) => H.runtimeMeshKey(cx, cz, section));
+    },
+    bodyAndFloor(player) {
+      const floor = H.physicalRegionAt(Math.floor(player.x), Math.floor(player.feet - .02), Math.floor(player.z));
+      return [...(H.physicalBodyRegions(player) ?? []).map(({ key }) => key), floor.key];
+    }
+  };
 }
