@@ -8,6 +8,7 @@ import { planHeightStream } from '../src/world-height-stream.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { openTitansArchWitness, surveyTitansArch } from '../src/manual-biomes/shattered-peaks-titans-arch.mjs';
 import { openKingsCairnWitness, surveyKingsCairn } from '../src/manual-biomes/shattered-peaks-kings-cairn.mjs';
+import { openFallenBellWitness, surveyFallenBell } from '../src/manual-biomes/shattered-peaks-fallen-bell.mjs';
 import { replayShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
 import { openThreeSentinelsWitness, surveyThreeSentinels } from '../src/manual-biomes/shattered-peaks-three-sentinels.mjs';
 
@@ -156,4 +157,56 @@ test('the King’s Cairn retains thirteen original footings and a walkable mount
       owners: owners.size, upperBytes, forward, reverse });
   }
   console.log('SHATTERED PEAKS KING’S CAIRNS ' + JSON.stringify(results));
+});
+
+test('the Fallen Bell is a connected hollow shell with an unchanged mountain passage', () => {
+  const terrain = new ShatteredPeaksStrataWorld(179), site = { x: -662, z: 103, axis: 'z' };
+  const plan = surveyFallenBell(terrain, site), world = openFallenBellWitness(terrain, plan);
+  assert.deepEqual(plan.origin, [-662, 35, 103]);
+  assert.equal(plan.cells.length, 124);
+  assert.equal(plan.footings.length, 14);
+  const occupied = new Set(plan.cells.map(row => row.slice(0, 3).join(','))), owners = new Map();
+  assert.equal(occupied.size, plan.cells.length);
+  const queue = [plan.crown];
+  occupied.delete(plan.crown.join(','));
+  for (const cell of queue) for (const delta of cardinal) {
+    const point = cell.map((value, index) => value + delta[index]);
+    if (occupied.delete(point.join(','))) queue.push(point);
+  }
+  assert.equal(occupied.size, 0);
+  for (const [x, y, z, id] of plan.cells) {
+    assert.equal(terrain.get(x, y, z), BLOCK.AIR);
+    assert.equal(world.get(x, y, z), id);
+    const cx = Math.floor(x / 16), cz = Math.floor(z / 16), section = runtimeSectionForY(y);
+    owners.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+  }
+  for (const [x, y, z] of plan.footings) {
+    assert.equal(world.get(x, y, z), terrain.get(x, y, z));
+    assert.notEqual(world.get(x, y + 1, z), BLOCK.AIR);
+  }
+  for (const [x, feet, z] of plan.route) for (let dy = -1; dy <= 2; dy++) {
+    assert.equal(world.get(x, feet + dy, z), terrain.get(x, feet + dy, z));
+  }
+  const [x, y, z] = plan.crown;
+  assert.deepEqual(raycast(world, [x + .5, y + 4, z + .5], [0, -1, 0], 7)?.hit, plan.crown);
+  assert.equal(surveyFallenBell(terrain, { ...site, reservedAt: (...point) => point.join(',') === plan.lip.join(',') }), null);
+  const route = plan.route.map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = replayShatteredPeaksGroundRoute(world, route), reverse = replayShatteredPeaksGroundRoute(world, route.toReversed());
+  assert.ok(forward.ok && reverse.ok && forward.reached === 15 && reverse.reached === 15);
+  assert.deepEqual(forward, replayShatteredPeaksGroundRoute(terrain, route));
+  assert.deepEqual(reverse, replayShatteredPeaksGroundRoute(terrain, route.toReversed()));
+  const actor = { x: route[2].x + .5, feet: route[2].feet, z: route[2].z + .5 };
+  const stream = planHeightStream(world, actor, chunkWindow(actor.x, actor.z, 2).map(owner => ({ ...owner, section: 0 })));
+  const keys = stream.map(({ cx, cz, section }) => runtimeMeshKey(cx, cz, section));
+  assert.ok(stream.length <= 25 && [...owners.keys()].every(key => keys.includes(key)));
+  let bytes = 0;
+  for (const coords of owners.values()) {
+    const mesh = meshChunk(world, ...coords);
+    assert.notDeepEqual(mesh, meshChunk(terrain, ...coords));
+    bytes += validateUpperSectionGeometry(mesh, new Float32Array());
+  }
+  assert.ok(owners.size <= UPPER_GPU_OWNERS && bytes <= UPPER_RESIDENT_BYTES);
+  assert.equal(terrain.edits.size, 0);
+  assert.throws(() => world.save(), /separate save profile/);
+  console.log('SHATTERED PEAKS FALLEN BELL ' + JSON.stringify({ origin: plan.origin, owners: [...owners.keys()], bytes, forward, reverse }));
 });

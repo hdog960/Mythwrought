@@ -10,6 +10,7 @@ import { surveyEmeraldEye, surveySkywaterPool } from '../../src/manual-biomes/sh
 import { surveySkyshard } from '../../src/manual-biomes/shattered-peaks-skyshard.mjs';
 import { surveyTitansArch } from '../../src/manual-biomes/shattered-peaks-titans-arch.mjs';
 import { surveyKingsCairn } from '../../src/manual-biomes/shattered-peaks-kings-cairn.mjs';
+import { openFallenBellWitness, surveyFallenBell } from '../../src/manual-biomes/shattered-peaks-fallen-bell.mjs';
 import { openThreeSentinelsWitness, surveyThreeSentinels } from '../../src/manual-biomes/shattered-peaks-three-sentinels.mjs';
 import { collides, raycast } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
@@ -19,26 +20,31 @@ const root = process.cwd(), seed = emerald ? -743 : 179, x = -361, z = 34;
 const crystal = process.argv.includes('--skyshard'), arch = process.argv.includes('--titans-arch');
 const gameplay = process.argv.includes('--cairn-gameplay');
 const cairn = gameplay || process.argv.includes('--kings-cairn');
+const bell = process.argv.includes('--fallen-bell');
 const sentinels = process.argv.includes('--three-sentinels');
-assert.ok([crystal, arch, cairn, sentinels, emerald].filter(Boolean).length <= 1, 'Choose one Peaks fixture');
-const solid = crystal || arch || cairn || sentinels;
+assert.ok([crystal, arch, cairn, bell, sentinels, emerald].filter(Boolean).length <= 1, 'Choose one Peaks fixture');
+const solid = crystal || arch || cairn || bell || sentinels;
 const archSite = { x: -656, z: 128, axis: 'x' };
 const cairnSite = { x: -661, z: 109, axis: 'z' };
+const bellSite = { x: -662, z: 103, axis: 'z' };
 const sentinelSite = { x: -658, z: 105, axis: 'z' };
 const emeraldSite = { x: -388, z: 63, axis: 'z', offset: -1 };
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', gameplay ? 'shattered-peaks-cairn-gameplay' : crystal ? 'shattered-peaks-skyshard' :
   arch ? 'shattered-peaks-titans-arch' : cairn ? 'shattered-peaks-kings-cairn' :
-    sentinels ? 'shattered-peaks-three-sentinels' : emerald ? 'shattered-peaks-emerald-eye' : 'shattered-peaks-skywater');
+    bell ? 'shattered-peaks-fallen-bell' : sentinels ? 'shattered-peaks-three-sentinels' :
+      emerald ? 'shattered-peaks-emerald-eye' : 'shattered-peaks-skywater');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new ShatteredPeaksStrataWorld(seed);
 const study = crystal ? surveySkyshard(terrain, -46, -1) : arch ? surveyTitansArch(terrain, archSite) :
-  cairn ? surveyKingsCairn(terrain, cairnSite) : sentinels ? surveyThreeSentinels(terrain, sentinelSite) :
+  cairn ? surveyKingsCairn(terrain, cairnSite) : bell ? surveyFallenBell(terrain, bellSite) :
+    sentinels ? surveyThreeSentinels(terrain, sentinelSite) :
     emerald ? surveyEmeraldEye(terrain, emeraldSite) : surveySkywaterPool(terrain, x, z);
-assert.equal(study.cells.length, crystal ? 76 : arch ? 210 : cairn ? 48 : sentinels ? 88 : emerald ? 23 : 9);
+assert.equal(study.cells.length, crystal ? 76 : arch ? 210 : cairn ? 48 : bell ? 124 : sentinels ? 88 : emerald ? 23 : 9);
 const [sx, sz] = crystal ? [-376, -6] : arch ? [-662, 141] : cairn ? [study.route[5][0], study.route[5][2]] :
-  sentinels ? [-653, 105] : emerald ? [-391, 63] : study.shores[0];
+  bell ? [study.route[2][0], study.route[2][2]] : sentinels ? [-653, 105] : emerald ? [-391, 63] : study.shores[0];
 const camera = [sx, terrain.terraceColumn(sx, sz).topY + 1, sz];
-const target = crystal ? [-366, 49, -6] : arch ? [-656, 49, 128] : cairn ? study.crown : sentinels ? study.heads[1] : study.origin;
+const target = crystal ? [-366, 49, -6] : arch ? [-656, 49, 128] : cairn ? study.crown :
+  bell ? [study.lip[0], study.lip[1] - 1, study.lip[2]] : sentinels ? study.heads[1] : study.origin;
 const aim = arch ? [-656, 43, 128] : target;
 const expectedId = solid ? study.cells.find(row => target.every((value, i) => row[i] === value))[3] : 76;
 const expectedOwners = solid || emerald ? [...new Set(study.cells.map(([a, y, b]) =>
@@ -48,6 +54,10 @@ if (sentinels) {
   assert.ok(!collides(world, x + .5, feet + .01, z + .5) && collides(world, x + .5, feet - .02, z + .5));
   for (const head of study.heads) assert.deepEqual(raycast(world, eye, head.map((value, i) => value + .5 - eye[i]), 24)?.hit, head);
 }
+if (bell) {
+  const eye = [sx + .5, camera[1] + 1.55, sz + .5], world = openFallenBellWitness(terrain, study);
+  assert.deepEqual(raycast(world, eye, target.map((value, axis) => value + .5 - eye[axis]), 5)?.hit, target);
+}
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
 const injected = "import { ShatteredPeaksStrataWorld } from './manual-biomes/shattered-peaks-strata.mjs';\n" +
@@ -55,6 +65,7 @@ const injected = "import { ShatteredPeaksStrataWorld } from './manual-biomes/sha
   "import { openSkyshardWitness, surveySkyshard } from './manual-biomes/shattered-peaks-skyshard.mjs';\n" +
   "import { openTitansArchWitness, surveyTitansArch } from './manual-biomes/shattered-peaks-titans-arch.mjs';\n" +
   "import { openKingsCairnWitness, surveyKingsCairn } from './manual-biomes/shattered-peaks-kings-cairn.mjs';\n" +
+  (bell ? "import { openFallenBellWitness, surveyFallenBell } from './manual-biomes/shattered-peaks-fallen-bell.mjs';\n" : '') +
   "import { openThreeSentinelsWitness, surveyThreeSentinels } from './manual-biomes/shattered-peaks-three-sentinels.mjs';\n" +
   "import { VoxelWorld as CairnVoxelWorld } from './voxel.mjs';\n" +
   `function openCairnFixture(terrain,site){
@@ -71,6 +82,7 @@ const injected = "import { ShatteredPeaksStrataWorld } from './manual-biomes/sha
       if(mode==='formed')return new Pack2LiveWorld(${arch ?
         `openTitansArchWitness(terrain,surveyTitansArch(terrain,${JSON.stringify(archSite)}))` :
         cairn ? `openCairnFixture(terrain,${JSON.stringify(cairnSite)})` :
+          bell ? `openFallenBellWitness(terrain,surveyFallenBell(terrain,${JSON.stringify(bellSite)}))` :
           sentinels ? `openThreeSentinelsWitness(terrain,surveyThreeSentinels(terrain,${JSON.stringify(sentinelSite)}))` :
             'openSkyshardWitness(terrain,surveySkyshard(terrain,-46,-1))'});
       return mode==='wet'?openSkywaterPoolWitness(terrain,${emerald ? `surveyEmeraldEye(terrain,${JSON.stringify(emeraldSite)})` :
@@ -149,6 +161,10 @@ try {
     }
     const file = mode + '.png', screenshot = await page.screenshot({ path: resolve(out, file) });
     rows.push({ mode, file, sha256: digest(screenshot), ...state });
+    if (bell) {
+      if (mode === 'formed') assert.match(state.targetText, /Alpine slate/i);
+      rows.at(-1).walks = await crossFallenBell(page, study.route);
+    }
     if (gameplay) {
       const stage = cell => page.evaluate(cell => {
         const canvas = document.querySelector('#scene'), d = canvas.dataset;
@@ -208,4 +224,47 @@ try {
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+async function crossFallenBell(page, route) {
+  const near = route[0], far = route.at(-3), walks = [];
+  await page.evaluate(start => window.__mythwroughtTest.teleportCave(...start), near);
+  await page.locator('#scene').focus();
+  for (const [start, end] of [[near, far], [far, near]]) {
+    const direction = Math.sign(end[2] - start[2]);
+    const standing = await page.waitForFunction(([x, feet, z]) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && Math.abs(pose.x - x - .5) < .1 && Math.abs(pose.z - z - .5) < .85 &&
+        Math.abs(pose.feet - feet) < .12 && pose;
+    }, start, { timeout: 5000 }).catch(async error => {
+      const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+      throw new Error('Fallen Bell could not start from ' + JSON.stringify({ start, pose }), { cause: error });
+    });
+    const before = await standing.jsonValue();
+    await standing.dispose();
+    await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), direction > 0 ? 0 : Math.PI);
+    await page.keyboard.down('w');
+    let after;
+    try {
+      const arrival = await page.waitForFunction(({ end: [x, feet, z], direction }) => {
+        const actor = window.__mythwroughtTest.m5ObservedPose();
+        if (!actor.onGround || actor.creative || Math.abs(actor.feet - feet) >= .12 ||
+            Math.abs(actor.x - x - .5) >= .1 || (z + .5 - actor.z) * direction > .17) return false;
+        const canvas = document.querySelector('#scene');
+        return { actor, owners: Number(canvas.dataset.loadedChunks), upper: Number(canvas.dataset.upperGpuOwners),
+          error: canvas.getContext('webgl2').getError() };
+      }, { end, direction }, { timeout: 45000 });
+      after = await arrival.jsonValue();
+      await arrival.dispose();
+    } catch (error) {
+      const actor = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+      throw new Error('Fallen Bell crossing stopped at ' + JSON.stringify(actor), { cause: error });
+    } finally {
+      await page.keyboard.up('w');
+    }
+    assert.ok(after.owners <= 25 && after.owners > 0 && after.upper <= 8);
+    assert.equal(after.error, 0);
+    walks.push({ before, ...after });
+  }
+  return walks;
 }
