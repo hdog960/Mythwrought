@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { openDesertDiscoveryWitness, surveyDesertDiscovery } from '../../src/manual-biomes/forgotten-sands-small-discoveries.mjs';
 import { openLostOasisWitness, surveyLostOasis } from '../../src/manual-biomes/forgotten-sands-lost-oasis.mjs';
+import { openTwinMawSentinelWitness, surveyTwinMawSentinel } from '../../src/manual-biomes/forgotten-sands-twin-maw.mjs';
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 
@@ -12,7 +13,8 @@ const root = process.env.P0_CURRENT_SOURCE;
 assert.ok(root, 'P0_CURRENT_SOURCE must point to the pinned game source checkout');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
-const [P, V, { stepPlayer }] = await Promise.all(['manual-biomes/profile-world.mjs', 'voxel.mjs', 'physics.mjs'].map(load));
+const [P, V, { stepPlayer }, { physicalRegionAt }] = await Promise.all(
+  ['manual-biomes/profile-world.mjs', 'voxel.mjs', 'physics.mjs', 'world-height.mjs'].map(load));
 
 function walk(world, approach, axis) {
   const [x, feet, z] = approach[0], component = axis === 'x' ? 0 : 2;
@@ -110,4 +112,45 @@ test('Lost Oasis keeps the original water and a dry path between grounded waysto
     results.push({ seed, origin: plan.origin, water: plan.water.length, cells: plan.cells.length, marker, forward, reverse });
   }
   console.log('FORGOTTEN SANDS LOST OASES ' + JSON.stringify(results));
+});
+
+test('Twin-Maw Sentinel leaves both passages grounded on original sandstone', () => {
+  const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight), results = [];
+  for (const [seed, x, z, axis, cellCount] of [[42, 695, 141, 'z', 119], [-743, 1995, -887, 'x', 121]]) {
+    const terrain = new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const site = { x, z, axis }, plan = surveyTwinMawSentinel(terrain, site);
+    assert.ok(plan);
+    assert.equal(plan.cells.length, cellCount);
+    assert.equal(plan.footings.length, 12);
+    assert.equal(plan.routes.length, 2);
+    const world = openTwinMawSentinelWitness(terrain, plan, physicalRegionAt), owners = new Set();
+    for (const [a, y, b, id] of plan.cells) {
+      assert.equal(terrain.get(a, y, b), V.BLOCK.AIR);
+      assert.equal(world.get(a, y, b), id);
+      owners.add([Math.floor(a / 16), Math.floor(b / 16)].join(','));
+    }
+    for (const point of plan.footings) assert.equal(world.get(...point), terrain.get(...point));
+    for (const key of owners) {
+      const chunk = key.split(',').map(Number);
+      assert.notDeepEqual(V.meshChunk(world, ...chunk), V.meshChunk(terrain, ...chunk));
+    }
+    for (const [a, y, b] of plan.crests) {
+      const point = [a, y, b];
+      assert.deepEqual(V.raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, point);
+      assert.equal(surveyTwinMawSentinel(terrain, { ...site, reservedAt: (u, v, w) => u === a && v === y && w === b }), null);
+    }
+    const routes = plan.routes.map(route => {
+      assert.equal(route.length, 13);
+      for (const [a, y, b] of route) for (let dy = -1; dy <= 2; dy++) {
+        assert.equal(world.get(a, y + dy, b), terrain.get(a, y + dy, b));
+      }
+      const forward = walk(world, route, axis), reverse = walk(world, [...route].reverse(), axis);
+      assert.deepEqual([forward, reverse], [walk(terrain, route, axis), walk(terrain, [...route].reverse(), axis)]);
+      return { forward, reverse };
+    });
+    assert.equal(terrain.edits.size, 0);
+    assert.throws(() => world.save(), /approved save profile/);
+    results.push({ seed, origin: plan.origin, cells: cellCount, footings: plan.footings.length, routes });
+  }
+  console.log('FORGOTTEN SANDS TWIN-MAW SENTINELS ' + JSON.stringify(results));
 });

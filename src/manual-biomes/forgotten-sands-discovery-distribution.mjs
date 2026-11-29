@@ -7,6 +7,7 @@ import { openDesertWorldwyrmWitness, surveyDesertWorldwyrm } from './forgotten-s
 import { openHollowSunWitness, surveyHollowSun } from './forgotten-sands-hollow-sun.mjs';
 import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from './forgotten-sands-celestial-forms.mjs';
 import { openLostOasisWitness, surveyLostOasis } from './forgotten-sands-lost-oasis.mjs';
+import { surveyTwinMawSentinel } from './forgotten-sands-twin-maw.mjs';
 import { oasisSites } from './environment-oasis.mjs';
 
 export const DESERT_DISCOVERY_TILE_SIZE = 128;
@@ -78,17 +79,19 @@ function surveyOases(world, tx, tz, cursor, limit, identity) {
 export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, catalog = 'original' } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 7800 ||
       !Number.isInteger(limit) || limit < 1 || limit > 64 || world.edits.size !== 0 ||
-      !['original', 'celestial', 'oases'].includes(catalog) ||
+      !['original', 'celestial', 'oases', 'monuments'].includes(catalog) ||
       typeof world.generationProfile?.generator !== 'string' || typeof world.desertGroundSourceVersion !== 'string') {
     throw new TypeError('Expected a bounded unedited Desert source');
   }
-  const version = catalog === 'oases' ? 'desert-oasis-tile-v1' :
+  const version = catalog === 'monuments' ? 'desert-discovery-tile-v3' : catalog === 'oases' ? 'desert-oasis-tile-v1' :
     catalog === 'celestial' ? 'desert-discovery-tile-v2' : 'desert-discovery-tile-v1';
   const identity = [version, world.desertGroundSourceVersion, world.generationProfile.generator, world.seed, tx, tz].join(':');
   if (catalog === 'oases') return surveyOases(world, tx, tz, cursor, limit, identity);
   const hash = tileHash(world.seed, tx, tz), ticket = hash % 100;
   const tier = ticket < 2 ? 'colossal' : ticket < 12 ? 'medium' : ticket < 37 ? 'small' : 'wilderness';
-  const medium = catalog === 'celestial' ? celestial[(hash >>> 20) & 3] : observatory;
+  const slot = catalog === 'monuments' ? (hash >>> 20) % 5 : catalog === 'celestial' ? (hash >>> 20) & 3 : 0;
+  const sentinel = tier === 'medium' && slot === 4;
+  const medium = celestial[slot];
   const start = cursor?.next ?? 0;
   if (cursor && (cursor.identity !== identity || !Number.isInteger(start) || start < 0 || start >= maxProbes || tier === 'wilderness')) {
     throw new TypeError('Stale Desert discovery cursor');
@@ -105,6 +108,16 @@ export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit 
     const axis = (hash + index) % 2 === 0 ? 'x' : 'z';
     const family = (hash >>> 16) % 2 === 0 ? 'exposed-fossil' : 'buried-fragment';
     const site = { x, z, axis, family };
+    if (sentinel) {
+      const plan = surveyTwinMawSentinel(world, site);
+      if (!plan) continue;
+      const witness = openDesertDiscoveryWitness(world, plan);
+      const passages = plan.routes.map(route => qualifyWalk(witness, { route, axis }));
+      if (passages.every(Boolean)) {
+        return { state: 'admitted', tier, identity, probes: index - start + 1, cursor: null, plan, walk: { passages } };
+      }
+      continue;
+    }
     const plan = tier === 'colossal' ? surveyDesertWorldwyrm(world, site) :
       tier === 'medium' ? medium.survey(world, site) : surveyDesertDiscovery(world, site);
     if (!plan) continue;

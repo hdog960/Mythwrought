@@ -120,3 +120,31 @@ test('the separate oasis catalog only admits existing water with a walkable dry 
   assert.equal(untouched.probes, 0);
   console.log('DESERT OASIS DISCOVERY ATLAS ' + JSON.stringify(results));
 });
+
+test('the monument catalog gives Twin-Maw Sentinel one territory and two qualified passages', () => {
+  const catalog = 'monuments', results = [];
+  for (const [seed, tx, tz, origin, probes] of [[42, 13, 10, [1698, 9, 1329], 4], [-743, 13, -18, [1691, 9, -2208], 7]]) {
+    const world = worldAt(seed), found = finish(world, tx, tz, 3, catalog);
+    assert.equal(found.state, 'admitted');
+    assert.equal(found.tier, 'medium');
+    assert.equal(found.plan.name, 'Twin-Maw Sentinel');
+    assert.equal(found.probes, probes);
+    assert.match(found.identity, /^desert-discovery-tile-v3:/);
+    assert.deepEqual(found.plan.origin, origin);
+    assert.deepEqual(finish(worldAt(seed), tx, tz, 64, catalog), found);
+    assert.deepEqual(found.walk.passages, [{ forward: 172, reverse: 172 }, { forward: 172, reverse: 172 }]);
+    const size = DESERT_DISCOVERY_TILE_SIZE;
+    for (const [x, , z] of [...found.plan.cells, ...found.plan.routes.flat()]) {
+      assert.equal(Math.floor(x / size), tx);
+      assert.equal(Math.floor(z / size), tz);
+    }
+    const pending = surveyDesertDiscoveryTile(world, tx, tz, { catalog, limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyDesertDiscoveryTile(world, tx, tz, { catalog: 'celestial', cursor: pending.cursor }), /Stale/);
+    results.push({ seed, tile: [tx, tz], origin, probes, walks: found.walk.passages });
+  }
+  const unassigned = finish(worldAt(42), 2, 0, 64, catalog);
+  assert.equal(unassigned.tier, 'wilderness');
+  assert.equal(unassigned.probes, 0);
+  console.log('DESERT TWIN-MAW SENTINEL ATLAS ' + JSON.stringify(results));
+});
