@@ -1,0 +1,23 @@
+// Actual GI2, Survival health and canonical live-session port; controlled event/lease/storage.
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createPlayerHealthLifecyclePlan} from '../src/age-of-integration/player-health-lifecycle.mjs';
+import {openCanonicalMobHealth} from '../src/age-of-integration/canonical-mob-health.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'};
+let raw,leased=true,activeMs=1000,amount=25,kind='damage',seq=0,release,requests=0,lose=false,deny=false;
+const plan=createPlayerHealthLifecyclePlan({scope,resolveEvent:q=>({...scope,actorId:q.actorId,sourceId:q.source,attemptId:q.attemptId,healthRevision:q.sourceRevision,authorized:true,active:true,creative:false,claim:'claim:'+q.attemptId,activeMs,kind,amount,respawnApproved:true})});
+const host={scope,readContext:()=>({...scope,actorId:'player',mode:'survival',active:leased,writable:leased}),canInitialize:()=>true,initialState:JSON.stringify({health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0}}),validateState:s=>!!JSON.parse(s).health,plan};
+const run=(kind,request)=>{const r=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(r,'next'))raw=r.next;return r.result;};
+eq(run('initialize').ok,true);
+const tx={commit:q=>new Promise((resolve,reject)=>{release=()=>{if(deny){reject(Error('unavailable'));return;}const r=run('commit',q);if(lose)reject(Error('lost'));else resolve(r);};}),snapshot:async()=>run('snapshot')};
+const opts={transactions:tx,host,lease:()=>leased,makeRequest:(_e,k,s,h)=>{requests++;kind=k;if(k==='damage'&&activeMs<h.cooldownUntilMs)return null;return {actorId:'player',source:'health:event',sourceRevision:h.healthRevision,attemptId:'a'+(++seq),expectedRevision:s.revision,evidence:k};}};
+const p=await openCanonicalMobHealth(opts);eq(p.project().health,100);
+const flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
+const a=p.settleDamage({amount:25});await flush();eq(p.pending,true);eq(p.project().health,100);eq((await p.settleDamage({amount:25})).status,'unresolved');eq(requests,1);
+release();eq((await a).playEffect,true);eq(p.project().health,75);eq(p.pending,false);
+activeMs=1200;eq((await p.settleDamage({amount:25})).reason,'owner-ineligible');eq(p.pending,false);
+activeMs=2000;amount=75;lose=true;const b=p.settleDamage({amount:75});await flush();release();const down=await b;eq(down.status,'committed');eq(down.playEffect,false);eq(p.project().health,0);
+lose=false;activeMs=3000;const c=p.revive();await flush();release();eq((await c).playEffect,true);eq(p.project().health,100);
+activeMs=6000;amount=10;deny=true;const d=p.settleDamage({amount:10});await flush();release();eq((await d).status,'unresolved');eq(p.pending,true);eq((await p.settleDamage({amount:10})).status,'unresolved');eq((await p.recover()).status,'unresolved');eq(p.pending,true);eq(run('read').revision,3);
+leased=false;eq(p.project(),null);eq((await p.recover()).status,'unresolved');leased=true;p.retire();eq(p.isCurrent(),false);eq(p.project(),null);
+console.log('AU2 canonical live health port:',n);
