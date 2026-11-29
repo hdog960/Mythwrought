@@ -4,6 +4,7 @@ import { BehaviorController } from './behavior.mjs';
 import { MobCombat } from './combat.mjs';
 import { CompanionManager } from './companion.mjs';
 import { AnimalInteractions } from './animal-interactions.mjs';
+import {restoreDungeonEngine} from '../age-of-integration/dungeon-engine-recovery.mjs';
 
 const SCHEMA = 1;
 const MAX_LENGTH = 256_000;
@@ -26,7 +27,7 @@ export function serializeRoster({engine,companions,animals,creativeSpawnIds=[]})
   return text;
 }
 
-export function restoreRoster(text,world,objectAccess=null,combatOptions=undefined,engineOptions=undefined) {
+function decodeRoster(text) {
   if (typeof text!=='string' || text.length>MAX_LENGTH) throw TypeError('Invalid mob snapshot size');
   const envelope=JSON.parse(text);
   if (envelope?.schema!==SCHEMA) throw TypeError('Unsupported mob snapshot schema');
@@ -39,10 +40,37 @@ export function restoreRoster(text,world,objectAccess=null,combatOptions=undefin
      marked.some(id=>typeof id!=='string'||id.length>64||
        !snapshot?.engine?.entities?.some(mob=>mob.id===id)))
     throw TypeError('Invalid saved Creative creature identities');
-  const engine=MobEngine.fromCheckpoint(world,snapshot?.engine,engineOptions);
+  return {snapshot,marked};
+}
+function assembleRoster(engine,world,snapshot,marked,objectAccess,combatOptions){
   const behavior=new BehaviorController(engine,world);
   const combat=new MobCombat(engine,world,behavior,objectAccess,combatOptions);
   const companions=CompanionManager.fromCheckpoint(engine,world,combat,snapshot.companions);
   const animals=AnimalInteractions.fromCheckpoint(engine,world,snapshot.tamed);
   return {engine,behavior,combat,companions,animals,creativeSpawnIds:Object.freeze([...marked])};
+}
+
+export function restoreRoster(text,world,objectAccess=null,combatOptions=undefined,engineOptions=undefined) {
+ const {snapshot,marked}=decodeRoster(text);
+ const engine=MobEngine.fromCheckpoint(world,snapshot?.engine,engineOptions);
+ try{return assembleRoster(engine,world,snapshot,marked,objectAccess,combatOptions);}
+ catch(error){engine.dispose();throw error;}
+}
+// Restore the existing checksummed sidecar under a current owner lease.
+// The canonical terminal view removes only receipt-proven encounter actors.
+// No secondary sidecar, automatic save, or deletion of companion ownership.
+export async function restoreCanonicalDungeonRoster({text,world,readPrimary,lease,settlement,transactions,host,actorId,makeAuthority,expansion=null,objectAccess=null,combatOptions}={}){
+ if(typeof readPrimary!=='function'||typeof lease!=='function'||readPrimary()!==text)throw Error('Roster owner unavailable');
+ const {snapshot,marked}=decodeRoster(text);
+ const mounted=await restoreDungeonEngine({world,checkpoint:snapshot.engine,settlement,transactions,host,actorId,makeAuthority,expansion,lease});
+ try{
+  const removed=new Set(mounted.removed);
+  if(marked.some(id=>removed.has(id))||snapshot.companions?.slots?.some(row=>removed.has(row?.id))||
+      snapshot.tamed?.some(row=>removed.has(row?.[0])))throw Error('Terminal actor has conflicting ownership');
+  const roster=assembleRoster(mounted.engine,world,snapshot,marked,objectAccess,combatOptions);
+  if(!mounted.isCurrent()||readPrimary()!==text)throw Error('Roster or terminal lease changed during mount');
+  return Object.freeze({...roster,removed:mounted.removed,revision:mounted.revision,terminalView:mounted.terminalView,
+   isCurrent:()=>{if(!mounted.isCurrent())return false;try{if(readPrimary()===text)return true;}catch{}mounted.revoke();return false;},
+   revoke:mounted.revoke});
+ }catch(error){mounted.revoke();mounted.engine.dispose();throw error;}
 }

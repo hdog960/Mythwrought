@@ -1,0 +1,27 @@
+// AU9 existing checksummed roster and exact terminal recovery. Native harness uses actual MobEngine.
+import {MobEngine} from '../src/mobs/engine.mjs';
+import {BehaviorController} from '../src/mobs/behavior.mjs';
+import {MobCombat} from '../src/mobs/combat.mjs';
+import {CompanionManager} from '../src/mobs/companion.mjs';
+import {AnimalInteractions} from '../src/mobs/animal-interactions.mjs';
+import {serializeRoster,restoreCanonicalDungeonRoster} from '../src/mobs/roster-persistence.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createDungeonDefeatSettlement} from '../src/age-of-integration/dungeon-defeat-settlement.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'};
+const progression={rows:[],operationId:()=>null,reflect:()=>null,restore:s=>s};
+const settlement=createDungeonDefeatSettlement({scope,progression,resolveDefeat:()=>null});
+const host={scope,readContext:()=>({...scope,actorId:'player',mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({dungeon:{defeatedBosses:[],discovered:[]}}),validateState:s=>!!JSON.parse(s).dungeon,plan:settlement.plan};
+let raw;const run=(kind,request)=>{const r=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(r,'next'))raw=r.next;return r.result;};
+eq(run('initialize').ok,true);
+const world={revision:()=>1,volume:()=> 'clear',grounded:()=>true,residentAt:()=>true};
+const engine=new MobEngine(world,179),behavior=new BehaviorController(engine,world),combat=new MobCombat(engine,world,behavior),companions=new CompanionManager(engine,world,combat),animals=new AnimalInteractions(engine,world);
+const bytes=serializeRoster({engine,companions,animals});engine.dispose();
+let primary=bytes,leased=true,reads=0;
+const args={text:bytes,world,readPrimary:()=>primary,lease:s=>leased&&s.revision===0&&s.raw===raw,settlement,transactions:{snapshot:async()=>run('snapshot')},host,actorId:'player',makeAuthority:()=>({profile:()=>null,authorize:()=>false,restore:()=>false,lifecycle:()=>false})};
+const mounted=await restoreCanonicalDungeonRoster(args);eq(mounted.isCurrent(),true);eq(mounted.removed.length,0);eq(serializeRoster(mounted),bytes);eq(primary,bytes);
+primary='changed';eq(mounted.isCurrent(),false);primary=bytes;eq(mounted.isCurrent(),false);mounted.engine.dispose();
+let denied=false;try{await restoreCanonicalDungeonRoster({...args,text:bytes+' '})}catch{denied=true}eq(denied,true);
+denied=false;try{await restoreCanonicalDungeonRoster({...args,readPrimary:()=>++reads===1?bytes:'changed'})}catch{denied=true}eq(denied,true);
+leased=false;denied=false;try{await restoreCanonicalDungeonRoster(args)}catch{denied=true}eq(denied,true);eq(primary,bytes);
+console.log('AU9 existing roster terminal mount:',n);
