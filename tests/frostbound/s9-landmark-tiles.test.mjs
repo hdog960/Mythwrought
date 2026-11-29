@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 5 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 6 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -145,4 +145,31 @@ test('the Frostfather Grove atlas follows the original forest roots under bounde
     observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
   }
   console.log('FROSTFATHER GROVE ATLAS ' + JSON.stringify(observations));
+});
+
+test('the Broken Crown atlas qualifies separate ice rims and preserves the older catalog identity', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 5 });
+  const observations = [];
+  for (const [seed, tx, tz, origin, probes] of [[179, -4, 13, [-456, 8, 1691], 49], [-2026, 12, 13, [1614, 9, 1680], 75]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 11, atlas), replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Broken Crown');
+    assert.match(first.identity, /^frostbound-landmark-tile-v5:/);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.deepEqual(first.walk, { forward: 172, reverse: 172 });
+    assert.equal(first.formation.clusterSizes.length, 2);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const initial = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(initial.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 4, cursor: initial.cursor }), /Stale/);
+    observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
+  }
+  console.log('BROKEN CROWN ATLAS ' + JSON.stringify(observations));
 });

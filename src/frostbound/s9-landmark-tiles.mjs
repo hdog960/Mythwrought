@@ -9,6 +9,7 @@ import { surveyCrownOfWinter } from './s8-crown-of-winter.mjs';
 import { surveySleepingTitan } from './s8-sleeping-titan.mjs';
 import { surveyFrostfireShrine } from './s7-frostfire-shrine.mjs';
 import { surveyFrostfatherGrove } from './s7-frostfather-grove.mjs';
+import { surveyBrokenCrown } from './s7-broken-crown.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
 const axes = [{ axis: 'x' }, { axis: 'z' }];
@@ -24,6 +25,12 @@ const extended = [...catalog,
   { name: 'Frostfire Shrine', weight: whiteExpanseWeight, survey: surveyFrostfireShrine, variants: turns }];
 const grove = { name: 'Frostfather Grove', survey: surveyFrostfatherGrove };
 const groveCatalog = [...extended, grove];
+const catalogs = new Map([
+  [2, catalog],
+  [3, extended],
+  [4, groveCatalog],
+  [5, [...groveCatalog, { name: 'Broken Crown', weight: whiteExpanseWeight, survey: surveyBrokenCrown, variants: turns }]]
+]);
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -36,7 +43,7 @@ export function surveyGlacierBridgeTile(world, tx, tz, { cursor = null, limit = 
 }
 
 export function surveyFrostboundLandmarkTile(world, tx, tz, { cursor = null, limit = 32, version = 2 } = {}) {
-  if (![2, 3, 4].includes(version)) throw new TypeError('Unknown Frostbound landmark catalog version');
+  if (!catalogs.has(version)) throw new TypeError('Unknown Frostbound landmark catalog version');
   return surveyTile(world, tx, tz, cursor, limit, version);
 }
 
@@ -47,7 +54,7 @@ function surveyTile(world, tx, tz, cursor, limit, version) {
     throw new TypeError('Landmark survey needs a bounded unedited Frostbound source');
   }
   const start = cursor?.next ?? 0, offset = tileHash(world.seed, tx, tz);
-  const useCatalog = version > 1, families = version === 4 ? groveCatalog : version === 3 ? extended : catalog;
+  const families = catalogs.get(version), useCatalog = Boolean(families);
   const identity = [useCatalog ? 'frostbound-landmark-tile-v' + version : 'glacier-bridge-tile-v1',
     world.forestSourceVersion, world.seed, tx, tz].join(':');
   const source = useCatalog ? families[(offset >>> 20) % families.length] : bridge;
