@@ -10,6 +10,9 @@ import { pathToFileURL } from 'node:url';
 import { openP0TileWorld, P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 
 const physicsRelease = process.argv.includes('--physics-release');
+const approachVistas = process.argv.includes('--surface-approach-vistas');
+assert.ok(!approachVistas || physicsRelease && process.env.ASCENSION_SOURCE,
+  'Use --physics-release and set ASCENSION_SOURCE for low approach views');
 const gameRevision = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
 const source = physicsRelease ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
 assert.ok(source, 'Set ' + (physicsRelease ? 'UNIFIED_GAME_SOURCE' : 'P0_CURRENT_SOURCE') + ' to the pinned game checkout');
@@ -18,6 +21,12 @@ assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: '
 const seed = 10301, tiles = [[1, -1], [1, 0]], revision = 'two-tile-replay-v1';
 const files = ['manual-biomes/profile-world.mjs', 'voxel.mjs', 'physics.mjs', 'world-height.mjs', 'world-height-natural-contract.mjs'];
 const [P, V, F, H, N] = await Promise.all(files.map(file => import(pathToFileURL(resolve(root, 'src', file)).href)));
+let approachPlanner;
+if (approachVistas) {
+  const master = resolve(process.env.ASCENSION_SOURCE, 'scripts/world-ascension/webgl-composition.mjs');
+  const { surfaceApproachPlanner } = await import(pathToFileURL(master).href);
+  approachPlanner = await surfaceApproachPlanner(root);
+}
 const native = await openP0TileWorld(seed, tiles, { P, V, F, H, N, reserved: () => false, revision: () => revision });
 assert.equal(native.identity.manifestSha, 'a4f9c90de15992a2c4d9833ec18af316101ead86c0485227a42057b475e33249');
 assert.deepEqual(native.identity.outcomes.map(row => row.reason), ['admitted', 'admitted']);
@@ -36,7 +45,17 @@ const scenes = native.witnesses.map(({ site, approachStart, lower, upper }) => {
   }
   const owner = H.physicalRegionAt(x, top, z);
   assert.equal(owner.kind, 'upper');
-  return { entry, chamber, crest: [x, top + 1, z], crestOwner: owner.key, lower, upper };
+  const overview = physicsRelease ? findLowPyramidView(native.world, x, z, V, H) : null;
+  assert.ok(!physicsRelease || overview);
+  function nearestApproachOwner(point) {
+    const cx = Math.floor(point[0] / 16), cz = Math.floor(point[2] / 16);
+    return V.chunkWindow(point[0] + .5, point[2] + .5, 1)
+      .filter(row => Math.abs(row.cx - cx) <= 1 && Math.abs(row.cz - cz) <= 1)
+      .map(({ cx, cz }) => H.runtimeMeshKey(cx, cz, 1)).find(key => native.world.upperNaturalOccupied(key));
+  }
+  const approachOwners = approachVistas ? [nearestApproachOwner(entry), nearestApproachOwner(chamber)] : [];
+  assert.ok(approachOwners.every(Boolean));
+  return { entry, overview, chamber, crest: [x, top + 1, z], crestOwner: owner.key, lower, upper, approachOwners };
 });
 const original = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
 const marker = '  function loadWorld(seed){', pose = '      m5ObservedPose(){';
@@ -47,6 +66,9 @@ const injected = files.map((file, index) => `import * as ${modules[index]} from 
 const sandsTour = await openP0TileWorld(${seed}, ${JSON.stringify(tiles)}, {
   P:sandsProfiles, V:sandsVoxel, F:sandsPhysics, H:sandsHeight, N:sandsNatural,
   reserved:()=>false,revision:()=>${JSON.stringify(revision)}
+});
+if(${approachVistas})Object.defineProperty(sandsTour.world,'surfaceApproachUpperOccupied',{
+  value:key=>sandsTour.world.upperNaturalOccupied(key)
 });
 ` + original.replace(marker, marker + `
     if(developerWorldFixtures&&new URLSearchParams(location.search).has('sands-tile-tour')){
@@ -68,7 +90,8 @@ const server = createServer(async (req, res) => {
     const isResearch = path.startsWith(assets), base = isResearch ? research : root;
     const file = resolve(base, isResearch ? path.slice(assets.length) : '.' + (path === '/' ? '/index.html' : path));
     if (!file.startsWith(base + sep)) throw Error('Outside fixture checkout');
-    const bytes = path === '/src/main.mjs' ? injected : await readFile(file);
+    const bytes = path === '/src/main.mjs' ? injected :
+      path === '/src/world-height-stream.mjs' && approachPlanner ? approachPlanner.injected : await readFile(file);
     res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(bytes);
   } catch {
@@ -76,7 +99,8 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'forgotten-sands-tile-world' + (physicsRelease ? '-physics' : ''));
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'forgotten-sands-tile-world' + (physicsRelease ? '-physics' : '') +
+  (approachVistas ? '-vistas' : ''));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -157,23 +181,53 @@ try {
     }
   }
   for (const [index, scene] of scenes.entries()) {
-    const entry = await view('entry-' + index, scene.entry, { pitch: .24 });
+    let lowView;
+    if (scene.overview) {
+      const { camera, yaw, pitch, owner } = scene.overview;
+      lowView = await view('low-vista-' + index, camera, { yaw, pitch, owner: approachVistas ? owner : undefined });
+      assert.equal(lowView.upperOwners > 0, approachVistas);
+    }
+    const entry = await view('entry-' + index, scene.entry, { pitch: .24, owner: scene.approachOwners[0] });
     await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, 0));
     const forward = await walk('w', scene.chamber, -1);
-    const chamber = await view('chamber-' + index, null);
+    const chamber = await view('chamber-' + index, null, { owner: scene.approachOwners[1] });
     const reverse = await walk('s', scene.entry, 1);
     const crest = await view('crest-' + index, scene.crest, { owner: scene.crestOwner, pitch: -.35 });
     const ids = await page.evaluate(points => points.map(point => window.__mythwroughtTest.block(...point)),
       [scene.lower.slice(0, 3), scene.upper.slice(0, 3)]);
     assert.deepEqual(ids, [scene.lower[3], scene.upper[3]]);
-    results.push({ scene, entry, forward, chamber, reverse, crest, ids });
+    results.push({ scene, ...(lowView ? { lowView } : {}), entry, forward, chamber, reverse, crest, ids });
   }
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('-world-'))), []);
   assert.deepEqual(errors, []);
   await writeFile(resolve(out, 'report.json'), JSON.stringify({ original: gameRevision, profileBase: native.identity.sourceBase, seed, tiles,
     manifest: native.identity.manifestSha, counts: native.counts, originalSha256: sha(original), injectedSha256: sha(injected),
+    ...(approachPlanner ? { approachPlanner: { source: approachPlanner.sourceSha256, candidate: approachPlanner.injectedSha256 } } : {}),
     chromium: browser.version(), diagnostics: [...diagnostics], results }, null, 2) + '\n');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+function findLowPyramidView(world, x, z, V, H) {
+  const offsets = [0, -3, 3, -6, 6, -9, 9];
+  for (const dx of [29, 27, 25, 23, 21]) for (const dz of offsets) {
+    const a = x + dx, b = z + dz;
+    for (let feet = 15; feet >= 5; feet--) {
+      const eye = [a + .5, feet + 1.55, b + .5];
+      if (V.collides(world, eye[0], feet + .01, eye[2]) || !V.collides(world, eye[0], feet - .02, eye[2])) continue;
+      for (let level = 21; level <= 36; level++) for (const side of offsets) {
+        const aim = [x + 7, level, z + side];
+        const direction = aim.map((coordinate, axis) => coordinate + .5 - eye[axis]);
+        const hit = V.raycast(world, eye, direction, 35)?.hit;
+        if (!hit || Math.abs(hit[0] - x) > 15 || Math.abs(hit[2] - z) > 15) continue;
+        const owner = H.physicalRegionAt(...hit);
+        if (H.runtimeSectionForY(hit[1]) !== 1 || Math.abs(owner.cx - Math.floor(a / 16)) > 1 ||
+          Math.abs(owner.cz - Math.floor(b / 16)) > 1) continue;
+        const [u, v, w] = direction;
+        return { camera: [a, feet, b], target: hit, owner: owner.key, yaw: Math.atan2(u, w), pitch: Math.atan2(v, Math.hypot(u, w)) };
+      }
+    }
+  }
+  return null;
 }
