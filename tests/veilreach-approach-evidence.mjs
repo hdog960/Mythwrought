@@ -16,6 +16,8 @@ const slowRoute=process.env.VEILREACH_SLOW_ROUTE==='1';
 const monumentRoute=process.env.VEILREACH_MONUMENT_ROUTE==='1';
 const orbitRoute=process.env.VEILREACH_ORBIT_ROUTE==='1';
 assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute].filter(Boolean).length<=1);
+const seed=Number(process.env.VEILREACH_SEED??180);
+assert.ok(seed===(seed|0)&&(seed===180||regionRoute),'alternate seeds use the source-resolved regional route');
 const viewport={width:844,height:390};
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
@@ -31,12 +33,12 @@ const hold=async(key,fn,arg)=>{
   await page.keyboard.down(key);
   try{await wait(fn,arg);}finally{await page.keyboard.up(key);}
 };
-const report={revision,viewport,seed:180,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,errors};
+const report={revision,viewport,seed,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,errors};
 try{
-  await page.addInitScript(()=>{
+  await page.addInitScript(seed=>{
     const random=crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues=a=>{
-      if(a instanceof Int32Array&&a.length===1){a[0]=180;return a;}
+      if(a instanceof Int32Array&&a.length===1){a[0]=seed;return a;}
       return random(a);
     };
     window.approachFrames=[];
@@ -69,11 +71,12 @@ try{
       requestAnimationFrame(track);
     }
     requestAnimationFrame(track);
-  });
+  },seed);
   await page.goto(new URL('?production-ui=1',origin).href,{waitUntil:'domcontentloaded'});
   await wait(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)>=18&&
     Number(document.querySelector('#scene')?.dataset.veilreachDistanceVertices)>0);
   report.profile=await page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
+  assert.equal(report.profile?.seed,seed);
   if(process.env.VEILREACH_EXPECT_GENERATOR)
     assert.equal(report.profile?.generator,process.env.VEILREACH_EXPECT_GENERATOR);
   await page.locator('#menu').click();
@@ -91,7 +94,7 @@ try{
   };
   const tag=segment=>page.evaluate(segment=>{window.approachSegment=segment;},segment);
   const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
-  const terrain=regionRoute||monumentRoute||orbitRoute?createSkylands(180,source):null;
+  const terrain=regionRoute||monumentRoute||orbitRoute?createSkylands(seed,source):null;
   const monument=monumentRoute?terrain.region(-5,2)[0]:null;
   if(monument){
     assert.equal(source,VEILREACH_SOURCE_V2);
@@ -126,7 +129,10 @@ try{
     return {target,reached};
   };
   await tag('ascent');
-  if(!monument)await aim(57,99,39);
+  if(regionRoute){
+    const first=terrain.region(0,0)[0];
+    await aim(first.x,first.y-19,first.z);
+  }else if(!monument)await aim(57,99,39);
   await doubleTap();
   await wait(()=>window.__mythwroughtTest.flightInfo().active);
   await page.locator('#scene').focus();
