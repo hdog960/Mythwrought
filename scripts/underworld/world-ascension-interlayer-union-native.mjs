@@ -19,7 +19,8 @@ import { auditCandidateDepthFaces, depthPlannerSha256, openCandidateDepthProject
 const strictResidency = process.argv.includes('--strict-cave-residency');
 const fullReleasedWalk = process.argv.includes('--with-released-full-route-webgl2');
 const releasedWalk = fullReleasedWalk || process.argv.includes('--with-released-route-webgl2');
-assert.ok(!releasedWalk || strictResidency, 'Use --strict-cave-residency for the released WebGL2 walk');
+const releasedWesternWalk = process.argv.includes('--with-released-western-route-webgl2');
+assert.ok(!(releasedWalk || releasedWesternWalk) || strictResidency, 'Use --strict-cave-residency for the released WebGL2 walk');
 
 const extraOwners = [];
 for (let cx = -41; cx <= -39; cx++) {
@@ -141,13 +142,22 @@ if (strictResidency) {
   report.cappedDepthResidency = { plannerSha256: depthPlannerSha256, release: physicsSourceRevision,
     ...auditCandidateDepthFaces(geometry, depthProjection, limits) };
   report.releasedRoutes = await verifyReleasedRoutes(release);
-  if (releasedWalk) {
+  if (releasedWalk || releasedWesternWalk) {
     const { walkReleasedInterlayer } = await import('./world-ascension-interlayer-walk-webgl2.mjs');
-    const route = fullReleasedWalk ? projection.joinedRoute : projection.joinedRoute.slice(38, 107);
-    assert.equal(route.length, fullReleasedWalk ? 211 : 69);
-    report.releasedRouteWebGL2 = await walkReleasedInterlayer({ root: release, planner, output, route, limits,
+    const browser = { root: release, planner, limits,
       seed: projection.original.seed, cuts: new Set([...capture.cuts, ...projection.future]),
-      costs: new Map(geometry.map(({ key, faces }) => [key, faces])), ownerLimit: depthProjection.limit });
+      costs: new Map(geometry.map(({ key, faces }) => [key, faces])), ownerLimit: depthProjection.limit };
+    if (releasedWalk) {
+      const route = fullReleasedWalk ? projection.joinedRoute : projection.joinedRoute.slice(38, 107);
+      assert.equal(route.length, fullReleasedWalk ? 211 : 69);
+      report.releasedRouteWebGL2 = await walkReleasedInterlayer({ ...browser, output, route });
+    }
+    if (releasedWesternWalk) {
+      const route = projection.routePaths.get('phase48 52-station endpoint');
+      assert.equal(route.length, 52);
+      report.releasedWesternRouteWebGL2 = await walkReleasedInterlayer({ ...browser, route,
+        output: resolve(output, 'western-approach'), viewNames: ['western-entrance', 'western-endpoint', 'western-return'] });
+    }
   }
 }
 if (process.argv.includes('--with-geology-native')) {

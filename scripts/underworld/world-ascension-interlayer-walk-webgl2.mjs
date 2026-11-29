@@ -11,7 +11,8 @@ const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/jav
   '.webmanifest': 'application/manifest+json' };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export async function walkReleasedInterlayer({ root, planner, output, seed, cuts, route, costs, limits, ownerLimit }) {
+export async function walkReleasedInterlayer({ root, planner, output, seed, cuts, route, costs, limits, ownerLimit,
+  viewNames = ['lower-approach', 'upper-stair', 'lower-return'] }) {
   root = resolve(root);
   const original = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
   const entry = '  function loadWorld(seed){', observation = '      m5ObservedPose(){';
@@ -141,11 +142,11 @@ const interlayerFixture = new URLSearchParams(location.search).has('interlayer-w
     }
     const first = route[0], last = route.at(-1);
     await page.evaluate(({ x, feet, z }) => window.__mythwroughtTest.teleportCave(x, feet, z), first);
-    await capture('lower-approach', first, route[2]);
+    await capture(viewNames[0], first, route[2]);
     const ascent = await walk(route);
-    await capture('upper-stair', last, route.at(-3));
+    await capture(viewNames[1], last, route.at(-3));
     const descent = await walk(route.toReversed());
-    await capture('lower-return', first, route[2]);
+    await capture(viewNames[2], first, route[2]);
     assert.deepEqual(errors, []);
     return { seed, stations: route.length, first, last, ascent, descent, views, diagnostics: [...diagnostics],
       originalSha256: sha(original), projectedCutsSha256: sha(bytes), chromium: browser.version() };
