@@ -8,12 +8,12 @@ export function mountCommercePanel(root,{readOffers,requestQuote,submitTrade,rea
  const status=doc.createElement("p");status.setAttribute("aria-live","polite");
  let disposed=false,busy=false,epoch=0,selection=null,uncertain=null;
  const message=s=>{if(!disposed)status.textContent=s;};
- const pending=()=>{try{const p=readPending();return p?.ok===true?p:null;}catch{return null;}};
+ const pending=()=>{try{const p=readPending();return p?.ok===true&&Object.hasOwn(p,"attempt")?p:null;}catch{return null;}};
  const render=()=>{
  if(disposed||busy)return;
  epoch++;selection=null;body.replaceChildren();
  const p=pending();
- if(!p||p.attempt||uncertain){message("Unresolved trade. Recover before trading.");return;}
+ if(!p||p.attempt!==null||uncertain){message("Unresolved trade. Recover before trading.");return;}
  let offers;try{offers=readOffers();}catch{offers=null;}
  if(!offers?.ok||!Array.isArray(offers.rows)||offers.rows.length>64){message("Commerce unavailable.");return;}
  message(offers.rows.length?"Choose an offer.":"No available offers.");
@@ -22,7 +22,7 @@ export function mountCommercePanel(root,{readOffers,requestQuote,submitTrade,rea
  const item=doc.createElement("article"),name=doc.createElement("h3"),quote=doc.createElement("button");
  name.textContent=String(offer.label??"Offer");quote.type="button";quote.textContent="Review offer";
  quote.addEventListener("click",()=>{
- if(disposed||busy||generation!==epoch||uncertain||pending()?.attempt||!pending())return;
+ const current=pending();if(disposed||busy||generation!==epoch||uncertain||!current||current.attempt!==null)return;
  let p;try{p=requestQuote(offer.offerId);}catch{p=null;}
  if(!p?.ok||typeof p.quoteId!=="string"||!Number.isSafeInteger(p.totalUnits)||p.totalUnits<1||typeof p.currencyLabel!=="string"){selection=null;message("Quote unavailable.");return;}
  selection={quoteId:p.quoteId,offerId:offer.offerId};message(String(p.totalUnits)+" "+p.currencyLabel+" — confirm to trade.");
@@ -32,7 +32,7 @@ export function mountCommercePanel(root,{readOffers,requestQuote,submitTrade,rea
  };
  const confirm=doc.createElement("button");confirm.type="button";confirm.textContent="Confirm trade";
  confirm.addEventListener("click",async()=>{
- if(disposed||busy||!selection||uncertain||pending()?.attempt||!pending())return;
+ const current=pending();if(disposed||busy||!selection||uncertain||!current||current.attempt!==null)return;
  const chosen=selection;selection=null;busy=true;confirm.disabled=true;message("Checking trade…");
  try{const r=await submitTrade(chosen);if(!disposed){busy=false;if(r?.committed===true||r?.definitiveDenial===true){render();message(r.committed?"Trade confirmed.":"Trade denied.");}else{uncertain=chosen;render();}}}catch{if(!disposed){busy=false;uncertain=chosen;render();}}finally{if(!disposed){busy=false;confirm.disabled=false;}}
  });
