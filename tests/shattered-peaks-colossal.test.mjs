@@ -7,10 +7,39 @@ import { inspectPhysicalMountainRange } from '../src/manual-biomes/shattered-pea
 import { replayShatteredPeaksGroundRoute, surveyShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
 import { openForgottenAscentWitness, surveyForgottenAscent } from '../src/manual-biomes/shattered-peaks-forgotten-ascent.mjs';
 import { openSkywardShrineWitness, surveySkywardShrine } from '../src/manual-biomes/shattered-peaks-skyward-shrine.mjs';
+import { openHeavensCrossingWitness, surveyHeavensCrossing } from '../src/manual-biomes/shattered-peaks-heavens-crossing.mjs';
 import { BLOCK, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { physicalBodyRegions, runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
+
+test('Heaven’s Crossing keeps both native abutments and a continuous open gully beneath the deck', () => {
+  const site = { x: -423, z: -161, axis: 'x', span: 11 };
+  for (const [seed, floor, count] of [[179, 29, 74], [-743, 30, 76]]) {
+    const source = new ShatteredPeaksStrataWorld(seed), plan = surveyHeavensCrossing(source, site);
+    const world = openHeavensCrossingWitness(source, plan), route = plan.route.map(([x, feet, z]) => ({ x, feet, z }));
+    assert.deepEqual(plan.deck, [-417, floor, -161]);
+    assert.equal(plan.cells.length, count);
+    assert.equal(new Set(plan.cells.map(([x, y, z]) => [x, y, z].join(','))).size, count);
+    assert.equal(plan.footings.length, 6);
+    assert.equal(plan.openings.length, 11);
+    for (const [x, y, z, id] of plan.cells) {
+      assert.equal(source.get(x, y, z), BLOCK.AIR);
+      assert.equal(source.environmentCaves?.get(x, y, z), undefined);
+      assert.equal(world.get(x, y, z), id);
+    }
+    for (const point of plan.footings) assert.equal(world.get(...point), source.get(...point));
+    for (const point of plan.openings) assert.equal(world.get(...point), source.get(...point));
+    assert.ok(!replayShatteredPeaksGroundRoute(source, route).ok);
+    const forward = replayShatteredPeaksGroundRoute(world, route), reverse = replayShatteredPeaksGroundRoute(world, route.toReversed());
+    assert.ok(forward.ok && reverse.ok && route.length === 17);
+    const [a, y, b] = plan.deck;
+    assert.deepEqual(raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, plan.deck);
+    assert.equal(surveyHeavensCrossing(source, { ...site, reservedAt: (x, h, z) => x === a && y === h && z === b }), null);
+    assert.equal(source.edits.size, 0);
+    console.log('HEAVENS CROSSING ' + JSON.stringify({ seed, deck: plan.deck, count, forward, reverse, openings: plan.openings.length }));
+  }
+});
 
 test('rare connected Y220 crests keep original basal protection and native owner limits', () => {
   const results = [];

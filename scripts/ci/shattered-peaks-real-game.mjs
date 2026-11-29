@@ -13,17 +13,18 @@ const flight=process.argv.includes('--flight');
 const ascentMode=process.argv.includes('--forgotten-ascent'), ridgeMode=process.argv.includes('--ground-route');
 const brokenMode=process.argv.includes('--broken-stair');
 const shrineMode=process.argv.includes('--skyward-shrine');
-const groundRoute=ascentMode||ridgeMode||brokenMode||shrineMode;
-assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+const crossingMode=process.argv.includes('--heavens-crossing');
+const groundRoute=ascentMode||ridgeMode||brokenMode||shrineMode||crossingMode;
+assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode,crossingMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
 const study=measure||flight||groundRoute;
 const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
  flight?'shattered-peaks-upper-flight':ascentMode?'shattered-peaks-forgotten-ascent':
   ridgeMode?'shattered-peaks-ground-route':brokenMode?'shattered-peaks-broken-stair':
-   shrineMode?'shattered-peaks-skyward-shrine':'shattered-peaks-sp13-performance'):
+   shrineMode?'shattered-peaks-skyward-shrine':crossingMode?'shattered-peaks-heavens-crossing':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 await mkdir(out,{recursive:true});
 const ridge={x:-3082,y:204,z:-3059},crest={x:-3083,y:220,z:-3049};
-let broken,shrine,shapeRange;
+let broken,shrine,crossing,shapeRange;
 const landmark=({x,feet,z})=>({x,y:feet-1,z});
 if(brokenMode){
  const seed=179,site={x:-433,z:-141,turn:0};
@@ -47,13 +48,31 @@ if(shrineMode){
  shrine={...shrine,route:shrine.route.toReversed().map(station)};
  shapeRange={seed,approach:landmark(shrine.route[0]),peak:landmark(shrine.route.at(-1))};
 }
+if(crossingMode){
+ const seed=179,site={x:-423,z:-161,axis:'x',span:11};
+ const [{ShatteredPeaksStrataWorld},{surveyHeavensCrossing,openHeavensCrossingWitness},{collides,raycast}]=await Promise.all([
+  import('../../src/manual-biomes/shattered-peaks-strata.mjs'),
+  import('../../src/manual-biomes/shattered-peaks-heavens-crossing.mjs'),
+  import('../../src/voxel.mjs')
+ ]);
+ const terrain=new ShatteredPeaksStrataWorld(seed),plan=surveyHeavensCrossing(terrain,site);
+ assert.equal(plan?.cells.length,74);
+ const world=openHeavensCrossingWitness(terrain,plan);
+ const view={camera:[-427,23,-169],target:[-421,28,-162]};
+ const [a,feet,b]=view.camera,eye=[a+.5,feet+1.55,b+.5];
+ assert.ok(!collides(world,eye[0],feet+.01,eye[2])&&collides(world,eye[0],feet-.02,eye[2]));
+ assert.deepEqual(raycast(world,eye,view.target.map((n,i)=>n+.5-eye[i]),12)?.hit,view.target);
+ assert.ok(plan.cells.some(([x,y,z])=>x===view.target[0]&&y===view.target[1]&&z===view.target[2]));
+ crossing={...plan,view,route:plan.route.map(([x,feet,z])=>({x,feet,z}))};
+ shapeRange={seed,approach:landmark(crossing.route[0]),peak:landmark(crossing.route.at(-1))};
+}
 const range=shapeRange??(groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
  measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0]);
 const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
 const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
-const localShape=broken??shrine;
+const localShape=broken??shrine??crossing;
 const worldClass=localShape?'ShatteredPeaksStrataWorld':study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
 const source=localShape?'shattered-peaks-strata.mjs':study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
 let route=localShape?.route,ascent;
@@ -74,9 +93,10 @@ if(groundRoute&&!localShape){
  }
 }
 const formation=localShape??ascent;
-const open=brokenMode?'openBrokenStairWitness':shrineMode?'openSkywardShrineWitness':'openForgottenAscentWitness';
+const open=brokenMode?'openBrokenStairWitness':shrineMode?'openSkywardShrineWitness':
+ crossingMode?'openHeavensCrossingWitness':'openForgottenAscentWitness';
 const formationFile=brokenMode?'shattered-peaks-broken-stair.mjs':shrineMode?'shattered-peaks-skyward-shrine.mjs':
- 'shattered-peaks-forgotten-ascent.mjs';
+ crossingMode?'shattered-peaks-heavens-crossing.mjs':'shattered-peaks-forgotten-ascent.mjs';
 let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
  (formation?`import {${open}} from './manual-biomes/${formationFile}';\n`:'')+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
@@ -232,8 +252,30 @@ try{
    const file='skyward-shrine.png',png=await page.screenshot({path:path.join(out,file)});
    shrineProof={camera,altar:shrine.altar,crest:shrine.crest,ids,file,sha256:createHash('sha256').update(png).digest('hex')};
   }
+  let crossingProof;
+  if(crossing){
+   const {camera,target}=crossing.view;
+   await page.evaluate(({camera,target})=>{
+    const api=window.__mythwroughtTest;
+    api.teleportCave(...camera);
+    api.aimAt(...target);
+   },{camera,target});
+   const visible=await page.waitForFunction(()=>{
+    const api=window.__mythwroughtTest,d=document.querySelector('#scene').dataset;
+    return d.loadedChunks==='25'&&d.pendingChunks==='0'&&api.m5ObservedPose().onGround;
+   },null,{timeout:45000});
+   await visible.dispose();
+   const blocks=await page.evaluate(({deck,openings})=>{
+    const api=window.__mythwroughtTest,d=document.querySelector('#scene');
+    return {deck:api.block(...deck),openings:openings.map(point=>api.block(...point)),
+     error:d.getContext('webgl2').getError(),upperOwners:Number(d.dataset.upperGpuOwners)};
+   },{deck:crossing.deck,openings:crossing.openings});
+   assert.ok(blocks.deck>0&&blocks.openings.every(id=>id===0)&&blocks.upperOwners>0&&blocks.upperOwners<=8&&blocks.error===0);
+   const file='heavens-crossing.png',png=await page.screenshot({path:path.join(out,file)});
+   crossingProof={...crossing.view,span:crossing.span,deck:crossing.deck,blocks,file,sha256:createHash('sha256').update(png).digest('hex')};
+  }
   groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{}),
-   ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{})};
+   ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{}),...(crossingProof?{crossing:crossingProof}:{})};
  }
  if(flight){
   const state=()=>page.evaluate(()=>{
