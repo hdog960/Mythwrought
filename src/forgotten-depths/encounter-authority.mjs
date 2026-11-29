@@ -17,7 +17,7 @@ export function createDungeonEncounterAuthority({scope,encounters,arena,readLeas
  const p=arena.plan;
  if(!keys.slice(0,4).every(k=>p[k]===scope[k])||p.actorId!==prefix+p.id+':boss'||!FD_BOSSES.some(b=>b.id===p.type.id)||allowed.has(p.actorId))throw Error('Invalid compiled boss');
  allowed.set(p.actorId,{row:{id:p.id,roomId:p.roomId},modelId:p.type.id,sockets:[p.center],boss:true});
- const lease=()=>{const l=readLease();return l?.authorized===true&&l.active===true&&keys.every(k=>l[k]===identity[k])&&l.revision===readRevision()?l:null;};
+ const lease=()=>{const l=readLease();return l?.authorized===true&&l.active===true&&keys.every(k=>l[k]===identity[k])&&l.revision===readRevision()&&Array.isArray(l.player)&&l.player.length===3?Object.freeze({...l,player:Object.freeze([...l.player])}):null;};
  const sameLease=(l,n)=>!!l&&!!n&&l.revision===n.revision&&l.roomId===n.roomId&&same(l.player,n.player);
  const profile=(id,modelId)=>{
   const a=allowed.get(id),d=roster.get(modelId);
