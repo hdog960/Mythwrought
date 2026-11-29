@@ -1,5 +1,7 @@
-// Candidate revision 3. Uses original AW terrain, never an Overworld content generator.
+// Candidate revision 5. Uses original AW terrain, never an Overworld content generator.
 import {DIMENSION,BIOMES,BOUNDS} from './provider.mjs';
+import {regionalElevation,regionalCave,secondAerial,REGIONAL_FORMS} from './regional-geometry.mjs';
+import {treePlan,treeCell} from './verdant-trees.mjs';
 import {extraFlora} from './verdant-flora.mjs';
 import {verdantLandform,verdantFlora,caveVoid} from './native-geometry.mjs';
 const m3=(x,n)=>((x%n)+n)%n;
@@ -8,15 +10,16 @@ const hash3=(s,x,z,k)=>mix3(s^Math.imul(x,0x9e3779b1)^Math.imul(z,0x85ebca77)^k)
 const deepY=(s,i,j)=>-57+hash3(s,i,j,0x52)%25;
 const frozen=Object.freeze;
 export function createComposedWorld(base){
- const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:4});
- const cache=new Map();
+ const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:5});
+ const cache=new Map(),treeCache=new Map();
  function surface(x,z){
   const k=x+','+z;if(cache.has(k))return cache.get(k);
   const p=base.surface(x,z),f=verdantLandform(seed,x,z);
   // Fade formations with continuous regional weights, not the categorical label.
-  const result=frozen({...p,height:Math.floor(p.elevation+f.delta*p.verdantWeight),formation:p.verdantWeight>0?f.kind:null});
+  const result=frozen({...p,height:Math.floor(p.elevation+f.delta*p.verdantWeight+regionalElevation(p,x,z)),formation:p.biome===BIOMES[0]?f.kind:REGIONAL_FORMS[BIOMES.indexOf(p.biome)-1]});
   if(cache.size>=2048)cache.delete(cache.keys().next().value);cache.set(k,result);return result;
  }
+ function treeAt(x,y,z){const i=Math.floor(x/16),j=Math.floor(z/16),k=i+','+j;if(!treeCache.has(k)){if(treeCache.size>=256)treeCache.delete(treeCache.keys().next().value);treeCache.set(k,treePlan(seed,i,j,surface));}return treeCell(treeCache.get(k),x,y,z);}
  function entrance(i,j){
   if(hash3(seed,i,j,0x8102)%4!==0)return null;
   const x=i*256+32,z=j*256+32,end=x+192,start=x-8,from=surface(start-1,z).height,to=deepY(seed,Math.floor(end/64),Math.floor(z/64))-9;
@@ -39,9 +42,10 @@ export function createComposedWorld(base){
   else if(biome===BIOMES[1]){q=(u/24)**2+(v/34)**2;roof=top+Math.floor(4*Math.cos(v/9));bottom=top-9-Math.floor(22*(1-q));mat='aw:root-island-bark';}
   else if(biome===BIOMES[4]){q=Math.abs(u)/31+Math.abs(v)/31;roof=top+Math.floor(9*(1-q));bottom=top-12-Math.floor(24*(1-q));mat='aw:prism-island-crystal';}
   else if(biome===BIOMES[2]){q=Math.min(((u-12)/23)**2+(v/20)**2,((u+12)/23)**2+((v-5)/25)**2);roof=top+Math.floor(5*(1-q));bottom=top-4-Math.floor(13*(1-q));mat='aw:fungal-island-cap';}
-  else if(biome===BIOMES[3]){q=(u/34)**2+(v/21)**2;roof=top+Math.floor(3*Math.sin(u/5));bottom=top-10-Math.floor(23*(1-q));mat='aw:dread-island-slate';if(Math.abs(u)<3&&Math.abs(v)>7&&y>top-9)return null;}
+  else if(biome===BIOMES[3]){q=(u/34)**2+(v/21)**2;roof=top+Math.floor(3*Math.sin(u/5));bottom=top-10-Math.floor(23*(1-q));mat='aw:dread-island-slate';if((h>>>12)%2===0&&Math.abs(u)<3&&Math.abs(v)>7&&y>top-9)return null;}
   else if(biome===BIOMES[5]){q=Math.max(Math.abs(u)/34,Math.abs(v)/23);roof=top-3*Math.floor(q*3);bottom=top-8-Math.floor(17*(1-q));mat='aw:savannah-island-sandstone';}
   else return null;
+  if((h>>>12)%2===1)return secondAerial(BIOMES.indexOf(biome),u,v,y,top,mat);
   if(q>=1||y<bottom||y>roof)return null;
   if(biome===BIOMES[4]&&q<.5&&y>bottom+3&&y<roof-3)return null;
   return y===roof?mat:'aw:sky-rock';
@@ -55,9 +59,9 @@ export function createComposedWorld(base){
    if(f.edge&&y>floor&&y<=floor+2)return p.stone;
    if(!f.edge&&y>floor&&y<=floor+3)return 'aw:air';
   }
-  if(y>p.height)return aerial(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??'aw:air';
+  if(y>p.height)return aerial(x,y,z)??treeAt(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??'aw:air';
   if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
-  return caveVoid(seed,x,y,z,p.height)?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
+  return (caveVoid(seed,x,y,z,p.height)||regionalCave(seed,x,y,z,p.biome,p.height))?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
  }
  function arrival(){
   const a=base.arrival(),ax=Math.floor(a.x),az=Math.floor(a.z);
