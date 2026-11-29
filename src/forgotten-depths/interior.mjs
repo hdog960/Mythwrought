@@ -1,7 +1,7 @@
 // FD5 preliminary interior voxel features and FD2/FD4 gate sockets. Detached read-only proposal; no live authority.
 const CELL=Object.freeze({outside:0,masonry:1,air:2});
 import {architectureFor,templateCell} from './architecture.mjs';
-import {themeFor,themeCell} from './themes.mjs';
+import {themeFor,themeCell,themeFeatureCell} from './themes.mjs';
 import {structureFor,structureCell} from './monuments.mjs';
 import {pitFor,pitCell,breakawayFor,breakawayCell,falseFloorFor,falseFloorCell} from './structural-traps.mjs';
 
@@ -32,7 +32,7 @@ export function furnishDungeon(base){
    const pit=room?pitCell(room.pit,x,y,z):null;if(pit!==null)return pit?"ordinary-interior":"interior-air";
    const deck=room?breakawayCell(room.walkway,x,y,z):null;if(deck!==null)return deck?"ordinary-interior":"interior-air";
    const falseDeck=room?falseFloorCell(room.falseFloor,x,y,z):null;if(falseDeck!==null)return falseDeck?"ordinary-interior":"interior-air";
-   if(room&&(room.structure?structureCell(room.room,room.structure,x,y,z):templateCell(room.room,room.template,x,y,z)||themeCell(room.room,theme,x,y,z)))return "ordinary-interior";
+   if(room&&(room.structure?structureCell(room.room,room.structure,x,y,z):templateCell(room.room,room.template,x,y,z)||themeCell(room.room,theme,x,y,z)||themeFeatureCell(room.room,theme,x,y,z)))return "ordinary-interior";
    return "interior-air";
   }
   function cell(x,y,z){const c=classify(x,y,z);return c==="outside"?CELL.outside:c==="interior-air"?CELL.air:CELL.masonry;}
