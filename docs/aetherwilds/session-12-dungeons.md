@@ -1,0 +1,2 @@
+# Session12 dungeon progression and legendary foundations
+{"checks":189,"cells":35020,"walk":9898,"rooms":18,"legendary":6}. Eighteen independent themed room blueprints, six four-room ordered graphs, controlled owner-proof transition request, six optional legendary body/intent definitions. No authentic owner receipt, dungeon host, actual encounter AI, locks, rewards, damage, persistence or final qualification. Room connectivity isolated source-body V8 only.
