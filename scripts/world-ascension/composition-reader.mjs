@@ -65,6 +65,7 @@ export function openCompositionReader({
     ...(features?.surfaceApproachVistas ? {
       surfaceApproachUpperOccupied: { value: key => featureOwners.has(key) }
     } : {}),
+    ...(features?.strictCaveResidency ? { strictCaveResidency: { value: true } } : {}),
     upperNaturalRevision: { value: current.upperNaturalRevision },
     upperSourceProfile: { value: current.upperSourceProfile },
     upperSupportedCells: { value: (...point) => current.upperSupportedCells(...point) },

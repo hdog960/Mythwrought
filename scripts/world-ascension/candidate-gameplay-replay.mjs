@@ -77,7 +77,8 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
         owners: Number(d.loadedChunks), upperOwners: Number(d.upperGpuOwners), error: canvas.getContext('webgl2').getError() };
     });
     assert.ok(result.batches >= Number(before) + 1 + (replace ? 1 : 0), target.name);
-    assert.ok(result.editOwners.length > 0 && result.owners <= (placeOnly ? 27 : 25) && result.upperOwners <= 8, target.name);
+    const residency = target.residentLimit ?? (placeOnly ? 27 : 25);
+    assert.ok(result.editOwners.length > 0 && result.owners <= residency && result.upperOwners <= 8, target.name);
     assert.equal(result.error, 0, target.name);
     observed.push({ ...target, settledId, ...result, ...(repeatProof ? { repeatProof } : {}) });
   }
@@ -88,7 +89,7 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
     assert.equal(await candidateSlot(), saved);
   }
   async function replayBoundaryEdits(target, id) {
-    const { point, repeat, editOwners } = target, key = point.join(',');
+    const { point, repeat, editOwners, residentLimit } = target, key = point.join(',');
     const initial = await candidateSlot(), expectedOwners = [...editOwners].sort();
     const changed = [];
     const measure = () => page.evaluate(() => {
@@ -98,6 +99,7 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
     });
     const first = await measure();
     assert.deepEqual(first.keys, expectedOwners);
+    assert.equal(first.owners, residentLimit);
     async function act(field, button, material) {
       const ready = await page.waitForFunction(({ field, key }) => document.querySelector('#scene').dataset[field] === key,
         { field, key }, { timeout: 15000 });
@@ -106,7 +108,7 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
       assert.equal(await readBlock(point), material);
       const sample = await measure();
       assert.deepEqual(sample.keys, expectedOwners);
-      assert.equal(sample.owners, 27);
+      assert.equal(sample.owners, residentLimit);
       assert.equal(sample.batches, first.batches + changed.length + 1);
       changed.push(sample);
     }

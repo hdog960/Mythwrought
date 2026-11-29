@@ -84,7 +84,7 @@ export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber 
       const direction = [-dx, -2.05, -dz], hit = V.raycast(world, [a, feet + 1.55, b], direction, 6);
       if (hit?.adjacent?.join(',') === key) return [...surface, { name: 'Wide cavern', point,
         camera: [x + dx, feet, z + dz], aim: [x, feet - 1, z], id: V.BLOCK.AIR, placeOnly: true,
-        ...(caveEdits ? { editOwners: owners, repeat: 3 } : {}) }];
+        ...(caveEdits ? { editOwners: owners, repeat: 3, residentLimit: caveEdits.limit } : {}) }];
     }
   }
   throw Error('No original placement target on the wide cavern floor');

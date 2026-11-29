@@ -19,11 +19,13 @@ const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas')
 const installedCandidate = process.argv.includes('--installed-candidate');
 const wildsScenery = process.argv.includes('--wilds-scenery');
 const caveEditReplay = process.argv.includes('--cave-edit-replay');
+const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
 assert.ok(!wildsScenery || physicsRelease, 'Combined Wilds scenery requires the released scenery residency contract');
 assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Physics P1–P4 engine');
+assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
 const pins = physicsRelease ? physicsCompositionPins : latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -52,7 +54,7 @@ const rehearseAdmission = candidateGameplay || process.argv.includes('--admissio
 let caveEdits;
 if (caveEditReplay) {
   const { editAffectedChunks } = await load('release-main', 'chunks.mjs');
-  caveEdits = { owners: (x, y, z) => H.runtimeEditSections(y).flatMap(section =>
+  caveEdits = { limit: strictCaveResidency ? 25 : 27, owners: (x, y, z) => H.runtimeEditSections(y).flatMap(section =>
     editAffectedChunks(x, z).map(({ cx, cz }) => H.runtimeMeshKey(cx, cz, section))) };
 }
 
@@ -95,6 +97,7 @@ async function openOrdinaryWorld(seed) {
     const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
+    if (strictCaveResidency) content.features.strictCaveResidency = true;
     if (wildsScenery) content.features.wildsScenery = 'mythwrought-wa-wilds-proof-' +
       createHash('sha256').update(JSON.stringify(pins)).digest('hex').slice(0, 12);
     const { fixture, conflicts } = openCompositionReader({ ...readerOptions, cuts: content.cuts, features: content.features });

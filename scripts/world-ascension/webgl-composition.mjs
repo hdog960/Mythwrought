@@ -75,12 +75,14 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
     (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : '') +
-    (features?.physicsRelease ? '-physics' : '') + (sceneryTarget ? '-scenery' : ''));
+    (features?.physicsRelease ? '-physics' : '') + (sceneryTarget ? '-scenery' : '') +
+    (features?.strictCaveResidency ? '-cave-25' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
   if (gameplayTargets) fixtureNames.push('candidate-edit-snapshot.mjs', 'candidate-gameplay-source.mjs');
   if (sceneryTarget) fixtureNames.push('composition-scenery.mjs');
+  if (features?.strictCaveResidency) fixtureNames.push('composition-depth-residency.mjs');
   const fixtures = new Map(await Promise.all(fixtureNames
     .map(async file => ['/__wa/' + file, await readFile(new URL(file, import.meta.url))])));
   if (approach) fixtures.set('/src/world-height-stream.mjs', approach.injected);
@@ -91,6 +93,17 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     original.replace(marker, marker + `\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('world-ascension-proof')){
       storageReadOnly=true;return loadCompositionFixture(${seed});
     }`);
+  if (features?.strictCaveResidency) {
+    const center = '    const center=baseCenter+', plan = '      const desired=planHeightStream(world,player,legacy);';
+    const stream = '    if(center!==lastStreamingCenter){';
+    for (const hook of [center, plan, stream]) assert.equal(injected.split(hook).length, 2);
+    injected = "import { limitCompositionDepthWindow } from '/__wa/composition-depth-residency.mjs';\n" + injected
+      .replace(center, '    const heightCenter=baseCenter+')
+      .replace(stream, `    const cappedCave=world.base?.strictCaveResidency===true&&player.feet<3;
+    const center=cappedCave?heightCenter+'|depth-half:'+Math.floor(player.x/8)+','+Math.floor(player.z/8):heightCenter;
+` + stream)
+      .replace(plan, '      const desired=cappedCave?limitCompositionDepthWindow(player,legacy):planHeightStream(world,player,legacy);');
+  }
   if (sceneryTarget) {
     const id = "const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';";
     const layout = 'const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;';
@@ -237,7 +250,8 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       }, scene.point);
       assert.equal(state.id, scene.after, scene.region);
       assert.equal(state.error, 0, scene.region);
-      assert.ok(state.owners <= (scene.region === 'underworld' ? 27 : 25), scene.region);
+      const cap = scene.region === 'underworld' && !features?.strictCaveResidency ? 27 : 25;
+      assert.ok(state.owners <= cap, scene.region);
       assert.ok(state.upperOwners <= 8 && state.upperBytes <= 7077888, scene.region);
       if (!rehearsal) assert.deepEqual(state.worldKeys, []);
       if (scene.region === 'frostbound' && !features) assert.ok(state.waterOwners > 0);
