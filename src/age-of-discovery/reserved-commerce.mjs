@@ -3,7 +3,7 @@ import {planCommerceSettlement} from './commerce-settlement.mjs';
 export function planReservedTrade(request,rawState,host){
  try{
  const st=JSON.parse(rawState),p=st.adventure?.pendingTrade;
- if(!p||!p.request||!p.scope||JSON.stringify(p.request)!==JSON.stringify(request)||!["worldId","profileId","generation"].every(k=>p.scope[k]===host.scope[k]))return null;
+ if(!p||p.actionKind==="quest"||!p.request||!p.scope||JSON.stringify(p.request)!==JSON.stringify(request)||!["worldId","profileId","generation"].every(k=>p.scope[k]===host.scope[k]))return null;
  Object.freeze(p.scope);Object.freeze(p.request);Object.freeze(p);
  if(host.verifyPending(p,rawState)!==true)return null;
  const frame=host.readCommerceFrame(rawState,request,p),ev=host.resolveCommerceRequest(request,p);
