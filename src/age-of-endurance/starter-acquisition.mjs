@@ -6,8 +6,18 @@ export const preparedWaterPortion=deepFreeze({
  category:'foundational',rarity:'common',tier:0,stackMax:16,
  icon:'assets/age-of-artifice/rm/endurance-prepared-water-portion.svg',
  tags:['water','preparation','starter'],properties:['requires-approved-potable-provenance'],
- acquisition:{status:'pending-owner-mapping',sourceRef:null,reason:'No approved prepared-water supply or transfer interface.'},
+ acquisition:{status:'pending-owner-mapping',sourceRef:null,reason:'Finite preparation authorized; actual eligible source, heat, vessel, station and canonical settlement pending.'},
  intendedUses:['packaged-drink'],authority:'candidate-only'
+});
+// Survival-owned candidate balance: one portion = two finite simulation units.
+// This is not a real-world volume, heat duration, station grant or Liquid mutation.
+// Actual vessel and heat/station identities must be supplied by the responsible host.
+export const preparedWaterPreparation=deepFreeze({
+ version:1,policyId:'endurance-prepared-water-v1',liquid:'water',unitsPerPortion:2,
+ credit:{item:preparedWaterPortion.id,quantity:1},
+ vesselRef:null,stationRef:null,heatRef:null,authority:'isolated-candidate',
+ status:'pending-owner-mapping',
+ requires:['finite-eligible-source','verified-vessel','verified-heat-completion','verified-station','canonical-atomic-settlement']
 });
 const recipe=(slug,ingredients,durationTicks,conditions)=>deepFreeze({
  schemaVersion:1,id:'artifice:recipe:'+slug,stationRef:'artifice:candidate-station:handcraft',
