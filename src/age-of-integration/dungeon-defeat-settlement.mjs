@@ -51,7 +51,22 @@ export function createDungeonDefeatSettlement({scope,progression,resolveDefeat}=
    }while(cursor<current.revision);
    const verified=progression.restore(state,id=>byOperation.get(id),rec=>byOperation.get(rec.operationId)===rec);
    if(verified.defeatedBosses.length!==byOperation.size)return null;
-   return Object.freeze({revision:current.revision,state:verified,terminal:(id,encounterId)=>{const r=rows.get(encounterId);return r?.actorIds.includes(id)?byActor.has(id):null;}});
+   // Only verified terminal identities may be excluded from an old roster.
+   // Keep all ordinary and unrelated encounter rows, serials and capacity intact.
+   const reconcileCheckpoint=checkpoint=>{
+    if(!checkpoint||!Array.isArray(checkpoint.entities)||checkpoint.entities.length>128)return null;
+    const seen=new Set(),removed=[],entities=[];
+    for(const row of checkpoint.entities){
+     if(!row||typeof row.id!=='string'||seen.has(row.id))return null;
+     seen.add(row.id);
+     if(byActor.has(row.id)){
+      if(row.encounter!==true)return null;
+      removed.push(row.id);
+     }else entities.push(row);
+    }
+    return Object.freeze({checkpoint:{...checkpoint,entities},removed:Object.freeze(removed)});
+   };
+   return Object.freeze({revision:current.revision,state:verified,terminal:(id,encounterId)=>{const r=rows.get(encounterId);return r?.actorIds.includes(id)?byActor.has(id):null;},reconcileCheckpoint});
   }catch{return null;}
  };
  return Object.freeze({plan,recover});
