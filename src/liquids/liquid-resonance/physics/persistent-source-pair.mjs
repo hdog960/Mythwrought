@@ -17,7 +17,7 @@ const rev=n=>Number.isSafeInteger(n)&&n>=0;
 // under one authenticated world/policy/revision, never as separate saves.
 export function createResonanceSourcePersistence({liquidPersistence,sourceOptions,
   engineOptions,createLiquidEngine,physicalRegionAt}={}){
-  if(typeof liquidPersistence?.validate!=='function'||typeof sourceOptions?.authorize!=='function'||
+  if(typeof liquidPersistence?.validate!=='function'||typeof liquidPersistence?.encode!=='function'||typeof sourceOptions?.authorize!=='function'||
      !engineOptions||typeof createLiquidEngine!=='function'||typeof physicalRegionAt!=='function')
     throw new TypeError('Explicit shared codec, engine and source policy required');
   // Pin config by reconstructing only admitted descriptors, not caller objects.
@@ -61,6 +61,9 @@ export function createResonanceSourcePersistence({liquidPersistence,sourceOption
     const after=validatePair({liquidState:{...s,revision:staged.stateRevision,resident:staged.resident},sourceSnapshot:staged.sourceSnapshot});
     if(after.totals.units!==before.totals.units||after.totals.energy!==before.totals.energy)
       throw new Error('Resonance source conservation mismatch');
+    // Validate the shared sidecar's actual serialization budget before handing
+    // a staged source debit to the host. Failure discards the private pair.
+    liquidPersistence.encode(after.pair.liquidState);
     return freeze({expectedRevision,stateRevision:staged.stateRevision,pair:after.pair,receipt:staged.receipt,totals:after.totals});
   }
   return freeze({validatePair,stageStep});

@@ -1,0 +1,76 @@
+// Five-liquid specialized persistence, actual ESM dependencies, controlled host.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createLiquidEngine} from '../../../src/liquids/core/engine.mjs';
+import {createLiquidPersistence} from '../../../src/liquids/core/persistence.mjs';
+import {physicalRegionAt} from '../../../src/world-height.mjs';
+import {WATER_DEFINITION} from '../../../src/liquids/water/physics/definition.mjs';
+import {LAVA_DEFINITION} from '../../../src/liquids/lava/physics/definition.mjs';
+import {ACID_DEFINITION} from '../../../src/liquids/acid/physics/definition.mjs';
+import {AMBER_SAP_DEFINITION} from '../../../src/liquids/amber-sap/physics/definition.mjs';
+import {RESONANCE_DEFINITION} from '../../../src/liquids/liquid-resonance/physics/definition.mjs';
+import {createResonanceSources} from '../../../src/liquids/liquid-resonance/physics/finite-sources.mjs';
+import {createResonanceSourcePersistence} from '../../../src/liquids/liquid-resonance/physics/persistent-source-pair.mjs';
+import {createLavaVents} from '../../../src/liquids/lava/physics/vents.mjs';
+import {createLavaThermalScheduler} from '../../../src/liquids/lava/physics/thermal-scheduler.mjs';
+import {createSapSources} from '../../../src/liquids/amber-sap/physics/sources.mjs';
+import {createSapCuring} from '../../../src/liquids/amber-sap/physics/curing.mjs';
+import {createSapSolidification} from '../../../src/liquids/amber-sap/physics/solidification.mjs';
+
+const definitions=[WATER_DEFINITION,LAVA_DEFINITION,ACID_DEFINITION,AMBER_SAP_DEFINITION,RESONANCE_DEFINITION];
+const cfg={definitions,isLoaded:()=>true,isOpen:()=>true};
+for(const energy of [0,1,511,1024,4096,8192])for(const rate of [1,2,4,8])test('resonance budget admission: energy '+energy+', rate '+rate,()=>{
+  const engine=createLiquidEngine(cfg);
+  const sourceOptions={sources:[{point:[0,0,0],rate,target:8,store:{version:1,id:'liquid-resonance',storeId:'s',anchor:'a',capacity:8,units:8,energy,revision:0}}],authorize:()=>true};
+  const sourceSnapshot=createResonanceSources({...sourceOptions,engine}).save();
+  const codecOptions={worldId:'world',policyId:'five',definitions};
+  const full=createLiquidPersistence(codecOptions);
+  const initial=full.migrateEngineSnapshot(engine.save()),pair={liquidState:initial,sourceSnapshot};
+  const before=JSON.stringify(pair),options={sourceOptions,engineOptions:cfg,createLiquidEngine,physicalRegionAt};
+  const baseline=createResonanceSourcePersistence({...options,liquidPersistence:full}).stageStep(pair,0);
+  assert.equal(baseline.receipt.units,rate);assert.deepEqual(baseline.totals,{units:8,energy});
+  const size=full.encode(baseline.pair.liquidState).length;
+  const limited=createLiquidPersistence({...codecOptions,maxChars:size-1});
+  assert.ok(limited.encode(initial).length<size);
+  const bridge=createResonanceSourcePersistence({...options,liquidPersistence:limited});
+  assert.throws(()=>bridge.stageStep(pair,0),RangeError);
+  assert.equal(JSON.stringify(pair),before);
+  const exact=createLiquidPersistence({...codecOptions,maxChars:size});
+  const accepted=createResonanceSourcePersistence({...options,liquidPersistence:exact}).stageStep(pair,0);
+  assert.deepEqual(accepted,baseline);assert.deepEqual(accepted.totals,{units:8,energy});
+  assert.equal(bridge.stageStep(pair,1),null);
+  assert.equal(JSON.stringify(pair),before);
+});
+for(let rate=1;rate<=8;rate++)test('finite lava and sap stock, thermal and curing replay: '+rate,()=>{
+  const engine=createLiquidEngine(cfg);
+  const vc={vents:[{id:'vent',x:0,y:0,z:0,rate,remaining:8,heatPerUnit:79}]};
+  const sc={sources:[{x:2,y:0,z:0,treeId:'tree',stock:8,rate}],isTreeAvailable:()=>true};
+  const v=createLavaVents({...vc,engine}),s=createSapSources({...sc,engine});
+  assert.equal(v.step().inserted,rate);assert.equal(s.step().inserted,rate);
+  const stocks=[v.save(),s.save()],state=engine.save();
+  const restored=createLiquidEngine({...cfg,snapshot:JSON.parse(JSON.stringify(state))});
+  const v2=createLavaVents({...vc,engine:restored,snapshot:stocks[0]});
+  const s2=createSapSources({...sc,engine:restored,snapshot:stocks[1]});
+  assert.deepEqual(v2.save(),stocks[0]);assert.deepEqual(s2.save(),stocks[1]);
+  for(let j=0;j<8;j++){
+    assert.deepEqual(v.step(),v2.step());assert.deepEqual(s.step(),s2.step());assert.deepEqual(engine.save(),restored.save());
+  }
+  assert.equal(engine.getCell(0,0,0).units,8);
+  assert.equal(engine.getCell(0,0,0).quantities['lava-heat'],632);
+  assert.equal(engine.getCell(2,0,0).units,8);
+  const co={...cfg,canCure:()=>true,enabled:true,dwellVisits:3},to={...cfg,canCool:()=>true};
+  const c=createSapCuring({...co,engine});c.track(2,0,0);
+  assert.equal(c.step().proposals.length,0);
+  const t=createLavaThermalScheduler({...to,engine});t.track(0,0,0);
+  const cs=c.save(),ts=t.save();
+  const c2=createSapCuring({...co,engine:restored,snapshot:cs}),t2=createLavaThermalScheduler({...to,engine:restored,snapshot:ts});
+  assert.deepEqual(c2.save(),cs);assert.deepEqual(t2.save(),ts);
+  assert.deepEqual(t.step(),t2.step());assert.deepEqual(c.step(),c2.step());
+  const p=c.step().proposals[0],p2=c2.step().proposals[0];
+  assert.ok(c.isReady(p)&&c2.isReady(p2));
+  const adapter=createSapSolidification({createLiquidEngine,...cfg,canPlaceAmber:()=>true,enabled:true});
+  const x=adapter.stage({engine,curing:c,proposal:p,solid:{version:1,cells:[]},revision:1});
+  const y=adapter.stage({engine:restored,curing:c2,proposal:p2,solid:{version:1,cells:[]},revision:1});
+  assert.deepEqual(x,y);assert.equal(x.solid.cells[0].units,8);
+  assert.equal(engine.getCell(2,0,0).units,8);
+});
