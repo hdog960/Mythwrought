@@ -18,7 +18,7 @@ const continuousPyramid = process.argv.includes('--continuous-pyramid');
 const largePyramid = continuousPyramid || process.argv.includes('--large-pyramid');
 const distantPyramid = process.argv.includes('--distant-pyramid');
 assert.ok(!largePyramid || physicsRelease, 'Use --physics-release for the large pyramid');
-assert.ok(!distantPyramid || largePyramid && !continuousPyramid, 'Use --large-pyramid for the 63-block distant view');
+assert.ok(!distantPyramid || largePyramid, 'Select a large pyramid for the distant view');
 assert.ok(!approachVistas || physicsRelease && process.env.ASCENSION_SOURCE,
   'Use --physics-release and set ASCENSION_SOURCE for low approach views');
 const gameRevision = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
@@ -105,7 +105,7 @@ let sandsDistantEnabled = false;
 Object.defineProperty(sandsTour.world, 'sandsDistantVista', { value: {
   use(player){
     const distance = Math.hypot(player.x - ${large?.site.x}, player.z - ${large?.site.z});
-    return sandsDistantEnabled && player.feet >= 3 && distance >= 32 && distance <= 88;
+    return sandsDistantEnabled && player.feet >= 3 && distance >= 32 && distance <= ${continuousPyramid ? 120 : 88};
   },
   packed: sandsDistantPacket, ranges: ${JSON.stringify(distant?.ranges)}
 }});
@@ -247,19 +247,23 @@ try {
     assert.equal(withVista.upperOwners, without.upperOwners);
     assert.equal(withVista.upperBytes, without.upperBytes);
     assert.deepEqual(withVista.nearKeys, without.nearKeys);
-    await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, 0), heading);
-    const forward = await walk('w', intermediate, 1);
-    const closer = await view('distant-closer', null, { yaw, pitch });
-    assert.ok(closer.distant.landmarkVertices > 0 && closer.distant.landmarkVertices !== withVista.distant.landmarkVertices);
-    assert.ok(closer.distant.bytes <= distant.maxBytes);
-    assert.notDeepEqual(closer.nearKeys, withVista.nearKeys);
-    await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, 0), heading);
-    const reverse = await walk('s', camera, -1);
+    let crossing;
+    if (intermediate) {
+      await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, 0), heading);
+      const forward = await walk('w', intermediate, 1);
+      const closer = await view('distant-closer', null, { yaw, pitch });
+      assert.ok(closer.distant.landmarkVertices > 0 && closer.distant.landmarkVertices !== withVista.distant.landmarkVertices);
+      assert.ok(closer.distant.bytes <= distant.maxBytes);
+      assert.notDeepEqual(closer.nearKeys, withVista.nearKeys);
+      await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, 0), heading);
+      const reverse = await walk('s', camera, -1);
+      crossing = { intermediate, closer, forward, reverse };
+    }
     await page.evaluate(() => window.__mythwroughtTest.sandsDistantEnabled(false));
     const returned = await view('distant-return', camera, { yaw, pitch });
     assert.deepEqual(returned.distant, without.distant);
     assert.deepEqual(returned.nearKeys, without.nearKeys);
-    distantProof = { camera, intermediate, without, withVista, closer, returned, forward, reverse, cached: distant.stats,
+    distantProof = { camera, without, withVista, returned, ...crossing, cached: distant.stats,
       packetSha256: sha(distant.packed), sourceSha256: distant.sourceSha256, injectedSha256: sha(distant.injected) };
   }
   for (const [index, scene] of (distant ? [] : scenes).entries()) {
@@ -303,25 +307,28 @@ async function prepareDistantVista() {
   const { x, z } = large.site, { maxY } = large;
   const baseline = new P.FourRegionWorld(seed, large.baseProfile), baseSave = JSON.stringify(baseline.save());
   let camera;
-  for (const dx of [-64, -62, -66, -60, -68]) {
-    for (const dz of [0, -3, 3, -6, 6, -9, 9]) {
-      for (let feet = 17; feet >= 5; feet--) {
-        const a = x + dx, b = z + dz;
-        if (V.collides(large.world, a + .5, feet + .01, b + .5) || !V.collides(large.world, a + .5, feet - .02, b + .5)) continue;
-        camera = [a, feet, b];
-        break;
-      }
-      if (camera) break;
+  const offsets = continuousPyramid ? [[-88, -32], [0, -96], [96, 0], [-80, 0]] :
+    [-64, -62, -66, -60, -68].flatMap(dx => [0, -3, 3, -6, 6, -9, 9].map(dz => [dx, dz]));
+  for (const [dx, dz] of offsets) {
+    for (let feet = 17; feet >= 5; feet--) {
+      const a = x + dx, b = z + dz;
+      if (V.collides(large.world, a + .5, feet + .01, b + .5) || !V.collides(large.world, a + .5, feet - .02, b + .5)) continue;
+      camera = [a, feet, b];
+      break;
     }
     if (camera) break;
   }
   assert.ok(camera, 'No supported distant pyramid vista');
   const [a, feet, b] = camera, eye = [a + .5, feet + 1.55, b + .5];
-  const intermediate = [x - 47, 11, z];
-  assert.ok(!V.collides(large.world, intermediate[0] + .5, intermediate[1] + .01, b + .5));
-  assert.ok(V.collides(large.world, intermediate[0] + .5, intermediate[1] - .02, b + .5));
+  const intermediate = continuousPyramid ? null : [x - 47, 11, z];
+  if (intermediate) {
+    assert.ok(!V.collides(large.world, intermediate[0] + .5, intermediate[1] + .01, b + .5));
+    assert.ok(V.collides(large.world, intermediate[0] + .5, intermediate[1] - .02, b + .5));
+  }
   const yaw = Math.atan2(x - a, z - b), pitch = Math.atan2((maxY + feet) / 2 - eye[1], Math.hypot(x - a, z - b));
-  const vista = createP0FastVista(baseline, large.world, [large.site], { eye, snapshotCurrent: () => baseline.edits.size === 0 });
+  const module = continuousPyramid ? { ...large.site, maxY } : large.site;
+  const vista = createP0FastVista(baseline, large.world, [module], { eye, snapshotCurrent: () => baseline.edits.size === 0,
+    ...(continuousPyramid ? { ground: false, monumentMaterial: 261, baseCells: large.cells.filter(([, y]) => y < large.floor) } : {}) });
   const packed = Buffer.from(vista.copyVertices().buffer);
   assert.equal(JSON.stringify(baseline.save()), baseSave);
   const source = await readFile(resolve(root, 'src/veilreach/distance.mjs'), 'utf8');

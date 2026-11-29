@@ -17,11 +17,13 @@ function collectMonuments(world,view,modules){
  if(!Array.isArray(modules)||modules.length>3)throw Error('Invalid far envelope');
  const tops=new Map(),rows=[],pos=(x,z)=>x+','+z;
  for(const m of modules){
-  if(![m.x,m.z,m.size,m.height].every(Number.isSafeInteger)||m.size<15||m.size>63||m.size%2!==1||m.height>54)throw Error('Invalid far module');
+  const large=m.size===111&&m.height===90&&Number.isSafeInteger(m.maxY)&&m.maxY<=147;
+  if(![m.x,m.z,m.size,m.height].every(Number.isSafeInteger)||m.size<15||m.size%2!==1||
+    (!large&&(m.size>63||m.height>54)))throw Error('Invalid far module');
   const r=(m.size-1)/2;
   for(let z=m.z-r;z<=m.z+r;z++)for(let x=m.x-r;x<=m.x+r;x++){
    let top=-1;
-   for(let y=17+m.height;y>=0;y--)if(world.get(x,y,z)===BLOCK.AIR&&view.get(x,y,z)!==BLOCK.AIR){top=y;break;}
+   for(let y=large?m.maxY:17+m.height;y>=0;y--)if(world.get(x,y,z)===BLOCK.AIR&&view.get(x,y,z)!==BLOCK.AIR){top=y;break;}
    tops.set(pos(x,z),top);
   }
  }
@@ -43,14 +45,25 @@ function collectMonuments(world,view,modules){
  }
  return rows;
 }
-function collect(world,view,modules,eye){
+function collect(world,view,modules,eye,ground,baseCells){
   if(!Array.isArray(eye)||eye.length!==3||!eye.every(Number.isFinite))throw Error('Invalid vista request');
-  const rows=collectMonuments(world,view,modules),monumentFaces=rows.length;
+  const rows=collectMonuments(world,view,modules),shellFaces=rows.length;
+  for(const [x,y,z,id] of baseCells){
+    if(![x,y,z,id].every(Number.isSafeInteger)||y>=20||world.get(x,y,z)!==BLOCK.AIR||view.get(x,y,z)!==id)
+      throw Error('Invalid far foundation cell');
+    for(const [d,[dx,dy,dz]] of dirs.entries()){
+      if(view.get(x+dx,y+dy,z+dz)!==BLOCK.AIR)continue;
+      const p=d===0?x+1:d===1?x:d===2?y+1:d===3?z+1:z,row=d===2?z:y,a=d<2?z:x;
+      rows.push({kind:0,id:3,d,p,row,a,b:a+1});
+    }
+  }
+  const monumentFaces=rows.length,foundationFaces=monumentFaces-shellFaces;
   const caps=new Map();
   const bounds={minX:Math.min(Math.floor(eye[0])-8,...modules.map(m=>m.x-(m.size-1)/2-12)),
     maxX:Math.max(Math.floor(eye[0])+8,...modules.map(m=>m.x+(m.size-1)/2+12)),
     minZ:Math.min(Math.floor(eye[2])-8,...modules.map(m=>m.z-(m.size-1)/2-12)),
     maxZ:Math.max(Math.floor(eye[2])+8,...modules.map(m=>m.z+(m.size-1)/2+12))};
+  if(!ground)return {rows,bounds,groundFaces:0,monumentFaces,foundationFaces};
   if((bounds.maxX-bounds.minX+3)*(bounds.maxZ-bounds.minZ+3)>20000)throw Error('Ground vista envelope cap');
   const pos=(x,z)=>x+','+z;
   for(let z=bounds.minZ-1;z<=bounds.maxZ+1;z++)for(let x=bounds.minX-1;x<=bounds.maxX+1;x++){
@@ -75,16 +88,18 @@ function collect(world,view,modules,eye){
       }
     }
   }
-  return {rows,bounds,groundFaces,monumentFaces};
+  return {rows,bounds,groundFaces,monumentFaces,foundationFaces};
 }
 const owner=(x,y,z)=>[Math.floor(x/16),Math.floor(z/16),y<=19?0:1+Math.floor((y-20)/16)].join(',');
 function coords(r,a){
   const {d,p,row}=r;
   return d<2?[p-(d===0?1:0),row,a]:d===2?[a,p-1,row]:[a,row,p-(d===3?1:0)];
 }
-export function createP0FastVista(world,view,modules,{eye,snapshotCurrent}={}){
+export function createP0FastVista(world,view,modules,{eye,snapshotCurrent,ground=true,monumentMaterial=3,baseCells=[]}={}){
   if(typeof snapshotCurrent!=='function'||snapshotCurrent()!==true)throw Error('Detached source revision required');
-  const t=performance.now(),data=collect(world,view,modules,eye),byOwner=new Map();
+  if(monumentMaterial!==3&&!Object.hasOwn(palette,monumentMaterial))throw Error('Unknown far monument material');
+  if(!Array.isArray(baseCells)||baseCells.length>10000)throw Error('Far foundation cell cap');
+  const t=performance.now(),data=collect(world,view,modules,eye,ground,baseCells),byOwner=new Map();
   let units=0;
   for(const r of data.rows)for(let a=r.a;a<r.b;a++){
     const k=owner(...coords(r,a));
@@ -97,7 +112,7 @@ export function createP0FastVista(world,view,modules,{eye,snapshotCurrent}={}){
   for(const [k,rows] of [...byOwner].sort((a,b)=>a[0].localeCompare(b[0]))){
     const rects=p0CompressPlanes(rows),start=count;
     for(const r of rects){
-      const rgb=r.kind===0?stone[r.d]:(palette[r.id]??palette[3]).map(v=>v*shades[r.d]);
+      const rgb=r.kind===0&&monumentMaterial===3?stone[r.d]:(palette[r.kind===0?monumentMaterial:r.id]??palette[3]).map(v=>v*shades[r.d]);
       records.push(r.kind*5+r.d,r.p,r.row,...rgb,r.a,r.b,r.end);count++;
     }
     ranges.push(Object.freeze({key:k,start,count:count-start,faces:rows.length}));
@@ -105,7 +120,8 @@ export function createP0FastVista(world,view,modules,{eye,snapshotCurrent}={}){
   const packed=new Float32Array(records);
   if(packed.byteLength>P0_FAR_MAX_BYTES)throw Error('Fixed far cache exceeds 512KiB');
   if(snapshotCurrent()!==true)throw Error('Stale detached source');
-  const stats=Object.freeze({units,owners:ranges.length,records:count,bytes:packed.byteLength,groundFaces:data.groundFaces,monumentFaces:data.monumentFaces,buildMs:performance.now()-t});
+  const stats=Object.freeze({units,owners:ranges.length,records:count,bytes:packed.byteLength,groundFaces:data.groundFaces,
+    monumentFaces:data.monumentFaces,...(data.foundationFaces?{foundationFaces:data.foundationFaces}:{}),buildMs:performance.now()-t});
   const assertCurrent=()=>{if(snapshotCurrent()!==true)throw Error('Stale detached source');};
   return Object.freeze({stats,bounds:Object.freeze(data.bounds),ranges:Object.freeze(ranges),
     copyVertices(){assertCurrent();return packed.slice();},

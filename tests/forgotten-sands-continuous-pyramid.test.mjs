@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { prepareP0ContinuousPyramid } from '../src/manual-biomes/forgotten-sands-continuous-pyramid.mjs';
+import { createP0FastVista } from '../src/manual-biomes/forgotten-sands-fast-vista.mjs';
 
 const root = process.env.UNIFIED_GAME_SOURCE;
 assert.ok(root, 'Set UNIFIED_GAME_SOURCE to the pinned Physics release');
@@ -56,8 +57,16 @@ test('the released 111-block site has a continuous shell, rooted piers and a two
     }
   }
   assert.equal(above.size, 0, 'Every upper cell must join the continuous plinth');
+  const distance = createP0FastVista(baseline, world, [{ ...site, maxY }], { eye: [site.x - 95.5, 8.55, site.z + .5],
+    snapshotCurrent: () => baseline.edits.size === 0, ground: false, monumentMaterial: sandstone,
+    baseCells: cells.filter(([, y]) => y < floor) });
+  assert.equal(distance.stats.groundFaces, 0);
+  assert.equal(distance.stats.monumentFaces - distance.stats.foundationFaces, 36496);
+  assert.ok(distance.stats.foundationFaces > 1000);
+  const rectangles = distance.copyVertices();
+  assert.ok(rectangles.some((value, index) => index % 9 === 1 && value === maxY + 1 && rectangles[index - 1] === 2));
   assert.equal(JSON.stringify(baseline.save()), originalSave);
   assert.throws(() => world.save(), /read-only/);
   console.log('P0 CONTINUOUS ' + JSON.stringify({ site, cells: cells.length, slabs, inheritedCells, supports: supports.length,
-    maxY, movement, sha256: createHash('sha256').update(JSON.stringify(cells)).digest('hex') }));
+    maxY, movement, distance: distance.stats.records, sha256: createHash('sha256').update(JSON.stringify(cells)).digest('hex') }));
 });
