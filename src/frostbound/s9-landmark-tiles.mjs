@@ -13,6 +13,7 @@ import { surveyBrokenCrown } from './s7-broken-crown.mjs';
 import { surveyEverfrozenFalls } from './s5-everfrozen-falls.mjs';
 import { surveyMammothGraveyard } from './s6-mammoth-graveyard.mjs';
 import { surveyFrostboundGateway } from './s7-frostbound-gateway.mjs';
+import { surveyGiantsStairway } from './s7-giants-stairway.mjs';
 import { frozenLeviathanWeight, surveyFrozenLeviathan } from './s8-frozen-leviathan.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
@@ -36,6 +37,8 @@ const mammothCatalog = [...fallsCatalog,
   { name: 'Mammoth Graveyard', weight: whiteExpanseWeight, survey: surveyMammothGraveyard, variants: turns }];
 const gatewayCatalog = [...mammothCatalog,
   { name: 'Frostbound Gateway', weight: glacierlandsWeight, survey: surveyFrostboundGateway, variants: turns }];
+const leviathanCatalog = [...gatewayCatalog,
+  { name: 'Frozen Leviathan', weight: frozenLeviathanWeight, survey: surveyFrozenLeviathan, variants: turns }];
 const catalogs = new Map([
   [2, catalog],
   [3, extended],
@@ -44,8 +47,9 @@ const catalogs = new Map([
   [6, fallsCatalog],
   [7, mammothCatalog],
   [8, gatewayCatalog],
-  [9, [...gatewayCatalog,
-    { name: 'Frozen Leviathan', weight: frozenLeviathanWeight, survey: surveyFrozenLeviathan, variants: turns }]]
+  [9, leviathanCatalog],
+  [10, [...leviathanCatalog,
+    { name: "Giant's Stairway", weight: glacierlandsWeight, survey: surveyGiantsStairway, variants: turns }]]
 ]);
 
 function tileHash(seed, x, z) {

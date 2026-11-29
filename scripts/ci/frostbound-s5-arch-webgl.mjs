@@ -19,6 +19,7 @@ import { surveyEverfrozenFalls } from '../../src/frostbound/s5-everfrozen-falls.
 import { surveyMammothGraveyard } from '../../src/frostbound/s6-mammoth-graveyard.mjs';
 import { surveyFrostboundGateway } from '../../src/frostbound/s7-frostbound-gateway.mjs';
 import { surveyFrozenLeviathan } from '../../src/frostbound/s8-frozen-leviathan.mjs';
+import { surveyGiantsStairway } from '../../src/frostbound/s7-giants-stairway.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -55,7 +56,9 @@ const fixtures = [
   { flags: ['--frostbound-gateway'], mode: 'frostbound-gateway', file: 's7-frostbound-gateway', directory: 's7-frostbound-gateway',
     survey: surveyFrostboundGateway, params: [{ x: -152, z: 346, turn: 1 }], count: 54, alongZ: true, id: 275, target: p => p.crest },
   { flags: ['--frozen-leviathan'], mode: 'frozen-leviathan', file: 's8-frozen-leviathan', directory: 's8-frozen-leviathan',
-    survey: surveyFrozenLeviathan, params: [{ x: -138, z: 341, turn: 0 }], count: 533, id: 275, target: p => p.crest }
+    survey: surveyFrozenLeviathan, params: [{ x: -138, z: 341, turn: 0 }], count: 533, id: 275, target: p => p.crest },
+  { flags: ['--giants-stairway'], mode: 'giants-stairway', file: 's7-giants-stairway', directory: 's7-giants-stairway',
+    survey: surveyGiantsStairway, params: [{ x: 2350, z: 1990, turn: 3 }], count: 33, alongZ: true, id: 275, target: p => p.crest }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -69,12 +72,16 @@ const grove = mode === 'frostfather-grove', broken = mode === 'broken-crown', fa
 const mammoth = mode === 'mammoth-graveyard';
 const gateway = mode === 'frostbound-gateway';
 const leviathan = mode === 'frozen-leviathan';
+const stairway = mode === 'giants-stairway';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
 const formation = fixture.survey(terrain, ...fixture.params);
 assert.equal(formation?.cells.length, fixture.count);
 const start = formation.route[bridge ? 1 : 0], endPoint = formation.route.at(-1);
+const walkAxis = alongZ ? 2 : 0;
+const direction = Math.sign(endPoint[walkAxis] - start[walkAxis]);
+const heading = alongZ ? direction === 1 ? 0 : Math.PI : direction * Math.PI / 2;
 const targetCell = fixture.target(formation);
 const game = await readFile(resolve(root, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
@@ -135,13 +142,13 @@ try {
   await page.goto('http://127.0.0.1:' + server.address().port + '/?' + mode + '=1');
   await page.waitForFunction(() => window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady, null, { timeout: 30000 });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
-  const fence = await page.evaluate(({ start, bridge, worldwyrm, alongZ }) => {
+  const fence = await page.evaluate(({ start, heading, pitch }) => {
     const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
     const frame = Number(canvas.dataset.renderedFrames ?? 0);
     api.teleportCave(...start);
-    api.setOrientation(alongZ ? 0 : Math.PI / 2, bridge ? -.20 : worldwyrm ? .38 : alongZ ? .28 : .09);
+    api.setOrientation(heading, pitch);
     return frame;
-  }, { start, bridge, worldwyrm, alongZ });
+  }, { start, heading, pitch: bridge ? -.20 : worldwyrm ? .38 : alongZ ? .28 : .09 });
   const ready = await page.waitForFunction(({ start: [x, , z], fence }) => {
     const d = document.querySelector('#scene').dataset, center = Math.floor(x / 16) + ',' + Math.floor(z / 16);
     return (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|')) &&
@@ -155,11 +162,11 @@ try {
   async function walk(key, target, feet, returning = false) {
     await page.keyboard.down(key);
     try {
-      const result = await page.waitForFunction(({ target, feet, returning, alongZ }) => {
+      const result = await page.waitForFunction(({ target, feet, returning, alongZ, direction }) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         const along = alongZ ? pose.z : pose.x;
-        return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (returning ? along <= target : along >= target);
-      }, { target, feet, returning, alongZ }, { timeout: alongZ || worldwyrm || grove || leviathan ? 75000 : 20000, polling: 'raf' });
+        return (alongZ || pose.onGround && Math.abs(pose.feet - feet) < .12) && (along - target) * direction * (returning ? -1 : 1) >= 0;
+      }, { target, feet, returning, alongZ, direction }, { timeout: alongZ || worldwyrm || grove || leviathan ? 75000 : 20000, polling: 'raf' });
       await result.dispose();
     } catch (error) {
       throw new Error('Glacier walk stopped at ' + JSON.stringify(await pose()) +
@@ -181,9 +188,9 @@ try {
     await walk('w', targetCell[2] + .4, formation.origin[1] + 1);
     deckSha256 = digest(await page.screenshot({ path: resolve(out, 'deck.png') }));
   }
-  const end = await walk('w', alongZ ? endPoint[2] + .4 : stones || worldwyrm || grove || leviathan ? endPoint[0] + .36 : before.x + 8.6,
-    endPoint[1]);
-  const returned = await walk('s', alongZ ? before.z - .02 : before.x + .35, start[1], true);
+  const end = await walk('w', alongZ ? endPoint[2] + .5 - .1 * direction :
+    stones || worldwyrm || grove || leviathan ? endPoint[0] + .36 : before.x + 8.6, endPoint[1]);
+  const returned = await walk('s', alongZ ? before.z - .02 * direction : before.x + .35, start[1], true);
   assert.ok(Math.abs(end.feet - endPoint[1]) < .12 && Math.abs(returned.feet - start[1]) < .12);
   const state = await page.evaluate(point => {
     const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
@@ -202,6 +209,25 @@ try {
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let stairwayProof;
+  if (stairway) {
+    const camera = formation.route[13];
+    await page.evaluate(({ camera, target }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(...target);
+    }, { camera, target: targetCell });
+    const settled = await page.waitForFunction(key => {
+      const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+      return api.m5ObservedPose().onGround && d.targetBlock === key && d.loadedChunks === '25' && d.pendingChunks === '0';
+    }, targetCell.join(','), { timeout: 45000 });
+    await settled.dispose();
+    const ids = await page.evaluate(points => points.map(point => window.__mythwroughtTest.block(...point)), formation.crests);
+    assert.deepEqual(ids, [275, 275]);
+    assert.equal(await page.evaluate(() => document.querySelector('#scene').getContext('webgl2').getError()), 0);
+    stairwayProof = { camera, ids, rise: formation.rise, treads: formation.addedTreads,
+      sha256: digest(await page.screenshot({ path: resolve(out, 'upper-stairway.png') })) };
+  }
   let leviathanProof;
   if (leviathan) {
     const camera = formation.route[10], [x, floor, z] = formation.origin;
@@ -381,7 +407,7 @@ try {
   assert.deepEqual(errors, []);
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
-    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof, edits };
+    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, leviathanProof, stairwayProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();

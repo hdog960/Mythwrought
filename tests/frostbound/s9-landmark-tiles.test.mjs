@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 10 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 11 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -282,4 +282,30 @@ test('the Frozen Leviathan atlas places whole silhouettes with open signed-seed 
     observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
   }
   console.log('FROZEN LEVIATHAN ATLAS ' + JSON.stringify(observations));
+});
+
+test('the Giant’s Stairway atlas resumes a capped tile survey and retains both native banks', () => {
+  const seed = 179, tx = 18, tz = 15;
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 10 });
+  const world = new FrostboundSixRegionsCandidate(seed);
+  const first = survey(world, tx, tz, 13, atlas);
+  const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+  assert.equal(first.state, 'admitted');
+  assert.equal(first.family, "Giant's Stairway");
+  assert.match(first.identity, /^frostbound-landmark-tile-v10:/);
+  assert.equal(first.identity, replay.identity);
+  assert.equal(first.probes, 634);
+  assert.equal(replay.probes, first.probes);
+  assert.deepEqual(first.formation.origin, [2350, 8, 1990]);
+  assert.deepEqual(first.formation, replay.formation);
+  assert.deepEqual(first.walk, { forward: 228, reverse: 228 });
+  assert.deepEqual(first.walk, replay.walk);
+  for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+    assert.equal(Math.floor(x / 128), tx);
+    assert.equal(Math.floor(z / 128), tz);
+  }
+  const pending = atlas(world, tx, tz, { limit: 1 });
+  assert.ok(pending.cursor);
+  assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 9, cursor: pending.cursor }), /Stale/);
+  console.log('GIANT STAIRWAY ATLAS ' + JSON.stringify({ seed, tile: [tx, tz], probes: first.probes, walk: first.walk }));
 });
