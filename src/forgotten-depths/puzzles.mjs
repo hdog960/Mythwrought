@@ -16,11 +16,25 @@ export function initialPuzzleState(spec){return Object.freeze({id:spec.id,step:0
 
 function clearPuzzleSight(body,target,read,allowTarget=false){
  // Match the original voxel AABB's 1e-5 vertical contact tolerance; never snap the actor or the sight ray.
- // Sample the short eye-height segment, including the actor's feet/head cells.
+ // Traverse the short eye-height segment, including the actor's feet/head cells.
  if(read(Math.floor(body[0]),Math.floor(body[1]+1e-5),Math.floor(body[2]))!==0||read(Math.floor(body[0]),Math.floor(body[1]+1e-5)+1,Math.floor(body[2]))!==0)return false;
  const start=[body[0],body[1]+1.4,body[2]],end=[target[0]+.5,target[1]+1.4,target[2]+.5],n=Math.max(1,Math.ceil(Math.hypot(...end.map((x,i)=>x-start[i]))*8));
  if(n>48)return false;
- for(let i=0;i<=n;i++){const p=start.map((x,j)=>Math.floor(x+(end[j]-x)*i/n));if(read(...p)!==0)return false;}
+ // Visit every positive-length voxel interval; fixed-distance sampling can skip
+ // a narrow corner crossing even when both endpoints and actor bounds are clear.
+ const cuts=[0,1],delta=end.map((x,i)=>x-start[i]);
+ for(let j=0;j<3;j++){
+  if(delta[j]===0)continue;
+  for(let plane=Math.floor(Math.min(start[j],end[j]))+1;plane<Math.max(start[j],end[j]);plane++){
+   const t=(plane-start[j])/delta[j];if(t>0&&t<1)cuts.push(t);
+  }
+ }
+ cuts.sort((a,b)=>a-b);
+ const clearAt=t=>read(...start.map((x,j)=>Math.floor(x+delta[j]*t)))===0;
+ for(let i=0;i<cuts.length;i++){
+  if(!clearAt(cuts[i]))return false;
+  if(i>0&&cuts[i]>cuts[i-1]&&!clearAt((cuts[i]+cuts[i-1])/2))return false;
+ }
  return allowTarget||read(...target)===0;
 }
 export function applyPuzzle(spec,state,event,readCell){
