@@ -247,7 +247,7 @@ export function inspectRetainedDeckCandidate({capture=null,profile=null,joinAir=
    out.push(n);
   }return out;
  };
- let joinedReplay=null;
+ let joinedReplay=null,joinedRoute=null;
  if(socketReplay?.ok&&interlayerReplay?.ok){
   const stationKey=p=>key(p.x,p.feet,p.z);
   const from=stationKey(c.interlayer.joined.at(-1)),to=stationKey(c.socket.joined[0]);
@@ -267,20 +267,22 @@ export function inspectRetainedDeckCandidate({capture=null,profile=null,joinAir=
     const [x,feet,z]=xyz(at);bridge.push({x,feet,z});
    }
    bridge.reverse();
-   joinedReplay={bridge,...replayExact([...c.interlayer.joined,...bridge,...c.socket.joined.slice(Number(from===to))])};
+   joinedRoute=[...c.interlayer.joined,...bridge,...c.socket.joined.slice(Number(from===to))];
+   joinedReplay={bridge,...replayExact(joinedRoute)};
   }else joinedReplay={ok:false,reason:'NO_SUPPORTED_HUB_JUNCTION'};
  }
  const walk=components(feet,adjacent),start=key(-628,-30,-2162);
  check(feet.has(start),'PREVIOUSLY_QUALIFIED_CAMERA_LOST');
  const parent=new Map([[start,null]]),distance=new Map([[start,0]]),queue=[start];
  for(let i=0;i<queue.length;i++)for(const n of adjacent(queue[i]))if(!parent.has(n)){parent.set(n,queue[i]);distance.set(n,distance.get(queue[i])+1);queue.push(n);}
- const routes=[],plan=planUnderworldRegion(original.seed,-3,-9);
+ const routes=[],routePaths=new Map(),plan=planUnderworldRegion(original.seed,-3,-9);
  const replay=(label,target)=>{
   if(!target){routes.push({label,ok:false,reason:'NO_REACHABLE_SUPPORTED_TARGET'});return;}
   const path=[];for(let at=target;at!==null;at=parent.get(at))path.push(at);
   path.reverse();
   if(path.length>256){routes.push({label,ok:false,reason:'NATIVE_REPLAY_STATION_CAP',stations:path.length});return;}
   const points=path.map(c=>{const [x,feet,z]=xyz(c);return {x,feet,z};});
+  routePaths.set(label,points);
   let forward,reverse;
   try{forward=traverseRetainedDescent(view,points);reverse=traverseRetainedDescent(view,[...points].reverse());}
   catch(e){routes.push({label,target,ok:false,reason:String(e),stations:points.length});return;}
@@ -355,7 +357,7 @@ export function inspectRetainedDeckCandidate({capture=null,profile=null,joinAir=
  }
  // Export the exact projection only to the detached native measurement
  // callback, never a live generator or a writable source.
- if(inspectProjection)inspectProjection({view,rows,future,owners,original,projectedAt});
+ if(inspectProjection)inspectProjection({view,rows,future,owners,original,projectedAt,joinedRoute,routePaths});
  const floorReadback=[...floorValues].every(([c,id])=>projectedAt(...xyz(c))===id);
  check(floorReadback,'RETAINED_DECK_READBACK_FAILED');
  check(JSON.stringify(original.save())===p.initial,'SOURCE_SAVE_MUTATED');

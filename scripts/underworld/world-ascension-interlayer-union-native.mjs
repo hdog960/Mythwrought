@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { editAffectedChunks } from '../../src/chunks.mjs';
 import { depthMeshKey, verticalEditSections } from '../../src/depth.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
@@ -11,6 +13,8 @@ import { EXACT_STAIR_HALL_PROFILE } from '../../src/living-underworld/grade-hall
 import { GALLERY_CONSTRUCTION_LIMITS as limits } from '../../src/living-underworld/physical-gallery-construction.mjs';
 import { captureRetainedDeckSource, inspectRetainedDeckCandidate } from '../../src/living-underworld/retained-deck-combined-candidate.mjs';
 import { meshReadOnlySharedBatch } from '../../src/living-underworld/shared-native-mesh-snapshot.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { auditCandidateDepthFaces, depthPlannerSha256, openCandidateDepthProjection, physicsSourceRevision } from './ascension-depth-projection.mjs';
 
 const extraOwners = [];
 for (let cx = -41; cx <= -39; cx++) {
@@ -30,10 +34,11 @@ let projection;
 const profile = EXACT_STAIR_HALL_PROFILE;
 assert.throws(() => inspectRetainedDeckCandidate({ capture: { ...capture, interlayer: null }, profile }), /HALL_REQUIRES_BOTH_STAIRWAYS/);
 const result = inspectRetainedDeckCandidate({ capture, profile, joinAir: true, inspectProjection: value => { projection = value; } });
-const workingSet = auditGalleryEngineWorkingSet(result.rows.map(row => {
+const geometry = result.rows.map(row => {
   const [cx, cz, section] = row.key.split(',').map(Number);
   return { key: row.key, cx, cz, section, cuts: row.combinedCuts, faces: row.combinedGrowth };
-}));
+});
+const workingSet = auditGalleryEngineWorkingSet(geometry);
 const owners = new Map(result.rows.map(row => [row.key, row]));
 const { staged: keys, edit } = workingSet.peakEdit;
 assert.ok(keys.every(key => owners.has(key)), 'Peak edit must be inside the captured owner union');
@@ -122,6 +127,16 @@ const budgetPassed = residentBudgetPassed && result.peakCost.withinLimits && res
 const output = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-interlayer-union');
 await mkdir(output, { recursive: true });
 const report = { ...result, workingSet, nativeBatch, editReuse, faceDelta, residentBudgetPassed, budgetPassed };
+if (process.argv.includes('--strict-cave-residency')) {
+  const release = process.env.UNIFIED_GAME_SOURCE, master = process.env.ASCENSION_SOURCE;
+  assert.ok(release && master, 'Set UNIFIED_GAME_SOURCE and ASCENSION_SOURCE to the pinned checkouts');
+  assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: release, encoding: 'utf8' }).trim(), physicsSourceRevision);
+  const planner = await readFile(resolve(master, 'scripts/world-ascension/composition-depth-residency.mjs'), 'utf8');
+  const projection = await openCandidateDepthProjection(release, planner);
+  report.cappedDepthResidency = { plannerSha256: depthPlannerSha256, release: physicsSourceRevision,
+    ...auditCandidateDepthFaces(geometry, projection, limits) };
+  report.releasedRoutes = await verifyReleasedRoutes(release);
+}
 if (process.argv.includes('--with-geology-native')) {
   const { qualifyGalleryWallGeology } = await import('./world-ascension-gallery-geology-native.mjs');
   report.geology = qualifyGalleryWallGeology({ capture, projection, owners });
@@ -239,3 +254,33 @@ assert.equal(result.floorReadback, true);
 assert.equal(residentBudgetPassed, true);
 assert.equal(result.constructionAdmission, false);
 assert.equal(JSON.stringify(capture.original.save()), capture.p.initial);
+
+async function verifyReleasedRoutes(root) {
+  const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
+  const [P, { VEILREACH_GENERATOR }, { collides }, { stepPlayer }, { Pack2LiveWorld }] = await Promise.all([
+    'manual-biomes/profile-world.mjs', 'environment-ground.mjs', 'voxel.mjs', 'physics.mjs', 'pack2-world.mjs'
+  ].map(load));
+  const seed = projection.original.seed;
+  const original = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR));
+  const originalSave = JSON.stringify(original.save());
+  for (const [key, id] of capture.halo) assert.equal(original.get(...key.split(',').map(Number)), id, key);
+  const get = (x, y, z) => projection.projectedAt(x, y, z);
+  const fixture = Object.create(original, {
+    get: { value: get }, naturalAndLandmarkBlock: { value: get }
+  });
+  const current = new Pack2LiveWorld(fixture);
+  const scoped = [
+    ['joined stairs and hall', projection.joinedRoute, 211],
+    ['western approach', projection.routePaths.get('phase48 52-station endpoint'), 52]
+  ];
+  const routes = scoped.map(([name, route, stations]) => {
+    assert.equal(route.length, stations);
+    const controller = { collides, stepPlayer };
+    const forward = traverseRetainedDescent(current, route, controller);
+    const reverse = traverseRetainedDescent(current, route.toReversed(), controller);
+    assert.ok(forward.ok && reverse.ok, name + ' ' + JSON.stringify({ forward, reverse }));
+    return { name, stations, forwardFrames: forward.frames, reverseFrames: reverse.frames };
+  });
+  assert.equal(JSON.stringify(original.save()), originalSave);
+  return { seed, sourceCells: capture.halo.size, routes, releaseSaveByteExact: true };
+}

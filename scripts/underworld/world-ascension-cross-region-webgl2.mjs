@@ -15,6 +15,7 @@ import { surveyChamberCrystalDiscovery } from '../../src/living-underworld/chamb
 import { constructRetainedRoofGalleryCohort, GALLERY_CONSTRUCTION_LIMITS as limits }
   from '../../src/living-underworld/physical-gallery-construction.mjs';
 import { actualGallerySectionCosts, engineWantedSections } from '../../src/living-underworld/gallery-streaming-working-set.mjs';
+import { openCandidateDepthProjection, physicsSourceRevision } from './ascension-depth-projection.mjs';
 
 const editMode = process.argv.includes('--swept-gallery-edit');
 const strictDepth = process.argv.includes('--strict-cave-residency');
@@ -22,7 +23,7 @@ assert.ok(!strictDepth || editMode, 'Use --swept-gallery-edit with --strict-cave
 const depthSource = strictDepth ? process.env.ASCENSION_SOURCE : null;
 assert.ok(!strictDepth || depthSource, 'Set ASCENSION_SOURCE to the World Ascension master checkpoint');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const release = editMode ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
+const release = editMode ? physicsSourceRevision : 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
 const root = resolve(process.env.UNIFIED_GAME_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
 const atmosphereMode = process.argv.includes('--atmosphere');
@@ -67,7 +68,7 @@ const [P, { VEILREACH_GENERATOR }] = await Promise.all(['manual-biomes/profile-w
 const depthAsset = '/__portal/composition-depth-residency.mjs';
 const depthPlanner = strictDepth ? await readFile(resolve(depthSource,
   'scripts/world-ascension/composition-depth-residency.mjs'), 'utf8') : null;
-const depthProjection = strictDepth ? await loadDepthProjection() : null;
+const depthProjection = strictDepth ? await openCandidateDepthProjection(root, depthPlanner) : null;
 const depthLimit = depthProjection?.limit ?? 27;
 const cappedRoutes = strictDepth ? [[30, 5, 14], [32, 69, 80], [28, 47, 58]].map(([index, first, last]) => {
   const { route } = roof.routes.find(row => row.index === index);
@@ -523,26 +524,4 @@ try {
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
-}
-
-async function loadDepthProjection() {
-  assert.equal(digest(depthPlanner), '3226656db5cea3879579d446a8e96eb8afcdb232d64401ae2764050b365d0da6');
-  const [{ chunkWindow }, { sectionWindow, sectionChunkRadius }, H] =
-    await Promise.all(['voxel.mjs', 'depth.mjs', 'world-height.mjs'].map(load));
-  const localized = depthPlanner.replace("'/src/world-height.mjs'", JSON.stringify(pathToFileURL(resolve(root, 'src/world-height.mjs')).href));
-  const { CAVE_RESIDENT_LIMIT, limitCompositionDepthWindow } = await import(
-    'data:text/javascript;base64,' + Buffer.from(localized).toString('base64'));
-  return {
-    limit: CAVE_RESIDENT_LIMIT,
-    owners(player) {
-      const sections = sectionWindow(player.feet, false);
-      const stock = sections.flatMap(section => chunkWindow(player.x, player.z, sectionChunkRadius(section, sections[0]))
-        .map(row => ({ ...row, section })));
-      return limitCompositionDepthWindow(player, stock).map(({ cx, cz, section }) => H.runtimeMeshKey(cx, cz, section));
-    },
-    bodyAndFloor(player) {
-      const floor = H.physicalRegionAt(Math.floor(player.x), Math.floor(player.feet - .02), Math.floor(player.z));
-      return [...(H.physicalBodyRegions(player) ?? []).map(({ key }) => key), floor.key];
-    }
-  };
 }
