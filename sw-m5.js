@@ -3,9 +3,23 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261128-physics-v1';
-const ASSET_RELEASE='20261128-physics-v1';
+const CACHE_NAME=CACHE_PREFIX+'20261129-polish-candidate-v1';
+const ASSET_RELEASE='20261129-polish-candidate-v1';
 const SOURCE_ASSETS=[
+  "./src/polish/ambience/cues.mjs",
+  "./src/polish/ambience/loops.mjs",
+  "./src/polish/camera/effects.mjs",
+  "./src/polish/immersion/panel.mjs",
+  "./src/polish/immersion/settings.mjs",
+  "./src/polish/live/host.mjs",
+  "./src/polish/particle/observations.mjs",
+  "./src/polish/particle/pool.mjs",
+  "./src/polish/particle/renderer.mjs",
+  "./src/polish/sound/bank.mjs",
+  "./src/polish/sound/bus.mjs",
+  "./src/polish/sound/events.mjs",
+  "./src/polish/sound/mixer.mjs",
+  "./src/polish/sky/lunar-shader.mjs",
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
   "./src/veilreach/distance.mjs",
