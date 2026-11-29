@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {VoxelWorld} from '../src/voxel.mjs';
+import {createLiveMobSession,mobSaveKey} from '../src/mobs/live-game.mjs';
+import {reviewLegacyRestoration} from '../src/age-of-arcana/restoration-review.mjs';
+test('MA3 original live-game status denies full health, disposed session and protected roster without writing',()=>{
+ const world=new VoxelWorld(179),entries=new Map();
+ let writes=0;
+ const storage={getItem:k=>entries.get(k)??null,setItem:(k,v)=>{writes++;entries.set(k,String(v));},removeItem:k=>{writes++;entries.delete(k);}};
+ const make=()=>createLiveMobSession({world,seed:179,storage,resident:()=>true,biomeAt:()=> 'plains',skyAt:()=>({light:.8,dayPhase:'day'}),caveAt:()=>({underground:false}),playerAt:()=>[0,10,0]});
+ const ctx={enabled:true,mode:'survival',writable:true,interrupted:false,inCombat:false,hostileEngagement:false,target:'self',worldId:'w',profileId:'p',generation:'legacy',attemptId:'a',now:1};
+ const before=JSON.stringify(world.save()),session=make();
+ const read=s=>reviewLegacyRestoration({readContext:()=>ctx,readStatus:()=>s.status()});
+ assert.equal(read(session).reason,'full-health');assert.equal(session.status().health,100);
+ session.dispose();assert.equal(read(session).reason,'health-unavailable');
+ entries.set(mobSaveKey(179),'corrupt-protected-roster');
+ const protectedSession=make();
+ assert.equal(read(protectedSession).reason,'health-unavailable');
+ assert.equal(entries.get(mobSaveKey(179)),'corrupt-protected-roster');
+ assert.equal(writes,0);assert.equal(JSON.stringify(world.save()),before);
+ protectedSession.dispose();
+});
