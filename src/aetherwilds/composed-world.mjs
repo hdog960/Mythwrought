@@ -1,4 +1,4 @@
-// Candidate revision 9. Uses original AW terrain, never an Overworld content generator.
+// Candidate revision 10. Uses original AW terrain, never an Overworld content generator.
 import {DIMENSION,BIOMES,BOUNDS} from './provider.mjs';
 import {regionalElevation,regionalCave,secondAerial,REGIONAL_FORMS} from './regional-geometry.mjs';
 import {extraElevation,thirdAerial,deepAnomaly,elderFlora} from './regional-content.mjs';
@@ -14,8 +14,8 @@ const hash3=(s,x,z,k)=>mix3(s^Math.imul(x,0x9e3779b1)^Math.imul(z,0x85ebca77)^k)
 const deepY=(s,i,j)=>-57+hash3(s,i,j,0x52)%25;
 const frozen=Object.freeze;
 export function createComposedWorld(base,{expandedMorphology=false}={}){
- const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:9,expandedMorphology:expandedMorphology===true});
- const cache=new Map(),treeCache=new Map(),deepCache=new Map();
+ const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:10,expandedMorphology:expandedMorphology===true});
+ const cache=new Map(),treeCache=new Map(),deepCache=new Map(),padCache=new Map();
  function surface(x,z){
   const k=x+','+z;if(cache.has(k))return cache.get(k);
   const p=base.surface(x,z),f=verdantLandform(seed,x,z);
@@ -60,6 +60,23 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
  }
  function deepRoute(i,j){const k=i+','+j;if(!deepCache.has(k)){if(deepCache.size>=64)deepCache.delete(deepCache.keys().next().value);const route=alternateAnomalyRoutes(seed,i,j).find(route=>!route.some(v=>{const f=ramp(v.x,v.z);return f&&v.y+3>=f.floor-20&&v.y-2<=f.floor+3;}));deepCache.set(k,route??null);}return deepCache.get(k);}
  function deepStep(x,z){return anomalyStair(deepRoute(Math.floor(x/128),Math.floor(z/128)),x,z);}
+ function endpointPads(i,j){
+ const key=i+','+j;if(padCache.has(key))return padCache.get(key);
+ const route=deepRoute(i,j),pads=[];
+ if(route)for(const v of [route[0],route.at(-1)]){
+  for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const x=v.x+dx,z=v.z+dz,y=v.y;
+   if(Math.floor(x/128)!==i||Math.floor(z/128)!==j||route.some(q=>q.x===x&&q.z===z))continue;
+   const f=ramp(x,z);if(f&&y+3>=f.floor-20&&y-2<=f.floor+3)continue;
+   const p=surface(x,z);
+   const isVoid=(yy)=>caveVoid(seed,x,yy,z,p.height)||regionalCave(seed,x,yy,z,p.biome,p.height)||deepAnomaly(seed,x,yy,z)||(expandedMorphology===true&&mountedCave9(seed,x,yy,z,p.height,base.surface));
+   // A landing must already open to a natural cave, never carve into an arbitrary solid wall.
+   if(!isVoid(y+1)||!isVoid(y+2))continue;
+   pads.push(frozen({x,y,z}));break;
+  }
+ }
+ if(padCache.size>=64)padCache.delete(padCache.keys().next().value);const value=frozen(pads);padCache.set(key,value);return value;
+ }
  function cell(x,y,z){
   if(!Number.isSafeInteger(y)||y<BOUNDS.minY||y>BOUNDS.maxY)throw RangeError('physical height');
   const p=surface(x,z),f=ramp(x,z);
@@ -70,6 +87,7 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
    if(!f.edge&&y>floor&&y<=floor+3)return 'aw:air';
   }
   const d=deepStep(x,z);if(d&&y>=d.y-2&&y<=d.y)return p.stone;if(d&&y>d.y&&y<=d.y+3)return 'aw:air';
+  const pad=y<-20&&y>-200?endpointPads(Math.floor(x/128),Math.floor(z/128)).find(q=>q.x===x&&q.z===z):null;if(pad&&y>=pad.y-2&&y<=pad.y)return p.stone;
   if(y>p.height)return aerial(x,y,z)??treeAt(x,y,z)??verdantFlora(seed,x,y,z,p)??extraFlora(seed,x,y,z,p)??elderFlora(seed,x,y,z,p)??moreFlora(seed,x,y,z,p)??flora8(seed,x,y,z,p)??flora9(seed,x,y,z,p)??'aw:air';
   if(y===BOUNDS.minY)return 'aw:deep-aetherstone';
   return (caveVoid(seed,x,y,z,p.height)||regionalCave(seed,x,y,z,p.biome,p.height)||deepAnomaly(seed,x,y,z)||(expandedMorphology===true&&mountedCave9(seed,x,y,z,p.height,base.surface)))?'aw:air':y===p.height?p.top:y>=p.height-3?'aw:subsoil':p.stone;
@@ -90,5 +108,5 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
   }
   throw Error('no clear composed arrival in bounded search');
  }
- return frozen({metadata,surface,cell,entrance,aerial,aerialSite,wonderSite,deepRoute,arrival});
+ return frozen({metadata,surface,cell,entrance,aerial,aerialSite,wonderSite,deepRoute,endpointPads,arrival});
 }

@@ -1,0 +1,2 @@
+# Session 09 endpoint improvement
+Revision10 adds supported pads only where neighboring original natural cave headroom already exists and the candidate does not intersect shallow ramps or deep stair columns; bounded cache and no persistent writes. {"checks":54778,"sites":167,"endpoints":334,"supported":334,"pads":334,"columns":26887,"unresolved":0}. Same expanded morphology seed/site fixture as revision9 (82/334 supported), not physical movement/flood qualification. Remaining unsupported endpoints explicitly retained as unresolved, not accepted. V8 transformed bodies only.
