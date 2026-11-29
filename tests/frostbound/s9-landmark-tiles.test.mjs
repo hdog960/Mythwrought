@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 8 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 9 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -225,4 +225,33 @@ test('the Mammoth Graveyard atlas replays three rooted skeletons on signed seeds
     observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
   }
   console.log('MAMMOTH GRAVEYARD ATLAS ' + JSON.stringify(observations));
+});
+
+test('the Frostbound Gateway atlas replays its glacial passage on signed seeds', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 8 });
+  const observations = [];
+  for (const [seed, tx, tz, origin, probes] of [[179, -10, 2, [-1197, 9, 347], 70], [-28480, -18, 6, [-2238, 9, 867], 105]]) {
+    const world = new FrostboundSixRegionsCandidate(seed), cold = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas), replay = survey(cold, tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Frostbound Gateway');
+    assert.match(first.identity, /^frostbound-landmark-tile-v8:/);
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation.crest, [origin[0], origin[1] + 8, origin[2]]);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.deepEqual(first.walk, { forward: 172, reverse: 172 });
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 7, cursor: pending.cursor }), /Stale/);
+    observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
+  }
+  console.log('FROSTBOUND GATEWAY ATLAS ' + JSON.stringify(observations));
 });

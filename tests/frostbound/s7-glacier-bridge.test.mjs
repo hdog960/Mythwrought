@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BLOCK, meshChunk, raycast } from '../../src/voxel.mjs';
 import { FrostboundSixRegionsCandidate } from '../../src/frostbound/s4-silverwood-barrens.mjs';
-import { inspectGlacierBridgeWalk, openGlacierBridgeWitness, surveyGlacierBridge } from '../../src/frostbound/s7-glacier-bridge.mjs';
+import { inspectFrostboundFormationWalk, inspectGlacierBridgeWalk, openGlacierBridgeWitness, surveyGlacierBridge }
+  from '../../src/frostbound/s7-glacier-bridge.mjs';
+import { openFrostboundGatewayWitness, surveyFrostboundGateway } from '../../src/frostbound/s7-frostbound-gateway.mjs';
+import { physicalRegionAt } from '../../src/world-height.mjs';
 
 test('Glacier Bridge spans a real gap with original ice banks and a two-way native walk', () => {
   const results = [];
@@ -42,4 +45,41 @@ test('Glacier Bridge spans a real gap with original ice banks and a two-way nati
       banks: bridge.banks.length, cells: bridge.cells.length, owners: owners.size, ...walk });
   }
   console.log('FROSTBOUND GLACIER BRIDGES ' + JSON.stringify(results));
+});
+
+test('Frostbound Gateway keeps its original ice footings and two-way Glacierlands route', () => {
+  const matched = [];
+  for (const [seed, site, count] of [[179, { x: -152, z: 346, turn: 1 }, 54], [-28480, { x: -163, z: 352, turn: 0 }, 63]]) {
+    const original = new FrostboundSixRegionsCandidate(seed);
+    const plan = surveyFrostboundGateway(original, site), world = openFrostboundGatewayWitness(original, plan);
+    assert.equal(plan.cells.length, count);
+    assert.equal(plan.footings.length, 10);
+    assert.equal(plan.route.length, 13);
+    const ids = new Set(), owners = new Map();
+    for (const [x, y, z, id] of plan.cells) {
+      assert.equal(original.get(x, y, z), BLOCK.AIR);
+      assert.equal(world.get(x, y, z), id);
+      ids.add(id);
+      const owner = physicalRegionAt(x, y, z);
+      owners.set(owner.key, [Math.floor(x / 16), Math.floor(z / 16), owner.section]);
+    }
+    assert.deepEqual([...ids].sort(), [275, 276, 279]);
+    for (const [x, y, z] of plan.footings) {
+      assert.equal(world.get(x, y, z), original.get(x, y, z));
+      assert.equal(world.get(x, y + 1, z), 276);
+    }
+    for (const [x, feet, z] of plan.route) for (let dy = -1; dy <= 2; dy++) {
+      assert.equal(world.get(x, feet + dy, z), original.get(x, feet + dy, z));
+    }
+    const [x, y, z] = plan.crest;
+    assert.deepEqual(raycast(world, [x + .5, y + 4, z + .5], [0, -1, 0], 7)?.hit, plan.crest);
+    assert.equal(surveyFrostboundGateway(original, { ...site, reservedAt: (a, b, c) => a === x && b === y && c === z }), null);
+    for (const coords of owners.values()) assert.notDeepEqual(meshChunk(world, ...coords), meshChunk(original, ...coords));
+    const walk = inspectFrostboundFormationWalk(original, plan);
+    assert.deepEqual(walk, { forward: 172, reverse: 172 });
+    assert.equal(original.edits.size, 0);
+    matched.push({ seed, origin: plan.origin, crest: plan.crest, cells: count, footings: plan.footings.length,
+      owners: [...owners.keys()], walk });
+  }
+  console.log('FROSTBOUND GATEWAYS ' + JSON.stringify(matched));
 });

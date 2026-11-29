@@ -17,6 +17,7 @@ import { surveyFrostfatherGrove } from '../../src/frostbound/s7-frostfather-grov
 import { surveyBrokenCrown } from '../../src/frostbound/s7-broken-crown.mjs';
 import { surveyEverfrozenFalls } from '../../src/frostbound/s5-everfrozen-falls.mjs';
 import { surveyMammothGraveyard } from '../../src/frostbound/s6-mammoth-graveyard.mjs';
+import { surveyFrostboundGateway } from '../../src/frostbound/s7-frostbound-gateway.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 
 const root = process.cwd(), x = -97, z = 364, axis = 'z';
@@ -49,7 +50,9 @@ const fixtures = [
     survey: surveyEverfrozenFalls, params: [{ x: -151, z: 336, turn: 2 }], count: 21, alongZ: true, id: 275, target: p => p.crest },
   { flags: ['--mammoth-graveyard'], mode: 'mammoth-graveyard', file: 's6-mammoth-graveyard', directory: 's6-mammoth-graveyard',
     survey: surveyMammothGraveyard, params: [{ x: 86, z: 599, turn: 1 }], count: 198, alongZ: true, id: 275, seed: 42,
-    target: p => p.skulls[1] }
+    target: p => p.skulls[1] },
+  { flags: ['--frostbound-gateway'], mode: 'frostbound-gateway', file: 's7-frostbound-gateway', directory: 's7-frostbound-gateway',
+    survey: surveyFrostboundGateway, params: [{ x: -152, z: 346, turn: 1 }], count: 54, alongZ: true, id: 275, target: p => p.crest }
 ];
 const selected = fixtures.filter(fixture => fixture.flags.some(flag => process.argv.includes(flag)));
 assert.ok(selected.length <= 1, 'Choose one Frostbound formation');
@@ -61,6 +64,7 @@ const bridge = mode === 'glacier-bridge', stones = mode === 'whispering-stones',
 const crown = mode === 'crown-of-winter', titan = mode === 'sleeping-titan', frostfire = mode === 'frostfire-shrine';
 const grove = mode === 'frostfather-grove', broken = mode === 'broken-crown', falls = mode === 'everfrozen-falls';
 const mammoth = mode === 'mammoth-graveyard';
+const gateway = mode === 'frostbound-gateway';
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'frostbound-' + (gameplay ? 's11-bridge-gameplay' : fixture.directory));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = new FrostboundSixRegionsCandidate(seed);
@@ -193,6 +197,23 @@ try {
     assert.ok(state.upperBytes > 0 && state.upperBytes <= 7077888);
   }
   assert.deepEqual(state.worldKeys, []);
+  let gatewayProof;
+  if (gateway) {
+    const camera = formation.route[2], [x, floor, z] = formation.origin, lintel = [x, floor + 5, z];
+    await page.evaluate(({ camera, lintel }) => {
+      const api = window.__mythwroughtTest;
+      api.teleportCave(...camera);
+      api.aimAt(...lintel);
+    }, { camera, lintel });
+    const drawn = await page.waitForFunction(point => {
+      const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+      return api.m5ObservedPose().onGround && d.targetBlock === point.join(',') &&
+        Number(d.loadedChunks) === 25 && Number(d.pendingChunks) === 0;
+    }, lintel, { timeout: 15000 });
+    await drawn.dispose();
+    const file = 'gateway-lintel.png';
+    gatewayProof = { camera, lintel, file, sha256: digest(await page.screenshot({ path: resolve(out, file) })) };
+  }
   let groveProof;
   if (grove) {
     const trunks = formation.evergreens.map(([x, y, z]) => [x, y + 1, z]);
@@ -338,7 +359,7 @@ try {
   assert.deepEqual(errors, []);
   const report = { seed, mode, chromium: browser.version(), originalSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], before, end, returned, targetCell, ...state, approachSha256: digest(startView), deckSha256,
-    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, edits };
+    titanProfileSha256, shrineProof, groveProof, brokenProof, fallsProof, mammothProof, gatewayProof, edits };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser?.close();
