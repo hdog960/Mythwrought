@@ -13,9 +13,29 @@ export function platformCatalog(base,furnished,binding){
 
 export function initialPlatform(s){return Object.freeze({id:s.id,phase:"uninstalled",index:-1,direction:1,tick:-1,until:0,serial:0,pending:null});}
 
+function validatePlatform(s,state){
+ const fields=["id","phase","index","direction","tick","until","serial","pending"];
+ if(!s||!state||Object.keys(state).length!==fields.length||fields.some(k=>!Object.hasOwn(state,k))||state.id!==s.id||!["uninstalled","ready","warning","pending"].includes(state.phase)||!Number.isInteger(state.index)||state.index< -1||state.index>=s.stations.length||![1,-1].includes(state.direction)||!Number.isSafeInteger(state.tick)||state.tick< -1||!Number.isSafeInteger(state.until)||state.until<0||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("platform state");
+ const {phase,index,direction,tick,until,serial,pending}=state;
+ if(phase==="uninstalled"&&index!==-1||phase==="ready"&&index<0||tick===-1&&(phase!=="uninstalled"||serial!==0))throw Error("platform phase");
+ if(phase==="warning"?(serial<1||tick<0||until<=tick||until-tick>s.warning):until!==0)throw Error("platform clock");
+ let normalized=null;
+ if(phase==="pending"){
+  const next=index<0?0:index+direction,remove=index<0?[]:s.stations[index],place=s.stations[next];
+  if(serial<1||tick<0||!place||!pending||Object.keys(pending).length!==4||pending.id!==JSON.stringify([s.identity,s.id,serial])||pending.next!==next||JSON.stringify(pending.remove)!==JSON.stringify(remove)||JSON.stringify(pending.place)!==JSON.stringify(place))throw Error("platform proposal");
+  normalized=Object.freeze({id:pending.id,next,remove:Object.freeze(remove),place});
+ }else if(pending!==null)throw Error("platform proposal");
+ return Object.freeze({...state,pending:normalized});
+}
+export function encodePlatformCheckpoint(s,state){const bytes=JSON.stringify({identity:s.identity,state:validatePlatform(s,state)});if(bytes.length>4096)throw Error("platform checkpoint size");return bytes;}
+export function restorePlatform(s,bytes){
+ if(typeof bytes!=="string"||bytes.length>4096)throw Error("platform checkpoint size");
+ const raw=JSON.parse(bytes);if(!raw||Object.keys(raw).length!==2||!raw.identity||Object.keys(raw.identity).length!==Object.keys(s.identity).length||Object.keys(s.identity).some(k=>raw.identity[k]!==s.identity[k]))throw Error("platform checkpoint identity");
+ return validatePlatform(s,raw.state);
+}
 export function advancePlatform(s,state,event,read,ownership,revision,verify,verifyReceipt){
  const no=reason=>Object.freeze({state,reason,cue:null,intent:null});
- if(!s||state?.id!==s.id||!["uninstalled","ready","warning","pending"].includes(state.phase)||!Number.isInteger(state.index)||state.index< -1||state.index>=s.stations.length||![1,-1].includes(state.direction)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("platform state");
+ validatePlatform(s,state);
  if(!event||event.id!==s.id||Object.keys(s.identity).some(k=>event[k]!==s.identity[k])||!Number.isSafeInteger(event.tick)||event.tick<=state.tick||event.tick<0||event.tick>Number.MAX_SAFE_INTEGER-100||typeof event.revision!=="string"||!event.revision||typeof read!=="function"||typeof ownership!=="function"||typeof revision!=="function"||revision()!==event.revision||typeof verify!=="function"||verify(event,s.identity)!==true)return no("unverified");
  const bodies=event.bodies;if(!Array.isArray(bodies)||bodies.length>33||bodies.some(b=>!Array.isArray(b)||b.length!==6||!b.every(Number.isFinite)||b.slice(0,3).some((x,i)=>x>=b[i+3])))return no("invalid-bodies");
  let {phase,index,direction,until,serial,pending}=state,cue=null,intent=null,reason="idle";
@@ -23,7 +43,7 @@ export function advancePlatform(s,state,event,read,ownership,revision,verify,ver
  const owned=p=>ownership(...p)==="generated-platform"&&[3,4,8].includes(read(...p)),vacant=p=>ownership(...p)==="unmodified-air"&&read(...p)===0;
  if(phase==="pending"){
  const rec=event.receipt;if(!pending||rec?.id!==pending.id||!["committed","rejected"].includes(rec.status)||typeof verifyReceipt!=="function"||verifyReceipt(rec,s.identity)!==true)return no("await-owner");
- if(rec.status==="committed"){if(!pending.place.every(owned)||!pending.remove.every(vacant))return no("terrain-not-settled");index=pending.next;}
+ if(rec.status==="committed"){if(!pending.place.every(owned)||!pending.remove.every(vacant))return no("terrain-not-settled");index=pending.next;}else if(!pending.remove.every(owned)||!pending.place.every(vacant))return no("terrain-not-settled");
  phase=index<0?"uninstalled":"ready";pending=null;until=0;reason=rec.status;return out();}
  const source=index<0?[]:s.stations[index];if(source.some(p=>!owned(p)))return no("source-altered");
  if(phase==="uninstalled"&&event.type!=="initialize-platform")return no("await-initialization");if(phase==="ready"&&event.type!=="step-platform")return no("await-step");
