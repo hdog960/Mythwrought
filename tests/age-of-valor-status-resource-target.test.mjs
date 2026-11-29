@@ -1,0 +1,41 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createResourceLedger as m0} from '../src/age-of-valor/resources.mjs';
+import {createActionController as m1} from '../src/age-of-valor/controller.mjs';
+import {createCombatSimulation as m2} from '../src/age-of-valor/simulation.mjs';
+import * as m3 from '../src/age-of-valor/status.mjs';
+import {createTargetLock as m4} from '../src/age-of-valor/target-lock.mjs';
+import * as m5 from '../src/age-of-valor/mobile-controls.mjs';
+import {layoutCombatRail as m6} from '../src/age-of-valor/hud-presentation.mjs';
+import {createCombatScheduler as m7} from '../src/age-of-valor/scheduler.mjs';
+import {createDodgeCommand as m8} from '../src/age-of-valor/dodge.mjs';
+import {createGuardDrain as m9} from '../src/age-of-valor/guard-drain.mjs';
+import {createPoiseTracker as m10} from '../src/age-of-valor/poise.mjs';
+import {createAbilityExecutor as m11} from '../src/age-of-valor/ability.mjs';
+import {createAbilityAdmission as m12} from '../src/age-of-valor/ability-admission.mjs';
+function exercise(assert,M){
+ const [ledger,controller,simulation,status,target,mobile,layout,scheduler,dodge,guard,poise,ability,admission]=M;
+ const opts={maximum:{stamina:10000,mana:10000},initial:{stamina:5000,mana:1000},regeneration:{combat:{stamina:1001,mana:0},exploration:{stamina:1001,mana:0}},delayMs:{stamina:500,mana:500}};
+ const r=ledger(opts);r.consume({sequence:1,expectedRevision:0,cost:{stamina:1000,mana:0}});assert.ok(r.credit({sequence:2,expectedRevision:1,resource:'stamina',amount:1000}).ok);assert.equal(r.snapshot().stamina,5000);assert.equal(r.credit({sequence:2,expectedRevision:2,resource:'stamina',amount:1000}).ok,false);assert.equal(r.credit({sequence:3,expectedRevision:1,resource:'mana',amount:1000}).ok,false);r.advance(499,'combat');assert.equal(r.snapshot().stamina,5000);r.advance(1,'combat');assert.equal(r.snapshot().stamina,5000);r.advance(1000,'combat');assert.equal(r.snapshot().stamina,6001);assert.ok(r.credit({sequence:3,expectedRevision:r.snapshot().revision,resource:'mana',amount:100000}).ok);assert.equal(r.snapshot().mana,10000);assert.equal(r.credit({sequence:4,expectedRevision:r.snapshot().revision,resource:'health',amount:1}).ok,false);
+ const identity={worldId:'world:1',profileId:'profile:1',sourceId:'player:1',fixture:true},ctx={...identity,worldEpoch:1,alive:true,playable:true,combatMode:true,creative:false,mounted:false,readOnly:false,landscape:true,overlay:false,graphicsLost:false};
+ const ctl=controller({makeScheduler:scheduler,makeLedger:ledger,resourceOptions:{...opts,regeneration:{combat:{stamina:0,mana:0},exploration:{stamina:0,mana:0}}},definitions:{block:{cost:{stamina:0,mana:0}}},readContext:()=>ctx,authorize:()=>true,worldEpoch:1});
+ const gd=guard({intervalMs:100,cost:100,breakMs:100,readState:()=>ctl.state().scheduler,charge:ctl.guardCharge});
+ const ps=poise({worldEpoch:1,maximum:1000,regenPerSecond:0,regenDelayMs:0,staggerMs:100,immunityMs:100,criticalMultiplier:2});
+ const defs=[{id:'fixture:mana',version:1,scope:'fixture',kind:'regeneration',durationMs:300,stacking:'refresh',maxStacks:1,resistanceFamily:'arcane',tickKind:'resource',tickAmount:1000,tickMs:100,resource:'mana',modifiers:[]},{id:'fixture:burn',version:1,scope:'fixture',kind:'burning',durationMs:100,stacking:'refresh',maxStacks:1,resistanceFamily:'fire',tickKind:'damage',tickAmount:1,tickMs:100,resource:null,modifiers:[]}];
+ const ss=status.createStatusSession({registry:status.createStatusRegistry(defs),worldEpoch:1,targetId:identity.sourceId,fixture:true});
+ const spell={id:'fixture:spell',scope:'fixture',type:'ability',delivery:'self',requirements:[],cost:{stamina:0,mana:2},timing:{cooldownMs:200,recoveryMs:100}},registry={get:()=>spell},policies={[spell.id]:{mode:'instant',windupMs:100,minChargeMs:0,maxChargeMs:0,pulseMs:0,pulses:1}};
+ const bridge=admission({controller:ctl,identity,registry,policies}),aa=ability({registry,identity,policies,readContext:()=>ctx,readSkills:()=>({...identity,verified:true,unlocked:true,levels:{}}),admit:bridge.admit,validateAim:()=>null,authorizePulse:bridge.authorizePulse});
+ let now=0,visible=true,events=[];const candidate=(id,x)=>({id,center:[x,1,0],alive:true,resident:true,attackable:true,friendly:false});
+ const targets=[candidate('mob:a',2),candidate('mob:b',3)];const lock=target({identity,maxRange:10,minimumDot:0,graceMs:100,readFrame:()=>({...ctx,at:now,eye:[0,1,0],forward:[1,0,0],targets}),lineOfSight:()=>visible});
+ const sim=simulation({controller:ctl,guard:gd,poise:ps,status:ss,ability:aa,readContext:()=>ctx,worldEpoch:1,targetLock:lock,consumeProposal:e=>{events.push(e);return{confirmed:true,accepted:true}}});
+ const effect=(effectId,sequence)=>({worldEpoch:1,targetId:identity.sourceId,sourceId:'mob:1',effectId,at:sim.snapshot().clock,verified:true,sequence,resistance:0});
+ assert.equal(sim.startAbility({definitionId:spell.id,sequence:1}).ok,false);assert.ok(sim.applyStatus(effect('fixture:mana',1)).ok);assert.ok(sim.applyStatus(effect('fixture:burn',2)).ok);
+ now=100;let v=sim.advance(100);assert.ok(v.ok);assert.equal(v.events.filter(e=>e.type==='resource-restored').length,1);assert.equal(events.filter(e=>e.kind==='resource').length,0);assert.equal(events.filter(e=>e.kind==='damage').length,1);assert.equal(ctl.state().resources.mana,2000);
+ assert.ok(sim.startAbility({definitionId:spell.id,sequence:2}).ok);assert.equal(ctl.state().resources.mana,0);now=200;v=sim.advance(100);assert.ok(v.ok);assert.equal(ctl.state().resources.mana,1000);assert.equal(events.filter(e=>e.type==='ability-execution-proposal').length,1);assert.equal(v.events.findIndex(e=>e.type==='resource-restored')<v.events.findIndex(e=>e.type==='ability-execution-proposal'),true);
+ ctx.combatMode=false;now=300;assert.ok(sim.advance(100).ok);assert.equal(ctl.state().resources.mana,2000);assert.equal(ss.snapshot().effects.length,0);assert.equal(sim.startAbility({definitionId:spell.id,sequence:3}).ok,false);
+ ctx.combatMode=true;const input=mobile.createMobileCombatInput({worldEpoch:1,readContext:()=>ctx});input.dispatch({type:'mode',at:0,mode:'combat'});input.dispatch({type:'mode-ack',at:0,mode:'combat',generation:input.snapshot().generation});let wall=0;
+ function press(ms,type='pointerup'){const a=input.dispatch({type:'pointerdown',at:wall,id:1,zone:'target',existingOwner:false});assert.equal(a.intents.length,0);wall+=ms;return input.dispatch({type,at:wall,id:1,captureToken:a.snapshot.pointers[0].captureToken}).intents[0];}
+ const first=press(10);assert.equal(first.kind,'target-toggle');assert.ok(sim.targetInput(first).ok);assert.equal(sim.snapshot().target.targetId,'mob:a');assert.equal(sim.targetInput(first).ok,false);assert.equal(sim.snapshot().target.targetId,'mob:a');const next=press(350);assert.equal(next.kind,'target-next');assert.ok(sim.targetInput(next).ok);assert.equal(sim.snapshot().target.targetId,'mob:b');assert.ok(sim.targetInput({...next,sequence:next.sequence+1,kind:'target-previous'}).ok);assert.equal(sim.snapshot().target.targetId,'mob:a');assert.equal(press(20,'pointercancel').kind,'cancel-pointer');
+ visible=false;now=400;assert.ok(sim.advance(100).ok);assert.equal(sim.snapshot().target.visible,false);now=500;assert.ok(sim.advance(100).ok);assert.equal(sim.snapshot().target.targetId,null);visible=true;assert.ok(sim.targetInput({...next,sequence:100}).ok);ctx.combatMode=false;now=600;assert.ok(sim.advance(100).ok);assert.equal(sim.snapshot().target.targetId,null);assert.equal(sim.targetInput({...next,sequence:101}).ok,false);assert.ok(layout({width:956,height:440}).controls.find(x=>x.zone==='target').ariaLabel.includes('hold to switch'));
+}
+test('AV10 resource status ticks and AV12 ability admission with AV14 target controls',()=>exercise(assert,[m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]));
