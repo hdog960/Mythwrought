@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { openDesertDiscoveryWitness, surveyDesertDiscovery } from '../../src/manual-biomes/forgotten-sands-small-discoveries.mjs';
+import { openLostOasisWitness, surveyLostOasis } from '../../src/manual-biomes/forgotten-sands-lost-oasis.mjs';
 import { createRestoredDesertResearchWorld } from '../../src/manual-biomes/forgotten-sands-restored-ground.mjs';
 import { P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 
@@ -20,13 +21,14 @@ function walk(world, approach, axis) {
   const actor = { x: x + .5, feet, z: z + .5, yaw, vX: 0, vY: 0, vZ: 0,
     onGround: true, coyote: 0, jumpBuffer: 0 };
   const along = () => axis === 'x' ? actor.x : actor.z;
+  const limit = Math.max(120, Math.ceil(Math.abs(distance) * 24));
   let frames = 0;
-  while ((end[component] + .5 - along()) * direction > .1 && frames < 120) {
+  while ((end[component] + .5 - along()) * direction > .1 && frames < limit) {
     assert.equal(stepPlayer(world, actor, { forward: 1 }, 1 / 60).hitWall, false);
     frames++;
   }
   for (let tick = 0; tick < 20; tick++) stepPlayer(world, actor, {}, 1 / 60);
-  assert.ok(frames < 120 && actor.onGround && Math.abs(actor.feet - end[1]) < .12);
+  assert.ok(frames < limit && actor.onGround && Math.abs(actor.feet - end[1]) < .12);
   return frames;
 }
 
@@ -74,4 +76,38 @@ test('small Desert discoveries are visible source geometry beside an unchanged w
   assert.equal(oasis.water.length, 49);
   assert.equal(surveyDesertDiscovery(control, { x: 435, z: 1578, axis: 'x', family: 'exposed-fossil' }), null);
   console.log('DESERT SMALL DISCOVERIES ' + JSON.stringify(results));
+});
+
+test('Lost Oasis keeps the original water and a dry path between grounded waystones', () => {
+  const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight), results = [];
+  for (const [seed, x, z, turn] of [[10301, 566, 34, 1], [-2026, 1021, -1497, 1]]) {
+    const terrain = new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const site = { x, z, turn }, plan = surveyLostOasis(terrain, site);
+    const oasis = terrain._oasisNear(x, z), world = openLostOasisWitness(terrain, plan);
+    assert.equal(plan.cells.length, 12);
+    assert.equal(plan.footings.length, 6);
+    assert.deepEqual(plan.origin, oasis.center);
+    assert.equal(plan.water.length, 49);
+    for (const [a, y, b] of plan.water) {
+      assert.equal(world.get(a, y, b), 76);
+      assert.deepEqual(world.environmentWaterState(a, y, b), terrain.environmentWaterState(a, y, b));
+    }
+    for (const [column, original] of oasis.columns) {
+      const [a, b] = column.split(',').map(Number);
+      for (const [y, id] of original) assert.equal(world.get(a, y, b), id);
+    }
+    for (const [a, y, b, id] of plan.cells) {
+      assert.equal(terrain.get(a, y, b), V.BLOCK.AIR);
+      assert.equal(world.get(a, y, b), id);
+    }
+    const [a, y, b] = plan.cells[2], marker = [a, y, b];
+    assert.deepEqual(V.raycast(world, [a + .5, y + 3, b + .5], [0, -1, 0], 5)?.hit, marker);
+    assert.notDeepEqual(V.meshChunk(world, Math.floor(a / 16), Math.floor(b / 16)),
+      V.meshChunk(terrain, Math.floor(a / 16), Math.floor(b / 16)));
+    assert.equal(surveyLostOasis(terrain, { ...site, reservedAt: (u, v, w) => u === a && v === y && w === b }), null);
+    const forward = walk(world, plan.approach, plan.axis), reverse = walk(world, [...plan.approach].reverse(), plan.axis);
+    assert.equal(terrain.edits.size, 0);
+    results.push({ seed, origin: plan.origin, water: plan.water.length, cells: plan.cells.length, marker, forward, reverse });
+  }
+  console.log('FORGOTTEN SANDS LOST OASES ' + JSON.stringify(results));
 });

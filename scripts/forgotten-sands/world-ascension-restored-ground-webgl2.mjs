@@ -17,6 +17,7 @@ import { openHollowSunWitness, surveyHollowSun } from '../../src/manual-biomes/f
 import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from '../../src/manual-biomes/forgotten-sands-celestial-forms.mjs';
 import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertGlassScar }
   from '../../src/manual-biomes/forgotten-sands-glass-scar.mjs';
+import { openLostOasisWitness, surveyLostOasis } from '../../src/manual-biomes/forgotten-sands-lost-oasis.mjs';
 
 const root = resolve(process.env.P0_CURRENT_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), P0_TILE_BASE);
@@ -27,10 +28,13 @@ const discoveries = process.argv.includes('--discoveries');
 const hollow = process.argv.includes('--hollow-sun');
 const spires = process.argv.includes('--singing-spires'), altar = process.argv.includes('--serpent-altars');
 const glass = process.argv.includes('--glass-scar');
+const lostOasis = process.argv.includes('--lost-oasis');
 const celestialFamily = spires ? 'singing-spires' : altar ? 'serpent-altars' : null;
-assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass].filter(Boolean).length <= 1, 'Choose one Desert fixture');
-const landform = dunes || fossil || observatory || discoveries || hollow || glass || celestialFamily !== null;
+assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass, lostOasis].filter(Boolean).length <= 1,
+  'Choose one Desert fixture');
+const landform = dunes || fossil || observatory || discoveries || hollow || glass || lostOasis || celestialFamily !== null;
 const scarSite = { x: 510, z: -75, axis: 'x' };
+const oasisSite = { x: 566, z: 34, turn: 1 };
 const fossilSite = { x: 711, z: -230, axis: 'z' };
 const celestialSite = { x: spires ? 713 : 714, z: -241, axis: 'z', family: celestialFamily };
 const observatorySite = { x: 700, z: -241 };
@@ -41,10 +45,10 @@ const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-grou
   '/src/manual-biomes/forgotten-sands-dune-relief.mjs', '/src/manual-biomes/forgotten-sands-worldwyrm.mjs',
   '/src/manual-biomes/forgotten-sands-three-moon-observatory.mjs', '/src/manual-biomes/forgotten-sands-small-discoveries.mjs',
   '/src/manual-biomes/forgotten-sands-hollow-sun.mjs', '/src/manual-biomes/forgotten-sands-celestial-forms.mjs',
-  '/src/manual-biomes/forgotten-sands-glass-scar.mjs']);
+  '/src/manual-biomes/forgotten-sands-glass-scar.mjs', '/src/manual-biomes/forgotten-sands-lost-oasis.mjs']);
 const [P, V] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
-const seed = landform && !dunes ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
+const seed = landform && !dunes && !lostOasis ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const restored = new Restored(seed, profile);
 const baseline = landform ? restored : new P.FourRegionWorld(seed, profile);
@@ -55,6 +59,7 @@ const finds = discoveries ? discoverySites.map(site => surveyDesertDiscovery(res
 const sun = hollow ? surveyHollowSun(restored, sunSite) : null;
 const celestial = celestialFamily ? surveyDesertCelestialForm(restored, celestialSite) : null;
 const scar = glass ? surveyDesertGlassScar(restored, scarSite) : null;
+const oasis = lostOasis ? surveyLostOasis(restored, oasisSite) : null;
 let candidate = restored;
 if (dunes) candidate = openDesertDuneWitness(restored, relief);
 if (fossil) candidate = openDesertWorldwyrmWitness(restored, formation);
@@ -63,6 +68,7 @@ if (discoveries) candidate = openDesertDiscoveryWitness(restored, { cells: finds
 if (hollow) candidate = openHollowSunWitness(restored, sun);
 if (celestialFamily) candidate = openDesertCelestialFormWitness(restored, celestial);
 if (glass) candidate = openDesertGlassScarWitness(restored, scar);
+if (lostOasis) candidate = openLostOasisWitness(restored, oasis);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function cameraFor(cell) {
@@ -82,6 +88,15 @@ function cameraFor(cell) {
   return null;
 }
 const scenes = [];
+if (lostOasis) {
+  const cell = oasis.cells[2].slice(0, 3);
+  for (const [name, point, camera] of [['oasis-marker', cell, oasis.approach[3]], ['oasis-pool', oasis.origin, oasis.approach.at(-1)]]) {
+    const eye = [camera[0] + .5, camera[1] + 1.55, camera[2] + .5];
+    const [a, b, c] = point.map((coordinate, index) => coordinate + .5 - eye[index]);
+    scenes.push({ name, cell: point, camera, angles: [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))],
+      before: baseline.get(...point), after: candidate.get(...point) });
+  }
+}
 if (glass) {
   const { anchors } = prepareDesertGlassScarFlames(candidate, scar), [x, y, z] = anchors[1];
   const cell = [x, y - 1, z], before = baseline.get(...cell), after = candidate.get(...cell);
@@ -199,6 +214,7 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
   "import { openHollowSunWitness, surveyHollowSun } from './manual-biomes/forgotten-sands-hollow-sun.mjs';\n" +
   "import { openDesertCelestialFormWitness, surveyDesertCelestialForm } from './manual-biomes/forgotten-sands-celestial-forms.mjs';\n" +
   "import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertGlassScar } from './manual-biomes/forgotten-sands-glass-scar.mjs';\n" +
+  "import { openLostOasisWitness, surveyLostOasis } from './manual-biomes/forgotten-sands-lost-oasis.mjs';\n" +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
@@ -228,6 +244,9 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
         live.scarFlames=prepareDesertGlassScarFlames(witness,scar).sample;
         storageReadOnly=true;return live;
       }
+      if(${lostOasis}&&sandsMode==='candidate'){
+        storageReadOnly=true;return new Pack2LiveWorld(openLostOasisWitness(world,surveyLostOasis(world,${JSON.stringify(oasisSite)})));
+      }
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75)):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
     }`);
@@ -254,7 +273,7 @@ const server = createServer(async (req, res) => {
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
   fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' :
     discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' :
-      'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : 'restored-ground')));
+      'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : lostOasis ? 'lost-oasis' : 'restored-ground')));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -297,21 +316,23 @@ try {
         throw new Error('Desert view did not settle in ' + mode + ' mode ' + JSON.stringify({ state, errors }), { cause: error });
       });
       await settled.dispose();
-      const state = await page.evaluate(({ cell, glass }) => {
+      const state = await page.evaluate(({ cell, glass, lostOasis }) => {
         const canvas = document.querySelector('#scene'), gl = canvas.getContext('webgl2');
         return { id: window.__mythwroughtTest.block(...cell), pose: window.__mythwroughtTest.m5ObservedPose(),
           target: document.querySelector('#targetInfo').textContent,
           error: gl.getError(), owners: Number(canvas.dataset.loadedChunks),
           ...(glass ? { effectCount: Number(canvas.dataset.nonblockEffects ?? 0),
             effectVertices: Number(canvas.dataset.nonblockEffectVertices ?? 0) } : {}),
+          ...(lostOasis ? { waterOwners: Number(canvas.dataset.waterSections) } : {}),
           ...(canvas.dataset.skyMoonPhases ? { skyTime: canvas.dataset.skyClockTime,
             moonPhases: JSON.parse(canvas.dataset.skyMoonPhases) } : {}),
           worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
-      }, { cell: scene.cell, glass });
+      }, { cell: scene.cell, glass, lostOasis });
       assert.equal(state.id, mode === 'baseline' ? scene.before : scene.after);
       assert.ok(state.pose.onGround && Math.abs(state.pose.feet - scene.camera[1]) < .12);
       assert.equal(state.error, 0);
       assert.deepEqual(state.worldKeys, []);
+      if (lostOasis) assert.ok(state.waterOwners > 0);
       if (glass) {
         const expected = mode === 'candidate' ? scene.flameCount : 0;
         assert.equal(state.effectCount, expected);
