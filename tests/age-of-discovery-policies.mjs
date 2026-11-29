@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {startQuest,applyQuestReceipt} from '../src/age-of-discovery/quest-engine.mjs';
+import {planStockReplenishment,selectQuestOutcome} from '../src/age-of-discovery/adventure-policies.mjs';
+function tests(assert){
+ const stock={merchantId:"fixture:m",itemId:"fixture:i",policyRevision:"v1",revision:2,quantity:1,lastTick:10};
+ const policy={merchantId:stock.merchantId,itemId:stock.itemId,revision:"v1",capacity:5,batch:2,interval:10};
+ const p=(tick,s=stock,v=policy)=>planStockReplenishment(s,v,{tick},()=>true);
+ assert(!p(19).ok,"early");assert(p(20).next.quantity===3,"one batch");
+ assert(p(45).next.quantity===5,"capacity");assert(p(45).next.lastTick===40,"fraction preserved");
+ assert(p(45).next.revision===3,"revision");assert(!p(45,{...stock,policyRevision:"stale"}).ok,"stale policy");
+ assert(!p(9).ok,"clock rewind");assert(p(Number.MAX_SAFE_INTEGER).next.quantity===5,"bounded catchup");
+ assert(p(45,{...stock,quantity:5}).added===0,"full stock");assert(p(45,{...stock,quantity:5}).next.lastTick===40,"no banked full-stock time");
+ assert(!planStockReplenishment(stock,policy,{tick:20},()=>false).ok,"owner denied");assert(stock.quantity===1,"pure");
+ const scope={worldId:"w",profileId:"p",generation:"g",actorId:"a"};
+ const optional={id:"discovery:objective:optional",kind:"observe",sourceRef:"fixture:optional",target:1,optional:true};
+ const required={id:"discovery:objective:main",kind:"observe",sourceRef:"fixture:main",target:1,optional:false};
+ const def={id:"discovery:quest:fixture",version:1,repeatable:false,prerequisites:[],stages:[[optional,required]]};
+ const normal="discovery:outcome:normal",bonus="discovery:outcome:bonus";
+ const rules={questId:def.id,definitionVersion:1,version:1,defaultId:normal,outcomes:[{id:normal,requires:[]},{id:bonus,requires:[optional.id]}]};
+ const start=()=>startQuest(def,scope,1,{completed:[],acceptedAfterRevision:0},()=>true);
+ const event=(o,r)=>({id:"e"+r,revision:r,scope,kind:o.kind,sourceRef:o.sourceRef,quantity:1});
+ const advance=(run,o,r)=>applyQuestReceipt(def,run,event(o,r),()=>true).run;
+ const ready=advance(start(),required,1);
+ const complete=advance(advance(start(),optional,1),required,2);
+ const choose=(run,choice,rule=rules)=>selectQuestOutcome(def,run,rule,choice,()=>true);
+ assert(!choose(start(),normal).ok,"not ready");assert(choose(ready).plan.outcomeId===normal,"default");
+ assert(!choose(ready,bonus).ok,"missing optional");assert(choose(complete,bonus).plan.outcomeId===bonus,"alternate");
+ assert(choose(complete,normal).eligible.length===2,"choice");assert(!choose(complete,"fake").ok,"unknown choice");
+ assert(!choose(complete,bonus,{...rules,definitionVersion:2}).ok,"stale definition");
+ assert(!choose(complete,bonus,{...rules,outcomes:[...rules.outcomes,rules.outcomes[1]]}).ok,"duplicate outcome");
+ assert(!choose(complete,bonus,{...rules,outcomes:[rules.outcomes[0],{id:bonus,requires:[required.id]}]}).ok,"mandatory not branch predicate");
+ assert(!selectQuestOutcome(def,complete,rules,bonus,()=>false).ok,"unauthorized policy");
+ assert(complete.status==="ready","no settlement");
+}
+test('bounded restocking and quest outcome selection',()=>tests((ok,msg)=>assert.ok(ok,msg)));
