@@ -349,7 +349,7 @@ export class MobEngine {
         throw TypeError('Invalid or duplicate mob identity');
       const species=encounter ? encounterProfile(encounterAuthority,row.id,row.species) : engine.#resolveSpecies(row.species);
       const expanded=!encounter&&!getSpecies(row.species);
-      if(expanded&&(!species||engine.#expansionFixture?.restore?.(Object.freeze({...row,origin:Object.freeze([...row.origin]),position:Object.freeze([...row.position]),velocity:Object.freeze([...row.velocity])}))!==true))throw TypeError('Unverified expansion checkpoint');
+      
       if (encounter && (row.important!==false || row.juvenile!==false || row.homeChunk!==null))
         throw TypeError('Invalid encounter lifecycle');
       if (species?.implementation!=='preview' || !Object.hasOwn(transitions,row.state) ||
@@ -364,6 +364,11 @@ export class MobEngine {
             row.homeChunk.length>64))) throw TypeError('Invalid mob state');
       // Original fixture motion/attack windup is not persisted. Restore expansion actors asleep, never replay an attack.
       let nextState=expanded&&awake.has(row.state)?'dormant':row.state;
+      if(expanded){
+        if(typeof world.revision!=='function')throw TypeError('Missing expansion restore revision');
+        const rev=world.revision(), witness=Object.freeze({...row,origin:Object.freeze([...row.origin]),position:Object.freeze([...row.position]),velocity:Object.freeze([...row.velocity])});
+        if(engine.#expansionFixture?.restore?.(witness)!==true||world.revision()!==rev||JSON.stringify(row)!==JSON.stringify(witness))throw TypeError('Unverified expansion checkpoint');
+      }
       const resident=world.volume(row.position,species.body)==='clear';
       if (awake.has(nextState) && !resident) nextState='dormant';
       if (awake.has(nextState) && ++engine.#awake > engine.#maxActive)
@@ -371,7 +376,7 @@ export class MobEngine {
       engine.#entities.set(row.id,{
         ...row,species,state:nextState,origin:Object.freeze([...row.origin]),position:[...row.position],
         velocity:nextState===row.state && resident ? [...row.velocity] : [0,0,0],
-        grounded:resident && world.grounded(row.position,species.body),motionMode:'walk'
+        grounded:resident && world.grounded(row.position,species.body),motionMode:'walk',fixtureMotion:undefined
       });
     }
     return engine;
