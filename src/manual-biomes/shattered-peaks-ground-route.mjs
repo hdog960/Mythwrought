@@ -32,7 +32,7 @@ export function surveyShatteredPeaksGroundRoute(world, start, end, { margin = 8,
       const route = [];
       for (let step = at; step; step = visited.get(step)) route.push(step);
       route.reverse();
-      const forward = walkMountainRoute(world, route), reverse = walkMountainRoute(world, [...route].reverse());
+      const forward = replayShatteredPeaksGroundRoute(world, route), reverse = replayShatteredPeaksGroundRoute(world, [...route].reverse());
       return { ok: forward.ok && reverse.ok, reason: forward.ok && reverse.ok ? null : 'ORIGINAL_CONTROLLER_BLOCKED',
         route, surveyed: surfaces.size, forward, reverse };
     }
@@ -48,7 +48,7 @@ export function surveyShatteredPeaksGroundRoute(world, start, end, { margin = 8,
   return { ok: false, reason: 'NO_WALKING_GRADE', surveyed: surfaces.size, reachable: visited.size };
 }
 
-function walkMountainRoute(world, route) {
+export function replayShatteredPeaksGroundRoute(world, route) {
   const start = route[0];
   const p = { x: start.x + .5, feet: start.feet, z: start.z + .5, yaw: 0, vX: 0, vZ: 0, vY: 0, onGround: true };
   let frames = 0, rises = 0;

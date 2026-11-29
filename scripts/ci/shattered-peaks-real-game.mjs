@@ -10,14 +10,17 @@ import path from 'node:path';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const measure=process.argv.includes('--performance');
 const flight=process.argv.includes('--flight');
-const groundRoute=process.argv.includes('--ground-route');
-assert.ok([measure,flight,groundRoute].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+const ascentMode=process.argv.includes('--forgotten-ascent'), ridgeMode=process.argv.includes('--ground-route');
+const groundRoute=ascentMode||ridgeMode;
+assert.ok([measure,flight,ascentMode,ridgeMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
 const study=measure||flight||groundRoute;
 const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
- flight?'shattered-peaks-upper-flight':groundRoute?'shattered-peaks-ground-route':'shattered-peaks-sp13-performance'):
+ flight?'shattered-peaks-upper-flight':ascentMode?'shattered-peaks-forgotten-ascent':
+  ridgeMode?'shattered-peaks-ground-route':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 await mkdir(out,{recursive:true});
-const range=groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:{x:-3082,y:204,z:-3059}}:
+const ridge={x:-3082,y:204,z:-3059},crest={x:-3083,y:220,z:-3049};
+const range=groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
  measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0];
 const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
@@ -25,9 +28,29 @@ const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
 const worldClass=study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
 const source=study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
+let route, ascent;
+if(groundRoute){
+ const {ShatteredPeaksColossalWorld}=await import('../../src/manual-biomes/shattered-peaks-colossal.mjs');
+ const {surveyShatteredPeaksGroundRoute,replayShatteredPeaksGroundRoute}=await import('../../src/manual-biomes/shattered-peaks-ground-route.mjs');
+ const world=new ShatteredPeaksColossalWorld(range.seed), start=[range.approach.x,range.approach.z], ridgeEnd=[ridge.x,ridge.z];
+ const trail=surveyShatteredPeaksGroundRoute(world,start,ridgeEnd,{margin:10});
+ assert.ok(trail.ok);
+ route=trail.route;
+ if(ascentMode){
+  const {surveyForgottenAscent,openForgottenAscentWitness}=await import('../../src/manual-biomes/shattered-peaks-forgotten-ascent.mjs');
+  ascent=surveyForgottenAscent(world,{from:ridgeEnd,to:[crest.x,crest.z]});
+  assert.ok(ascent);
+  route=route.concat(ascent.route.slice(1));
+  const witness=openForgottenAscentWitness(world,ascent);
+  assert.ok(replayShatteredPeaksGroundRoute(witness,route).ok&&replayShatteredPeaksGroundRoute(witness,[...route].reverse()).ok);
+ }
+}
 let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
+ (ascent?"import {openForgottenAscentWitness} from './manual-biomes/shattered-peaks-forgotten-ascent.mjs';\n":'')+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
-      storageReadOnly=true;return new Pack2LiveWorld(new ${worldClass}(${range.seed}));
+      const terrain=new ${worldClass}(${range.seed});
+      storageReadOnly=true;
+      return new Pack2LiveWorld(${ascent?`openForgottenAscentWitness(terrain,${JSON.stringify({cells:ascent.cells})})`:'terrain'});
     }`);
 if(measure){
  const admission='import {admitUpperGpuBatch,';
@@ -119,11 +142,6 @@ try{
  let flightProof;
  let groundProof;
  if(groundRoute){
-  const {ShatteredPeaksColossalWorld}=await import('../../src/manual-biomes/shattered-peaks-colossal.mjs');
-  const {surveyShatteredPeaksGroundRoute}=await import('../../src/manual-biomes/shattered-peaks-ground-route.mjs');
-  const trail=surveyShatteredPeaksGroundRoute(new ShatteredPeaksColossalWorld(range.seed),
-   [range.approach.x,range.approach.z],[range.peak.x,range.peak.z],{margin:10});
-  assert.ok(trail.ok);
   async function walk(route){
    await page.evaluate(()=>document.activeElement?.blur());
    await page.keyboard.down('w');
@@ -148,16 +166,16 @@ try{
     }),route);
    }finally{await page.keyboard.up('w');}
   }
-  const uphill=await walk(trail.route);
+  const uphill=await walk(route);
   await page.screenshot({path:path.join(out,'ridge-high.png')});
-  const downhill=await walk([...trail.route].reverse());
+  const downhill=await walk([...route].reverse());
   await page.screenshot({path:path.join(out,'approach-return.png')});
   for(const row of [...uphill,...downhill]){
    assert.ok(row.pose.onGround&&row.owners<=25&&row.upperOwners<=8&&row.upperBytes<=7077888&&row.error===0);
   }
-  assert.ok(Math.abs(uphill.at(-1).pose.feet-205)<.12&&Math.abs(downhill.at(-1).pose.feet-160)<.12);
+  assert.ok(Math.abs(uphill.at(-1).pose.feet-range.peak.y-1)<.12&&Math.abs(downhill.at(-1).pose.feet-range.approach.y-1)<.12);
   assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.includes('-world-')||k.includes('selected-seed'))),[]);
-  groundProof={stations:trail.route.length,uphill,downhill};
+  groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{})};
  }
  if(flight){
   const state=()=>page.evaluate(()=>{

@@ -4,6 +4,7 @@ import { ShatteredPeaksColossalWorld } from '../src/manual-biomes/shattered-peak
 import { ShatteredPeaksTerraceWorld, SP2_SLOPE } from '../src/manual-biomes/shattered-peaks-terrace.mjs';
 import { inspectPhysicalMountainRange } from '../src/manual-biomes/shattered-peaks-range-connectivity.mjs';
 import { surveyShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
+import { openForgottenAscentWitness, surveyForgottenAscent } from '../src/manual-biomes/shattered-peaks-forgotten-ascent.mjs';
 import { chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { physicalBodyRegions, runtimeMeshKey } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
@@ -74,4 +75,26 @@ test('original ground controller climbs and returns across the naturally support
   assert.equal(world.edits.size, 0);
   console.log('SHATTERED PEAKS ALPINE RIDGE ' + JSON.stringify({ seed: world.seed, surveyed: report.surveyed,
     stations: report.route.length, start: report.route[0], end: report.route.at(-1), forward: report.forward, reverse: report.reverse }));
+});
+
+test('the Forgotten Ascent keeps the summit native and connects it with supported stone treads', () => {
+  const world = new ShatteredPeaksColossalWorld(33571), from = [-3082, -3059], to = [-3083, -3049];
+  const original = surveyShatteredPeaksGroundRoute(world, from, to);
+  assert.equal(original.reason, 'NO_WALKING_GRADE');
+  const plan = surveyForgottenAscent(world, { from, to });
+  assert.ok(plan);
+  assert.equal(plan.route[0].feet, 205);
+  assert.equal(plan.route.at(-1).feet, 221);
+  assert.equal(plan.route.length, 18);
+  assert.equal(plan.cells.length, 13);
+  assert.equal(new Set(plan.route.map(({ x, z }) => x + ',' + z)).size, plan.route.length);
+  assert.ok(plan.forward.ok && plan.reverse.ok && plan.expanded < 12000);
+  const patched = openForgottenAscentWitness(world, plan);
+  assert.ok(plan.cells.every(([x, y, z, id]) => world.get(x, y, z) === 0 && patched.get(x, y, z) === id));
+  assert.ok(plan.footings.every(point => world.get(...point) === patched.get(...point)));
+  assert.equal(patched.get(to[0], 220, to[1]), world.get(to[0], 220, to[1]));
+  assert.equal(surveyForgottenAscent(world, { from, to, reservedAt: (x, y, z) => x === to[0] && z === to[1] && y === 221 }), null);
+  assert.equal(world.edits.size, 0);
+  console.log('SHATTERED PEAKS FORGOTTEN ASCENT ' + JSON.stringify({ seed: world.seed, cells: plan.cells.length,
+    stations: plan.route.length, original, forward: plan.forward, reverse: plan.reverse, expanded: plan.expanded }));
 });
