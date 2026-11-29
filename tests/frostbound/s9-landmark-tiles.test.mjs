@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 11 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 12 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -308,4 +308,34 @@ test('the Giant’s Stairway atlas resumes a capped tile survey and retains both
   assert.ok(pending.cursor);
   assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 9, cursor: pending.cursor }), /Stale/);
   console.log('GIANT STAIRWAY ATLAS ' + JSON.stringify({ seed, tile: [tx, tz], probes: first.probes, walk: first.walk }));
+});
+
+test('the Crystal Labyrinth atlas replays a winding route across signed seeds and probe schedules', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 11 });
+  const placements = [];
+  for (const [seed, tx, tz, origin, probes] of [[-743, 10, -2, [1390, 11, -156], 201],
+    [19777, -18, 0, [-2235, 11, 19], 174]]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Crystal Labyrinth');
+    assert.equal(first.identity, replay.identity);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.equal(first.formation.route.length, 41);
+    assert.ok(first.walk.forward > 500 && first.walk.reverse > 500);
+    assert.deepEqual(first.walk, replay.walk);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 10, cursor: pending.cursor }), /Stale/);
+    placements.push({ seed, tile: [tx, tz], probes, origin, walk: first.walk });
+  }
+  console.log('CRYSTAL LABYRINTH ATLAS ' + JSON.stringify(placements));
 });
