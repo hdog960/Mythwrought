@@ -8,6 +8,7 @@ import { surveyFrozenWorldwyrm } from './s8-frozen-worldwyrm.mjs';
 import { surveyCrownOfWinter } from './s8-crown-of-winter.mjs';
 import { surveySleepingTitan } from './s8-sleeping-titan.mjs';
 import { surveyFrostfireShrine } from './s7-frostfire-shrine.mjs';
+import { surveyFrostfatherGrove } from './s7-frostfather-grove.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
 const axes = [{ axis: 'x' }, { axis: 'z' }];
@@ -21,6 +22,8 @@ const catalog = [bridge,
 const extended = [...catalog,
   { name: 'Sleeping Titan', weight: whiteExpanseWeight, survey: surveySleepingTitan, variants: turns },
   { name: 'Frostfire Shrine', weight: whiteExpanseWeight, survey: surveyFrostfireShrine, variants: turns }];
+const grove = { name: 'Frostfather Grove', survey: surveyFrostfatherGrove };
+const groveCatalog = [...extended, grove];
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -33,7 +36,7 @@ export function surveyGlacierBridgeTile(world, tx, tz, { cursor = null, limit = 
 }
 
 export function surveyFrostboundLandmarkTile(world, tx, tz, { cursor = null, limit = 32, version = 2 } = {}) {
-  if (version !== 2 && version !== 3) throw new TypeError('Unknown Frostbound landmark catalog version');
+  if (![2, 3, 4].includes(version)) throw new TypeError('Unknown Frostbound landmark catalog version');
   return surveyTile(world, tx, tz, cursor, limit, version);
 }
 
@@ -44,12 +47,12 @@ function surveyTile(world, tx, tz, cursor, limit, version) {
     throw new TypeError('Landmark survey needs a bounded unedited Frostbound source');
   }
   const start = cursor?.next ?? 0, offset = tileHash(world.seed, tx, tz);
-  const useCatalog = version > 1, families = version === 3 ? extended : catalog;
+  const useCatalog = version > 1, families = version === 4 ? groveCatalog : version === 3 ? extended : catalog;
   const identity = [useCatalog ? 'frostbound-landmark-tile-v' + version : 'glacier-bridge-tile-v1',
     world.forestSourceVersion, world.seed, tx, tz].join(':');
   const source = useCatalog ? families[(offset >>> 20) % families.length] : bridge;
   const { variants } = source;
-  const endOfTile = useCatalog ? 4096 : area * variants.length;
+  const endOfTile = source === grove ? 64 : useCatalog ? 4096 : area * variants.length;
   const family = useCatalog ? { family: source.name } : {};
   if (cursor && (cursor.identity !== identity || !Number.isInteger(start) || start < 0 || start >= endOfTile || offset % 4 !== 0)) {
     throw new TypeError('Stale Frostbound landmark survey cursor');
@@ -57,17 +60,31 @@ function surveyTile(world, tx, tz, cursor, limit, version) {
   if (offset % 4 !== 0) return { state: 'empty', identity, probes: 0, cursor: null, ...family };
   const end = Math.min(start + limit, endOfTile);
   for (let probe = start; probe < end; probe++) {
-    const slot = Math.floor(probe / variants.length), variant = (probe + (offset >>> 8)) % variants.length;
-    // 191 is coprime to the 96×96 interior, so every coordinate occurs once.
-    const cell = (offset + slot * 191) % area;
-    const x = tx * size + margin + cell % width, z = tz * size + margin + Math.floor(cell / width);
-    if (source.weight(x, z, world.seed) < .72) continue;
-    const formation = source.survey(world, { x, z, ...variants[variant] });
-    const walk = formation ? inspectFrostboundFormationWalk(world, formation) : null;
+    const formation = source === grove ? surveyGroveChunk(world, tx, tz, offset, probe) :
+      surveyFormation(world, tx, tz, offset, probe, source);
+    const walk = formation?.walk ?? (formation ? inspectFrostboundFormationWalk(world, formation) : null);
     if (walk) return { state: 'admitted', identity, probes: probe - start + 1,
       ...(useCatalog ? { formation, ...family } : { bridge: formation }), walk };
   }
   const pending = end < endOfTile;
   return { state: pending ? 'pending' : 'empty', identity, probes: end - start,
     cursor: pending ? Object.freeze({ identity, next: end }) : null, ...family };
+}
+
+function surveyFormation(world, tx, tz, offset, probe, source) {
+  const { variants } = source;
+  const slot = Math.floor(probe / variants.length), variant = (probe + (offset >>> 8)) % variants.length;
+  // 191 is coprime to the 96×96 interior, so every coordinate occurs once.
+  const cell = (offset + slot * 191) % area;
+  const x = tx * size + margin + cell % width, z = tz * size + margin + Math.floor(cell / width);
+  return source.weight(x, z, world.seed) >= .72 ? source.survey(world, { x, z, ...variants[variant] }) : null;
+}
+
+function surveyGroveChunk(world, tx, tz, offset, probe) {
+  // An ancient root already belongs to a forest chunk. Visit each chunk once.
+  const slot = (offset + probe * 19) % 64;
+  const formation = grove.survey(world, tx * 8 + slot % 8, tz * 8 + Math.floor(slot / 8));
+  if (!formation || [...formation.cells, ...formation.route].some(([x, , z]) =>
+    Math.floor(x / size) !== tx || Math.floor(z / size) !== tz)) return null;
+  return formation;
 }

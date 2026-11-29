@@ -110,8 +110,39 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 4 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 5 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
+});
+
+test('the Frostfather Grove atlas follows the original forest roots under bounded chunk probes', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 4 });
+  const observations = [];
+  for (const [seed, tx, tz, origin, probes] of [
+    [179, 13, 10, [1720, 12, 1336], 42],
+    [-28480, 11, 13, [1480, 10, 1736], 49]
+  ]) {
+    const world = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 7, atlas);
+    const replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, 'Frostfather Grove');
+    assert.match(first.identity, /^frostbound-landmark-tile-v4:/);
+    assert.equal(first.probes, probes);
+    assert.equal(replay.probes, probes);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.deepEqual(first.walk, { forward: 200, reverse: 200 });
+    assert.equal(first.formation.ancient, world.forestChunk(Math.floor(origin[0] / 16), Math.floor(origin[2] / 16)).site);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const initial = atlas(world, tx, tz, { limit: 1 });
+    assert.ok(initial.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 3, cursor: initial.cursor }), /Stale/);
+    observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
+  }
+  console.log('FROSTFATHER GROVE ATLAS ' + JSON.stringify(observations));
 });
