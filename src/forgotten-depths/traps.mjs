@@ -28,8 +28,33 @@ export function trapCatalog(base,furnished){
 
 export function initialTrapState(){return Object.freeze({phase:"ready",until:0,tick:-1,cycle:0});}
 
+function validateTrapState(spec,state){
+ const fields=["phase","until","tick","cycle"];
+ if(!spec||!FAMILIES.includes(spec.timing)||spec.family!==spec.timing.id||!state||Object.keys(state).length!==fields.length||fields.some(k=>!Object.hasOwn(state,k))||!["ready","warning","active","cooldown","disarmed"].includes(state.phase)||!Number.isSafeInteger(state.tick)||state.tick< -1||!Number.isSafeInteger(state.until)||state.until<0||!Number.isSafeInteger(state.cycle)||state.cycle<0||state.cycle>=Number.MAX_SAFE_INTEGER)throw Error("invalid trap state");
+ const {phase,until,tick,cycle}=state;
+ if(["ready","disarmed"].includes(phase)?until!==0:cycle<1||tick<0||until<=tick||until-tick>spec.timing[phase])throw Error("trap clock");
+ if(tick===-1&&(phase!=="ready"||cycle!==0))throw Error("trap initial state");
+ return Object.freeze({...state});
+}
+// Caller supplies the existing authenticated source identity; this detached
+// envelope is not an authorization to apply damage or a new save store.
+function checkpointBinding(spec,identity){
+ const keys=["seed","profile","sourceVersion","dungeonId","layoutVersion","layoutDigest"],token=v=>typeof v==="string"&&v.length>0&&v.length<=160&&/^[a-zA-Z0-9:_./-]+$/.test(v);
+ if(!identity||Object.keys(identity).length!==keys.length||keys.some(k=>!Object.hasOwn(identity,k))||!Number.isInteger(identity.seed)||identity.seed!==(identity.seed|0)||!Number.isSafeInteger(identity.layoutVersion)||identity.layoutVersion<1||!keys.filter(k=>!["seed","layoutVersion"].includes(k)).every(k=>token(identity[k]))||!spec||!token(spec.id)||!token(spec.roomId)||!["x","z"].includes(spec.axis)||!Array.isArray(spec.trigger)||!Array.isArray(spec.path)||spec.path.length>128||spec.trigger.length>15)throw Error("trap checkpoint binding");
+ return JSON.stringify([keys.map(k=>identity[k]),spec.id,spec.roomId,spec.family,spec.axis,spec.trigger,spec.path,spec.timing]);
+}
+export function encodeTrapCheckpoint(spec,identity,state){
+ const bytes=JSON.stringify({binding:checkpointBinding(spec,identity),state:validateTrapState(spec,state)});
+ if(bytes.length>16384)throw Error("trap checkpoint bytes");return bytes;
+}
+export function restoreTrap(spec,identity,bytes){
+ if(typeof bytes!=="string"||bytes.length>16384)throw Error("trap checkpoint bytes");
+ const raw=JSON.parse(bytes);if(!raw||Object.keys(raw).length!==2||raw.binding!==checkpointBinding(spec,identity))throw Error("trap checkpoint binding");
+ return validateTrapState(spec,raw.state);
+}
 export function advanceTrap(spec,state,{tick,body,readCell,disarmed=false}={}){
- if(!spec||!FAMILIES.includes(spec.timing)||!state||!["ready","warning","active","cooldown","disarmed"].includes(state.phase)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.cycle)||state.cycle<0||!Number.isSafeInteger(tick)||tick<=state.tick||tick<0||tick>Number.MAX_SAFE_INTEGER-1000||typeof readCell!=="function"||typeof disarmed!=="boolean")throw Error("invalid trap observation");
+ validateTrapState(spec,state);
+ if(!Number.isSafeInteger(tick)||tick<=state.tick||tick<0||tick>Number.MAX_SAFE_INTEGER-1000||typeof readCell!=="function"||typeof disarmed!=="boolean")throw Error("invalid trap observation");
  // Body is the already-committed actor AABB, not a second movement system.
  if(body!==null&&(!Array.isArray(body)||body.length!==6||!body.every(Number.isFinite)||body.slice(0,3).some((v,i)=>v>=body[i+3])))throw Error("invalid actor bounds");
  const intersects=p=>body!==null&&p.every((v,i)=>body[i]<v+1&&body[i+3]>v);
@@ -40,7 +65,7 @@ export function advanceTrap(spec,state,{tick,body,readCell,disarmed=false}={}){
  if(phase==="warning"&&tick>=until){const end=until+spec.timing.active;phase=tick<end?"active":"cooldown";until=phase==="active"?end:end+spec.timing.cooldown;if(phase==="active")cues.push("activate");}
  if(phase==="active"&&tick>=until){phase="cooldown";until+=spec.timing.cooldown;}
  if(phase==="cooldown"&&tick>=until){phase="ready";until=0;}
- if(phase==="ready"&&contacts){phase="warning";until=tick+spec.timing.warning;cycle++;cues.push("warning");}
+ if(phase==="ready"&&contacts){if(cycle>=Number.MAX_SAFE_INTEGER-1)throw Error("trap cycle exhausted");phase="warning";until=tick+spec.timing.warning;cycle++;cues.push("warning");}
  const exposure=[];
  if(phase==="active"&&body!==null){
   // Only known clear cells qualify. Dart/blade paths stop at first obstruction.
