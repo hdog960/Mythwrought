@@ -1,0 +1,2 @@
+# Session13 targeted Savannah placement
+{"checks":130,"sites":2,"overlays":1,"rejected":0,"cells":4619,"steps":32,"offsets":1,"seen":["building"]}. Bounded nine-offset search with exact full footprint and original conservative exclusions; additional outside-endpoint support/headroom check, no stacking with other overlays. Only classes actually observed are credited as experimental samples. No real host or persistent edit safety. Transformed V8 only.
