@@ -9,14 +9,16 @@ import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openP0TileWorld, P0_TILE_BASE } from '../../src/manual-biomes/forgotten-sands-tile-world.mjs';
 import { qualifyP0LargeRelease } from '../../src/manual-biomes/forgotten-sands-large-release-witness.mjs';
+import { prepareP0ContinuousPyramid } from '../../src/manual-biomes/forgotten-sands-continuous-pyramid.mjs';
 import { createP0FastVista } from '../../src/manual-biomes/forgotten-sands-fast-vista.mjs';
 
 const physicsRelease = process.argv.includes('--physics-release');
 const approachVistas = process.argv.includes('--surface-approach-vistas');
-const largePyramid = process.argv.includes('--large-pyramid');
+const continuousPyramid = process.argv.includes('--continuous-pyramid');
+const largePyramid = continuousPyramid || process.argv.includes('--large-pyramid');
 const distantPyramid = process.argv.includes('--distant-pyramid');
 assert.ok(!largePyramid || physicsRelease, 'Use --physics-release for the large pyramid');
-assert.ok(!distantPyramid || largePyramid, 'Use --large-pyramid for the distant view');
+assert.ok(!distantPyramid || largePyramid && !continuousPyramid, 'Use --large-pyramid for the 63-block distant view');
 assert.ok(!approachVistas || physicsRelease && process.env.ASCENSION_SOURCE,
   'Use --physics-release and set ASCENSION_SOURCE for low approach views');
 const gameRevision = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
@@ -35,16 +37,18 @@ if (approachVistas) {
   approachPlanner = await surfaceApproachPlanner(root);
 }
 const { VEILREACH_GENERATOR: generator } = largePyramid ? await import(pathToFileURL(resolve(root, 'src/environment-ground.mjs')).href) : {};
-const large = largePyramid ? qualifyP0LargeRelease({ P, V, F, H, generator }) : null;
+const large = continuousPyramid ? prepareP0ContinuousPyramid({ P, V, F, H, generator, reserved: () => false }) :
+  largePyramid ? qualifyP0LargeRelease({ P, V, F, H, generator }) : null;
 const largeCells = large ? JSON.stringify(large.cells) : null;
 const distant = distantPyramid ? await prepareDistantVista() : null;
 let native;
 if (large) {
   const lower = large.cells.find(([, y]) => y < 20), upper = large.cells.find(([, y]) => y >= 20);
-  assert.equal(large.cells.length, 98880);
-  assert.equal(large.sourceCells, 143543);
+  assert.equal(large.cells.length, continuousPyramid ? 89440 : 98880);
+  if (!continuousPyramid) assert.equal(large.sourceCells, 143543);
   native = { world: large.world, identity: { manifestSha: sha(largeCells), sourceBase: gameRevision },
-    counts: { cells: large.cells.length, verifiedSourceCells: large.sourceCells },
+    counts: { cells: large.cells.length, ...(continuousPyramid ? { supportColumns: large.supports.length, retained: large.retained } :
+      { verifiedSourceCells: large.sourceCells }) },
     witnesses: [{ site: large.site, approachStart: large.approachStart, lower, upper }] };
 } else {
   native = await openP0TileWorld(seed, tiles, { P, V, F, H, N, reserved: () => false, revision: () => revision });
@@ -54,7 +58,7 @@ if (large) {
 const scenes = native.witnesses.map(({ site, approachStart, lower, upper }) => {
   const { x, z, height } = site;
   const entry = [Math.floor(approachStart.x), approachStart.feet, Math.floor(approachStart.z)];
-  assert.equal(entry[0] - x, large ? -32 : 17);
+  assert.equal(entry[0] - x, continuousPyramid ? -68 : large ? -32 : 17);
   assert.equal(entry[2], z);
   const chamber = [x, large ? large.floor + 1 : approachStart.feet + 2, z];
   let top = large ? large.maxY : height + 17;
@@ -66,8 +70,8 @@ const scenes = native.witnesses.map(({ site, approachStart, lower, upper }) => {
   }
   const owner = H.physicalRegionAt(x, top, z);
   assert.equal(owner.kind, 'upper');
-  const overview = physicsRelease ? findLowPyramidView(native.world, x, z, V, H, large ? site.size : 31) : null;
-  assert.ok(!physicsRelease || overview);
+  const overview = physicsRelease && !continuousPyramid ? findLowPyramidView(native.world, x, z, V, H, large ? site.size : 31) : null;
+  assert.ok(!physicsRelease || continuousPyramid || overview);
   function nearestApproachOwner(point) {
     const cx = Math.floor(point[0] / 16), cz = Math.floor(point[2] / 16);
     return V.chunkWindow(point[0] + .5, point[2] + .5, 1)
@@ -143,7 +147,8 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', (large ? 'forgotten-sands-large-pyramid' : 'forgotten-sands-tile-world') + (physicsRelease ? '-physics' : '') +
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', (continuousPyramid ? 'forgotten-sands-continuous-pyramid' :
+  large ? 'forgotten-sands-large-pyramid' : 'forgotten-sands-tile-world') + (physicsRelease ? '-physics' : '') +
   (approachVistas ? '-vistas' : '') + (distant ? '-distance' : ''));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -214,7 +219,7 @@ try {
         if (!actor.onGround || actor.creative || Math.abs(actor.feet - feet) >= .12 ||
             Math.abs(actor.z - z - .5) >= .12 || (x + .5 - actor.x) * sign > .14) return false;
         return { actor, owners, error: canvas.getContext('webgl2').getError(), ...samples, centers: [...samples.centers] };
-      }, { target, sign }, { timeout: distant ? 120000 : 45000 });
+      }, { target, sign }, { timeout: distant || continuousPyramid ? 120000 : 45000 });
       const result = await ready.jsonValue();
       await ready.dispose();
       assert.ok(result.owners <= 25 && result.owners > 0);
@@ -268,6 +273,12 @@ try {
     await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), heading);
     const forward = await walk('w', scene.chamber, direction);
     const chamber = await view('chamber-' + index, null, { owner: scene.approachOwners[1] });
+    if (continuousPyramid) {
+      const [x, feet, z] = scene.chamber;
+      const samples = [[x, feet - 1, z], [x, feet, z], [x, feet + 1, z], [x, feet + 7, z], [x + 10, feet + 1, z]];
+      chamber.blocks = await page.evaluate(points => points.map(point => window.__mythwroughtTest.block(...point)), samples);
+      assert.deepEqual(chamber.blocks, [261, 0, 0, 262, 261]);
+    }
     const reverse = await walk('s', scene.entry, -direction);
     const crest = await view('crest-' + index, scene.crest, { owner: scene.crestOwner, pitch: -.35 });
     const ids = await page.evaluate(points => points.map(point => window.__mythwroughtTest.block(...point)),
