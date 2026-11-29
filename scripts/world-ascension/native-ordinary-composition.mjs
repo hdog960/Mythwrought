@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { currentCompositionPins, expandedCompositionPins } from './composition-pins.mjs';
+import { currentCompositionPins, expandedCompositionPins, physicsCompositionPins } from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
 import { candidateIdentity, encodeCandidateProfile, openEditableCandidate, replayCandidateProfile } from './candidate-profile-replay.mjs';
@@ -13,13 +13,14 @@ import { findCandidateGameplayTargets, prepareCurrentFeatures } from './current-
 
 assert.ok(process.argv[2], 'Pass the directory containing the pinned worktrees');
 const root = resolve(process.argv[2]);
-const latestContent = process.argv.includes('--latest-content');
+const physicsRelease = process.argv.includes('--physics-release');
+const latestContent = physicsRelease || process.argv.includes('--latest-content');
 const surfaceApproachVistas = process.argv.includes('--surface-approach-vistas');
 const installedCandidate = process.argv.includes('--installed-candidate');
 const candidateGameplay = installedCandidate || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
-const pins = latestContent ? currentCompositionPins : expandedCompositionPins;
+const pins = physicsRelease ? physicsCompositionPins : latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   assert.equal(git(['rev-parse', 'HEAD']), head, name);
@@ -83,6 +84,7 @@ async function openOrdinaryWorld(seed) {
   if (latestContent) {
     const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
+    if (physicsRelease) content.features.physicsRelease = true;
     const { fixture, conflicts } = openCompositionReader({ ...readerOptions, cuts: content.cuts, features: content.features });
     return { current, content, fixture, conflicts, world: new Pack2LiveWorld(fixture) };
   }

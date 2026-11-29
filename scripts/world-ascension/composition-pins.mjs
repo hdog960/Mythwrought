@@ -15,3 +15,12 @@ export const currentCompositionPins = Object.freeze({
   'shattered-peaks': '202a73205aa825a789b31956e6ea6f0c3641fde6',
   underworld: '130921867fa3d0e690d109a53c344c4c03476f2a'
 });
+
+export const physicsCompositionPins = Object.freeze({
+  'release-main': 'e237994d21538461584ce29cffd3ba770f8c71a4',
+  'forgotten-sands': 'fc78b984c0fa06abb881c699c3f5ed05de26fa95',
+  frostbound: '8d87f27dd92d2465b3a38273c5e84faab715011c',
+  'enchanted-wilds': 'f0cd01f60999a489f12d5b7c256cf4678200779b',
+  'shattered-peaks': '2b4628c7bb822e22cd19f67f9a87f4f088693259',
+  underworld: '038578667f8f929112eb742ea87b3e73329774ac'
+});

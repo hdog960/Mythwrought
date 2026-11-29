@@ -37,20 +37,23 @@ export async function rehearseInstalledCandidate({ browser, url, release, reques
     });
     assert.equal(registered, true);
     async function inventory(revision, expected, requireShell) {
-      const checked = await page.waitForFunction(async ({ revision, count, requireShell }) => {
-        if (!navigator.serviceWorker.controller?.scriptURL.endsWith('/sw-m5.js')) return false;
-        if (requireShell && document.querySelector('meta[name="mythwrought-release"]')?.content !== revision) return false;
-        const bank = 'mythwrought-m5-shell-' + revision;
-        if (!(await caches.keys()).includes(bank)) return false;
-        return (await (await caches.open(bank)).keys()).length === count;
-      }, { revision, count: expected.length, requireShell }, { timeout: 120000 });
-      await checked.dispose();
-      const paths = await page.evaluate(async revision => {
-        const cache = await caches.open('mythwrought-m5-shell-' + revision);
-        return (await cache.keys()).map(request => new URL(request.url).pathname).sort();
-      }, revision);
-      assert.deepEqual(paths, expected.map(path => new URL(path, url).pathname).sort());
-      return { revision, assets: paths.length };
+      const expectedPaths = expected.map(path => new URL(path, url).pathname).sort();
+      const assets = await page.evaluate(async ({ revision, paths, requireShell }) => {
+        const bank = 'mythwrought-m5-shell-' + revision, deadline = performance.now() + 120000;
+        let observed = 0;
+        do {
+          const shell = document.querySelector('meta[name="mythwrought-release"]')?.content;
+          if ((!requireShell || shell === revision) && navigator.serviceWorker.controller?.scriptURL.endsWith('/sw-m5.js') &&
+              (await caches.keys()).includes(bank)) {
+            const entries = (await (await caches.open(bank)).keys()).map(request => new URL(request.url).pathname).sort();
+            observed = entries.length;
+            if (observed === paths.length && entries.every((entry, i) => entry === paths[i])) return observed;
+          }
+          await new Promise(resolve => setTimeout(resolve, 75));
+        } while (performance.now() < deadline);
+        throw Error('Cache inventory did not settle for ' + revision + ' (' + observed + '/' + paths.length + ')');
+      }, { revision, paths: expectedPaths, requireShell });
+      return { revision, assets };
     }
     const prior = await inventory(tag, original, true);
     await page.evaluate(() => {

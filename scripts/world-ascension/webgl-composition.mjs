@@ -74,7 +74,8 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
     features ? 'world-ascension-feature-composition' : 'world-ascension-composition';
   const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', directory + (features?.surfaceApproachVistas ? '-surface-vistas' : '') +
-    (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : ''));
+    (measurePerformance ? '-performance' : '') + (gameplayTargets ? '-gameplay' : '') + (installedCandidate ? '-installed' : '') +
+    (features?.physicsRelease ? '-physics' : ''));
   const approach = features?.surfaceApproachVistas ? await surfaceApproachPlanner(release) : null;
   const cutsJson = JSON.stringify([...cuts]), featuresJson = JSON.stringify(features ?? null);
   const fixtureNames = ['composition-reader.mjs', 'composition-browser-source.mjs'];
