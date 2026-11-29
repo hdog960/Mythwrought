@@ -1,0 +1,26 @@
+// Focused boundary test. Synthetic retained history, actual GI2 pure transition.
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player';
+let verify=true;
+const host={scope,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:'{}',validateState:s=>s==='{}',plan:q=>({claim:q.evidence,state:'{}',outcome:'ok'}),receiptConsumers:['defeat','xp'],verifyAcknowledgment:()=>verify};
+const request=(i,claim='claim:'+i)=>({actorId,source:'source',sourceRevision:'r',attemptId:'a'+i,expectedRevision:i,evidence:claim});
+const receipts=Array.from({length:2048},(_,i)=>({revision:i+1,request:request(i),claim:'claim:'+i,outcome:'ok'}));
+let raw=JSON.stringify({version:1,scope:JSON.stringify(['w','p','g']),revision:2048,state:'{}',receipts});
+const run=(command,h=host)=>{const t=gameplayTransition(raw,command,h);if(Object.hasOwn(t,'next'))raw=t.next;return t.result;};
+const commit=q=>run({kind:'commit',request:q});
+const ack=(consumer,through,witness='witness:'+consumer,expectedRevision=JSON.parse(raw).revision)=>run({kind:'acknowledge',ack:{consumer,through,witness,expectedRevision}});
+eq(commit(request(2048)).reason,'receipt-capacity');const original=raw;
+verify=false;eq(ack('defeat',2048).reason,'acknowledgment-denied');eq(raw,original);verify=true;
+eq(ack('unknown',2048).reason,'invalid-acknowledgment');eq(ack('defeat',2048,'w',2047).reason,'invalid-acknowledgment');
+eq(ack('defeat',2048).ok,true);eq(JSON.parse(raw).version,2);eq(JSON.stringify(JSON.parse(raw).receipts),JSON.stringify(receipts));
+eq(commit(request(2048)).reason,'acknowledgment-required');eq(ack('defeat',2048).replayed,true);eq(ack('defeat',2048,'different').reason,'acknowledgment-conflict');eq(ack('defeat',2047).reason,'acknowledgment-regression');
+eq(ack('xp',2048).ok,true);eq(commit(request(2048)).ok,true);eq(JSON.parse(raw).revision,2049);
+eq(commit(request(0)).replayed,true);eq(commit({...request(0),evidence:'different'}).reason,'attempt-conflict');eq(commit(request(2049,'claim:0')).reason,'semantic-duplicate');
+eq(run({kind:'receiptPage',actorId,afterRevision:2047,limit:64}).receipts.length,2);eq(run({kind:'receiptPage',actorId,afterRevision:0,limit:64}).receipts[0].claim,'claim:0');
+eq(run({kind:'commit',request:request(2049)},{...host,receiptConsumers:['xp']}).reason,'consumer-policy-changed');
+eq(run({kind:'recover',request:request(0)},{...host,receiptConsumers:undefined}).replayed,true);
+const saved=raw;const invalid=JSON.parse(raw);invalid.acknowledgments[0].through=9999;raw=JSON.stringify(invalid);eq(run({kind:'read'}).ok,false);raw=saved;
+const full=JSON.parse(raw);for(let i=2049;i<4096;i++)full.receipts.push({revision:i+1,request:request(i),claim:'claim:'+i,outcome:'ok'});full.revision=4096;raw=JSON.stringify(full);
+eq(commit(request(4096)).reason,'receipt-capacity');eq(commit(request(0)).replayed,true);eq(JSON.parse(raw).receipts.length,4096);
+console.log('AU2 bounded acknowledged receipt headroom:',n);

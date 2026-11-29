@@ -3,6 +3,8 @@
 export const GAMEPLAY_DB='mythwrought-gameplay-transactions-v1';
 export const GAMEPLAY_STORE='profiles';
 const MAX_BYTES=2*1024*1024, MAX_RECEIPTS=2048;
+// Finite opt-in headroom. No receipt is ever pruned or rewritten.
+const EXT_BYTES=4*1024*1024, EXT_RECEIPTS=4096;
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(v);
 const bytes=v=>typeof v==='string'&&v.length<=65536;
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -14,11 +16,16 @@ const validRequest=q=>exact(q,requestKeys)&&requestKeys.slice(0,4).every(k=>id(q
 const signature=q=>JSON.stringify(requestKeys.map(k=>q[k]));
 const attempt=q=>JSON.stringify([q.actorId,q.source,q.attemptId]);
 const scopeKey=s=>JSON.stringify(scopeKeys.map(k=>s[k]));
+const validConsumers=a=>Array.isArray(a)&&a.length>=1&&a.length<=16&&a.every(id)&&new Set(a).size===a.length&&a.every((v,i)=>i===0||a[i-1]<v);
+const policy=host=>validConsumers(host.receiptConsumers)&&typeof host.verifyAcknowledgment==='function';
+const validAcks=(r)=>validConsumers(r.consumers)&&Array.isArray(r.acknowledgments)&&r.acknowledgments.length===r.consumers.length&&r.acknowledgments.every((a,i)=>exact(a,['consumer','through','witness'])&&a.consumer===r.consumers[i]&&Number.isSafeInteger(a.through)&&a.through>=0&&a.through<=r.revision&&(a.through===0?a.witness===null:id(a.witness)));
 function decode(raw,host){
- if(typeof raw!=='string'||raw.length>MAX_BYTES)throw Error('invalid aggregate bytes');
+ if(typeof raw!=='string'||raw.length>EXT_BYTES)throw Error('invalid aggregate bytes');
  const r=JSON.parse(raw);
- if(!exact(r,['version','scope','revision','state','receipts'])||r.version!==1||r.scope!==scopeKey(host.scope)||
-    !Number.isSafeInteger(r.revision)||r.revision<0||r.revision>MAX_RECEIPTS||!bytes(r.state)||host.validateState(r.state)!==true||
+ const extended=r.version===2;
+ if(!exact(r,['version','scope','revision','state','receipts',...(extended?['consumers','acknowledgments']:[])])||(!extended&&r.version!==1)||r.scope!==scopeKey(host.scope)||
+    (!extended&&raw.length>MAX_BYTES)||(extended&&!validAcks(r))||
+    !Number.isSafeInteger(r.revision)||r.revision<0||r.revision>(extended?EXT_RECEIPTS:MAX_RECEIPTS)||!bytes(r.state)||host.validateState(r.state)!==true||
     !Array.isArray(r.receipts)||r.receipts.length!==r.revision)throw Error('invalid aggregate');
  const attempts=new Set(),claims=new Set();
  for(let i=0;i<r.receipts.length;i++){
@@ -38,7 +45,7 @@ function allowed(host,actor){
 export function gameplayTransition(raw,command,host){
  const unchanged=result=>({result});
  try{
-  if(!['initialize','read','commit','recover','receiptPage','snapshot'].includes(command.kind))return unchanged(fail('invalid-command'));
+  if(!['initialize','read','commit','recover','receiptPage','snapshot','acknowledge'].includes(command.kind))return unchanged(fail('invalid-command'));
   if(!validScope(host.scope)||!allowed(host,command.request?.actorId))return unchanged(fail('context'));
   if(command.kind==='initialize'){
    if(raw!==undefined)return unchanged(fail('already-initialized'));
@@ -61,6 +68,22 @@ export function gameplayTransition(raw,command,host){
    const receipts=r.receipts.slice(afterRevision,end).filter(e=>e.request.actorId===actorId);
    return unchanged({ok:true,receipts,nextRevision:end,highWater:r.revision,hasMore:end<r.revision});
   }
+  if(command.kind==='acknowledge'){
+   const a=command.ack;
+   if(!policy(host)||!exact(a,['consumer','through','witness','expectedRevision'])||!host.receiptConsumers.includes(a.consumer)||!id(a.witness)||!Number.isSafeInteger(a.through)||a.through<1||a.through>r.revision||a.expectedRevision!==r.revision)return unchanged(fail('invalid-acknowledgment'));
+   const consumers=[...host.receiptConsumers];
+   if(r.version===2&&JSON.stringify(r.consumers)!==JSON.stringify(consumers))return unchanged(fail('consumer-policy-changed'));
+   const acknowledgments=r.version===2?[...r.acknowledgments]:consumers.map(consumer=>({consumer,through:0,witness:null}));
+   const i=consumers.indexOf(a.consumer),old=acknowledgments[i];
+   if(a.through<old.through)return unchanged(fail('acknowledgment-regression'));
+   if(a.through===old.through)return unchanged(a.witness===old.witness?{ok:true,replayed:true,through:a.through}:fail('acknowledgment-conflict'));
+   // The owner verifies actual durable processing, not a page cursor.
+   if(host.verifyAcknowledgment(Object.freeze({...a}),raw)!==true||!allowed(host))return unchanged(fail('acknowledgment-denied'));
+   acknowledgments[i]={consumer:a.consumer,through:a.through,witness:a.witness};
+   const next=JSON.stringify({...r,version:2,consumers,acknowledgments});
+   if(next.length>EXT_BYTES)return unchanged(fail('byte-capacity'));
+   return {next,result:{ok:true,replayed:false,through:a.through}};
+  }
   const q=command.request;
   if(!validRequest(q))return unchanged(fail('invalid-request'));
   const prior=r.receipts.find(e=>attempt(e.request)===attempt(q));
@@ -68,7 +91,9 @@ export function gameplayTransition(raw,command,host){
   if(command.kind==='recover')return unchanged(fail('not-committed'));
   if(command.kind!=='commit')return unchanged(fail('invalid-command'));
   if(q.expectedRevision!==r.revision)return unchanged(fail('stale-revision'));
-  if(r.revision===MAX_RECEIPTS)return unchanged(fail('receipt-capacity'));
+  if(r.version===2&&(!policy(host)||JSON.stringify(r.consumers)!==JSON.stringify(host.receiptConsumers)))return unchanged(fail('consumer-policy-changed'));
+  if(r.revision===(r.version===2?EXT_RECEIPTS:MAX_RECEIPTS))return unchanged(fail('receipt-capacity'));
+  if(r.revision>=MAX_RECEIPTS&&r.acknowledgments.some(a=>a.through<MAX_RECEIPTS))return unchanged(fail('acknowledgment-required'));
   const plan=host.plan(Object.freeze({...q}),r.state);
   if(!plan||!exact(plan,['claim','state','outcome'])||!id(plan.claim)||!bytes(plan.state)||!bytes(plan.outcome)||host.validateState(plan.state)!==true)
    return unchanged(fail('owner-denied'));
@@ -76,14 +101,16 @@ export function gameplayTransition(raw,command,host){
   if(!allowed(host,q.actorId))return unchanged(fail('context-changed'));
   const receipt={revision:r.revision+1,request:{...q},claim:plan.claim,outcome:plan.outcome};
   const next=JSON.stringify({...r,revision:receipt.revision,state:plan.state,receipts:[...r.receipts,receipt]});
-  if(next.length>MAX_BYTES)return unchanged(fail('byte-capacity'));
+  if(next.length>(r.version===2?EXT_BYTES:MAX_BYTES))return unchanged(fail('byte-capacity'));
   return {next,result:{ok:true,replayed:false,receipt}};
  }catch{return unchanged(fail('invalid-or-unavailable'));}
 }
-export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan}={}){
+export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment}={}){
  if(!indexedDB||typeof indexedDB.open!=='function'||!validScope(scope)||![readContext,canInitialize,validateState,plan].every(f=>typeof f==='function'))
   throw Error('Invalid trusted gameplay host');
- const host=Object.freeze({scope:Object.freeze({...scope}),readContext,canInitialize,initialState,validateState,plan});
+ if(receiptConsumers!==undefined&&(!validConsumers(receiptConsumers)||typeof verifyAcknowledgment!=='function'))throw Error('Invalid receipt consumer policy');
+ const host=Object.freeze({scope:Object.freeze({...scope}),readContext,canInitialize,initialState,validateState,plan,
+  ...(receiptConsumers===undefined?{}:{receiptConsumers:Object.freeze([...receiptConsumers]),verifyAcknowledgment})});
  const db=await new Promise((resolve,reject)=>{
   let abandoned=false;const req=indexedDB.open(GAMEPLAY_DB,1);
   req.onupgradeneeded=()=>{if(abandoned){req.transaction.abort();return;}req.result.createObjectStore(GAMEPLAY_STORE);};
@@ -117,6 +144,7 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
   initialize:()=>transact({kind:'initialize'},true),
   read:()=>transact({kind:'read'},false),
   snapshot:()=>transact({kind:'snapshot'},false),
+  acknowledge(ack){return transact({kind:'acknowledge',ack:ack&&Object.freeze({...ack})},true);},
   commit(q){const copy=request(q);return copy?transact({kind:'commit',request:copy},true):Promise.resolve(fail('invalid-request'));},
   recover(q){const copy=request(q);return copy?transact({kind:'recover',request:copy},false):Promise.resolve(fail('invalid-request'));},
   receiptPage(actorId,afterRevision=0,limit=32){return transact({kind:'receiptPage',actorId,afterRevision,limit},false);},
