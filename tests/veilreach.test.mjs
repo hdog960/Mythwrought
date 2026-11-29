@@ -134,6 +134,15 @@ test('Veilreach v2 preserves the approaching Crown surface under atlas pressure'
     assert.ok(Math.abs(roof-(terrain.topAt(x,z)+1))<=6,
       'nearby distant terrain must retain the physical contour at '+x+','+z);
   }
+  let canopy=false;
+  for(let i=0;i<mesh.length;i+=27){
+    if(mesh[i+8]-VEILREACH_DISTANCE_OFFSET!==18)continue;
+    const x=(mesh[i]+mesh[i+9]+mesh[i+18])/3;
+    const y=(mesh[i+1]+mesh[i+10]+mesh[i+19])/3;
+    const z=(mesh[i+2]+mesh[i+11]+mesh[i+20])/3;
+    if(x>=48&&x<64&&y>=132&&y<148&&z>=16&&z<32){canopy=true;break;}
+  }
+  assert.ok(canopy,'the Crown retains the previously uncovered canopy-only owner');
   assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 

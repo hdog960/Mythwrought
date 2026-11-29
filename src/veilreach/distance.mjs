@@ -162,14 +162,30 @@ function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepA
   // matching part of a tree without a second mesh upload.
   const plants=new Map();
   const samples=new Map();
-  for(const {cell:[x,y,z],id,owner:key} of terrain.vegetationCells(cx,cz)){
+  const native=terrain.vegetationCells(cx,cz);
+  const fallbackTrees=new Map();
+  if(foliageGrid&&stepAt){
+    // A sparse canopy can occupy the entire upper section with its trunk
+    // rooted in the owner below. Retain a real canopy in an otherwise empty
+    // visual owner so the last branches cannot vanish at physical retirement.
+    const represented=new Set(owners.keys());
+    for(const {cell:[,y],id,owner:key} of native){
+      if(!leaves.has(id)&&!trunks.has(id))continue;
+      if(!samples.has(key))samples.set(key,terrain.treeRepresentative(key,foliageGrid));
+      const section=runtimeSectionForY(y);
+      if(samples.get(key))represented.add(section);
+      else if(!fallbackTrees.has(section))fallbackTrees.set(section,key);
+    }
+    for(const section of represented)fallbackTrees.delete(section);
+  }
+  for(const {cell:[x,y,z],id,owner:key} of native){
     if(!leaves.has(id)&&!trunks.has(id))continue;
+    const section=runtimeSectionForY(y);
     if(foliageGrid){
       if(!samples.has(key))samples.set(key,terrain.treeRepresentative(key,foliageGrid));
-      if(!samples.get(key))continue;
+      if(!samples.get(key)&&fallbackTrees.get(section)!==key)continue;
     }
     if(readEdits?.cells.has(`${x},${y},${z}`)||terrain.rock(x,y,z))continue;
-    const section=runtimeSectionForY(y);
     const leaf=leaves.has(id);
     const group=key+'|'+section+'|'+id+(leaf?'':'|'+x+','+z);
     if(!plants.has(group))plants.set(group,{section,id,leaf,cells:[]});
