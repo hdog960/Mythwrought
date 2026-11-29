@@ -94,3 +94,29 @@ test('the versioned celestial catalog places all four named families with bounde
   assert.equal(finish(world, 3, -2, 64).plan.name, 'Three-Moon Observatory');
   console.log('DESERT CELESTIAL DISCOVERY CATALOG ' + JSON.stringify(results));
 });
+
+test('the separate oasis catalog only admits existing water with a walkable dry bank', () => {
+  const catalog = 'oases', results = [];
+  for (const [seed, tx, tz, origin, probes] of [[10301, 4, 0, [566, 4, 34], 2], [-743, -16, 20, [-2023, 7, 2625], 4]]) {
+    const world = worldAt(seed), found = finish(world, tx, tz, 64, catalog);
+    assert.equal(found.state, 'admitted');
+    assert.equal(found.plan.name, 'Lost Oasis');
+    assert.deepEqual(found.plan.origin, origin);
+    assert.equal(found.plan.water.length, 49);
+    assert.equal(found.probes, probes);
+    assert.deepEqual(finish(worldAt(seed), tx, tz, 1, catalog), found);
+    assert.deepEqual(found.walk, { forward: 143, reverse: 143 });
+    for (const [x, , z] of [...found.plan.cells, ...found.plan.approach, ...found.plan.water]) {
+      assert.equal(Math.floor(x / DESERT_DISCOVERY_TILE_SIZE), tx);
+      assert.equal(Math.floor(z / DESERT_DISCOVERY_TILE_SIZE), tz);
+    }
+    const pending = surveyDesertDiscoveryTile(world, tx, tz, { catalog, limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyDesertDiscoveryTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
+    results.push({ seed, tile: [tx, tz], origin, probes, walk: found.walk });
+  }
+  const world = worldAt(10301), untouched = finish(world, 0, 0, 64, catalog);
+  assert.equal(untouched.state, 'empty');
+  assert.equal(untouched.probes, 0);
+  console.log('DESERT OASIS DISCOVERY ATLAS ' + JSON.stringify(results));
+});
