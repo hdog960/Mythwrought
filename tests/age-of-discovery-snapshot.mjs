@@ -20,4 +20,6 @@ export function tests(transition,assert){
  assert(!recoverAdventureSnapshot({...input,ports:{...ports,verifyCompleteState:()=>false}}).ok,"partial state");
  assert(!recoverAdventureSnapshot({...input,ports:{...ports,classifyReceipt:()=>null}}).ok,"unknown receipt");
  assert(readState({raw}).cursor===0,"pure");
+ assert(p.writeRecommended===true&&tail.writeRecommended===false,"no cursor-only write loop");
+ assert(!recoverAdventureSnapshot({...input,readState:()=>({...st,runs:[...st.runs,...st.runs]})}).ok,"duplicate active list denied");
 }
