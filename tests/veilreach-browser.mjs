@@ -10,6 +10,8 @@ import {GAME_RELEASE} from '../src/app-update.mjs';
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 const out=process.env.VEILREACH_EVIDENCE??'artifacts/veilreach';
 const editReturn=process.env.VEILREACH_EDIT_RETURN==='1';
+const editStance=process.env.VEILREACH_EDIT_STANCE==='1';
+assert.ok(!editStance||editReturn);
 const seed=180;
 const oldKey='mythwrought-v002-world-179';
 const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
@@ -24,7 +26,7 @@ const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,dev
 const page=await context.newPage();
 page.setDefaultTimeout(20000);
 const report={revision:process.env.VEILREACH_SOURCE??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  seed,crown,viewport,editReturn,checks:{},errors:[]};
+  seed,crown,viewport,editReturn,editStance,checks:{},errors:[]};
 const accept=(name,value)=>{report.checks[name]=value;console.log(name,JSON.stringify(value));};
 const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:80});
 const flight=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
@@ -98,9 +100,6 @@ try{
       await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],timestamp:t+i*.3+.075});
     }
   };
-  await doubleTap();
-  await wait(()=>window.__mythwroughtTest.flightInfo().active);
-  await page.locator('#scene').focus();
   const flyTo=async(x,z,y)=>{
     const start=(await flight()).position;
     const target={x:x+.5,z:z+.5};
@@ -113,48 +112,60 @@ try{
     const p=(await flight()).position;
     assert.ok(Math.hypot(p.x-target.x,p.z-target.z)<3,'flight passed the target at an unexpected offset');
   };
-  // V2's deeper physical keel intersects the former Y77 approach. This
-  // corridor was checked against the actual V2 body collision envelope.
-  const undersideHeight=49;
-  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,undersideHeight);
-  await flyTo(42,28,undersideHeight);
-  await aim(crown.x,103,crown.z);
-  await wait(()=>Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
-  accept('underside',{position:(await flight()).position,...await stats()});
-  await shot('02-underside.png');
-  await flyTo(0,0,undersideHeight);
-  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
-  accept('ascent',await flight());
-  await flyTo(crown.x,crown.z,top);
-  await wait(()=>window.__mythwroughtTest.flightInfo().resident&&
-    Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
-  const approach=await stats();
-  assert.ok(approach.chunks<=25&&approach.upperOwners<=8&&approach.upperBytes<=7077888);
-  accept('approach',{position:(await flight()).position,...approach});
-  await aim(crown.x+4,top-4,crown.z+3);
-  await shot('03-close-range.png');
+  if(editStance){
+    // The continuous approach and landing have their own recording. Start
+    // this focused replay at the generated Crown to exercise the edit path.
+    await page.evaluate(()=>window.__mythwroughtTest.teleportCave(57,118,39));
+    await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround&&
+      window.__mythwroughtTest.flightInfo().resident&&Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
+    accept('editStance',{position:(await flight()).position,localPositionFixture:true});
+  }else{
+    await doubleTap();
+    await wait(()=>window.__mythwroughtTest.flightInfo().active);
+    await page.locator('#scene').focus();
+    // V2's deeper physical keel intersects the former Y77 approach. This
+    // corridor was checked against the actual V2 body collision envelope.
+    const undersideHeight=49;
+    await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,undersideHeight);
+    await flyTo(42,28,undersideHeight);
+    await aim(crown.x,103,crown.z);
+    await wait(()=>Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
+    accept('underside',{position:(await flight()).position,...await stats()});
+    await shot('02-underside.png');
+    await flyTo(0,0,undersideHeight);
+    await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
+    accept('ascent',await flight());
+    await flyTo(crown.x,crown.z,top);
+    await wait(()=>window.__mythwroughtTest.flightInfo().resident&&
+      Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
+    const approach=await stats();
+    assert.ok(approach.chunks<=25&&approach.upperOwners<=8&&approach.upperBytes<=7077888);
+    accept('approach',{position:(await flight()).position,...approach});
+    await aim(crown.x+4,top-4,crown.z+3);
+    await shot('03-close-range.png');
 
-  await doubleTap();
-  await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
-  const landing=(await flight()).position;
-  assert.ok(landing.y>100);
-  await page.locator('#scene').focus();
-  await aim(crown.x+4,landing.y,crown.z);
-  await hold('w',p=>{
-    const n=window.__mythwroughtTest.flightInfo().position;
-    return Math.hypot(p.x-n.x,p.z-n.z)>.65;
-  },landing);
-  const standing=(await flight()).position;
-  accept('landAndWalk',{landing,standing});
-  if(editReturn){
-    await page.keyboard.press('Space');
-    await wait(feet=>window.__mythwroughtTest.flightInfo().position.y>feet+.3,standing.y);
-    const jump=(await flight()).position;
-    await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
-    accept('jumped',{from:standing.y,airborneAt:jump.y,landedAt:(await flight()).position.y});
+    await doubleTap();
+    await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
+    const landing=(await flight()).position;
+    assert.ok(landing.y>100);
+    await page.locator('#scene').focus();
+    await aim(crown.x+4,landing.y,crown.z);
+    await hold('w',p=>{
+      const n=window.__mythwroughtTest.flightInfo().position;
+      return Math.hypot(p.x-n.x,p.z-n.z)>.65;
+    },landing);
+    const standing=(await flight()).position;
+    accept('landAndWalk',{landing,standing});
+    if(editReturn){
+      await page.keyboard.press('Space');
+      await wait(feet=>window.__mythwroughtTest.flightInfo().position.y>feet+.3,standing.y);
+      const jump=(await flight()).position;
+      await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+      accept('jumped',{from:standing.y,airborneAt:jump.y,landedAt:(await flight()).position.y});
+    }
+    await aim(crown.x-12,top+1,crown.z-14);
+    await shot('04-surface.png');
   }
-  await aim(crown.x-12,top+1,crown.z-14);
-  await shot('04-surface.png');
 
   const target=()=>page.evaluate(()=>window.__mythwroughtTest.heightTarget());
   const chooseTarget=async(placing,excluded=null)=>{
@@ -194,6 +205,35 @@ try{
     await doubleTap();
     await wait(()=>window.__mythwroughtTest.flightInfo().active);
     await page.locator('#scene').focus();
+    // A legal placement can put a roof over the player. Use the game's
+    // collision reader to choose a nearby departure column before flying up.
+    const depart=await page.evaluate(async ceiling=>{
+      const game=window.__mythwroughtTest;
+      const release=document.querySelector('meta[data-mw-release]').dataset.mwRelease;
+      const {collides}=await import('/src/voxel.mjs?mw-release='+release);
+      const world={get:(...cell)=>game.block(...cell)};
+      const start=game.flightInfo().position;
+      const clearUp=(x,z)=>{
+        for(let y=start.y;y<=ceiling+.55;y+=.2)if(collides(world,x,y,z))return false;
+        return true;
+      };
+      if(clearUp(start.x,start.z))return null;
+      for(const [dx,dz] of [[0,-2],[-2,0],[0,2],[2,0],[-2,-2],[2,-2],[-2,2],[2,2]]){
+        const x=Math.floor(start.x)+dx,z=Math.floor(start.z)+dz;
+        const moveX=x+.5-start.x,moveZ=z+.5-start.z;
+        const span=Math.hypot(moveX,moveZ),steps=Math.ceil(span/.1);
+        let open=true;
+        for(let i=1;i<=steps&&open;i++)
+          open=!collides(world,start.x+moveX*i/steps,start.y,start.z+moveZ*i/steps);
+        if(open&&[.1,.5,.9].every(px=>[.1,.5,.9].every(pz=>clearUp(x+px,z+pz))))
+          return {x,z,y:start.y};
+      }
+      throw Error('No clear departure column near the placed block');
+    },130);
+    if(depart){
+      await flyTo(depart.x,depart.z,depart.y);
+      accept('clearTakeoff',await flight());
+    }
     await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,130);
     await flyTo(-38,2,130);
     await aim(placement.adjacent[0],placement.adjacent[1],placement.adjacent[2]);
