@@ -20,12 +20,14 @@ const installedCandidate = process.argv.includes('--installed-candidate');
 const wildsScenery = process.argv.includes('--wilds-scenery');
 const caveEditReplay = process.argv.includes('--cave-edit-replay');
 const strictCaveResidency = process.argv.includes('--strict-cave-residency');
+const caveTransitReplay = process.argv.includes('--cave-transit-replay');
 const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
 assert.ok(!wildsScenery || physicsRelease, 'Combined Wilds scenery requires the released scenery residency contract');
 assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Physics P1–P4 engine');
 assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
+assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal uses the 25-owner window');
 const pins = physicsRelease ? physicsCompositionPins : latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -55,7 +57,8 @@ let caveEdits;
 if (caveEditReplay) {
   const { editAffectedChunks } = await load('release-main', 'chunks.mjs');
   caveEdits = { limit: strictCaveResidency ? 25 : 27, owners: (x, y, z) => H.runtimeEditSections(y).flatMap(section =>
-    editAffectedChunks(x, z).map(({ cx, cz }) => H.runtimeMeshKey(cx, cz, section))) };
+    editAffectedChunks(x, z).map(({ cx, cz }) => H.runtimeMeshKey(cx, cz, section))),
+    ...(caveTransitReplay ? { sectionForY: H.runtimeSectionForY } : {}) };
 }
 
 function findSurface(world, current, candidate, region, [originX, originZ]) {

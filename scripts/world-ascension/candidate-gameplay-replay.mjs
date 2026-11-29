@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { rehearseCandidateDepthTravel } from './candidate-depth-travel.mjs';
 
 export async function rehearseCandidateGameplay(page, rehearsal, targets, V, seed) {
   const { gameplayKey, historicalPoint, historicalSeed } = rehearsal;
@@ -80,7 +81,13 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
     const residency = target.residentLimit ?? (placeOnly ? 27 : 25);
     assert.ok(result.editOwners.length > 0 && result.owners <= residency && result.upperOwners <= 8, target.name);
     assert.equal(result.error, 0, target.name);
-    observed.push({ ...target, settledId, ...result, ...(repeatProof ? { repeatProof } : {}) });
+    let travelProof;
+    if (target.travel) {
+      const raw = await candidateSlot();
+      travelProof = await rehearseCandidateDepthTravel(page, target.travel, residency);
+      assert.equal(await candidateSlot(), raw);
+    }
+    observed.push({ ...target, settledId, ...result, ...(repeatProof ? { repeatProof } : {}), ...(travelProof ? { travelProof } : {}) });
   }
   const saved = await candidateSlot(), editCount = durableEdit(saved, observed[0].point, observed[0].settledId).length;
   assert.equal(editCount, targets.length);

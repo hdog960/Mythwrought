@@ -73,6 +73,14 @@ export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber 
     }
     throw Error('No original gameplay target for ' + shape.name);
   });
+  let travel;
+  if (caveEdits?.sectionForY) {
+    const route = chamber.routes[0], first = route[0], last = route.at(-1);
+    assert.ok(route.length > 32 && route.every(({ z, feet }) => z === first.z && feet === first.feet));
+    assert.ok(last.x > first.x);
+    const sections = [...new Set([first.feet, first.feet - 1].map(caveEdits.sectionForY))];
+    travel = { start: [first.x, first.feet, first.z], finish: [last.x, last.feet, last.z], sections };
+  }
   for (const { x, feet, z } of caveEdits ? chamber.deck : chamber.routes[0]) {
     const point = [x, feet, z], key = V.worldKey(...point);
     if (!chamber.cuts.has(key)) continue;
@@ -84,7 +92,8 @@ export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber 
       const direction = [-dx, -2.05, -dz], hit = V.raycast(world, [a, feet + 1.55, b], direction, 6);
       if (hit?.adjacent?.join(',') === key) return [...surface, { name: 'Wide cavern', point,
         camera: [x + dx, feet, z + dz], aim: [x, feet - 1, z], id: V.BLOCK.AIR, placeOnly: true,
-        ...(caveEdits ? { editOwners: owners, repeat: 3, residentLimit: caveEdits.limit } : {}) }];
+        ...(caveEdits ? { editOwners: owners, repeat: 3, residentLimit: caveEdits.limit } : {}),
+        ...(travel ? { travel } : {}) }];
     }
   }
   throw Error('No original placement target on the wide cavern floor');
