@@ -15,6 +15,7 @@ import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionForY} from '../depth.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
+import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -424,7 +425,7 @@ export function createLiveMobSession({
 
 // Explicit owner-only asynchronous mount; default legacy callers remain synchronous.
 export async function openCanonicalLiveMobSession(options,authority){
- const canonicalHealth=await openCanonicalMobHealth(authority);
+ const canonicalHealth=await (authority?.reservationMode===true?openReservedMobHealth(authority):openCanonicalMobHealth(authority));
  try{return createLiveMobSession({...options,canonicalHealth});}
  catch(error){canonicalHealth.retire();throw error;}
 }

@@ -1,0 +1,26 @@
+// Actual GI2 guarded transitions and reserved controller; controlled owner/memory.
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createPlayerHealthLifecyclePlan} from '../src/age-of-integration/player-health-lifecycle.mjs';
+import {createHealthReservationHost} from '../src/age-of-integration/health-reservation.mjs';
+import {openReservedMobHealth} from '../src/age-of-integration/reserved-mob-health.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'};let raw,seq=0,activeMs=1000,lose='',drop='',leased=true,clearAllowed=true;
+const health=createPlayerHealthLifecyclePlan({scope,resolveEvent:q=>({...scope,actorId:q.actorId,sourceId:q.source,attemptId:q.attemptId,healthRevision:q.sourceRevision,authorized:true,active:true,creative:false,claim:'damage:'+q.attemptId,activeMs,kind:'damage',amount:10})});
+const host={scope,readContext:()=>({...scope,actorId:'player',mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0}}),validateState:s=>!!JSON.parse(s).health,...createHealthReservationHost({plan:health,authorizeReserve:()=>true,authorizeClear:()=>clearAllowed})};
+const run=(kind,request)=>{const t=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(t,'next'))raw=t.next;return t.result;};
+eq(run('initialize').ok,true);
+const tx={snapshot:async()=>run('snapshot'),commit:async q=>{if(drop===q.source)throw Error('not sent');const r=run('commit',q);if(lose===q.source)throw Error('lost');return r;}};
+const opts={transactions:tx,host,lease:()=>leased,verifyMount:()=>true,makeRequest:(_e,_k,s,h)=>({actorId:'player',source:'health:event',sourceRevision:h.healthRevision,attemptId:'a'+(++seq),expectedRevision:s.revision+1,evidence:'controlled'}),makeBookkeeping:({source,pending,revision,evidence})=>({actorId:pending.request.actorId,source,sourceRevision:pending.request.sourceRevision,attemptId:source+':'+revision,expectedRevision:revision,evidence})};
+let p=await openReservedMobHealth(opts);
+const damage=()=>p.settleDamage({amount:10});
+eq(p.project().health,100);const a=await damage();eq(a.status,'committed');eq(a.playEffect,true);eq(p.project().health,90);eq(p.pending,false);eq(run('read').revision,3);
+activeMs=2000;lose='health:reserve';eq((await damage()).reason,'reserve-recovered');eq(p.pending,true);eq(run('read').revision,4);eq(p.project().health,90);
+p.retire();p=await openReservedMobHealth(opts);eq(p.pending,true);eq((await p.recover()).reason,'action-unresolved');eq(run('read').revision,4);eq((await damage()).reason,'pending');
+lose='';eq((await p.cancelPending()).status,'cancelled');eq(p.pending,false);eq(run('read').revision,5);eq(p.project().health,90);
+activeMs=3000;lose='health:event';const b=await damage();eq(b.status,'committed');eq(b.playEffect,false);eq(p.project().health,80);eq(run('read').revision,8);
+activeMs=4000;drop='health:clear';lose='';eq((await damage()).reason,'clear-unresolved');eq(p.pending,true);eq(p.project().health,70);eq(run('read').revision,10);
+p.retire();p=await openReservedMobHealth(opts);eq(p.pending,true);drop='';const c=await p.recover();eq(c.status,'committed');eq(c.playEffect,false);eq(p.pending,false);eq(run('read').revision,11);
+activeMs=5000;lose='health:clear';const d=await damage();eq(d.status,'committed');eq(d.playEffect,false);eq(p.project().health,60);eq(p.pending,false);eq(run('read').revision,14);
+leased=false;eq(p.project(),null);leased=true;eq(p.isCurrent(),false);eq((await damage()).status,'unresolved');
+eq(JSON.parse(run('snapshot').raw).receipts.length,14);
+console.log('AU2 guarded health reserve controller:',n);
