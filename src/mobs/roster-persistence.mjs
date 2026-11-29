@@ -59,7 +59,8 @@ export function restoreRoster(text,world,objectAccess=null,combatOptions=undefin
 // Restore the existing checksummed sidecar under a current owner lease.
 // The canonical terminal view removes only receipt-proven encounter actors.
 // No secondary sidecar, automatic save, or deletion of companion ownership.
-export async function restoreCanonicalDungeonRoster({text,world,readPrimary,lease,settlement,transactions,host,actorId,makeAuthority,expansion=null,objectAccess=null,combatOptions}={}){
+export async function restoreCanonicalDungeonRoster({text,world,readPrimary,lease,settlement,transactions,host,actorId,makeAuthority,expansion=null,objectAccess=null,combatOptions,commitSuccessor=null}={}){
+ if(commitSuccessor!==null&&typeof commitSuccessor!=='function')throw Error('Invalid roster successor authority');
  if(typeof readPrimary!=='function'||typeof lease!=='function'||readPrimary()!==text)throw Error('Roster owner unavailable');
  const {snapshot,marked}=decodeRoster(text);
  const mounted=await restoreDungeonEngine({world,checkpoint:snapshot.engine,settlement,transactions,host,actorId,makeAuthority,expansion,lease});
@@ -69,8 +70,25 @@ export async function restoreCanonicalDungeonRoster({text,world,readPrimary,leas
       snapshot.tamed?.some(row=>removed.has(row?.[0])))throw Error('Terminal actor has conflicting ownership');
   const roster=assembleRoster(mounted.engine,world,snapshot,marked,objectAccess,combatOptions);
   if(!mounted.isCurrent()||readPrimary()!==text)throw Error('Roster or terminal lease changed during mount');
+  let primary=text,busy=false;
+  const current=()=>{if(!mounted.isCurrent())return false;try{if(readPrimary()===primary)return true;}catch{}mounted.revoke();return false;};
+  const saveSuccessor=()=>{
+   if(busy||!commitSuccessor||!current())return false;
+   busy=true;
+   try{
+    const next=serializeRoster(roster);
+    if(!current())return false;
+    if(next===primary)return true;
+    // The exclusive synchronous owner must compare the exact primary, preserve
+    // its previous-good backup and publish only the supplied successor bytes.
+    // Never emulate atomicity with an unowned localStorage write.
+    const proposal=Object.freeze({expected:primary,next,revision:mounted.revision});
+    if(commitSuccessor(proposal)!==true||!mounted.isCurrent()||readPrimary()!==next){mounted.revoke();return false;}
+    primary=next;
+    return true;
+   }catch{mounted.revoke();return false;}finally{busy=false;}
+  };
   return Object.freeze({...roster,removed:mounted.removed,revision:mounted.revision,terminalView:mounted.terminalView,
-   isCurrent:()=>{if(!mounted.isCurrent())return false;try{if(readPrimary()===text)return true;}catch{}mounted.revoke();return false;},
-   revoke:mounted.revoke});
+   isCurrent:current,saveSuccessor,revoke:mounted.revoke});
  }catch(error){mounted.revoke();mounted.engine.dispose();throw error;}
 }
