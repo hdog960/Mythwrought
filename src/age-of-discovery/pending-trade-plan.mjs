@@ -19,7 +19,7 @@ export function planPendingClear({raw,host,transition,request,rawState,ports}){
  if(!snap.ok||snap.raw!==raw||snap.revision!==request.expectedRevision||JSON.parse(raw).state!==rawState)return null;
  const st=JSON.parse(rawState),pending=st.adventure?.pendingTrade;
  if(pending){Object.freeze(pending.scope);Object.freeze(pending.request);Object.freeze(pending);}
- if(!pending||pending.request.actorId!==request.actorId||request.source===pending.request.source)return null;
+ if(!pending||pending.actionKind==="quest"||pending.request.actorId!==request.actorId||request.source===pending.request.source)return null;
  const review=reviewPendingTrade({raw,host,transition,pending,...ports});
  if(!review.ok||review.expectedPendingRevision!==pending.pendingRevision||ports.verifyClear(request,pending,review,snap)!==true)return null;
  const claim=ports.clearClaim(request,pending,review);
