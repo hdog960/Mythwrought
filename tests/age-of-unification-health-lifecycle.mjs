@@ -1,0 +1,17 @@
+import {createPlayerHealthLifecyclePlan} from '../src/age-of-integration/player-health-lifecycle.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+let checks=0;const eq=(a,b)=>{checks++;if(!Object.is(a,b))throw Error(JSON.stringify({checks,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player',source='mob:controlled';
+let activeMs=1000,kind='damage',amount=17.5,approved=true,respawn=false,creative=false,generation='g';
+const plan=createPlayerHealthLifecyclePlan({scope,resolveEvent:q=>({...scope,generation,actorId,sourceId:source,attemptId:q.attemptId,healthRevision:q.sourceRevision,authorized:approved,active:true,creative,claim:'event:'+q.attemptId,activeMs,kind,amount,respawnApproved:respawn})});
+const host={scope,readContext:()=>({...scope,actorId,mode:'survival',writable:true,active:true}),canInitialize:()=>true,initialState:JSON.stringify({health:{health:40.5,healthMax:100,healthRevision:'h0',lastActiveMs:0,cooldownUntilMs:0},inventory:{ration:3},other:{x:1}}),validateState:x=>{try{return Number.isFinite(JSON.parse(x).health.health);}catch{return false;}},plan};
+let raw;const run=(kind,request)=>{const t=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(t,'next'))raw=t.next;return t.result;};
+const state=()=>JSON.parse(JSON.parse(raw).state),q=(attemptId,expectedRevision,sourceRevision=state().health.healthRevision)=>({actorId,source,attemptId,expectedRevision,sourceRevision,evidence:'controlled'});
+eq(run('initialize').ok,true);const first=q('a',0);eq(run('commit',first).ok,true);eq(state().health.health,23);eq(state().health.cooldownUntilMs,1700);
+const before=raw;eq(run('commit',first).replayed,true);eq(raw,before);activeMs=1699;eq(run('commit',q('b',1)).reason,'owner-denied');eq(raw,before);
+activeMs=1700;amount=50;const lethal=q('b',1);eq(run('commit',lethal).ok,true);eq(state().health.health,0);eq(JSON.parse(run('recover',lethal).receipt.outcome).down,true);
+activeMs=1800;eq(run('commit',q('c',2)).reason,'owner-denied');kind='revive';eq(run('commit',q('c',2)).reason,'owner-denied');respawn=true;
+const revive=q('c',2);eq(run('commit',revive).ok,true);eq(state().health.health,100);eq(state().health.cooldownUntilMs,3800);eq(state().inventory.ration,3);eq(state().other.x,1);
+const saved=raw;raw=String(raw);eq(run('recover',revive).replayed,true);eq(raw,saved);eq(run('commit',q('d',3)).reason,'owner-denied');kind='damage';amount=10;activeMs=3799;eq(run('commit',q('d',3)).reason,'owner-denied');
+activeMs=3800;approved=false;eq(run('commit',q('d',3)).reason,'owner-denied');approved=true;creative=true;eq(run('commit',q('d',3)).reason,'owner-denied');creative=false;generation='other';eq(run('commit',q('d',3)).reason,'owner-denied');generation='g';eq(run('commit',q('d',3,'h0')).reason,'owner-denied');eq(raw,saved);eq(run('commit',q('d',3)).ok,true);eq(state().health.health,90);
+console.log('AU2 damage and revival settlement assertions:',checks);
