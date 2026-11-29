@@ -156,6 +156,9 @@ function start(nonblockStage=null){
   const localStorage=isolatedMountain?mountainV8Storage(rawStorage):rawStorage;
   const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(globalThis.indexedDB):globalThis.indexedDB;
   let gameplayRecorder=null;
+  let livingPolish=null;
+  // Optional cosmetic candidate: an unavailable module must never block world startup.
+  const polishCall=(fn)=>{try{return livingPolish&&fn(livingPolish);}catch(error){console.warn('Polish presentation unavailable',error);try{livingPolish?.pause();}catch{}livingPolish=null;return null;}};
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
@@ -1484,6 +1487,8 @@ function start(nonblockStage=null){
     if(!result.ok){message(result.reason);return;}
     changed=true;
     const persisted=save();
+    // Observe existing persisted edits only; no gameplay settlement or save mutation.
+    if(persisted&&!result.requiresRecovery)polishCall(p=>p.edit({epoch:world,result,persisted,listener:eye()}));
     miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
     // A failed cave write may have a recoverable pending journal. Never
     // append history or continue mutating it until the profile is reopened.
@@ -1610,6 +1615,7 @@ function start(nonblockStage=null){
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
+      polishCall(p=>p.begin({epoch:world,active:help.hidden&&!exploration.isOpen(),dt}));
       frame++;if(help.hidden&&!exploration.isOpen())move(dt);
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
@@ -1908,6 +1914,11 @@ function start(nonblockStage=null){
         canvas.dataset.nonblockEffects='0';canvas.dataset.nonblockEffectVertices='0';
         canvas.dataset.nonblockWaterEffects='0';
       }
+      // Cosmetic pass after world/water effects; renderer restores host GL state.
+      polishCall(p=>p.draw({eye:eye(),forward:facing(),
+        right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],
+        up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)],
+        resolution:[w,h],tan:Math.tan(72*Math.PI/360)}));
       // A faint world-space targeted-block outline, never a HUD covering the scene.
       const focused=help.hidden&&!sceneryHit?inspectBlockTarget(world,eye(),facing(),selected,player,selectedRotation):null;
       const focusKey=focused?.hit?.join(',')||'';
@@ -2199,6 +2210,7 @@ function start(nonblockStage=null){
   document.addEventListener('visibilitychange',()=>{
     miningTrace?.resetContinuity();
     if(document.hidden){
+      polishCall(p=>p.pause());
       frameDriver.pause();
       frameHistory.frame(performance.now(),false);
       cancelAllPointers();
@@ -3543,6 +3555,7 @@ function start(nonblockStage=null){
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    polishCall(p=>p.contextLost());
     mobRenderer=null;
     veilreachDistance.invalidate(true);
     caveFarGpu?.resetForLostContext();
@@ -3568,6 +3581,7 @@ function start(nonblockStage=null){
       outlineKey='';outlineCount=0;lastTargetText='';
       lastEditMeshKeys=[];lastFrame=performance.now();
       graphicsLost=false;graphicsRestoreCount++;
+      polishCall(p=>p.contextRestored());
       notice.hidden=true;
       message('Graphics restored · rebuilding the nearby world without reloading saves');
       if(!document.hidden)frameDriver.resume();
@@ -3578,6 +3592,7 @@ function start(nonblockStage=null){
     }
   });
   window.addEventListener('pagehide',()=>{
+    polishCall(p=>p.pause());
     veilreachDistance.invalidate(graphicsLost);
     mobSession?.save();
     if(graphicsLost)caveFarGpu?.resetForLostContext();
@@ -3960,4 +3975,13 @@ function start(nonblockStage=null){
     closeButton:document.getElementById('captureClose'),
     canRecord:()=>help.hidden&&!exploration.isOpen()&&!graphicsLost
   });
+  // Candidate-only lazy mount. Offline asset pinning must be reconciled before release.
+  void import('./polish/live/host.mjs').then(({mountLivingPolish})=>{
+    if(graphicsLost)return;
+    livingPolish=mountLivingPolish({gl,blockNames:BLOCK_NAMES,gestureTarget:document,
+      settingsContainer:help.querySelector('.helpbody'),
+      mediaQuery:window.matchMedia?.('(prefers-reduced-motion: reduce)'),
+      canUnlock:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen(),
+      contextFactory:()=>{const Audio=window.AudioContext||window.webkitAudioContext;return Audio?new Audio():null;}});
+  }).catch(error=>console.warn('Optional polish mount unavailable',error));
 }
