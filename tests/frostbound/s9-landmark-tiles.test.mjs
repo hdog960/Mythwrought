@@ -110,7 +110,7 @@ test('the expanded catalog places the Sleeping Titan and Frostfire Shrine withou
     const pending = extended(world, tx, tz, { limit: 1 });
     assert.ok(pending.cursor);
     assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
-    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 6 }), /Unknown/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 7 }), /Unknown/);
     observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
   }
   console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
@@ -172,4 +172,28 @@ test('the Broken Crown atlas qualifies separate ice rims and preserves the older
     observations.push({ seed, tile: [tx, tz], origin, probes, walk: first.walk });
   }
   console.log('BROKEN CROWN ATLAS ' + JSON.stringify(observations));
+});
+
+test('the Everfrozen Falls atlas selects a native drop under either probe schedule', () => {
+  const atlas = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 6 });
+  const seed = 195, tx = -2, tz = 4;
+  const world = new FrostboundSixRegionsCandidate(seed);
+  const first = survey(world, tx, tz, 13, atlas), replay = survey(new FrostboundSixRegionsCandidate(seed), tx, tz, 64, atlas);
+  assert.equal(first.state, 'admitted');
+  assert.equal(first.family, 'Everfrozen Falls');
+  assert.match(first.identity, /^frostbound-landmark-tile-v6:/);
+  assert.equal(first.probes, 2082);
+  assert.equal(replay.probes, 2082);
+  assert.deepEqual(first.formation.origin, [-164, 8, 540]);
+  assert.deepEqual(first.formation, replay.formation);
+  assert.deepEqual(first.walk, { forward: 87, reverse: 87 });
+  for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+    assert.equal(Math.floor(x / 128), tx);
+    assert.equal(Math.floor(z / 128), tz);
+  }
+  const initial = atlas(world, tx, tz, { limit: 1 });
+  assert.ok(initial.cursor);
+  assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 5, cursor: initial.cursor }), /Stale/);
+  console.log('EVERFROZEN FALLS ATLAS ' + JSON.stringify({ seed, tile: [tx, tz], origin: first.formation.origin,
+    probes: first.probes, walk: first.walk }));
 });

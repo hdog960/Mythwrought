@@ -10,6 +10,7 @@ import { surveySleepingTitan } from './s8-sleeping-titan.mjs';
 import { surveyFrostfireShrine } from './s7-frostfire-shrine.mjs';
 import { surveyFrostfatherGrove } from './s7-frostfather-grove.mjs';
 import { surveyBrokenCrown } from './s7-broken-crown.mjs';
+import { surveyEverfrozenFalls } from './s5-everfrozen-falls.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
 const axes = [{ axis: 'x' }, { axis: 'z' }];
@@ -25,11 +26,13 @@ const extended = [...catalog,
   { name: 'Frostfire Shrine', weight: whiteExpanseWeight, survey: surveyFrostfireShrine, variants: turns }];
 const grove = { name: 'Frostfather Grove', survey: surveyFrostfatherGrove };
 const groveCatalog = [...extended, grove];
+const crownCatalog = [...groveCatalog, { name: 'Broken Crown', weight: whiteExpanseWeight, survey: surveyBrokenCrown, variants: turns }];
 const catalogs = new Map([
   [2, catalog],
   [3, extended],
   [4, groveCatalog],
-  [5, [...groveCatalog, { name: 'Broken Crown', weight: whiteExpanseWeight, survey: surveyBrokenCrown, variants: turns }]]
+  [5, crownCatalog],
+  [6, [...crownCatalog, { name: 'Everfrozen Falls', weight: glacierlandsWeight, survey: surveyEverfrozenFalls, variants: turns }]]
 ]);
 
 function tileHash(seed, x, z) {
