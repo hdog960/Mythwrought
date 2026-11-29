@@ -14,4 +14,9 @@ export function tests(transition,createDungeonDefeatSettlement,assert){
  const p=read();assert(p.ok,"actual recover");assert(p.receipt.semanticId===c.result.receipt.claim,"exact claim");assert(p.receipt.id==="gi2:1","exact revision");assert(!read(init.next).ok,"uncommitted");assert(!read(c.next,2).ok,"future");assert(!read(c.next,1,()=>false).ok,"snapshot denied");
  const broken=JSON.parse(c.next),o=JSON.parse(broken.receipts[0].outcome);o.receipt.status="rejected";broken.receipts[0].outcome=JSON.stringify(o);assert(!read(JSON.stringify(broken)).ok,"corrupt receipt");
  assert(dungeonContractCatalog()[0].stages[0][0].sourceRef==="discovery:source:dungeon-boss","definition mapping");
+ const original=settlement.recover(c.next,host,actorId);assert(original.verifyReceipt(c.result.receipt),"exact retained row");
+ assert(!original.verifyReceipt({...c.result.receipt,claim:"fixture:forged"}),"forged claim denied");
+ const forgedTransition=(raw,command,h)=>{const x=transition(raw,command,h);if(command.kind==="receiptPage"&&x.result.ok)return {result:{...x.result,receipts:x.result.receipts.map(e=>({...e,claim:"fixture:forged"}))}};return x;};
+ assert(!readDungeonContractReceipt({raw:c.next,host,actorId,revision:1,transition:forgedTransition,settlement,progression,verifySnapshot:()=>true}).ok,"altered page denied by owner verifier");
+ assert(!readDungeonContractReceipt({raw:c.next,host,actorId,revision:1,transition,settlement:{recover:()=>({...original,verifyReceipt:undefined})},progression,verifySnapshot:()=>true}).ok,"older verifier unavailable fails closed");
 }
