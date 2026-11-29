@@ -1,0 +1,24 @@
+// AU2 exact revision-fenced cancellation, actual GI2 and health lifecycle; controlled storage.
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createPlayerHealthLifecyclePlan} from '../src/age-of-integration/player-health-lifecycle.mjs';
+import {openCanonicalMobHealth} from '../src/age-of-integration/canonical-mob-health.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error(JSON.stringify({n,a,b}));};
+const scope={worldId:'w',profileId:'p',generation:'g'};let raw,activeMs=1000,seq=0,approved=false,submitMode='lost',lastRequest,changeDuringApproval=false;
+const plan=createPlayerHealthLifecyclePlan({scope,resolveEvent:q=>({...scope,actorId:q.actorId,sourceId:q.source,attemptId:q.attemptId,healthRevision:q.sourceRevision,authorized:true,active:true,creative:false,claim:'claim:'+q.attemptId,activeMs,kind:'damage',amount:10})});
+const host={scope,readContext:()=>({...scope,actorId:'player',mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0}}),validateState:s=>!!JSON.parse(s).health,plan};
+const run=(kind,request)=>{const t=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(t,'next'))raw=t.next;return t.result;};
+const req=(id)=>{const r=run('read');return {actorId:'player',source:'health:event',sourceRevision:JSON.parse(r.state).health.healthRevision,attemptId:id,expectedRevision:r.revision,evidence:'controlled'};};
+eq(run('initialize').ok,true);
+const tx={snapshot:async()=>run('snapshot'),commit:async q=>{lastRequest=q;if(submitMode==='lost')throw Error('unknown submit');return run('commit',q);}};
+const p=await openCanonicalMobHealth({transactions:tx,host,lease:()=>true,makeRequest:(_e,_k,s,h)=>{eq(Object.isFrozen(s),true);return {actorId:'player',source:'health:event',sourceRevision:h.healthRevision,attemptId:'a'+(++seq),expectedRevision:s.revision,evidence:'controlled'};},authorizeCancellation:(pending,snapshot)=>{eq(Object.isFrozen(pending.request),true);eq(Object.isFrozen(snapshot),true);if(changeDuringApproval){activeMs+=1000;run('commit',req('during'));}return approved;}});
+eq((await p.settleDamage({amount:10})).status,'unresolved');const original=lastRequest;eq(p.pending,true);
+eq((await p.cancelPending()).reason,'no-revision-fence');eq(p.pending,true);
+eq(run('commit',req('other')).ok,true);eq((await p.cancelPending()).reason,'owner-denied');eq(p.pending,true);
+approved=true;changeDuringApproval=true;eq((await p.cancelPending()).reason,'snapshot-changed');eq(p.pending,true);
+changeDuringApproval=false;const cancel=await p.cancelPending();eq(cancel.status,'cancelled');eq(cancel.playEffect,false);eq(p.pending,false);eq(p.project().health,80);
+eq(run('commit',original).reason,'stale-revision');eq(run('read').revision,2);
+activeMs+=1000;eq((await p.settleDamage({amount:10})).status,'unresolved');const original2=lastRequest;
+eq(run('commit',original2).ok,true);eq((await p.cancelPending()).reason,'not-terminal-denial');eq(p.pending,true);
+eq((await p.recover()).status,'committed');eq(p.pending,false);eq(p.project().health,70);
+eq(JSON.parse(run('snapshot').raw).receipts.length,3);
+console.log('AU2 owner cancellation and revision fence:',n);
