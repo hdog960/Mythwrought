@@ -1,3 +1,4 @@
+import {ELDER_FLORA} from './regional-content.mjs';
 import {TREE_MATERIALS} from './verdant-trees.mjs';
 import {EXTRA_VERDANT} from './verdant-flora.mjs';
 // Dimension-native candidate geometry and art; IDs are symbolic, not global registrations.
@@ -18,7 +19,7 @@ const materials=[...TREE_MATERIALS,
  ['aw:fungal-island-cap','#e85eb7','#8fe9ca'],['aw:dread-island-slate','#41424e','#786080'],['aw:savannah-island-sandstone','#cc9950','#f3d389']
 ];
 export const CANDIDATE_MATERIALS=freeze(materials.map(([id,a,b])=>freeze({id,palette:freeze([a,b]),boxes:freeze([box(0,0,0,1,1,1)]),solid:true})));
-export const SYMBOLS=freeze(['aw:air',...CANDIDATE_MATERIALS.map(v=>v.id),...VERDANT_PLANTS.map(v=>v.id),...EXTRA_VERDANT.map(v=>v.id)]);
+export const SYMBOLS=freeze(['aw:air',...CANDIDATE_MATERIALS.map(v=>v.id),...VERDANT_PLANTS.map(v=>v.id),...EXTRA_VERDANT.map(v=>v.id),...ELDER_FLORA.map(v=>v.id)]);
 export function createNumericReader(world,mapping,{approved=false}={}){
  if(approved!==true||!mapping||typeof mapping!=='object')throw Error('owner mapping required');
  const codes=new Map(),seen=new Set();
