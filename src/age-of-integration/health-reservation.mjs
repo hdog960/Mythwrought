@@ -53,6 +53,13 @@ export function createHealthReservationHost({plan,authorizeReserve,authorizeClea
     return b.revision+2<=capacity&&after.length+1000000<=bytes;
    }
    if(!q||b.revision!==a.revision+1)return false;
+   const reservation=a.receipts[p.request.expectedRevision-1];
+   if(!reservation||reservation.revision!==p.request.expectedRevision||
+      reservation.request.source!==names.reserve||reservation.request.actorId!==p.request.actorId||
+      reservation.request.sourceRevision!==p.request.sourceRevision||
+      reservation.claim!=='health-reserve:'+reservation.request.expectedRevision||
+      reservation.request.evidence!==JSON.stringify(p)||
+      reservation.outcome!==JSON.stringify({version:1,kind:'health-reservation',pending:p}))return false;
    const row=a.receipts.find(e=>same(e.request,p.request));
    if(q.source===names.clear){
     if(n!==null||q.evidence!==signature(p.request))return false;
