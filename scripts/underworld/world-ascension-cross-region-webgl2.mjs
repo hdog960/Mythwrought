@@ -12,17 +12,21 @@ import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '..
 import { surveyCrossRegionGallery } from '../../src/living-underworld/cross-region-gallery.mjs';
 import { surveySupportedNetworkChamber } from '../../src/living-underworld/supported-network-chamber.mjs';
 import { surveyChamberCrystalDiscovery } from '../../src/living-underworld/chamber-crystal-discovery.mjs';
-import { constructRetainedRoofGalleryCohort } from '../../src/living-underworld/physical-gallery-construction.mjs';
+import { constructRetainedRoofGalleryCohort, GALLERY_CONSTRUCTION_LIMITS as limits }
+  from '../../src/living-underworld/physical-gallery-construction.mjs';
+import { actualGallerySectionCosts, engineWantedSections } from '../../src/living-underworld/gallery-streaming-working-set.mjs';
 
-const release = 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
+const editMode = process.argv.includes('--swept-gallery-edit');
+const release = editMode ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : 'aff36c2a71f1b84ca3a77bede78ba0998c1cd6e7';
 const root = resolve(process.env.UNIFIED_GAME_SOURCE ?? '');
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), release);
 const atmosphereMode = process.argv.includes('--atmosphere');
 const crystalMode = process.argv.includes('--crystals');
 const wideMode = process.argv.includes('--wide');
 const retainedRoof = process.argv.includes('--retained-roof'), compactMode = process.argv.includes('--swept-gallery');
-const roofMode = retainedRoof || compactMode;
-assert.ok([atmosphereMode, crystalMode, wideMode, retainedRoof, compactMode, process.argv.includes('--chamber')].filter(Boolean).length <= 1,
+const roofMode = retainedRoof || compactMode || editMode;
+assert.ok([atmosphereMode, crystalMode, wideMode, retainedRoof, compactMode, editMode,
+  process.argv.includes('--chamber')].filter(Boolean).length <= 1,
   'Choose one Underworld fixture');
 const chamberMode = atmosphereMode || crystalMode || wideMode || process.argv.includes('--chamber');
 const seed = chamberMode ? 42 : 179;
@@ -34,21 +38,50 @@ const chamberAt = layer => surveySupportedNetworkChamber(source, { rx: -1, rz: -
 const discovery = crystalMode ? surveyChamberCrystalDiscovery(source, { rx: -1, rz: -1, layer: 3, originalProtected }) : null;
 if (crystalMode) assert.equal(discovery?.cells.length, 40);
 let roof;
+let editCohort;
 if (roofMode) {
-  const sites = [{ rx: -9, rz: -6, index: 21 }, { rx: -3, rz: -9, index: 6 }, { rx: -6, rz: 3, index: 4 }];
+  const sites = editMode ? [30, 32, 28].map(index => ({ rx: -15, rz: 0, index })) :
+    [{ rx: -9, rz: -6, index: 21 }, { rx: -3, rz: -9, index: 6 }, { rx: -6, rz: 3, index: 4 }];
   if (compactMode) sites.push({ rx: -9, rz: -6, index: 30 });
-  const built = constructRetainedRoofGalleryCohort(seed, sites, { clearance: compactMode ? 'swept-body' : 'retained-roof',
+  const built = constructRetainedRoofGalleryCohort(seed, sites, { clearance: compactMode || editMode ? 'swept-body' : 'retained-roof',
     inspectCandidate: value => { roof = value; } });
-  assert.ok(built.completeCohort && built.budget.faceGrowth === (compactMode ? 3054 : 3412));
+  assert.ok(built.completeCohort && built.budget.faceGrowth === (editMode ? 2962 : compactMode ? 3054 : 3412));
+  if (editMode) {
+    const { ownedCarves, faceGrowth, maxChunkFaces } = built.budget;
+    editCohort = { ownedCarves, faceGrowth, maxChunkFaces };
+  }
 }
 const proposal = roofMode ? roof : chamberMode ? discovery?.chamber ?? chamberAt(3) :
   surveyCrossRegionGallery(source, { rx: -3, rz: -9, level: 0, axis: 'x', reach: 16, originalProtected });
-assert.equal(proposal?.cuts.size, compactMode ? 1085 : roofMode ? 1923 : wideMode ? 6935 : chamberMode ? 2642 : 297);
+if (editMode) assert.equal(proposal?.cuts.size, editCohort.ownedCarves);
+else assert.equal(proposal?.cuts.size, compactMode ? 1085 : roofMode ? 1923 : wideMode ? 6935 : chamberMode ? 2642 : 297);
 const shallow = atmosphereMode ? chamberAt(0) : null;
 if (atmosphereMode) assert.equal(shallow?.cuts.size, 2642);
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
 const [P, { VEILREACH_GENERATOR }] = await Promise.all(['manual-biomes/profile-world.mjs', 'environment-ground.mjs'].map(load));
 const current = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR));
+const editPoint = [-3712, -180, 144], editCamera = [-3712, -183, 144];
+const editOwners = ['-232,9,-12', '-233,9,-12', '-232,8,-12', '-232,9,-11', '-233,9,-11', '-232,8,-11'];
+const editMaterial = 8;
+if (editMode) {
+  assert.equal(current.get(...editPoint), editMaterial);
+  assert.equal(proposal.cuts.has(editPoint.join(',')), false);
+  assert.equal(proposal.support.has(editPoint.join(',')), false);
+  assert.ok(roof.routes.some(({ route }) => route.some(({ x, feet, z }) =>
+    x === editCamera[0] && feet === editCamera[1] && z === editCamera[2])));
+  const section = (await load('depth.mjs')).sectionForY(editCamera[1]);
+  const wanted = engineWantedSections(Math.floor(editCamera[0] / 16), Math.floor(editCamera[2] / 16), section);
+  assert.ok(editOwners.every(key => wanted.includes(key)));
+  const stagedCuts = new Set([...proposal.cuts, editPoint.join(',')]);
+  const costs = actualGallerySectionCosts(proposal.cuts, (...point) => current.get(...point));
+  const staged = actualGallerySectionCosts(stagedCuts, (...point) => current.get(...point));
+  const sum = (rows, keys, field) => rows.filter(({ key }) => keys.includes(key)).reduce((n, row) => n + row[field], 0);
+  const residentFaces = sum(costs, wanted, 'faces'), stagedFaces = sum(staged, editOwners, 'faces');
+  const residentCuts = sum(costs, wanted, 'cuts'), stagedOwnedCuts = sum(staged, editOwners, 'cuts');
+  assert.ok(residentFaces + stagedFaces <= limits.faceGrowth && residentCuts + stagedOwnedCuts <= limits.ownedCarves);
+  assert.ok([...costs, ...staged].every(({ faces }) => faces <= limits.perChunkFaceGrowth));
+  editCohort = { ...editCohort, residentFaces, stagedFaces, residentCuts, stagedOwnedCuts };
+}
 const checked = chamberMode ? [proposal, ...(shallow ? [shallow] : [])].flatMap(({ clearance, deck }) =>
   [...clearance, ...deck.flatMap(({ x, feet, z, headroom }) => [[x, feet - 1, z], [x, feet + headroom, z]])]) :
   [...proposal.support, ...proposal.clearance].map(key => key.split(',').map(Number));
@@ -82,6 +115,59 @@ let injected = "import { fourRegionProfile as portalProfile } from './manual-bio
     }`);
 const atmosphereAsset = '/__portal/depth-atmosphere.mjs';
 let atmosphereSource;
+if (editMode) {
+  function hook(before, after) {
+    assert.equal(injected.split(before).length, 2, before);
+    injected = injected.replace(before, after);
+  }
+  hook(marker, `  const portalEdit=developerWorldFixtures&&new URLSearchParams(location.search).get('portal-walk')==='swept-edit';
+  let activePortalReads=null,lastPortalReads=null;
+` + marker);
+  hook("const key=[x,y,z].join(',');return (discovery?", `const key=[x,y,z].join(',');
+        if(activePortalReads){activePortalReads.calls++;activePortalReads.cells.add(key);}
+        return (discovery?`);
+  hook('        save:{value(){throw Error(\'Portal witness is read-only\');}}', `
+        set:{value(x,y,z,id,rotation){
+          return portalEdit&&[x,y,z].join(',')===${JSON.stringify(editPoint.join(','))}&&
+            (id===0||id===${editMaterial})&&source.set(x,y,z,id,rotation);
+        }},
+        save:{value(){throw Error('Portal witness is read-only');}}`);
+  hook('storageReadOnly=true;return new Pack2LiveWorld(witness);', 'storageReadOnly=!portalEdit;return new Pack2LiveWorld(witness);');
+  hook('  function saveOriginal(){', '  function saveOriginal(){\n    if(portalEdit){changed=false;return false;}');
+  const refresh = '  function refreshEditedMeshesOriginal(x,z,y=0,affectedCells=null){';
+  hook(refresh, `  function refreshEditedMeshesOriginal(x,z,y=0,affectedCells=null){
+    if(!portalEdit)return refreshPortalMeshes(x,z,y,affectedCells);
+    activePortalReads={calls:0,cells:new Set()};
+    try{return refreshPortalMeshes(x,z,y,affectedCells);}
+    finally{
+      lastPortalReads={calls:activePortalReads.calls,unique:activePortalReads.cells.size};
+      activePortalReads=null;
+    }
+  }
+  function refreshPortalMeshes(x,z,y=0,affectedCells=null){`);
+  const pose = '      m5ObservedPose(){';
+  hook(pose, `      portalEditReads(){return {...lastPortalReads,edits:world.edits.size};},
+      async portalOwnerDigests(keys){
+        const binding=gl.getParameter(gl.COPY_READ_BUFFER_BINDING), copies=[];
+        try{
+          for(const key of keys){
+            const {buffer,count}=chunks.get(key);
+            const bytes=new Uint8Array(count*9*4);
+            if(bytes.length){
+              gl.bindBuffer(gl.COPY_READ_BUFFER,buffer);
+              gl.getBufferSubData(gl.COPY_READ_BUFFER,0,bytes);
+            }
+            copies.push({key,count,bytes});
+          }
+          if(gl.getError()!==gl.NO_ERROR)throw Error('Gallery GPU readback failed');
+        }finally{gl.bindBuffer(gl.COPY_READ_BUFFER,binding);}
+        return Promise.all(copies.map(async ({key,count,bytes})=>{
+          const hash=await crypto.subtle.digest('SHA-256',bytes);
+          return {key,count,sha256:Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('')};
+        }));
+      },
+` + pose);
+}
 if (atmosphereMode) {
   atmosphereSource = (await readFile(new URL('../../src/living-underworld/depth-atmosphere.mjs', import.meta.url), 'utf8'))
     .replace("'./worldwide-network.mjs'", "'/__portal/worldwide-network.mjs'");
@@ -123,7 +209,8 @@ const server = createServer(async (req, res) => {
 });
 const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', crystalMode ? 'underworld-crystal-discovery' :
   atmosphereMode ? 'underworld-depth-atmosphere' :
-  wideMode ? 'underworld-wide-chamber' : compactMode ? 'underworld-swept-gallery' : roofMode ? 'underworld-retained-roof' :
+  wideMode ? 'underworld-wide-chamber' : editMode ? 'underworld-swept-gallery-edit' :
+    compactMode ? 'underworld-swept-gallery' : roofMode ? 'underworld-retained-roof' :
     chamberMode ? 'underworld-network-chamber' : 'underworld-region-portal');
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -203,7 +290,65 @@ try {
     }
     return pose();
   }
-  if (roofMode) {
+  async function sampleEditBatch(expected) {
+    const ready = await page.waitForFunction(batches => window.__mythwroughtTest.snapshot().editMeshBatches === batches,
+      expected, { timeout: 10000 });
+    await ready.dispose();
+    const result = await page.evaluate(() => {
+      const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
+      return { keys: api.snapshot().lastEditMeshKeys, reads: api.portalEditReads(),
+        vertices: Number(canvas.dataset.renderedMeshVertices), owners: Number(canvas.dataset.loadedChunks),
+        error: canvas.getContext('webgl2').getError() };
+    });
+    assert.deepEqual([...result.keys].sort(), [...editOwners].sort());
+    assert.ok(result.reads.calls <= limits.originalNaturalReads && result.reads.unique > 0);
+    assert.equal(result.owners, 27);
+    assert.equal(result.error, 0);
+    return result;
+  }
+  let galleryEdit;
+  if (editMode) {
+    await open('swept-edit');
+    await positionAt(editCamera);
+    await page.evaluate(point => window.__mythwroughtTest.aimAt(...point), editPoint);
+    await capture('before.png');
+    const worldBlock = () => page.evaluate(point => window.__mythwroughtTest.block(...point), editPoint);
+    function waitForTarget(field) {
+      return page.waitForFunction(({ field, key }) => document.querySelector('#scene').dataset[field] === key,
+        { field, key: editPoint.join(',') }, { timeout: 20000 });
+    }
+    const ownerDigests = () => page.evaluate(keys => window.__mythwroughtTest.portalOwnerDigests(keys), editOwners);
+    const baseline = await page.evaluate(() => ({ batches: window.__mythwroughtTest.snapshot().editMeshBatches,
+      vertices: Number(document.querySelector('#scene').dataset.renderedMeshVertices) }));
+    baseline.gpu = await ownerDigests();
+    const target = await waitForTarget('targetBlock');
+    await target.dispose();
+    assert.equal(await worldBlock(), editMaterial);
+    await page.locator('#dig').click();
+    assert.equal(await worldBlock(), 0);
+    await capture('mined.png');
+    const mined = await sampleEditBatch(baseline.batches + 1);
+    mined.gpu = await ownerDigests();
+    assert.equal(mined.reads.edits, 1);
+    assert.notEqual(mined.vertices, baseline.vertices);
+    assert.notDeepEqual(mined.gpu, baseline.gpu);
+    await page.locator('#menu').click();
+    await page.locator('#advancedMenu > summary').click();
+    await page.locator('[data-block="8"]').click();
+    await page.locator('#closeHelp').click();
+    const placement = await waitForTarget('targetPlace');
+    await placement.dispose();
+    await page.locator('#place').click();
+    assert.equal(await worldBlock(), editMaterial);
+    await capture('restored.png');
+    const restored = await sampleEditBatch(baseline.batches + 2);
+    restored.gpu = await ownerDigests();
+    assert.equal(restored.reads.edits, 0);
+    assert.equal(restored.vertices, baseline.vertices);
+    assert.deepEqual(restored.gpu, baseline.gpu);
+    assert.equal(await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('-world-')).length), 0);
+    galleryEdit = { point: editPoint, camera: editCamera, id: editMaterial, faceAndCarveBudget: editCohort, baseline, mined, restored };
+  } else if (roofMode) {
     await open('retained-roof');
     for (const { index, route } of roof.routes) {
       for (const [label, at] of [['approach', 5], ['bend', Math.floor(route.length / 2)], ['exit', route.length - 7]]) {
@@ -269,6 +414,7 @@ try {
   assert.deepEqual(errors, []);
   const report = { release, seed, chromium: browser.version(), ...(roofMode ? { galleries: roof.routes.map(row =>
     ({ region: [row.rx, row.rz], index: row.index, stations: row.route.length })) } : chamberMode ? { chamber: landmark } : { portal: landmark }),
+    ...(editMode ? { galleryEdit } : {}),
     ...(wideMode ? { floorCells: proposal.deck.length, routeStations: route.length } : {}),
     ...(crystalMode ? { crystalCells: discovery.cells.length } : {}),
     verifiedSourceCells: checked.length, cuts: proposal.cuts.size + (shallow?.cuts.size ?? 0), diagnostics: [...diagnostics],
