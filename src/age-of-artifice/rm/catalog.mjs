@@ -29,6 +29,31 @@ export const catalog = [
   },
   {
     "schemaVersion": 1,
+    "id": "artifice:material:clay-coil",
+    "name": "Clay Coil",
+    "description": "Rolled clay ready to form walls of unfired vessels.",
+    "category": "sediment",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/clay-coil.svg",
+    "tags": [
+      "sediment",
+      "intermediate"
+    ],
+    "properties": [
+      "vessel shaping"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Candidate transformation of artifice:material:clay-lump"
+    },
+    "intendedUses": [
+      "vessel shaping"
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:material:clay-lump",
     "name": "Clay Lump",
     "description": "Soft earthy sediment that can be shaped and fired.",
@@ -107,6 +132,31 @@ export const catalog = [
   },
   {
     "schemaVersion": 1,
+    "id": "artifice:material:fiber-mat",
+    "name": "Fiber Mat",
+    "description": "Interwoven plant strands forming a flexible sheet.",
+    "category": "fiber",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/fiber-mat.svg",
+    "tags": [
+      "fiber",
+      "intermediate"
+    ],
+    "properties": [
+      "padding"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Candidate transformation of artifice:material:plant-fiber"
+    },
+    "intendedUses": [
+      "padding"
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:material:flint-flake",
     "name": "Flint Flake",
     "description": "A thin knapped stone fragment for fine cutting.",
@@ -181,6 +231,56 @@ export const catalog = [
     "intendedUses": [
       "cordage",
       "cloth"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:material:splitwood-slat",
+    "name": "Splitwood Slat",
+    "description": "A narrow flattened piece of split wood.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/splitwood-slat.svg",
+    "tags": [
+      "wood",
+      "intermediate"
+    ],
+    "properties": [
+      "panel assembly"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Candidate transformation of artifice:material:dry-twig"
+    },
+    "intendedUses": [
+      "panel assembly"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:material:stone-grit",
+    "name": "Stone Grit",
+    "description": "Coarse crushed flint particles for abrasion.",
+    "category": "stone",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/stone-grit.svg",
+    "tags": [
+      "stone",
+      "intermediate"
+    ],
+    "properties": [
+      "abrasive shaping"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Candidate transformation of artifice:material:flint-shard"
+    },
+    "intendedUses": [
+      "abrasive shaping"
     ]
   },
   {
