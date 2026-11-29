@@ -1,4 +1,4 @@
-// MA0/MA1 detached study candidate. Read-only; no gameplay registration or XP.
+// MA0/MA1 detached study candidate. Archived runes are absent from live chunks.
 import {caveRuneVertices,CAVE_RUNE_LIMITS} from '../cave-runes.mjs';
 import {FULL_CUBE,raycastShapes} from '../voxel-shape-interactions.mjs';
 
@@ -53,7 +53,7 @@ export function inspectRuneStudySource({world,terrain,target,eye,worldId,profile
     }
     if(!matched)break;
    }
-   if(matched)return Object.freeze({kind:'cosmetic-cave-rune-review',sourceId:JSON.stringify([worldId,profileId,generation,world.seed,...h,...normal]),cell:Object.freeze([...h]),face:Object.freeze(normal),material:vertices[offset+8],eligibleForXp:false});
+   if(matched)return Object.freeze({kind:'cosmetic-cave-rune-review',sourceAvailability:'archived-not-live',sourceId:JSON.stringify([worldId,profileId,generation,world.seed,...h,...normal]),cell:Object.freeze([...h]),face:Object.freeze(normal),material:vertices[offset+8],eligibleForXp:false});
   }
   return null;
  }catch{return null;}
@@ -61,8 +61,8 @@ export function inspectRuneStudySource({world,terrain,target,eye,worldId,profile
 
 // Review-only progress; caller is not a trusted host until separately approved.
 // Never writes save state, changes resources, creates lore or emits award receipts.
-export function createRuneStudyReview({readContext}={}){
- if(typeof readContext!=='function')throw Error('Missing context reader');
+export function createRuneStudyReview({readContext,inspectSource=inspectRuneStudySource}={}){
+ if(typeof readContext!=='function'||typeof inspectSource!=='function')throw Error('Missing review input');
  let active=null,lastClock=-1;const reviewed=new Set();
  function observe(){
   const c=readContext();
@@ -70,7 +70,7 @@ export function createRuneStudyReview({readContext}={}){
      c.inCombat!==false||c.hostileEngagement!==false||c.interrupted!==false||
      !Number.isSafeInteger(c.now)||c.now<0||c.now<lastClock)return null;
   lastClock=c.now;
-  const source=inspectRuneStudySource(c);
+  const source=inspectSource(c);
   return source?{source,now:c.now,world:c.world}:null;
  }
  function reset(reason){active=null;return deny(reason);}
