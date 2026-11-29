@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { currentCompositionPins, expandedCompositionPins, physicsCompositionPins } from './composition-pins.mjs';
+import { currentCompositionPins, expandedCompositionPins, physicsCompositionPins, regionalCompositionPins } from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
 import { candidateIdentity, encodeCandidateProfile, openEditableCandidate, replayCandidateProfile } from './candidate-profile-replay.mjs';
@@ -21,6 +21,7 @@ const wildsScenery = process.argv.includes('--wilds-scenery');
 const caveEditReplay = process.argv.includes('--cave-edit-replay');
 const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const caveTransitReplay = process.argv.includes('--cave-transit-replay');
+const regionalLandmarks = process.argv.includes('--regional-landmarks');
 const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
 assert.ok(!candidateGameplay || latestContent, 'Candidate gameplay requires the current regional features');
@@ -28,7 +29,9 @@ assert.ok(!wildsScenery || physicsRelease, 'Combined Wilds scenery requires the 
 assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Physics P1–P4 engine');
 assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
 assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal uses the 25-owner window');
-const pins = physicsRelease ? physicsCompositionPins : latestContent ? currentCompositionPins : expandedCompositionPins;
+assert.ok(!regionalLandmarks || physicsRelease, 'Current regional landmarks use the released Physics P1–P4 source');
+const pins = regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
+  latestContent ? currentCompositionPins : expandedCompositionPins;
 for (const [name, head] of Object.entries(pins)) {
   const cwd = resolve(root, name), git = args => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   assert.equal(git(['rev-parse', 'HEAD']), head, name);
@@ -97,7 +100,7 @@ async function openOrdinaryWorld(seed) {
   const readerOptions = { current, ...surfaces, v6BiomeAt, worldKey: V.worldKey,
     legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
   if (latestContent) {
-    const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H);
+    const content = await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
     if (strictCaveResidency) content.features.strictCaveResidency = true;
@@ -208,6 +211,16 @@ for (const seed of latestContent ? [42] : [42, 10301, -743]) {
   const report = { seed, witnesses, transitions, caveSourceCells: content?.counts.chamberSourceCells ?? sourceCells.length,
     caveStations: routes.reduce((length, route) => length + route.length, 0), ...(content ? { features: content.counts } : {}),
     protectedSourceConflicts: conflicts.size, releaseSaveByteExact: true };
+  if (content?.regionalRoutes) {
+    const { stepPlayer } = await load('release-main', 'physics.mjs');
+    const controller = { collides: V.collides, stepPlayer };
+    report.regionalWalks = content.regionalRoutes.map(([name, route]) => {
+      const forward = caveWalk.traverseRetainedDescent(world, route, controller);
+      const reverse = caveWalk.traverseRetainedDescent(world, [...route].reverse(), controller);
+      assert.ok(forward.ok && reverse.ok, name + ' ' + JSON.stringify({ forward, reverse }));
+      return { name, stations: route.length, forwardFrames: forward.frames, reverseFrames: reverse.frames };
+    });
+  }
   if (replay) report.candidateProfileReplay = await verifyProfileReplay(seed, fixture, witnesses);
   const admissionRehearsal = rehearseAdmission && seed === 42;
   if (webgl || admissionRehearsal) {

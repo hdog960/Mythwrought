@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { openCompositionReader } from './composition-reader.mjs';
 
-export async function prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H) {
+export async function prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks = false) {
   const [sands, frost, wilds, peaks, caves] = await Promise.all([
     load('forgotten-sands', 'manual-biomes/forgotten-sands-hollow-sun.mjs'),
     load('frostbound', 'frostbound/s8-crown-of-winter.mjs'),
@@ -20,14 +20,17 @@ export async function prepareCurrentFeatures(load, readerOptions, caveSource, or
   assert.deepEqual([sun?.cells.length, crown?.cells.length, sanctuary?.cells.length, shard?.cells.length, chamber?.deck.length],
     [120, 159, 134, 80, 1063]);
 
+  const regional = regionalLandmarks ? await prepareRegionalLandmarks(load, surfaceSources) : null;
   const cuts = chamber.cuts, { fixture: baseline } = openCompositionReader({ ...readerOptions, cuts });
   const checked = [...chamber.clearance, ...chamber.deck.flatMap(({ x, feet, z, headroom }) =>
     [[x, feet - 1, z], [x, feet + headroom, z]])];
   for (const point of checked) assert.equal(current.get(...point), caveSource.get(...point), point.join(','));
 
   const additions = new Map(), upper = new Set();
-  for (const shape of [sun, crown, sanctuary, shard]) {
+  const originalShapes = [sun, crown, sanctuary, shard];
+  for (const shape of [...originalShapes, ...(regional?.additions ?? [])]) {
     for (const point of shape.footings ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
+    for (const point of shape.backing ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
     for (const [x, y, z, id] of shape.cells) {
       const key = V.worldKey(x, y, z);
       assert.equal(baseline.get(x, y, z), V.BLOCK.AIR, shape.name + ' at ' + key);
@@ -38,17 +41,52 @@ export async function prepareCurrentFeatures(load, readerOptions, caveSource, or
       if (owner.kind === 'upper') upper.add(owner.key);
     }
   }
-  const features = { ordinary: true, current: true, cutCount: cuts.size, cells: [...additions], upperOwners: [...upper].sort() };
-  const targets = [
+  const features = { ordinary: true, current: true, cutCount: cuts.size, cells: [...additions], upperOwners: [...upper].sort(),
+    ...(regional ? { regionalLandmarks: true } : {}) };
+  const targets = regional ? regional.targets : [
     ['desert', [sun.center[0], sun.center[1] + 5, sun.center[2]], sun.route[0]],
     ['snow', crown.tip, crown.route[0]],
     ['enchanted', sanctuary.cells.find(cell => cell[1] >= 20).slice(0, 3), [-198, 10, -586]],
-    ['mountain', shard.cells.find(cell => cell[1] === shard.origin[1] + 3 && cell[3] === V.BLOCK.CRYSTAL).slice(0, 3)],
-    ['underworld', [chamber.hub.x, chamber.feet + 2, chamber.hub.z], [chamber.hub.x - 3, chamber.feet, chamber.hub.z]]
+    ['mountain', shard.cells.find(cell => cell[1] === shard.origin[1] + 3 && cell[3] === V.BLOCK.CRYSTAL).slice(0, 3)]
   ];
+  targets.push(['underworld', [chamber.hub.x, chamber.feet + 2, chamber.hub.z], [chamber.hub.x - 3, chamber.feet, chamber.hub.z]]);
   const counts = { hollowSun: sun.cells.length, crownOfWinter: crown.cells.length, sanctuary: sanctuary.cells.length,
-    skyshard: shard.cells.length, chamberFloor: chamber.deck.length, chamberSourceCells: checked.length };
-  return { cuts, features, targets, counts, chamber, routes: chamber.routes, surfaceShapes: [sun, crown, sanctuary, shard] };
+    skyshard: shard.cells.length, chamberFloor: chamber.deck.length, chamberSourceCells: checked.length, ...regional?.counts };
+  return { cuts, features, targets, counts, chamber, routes: chamber.routes, surfaceShapes: originalShapes,
+    regionalRoutes: regional?.routes };
+}
+
+async function prepareRegionalLandmarks(load, sources) {
+  const [{ surveyDesertDiscoveryTile }, { surveyEverfrozenFalls }, { inspectWildsLandmarkWalk }, { surveyBrokenStair }] =
+    await Promise.all([
+      load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
+      load('frostbound', 'frostbound/s5-everfrozen-falls.mjs'),
+      load('enchanted-wilds', 'manual-biomes/enchanted-wilds-landmark-walk.mjs'),
+      load('shattered-peaks', 'manual-biomes/shattered-peaks-broken-stair.mjs')
+    ]);
+  const spires = surveyDesertDiscoveryTile(sources.desert.candidate, 5, 1, { catalog: 'celestial', limit: 64 }).plan;
+  const falls = surveyEverfrozenFalls(sources.snow.candidate, { x: -156, z: 342, turn: 2 });
+  const circle = sources.enchanted.candidate.wildsSource.landmark(-14, -40);
+  const stair = surveyBrokenStair(sources.mountain.candidate, { x: -502, z: -132, turn: 2 });
+  assert.equal(spires?.name, 'Singing Spires');
+  assert.equal(circle?.name, 'Runestone Circle');
+  assert.deepEqual([spires.cells.length, falls?.cells.length, stair?.cells.length], [76, 17, 9]);
+  const { from } = inspectWildsLandmarkWalk(sources.enchanted.candidate, circle);
+  const spireTip = spires.cells.reduce((tip, cell) => cell[1] > tip[1] ? cell : tip).slice(0, 3);
+  const [{ x, feet, z }] = stair.route;
+  return {
+    additions: [spires, falls, stair],
+    targets: [
+      ['desert', spireTip, spires.route[6]],
+      ['snow', falls.crest, falls.route[3]],
+      ['enchanted', circle.cells[0].slice(0, 3), [Math.floor(from.x), from.feet, Math.floor(from.z)]],
+      ['mountain', stair.cells[0].slice(0, 3), [x, feet, z]]
+    ],
+    counts: { singingSpires: spires.cells.length, everfrozenFalls: falls.cells.length,
+      runestoneCircle: circle.cells.length, brokenStair: stair.cells.length },
+    routes: [[spires.name, spires.route.map(([x, feet, z]) => ({ x, feet, z }))],
+      [falls.name, falls.route.map(([x, feet, z]) => ({ x, feet, z }))], [stair.name, stair.route]]
+  };
 }
 
 export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber }, caveEdits = null) {
