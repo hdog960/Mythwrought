@@ -6,15 +6,21 @@ import { inspectFrostboundFormationWalk, surveyGlacierBridge } from './s7-glacie
 import { surveyWhisperingStones } from './s6-whispering-stones.mjs';
 import { surveyFrozenWorldwyrm } from './s8-frozen-worldwyrm.mjs';
 import { surveyCrownOfWinter } from './s8-crown-of-winter.mjs';
+import { surveySleepingTitan } from './s8-sleeping-titan.mjs';
+import { surveyFrostfireShrine } from './s7-frostfire-shrine.mjs';
 
 const size = 128, margin = 16, width = size - 2 * margin, area = width * width;
 const axes = [{ axis: 'x' }, { axis: 'z' }];
+const turns = [0, 1, 2, 3].map(turn => ({ turn }));
 const bridge = { name: 'Glacier Bridge', weight: glacierlandsWeight, survey: surveyGlacierBridge,
   variants: [7, 9, 11, 5].flatMap(span => axes.map(({ axis }) => ({ axis, span }))) };
 const catalog = [bridge,
   { name: 'Whispering Stones', weight: silverwoodWeight, survey: surveyWhisperingStones, variants: axes },
   { name: 'Frozen Worldwyrm', weight: glacierlandsWeight, survey: surveyFrozenWorldwyrm, variants: axes },
-  { name: 'Crown of Winter', weight: whiteExpanseWeight, survey: surveyCrownOfWinter, variants: [0, 1, 2, 3].map(turn => ({ turn })) }];
+  { name: 'Crown of Winter', weight: whiteExpanseWeight, survey: surveyCrownOfWinter, variants: turns }];
+const extended = [...catalog,
+  { name: 'Sleeping Titan', weight: whiteExpanseWeight, survey: surveySleepingTitan, variants: turns },
+  { name: 'Frostfire Shrine', weight: whiteExpanseWeight, survey: surveyFrostfireShrine, variants: turns }];
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -23,23 +29,25 @@ function tileHash(seed, x, z) {
 }
 
 export function surveyGlacierBridgeTile(world, tx, tz, { cursor = null, limit = 32 } = {}) {
-  return surveyTile(world, tx, tz, cursor, limit, false);
+  return surveyTile(world, tx, tz, cursor, limit, 1);
 }
 
-export function surveyFrostboundLandmarkTile(world, tx, tz, { cursor = null, limit = 32 } = {}) {
-  return surveyTile(world, tx, tz, cursor, limit, true);
+export function surveyFrostboundLandmarkTile(world, tx, tz, { cursor = null, limit = 32, version = 2 } = {}) {
+  if (version !== 2 && version !== 3) throw new TypeError('Unknown Frostbound landmark catalog version');
+  return surveyTile(world, tx, tz, cursor, limit, version);
 }
 
-function surveyTile(world, tx, tz, cursor, limit, useCatalog) {
+function surveyTile(world, tx, tz, cursor, limit, version) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78_000 ||
       !Number.isInteger(limit) || limit < 1 || limit > 64 ||
       typeof world.forestSourceVersion !== 'string' || world.edits.size !== 0) {
     throw new TypeError('Landmark survey needs a bounded unedited Frostbound source');
   }
   const start = cursor?.next ?? 0, offset = tileHash(world.seed, tx, tz);
-  const identity = [useCatalog ? 'frostbound-landmark-tile-v2' : 'glacier-bridge-tile-v1',
+  const useCatalog = version > 1, families = version === 3 ? extended : catalog;
+  const identity = [useCatalog ? 'frostbound-landmark-tile-v' + version : 'glacier-bridge-tile-v1',
     world.forestSourceVersion, world.seed, tx, tz].join(':');
-  const source = useCatalog ? catalog[(offset >>> 20) & 3] : bridge;
+  const source = useCatalog ? families[(offset >>> 20) % families.length] : bridge;
   const { variants } = source;
   const endOfTile = useCatalog ? 4096 : area * variants.length;
   const family = useCatalog ? { family: source.name } : {};

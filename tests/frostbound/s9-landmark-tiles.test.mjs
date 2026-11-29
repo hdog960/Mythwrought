@@ -84,3 +84,34 @@ test('the four-family Frostbound catalog replays signed seeds without filling ev
   assert.ok(empty.length >= 32);
   console.log('FROSTBOUND LANDMARK CATALOG ' + JSON.stringify({ results, unassignedTerritories: empty.length, territories: 49 }));
 });
+
+test('the expanded catalog places the Sleeping Titan and Frostfire Shrine without reusing older cursors', () => {
+  const extended = (world, x, z, options) => surveyFrostboundLandmarkTile(world, x, z, { ...options, version: 3 });
+  const observations = [];
+  for (const [seed, tx, tz, name, origin, probes] of [
+    [42, -3, 5, 'Sleeping Titan', [-367, 11, 672], 2799],
+    [179, 11, 12, 'Frostfire Shrine', [1428, 8, 1634], 129]
+  ]) {
+    const world = new FrostboundSixRegionsCandidate(seed), cold = new FrostboundSixRegionsCandidate(seed);
+    const first = survey(world, tx, tz, 13, extended), replay = survey(cold, tx, tz, 64, extended);
+    assert.equal(first.state, 'admitted');
+    assert.equal(first.family, name);
+    assert.equal(first.probes, probes);
+    assert.equal(first.identity, replay.identity);
+    assert.match(first.identity, /^frostbound-landmark-tile-v3:/);
+    assert.deepEqual(first.formation.origin, origin);
+    assert.deepEqual(first.formation, replay.formation);
+    assert.deepEqual(first.walk, replay.walk);
+    assert.equal(replay.probes, probes);
+    for (const [x, , z] of [...first.formation.cells, ...first.formation.route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
+    const pending = extended(world, tx, tz, { limit: 1 });
+    assert.ok(pending.cursor);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { cursor: pending.cursor }), /Stale/);
+    assert.throws(() => surveyFrostboundLandmarkTile(world, tx, tz, { version: 4 }), /Unknown/);
+    observations.push({ seed, tile: [tx, tz], name, origin, probes, walk: first.walk });
+  }
+  console.log('FROSTBOUND EXPANDED CATALOG ' + JSON.stringify(observations));
+});
