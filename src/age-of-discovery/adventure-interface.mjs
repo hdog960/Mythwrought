@@ -3,21 +3,23 @@ export function readCivilizationOffers(host,scope,providerId){
  const fail=reason=>({ok:false,reason});
  try{
  const tok=v=>typeof v==="string"&&/^[A-Za-z0-9:._/-]{1,128}$/.test(v);
- const same=(a,b)=>a&&b&&["worldId","profileId","generation","actorId"].every(k=>tok(a[k])&&a[k]===b[k]);
+ const keys=["worldId","profileId","generation","actorId"],same=(a,b)=>a&&b&&keys.every(k=>tok(a[k])&&a[k]===b[k]);
  if(!tok(providerId)||!same(scope,scope))return fail("invalid-provider");
- const p=host.readProvider(providerId,scope);
- if(!p||p.providerId!==providerId||!same(scope,p.scope)||p.active!==true||p.resident!==true||p.inReach!==true||p.mode!=="survival"||!tok(p.sourceRevision)||!["citizen","notice-board","merchant","market","authorized-world-access"].includes(p.kind)||host.verifyProvider(p,scope)!==true||!Array.isArray(p.offers)||p.offers.length>64)return fail("provider-unavailable");
+ const stableScope=Object.freeze(Object.fromEntries(keys.map(k=>[k,scope[k]])));
+ const snapshot=p=>{
+ if(!p||!same(stableScope,p.scope)||p.providerId!==providerId||p.active!==true||p.resident!==true||p.inReach!==true||p.mode!=="survival"||!tok(p.sourceRevision)||!["citizen","notice-board","merchant","market","authorized-world-access"].includes(p.kind)||!Array.isArray(p.offers)||p.offers.length>64)return null;
  const seen=new Set(),offers=[];
- for(const o of p.offers){
- if(!o||!tok(o.offerId)||seen.has(o.offerId)||!["quest","trade"].includes(o.kind)||!tok(o.ref)||host.verifyOffer(o,p)!==true)return fail("invalid-offer");
- seen.add(o.offerId);offers.push({offerId:o.offerId,kind:o.kind,ref:o.ref});
- }
- const b=host.readProvider(providerId,scope);
- if(!b||!same(scope,b.scope)||b.sourceRevision!==p.sourceRevision||b.providerId!==providerId||b.kind!==p.kind||b.active!==true||b.resident!==true||b.inReach!==true||b.mode!=="survival"||host.verifyProvider(b,scope)!==true||JSON.stringify(b.offers)!==JSON.stringify(p.offers))return fail("provider-changed");
- return {ok:true,providerId,sourceRevision:p.sourceRevision,offers};
+ for(const o of p.offers){if(!o||!tok(o.offerId)||seen.has(o.offerId)||!["quest","trade"].includes(o.kind)||!tok(o.ref))return null;seen.add(o.offerId);offers.push(Object.freeze({offerId:o.offerId,kind:o.kind,ref:o.ref}));}
+ return Object.freeze({providerId,scope:stableScope,sourceRevision:p.sourceRevision,kind:p.kind,active:true,resident:true,inReach:true,mode:"survival",offers:Object.freeze(offers)});
+ };
+ const a=host.readProvider(providerId,stableScope),p=snapshot(a);
+ if(!p||host.verifyProvider(a,stableScope)!==true||JSON.stringify(snapshot(a))!==JSON.stringify(p))return fail("provider-unavailable");
+ for(let i=0;i<p.offers.length;i++)if(host.verifyOffer(a.offers[i],a)!==true||JSON.stringify(snapshot(a))!==JSON.stringify(p))return fail("invalid-offer");
+ const b=host.readProvider(providerId,stableScope);
+ if(JSON.stringify(snapshot(b))!==JSON.stringify(p)||host.verifyProvider(b,stableScope)!==true||JSON.stringify(snapshot(b))!==JSON.stringify(p)||!same(scope,stableScope))return fail("provider-changed");
+ return {ok:true,providerId,sourceRevision:p.sourceRevision,offers:p.offers.map(o=>({...o}))};
  }catch{return fail("unavailable");}
 }
-
 export function mountAdventureJournal(root,{readJournal,onTrack,onClose}={}){
  if(!root||!root.ownerDocument||typeof readJournal!=="function"||typeof onTrack!=="function"||typeof onClose!=="function")throw Error("Missing journal host");
  const doc=root.ownerDocument,section=doc.createElement("section");
