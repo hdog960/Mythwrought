@@ -9,7 +9,10 @@ import { WildsFamilyResearchWorld, wildsRegionAt } from '../../src/manual-biomes
 import { collides } from '../../src/voxel.mjs';
 
 const seed = 179, root = process.cwd(), source = new WildsFamilyResearchWorld(seed);
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'wilds-atmosphere');
+const night = process.argv.includes('--night');
+const scenery = process.argv.includes('--with-scenery');
+assert.ok(!scenery || night, 'Use --night with --with-scenery');
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'wilds-atmosphere' + (night ? '-night' : '') + (scenery ? '-scenery' : ''));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const cameras = [
   ['ancientwood', -104, 9, -424], ['moonveil-groves', 88, 8, -760], ['sporewilds', 184, 5, -744],
@@ -34,12 +37,20 @@ function hook(before, after) {
 const load = '  function loadWorld(seed){';
 hook(load, "  const wildsFog=developerWorldFixtures&&new URLSearchParams(location.search).get('wilds-fog');\n" +
   load + `\n    if(wildsFog){storageReadOnly=true;return new Pack2LiveWorld(new WildsFamilyResearchWorld(${seed}));}`);
-hook('const atmosphere=sampleSkyAtmosphere(sampleSkyClock(skyClock,now));',
+if (!night) hook('const atmosphere=sampleSkyAtmosphere(sampleSkyClock(skyClock,now));',
   'const atmosphere=sampleSkyAtmosphere(wildsFog?SKY_DAY_MS/2:sampleSkyClock(skyClock,now));');
 hook('const s6Mood=sampleS6BiomeSky(atmosphere,s6Biome);',
   'const baseMood=sampleS6BiomeSky(atmosphere,s6Biome);\n' +
   "      const s6Mood=wildsFog==='candidate'?sampleWildsTerrainFog(baseMood,player.x,player.z,world.seed):baseMood;");
-injected = "import { WildsFamilyResearchWorld } from './manual-biomes/enchanted-wilds-family-source.mjs';\n" +
+if (scenery) {
+  hook('  function stagedScene(){\n    if(storageReadOnly)return null;',
+    '  function stagedScene(){\n    if(storageReadOnly&&!wildsFog)return null;');
+  const originalLayout = 'const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;';
+  hook(originalLayout, 'const layout=wildsFog?planWildsScenery(world.base,cx,cz,wildsRegionAt):\n        ' + originalLayout.slice('const layout='.length));
+  hook('          storage:localStorage,\n          residentAt:', '          storage:wildsFog?{getItem:()=>null}:localStorage,\n          residentAt:');
+  injected = "import { planWildsScenery } from './manual-biomes/enchanted-wilds-scenery.mjs';\n" + injected;
+}
+injected = "import { WildsFamilyResearchWorld, wildsRegionAt } from './manual-biomes/enchanted-wilds-family-source.mjs';\n" +
   "import { sampleWildsTerrainFog } from './manual-biomes/enchanted-wilds-atmosphere.mjs';\n" + injected;
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -102,14 +113,39 @@ try {
           Number(d.loadedChunks) === 25 && Number(d.pendingChunks) === 0 && Number(d.renderedFrames) > fence + 12;
       }, { position, fence }, { timeout: 35000 });
       await ready.dispose();
+      if (night) {
+        await page.locator('#menu').click();
+        await page.locator('#skySetNight').click();
+        await page.locator('#closeHelp').click();
+        const midnight = await page.waitForFunction(() => {
+          const d = document.querySelector('#scene').dataset;
+          return d.skyDaylight === '0.0000' && Number(d.skyClockPhaseMs) < 4000 && Number(d.skyClockPhaseMs) > 0;
+        }, null, { timeout: 8000 });
+        await midnight.dispose();
+      }
       const state = await page.evaluate(() => {
         const canvas = document.querySelector('#scene'), d = canvas.dataset;
         return { ...window.__wildsUniforms, daylight: Number(d.skyDaylight), moons: Number(d.skyMoonCount),
           owners: Number(d.loadedChunks), upperOwners: Number(d.upperGpuOwners), upperBytes: Number(d.upperGpuBytes),
+          celestial: { clockPhase: Number(d.skyClockPhaseMs), cycle: Number(d.skyClockCycleMs),
+            sunAltitude: Number(d.skySunAltitude), moonPhases: JSON.parse(d.skyMoonPhases),
+            moonIlluminations: JSON.parse(d.skyMoonIlluminations), starVisibility: Number(d.skyS4StarVisibility) },
+          scenery: { instances: Number(d.nonblockInstances || 0), effects: Number(d.nonblockEffects || 0),
+            effectVertices: Number(d.nonblockEffectVertices || 0) },
+          grounded: window.__mythwroughtTest.m5ObservedPose().onGround,
           error: canvas.getContext('webgl2').getError(), worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
       });
       assert.equal(state.error, 0);
-      assert.equal(state.daylight, 1);
+      assert.equal(state.daylight, night ? 0 : 1);
+      assert.equal(state.moons, 3);
+      assert.equal(state.celestial.cycle, 1440000);
+      assert.ok(state.grounded && state.celestial.moonPhases.length === 3);
+      if (night) assert.ok(state.celestial.sunAltitude < 0 && state.celestial.starVisibility > 0 && state.celestial.clockPhase < 4000);
+      if (scenery) {
+        assert.ok(state.scenery.instances <= 27 && state.scenery.effects <= 16);
+        if (name === 'plains-control') assert.deepEqual(state.scenery, { instances: 0, effects: 0, effectVertices: 0 });
+        else assert.ok(state.scenery.instances > 0 && state.scenery.effects > 0 && state.scenery.effectVertices > 0, name);
+      }
       assert.ok(state.upperOwners <= 8 && state.upperBytes <= 7077888);
       assert.deepEqual(state.worldKeys, []);
       const file = mode + '-' + name + '.png';
@@ -121,7 +157,14 @@ try {
   const palettes = new Set();
   for (const [index, camera] of cameras.entries()) {
     const baseline = rows[index], candidate = rows[index + cameras.length];
-    assert.deepEqual(candidate.uSkyLight, baseline.uSkyLight);
+    if (night) {
+      // Each scene uses the living clock after Night is selected, so render
+      // samples can be on nearby ticks within the same midnight interval.
+      const near = (a, b, tolerance) => a.every((value, i) => Math.abs(value - b[i]) <= tolerance);
+      assert.ok(near(candidate.uSkyLight, baseline.uSkyLight, .004));
+      assert.ok(near(candidate.celestial.moonPhases, baseline.celestial.moonPhases, .004));
+      assert.ok(near(candidate.celestial.moonIlluminations, baseline.celestial.moonIlluminations, .004));
+    } else assert.deepEqual(candidate.uSkyLight, baseline.uSkyLight);
     assert.equal(candidate.moons, baseline.moons);
     if (camera.name === 'plains-control') assert.deepEqual(candidate.uFog, baseline.uFog);
     else {
@@ -131,7 +174,7 @@ try {
   }
   assert.equal(palettes.size, 5);
   assert.deepEqual(errors, []);
-  const report = { seed, chromium: browser.version(), mainSha256: digest(game), injectedSha256: digest(injected),
+  const report = { seed, lighting: night ? 'midnight' : 'noon', scenery, chromium: browser.version(), mainSha256: digest(game), injectedSha256: digest(injected),
     diagnostics: [...diagnostics], palettes: palettes.size, rows };
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 } finally {
