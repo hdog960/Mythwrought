@@ -1,0 +1,27 @@
+// Actual compiled FD defeat progression and existing GI2; controlled owner observations.
+import {candidateForRegion} from '../src/forgotten-depths/foundation.mjs';
+import {buildGraph,graphStateBinding} from '../src/forgotten-depths/graph.mjs';
+import {buildDungeonGeometry} from '../src/forgotten-depths/geometry.mjs';
+import {furnishDungeon} from '../src/forgotten-depths/interior.mjs';
+import {compileDefeatProgression} from '../src/forgotten-depths/bosses.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createDungeonDefeatSettlement,DUNGEON_DEFEAT_SOURCE} from '../src/age-of-integration/dungeon-defeat-settlement.mjs';
+let checks=0;const eq=(a,b)=>{checks++;if(!Object.is(a,b))throw Error(JSON.stringify({checks,a,b}));};
+const c=candidateForRegion(-4,-3,2),g=buildGraph(c),b=buildDungeonGeometry(c,g),f=furnishDungeon(b),binding=graphStateBinding(g,{profile:'uni-fixture',sourceVersion:'fd-v5'});
+const progression=compileDefeatProgression(g,b,f,binding),boss=progression.rows.find(r=>r.kind==='boss'),mini=progression.rows.find(r=>r.kind==='miniboss');
+const dungeon={schema:1,...binding.identity,...Object.fromEntries(Object.keys(binding.catalog).map(k=>[k,[]])),discovered:g.rooms.map(q=>q.id),openDoors:f.gates.map(q=>q.id)};
+const scope={worldId:'world',profileId:'profile',generation:'g'},actorId='player';
+let raw,active=true,authorized=true,creative=false,selected=boss,actors=boss.actorIds.map(id=>({id,encounter:true,state:'downed',health:0})),sourceRevision='r1';
+const settlement=createDungeonDefeatSettlement({scope,progression,resolveDefeat:q=>({...scope,actorId,attemptId:q.attemptId,sourceRevision,authorized,active,creative,tick:100,encounterId:selected.id,actors})});
+const host={scope,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({dungeon,inventory:{ration:2},health:{health:80}}),validateState:s=>{try{return !!JSON.parse(s).dungeon;}catch{return false;}},plan:settlement.plan};
+const run=(kind,request)=>{const x=gameplayTransition(raw,{kind,request},host);if(Object.hasOwn(x,'next'))raw=x.next;return x.result;};
+const q=(attemptId,expectedRevision)=>({actorId,source:DUNGEON_DEFEAT_SOURCE,sourceRevision:'r1',attemptId,expectedRevision,evidence:'controlled'});
+run('initialize');const initial=settlement.recover(raw,host,actorId);
+const checkpoint={seed:-4,next:9,maxEntities:32,maxActive:8,entities:[{id:boss.actorIds[0],encounter:true,health:100},{id:'mob-1-1',health:22},...mini.actorIds.map(id=>({id,encounter:true,health:30}))]};
+eq(initial.reconcileCheckpoint(checkpoint).removed.length,0);
+eq(run('commit',q('boss',0)).ok,true);const recovered=settlement.recover(raw,host,actorId),out=recovered.reconcileCheckpoint(checkpoint);
+eq(out.removed.length,1);eq(out.removed[0],boss.actorIds[0]);eq(out.checkpoint.entities.length,checkpoint.entities.length-1);eq(out.checkpoint.entities[0].id,'mob-1-1');eq(out.checkpoint.next,9);eq(checkpoint.entities.length,out.checkpoint.entities.length+1);
+eq(recovered.reconcileCheckpoint({...checkpoint,entities:[{id:boss.actorIds[0]}]}),null);
+eq(recovered.reconcileCheckpoint({...checkpoint,entities:[checkpoint.entities[0],checkpoint.entities[0]]}),null);
+eq(recovered.reconcileCheckpoint(out.checkpoint).removed.length,0);
+console.log('AU9 stale roster reconciliation assertions:',checks);
