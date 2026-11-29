@@ -81,7 +81,7 @@ export function gameplayTransition(raw,command,host){
    if(host.verifyAcknowledgment(Object.freeze({...a}),raw)!==true||!allowed(host))return unchanged(fail('acknowledgment-denied'));
    acknowledgments[i]={consumer:a.consumer,through:a.through,witness:a.witness};
    const next=JSON.stringify({...r,version:2,consumers,acknowledgments});
-   if(next.length>EXT_BYTES)return unchanged(fail('byte-capacity'));
+   if(next.length>(acknowledgments.every(a=>a.through>=MAX_RECEIPTS)?EXT_BYTES:MAX_BYTES))return unchanged(fail('byte-capacity'));
    return {next,result:{ok:true,replayed:false,through:a.through}};
   }
   const q=command.request;
@@ -101,7 +101,7 @@ export function gameplayTransition(raw,command,host){
   if(!allowed(host,q.actorId))return unchanged(fail('context-changed'));
   const receipt={revision:r.revision+1,request:{...q},claim:plan.claim,outcome:plan.outcome};
   const next=JSON.stringify({...r,revision:receipt.revision,state:plan.state,receipts:[...r.receipts,receipt]});
-  if(next.length>(r.version===2?EXT_BYTES:MAX_BYTES))return unchanged(fail('byte-capacity'));
+  if(next.length>(r.version===2&&r.acknowledgments.every(a=>a.through>=MAX_RECEIPTS)?EXT_BYTES:MAX_BYTES))return unchanged(fail('byte-capacity'));
   return {next,result:{ok:true,replayed:false,receipt}};
  }catch{return unchanged(fail('invalid-or-unavailable'));}
 }
