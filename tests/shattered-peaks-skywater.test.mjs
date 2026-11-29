@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BLOCK, chunkWindow, collides, meshChunk } from '../src/voxel.mjs';
+import { BLOCK, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
@@ -8,6 +8,53 @@ import { validateUpperSectionGeometry, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } 
 import { planHeightStream } from '../src/world-height-stream.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { openSkywaterPoolWitness, surveyEmeraldEye, surveySkywaterPool } from '../src/manual-biomes/shattered-peaks-skywater.mjs';
+import { openThousandFallsWitness, surveyThousandFalls } from '../src/manual-biomes/shattered-peaks-thousand-falls.mjs';
+
+test('The Thousand Falls uses three connected Pack 2 descents over protected native rock', () => {
+  const terrain = new ShatteredPeaksStrataWorld(179), site = { x: -654, z: 136, turn: 2 };
+  const plan = surveyThousandFalls(terrain, site), world = openThousandFallsWitness(terrain, plan);
+  assert.deepEqual(plan.origin, [-654, 40, 136]);
+  assert.equal(plan.cells.length, 39);
+  assert.equal(new Set(plan.cells.map(cell => cell.slice(0, 3).join(','))).size, 39);
+  assert.equal(plan.banks.length, 21);
+  assert.deepEqual(plan.falls.map(({ drop, drops }) => [drop, drops]), [[6, 5], [6, 5], [6, 5]]);
+  const owners = new Map();
+  for (const [x, y, z, id, state] of plan.cells) {
+    assert.equal(terrain.get(x, y, z), BLOCK.AIR);
+    assert.equal(terrain.originalNatural(x, y, z), BLOCK.AIR);
+    assert.equal(terrain.environmentCaves?.get(x, y, z), undefined);
+    assert.equal(world.get(x, y, z), id);
+    assert.deepEqual(world.getPack2State(x, y, z), state);
+    assert.equal(collides(world, x + .5, y + .002, z + .5), false);
+    const cx = Math.floor(x / 16), cz = Math.floor(z / 16), section = runtimeSectionForY(y);
+    owners.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+  }
+  for (const point of plan.banks) assert.equal(world.get(...point), terrain.get(...point));
+  const eye = [-664.5, 31.55, 136.5];
+  for (const [index, { toe }] of plan.falls.entries()) {
+    assert.deepEqual(world.getPack2State(...toe), { id: 76, flow: 'west', level: 2, source: false });
+    const point = [[-656, 38, 138], [-658, 36, 136], [-656, 38, 134]][index];
+    const hit = raycast(world, eye, point.map((value, i) => value + .5 - eye[i]), 24)?.hit;
+    assert.ok(hit && world.get(...hit) === 76 && hit[2] === toe[2]);
+  }
+  assert.equal(owners.size, 3);
+  const active = planHeightStream(world, { x: eye[0], feet: 30, z: eye[2] },
+    chunkWindow(eye[0], eye[2], 2).map(row => ({ ...row, section: 0 })));
+  const activeKeys = new Set(active.map(({ cx, cz, section }) => runtimeMeshKey(cx, cz, section)));
+  assert.ok(active.length <= 25 && [...owners.keys()].every(key => activeKeys.has(key)));
+  let bytes = 0;
+  for (const coords of owners.values()) {
+    const water = pack2WaterSectionVertices(world, ...coords);
+    assert.ok(water.length > 0);
+    bytes += validateUpperSectionGeometry(new Float32Array(), water);
+  }
+  const target = plan.falls[1].toe;
+  assert.equal(surveyThousandFalls(terrain, { ...site, reservedAt: (x, y, z) =>
+    x === target[0] && y === target[1] && z === target[2] }), null);
+  assert.equal(terrain.edits.size, 0);
+  console.log('SHATTERED PEAKS THOUSAND FALLS ' + JSON.stringify({ seed: terrain.seed, cells: plan.cells.length,
+    drops: plan.falls.map(row => row.drop), owners: [...owners.keys()], bytes }));
+});
 
 test('Skywater headwater pools use native upper water with a fully sealed rocky bank', () => {
   const results = [];
