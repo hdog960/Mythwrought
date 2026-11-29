@@ -167,7 +167,7 @@ test('Veilreach v2 preserves the approaching Crown surface under atlas pressure'
     if(x>=16&&x<32&&y>=100&&y<116&&z>=-16&&z<0){ledge=true;break;}
   }
   assert.ok(ledge,'the nearby atlas retains the previously uncovered twelve-block ledge');
-  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+  assert.ok(veilreachAtlasStorageBytes(mesh.length/9)<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 
 test('regional flight retains the deepstone ledge beyond the old local radius',()=>{
@@ -180,7 +180,26 @@ test('regional flight retains the deepstone ledge beyond the old local radius',(
     if(x>=151&&x<160&&z>=6&&z<16){ledge=true;break;}
   }
   assert.ok(ledge,'the small rock owner keeps its underside after physical retirement');
-  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+  assert.ok(veilreachAtlasStorageBytes(mesh.length/9)<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+test('the alternate-seed atlas keeps the recorded rock handoffs in ordinary regions',()=>{
+  const source=createVeilreachSource(2026,VEILREACH_GENERATOR);
+  const world={upperSourceProfile:source.profile,get:source.get};
+  const gl={ARRAY_BUFFER:1,ELEMENT_ARRAY_BUFFER:2,STATIC_DRAW:3,NO_ERROR:0,isContextLost:()=>false,
+    createBuffer:()=>({}),bindBuffer(){},bufferSubData(){},deleteBuffer(){},getError:()=>0,bufferData(){}};
+  const witnesses=[[16,16,['sky:-1,1,5','sky:1,0,6','sky:2,-1,6']],[80,-16,['sky:6,1,7']]];
+  for(const [x,z,keys] of witnesses){
+    const renderer=createVeilreachDistanceRenderer(gl);
+    const options={world,player:{x,feet:244,z},caveShade:0};
+    for(let i=0;i<4000;i++){
+      renderer.prepare(options);
+      if(!renderer.pendingVisuals())break;
+    }
+    assert.equal(renderer.pendingVisuals(),false);
+    assert.deepEqual(keys.filter(key=>!renderer.hasVisual(key)),[]);
+    renderer.invalidate();
+  }
 });
 
 test('monumental approach retains exposed cliff sections in the published distance atlas',()=>{
@@ -490,7 +509,7 @@ test('a busy v2 distance atlas keeps the nearest saved build and mine cut',()=>{
   assert.ok(topAt(x,y,z),'the cut exposes its actual underlying surface');
   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)
     assert.ok(topAt(x+dx,y+17,z+dz),'the full nearby build retains a visible top');
-  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+  assert.ok(veilreachAtlasStorageBytes(mesh.length/9)<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 
 test('visual ownership changes only change draw ranges, retaining the staged section data',()=>{

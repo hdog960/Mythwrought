@@ -13,7 +13,7 @@ const standardVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
 const faceIndexBytes=6*Uint16Array.BYTES_PER_ELEMENT;
 const indexFaces=Math.floor(65_536/faceIndexBytes);
 const indexBytes=indexFaces*faceIndexBytes;
-const monumentalVertices=indexFaces*6;
+const indexedVertices=indexFaces*6;
 const quadCorners=[0,1,2,5];
 const radius=420;
 const handoffRadius=112;
@@ -329,8 +329,9 @@ function* prepareAtlas(terrain,x,z,world,feet){
     .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
   const nearbyMonument=adaptiveSource?islands.find(({island,distance})=>
     island.monumental&&distance<island.reach+32)?.island:null;
-  const maxVertices=nearbyMonument?monumentalVertices:standardVertices;
-  const contourBudget=maxVertices-(nearbyMonument?localCoverageVertices:0);
+  const maxVertices=adaptiveSource?indexedVertices:standardVertices;
+  const selectionVertices=nearbyMonument?maxVertices:standardVertices;
+  const contourBudget=selectionVertices-(nearbyMonument?localCoverageVertices:0);
   const rows=[],claimed=new Map();
   let count=0;
   // Include nearby authored voxel construction outside natural silhouettes.
@@ -343,7 +344,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
     const tile=yield* chunkMesh(terrain,cx,cz,1,edits);
     const vertices=tile.reduce((sum,row)=>sum+row.values.length/9,0);
     yield;
-    if(count+vertices>maxVertices/3)continue;
+    if(count+vertices>selectionVertices/3)continue;
     count+=vertices;
     rows.push(...tile);
     claimed.set(key,1);
