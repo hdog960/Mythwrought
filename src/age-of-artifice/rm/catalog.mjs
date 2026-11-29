@@ -3,6 +3,32 @@ export function validateItemCatalog(records){const allowed=new Set(["common","un
 export const catalog = [
   {
     "schemaVersion": 1,
+    "id": "artifice:material:clay-blank",
+    "name": "Clay Blank",
+    "description": "A flattened unfired clay piece for later shaping.",
+    "category": "sediment",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/clay-blank.svg",
+    "tags": [
+      "unfired",
+      "shaped"
+    ],
+    "properties": [
+      "unfired",
+      "shaped"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Shape existing clay lump."
+    },
+    "intendedUses": [
+      "ceramics"
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:material:clay-lump",
     "name": "Clay Lump",
     "description": "Soft earthy sediment that can be shaped and fired.",
@@ -29,6 +55,32 @@ export const catalog = [
   },
   {
     "schemaVersion": 1,
+    "id": "artifice:material:cordage",
+    "name": "Cordage",
+    "description": "Twisted plant strands for durable bindings.",
+    "category": "fiber",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/cordage.svg",
+    "tags": [
+      "binding",
+      "twisted"
+    ],
+    "properties": [
+      "binding",
+      "twisted"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Twist existing plant fiber."
+    },
+    "intendedUses": [
+      "lashings"
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "id": "artifice:material:dry-twig",
     "name": "Dry Twig",
     "description": "A light woody branch useful in basic assembly.",
@@ -51,6 +103,32 @@ export const catalog = [
     "intendedUses": [
       "handles",
       "basic crafting"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:material:flint-flake",
+    "name": "Flint Flake",
+    "description": "A thin knapped stone fragment for fine cutting.",
+    "category": "stone",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/flint-flake.svg",
+    "tags": [
+      "knapped",
+      "sharp"
+    ],
+    "properties": [
+      "knapped",
+      "sharp"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Knapping existing flint shard."
+    },
+    "intendedUses": [
+      "fine cutting"
     ]
   },
   {
@@ -103,6 +181,32 @@ export const catalog = [
     "intendedUses": [
       "cordage",
       "cloth"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "artifice:material:wooden-peg",
+    "name": "Wooden Peg",
+    "description": "A tapered wooden fastener for simple joints.",
+    "category": "wood",
+    "rarity": "common",
+    "tier": 0,
+    "stackMax": 64,
+    "icon": "assets/age-of-artifice/rm/wooden-peg.svg",
+    "tags": [
+      "fastener",
+      "tapered"
+    ],
+    "properties": [
+      "fastener",
+      "tapered"
+    ],
+    "acquisition": {
+      "status": "pending-owner-mapping",
+      "proposal": "Shape existing dry twig."
+    },
+    "intendedUses": [
+      "joinery"
     ]
   }
 ];
