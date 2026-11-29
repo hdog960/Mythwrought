@@ -25,12 +25,13 @@ function tryStructure13(world,i,j,ox,oz,{experimental=false}={}){
  for(const e of a.entrances){const sign=Math.sign(e.z);let prev=y;const route=[];
  for(let d=1;d<=16;d++){const xx=x+e.x,zz=z+e.z+sign*d,p=world.surface(xx,zz),fy=Math.max(p.height,prev-1);
  if(Math.abs(fy-prev)>1||world.cell(xx,p.height,zz)==='aw:air'||world.cell(xx,fy+1,zz)!=='aw:air'||world.cell(xx,fy+2,zz)!=='aw:air')return null;
- route.push(Object.freeze({x:xx,y:fy,z:zz,natural:p.height}));prev=fy;}
+ route.push(Object.freeze({x:xx,y:fy,z:zz,natural:p.height}));prev=fy;
+ if(d>=3&&fy===p.height){const next=world.surface(xx,zz+sign);if(Math.abs(next.height-fy)<=1&&world.cell(xx,next.height,zz+sign)!=='aw:air'&&world.cell(xx,next.height+1,zz+sign)==='aw:air'&&world.cell(xx,next.height+2,zz+sign)==='aw:air')break;}}
  const last=route.at(-1),next=world.surface(last.x,last.z+sign);if(last.y!==last.natural||Math.abs(last.y-next.height)>1||world.cell(last.x,next.height,last.z+sign)==='aw:air'||world.cell(last.x,next.height+1,last.z+sign)!=='aw:air'||world.cell(last.x,next.height+2,last.z+sign)!=='aw:air')return null;approaches.push(Object.freeze(route));}
  const plan=Object.freeze({id:'aw:structure13:'+world.metadata.seed+':'+i+':'+j,kind,biome:BIOMES[b],variant,x,y,z,blueprint:a,approaches:Object.freeze(approaches),bounds:Object.freeze({L,R,F,B})});plans13.set(plan,world);return plan;
 }
 export function planStructure13(world,i,j,options={}){
- if(options.experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.treeExperiment||world.metadata.structureExperiment||world.metadata.deepAnomalyExperiment||world.metadata.caveExperiment12)return null;
+ if(options.experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.treeExperiment||world.metadata.structureExperiment||world.metadata.deepAnomalyExperiment||world.metadata.caveExperiment12||world.metadata.morphologyExperiment14)return null;
  if(![i,j].every(Number.isSafeInteger)||Math.abs(i)>100000||Math.abs(j)>100000||mix13(world.metadata.seed,i,j)%5!==0)return null;
  for(const [ox,oz] of [[0,0],[-32,0],[32,0],[0,-32],[0,32],[-32,-32],[32,32],[-32,32],[32,-32]]){const p=tryStructure13(world,i,j,ox,oz,options);if(p)return p;}return null;
 }
