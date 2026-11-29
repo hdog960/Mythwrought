@@ -13,6 +13,7 @@ export function readDungeonContractReceipt({raw,host,actorId,revision,transition
  const page=transition(raw,{kind:"receiptPage",actorId,afterRevision:revision-1,limit:1},host).result;
  const e=page.receipts?.[0];
  if(!page.ok||page.highWater!==snapshot.revision||!e||e.revision!==revision||e.request.source!=="fd:defeat"||e.request.actorId!==actorId)return fail("not-defeat");
+ if(typeof view.verifyReceipt!=="function"||view.verifyReceipt(e)!==true)return fail("unverified-defeat-row");
  const o=JSON.parse(e.outcome),rec=o.receipt;
  const row=progression.rows.find(r=>r.id===rec?.encounterId&&r.kind==="boss");
  if(o.kind!=="dungeon-defeat"||!row||rec.status!=="committed"||rec.outcome!=="defeated"||rec.receiptId!=="gi2:"+revision||rec.operationId!==progression.operationId(row.id)||!Array.isArray(rec.actorIds)||rec.actorIds.length!==row.actorIds.length||!row.actorIds.every((id,i)=>rec.actorIds[i]===id&&view.terminal(id,row.id)===true))return fail("not-verified-boss");
