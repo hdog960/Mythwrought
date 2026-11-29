@@ -156,6 +156,19 @@ test('Veilreach v2 preserves the approaching Crown surface under atlas pressure'
   assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
 });
 
+test('regional flight retains the deepstone ledge beyond the old local radius',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const mesh=farSkyMesh(terrain,80,16);
+  let ledge=false;
+  for(let i=0;i<mesh.length;i+=27){
+    if(mesh[i+8]-VEILREACH_DISTANCE_OFFSET!==19||mesh[i+1]!==115||mesh[i+10]!==115||mesh[i+19]!==115)continue;
+    const x=(mesh[i]+mesh[i+9]+mesh[i+18])/3,z=(mesh[i+2]+mesh[i+11]+mesh[i+20])/3;
+    if(x>=151&&x<160&&z>=6&&z<16){ledge=true;break;}
+  }
+  assert.ok(ledge,'the small rock owner keeps its underside after physical retirement');
+  assert.ok(mesh.byteLength<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
 test('monumental approach retains exposed cliff sections in the published distance atlas',()=>{
   const source=createVeilreachSource(180,VEILREACH_GENERATOR);
   const terrain=createSkylands(180,VEILREACH_SOURCE_V2),monument=terrain.region(-5,2)[0];

@@ -140,9 +140,16 @@ try{
     accept('cliffSeam',{edge,placed:across.adjacent,removed:across.adjacent,owners:minedSeam});
     // The continuous approach and landing have their own recording. Start
     // this focused replay at the generated Crown to exercise the edit path.
-    await page.evaluate(()=>window.__mythwroughtTest.teleportCave(57,118,39));
-    await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround&&
-      window.__mythwroughtTest.flightInfo().resident&&Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
+    const frameAfterMove=await page.evaluate(({x,y,z})=>{
+      window.__mythwroughtTest.teleportCave(x,y,z);
+      return Number(document.querySelector('#scene').dataset.renderedFrames)+8;
+    },{x:crown.x,y:top+1,z:crown.z});
+    await wait(minimumFrame=>{
+      const d=document.querySelector('#scene').dataset;
+      return Number(d.renderedFrames)>=minimumFrame&&d.playerGrounded==='true'&&
+        window.__mythwroughtTest.m5ObservedPose().onGround&&
+        window.__mythwroughtTest.flightInfo().resident&&Number(d.upperMeshVertices)>0;
+    },frameAfterMove);
     accept('editStance',{position:(await flight()).position,localPositionFixture:true});
   }else{
     await doubleTap();

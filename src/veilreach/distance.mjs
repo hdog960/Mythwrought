@@ -10,8 +10,9 @@ export const VEILREACH_DISTANCE_MAX_BYTES=24_576*36;
 const maxVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
 const radius=420;
 const handoffRadius=112;
-const monumentCoverageVertices=3072;
-const monumentSectionVertices=384;
+const atlasMoveThreshold=64;
+const localCoverageVertices=3072;
+const localSectionVertices=384;
 const uploadFloats=16_384;
 const light=[[.73,.77],[.48,1],[.67,.85]];
 const planes=[
@@ -262,7 +263,11 @@ function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
     ownership.set(key,(ownership.get(key)??0)|1<<(section-1));
   }
   const compact=monumentY!==undefined;
-  const reach=compact?handoffRadius:64;
+  // Keep part of the allowance for the fringe reached before recentering.
+  let edgeBudget=compact?0:Math.min(2*localSectionVertices,Math.floor(budget/24)*6);
+  // A section one chunk beyond the center-change threshold can enter and
+  // leave the physical window while this atlas is still current.
+  const reach=compact?handoffRadius:atlasMoveThreshold+16;
   for(let cx=Math.floor((x-reach)/16);cx<=Math.floor((x+reach)/16);cx++)
     for(let cz=Math.floor((z-reach)/16);cz<=Math.floor((z+reach)/16);cz++){
       const distance=Math.hypot(cx*16+8-x,cz*16+8-z);
@@ -270,7 +275,7 @@ function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
       const key=cx+','+cz,mask=terrain.sectionMask(cx,cz)&~(ownership.get(key)??0);
       yield;
       if(!mask)continue;
-      const tile={cx,cz,mask,replicas:new Map(),sample:compact&&!edits.has(key)};
+      const tile={cx,cz,mask,replicas:new Map(),authored:edits.has(key),atEdge:!compact&&distance>atlasMoveThreshold};
       for(let section=1;(1<<(section-1))<=mask;section++){
         if(!(mask&1<<(section-1)))continue;
         const {minY,maxY}=runtimeSectionBounds(section);
@@ -281,9 +286,10 @@ function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
   missingOwners.sort((a,b)=>a.distance-b.distance||a.tile.cx-b.tile.cx||a.tile.cz-b.tile.cz||a.section-b.section);
   for(const {tile,section} of missingOwners){
     if(budget<6)break;
-    const {cx,cz,mask,replicas,sample}=tile;
+    const {cx,cz,mask,replicas,authored,atEdge}=tile;
     // Restore the owners closest to the flight path first. Compact samples
     // leave room for more sections. Authored owners keep their exact cells.
+    const sample=compact&&!authored;
     const steps=sample?[8,4,2,1]:[1];
     for(const step of steps){
       if(!replicas.has(step)){
@@ -293,9 +299,11 @@ function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
       const row=replicas.get(step).find(row=>row.section===section);
       if(!row)continue;
       const count=row.values.length/9;
-      if(count>budget||sample&&count>monumentSectionVertices)continue;
+      const limit=atEdge?budget:budget-edgeBudget;
+      if(count>limit||!authored&&(sample||atEdge)&&count>localSectionVertices)continue;
       rows.push(row);
       budget-=count;
+      if(atEdge)edgeBudget=Math.max(0,edgeBudget-count);
       break;
     }
   }
@@ -314,7 +322,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
     .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
   const nearbyMonument=adaptiveSource?islands.find(({island,distance})=>
     island.monumental&&distance<island.reach+32)?.island:null;
-  const contourBudget=maxVertices-(nearbyMonument?monumentCoverageVertices:0);
+  const contourBudget=maxVertices-(nearbyMonument?localCoverageVertices:0);
   const rows=[],claimed=new Map();
   let count=0;
   // Include nearby authored voxel construction outside natural silhouettes.
@@ -396,8 +404,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
   // Coarse contours can miss a thin ledge or isolated cliff slice. Fill
   // nearby owners before the final publication and preserve the bank cap.
   if(adaptiveSource&&count<=maxVertices-6)
-    yield* fillLocalCoverage(terrain,x,z,rows,edits,
-      Math.min(maxVertices-count,nearbyMonument?monumentCoverageVertices:2048),
+    yield* fillLocalCoverage(terrain,x,z,rows,edits,Math.min(maxVertices-count,localCoverageVertices),
       nearbyMonument?(feet??nearbyMonument.y+48):undefined);
   return rows;
 }
@@ -576,7 +583,7 @@ export function createVeilreachDistanceRenderer(gl){
     lastPreparationMs=0;
     lastUploadMs=0;
     uploadPhases={};
-    if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>64)
+    if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>atlasMoveThreshold)
       center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
     const key=[center.x,center.z,readRevision()].join('|');
     if(key!==drawKey){
