@@ -36,9 +36,32 @@ export function floodCatalog(base,furnished,binding){
 
 export function initialFlood(s){return Object.freeze({id:s.id,phase:"ready",tick:-1,until:0,serial:0,pending:null});}
 
+// Owner-persisted checkpoint payload only. No new world save field or storage writer.
+function floodTransaction(s,serial,kind){return JSON.stringify([s.identity,s.id,serial,kind]);}
+function validateFloodState(s,state){
+ const fields=["id","phase","tick","until","serial","pending"];
+ if(!s||!state||typeof state!=="object"||Array.isArray(state)||Object.keys(state).length!==fields.length||fields.some(k=>!Object.hasOwn(state,k))||state.id!==s.id||!["ready","warning","pending-fill","wet","pending-drain","spent"].includes(state.phase)||!Number.isSafeInteger(state.tick)||state.tick< -1||!Number.isSafeInteger(state.until)||state.until<0||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("flood state");
+ const {phase,tick,until,serial,pending}=state;
+ if(tick===-1&&(phase!=="ready"||serial!==0)||phase!=="ready"&&(tick<0||serial===0)||phase==="warning"&&until<=tick||!["warning","wet"].includes(phase)&&until!==0)throw Error("flood phase");
+ const kind=phase==="pending-fill"?"fill":phase==="pending-drain"?"drain":null;
+ if(pending!==(kind?floodTransaction(s,serial,kind):null))throw Error("flood transaction identity");
+ return Object.freeze({...state});
+}
+export function encodeFloodCheckpoint(s,state){
+ const payload=JSON.stringify({identity:s.identity,state:validateFloodState(s,state)});
+ if(payload.length>4096)throw Error("flood checkpoint bytes");
+ return payload;
+}
+export function restoreFlood(s,bytes){
+ if(typeof bytes!=="string"||bytes.length>4096)throw Error("flood checkpoint bytes");
+ const envelope=JSON.parse(bytes),identity=envelope?.identity;
+ if(!envelope||Object.keys(envelope).length!==2||!Object.hasOwn(envelope,"state")||!identity||typeof identity!=="object"||Array.isArray(identity)||Object.keys(identity).length!==Object.keys(s.identity).length||Object.keys(s.identity).some(k=>!Object.hasOwn(identity,k)||identity[k]!==s.identity[k]))throw Error("flood checkpoint identity");
+ return validateFloodState(s,envelope.state);
+}
+
 export function advanceFlood(s,state,event,read,ownership,waterAt,revision,verify,verifyReceipt){
  const no=reason=>Object.freeze({state,reason,cue:null,intent:null});
- if(!s||state?.id!==s.id||!["ready","warning","pending-fill","wet","pending-drain","spent"].includes(state.phase)||!Number.isSafeInteger(state.tick)||!Number.isSafeInteger(state.until)||!Number.isSafeInteger(state.serial)||state.serial<0||state.serial>=Number.MAX_SAFE_INTEGER)throw Error("flood state");
+ validateFloodState(s,state);
  if(!event||event.id!==s.id||Object.keys(s.identity).some(k=>event[k]!==s.identity[k])||!Number.isSafeInteger(event.tick)||event.tick<=state.tick||event.tick<0||event.tick>Number.MAX_SAFE_INTEGER-1000||typeof event.revision!=="string"||!event.revision||typeof read!=="function"||typeof ownership!=="function"||typeof waterAt!=="function"||typeof revision!=="function"||revision()!==event.revision||typeof verify!=="function"||verify(event,s.identity)!==true)return no("unverified");
  let {phase,until,serial,pending}=state,cue=null,intent=null,reason="idle";
  const out=()=>revision()!==event.revision?no("stale"):Object.freeze({state:Object.freeze({id:s.id,phase,until,serial,pending,tick:event.tick}),reason,cue,intent});
@@ -48,18 +71,21 @@ export function advanceFlood(s,state,event,read,ownership,waterAt,revision,verif
  if(phase==="spent")return no("spent");
  if(phase==="pending-fill"||phase==="pending-drain"){
  const rec=event.receipt;if(!pending||rec?.id!==pending||!["committed","rejected"].includes(rec.status)||typeof verifyReceipt!=="function"||verifyReceipt(rec,s.identity)!==true)return no("await-owner");
- if(rec.status==="committed"&&!(phase==="pending-fill"?s.cells.every(ownWater):s.cells.every(vacant)))return no("terrain-not-settled");
- phase=rec.status==="committed"?(phase==="pending-fill"?"wet":"spent"):(phase==="pending-fill"?"ready":"wet");until=phase==="wet"?event.tick+s.hold:0;pending=null;reason=rec.status;return out();
+ const expectWet=(phase==="pending-fill")===(rec.status==="committed");
+ if(!(expectWet?s.cells.every(ownWater):s.cells.every(vacant)))return no("terrain-not-settled");
+ phase=rec.status==="committed"?(phase==="pending-fill"?"wet":"spent"):(phase==="pending-fill"?"ready":"wet");until=phase==="wet"&&rec.status==="committed"?event.tick+s.hold:0;pending=null;reason=rec.status;return out();
  }
  if(phase==="wet"){
  if(event.tick<until&&sealed())return out();if(!s.cells.every(ownWater))return no("water-altered");
- pending=JSON.stringify([s.identity,s.id,serial,"drain"]);phase="pending-drain";until=0;intent=Object.freeze({id:pending,kind:"drain-generated-water",remove:s.cells,revision:event.revision,tick:event.tick,requiresAtomicTerrain:true});reason="owner-review";return out();}
+ if(serial>=Number.MAX_SAFE_INTEGER-1)return no("serial-exhausted");
+ serial++;pending=floodTransaction(s,serial,"drain");phase="pending-drain";until=0;intent=Object.freeze({id:pending,kind:"drain-generated-water",remove:s.cells,revision:event.revision,tick:event.tick,requiresAtomicTerrain:true});reason="owner-review";return out();}
  if(!sealed()||!s.cells.every(vacant)){phase="ready";until=0;reason="breached-or-altered";return out();}
  if(phase==="ready"){
  const b=event.body,p=s.trigger;if(!Array.isArray(b)||b.length!==3||!b.every(Number.isFinite)||Math.abs(b[1]-p[1])>.08||Math.abs(b[0]-p[0]-.5)>.49||Math.abs(b[2]-p[2]-.5)>.49||read(...p)!==0||read(p[0],p[1]+1,p[2])!==0||![3,4,5,6,8].includes(read(p[0],p[1]-1,p[2])))return no("no-contact");
+ if(serial>=Number.MAX_SAFE_INTEGER-1)return no("serial-exhausted");
  serial++;phase="warning";until=event.tick+s.warning;cue=Object.freeze({kind:"flood-rumble",cells:s.cells,activateTick:until});reason="warning";return out();}
  if(event.tick<until)return out();if(event.tick!==until){phase="ready";until=0;reason="missed-window";return out();}
- pending=JSON.stringify([s.identity,s.id,serial,"fill"]);phase="pending-fill";until=0;intent=Object.freeze({id:pending,kind:"fill-contained-basin",place:Object.freeze(s.cells.map(cell=>Object.freeze({cell,state:waterCell()}))),revision:event.revision,tick:event.tick,requiresAtomicTerrain:true});reason="owner-review";return out();
+ pending=floodTransaction(s,serial,"fill");phase="pending-fill";until=0;intent=Object.freeze({id:pending,kind:"fill-contained-basin",place:Object.freeze(s.cells.map(cell=>Object.freeze({cell,state:waterCell()}))),revision:event.revision,tick:event.tick,requiresAtomicTerrain:true});reason="owner-review";return out();
 }
 
 export function statueCatalog(base,furnished,binding){
