@@ -29,7 +29,7 @@ import {normalizedStick,safePointerDelta,stickLookDelta,selectedLookMode,isWorld
 import {chunkKey,editAffectedChunks} from './chunks.mjs';
 import {desertSeamEditAffectedChunks} from './manual-biomes/desert-seam-invalidation.mjs';
 import {calculateGripWidth,normalizeControlSize} from './layout.mjs';
-import {newPlayer,stepPlayer,findSafeSpawn} from './physics.mjs';
+import {newPlayer,stepPlayer,findSafeSpawn,waterImmersion} from './physics.mjs';
 import {applyBlockAction,inspectBlockTarget,intersectsPlayerBlock,BLOCK_NAMES} from './blocks.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block} from './biome130-registry.mjs';
 import {Pack2LiveWorld,loadPack2LiveWorld,savePack2LiveWorld,pack2ExportBundle,pack2ImportBundle} from './pack2-world.mjs';
@@ -158,7 +158,7 @@ function start(nonblockStage=null){
   let gameplayRecorder=null;
   let livingPolish=null;
   // Optional cosmetic candidate: an unavailable module must never block world startup.
-  const polishCall=(fn)=>{try{return livingPolish&&fn(livingPolish);}catch(error){console.warn('Polish presentation unavailable',error);try{livingPolish?.pause();}catch{}livingPolish=null;return null;}};
+  const polishCall=(fn)=>{try{return livingPolish&&fn(livingPolish);}catch(error){console.warn('Polish presentation unavailable',error);try{livingPolish?.dispose();}catch{}livingPolish=null;return null;}};
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
   const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
@@ -490,6 +490,8 @@ function start(nonblockStage=null){
   catch(error){fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
 
   let caveDiscovery={inside:false,last:-Infinity,discoveries:0};
+  let polishCaveWorld=null;
+  const polishResident=(x,y,z)=>{const section=runtimeSectionForY(y);return section!==null&&Boolean(chunks.get(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section))?.buffer);};
   let selected=BLOCK.STONE,selectedRotation=0,pack3Yaw=0;
   let pack2Selection=null;
   let outlineKey='',outlineCount=0,editFeedback=[];
@@ -1585,14 +1587,24 @@ function start(nonblockStage=null){
   function move(dt){
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
-    if(g2Active()){jumpQueued=false;g2Move(dt);}
+    if(g2Active()){polishCall(p=>p.resetMovement());jumpQueued=false;g2Move(dt);}
     else if(mobSession?.steerMount(strafe,forward,player.yaw,keys.has('ShiftLeft'))){
+      polishCall(p=>p.resetMovement());
       // Rider movement belongs to the source creature physics, not a second
       // independent stepPlayer call that would detach the camera on iPhone.
       jumpQueued=false;
     }else{
+      const before=livingPolish?{x:player.x,z:player.z,feet:player.feet,onGround:player.onGround}:null;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt);
       jumpQueued=false;
+      if(before)polishCall(p=>{
+        const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet-.065);
+        const resident=polishResident(x,y,z);
+        const block=resident?world.get(x,y,z):0;
+        const ordinary=player.onGround===true&&resident&&block!==BLOCK.AIR&&
+          world.stagedNonblockClimb?.(player)!==true&&waterImmersion(world,player)<.35;
+        return p.movement({epoch:world,before,player,result,dt,ordinary,block,listener:eye()});
+      });
       if(result.landed && !result.stepped)
         canvas.dataset.landings=String((Number(canvas.dataset.landings)||0)+1);
     }
@@ -1622,6 +1634,7 @@ function start(nonblockStage=null){
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
         caveDiscovery=updateCaveDiscovery(caveDiscovery,naturalCaveCorridor(world,player),now);
+        polishCaveWorld=world;
         if(caveDiscovery.entered){exploration.observeCavePassage();message('Natural cave passage discovered · explore carefully');}
       }
       const buffer=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
@@ -1652,6 +1665,13 @@ function start(nonblockStage=null){
       // Deep cave visibility falls into a dark atmosphere beyond the real
       // near and far rock meshes. Surface entrances keep their outdoor sky.
       const caveShade=combinedWorld()?Math.max(0,Math.min(1,(-player.feet-10)/10)):0;
+      if(livingPolish){
+        const x=Math.floor(player.x),z=Math.floor(player.z),y=Math.floor(player.feet);
+        const loaded=polishResident(x,y,z),caveKnown=polishCaveWorld===world;
+        const underground=caveKnown&&caveDiscovery.inside===true;
+        const biome=s6Biome?.name??(s6V6||s6SourceState==='authoritative-profile-source'?'plains':null);
+        polishCall(p=>p.environment({epoch:world,loaded:loaded&&caveKnown&&(underground||caveShade===0&&biome!==null),underground,biome,daylight:atmosphere.daylight},dt));
+      }
       const caveFog=[.053,.068,.088];
       const fadeCave=(color,target=caveFog)=>caveShade===0?color:
         color.map((value,i)=>value+(target[i]-value)*caveShade);

@@ -4,7 +4,9 @@ import {createParticleRenderer} from '../particle/renderer.mjs';
 import {createSoundBus} from '../sound/bus.mjs';
 import {createOneShotMixer} from '../sound/mixer.mjs';
 import {createMaterialResolver} from '../sound/bank.mjs';
-import {soundFromEdit} from '../sound/events.mjs';
+import {soundFromEdit,createSoundEvent} from '../sound/events.mjs';
+import {createAmbience,ENVIRONMENTS} from '../ambience/loops.mjs';
+import {CUE_NAMES} from '../ambience/cues.mjs';
 import {createCameraEffects} from '../camera/effects.mjs';
 import {createImmersionSettings} from '../immersion/settings.mjs';
 import {installImmersionPanel} from '../immersion/panel.mjs';
@@ -15,7 +17,8 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
  const pool=createParticlePool(),materialForBlock=createMaterialResolver(blockNames);
  const observations=createParticleObservations({pool,materialForBlock});
  const renderer=createParticleRenderer(gl,pool),camera=createCameraEffects();
- let context=null,bus=null,mixer=null,attempted=false,disposed=false,active=false,epoch,serial=0;
+ let context=null,bus=null,mixer=null,ambience=null,attempted=false,disposed=false,active=false,epoch,serial=0,travel=0;
+ const safe=fn=>{try{fn();}catch{}};
  const routes={sfx:{gain:.5,muted:false},ambience:{gain:.5,muted:false}};
  const routeProxy={setRoute(route,next){if(!Object.hasOwn(routes,route))return false;if(bus&&!bus.setRoute(route,next))return false;routes[route]={...next};return true;}};
  const settings=createImmersionSettings({bus:routeProxy,pool,camera,systemReducedMotion:mediaQuery?.matches===true});
@@ -26,14 +29,17 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
     context=contextFactory();if(!context)return;
     bus=createSoundBus({context});for(const k of Object.keys(routes))bus.setRoute(k,routes[k]);
     mixer=createOneShotMixer({context,bus});
-   }catch{try{bus?.dispose();}catch{}bus=null;mixer=null;try{void context?.close?.().catch(()=>{});}catch{}context=null;}}
+    ambience=createAmbience({context,bus});
+    // Warm bounded PCM caches on first trusted interaction, never a render tick.
+    for(const kind of [...ENVIRONMENTS,...CUE_NAMES])if(!ambience.prepare(kind))throw Error('ambience preparation failed');
+   }catch{safe(()=>ambience?.dispose());safe(()=>mixer?.dispose());safe(()=>bus?.dispose());bus=null;mixer=null;ambience=null;safe(()=>{void context?.close?.().catch(()=>{});});context=null;}}
   if(bus)void bus.unlockFromGesture(true).catch(()=>{});
  }
  gestureTarget.addEventListener('pointerdown',gesture,{capture:true,passive:true});
  gestureTarget.addEventListener('keydown',gesture,{capture:true});
  function begin(frame){
   if(disposed)return false;const changed=epoch!==frame?.epoch;
-  if(changed||frame?.active!==true){active=false;pool.clear();}
+  if(changed||frame?.active!==true){travel=0;pool.clear();ambience?.clear();if(active&&frame?.active!==true&&bus)void bus.suspend().catch(()=>{});}
   epoch=frame?.epoch;active=observations.begin(frame);
   if(active)pool.step(frame.dt);return active;
  }
@@ -44,11 +50,26 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
   if(sound&&mixer)mixer.play(sound,listener);
   return observations.edit({epoch:token,id,result,persisted});
  }
+ function resetMovement(){travel=0;}
+ function movement({epoch:token,before,player,result,dt,ordinary,block,listener}={}){
+  if(disposed||!active||token!==epoch||ordinary!==true||player?.onGround!==true||!Number.isFinite(dt)||dt<=0||dt>.05||![before?.x,before?.z,before?.feet,player.x,player.z,player.feet].every(Number.isFinite)){resetMovement();return 0;}
+  const distance=Math.hypot(player.x-before.x,player.z-before.z);
+  // Teleports and recovery corrections are not gait. Stair steps are not landings.
+  if(distance>dt*5.5+.03||Math.abs(player.feet-before.feet)>1.05){resetMovement();return 0;}
+  const material=materialForBlock(block),at=[player.x,player.feet,player.z];
+  if(before.onGround===false&&result?.landed===true&&result.stepped===false){resetMovement();return observations.landing({epoch:token,id:'polish:'+String(++serial),result,player,mode:'walking',material,confirmed:true});}
+  if(before.onGround!==true||result?.jumped===true){resetMovement();return 0;}
+  if(distance<.002){return 0;}
+  travel+=distance;if(travel<.82)return 0;travel%=.82;
+  const sound=createSoundEvent({id:'polish:'+String(++serial),kind:'footstep',at,material,confirmed:true});
+  if(sound&&mixer)mixer.play(sound,listener);return 1;
+ }
+ function environment(observation,dt){if(disposed||!active||observation?.epoch!==epoch){ambience?.clear();return false;}return ambience?.update(observation,dt)??false;}
  function draw(view){return !disposed&&active?renderer.draw(view):0;}
- function pause(){active=false;observations.begin({active:false});camera.reset();if(bus)void bus.suspend().catch(()=>{});}
+ function pause(){active=false;resetMovement();observations.begin({active:false});camera.reset();ambience?.clear();if(bus)void bus.suspend().catch(()=>{});}
  function contextLost(){pause();renderer.contextLost();}
  // Recreate lazily on the first nonempty draw, not during mandatory terrain recovery.
  function contextRestored(){pool.clear();}
- function dispose(){if(disposed)return;pause();disposed=true;gestureTarget.removeEventListener('pointerdown',gesture,true);gestureTarget.removeEventListener('keydown',gesture,true);panel?.dispose();settings.dispose();mixer?.dispose();bus?.dispose();renderer.dispose();try{void context?.close?.().catch(()=>{});}catch{}}
- return Object.freeze({begin,edit,draw,pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true})});
+ function dispose(){if(disposed)return;disposed=true;safe(pause);safe(()=>gestureTarget.removeEventListener('pointerdown',gesture,true));safe(()=>gestureTarget.removeEventListener('keydown',gesture,true));safe(()=>panel?.dispose());safe(()=>settings.dispose());safe(()=>ambience?.dispose());safe(()=>mixer?.dispose());safe(()=>bus?.dispose());safe(()=>renderer.dispose());safe(()=>{void context?.close?.().catch(()=>{});});}
+ return Object.freeze({begin,edit,movement,resetMovement,environment,draw,pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
 }
