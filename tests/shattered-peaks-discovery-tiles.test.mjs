@@ -73,3 +73,18 @@ test('the version 2 atlas reproduces frozen cascades on signed seeds and rejects
     assert.equal(world.edits.size, 0);
   }
 });
+
+test('the version 3 atlas finds a cathedral whose passage stays inside its assigned territory', () => {
+  const seed = -743, tx = -3, tz = 0;
+  const first = scan(new ShatteredPeaksStrataWorld(seed), tx, tz, 7, 3);
+  assert.equal(first.family, 'The Glass Cathedral');
+  assert.equal(first.probes, 6038);
+  assert.deepEqual(first.discovery.origin, [-362, 31, 9]);
+  assert.deepEqual(first, scan(new ShatteredPeaksStrataWorld(seed), tx, tz, 64, 3));
+  const { cells, footings, route } = first.discovery;
+  assert.equal(route.length, 13);
+  for (const [x, , z] of [...cells, ...footings, ...route]) {
+    assert.equal(Math.floor(x / 128), tx);
+    assert.equal(Math.floor(z / 128), tz);
+  }
+});

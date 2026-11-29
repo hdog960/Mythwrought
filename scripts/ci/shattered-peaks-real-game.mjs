@@ -2,11 +2,13 @@
 // fresh loopback origin. ONLY the startup world is substituted, read-only.
 // No production source modification, save profile, UI button or vista owner.
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import path from 'node:path';
+import {mountRegionalPeaks,mountReleasedPeaks} from './shattered-peaks-fixture-source.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const measure=process.argv.includes('--performance');
 const flight=process.argv.includes('--flight');
@@ -14,17 +16,23 @@ const ascentMode=process.argv.includes('--forgotten-ascent'), ridgeMode=process.
 const brokenMode=process.argv.includes('--broken-stair');
 const shrineMode=process.argv.includes('--skyward-shrine');
 const crossingMode=process.argv.includes('--heavens-crossing');
-const groundRoute=ascentMode||ridgeMode||brokenMode||shrineMode||crossingMode;
-assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode,crossingMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+const cathedralMode=process.argv.includes('--glass-cathedral');
+const groundRoute=ascentMode||ridgeMode||brokenMode||shrineMode||crossingMode||cathedralMode;
+assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode,crossingMode,cathedralMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
 const study=measure||flight||groundRoute;
 const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
  flight?'shattered-peaks-upper-flight':ascentMode?'shattered-peaks-forgotten-ascent':
   ridgeMode?'shattered-peaks-ground-route':brokenMode?'shattered-peaks-broken-stair':
-   shrineMode?'shattered-peaks-skyward-shrine':crossingMode?'shattered-peaks-heavens-crossing':'shattered-peaks-sp13-performance'):
+   shrineMode?'shattered-peaks-skyward-shrine':crossingMode?'shattered-peaks-heavens-crossing':
+    cathedralMode?'shattered-peaks-glass-cathedral':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
+const release=cathedralMode&&process.env.UNIFIED_GAME_SOURCE?path.resolve(process.env.UNIFIED_GAME_SOURCE):root;
+if(release!==root)assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:release,encoding:'utf8'}).trim(),
+ 'e237994d21538461584ce29cffd3ba770f8c71a4');
+const donor=release===root?'./manual-biomes/':'/__peaks/src/manual-biomes/';
 await mkdir(out,{recursive:true});
 const ridge={x:-3082,y:204,z:-3059},crest={x:-3083,y:220,z:-3049};
-let broken,shrine,crossing,shapeRange;
+let broken,shrine,crossing,cathedral,shapeRange;
 const landmark=({x,feet,z})=>({x,y:feet-1,z});
 if(brokenMode){
  const seed=179,site={x:-433,z:-141,turn:0};
@@ -66,13 +74,26 @@ if(crossingMode){
  crossing={...plan,view,route:plan.route.map(([x,feet,z])=>({x,feet,z}))};
  shapeRange={seed,approach:landmark(crossing.route[0]),peak:landmark(crossing.route.at(-1))};
 }
+if(cathedralMode){
+ const seed=-743,site={x:-406,z:-4,turn:1};
+ const [{ShatteredPeaksStrataWorld},{surveyGlassCathedral,openGlassCathedralWitness},{raycast}]=await Promise.all([
+  import('../../src/manual-biomes/shattered-peaks-strata.mjs'),
+  import('../../src/manual-biomes/shattered-peaks-glass-cathedral.mjs'),import('../../src/voxel.mjs')
+ ]);
+ const terrain=new ShatteredPeaksStrataWorld(seed),plan=surveyGlassCathedral(terrain,site);
+ assert.equal(plan?.cells.length,130);
+ const camera=plan.route[2],target=[-403,80,-10],eye=[camera[0]+.5,camera[1]+1.55,camera[2]+.5];
+ assert.deepEqual(raycast(openGlassCathedralWitness(terrain,plan),eye,target.map((n,i)=>n+.5-eye[i]),6)?.hit,target);
+ cathedral={...plan,camera,target,route:plan.route.map(([x,feet,z])=>({x,feet,z}))};
+ shapeRange={seed,approach:landmark(cathedral.route[0]),peak:landmark(cathedral.route.at(-1))};
+}
 const range=shapeRange??(groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
  measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0]);
-const main=await readFile(path.join(root,'src/main.mjs'),'utf8');
+const main=await readFile(path.join(release,'src/main.mjs'),'utf8');
 const anchor='  function loadWorld(seed){';
 assert.equal(main.split(anchor).length,2,'unique startup injection anchor');
-const localShape=broken??shrine??crossing;
+const localShape=broken??shrine??crossing??cathedral;
 const worldClass=localShape?'ShatteredPeaksStrataWorld':study?'ShatteredPeaksColossalWorld':'ShatteredPeaksTerraceWorld';
 const source=localShape?'shattered-peaks-strata.mjs':study?'shattered-peaks-colossal.mjs':'shattered-peaks-terrace.mjs';
 let route=localShape?.route,ascent;
@@ -94,15 +115,15 @@ if(groundRoute&&!localShape){
 }
 const formation=localShape??ascent;
 const open=brokenMode?'openBrokenStairWitness':shrineMode?'openSkywardShrineWitness':
- crossingMode?'openHeavensCrossingWitness':'openForgottenAscentWitness';
+ crossingMode?'openHeavensCrossingWitness':cathedralMode?'openGlassCathedralWitness':'openForgottenAscentWitness';
 const formationFile=brokenMode?'shattered-peaks-broken-stair.mjs':shrineMode?'shattered-peaks-skyward-shrine.mjs':
- crossingMode?'shattered-peaks-heavens-crossing.mjs':'shattered-peaks-forgotten-ascent.mjs';
-let injected=`import {${worldClass}} from './manual-biomes/${source}';\n`+
- (formation?`import {${open}} from './manual-biomes/${formationFile}';\n`:'')+
+ crossingMode?'shattered-peaks-heavens-crossing.mjs':cathedralMode?'shattered-peaks-glass-cathedral.mjs':'shattered-peaks-forgotten-ascent.mjs';
+let injected=(release===root?mountRegionalPeaks:mountReleasedPeaks)+`import {${worldClass}} from '${donor}${source}';\n`+
+ (formation?`import {${open}} from '${donor}${formationFile}';\n`:'')+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
       const terrain=new ${worldClass}(${range.seed});
       storageReadOnly=true;
-      return new Pack2LiveWorld(${formation?`${open}(terrain,${JSON.stringify({cells:formation.cells})})`:'terrain'});
+      return mountPeaksTerrain(${formation?`${open}(terrain,${JSON.stringify({cells:formation.cells})})`:'terrain'});
     }`);
 if(measure){
  const admission='import {admitUpperGpuBatch,';
@@ -117,8 +138,9 @@ if(measure){
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{try{
  const name=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname).slice(1)||'index.html';
- const file=path.resolve(root,name);
- if(!file.startsWith(root+path.sep))throw Error('Outside root');
+ const regional=name.startsWith('__peaks/'),base=regional?root:release;
+ const file=path.resolve(base,regional?name.slice('__peaks/'.length):name);
+ if(!file.startsWith(base+path.sep))throw Error('Outside root');
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
  res.end(name==='src/main.mjs'?injected:await readFile(file));
 }catch(e){if(!res.headersSent)res.writeHead(404);res.end(String(e));}});
@@ -274,8 +296,35 @@ try{
    const file='heavens-crossing.png',png=await page.screenshot({path:path.join(out,file)});
    crossingProof={...crossing.view,span:crossing.span,deck:crossing.deck,blocks,file,sha256:createHash('sha256').update(png).digest('hex')};
   }
+  let cathedralProof;
+  if(cathedral){
+   const {camera,target,crest}=cathedral;
+   const frame=await page.evaluate(({camera,target})=>{
+    const api=window.__mythwroughtTest,canvas=document.querySelector('#scene');
+    api.teleportCave(...camera);
+    api.aimAt(...target);
+    return Number(canvas.dataset.renderedFrames);
+   },{camera,target});
+   const visible=await page.waitForFunction(({frame,feet,target})=>{
+    const api=window.__mythwroughtTest,d=document.querySelector('#scene').dataset,p=api.m5ObservedPose();
+    return Number(d.renderedFrames)>frame+4&&d.pendingChunks==='0'&&d.loadedChunks==='25'&&
+     p.onGround&&Math.abs(p.feet-feet)<.12&&d.targetBlock===target.join(',');
+   },{frame,feet:camera[1],target},{timeout:90000});
+   await visible.dispose();
+   const view=await page.evaluate(({target,crest})=>{
+    const api=window.__mythwroughtTest,canvas=document.querySelector('#scene'),d=canvas.dataset;
+    return {ids:[api.block(...target),api.block(...crest)],owners:Number(d.loadedChunks),upperOwners:Number(d.upperGpuOwners),
+     upperBytes:Number(d.upperGpuBytes),error:canvas.getContext('webgl2').getError()};
+   },{target,crest});
+   assert.deepEqual(view.ids,[5,5]);
+   assert.ok(view.upperOwners<=8&&view.upperBytes<=7077888&&view.error===0);
+   const file='glass-cathedral.png',png=await page.screenshot({path:path.join(out,file)});
+   cathedralProof={camera,target,crest,footings:cathedral.footings.length,cells:cathedral.cells.length,...view,
+    file,sha256:createHash('sha256').update(png).digest('hex')};
+  }
   groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{}),
-   ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{}),...(crossingProof?{crossing:crossingProof}:{})};
+   ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{}),...(crossingProof?{crossing:crossingProof}:{}),
+   ...(cathedralProof?{cathedral:cathedralProof}:{})};
  }
  if(flight){
   const state=()=>page.evaluate(()=>{

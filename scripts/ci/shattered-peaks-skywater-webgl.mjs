@@ -17,6 +17,7 @@ import { openFallenBellWitness, surveyFallenBell } from '../../src/manual-biomes
 import { openThreeSentinelsWitness, surveyThreeSentinels } from '../../src/manual-biomes/shattered-peaks-three-sentinels.mjs';
 import { collides, raycast } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
+import { mountRegionalPeaks, mountReleasedPeaks } from './shattered-peaks-fixture-source.mjs';
 
 const emerald = process.argv.includes('--emerald-eye');
 const falls = process.argv.includes('--thousand-falls');
@@ -90,27 +91,8 @@ if (falls) {
 }
 const game = await readFile(resolve(releaseRoot, 'src/main.mjs'), 'utf8'), marker = '  function loadWorld(seed){';
 assert.equal(game.split(marker).length, 2);
-const releasedMount = releaseRoot === root ? 'const mountPeaksTerrain=terrain=>new Pack2LiveWorld(terrain);\n' : `
-import { FourRegionWorld as CascadeWorld, fourRegionProfile as cascadeProfile } from './manual-biomes/profile-world.mjs';
-import { VEILREACH_GENERATOR as cascadeGenerator } from './environment-ground.mjs';
-function mountPeaksTerrain(terrain){
-  const released=new CascadeWorld(terrain.seed,cascadeProfile(terrain.seed,cascadeGenerator));
-  const get=(x,y,z)=>{
-    const id=released.get(x,y,z);
-    return id||y<20||released.environmentCaves.get(x,y,z)!==undefined?id:terrain.get(x,y,z);
-  };
-  const fixture=Object.create(released,{
-    get:{value:get},naturalAndLandmarkBlock:{value:get},
-    upperSourceProfile:{value:released.upperSourceProfile},
-    upperNaturalRevision:{value:released.upperNaturalRevision},
-    upperNaturalOccupied:{value:key=>released.upperNaturalOccupied(key)||terrain.upperNaturalOccupied(key)},
-    upperSupportedCells:{value:(...cell)=>released.upperSupportedCells(...cell)},
-    set:{value(){throw Error('Cascade fixture is read-only');}},save:{value(){throw Error('Cascade fixture is read-only');}}
-  });
-  return new Pack2LiveWorld(fixture);
-}
-`;
-const injected = releasedMount + "import { ShatteredPeaksStrataWorld } from './manual-biomes/shattered-peaks-strata.mjs';\n" +
+const injected = (releaseRoot === root ? mountRegionalPeaks : mountReleasedPeaks) +
+  "import { ShatteredPeaksStrataWorld } from './manual-biomes/shattered-peaks-strata.mjs';\n" +
   "import { surveyEmeraldEye, surveySkywaterPool, openSkywaterPoolWitness } from './manual-biomes/shattered-peaks-skywater.mjs';\n" +
   (falls ? "import { surveyThousandFalls } from './manual-biomes/shattered-peaks-thousand-falls.mjs';\n" : '') +
   (cascade ? "import { openFrozenCascadeWitness, surveyFrozenCascade } from './manual-biomes/shattered-peaks-frozen-cascade.mjs';\n" : '') +
