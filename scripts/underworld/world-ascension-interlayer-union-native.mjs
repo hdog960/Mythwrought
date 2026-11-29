@@ -17,8 +17,9 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { auditCandidateDepthFaces, depthPlannerSha256, openCandidateDepthProjection, physicsSourceRevision } from './ascension-depth-projection.mjs';
 
 const strictResidency = process.argv.includes('--strict-cave-residency');
-const releasedWalk = process.argv.includes('--with-released-route-webgl2');
-assert.ok(!releasedWalk || strictResidency, 'Use --strict-cave-residency with --with-released-route-webgl2');
+const fullReleasedWalk = process.argv.includes('--with-released-full-route-webgl2');
+const releasedWalk = fullReleasedWalk || process.argv.includes('--with-released-route-webgl2');
+assert.ok(!releasedWalk || strictResidency, 'Use --strict-cave-residency for the released WebGL2 walk');
 
 const extraOwners = [];
 for (let cx = -41; cx <= -39; cx++) {
@@ -142,8 +143,8 @@ if (strictResidency) {
   report.releasedRoutes = await verifyReleasedRoutes(release);
   if (releasedWalk) {
     const { walkReleasedInterlayer } = await import('./world-ascension-interlayer-walk-webgl2.mjs');
-    const route = projection.joinedRoute.slice(38, 107);
-    assert.equal(route.length, 69);
+    const route = fullReleasedWalk ? projection.joinedRoute : projection.joinedRoute.slice(38, 107);
+    assert.equal(route.length, fullReleasedWalk ? 211 : 69);
     report.releasedRouteWebGL2 = await walkReleasedInterlayer({ root: release, planner, output, route, limits,
       seed: projection.original.seed, cuts: new Set([...capture.cuts, ...projection.future]),
       costs: new Map(geometry.map(({ key, faces }) => [key, faces])), ownerLimit: depthProjection.limit });
