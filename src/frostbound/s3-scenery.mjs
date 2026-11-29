@@ -6,9 +6,10 @@ import {biome130Block} from '../biome130-registry.mjs';
 import {createCandidateScene,describeCandidateObject,candidateVertices} from '../nonblock/candidate-scene.mjs';
 import {FROST_BERRY_SCENE,registerFrostBerryCandidate} from './frost-berries.mjs';
 import {FROST_ROOT_SCENE,FROST_BRANCH_SCENE,FROST_LOG_SCENE,registerFrostForestDebris} from './forest-debris.mjs';
-import {FROST_ICICLE_SCENE,placeFrostboundCanopyIcicle} from './canopy-icicles.mjs';
+import {FROST_ICICLE_SCENE,placeFrostboundCanopyDecoration} from './canopy-decorations.mjs';
+import {FROST_BOUGH_SCENE,registerFrostboundBough} from './snow-laden-bough.mjs';
 const inheritedScenery={fern:'nonblock:d:frost-fern',grass:'nonblock:d:snowgrass',flower:'nonblock:d:alpine-wildflower',juniper:'nonblock:d:dwarf-juniper',pebbles:'nonblock:e:pebble-scatter',button:'scene48:button-mushroom',frostcap:'scene48:cavecap',toadstools:'scene48:clustered-toadstools',shrub:'scene48:woodland-shrub'};
-export const SNOW_SCENERY=Object.freeze({...inheritedScenery,frostBerry:FROST_BERRY_SCENE,exposedRoot:FROST_ROOT_SCENE,fallenBranch:FROST_BRANCH_SCENE,fallenLog:FROST_LOG_SCENE,canopyIcicle:FROST_ICICLE_SCENE});
+export const SNOW_SCENERY=Object.freeze({...inheritedScenery,frostBerry:FROST_BERRY_SCENE,exposedRoot:FROST_ROOT_SCENE,fallenBranch:FROST_BRANCH_SCENE,fallenLog:FROST_LOG_SCENE,canopyIcicle:FROST_ICICLE_SCENE,snowLadenBough:FROST_BOUGH_SCENE});
 const kinds=Object.values(inheritedScenery),winter=new Set([272,276,279]);
 const emptyStorage={getItem:()=>null};
 const scenerySlots=[
@@ -31,6 +32,7 @@ export function snowSceneryChunk(world,cx,cz){
  // Sidecar identities must resolve even in chunks with no local witnesses.
  registerFrostBerryCandidate();
  registerFrostForestDebris();
+ registerFrostboundBough();
  const result=[];
  for(const [dx,dz,family,minWeight=.72,rate=76] of scenerySlots){
   if(result.length===3)break;
@@ -51,8 +53,8 @@ export function snowSceneryChunk(world,cx,cz){
   result.push(Object.freeze({...placement,anchor:Object.freeze(anchor)}));
  }
  if(result.length<3){
-  const icicle=placeFrostboundCanopyIcicle(world,cx,cz);
-  if(icicle)result.push(icicle);
+  const canopy=placeFrostboundCanopyDecoration(world,cx,cz);
+  if(canopy)result.push(canopy);
  }
  return Object.freeze(result);
 }

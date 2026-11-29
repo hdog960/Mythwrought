@@ -1,18 +1,20 @@
-// Reuse the authored icicle geometry on original winter boughs in Frostbound.
+// Hang authored winter decorations from existing Frostbound needles.
 import { ENVIRONMENT_GROUND } from '../environment-ground.mjs';
 import { terrainHeight } from '../voxel.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { createCandidateScene, describeCandidateObject } from '../nonblock/candidate-scene.mjs';
+import { FROST_BOUGH_SCENE } from './snow-laden-bough.mjs';
 
 export const FROST_ICICLE_SCENE = 'nonblock:d:icicle-spear';
 const needles = new Set([ENVIRONMENT_GROUND.coldNeedles, ENVIRONMENT_GROUND.snowyNeedles]);
 const winter = new Set([272, 276, 279]);
 const emptyStorage = { getItem: () => null };
 
-export function placeFrostboundCanopyIcicle(world, cx, cz) {
+export function placeFrostboundCanopyDecoration(world, cx, cz) {
   let order = Math.imul(cx, 0x7feb352d) ^ Math.imul(cz, 0x846ca68b) ^ world.seed;
   order = (Math.imul(order ^ (order >>> 16), 0x45d9f3b) >>> 0);
-  if (order % 4 !== 0) return null;
+  const sceneId = [FROST_ICICLE_SCENE, FROST_BOUGH_SCENE][order % 4];
+  if (!sceneId) return null;
   const { site, cells } = world.forestChunk(cx, cz);
   if (!site) return null;
   const original = (x, y, z) => world.naturalAndLandmarkBlock(x, y, z) !== 0;
@@ -29,7 +31,7 @@ export function placeFrostboundCanopyIcicle(world, cx, cz) {
         !original(x, floor - 1, z) || Array.from({ length: y - floor + 2 }, (_, i) => floor - 1 + i)
           .some(height => world.environmentCaves.get(x, height, z) !== undefined)) continue;
     const anchor = [x, y - 1, z], variant = (order >>> 16) % 4;
-    const placement = { sceneId: FROST_ICICLE_SCENE, anchor, variant };
+    const placement = { sceneId, anchor, variant };
     const object = describeCandidateObject(world.seed, placement);
     if (Math.abs(object.max[1] - y) > 1e-5 || object.min[1] - floor - 1 < 2.2) continue;
     const scene = createCandidateScene(world.seed, 'frostbound-scenery-research', [placement],

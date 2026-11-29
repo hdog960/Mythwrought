@@ -10,8 +10,11 @@ import path from 'node:path';
 import {FrostboundSceneryCandidate,SNOW_SCENERY} from '../../src/frostbound/s3-scenery.mjs';
 import {FourRegionWorld,fourRegionProfile,M8_MOUNTAIN_GENERATOR} from '../../src/manual-biomes/profile-world.mjs';
 import {collides,raycast} from '../../src/voxel.mjs';
-const canopy=process.argv.includes('--canopy-icicle');
-const root=process.cwd(),out=path.resolve(process.env.RUNNER_TEMP??'artifacts',canopy?'frostbound-canopy-icicle':'frostbound-s4');
+const bough=process.argv.includes('--snow-laden-bough');
+const canopy=bough||process.argv.includes('--canopy-icicle');
+const canopyFamily=bough?SNOW_SCENERY.snowLadenBough:SNOW_SCENERY.canopyIcicle;
+const canopyName=bough?'snow-laden-bough':'canopy-icicle';
+const root=process.cwd(),out=path.resolve(process.env.RUNNER_TEMP??'artifacts',canopy?'frostbound-'+canopyName:'frostbound-s4');
 const {chromium}=createRequire(import.meta.url)('playwright');
 await mkdir(out,{recursive:true});
 const original=await readFile(path.join(root,'src/main.mjs'),'utf8');
@@ -25,7 +28,7 @@ let boot=original.replace(anchor,patch+anchor);
 function replaceOnce(before,after){assert.equal(boot.split(before).length,2,before);boot=boot.replace(before,after);}
 replaceOnce('    if(storageReadOnly)return null;\n    const streamed=', '    const frostboundReadOnly=storageReadOnly&&world.base instanceof FrostboundSceneryCandidate;\n    if(storageReadOnly&&!frostboundReadOnly)return null;\n    const streamed=');
 replaceOnce('const worldId=caveSession?.profile??world.base?.generationProfile?.generator??\'legacy\';', "const worldId=frostboundReadOnly?'frostbound-scenery-research':(caveSession?.profile??world.base?.generationProfile?.generator??'legacy');");
-replaceOnce('const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;', `const layout=frostboundReadOnly?(caveSection===null?world.base.sceneryLayout(cx,cz).filter(p=>!frostboundCanopyControl||p.sceneId!==${JSON.stringify(SNOW_SCENERY.canopyIcicle)}):[]):streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;`);
+replaceOnce('const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;', `const layout=frostboundReadOnly?(caveSection===null?world.base.sceneryLayout(cx,cz).filter(p=>!frostboundCanopyControl||p.sceneId!==${JSON.stringify(canopyFamily)}):[]):streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;`);
 replaceOnce('storage:localStorage,\n          residentAt:', 'storage:frostboundReadOnly?{getItem:()=>null}:localStorage,\n          residentAt:');
 const injected="import {FrostboundSceneryCandidate} from './frostbound/s3-scenery.mjs';\nimport {fourRegionProfile as frostboundProfile} from './manual-biomes/profile-world.mjs';\n"+
  `const frostboundCanopyControl=${canopy}&&new URLSearchParams(location.search).get('frostbound-test')==='baseline';\n`+boot;
@@ -79,7 +82,7 @@ try{
    if(canopy){
     assert.ok(row.pose.onGround&&Math.abs(row.pose.feet-scene.camera[1])<.12);
     row.target=await page.locator('#targetInfo').textContent();
-    assert.equal(/ICICLE SPEAR/.test(row.target),mode==='candidate',row.target);
+    assert.equal(row.target.includes(bough?'SNOW LADEN BOUGH':'ICICLE SPEAR'),mode==='candidate',row.target);
    }
    const filename=mode+'-'+scene.name+'.png';const bytes=await page.screenshot({path:path.join(out,filename)});const afterCapture=await page.evaluate(()=>{const d=document.querySelector('#scene').dataset;return {center:d.chunkCenter,pending:Number(d.pendingChunks),owners:Number(d.loadedChunks)};});assert.deepEqual(afterCapture,{center:row.center,pending:0,owners:25});report.shots.push({mode,scene:scene.name,file:filename,sha256:digest(bytes),cell:scene.cell,id,...row});console.log('FROSTBOUND VISUAL '+JSON.stringify(report.shots.at(-1)));
   }
@@ -101,16 +104,16 @@ try{
 finally{await writeFile(path.join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');if(ctx)await ctx.close();if(browser)await browser.close();await new Promise(r=>server.close(r));}
 
 function canopyWitness(world){
- const cx=-16,cz=23;
+ const [cx,cz]=bough?[-13,41]:[-16,23];
  const scene=world.sceneryScene(cx,cz,{voxelPick:(...ray)=>raycast(world,...ray)});
- const object=scene.visible().find(row=>row.sceneId===SNOW_SCENERY.canopyIcicle&&Math.floor(row.anchor[0]/16)===cx&&Math.floor(row.anchor[2]/16)===cz);
+ const object=scene.visible().find(row=>row.sceneId===canopyFamily&&Math.floor(row.anchor[0]/16)===cx&&Math.floor(row.anchor[2]/16)===cz);
  assert.ok(object);
  const [x,,z]=object.anchor,aim=object.min.map((v,i)=>(v+object.max[i])/2);
  for(const dx of [-2,2,-3,3,-4,4])for(const dz of [0,-2,2,-3,3])for(let feet=9;feet>=3;feet--){
   const a=x+dx,b=z+dz,eye=[a+.5,feet+1.55,b+.5];
   if(collides(world,eye[0],feet+.01,eye[2])||!collides(world,eye[0],feet-.02,eye[2]))continue;
   const hit=scene.pick(eye,aim.map((v,i)=>v-eye[i]),6);
-  if(hit?.instanceKey===object.instanceKey)return {name:'canopy-icicle',camera:[a,feet,b],aim,cell:object.supports[0],anchor:object.anchor};
+  if(hit?.instanceKey===object.instanceKey)return {name:canopyName,camera:[a,feet,b],aim,cell:object.supports[0],anchor:object.anchor};
  }
- throw Error('No supported camera selects the natural canopy icicle');
+ throw Error('No supported camera selects the natural canopy decoration');
 }

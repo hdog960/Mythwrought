@@ -69,7 +69,7 @@ test('Frostbound scenery covers ordinary snow seeds and keeps solid logs out of 
         const region = v6BiomeAt(x, z, seed);
         assert.equal(region?.name, 'snow');
         assert.ok(region.weight >= .72);
-        if (sceneId === SNOW_SCENERY.canopyIcicle) {
+        if ([SNOW_SCENERY.canopyIcicle, SNOW_SCENERY.snowLadenBough].includes(sceneId)) {
           assert.ok([406, 407].includes(world.get(x, y + 1, z)));
           assert.equal(world.get(x, y, z), 0);
           assert.ok(region.weight >= .8);

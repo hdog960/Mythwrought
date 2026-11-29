@@ -25,9 +25,10 @@ test('actual source scenery census, contact, placement safety, deterministic bou
   const w=new FrostboundSceneryCandidate(seed),firstByFamily=new Map(),logVariants=new Set();let first;
   for(let cx=-16;cx<=16;cx++)for(let cz=17;cz<=46;cz++){
    sites++;const rows=w.sceneryChunk(cx,cz);for(const row of rows){placements++;counts[row.sceneId]=(counts[row.sceneId]??0)+1;const [x,y,z]=row.anchor,o=describeCandidateObject(seed,row);assert.equal(w.get(x,y,z),0);
-    if(row.sceneId===SNOW_SCENERY.canopyIcicle){
+    if([SNOW_SCENERY.canopyIcicle,SNOW_SCENERY.snowLadenBough].includes(row.sceneId)){
      assert.deepEqual(o.supports,[[x,y+1,z]]);assert.ok([406,407].includes(w.get(x,y+1,z)));
-     assert.ok(o.colliders.length>0&&Math.abs(o.max[1]-y-1)<1e-5);
+     assert.equal(Boolean(o.colliders.length),row.sceneId===SNOW_SCENERY.canopyIcicle);
+     assert.ok(Math.abs(o.max[1]-y-1)<1e-5);
      assert.equal(w.environmentCaves.get(x,y+1,z),undefined);
      continue;
     }
@@ -66,7 +67,8 @@ test('actual source scenery census, contact, placement safety, deterministic bou
   for(const {cx,cz,rows} of firstByFamily.values())assert.deepEqual(w.sceneryChunk(cx,cz),rows);
   assert.deepEqual(meshChunk(w,0,0),meshChunk(new FrostboundS3Candidate(seed),0,0));assert.throws(()=>w.save(),/not a registered/);witnesses.push({seed,anchor:first.anchor,...Object.fromEntries([...firstByFamily].map(([id,row])=>[id,row.anchor]))});
  }
- assert.equal(placements-counts[SNOW_SCENERY.canopyIcicle]-[...newScenery.keys()].reduce((sum,id)=>sum+counts[id],0),5004);
+ assert.equal(placements-counts[SNOW_SCENERY.canopyIcicle]-counts[SNOW_SCENERY.snowLadenBough]-
+  [...newScenery.keys()].reduce((sum,id)=>sum+counts[id],0),5004);
  assert.equal(counts[SNOW_SCENERY.frostBerry],547);
  assert.equal(counts[SNOW_SCENERY.exposedRoot],287);
  assert.equal(counts[SNOW_SCENERY.fallenBranch],231);
