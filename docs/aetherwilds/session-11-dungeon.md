@@ -1,0 +1,2 @@
+# Session11 independent dungeon and morphology foundations
+{"checks":12806,"roomCells":8380,"roomWalk":2210,"cavity":109864,"rooms":6,"forms":6,"caves":6}. Six initial room geometry candidates with thematic identities and connected entry/exit floor graphs. No dungeon host, lock/reward, encounter or progression integration. Six local terrain and six local cavity prototypes, not mounted into generated terrain. Eighteen material descriptors added to symbolic registry, no global numeric IDs or placement authority. Transformed V8 source bodies only.
