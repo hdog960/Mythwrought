@@ -32,7 +32,7 @@ export function createComposedWorld(base){
  function ramp(x,z){
   const e=entrance(Math.floor(x/256),Math.floor(z/256));
   if(!e||x<e.start||x>e.end+3||Math.abs(z-e.z)>2)return null;
-  return {floor:Math.floor(e.from+(e.to-e.from)*Math.min(1,(x-e.start)/200)),edge:Math.abs(z-e.z)===2&&x<=e.end};
+  return {floor:Math.floor(e.from+(e.to-e.from)*Math.min(200,x-e.start)/200),edge:Math.abs(z-e.z)===2&&x<=e.end};
  }
  function aerialSite(i,j){const h=hash3(seed,i,j,0x1a9d);if(h%5!==0)return null;const x=i*192+96,z=j*192+96;return frozen({x,z,biome:base.surface(x,z).biome,variant:(h>>>12)%2===1?1:(h>>>20)%3===0?2:(h>>>23)%2===1?3:0,top:160+(h>>>16)%25});}
  function aerial(x,y,z){
@@ -55,7 +55,8 @@ export function createComposedWorld(base){
   if(biome===BIOMES[4]&&q<.5&&y>bottom+3&&y<roof-3)return null;
   return y===roof?mat:'aw:sky-rock';
  }
- function deepStep(x,z){const i=Math.floor(x/128),j=Math.floor(z/128),k=i+','+j;if(!deepCache.has(k)){if(deepCache.size>=64)deepCache.delete(deepCache.keys().next().value);deepCache.set(k,anomalyRoute(seed,i,j));}return anomalyStair(deepCache.get(k),x,z);}
+ function deepRoute(i,j){const k=i+','+j;if(!deepCache.has(k)){if(deepCache.size>=64)deepCache.delete(deepCache.keys().next().value);const route=anomalyRoute(seed,i,j);deepCache.set(k,route&&!route.some(v=>{const f=ramp(v.x,v.z);return f&&v.y+3>=f.floor-20&&v.y-2<=f.floor+3;})?route:null);}return deepCache.get(k);}
+ function deepStep(x,z){return anomalyStair(deepRoute(Math.floor(x/128),Math.floor(z/128)),x,z);}
  function cell(x,y,z){
   if(!Number.isSafeInteger(y)||y<BOUNDS.minY||y>BOUNDS.maxY)throw RangeError('physical height');
   const p=surface(x,z),f=ramp(x,z);
@@ -86,5 +87,5 @@ export function createComposedWorld(base){
   }
   throw Error('no clear composed arrival in bounded search');
  }
- return frozen({metadata,surface,cell,entrance,aerial,aerialSite,arrival});
+ return frozen({metadata,surface,cell,entrance,aerial,aerialSite,deepRoute,arrival});
 }
