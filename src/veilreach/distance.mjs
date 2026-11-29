@@ -357,7 +357,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
     // Large v2 landforms repeatedly exceeded the full-forest tiers before the
     // first useful upload. Start with the successful contour/detail split.
     const nearTiers=[[16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]];
-    const fullForest=Math.max(island.rx,island.rz)<48&&count<maxVertices*.75;
+    const fullForest=Math.max(island.rx,island.rz)<48&&count<selectionVertices*.75;
     const monumentTiers=nearMonument?[[16,32,22],[16,40,22],[16,48,16],[16,48]]:
       [[8,12],[16,24],[16,32],[16,48]];
     const tiers=island.monumental?monumentTiers:
