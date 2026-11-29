@@ -74,3 +74,6 @@ export function abandonQuest(def,run){
  requireQuest(run.status==="active"||run.status==="ready","quest not abandonable");
  return {...run,status:"abandoned"};
 }
+
+// Read-only validation for the canonical Adventure aggregate consumer.
+export function validateQuestRun(def,run){checkRun(def,run);return true;}
