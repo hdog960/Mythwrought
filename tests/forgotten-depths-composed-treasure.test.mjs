@@ -13,7 +13,11 @@ import {compileSecretProgression,commitPuzzleSolution,restorePuzzleSolutions} fr
 import {puzzleCatalog,initialPuzzleState} from '../src/forgotten-depths/puzzles.mjs';
 import {compileRewardSites} from '../src/forgotten-depths/rewards.mjs';
 function exercise(c,report,floor){
- const g=buildGraph(c),b=buildDungeonGeometry(c,g),f=furnishDungeon(b,{architectureVersion:6}),bind=graphStateBinding(g,{profile:"fixture",sourceVersion:"fd-v25"}),kp=compileKeyProgression(g,b,f,bind),disc=compileDiscovery(g,b,f,bind),rooms=new Map(b.rooms.map(q=>[q.id,q])),q=rooms.get(g.entrance),p={x:q.x+.5,z:q.z+.5,feet:q.y+1,yaw:0,pitch:0,vX:0,vZ:0,vY:0,onGround:true,coyote:.09,jumpBuffer:0};
+ const g=buildGraph(c);
+ // Cheap logical screening only: the unchanged physical route and rune-catalog checks below remain mandatory.
+ const puzzleParents=new Set(g.rooms.filter(q=>q.floor===floor&&q.role==="puzzle").map(q=>q.id));
+ if(!g.edges.some(e=>e.kind==="hidden"&&puzzleParents.has(e.a)))return false;
+ const b=buildDungeonGeometry(c,g),f=furnishDungeon(b,{architectureVersion:6}),bind=graphStateBinding(g,{profile:"fixture",sourceVersion:"fd-v25"}),kp=compileKeyProgression(g,b,f,bind),disc=compileDiscovery(g,b,f,bind),rooms=new Map(b.rooms.map(q=>[q.id,q])),q=rooms.get(g.entrance),p={x:q.x+.5,z:q.z+.5,feet:q.y+1,yaw:0,pitch:0,vX:0,vZ:0,vY:0,onGround:true,coyote:.09,jumpBuffer:0};
  const sec=compileSecretProgression(g,b,f,bind),rw=compileRewardSites(g,b,f,bind),puzzles=puzzleCatalog(b,f);
  const secret=sec.rows.find(row=>row.requiredPuzzle&&rooms.get(row.from).floor===floor&&puzzles.find(p=>p.id===row.requiredPuzzle)?.kind==="rune-sequence"&&physicalRoute(g,b,f,g.entrance,row.from,kp.rows.slice(0,floor).map(k=>k.gateId)));
  if(!secret)return false;
@@ -73,7 +77,10 @@ test('native controller composes physical rune secret reward and staircase key r
  const report={layouts:0,keys:0,frames:0,legs:0,closed:0,restores:0,discoveries:0,puzzles:0,secrets:0,rewards:0};
  for(const floor of [0,1]){
   let found=false;
-  outer:for(let seed=-4;seed<=4;seed++)for(let rx=-3;rx<=3;rx++)for(let rz=-3;rz<=3;rz++){
+  // Floor 1 had zero eligible rune-secret parent combinations in the original bounded search.
+  // Expand only that floor; graph screening avoids furnishing unrelated layouts.
+  const seedLimit=floor===0?4:16,regionLimit=floor===0?3:5;
+  outer:for(let seed=-seedLimit;seed<=seedLimit;seed++)for(let rx=-regionLimit;rx<=regionLimit;rx++)for(let rz=-regionLimit;rz<=regionLimit;rz++){
    const c=candidateForRegion(seed,rx,rz);if(c&&exercise(c,report,floor)){found=true;break outer;}
   }assert.ok(found,"missing representative floor "+floor);
  }
