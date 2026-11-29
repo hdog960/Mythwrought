@@ -38,6 +38,7 @@ function allowed(host,actor){
 export function gameplayTransition(raw,command,host){
  const unchanged=result=>({result});
  try{
+  if(!['initialize','read','commit','recover','receiptPage'].includes(command.kind))return unchanged(fail('invalid-command'));
   if(!validScope(host.scope)||!allowed(host,command.request?.actorId))return unchanged(fail('context'));
   if(command.kind==='initialize'){
    if(raw!==undefined)return unchanged(fail('already-initialized'));
@@ -47,6 +48,17 @@ export function gameplayTransition(raw,command,host){
   if(raw===undefined)return unchanged(fail('missing-profile'));
   const r=decode(raw,host);
   if(command.kind==='read')return unchanged({ok:true,revision:r.revision,state:r.state});
+  // Receipt discovery after restart when the original caller lost its request.
+  // The cursor is a read position, not a consumer acknowledgment or XP grant.
+  if(command.kind==='receiptPage'){
+   const {actorId,afterRevision,limit}=command;
+   if(!id(actorId)||!Number.isSafeInteger(afterRevision)||afterRevision<0||afterRevision>r.revision||
+      !Number.isSafeInteger(limit)||limit<1||limit>64)return unchanged(fail('invalid-page'));
+   if(!allowed(host,actorId))return unchanged(fail('context'));
+   const end=Math.min(r.revision,afterRevision+limit);
+   const receipts=r.receipts.slice(afterRevision,end).filter(e=>e.request.actorId===actorId);
+   return unchanged({ok:true,receipts,nextRevision:end,highWater:r.revision,hasMore:end<r.revision});
+  }
   const q=command.request;
   if(!validRequest(q))return unchanged(fail('invalid-request'));
   const prior=r.receipts.find(e=>attempt(e.request)===attempt(q));
@@ -104,6 +116,7 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
   read:()=>transact({kind:'read'},false),
   commit(q){const copy=request(q);return copy?transact({kind:'commit',request:copy},true):Promise.resolve(fail('invalid-request'));},
   recover(q){const copy=request(q);return copy?transact({kind:'recover',request:copy},false):Promise.resolve(fail('invalid-request'));},
+  receiptPage(actorId,afterRevision=0,limit=32){return transact({kind:'receiptPage',actorId,afterRevision,limit},false);},
   close:()=>db.close()
  });
 }
