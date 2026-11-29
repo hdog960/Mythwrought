@@ -64,3 +64,17 @@ export function advanceWalkway(spec,state,obs,read,revision,verifyReceipt){
  serial++;phase="warning";until=obs.tick+45;reason="warning";
  cue=Object.freeze({id:spec.id,kind:"cracking-deck",cells:spec.deck,activateTick:until});return out();
 }
+
+export function falseFloorFor(room,id){
+ if(room.role!=="trap"||pitFor(room,id)||breakawayFor(room,id))return null;
+ const {x,y,z}=room,deck=[];for(let u=4;u<=7;u++)for(let v=4;v<=6;v++)deck.push(Object.freeze([x+u,y+3,z+v]));
+ return Object.freeze({id:`false-floor:${room.id}`,dungeonId:id,roomId:room.id,x,y,z,deck:Object.freeze(deck),drop:3});
+}
+export function falseFloorCell(p,x,y,z){
+ if(!p)return null;const u=x-p.x,v=z-p.z,w=y-p.y;
+ if(u<1||u>8||v<3||v>8||w<1||w>8)return null;
+ if(u<=2)return (v===5||v===6)&&w<=u;
+ if(u===3||u===8||v===3||v===8)return w<=3;
+ if(v===7)return w<=Math.min(3,u-3);
+ return w===3;
+}
