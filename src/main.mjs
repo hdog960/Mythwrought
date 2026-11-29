@@ -15,6 +15,7 @@ import {admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUppe
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER} from './sky.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
+import {permitsRenderPitch} from './polish/camera/view-guard.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
 import {loadLunarEpoch,sampleLunarAge,sampleThreeMoons,S3_LUNAR_CONTRACT} from './sky-moons.mjs';
 import {sampleS4Sky,SKY_S4_CONTRACT} from './sky-stars.mjs';
@@ -304,6 +305,7 @@ function start(nonblockStage=null){
       gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
       gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
       gl.drawArrays(gl.TRIANGLES,0,nonblockVertexCount);
+      if(livingPolish&&scene&&help.hidden&&!exploration.isOpen())polishCall(p=>p.nonblockCanopy({epoch:world,objects,eye:origin,forward:facing(),pick:scene.pick,residentAt:polishResident}));
     }
     canvas.dataset.nonblockVertices=String(nonblockVertexCount);
     canvas.dataset.nonblockInstances=String(objects.length);
@@ -945,6 +947,16 @@ function start(nonblockStage=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
+  function safePolishPitch(offset){
+    if(!help.hidden||exploration.isOpen()||graphicsLost||g2Active()||pack5Mode||storageReadOnly||!player.onGround)return false;
+    const origin=eye(),dir=pitch=>forwardVector(player.yaw,pitch);
+    return permitsRenderPitch({pitch:player.pitch,offset,maxPitch:MAX_PITCH,
+      clear:()=>polishResident(...origin.map(Math.floor))&&!collides(world,player.x,player.feet,player.z),
+      creatureNear:()=>{if(!mobSession)return false;const all=mobSession.engine?.all?.();return !Array.isArray(all)||all.some(m=>['active','idle'].includes(m.state)&&Math.hypot(m.position[0]-origin[0],m.position[1]-origin[1],m.position[2]-origin[2])<6);},
+      voxelPick:pitch=>raycast(world,origin,dir(pitch),6),
+      sceneryPick:pitch=>{if(!hasLiveScenery())return null;const scene=stagedScene();return scene?scene.pick(origin,dir(pitch),6):{};},
+      furniturePick:pitch=>pack5Builder?.layer.raycast(origin,dir(pitch),6)??null});
+  }
   function look(dx,dy,scale=.008){
     const precise=precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight');
     const adjusted=clampLook(player.yaw,player.pitch,dx,dy,sensitivity,scale*(precise ? .4 : 1));
@@ -1649,21 +1661,24 @@ function start(nonblockStage=null){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
       // S2 uses one authoritative S1 timestamp for the sky, terrain fog and
       // ambient block lighting. Movement's clamped dt never drives solar time.
+      const renderPitch=player.pitch+(polishCall(p=>p.viewPitch())??0);
+      const renderForward=forwardVector(player.yaw,renderPitch);
+      const renderUp=[-Math.sin(renderPitch)*Math.sin(player.yaw),Math.cos(renderPitch),-Math.sin(renderPitch)*Math.cos(player.yaw)];
       const atmosphere=sampleSkyAtmosphere(sampleSkyClock(skyClock,now));
       const s6V6=hasValidatedV6SkyProfile(world);
       const s6Biome=s6V6?resolveV6SkyBiome(world,player.x,player.z):
         resolveS6Biome(world,player.x,player.z,s6Source);
       const s6Mood=sampleS6BiomeSky(atmosphere,s6Biome);
       const sunScreen=projectSunToScreen(atmosphere.sunDirection,
-        player.yaw,player.pitch,w/h);
+        player.yaw,renderPitch,w/h);
       const lunar=sampleThreeMoons(atmosphere.phaseMs,
         sampleLunarAge(lunarClock,now),atmosphere.daylight);
       const nightCanvas=sampleS4Sky(atmosphere.phaseMs,atmosphere.daylight);
       const moonScreens=lunar.moons.map(m=>projectSunToScreen(m.direction,
-        player.yaw,player.pitch,w/h));
+        player.yaw,renderPitch,w/h));
       const skyEvent=sampleS5Events(atmosphere.phaseMs,lunar,atmosphere.daylight);
       const skyEventCenter=skyEvent.kind===0?[-10,-10]:
-        projectSunToScreen(skyEvent.direction,player.yaw,player.pitch,w/h);
+        projectSunToScreen(skyEvent.direction,player.yaw,renderPitch,w/h);
       const skyLight=atmosphere.light.map((v,i)=>
         Math.min(1,v+lunar.moonlight*[.71,.84,1][i]));
       // Deep cave visibility falls into a dark atmosphere beyond the real
@@ -1692,7 +1707,7 @@ function start(nonblockStage=null){
         gl.useProgram(skyProgram);
         gl.uniform2f(skyU.resolution,w,h);
         gl.uniform1f(skyU.yaw,player.yaw);
-        gl.uniform1f(skyU.pitch,player.pitch);
+        gl.uniform1f(skyU.pitch,renderPitch);
         gl.uniform2f(skyU.sunScreen,...sunScreen);
         gl.uniform1f(skyU.sunVisibility,atmosphere.sunVisibility*(1-caveShade));
         gl.uniform3fv(skyU.horizon,fadeCave(s6Mood.horizon));
@@ -1726,9 +1741,9 @@ function start(nonblockStage=null){
       gl.enable(gl.DEPTH_TEST);
       gl.useProgram(program);
       gl.uniform3fv(U.uEye,eye());
-      gl.uniform3fv(U.uForward,facing());
+      gl.uniform3fv(U.uForward,renderForward);
       gl.uniform3fv(U.uRight,[-Math.cos(player.yaw),0,Math.sin(player.yaw)]);
-      gl.uniform3fv(U.uUp,[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)]);
+      gl.uniform3fv(U.uUp,renderUp);
       gl.uniform1f(U.uAspect,w/h);
       gl.uniform1f(U.uTan,Math.tan(72*Math.PI/360));
       if(caveShade>0)gl.uniform3fv(U.uFog,fog);
@@ -1886,10 +1901,9 @@ function start(nonblockStage=null){
       if(mobRenderer&&mobSession&&!mobRuntimeError){
         try{
         const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:mobSession.drawEntities(),{
-          eye:eye(),forward:facing(),
+          eye:eye(),forward:renderForward,
           right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],
-          up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),
-            -Math.sin(player.pitch)*Math.cos(player.yaw)],
+          up:renderUp,
           aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:program
         });
         canvas.dataset.mobActors=String(mobDraw.actors);
@@ -1939,9 +1953,9 @@ function start(nonblockStage=null){
         canvas.dataset.nonblockWaterEffects='0';
       }
       // Cosmetic pass after world/water effects; renderer restores host GL state.
-      polishCall(p=>p.draw({eye:eye(),forward:facing(),
+      polishCall(p=>p.draw({eye:eye(),forward:renderForward,
         right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],
-        up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)],
+        up:renderUp,
         resolution:[w,h],tan:Math.tan(72*Math.PI/360)}));
       // A faint world-space targeted-block outline, never a HUD covering the scene.
       const focused=help.hidden&&!sceneryHit?inspectBlockTarget(world,eye(),facing(),selected,player,selectedRotation):null;
@@ -4017,6 +4031,7 @@ function start(nonblockStage=null){
       mediaQuery:window.matchMedia?.('(prefers-reduced-motion: reduce)'),
       canUnlock:()=>!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen(),
       contextFactory:()=>{const Audio=window.AudioContext||window.webkitAudioContext;return Audio?new Audio():null;},
+      cameraClearance:safePolishPitch,
       photo:{canvas,urls:URL,worldToken:()=>world,recorderState:()=>gameplayRecorder?.state()??'unavailable',
         canEnter:()=>!document.hidden&&!graphicsLost&&!help.hidden&&!exploration.isOpen()&&
           !help.classList.contains('mw-inventory-paused')&&!g2Active()&&document.getElementById('capturePanel').hidden}});

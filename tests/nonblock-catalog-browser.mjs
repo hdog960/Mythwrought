@@ -126,10 +126,13 @@ try{
     window.__mythwroughtTest.aimAtStagedPoint(...point);
     return at;
   },aim);
-  const waitForTerrain=({x,z})=>page.waitForFunction(center=>{
+  const waitForTerrain=async ({x,z})=>{const center=chunkCoord(x)+','+chunkCoord(z);try{return await page.waitForFunction(center=>{
     const data=document.querySelector('#scene').dataset;
     return data.chunkCenter===center&&Number(data.loadedChunks)===25&&Number(data.pendingChunks)===0;
-  },chunkCoord(x)+','+chunkCoord(z),{timeout:45000});
+  },center,{timeout:45000});}catch(error){
+    const state=await canvas.evaluate(c=>Object.fromEntries(['chunkCenter','loadedChunks','pendingChunks','playerX','playerZ','playerFeet','meshCadenceSkipped','renderedFrames','nonblockInstances','nonblockSaveState'].map(k=>[k,c.dataset[k]??null]))).catch(()=>null);
+    throw Error('Terrain readiness timeout: '+JSON.stringify({expectedCenter:center,state,pageErrors:errors.slice(-5)}),{cause:error});
+  }};
   await waitForTerrain(await setView(benchmark));
   await page.waitForFunction(expected=>{
     const data=document.querySelector('#scene').dataset;

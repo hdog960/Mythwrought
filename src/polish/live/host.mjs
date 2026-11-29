@@ -11,14 +11,15 @@ import {createCameraEffects} from '../camera/effects.mjs';
 import {createImmersionSettings} from '../immersion/settings.mjs';
 import {installImmersionPanel} from '../immersion/panel.mjs';
 import {mountFixedPhoto} from '../photo/live.mjs';
+import {observeNonblockCanopy} from '../particle/nonblock-canopy.mjs';
 
 // One lifetime per existing game host. No save, inventory, world or movement writes.
-export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer,mediaQuery,canUnlock,contextFactory,photo}={}){
+export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer,mediaQuery,canUnlock,contextFactory,photo,cameraClearance}={}){
  if(!gl||typeof gestureTarget?.addEventListener!=='function'||typeof gestureTarget?.removeEventListener!=='function'||typeof contextFactory!=='function'||typeof canUnlock!=='function')throw new TypeError('polish host required');
  const pool=createParticlePool(),materialForBlock=createMaterialResolver(blockNames);
  const observations=createParticleObservations({pool,materialForBlock});
- const renderer=createParticleRenderer(gl,pool),camera=createCameraEffects();
- let context=null,bus=null,mixer=null,ambience=null,attempted=false,disposed=false,active=false,epoch,serial=0,travel=0;
+ const renderer=createParticleRenderer(gl,pool),camera=createCameraEffects({clearance:offset=>typeof cameraClearance==='function'&&cameraClearance(offset.pitch)===true});
+ let context=null,bus=null,mixer=null,ambience=null,attempted=false,disposed=false,active=false,epoch,serial=0,travel=0,motionFrame=null,foliageClock=0,foliageSerial=0;
  const safe=fn=>{try{fn();}catch{}};
  const routes={sfx:{gain:.5,muted:false},ambience:{gain:.5,muted:false}};
  const routeProxy={setRoute(route,next){if(!Object.hasOwn(routes,route))return false;if(bus&&!bus.setRoute(route,next))return false;routes[route]={...next};return true;}};
@@ -42,9 +43,10 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
  gestureTarget.addEventListener('keydown',gesture,{capture:true});
  function begin(frame){
   if(disposed)return false;const changed=epoch!==frame?.epoch;
-  if(changed||frame?.active!==true){travel=0;pool.clear();ambience?.clear();if(active&&frame?.active!==true&&bus)void bus.suspend().catch(()=>{});}
+  motionFrame=null;
+  if(changed||frame?.active!==true){resetMovement();foliageClock=0;pool.clear();ambience?.clear();if(active&&frame?.active!==true&&bus)void bus.suspend().catch(()=>{});}
   epoch=frame?.epoch;active=observations.begin(frame);
-  if(active)pool.step(frame.dt);return active;
+  if(active){pool.step(frame.dt);foliageClock=Math.min(1,foliageClock+frame.dt);}return active;
  }
  function edit({epoch:token,result,persisted,listener}={}){
   if(disposed||!active||token!==epoch||persisted!==true||result?.requiresRecovery)return 0;
@@ -53,15 +55,16 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
   if(sound&&mixer)mixer.play(sound,listener);
   return observations.edit({epoch:token,id,result,persisted});
  }
- function resetMovement(){travel=0;}
+ function resetMovement(){travel=0;motionFrame=null;camera.reset();}
  function movement({epoch:token,before,player,result,dt,ordinary,block,listener}={}){
   if(disposed||!active||token!==epoch||ordinary!==true||player?.onGround!==true||!Number.isFinite(dt)||dt<=0||dt>.05||![before?.x,before?.z,before?.feet,player.x,player.z,player.feet].every(Number.isFinite)){resetMovement();return 0;}
   const distance=Math.hypot(player.x-before.x,player.z-before.z);
   // Teleports and recovery corrections are not gait. Stair steps are not landings.
   if(distance>dt*5.5+.03||Math.abs(player.feet-before.feet)>1.05){resetMovement();return 0;}
   const material=materialForBlock(block),at=[player.x,player.feet,player.z];
-  if(before.onGround===false&&result?.landed===true&&result.stepped===false){resetMovement();return observations.landing({epoch:token,id:'polish:'+String(++serial),result,player,mode:'walking',material,confirmed:true});}
+  if(before.onGround===false&&result?.landed===true&&result.stepped===false){travel=0;motionFrame={epoch:token,active:true,dt,distance,grounded:true,landed:true,sprinting:false};return observations.landing({epoch:token,id:'polish:'+String(++serial),result,player,mode:'walking',material,confirmed:true});}
   if(before.onGround!==true||result?.jumped===true){resetMovement();return 0;}
+  motionFrame={epoch:token,active:true,dt,distance,grounded:true,landed:false,sprinting:false};
   if(distance<.002){return 0;}
   travel+=distance;if(travel<.82)return 0;travel%=.82;
   const sound=createSoundEvent({id:'polish:'+String(++serial),kind:'footstep',at,material,confirmed:true});
@@ -74,11 +77,17 @@ export function mountLivingPolish({gl,blockNames,gestureTarget,settingsContainer
   const at=hit.map((v,i)=>v+.5+.53*delta[i]);
   return observations.canopy({epoch:token,eye,points:[{at,color:[.29,.57,.23],visible:true,resident:true,foliage:true}]});
  }
+ function viewPitch(){if(disposed||!active||!motionFrame||photoMode?.active()){camera.reset();return 0;}const frame=motionFrame;motionFrame=null;return camera.step(frame).pitch;}
+ function nonblockCanopy({epoch:token,...input}={}){
+  if(disposed||!active||token!==epoch||foliageClock<1||!settings.snapshot().particles||settings.snapshot().effectiveReducedMotion)return 0;
+  foliageClock=0;const point=observeNonblockCanopy({...input,serial:foliageSerial++});
+  return point?observations.canopy({epoch:token,eye:input.eye,points:[point]}):0;
+ }
  function draw(view){return !disposed&&active?renderer.draw(view):0;}
  function pause(){photoMode?.interrupt('Photo mode closed: game suspended.');active=false;resetMovement();observations.begin({active:false});camera.reset();ambience?.clear();if(bus)void bus.suspend().catch(()=>{});}
  function contextLost(){pause();renderer.contextLost();}
  // Recreate lazily on the first nonempty draw, not during mandatory terrain recovery.
  function contextRestored(){pool.clear();}
  function dispose(){if(disposed)return;disposed=true;safe(pause);safe(()=>gestureTarget.removeEventListener('pointerdown',gesture,true));safe(()=>gestureTarget.removeEventListener('keydown',gesture,true));safe(()=>photoMode?.dispose());safe(()=>panel?.dispose());safe(()=>settings.dispose());safe(()=>ambience?.dispose());safe(()=>mixer?.dispose());safe(()=>bus?.dispose());safe(()=>renderer.dispose());safe(()=>{void context?.close?.().catch(()=>{});});}
- return Object.freeze({begin,edit,movement,resetMovement,environment,canopy,draw,photoActive:()=>photoMode?.active()===true,confirmPhoto:()=>photoMode?.confirm()??false,interruptPhoto:reason=>photoMode?.interrupt(reason),pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
+ return Object.freeze({begin,edit,movement,resetMovement,environment,canopy,nonblockCanopy,viewPitch,draw,photoActive:()=>photoMode?.active()===true,confirmPhoto:()=>photoMode?.confirm()??false,interruptPhoto:reason=>photoMode?.interrupt(reason),pause,contextLost,contextRestored,dispose,settings,stats:()=>Object.freeze({active,particles:pool.count(),audioActive:bus?.active()===true,ambienceVoices:ambience?.voiceCount()??0})});
 }
