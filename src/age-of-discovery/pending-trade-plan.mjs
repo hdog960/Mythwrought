@@ -9,7 +9,7 @@ export function planPendingReservation(request,rawState,pending,host){
  const claim=host.reservationClaim(request,p);if(!tok(claim)||JSON.stringify(pending)!==original)return null;
  const next=JSON.stringify({...st,adventure:{...st.adventure,pendingTrade:p}});
  if(next.length>65536||host.validateState(next)!==true)return null;
- return {claim,state:next,outcome:JSON.stringify({kind:"trade-pending",pendingRevision:p.pendingRevision,attemptId:q.attemptId,...(p.actionKind==="quest"?{version:1,pending:p}:{})})};
+ return {claim,state:next,outcome:JSON.stringify({kind:"trade-pending",pendingRevision:p.pendingRevision,attemptId:q.attemptId,...(["quest","trade"].includes(p.actionKind)?{version:1,pending:p}:{})})};
  }catch{return null;}
 }
 
@@ -26,6 +26,6 @@ export function planPendingClear({raw,host,transition,request,rawState,ports}){
  if(typeof claim!=="string"||!/^[A-Za-z0-9:._/-]{1,128}$/.test(claim))return null;
  const next=JSON.stringify({...st,adventure:{...st.adventure,pendingTrade:null}});
  if(!host.validateState(next))return null;
- return {claim,state:next,outcome:JSON.stringify({kind:"trade-pending-cleared",pendingRevision:pending.pendingRevision,status:review.status,attemptId:review.attemptId})};
+ return {claim,state:next,outcome:JSON.stringify({kind:"trade-pending-cleared",pendingRevision:pending.pendingRevision,status:review.status,attemptId:review.attemptId,...(pending.actionKind==="trade"?{version:1,reservationRevision:pending.request.expectedRevision,actionRevision:review.receiptRevision??null}:{})})};
  }catch{return null;}
 }
