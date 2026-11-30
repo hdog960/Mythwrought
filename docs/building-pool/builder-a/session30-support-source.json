@@ -1,0 +1,88 @@
+{
+  "session": 30,
+  "source": "f56ccce496fa8b59b02f800cc0b8b559817f54ba",
+  "reservation": 7289151625,
+  "execution": "Actual transformed V8 pinned reinforceDeck and physical producers; source preservation, source route admission and actual static fixture/new pier checks; not native ESM",
+  "blobs": {
+    "src/building-pool/builder-a/session28-commerce.mjs": "4c5ac8f39e7c0d0cf0904e77e27c1eb5b7570b85",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "docs/building-pool/builder-a/session29-pack4.json": "f4e9355696495e52a28084416f218735d0c807a4",
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "docs/building-pool/builder-a/session29-pack1-2-5-entrances.json": "392f9a55e69918c9015fcbe266050c2f33254d58",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4"
+  },
+  "assertions": 11110,
+  "rows": [
+    {
+      "id": "r2:bank:snow:medium:02",
+      "originalCells": 7360,
+      "effectiveCells": 7376,
+      "posts": [
+        {
+          "x": 14,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 44,
+          "z": 14,
+          "roofElevation": 6
+        },
+        {
+          "x": 43,
+          "z": 20,
+          "roofElevation": 6
+        },
+        {
+          "x": 18,
+          "z": 17,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 9,
+      "afterMax": 5,
+      "beforeBeyond": 90,
+      "afterBeyond": 0,
+      "collision": {
+        "posts": 4,
+        "addedCells": 16,
+        "fixtures": 69,
+        "boxPairs": 8976,
+        "overlaps": []
+      }
+    },
+    {
+      "id": "r2:magic-shop:desert:small:04",
+      "originalCells": 3710,
+      "effectiveCells": 3714,
+      "posts": [
+        {
+          "x": 13,
+          "z": 11,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 7,
+      "afterMax": 5,
+      "beforeBeyond": 10,
+      "afterBeyond": 0,
+      "collision": {
+        "posts": 1,
+        "addedCells": 4,
+        "fixtures": 39,
+        "boxPairs": 1388,
+        "overlaps": []
+      }
+    }
+  ],
+  "limitations": "No physical load, new native entrance execution or live host. Prior entrance sweep reused only after checking no new pier intersects it. Protected and sibling evidence of original versions does not transfer."
+}
