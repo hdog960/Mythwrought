@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateQuest,startQuest} from '../src/age-of-discovery/quest-engine.mjs';
+import {regionalQuestCatalog,routeAdventureReceipt,planOutcomeSettlement} from '../src/age-of-discovery/quest-routing.mjs';
+function tests(assert){
+ const scope={worldId:"w",profileId:"p",generation:"g",actorId:"a"};
+ const catalog=regionalQuestCatalog();
+ assert(catalog.length===6&&catalog.every(validateQuest),"six definitions");
+ const def=catalog[0],other={...def,id:"discovery:quest:other"};
+ const start=d=>startQuest(d,scope,1,{completed:[],acceptedAfterRevision:0},()=>true);
+ const rows=[{definition:def,run:start(def)},{definition:other,run:start(other)},{definition:catalog[2],run:start(catalog[2])}];
+ const receipt={id:"r1",sourceRevision:"s1",semanticId:"biome:plains",revision:1,scope,committed:true,reviewOnly:false,kind:"biome-observed",sourceType:"v6-surface-biome"};
+ const host={verifyReceipt:()=>true,readSemanticClaim:()=>({known:false,revision:4}),verifyClaimState:()=>true,verifyRun:()=>true};
+ const route=(r=receipt,list=rows,h=host)=>routeAdventureReceipt(scope,r,list,h);
+ const p=route();assert(p.ok&&p.plan.updates.length===2,"multi quest");assert(p.plan.expectedClaimRevision===4,"claim fence");assert(rows[0].run.lastRevision===0,"pure");
+ assert(!route({...receipt,reviewOnly:true}).ok,"review not durable");assert(!route({...receipt,committed:false}).ok,"uncommitted");assert(!route({...receipt,semanticId:"biome:fake"}).ok,"unknown biome");
+ assert(!route(receipt,rows,{...host,readSemanticClaim:()=>({known:true,revision:4})}).ok,"known");
+ assert(!route(receipt,[rows[0],rows[0]]).ok,"duplicate run");assert(!route({...receipt,scope:{...scope,actorId:"b"}}).ok,"wrong actor");
+ const gather={...receipt,kind:"harvest-settled",sourceType:"fishing",semanticId:"fixture:harvest-claim"};
+ assert(route(gather).plan.updates.length===1,"fishing contract");assert(!route({...gather,sourceType:"unknown"}).ok,"source mapping");
+ const d={...def,stages:[[{...def.stages[0][0],target:1}]]};
+ const ready=route(receipt,[{definition:d,run:start(d)}]).plan.updates[0].nextQuest;
+ const policy={questId:d.id,definitionVersion:1,version:1,defaultId:"discovery:outcome:normal",outcomes:[{id:"discovery:outcome:normal",requires:[]}]};
+ const h={verifyOutcomePolicy:()=>true,readCompletion:()=>({claimed:false,revision:5}),verifyCompletionState:()=>true,readReward:()=>({rewardRef:"fixture:reward",revision:"v1"}),verifyReward:()=>true};
+ const plan=planOutcomeSettlement(d,ready,policy,null,h);
+ assert(plan.ok&&plan.plan.outcomeId===policy.defaultId,"outcome proposal");assert(plan.plan.expectedCompletionRevision===5,"claim revision");assert(plan.plan.rewardRef==="fixture:reward","owner reward");
+ assert(!planOutcomeSettlement(d,ready,policy,null,{...h,readCompletion:()=>({claimed:true,revision:5})}).ok,"duplicate claim");
+ assert(!planOutcomeSettlement(d,ready,policy,null,{...h,verifyReward:()=>false}).ok,"reward unapproved");
+ assert(ready.status==="ready","no fabricated completion");
+}
+test('semantic receipt routing and atomic completion proposals',()=>tests((ok,msg)=>assert.ok(ok,msg)));

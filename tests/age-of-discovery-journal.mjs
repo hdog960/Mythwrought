@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateQuest,startQuest} from '../src/age-of-discovery/quest-engine.mjs';
+import {discoveryCatalog,planDiscoveryProgress,buildAdventureJournal} from '../src/age-of-discovery/discovery-journal.mjs';
+function tests(assert){
+ const [first,survey]=discoveryCatalog();const scope={worldId:"w",profileId:"p",generation:"g",actorId:"a"};
+ const history={completed:[],acceptedAfterRevision:10};
+ const start=(d,h=history)=>startQuest(d,scope,1,h,()=>true);
+ const receipt={id:"r11",revision:11,scope,locationId:"fixture:cave-1",sourceRevision:"s1",sourceType:"legacy-natural-cave",kind:"natural-cave-observed"};
+ const host={verifyObservationReceipt:r=>r===receipt,readDiscovery:()=>({known:false,revision:2}),verifyDiscoveryState:()=>true};
+ const run=start(first);
+ const p=planDiscoveryProgress(first,run,receipt,host);
+ assert(validateQuest(first)&&validateQuest(survey),"actual definitions");assert(p.ok,"controlled observation accepted");assert(p.plan.nextQuest.status==="ready","first quest ready");assert(p.plan.expectedDiscoveryRevision===2,"atomic fence");assert(run.status==="active","pure");
+ assert(!planDiscoveryProgress(first,run,{...receipt},host).ok,"unverified copy");
+ assert(!planDiscoveryProgress(first,run,receipt,{...host,readDiscovery:()=>({known:true,revision:2})}).ok,"same location denied");
+ assert(!planDiscoveryProgress(first,run,receipt,{...host,verifyDiscoveryState:()=>false}).ok,"history untrusted");
+ assert(!planDiscoveryProgress(first,run,{...receipt,scope:{...scope,generation:"other"}},{...host,verifyObservationReceipt:()=>true}).ok,"wrong generation");
+ assert(!planDiscoveryProgress(first,run,{...receipt,revision:10},{...host,verifyObservationReceipt:()=>true}).ok,"old receipt");
+ let rejected=false;try{start(survey)}catch{rejected=true}assert(rejected,"survey prerequisite");
+ const next=start(survey,{completed:[first.id],acceptedAfterRevision:10});
+ assert(planDiscoveryProgress(survey,next,receipt,host).plan.nextQuest.counts[survey.stages[0][0].id]===1,"survey progress");
+ const entries=[{definition:first,run:p.plan.nextQuest},{definition:survey,run:next}];
+ const view=buildAdventureJournal(scope,entries,()=>true);
+ assert(view.ok&&view.rows.length===2,"journal");assert(view.rows[0].mapGuidance===null,"no location spoiler");
+ assert(buildAdventureJournal(scope,entries,()=>true,"active").rows.length===1,"filter");
+ assert(!buildAdventureJournal(scope,[...entries,entries[0]],()=>true).ok,"duplicate");
+ assert(!buildAdventureJournal(scope,entries,()=>false).ok,"untrusted journal");
+ assert(!buildAdventureJournal({...scope,actorId:"other"},entries,()=>true).ok,"cross actor");
+ assert(!buildAdventureJournal(scope,[{definition:first,run:{...run,counts:{}}}],()=>true).ok,"corrupt progress");
+}
+test('discovery catalog and journal controlled receipt integration',()=>tests((ok,msg)=>assert.ok(ok,msg)));
