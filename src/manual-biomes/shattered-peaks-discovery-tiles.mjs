@@ -1,6 +1,7 @@
 // Sparse, resumable surveys of the existing mountain source.
 import { surveyBrokenStair } from './shattered-peaks-broken-stair.mjs';
 import { surveyCrystalSanctuary } from './shattered-peaks-crystal-sanctuary.mjs';
+import { surveyDragonspineRidge } from './shattered-peaks-dragonspine-ridge.mjs';
 import { surveyEchoingHall } from './shattered-peaks-echoing-hall.mjs';
 import { surveyFrozenCascade } from './shattered-peaks-frozen-cascade.mjs';
 import { surveyGlassCathedral } from './shattered-peaks-glass-cathedral.mjs';
@@ -28,6 +29,8 @@ const crystalSanctuary = { name: 'The Crystal Sanctuary', survey: surveyCrystalS
   variants: ['x', 'z'].map(axis => ({ axis })) };
 const stoneVault = { name: 'The Vault of Stone', survey: surveyVaultOfStone,
   variants: [0, 1, 2, 3].map(turn => ({ turn })) };
+const dragonspineRidge = { name: 'Dragonspine Ridge', survey: surveyDragonspineRidge,
+  variants: ['x', 'z'].map(axis => ({ axis })) };
 const variantsPerSite = Math.max(...families.map(recipe => recipe.variants.length));
 const size = 128, margin = 3, width = size - margin * 2, maxProbes = 8192;
 
@@ -39,7 +42,7 @@ function tileHash(seed, tx, tz) {
 
 export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, version = 1 } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78000 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3, 4, 5, 6, 7].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
+      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3, 4, 5, 6, 7, 8].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
       world.edits.size) throw TypeError('Expected an unedited mountain source and bounded tile survey');
   const roll = tileHash(world.seed, tx, tz);
   const identity = [`shattered-peaks-discovery-tile-v${version}`, world.terraceSourceVersion, world.seed, tx, tz].join(':');
@@ -67,6 +70,7 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
     if (crownTerritory) recipe = region === 'crown-peaks' ? obsidianCrown : undefined;
     if (sanctuaryTerritory) recipe = region === 'crystal-escarpments' ? crystalSanctuary : undefined;
     if (version >= 7 && region === 'broken-ridges' && (roll & 3) === 2) recipe = stoneVault;
+    if (version >= 8 && (roll & 7) === 6 && (region === 'crown-peaks' || region === 'broken-ridges')) recipe = dragonspineRidge;
     const variant = recipe?.variants[(probe + (roll >>> 13)) % variantsPerSite];
     if (!variant) continue;
     const discovery = recipe.survey(world, { x, z, ...variant });
