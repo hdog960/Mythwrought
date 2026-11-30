@@ -1,0 +1,58 @@
+{
+  "parent": "5c7d05d2041d053351cd5fbf67021b2e156a7062",
+  "scope": "S31 actual Pack4/5 separate producer scopes, default preview orientation not admission, no combined fixture/solid/door sweep or native run",
+  "execution": "Actual GitHub source V8 import/export transform",
+  "results": [
+    {
+      "pack": 5,
+      "assertions": 149,
+      "result": [
+        {
+          "id": "r2:general-store:desert:small:02",
+          "fixtures": 3,
+          "colliderProbes": 78,
+          "snapshots": 1
+        },
+        {
+          "id": "r2:pet-shop:mountain:small:03",
+          "fixtures": 2,
+          "colliderProbes": 52,
+          "snapshots": 1
+        }
+      ]
+    },
+    {
+      "pack": 4,
+      "assertions": 2,
+      "result": [
+        {
+          "id": "r2:general-store:desert:small:02",
+          "mounts": 34,
+          "boxes": 280,
+          "orientationReview": 8
+        },
+        {
+          "id": "r2:pet-shop:mountain:small:03",
+          "mounts": 34,
+          "boxes": 293,
+          "orientationReview": 9
+        }
+      ]
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session31-commerce.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "tests/builder-c-bastions-session32-pack5.test.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "tests/builder-c-bastions-session32-pack4.test.mjs"
+  ]
+}
