@@ -14,7 +14,7 @@ eq(gameplayWriterLockName(scope),gameplayWriterLockName({...scope,generation:'ne
 const world=await open();eq(world.isCurrent(),true);eq(opens,1);eq(held.size,1);eq((await world.transactions.initialize()).ok,true);
 eq(await reject(open()),true);eq(opens,1);eq(await reject(open({...ports,base:{...base,scope:{...scope,generation:'next'}}})),true);eq(opens,1);
 const q={actorId,source:'craft:controlled',sourceRevision:'initial',attemptId:'c',expectedRevision:0,evidence:''};
-drain=()=>{};const commit=world.transactions.commit(q);await Promise.resolve();const close=world.close();eq(world.isCurrent(),false);eq(held.size,1);eq((await world.transactions.read()).reason,'owner-lease');eq(await reject(open()),true);
+drain=()=>{};const commit=world.transactions.commit(q);await Promise.resolve();await Promise.resolve();const close=world.close();eq(world.isCurrent(),false);eq(held.size,1);eq((await world.transactions.read()).reason,'owner-lease');eq(await reject(open()),true);
 const finish=drain;drain=null;finish();eq((await commit).ok,true);await close;eq(held.size,0);eq(world.close(),close);eq(closes,1);
 const next=await open();eq((await next.transactions.read()).revision,1);eq((await next.transactions.commit(q)).replayed,true);alive=false;eq((await next.transactions.read()).reason,'owner-lease');await next.close();eq(held.size,0);
 eq(await reject(openExclusiveGameplayWorld({indexedDB,ports})),true);eq(await reject(open()),true);eq(held.size,0);
