@@ -1,0 +1,79 @@
+{
+  "sourceParent": "c96802c305be0c4b76f072fb44414013c1385005",
+  "protectedRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "reservation": 7268804365,
+  "execution": "isolated transformed V8 source and original schema; not native ESM",
+  "blobs": {
+    "src/building-pool/builder-a/session20-commerce.mjs": "914ef3e8f34ab2628cf36307ffb3badf584982bc",
+    "tests/builder-a-session20-commerce.test.mjs": "7e0c6a0195be4afa226083263b869b74141286c2",
+    "tests/builder-a-session20-d4.test.mjs": "29dc72da6019409e0e460493d18bd7f530d4e52a",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/ownership.mjs": "ddce27e813df59341d48bf5fcf0635d7085525f9",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08"
+  },
+  "rows": [
+    {
+      "id": "r2:market-square:enchanted-forest:large:04",
+      "cells": 10635,
+      "walkable": 1726,
+      "rooms": 5,
+      "windows": 66,
+      "doors": 16,
+      "foundation": 2196,
+      "piers": 20,
+      "assertions": 19231,
+      "originalSchema": {
+        "valid": true,
+        "voxels": 10635,
+        "uniqueCells": 10635,
+        "rooms": 5
+      }
+    },
+    {
+      "id": "r2:bookshop:temperate:large:03",
+      "cells": 10744,
+      "walkable": 1753,
+      "rooms": 6,
+      "windows": 63,
+      "doors": 20,
+      "foundation": 2223,
+      "piers": 18,
+      "assertions": 19446,
+      "originalSchema": {
+        "valid": true,
+        "voxels": 10744,
+        "uniqueCells": 10744,
+        "rooms": 6
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:market-square:enchanted-forest:large:04",
+      "b": "r2:tailor:mountain:large:03",
+      "max": 0.29422322674998336
+    },
+    {
+      "a": "r2:market-square:enchanted-forest:large:04",
+      "b": "r2:butcher:temperate:large:03",
+      "max": 0.2540078375489847
+    },
+    {
+      "a": "r2:bookshop:temperate:large:03",
+      "b": "r2:tailor:mountain:large:03",
+      "max": 0.36851670627708655
+    },
+    {
+      "a": "r2:bookshop:temperate:large:03",
+      "b": "r2:butcher:temperate:large:03",
+      "max": 0.3312221734495516
+    },
+    {
+      "a": "r2:market-square:enchanted-forest:large:04",
+      "b": "r2:bookshop:temperate:large:03",
+      "max": 0.2508190966534051
+    }
+  ],
+  "limitations": "D4 vs S20 and mutual only. No physical producer, release or integrated claims."
+}
