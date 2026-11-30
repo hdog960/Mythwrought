@@ -1,0 +1,80 @@
+import {BIOMES} from './provider.mjs';
+import {roomCatalog19} from './functionality-nineteen.mjs';
+import {dungeonGraph15} from './dungeon-fifteen.mjs';
+import {allocation17} from './materials-seventeen.mjs';
+import {approachAllows33} from './compact-approach-thirtythree.mjs';
+import {issuedOverlay48} from './packed-staging-fortyeight.mjs';
+import {compactOverlay33} from './compact-spine-thirtythree.mjs';
+import {deviceTrial23} from './puzzle-devices-twentythree.mjs';
+const AIR='aw:air',key=(x,y,z)=>[x,y,z].join(','),col=(x,z)=>[x,z].join(','),dirs=[[1,0],[-1,0],[0,1],[0,-1]],inside=(b,x,z)=>x>=b.L&&x<=b.R&&z>=b.F&&z<=b.B,issued=new WeakMap(),fail=reason=>({reason,plan:null});
+function root(r){let depth=0;while(['portal-chamber','regional-portal46','sparse-portal47','compact-portal48','trial-portal49'].includes(r?.variant)){if(++depth>8)return null;r=r.base;}return r;}
+function captureBase(r,depth=0){if(!r||depth>12)return null;const base=r.base?captureBase(r.base,depth+1):null;if(r.base&&!base)return null;return Object.freeze({...r,base});}
+function view(w,r){return r?.variant==='trial-portal49'?trialPortalComposite49(w,r.base,r.chamber,{experimental:true,open:r.chamberOpen}):issuedOverlay48(w,r);}
+function sameBase(a,b,depth=0){if(depth>12)return false;if(!a||!b||a.variant!==b.variant||a.plan!==b.plan||a.approach!==b.approach)return false;for(const k of ['wing','archive','returnPlan','reservoir','council','workshop','observatory','interiorReturn','trialReturn','chamber'])if(a[k]!==b[k])return false;if(a.folded!==b.folded||!!a.wings!==!!b.wings||a.wings&&(a.wings.length!==b.wings.length||a.wings.some((v,i)=>v.plan!==b.wings[i].plan)))return false;return a.base||b.base?sameBase(a.base,b.base,depth+1):true;}
+function chamberFor(r,id){for(let u=r,i=0;u&&i<12;u=u.base,i++)if(u.chamber?.edge.to===id)return u;return null;}
+function primaryTrial(w,p,b){const row=deviceTrial23(b),anchor=p.anchors[1],view=compactOverlay33(w,p,{experimental:true,open:p.roomIds.slice(1).map((_,i)=>i)});if(!view)return null;const i=p.route.findIndex(v=>v.x===anchor.x&&v.y===anchor.y&&v.z===anchor.z);if(i<1)return null;const last=p.route[i-1],dx=anchor.x-last.x,dz=anchor.z-last.z,rz=Math.max(...row.cells.map(c=>Math.abs(c.z)))+1,rx=Math.max(...row.cells.map(c=>Math.abs(c.x)))+1;const pts=[];for(const u of [-rx,rx])for(const t of [-rz,rz])pts.push({x:anchor.x+dx*t-dz*u,z:anchor.z+dz*t+dx*u});return {id:p.id+':trial-source',edge:{to:row.id},anchor,route:[last,anchor],bounds:{L:Math.min(...pts.map(v=>v.x)),R:Math.max(...pts.map(v=>v.x)),F:Math.min(...pts.map(v=>v.z)),B:Math.max(...pts.map(v=>v.z))},row,devices:view.devices};}
+export function diagnoseTrialPortal49(w,r,{experimental=false,kind='workshop',maxAttempts=480,cohort='standard'}={}){
+ const top=root(r),p=top?.plan,a=top?.approach,b=BIOMES.indexOf(p?.biome);
+ if(experimental!==true||!['standard','distant'].includes(cohort)||b<0||!['reservoir','archive','council','workshop','observatory','vault','retreat'].includes(kind)||!['compact-wing','bent-council','prismatic-composite'].includes(top?.variant)||!Number.isSafeInteger(maxAttempts)||maxAttempts<1||maxAttempts>1200)return fail('boundary');
+ const rows=roomCatalog19(b),indices={reservoir:[1,6],archive:[4,5],council:[6,7],workshop:[5,8],observatory:[8,9],vault:[7,10],retreat:[10,11]},[parentIndex,targetIndex]=indices[kind],wingFor=i=>top.wings?.find(v=>v.plan.edge.to===rows[i].id),parent=chamberFor(r,rows[parentIndex].id),source=parent?.chamber??(kind==='reservoir'?primaryTrial(w,p,b):kind==='archive'?wingFor(4)?.plan??top.base?.wing??top.wing:kind==='council'?wingFor(6)?.plan??top.reservoir:kind==='vault'?top.council:kind==='workshop'?top.base?.archive:null);
+ if(!source||source.edge.to!==rows[parentIndex].id)return fail('parent');
+ const base=view(w,r);if(!base||!approachAllows33(w,p,a,[],{experimental:true}))return fail('plan');
+ const edge=dungeonGraph15(b).edges.find(e=>e.from===source.edge.to&&e.to===rows[targetIndex].id);if(!edge)return fail('graph');
+ const o=source.anchor,y=o.y,cy=y-1,last=source.route.at(-2),fx=o.x-last.x,fz=o.z-last.z;if(Math.abs(fx)+Math.abs(fz)!==1)return fail('axis');
+ const mat=allocation17()[b].ids.at(-1),target=rows[targetIndex],authored=new Map(),floors=new Set(),occupied=new Set(base.changes.map(c=>col(c.x,c.z))),reserved=new Set(a.cells.map(c=>key(c.x,c.y,c.z)));
+ for(let cursor=r;cursor;cursor=cursor.base)for(const k of cursor.chamber?.footprint??[])occupied.add(k);
+ if(source.devices)for(const d of source.devices)for(const v of [...d.cells,d.approach,d.interaction,{...d.approach,y:d.approach.y+1},{...d.approach,y:d.approach.y-1}])reserved.add(key(v.x,v.y,v.z));
+ for(const c of (source.row??rows[parentIndex]).cells){const x=o.x+fx*c.z-fz*c.x,z=o.z+fz*c.z+fx*c.x;authored.set(key(x,cy+c.y,z),c);if(c.y===0)floors.add(col(x,z));}
+ const walk=(x,z)=>inside(source.bounds,x,z)&&base.cell(x,y-1,z)!==AIR&&[0,1,2].every(d=>base.cell(x,y+d,z)===AIR);
+ if(!walk(o.x,o.z))return fail('anchor');
+ const queue=[o],prev=new Map([[col(o.x,o.z),null]]),portals=new Map();
+ for(let i=0;i<queue.length;i++){const v=queue[i];for(const [dx,dz] of dirs){const x=v.x+dx,z=v.z+dz,k=col(x,z);if(walk(x,z)&&!prev.has(k)){prev.set(k,v);queue.push({x,y,z});}
+ let door=[],tail=[],ext=null,ok=true;for(let t=1;t<=5;t++){const X=v.x+dx*t,Z=v.z+dz*t;if(!inside(source.bounds,X,Z)){ext={x:X,y,z:Z};break;}if(base.cell(X,y-1,Z)===AIR){ok=false;break;}tail.push({x:X,y,z:Z});for(let dy=0;dy<3;dy++){const K=key(X,y+dy,Z),m=base.cell(X,y+dy,Z),c=authored.get(K);if(reserved.has(K)){ok=false;break;}if(m===AIR)continue;if(c?floors.has(col(X+dx,Z+dz)):m!==mat&&m!==w.surface(X,Z).stone){ok=false;break;}door.push({x:X,y:y+dy,z:Z});}if(!ok)break;}
+ if(!ok||!ext||!door.length||door.length>12||occupied.has(col(ext.x,ext.z)))continue;
+ const path=[];for(let u=v;u;u=prev.get(col(u.x,u.z)))path.push(u);path.reverse();const pk=col(ext.x,ext.z)+':'+dx+':'+dz;if(!portals.has(pk))portals.set(pk,{ext,dx,dz,door,path:[...path,...tail]});
+ }}
+ const rx=Math.max(...target.cells.map(c=>Math.abs(c.x)))+1,rz=Math.max(...target.cells.map(c=>Math.abs(c.z)))+1,H=Math.max(...target.cells.map(c=>c.y))+1,ar=w.arrival(),memo=new Map(),reasons={};let attempts=0;
+ function natural(x,z,h){const k=col(x,z)+':'+h;if(memo.has(k))return memo.get(k);let reason=null;const s=w.surface(x,z);
+ if(occupied.has(col(x,z)))reason='overlap';else if(s.biome!==p.biome)reason='mixed-biome';else if(s.height<cy+h+8)reason='cover';else if(w.cell(x,cy+h+1,z)===AIR)reason='roof-void';else if(w.cell(x,cy-1,z)===AIR)reason='floor-void';else if(Math.abs(x-Math.floor(ar.x))<=8&&Math.abs(z-Math.floor(ar.z))<=8)reason='arrival';
+ if(!reason)for(let d=0;d<=h;d++){const m=w.cell(x,cy+d,z);if(m!==AIR&&m!==s.stone||reserved.has(key(x,cy+d,z))){reason='protected-material';break;}}
+ if(!reason)for(let j=Math.floor((z-2)/256);j<=Math.floor((z+2)/256);j++)for(let i=Math.floor((x-2)/256);i<=Math.floor((x+2)/256);i++){const e=w.entrance(i,j);if(e&&x>=e.start-2&&x<=e.end+5&&z>=e.z-4&&z<=e.z+4)reason='ramp';}
+ if(!reason)for(let j=Math.floor((z-2)/128);j<=Math.floor((z+2)/128);j++)for(let i=Math.floor((x-2)/128);i<=Math.floor((x+2)/128);i++)for(const v of [...(w.deepRoute(i,j)??[]),...w.endpointPads(i,j)])if(Math.abs(v.x-x)<=2&&Math.abs(v.z-z)<=2)reason='deep-route';
+ if(!reason&&w.wonderSite(Math.floor(x/192),Math.floor(z/192)))reason='wonder';memo.set(k,reason);return reason;}
+ const list=[...portals.values()];for(const lateral of (cohort==='distant'?[32,-32,40,-40,48,-48]:[8,-8,16,-16,24,-24]))for(const lead of (cohort==='distant'?[12,16,20]:[3,6,10]))for(const gap of [4,8])for(const portal of list){
+ if(attempts>=maxAttempts)return {...fail('budget'),portals:list.length,attempts,reasons,columns:memo.size};attempts++;
+ const {ext,dx,dz}=portal,at=(t,u,dy)=>({x:ext.x+dx*t-dz*u,y:cy+dy,z:ext.z+dz*t+dx*u}),front=lead+gap,center=front+rz,end=center+rz,room=new Map(),path=[],corridor=new Map(),cells=new Map(target.cells.map(c=>[key(center+c.z,lateral+c.x,c.y),c.material]));let reason=null;
+ outer:for(let t=front;t<=end;t++)for(let u=lateral-rx;u<=lateral+rx;u++){const v=at(t,u,0);reason=natural(v.x,v.z,H);if(reason)break outer;room.set(col(v.x,v.z),{t,u});}
+ if(reason){reasons[reason]=(reasons[reason]??0)+1;continue;}
+ for(let t=0;t<=lead;t++)path.push(at(t,0,1));for(let u=Math.sign(lateral);u!==lateral+Math.sign(lateral);u+=Math.sign(lateral))path.push(at(lead,u,1));for(let t=lead+1;t<front;t++)path.push(at(t,lateral,1));
+ const line=new Set(path.map(v=>col(v.x,v.z)));
+ for(const v of path)for(let X=v.x-1;X<=v.x+1;X++)for(let Z=v.z-1;Z<=v.z+1;Z++){
+ if(room.has(col(X,Z)))continue;if(inside(source.bounds,X,Z)&&!line.has(col(X,Z)))continue;corridor.set(col(X,Z),{x:X,z:Z});}
+ for(const v of corridor.values()){reason=natural(v.x,v.z,4);if(reason)break;}if(reason){reasons[reason]=(reasons[reason]??0)+1;continue;}
+ const changes=new Map(),put=(v,m)=>{if(m!==w.cell(v.x,v.y,v.z))changes.set(key(v.x,v.y,v.z),Object.freeze({...v,old:w.cell(v.x,v.y,v.z),material:m}));};
+ // Sparse natural envelope: authored cells remain exact, all non-authored exterior columns stay solid.
+ const authoredFloor=new Set(target.cells.filter(c=>c.y===0).map(c=>col(center+c.z,lateral+c.x))),roof=H-1;
+ const shell=(q)=>w.cell(q.x,q.y,q.z)===AIR?mat:w.cell(q.x,q.y,q.z);
+ for(const {t,u} of room.values())for(let dy=0;dy<=H;dy++){const q=at(t,u,dy),a0=cells.get(key(t,u,dy)),interior=authoredFloor.has(col(t,u)),entry=u===lateral&&t<=center&&dy>=1&&dy<=3;put(q,a0??(entry||interior&&dy>0&&dy<roof?AIR:shell(q)));}
+ for(const v of corridor.values())for(let dy=0;dy<=4;dy++){const q={x:v.x,y:cy+dy,z:v.z};put(q,dy===0||dy===4||!line.has(col(v.x,v.z))?shell(q):AIR);}
+ for(const v of portal.door)changes.set(key(v.x,v.y,v.z),Object.freeze({...v,old:w.cell(v.x,v.y,v.z),material:AIR}));
+ const route=[...portal.path,...path];for(let t=front;t<=center;t++)route.push(at(t,lateral,1));
+ const gate=Object.freeze([1,2,3].map(d=>Object.freeze(at(1,0,d)))),all=Object.freeze([...changes.values()]),read=(x,y,z)=>changes.get(key(x,y,z))?.material??base.cell(x,y,z);
+ if(!approachAllows33(w,p,a,all,{experimental:true})||route.some(v=>read(v.x,y-1,v.z)===AIR||read(v.x,y,v.z)!==AIR||read(v.x,y+1,v.z)!==AIR)){reasons.route=(reasons.route??0)+1;continue;}
+ const pts=[...room.keys(),...corridor.keys()].map(k=>k.split(',').map(Number)),bounds=Object.freeze({L:Math.min(...pts.map(v=>v[0])),R:Math.max(...pts.map(v=>v[0])),F:Math.min(...pts.map(v=>v[1])),B:Math.max(...pts.map(v=>v[1])),minY:cy,maxY:cy+H});
+ const plan=Object.freeze({id:source.id+':portal-'+kind+':'+[ext.x,ext.z,dx,dz,lateral,lead,gap].join(':'),edge,kind,anchor:Object.freeze(at(center,lateral,1)),route:Object.freeze(route.map(Object.freeze)),door:Object.freeze(portal.door.map(Object.freeze)),gate,bounds,footprint:Object.freeze([...new Set([...room.keys(),...corridor.keys()])]),changes:all.length});
+ const totalKeys=new Set(base.changes.map(v=>key(v.x,v.y,v.z)));for(const v of [...all,...gate])totalKeys.add(key(v.x,v.y,v.z));if(totalKeys.size>96000){reasons['descriptor-cap']=(reasons['descriptor-cap']??0)+1;continue;}
+ const captured=captureBase(r);if(!captured)return fail('lineage');issued.set(plan,{w,p,a,base:captured,changes:all,mat});return {reason:'admitted',plan,portals:list.length,attempts,reasons,columns:memo.size};
+ }
+ return {...fail('no-placement'),portals:list.length,attempts,reasons,columns:memo.size};
+}
+export function trialPortalComposite49(w,r,plan,{experimental=false,open=false}={}){
+ const q=issued.get(plan);if(experimental!==true||q?.w!==w||!sameBase(r,q.base)||typeof open!=='boolean')return null;
+ const top=root(r);if(!top)return null;const rows=roomCatalog19(BIOMES.indexOf(top.plan.biome)),parent=chamberFor(r,plan.edge.from),parentOpen=parent?parent.chamberOpen:plan.kind==='reservoir'?r.open.includes(0)&&r.open.includes(1):plan.kind==='archive'?(top.wings?.find(v=>v.plan.edge.to===rows[4].id)?.open??top.base?.branchOpen??top.branchOpen):plan.kind==='council'?(top.wings?.find(v=>v.plan.edge.to===rows[6].id)?.open??top.reservoirOpen):plan.kind==='vault'?top.councilOpen:plan.kind==='workshop'?top.base?.archiveOpen:false;if(open&&parentOpen!==true)return null;
+ const base=view(w,r);if(!base)return null;
+ const edits=new Map(base.changes.map(c=>[key(c.x,c.y,c.z),c])),doors=new Set(plan.door.map(c=>key(c.x,c.y,c.z))),changes=new Map(q.changes.map(c=>[key(c.x,c.y,c.z),c]));
+ if(!open)for(const v of plan.gate)changes.set(key(v.x,v.y,v.z),Object.freeze({...v,old:w.cell(v.x,v.y,v.z),material:q.mat}));
+ for(const [k,c] of changes){if(edits.has(k)&&!doors.has(k))return null;edits.set(k,c);}
+ const all=Object.freeze([...edits.values()]);if(all.length>96000||!approachAllows33(w,q.p,q.a,all,{experimental:true}))return null;
+ const b=plan.bounds,a=base.bounds??{...q.p.bounds};const bounds={L:Math.min(a.L,b.L),R:Math.max(a.R,b.R),F:Math.min(a.F,b.F),B:Math.max(a.B,b.B),minY:Math.min(a.minY,b.minY),maxY:Math.max(a.maxY,b.maxY)};for(const c of all){bounds.L=Math.min(bounds.L,c.x);bounds.R=Math.max(bounds.R,c.x);bounds.F=Math.min(bounds.F,c.z);bounds.B=Math.max(bounds.B,c.z);bounds.minY=Math.min(bounds.minY,c.y);bounds.maxY=Math.max(bounds.maxY,c.y);}
+ return Object.freeze({changes:all,bounds:Object.freeze(bounds),cell:(x,y,z)=>edits.get(key(x,y,z))?.material??base.cell(x,y,z)});
+}
