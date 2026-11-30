@@ -1,36 +1,140 @@
-name: Veilreach two-stage spare bank surface trial
+name: Veilreach v4 two-stage renderer browser and package qualification
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
 permissions:
   contents: read
 jobs:
-  geometry:
+  native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: be5a145cc71d6ca5868b28ed4d8c4e98b508679b
+          ref: f9d3da14dd11608bab83b7ca312cf3db68c5e06c
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Affected near-field and seam contracts only
+      - name: Changed renderer lifecycle and release contract only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = be5a145cc71d6ca5868b28ed4d8c4e98b508679b
+          test "$(git rev-parse HEAD)" = f9d3da14dd11608bab83b7ca312cf3db68c5e06c
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
-          node --test tests/veilreach-near-field.test.mjs tests/veilreach-mixed-seams.test.mjs | tee artifacts/geometry-native.txt
-      - name: Candidate-only fixed-anchor terrain measurement
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          node --check tests/veilreach-surface-fidelity-evidence.mjs
-          VEILREACH_CANDIDATE_ONLY=1 node tests/veilreach-surface-fidelity-evidence.mjs
+          node --test tests/veilreach-v2-upload-lifecycle.test.mjs tests/veilreach.test.mjs | tee artifacts/refresh-native.txt
+          node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/compact-menu.test.mjs | tee artifacts/release-contract.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-two-stage-surface-trial
+          name: veilreach-v4-native
+          path: artifacts/
+  orbit:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f9d3da14dd11608bab83b7ca312cf3db68c5e06c
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install same pinned browser tools
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Candidate orbit only; reuse original and v3 orbit artifacts 15405908252 and 15409883227
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f9d3da14dd11608bab83b7ca312cf3db68c5e06c
+          mkdir -p artifacts
+          python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
+          site=$!
+          trap 'kill "$site" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
+          VEILREACH_SOURCE=f9d3da14dd11608bab83b7ca312cf3db68c5e06c VEILREACH_ORBIT_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-orbit node tests/veilreach-approach-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: veilreach-v4-orbit
+          path: artifacts/
+  installed:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f9d3da14dd11608bab83b7ca312cf3db68c5e06c
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f
+          path: prior-production
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Independently verify exact prior and candidate manifest
+        id: package
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f9d3da14dd11608bab83b7ca312cf3db68c5e06c
+          test "$(git -C prior-production rev-parse HEAD)" = 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f
+          mkdir -p artifacts
+          python3 - <<'PY'
+          import json, hashlib, re
+          from pathlib import Path
+          def unique(pairs):
+              d=dict(pairs)
+              assert len(d)==len(pairs)
+              return d
+          def verify(root, release, stage):
+              m=json.loads((root/'nonblock-stage-assets.json').read_text(),object_pairs_hook=unique)
+              assert m['version']==stage
+              s=(root/'sw-m5.js').read_text()
+              assert "ASSET_RELEASE='"+release+"'" in s
+              assert "CACHE_NAME=CACHE_PREFIX+'"+release+"'" in s
+              a=json.loads('['+re.search(r'const SOURCE_ASSETS\s*=\s*\[([\s\S]*?)\];',s).group(1)+']')
+              assert len(a)==len(set(a))
+              expected=set(a)|{'./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'}
+              assert expected==set(m['assets'])
+              for name, digest in m['assets'].items():
+                  assert name.startswith('./') and '..' not in name.split('/')
+                  p=root/('index.html' if name=='./' else name[2:])
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==digest,name
+              return m['assets']
+          old=verify(Path('prior-production'),'20261129-veilreach-corrective-v2','20261129-v54')
+          new=verify(Path('.'),'20261130-veilreach-near-field-v4','20261130-v58')
+          assert set(old)==set(new)
+          changed={k for k in old if old[k]!=new[k]}
+          assert changed=={'./','./index.html','./src/veilreach/distance.mjs','./src/app-update.mjs','./sw-m5.js','./sw-nonblock-stage.js'},changed
+          evidence={'sourceHead':'f9d3da14dd11608bab83b7ca312cf3db68c5e06c','priorHead':'9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f','priorDigestsVerified':len(old),'candidateDigestsVerified':len(new),'changedDigests':sorted(changed)}
+          Path('artifacts/package-evidence.json').write_text(json.dumps(evidence,indent=2))
+          print(evidence)
+          PY
+      - name: Install pinned browser tools
+        id: tools
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Actual edit-return after renderer scheduler changes
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/edit-server.log 2>&1 &
+          site=$!
+          trap 'kill "$site" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
+          VEILREACH_SOURCE=f9d3da14dd11608bab83b7ca312cf3db68c5e06c VEILREACH_EDIT_RETURN=1 VEILREACH_EVIDENCE=artifacts/veilreach-edit node tests/veilreach-browser.mjs
+      - name: Actual previous-good rollback and installed upgrade
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.tools.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          VEILREACH_PREVIOUS_ROOT=prior-production node tests/veilreach-home-screen-browser.mjs | tee artifacts/installed-upgrade.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: veilreach-v4-installed
           path: artifacts/
