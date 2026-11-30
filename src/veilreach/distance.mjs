@@ -767,10 +767,15 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   // bounded budget of four attempts spends existing unused vertices only.
   const limit=Math.min(maxVertices,initialCount+6144);
   bandCandidates.sort((a,b)=>b.quality.score-a.quality.score||a.key.localeCompare(b.key));
+  // atlasWorkStats is shared across runtime rebuilds and retries. Its counters
+  // are telemetry, not a per-atlas work allowance. Each invocation must
+  // receive its own bounded four-attempt allowance, including later flights.
+  let bandAttempts=0;
   for(const {key,cfg,step} of bandCandidates){
-    if((stats.surfaceBandAttempts??0)>=4)break;
+    if(bandAttempts>=4)break;
     const finer=step/2;
     if(finer<1||edits.has(key))continue;
+    bandAttempts++;
     stats.surfaceBandAttempts=(stats.surfaceBandAttempts??0)+1;
     const previous=bundles.get(key);
     const stepAt=(a,b)=>tileKey(a,b)===key?finer:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
