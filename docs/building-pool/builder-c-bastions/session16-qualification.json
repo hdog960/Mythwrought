@@ -1,0 +1,139 @@
+{
+  "sourceHead": "32f7a9d46dbda1bec0dde26d338facd0f6afd0d3",
+  "protectedHistory": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "execution": "isolated transformed V8 actual producer and D4 cohorts; native tests authored not executed; resumed after interruption, no completed historical or physical checks rerun",
+  "historyCandidates": [
+    "Alderford original",
+    "Mossfolio original",
+    "Wintergate effective S15",
+    "Cragthread effective S15"
+  ],
+  "historicalCohorts": [
+    {
+      "scope": "original modules 1–12",
+      "perCandidate": 80,
+      "maxima": [
+        0.3386210632206144,
+        0.3615600576675013,
+        0.17935719355165772,
+        0.4762429200755192
+      ]
+    },
+    {
+      "scope": "original modules 13–23",
+      "perCandidate": 31,
+      "maxima": [
+        0.3235577279123158,
+        0.34156283648669433,
+        0.17404872156231124,
+        0.4411455990403359
+      ]
+    },
+    {
+      "scope": "original modules 24–28+legacy",
+      "perCandidate": 35,
+      "maxima": [
+        0.34149176181035074,
+        0.410577756758887,
+        0.2030590013783291,
+        0.3805044308111793
+      ]
+    },
+    {
+      "scope": "staged waves1–8",
+      "perCandidate": 30,
+      "maxima": [
+        0.2660327868852459,
+        0.27224269544617,
+        0.17669240438139702,
+        0.28293963254593174
+      ]
+    },
+    {
+      "scope": "staged waves9–15+Ironpass",
+      "perCandidate": 29,
+      "maxima": [
+        0.2744893976844022,
+        0.28496964898390076,
+        0.24594271183905467,
+        0.2887630088262416
+      ]
+    }
+  ],
+  "newSibling": {
+    "pairs": 45,
+    "max": 0.4976962858486131
+  },
+  "effectiveS15Sibling": {
+    "pairs": 51,
+    "max": 0.5274333539987601
+  },
+  "totalNewD4": 916,
+  "s15Materials": [
+    {
+      "id": "r2:market-square:temperate:medium:02",
+      "foundation": 2056,
+      "oak": 5633,
+      "deckWall": 402,
+      "wallOak": 1462,
+      "spans": 1654,
+      "other": 59,
+      "roof": 2056,
+      "roofBoxes": 18504,
+      "pack4": 55,
+      "pack4Boxes": 399,
+      "pack4Review": 10,
+      "pack5": 4,
+      "pack5Checks": 104,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 6,
+      "panels": 28,
+      "atomic": 6
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:medium:03",
+      "foundation": 1973,
+      "oak": 5373,
+      "deckWall": 379,
+      "wallOak": 1370,
+      "spans": 1594,
+      "other": 57,
+      "roof": 1973,
+      "roofBoxes": 17757,
+      "pack4": 52,
+      "pack4Boxes": 405,
+      "pack4Review": 11,
+      "pack5": 4,
+      "pack5Checks": 154,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 7,
+      "panels": 32,
+      "atomic": 7
+    }
+  ],
+  "effectivePierClearance": [
+    {
+      "id": "Wintergate S15",
+      "pack4": 16640,
+      "pack5": 3328,
+      "doorBoxes": 8448,
+      "sweeps": 352
+    },
+    {
+      "id": "Cragthread S15",
+      "pack4": 2552,
+      "pack5": 624,
+      "doorBoxes": 1152,
+      "sweeps": 48
+    }
+  ],
+  "totalPierComparisons": 33144,
+  "overlaps": 0,
+  "limitations": [
+    "S16 originals protected history and producers pending",
+    "S16 final Wintergate incremental 8 piers require affected D4 and actual clearance; 12 residual positions remain",
+    "No complete cross-pack, final orientation, load, native, browser or live certification; original translated 3B outstanding"
+  ]
+}
