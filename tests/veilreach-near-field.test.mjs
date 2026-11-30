@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachFlightLead,veilreachRootContacts,veilreachDrawRanges,chunkMesh,veilreachEdgeFaces,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachVisualNear,veilreachFlightLead,veilreachRootContacts,veilreachDrawRanges,chunkMesh,veilreachEdgeFaces,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 
 test('player-relative detail bands preserve finer steps and signed positions',()=>{
   for(const [cx,cz,expected] of [[0,0,2],[2,0,4],[3,0,8],[5,0,16]]){
@@ -139,4 +139,25 @@ test('Moonveil retains positive source root contacts but rejects changed protect
     assert.ok(before.every(row=>safe.some(next=>next.key===row.key)));
     assert.ok(safe.reduce((n,row)=>n+row.values.length,0)>before.reduce((n,row)=>n+row.values.length,0));
   }
+});
+
+// The far policy is conditional on published section geometry, not altitude
+// alone. Near the top or underside of any visible island we retain 24/48.
+test('distance-conditioned atlas anchor preserves near responsiveness and bounds far work',()=>{
+  const owners=[{cx:-2,cz:3,minY:100,maxY:115},{cx:5,cz:0,minY:180,maxY:195}];
+  assert.equal(veilreachVisualNear([], {x:0,z:0,feet:200}),true);
+  assert.equal(veilreachVisualNear([{cx:0}],{x:0,z:0,feet:200}),true);
+  assert.equal(veilreachVisualNear(owners,{x:-24,z:56,feet:148}),true);
+  assert.equal(veilreachVisualNear(owners,{x:-24,z:56,feet:149}),false);
+  assert.equal(veilreachVisualNear(owners,{x:88,z:8,feet:170}),true);
+  assert.equal(veilreachVisualNear(owners,{x:-24,z:56,feet:68}),true);
+  const c={x:8,z:8,feet:104};
+  const far={x:64,z:8,feet:104};
+  assert.equal(veilreachAtlasAnchor(c,far,false,null,false),c);
+  assert.notEqual(veilreachAtlasAnchor(c,far,false,null,true),c);
+  assert.notEqual(veilreachAtlasAnchor(c,{...far,x:65},false,null,false),c);
+  assert.equal(veilreachAtlasAnchor(c,{...far,x:72},true,null,false),c);
+  assert.notEqual(veilreachAtlasAnchor(c,{...far,x:73},true,null,false),c);
+  assert.equal(veilreachAtlasAnchor(c,{...c,feet:160},false,null,false),c);
+  assert.notEqual(veilreachAtlasAnchor(c,{...c,feet:161},false,null,false),c);
 });

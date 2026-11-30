@@ -342,10 +342,27 @@ export function veilreachNearFieldStep(step,detailRadius,transitionBand,x,z,cx,c
 
 // Do not continually cancel a bounded preparation/upload as the player crosses
 // chunk boundaries. Source revisions always supersede the pending candidate.
-export function veilreachAtlasAnchor(center,player,pending=false,lead=null){
+// A published section bounds witness keeps close flight at the original tight
+// refresh band. Distant flight does not need a complete new contour every
+// 24 blocks. No visual witness on cold boot means fail closed to near mode.
+export function veilreachVisualNear(owners,player){
+  if(!owners.length)return true;
+  for(const {cx,cz,minY,maxY} of owners){
+    if(![cx,cz,minY,maxY].every(Number.isFinite))return true;
+    const dx=Math.max(cx*16-player.x,0,player.x-(cx+1)*16);
+    const dz=Math.max(cz*16-player.z,0,player.z-(cz+1)*16);
+    if(dx*dx+dz*dz>32*32)continue;
+    const dy=Math.max(minY-player.feet,0,player.feet-maxY-1);
+    if(dx*dx+dy*dy+dz*dz<=32*32)return true;
+  }
+  return false;
+}
+
+export function veilreachAtlasAnchor(center,player,pending=false,lead=null,near=true){
   const drift=center?Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z),
     Math.abs(player.feet-center.feet)):Infinity;
-  if(center&&drift<= (pending?48:24))return center;
+  const threshold=near?(pending?48:24):(pending?64:56);
+  if(center&&drift<=threshold)return center;
   const snap=n=>Math.floor(n/16)*16+8;
   return {x:snap(player.x+(lead?.x??0)),z:snap(player.z+(lead?.z??0)),feet:snap(player.feet+(lead?.feet??0))};
 }
@@ -691,7 +708,8 @@ function packAtlas(rows){
       offset+=vertexBytes;
     }
     const count=values.length/9;
-    owners.push({key:row.key,first,count});
+    const {minY,maxY}=runtimeSectionBounds(row.section);
+    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY});
     first+=count;
   }
   return {data,owners};
@@ -772,6 +790,7 @@ export function createVeilreachDistanceRenderer(gl){
   let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
   let fence=null,gpuDeferredFrames=0;
+  let anchorRequests=0,abandonedJobs=0,nearAnchorRequests=0,farAnchorRequests=0;
   let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
   function measureUpload(name,action){
@@ -881,6 +900,7 @@ export function createVeilreachDistanceRenderer(gl){
     visualKeys.clear();
     atlasBytes=0;
     backgroundPreparationMs=0;
+    anchorRequests=abandonedJobs=nearAnchorRequests=farAnchorRequests=0;
     drawKey='';
     job=null;
     lastFlightPose=null;
@@ -915,13 +935,26 @@ export function createVeilreachDistanceRenderer(gl){
       const lead=veilreachFlightLead(lastFlightPose,player,at);
       if(!lastFlightPose||at-lastFlightPose.at>=8)
         lastFlightPose={x:player.x,z:player.z,feet:player.feet,at};
-      center=veilreachAtlasAnchor(center,player,Boolean(job),lead);
+      const drift=center?Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z),
+        Math.abs(player.feet-center.feet)):Infinity;
+      // Avoid scanning the published owner list at all when the near band
+      // already retains this anchor. Close terrain always gets first refusal.
+      if(!center||drift>(job?48:24)){
+        const near=veilreachVisualNear(owners,player);
+        const next=veilreachAtlasAnchor(center,player,Boolean(job),lead,near);
+        if(next!==center){
+          anchorRequests++;
+          if(near)nearAnchorRequests++;else farAnchorRequests++;
+          center=next;
+        }
+      }
     }
     else if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>atlasMoveThreshold)
       center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
     const revision=readRevision();
     const key=(adaptive?[center.x,center.z,center.feet,revision]:[center.x,center.z,revision]).join('|');
     if(key!==drawKey){
+      if(job)abandonedJobs++;
       releaseFence();
       cancelPreparation();
       job?.upload?.dispose(false);
@@ -983,7 +1016,8 @@ export function createVeilreachDistanceRenderer(gl){
     if(gl.canvas?.dataset){
       gl.canvas.dataset.veilreachAtlas=JSON.stringify({bytes:atlasBytes,rebuilds,preparedTiles,
         pending:Boolean(job),center,drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
-        uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames});
+        uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames,anchorRequests,abandonedJobs,
+        nearAnchorRequests,farAnchorRequests});
     }
     if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
