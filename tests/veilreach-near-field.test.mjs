@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachFlightLead,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachFlightLead,veilreachRootContacts,veilreachDrawRanges,chunkMesh,veilreachEdgeFaces,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 
 test('player-relative detail bands preserve finer steps and signed positions',()=>{
   for(const [cx,cz,expected] of [[0,0,2],[2,0,4],[3,0,8],[5,0,16]]){
@@ -28,7 +28,7 @@ test('altitude and lateral drift recenter without cancelling a bounded pending j
 // witnesses, increase near-field vertex representation, and stay bounded.
 // Vertex count is a geometry proxy, not a visual or performance acceptance.
 const scenarios=[
- {x:56,z:40,feet:120,baselineNear:15576,refinedNear:18528,baselineOwners:188,keys:[
+ {x:56,z:40,feet:120,baselineNear:15576,refinedNear:18618,baselineOwners:188,keys:[
  'sky:3,3,4','sky:4,2,5','sky:4,1,4','sky:1,2,2','sky:3,0,4','sky:3,0,3',
  'sky:3,4,5','sky:5,2,6','sky:1,1,2','sky:1,3,2','sky:2,0,3','sky:4,0,4',
  'sky:3,4,4','sky:2,4,4','sky:5,1,5','sky:5,3,5']},
@@ -48,6 +48,10 @@ for(const pose of scenarios)test('near-field refinement preserves contour witnes
     Math.max(row.cz*16-pose.z,0,pose.z-(row.cz+1)*16))<=32);
   const nearVertices=near.reduce((n,row)=>n+row.values.length/9,0);
   assert.ok(nearVertices>=pose.refinedNear&&nearVertices>pose.baselineNear);
+  if(pose.x===56){
+    for(const [cx,cz,root] of [[2,2,'tree:47,46'],[3,3,'tree:60,50'],[2,3,'tree:44,50']])
+      assert.equal(veilreachRootContacts(terrain,cx,cz,rows.filter(r=>r.cx===cx&&r.cz===cz)).get(root),true,root);
+  }
   const vertices=rows.reduce((n,row)=>n+row.values.length/9,0);
   assert.equal(vertices%6,0);
   assert.ok(vertices<=36864);
@@ -98,8 +102,31 @@ test('protected-neighbor interior refinement retains both edited owner columns',
   const rows=r.value,keys=new Set(rows.map(row=>row.key));
   assert.equal(keys.size,rows.length);
   assert.ok(keys.has('sky:3,2,6'),'stone edit owner remains visible');
+  let first=0;
+  const owners=rows.map(row=>{const count=row.values.length/9,o={key:row.key,first,count};first+=count;return o;});
+  for(const owner of owners){
+    const ranges=veilreachDrawRanges(owners,new Set([owner.key]));
+    for(const other of owners){
+      const shown=ranges.some(r=>r.first<=other.first&&r.first+r.count>=other.first+other.count);
+      assert.equal(shown,owner.key!==other.key);
+    }
+  }
   const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-56,0,56-(row.cx+1)*16),
     Math.max(row.cz*16-40,0,40-(row.cz+1)*16))<=32);
-  assert.ok(near.reduce((n,row)=>n+row.values.length/9,0)>=25266);
+  assert.ok(near.reduce((n,row)=>n+row.values.length/9,0)>=25356);
   assert.ok(veilreachAtlasStorageBytes(rows.reduce((n,row)=>n+row.values.length/9,0))<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+test('Moonveil retains positive source root contacts but rejects changed protected edges',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const finish=g=>{let r;do{r=g.next();}while(!r.done);return r.value;};
+  for(const [cx,cz,root] of [[-39,-123,'tree:-611,-1959'],[-39,-121,'tree:-613,-1922']]){
+    const before=finish(chunkMesh(terrain,cx,cz,4,new Map(),{foliageGrid:16,stepAt:()=>4}));
+    const after=finish(chunkMesh(terrain,cx,cz,2,new Map(),{foliageGrid:16,stepAt:()=>2,interiorBaseStep:4}));
+    assert.equal(veilreachRootContacts(terrain,cx,cz,before).get(root),true);
+    assert.equal(veilreachRootContacts(terrain,cx,cz,after).get(root),true);
+    // Positive root contact alone cannot authorize publication.
+    const a=veilreachEdgeFaces(before,cx,cz),b=veilreachEdgeFaces(after,cx,cz);
+    assert.equal(a.size===b.size&&[...a].every(([k,n])=>b.get(k)===n),false);
+  }
 });
