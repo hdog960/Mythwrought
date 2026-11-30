@@ -1,0 +1,30 @@
+{
+  "source": "d3c551331bde846b41b607649b3b7b8328f70eb4",
+  "scope": "S17 Saffronhook and Frostleaf existing actual fixture choices; isolated transformed V8 execution of the S18 cross function against S18 producer ledgers. Frostleaf S18 support successor did not move fixtures; its added pier-to-fixture comparison remains separate.",
+  "blobs": {
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "docs/building-pool/builder-a/session18-pack1-2-5.json": "b8fdc79863ce37a9340e26dfcd1b5592486a6a4a",
+    "docs/building-pool/builder-a/session18-pack4.json": "867a3962ac88c492b75915839190bdffff0f21a9",
+    "tests/builder-a-session18-cross-pack.test.mjs": "7b9846a28c822ce8a63f5a31833f9ab31fdaea13",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  },
+  "results": [
+    {
+      "id": "r2:butcher:desert:medium:03",
+      "comparisons": 25194,
+      "overlaps": []
+    },
+    {
+      "id": "r2:bookshop:snow:large:01",
+      "comparisons": 48360,
+      "overlaps": []
+    }
+  ],
+  "limitations": "Static AABB cross-instance only; no native ESM, integrated host, runtime or release acceptance."
+}
