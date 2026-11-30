@@ -1,0 +1,131 @@
+# S44 — expand all S43 mob and terrain static frontier sources
+Exact candidate e325eadf019ab2004db8e544e1665cb6bb5f9791, main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. All 43 prior frontier targets authenticated against exact candidate tree and inspected for direct static imports/re-exports. 39 newly fetched source files in three bounded unreferenced Git blob bundles,4 reused exact S41 bundle entries (gameplay-transactions, health-reservation, depth, world-height). Source bundle IDs a145e9b14162e258eeae6b57d0557ddfa0f35197, 6960ed1616f3c86406673db91674ecbd3831c642, 58ba1aaec5c019a3e16a769079566163ae9a7be6, 151b3a8dad4294beb2301a8e6447fa3f76263123, 300c75f9dc5e9c70a2853530e8c150ce0eed98d3; not added to branch. Original 17 inspected source hashes retained unchanged. 60 total inspected paths, 84 next distinct unexpanded targets, 0 absent tree paths, 76 with literal current main cache references. This is static source inspection, not actual execution or exhaustive dynamic closure, no native test claim. S42 64-path offline inventory remains exact original scope; no service worker edit. Legacy roster writes still not retired. No shared edits.
+## Exact expanded sources and static edges
+- src/age-of-integration/dungeon-engine-recovery.mjs 9808497e3fd3eefaafbbe62ebdb5a45d1864d668 -> src/mobs/engine.mjs
+- src/age-of-integration/gameplay-transactions.mjs 2ad28065550bb87b3fa646205c42126a0fbb3db1 -> 
+- src/age-of-integration/health-reservation.mjs b6a3d6b4caa8f7ac8cd3412024a973a3f9be8900 -> 
+- src/biome130-registry.mjs 934a0e33b90155f5b2f49b6e8c69dafc234e282f -> src/voxel-shape-interactions.mjs, src/auto-block-catalog/biome130/desert.mjs, src/auto-block-catalog/biome130/formations.mjs, src/auto-block-catalog/biome130/desert-organics.mjs, src/auto-block-catalog/biome130/snow-foundations.mjs, src/auto-block-catalog/biome130/frozen-ice.mjs, src/auto-block-catalog/biome130/glacial-materials.mjs, src/auto-block-catalog/biome130/ice-formations.mjs, src/auto-block-catalog/biome130/snow-organics.mjs, src/auto-block-catalog/biome130/enchanted-ground.mjs, src/auto-block-catalog/biome130/enchanted-roots.mjs, src/auto-block-catalog/biome130/enchanted-geology.mjs, src/auto-block-catalog/biome130/enchanted-flora.mjs, src/auto-block-catalog/biome130/enchanted-wood.mjs, src/auto-block-catalog/biome130/mountain-foundations.mjs, src/auto-block-catalog/biome130/mountain-materials.mjs, src/auto-block-catalog/biome130/mountain-ore-geology.mjs, src/auto-block-catalog/biome130/mountain-cliff-surfaces.mjs, src/auto-block-catalog/biome130/mountain-final-geology.mjs, src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs, src/auto-block-catalog/biome130/ancient-ruin-details.mjs, src/auto-block-catalog/biome130/ancient-ruin-fragments.mjs, src/auto-block-catalog/biome130/underground-civilization-foundations.mjs, src/auto-block-catalog/biome130/underground-civilization-details.mjs, src/auto-block-catalog/biome130/underground-civilization-completion.mjs, src/auto-block-catalog/biome130/dungeon-components-081-083.mjs, src/auto-block-catalog/biome130/dungeon-components-084-086.mjs, src/auto-block-catalog/biome130/dungeon-components-087-090.mjs, src/auto-block-catalog/biome130/architecture-091-093.mjs, src/auto-block-catalog/biome130/architecture-094-096.mjs, src/auto-block-catalog/biome130/architecture-097-100.mjs, src/auto-block-catalog/biome130/stone-101-103.mjs, src/auto-block-catalog/biome130/stone-104-106.mjs, src/auto-block-catalog/biome130/stone-107-109.mjs, src/auto-block-catalog/biome130/stone-110-112.mjs, src/auto-block-catalog/biome130/raw-logs-113-115.mjs, src/auto-block-catalog/biome130/raw-logs-116-118.mjs, src/auto-block-catalog/biome130/raw-logs-119-121.mjs, src/auto-block-catalog/biome130/natural-leaves-122-124.mjs, src/auto-block-catalog/biome130/natural-leaves-125-127.mjs, src/auto-block-catalog/biome130/natural-leaves-128-130.mjs
+- src/depth.mjs b54b7fd8c422699a328b60135178f97508e277c8 -> 
+- src/environment-ground.mjs 9922a7a931595700837a111698344a033e5901ae -> 
+- src/live-voxel-world.mjs aa274dfc5752c566cfd671e297aa8bc1b6b32d83 -> src/voxel.mjs, src/voxel-groves.mjs, src/voxel-pilgrim-court.mjs, src/branched-cave-world.mjs, src/south-gallery-cave.mjs, src/pilgrim-court-sites.mjs, src/stone-rotunda.mjs, src/voxel-forest-twinwood.mjs, src/west-gallery-world.mjs, src/voxel-canopy-gate.mjs, src/voxel-trees.mjs, src/fallen-giant.mjs, src/rotunda-approach-stones.mjs
+- src/manual-biomes/desert-bilateral-rgb.mjs 5605d19064c216736d69e4422481637989110718 -> src/manual-biomes/desert-seam-vertex-tint.mjs
+- src/manual-biomes/desert-m3.mjs 30412e8bea6de63011b4d8cd74bab2e3e9225495 -> src/voxel.mjs, src/depth.mjs, src/biome130-registry.mjs, src/surface-regions/regions.mjs
+- src/manual-biomes/desert-seam-vertex-tint.mjs 023bc3bad89cc524c68d675b3ed8e724d3f3fed8 -> 
+- src/manual-biomes/enchanted-tree-site-biome-cache.mjs 4604341021411dc77929cfbd785ad08644578a25 -> 
+- src/manual-biomes/environment-oasis.mjs 4b76acd0751ee522eec09582f158c1b61b9610a7 -> src/voxel.mjs, src/depth.mjs, src/block-packs/pack-2/water.mjs
+- src/manual-biomes/environment-v7.mjs 7a6969a50e00bb490c4b06a13bb236a82fc3789a -> src/voxel.mjs, src/depth.mjs, src/environment-ground.mjs, src/manual-biomes/v6-balanced-biomes.mjs, src/manual-biomes/enchanted-tree-candidates.mjs, src/manual-biomes/enchanted-tree-footings.mjs, src/manual-biomes/enchanted-tree-overlap.mjs, src/manual-biomes/enchanted-tree-walking-clearance.mjs, src/manual-biomes/enchanted-tree-source-cache.mjs, src/manual-biomes/enchanted-tree-site-biome-cache.mjs
+- src/manual-biomes/mountain-pass-v5.mjs c4652116430eecb18ee136ea9f207efbbd3ce0b4 -> src/voxel.mjs, src/depth.mjs, src/surface-regions/regions.mjs, src/manual-biomes/three-regions-m4.mjs
+- src/manual-biomes/mountain-v8-materials.mjs c5fc9d7ba8f51989b071355af643b2e7760e5fbe -> src/voxel-shape-interactions.mjs
+- src/manual-biomes/mountain-v8-runtime-conifers.mjs 10c1d778aaa60a22edacd44f5293d9ba52edfc80 -> src/voxel.mjs, src/depth.mjs, src/biome130-registry.mjs, src/manual-biomes/mountain-v8-materials.mjs, src/manual-biomes/v6-balanced-biomes.mjs, src/manual-biomes/environment-v7.mjs, src/manual-biomes/mountain-v8-source-adapter.mjs, src/manual-biomes/mountain-v8-vegetation-cells.mjs
+- src/manual-biomes/mountain-v8-runtime-terrain.mjs c389609c71ac9b011773bbbfa98d82ac590e4488 -> src/voxel.mjs, src/depth.mjs, src/manual-biomes/mountain-v8-materials.mjs, src/manual-biomes/v6-balanced-biomes.mjs, src/manual-biomes/mountain-v8-source-adapter.mjs, src/manual-biomes/mountain-v8-physical-column.mjs, src/environment-ground.mjs
+- src/manual-biomes/mountain-v8-source-adapter.mjs 2480cd1d6552f148c5ef06c7bb4154cd11e32cd8 -> src/manual-biomes/mountain-v8-candidate.mjs
+- src/manual-biomes/mountain-v8-vegetation-cells.mjs e2a61b63ff7a2c5bbad244a8ddc2c5a078272fc5 -> src/manual-biomes/mountain-v8-source-adapter.mjs
+- src/manual-biomes/snowy-s14-edge-pigment.mjs 02fa2493b0ebaa0e6665a83653f3a9e861d306cd -> src/manual-biomes/snowy-s10-single-mesh-scratch-pigment.mjs
+- src/manual-biomes/snowy-s17-fresh-source.mjs c04300cc3ad920f3900d76f35cf267393b0ce6a7 -> src/manual-biomes/snowy-s12-natural-conifer-prototypes.mjs, src/manual-biomes/v6-balanced-biomes.mjs, src/voxel.mjs, src/depth.mjs
+- src/manual-biomes/three-regions-m4.mjs 97a1b3cd15773797b9d5da71e13558bc317c297c -> src/voxel.mjs, src/depth.mjs, src/biome130-registry.mjs, src/surface-regions/regions.mjs
+- src/manual-biomes/v6-balanced-biomes.mjs 10fcbaf1bf28e1210268a57e660c1ef06b32f4e1 -> 
+- src/manual-caves/opt-in-runtime.mjs ccec95f25452831dcb6793bf7d29eecdc63c3b82 -> src/voxel.mjs, src/pack2-world.mjs, src/manual-caves/cave-voxel-world.mjs, src/manual-caves/entrance-preflight.mjs, src/manual-caves/surface-transition.mjs
+- src/mobs/age-of-beasts/complete-catalog.mjs 45941cc26d53fa860cb7e9f2efd2b5b0c17daf74 -> src/mobs/age-of-beasts/roster-contract.mjs, src/mobs/age-of-beasts/catalog-index.mjs, src/mobs/age-of-beasts/plains-candidates.mjs, src/mobs/age-of-beasts/desert-candidates.mjs, src/mobs/age-of-beasts/snow-candidates.mjs, src/mobs/age-of-beasts/forest-candidates.mjs, src/mobs/age-of-beasts/alpine-candidates.mjs, src/mobs/age-of-beasts/cave-candidates.mjs
+- src/mobs/cave-spawn-column.mjs 7add46bc15f45ebcbb3db82010bffed846f0540c -> 
+- src/mobs/familiar-wildlife.mjs 64f7e9a4dad79523201d7646572f65fd93dda9ea -> 
+- src/mobs/hostile-tactics.mjs 46ea5d437db2c2ff615cc9a61d8058e85de7c3e2 -> 
+- src/mobs/movement.mjs 72671c1340c63984581128ba585eec72d5875acc -> src/physics.mjs
+- src/mobs/navigation.mjs f62eb0918ce5bc07050a1bb1fdb7c9ca7ce9c292 -> src/mobs/movement.mjs, src/mobs/world-query.mjs
+- src/mobs/original-wildlife.mjs c04543445e73e0b21ea35c54d3901363a21be462 -> 
+- src/mobs/source-edit-epoch.mjs f8cbe0a65a2864e4b57858c3134e3637f75d4ac5 -> 
+- src/mobs/world-query.mjs b47e6b76484fc127c7370b57f60332ac834da18d -> src/voxel.mjs, src/depth.mjs, src/biome130-registry.mjs, src/pack2-integration.mjs, src/block-packs/pack-2/water.mjs, src/voxel-shape-interactions.mjs
+- src/pack2-integration.mjs 9bf889866a266de3338d267a05c16de0dba65c4b -> src/block-packs/pack-2/definitions.mjs, src/block-packs/pack-2/joinery.mjs, src/block-packs/pack-2/ground.mjs, src/block-packs/pack-2/infrastructure.mjs, src/block-packs/pack-2/water.mjs, src/world-height.mjs
+- src/persistence.mjs 6bba03b23fa094b7cd42288c7691d54f2ae5f6d1 -> src/environment-ground.mjs, src/voxel.mjs, src/manual-biomes/mountain-v8-materials.mjs, src/seeds.mjs
+- src/shape-prototypes.mjs 868bbb9372b09e321f8db38b54c4ca52fabb7bc6 -> 
+- src/surface-regions/regions.mjs acbb18d941349acacfa0a25dbc13a99fdc98db04 -> src/biome130-registry.mjs, src/voxel.mjs, src/depth.mjs
+- src/veilreach/flora.mjs 1f8e5d9b398d1d9ee24e85a83040167d28127095 -> 
+- src/veilreach/source.mjs 1bc97d06e1efa8b912594902f9e7e722ac216d6b -> src/environment-ground.mjs, src/world-height-natural-contract.mjs, src/veilreach/generation.mjs
+- src/voxel-landmarks.mjs f4907793f1e2b8a3cb882254020b7cba720658b0 -> 
+- src/voxel-shape-interactions.mjs 01be82e6c308e47a35fa6588cc6ed1ebeafca307 -> 
+- src/world-height-mesh-pages.mjs a925b620efb9e0465ff7612766efc1b81229fb27 -> src/world-height-budget.mjs
+- src/world-height.mjs 1f5fe4411967223bbfcb7e85a804ce34f91fbb90 -> src/depth.mjs, src/floating-islands/sky-runtime-adapter.mjs
+## Next unexpanded frontier
+- src/auto-block-catalog/biome130/ancient-ruin-details.mjs 74a1efc8e9f6f0df3b4066e1a092c971c61f3841; literal in current main cache text
+- src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs a4b341b609e0732a3746c50258a59903e90f5bf9; literal in current main cache text
+- src/auto-block-catalog/biome130/ancient-ruin-fragments.mjs 3303843acd0797ea823bf88e6b7810f61282a274; literal in current main cache text
+- src/auto-block-catalog/biome130/architecture-091-093.mjs 8044b538881b5771f34b0f68b391fcf4a08563f3; literal in current main cache text
+- src/auto-block-catalog/biome130/architecture-094-096.mjs e5e627e47b7045a4a36bc296d879eb5c82c064e3; literal in current main cache text
+- src/auto-block-catalog/biome130/architecture-097-100.mjs 48f0c9f4251006e9ab9b4464aad9eafedd5f3372; literal in current main cache text
+- src/auto-block-catalog/biome130/desert-organics.mjs 5936c826b7658b125692ba1c7889368fe82bea2c; literal in current main cache text
+- src/auto-block-catalog/biome130/desert.mjs 37a0b7b1363a37c50a74c5b69073a6b3d801b26c; literal in current main cache text
+- src/auto-block-catalog/biome130/dungeon-components-081-083.mjs 025afe98997541bbe78b2661c5d302b994d2fc72; literal in current main cache text
+- src/auto-block-catalog/biome130/dungeon-components-084-086.mjs 1d7e5dca213661ea35a238e42abd541d6537624d; literal in current main cache text
+- src/auto-block-catalog/biome130/dungeon-components-087-090.mjs 2daa41ccbf2ed34077ccebbb2da611be44043622; literal in current main cache text
+- src/auto-block-catalog/biome130/enchanted-flora.mjs 34f78c7cfbf5942ec00f7789643c5444b6fdc58f; literal in current main cache text
+- src/auto-block-catalog/biome130/enchanted-geology.mjs 603f3e62411add1b9ae7c98ed6e55fb50ca33555; literal in current main cache text
+- src/auto-block-catalog/biome130/enchanted-ground.mjs 44e7c0806b7c381ac1c2fcb08efd8b66fc0a240e; literal in current main cache text
+- src/auto-block-catalog/biome130/enchanted-roots.mjs a3f61f1a0408092e42c9656e7411fe277b6aadb4; literal in current main cache text
+- src/auto-block-catalog/biome130/enchanted-wood.mjs 3fba0be9da1dfa23d123b56aa982e6f1158a66ff; literal in current main cache text
+- src/auto-block-catalog/biome130/formations.mjs 3351b859766fe3037f35cffc909cb7832165e7e6; literal in current main cache text
+- src/auto-block-catalog/biome130/frozen-ice.mjs daa01da52f7db5190d4b57a2fc80a9e0769f377b; literal in current main cache text
+- src/auto-block-catalog/biome130/glacial-materials.mjs 1e5b961c9757fc552501b79063cd8ddc8fd9e280; literal in current main cache text
+- src/auto-block-catalog/biome130/ice-formations.mjs a9e6234c454c7a35c49b3bc26b60ec2b4850195e; literal in current main cache text
+- src/auto-block-catalog/biome130/mountain-cliff-surfaces.mjs 9980754e28c0ac351f3d7b686daea18b5dec7e88; literal in current main cache text
+- src/auto-block-catalog/biome130/mountain-final-geology.mjs d967df87d0f0e66f36c3aa12591d85552b0ff6d6; literal in current main cache text
+- src/auto-block-catalog/biome130/mountain-foundations.mjs 2db511a3654388cc288c688039160dfee0fe80a1; literal in current main cache text
+- src/auto-block-catalog/biome130/mountain-materials.mjs 9e3c68c2284fc0f3d6a05f1fddd40364ef5ca1f8; literal in current main cache text
+- src/auto-block-catalog/biome130/mountain-ore-geology.mjs 63744dc5cefb8775573e6139176f41c964c7ce1b; literal in current main cache text
+- src/auto-block-catalog/biome130/natural-leaves-122-124.mjs adbce6d7dadd9bf1fa3f8254378e973552b43dd3; literal in current main cache text
+- src/auto-block-catalog/biome130/natural-leaves-125-127.mjs 52e69d57274e48be6f5cf019c64aeb3a8fdaf445; literal in current main cache text
+- src/auto-block-catalog/biome130/natural-leaves-128-130.mjs 81f72be1ecee025cedd059a36a0a8eb4c6ab53ef; literal in current main cache text
+- src/auto-block-catalog/biome130/raw-logs-113-115.mjs f9f17f6ee3ef770035ac0614b42837c4f5ae7abb; literal in current main cache text
+- src/auto-block-catalog/biome130/raw-logs-116-118.mjs b2cbef05ff71c48a463bb5496203da952ed21cf2; literal in current main cache text
+- src/auto-block-catalog/biome130/raw-logs-119-121.mjs ef6bc15713e0c9ddf3e6f3536572b4bdc0af98d6; literal in current main cache text
+- src/auto-block-catalog/biome130/snow-foundations.mjs 26f81bba58e6bfe2607e70d73d0698de4279d7be; literal in current main cache text
+- src/auto-block-catalog/biome130/snow-organics.mjs 66d5a419ca0c1f30fa87374e68af09d993bab1ec; literal in current main cache text
+- src/auto-block-catalog/biome130/stone-101-103.mjs 745fe82c118e61fbe9ede03123fcfe26ccf7ebd0; literal in current main cache text
+- src/auto-block-catalog/biome130/stone-104-106.mjs 799321ed970252421418c797ee5b0aaec20b6b40; literal in current main cache text
+- src/auto-block-catalog/biome130/stone-107-109.mjs 91ef57fccf4bac7499b11eb98956111299a81e56; literal in current main cache text
+- src/auto-block-catalog/biome130/stone-110-112.mjs ee269de6e53ec70c59e1cff33be58d72626baa62; literal in current main cache text
+- src/auto-block-catalog/biome130/underground-civilization-completion.mjs 51453a11fa55d75225ce0ee3abf42694329242cf; literal in current main cache text
+- src/auto-block-catalog/biome130/underground-civilization-details.mjs 7f1dcb98806d8614e8e042221957e834b959051e; literal in current main cache text
+- src/auto-block-catalog/biome130/underground-civilization-foundations.mjs 2da449a092565628a061d9b1659c5c9bb6d1fcfc; literal in current main cache text
+- src/block-packs/pack-2/definitions.mjs f9583417467c991674e5a1bd8c14b9b2816a58f9; literal in current main cache text
+- src/block-packs/pack-2/ground.mjs 6736c73b795e35add7ba66d2283c916b552d6b84; literal in current main cache text
+- src/block-packs/pack-2/infrastructure.mjs 9448bf712a705472ed5328c0c1f65a2b0fa8de72; literal in current main cache text
+- src/block-packs/pack-2/joinery.mjs c0bfb363d1d5661d7e79e5c24db7e6d7b68da958; literal in current main cache text
+- src/block-packs/pack-2/water.mjs 180510e7b603e5daf104963b115895819fd23d39; literal in current main cache text
+- src/branched-cave-world.mjs 61054fa95e6a0665d83af9b1d15e6fc30f62ce71; literal in current main cache text
+- src/fallen-giant.mjs 6d19fda8f54a084db4303207b26f980d2bfd2b1f; literal in current main cache text
+- src/floating-islands/sky-runtime-adapter.mjs bfb423288c7005a87521d4e54a1dd222de150603; literal in current main cache text
+- src/manual-biomes/enchanted-tree-candidates.mjs 69aec88ab0bb50ab4d292707baec214bd46112fb; literal in current main cache text
+- src/manual-biomes/enchanted-tree-footings.mjs 3d278a44070719ac9154d128f271ffa9939baaa5; literal in current main cache text
+- src/manual-biomes/enchanted-tree-overlap.mjs 6677365a7f18c6f7c4de78f5925d07dc68f56aa5; literal in current main cache text
+- src/manual-biomes/enchanted-tree-source-cache.mjs 40470e2e7d1d99d33b6e6557f36b9299a67375a0; literal in current main cache text
+- src/manual-biomes/enchanted-tree-walking-clearance.mjs 209be50e304aab604f20919586e933a3c3c0b8b0; literal in current main cache text
+- src/manual-biomes/mountain-v8-candidate.mjs 40779661000bf00d12090cf1b07daf5e5a74f27d; literal in current main cache text
+- src/manual-biomes/mountain-v8-physical-column.mjs 2827f54e0405bcf9835aad42d8181dc95a7e88cb; literal in current main cache text
+- src/manual-biomes/snowy-s10-single-mesh-scratch-pigment.mjs 03e1241626e703d3e39619db28a31ec35c0856b9; literal in current main cache text
+- src/manual-biomes/snowy-s12-natural-conifer-prototypes.mjs 46045b9036569eb07c3bfa857ce76004de7a43e9; literal in current main cache text
+- src/manual-caves/cave-voxel-world.mjs 4f67cc10aaa5f76c66dbc16f974fca7a59987c2d; literal in current main cache text
+- src/manual-caves/entrance-preflight.mjs 702724cb6ee9d6f41d573069969718188e4c1569; literal in current main cache text
+- src/manual-caves/surface-transition.mjs 569a6f16004446f257f06b856993202249e1c3be; literal in current main cache text
+- src/mobs/age-of-beasts/alpine-candidates.mjs 057a6d87b363bca2bb1e12c6ec7d133c1619b5aa; no literal in inspected cache texts
+- src/mobs/age-of-beasts/catalog-index.mjs 0d9438bb5c70076a1125c2bcf57a5fe39ecdf830; no literal in inspected cache texts
+- src/mobs/age-of-beasts/cave-candidates.mjs 07a599457daee067708f5dc96b5143c56416d3e6; no literal in inspected cache texts
+- src/mobs/age-of-beasts/desert-candidates.mjs 657cd10a091c3ffcd6cd0a28f279b493f23dcf09; no literal in inspected cache texts
+- src/mobs/age-of-beasts/forest-candidates.mjs b5494285d76169f780b7700937ce7ca16c2a3327; no literal in inspected cache texts
+- src/mobs/age-of-beasts/plains-candidates.mjs f78b7efa12bd38f089ac58b8b695b9d4b04942fd; no literal in inspected cache texts
+- src/mobs/age-of-beasts/roster-contract.mjs 8630550a54c4bc81888d07fd9d2975e0fd04ac04; no literal in inspected cache texts
+- src/mobs/age-of-beasts/snow-candidates.mjs b0db5bad8e7ca18f90aa2b3e837fde46b5b0ae4b; no literal in inspected cache texts
+- src/pack2-world.mjs cfa7093e44c6cc56b5781a90619f41b5b71e6a49; literal in current main cache text
+- src/physics.mjs 5c925f70540374b6f5e0125823d9d7fa9d7f08bd; literal in current main cache text
+- src/pilgrim-court-sites.mjs 9319d7e5eec1951af93f5de1a795df5365821f13; literal in current main cache text
+- src/rotunda-approach-stones.mjs 926355eb8f536f4ce8c75835eb33da73b79ec6c7; literal in current main cache text
+- src/seeds.mjs d91343ebc7f87bd0a8cd28db5bad70579a99e328; literal in current main cache text
+- src/south-gallery-cave.mjs 61ac3c59c6fd56ff0106a84e2c3ce71c104dc126; literal in current main cache text
+- src/stone-rotunda.mjs c50a7cdfc85788ea57b9a4f13473645b66b45697; literal in current main cache text
+- src/veilreach/generation.mjs 544c9cbc6dc6c104d32dfb30a15a4b3bfec2e941; literal in current main cache text
+- src/voxel-canopy-gate.mjs 28d80630de00250379008c5a8b642d267450d843; literal in current main cache text
+- src/voxel-forest-twinwood.mjs 213c122d54f27ad5488453bfa1ab04282cd726bb; literal in current main cache text
+- src/voxel-groves.mjs a8057e00129f201066318b6bf3d4d4dafd095c9f; literal in current main cache text
+- src/voxel-pilgrim-court.mjs 2d61269b49b38574b6321f564837955740d1ee14; literal in current main cache text
+- src/voxel-trees.mjs b3bf04c8db67b479cc90292a155f574ef2885315; literal in current main cache text
+- src/west-gallery-world.mjs b074e0caeb916003840c5c3b12a8af884c94e5a1; literal in current main cache text
+- src/world-height-budget.mjs b986c37a0c9047ec8def938e6974ca6c52bdbc07; literal in current main cache text
+- src/world-height-natural-contract.mjs 8c1bb4c68a92ec72c78919a77497d11f2f92b9fb; literal in current main cache text
