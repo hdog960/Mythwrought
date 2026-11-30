@@ -1,0 +1,178 @@
+{
+  "sourceHead": "5add9237640ab970c21054aa1276143c6557847a",
+  "checks": 15801,
+  "schema": {
+    "valid": true,
+    "voxels": 15817,
+    "uniqueCells": 15817,
+    "rooms": 5
+  },
+  "roof": {
+    "originalId": "r2:market-square:snow:large:03",
+    "quotaDelta": 0,
+    "piers": [
+      {
+        "x": 63,
+        "z": 46,
+        "previousDistance": 9
+      },
+      {
+        "x": 14,
+        "z": 47,
+        "previousDistance": 8
+      },
+      {
+        "x": 41,
+        "z": 71,
+        "previousDistance": 8
+      },
+      {
+        "x": 26,
+        "z": 44,
+        "previousDistance": 7
+      },
+      {
+        "x": 31,
+        "z": 11,
+        "previousDistance": 7
+      },
+      {
+        "x": 42,
+        "z": 11,
+        "previousDistance": 7
+      },
+      {
+        "x": 46,
+        "z": 69,
+        "previousDistance": 7
+      },
+      {
+        "x": 54,
+        "z": 11,
+        "previousDistance": 7
+      },
+      {
+        "x": 74,
+        "z": 46,
+        "previousDistance": 7
+      },
+      {
+        "x": 16,
+        "z": 43,
+        "previousDistance": 6
+      },
+      {
+        "x": 18,
+        "z": 49,
+        "previousDistance": 6
+      },
+      {
+        "x": 23,
+        "z": 48,
+        "previousDistance": 6
+      },
+      {
+        "x": 28,
+        "z": 30,
+        "previousDistance": 6
+      },
+      {
+        "x": 36,
+        "z": 12,
+        "previousDistance": 6
+      },
+      {
+        "x": 47,
+        "z": 12,
+        "previousDistance": 6
+      },
+      {
+        "x": 58,
+        "z": 31,
+        "previousDistance": 6
+      },
+      {
+        "x": 59,
+        "z": 13,
+        "previousDistance": 6
+      },
+      {
+        "x": 59,
+        "z": 48,
+        "previousDistance": 6
+      },
+      {
+        "x": 67,
+        "z": 48,
+        "previousDistance": 6
+      },
+      {
+        "x": 77,
+        "z": 43,
+        "previousDistance": 6
+      }
+    ],
+    "addedCells": 80,
+    "priorReachable": 2798,
+    "remainingReachable": 2778,
+    "before": {
+      "positions": 3369,
+      "over5": 239,
+      "max": 9
+    },
+    "after": {
+      "positions": 3369,
+      "over5": 0,
+      "max": 5
+    },
+    "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+    "structuralStrengthQualified": false,
+    "terrainContactQualified": false,
+    "visualQualified": false,
+    "previousStage": {
+      "piers": 16,
+      "after": {
+        "positions": 3369,
+        "over5": 12,
+        "max": 6
+      },
+      "remainingReachable": 2782
+    },
+    "increment": {
+      "piers": [
+        {
+          "x": 59,
+          "z": 13,
+          "previousDistance": 6
+        },
+        {
+          "x": 59,
+          "z": 48,
+          "previousDistance": 6
+        },
+        {
+          "x": 67,
+          "z": 48,
+          "previousDistance": 6
+        },
+        {
+          "x": 77,
+          "z": 43,
+          "previousDistance": 6
+        }
+      ],
+      "addedCells": 16,
+      "before": {
+        "positions": 3369,
+        "over5": 12,
+        "max": 6
+      },
+      "after": {
+        "positions": 3369,
+        "over5": 0,
+        "max": 5
+      }
+    }
+  },
+  "limitations": "actual incremental clearance and final D4 separately gated"
+}
