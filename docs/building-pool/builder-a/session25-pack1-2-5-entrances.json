@@ -1,0 +1,79 @@
+{
+  "session": 25,
+  "source": "d3c9fa8b0bb7222f03c2bbac7fe56ed28009db09",
+  "scope": "Actual Pack1 masonry, Pack2 geometry and Pack5 shop/workshop producers, static paired entrance geometry for unchanged S24 original IDs only",
+  "execution": "Isolated transformed V8 ES module source; exact imports resolved to GitHub blobs; native node:test wrapper not executed",
+  "assertions": 13822,
+  "rows": [
+    {
+      "id": "r2:bakery:mountain:small:01",
+      "oakCells": 1853,
+      "foundationContacts": 589,
+      "wallContacts": 642,
+      "deckWallContacts": 182,
+      "deckSpanCells": 407,
+      "lintelHold": 33,
+      "pack5Placed": 4,
+      "specialist": {
+        "id": "pack5:090",
+        "variant": "ashstone-bake-oven",
+        "at": [
+          10,
+          2,
+          29
+        ],
+        "rotation": 0
+      },
+      "door": {
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.120000000000001,
+        "leaves": 4
+      }
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:02",
+      "oakCells": 4699,
+      "foundationContacts": 1667,
+      "wallContacts": 1290,
+      "deckWallContacts": 368,
+      "deckSpanCells": 1299,
+      "lintelHold": 75,
+      "pack5Placed": 5,
+      "specialist": {
+        "id": "pack5:089",
+        "variant": "alchemists-spiral-stand",
+        "at": [
+          45,
+          2,
+          24
+        ],
+        "rotation": 0
+      },
+      "door": {
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.120000000000001,
+        "leaves": 4
+      }
+    }
+  ],
+  "blobs": {
+    "src/building-pool/builder-a/session24-commerce.mjs": "03007a39a64d395e6b0a8661b5ed526ed23e7558",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/building-pool/builder-a/session12-paired-entrance.mjs": "017cab3989e63c8c93c338488c19ba4033d51f63",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "limitations": "No load certification, native ESM, combined cross-pack collision, runtime doors, actual iPhone, or crafting effects. Specialist approach is a clear adjacent source cell only; no continuous interaction sweep. Other shop furniture orientation remains provisional."
+}
