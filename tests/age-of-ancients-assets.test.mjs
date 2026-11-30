@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import {ancientCatalog} from '../src/age-of-ancients/catalog.mjs';
+import {statueAssets} from '../src/age-of-ancients/statue-assets.mjs';
+function qualifyAssets(catalog,assets){let checks=0,boxes=0,faces=0,cells=0;const ok=(v,m)=>{if(!v)throw Error(m);checks++};const key=(x,y,z)=>x+16*y+256*z;const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+ for(const [name,t] of Object.entries(assets.materials)){ok(t.rgba.length===256,"texture length");for(const c of t.rgba)ok(Number.isInteger(c)&&c>=0&&c<=255,"texture byte");ok(new Set(t.rgba.filter((_,i)=>i%4!==3)).size>3,"texture variation");}
+ for(let i=0;i<catalog.length;i++){const d=catalog[i],a=assets.entries[i],m=new Map(d.microvoxels),seen=new Set(),surface=new Set();ok(a.statueId===d.statueId,"identity");ok(a.dormantEmission===0&&a.awakenedEmission>0,"emission");for(const b of a.collisionBoxes){boxes++;ok(b.every(v=>v>=0&&v<=1&&Number.isInteger(v*16)),"collision bounds");for(let x=b[0]*16;x<b[3]*16;x++)for(let y=b[1]*16;y<b[4]*16;y++)for(let z=b[2]*16;z<b[5]*16;z++){const k=key(x,y,z);ok(m.has(k)&&!seen.has(k),"exact collision coverage");seen.add(k);cells++}}ok(seen.size===m.size,"complete coverage");for(const [x,y,z,side,mat] of a.exposedFaces){faces++;const k=key(x,y,z),tag=k+":"+side;ok(m.get(k)===mat&&Object.hasOwn(assets.materials,mat)&&!surface.has(tag),"face provenance");surface.add(tag);const [dx,dy,dz]=dirs[side],X=x+dx,Y=y+dy,Z=z+dz;ok(X<0||X>15||Y<0||Y>15||Z<0||Z>15||!m.has(key(X,Y,Z)),"no internal face")}for(const [k] of m){const x=k%16,y=(k>>4)%16,z=k>>8;dirs.forEach(([dx,dy,dz],side)=>{const X=x+dx,Y=y+dy,Z=z+dz,exposed=X<0||X>15||Y<0||Y>15||Z<0||Z>15||!m.has(key(X,Y,Z));ok(surface.has(k+":"+side)===exposed,"exact face set")})}}
+ return {checks,boxes,faces,cells,textures:Object.keys(assets.materials).length};
+}
+test('AS1 exact microgeometry collision, face and texture qualification',()=>qualifyAssets(ancientCatalog,statueAssets));

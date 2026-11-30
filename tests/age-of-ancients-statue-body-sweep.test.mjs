@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import {raycastShapes} from '../src/voxel-shape-interactions.mjs';
+import {createCompleteCatalog} from '../src/age-of-ancients/complete-catalog.mjs';
+import {bodyRoute} from '../src/age-of-ancients/shrine-blueprints-03.mjs';
+import {interactionWitness} from '../src/age-of-ancients/statue-interaction.mjs';
+import {worldGeometry} from '../src/age-of-ancients/released-shape-geometry.mjs';
+import {sweepStatueBody} from '../src/age-of-ancients/statue-body-sweep.mjs';
+function qualifyBody(rows,bodyRoute,interactionWitness,worldGeometry,raycastShapes,sweep){let checks=0,body=0,voidRays=0;const ok=(v,m)=>{if(!v)throw Error(m);checks++};for(const row of rows){const {plan,asset}=row,w=interactionWitness(plan,asset,bodyRoute(plan));for(const turn of [0,1,2,3]){const g=worldGeometry(row,turn,[-33,17,49]),shape=g.getShape(...g.statue);for(const a of w.approaches){const start=g.point(a.feet),end=g.point([plan.statue[0]+.5,plan.statue[1],plan.statue[2]+.5]);const hit=sweep(start,end,g.statue,shape);ok(hit!==null&&hit>0&&hit<1,"actual body contact");const before=start.map((v,i)=>v+(end[i]-v)*Math.max(0,hit-.01)),after=start.map((v,i)=>v+(end[i]-v)*Math.min(1,hit+.01));ok(sweep(start,before,g.statue,shape)===null,"clear prefix");ok(sweep(start,after,g.statue,shape)!==null,"blocked extension");ok(sweep(end,end,g.statue,shape)===0,"overlap");body++}const x=g.statue[0]+.02,z=g.statue[2]+.02,eye=[x,g.statue[1]+1.5,z];const only=(a,b,c)=>a===g.statue[0]&&b===g.statue[1]&&c===g.statue[2]?shape:null;ok(raycastShapes(eye,[0,-1,0],only,2)===null,"corner microvoxel void");voidRays++}}return {checks,body,voidRays}}
+test('actual statue body contact, clear prefixes and microvoxel void rays',()=>qualifyBody(createCompleteCatalog(),bodyRoute,interactionWitness,worldGeometry,raycastShapes,sweepStatueBody));
