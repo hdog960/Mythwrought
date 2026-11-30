@@ -13,6 +13,11 @@ const rosterFrostTerritories = new Map([
 ]);
 const templeTerritories = new Map([[-743, [13, 9]], [10301, [12, 10]]]);
 const crownTerritory = [-5, -2];
+const sanctuaryTerritory = [-4, -1];
+const landformTerritories = new Map([
+  [-743, [['Sandstone Arch', 'sandstoneArch', [13, 8]], ['Fallen Stone Giant', 'fallenStoneGiant', [11, 6]]]],
+  [10301, [['Sandstone Arch', 'sandstoneArch', [11, 12]], ['Fallen Stone Giant', 'fallenStoneGiant', [19, 14]]]]
+]);
 export const landmarkAtlasSeeds = [...territories.keys()];
 
 function surveyTerritory(world, [tx, tz], survey, options = {}) {
@@ -37,7 +42,7 @@ const groundStations = route => route.map(point => {
 });
 
 export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
-  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false } = {}) {
+  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false, atlasV6 = false } = {}) {
   const [desert, frost, forest, peaks, caves] = await Promise.all([
     load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
     load('frostbound', 'frostbound/s9-landmark-tiles.mjs'),
@@ -103,6 +108,26 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
       extraCounts.obsidianCrown = discovery.cells.length;
     }
   }
+  if (atlasV6) {
+    for (const [name, countKey, tile] of landformTerritories.get(current.seed)) {
+      const { plan, probes } = surveyTerritory(sources.desert.candidate, tile,
+        desert.surveyDesertDiscoveryTile, { catalog: 'landforms' });
+      assert.equal(plan.name, name);
+      shapes.push(plan);
+      extraPlacements.push({ name, point: plan.origin, tile, probes });
+      extraRoutes.push([name, groundStations(plan.route)]);
+      extraCounts[countKey] = plan.cells.length;
+    }
+    if (current.seed === 10301) {
+      const { family, discovery, probes } = surveyTerritory(sources.mountain.candidate, sanctuaryTerritory,
+        peaks.surveyShatteredPeaksDiscoveryTile, { version: 6 });
+      assert.equal(family, 'The Crystal Sanctuary');
+      shapes.push(discovery);
+      extraPlacements.push({ name: family, point: discovery.origin, tile: sanctuaryTerritory, probes });
+      extraRoutes.push([family, groundStations(discovery.route)]);
+      extraCounts.crystalSanctuary = discovery.cells.length;
+    }
+  }
   const geometry = compositionFeatureCells(shapes, baseline, current, V, H);
   const walk = forest.inspectWildsLandmarkWalk(sources.enchanted.candidate, circle, { centered: true });
   assert.ok(walk);
@@ -122,7 +147,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     cuts, targets,
     features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true,
       ...(frostboundRoster ? { frostboundRoster: true } : {}), ...(expandedAtlas ? { expandedAtlas: true } : {}),
-      ...(newLandmarks ? { newLandmarks: true } : {}), cutCount: cuts.size, ...geometry },
+      ...(newLandmarks ? { newLandmarks: true } : {}), ...(atlasV6 ? { atlasVersion: 6 } : {}), cutCount: cuts.size, ...geometry },
     counts: { twinMaw: sentinel.cells.length, frost: ice.cells.length, runestoneCircle: circle.cells.length,
       [expandedAtlas ? 'echoingHall' : 'brokenStair']: stair.cells.length, chamberSourceCells: sourceCells.size,
       ...(expandedAtlas ? { duneCells } : {}), ...extraCounts },

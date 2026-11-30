@@ -66,3 +66,9 @@ export const newLandmarkCompositionPins = Object.freeze({
   'forgotten-sands': '0742384ef5877f9187f4e1f6fa1786a4f9fd3d69',
   'shattered-peaks': '5881239e1567d5589f9150f7fa4c35960eb05f23'
 });
+
+export const atlasV6CompositionPins = Object.freeze({
+  ...newLandmarkCompositionPins,
+  'forgotten-sands': '3cf82cd153f1aaf330f89ee6aea34026560ed9ab',
+  'shattered-peaks': '3992056b6b493c51f28b6b328cc31c18d58d714b'
+});

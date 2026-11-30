@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { atlasCompositionPins, currentCompositionPins, expandedAtlasCompositionPins, expandedCompositionPins, newLandmarkCompositionPins, physicsCompositionPins, regionalCompositionPins,
+import { atlasCompositionPins, atlasV6CompositionPins, currentCompositionPins, expandedAtlasCompositionPins, expandedCompositionPins, newLandmarkCompositionPins, physicsCompositionPins, regionalCompositionPins,
   rosterAtlasCompositionPins }
   from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
@@ -26,9 +26,10 @@ const caveEditReplay = process.argv.includes('--cave-edit-replay');
 const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const caveTransitReplay = process.argv.includes('--cave-transit-replay');
 const regionalLandmarks = process.argv.includes('--regional-landmarks');
-const landmarkAtlas = process.argv.includes('--landmark-atlas-replay');
-const expandedAtlas = process.argv.includes('--expanded-atlas');
-const newLandmarks = process.argv.includes('--new-landmarks');
+const atlasV6 = process.argv.includes('--atlas-v6');
+const landmarkAtlas = atlasV6 || process.argv.includes('--landmark-atlas-replay');
+const expandedAtlas = atlasV6 || process.argv.includes('--expanded-atlas');
+const newLandmarks = atlasV6 || process.argv.includes('--new-landmarks');
 const frostboundRoster = expandedAtlas || process.argv.includes('--frostbound-roster');
 const candidateGameplay = installedCandidate || wildsScenery || caveEditReplay || process.argv.includes('--candidate-gameplay');
 assert.ok(!surfaceApproachVistas || latestContent, 'Surface approach vistas require the current regional features');
@@ -43,7 +44,7 @@ assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && (!installedC
   'The signed atlas replay uses released Physics and separate landmark fixtures. Use --expanded-atlas for installed replay');
 assert.ok(!frostboundRoster || landmarkAtlas, 'The Frostbound roster replay uses the signed landmark atlas');
 assert.ok(!newLandmarks || expandedAtlas, 'Use --expanded-atlas with the newest landmarks');
-const pins = newLandmarks ? newLandmarkCompositionPins : expandedAtlas ? expandedAtlasCompositionPins :
+const pins = atlasV6 ? atlasV6CompositionPins : newLandmarks ? newLandmarkCompositionPins : expandedAtlas ? expandedAtlasCompositionPins :
   frostboundRoster ? rosterAtlasCompositionPins : landmarkAtlas ? atlasCompositionPins :
   regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
   latestContent ? currentCompositionPins : expandedCompositionPins;
@@ -116,7 +117,7 @@ async function openOrdinaryWorld(seed) {
     legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
   if (latestContent) {
     const content = landmarkAtlas ? await prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
-      { frostboundRoster, expandedAtlas, newLandmarks }) : await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
+      { frostboundRoster, expandedAtlas, newLandmarks, atlasV6 }) : await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
     if (strictCaveResidency) content.features.strictCaveResidency = true;
@@ -152,7 +153,8 @@ async function verifyProfileReplay(seed, fixture, witnesses) {
     assert.ok(candidate.set(...point, before));
     assert.equal(candidate.get(...point), before);
   }
-  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', newLandmarks ? 'world-ascension-new-landmark-replay' :
+  const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', atlasV6 ? 'world-ascension-atlas-v6-replay' :
+    newLandmarks ? 'world-ascension-new-landmark-replay' :
     expandedAtlas ? 'world-ascension-expanded-atlas-replay' : frostboundRoster ? 'world-ascension-atlas-roster-candidate-replay' :
     landmarkAtlas ? 'world-ascension-atlas-candidate-replay' :
     latestContent ? 'world-ascension-current-candidate-replay' : 'world-ascension-candidate-replay');
