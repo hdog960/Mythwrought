@@ -1,5 +1,6 @@
 // Sparse, resumable surveys of the existing mountain source.
 import { surveyBrokenStair } from './shattered-peaks-broken-stair.mjs';
+import { surveyEchoingHall } from './shattered-peaks-echoing-hall.mjs';
 import { surveyFrozenCascade } from './shattered-peaks-frozen-cascade.mjs';
 import { surveyGlassCathedral } from './shattered-peaks-glass-cathedral.mjs';
 import { surveyEmeraldEye } from './shattered-peaks-skywater.mjs';
@@ -16,6 +17,8 @@ const cascade = { name: 'The Frozen Cascade', survey: surveyFrozenCascade,
   variants: [0, 1, 2, 3].map(turn => ({ turn })) };
 const cathedral = { name: 'The Glass Cathedral', survey: surveyGlassCathedral,
   variants: [0, 1, 2, 3].map(turn => ({ turn, span: 6 })) };
+const echoingHall = { name: 'The Echoing Hall', survey: surveyEchoingHall,
+  variants: ['x', 'z'].map(axis => ({ axis })) };
 const variantsPerSite = Math.max(...families.map(recipe => recipe.variants.length));
 const size = 128, margin = 3, width = size - margin * 2, maxProbes = 8192;
 
@@ -27,7 +30,7 @@ function tileHash(seed, tx, tz) {
 
 export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, version = 1 } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78000 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
+      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3, 4].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
       world.edits.size) throw TypeError('Expected an unedited mountain source and bounded tile survey');
   const roll = tileHash(world.seed, tx, tz);
   const identity = [`shattered-peaks-discovery-tile-v${version}`, world.terraceSourceVersion, world.seed, tx, tz].join(':');
@@ -46,7 +49,10 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
     const x = tx * size + margin + index % width, z = tz * size + margin + Math.floor(index / width);
     const region = planMountainSubregionAt(x, z, world.seed);
     const frozen = version >= 2 && (region === 'crown-peaks' || (region === 'broken-ridges' && (roll & 1) === 1));
-    const recipe = version >= 3 && region === 'crystal-escarpments' ? cathedral : frozen ? cascade : byRegion.get(region);
+    let recipe = byRegion.get(region);
+    if (frozen) recipe = cascade;
+    if (version >= 3 && region === 'crystal-escarpments') recipe = cathedral;
+    if (version >= 4 && region === 'broken-ridges' && (roll & 3) === 2) recipe = echoingHall;
     const variant = recipe?.variants[(probe + (roll >>> 13)) % variantsPerSite];
     if (!variant) continue;
     const discovery = recipe.survey(world, { x, z, ...variant });

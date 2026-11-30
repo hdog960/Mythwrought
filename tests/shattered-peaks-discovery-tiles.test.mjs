@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BLOCK } from '../src/voxel.mjs';
+import { BLOCK, worldKey } from '../src/voxel.mjs';
 import { ShatteredPeaksStrataWorld } from '../src/manual-biomes/shattered-peaks-strata.mjs';
 import { surveyShatteredPeaksDiscoveryTile } from '../src/manual-biomes/shattered-peaks-discovery-tiles.mjs';
+import { openEchoingHallWitness, surveyEchoingHall } from '../src/manual-biomes/shattered-peaks-echoing-hall.mjs';
+import { replayShatteredPeaksGroundRoute } from '../src/manual-biomes/shattered-peaks-ground-route.mjs';
 
 function scan(world, tx, tz, limit, version = 1) {
   let cursor = null, probes = 0;
@@ -86,5 +88,48 @@ test('the version 3 atlas finds a cathedral whose passage stays inside its assig
   for (const [x, , z] of [...cells, ...footings, ...route]) {
     assert.equal(Math.floor(x / 128), tx);
     assert.equal(Math.floor(z / 128), tz);
+  }
+});
+
+test('the version 4 atlas adds the Echoing Hall without changing older discovery identities', () => {
+  const older = scan(new ShatteredPeaksStrataWorld(-743), -4, -2, 7);
+  assert.equal(older.family, 'The Broken Stair');
+  for (const [seed, tx, tz, expectedOrigin, probes, cellCount] of [
+    [-743, -4, -2, [-402, 28, -162], 296, 149],
+    [10301, -4, -1, [-391, 61, -54], 424, 153]
+  ]) {
+    const terrain = new ShatteredPeaksStrataWorld(seed);
+    const hall = scan(terrain, tx, tz, 7, 4);
+    assert.equal(hall.family, 'The Echoing Hall');
+    assert.equal(hall.discovery.route.length, 13);
+    assert.deepEqual(hall, scan(new ShatteredPeaksStrataWorld(seed), tx, tz, 64, 4));
+    const { cells, footings, route, crest, origin, axis } = hall.discovery;
+    assert.deepEqual(origin, expectedOrigin);
+    assert.equal(hall.probes, probes);
+    assert.equal(cells.length, cellCount);
+    assert.equal(footings.length, 14);
+    const world = openEchoingHallWitness(terrain, hall.discovery);
+    const stations = route.map(([x, feet, z]) => ({ x, feet, z }));
+    assert.ok(replayShatteredPeaksGroundRoute(world, stations).ok);
+    assert.ok(replayShatteredPeaksGroundRoute(world, stations.toReversed()).ok);
+    const unconnected = new Set(cells.map(([x, y, z]) => worldKey(x, y, z)));
+    assert.equal(unconnected.size, cells.length);
+    const connected = [crest];
+    assert.ok(unconnected.delete(worldKey(...crest)));
+    for (const [x, y, z] of connected)
+      for (const point of [[x-1,y,z],[x+1,y,z],[x,y-1,z],[x,y+1,z],[x,y,z-1],[x,y,z+1]])
+        if (unconnected.delete(worldKey(...point))) connected.push(point);
+    assert.equal(unconnected.size, 0);
+    for (const point of footings) assert.equal(world.get(...point), terrain.get(...point));
+    for (const point of [crest, footings[0], route[0]]) {
+      assert.equal(surveyEchoingHall(terrain, { x: origin[0], z: origin[2], axis,
+        reservedAt: (x, y, z) => worldKey(x, y, z) === worldKey(...point) }), null);
+    }
+    const prior = surveyShatteredPeaksDiscoveryTile(terrain, tx, tz, { version: 3, limit: 1 });
+    assert.throws(() => surveyShatteredPeaksDiscoveryTile(terrain, tx, tz, { version: 4, cursor: prior.cursor }), /Stale/);
+    for (const [x, , z] of [...cells, ...footings, ...route]) {
+      assert.equal(Math.floor(x / 128), tx);
+      assert.equal(Math.floor(z / 128), tz);
+    }
   }
 });
