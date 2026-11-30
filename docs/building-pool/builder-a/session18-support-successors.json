@@ -1,0 +1,84 @@
+{
+  "source": "5b3a83ba811dca05bc2a591b905036aebece0dab",
+  "blobs": {
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "inputs": {
+    "original": "4cf32150c16693346d5a85ce6ba88c9ae0abfb54",
+    "repair": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "reinforce": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "pack4": "867a3962ac88c492b75915839190bdffff0f21a9",
+    "pack5": "b8fdc79863ce37a9340e26dfcd1b5592486a6a4a"
+  },
+  "assertions": 27817,
+  "results": [
+    {
+      "id": "r2:butcher:desert:medium:03",
+      "posts": [],
+      "beforeMax": 6,
+      "afterMax": 6,
+      "beforeBeyondTarget": 7,
+      "afterBeyondTarget": 7
+    },
+    {
+      "id": "r2:bookshop:snow:large:01",
+      "posts": [
+        {
+          "x": 57,
+          "z": 40,
+          "roofElevation": 6
+        },
+        {
+          "x": 60,
+          "z": 44,
+          "roofElevation": 6
+        },
+        {
+          "x": 14,
+          "z": 12,
+          "roofElevation": 6
+        },
+        {
+          "x": 11,
+          "z": 16,
+          "roofElevation": 6
+        },
+        {
+          "x": 60,
+          "z": 36,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 8,
+      "afterMax": 6,
+      "beforeBeyondTarget": 73,
+      "afterBeyondTarget": 1,
+      "metrics": {
+        "id": "r2:bookshop:snow:large:01",
+        "cells": 9932,
+        "walkable": 1590,
+        "rooms": 6,
+        "windows": 36,
+        "doors": 20,
+        "foundation": 2040,
+        "piers": 19
+      },
+      "collision": {
+        "posts": 5,
+        "addedCells": 20,
+        "fixtures": 52,
+        "boxPairs": 10040,
+        "overlaps": []
+      }
+    }
+  ],
+  "limits": "Actual unchanged full oak producer contact reused. Added cells checked against actual prior Pack4/5 fixture shapes. Not structural capacity or live entrance qualification."
+}
