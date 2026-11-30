@@ -1,0 +1,24 @@
+name: UNI S57 focused original-source continuity
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s57-focused-continuity.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: S56 outstanding actual birth and ownership
+        run: node tests/age-of-unification-s56-birth-continuity.mjs
+      - name: S57 original engine private and detached composition
+        if: ${{ !cancelled() }}
+        run: node tests/age-of-unification-s57-engine-continuity.mjs
