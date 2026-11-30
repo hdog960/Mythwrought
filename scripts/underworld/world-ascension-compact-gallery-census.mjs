@@ -27,7 +27,8 @@ const original = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH
 const regional = new FourRegionWorld(seed, fourRegionProfile(seed, M7_ENVIRONMENT_GENERATOR));
 const compareMovement = process.argv.includes('--replay-current-movement');
 const jointProjection = process.argv.includes('--joint-read-only');
-const jointBrowser = process.argv.includes('--joint-webgl2');
+const fullBrowserRoute = process.argv.includes('--joint-full-route-webgl2');
+const jointBrowser = fullBrowserRoute || process.argv.includes('--joint-webgl2');
 assert.ok(!jointBrowser || jointProjection, 'Use --joint-read-only for the combined WebGL2 walk');
 assert.ok(!jointProjection || (physicsRelease && process.env.ASCENSION_SOURCE),
   'Use --physics-release and set ASCENSION_SOURCE to the World Ascension checkpoint');
@@ -115,14 +116,15 @@ if (jointProjection) {
     const { x, feet, z } = result.peak.player;
     const peakStation = stations.findIndex(point => point.x === x - .5 && point.feet === feet && point.z === z - .5);
     assert.ok(peakStation >= 0);
-    const length = 21;
+    const length = fullBrowserRoute ? stations.length : 21;
     const start = Math.max(0, Math.min(peakStation - Math.floor(length / 2), stations.length - length));
     const route = stations.slice(start, start + length);
     assert.equal(route.length, length);
     const walk = await walkReleasedInterlayer({
       root, planner, seed, cuts, route, costs: new Map(buckets.map(row => [row.key, row.faces])),
       limits: GALLERY_CONSTRUCTION_LIMITS, ownerLimit: projection.limit,
-      output: resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-joint-gallery'),
+      output: resolve(process.env.RUNNER_TEMP ?? 'artifacts', fullBrowserRoute ?
+        'world-ascension-joint-gallery-full-route' : 'world-ascension-joint-gallery'),
       viewNames: ['gallery-entry', 'gallery-end', 'gallery-return'],
     });
     assert.ok(walk.ascent.windows > 1 && walk.descent.windows > 1);
