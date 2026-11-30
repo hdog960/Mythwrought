@@ -89,7 +89,7 @@ function* editSnapshot(world,x,z){
 // One proxy column samples one actual physical column. Use every occupied
 // layer and material along that column, so cliffs, undercuts and strata are
 // sourced from voxels. Grid footprints still simplify horizontal detail.
-function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling}={}){
+export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
