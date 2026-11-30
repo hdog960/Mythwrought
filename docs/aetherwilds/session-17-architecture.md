@@ -1,0 +1,2 @@
+# Session17 architecture expansion
+{"checks":112,"cells":49557,"walk":14642,"aerial":6,"report":{"total":210,"unique":210,"duplicates":[]}}. 36 new surface/island blueprints including six compact lookouts, distinct courtyard, conservatory, apothecary, guildhall and posthouse layouts. Full D4 occupancy audit of current 210 ordinary/special building blueprints. Ground-floor graph and foundation connectivity only, no live functionality, all-roof physics, placement or collision qualification. Transformed V8.
