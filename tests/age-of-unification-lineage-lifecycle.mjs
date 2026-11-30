@@ -1,0 +1,20 @@
+import {createWorldLifecycleCoordinator} from '../src/age-of-integration/canonical-world-lifecycle.mjs';
+let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+const a={worldId:'w',profileId:'p',generation:'a'},b={...a,generation:'b'};
+let scope=a,reason='lineage-unregistered',decision={previousGeneration:null,expectedRevision:0},activation=true,successor=true,alive=true,wait=null,opens=0,closes=0,mobs=0,initializes=0,activates=0,requests=[];
+const openWorld=async({ports})=>{opens++;let closed=false;return {host:{scope:ports.base.scope},isCurrent:()=>!closed&&ports.lease(ports.base.scope),transactions:{async read(){return reason==='ok'?{ok:true,revision:7}:{ok:false,reason};},async activateLineage(q){activates++;requests.push(q);if(activation)reason=successor?'ok':'missing-profile';return {ok:activation};},async initialize(){initializes++;reason='ok';return {ok:true};}},async close(){if(!closed){closed=true;closes++;}}};};
+const ports={openWorld,openMob:async()=>{mobs++;return {dispose(){}};},readScope:()=>scope,verifyWorld:()=>alive,makePorts:s=>({base:{scope:s},lease:()=>true}),makeMobOptions:()=>({allowWrites:()=>true}),makeHealthAuthority:()=>({makeRequest:()=>null,makeBookkeeping:()=>null,verifyMount:()=>true}),authorizeLineageActivation:async facts=>{eq(facts.scope,scope);if(wait)await wait;return decision;}};
+const life=createWorldLifecycleCoordinator(ports);
+eq((await life.replace(a)).ok,true);eq(requests[0],decision);eq(initializes,0);eq(mobs,1);
+scope=b;reason='lineage-inactive';decision={previousGeneration:'a',expectedRevision:7};eq((await life.replace(b)).ok,true);eq(requests[1],decision);eq(initializes,0);eq(mobs,2);eq(closes,1);
+await life.close();eq(closes,2);
+async function denied(r,d,want){reason=r;decision=d;const l=createWorldLifecycleCoordinator(ports),old=activates;eq((await l.replace(scope)).reason,want);eq(activates,old);eq(l.get(),null);await l.close();}
+await denied('lineage-inactive',{previousGeneration:null,expectedRevision:0},'lineage-authorization-required');
+await denied('lineage-unregistered',{previousGeneration:'a',expectedRevision:0},'lineage-authorization-required');
+await denied('lineage-inactive',{previousGeneration:'a',expectedRevision:-1},'lineage-authorization-required');
+await denied('lineage-inactive',{previousGeneration:'a',expectedRevision:7,extra:true},'lineage-authorization-required');
+reason='lineage-inactive';decision={previousGeneration:'a',expectedRevision:7};activation=false;const refused=createWorldLifecycleCoordinator(ports);eq((await refused.replace(b)).reason,'lineage-activation-denied');await refused.close();activation=true;
+reason='lineage-inactive';successor=false;const missing=createWorldLifecycleCoordinator(ports);eq((await missing.replace(b)).reason,'lineage-successor-unavailable');eq(initializes,0);await missing.close();
+reason='lineage-unregistered';decision={previousGeneration:null,expectedRevision:0};const fresh=createWorldLifecycleCoordinator(ports);eq((await fresh.replace(b)).ok,true);eq(initializes,1);await fresh.close();successor=true;
+reason='lineage-inactive';decision={previousGeneration:'a',expectedRevision:7};let release;wait=new Promise(r=>release=r);const race=createWorldLifecycleCoordinator(ports),old=activates;const pending=race.replace(b);for(let i=0;i<12;i++)await Promise.resolve();alive=false;release();wait=null;eq((await pending).reason,'stale-world');eq(activates,old);await race.close();eq(initializes,1);
+console.log('AU2 lifecycle lineage assertions:',n);
