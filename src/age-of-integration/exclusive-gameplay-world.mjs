@@ -45,7 +45,8 @@ export async function openExclusiveGameplayWorld({locks,indexedDB,ports}={}){
     mount=createGuardedGameplayHost({...ports,...roster,lease});
     tx=await mount.open(indexedDB);
     if(!current())throw Error('Owner lease lost during open');
-    const transactions=Object.freeze(Object.fromEntries(methods.map(method=>[method,(...args)=>dispatch(method,args)])));
+    const exposed=typeof tx.activateLineage==='function'?[...methods,'activateLineage']:methods;
+    const transactions=Object.freeze(Object.fromEntries(exposed.map(method=>[method,(...args)=>dispatch(method,args)])));
     resolveReady(Object.freeze({host:mount.host,transactions,isCurrent:current,close}));
     await hold;
    }finally{held=false;mount?.retire();tx?.close();}

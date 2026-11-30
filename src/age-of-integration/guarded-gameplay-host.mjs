@@ -5,9 +5,10 @@ import {createUnifiedPendingGuard} from './unified-pending-guard.mjs';
 import {religionPendingPlans} from '../age-of-divinity/pending-plans.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x);
 const pending=s=>[s.healthPending,s.adventure?.pendingTrade,s.divinityPending].filter(x=>x!=null).length;
-export function createGuardedGameplayHost({base,lease,verifyAllWriters,routes,health,adventure,divinity,rosterOwner=null,rosterRoutes=[]}={}){
+export function createGuardedGameplayHost({base,lease,verifyAllWriters,routes,health,adventure,divinity,rosterOwner=null,rosterRoutes=[],lineage=undefined}={}){
  if(!base||!['worldId','profileId','generation'].every(k=>id(base.scope?.[k]))||Object.keys(base.scope).length!==3||
  ![base.readContext,base.canInitialize,base.validateState,lease,verifyAllWriters,health?.authorizeReserve,health?.authorizeClear,adventure?.authorize,adventure?.route,adventure?.headroom,divinity?.authorize,divinity?.headroom].every(f=>typeof f==='function')||!divinity.owner||!Array.isArray(routes)||!routes.length)throw Error('Missing canonical owner ports');
+ if(lineage!==undefined&&(!lineage||typeof lineage.keyRange?.bound!=='function'||typeof lineage.authorize!=='function'))throw Error('Missing lineage authority');
  const scope=Object.freeze({...base.scope}),routeMap=new Map();
  for(const entry of routes){if(!id(entry?.source)||typeof entry.plan!=='function'||routeMap.has(entry.source)||['health:reserve','health:clear'].includes(entry.source))throw Error('Invalid or duplicate route');routeMap.set(entry.source,entry.plan);}
  if(rosterOwner!==null&&(!['guard','isCurrent','readRoster','validateRoster','migrationPlan'].every(k=>typeof rosterOwner[k]==='function')||!Array.isArray(rosterRoutes)||new Set(rosterRoutes).size!==rosterRoutes.length||rosterRoutes.some(s=>!routeMap.has(s)||s==='mob:adopt-legacy-roster')||routeMap.has('mob:adopt-legacy-roster')))throw Error('Invalid roster owner routes');
@@ -24,5 +25,5 @@ export function createGuardedGameplayHost({base,lease,verifyAllWriters,routes,he
  plan:(q,raw)=>{if(!current())return null;const p=healthHost.plan(q,raw);return current()?p:null;},
  commitGuard:(before,after,q)=>{try{return current()&&guard(before,after,q)===true&&(rosterOwner===null||((rosterOwner.readRoster(JSON.parse(before).state)===rosterOwner.readRoster(JSON.parse(after).state)||permittedRosterRoutes.has(q?.source))&&rosterOwner.guard(before,after,q)===true))&&current();}catch{return false;}},
  ...(base.receiptConsumers===undefined?{}:{receiptConsumers:Object.freeze([...base.receiptConsumers]),verifyAcknowledgment:(a,raw)=>current()&&base.verifyAcknowledgment?.(a,raw)===true&&current()})});
- return Object.freeze({host,isCurrent:current,retire(){retired=true;},async open(indexedDB){if(!current())throw Error('Owner lease unavailable');const tx=await openGameplayTransactions({...host,indexedDB});if(!current()){tx.close();throw Error('Owner lease lost');}return tx;}});
+ return Object.freeze({host,isCurrent:current,retire(){retired=true;},async open(indexedDB){if(!current())throw Error('Owner lease unavailable');const tx=await openGameplayTransactions({...host,indexedDB,...(lineage===undefined?{}:{lineage:{keyRange:lineage.keyRange,authorize:facts=>current()&&lineage.authorize(facts)===true&&current()}})});if(!current()){tx.close();throw Error('Owner lease lost');}return tx;}});
 }
