@@ -1,4 +1,4 @@
-name: Veilreach player-centered contour allocation trial
+name: Veilreach surface-band representation trial
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 80fdd8b3666596f9d84bd298527d578ca920ce44
+          ref: 8ea4ffa5035962cb3c684311b3e5332535288d2a
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -19,10 +19,10 @@ jobs:
       - name: Affected native geometry, original contour and seams
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 80fdd8b3666596f9d84bd298527d578ca920ce44
+          test "$(git rev-parse HEAD)" = 8ea4ffa5035962cb3c684311b3e5332535288d2a
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
-          node --test tests/veilreach-near-field.test.mjs tests/veilreach-mixed-seams.test.mjs tests/veilreach.test.mjs | tee artifacts/geometry-native.txt
+          node --test tests/veilreach-surface-band.test.mjs tests/veilreach-near-field.test.mjs tests/veilreach.test.mjs | tee artifacts/geometry-native.txt
       - name: Candidate-only fixed-anchor surface evidence
         if: ${{ !cancelled() }}
         run: |
@@ -31,5 +31,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-player-contour-trial
+          name: veilreach-surface-band-trial
           path: artifacts/
