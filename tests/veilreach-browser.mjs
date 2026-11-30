@@ -202,19 +202,57 @@ try{
   const target=()=>page.evaluate(()=>window.__mythwroughtTest.heightTarget());
   const chooseTarget=async(placing,excluded=null)=>{
     const {x,y,z}=(await flight()).position;
+    const tried=[];
+    const eligible=result=>placing
+      ?result.canPlace&&result.adjacent[1]>100&&result.adjacent.join(',')!==excluded.join(',')
+      :result.canMine&&result.hit[1]>100&&Math.hypot(result.hit[0]+.5-x,result.hit[2]+.5-z)>1.1;
+    // Preserve the historical rays first and record why each is rejected.
     for(const [dx,dz] of [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]){
       const tx=Math.floor(x)+dx,tz=Math.floor(z)+dz;
       const floor=terrain.topAt(tx,tz)??Math.floor(y)-1;
       for(const ty of [floor,floor-1,floor+1]){
         await aim(tx,ty,tz);
         const result=await target();
-        if(placing&&result.canPlace&&result.adjacent[1]>100&&
-          result.adjacent.join(',')!==excluded.join(','))return result;
-        if(!placing&&result.canMine&&result.hit[1]>100&&
-          Math.hypot(result.hit[0]+.5-x,result.hit[2]+.5-z)>1.1)return result;
+        tried.push({aim:[tx,ty,tz],hit:result.hit,adjacent:result.adjacent,reason:result.reason,distance:result.distance});
+        if(eligible(result)){
+          accept(placing?'placementTarget':'miningTarget',{mode:'historical-rays',position:{x,y,z},attempts:tried,selected:result});
+          return result;
+        }
       }
     }
-    throw Error('No reachable '+(placing?'placement':'mining')+' target at current stance');
+    // A continuous landing can stop beside a ravine, tree, or cliff.
+    // Search actual exposed physical cells without moving the player or
+    // widening interaction reach. Actions still use normal touch controls.
+    const search=await page.evaluate(({placing,excluded})=>{
+      const game=window.__mythwroughtTest,p=game.flightInfo().position;
+      const eye=[p.x,p.y+1.55,p.z],candidates=[],seen=[];
+      const faces=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+      for(let x=Math.floor(eye[0])-6;x<=Math.floor(eye[0])+6;x++)
+        for(let z=Math.floor(eye[2])-6;z<=Math.floor(eye[2])+6;z++)
+          for(let y=Math.max(101,Math.floor(eye[1])-6);y<=Math.floor(eye[1])+6;y++){
+            const d=Math.hypot(x+.5-eye[0],y+.5-eye[1],z+.5-eye[2]);
+            if(d>6||!game.block(x,y,z))continue;
+            if(!faces.some(([dx,dy,dz])=>game.block(x+dx,y+dy,z+dz)===0))continue;
+            candidates.push({cell:[x,y,z],d});
+          }
+      candidates.sort((a,b)=>a.d-b.d||a.cell[1]-b.cell[1]||a.cell[0]-b.cell[0]||a.cell[2]-b.cell[2]);
+      const limit=192;
+      let selected=null;
+      for(const {cell} of candidates.slice(0,limit)){
+        game.aimAt(...cell);
+        const r=game.heightTarget();
+        seen.push({aim:cell,hit:r.hit,adjacent:r.adjacent,reason:r.reason,distance:r.distance});
+        if(placing?r.canPlace&&r.adjacent[1]>100&&r.adjacent.join(',')!==excluded.join(',')
+          :r.canMine&&r.hit[1]>100&&Math.hypot(r.hit[0]+.5-p.x,r.hit[2]+.5-p.z)>1.1){
+          selected=r;break;
+        }
+      }
+      return {position:p,exposedCandidates:candidates.length,limit,attempts:seen,selected};
+    },{placing,excluded});
+    accept(placing?'placementTarget':'miningTarget',{mode:'physical-exposed-search',position:{x,y,z},historicalAttempts:tried,...search});
+    if(search.selected)return search.selected;
+    await shot(placing?'target-failure-place.png':'target-failure-mine.png');
+    throw Error('No reachable '+(placing?'placement':'mining')+' target at current stance after bounded actual ray search');
   };
   const before=await chooseTarget(false);
   await page.locator('#dig').tap();
