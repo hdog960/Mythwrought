@@ -1,4 +1,4 @@
-name: Veilreach direct near replacement qualification
+name: Veilreach S26 exact geometry optimization
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,12 +11,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 75f532791917c3272e36826576e28e5c2c684ccc
+          ref: 67b02af17629ddf69f66322ea8a79da459f9529a
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: f9d3da14dd11608bab83b7ca312cf3db68c5e06c
           path: .veilreach-v4-reference
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a6f15043058c7f7b5971fe925087a2af9aa222d2
+          path: .veilreach-s26-reference
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -24,16 +29,17 @@ jobs:
       - name: Exact candidate and protected reference; new paired geometry only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 75f532791917c3272e36826576e28e5c2c684ccc
-          test "$(git hash-object src/veilreach/distance.mjs)" = c625c946187ae63b9e16df843292b552cb82cef7
-          test "$(git hash-object tests/veilreach-surface-band.test.mjs)" = d2b541cd233ef4ddd85395709ee86f831ca6879d
+          test "$(git rev-parse HEAD)" = 67b02af17629ddf69f66322ea8a79da459f9529a
+          test "$(git hash-object src/veilreach/distance.mjs)" = 1b8d6cead8d9ffc41922659271247990a6297970
+          test "$(git hash-object tests/veilreach-surface-band.test.mjs)" = 47448af81a3b48d8717809654fb1e89e29923221
           test "$(git -C .veilreach-v4-reference rev-parse HEAD)" = f9d3da14dd11608bab83b7ca312cf3db68c5e06c
+          test "$(git -C .veilreach-s26-reference rev-parse HEAD)" = a6f15043058c7f7b5971fe925087a2af9aa222d2
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
           node --check tests/veilreach-surface-band.test.mjs
-          VEILREACH_V4_ROOT="$PWD/.veilreach-v4-reference" node --test --test-name-pattern='direct near admission' tests/veilreach-surface-band.test.mjs | tee artifacts/direct-paired-native.txt
+          VEILREACH_V4_ROOT="$PWD/.veilreach-v4-reference" VEILREACH_S26_ROOT="$PWD/.veilreach-s26-reference" node --test --test-name-pattern='optimized S26|optimized mesh exact' tests/veilreach-surface-band.test.mjs | tee artifacts/optimized-parity-native.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-direct-near-paired-geometry
+          name: veilreach-s26-optimized-paired-geometry
           path: artifacts/
