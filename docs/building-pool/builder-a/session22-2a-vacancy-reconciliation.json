@@ -1,0 +1,125 @@
+{
+  "scope": "2A original source manifest reconciliation, candidate shortlist, not complete 3030-catalog census or future reservations",
+  "source": "8105f97d6290d7943ccf551f587b6acef7b1ec58",
+  "allocationRule": "(variation-1+biomeOffset+sizeOffset)%4=0",
+  "protected2A": {
+    "pr": 179,
+    "head": "abbd43a896406c83521963a0438ae2860c196e77",
+    "catalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "manifest": "818b99c52864348b0f3d7064f86a609fc3f4256e",
+    "exactMatchingAuthoredIds": 128
+  },
+  "stagedWaves": [
+    {
+      "pr": 293,
+      "head": "a8d6395ea14fd7b84fb0e6032566bf7b1741c997",
+      "blob": "64dcbad575e7dea9f46cf8099bf94a5624ae36be",
+      "count": 10
+    },
+    {
+      "pr": 302,
+      "head": "0545db3342e2aadd6920030edc1584c885ab0ced",
+      "blob": "ba38b784854775d2d21904cdf4a56b132c185077",
+      "count": 9
+    },
+    {
+      "pr": 308,
+      "head": "128b3d0902e7a2e4a27e0daac272b87621e6b88d",
+      "blob": "e63555c2af6c5a450b8289558c68f8d4c273aeb5",
+      "count": 12
+    },
+    {
+      "pr": 310,
+      "head": "a7830e87bd760d03d2bf7088355477118e8734bc",
+      "blob": "ab9627daac004222152abdf1e659972cf4f51aca",
+      "count": 12
+    },
+    {
+      "pr": 314,
+      "head": "c626cc54419db7866fe410d2481fda293aed6dd8",
+      "blob": "541a0d0a9e8287b26761a497d68b6f86d1ae8497",
+      "count": 12
+    },
+    {
+      "pr": 323,
+      "head": "a931b52b54132d1919f61fd1b502ac297574efcc",
+      "blob": "81cae4e1fe7b6b58c2c72425617325cfc938cdc4",
+      "count": 12
+    },
+    {
+      "pr": 325,
+      "head": "cc619e068317342f54221ffc70737520e822b414",
+      "blob": "6d1112dcae509cb14498420a1d679f001d0e6f97",
+      "count": 12
+    }
+  ],
+  "additionalProtected": {
+    "pr": 239,
+    "head": "8ae3dc24bee7dfa265f681185d33fd3c99c19f66",
+    "blob": "7d3d3523642e8372aebca7eecef6506d86b52b0d",
+    "count": 12,
+    "excludedFromInitialShortlist": [
+      "r2:pet-shop:enchanted-forest:large:04",
+      "r2:potion-shop:mountain:medium:04"
+    ]
+  },
+  "handoff": {
+    "pr": 305,
+    "head": "61b4a460091e151fd5dcced8968b99dda4085fd7",
+    "blob": "982f6c739f0537ce01116a542a32db6193d332a8",
+    "scope": "128 historical + waves1/2"
+  },
+  "initialVisiblePotential": 51,
+  "newlyAuthored": "r2:general-store:temperate:large:03",
+  "remainingCandidateShortlist": [
+    "r2:general-store:desert:medium:03",
+    "r2:general-store:enchanted-forest:large:04",
+    "r2:general-store:mountain:medium:04",
+    "r2:general-store:mountain:large:03",
+    "r2:pet-shop:temperate:medium:04",
+    "r2:pet-shop:desert:small:04",
+    "r2:pet-shop:desert:medium:03",
+    "r2:pet-shop:snow:small:03",
+    "r2:pet-shop:enchanted-forest:small:02",
+    "r2:pet-shop:enchanted-forest:medium:01",
+    "r2:pet-shop:mountain:medium:04",
+    "r2:magic-shop:temperate:medium:04",
+    "r2:magic-shop:temperate:large:03",
+    "r2:magic-shop:desert:small:04",
+    "r2:magic-shop:snow:small:03",
+    "r2:magic-shop:snow:medium:02",
+    "r2:magic-shop:enchanted-forest:small:02",
+    "r2:magic-shop:enchanted-forest:medium:05",
+    "r2:magic-shop:enchanted-forest:large:04",
+    "r2:magic-shop:mountain:small:01",
+    "r2:magic-shop:mountain:medium:04",
+    "r2:potion-shop:temperate:small:01",
+    "r2:potion-shop:temperate:medium:04",
+    "r2:potion-shop:desert:small:04",
+    "r2:potion-shop:desert:medium:03",
+    "r2:potion-shop:desert:large:02",
+    "r2:potion-shop:snow:small:03",
+    "r2:potion-shop:snow:medium:02",
+    "r2:potion-shop:snow:large:01",
+    "r2:potion-shop:enchanted-forest:small:02",
+    "r2:potion-shop:enchanted-forest:medium:01",
+    "r2:potion-shop:enchanted-forest:large:04",
+    "r2:bakery:temperate:small:01",
+    "r2:bakery:temperate:medium:04",
+    "r2:bakery:temperate:large:03",
+    "r2:bakery:desert:small:04",
+    "r2:bakery:desert:large:02",
+    "r2:bakery:snow:small:03",
+    "r2:bakery:snow:medium:02",
+    "r2:bakery:enchanted-forest:small:02",
+    "r2:bakery:enchanted-forest:large:04",
+    "r2:bakery:mountain:small:01",
+    "r2:bakery:mountain:small:05",
+    "r2:bakery:mountain:medium:04",
+    "r2:bakery:mountain:large:03",
+    "r2:bank:temperate:small:01",
+    "r2:bank:snow:medium:02",
+    "r2:bank:snow:large:01"
+  ],
+  "limitations": "Exact relevant source catalog and known staged specs, visible claims checked at intake; revalidate current descendant work and any additional protected source before each actual reservation. Unpublished outgoing cessation unverified. Do not infer full allocation vacancy or accepted count."
+}
