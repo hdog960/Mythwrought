@@ -1,5 +1,6 @@
 // Sparse, resumable surveys of the existing mountain source.
 import { surveyBrokenStair } from './shattered-peaks-broken-stair.mjs';
+import { surveyCrystalSanctuary } from './shattered-peaks-crystal-sanctuary.mjs';
 import { surveyEchoingHall } from './shattered-peaks-echoing-hall.mjs';
 import { surveyFrozenCascade } from './shattered-peaks-frozen-cascade.mjs';
 import { surveyGlassCathedral } from './shattered-peaks-glass-cathedral.mjs';
@@ -22,6 +23,8 @@ const echoingHall = { name: 'The Echoing Hall', survey: surveyEchoingHall,
   variants: ['x', 'z'].map(axis => ({ axis })) };
 const obsidianCrown = { name: 'The Obsidian Crown', survey: surveyObsidianCrown,
   variants: ['x', 'z'].map(axis => ({ axis })) };
+const crystalSanctuary = { name: 'The Crystal Sanctuary', survey: surveyCrystalSanctuary,
+  variants: ['x', 'z'].map(axis => ({ axis })) };
 const variantsPerSite = Math.max(...families.map(recipe => recipe.variants.length));
 const size = 128, margin = 3, width = size - margin * 2, maxProbes = 8192;
 
@@ -33,7 +36,7 @@ function tileHash(seed, tx, tz) {
 
 export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, version = 1 } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78000 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3, 4, 5].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
+      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3, 4, 5, 6].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
       world.edits.size) throw TypeError('Expected an unedited mountain source and bounded tile survey');
   const roll = tileHash(world.seed, tx, tz);
   const identity = [`shattered-peaks-discovery-tile-v${version}`, world.terraceSourceVersion, world.seed, tx, tz].join(':');
@@ -45,6 +48,7 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
   if (!assigned) return { state: 'empty', identity, probes: 0, cursor: null };
   const end = Math.min(start + limit, maxProbes);
   const crownTerritory = version >= 5 && (roll & 7) === 7;
+  const sanctuaryTerritory = version >= 6 && (roll & 7) === 2;
   const inside = (x, z) => Math.floor(x / size) === tx && Math.floor(z / size) === tz;
   for (let probe = start; probe < end; probe++) {
     const slot = Math.floor(probe / variantsPerSite);
@@ -58,6 +62,7 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
     if (version >= 3 && region === 'crystal-escarpments') recipe = cathedral;
     if (version >= 4 && region === 'broken-ridges' && (roll & 3) === 2) recipe = echoingHall;
     if (crownTerritory) recipe = region === 'crown-peaks' ? obsidianCrown : undefined;
+    if (sanctuaryTerritory) recipe = region === 'crystal-escarpments' ? crystalSanctuary : undefined;
     const variant = recipe?.variants[(probe + (roll >>> 13)) % variantsPerSite];
     if (!variant) continue;
     const discovery = recipe.survey(world, { x, z, ...variant });
