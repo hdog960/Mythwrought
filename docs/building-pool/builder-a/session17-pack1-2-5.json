@@ -1,0 +1,199 @@
+{
+  "source": "7dbd0d3d8c9dc4475e72e2e4dff3e591035d4bbb",
+  "blobs": {
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+  },
+  "assertions": 15450,
+  "results": [
+    {
+      "deck": {
+        "id": "r2:market-square:mountain:medium:04",
+        "oakCells": 3923,
+        "actualBoxes": 3923,
+        "floorContacts": 1317,
+        "wallContacts": 1250,
+        "deckWallContacts": 339,
+        "deckSpanCells": 978,
+        "windowOrDoorLintelSpan": 39
+      },
+      "fixture": {
+        "id": "r2:market-square:mountain:medium:04",
+        "pack2Cells": 2606,
+        "pack2Boxes": 2606,
+        "floors": 1317,
+        "walls": 1289,
+        "pack5Requested": 3,
+        "pack5Placed": 3,
+        "choices": [
+          {
+            "at": [
+              18,
+              2,
+              10
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                18,
+                2,
+                10
+              ]
+            ]
+          },
+          {
+            "at": [
+              8,
+              2,
+              13
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                8,
+                2,
+                13
+              ]
+            ]
+          },
+          {
+            "at": [
+              60,
+              2,
+              34
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                60,
+                2,
+                34
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      }
+    },
+    {
+      "deck": {
+        "id": "r2:jeweler:enchanted-forest:medium:01",
+        "oakCells": 3416,
+        "actualBoxes": 3416,
+        "floorContacts": 1152,
+        "wallContacts": 1068,
+        "deckWallContacts": 296,
+        "deckSpanCells": 856,
+        "windowOrDoorLintelSpan": 44
+      },
+      "fixture": {
+        "id": "r2:jeweler:enchanted-forest:medium:01",
+        "pack2Cells": 2264,
+        "pack2Boxes": 2264,
+        "floors": 1152,
+        "walls": 1112,
+        "pack5Requested": 4,
+        "pack5Placed": 4,
+        "choices": [
+          {
+            "at": [
+              14,
+              2,
+              8
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                14,
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              17
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                17
+              ]
+            ]
+          },
+          {
+            "at": [
+              50,
+              2,
+              21
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                50,
+                2,
+                21
+              ]
+            ]
+          },
+          {
+            "at": [
+              41,
+              2,
+              22
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                41,
+                2,
+                22
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      }
+    }
+  ],
+  "limitations": "Actual producer modules executed through transformed V8; isolated fixtures, not simultaneous integrated runtime or native ESM."
+}

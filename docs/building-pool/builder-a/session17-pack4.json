@@ -1,0 +1,883 @@
+{
+  "source": "7dbd0d3d8c9dc4475e72e2e4dff3e591035d4bbb",
+  "blobs": {
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+  },
+  "assertions": 1771,
+  "results": [
+    {
+      "id": "r2:market-square:mountain:medium:04",
+      "placements": 33,
+      "windows": 25,
+      "collisionPairs": 528,
+      "choices": [
+        {
+          "at": [
+            42,
+            2,
+            15
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            12,
+            2,
+            16
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            39,
+            2,
+            16
+          ],
+          "ref": "pack4:059",
+          "id": 172,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            45,
+            2,
+            24
+          ],
+          "ref": "pack4:057",
+          "id": 170,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            24,
+            2,
+            31
+          ],
+          "ref": "pack4:058",
+          "id": 171,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            19,
+            2,
+            32
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            15,
+            2,
+            37
+          ],
+          "ref": "pack4:057",
+          "id": 170,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            61,
+            2,
+            38
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            8,
+            3,
+            5
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            17,
+            3,
+            5
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            22,
+            3,
+            5
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            40,
+            3,
+            6
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            46,
+            3,
+            6
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            4,
+            3,
+            7
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            35,
+            3,
+            8
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            49,
+            3,
+            9
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            4,
+            3,
+            17
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            49,
+            3,
+            19
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            9,
+            3,
+            20
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            19,
+            3,
+            20
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            49,
+            3,
+            24
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            58,
+            3,
+            26
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            46,
+            3,
+            27
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            63,
+            3,
+            29
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            10,
+            3,
+            30
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            30,
+            3,
+            34
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            63,
+            3,
+            36
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            27,
+            3,
+            38
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            10,
+            3,
+            39
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            63,
+            3,
+            41
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            17,
+            3,
+            43
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            24,
+            3,
+            43
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            60,
+            3,
+            44
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        }
+      ]
+    },
+    {
+      "id": "r2:jeweler:enchanted-forest:medium:01",
+      "placements": 38,
+      "windows": 30,
+      "collisionPairs": 703,
+      "choices": [
+        {
+          "at": [
+            36,
+            2,
+            14
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            34,
+            2,
+            16
+          ],
+          "ref": "pack4:059",
+          "id": 172,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            12,
+            2,
+            21
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            10,
+            2,
+            28
+          ],
+          "ref": "pack4:059",
+          "id": 172,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            14,
+            2,
+            33
+          ],
+          "ref": "pack4:057",
+          "id": 170,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            34,
+            2,
+            37
+          ],
+          "ref": "pack4:059",
+          "id": 172,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            40,
+            2,
+            38
+          ],
+          "ref": "pack4:035",
+          "id": 165,
+          "rotation": 0,
+          "kind": "decor",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            48,
+            2,
+            41
+          ],
+          "ref": "pack4:057",
+          "id": 170,
+          "rotation": 0,
+          "kind": "fixture",
+          "orientationStatus": "provisional north"
+        },
+        {
+          "at": [
+            10,
+            3,
+            5
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            15,
+            3,
+            5
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            34,
+            3,
+            8
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            41,
+            3,
+            8
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 0,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            6,
+            3,
+            9
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            18,
+            3,
+            9
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            29,
+            3,
+            10
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            44,
+            3,
+            11
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            6,
+            3,
+            13
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            18,
+            3,
+            13
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            44,
+            3,
+            15
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            52,
+            3,
+            20
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            6,
+            3,
+            23
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            29,
+            3,
+            25
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            32,
+            3,
+            27
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            18,
+            3,
+            29
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            6,
+            3,
+            31
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            37,
+            3,
+            31
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            44,
+            3,
+            31
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            18,
+            3,
+            35
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            6,
+            3,
+            36
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            29,
+            3,
+            37
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            52,
+            3,
+            37
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            10,
+            3,
+            38
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            15,
+            3,
+            38
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            29,
+            3,
+            40
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 3,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            52,
+            3,
+            40
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 1,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            33,
+            3,
+            43
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            41,
+            3,
+            43
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        },
+        {
+          "at": [
+            49,
+            3,
+            43
+          ],
+          "ref": "pack4:030",
+          "id": 159,
+          "rotation": 2,
+          "kind": "window",
+          "orientationStatus": "facade-derived"
+        }
+      ]
+    }
+  ],
+  "limitations": "Actual producer transformed V8, isolated fixture only."
+}
