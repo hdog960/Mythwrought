@@ -1,0 +1,79 @@
+{
+  "sourceParent": "a5a500eeb6ab97ee0689b452ae001d44dac0b706",
+  "protectedRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "reservation": 7268571582,
+  "execution": "isolated transformed V8 source and original schema; not native ESM",
+  "blobs": {
+    "src/building-pool/builder-a/session19-commerce.mjs": "cd32ae37ab4486594c483d6c78f76511205a3b47",
+    "tests/builder-a-session19-commerce.test.mjs": "fb31749adbd47f68a161c4d57b2d68280a73be12",
+    "tests/builder-a-session19-d4.test.mjs": "342b71bed25a3b2036d89266c4063859bcca902e",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/ownership.mjs": "ddce27e813df59341d48bf5fcf0635d7085525f9",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08"
+  },
+  "rows": [
+    {
+      "id": "r2:tailor:mountain:large:03",
+      "cells": 8834,
+      "walkable": 1413,
+      "rooms": 5,
+      "windows": 59,
+      "doors": 16,
+      "foundation": 1814,
+      "piers": 16,
+      "assertions": 15935,
+      "originalSchema": {
+        "valid": true,
+        "voxels": 8834,
+        "uniqueCells": 8834,
+        "rooms": 5
+      }
+    },
+    {
+      "id": "r2:butcher:temperate:large:03",
+      "cells": 10485,
+      "walkable": 1692,
+      "rooms": 5,
+      "windows": 71,
+      "doors": 18,
+      "foundation": 2160,
+      "piers": 17,
+      "assertions": 18929,
+      "originalSchema": {
+        "valid": true,
+        "voxels": 10485,
+        "uniqueCells": 10485,
+        "rooms": 5
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:tailor:mountain:large:03",
+      "b": "r2:market-square:temperate:large:03",
+      "max": 0.3712638446366257
+    },
+    {
+      "a": "r2:tailor:mountain:large:03",
+      "b": "r2:jeweler:snow:large:01",
+      "max": 0.331555950529512
+    },
+    {
+      "a": "r2:butcher:temperate:large:03",
+      "b": "r2:market-square:temperate:large:03",
+      "max": 0.3530178326474623
+    },
+    {
+      "a": "r2:butcher:temperate:large:03",
+      "b": "r2:jeweler:snow:large:01",
+      "max": 0.33362771739130437
+    },
+    {
+      "a": "r2:tailor:mountain:large:03",
+      "b": "r2:butcher:temperate:large:03",
+      "max": 0.3192433761267413
+    }
+  ],
+  "limitations": "D4 vs S19 and mutual only. No physical producer, release or integrated claims."
+}
