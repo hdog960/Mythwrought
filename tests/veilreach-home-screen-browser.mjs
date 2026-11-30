@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {chromium} from 'playwright';
 import {GAME_RELEASE} from '../src/app-update.mjs';
-import {VEILREACH_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/environment-ground.mjs';
 
 assert.ok(process.env.VEILREACH_PREVIOUS_ROOT,'Exact previous app checkout is required');
 const prior=resolve(process.env.VEILREACH_PREVIOUS_ROOT);
@@ -13,15 +13,23 @@ const candidate=process.cwd();
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
-const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2'].includes(priorRelease)?VEILREACH_GENERATOR:M8_MOUNTAIN_GENERATOR;
+const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
+  '20261128-unified-veilreach-v2','20261128-minimap-flight-v1','20261128-physics-v1'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
-let source=prior;
+const scope='/Mythwrought/';
+let source=prior,withholdDistance=false,withheldRequests=0;
 const server=createServer(async(req,res)=>{
   try{
-    const path=new URL(req.url,'http://localhost').pathname;
-    const file=resolve(source,path==='/'?'index.html':'.'+decodeURIComponent(path));
+    const pathname=new URL(req.url,'http://localhost').pathname;
+    if(!pathname.startsWith(scope))return res.writeHead(404).end();
+    const path=decodeURIComponent(pathname.slice(scope.length));
+    if(source===candidate&&withholdDistance&&path==='src/veilreach/distance.mjs'){
+      withheldRequests++;
+      return res.writeHead(404).end();
+    }
+    const file=resolve(source,path||'index.html');
     if(!file.startsWith(source+sep))return res.writeHead(404).end();
     const bytes=await readFile(file);
     res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream',
@@ -29,7 +37,7 @@ const server=createServer(async(req,res)=>{
   }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin='http://127.0.0.1:'+server.address().port;
+const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const context=await browser.newContext({viewport:{width:956,height:440},isMobile:true,hasTouch:true});
@@ -50,7 +58,8 @@ const cacheInventory=release=>page.evaluate(async release=>{
   return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname).sort();
 },release);
 const oldSave=()=>page.evaluate(async()=>{
-  const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+  const storageUrl=new URL('./src/manual-biomes/mountain-v8-isolated-storage.mjs',location.href);
+  const {mountainV8Storage}=await import(storageUrl.href);
   const storage=mountainV8Storage(localStorage),slot='mythwrought-v002-world-2026';
   return [storage.getItem(slot),storage.getItem(slot+'-four-biomes-profile-v1')];
 });
@@ -66,7 +75,7 @@ try{
       return original(a);
     };
   });
-  await page.goto(origin+'/?production-ui=1',{waitUntil:'domcontentloaded'});
+  await page.goto(appUrl,{waitUntil:'domcontentloaded'});
   await settle();
   assert.equal((await state()).generator,priorGenerator);
   assert.equal(await page.evaluate(()=>{
@@ -87,9 +96,31 @@ try{
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
-  // A normal launch boots the old shell first. The game's startup check
-  // requests an update, then the next launch uses the activated worker.
+  // An incomplete atlas package must preserve the previous-good shell.
   source=candidate;
+  withholdDistance=true;
+  await page.reload({waitUntil:'domcontentloaded'});
+  const failureDeadline=Date.now()+120000;
+  while(Date.now()<failureDeadline){
+    const retained=await page.evaluate(async release=>{
+      const worker=await navigator.serviceWorker.getRegistration();
+      return !await caches.has('mythwrought-m5-shell-'+release)&&!worker?.installing&&!worker?.waiting;
+    },GAME_RELEASE);
+    if(withheldRequests&&retained)break;
+    await page.waitForTimeout(450);
+  }
+  assert.ok(withheldRequests>0,'the incomplete renderer package was requested');
+  assert.deepEqual(await cacheInventory(GAME_RELEASE),[]);
+  assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
+  await context.setOffline(true);
+  await reload();
+  assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
+  assert.deepEqual(await oldSave(),saved);
+  console.log('PASS missing renderer dependency preserves the previous offline installation');
+
+  // An ordinary online reopen checks for the complete package on this install.
+  withholdDistance=false;
+  await context.setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
   // A new script byte starts the install while this launch can still render
   // the previous shell. Wait for the candidate cache, then cold-open it.
@@ -144,6 +175,8 @@ try{
   },{generator:VEILREACH_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
+  await page.waitForFunction(()=>+document.querySelector('#scene')?.dataset.veilreachDistanceVertices>0,
+    undefined,{timeout:120000});
   const visible=await page.evaluate(()=>{
     const d=document.querySelector('#scene').dataset;
     return [+d.veilreachDistanceVertices,+d.upperMeshVertices];
@@ -170,7 +203,7 @@ try{
       body:staleBody,contentType:'text/javascript'
     });
   });
-  await mixedPage.goto(origin+'/?production-ui=1',{waitUntil:'domcontentloaded'});
+  await mixedPage.goto(appUrl,{waitUntil:'domcontentloaded'});
   await mixedPage.waitForFunction(()=>+document.querySelector('#scene')?.dataset.loadedChunks>=18,
     undefined,{timeout:120000});
   assert.ok(moduleVersions.length>0&&moduleVersions.every(version=>version===GAME_RELEASE));

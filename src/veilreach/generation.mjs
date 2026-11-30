@@ -6,7 +6,10 @@ import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
 
 export const SKY_REGION_SIZE=768;
 export const SKY_FAMILIES=Object.freeze(['Verdant Crowns','Shatterpeaks','Moonveil Gardens']);
+export const VEILREACH_SOURCE_V1='veilreach-natural-v1';
+export const VEILREACH_SOURCE_V2='veilreach-natural-v2';
 const maxRadius=112;
+const reachV2=192;
 const naturalMinY=30,naturalMaxY=232;
 const air=BLOCK.AIR;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -70,6 +73,33 @@ function makeRegion(seed,rx,rz){
   return Object.freeze(islands);
 }
 
+const landforms=['ridge','mesa','fractured','asymmetric'];
+function makeRegionV2(seed,rx,rz){
+  const start=rx===0&&rz===0;
+  const monumental=!start&&roll(seed,rx,rz,453)<.075;
+  return Object.freeze(makeRegion(seed,rx,rz).map((island,index)=>{
+    const rand=salt=>roll(island.seed,rx,rz,salt);
+    const primary=index===0;
+    const landform=start&&primary?'asymmetric':landforms[Math.floor(rand(461)*landforms.length)];
+    const major=primary&&monumental;
+    let rxExtent=island.rx,rzExtent=island.rz;
+    if(major){
+      rxExtent=108+rand(462)*25;
+      rzExtent=69+rand(463)*34;
+    }else{
+      const scale=primary?(start?1.16:.88+rand(464)*.46):.55+rand(464)*.78;
+      rxExtent*=scale;
+      rzExtent*=scale*(landform==='ridge'?.77:1.05);
+    }
+    const bulk=Math.round(Math.max(6,Math.sqrt(rxExtent*rzExtent)*(.65+rand(465)*.52)+
+      (primary?13:3)));
+    const y=major?Math.max(137,island.y):island.y;
+    const c=Math.abs(Math.cos(island.direction)),s=Math.abs(Math.sin(island.direction));
+    const reach=Math.min(reachV2,1.34*Math.max(rxExtent*c+rzExtent*s,rxExtent*s+rzExtent*c));
+    return Object.freeze({...island,y,rx:rxExtent,rz:rzExtent,bulk,landform,reach,monumental:major});
+  }));
+}
+
 function shape(island,x,z){
   const dx=x+.5-island.x,dz=z+.5-island.z;
   if(Math.abs(dx)>maxRadius||Math.abs(dz)>maxRadius)return null;
@@ -90,7 +120,75 @@ function shape(island,x,z){
   return {island,edge,top,bottom:Math.max(naturalMinY+5,top-depth),u,v,texture:noise(seed,x,z,8,93)};
 }
 
+function shapeV2(island,x,z){
+  const dx=x+.5-island.x,dz=z+.5-island.z;
+  if(Math.max(Math.abs(dx),Math.abs(dz))>island.reach)return null;
+  const c=Math.cos(island.direction),s=Math.sin(island.direction);
+  const u=(dx*c+dz*s)/island.rx,v=(-dx*s+dz*c)/island.rz;
+  if(Math.max(Math.abs(u),Math.abs(v))>1.34)return null;
+  const {seed,landform,family}=island;
+  const drift=(noise(seed,x,z,21,471)-.5)*.25;
+  const folded=v+.16*Math.sin(u*3.8+seed*.000017)+drift;
+  let outline,relief,keel;
+  switch(landform){
+    case 'ridge':
+      outline=1-Math.hypot(u*.91,folded*1.28);
+      relief=21*Math.exp(-folded*folded*8)+u*11-7;
+      keel=.68+.51*Math.exp(-folded*folded*8)*(.71+.29*u);
+      break;
+    case 'mesa':
+      outline=1-Math.pow(Math.pow(u,4)+Math.pow(folded,4),.25);
+      relief=10*Math.tanh((outline-.36)*7)+v*4;
+      keel=.61+.43*Math.exp(-((u+.38)**2+folded**2)*2.9);
+      break;
+    case 'fractured':
+      outline=Math.max(1-Math.hypot((u+.38)/.76,(folded-.11)*1.08),
+        1-Math.hypot((u-.50)/.61,(folded+.14)*1.24));
+      relief=12*Math.tanh(u*3.8)-8*Math.exp(-u*u*36)+v*4;
+      keel=.63+.53*Math.exp(-((u-.38)**2+(folded+.12)**2)*3.5);
+      break;
+    default:
+      outline=1-Math.hypot(u,folded)+.12*Math.sin(Math.atan2(v,u)*3+seed*.000021);
+      relief=13*u-6*v+15*Math.exp(-((u-.36)**2+(v+.20)**2)*4)-4;
+      keel=.60+.62*Math.exp(-((u+.25)**2+(v-.18)**2)*4.1);
+  }
+  const edge=outline+(noise(seed,x,z,12,472)-.5)*.19+(noise(seed,x,z,4,473)-.5)*.085;
+  if(edge<-.055)return null;
+  const scale=clamp(Math.sqrt(island.rx*island.rz)/32,.31,1.72);
+  const detail=(noise(seed,x,z,18,474)-.5)*(family===1?32:23)+(noise(seed,x,z,6,475)-.5)*8;
+  const top=clamp(Math.floor(island.y+(relief+detail)*scale),naturalMinY+12,209);
+  const rim=Math.max(0,edge+.055);
+  const depth=Math.max(2,Math.round(island.bulk*Math.min(1,rim**.63)*keel*
+    (.80+.42*noise(seed,x,z,14,476))));
+  return {island,edge,top,bottom:Math.max(naturalMinY+5,top-depth),u,v,
+    texture:noise(seed,x,z,10,477),folded};
+}
+
+function geologyV2(column,x,y,z){
+  const {island,top,bottom,u,v,edge,folded,texture}=column;
+  const {seed,family,landform}=island;
+  const below=top-y;
+  if(y<bottom||below<0)return air;
+  if(below>1&&edge<.11&&edge+.054*Math.sin(below*.45+v*12-u*4)<-.045)return air;
+  if(below>3&&y>bottom+1&&(landform==='fractured'||landform==='ridge')&&
+    Math.abs(folded+.10*Math.sin(u*5))<.105&&Math.abs(below-12-6*Math.sin(u*4))<2.6)return air;
+  if(below===0){
+    if(edge<.06||family===1&&texture>.59)
+      return family===1?texture>.80?G.scree:G.gneiss:BLOCK.STONE;
+    if(family===2)return texture<.47?G.woodlandLoam:G.woodlandMoss;
+    return family===1&&texture>.42?G.slate:BLOCK.GRASS;
+  }
+  if(below<2+Math.floor(texture*2)&&edge>.09)return family===2?G.woodlandPeat:BLOCK.DIRT;
+  const seam=below+Math.floor(u*9+folded*6+texture*5);
+  if(below>6&&Math.abs(seam%19)<2&&roll(seed^Math.imul(y,8761),x,z,480)>.969)
+    return family===2?BLOCK.CRYSTAL:BLOCK.ORE;
+  if(y<=bottom+2||below>9&&Math.abs(seam%13)<2)return BLOCK.DEEPSTONE;
+  if(family===1||family===2&&texture<.38)return Math.abs(seam%7)<4?G.slate:G.gneiss;
+  return BLOCK.STONE;
+}
+
 function geology(column,x,y,z){
+  if(column.island.landform)return geologyV2(column,x,y,z);
   const {island,edge,top,bottom,u,v,texture}=column;
   if(y>top||y<bottom)return air;
   const below=top-y;
@@ -116,14 +214,19 @@ function geology(column,x,y,z){
   return BLOCK.STONE;
 }
 
-export function createSkylands(seed){
+export function createSkylands(seed,version=VEILREACH_SOURCE_V1){
   if(!Number.isSafeInteger(seed))throw TypeError('Skylands require an integer seed');
+  if(version!==VEILREACH_SOURCE_V1&&version!==VEILREACH_SOURCE_V2)throw TypeError('Unknown Veilreach source version');
+  const version2=version===VEILREACH_SOURCE_V2;
+  const createRegion=version2?makeRegionV2:makeRegion,shapeAt=version2?shapeV2:shape;
+  const localReach=version2?reachV2:maxRadius;
   const regions=new Map(),columns=new Map(),plants=new Map(),occupancy=new Map(),trees=new Map();
+  const forestSamples=new Map();
   const region=(rx,rz)=>{
     if(!Number.isSafeInteger(rx)||!Number.isSafeInteger(rz))throw TypeError('Invalid Skylands region');
-    return remember(regions,`${rx},${rz}`,48,()=>makeRegion(seed,rx,rz));
+    return remember(regions,`${rx},${rz}`,48,()=>createRegion(seed,rx,rz));
   };
-  function nearby(x,z,radius=maxRadius){
+  function nearby(x,z,radius=localReach){
     const result=[];
     for(let rx=Math.floor((x-radius)/SKY_REGION_SIZE);rx<=Math.floor((x+radius)/SKY_REGION_SIZE);rx++)
       for(let rz=Math.floor((z-radius)/SKY_REGION_SIZE);rz<=Math.floor((z+radius)/SKY_REGION_SIZE);rz++)
@@ -132,7 +235,7 @@ export function createSkylands(seed){
     return result;
   }
   const at=(x,z)=>remember(columns,`${x},${z}`,8192,()=>nearby(x,z)
-    .flatMap(island=>{const column=shape(island,x,z);return column?[column]:[];})
+    .flatMap(island=>{const column=shapeAt(island,x,z);return column?[column]:[];})
     .sort((a,b)=>b.top-a.top));
   function rock(x,y,z){
     for(const column of at(x,z)){
@@ -249,9 +352,9 @@ export function createSkylands(seed){
   function sectionMask(cx,cz){
     return remember(occupancy,`${cx},${cz}`,128,()=>{
       let mask=0;
-      const candidates=nearby(cx*16+8,cz*16+8,maxRadius+16);
+      const candidates=nearby(cx*16+8,cz*16+8,localReach+16);
       if(!candidates.some(island=>{
-        const reach=Math.max(island.rx,island.rz)*1.34+13;
+        const reach=(island.reach??Math.max(island.rx,island.rz)*1.34)+13;
         return Math.abs(cx*16+8-island.x)<reach&&Math.abs(cz*16+8-island.z)<reach;
       }))return mask;
       for(let x=cx*16;x<cx*16+16;x++)for(let z=cz*16;z<cz*16+16;z++){
@@ -276,7 +379,65 @@ export function createSkylands(seed){
       return mask;
     });
   }
-  return Object.freeze({region,nearby,shapeAt:shape,rockMaterial:geology,sectionMask,supportedCells,
+  // Read-only access for the visual mesher. These are the same resolved
+  // columns and flora used by get(), including conflicts between islands.
+  function rockSpan(x,z){
+    const columns=at(x,z);
+    if(!columns.length)return null;
+    return {minY:Math.min(...columns.map(c=>c.bottom)),maxY:columns[0].top};
+  }
+  function vegetationCells(cx,cz){
+    return [...vegetation(cx,cz)].map(([key,value])=>({
+      cell:key.split(',').map(Number),id:value.id,owner:value.owner
+    }));
+  }
+  function* treesWithin(minX,minZ,spacing){
+    for(let gx=Math.floor(minX/5);gx<=Math.floor((minX+spacing-1)/5);gx++)
+      for(let gz=Math.floor(minZ/5);gz<=Math.floor((minZ+spacing-1)/5);gz++){
+        const tree=treePlan(gx,gz);
+        if(tree?.branch.length&&tree.x>=minX&&tree.x<minX+spacing&&tree.z>=minZ&&tree.z<minZ+spacing)
+          yield tree;
+      }
+  }
+  function treeSample(x,z,spacing,forestSpacing=0){
+    const minX=Math.floor(x/spacing)*spacing,minZ=Math.floor(z/spacing)*spacing;
+    return remember(forestSamples,`${minX},${minZ},${spacing},${forestSpacing}`,512,()=>{
+      let closest=Infinity,selected=null;
+      for(const {x,z,top,key} of treesWithin(minX,minZ,spacing)){
+        if(forestSpacing&&!treeRepresentative(key,forestSpacing))continue;
+        const distance=(x-minX-spacing/2)**2+(z-minZ-spacing/2)**2;
+        if(distance<closest){closest=distance;selected={x,z,top,key};}
+      }
+      return selected;
+    });
+  }
+  const treeOrder=(a,b)=>a.rank-b.rank||a.x-b.x||a.z-b.z;
+  function forestWinner(x,z,width){
+    return remember(forestSamples,`winner:${x},${z},${width}`,512,()=>{
+      let first=null;
+      for(const tree of treesWithin(x,z,width)){
+        const ranked={key:tree.key,x:tree.x,z:tree.z,rank:roll(seed,tree.x,tree.z,311)};
+        if(!first||treeOrder(ranked,first)<0)first=ranked;
+      }
+      return first;
+    });
+  }
+  function treeRepresentative(owner,spacing){
+    if(!owner.startsWith('tree:'))return false;
+    const [x,z]=owner.slice(5).split(',').map(Number);
+    const child=2**Math.floor(Math.log2(spacing)),width=child*2;
+    const minX=Math.floor(x/width)*width,minZ=Math.floor(z/width)*width;
+    const representatives=remember(forestSamples,`forest:${minX},${minZ},${spacing}`,512,()=>{
+      // Each coarse winner is also a winner in one of its four child cells.
+      // The same seed rank keeps existing trunks as the display adds trees.
+      const groups=[[0,0],[child,0],[0,child],[child,child]]
+        .map(([dx,dz])=>forestWinner(minX+dx,minZ+dz,child)).filter(Boolean).sort(treeOrder);
+      const count=Math.floor((width/spacing)**2+roll(seed,minX,minZ,312));
+      return new Set(groups.slice(0,count).map(tree=>tree.key));
+    });
+    return representatives.has(owner);
+  }
+  return Object.freeze({version,region,nearby,shapeAt,rockMaterial:geology,rock,rockSpan,vegetationCells,treeSample,treeRepresentative,sectionMask,supportedCells,
     topAt(x,z){return at(x,z)[0]?.top??null;},
     get(x,y,z){
       if(y<naturalMinY||y>naturalMaxY)return air;

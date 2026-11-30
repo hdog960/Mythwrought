@@ -1,4 +1,4 @@
-import {M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
+import {M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
 // MYTHWROUGHT v0.09 — recoverable, backwards-compatible edit-delta persistence.
 // The original schema-1 JSON remains at the unchanged v0.02 per-seed key.
 // A verified sidecar journal and a previous-good backup protect those bytes.
@@ -91,7 +91,7 @@ export function assertMountainV8WriteIdentity(storage,world){
   const key=worldSlotKey(world.seed)+'-four-biomes-profile-v1';
   const raws=[storage.getItem(key),storage.getItem(key+'-journal')];
   if(!scoped&&!raws.some(raw=>typeof raw==='string'&&
-    [M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR].some(id=>raw.includes(id))))return;
+    [M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR].some(id=>raw.includes(id))))return;
   if(!scoped||actual.seed!==world.seed)
     throw Error('V8 source identity mismatch; stale legacy writer refused');
   if(raws.some(raw=>raw===null))throw Error('V8 write requires both verified profile records');

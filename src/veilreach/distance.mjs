@@ -1,164 +1,746 @@
-import {createSkylands} from './generation.mjs';
+import {createSkylands,VEILREACH_SOURCE_V2} from './generation.mjs';
 import {BLOCK,voxelTerrainAppearance} from '../voxel.mjs';
-import {runtimeSectionBounds} from '../world-height.mjs';
-import {GpuUploadRetry,uploadChunkBuffer} from '../gpu-recovery.mjs';
+import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
+import {runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY} from '../world-height.mjs';
+import {GpuUploadRetry} from '../gpu-recovery.mjs';
+import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 
-// The base tag still selects the original game's block texture. This offset
-// only changes projection and fog for the distant terrain draw.
 export const VEILREACH_DISTANCE_OFFSET=512;
 export const VEILREACH_DISTANCE_MAX_BYTES=24_576*36;
-const maxVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
+const standardVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
+const uploadBytes=65_536;
+// Store each quad as four vertices and reuse its two triangle indices.
+// Retain the existing vertex count and per-transfer limits.
+const vertexBytes=28;
+const faceIndexBytes=6*Uint16Array.BYTES_PER_ELEMENT;
+const indexFaces=standardVertices/4;
+const indexBytes=indexFaces*faceIndexBytes;
+const indexedVertices=indexFaces*6;
+const quadCorners=[0,1,2,5];
 const radius=420;
+const handoffRadius=112;
+const atlasMoveThreshold=64;
+const localCoverageVertices=3072;
+const localSectionVertices=384;
 const light=[[.73,.77],[.48,1],[.67,.85]];
+const planes=[
+  {axis:0,axes:[1,2]}, {axis:1,axes:[0,2]}, {axis:2,axes:[0,1]}
+];
+const leaves=new Set([BLOCK.LEAVES,G.coldNeedles,G.moonLeaves]);
+const trunks=new Set([BLOCK.WOOD,G.aetherBark]);
 
-function subtractRect(rect,clip){
-  const [u0,v0,u1,v1]=rect;
-  const a=Math.max(u0,clip[0]),b=Math.max(v0,clip[1]);
-  const c=Math.min(u1,clip[2]),d=Math.min(v1,clip[3]);
-  if(a>=c||b>=d)return [rect];
-  return [[u0,v0,a,v1],[c,v0,u1,v1],[a,v0,c,b],[a,d,c,v1]]
-    .filter(([l,t,r,k])=>r>l&&k>t);
+function appearance(id){
+  const value=voxelTerrainAppearance(id);
+  return leaves.has(id)?{...value,tag:18}:trunks.has(id)?{...value,tag:4}:value;
 }
 
-function islandMesh(terrain,island,step,detail,limit){
-  const vertices=[],columns=new Map();
-  const radius=Math.max(island.rx,island.rz)*1.34;
-  const key=(x,z)=>x+','+z;
-  const startX=Math.floor((island.x-radius)/step)*step;
-  const startZ=Math.floor((island.z-radius)/step)*step;
-  for(let x=startX;x<=island.x+radius;x+=step)for(let z=startZ;z<=island.z+radius;z+=step){
-    const sx=x+Math.floor(step/2),sz=z+Math.floor(step/2);
-    const source=terrain.shapeAt(island,sx,sz);
-    if(!source)continue;
-    // Keep stepped ledges at both elevations, including the underside.
-    const rise=step/2;
-    const bottom=Math.round(source.bottom/rise)*rise;
-    const top=Math.max(bottom+rise,Math.round((source.top+1)/rise)*rise);
-    columns.set(key(x,z),{x,z,sx,sz,bottom,top,source});
+function pushFace(vertices,axis,positive,plane,[u0,v0,u1,v1],id){
+  const [u,v]=planes[axis].axes;
+  const {rgb,tag}=appearance(id);
+  const color=rgb.map(n=>n*light[axis][Number(positive)]);
+  const indices=positive===(axis!==1)?[0,1,2,0,2,3]:[0,3,2,0,2,1];
+  const corners=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
+  for(const index of indices){
+    const [a,b]=corners[index],position=[];
+    position[axis]=plane;
+    position[u]=a;
+    position[v]=b;
+    const [x,y,z]=position;
+    // World-space geology keeps its continuous grain. Legacy block artwork
+    // repeats the same local UV orientation as each physical cube face.
+    const uv=tag>=40?[axis===0?z:x,axis===1?z:y]:
+      axis===0?[positive?z:-z,y]:axis===1?[positive?-z:z,x]:[positive?-x:x,y];
+    vertices.push(...position,...color,...uv,tag+VEILREACH_DISTANCE_OFFSET);
   }
+}
 
-  function face(axis,positive,plane,rect,id){
-    const axes=[0,1,2].filter(i=>i!==axis);
-    const [u,v]=axes;
-    let pieces=[rect];
-    for(const {min,max} of detail){
-      if(plane<=min[axis]||plane>=max[axis])continue;
-      pieces=pieces.flatMap(piece=>subtractRect(piece,[min[u],min[v],max[u],max[v]]));
-    }
-    const {rgb,tag}=voxelTerrainAppearance(id);
-    const shade=light[axis][Number(positive)];
-    const color=rgb.map(n=>n*shade);
-    const indices=positive===(axis!==1)?[0,1,2,0,2,3]:[0,2,1,0,3,2];
-    for(const [u0,v0,u1,v1] of pieces){
-      const corners=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
-      for(const index of indices){
-        const [a,b]=corners[index],position=[];
-        position[axis]=plane;position[u]=a;position[v]=b;
-        vertices.push(...position,...color,axis===0?b:a,axis===0?a:b,tag+VEILREACH_DISTANCE_OFFSET);
+// Merge only faces with identical material, normal and physical plane.
+// Two directional passes preserve every exposed sample and its world UV.
+function mergeRectangles(rects,axis){
+  const other=1-axis;
+  const sorted=rects.sort((a,b)=>a[other]-b[other]||a[other+2]-b[other+2]||a[axis]-b[axis]);
+  const merged=[];
+  for(const rect of sorted){
+    const last=merged.at(-1);
+    if(last&&last[other]===rect[other]&&last[other+2]===rect[other+2]&&last[axis+2]===rect[axis]){
+      last[axis+2]=rect[axis+2];
+    }else merged.push(rect);
+  }
+  return merged;
+}
+
+function* editSnapshot(world,x,z){
+  const rows=new Map();
+  let scanned=0;
+  for(const [key,id] of world?.edits??[]){
+    if(++scanned%256===0)yield;
+    const [px,py,pz]=key.split(',').map(Number);
+    if(runtimeSectionForY(py)<=0||Math.abs(px-x)>radius+32||Math.abs(pz-z)>radius+32)continue;
+    const cx=Math.floor(px/16),cz=Math.floor(pz/16),chunk=cx+','+cz;
+    if(!rows.has(chunk))rows.set(chunk,{cells:new Map(),columns:new Map()});
+    const tile=rows.get(chunk),column=px+','+pz;
+    tile.cells.set(key,id);
+    if(!tile.columns.has(column))tile.columns.set(column,[]);
+    tile.columns.get(column).push([py,id]);
+  }
+  return rows;
+}
+
+// One proxy column samples one actual physical column. Use every occupied
+// layer and material along that column, so cliffs, undercuts and strata are
+// sourced from voxels. Grid footprints still simplify horizontal detail.
+function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt}={}){
+  const x0=cx*16,z0=cz*16;
+  const columns=new Map(),owners=new Map();
+  const readEdits=edits.get(cx+','+cz);
+  function column(x,z,width=step){
+    const key=x+','+z+','+width;
+    if(columns.has(key))return columns.get(key);
+    const half=Math.floor(width/2);
+    let sampleX=x+half,sampleZ=z+half;
+    let span=terrain.rockSpan(sampleX,sampleZ);
+    // Prefer the native root column of a tree shown in this detail tier.
+    // A nearby tree that the tier skips cannot keep that crown grounded.
+    if(stepAt&&width>=4){
+      const representative=foliageGrid?terrain.treeSample(x,z,width,foliageGrid):null;
+      const trunk=representative??(width<=8?terrain.treeSample(x,z,width):null);
+      if(trunk&&(!span||trunk.top-span.maxY>=3)){
+        sampleX=trunk.x;
+        sampleZ=trunk.z;
+        span=terrain.rockSpan(sampleX,sampleZ);
       }
     }
+    const outside=edits.get(Math.floor(x/16)+','+Math.floor(z/16));
+    const values=new Uint16Array(257);
+    let minY=span?.minY??257,maxY=span?.maxY??19;
+    if(span)for(let y=minY;y<=maxY;y++)values[y]=terrain.rock(sampleX,y,sampleZ);
+    for(const [y,id] of outside?.columns.get(sampleX+','+sampleZ)??[]){
+      minY=Math.min(minY,y);
+      maxY=Math.max(maxY,y);
+      values[y]=id;
+    }
+    const result={values,minY,maxY};
+    columns.set(key,result);
+    return result;
+  }
+  function face(y,axis,positive,plane,rect,id){
+    const section=runtimeSectionForY(y);
+    if(!(sectionMask&1<<(section-1)))return;
+    if(!owners.has(section))owners.set(section,new Map());
+    const groups=owners.get(section);
+    const key=[axis,positive,plane,id].join('|');
+    if(!groups.has(key))groups.set(key,{axis,positive,plane,id,rects:[]});
+    groups.get(key).rects.push(rect);
   }
 
-  for(const {x,z,sx,sz,bottom,top,source} of columns.values()){
-    const sample=y=>terrain.rockMaterial(source,sx,y,sz)||BLOCK.STONE;
-    face(1,true,top,[x,z,x+step,z+step],sample(source.top));
-    face(1,false,bottom,[x,z,x+step,z+step],sample(source.bottom));
-    for(const [axis,positive,dx,dz] of [[0,false,-step,0],[0,true,step,0],[2,false,0,-step],[2,true,0,step]]){
-      const neighbor=columns.get(key(x+dx,z+dz));
-      const intervals=neighbor?[[bottom,Math.min(top,neighbor.bottom)],
-        [Math.max(bottom,neighbor.top),top]]:[[bottom,top]];
-      const start=axis===0?z:x,plane=(axis===0?x:z)+(positive?step:0);
-      const baseBand=Math.min(top,bottom+Math.min(3,Math.floor((top-bottom)/2)));
-      const capBand=Math.max(baseBand,top-3);
-      const layers=[[bottom,baseBand,source.bottom],
-        [baseBand,capBand,Math.floor((source.bottom+source.top)/2)],
-        [capBand,top,Math.max(source.bottom,source.top-1)]];
-      for(const [low,high] of intervals){
-        if(low>=high)continue;
-        for(const [layerMin,layerMax,y] of layers){
-          const lo=Math.max(low,layerMin),hi=Math.min(high,layerMax);
-          if(lo>=hi)continue;
-          const rect=axis===0?[lo,start,hi,start+step]:[start,lo,start+step,hi];
-          face(axis,positive,plane,rect,sample(y));
+  // Merge collinear side faces within an owner. Keep real Y planes instead
+  // of rounding elevations or painting the whole vertical interval a color.
+  for(let x=x0;x<x0+16;x+=step)for(let z=z0;z<z0+16;z+=step){
+    if(step===1&&z===z0&&x!==x0&&(x-x0)%4===0)yield;
+    const {values:cells,minY,maxY}=column(x,z);
+    if(minY>maxY)continue;
+    for(let y=minY;y<=maxY;y++){
+      const id=cells[y];
+      if(!id)continue;
+      if(!cells[y-1])face(y,1,false,y,[x,z,x+step,z+step],id);
+      if(!cells[y+1])face(y,1,true,y+1,[x,z,x+step,z+step],id);
+    }
+    for(const [axis,positive,dx,dz] of [[0,false,-1,0],[0,true,step,0],[2,false,0,-1],[2,true,0,step]]){
+      const plane=(axis===0?x:z)+(positive?step:0),start=axis===0?z:x;
+      const neighborWidth=stepAt?.(Math.floor((x+dx)/16),Math.floor((z+dz)/16))??step;
+      const span=Math.min(step,neighborWidth);
+      for(let along=start;along<start+step;along+=span){
+        const nx=axis===0?x+dx:along,nz=axis===0?along:z+dz;
+        const neighbor=column(Math.floor(nx/neighborWidth)*neighborWidth,
+          Math.floor(nz/neighborWidth)*neighborWidth,neighborWidth).values;
+        for(let y=minY;y<=maxY;){
+          const id=cells[y];
+          if(!id||neighbor[y]){y++;continue;}
+          const section=runtimeSectionForY(y);
+          const end=runtimeSectionBounds(section).maxY+1;
+          let top=y+1;
+          while(top<end&&cells[top]&&!neighbor[top]&&(foliageGrid||cells[top]===id))top++;
+          const rect=axis===0?[y,along,top,along+span]:[along,y,along+span,top];
+          face(y,axis,positive,plane,rect,foliageGrid?cells[Math.floor((y+top-1)/2)]:id);
+          y=top;
         }
       }
     }
-    if(vertices.length/9>limit)return null;
   }
-  return vertices;
+
+  // Group only resolved native trunk/canopy cells. With a two-band canopy,
+  // tree XZ, top Y and bottom Y remain tied to the actual tree. Split at
+  // owner boundaries before batching so physical publication can hide the
+  // matching part of a tree without a second mesh upload.
+  const plants=new Map();
+  const samples=new Map();
+  const native=terrain.vegetationCells(cx,cz);
+  const fallbackTrees=new Map();
+  if(foliageGrid&&stepAt){
+    // A sparse canopy can occupy the entire upper section with its trunk
+    // rooted in the owner below. Retain a real canopy in an otherwise empty
+    // visual owner so the last branches cannot vanish at physical retirement.
+    const represented=new Set(owners.keys());
+    for(const {cell:[,y],id,owner:key} of native){
+      if(!leaves.has(id)&&!trunks.has(id))continue;
+      if(!samples.has(key))samples.set(key,terrain.treeRepresentative(key,foliageGrid));
+      const section=runtimeSectionForY(y);
+      if(samples.get(key))represented.add(section);
+      else if(!fallbackTrees.has(section))fallbackTrees.set(section,key);
+    }
+    for(const section of represented)fallbackTrees.delete(section);
+  }
+  for(const {cell:[x,y,z],id,owner:key} of native){
+    if(!leaves.has(id)&&!trunks.has(id))continue;
+    const section=runtimeSectionForY(y);
+    if(foliageGrid){
+      if(!samples.has(key))samples.set(key,terrain.treeRepresentative(key,foliageGrid));
+      if(!samples.get(key)&&fallbackTrees.get(section)!==key)continue;
+    }
+    if(readEdits?.cells.has(`${x},${y},${z}`)||terrain.rock(x,y,z))continue;
+    const leaf=leaves.has(id);
+    const group=key+'|'+section+'|'+id+(leaf?'':'|'+x+','+z);
+    if(!plants.has(group))plants.set(group,{section,id,leaf,cells:[]});
+    plants.get(group).cells.push([x,y,z]);
+  }
+  // Resolve neighboring canopies as one opaque volume. Overlapping summaries
+  // no longer draw coincident outer surfaces or leaves through an authored cell.
+  const vegetation=new Map();
+  const plantAt=(x,y,z)=>{
+    if(x<x0||x>=x0+16||z<z0||z>=z0+16)return 0;
+    return vegetation.get(y)?.[(x-x0)*16+z-z0]??0;
+  };
+  function addPlant(x,y,z,id){
+    if(readEdits?.cells.has(`${x},${y},${z}`)||terrain.rock(x,y,z))return;
+    if(!vegetation.has(y))vegetation.set(y,new Uint16Array(256));
+    const slice=vegetation.get(y),index=(x-x0)*16+z-z0;
+    if(!slice[index]||trunks.has(id))slice[index]=id;
+  }
+  for(const {id,leaf,cells} of plants.values()){
+    if(readEdits){
+      for(const [x,y,z] of cells)addPlant(x,y,z,id);
+      continue;
+    }
+    const bottom=Math.min(...cells.map(c=>c[1])),top=Math.max(...cells.map(c=>c[1]));
+    const middle=Math.floor((bottom+top)/2);
+    const bands=!foliageGrid&&leaf&&top-bottom>=2?
+      [cells.filter(c=>c[1]<=middle),cells.filter(c=>c[1]>middle)]:[cells];
+    for(const band of bands){
+      const min=[0,1,2].map(axis=>Math.min(...band.map(c=>c[axis])));
+      const max=[0,1,2].map(axis=>Math.max(...band.map(c=>c[axis]))+1);
+      for(let x=min[0];x<max[0];x++)for(let y=min[1];y<max[1];y++)for(let z=min[2];z<max[2];z++)
+        addPlant(x,y,z,id);
+    }
+  }
+  for(const [y,slice] of vegetation){
+    for(let i=0;i<slice.length;i++){
+      const id=slice[i];
+      if(!id)continue;
+      const x=x0+Math.floor(i/16),z=z0+i%16,at=[x,y,z];
+      for(const {axis,axes:[u,v]} of planes)for(const d of [-1,1]){
+        const adjacent=at.slice();
+        adjacent[axis]+=d;
+        if(plantAt(...adjacent))continue;
+        face(y,axis,d>0,at[axis]+Number(d>0),[at[u],at[v],at[u]+1,at[v]+1],id);
+      }
+    }
+  }
+  return [...owners].map(([section,groups])=>{
+    const values=[];
+    for(const {axis,positive,plane,rects,id} of groups.values()){
+      for(const rect of mergeRectangles(mergeRectangles(rects,0),1))
+        pushFace(values,axis,positive,plane,rect,id);
+    }
+    return {key:runtimeMeshKey(cx,cz,section),section,cx,cz,values};
+  });
 }
 
-export function farSkyMesh(terrain,x,z,detail=[]){
-  const islands=terrain.nearby(x,z,radius)
-    .map(island=>({island,distance:Math.hypot(island.x-x,island.z-z)}))
-    .filter(row=>row.distance<radius)
-    .sort((a,b)=>a.distance-b.distance).slice(0,14);
-  const meshes=[];
-  let vertices=0;
-  for(const {island,distance} of islands){
-    const steps=distance<160?[4,8,16]:[8,16];
+function islandChunks(island,x,z){
+  const span=(island.reach??Math.max(island.rx,island.rz)*1.34)+6;
+  const tiles=[];
+  for(let cx=Math.floor((island.x-span)/16);cx<=Math.floor((island.x+span)/16);cx++)
+    for(let cz=Math.floor((island.z-span)/16);cz<=Math.floor((island.z+span)/16);cz++)
+      tiles.push({cx,cz});
+  return tiles.sort((a,b)=>Math.hypot(a.cx*16+8-x,a.cz*16+8-z)-
+    Math.hypot(b.cx*16+8-x,b.cz*16+8-z));
+}
+
+function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
+  const ownership=new Map(),missingOwners=[];
+  for(const {cx,cz,section} of rows){
+    const key=cx+','+cz;
+    ownership.set(key,(ownership.get(key)??0)|1<<(section-1));
+  }
+  const compact=monumentY!==undefined;
+  // Keep part of the allowance for the fringe reached before recentering.
+  let edgeBudget=compact?0:Math.min(2*localSectionVertices,Math.floor(budget/24)*6);
+  // A section one chunk beyond the center-change threshold can enter and
+  // leave the physical window while this atlas is still current.
+  const reach=compact?handoffRadius:atlasMoveThreshold+16;
+  for(let cx=Math.floor((x-reach)/16);cx<=Math.floor((x+reach)/16);cx++)
+    for(let cz=Math.floor((z-reach)/16);cz<=Math.floor((z+reach)/16);cz++){
+      const distance=Math.hypot(cx*16+8-x,cz*16+8-z);
+      if(distance>reach)continue;
+      const key=cx+','+cz,mask=terrain.sectionMask(cx,cz)&~(ownership.get(key)??0);
+      yield;
+      if(!mask)continue;
+      const tile={cx,cz,mask,replicas:new Map(),authored:edits.has(key),atEdge:!compact&&distance>atlasMoveThreshold};
+      for(let section=1;(1<<(section-1))<=mask;section++){
+        if(!(mask&1<<(section-1)))continue;
+        const {minY,maxY}=runtimeSectionBounds(section);
+        const vertical=compact?Math.max(minY-monumentY,0,monumentY-maxY):0;
+        missingOwners.push({tile,section,distance:Math.hypot(distance,vertical)});
+      }
+    }
+  missingOwners.sort((a,b)=>a.distance-b.distance||a.tile.cx-b.tile.cx||a.tile.cz-b.tile.cz||a.section-b.section);
+  for(const {tile,section} of missingOwners){
+    if(budget<6)break;
+    const {cx,cz,mask,replicas,authored,atEdge}=tile;
+    // Restore the owners closest to the flight path first. Compact samples
+    // leave room for more sections. Authored owners keep their exact cells.
+    const sample=compact&&!authored;
+    const steps=sample?[8,4,2,1]:[1];
     for(const step of steps){
-      const mesh=islandMesh(terrain,island,step,detail,maxVertices-vertices);
-      if(!mesh)continue;
-      meshes.push(mesh);
-      vertices+=mesh.length/9;
+      if(!replicas.has(step)){
+        replicas.set(step,yield* chunkMesh(terrain,cx,cz,step,edits,{sectionMask:mask}));
+        yield;
+      }
+      const row=replicas.get(step).find(row=>row.section===section);
+      if(!row)continue;
+      const count=row.values.length/9;
+      const limit=atEdge?budget:budget-edgeBudget;
+      if(count>limit||!authored&&(sample||atEdge)&&count>localSectionVertices)continue;
+      rows.push(row);
+      budget-=count;
+      if(atEdge)edgeBudget=Math.max(0,edgeBudget-count);
       break;
     }
   }
-  const packed=new Float32Array(vertices*9);
+}
+
+function* prepareAtlas(terrain,x,z,world,feet){
+  const edits=yield* editSnapshot(world,x,z);
+  const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
+  const islands=terrain.nearby(x,z,radius)
+    .map(island=>{
+      const distance=Math.hypot(island.x-x,island.z-z);
+      const extent=adaptiveSource?Math.max(island.rx,island.rz):0;
+      return {island,distance,priority:distance-extent};
+    })
+    .filter(row=>row.distance<radius)
+    .sort((a,b)=>a.priority-b.priority||a.distance-b.distance).slice(0,14);
+  const nearbyMonument=adaptiveSource?islands.find(({island,distance})=>
+    island.monumental&&distance<island.reach+32)?.island:null;
+  const maxVertices=adaptiveSource?indexedVertices:standardVertices;
+  const selectionVertices=nearbyMonument?maxVertices:standardVertices;
+  const contourBudget=selectionVertices-(nearbyMonument?localCoverageVertices:0);
+  const rows=[],claimed=new Map();
+  let count=0;
+  // Include nearby authored voxel construction outside natural silhouettes.
+  // Leave most of the bank available for the islands themselves.
+  const authored=[...edits.keys()].map(key=>{
+    const [cx,cz]=key.split(',').map(Number);
+    return {key,cx,cz,distance:Math.hypot(cx*16+8-x,cz*16+8-z)};
+  }).filter(tile=>tile.distance<radius).sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key)).slice(0,24);
+  for(const {key,cx,cz} of authored){
+    const tile=yield* chunkMesh(terrain,cx,cz,1,edits);
+    const vertices=tile.reduce((sum,row)=>sum+row.values.length/9,0);
+    yield;
+    if(count+vertices>selectionVertices/3)continue;
+    count+=vertices;
+    rows.push(...tile);
+    claimed.set(key,1);
+  }
+  for(const {island,distance} of islands){
+    if(count>=contourBudget)break;
+    const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
+    const nearMonument=island.monumental&&distance<144;
+    const adaptive=adaptiveSource&&(!island.monumental||nearMonument);
+    // Large v2 landforms repeatedly exceeded the full-forest tiers before the
+    // first useful upload. Start with the successful contour/detail split.
+    const nearTiers=[[16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]];
+    const fullForest=Math.max(island.rx,island.rz)<48&&count<selectionVertices*.75;
+    // A wider transition band breaks up oversized terraces beyond the landing.
+    const monumentTiers=nearMonument?[[16,48,28],[16,32,22],[16,40,22],[16,48,22,12],[16,48,16],[16,48]]:
+      [[8,12],[16,24],[16,32],[16,48]];
+    const tiers=island.monumental?monumentTiers:
+      adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
+        distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
+    const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
+    for(const tier of tiers){
+      const [step,forestSpacing,detailRadius=0,transitionBand=24]=tier;
+      // The coarsest contour for the foreground landmass can borrow from
+      // the reserve. Never drop the whole island to protect secondary detail.
+      const minimumMonument=island===nearbyMonument&&tier===tiers.at(-1);
+      const budget=minimumMonument?maxVertices:contourBudget;
+      let groupCount=0;
+      const group=[],admitted=[];
+      const stepAt=adaptive?(cx,cz)=>{
+        const key=cx+','+cz;
+        if(claimed.has(key))return claimed.get(key);
+        if(edits.has(key))return 1;
+        if(!detailRadius)return step;
+        const proximity=Math.hypot(cx*16+8-detailX,cz*16+8-detailZ);
+        if(proximity<=detailRadius)return 4;
+        return proximity<=detailRadius+transitionBand?Math.min(8,step):step;
+      }:undefined;
+      for(const {cx,cz} of tiles){
+        const modified=edits.has(cx+','+cz);
+        // Preserve the whole silhouette of a monumental island. Economize
+        // on side stripes and represent each patch with a real native tree.
+        const foliageGrid=modified?0:forestSpacing;
+        const tileStep=modified?1:stepAt?.(cx,cz)??step;
+        const tile=yield* chunkMesh(terrain,cx,cz,tileStep,edits,{foliageGrid,stepAt});
+        if(!modified&&!foliageGrid&&Math.hypot(cx*16+8-x,cz*16+8-z)<=handoffRadius){
+          const covered=tile.reduce((mask,row)=>mask|1<<(row.section-1),0);
+          const missing=terrain.sectionMask(cx,cz)&~covered;
+          if(missing){
+            // A coarse column can miss a thin ledge or the only voxel in a
+            // section. Keep those owners from disappearing at handoff.
+            yield;
+            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,{sectionMask:missing})));
+          }
+        }
+        groupCount+=tile.reduce((sum,row)=>sum+row.values.length/9,0);
+        yield;
+        if(count+groupCount>budget)break;
+        if(tile.length){group.push(...tile);admitted.push([cx+','+cz,tileStep]);}
+      }
+      if(count+groupCount>budget)continue;
+      for(const [key,tileStep] of admitted)claimed.set(key,tileStep);
+      rows.push(...group);count+=groupCount;
+      if(group.length)yield rows;
+      break;
+    }
+  }
+  // Coarse contours can miss a thin ledge or isolated cliff slice. Fill
+  // nearby owners before the final publication and preserve the bank cap.
+  if(adaptiveSource&&count<=maxVertices-6)
+    yield* fillLocalCoverage(terrain,x,z,rows,edits,Math.min(maxVertices-count,localCoverageVertices),
+      nearbyMonument?(feet??nearbyMonument.y+48):undefined);
+  return rows;
+}
+
+export function veilreachAtlasStorageBytes(triangleVertices){
+  return triangleVertices/6*4*vertexBytes+indexBytes;
+}
+
+function packAtlas(rows){
+  const length=rows.reduce((n,row)=>n+row.values.length,0);
+  const data=new Uint8Array(length/54*4*vertexBytes);
+  const floats=new Float32Array(data.buffer),shorts=new Uint16Array(data.buffer);
+  const owners=[];
+  let offset=0,first=0;
+  for(const row of rows){
+    const {values}=row;
+    for(let i=0;i<values.length;i+=54)for(const corner of quadCorners){
+      const start=i+corner*9,next=offset/4;
+      floats[next]=values[start];
+      floats[next+1]=values[start+1];
+      floats[next+2]=values[start+2];
+      floats[next+3]=values[start+6];
+      floats[next+4]=values[start+7];
+      for(let channel=0;channel<3;channel++)
+        data[offset+20+channel]=Math.round(Math.max(0,Math.min(1,values[start+3+channel]))*255);
+      shorts[(offset+24)/2]=values[start+8];
+      offset+=vertexBytes;
+    }
+    const count=values.length/9;
+    owners.push({key:row.key,first,count});
+    first+=count;
+  }
+  return {data,owners};
+}
+
+export function veilreachDrawRanges(owners,detailed){
+  const ranges=[];
+  for(const section of owners){
+    if(detailed.has(section.key))continue;
+    const previous=ranges.at(-1);
+    if(previous&&previous.first+previous.count===section.first)previous.count+=section.count;
+    else ranges.push({first:section.first,count:section.count});
+  }
+  return ranges;
+}
+
+// Native qualification path uses the same builder as runtime. Detail boxes
+// are only used by standalone tooling. Runtime selects whole section owners.
+export function farSkyMesh(terrain,x,z,detail=[],world){
+  const prep=prepareAtlas(terrain,x,z,world);
+  let result=prep.next();
+  while(!result.done)result=prep.next();
+  const rows=result.value.filter(({cx,cz,section})=>{
+    const {minY,maxY}=runtimeSectionBounds(section);
+    return !detail.some(({min,max})=>cx*16>=min[0]&&(cx+1)*16<=max[0]&&
+      cz*16>=min[2]&&(cz+1)*16<=max[2]&&minY>=min[1]&&maxY+1<=max[1]);
+  });
+  const data=new Float32Array(rows.reduce((length,row)=>length+row.values.length,0));
   let offset=0;
-  for(const mesh of meshes){packed.set(mesh,offset);offset+=mesh.length;}
-  return packed;
+  for(const {values} of rows){
+    data.set(values,offset);
+    offset+=values.length;
+  }
+  return data;
+}
+
+// The staging vertex buffer stays private until all bounded writes succeed.
+// The index buffer is shared by both published and staged vertices.
+function stageUpload(gl,{data,owners},ensureIndices){
+  const bytes=data.byteLength;
+  if(bytes%(4*vertexBytes)||bytes>indexFaces*4*vertexBytes||bytes+indexBytes>VEILREACH_DISTANCE_MAX_BYTES)
+    throw Error('Veilreach geometry exceeds the safe staging budget or is not packed as quads');
+  let buffer=null,offset=0;
+  const check=measure=>{
+    const error=measure('check',()=>gl.getError());
+    if(error!==gl.NO_ERROR)throw Error('Veilreach visual upload error '+error);
+  };
+  function slice(measure){
+    if(!bytes)return true;
+    if(!buffer){
+      for(let i=0;i<8;i++){
+        if(measure('drain',()=>gl.getError())===gl.NO_ERROR)break;
+        if(i===7)throw Error('Veilreach upload error queue did not clear');
+      }
+      if(!ensureIndices(measure,check))return false;
+      buffer=measure('create',()=>gl.createBuffer());
+      if(!buffer)throw Error('Veilreach visual buffer unavailable');
+      measure('bind',()=>gl.bindBuffer(gl.ARRAY_BUFFER,buffer));
+      measure('allocate',()=>gl.bufferData(gl.ARRAY_BUFFER,bytes,gl.STATIC_DRAW));
+      check(measure);
+      return false;
+    }
+    const end=Math.min(offset+uploadBytes,bytes);
+    measure('bind',()=>gl.bindBuffer(gl.ARRAY_BUFFER,buffer));
+    measure('transfer',()=>gl.bufferSubData(gl.ARRAY_BUFFER,offset,data.subarray(offset,end)));
+    check(measure);
+    offset=end;
+    return offset===bytes;
+  }
+  return {slice,finish:()=>({buffer,owners,bytes}),
+    dispose(lost){if(buffer&&!lost)gl.deleteBuffer(buffer);}};
 }
 
 export function createVeilreachDistanceRenderer(gl){
   const retry=new GpuUploadRetry();
-  let identity=null,terrain=null,buffer=null,count=0,drawKey='';
+  let identity=null,terrain=null,readRevision=null,buffer=null,owners=[],drawKey='',job=null;
+  let indexBuffer=null,indexData=null,indexOffset=0;
+  let visualKeys=new Set();
+  let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
+  let fence=null,gpuDeferredFrames=0;
+  let preparationTimer=null,backgroundPreparationMs=0;
+  let uploadPhases={};
+  function measureUpload(name,action){
+    const started=performance.now();
+    try{return action();}
+    finally{uploadPhases[name]=(uploadPhases[name]??0)+performance.now()-started;}
+  }
+  function ensureIndices(measure,check){
+    if(indexOffset===indexBytes)return true;
+    const target=gl.ELEMENT_ARRAY_BUFFER;
+    try{
+      if(!indexBuffer){
+        indexData=new Uint16Array(indexFaces*6);
+        for(let face=0;face<indexFaces;face++){
+          const base=face*4;
+          indexData.set([base,base+1,base+2,base,base+2,base+3],face*6);
+        }
+        indexBuffer=measure('create',()=>gl.createBuffer());
+        if(!indexBuffer)throw Error('Veilreach index buffer unavailable');
+        measure('bind',()=>gl.bindBuffer(target,indexBuffer));
+        measure('allocate',()=>gl.bufferData(target,indexBytes,gl.STATIC_DRAW));
+        check(measure);
+      }else measure('bind',()=>gl.bindBuffer(target,indexBuffer));
+      const end=Math.min(indexOffset+uploadBytes,indexBytes);
+      const piece=indexData.subarray(indexOffset/Uint16Array.BYTES_PER_ELEMENT,end/Uint16Array.BYTES_PER_ELEMENT);
+      measure('indices',()=>gl.bufferSubData(target,indexOffset,piece));
+      check(measure);
+      indexOffset=end;
+      if(end===indexBytes)indexData=null;
+      return end===indexBytes;
+    }catch(error){
+      if(indexBuffer&&!gl.isContextLost())gl.deleteBuffer(indexBuffer);
+      indexBuffer=indexData=null;
+      indexOffset=0;
+      throw error;
+    }
+  }
+  function releaseFence(lost=false){
+    if(fence&&!lost)gl.deleteSync(fence);
+    fence=null;
+  }
+  function markFence(){
+    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    if(fence)gl.flush();
+  }
+  function rendererReady(){
+    if(!buffer||typeof gl.fenceSync!=='function')return true;
+    if(!fence){
+      measureUpload('fenceSubmit',markFence);
+      if(!fence)throw Error('Veilreach GPU readiness fence unavailable');
+      gpuDeferredFrames++;
+      return false;
+    }
+    const status=measureUpload('fencePoll',()=>gl.clientWaitSync(fence,0,0));
+    if(status===gl.TIMEOUT_EXPIRED){
+      gpuDeferredFrames++;
+      return false;
+    }
+    releaseFence(gl.isContextLost());
+    if(status!==gl.ALREADY_SIGNALED&&status!==gl.CONDITION_SATISFIED)
+      throw Error('Veilreach GPU readiness check failed');
+    return true;
+  }
+  function finishFrame(){
+    // First visibility uploads immediately. With a drawable atlas available,
+    // a replacement waits for GPU readiness before allocating its buffer.
+    if(buffer&&job?.ready&&!job.upload&&!fence&&!gl.isContextLost()&&typeof gl.fenceSync==='function')markFence();
+  }
+  function cancelPreparation(){
+    if(preparationTimer!==null)clearTimeout(preparationTimer);
+    preparationTimer=null;
+  }
+  function prepareSlice(current){
+    const begin=performance.now();
+    let work=0;
+    while(!current.done&&!current.ready&&work<6&&performance.now()-begin<4){
+      const result=current.prep.next();
+      current.done=result.done;
+      if(result.done||!buffer&&result.value?.length)current.ready=result.value.slice();
+      else if(!result.value){preparedTiles++;work++;}
+    }
+    return performance.now()-begin;
+  }
+  function prepareBetweenFrames(current){
+    // RAF can be paced by the GPU even while the event loop is free. Use one
+    // bounded CPU task at a time and keep GL allocations in the render loop.
+    if(preparationTimer!==null||current.ready||current.done||current.error||document.hidden)return;
+    preparationTimer=setTimeout(()=>{
+      preparationTimer=null;
+      if(job!==current||document.hidden)return;
+      try{
+        backgroundPreparationMs+=prepareSlice(current);
+        prepareBetweenFrames(current);
+      }catch(error){current.error=error;}
+    },0);
+  }
   function invalidate(lost=false){
+    releaseFence(lost);
+    cancelPreparation();
     if(buffer&&!lost)gl.deleteBuffer(buffer);
+    if(indexBuffer&&!lost)gl.deleteBuffer(indexBuffer);
     buffer=null;
-    count=0;
+    indexBuffer=indexData=null;
+    indexOffset=0;
+    job?.upload?.dispose(lost);
+    owners=[];
+    visualKeys.clear();
+    atlasBytes=0;
+    backgroundPreparationMs=0;
     drawKey='';
+    job=null;
     retry.clear();
   }
-  return Object.freeze({invalidate,draw({world,player,chunks,caveShade,atPos,atColor,atUv,atMat}){
+  function publish(next){
+    if(buffer)gl.deleteBuffer(buffer);
+    buffer=next.buffer;
+    owners=next.owners;
+    visualKeys=new Set(owners.map(owner=>owner.key));
+    atlasBytes=next.bytes+(indexBuffer?indexBytes:0);
+    rebuilds++;
+  }
+
+  function prepare({world,player,caveShade}){
     const source=world?.upperSourceProfile;
     if(source!==identity){
       invalidate();
       identity=source;
-      terrain=source?createSkylands(source.seed):null;
+      terrain=source?createSkylands(source.seed,source.sourceVersion):null;
+      readRevision=source?createMobSourceRevision(world):null;
+      center=null;
     }
-    if(!terrain||caveShade>.35||gl.isContextLost())return 0;
-    const cx=Math.floor(player.x/16),cz=Math.floor(player.z/16),level=Math.floor(player.feet/8);
-    const detailed=[];
-    for(const [key,c] of chunks){
-      if(c.section<=0||!c.count&&!world.upperNaturalOccupied(key))continue;
-      const {minY,maxY}=runtimeSectionBounds(c.section);
-      if(maxY<level*8-32||minY>level*8+32)continue;
-      detailed.push({key,min:[c.x*16,minY,c.z*16],max:[(c.x+1)*16,maxY+1,(c.z+1)*16]});
+    if(!terrain||caveShade>.35||gl.isContextLost()){cancelPreparation();return;}
+    lastPreparationMs=0;
+    lastUploadMs=0;
+    uploadPhases={};
+    if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>atlasMoveThreshold)
+      center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
+    const key=[center.x,center.z,readRevision()].join('|');
+    if(key!==drawKey){
+      releaseFence();
+      cancelPreparation();
+      job?.upload?.dispose(false);
+      drawKey=key;
+      job={prep:prepareAtlas(terrain,center.x,center.z,world,center.feet),ready:null,upload:null,done:false};
     }
-    const key=[cx,cz,...detailed.map(c=>c.key).sort()].join('|');
-    const now=performance.now();
     const retryKey='veilreach-distance';
-    if(key!==drawKey&&retry.ready(retryKey,now)){
+    const now=performance.now();
+    if(job&&retry.ready(retryKey,now)){
       try{
-        const mesh=farSkyMesh(terrain,cx*16+8,cz*16+8,detailed);
-        if(mesh.byteLength>VEILREACH_DISTANCE_MAX_BYTES)throw Error('Veilreach distance mesh exceeds budget');
-        const replacement=mesh.length?uploadChunkBuffer(gl,mesh):null;
-        if(buffer)gl.deleteBuffer(buffer);
-        buffer=replacement;
-        count=mesh.length/9;
-        drawKey=key;
-        retry.success(retryKey);
-      }catch(error){retry.fail(retryKey,now,error.message);}
+        if(job.error){
+          const error=job.error;
+          job.error=null;
+          job.prep=prepareAtlas(terrain,center.x,center.z,world,center.feet);
+          throw error;
+        }
+        if(terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareBetweenFrames(job);
+        else if(!job.done&&!job.ready)lastPreparationMs=prepareSlice(job);
+        if(job.ready){
+          const beginUpload=performance.now();
+          try{
+            if(job.upload||rendererReady()){
+              // Once staging owns a validated buffer, finish in bounded slices.
+              // Dropping a fresh fence between slices can leave a ready area
+              // uncovered while the player crosses several streaming boundaries.
+              let slices=job.upload?3:1;
+              if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,packAtlas(job.ready),ensureIndices));
+              do{
+                if(job.upload.slice(measureUpload)){
+                  publish(job.upload.finish());
+                  job.upload=null;job.ready=null;
+                  retry.success(retryKey);
+                  break;
+                }
+              }while(--slices&&performance.now()-beginUpload<4);
+            }
+          }finally{
+            lastUploadMs=performance.now()-beginUpload;
+          }
+        }
+        if(job.done&&!job.ready)job=null;
+      }catch(error){
+        job.upload?.dispose(gl.isContextLost());
+        job.upload=null;
+        retry.fail(retryKey,performance.now(),error.message);
+      }
     }
-    if(!buffer||!count)return 0;
+  }
+
+  return Object.freeze({invalidate,prepare,finishFrame,pendingVisuals:()=>Boolean(job),
+    hasVisual:key=>visualKeys.has(key),
+    draw({world,chunks,caveShade,atPos,atColor,atUv,atMat}){
+    if(!terrain||caveShade>.35||gl.isContextLost())return 0;
+    const detailed=new Set();
+    for(const [key,c] of chunks){
+      if(c.section>0&&(c.buffer&&c.count||world.upperNaturalOccupied(key)))detailed.add(key);
+    }
+    const ranges=veilreachDrawRanges(owners,detailed);
+    if(gl.canvas?.dataset){
+      gl.canvas.dataset.veilreachAtlas=JSON.stringify({bytes:atlasBytes,rebuilds,preparedTiles,
+        pending:Boolean(job),drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
+        uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames});
+    }
+    if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-    gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-    gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-    gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-    gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
-    gl.drawArrays(gl.TRIANGLES,0,count);
-    return count;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+    gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,vertexBytes,0);
+    gl.vertexAttribPointer(atColor,3,gl.UNSIGNED_BYTE,true,vertexBytes,20);
+    gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,vertexBytes,12);
+    gl.vertexAttribPointer(atMat,1,gl.UNSIGNED_SHORT,false,vertexBytes,24);
+    let visible=0;
+    for(const {first,count} of ranges){
+      gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,first*Uint16Array.BYTES_PER_ELEMENT);
+      visible+=count*2/3;
+    }
+    return visible;
   }});
 }

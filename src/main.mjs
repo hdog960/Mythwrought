@@ -1,5 +1,6 @@
-import {VEILREACH_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
 import {createVeilreachDistanceRenderer,VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
+import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs';
@@ -362,7 +363,7 @@ function start(nonblockStage=null){
     }).catch(error=>({supported:false,reason:String(error)}));
   }
   if(nonblockStage?.offline||(world.base instanceof FourRegionWorld&&
-      [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR].includes(
+      [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR].includes(
         world.base.generationProfile.generator)))
     void ensureWorldOfflineCache();
   seedLabel.textContent='WORLD '+world.seed;
@@ -441,29 +442,42 @@ function start(nonblockStage=null){
     '#version 300 es','precision highp float;',
     'in vec3 aPos; in vec3 aColor; in vec2 aUv; in float aMat;',
     'uniform vec3 uEye,uForward,uRight,uUp;',
-    'uniform float uAspect,uTan;',
-    'out vec3 vColor; out float vDistance; out vec2 vUv; flat out int vMat; flat out int vVeilreachFar; out float vPack2Alpha;',
+    'uniform float uAspect,uTan,uVeilreachWorld;',
+    'out vec3 vColor; out float vDistance; out vec2 vTextureUv; flat out int vMat; flat out int vVeilreachSky,vVeilreachRepeat; out float vPack2Alpha;',
     'void main(){ vec3 d=aPos-uEye;',
     'float x=dot(d,uRight); float y=dot(d,uUp); float z=dot(d,uForward);',
-    `vVeilreachFar=int(aMat>=${VEILREACH_DISTANCE_OFFSET}.0);`,
-    'float pz=vVeilreachFar==1&&z>68.0?z-0.0481:1.0015*z-0.1501;',
+    `int farOwner=int(aMat>=${VEILREACH_DISTANCE_OFFSET}.0);`,
+    'vVeilreachSky=int(farOwner==1||(uVeilreachWorld>.5&&aPos.y>=35.0));',
+    'float pz=vVeilreachSky==1&&z>68.0?z-0.0481:1.0015*z-0.1501;',
     'gl_Position=vec4(x/(uAspect*uTan),y/uTan,pz,z);',
-    'vColor=aColor; vDistance=length(d); vUv=aUv; vMat=int(floor(aMat+.001))-vVeilreachFar*'+VEILREACH_DISTANCE_OFFSET+'; vPack2Alpha=fract(aMat); }'
+    'vColor=aColor; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001))-farOwner*'+VEILREACH_DISTANCE_OFFSET+';'+
+    'vVeilreachRepeat=int(farOwner==1&&vMat>0&&vMat<20); vPack2Alpha=fract(aMat); }'
   ].join('\n');
   // Reserved transparent-water material 20; legacy materials stay unchanged.
   const FS=STORYBOOK_MATERIAL_FRAGMENT_SHADER
     .replace('uniform vec3 uFog;',
       'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze;'+
-      'flat in int vVeilreachFar;'+
-      'float worldFog(float distanceToEye){ if(vVeilreachFar==1) return .08+.80*smoothstep(75.0,460.0,distanceToEye); return smoothstep(mix(29.0,9.0,uCaveHaze),'+
+      'flat in int vVeilreachSky,vVeilreachRepeat;'+
+      // Nearby sampled cliffs still resolve their block art when one axis
+      // is foreshortened. Restore the usual filter as the cliff recedes.
+      'float veilreachArtFilter(vec2 uv,float distanceToEye){ vec2 footprint=fwidth(uv);'+
+        'float nearby=vVeilreachRepeat==1?1.0-smoothstep(24.0,50.0,distanceToEye):0.0;'+
+        'return 1.0-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y)); }'+
+      'float worldFog(float distanceToEye){ if(vVeilreachSky==1) return .88*smoothstep(55.0,460.0,distanceToEye); return smoothstep(mix(29.0,9.0,uCaveHaze),'+
         'mix(68.0,27.0,uCaveHaze),distanceToEye); }')
     .replace('mix(vColor,uFog,distant)','mix(vColor*uSkyLight,uFog,distant)')
     .replace('mix(colored,uFog,fog)','mix(colored*uSkyLight,uFog,fog)')
+    .replace('in vec2 vUv;','in vec2 vTextureUv;')
     .replace('1.0-smoothstep(10.0,38.0,vDistance)',
-      'vVeilreachFar==1?.65*(1.0-smoothstep(130.0,320.0,vDistance)):1.0-smoothstep(10.0,38.0,vDistance)')
+      'vVeilreachSky==1?(1.0-smoothstep(25.0,105.0,vDistance))*'+
+        'veilreachArtFilter(vTextureUv,vDistance):1.0-smoothstep(10.0,38.0,vDistance)')
+    .replace('  float tile=hashCell',
+      '  if(vVeilreachSky==1&&near==0.0){ outColor=vec4(mix(vColor*uSkyLight,uFog,worldFog(vDistance)),1.0); return; }\n'+
+      '  float tile=hashCell')
     .replace('in float vDistance;','in float vDistance; in float vPack2Alpha;')
     .replace('void main(){',
-      'void main(){ if(vMat==20){ float f=smoothstep(29.0,68.0,vDistance);'+
+      'void main(){ vec2 vUv=vVeilreachRepeat==1?fract(vTextureUv):vTextureUv;'+
+      'if(vMat==20){ float f=smoothstep(29.0,68.0,vDistance);'+
       'outColor=vec4(mix(vColor*uSkyLight,uFog,f),vPack2Alpha); return; }'+
       `if(vMat==${nonblockGeometry.NONBLOCK_SCENERY_MATERIAL}){ float f=smoothstep(29.0,68.0,vDistance);`+
       'outColor=vec4(mix(vColor,uFog,f),1.0); return; }'+
@@ -480,6 +494,7 @@ function start(nonblockStage=null){
     atPos=resources.atPos;atColor=resources.atColor;
     atUv=resources.atUv;atMat=resources.atMat;
     U=resources.uniforms;skyU=resources.skyUniforms;
+    U.uVeilreachWorld=gl.getUniformLocation(program,'uVeilreachWorld');
     outlineBuffer=resources.outlineBuffer;
     gl.viewport(0,0,canvas.width,canvas.height);
   }
@@ -1199,7 +1214,7 @@ function start(nonblockStage=null){
     Number.isInteger(s.id)&&s.id>=0&&s.id<=8;
   const safeCreativeVoxelWorld=()=>caveSession?safeCaveHistoryWorld():(world.base?.constructor===VoxelWorld||
     world.base?.constructor===FourRegionWorld&&!world.base.experimentalEnchantedTrees&&
-    ([M2_FOUR_REGION_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR]
+    ([M2_FOUR_REGION_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR]
       .includes(world.base.generationProfile?.generator)||historicalXericWorld()));
   // The released Veilreach source owns natural upper support footprints.
   // Share the exact physical support query with the normal history checks.
@@ -1505,6 +1520,7 @@ function start(nonblockStage=null){
   }
   let lastStreamingCenter='';
   let wanted=new Set();
+  let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
   function streamOriginal(){
     const horizontalCenter=name(chunkCoord(player.x),chunkCoord(player.z));
@@ -1515,20 +1531,30 @@ function start(nonblockStage=null){
     const active=runtimeSectionForY(player.feet)??0;
     const occupancy=upperOccupancyRevision(world,{natural:player.feet>=16});
     const bodyKeys=new Set((physicalBodyRegions(player)??[]).map(r=>r.key));
-    const center=baseCenter+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'');
+    const skySource=world.base?.upperSourceProfile;
+    if(veilreachStreamStats?.source!==skySource)
+      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,uncovered:0,
+        lastUncovered:null,bodyWaiting:0,flightWaits:0}:null;
+    const bufferedSky=Boolean(skySource&&player.feet>=32);
+    const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
+    const center=baseCenter+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
+      (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
     if(center!==lastStreamingCenter){
       lastStreamingCenter=center;
       meshCadence.resetCooldown();
       const legacy=visibleSections.flatMap(section=>
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
-      const desired=planHeightStream(world,player,legacy);
+      const basePlan=planHeightStream(world,player,legacy);
+      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks):basePlan;
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
       // At normal surface height this remains the original 25 GPU chunks.
       for(const [k,c] of chunks){
-        if(!wanted.has(k)){deleteChunkBuffers(c);chunks.delete(k);}
+        if(!wanted.has(k)&&(!bufferedSky||c.section<=0||!(c.count+c.waterCount))){
+          deleteChunkBuffers(c);chunks.delete(k);
+        }
       }
       for(const c of desired){
         const k=runtimeMeshKey(c.cx,c.cz,c.section);
@@ -1542,19 +1568,53 @@ function start(nonblockStage=null){
     const weight=([x,z,section])=>
       (x-cx)**2+(z-cz)**2+(section-activeSection)**2*12;
     const queue=[...pending.entries()].sort((a,b)=>
-      Number(bodyKeys.has(b[0]))-Number(bodyKeys.has(a[0]))||weight(a[1])-weight(b[1])||
+      Number(bodyKeys.has(b[0]))-Number(bodyKeys.has(a[0]))||
+      Number(lookahead?.has(b[0])??false)-Number(lookahead?.has(a[0])??false)||weight(a[1])-weight(b[1])||
       a[1][2]-b[1][2]||a[1][1]-b[1][1]||a[1][0]-b[1][0]);
+    if(bufferedSky){
+      veilreachStreamStats.predicted=Math.max(veilreachStreamStats.predicted,lookahead?.size??0);
+      if([...bodyKeys].some(key=>!chunks.has(key)))veilreachStreamStats.bodyWaiting++;
+      if(g2Active()&&g2Flight.reason==='Unloaded region; holding position')veilreachStreamStats.flightWaits++;
+    }
     const now=performance.now();
-    const next=queue.find(([k])=>gpuRetry.ready(k,now));
+    const visualPending=bufferedSky&&veilreachDistance.pendingVisuals();
+    const exchange=visualPending&&queue.length?veilreachCoveredExchange(chunks,wanted,veilreachDistance.hasVisual):null;
+    const next=queue.find(([k,[,,section]])=>{
+      if(!gpuRetry.ready(k,now))return false;
+      if(!exchange||bodyKeys.has(k)||lookahead?.has(k))return true;
+      return section>0&&upperOccupancy(world,k)?exchange.occupied:exchange.empty;
+    });
+    function recordRetirement(key,owner){
+      if(!bufferedSky||!owner.count||veilreachDistance.hasVisual(key))return;
+      veilreachStreamStats.uncovered++;
+      veilreachStreamStats.lastUncovered={key,vertices:owner.count,visualPending};
+    }
     if(next&&meshCadence.ready()){
       const [k,[x,z,section]]=next;
       const begin=performance.now();
       try{
         const data=meshPlayableChunk(x,z,section);
         const water=meshPlayableWater(x,z,section);
-        admitUpperGpuBatch(chunks,[{key:k,section,vertices:data,water}]);
+        // While the atlas stages, an urgent body or flight request can use a
+        // speculative resident slot before retiring exposed unrepresented rock.
+        const protectedKeys=visualPending&&(bodyKeys.has(k)||lookahead?.has(k))?
+          new Set([...bodyKeys,...(lookahead?.keys()??[])]):null;
+        const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
+          {section,bytes:data.byteLength+water.byteLength},veilreachDistance.hasVisual,protectedKeys):[];
+        const finalResidents=retiring.length?new Map(chunks):chunks;
+        for(const key of retiring)finalResidents.delete(key);
+        admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);
         const buffers=uploadPack2Chunk(data,water,section);
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
+        for(const key of retiring){
+          const old=chunks.get(key);
+          recordRetirement(key,old);
+          deleteChunkBuffers(old);chunks.delete(key);
+        }
+        if(bufferedSky){
+          if(lookahead?.has(k))veilreachStreamStats.served++;
+          veilreachStreamStats.swapped+=retiring.length;
+        }
         pending.delete(k);gpuRetry.success(k);
         const old=chunks.get(k);
         chunks.set(k,{x,z,section,...buffers});
@@ -1566,8 +1626,12 @@ function start(nonblockStage=null){
         meshCadence.finished(performance.now()-begin);
       }
     }
-    if(frame%45===0)for(const [k,c] of chunks){
-      if(!wanted.has(k)){deleteChunkBuffers(c);chunks.delete(k);}
+    if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
+      if(!wanted.has(k)){
+        if(visualPending&&c.count&&!veilreachDistance.hasVisual(k))continue;
+        recordRetirement(k,c);
+        deleteChunkBuffers(c);chunks.delete(k);
+      }
     }
   }
   function respawnPrototype(){
@@ -1646,6 +1710,8 @@ function start(nonblockStage=null){
       // Deep cave visibility falls into a dark atmosphere beyond the real
       // near and far rock meshes. Surface entrances keep their outdoor sky.
       const caveShade=combinedWorld()?Math.max(0,Math.min(1,(-player.feet-10)/10)):0;
+      // Submit bounded visual uploads before this frame's terrain draws.
+      veilreachDistance.prepare({world:world.base,player,caveShade});
       const caveFog=[.053,.068,.088];
       const fadeCave=(color,target=caveFog)=>caveShade===0?color:
         color.map((value,i)=>value+(target[i]-value)*caveShade);
@@ -1707,6 +1773,7 @@ function start(nonblockStage=null){
         if(s6Biome)gl.uniform3fv(U.uFog,s6Mood.fog);
       }
       gl.uniform1f(U.uCaveHaze,caveShade);
+      gl.uniform1f(U.uVeilreachWorld,world.base?.upperSourceProfile?1:0);
       // Preserve S2's exact live ambient uniform path, then layer only the
       // bounded S3 lunar contribution if at least one moon illuminates night.
       gl.uniform3fv(U.uSkyLight,atmosphere.light);
@@ -1788,6 +1855,10 @@ function start(nonblockStage=null){
       canvas.dataset.meshCadenceSkipped=String(meshCadence.skipped);
       canvas.dataset.loadedChunks=String(chunks.size);
       canvas.dataset.pendingChunks=String(pending.size);
+      if(veilreachStreamStats){
+        const {source:_source,...stats}=veilreachStreamStats;
+        canvas.dataset.veilreachPhysicalStream=JSON.stringify(stats);
+      }else if(canvas.dataset.veilreachPhysicalStream)delete canvas.dataset.veilreachPhysicalStream;
       canvas.dataset.chunkCenter=lastStreamingCenter;
       canvas.dataset.meshEditBatches=String(editMeshBatches);
       canvas.dataset.lastEditedChunks=lastEditMeshKeys.join(';');
@@ -1969,6 +2040,7 @@ function start(nonblockStage=null){
       canvas.dataset.playerColliding=String(collides(world,player.x,player.feet,player.z));
       canvas.dataset.lookMode=lookMode;
       canvas.dataset.precision=String(precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight'));
+      veilreachDistance.finishFrame();
     }
   }
   const frameDriver=new ForegroundFrameDriver(
@@ -3200,7 +3272,7 @@ function start(nonblockStage=null){
     reactivateSkyClock(); // S1/S3/S6 must rebind after an explicit profiled M5 world is committed.
     // Register *after* the explicit unused-seed v5 creation is safely saved.
     if(nonblockStage?.offline||(world.base instanceof FourRegionWorld&&
-        [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR].includes(
+        [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR].includes(
           world.base.generationProfile.generator)))
       void ensureWorldOfflineCache();
     resetManual14ForWorld();resetPack5ForWorld();
