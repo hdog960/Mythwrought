@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {harvestRecipes} from '../src/age-of-harvest/starter-recipes.mjs';
+import {harvestCatalog} from '../src/age-of-harvest/item-catalog.mjs';
+import {createHarvestFishingObserver} from '../src/age-of-harvest/fishing-owner-observer.mjs';
+import {createHarvestActivity} from '../src/age-of-harvest/activity.mjs';
+import {observeButtonMushroom,proposeButtonMushroomHarvest} from '../src/age-of-harvest/button-mushroom.mjs';
+const a={world:'w',profile:'p',actor:'a',attempt:'t',source:'gh-nb1:scene48:button-mushroom:179:1/2/3:0',kind:'foraging',cell:[1,2,3]};
+const d={kind:'planned-fungal-candidate',generator:'g1',eligibility:'unverified',seed:179,sceneId:'scene48:button-mushroom',instanceKey:'nb1:scene48%3Abutton-mushroom:179:1,2,3:0',anchor:[1,2,3]};
+const host={...a,authorized:true,generation:'g',generator:'g1',seed:179,instanceKey:d.instanceKey,revision:7,mounted:true,resident:true,natural:true,placed:false,protected:false,allowed:true,creative:false,depleted:false,available:true,toolId:'artifice:tool:foragers-sickle',toolEligible:true,obstructed:false,distance:2};
+test('reserved starter recipe descriptors use existing output IDs and remain candidates',()=>{assert.equal(harvestRecipes.length,4);assert.equal(new Set(harvestRecipes.map(r=>r.id)).size,4);for(const r of harvestRecipes){assert.ok(harvestCatalog.some(c=>c.id===r.outputs[0].itemId));assert.equal(r.authority,'isolated-candidate');assert.equal(r.requirements.status,'pending-owner-mapping');assert.ok(Object.isFrozen(r.ingredients));}});
+test('button mushroom policy requires actual trusted mounted source and yields only a proposal',()=>{const o=observeButtonMushroom(d,a,host);assert.equal(o?.eligible,true);const q={...a,version:'harvest-activity-v1',outcome:'harvest-request',expectedRevision:7};const p=proposeButtonMushroomHarvest(q,d,host);assert.equal(p?.quantity,1);assert.equal(p.committed,false);assert.equal(p.nextRevision,8);assert.equal(proposeButtonMushroomHarvest({...q,expectedRevision:6},d,host),null);for(const patch of [{mounted:false},{resident:false},{placed:true},{protected:true},{depleted:true},{revision:8},{seed:180},{generator:'other'},{generation:null},{instanceKey:'other'},{toolEligible:false},{creative:true},{authorized:false},{distance:7}])assert.equal(proposeButtonMushroomHarvest(q,d,{...host,...patch}),null);});
+test('fishing adapter does not accept missing owner ports or synthetic permissions by default',()=>{let threw=false;try{createHarvestFishingObserver({})}catch{threw=true}assert.equal(threw,true);const o=createHarvestFishingObserver({observeWater:()=>null,readActor:()=>{throw Error('not called')}});assert.equal(o({...a,kind:'fishing'}),null);});
