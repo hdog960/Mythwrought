@@ -128,5 +128,15 @@ test('Moonveil retains positive source root contacts but rejects changed protect
     // Positive root contact alone cannot authorize publication.
     const a=veilreachEdgeFaces(before,cx,cz),b=veilreachEdgeFaces(after,cx,cz);
     assert.equal(a.size===b.size&&[...a].every(([k,n])=>b.get(k)===n),false);
+    // The actual protected-neighbor policy changes only the target width.
+    // Retain the original surrounding widths in this positive trial.
+    const safe=finish(chunkMesh(terrain,cx,cz,2,new Map(),{foliageGrid:16,
+      stepAt:(x,z)=>x===cx&&z===cz?2:4,interiorBaseStep:4}));
+    const exterior=veilreachEdgeFaces(safe,cx,cz);
+    assert.equal(a.size,exterior.size);
+    assert.ok([...a].every(([k,n])=>exterior.get(k)===n));
+    assert.equal(veilreachRootContacts(terrain,cx,cz,safe).get(root),true);
+    assert.ok(before.every(row=>safe.some(next=>next.key===row.key)));
+    assert.ok(safe.reduce((n,row)=>n+row.values.length,0)>before.reduce((n,row)=>n+row.values.length,0));
   }
 });
