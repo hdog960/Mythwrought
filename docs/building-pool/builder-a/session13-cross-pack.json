@@ -1,0 +1,64 @@
+{
+  "candidateHead": "9dcaed4a117c7980cf570413036e4b0014db7f18",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-4/windows.mjs",
+      "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4"
+    ],
+    [
+      "src/block-packs/pack-4/lighting.mjs",
+      "396b692701b5dc36c57d6d78d4522684282d1ac9"
+    ],
+    [
+      "src/block-packs/pack-4/furnishings.mjs",
+      "76d612906f618b1f2aed8911f60320031dfdfdf6"
+    ],
+    [
+      "src/block-packs/pack-4/hearth-civic.mjs",
+      "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+    ],
+    [
+      "src/block-packs/pack-4/fixture.mjs",
+      "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+    ],
+    [
+      "src/block-packs/pack-4/builder-handoff.mjs",
+      "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9"
+    ],
+    [
+      "src/block-packs/pack-5/fixture.mjs",
+      "b5f2b49285a010bee98c720462c4a324bf0f5057"
+    ],
+    [
+      "src/block-packs/pack-5/shop-workshop.mjs",
+      "0aa60a46fe1efbeee5dba8e95710a9e559b10f45"
+    ]
+  ],
+  "ledgerBlobs": [
+    "a30326ae15ebd6a63494e3af7456c04da5c7c953",
+    "c0031517772d2ddff08ec251b4f50c079446cc40"
+  ],
+  "results": [
+    {
+      "id": "r2:market-square:desert:small:04",
+      "pack4": 19,
+      "pack5": 3,
+      "pairs": 57,
+      "boxPairs": 12324,
+      "overlaps": [],
+      "structuralChecks": 236,
+      "structuralOverlaps": []
+    },
+    {
+      "id": "r2:jeweler:mountain:large:03",
+      "pack4": 43,
+      "pack5": 5,
+      "pairs": 215,
+      "boxPairs": 53040,
+      "overlaps": [],
+      "structuralChecks": 538,
+      "structuralOverlaps": []
+    }
+  ],
+  "limitations": "Actual Pack4/5 collision AABBs vs each other and previously verified Pack1/2 full-cube structure; roof, doorway motion, load and runtime remain outside scope."
+}
