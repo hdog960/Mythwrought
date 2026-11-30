@@ -1,0 +1,88 @@
+{
+  "parent": "88794436a13a9213f96ab41c9393b5ddbc8c7558",
+  "reservation": 7293505711,
+  "scope": "provisional original source, protected schema not yet checked, original occupied XYZ D4 immediate S29/S30 and sibling",
+  "execution": "Actual V8 transformed source and exact prior checkCommerce",
+  "results": [
+    {
+      "id": "r2:general-store:desert:small:02",
+      "cells": 5857,
+      "foundations": 1194,
+      "walk": 918,
+      "rooms": 3,
+      "windows": 26,
+      "doors": 10,
+      "assertions": 3641
+    },
+    {
+      "id": "r2:pet-shop:mountain:small:03",
+      "cells": 4931,
+      "foundations": 980,
+      "walk": 722,
+      "rooms": 4,
+      "windows": 25,
+      "doors": 12,
+      "assertions": 3006
+    }
+  ],
+  "assertions": 6647,
+  "pairs": [
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:mountain:medium:02",
+      "score": 0.3357375753384053
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:desert:small:02",
+      "score": 0.5402904328018223
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:snow:medium:04",
+      "score": 0.27220110573600553
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:temperate:small:03",
+      "score": 0.57917760279965
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:snow:small:01",
+      "score": 0.5146214447856857
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:mountain:medium:02",
+      "score": 0.3369784478182397
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:desert:small:02",
+      "score": 0.44655651411025005
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:snow:medium:04",
+      "score": 0.23842426417803303
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:temperate:small:03",
+      "score": 0.5599306977476768
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:snow:small:01",
+      "score": 0.4221160409556314
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:desert:small:02",
+      "score": 0.4424388287204172
+    }
+  ],
+  "maximum": 0.57917760279965,
+  "status": "provisional"
+}
