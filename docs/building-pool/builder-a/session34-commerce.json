@@ -1,0 +1,88 @@
+{
+  "session": 34,
+  "source": "5d37b341c474dbfc744bcb2a3b54bd46403d06ac",
+  "reservation": 7292676583,
+  "execution": "Actual transformed V8 source with original protected schema and actual roof repair; native ESM not run",
+  "blobs": {
+    "session33": "bc964895b23808337fe40cb605d0b0021af565d3",
+    "session32": "2303a1966ff176a96513f710c9fc4b2b99c26253",
+    "roof": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "catalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "schema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1"
+  },
+  "rows": [
+    {
+      "id": "r2:pet-shop:desert:medium:03",
+      "title": "Sunwhisker Oasis Menagerie",
+      "cells": 6607,
+      "reachable": 1030,
+      "rooms": 4,
+      "windows": 43,
+      "doorCells": 14,
+      "foundations": 1344,
+      "piers": 11,
+      "schema": true
+    },
+    {
+      "id": "r2:bakery:temperate:medium:04",
+      "title": "Bramblehearth Orchard Bakehouse",
+      "cells": 6749,
+      "reachable": 1041,
+      "rooms": 4,
+      "windows": 47,
+      "doorCells": 16,
+      "foundations": 1367,
+      "piers": 11,
+      "schema": true
+    }
+  ],
+  "assertions": 20960,
+  "pairs": [
+    {
+      "a": "r2:pet-shop:desert:medium:03",
+      "b": "r2:general-store:enchanted-forest:large:04",
+      "max": 0.31373425739622923
+    },
+    {
+      "a": "r2:pet-shop:desert:medium:03",
+      "b": "r2:potion-shop:desert:medium:03",
+      "max": 0.6130952380952381
+    },
+    {
+      "a": "r2:pet-shop:desert:medium:03",
+      "b": "r2:pet-shop:enchanted-forest:small:02",
+      "max": 0.31824759900013155
+    },
+    {
+      "a": "r2:pet-shop:desert:medium:03",
+      "b": "r2:bakery:desert:small:04",
+      "max": 0.3099178619590536
+    },
+    {
+      "a": "r2:bakery:temperate:medium:04",
+      "b": "r2:general-store:enchanted-forest:large:04",
+      "max": 0.3188126159554731
+    },
+    {
+      "a": "r2:bakery:temperate:medium:04",
+      "b": "r2:potion-shop:desert:medium:03",
+      "max": 0.5684637404580153
+    },
+    {
+      "a": "r2:bakery:temperate:medium:04",
+      "b": "r2:pet-shop:enchanted-forest:small:02",
+      "max": 0.26345890836752456
+    },
+    {
+      "a": "r2:bakery:temperate:medium:04",
+      "b": "r2:bakery:desert:small:04",
+      "max": 0.29385755258126195
+    },
+    {
+      "a": "r2:bakery:temperate:medium:04",
+      "b": "r2:pet-shop:desert:medium:03",
+      "max": 0.6126539483216614
+    }
+  ],
+  "limitations": "Source only; historical, five-pack, integrated, load and visual gates pending."
+}
