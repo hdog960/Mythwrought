@@ -1,0 +1,21 @@
+import {openExclusiveGameplayWorld,gameplayWriterLockName} from '../src/age-of-integration/exclusive-gameplay-world.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player';
+let held=new Set(),opens=0,closes=0,raw,drain=null,alive=true;
+const locks={async request(name,options,fn){eq(options.mode,'exclusive');eq(options.ifAvailable,true);if(held.has(name))return fn(null);held.add(name);try{return await fn({name,mode:'exclusive'});}finally{held.delete(name);}}};
+const micro=fn=>Promise.resolve().then(fn);
+// Controlled event adapter, not browser IndexedDB.
+const indexedDB={open(){opens++;const request={};micro(()=>{request.result={close(){closes++;},transaction(store,mode){const tx={durability:'strict',objectStore(){return {get(){const req={};micro(()=>{req.result=raw;req.onsuccess();const complete=()=>tx.oncomplete();if(drain)drain=complete;else micro(complete);});return req;},put(next){raw=next;}};},abort(){tx.onabort();}};return tx;}};request.onsuccess();});return request;}};
+const base={scope,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({health:{healthRevision:'initial'},healthPending:null,adventure:{pendingTrade:null},divinityPending:null,counter:0}),validateState:s=>!!JSON.parse(s).health};
+const ports={base,lease:()=>alive,verifyAllWriters:()=>true,routes:[{source:'craft:controlled',plan:(q,s)=>({claim:'craft:'+q.attemptId,state:JSON.stringify({...JSON.parse(s),counter:1}),outcome:'{}'})}],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}};
+const open=(p=ports)=>openExclusiveGameplayWorld({locks,indexedDB,ports:p});
+const reject=async p=>{try{await p;return false;}catch{return true;}};
+eq(gameplayWriterLockName(scope),gameplayWriterLockName({...scope,generation:'next'}));eq(gameplayWriterLockName(scope)===gameplayWriterLockName({...scope,profileId:'other'}),false);
+const world=await open();eq(world.isCurrent(),true);eq(opens,1);eq(held.size,1);eq((await world.transactions.initialize()).ok,true);
+eq(await reject(open()),true);eq(opens,1);eq(await reject(open({...ports,base:{...base,scope:{...scope,generation:'next'}}})),true);eq(opens,1);
+const q={actorId,source:'craft:controlled',sourceRevision:'initial',attemptId:'c',expectedRevision:0,evidence:''};
+drain=()=>{};const commit=world.transactions.commit(q);await Promise.resolve();const close=world.close();eq(world.isCurrent(),false);eq(held.size,1);eq((await world.transactions.read()).reason,'owner-lease');eq(await reject(open()),true);
+const finish=drain;drain=null;finish();eq((await commit).ok,true);await close;eq(held.size,0);eq(world.close(),close);eq(closes,1);
+const next=await open();eq((await next.transactions.read()).revision,1);eq((await next.transactions.commit(q)).replayed,true);alive=false;eq((await next.transactions.read()).reason,'owner-lease');await next.close();eq(held.size,0);
+eq(await reject(openExclusiveGameplayWorld({indexedDB,ports})),true);eq(await reject(open()),true);eq(held.size,0);
+console.log('AU2 exclusive world assertions:',n);

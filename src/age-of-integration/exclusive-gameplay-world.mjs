@@ -1,0 +1,44 @@
+// AU2: browser Web Locks lifecycle for existing guarded GI2. All writers must cooperate.
+import {createGuardedGameplayHost} from './guarded-gameplay-host.mjs';
+const token=x=>typeof x==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x);
+const methods=['initialize','read','snapshot','acknowledge','commit','recover','receiptPage'];
+export function gameplayWriterLockName(scope){
+ if(!scope||!['worldId','profileId','generation'].every(k=>token(scope[k])))throw Error('Invalid world scope');
+ return 'mythwrought-gi2-writer:'+JSON.stringify([scope.worldId,scope.profileId]);
+}
+export async function openExclusiveGameplayWorld({locks,indexedDB,ports}={}){
+ if(typeof locks?.request!=='function'||typeof indexedDB?.open!=='function'||typeof ports?.verifyAllWriters!=='function'||typeof ports?.lease!=='function')throw Error('Exclusive writer unavailable');
+ const name=gameplayWriterLockName(ports.base?.scope);
+ let resolveReady,rejectReady,release,held=false,mount=null,tx=null,closing=false,closeTask=null;
+ const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
+ const hold=new Promise(resolve=>{release=resolve;});
+ const inflight=new Set();
+ let finished;
+ function close(){
+  if(closeTask)return closeTask;
+  closing=true;mount?.retire();
+  closeTask=(async()=>{try{await Promise.allSettled([...inflight]);}finally{release();}await finished;})();
+  return closeTask;
+ }
+ function current(){return held&&!closing&&mount?.isCurrent()===true;}
+ const dispatch=(method,args)=>{
+  if(!current()){void close();return Promise.resolve({ok:false,reason:'owner-lease'});}
+  let op;try{op=Promise.resolve(tx[method](...args));}catch(e){op=Promise.reject(e);}
+  inflight.add(op);op.then(()=>inflight.delete(op),()=>inflight.delete(op));return op;
+ };
+ try{
+  finished=Promise.resolve(locks.request(name,{mode:'exclusive',ifAvailable:true},async lock=>{
+   if(!lock||lock.name!==name||lock.mode!=='exclusive')throw Error('Exclusive writer busy or invalid');
+   held=true;
+   try{
+    mount=createGuardedGameplayHost({...ports,lease:scope=>held&&!closing&&ports.lease(scope)===true});
+    tx=await mount.open(indexedDB);
+    if(!current())throw Error('Owner lease lost during open');
+    const transactions=Object.freeze(Object.fromEntries(methods.map(method=>[method,(...args)=>dispatch(method,args)])));
+    resolveReady(Object.freeze({host:mount.host,transactions,isCurrent:current,close}));
+    await hold;
+   }finally{held=false;mount?.retire();tx?.close();}
+  })).catch(error=>{rejectReady(error);});
+ }catch(error){rejectReady(error);}
+ return ready;
+}
