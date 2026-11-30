@@ -1,7 +1,7 @@
 import {markedTrial20} from './dungeon-function-twenty.mjs';
 const same=(a,b)=>!!a&&!!b&&a.x===b.x&&a.y===b.y&&a.z===b.z;
 const kinds=Object.freeze(['wind-bells','root-memory','spore-relays','shadow-timing','prism-alignment','sun-counterweights']);
-const goals=Object.freeze([[2,0,1],[1,2,0],[1,1,1],[0,1,2],[2,1,2],[2,2,2]].map(Object.freeze));
+const goals=Object.freeze([[2,0,1],[1,2,0],[1,0,1],[0,1,2],[2,1,2],[2,2,2]].map(Object.freeze));
 const freeze=Object.freeze;
 export function puzzle22(b){
  if(!Number.isInteger(b)||b<0||b>5)return null;
@@ -24,7 +24,7 @@ export function puzzleStep22(b,state,e){
  case 1: // Memory: observed pattern must match the original revealed cue.
   if(e.action!=='recall'||e.cueObserved!==true)return null;progress=i===p.goal[progress]?progress+1:0;complete=progress===3;break;
  case 2: // Coupled relay toggles: one switch affects its neighbor.
-  if(e.action!=='toggle')return null;values[i]=1-values[i];values[(i+1)%3]=1-values[(i+1)%3];complete=values.join(',')==='1,0,1';break;
+  if(e.action!=='toggle'||values.some(v=>v>1))return null;values[i]=1-values[i];values[(i+1)%3]=1-values[(i+1)%3];complete=values.every((v,n)=>v===p.goal[n]);break;
  case 3: // Timed sequence, bounded owner tick interval, no wall-clock authority.
   if(e.action!=='pulse'||!Number.isSafeInteger(e.tick)||e.tick<0||lastTick!==null&&(!Number.isSafeInteger(lastTick)||e.tick<=lastTick))return null;
   progress=i===p.goal[progress]&&(lastTick===null||e.tick-lastTick<=4)?progress+1:0;lastTick=e.tick;complete=progress===3;break;
