@@ -1,0 +1,113 @@
+{
+  "parent": "e3d6e8af2e1682df3b317855af7a525925c4ec5e",
+  "scope": "S28 original and S29 effective actual Pack4/5 vs full-cube solids and distinct fixture anchors; default preview orientations not final admission; no roof shape vs fixture or door states in this scope",
+  "execution": "Actual V8 transformed source, direct all-pairs positive-overlap checks",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session29-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session31-frostden-door.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs"
+  ],
+  "total": 36415600,
+  "results": [
+    {
+      "id": "r2:market-square:enchanted-forest:large:02",
+      "version": "original",
+      "solids": 14552,
+      "pack4Anchors": 82,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 9065896,
+        "pack5Solid": 1135056,
+        "pack4Pair": 190554,
+        "pack5Pair": 2028,
+        "crossPack": 48594
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:market-square:mountain:large:01",
+      "version": "original",
+      "solids": 13183,
+      "pack4Anchors": 78,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 7764787,
+        "pack5Solid": 1028274,
+        "pack4Pair": 170055,
+        "pack5Pair": 2028,
+        "crossPack": 45942
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:theater:enchanted-forest:large:02",
+      "version": "original",
+      "solids": 13213,
+      "pack4Anchors": 72,
+      "pack5Anchors": 2,
+      "counts": {
+        "pack4Solid": 7848522,
+        "pack5Solid": 687076,
+        "pack4Pair": 172707,
+        "pack5Pair": 676,
+        "crossPack": 30888
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:general-store:mountain:medium:02",
+      "version": "original",
+      "solids": 6030,
+      "pack4Anchors": 51,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 2399940,
+        "pack5Solid": 470340,
+        "pack4Pair": 76840,
+        "pack5Pair": 2028,
+        "crossPack": 31044
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:desert:small:02",
+      "version": "original",
+      "solids": 3932,
+      "pack4Anchors": 37,
+      "pack5Anchors": 2,
+      "counts": {
+        "pack4Solid": 1120620,
+        "pack5Solid": 204464,
+        "pack4Pair": 38982,
+        "pack5Pair": 676,
+        "crossPack": 14820
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "version": "S31 doorway successor",
+      "solids": 6974,
+      "pack4Anchors": 54,
+      "pack5Anchors": 2,
+      "counts": {
+        "pack4Solid": 3361468,
+        "pack5Solid": 362648,
+        "pack4Pair": 112907,
+        "pack5Pair": 676,
+        "crossPack": 25064
+      },
+      "conflicts": []
+    }
+  ]
+}
