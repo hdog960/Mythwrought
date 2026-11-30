@@ -1,0 +1,30 @@
+{
+  "source": "a5a500eeb6ab97ee0689b452ae001d44dac0b706",
+  "execution": "isolated transformed V8",
+  "blobs": {
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "docs/building-pool/builder-a/session19-pack4.json": "71ebc130c81f6cbe033f41a7a773722bedf38f97",
+    "docs/building-pool/builder-a/session19-pack1-2-5.json": "5cfbde2a08ca2f08a8e39c618fd11aaa30ef7ab2",
+    "tests/builder-a-session19-cross-pack.test.mjs": "60c15425ce98d330eec56bbcfedd2673387f8a30",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "results": [
+    {
+      "id": "r2:bookshop:snow:small:03",
+      "comparisons": 15132,
+      "overlaps": []
+    },
+    {
+      "id": "r2:bookshop:desert:large:02",
+      "comparisons": 73710,
+      "overlaps": []
+    }
+  ],
+  "limitations": "Static actual cross-pack collision boxes, not integrated host"
+}
