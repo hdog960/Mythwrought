@@ -1,0 +1,233 @@
+{
+  "session": 33,
+  "source": "53695f3b146f745514e29d08c21567744793f59d",
+  "scope": "Bounded alternate pier candidates, actual fixture and sweep checks, original cell preservation",
+  "execution": "Actual transformed V8; no native runtime",
+  "blobs": {
+    "src/building-pool/builder-a/session31-commerce.mjs": "965c0b14d0bcec4298f83ecbae113fd65de17569",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "docs/building-pool/builder-a/session32-pack1-2-5-entrances.json": "f82329c1b17c83121b492ec968f424f14dc06fd3",
+    "docs/building-pool/builder-a/session32-pack4.json": "e5dcdcc0dcb94c510dcb665a7f176237cbcec85e",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "assertions": 18915,
+  "rows": [
+    {
+      "id": "r2:general-store:mountain:medium:04",
+      "originalCells": 5969,
+      "effectiveCells": 5989,
+      "primary": [
+        {
+          "x": 16,
+          "z": 13,
+          "roofElevation": 6
+        },
+        {
+          "x": 44,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 12,
+          "z": 16,
+          "roofElevation": 6
+        },
+        {
+          "x": 42,
+          "z": 21,
+          "roofElevation": 6
+        }
+      ],
+      "alternates": [
+        {
+          "x": 46,
+          "z": 21,
+          "roofElevation": 6
+        }
+      ],
+      "attempts": [
+        {
+          "p": {
+            "x": 46,
+            "z": 21,
+            "roofElevation": 6
+          },
+          "covered": 2,
+          "boxPairs": 1692,
+          "overlaps": [],
+          "sweep": false
+        }
+      ],
+      "remaining": 0,
+      "afterMax": 5
+    },
+    {
+      "id": "r2:bank:snow:large:01",
+      "originalCells": 12940,
+      "effectiveCells": 13028,
+      "primary": [
+        {
+          "x": 36,
+          "z": 50,
+          "roofElevation": 6
+        },
+        {
+          "x": 33,
+          "z": 14,
+          "roofElevation": 6
+        },
+        {
+          "x": 39,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 34,
+          "z": 31,
+          "roofElevation": 6
+        },
+        {
+          "x": 17,
+          "z": 39,
+          "roofElevation": 6
+        },
+        {
+          "x": 62,
+          "z": 42,
+          "roofElevation": 6
+        },
+        {
+          "x": 21,
+          "z": 43,
+          "roofElevation": 6
+        },
+        {
+          "x": 49,
+          "z": 45,
+          "roofElevation": 6
+        },
+        {
+          "x": 46,
+          "z": 50,
+          "roofElevation": 6
+        },
+        {
+          "x": 37,
+          "z": 11,
+          "roofElevation": 6
+        },
+        {
+          "x": 38,
+          "z": 29,
+          "roofElevation": 6
+        },
+        {
+          "x": 34,
+          "z": 44,
+          "roofElevation": 6
+        },
+        {
+          "x": 24,
+          "z": 46,
+          "roofElevation": 6
+        },
+        {
+          "x": 53,
+          "z": 47,
+          "roofElevation": 6
+        },
+        {
+          "x": 32,
+          "z": 48,
+          "roofElevation": 6
+        },
+        {
+          "x": 27,
+          "z": 49,
+          "roofElevation": 6
+        },
+        {
+          "x": 41,
+          "z": 51,
+          "roofElevation": 6
+        },
+        {
+          "x": 33,
+          "z": 53,
+          "roofElevation": 6
+        },
+        {
+          "x": 38,
+          "z": 54,
+          "roofElevation": 6
+        }
+      ],
+      "alternates": [
+        {
+          "x": 58,
+          "z": 19,
+          "roofElevation": 6
+        },
+        {
+          "x": 12,
+          "z": 41,
+          "roofElevation": 6
+        },
+        {
+          "x": 58,
+          "z": 42,
+          "roofElevation": 6
+        }
+      ],
+      "attempts": [
+        {
+          "p": {
+            "x": 58,
+            "z": 19,
+            "roofElevation": 6
+          },
+          "covered": 6,
+          "boxPairs": 2588,
+          "overlaps": [],
+          "sweep": false
+        },
+        {
+          "p": {
+            "x": 12,
+            "z": 41,
+            "roofElevation": 6
+          },
+          "covered": 3,
+          "boxPairs": 2588,
+          "overlaps": [],
+          "sweep": false
+        },
+        {
+          "p": {
+            "x": 58,
+            "z": 42,
+            "roofElevation": 6
+          },
+          "covered": 3,
+          "boxPairs": 2588,
+          "overlaps": [],
+          "sweep": false
+        }
+      ],
+      "remaining": 0,
+      "afterMax": 5
+    }
+  ],
+  "limitations": "Trial only before final reservation; no load certification."
+}
