@@ -1,0 +1,3083 @@
+{
+  "session": 27,
+  "source": "bd8b79fb337ed81d1b6c22dd20a0ba8a0155eda8",
+  "scope": "Novel within-target alternate bearing positions for effective Mapleford/Fernpaw/Frostvial, original ≥3 protected distance and all four neighbors/route checks retained. No writes to existing shapes.",
+  "execution": "isolated transformed V8",
+  "blobs": {
+    "src/building-pool/builder-a/session22-commerce.mjs": "8f468a5e6497b20429d60eb7696aa1d492627d60",
+    "src/building-pool/builder-a/session24-commerce.mjs": "03007a39a64d395e6b0a8661b5ed526ed23e7558",
+    "src/building-pool/builder-a/session23-commerce.mjs": "2a6ed594765e3919f2049aba440afe8a0c461d97",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session11-commerce.mjs": "379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7",
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204"
+  },
+  "rows": [
+    {
+      "id": "r2:general-store:temperate:large:03",
+      "cells": 10070,
+      "residual": [
+        {
+          "x": 38,
+          "z": 32,
+          "distance": 6
+        },
+        {
+          "x": 37,
+          "z": 33,
+          "distance": 6
+        },
+        {
+          "x": 38,
+          "z": 33,
+          "distance": 6
+        },
+        {
+          "x": 37,
+          "z": 34,
+          "distance": 6
+        },
+        {
+          "x": 50,
+          "z": 34,
+          "distance": 6
+        }
+      ],
+      "nearbyDeck": 145,
+      "eligible": 64,
+      "excluded": {
+        "occupied": 5,
+        "protected": 66,
+        "adjacent": 5,
+        "route": 0
+      },
+      "candidates": [
+        {
+          "x": 39,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 34,
+          "z": 32,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 32,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 34,
+          "z": 33,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 35,
+          "z": 33,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 41,
+          "z": 33,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 35,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 36,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 41,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 36,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 37,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 37,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 38,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 39,
+          "z": 30,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 40,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 41,
+          "z": 32,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 34,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 35,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 36,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 37,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 30,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              38,
+              33
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 41,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              38,
+              33
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 33,
+          "z": 32,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 33,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 42,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 34,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 35,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 36,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 37,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 40,
+          "z": 29,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 41,
+          "z": 30,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 50,
+          "z": 30,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 51,
+          "z": 30,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 42,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 51,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 52,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 52,
+          "z": 32,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 53,
+          "z": 32,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 47,
+          "z": 33,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 53,
+          "z": 33,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 54,
+          "z": 33,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 46,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 47,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 52,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 53,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 54,
+          "z": 34,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 33,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 46,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 51,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 52,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 53,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 54,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 34,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 51,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 52,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 53,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 35,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 50,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 51,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 36,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 49,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 50,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 37,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 50,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 3
+        }
+      ]
+    },
+    {
+      "id": "r2:pet-shop:temperate:medium:04",
+      "cells": 7297,
+      "residual": [
+        {
+          "x": 43,
+          "z": 17,
+          "distance": 6
+        }
+      ],
+      "nearbyDeck": 61,
+      "eligible": 37,
+      "excluded": {
+        "occupied": 1,
+        "protected": 18,
+        "adjacent": 4,
+        "route": 0
+      },
+      "candidates": [
+        {
+          "x": 43,
+          "z": 12,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 42,
+          "z": 13,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 44,
+          "z": 13,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 14,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 40,
+          "z": 15,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 45,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 46,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 47,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 39,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 40,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 44,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 45,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 46,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 48,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 39,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 40,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 43,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 44,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 45,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 43,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 44,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 43,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 44,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 42,
+          "z": 21,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 43,
+          "z": 21,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 43,
+          "z": 22,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:02",
+      "cells": 8141,
+      "residual": [
+        {
+          "x": 43,
+          "z": 17,
+          "distance": 6
+        },
+        {
+          "x": 11,
+          "z": 39,
+          "distance": 6
+        },
+        {
+          "x": 12,
+          "z": 39,
+          "distance": 6
+        },
+        {
+          "x": 13,
+          "z": 39,
+          "distance": 6
+        },
+        {
+          "x": 14,
+          "z": 39,
+          "distance": 6
+        },
+        {
+          "x": 15,
+          "z": 39,
+          "distance": 6
+        },
+        {
+          "x": 16,
+          "z": 39,
+          "distance": 6
+        }
+      ],
+      "nearbyDeck": 177,
+      "eligible": 88,
+      "excluded": {
+        "occupied": 3,
+        "protected": 66,
+        "adjacent": 13,
+        "route": 0
+      },
+      "candidates": [
+        {
+          "x": 13,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 14,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 14,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 15,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 13,
+          "z": 41,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 13,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 14,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 15,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 12,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 15,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 11,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 16,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 10,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 17,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 9,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 18,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 10,
+          "z": 40,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 11,
+          "z": 41,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 12,
+          "z": 42,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 12,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 13,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 14,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 15,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 11,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 16,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 10,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 9,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 8,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 9,
+          "z": 40,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 10,
+          "z": 41,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 11,
+          "z": 42,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 13,
+          "z": 43,
+          "roofElevation": 6,
+          "covered": [
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 16,
+          "z": 35,
+          "roofElevation": 6,
+          "covered": [
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 10,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 17,
+          "z": 36,
+          "roofElevation": 6,
+          "covered": [
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 9,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 8,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 7,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 20,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 8,
+          "z": 40,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 19,
+          "z": 40,
+          "roofElevation": 6,
+          "covered": [
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 9,
+          "z": 41,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 18,
+          "z": 41,
+          "roofElevation": 6,
+          "covered": [
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 10,
+          "z": 42,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 11,
+          "z": 43,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 42,
+          "z": 13,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 14,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 45,
+          "z": 14,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 15,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 45,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 46,
+          "z": 16,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 40,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 44,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 45,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 46,
+          "z": 17,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 39,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 40,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 43,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 44,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 45,
+          "z": 18,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 40,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 43,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 44,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 45,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 46,
+          "z": 19,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 41,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 43,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 44,
+          "z": 20,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 42,
+          "z": 21,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 43,
+          "z": 21,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 43,
+          "z": 22,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 7,
+          "z": 38,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 6,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        },
+        {
+          "x": 21,
+          "z": 39,
+          "roofElevation": 6,
+          "covered": [
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 7,
+          "z": 40,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 8,
+          "z": 41,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 9,
+          "z": 42,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 18,
+          "z": 42,
+          "roofElevation": 6,
+          "covered": [
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 3
+        },
+        {
+          "x": 10,
+          "z": 43,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ]
+          ],
+          "oldDistance": 2
+        }
+      ]
+    }
+  ],
+  "limitations": "Potential alternate candidates only; actual pier collision and combined route/body clearance must pass before admission."
+}
