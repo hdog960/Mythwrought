@@ -17,6 +17,7 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { auditCandidateDepthFaces, depthPlannerSha256, openCandidateDepthProjection, physicsSourceRevision } from './ascension-depth-projection.mjs';
 
 const strictResidency = process.argv.includes('--strict-cave-residency');
+const detachedWebGL = process.argv.includes('--with-webgl2');
 const fullReleasedWalk = process.argv.includes('--with-released-full-route-webgl2');
 const releasedWalk = fullReleasedWalk || process.argv.includes('--with-released-route-webgl2');
 const releasedWesternWalk = process.argv.includes('--with-released-western-route-webgl2');
@@ -160,6 +161,12 @@ if (strictResidency) {
     }
   }
 }
+const nearbyGpuEdits = [];
+if (process.argv.includes('--near-peak-edit-sweep')) {
+  report.nearPeakEdits = measureNearbyEdits(detachedWebGL ? (point, batch) => {
+    nearbyGpuEdits.push([`sweep-mine:${point.join(',')}`, batch], [`sweep-restore:${point.join(',')}`, { ok: true, meshes: [] }]);
+  } : undefined);
+}
 if (process.argv.includes('--with-geology-native')) {
   const { qualifyGalleryWallGeology } = await import('./world-ascension-gallery-geology-native.mjs');
   report.geology = qualifyGalleryWallGeology({ capture, projection, owners });
@@ -185,7 +192,7 @@ if (process.argv.includes('--with-unified-webgl2')) {
   assert.equal(report.unifiedEdit.residentFaces, residentFaces);
   assert.equal(report.unifiedEdit.meetsGalleryFaceLimit, false);
 }
-if (process.argv.includes('--with-webgl2')) {
+if (detachedWebGL) {
   const adjacentY = editY + 1;
   assert.equal(view.get(editX, adjacentY, editZ), BLOCK.DEEPSTONE);
   const wanted = new Set(workingSet.peak.wanted);
@@ -217,6 +224,7 @@ if (process.argv.includes('--with-webgl2')) {
     ['restore-original', batch],
     ['mine-other-owner', otherMined],
     ['restore-other-owner', otherRestored],
+    ...nearbyGpuEdits,
   ];
   const edits = nativeSequence.map(([label, stage, refusal]) => {
     assert.equal(stage.ok, true, label);
@@ -243,8 +251,19 @@ if (process.argv.includes('--with-webgl2')) {
   assert.equal(report.gpuEdit.residentFaces, residentFaces);
   assert.equal(report.gpuEdit.steps[0].uploads, faceDelta.changedFaceTotal);
   assert.ok(report.gpuEdit.peakStagedFaces <= limits.faceGrowth);
-  assert.equal(report.gpuEdit.steps.at(-2).label, 'mine-other-owner');
-  assert.ok(report.gpuEdit.steps.at(-2).uploads > 0);
+  assert.ok(report.gpuEdit.steps.find(step => step.label === 'mine-other-owner').uploads > 0);
+  if (report.nearPeakEdits) {
+    const sweep = report.gpuEdit.steps.slice(-nearbyGpuEdits.length);
+    assert.equal(sweep.length, report.nearPeakEdits.observations.length * 2);
+    for (const [index, { nextResident, added, removed }] of report.nearPeakEdits.observations.entries()) {
+      assert.equal(sweep[index * 2].liveFaces, nextResident);
+      assert.equal(sweep[index * 2].uploads, added);
+      assert.equal(sweep[index * 2 + 1].liveFaces, residentFaces);
+      assert.equal(sweep[index * 2 + 1].uploads, removed);
+    }
+    report.nearPeakEdits.gpu = { stages: sweep.length, maximumStagedFaces: Math.max(...sweep.map(row => row.stagedFaces)),
+      finalResidentFaces: sweep.at(-1).liveFaces, fullNativeFaceParity: report.gpuEdit.fullNativeFaceParity };
+  }
   report.gpuEdit.otherEdit = { at: [otherX, otherY, otherZ], keys: otherKeys, sourceReads: otherMined.calls };
   report.gpuEdit.directOriginalCalls = originalByCell.size;
 }
@@ -255,7 +274,7 @@ console.log(JSON.stringify({
   airComponents: result.airConnectivity.revisedComponents, lostBoundaryPatches: result.seams.lostPatches,
   stagedFaces: workingSet.maxEditStagedFaces, maxOwnerFaces: workingSet.maxOwnerFaces,
   residentFaces: workingSet.maxResidentFaces, residentBudgetPassed,
-  nativeBatch, editReuse, faceDelta, geology: report.geology, scenery: report.scenery,
+  nativeBatch, editReuse, faceDelta, nearPeakEdits: report.nearPeakEdits, geology: report.geology, scenery: report.scenery,
   unifiedEdit: report.unifiedEdit, gpuEdit: report.gpuEdit,
   budgetPassed, constructionAdmission: result.constructionAdmission,
 }, null, 2));
@@ -306,4 +325,61 @@ async function verifyReleasedRoutes(root) {
   });
   assert.equal(JSON.stringify(original.save()), originalSave);
   return { seed, sourceCells: capture.halo.size, routes, releaseSaveByteExact: true };
+}
+
+function measureNearbyEdits(onMine) {
+  const wanted = new Set(workingSet.peak.wanted), prior = new Map(), observations = [];
+  const skip = { protected: 0, outsideOwnerScope: 0, unsupportedMaterial: 0 };
+  for (let x = editX - 1; x <= editX + 1; x++) {
+    for (let y = editY - 1; y <= editY + 1; y++) {
+      for (let z = editZ - 1; z <= editZ + 1; z++) {
+        const point = [x, y, z], key = point.join(',');
+        if (capture.floors.has(key) || projection.original.environmentCaves.get(...point) !== undefined) {
+          skip.protected++;
+          continue;
+        }
+        if (!capture.halo.has(key)) {
+          skip.outsideOwnerScope++;
+          continue;
+        }
+        const id = projection.projectedAt(...point);
+        if (![BLOCK.DEEPSTONE, BLOCK.STONE].includes(id)) {
+          skip.unsupportedMaterial++;
+          continue;
+        }
+        const stagingKeys = verticalEditSections(y).flatMap(section => editAffectedChunks(x, z)
+          .map(({ cx, cz }) => depthMeshKey(cx, cz, section))).filter(key => wanted.has(key)).sort();
+        if (!stagingKeys.length || !stagingKeys.every(key => owners.has(key))) {
+          skip.outsideOwnerScope++;
+          continue;
+        }
+        const cacheKey = stagingKeys.join(';');
+        if (!prior.has(cacheKey)) prior.set(cacheKey, meshReadOnlySharedBatch(projection.view, stagingKeys));
+        const before = prior.get(cacheKey);
+        const changed = Object.create(projection.view, {
+          get: { value(a, b, c) { return a === x && b === y && c === z ? BLOCK.AIR : projection.projectedAt(a, b, c); } },
+        });
+        const after = meshReadOnlySharedBatch(changed, stagingKeys);
+        assert.ok(before.ok && after.ok, JSON.stringify({ point, before: before.reason, after: after.reason }));
+        const delta = { removed: 0, added: 0 };
+        for (const [index, mesh] of after.meshes.entries()) {
+          assert.equal(mesh.key, before.meshes[index].key);
+          const records = changedFaces(before.meshes[index].vertices, mesh.vertices);
+          delta.removed += records.removed;
+          delta.added += records.added;
+        }
+        const nextResident = residentFaces + delta.added - delta.removed;
+        observations.push({ point, material: id, owners: stagingKeys, ...delta, nextResident,
+          recordStaging: residentFaces + delta.added + delta.removed, sourceReads: after.calls });
+        onMine?.(point, after);
+      }
+    }
+  }
+  assert.equal(observations.length + Object.values(skip).reduce((sum, count) => sum + count, 0), 27);
+  assert.ok(observations.some(row => row.owners.length === 6));
+  assert.ok(observations.some(row => row.point.join() === edit.join() &&
+    row.added + row.removed === faceDelta.changedFaceTotal));
+  const peak = observations.reduce((best, row) => row.recordStaging > best.recordStaging ? row : best);
+  return { origin: edit, residentFaces, maxSourceReads: Math.max(...observations.map(row => row.sourceReads)), peak,
+    fitsFaceLimit: peak.recordStaging <= limits.faceGrowth, skip, observations };
 }
