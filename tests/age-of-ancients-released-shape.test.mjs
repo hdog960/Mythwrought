@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import {raycastShapes} from '../src/voxel-shape-interactions.mjs';
+import {createCompleteCatalog} from '../src/age-of-ancients/complete-catalog.mjs';
+import {bodyRoute} from '../src/age-of-ancients/shrine-blueprints-03.mjs';
+import {interactionWitness} from '../src/age-of-ancients/statue-interaction.mjs';
+import {worldGeometry} from '../src/age-of-ancients/released-shape-geometry.mjs';
+function qualifyReleased(rows,bodyRoute,interactionWitness,geometry,raycast){let checks=0,rays=0,blocked=0,short=0,poses=0;const ok=(v,m)=>{if(!v)throw Error(m);checks++};for(const row of rows){const {plan,asset}=row;const witness=interactionWitness(plan,asset,bodyRoute(plan));ok(witness.approaches.length>0,"missing approach");for(const turn of [0,1,2,3]){const offset=[-33,17,49],g=geometry(row,turn,offset);for(const w of witness.approaches){const eye=g.point([w.feet[0],w.feet[1]+1.55,w.feet[2]]),target=g.point(w.target),dir=target.map((v,i)=>v-eye[i]);const hit=raycast(eye,dir,g.getShape,6);ok(hit&&hit.cell.join(",")===g.statue.join(","),"released ray target "+plan.slug);ok(Math.abs(hit.distance-w.hitDistance)<1e-7,"distance parity");rays++;ok(raycast(eye,dir,g.getShape,Math.max(0,hit.distance-.01))===null,"short reach");short++;const obstacle=eye.map(Math.floor),ob=geometry(row,turn,offset,obstacle),deny=raycast(eye,dir,ob.getShape,6);ok(deny&&deny.cell.join(",")===obstacle.join(",")&&deny.distance===0,"occlusion");blocked++;poses++}}}return {checks,rays,blocked,short,poses}}
+test('released raycaster actual statue geometry, rotations, reach and occlusion',()=>qualifyReleased(createCompleteCatalog(),bodyRoute,interactionWitness,worldGeometry,raycastShapes));
