@@ -1,0 +1,77 @@
+{
+  "parent": "5818aeefd562a6f82954801fca7cd844bf883a7a",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "reservation": 7289034757,
+  "execution": "Actual exact source transformed V8; native ESM not executed.",
+  "summaries": [
+    {
+      "id": "r2:tailor:temperate:large:01",
+      "cells": 14736,
+      "foundations": 3174,
+      "walk": 2654,
+      "rooms": 4,
+      "windows": 65,
+      "doors": 14,
+      "assertions": 9608,
+      "schema": {
+        "valid": true,
+        "voxels": 14736,
+        "uniqueCells": 14736,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:bookshop:snow:large:03",
+      "cells": 15489,
+      "foundations": 3340,
+      "walk": 2798,
+      "rooms": 4,
+      "windows": 62,
+      "doors": 18,
+      "assertions": 10120,
+      "schema": {
+        "valid": true,
+        "voxels": 15489,
+        "uniqueCells": 15489,
+        "rooms": 4
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:tailor:temperate:large:01",
+      "b": "r2:jeweler:snow:large:03",
+      "score": 0.4265909395823085
+    },
+    {
+      "a": "r2:tailor:temperate:large:01",
+      "b": "r2:bookshop:mountain:small:03",
+      "score": 0.24127041962713305
+    },
+    {
+      "a": "r2:bookshop:snow:large:03",
+      "b": "r2:jeweler:snow:large:03",
+      "score": 0.43227476094394246
+    },
+    {
+      "a": "r2:bookshop:snow:large:03",
+      "b": "r2:bookshop:mountain:small:03",
+      "score": 0.2166599689993685
+    },
+    {
+      "a": "r2:tailor:temperate:large:01",
+      "b": "r2:bookshop:snow:large:03",
+      "score": 0.40672996369729125
+    }
+  ],
+  "assertions": 19728,
+  "originals": 2,
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session24-commerce.mjs": "015e166a4256df218df0a495559bed241b547a7c",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "tests/builder-c-bastions-session24-commerce.test.mjs": "a13df281c7ddf4bdd4a0a500f453c3dd36965dcf",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf"
+  }
+}
