@@ -1,0 +1,27 @@
+import {createGuardedGameplayHost} from '../src/age-of-integration/guarded-gameplay-host.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {healthReservationEvidence} from '../src/age-of-integration/health-reservation.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player';let leased=true,all=true,raw,lose=false,calls=0;
+const q=(source,attemptId,expectedRevision,evidence='')=>({actorId,source,sourceRevision:'initial',attemptId,expectedRevision,evidence});
+const base={scope,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,initialState:JSON.stringify({health:{healthRevision:'initial'},healthPending:null,adventure:{pendingTrade:null},divinityPending:null,counter:0}),validateState:s=>!!JSON.parse(s).health,receiptConsumers:['uni'],verifyAcknowledgment:()=>true};
+const route={source:'craft:controlled',plan:(request,s)=>{calls++;if(lose)leased=false;return {claim:'craft:'+request.attemptId,state:JSON.stringify({...JSON.parse(s),counter:JSON.parse(s).counter+1}),outcome:'{}'};}};
+const ports={base,lease:()=>leased,verifyAllWriters:()=>all,routes:[route],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}};
+const mount=createGuardedGameplayHost(ports),host=mount.host;
+function run(c){const x=gameplayTransition(raw,c,host);if(Object.hasOwn(x,'next'))raw=x.next;return x.result;}
+const commit=request=>run({kind:'commit',request});
+eq(mount.isCurrent(),true);eq(run({kind:'initialize'}).ok,true);
+eq(commit(q('unknown','u',0)).reason,'owner-denied');eq(calls,0);
+eq(commit(q('craft:controlled','c',0)).ok,true);eq(calls,1);eq(commit(q('craft:controlled','c',0)).replayed,true);eq(calls,1);
+eq(commit(q('craft:controlled','stale',0)).reason,'stale-revision');eq(calls,1);
+const event=q('health:event','e',2);eq(commit(q('health:reserve','r',1,healthReservationEvidence('damage',event))).ok,true);
+eq(commit(q('craft:controlled','blocked',2)).reason,'owner-denied');eq(calls,1);
+eq(run({kind:'acknowledge',ack:{consumer:'uni',through:2,witness:'w',expectedRevision:2}}).reason,'commit-guard-denied');
+eq(JSON.parse(raw).revision,2);eq(commit(q('health:clear','clear',2,JSON.stringify(Object.values(event)))).ok,true);
+lose=true;const before=raw;eq(commit(q('craft:controlled','lost',3)).ok,false);eq(raw,before);eq(mount.isCurrent(),false);
+leased=true;eq(mount.isCurrent(),false);eq(run({kind:'read'}).ok,false);
+let rejected=0;for(const routes of [[route,route],[{source:'health:reserve',plan:()=>null}],[]]){try{createGuardedGameplayHost({...ports,routes});}catch{rejected++;}}eq(rejected,3);
+const next=createGuardedGameplayHost(ports);all=false;eq(next.isCurrent(),false);all=true;eq(next.isCurrent(),false);
+const initialPending=createGuardedGameplayHost({...ports,base:{...base,initialState:JSON.stringify({...JSON.parse(base.initialState),divinityPending:{}})}});eq(gameplayTransition(undefined,{kind:'initialize'},initialPending.host).result.ok,false);
+const third=createGuardedGameplayHost(ports);third.retire();eq(third.isCurrent(),false);
+console.log('AU2 guarded host assertions:',n);
