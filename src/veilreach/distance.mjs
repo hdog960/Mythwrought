@@ -698,6 +698,7 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
       }
     }
   }
+  if(vertices>vertexLimit)return null;
   for(const [k,list] of events){
     const x=Math.floor(k/16),z=k%16;
     list.sort((a,b)=>a.y-b.y||a.delta-b.delta);
@@ -729,27 +730,47 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
     if(x%3===0)yield;
   }
   const get=(x,z,y)=>y>=0&&y<H?occupancy[idx(x,z,y)]:0;
+  let rectangleCount=0;
   function face(y,axis,positive,plane,rect,id,collar=false){
     const section=runtimeSectionForY(y);
     if(section<=0)return;
+    rectangleCount++;
     const key=[section,axis,positive,plane,collar?1:0,id].join('|');
     if(!groups.has(key))groups.set(key,{section,axis,positive,plane,id,collar,rects:[]});
     groups.get(key).rects.push(rect);
   }
+  // Emit runs along Y rather than allocating a rectangle per exposed cell.
+  // A pathological shell fails closed before retaining an oversized face list.
   for(let x=lo;x<hi;x++){
-    for(let z=lo;z<hi;z++)for(let y=0;y<H;y++){
-      const id=get(x,z,y),px=x0+x,pz=z0+z;
-      if(id){
+    for(let z=lo;z<hi;z++){
+      const px=x0+x,pz=z0+z;
+      for(let y=0;y<H;y++){
+        const id=get(x,z,y);
+        if(!id)continue;
         if(!get(x,z,y-1))face(y,1,false,y,[px,pz,px+1,pz+1],id);
         if(!get(x,z,y+1))face(y,1,true,y+1,[px,pz,px+1,pz+1],id);
       }
       for(const [dx,dz,axis,positive] of [[-1,0,0,false],[1,0,0,true],[0,-1,2,false],[0,1,2,true]]){
-        const nx=x+dx,nz=z+dz,neighbor=get(nx,nz,y),edge=!inside(nx,nz);
-        if(Boolean(id)===Boolean(neighbor)||!id&&!edge)continue;
-        const plane=(axis===0?px:pz)+Number(positive),rect=axis===0?[y,pz,y+1,pz+1]:[px,y,px+1,y+1];
-        if(id)face(y,axis,positive,plane,rect,id);
-        else face(y,axis,!positive,plane,rect,neighbor,true);
+        const nx=x+dx,nz=z+dz,edge=!inside(nx,nz);
+        const plane=(axis===0?px:pz)+Number(positive);
+        const code=y=>{
+          const id=get(x,z,y),neighbor=get(nx,nz,y);
+          return id&&!neighbor?id:!id&&edge&&neighbor?-neighbor:0;
+        };
+        for(let y=0;y<H;){
+          const id=code(y);
+          if(!id){y++;continue;}
+          const section=runtimeSectionForY(y);
+          if(section<=0){y++;continue;}
+          const end=Math.min(H,runtimeSectionBounds(section).maxY+1);
+          let top=y+1;
+          while(top<end&&code(top)===id)top++;
+          const rect=axis===0?[y,pz,top,pz+1]:[px,y,px+1,top];
+          face(y,axis,id>0?positive:!positive,plane,rect,Math.abs(id),id<0);
+          y=top;
+        }
       }
+      if(rectangleCount>12288)return null;
     }
     if(x%2===0)yield;
   }
