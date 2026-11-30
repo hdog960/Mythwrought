@@ -1,0 +1,19 @@
+# Session 48 — compact alternate regional portal chains
+Intake b0624dd904830e52f372ab220115a2e799becb1a, tree b37a0043ec7c400d7d904f62d92dd0aa14c4d9b6, checkpoint7292781666/HQ7292785244. Main9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f observed. AGENTS/efficiency/registry/#492/#498/#501/#509/#557 and UNI/WA/HQ read; no shared crossing/occupation authority. Intake run46519505026 pending at one check, no dispatch/poll/cancel. S47 1995323 scoped assertions and S43–46 unchanged evidence reused. Bulk patch SHA1 authentication 297 original source/test files. New compact portal successor selects exact graph parent in nested admitted chain, supports sibling branches and disjoint distant cohort, full footprint protection and sparse natural envelope, retains96000/2MiB/884736 caps. 3127560 scoped original-source transformed V8 assertions, 73 modules excluding assert shim, 4 new connected room identities, best 65/72. Savannah alternate predecessor layout requalified only where changed, no duplicate room credit. Exact outcomes:
+- {"bi":4,"kind":"workshop","reason":"admitted","attempts":1,"portals":65,"columns":770,"reasons":{}}
+- {"bi":4,"kind":"workshop","admitted":true,"newRoom":true,"edits":4286,"route":40,"doors":3,"combined":61025,"peak":733372,"section":33792,"anchor":{"x":-651,"y":-63,"z":528},"regionCount":9}
+- {"bi":4,"kind":"observatory","reason":"admitted","attempts":45,"portals":61,"columns":1803,"reasons":{"roof-void":44}}
+- {"bi":4,"kind":"observatory","admitted":true,"newRoom":true,"edits":6124,"route":52,"doors":6,"combined":67146,"peak":806824,"section":33792,"anchor":{"x":-650,"y":-63,"z":562},"regionCount":10}
+- {"bi":4,"kind":"vault","reason":"admitted","attempts":1,"portals":48,"columns":1134,"reasons":{}}
+- {"bi":4,"kind":"vault","admitted":true,"newRoom":true,"edits":7547,"route":45,"doors":3,"combined":74693,"peak":897388,"section":33792,"anchor":{"x":-640,"y":-63,"z":315},"regionCount":11}
+- {"bi":4,"kind":"retreat","reason":"admitted","attempts":4,"portals":87,"columns":1343,"reasons":{"roof-void":3}}
+- {"bi":4,"kind":"retreat","admitted":true,"newRoom":true,"edits":6984,"route":53,"doors":6,"combined":81674,"peak":981160,"section":33792,"anchor":{"x":-598,"y":-63,"z":325},"regionCount":12}
+- {"bi":5,"kind":"workshop","reason":"admitted","attempts":1,"portals":71,"columns":882,"reasons":{}}
+- {"bi":5,"kind":"workshop","admitted":true,"newRoom":false,"edits":5014,"route":42,"doors":3,"combined":72825,"peak":874960,"section":30720,"anchor":{"x":1089,"y":-64,"z":-3458},"regionCount":9}
+- {"bi":5,"kind":"observatory","reason":"admitted","attempts":1,"portals":67,"columns":1068,"reasons":{}}
+- {"bi":5,"kind":"observatory","admitted":true,"newRoom":false,"edits":7001,"route":45,"doors":3,"combined":79826,"peak":958972,"section":30720,"anchor":{"x":1053,"y":-64,"z":-3466},"regionCount":10}
+- {"bi":5,"kind":"vault","reason":"admitted","attempts":13,"portals":45,"columns":1295,"reasons":{"roof-void":12}}
+- {"bi":5,"kind":"vault","admitted":true,"newRoom":false,"edits":8574,"route":52,"doors":6,"combined":88394,"peak":1061788,"section":30720,"anchor":{"x":1234,"y":-64,"z":-3498},"regionCount":11}
+- {"bi":5,"kind":"retreat","reason":"descriptor-cap","attempts":1,"portals":93,"columns":1488,"required":96215,"reasons":{}}
+- {"bi":2,"kind":"vault","reason":"budget","attempts":1200,"portals":43,"columns":1560,"reasons":{"mixed-biome":830,"roof-void":232,"overlap":138}}
+Preserve354 geometries,300 ordinary+6 special+48 underground identities/witnesses,72 authored rooms,6/6 primary layouts,24 surface/13 aerial,120 creature/16 terrain witnesses,33 phases/12 Alpha gates. No native ESM/live actor/GPU/iPhone or controller/durable settlement claim. Elderwood and local controllers not attempted. Remaining cap/geometry refusals explicit. Estimate2–5 focused sessions next partial milestone, not Alpha completion. No Codex/shared files/merge/deploy/schedules.
