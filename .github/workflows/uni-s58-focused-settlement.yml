@@ -1,0 +1,30 @@
+name: UNI S58 focused strict browser settlement
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s58-focused-settlement.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser runner
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.58.2
+          npx playwright install chromium
+      - name: Original GI2 strict durable settlement only
+        run: |
+          python3 -m http.server 4173 >/tmp/uni-s58-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/tests/age-of-unification-s58-fixture.html >/dev/null && break; sleep 1; done
+          node tests/age-of-unification-s58-settlement-runner.mjs
