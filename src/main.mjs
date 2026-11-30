@@ -458,6 +458,11 @@ function start(nonblockStage=null){
     .replace('uniform vec3 uFog;',
       'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze;'+
       'flat in int vVeilreachSky,vVeilreachRepeat;'+
+      // Nearby sampled cliffs still resolve their block art when one axis
+      // is foreshortened. Restore the usual filter as the cliff recedes.
+      'float veilreachArtFilter(vec2 uv,float distanceToEye){ vec2 footprint=fwidth(uv);'+
+        'float nearby=vVeilreachRepeat==1?1.0-smoothstep(24.0,50.0,distanceToEye):0.0;'+
+        'return 1.0-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y)); }'+
       'float worldFog(float distanceToEye){ if(vVeilreachSky==1) return .88*smoothstep(55.0,460.0,distanceToEye); return smoothstep(mix(29.0,9.0,uCaveHaze),'+
         'mix(68.0,27.0,uCaveHaze),distanceToEye); }')
     .replace('mix(vColor,uFog,distant)','mix(vColor*uSkyLight,uFog,distant)')
@@ -465,7 +470,7 @@ function start(nonblockStage=null){
     .replace('in vec2 vUv;','in vec2 vTextureUv;')
     .replace('1.0-smoothstep(10.0,38.0,vDistance)',
       'vVeilreachSky==1?(1.0-smoothstep(25.0,105.0,vDistance))*'+
-        '(1.0-smoothstep(.035,.11,max(fwidth(vTextureUv.x),fwidth(vTextureUv.y)))):1.0-smoothstep(10.0,38.0,vDistance)')
+        'veilreachArtFilter(vTextureUv,vDistance):1.0-smoothstep(10.0,38.0,vDistance)')
     .replace('  float tile=hashCell',
       '  if(vVeilreachSky==1&&near==0.0){ outColor=vec4(mix(vColor*uSkyLight,uFog,worldFog(vDistance)),1.0); return; }\n'+
       '  float tile=hashCell')
