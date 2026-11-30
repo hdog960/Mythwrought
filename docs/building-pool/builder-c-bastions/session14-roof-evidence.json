@@ -1,0 +1,68 @@
+{
+  "sourceHead": "bc188c1ea9d4985b7a200dfe383860af36ef5299",
+  "execution": "isolated transformed V8 source and protected schema",
+  "checks": 7845,
+  "results": [
+    {
+      "id": "r2:butcher:temperate:small:03",
+      "cells": 3716,
+      "originalId": "r2:butcher:temperate:small:03",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 31,
+          "z": 11,
+          "previousDistance": 7
+        }
+      ],
+      "addedCells": 4,
+      "priorReachable": 539,
+      "remainingReachable": 538,
+      "before": {
+        "positions": 736,
+        "over5": 13,
+        "max": 7
+      },
+      "after": {
+        "positions": 736,
+        "over5": 1,
+        "max": 6
+      },
+      "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:bookshop:desert:small:02",
+      "cells": 4137,
+      "originalId": "r2:bookshop:desert:small:02",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 31,
+          "z": 29,
+          "previousDistance": 7
+        }
+      ],
+      "addedCells": 4,
+      "priorReachable": 568,
+      "remainingReachable": 567,
+      "before": {
+        "positions": 804,
+        "over5": 10,
+        "max": 7
+      },
+      "after": {
+        "positions": 804,
+        "over5": 1,
+        "max": 6
+      },
+      "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ],
+  "limitations": "Actual producer fixture/door clearance and changed-version D4 pending; no load or visual acceptance"
+}
