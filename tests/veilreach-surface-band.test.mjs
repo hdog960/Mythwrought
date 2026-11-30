@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {chunkMesh,veilreachSurfaceBandColumn,veilreachTileTopFidelity,veilreachEdgeFaces,veilreachRootContacts} from '../src/veilreach/distance.mjs';
+import {chunkMesh,veilreachSurfaceBandColumn,veilreachTileTopFidelity,veilreachEdgeFaces,veilreachRootContacts,prepareAtlas,veilreachAtlasStorageBytes,veilreachTileBottomFidelity} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next();}while(!r.done);return r.value;};
 const vertices=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 function column(lo,hi,id,holes=[]){
@@ -36,4 +36,23 @@ test('surface band retains source top fidelity at '+cx+','+cz,()=>{
   assert.ok(original.every(row=>band.some(r=>r.key===row.key)));
   const roots=veilreachRootContacts(terrain,cx,cz,original),newRoots=veilreachRootContacts(terrain,cx,cz,band);
   for(const [key,grounded] of roots)assert.ok(newRoots.has(key)&&(!grounded||newRoots.get(key)));
+});
+
+test('guarded successor preserves V4 section identities and admits useful surface bands',()=>{
+  const fixtures=[
+    [104,184,56,189,3,['sky:1,2,2']],
+    [88,184,88,184,2,['sky:3,2,2','sky:3,2,3','sky:2,2,1','sky:1,0,4']],
+    [24,184,88,206,3,[]],
+    [56,120,40,188,1,[]]
+  ];
+  for(const [x,feet,z,floor,accepted,protectedKeys] of fixtures){
+    const stats={},rows=finish(prepareAtlas(terrain,x,z,undefined,feet,stats));
+    const keys=new Set(rows.map(r=>r.key));
+    assert.equal(keys.size,rows.length);
+    assert.ok(keys.size>=floor);
+    for(const key of protectedKeys)assert.ok(keys.has(key),key);
+    assert.equal(stats.surfaceBandAccepted,accepted);
+    assert.ok(stats.surfaceBandAttempts<=4&&stats.surfaceBandErrorReduction>0);
+    assert.ok(vertices(rows)<=36864&&veilreachAtlasStorageBytes(vertices(rows))<=884736);
+  }
 });
