@@ -76,7 +76,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     shapes.push({ name: 'Dune field', cells: field.cells });
     duneCells = field.cells.length;
   }
-  const extraPlacements = [], extraRoutes = [], extraCounts = {};
+  const extraPlacements = [], extraRoutes = [], extraCounts = {}, extraGameplayShapes = [], extraGameplayCameras = [];
   if (newLandmarks) {
     const desertSource = sources.desert.candidate;
     const tile = templeTerritories.get(current.seed);
@@ -85,6 +85,8 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     const cells = plan.cells.map(([x, y, z, id]) => [x, y, z, id, desertSource.get(x, y, z)])
       .filter(([, , , id, previous]) => id !== previous);
     shapes.push({ ...plan, cells, backing: plan.roof });
+    extraGameplayShapes.push({ ...plan, cells: cells.filter(([, , , id]) => id !== V.BLOCK.AIR) });
+    extraGameplayCameras.push(plan.route[13]);
     extraPlacements.push({ name: plan.name, point: plan.origin, tile, probes });
     extraRoutes.push([plan.name, groundStations(plan.route)]);
     extraCounts.lostTemple = cells.length;
@@ -93,6 +95,9 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
         peaks.surveyShatteredPeaksDiscoveryTile, { version: 5 });
       assert.equal(family, 'The Obsidian Crown');
       shapes.push(discovery);
+      const { MOUNTAIN_V8_MATERIAL } = await load('shattered-peaks', 'manual-biomes/mountain-v8-materials.mjs');
+      extraGameplayShapes.push({ ...discovery, cells: discovery.cells.filter(([, , , id]) => id === MOUNTAIN_V8_MATERIAL.slate) });
+      extraGameplayCameras.push(discovery.route[9]);
       extraPlacements.push({ name: family, point: discovery.origin, tile: crownTerritory, probes });
       extraRoutes.push([family, groundStations(discovery.route)]);
       extraCounts.obsidianCrown = discovery.cells.length;
@@ -122,8 +127,8 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
       [expandedAtlas ? 'echoingHall' : 'brokenStair']: stair.cells.length, chamberSourceCells: sourceCells.size,
       ...(expandedAtlas ? { duneCells } : {}), ...extraCounts },
     routes: [portal.route],
-    surfaceShapes: [sentinel, ice, circle, stair],
-    gameplayCameras: targets.slice(0, 4).map(([, , camera]) => camera),
+    surfaceShapes: newLandmarks ? extraGameplayShapes : [sentinel, ice, circle, stair],
+    gameplayCameras: newLandmarks ? extraGameplayCameras : targets.slice(0, 4).map(([, , camera]) => camera),
     chamber: { name: 'Cross-region gallery', cuts, routes: [portal.route] },
     regionalRoutes: [['Twin-Maw Sentinel first passage', groundStations(sentinel.routes[0])],
       ['Twin-Maw Sentinel second passage', groundStations(sentinel.routes[1])], [ice.name, groundStations(ice.route)],
