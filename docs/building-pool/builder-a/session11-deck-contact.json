@@ -1,0 +1,91 @@
+{
+  "candidateHead": "345ed08d756b20b14942b0a308e47a5ace602795",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ],
+    [
+      "src/block-packs/pack-1/core-masonry.mjs",
+      "d790c7189b139383deb4c218740895c17080d683"
+    ]
+  ],
+  "count": 30996,
+  "results": [
+    {
+      "id": "r2:tailor:snow:small:03",
+      "oakCells": 1357,
+      "actualBoxes": 1357,
+      "floorContacts": 453,
+      "wallContacts": 438,
+      "deckWallContacts": 119,
+      "deckSpanCells": 334,
+      "windowOrDoorLintelSpan": 13
+    },
+    {
+      "id": "r2:jeweler:desert:medium:03",
+      "oakCells": 3461,
+      "actualBoxes": 3461,
+      "floorContacts": 1231,
+      "wallContacts": 974,
+      "deckWallContacts": 262,
+      "deckSpanCells": 969,
+      "windowOrDoorLintelSpan": 25
+    },
+    {
+      "id": "r2:bookshop:snow:medium:02",
+      "oakCells": 3098,
+      "actualBoxes": 3098,
+      "floorContacts": 1062,
+      "wallContacts": 948,
+      "deckWallContacts": 256,
+      "deckSpanCells": 806,
+      "windowOrDoorLintelSpan": 26
+    },
+    {
+      "id": "r2:market-square:desert:medium:03",
+      "oakCells": 4152,
+      "actualBoxes": 4152,
+      "floorContacts": 1476,
+      "wallContacts": 1172,
+      "deckWallContacts": 314,
+      "deckSpanCells": 1162,
+      "windowOrDoorLintelSpan": 28
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:medium:01",
+      "oakCells": 2884,
+      "actualBoxes": 2884,
+      "floorContacts": 949,
+      "wallContacts": 960,
+      "deckWallContacts": 259,
+      "deckSpanCells": 690,
+      "windowOrDoorLintelSpan": 26
+    }
+  ],
+  "limitations": "Direct physical box face contact only; interior spans and lintel load unqualified."
+}
