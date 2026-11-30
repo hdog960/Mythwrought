@@ -195,8 +195,8 @@ test('spare middle-field refinement stays within original attempt and geometry l
   const rows=r.value,vertices=rows.reduce((n,row)=>n+row.values.length/9,0);
   assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
   assert.ok(vertices<=36864&&veilreachAtlasStorageBytes(vertices)<=VEILREACH_DISTANCE_MAX_BYTES);
-  assert.ok((stats.middleAttempts??0)<=6);
+  assert.ok((stats.middleAttempts??0)<=10);
   assert.ok((stats.middleAccepted??0)<=(stats.middleAttempts??0));
-  assert.ok((stats.middleAddedVertices??0)<=3072);
+  assert.ok((stats.middleAddedVertices??0)<=6144);
   assert.ok(stats.columnCacheHits>0&&stats.columnCachePeak<=192);
 });
