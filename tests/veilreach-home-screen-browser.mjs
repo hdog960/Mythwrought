@@ -18,15 +18,18 @@ const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
+const scope='/Mythwrought/';
 let source=prior,withholdDistance=false,withheldRequests=0;
 const server=createServer(async(req,res)=>{
   try{
-    const path=new URL(req.url,'http://localhost').pathname;
-    if(source===candidate&&withholdDistance&&path==='/src/veilreach/distance.mjs'){
+    const pathname=new URL(req.url,'http://localhost').pathname;
+    if(!pathname.startsWith(scope))return res.writeHead(404).end();
+    const path=decodeURIComponent(pathname.slice(scope.length));
+    if(source===candidate&&withholdDistance&&path==='src/veilreach/distance.mjs'){
       withheldRequests++;
       return res.writeHead(404).end();
     }
-    const file=resolve(source,path==='/'?'index.html':'.'+decodeURIComponent(path));
+    const file=resolve(source,path||'index.html');
     if(!file.startsWith(source+sep))return res.writeHead(404).end();
     const bytes=await readFile(file);
     res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream',
@@ -34,7 +37,7 @@ const server=createServer(async(req,res)=>{
   }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin='http://127.0.0.1:'+server.address().port;
+const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const context=await browser.newContext({viewport:{width:956,height:440},isMobile:true,hasTouch:true});
@@ -55,7 +58,8 @@ const cacheInventory=release=>page.evaluate(async release=>{
   return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname).sort();
 },release);
 const oldSave=()=>page.evaluate(async()=>{
-  const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+  const storageUrl=new URL('./src/manual-biomes/mountain-v8-isolated-storage.mjs',location.href);
+  const {mountainV8Storage}=await import(storageUrl.href);
   const storage=mountainV8Storage(localStorage),slot='mythwrought-v002-world-2026';
   return [storage.getItem(slot),storage.getItem(slot+'-four-biomes-profile-v1')];
 });
@@ -71,7 +75,7 @@ try{
       return original(a);
     };
   });
-  await page.goto(origin+'/?production-ui=1',{waitUntil:'domcontentloaded'});
+  await page.goto(appUrl,{waitUntil:'domcontentloaded'});
   await settle();
   assert.equal((await state()).generator,priorGenerator);
   assert.equal(await page.evaluate(()=>{
@@ -114,14 +118,10 @@ try{
   assert.deepEqual(await oldSave(),saved);
   console.log('PASS missing renderer dependency preserves the previous offline installation');
 
-  // The complete package can now activate through the same installation.
+  // An ordinary online reopen checks for the complete package on this install.
   withholdDistance=false;
   await context.setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.evaluate(async()=>{
-    const worker=await navigator.serviceWorker.getRegistration();
-    await worker?.update();
-  });
   // A new script byte starts the install while this launch can still render
   // the previous shell. Wait for the candidate cache, then cold-open it.
   const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
@@ -203,7 +203,7 @@ try{
       body:staleBody,contentType:'text/javascript'
     });
   });
-  await mixedPage.goto(origin+'/?production-ui=1',{waitUntil:'domcontentloaded'});
+  await mixedPage.goto(appUrl,{waitUntil:'domcontentloaded'});
   await mixedPage.waitForFunction(()=>+document.querySelector('#scene')?.dataset.loadedChunks>=18,
     undefined,{timeout:120000});
   assert.ok(moduleVersions.length>0&&moduleVersions.every(version=>version===GAME_RELEASE));
