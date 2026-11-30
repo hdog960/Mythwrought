@@ -1,0 +1,109 @@
+{
+  "sourceHead": "bceccaaf0fe5bbe33d6c1e18378fcdebb0d66bbf",
+  "execution": "isolated transformed V8",
+  "schema": {
+    "valid": true,
+    "voxels": 8803,
+    "uniqueCells": 8803,
+    "rooms": 4
+  },
+  "identityChecks": 8799,
+  "roof": {
+    "originalId": "r2:market-square:enchanted-forest:medium:03",
+    "quotaDelta": 0,
+    "piers": [
+      {
+        "x": 46,
+        "z": 14,
+        "previousDistance": 10
+      },
+      {
+        "x": 37,
+        "z": 47,
+        "previousDistance": 8
+      },
+      {
+        "x": 52,
+        "z": 11,
+        "previousDistance": 8
+      },
+      {
+        "x": 16,
+        "z": 11,
+        "previousDistance": 7
+      },
+      {
+        "x": 44,
+        "z": 46,
+        "previousDistance": 7
+      },
+      {
+        "x": 50,
+        "z": 17,
+        "previousDistance": 7
+      },
+      {
+        "x": 11,
+        "z": 12,
+        "previousDistance": 6
+      },
+      {
+        "x": 43,
+        "z": 17,
+        "previousDistance": 6
+      },
+      {
+        "x": 48,
+        "z": 48,
+        "previousDistance": 6
+      }
+    ],
+    "addedCells": 36,
+    "priorReachable": 1418,
+    "remainingReachable": 1409,
+    "before": {
+      "positions": 1808,
+      "over5": 180,
+      "max": 10
+    },
+    "after": {
+      "positions": 1808,
+      "over5": 1,
+      "max": 6
+    },
+    "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+    "structuralStrengthQualified": false,
+    "terrainContactQualified": false,
+    "visualQualified": false,
+    "previousStage": {
+      "piers": 8,
+      "after": {
+        "positions": 1808,
+        "over5": 9,
+        "max": 6
+      },
+      "remainingReachable": 1410
+    },
+    "increment": {
+      "piers": [
+        {
+          "x": 48,
+          "z": 48,
+          "previousDistance": 6
+        }
+      ],
+      "addedCells": 4,
+      "before": {
+        "positions": 1808,
+        "over5": 9,
+        "max": 6
+      },
+      "after": {
+        "positions": 1808,
+        "over5": 1,
+        "max": 6
+      }
+    }
+  },
+  "limitations": "new incremental pier producer collision and new effective historical comparison separate; final one position retains fixture clearance"
+}
