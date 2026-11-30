@@ -1,0 +1,60 @@
+{
+  "session": 33,
+  "source": "8b86665dc80c466d39c50b08fcf2d219b28a9d73",
+  "scope": "Final exact-version coverage dedup, four target versions",
+  "blobs": {
+    "historical-cohort1": "77d74b0ccd2a23d15234360b25149a9e1774d89e",
+    "historical-cohort2a": "dc7c341f9b2be315cf69021729cc57c4c525e3da",
+    "historical-cohort2b": "0b8b44f956287c71d9b7a347ed14c2ebd97d66f3",
+    "historical-cohort3b": "0f58dd4adc42393f65a32ba4a51bcbe7d4cabeba",
+    "historical-cohort3a": "0cddd15db4447db6e77d69ea648c0f54a7ab5c39",
+    "staged-waves02-03": "7508359aeb6229638ee1c7bff4b56ec448e0e556",
+    "staged-waves04-05": "7f3f26080bc84eea4a0763885bbe201cc30e7607",
+    "staged-waves06-07": "fb9058dc170e396eab65fb245d7955412b92978b",
+    "wave01-pr239": "ca8cb21e46792c05f0254d040cfba6200653cc03"
+  },
+  "summary": [
+    {
+      "target": "r2:pet-shop:enchanted-forest:small:02:3413",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.2633710140037118
+    },
+    {
+      "target": "r2:bakery:desert:small:04:4078",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.30440944881889764
+    },
+    {
+      "target": "r2:general-store:mountain:medium:04:5989",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.20469627360898418
+    },
+    {
+      "target": "r2:bank:snow:large:01:13028",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.2446926945372183
+    }
+  ],
+  "newPairs": 876,
+  "limitations": "Occupied geometry D4 only; no transfer to changed versions or release qualification."
+}
