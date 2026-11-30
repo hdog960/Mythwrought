@@ -1,0 +1,77 @@
+{
+  "parent": "fb2194dfa06ec0b4b724ff93760e9b0c7bdf47e8",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "reservation": 7289326486,
+  "execution": "Actual exact source transformed V8; native ESM not executed.",
+  "summaries": [
+    {
+      "id": "r2:tailor:enchanted-forest:large:02",
+      "cells": 14521,
+      "foundations": 3001,
+      "walk": 2362,
+      "rooms": 5,
+      "windows": 66,
+      "doors": 18,
+      "assertions": 9104,
+      "schema": {
+        "valid": true,
+        "voxels": 14521,
+        "uniqueCells": 14521,
+        "rooms": 5
+      }
+    },
+    {
+      "id": "r2:market-square:mountain:medium:02",
+      "cells": 6371,
+      "foundations": 1308,
+      "walk": 1016,
+      "rooms": 3,
+      "windows": 34,
+      "doors": 10,
+      "assertions": 3987,
+      "schema": {
+        "valid": true,
+        "voxels": 6371,
+        "uniqueCells": 6371,
+        "rooms": 3
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:tailor:enchanted-forest:large:02",
+      "b": "r2:tailor:temperate:large:01",
+      "score": 0.3043691484618814
+    },
+    {
+      "a": "r2:tailor:enchanted-forest:large:02",
+      "b": "r2:bookshop:snow:large:03",
+      "score": 0.2721492157693938
+    },
+    {
+      "a": "r2:market-square:mountain:medium:02",
+      "b": "r2:tailor:temperate:large:01",
+      "score": 0.25779154996722486
+    },
+    {
+      "a": "r2:market-square:mountain:medium:02",
+      "b": "r2:bookshop:snow:large:03",
+      "score": 0.2194577708356577
+    },
+    {
+      "a": "r2:tailor:enchanted-forest:large:02",
+      "b": "r2:market-square:mountain:medium:02",
+      "score": 0.27670496211195306
+    }
+  ],
+  "assertions": 13091,
+  "originals": 2,
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session25-commerce.mjs": "16fa4fc0eb5c8ed5f5ec75fbd508f702aa552e60",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "tests/builder-c-bastions-session25-commerce.test.mjs": "5d3188d801f0ec0e411094c0bdda9e3f8864d972",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf"
+  }
+}
