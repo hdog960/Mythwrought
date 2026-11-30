@@ -136,6 +136,25 @@ export function veilreachSurfaceBandColumn(fine,coarse,depth=8){
 export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0,columnCache=null,surfaceBand=0,surfaceBandDeepStep=0}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
+  // Per-mesh immutable occupancy runs, bounded by actual sampled arrays.
+  // Use only for side rejection; never change material or exposed face order.
+  const solidEnds=new WeakMap();
+  let memoizedRuns=0;
+  function occupiedEnd(cells,y){
+    let ends=solidEnds.get(cells);
+    if(!ends){
+      if(memoizedRuns>=64){let i=y+1;while(cells[i])i++;return i;}
+      memoizedRuns++;
+      ends=new Uint16Array(cells.length);
+      let end=cells.length;
+      for(let i=cells.length-1;i>=0;i--){
+        if(!cells[i])end=i;
+        else ends[i]=end;
+      }
+      solidEnds.set(cells,ends);
+    }
+    return ends[y];
+  }
   const readEdits=edits.get(cx+','+cz);
   function column(x,z,width=step){
     const key=x+','+z+','+width;
@@ -227,9 +246,11 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
         const nx=axis===0?x+dx:along,nz=axis===0?along:z+dz;
         const neighbor=column(Math.floor(nx/neighborWidth)*neighborWidth,
           Math.floor(nz/neighborWidth)*neighborWidth,neighborWidth).values;
+        if(cells===neighbor)continue;
         for(let y=minY;y<=maxY;){
           const id=cells[y];
-          if(!id||neighbor[y]){y++;continue;}
+          if(neighbor[y]){y=occupiedEnd(neighbor,y);continue;}
+          if(!id){y++;continue;}
           const section=runtimeSectionForY(y);
           const end=runtimeSectionBounds(section).maxY+1;
           let top=y+1;
@@ -250,6 +271,15 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
   const samples=new Map();
   const native=terrain.vegetationCells(cx,cz);
   const fallbackTrees=new Map();
+  // Repeated native and canopy-box visits ask the same immutable rock question.
+  // One tile-local byte cache; 0 unknown, 1 air, 2 rock. No edit/source mutation.
+  let plantRock=null;
+  function rockAtPlant(x,y,z){
+    if(y<0||y>256||x<x0||x>=x0+16||z<z0||z>=z0+16)return Boolean(terrain.rock(x,y,z));
+    plantRock??=new Uint8Array(256*257);
+    const i=((x-x0)*16+z-z0)*257+y;
+    return (plantRock[i]||(plantRock[i]=terrain.rock(x,y,z)?2:1))===2;
+  }
   if(foliageGrid&&stepAt){
     // A sparse canopy can occupy the entire upper section with its trunk
     // rooted in the owner below. Retain a real canopy in an otherwise empty
@@ -271,7 +301,7 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
       if(!samples.has(key))samples.set(key,terrain.treeRepresentative(key,foliageGrid));
       if(!samples.get(key)&&fallbackTrees.get(section)!==key)continue;
     }
-    if(readEdits?.cells.has(`${x},${y},${z}`)||terrain.rock(x,y,z))continue;
+    if(readEdits?.cells.has(`${x},${y},${z}`)||rockAtPlant(x,y,z))continue;
     const leaf=leaves.has(id);
     const group=key+'|'+section+'|'+id+(leaf?'':'|'+x+','+z);
     if(!plants.has(group))plants.set(group,{section,id,leaf,cells:[]});
@@ -285,7 +315,7 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
     return vegetation.get(y)?.[(x-x0)*16+z-z0]??0;
   };
   function addPlant(x,y,z,id){
-    if(readEdits?.cells.has(`${x},${y},${z}`)||terrain.rock(x,y,z))return;
+    if(readEdits?.cells.has(`${x},${y},${z}`)||rockAtPlant(x,y,z))return;
     if(!vegetation.has(y))vegetation.set(y,new Uint16Array(256));
     const slice=vegetation.get(y),index=(x-x0)*16+z-z0;
     if(!slice[index]||trunks.has(id))slice[index]=id;
@@ -610,8 +640,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
     if(target<cfg.step)nearCandidates.push({key,distance,target});
   }
   nearCandidates.sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key));
-  // Direct near-interior replacement shares the existing middle allowance.
-  // No post-allocation surface-band pass or second remesh of an admitted tile.
+  const bandCandidates=[];
   let middleAttempts=0;
   for(const middle of [false,true]){
     const attemptLimit=middle?10:12;
@@ -634,17 +663,12 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         const distance=Math.hypot(horizontal,vertical);
         if(distance>128)continue;
         const quality=veilreachTileTopFidelity(terrain,cx,cz,bundles.get(key));
-        if(quality.score>0){
-          const direct=horizontal<=64;
-          candidates.push({key,distance,direct,target:direct?(cfg.step>=8?2:1):(cfg.step>=8?4:2),quality});
-        }
+        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality});
         yield;
       }
-      candidates.sort((a,b)=>Number(b.direct)-Number(a.direct)||
-        (a.direct?a.distance-b.distance:b.quality.score-a.quality.score)||
-        b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
+      candidates.sort((a,b)=>b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
     }
-    for(const {key,target,direct=false,quality} of candidates){
+    for(const {key,target} of candidates){
       if(attempts>=attemptLimit||middle&&count>=vertexLimit-6)break;
       const cfg=configs.get(key);
       if(!cfg||target>=cfg.step)continue;
@@ -658,39 +682,33 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       const previous=bundles.get(key),oldCount=meshVertexCount(previous);
       const edges=veilreachEdgeFaces(previous,cfg.cx,cfg.cz);
       const roots=veilreachRootContacts(terrain,cfg.cx,cfg.cz,previous);
-      for(let step=target;step<cfg.step&&attempts<attemptLimit&&(!direct||step===target);step*=2){
+      for(let step=target;step<cfg.step&&attempts<attemptLimit;step*=2){
         if(step>=8)continue; // at least one interior sample is required
         attempts++;
         if(middle){
           middleAttempts++;
           stats.middleAttempts=(stats.middleAttempts??0)+1;
-          if(direct)stats.directBandAttempts=(stats.directBandAttempts??0)+1;
         }
         const stepAt=(a,b)=>tileKey(a,b)===key?step:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
         const next=yield* chunkMesh(terrain,cfg.cx,cfg.cz,step,edits,{foliageGrid:cfg.foliageGrid,
-          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache,
-          surfaceBand:direct?8:0});
+          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache});
         yield;
         const keys=new Set(next.map(row=>row.key));
         if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
         if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
         if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
         const total=count-oldCount+meshVertexCount(next);
-        if(total>vertexLimit||middle&&!direct&&total<=count)continue;
+        if(total>vertexLimit||middle&&total<=count)continue;
         if(middle){
-          const before=quality??veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
+          const before=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
           const after=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
           // Do not trade away coverage or introduce more large deviations.
-          if(after.score>=before.score||!noFidelityRegression(before,after))continue;
-          if(direct&&!noFidelityRegression(veilreachTileBottomFidelity(terrain,cfg.cx,cfg.cz,previous),
-            veilreachTileBottomFidelity(terrain,cfg.cx,cfg.cz,next)))continue;
+          if(after.score>=before.score||after.missing>before.missing||
+            after.phantom>before.phantom||after.severe>before.severe)continue;
           stats.middleErrorReduction=(stats.middleErrorReduction??0)+before.score-after.score;
           stats.middleAccepted=(stats.middleAccepted??0)+1;
           stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
-          if(direct){
-            stats.directBandAccepted=(stats.directBandAccepted??0)+1;
-            stats.directBandErrorReduction=(stats.directBandErrorReduction??0)+before.score-after.score;
-          }
+          bandCandidates.push({key,cfg,step,quality:after});
         }
         bundles.set(key,next);
         // Lock the hybrid tile; ordinary transactions cannot reinterpret it
@@ -743,6 +761,38 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       break;
     }
   }
+  }
+  // Preserve the entire V4 allocation first. Only replace its admitted
+  // middle tiles, never undo their owner/edge/root witnesses. A separate
+  // bounded budget of four attempts spends existing unused vertices only.
+  const limit=Math.min(maxVertices,initialCount+6144);
+  bandCandidates.sort((a,b)=>b.quality.score-a.quality.score||a.key.localeCompare(b.key));
+  for(const {key,cfg,step} of bandCandidates){
+    if((stats.surfaceBandAttempts??0)>=4)break;
+    const finer=step/2;
+    if(finer<1||edits.has(key))continue;
+    stats.surfaceBandAttempts=(stats.surfaceBandAttempts??0)+1;
+    const previous=bundles.get(key);
+    const stepAt=(a,b)=>tileKey(a,b)===key?finer:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
+    const next=yield* chunkMesh(terrain,cfg.cx,cfg.cz,finer,edits,{foliageGrid:cfg.foliageGrid,
+      stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache,surfaceBand:8,surfaceBandDeepStep:step});
+    yield;
+    const keys=new Set(next.map(row=>row.key));
+    if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
+    if(!equalFaceMaps(veilreachEdgeFaces(previous,cfg.cx,cfg.cz),veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
+    if(!retainsRootContacts(veilreachRootContacts(terrain,cfg.cx,cfg.cz,previous),
+      veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
+    const topBefore=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
+    const topAfter=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
+    if(!noFidelityRegression(topBefore,topAfter)||topAfter.score>=topBefore.score)continue;
+    if(!noFidelityRegression(veilreachTileBottomFidelity(terrain,cfg.cx,cfg.cz,previous),
+      veilreachTileBottomFidelity(terrain,cfg.cx,cfg.cz,next)))continue;
+    const total=count-meshVertexCount(previous)+meshVertexCount(next);
+    if(total>limit)continue;
+    bundles.set(key,next);count=total;changed=true;
+    stats.surfaceBandAccepted=(stats.surfaceBandAccepted??0)+1;
+    stats.surfaceBandFinest=Math.min(stats.surfaceBandFinest??16,finer);
+    stats.surfaceBandErrorReduction=(stats.surfaceBandErrorReduction??0)+topBefore.score-topAfter.score;
   }
   if(changed){
     rows.length=0;
