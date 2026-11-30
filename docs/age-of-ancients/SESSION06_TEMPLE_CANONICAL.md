@@ -14,3 +14,6 @@ Ref f54995fd818e805c2c17a7fcf6467f1e862f827b; schema/catalog c109f5349cc5aa32fac
 - r2:temple:mountain:small:02: 4510 cells, 4 pairs, 4217442c793c0a6febcaa08a031415a3f5b824bc
 - r2:temple:mountain:medium:02: 3691 cells, 4 pairs, 1ef444752a5fe1823964b9573e03f6b7a73bfbf8
 Unresolved: [{"path":"src/building-pool/roadmap-2b/legacy-temples.mjs","error":"TypeError: models.find is not a function"}]
+
+## Inherited export resolved
+Explicit LEGACY_TEMPLES binding resolved the initial lookup failure. Actual original generator and schema/catalog blobs c109f5349cc5aa32fac39e029109da837912cb08, 7acbaed0b0ebbedeff80cec0acfa79d4946adfdf, a041465355bc18ed61856715bba4b2861426aef1. 60/60 additional pairs. Canonical+inherited cohort total104, staged28, new132, cumulative660/660 across20x33. No remaining lineage lookup failure. No prior pair rerun.
