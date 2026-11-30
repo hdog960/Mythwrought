@@ -14,6 +14,8 @@ export async function run(){
  const world={revision:()=>1,volume:p=>p[1]<1?'solid':'clear',grounded:p=>Math.abs(p[1]-1)<.08,residentAt:()=>true,lineOfSight:()=>true,environment:()=>({hazard:false,biome:'forest',light:.5,dayPhase:'day'}),medium:()=> 'air'};
  const engine=new MobEngine(world,179),victim=engine.spawn('goblin',[1,1,1]);
  const legacy=serializeRoster({engine,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});
+ // The reference begins at the schema-1 adoption boundary: pre-adoption events are not persisted.
+ engine.drainEvents();
  const eco=new PopulationManager(engine,world,{seed:179,species,spawnOnFirstVisit:true}),ai=new BehaviorController(engine,world);
  const inventory={revision:0,stock:Object.fromEntries(known.map(k=>[k,0])),capacity:Object.fromEntries(known.map(k=>[k,100]))};
  const initialState=JSON.stringify({roster:null,simulationContinuity:null,inventory,protected:7,health:{healthRevision:'initial'},healthPending:null,adventure:{pendingTrade:null},divinityPending:null});
