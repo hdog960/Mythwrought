@@ -1,0 +1,356 @@
+{
+  "session": 35,
+  "source": "79e89c4a0e2e3a635f5780913cdb86ea48ff1276",
+  "execution": "Actual transformed V8 pinned source and unchanged S34 harness functions; unused roof module exports stripped; native ESM not run",
+  "blobs": {
+    "src/building-pool/builder-a/session34-commerce.mjs": "da4da70b38b05f83a6372c38de82d3b2aadcbe49",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/building-pool/builder-a/session12-paired-entrance.mjs": "017cab3989e63c8c93c338488c19ba4033d51f63",
+    "tests/builder-a-session34-pack1-2-5.test.mjs": "05d07723be3e2f42ed11eb2863cefd6185d5adcc",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "assertions": 16351,
+  "rows": [
+    {
+      "deck": {
+        "id": "r2:pet-shop:desert:medium:03",
+        "oakCells": 3863,
+        "actualBoxes": 3863,
+        "floorContacts": 1344,
+        "wallContacts": 1118,
+        "deckWallContacts": 315,
+        "deckSpanCells": 1029,
+        "windowOrDoorLintelSpan": 57
+      },
+      "fixtures": {
+        "id": "r2:pet-shop:desert:medium:03",
+        "pack2Cells": 2519,
+        "pack2Boxes": 2519,
+        "floors": 1344,
+        "walls": 1175,
+        "pack5Requested": 3,
+        "pack5Placed": 3,
+        "choices": [
+          {
+            "at": [
+              23,
+              2,
+              9
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                23,
+                2,
+                9
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              15
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                15
+              ]
+            ]
+          },
+          {
+            "at": [
+              23,
+              2,
+              39
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                23,
+                2,
+                39
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "entrance": {
+        "id": "r2:pet-shop:desert:medium:03",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          0,
+          -1
+        ],
+        "center": [
+          16,
+          2,
+          5.5
+        ],
+        "sweep": [
+          15.72,
+          2,
+          3.7199999999999998,
+          16.28,
+          3.7800000000000002,
+          7.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              15,
+              2,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              15,
+              3,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              16,
+              2,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          },
+          {
+            "at": [
+              16,
+              3,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.11999999999999922,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.11999999999999922,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      }
+    },
+    {
+      "deck": {
+        "id": "r2:bakery:temperate:medium:04",
+        "oakCells": 3955,
+        "actualBoxes": 3955,
+        "floorContacts": 1367,
+        "wallContacts": 1158,
+        "deckWallContacts": 329,
+        "deckSpanCells": 1038,
+        "windowOrDoorLintelSpan": 63
+      },
+      "fixtures": {
+        "id": "r2:bakery:temperate:medium:04",
+        "pack2Cells": 2588,
+        "pack2Boxes": 2588,
+        "floors": 1367,
+        "walls": 1221,
+        "pack5Requested": 3,
+        "pack5Placed": 3,
+        "choices": [
+          {
+            "at": [
+              22,
+              2,
+              9
+            ],
+            "ref": "pack5:087",
+            "variant": "stepped-market-tray",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                22,
+                2,
+                9
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              14
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                14
+              ]
+            ]
+          },
+          {
+            "at": [
+              49,
+              2,
+              14
+            ],
+            "ref": "pack5:090",
+            "variant": "ashstone-bake-oven",
+            "rotation": 0,
+            "orientationStatus": "clear adjacent approach, static only",
+            "cells": [
+              [
+                49,
+                2,
+                14
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "entrance": {
+        "id": "r2:bakery:temperate:medium:04",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          0,
+          -1
+        ],
+        "center": [
+          16,
+          2,
+          5.5
+        ],
+        "sweep": [
+          15.72,
+          2,
+          3.7199999999999998,
+          16.28,
+          3.7800000000000002,
+          7.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              15,
+              2,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              15,
+              3,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              16,
+              2,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          },
+          {
+            "at": [
+              16,
+              3,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.11999999999999922,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.11999999999999922,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      }
+    }
+  ],
+  "limitations": "Static individual Pack1/2/5 producers and door sweeps only."
+}
