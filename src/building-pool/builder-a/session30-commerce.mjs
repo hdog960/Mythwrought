@@ -202,7 +202,8 @@ const SPECS=[
         "uses": [
           "sales-floor",
           "service-counter",
-          "magic-display"
+          "magic-display",
+          "arcane-display"
         ],
         "bounds": {
           "x0": 13,
@@ -611,7 +612,8 @@ const SPECS=[
       {
         "name": "East brewing alcove",
         "uses": [
-          "brewing"
+          "brewing",
+          "alchemy-workspace"
         ],
         "bounds": {
           "x0": 26,
