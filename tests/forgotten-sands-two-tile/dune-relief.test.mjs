@@ -52,3 +52,36 @@ test('physical wind dunes rise gently over registered caps and taper around rese
   }
   console.log('FORGOTTEN SANDS DUNES ' + JSON.stringify(results));
 });
+
+test('vast dune fields cover several owner windows without burying reserved source', () => {
+  const Host = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
+  for (const seed of [-743, 10301]) {
+    const source = new Host(seed, P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR));
+    const plan = surveyDesertDuneRelief(source, 510, -75, { radius: 64 });
+    assert.ok(plan, String(seed));
+    assert.ok(plan.cells.length > 6000, String(seed));
+    const columns = new Map(plan.columns.map(([x, z, base, top]) => [x + ',' + z, top - base]));
+    const owners = new Set();
+    for (const [x, z, base, top] of plan.columns) {
+      owners.add(Math.floor(x / 16) + ',' + Math.floor(z / 16));
+      assert.ok(top <= 19 && top > base);
+      assert.ok(source.get(x, base - 1, z) !== V.BLOCK.AIR);
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        assert.ok(Math.abs(top - base - (columns.get((x + dx) + ',' + (z + dz)) ?? 0)) <= 1);
+      }
+    }
+    assert.ok(owners.size > 25, String(seed));
+    const [x, z, base, top] = plan.columns.find(([, , floor, cap]) => cap - floor >= 5);
+    const protectedPlan = surveyDesertDuneRelief(source, 510, -75, {
+      radius: 64, reservedAt: (a, y, b) => a === x && b === z && y === base + 1
+    });
+    assert.ok(protectedPlan.columns.every(([a, b]) => a !== x || b !== z));
+    assert.equal(openDesertDuneWitness(source, protectedPlan).get(x, top, z), V.BLOCK.AIR);
+    assert.equal(source.edits.size, 0);
+    console.log('FORGOTTEN SANDS DUNE FIELD ' + JSON.stringify({
+      seed, owners: owners.size, columns: plan.columns.length, cells: plan.cells.length, afterVeto: protectedPlan.cells.length
+    }));
+  }
+  const source = new Host(10301, P.fourRegionProfile(10301, P.M8_MOUNTAIN_GENERATOR));
+  assert.throws(() => surveyDesertDuneRelief(source, 510, -75, { radius: 128 }), /Invalid dune survey/);
+});

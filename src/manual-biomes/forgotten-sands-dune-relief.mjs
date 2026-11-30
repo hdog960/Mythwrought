@@ -3,13 +3,15 @@ import { BLOCK, worldKey } from '../voxel.mjs';
 import { M3_DESERT_IDS as material } from './desert-m3.mjs';
 import { v6BiomeAt } from './v6-balanced-biomes.mjs';
 
-const radius = 24, size = radius * 2 + 1;
+const boundedRadii = [24, 64];
 const dry = new Set([material.red, material.pale, material.hardpan, material.sandstone, material.mud]);
 
-export function surveyDesertDuneRelief(world, x, z, { reservedAt = () => false } = {}) {
-  if (![x, z].every(Number.isSafeInteger) || typeof reservedAt !== 'function') throw new TypeError('Invalid dune survey');
+export function surveyDesertDuneRelief(world, x, z, { radius = 24, reservedAt = () => false } = {}) {
+  if (![x, z].every(Number.isSafeInteger) || !boundedRadii.includes(radius) || typeof reservedAt !== 'function')
+    throw new TypeError('Invalid dune survey');
   const root = v6BiomeAt(x, z, world.seed);
   if (root?.name !== 'desert' || root.weight < .90) return null;
+  const size = radius * 2 + 1;
   const rises = new Uint8Array(size * size), caps = new Uint8Array(size * size);
   const phase = (world.seed % 127) * .037;
   for (let dz = 1; dz < size - 1; dz++) for (let dx = 1; dx < size - 1; dx++) {
