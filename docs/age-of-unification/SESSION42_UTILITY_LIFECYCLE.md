@@ -1,0 +1,43 @@
+# UNI S42 — utility world lifecycle and canonical statue suppression projection
+Intake d126c535e1e139f239d4438b23217c2606c001c2, S41 checkpoint7281094459/HQ7281095367. Read S41 and current directives; main9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f and frozen Shrine0c0df16719590a648734e68881b409b7f41eaac8 observed unchanged. Actual canonical-world-lifecycle coordinator now exposes opt-in fixed utility entry with original mob session production adapter; utility owner options cannot replace lock/database/ports. Existing legacy factory unchanged in purpose; no actual shared runtime mount or legacy writer retirement claimed. New read-only canonical statue admission projection reads actual committed snapshot via exclusive host, revalidates via GI2, binds actor/worldKey and active session, returns per-identity terminal suppression and revision. No tombstone never authorizes placement; architecture untouched; foreign/malformed requests and stale/retired session fail closed. Physical placement/renderer/collision owner must consume this projection and recheck current authority; no physical mutation or renderer mount. 30 new scoped transformed V8 assertions across 41 actual modules using actual fixed utility constructor, actual lifecycle coordinator and GI2, original shrine reducers, controlled mob mount, owner observations and lock/storage adapters. Unused real mob import replaced by throwing stub in transformed harness, not counted; no native/browser/actual mob/effect claim. Verified all 40 exact inherited inputs against complete current Git tree before executing; S41 source bundles reused rather than refetching. Original lifecycle changed; prior lifecycle evidence retained only original scope; no old test reruns. Preserve18 workstreams AU0–AU13 AS0–AS11 1430 Artifice targets,64/64 Ancients paths,24/25 native files,43 S41/36 S40/56 S39/52 S38/33 S37/77 S36/103 S35 exact scopes;20 shrines/statues/blessings,12742 cells,2 successors,64024 packed bytes,190 pairs,1120 comparisons,12 gates and8 decisions. Remaining live owner mount/legacy writer retirement, real physical suppression/device/effects, live combat/source/health/quest/prayer/craft, remaining native terrain closure and protected Polish7. No CI/merge/deploy/external shared writes or former Shrine reactivation.
+Exact source inputs (lifecycle original pre-change):
+- src/age-of-integration/canonical-exclusive-utilities.mjs 710344dbfa2ab4bfde23e5238390f82dd50b4ce7
+- src/age-of-integration/canonical-utility-field-fence.mjs 09e4b1ad30b7d4981c1a2a1b11dfbfd0e06b6328
+- src/age-of-integration/exclusive-gameplay-world.mjs f2bf925421af11300a91a67626fa2622caab914e
+- src/age-of-integration/guarded-gameplay-host.mjs 6f2a32ccfa98949cd1102f7b48aa829ce0bd1473
+- src/age-of-integration/gameplay-transactions.mjs 2ad28065550bb87b3fa646205c42126a0fbb3db1
+- src/age-of-integration/health-reservation.mjs b6a3d6b4caa8f7ac8cd3412024a973a3f9be8900
+- src/age-of-integration/unified-pending-guard.mjs 1bad6d6e1804042b584e4a4b42ce89ef90677177
+- src/age-of-integration/canonical-ancients-energy.mjs d5ad0bcc2bf828d2e3bad2996ae127db85d9b133
+- src/age-of-integration/ancients-committed-energy-guard.mjs bf402db32aab4c9f5947fef2e6a3d16fd755e755
+- src/age-of-integration/canonical-ancients-routes.mjs dcd3b668772702e93c5d7d2b26733d94cf0f7397
+- src/age-of-integration/canonical-resonance-network.mjs 5e67555b0156304c1a66dd68a073b895c5906d78
+- src/age-of-integration/canonical-resonance-fuel.mjs 7414b93cdce4d4384daabcd8d6b805c0417018fc
+- src/age-of-discovery/adventure-commit-guard.mjs 6dbb894c828be344bb34e7fe9d4561506269fdd5
+- src/age-of-divinity/pending-plans.mjs 0d67c4c9a79e117a25fc99965aa9d4b4554f9ea6
+- src/resonance/generation24/index.mjs 1baf8e038f8c7206772bbdf00480ad7b732bc101
+- src/resonance/generation24/fuel-window.mjs 5f4294af9358fca76a25179bc7d5c4d0ad574c5d
+- src/resonance/generation24/fuel-continuity.mjs 66fe150d694117d4681d41219544cf44cac40992
+- src/resonance/network36/channel-graph.mjs 3fd294f8d7a0505b04b321f8b7bb9e35fc258fad
+- src/resonance/network36/graph-allocation.mjs 4ea7410a6ed04a32647200b2964aba4aa1cf5f0f
+- src/resonance/network36/network-allocation.mjs a03dabc01d87be581f8130b2e472efd8314f7d75
+- src/resonance/network36/storage-allocation.mjs ed7bfb767837682ab7d55db64d7dffa751969ffd
+- src/age-of-ancients/catalog.mjs 10c4007e7b018187c4ad87457ef390fcbf44feb5
+- src/age-of-ancients/lifecycle.mjs 9b8c30e6baa6740c95f2f9321430b670f52f06e3
+- src/age-of-ancients/blessing-policy.mjs 61b286c9e470c4fdd09f323712bc86917a38723b
+- src/age-of-ancients/portable-state.mjs bf6566f21a503061444df674fe40c7d41ad5f953
+- src/age-of-ancients/portable-continuity.mjs d23aaee418af7c5803841393db1d9ef15e6a7c1c
+- src/age-of-ancients/portable-selection.mjs 95c4d86296ef39e8e68090b70aa225ed2a9c0cac
+- src/age-of-integration/canonical-prepared-water-route.mjs f3f34299256e005fc8268400b85cb646452b1ab2
+- src/age-of-integration/prepared-water-settlement.mjs 82471f80991b32b66063186dfa58b55d4fb4d77d
+- src/liquids/water/content/prepared-water-stage.mjs a644918ec6979e723da28f6036efcdc4fb173a81
+- src/liquids/core/engine.mjs b0ce6f804c111cc2a0a9cf6c835fc75fde45eaa5
+- src/liquids/core/persistence.mjs 8b2118d8a915497f3688093122afa3ea94aa79d1
+- src/liquids/water/physics/definition.mjs 78bb5be0317698b0a7e2c27ad69f13d58d2bb054
+- src/age-of-endurance/starter-acquisition.mjs 4c601f86fbdf432b7e0ef726025dca2fab2b1a21
+- src/liquids/core/owner-handoff.mjs 7e710dcaaec7e60236d0330be0c73310e152ce57
+- src/liquids/water/physics/sources.mjs 61b63656d80ea30071f75423ad69b48a1000784a
+- src/world-height.mjs 1f5fe4411967223bbfcb7e85a804ce34f91fbb90
+- src/depth.mjs b54b7fd8c422699a328b60135178f97508e277c8
+- src/floating-islands/sky-runtime-adapter.mjs bfb423288c7005a87521d4e54a1dd222de150603
+- src/age-of-integration/canonical-world-lifecycle.mjs 620895ff9254b8ce3d5ef5970d8c2c09d52ff359

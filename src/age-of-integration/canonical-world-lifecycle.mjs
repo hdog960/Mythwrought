@@ -1,6 +1,8 @@
 // AU2 owner-only transition coordinator; no legacy fallback or separate save.
 import {openExclusiveGameplayWorld} from './exclusive-gameplay-world.mjs';
 import {openCanonicalLiveMobSession} from '../mobs/live-game.mjs';
+import {openCanonicalExclusiveUtilities} from './canonical-exclusive-utilities.mjs';
+import {inspectCanonicalAncientStatues} from './canonical-ancients-physical-projection.mjs';
 const fail=reason=>({ok:false,reason});
 const validScope=s=>s&&Object.keys(s).length===3&&['worldId','profileId','generation'].every(k=>typeof s[k]==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(s[k]));
 const same=(a,b)=>validScope(a)&&validScope(b)&&['worldId','profileId','generation'].every(k=>a[k]===b[k]);
@@ -56,7 +58,19 @@ export function createWorldLifecycleCoordinator({openWorld,openMob,locks,indexed
   tail=work;return work;
  }
  const get=()=>{if(!active)return null;if(!ownerCurrent(active.scope)||!active.world.isCurrent()){epoch++;const revoked=retire();tail=tail.then(()=>revoked).catch(()=>{disposed=true;});return null;}return active.mob;};
+ const inspectAncients=async request=>{const session=active;if(!session||!ownerCurrent(session.scope)||!session.world.isCurrent())return null;return inspectCanonicalAncientStatues({...request,world:session.world,isCurrent:()=>active===session&&!disposed&&ownerCurrent(session.scope)&&session.world.isCurrent()});};
  const close=()=>{disposed=true;epoch++;const revoked=retire();tail=tail.then(()=>revoked);return tail;};
- return Object.freeze({replace,get,close});
+ return Object.freeze({replace,get,inspectAncients,close});
 }
 export function createCanonicalWorldLifecycle(options){return createWorldLifecycleCoordinator({...options,openWorld:openExclusiveGameplayWorld,openMob:openCanonicalLiveMobSession});}
+
+// Fixed utility entry is selected explicitly by the owner, never opened beside an older host.
+export function createUtilityWorldLifecycleCoordinator({makeUtilityOptions,openUtilities, ...options}={}){
+ if(typeof makeUtilityOptions!=='function'||typeof openUtilities!=='function')throw Error('Missing utility owner factory');
+ return createWorldLifecycleCoordinator({...options,openWorld:({locks,indexedDB,ports})=>{
+  const utility=makeUtilityOptions(ports.base.scope);
+  if(!utility||typeof utility!=='object'||Object.hasOwn(utility,'ports')||Object.hasOwn(utility,'locks')||Object.hasOwn(utility,'indexedDB'))throw Error('Invalid utility owner options');
+  return openUtilities({...utility,locks,indexedDB,ports});
+ }});
+}
+export function createCanonicalUtilityWorldLifecycle(options){return createUtilityWorldLifecycleCoordinator({...options,openUtilities:openCanonicalExclusiveUtilities,openMob:openCanonicalLiveMobSession});}
