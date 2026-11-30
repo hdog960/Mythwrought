@@ -1,0 +1,13 @@
+# UNI S43 — actual packed statue residency consumes canonical tombstones
+Intake 28f7b060d9c22e0aa66dca930ccc9ebf2f9132a7; S42 checkpoint7281320959/HQ7281322182. Read S42 ledgers; main9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f/frozen Shrine0c0df16719590a648734e68881b409b7f41eaac8 unchanged at intake. New opt-in CPU physical projection consumer joins original packed mesh residency and exact original collision boxes to current GI2 suppression evidence per instance, not statue type. Fresh committed projection before/after bounded CPU staging, independent placement owner verification, synchronous consumption only, all pins released on every path; destroyed instance has no mesh or collision boxes, sibling of same type unaffected, no architecture mutation, no placement inferred. 33 new scoped transformed V8 assertions across 11 actual modules, actual GI2/codec/packed CPU assets/mesh/collision source, controlled snapshot/placement callbacks. Terminal suppression before acquisition and after destruction, same-type sibling, stale mid-read commit, changing placement, denied placement, lease retirement, release accounting and source bytes. No actual GPU/terrain mount or external physical removal; consumer must not retain leased buffers and owner must integrate real frame/collision admission. No prior suite rerun. Main still uses createLiveMobSession; canonical health alone does not retire legacy localStorage roster writes or direct attack, so no claim of sole live authority. Preserve18 workstreams AU0–AU13 AS0–AS11,1430 targets,64/64 original Ancients paths,24/25 native files,30 S42/43 S41/36 S40/56 S39/52 S38/33 S37/77 S36/103 S35 exact scopes;20 shrines/statues/blessings,12742 cells,2 successors,64024 packed bytes,190 pairs,1120 comparisons,12 gates and8 decisions. No former lane writes, CI, merge/deploy or external shared edits.
+Exact inherited inputs:
+- src/age-of-integration/canonical-ancients-physical-projection.mjs dfe42f76ad1a00069bdaea53d6817fa8d3919f28
+- src/age-of-integration/gameplay-transactions.mjs 2ad28065550bb87b3fa646205c42126a0fbb3db1
+- src/age-of-ancients/statue-residency.mjs 9f33d6ab36f42a50dd6dd448f7762542643700d1
+- src/age-of-ancients/statue-packed.mjs 49dcaf2149726b837fc4a4e4c22c9e99ac5d9214
+- src/age-of-ancients/statue-assets.mjs 60685feb3efbc6eeabdf15ef180ff8cee2872dd5
+- src/age-of-ancients/catalog.mjs 10c4007e7b018187c4ad87457ef390fcbf44feb5
+- src/age-of-ancients/lifecycle.mjs 9b8c30e6baa6740c95f2f9321430b670f52f06e3
+- src/age-of-ancients/blessing-policy.mjs 61b286c9e470c4fdd09f323712bc86917a38723b
+- src/age-of-ancients/portable-state.mjs bf6566f21a503061444df674fe40c7d41ad5f953
+- src/age-of-ancients/portable-continuity.mjs d23aaee418af7c5803841393db1d9ef15e6a7c1c
