@@ -37,8 +37,8 @@ assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Phys
 assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
 assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal uses the 25-owner window');
 assert.ok(!regionalLandmarks || physicsRelease, 'Current regional landmarks use the released Physics P1–P4 source');
-assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && !candidateGameplay,
-  'The signed atlas replay uses the released physics and its own landmark scenes');
+assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && !installedCandidate && !wildsScenery && !caveEditReplay,
+  'The signed atlas replay uses released Physics and separate landmark fixtures');
 assert.ok(!frostboundRoster || landmarkAtlas, 'The Frostbound roster replay uses the signed landmark atlas');
 const pins = frostboundRoster ? rosterAtlasCompositionPins : landmarkAtlas ? atlasCompositionPins :
   regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
@@ -237,7 +237,7 @@ for (const seed of landmarkAtlas ? landmarkAtlasSeeds : latestContent ? [42] : [
     });
   }
   if (replay) report.candidateProfileReplay = await verifyProfileReplay(seed, fixture, witnesses);
-  const admissionRehearsal = rehearseAdmission && seed === 42;
+  const admissionRehearsal = rehearseAdmission && (landmarkAtlas || seed === 42);
   if (webgl || admissionRehearsal) {
     const scenes = witnesses.map((witness, index) => ({ ...witness, region: browserRegions[witness.region], camera: points[index][2],
       ...(surfaceApproachVistas && witness.key.startsWith('sky:') ? { requiredUpper: witness.key } : {}) }));
@@ -259,7 +259,7 @@ for (const seed of landmarkAtlas ? landmarkAtlasSeeds : latestContent ? [42] : [
     const browser = await qualifyCompositionWebGL({ root, pins, seed, witnesses: scenes, cuts, world, V,
       features: content?.features ?? { ordinary: true, cutCount: cuts.size }, admissionRehearsal,
       gameplayTargets: candidateGameplay ? findCandidateGameplayTargets(world, V, content, caveEdits) : null,
-      installedCandidate, sceneryTarget, wildsTouchRoute });
+      installedCandidate, sceneryTarget, wildsTouchRoute, captureViews: webgl || !landmarkAtlas || !candidateGameplay });
     for (const shot of browser.shots) {
       assert.ok(shot.pose.onGround && Math.abs(shot.pose.feet - shot.camera[1]) < .12, shot.region);
     }

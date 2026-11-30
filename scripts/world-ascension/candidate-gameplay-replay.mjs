@@ -2,11 +2,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { rehearseCandidateDepthTravel } from './candidate-depth-travel.mjs';
 
-export async function rehearseCandidateGameplay(page, rehearsal, targets, V, seed) {
+export async function rehearseCandidateGameplay(page, rehearsal, targets, V, seed, { settleTimeout = 30000 } = {}) {
   const { gameplayKey, historicalPoint, historicalSeed } = rehearsal;
   const candidateSlot = () => page.evaluate(key => localStorage.getItem(key), gameplayKey);
   const readBlock = point => page.evaluate(point => window.__mythwroughtTest.block(...point), point);
-  const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
   const closeMenu = async () => {
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
   };
@@ -50,8 +49,13 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
       return d[placeOnly ? 'targetPlace' : 'targetBlock'] === key && pose.onGround && Number(d.renderedFrames) > start + 4 &&
         (d.chunkCenter === center || d.chunkCenter?.startsWith(center + '|') || d.chunkCenter?.startsWith(center + ':')) &&
         Number(d.pendingChunks) === 0;
-    }, { key, start, camera, placeOnly }, { timeout: 30000 }).catch(async error => {
-      throw Error('Candidate target ' + target.name + ' did not settle at ' + JSON.stringify(await pose()), { cause: error });
+    }, { key, start, camera, placeOnly }, { timeout: settleTimeout }).catch(async error => {
+      const observation = await page.evaluate(() => {
+        const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
+        return { pose: api.m5ObservedPose(), center: d.chunkCenter, frame: d.renderedFrames, pending: d.pendingChunks,
+          block: d.targetBlock, place: d.targetPlace, scenery: d.nonblockTarget, physical: api.heightTarget() };
+      });
+      throw Error('Candidate target did not settle ' + JSON.stringify({ target, observation }), { cause: error });
     });
     await ready.dispose();
     const before = await page.locator('#scene').getAttribute('data-mesh-edit-batches');

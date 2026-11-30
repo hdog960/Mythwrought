@@ -94,23 +94,35 @@ async function prepareRegionalLandmarks(load, sources) {
   };
 }
 
-export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber }, caveEdits = null) {
+export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber, gameplayCameras }, caveEdits = null) {
   const surface = surfaceShapes.map((shape, index) => {
     const replace = index === surfaceShapes.length - 1;
-    for (const [x, y, z, id] of shape.cells) {
+    function checkSightline([x, y, z, id], [a, feet, b]) {
       const point = [x, y, z], key = V.worldKey(...point);
+      const eye = [a + .5, feet + 1.55, b + .5], direction = [x - a, y + .5 - eye[1], z - b];
+      if (V.collides(world, eye[0], feet + .01, eye[2]) ||
+          !V.collides(world, eye[0], feet - .02, eye[2]) || V.raycast(world, eye, direction, 6)?.hit.join(',') !== key)
+        return null;
+      if (replace) {
+        const mined = Object.create(world, { get: { value: (c, d, e) =>
+          c === x && d === y && e === z ? V.BLOCK.AIR : world.get(c, d, e) } });
+        if (V.raycast(mined, eye, direction, 6)?.adjacent?.join(',') !== key) return null;
+      }
+      return { name: shape.name, point, camera: [a, feet, b], id, replace };
+    }
+    const preferred = gameplayCameras?.[index];
+    if (preferred) {
+      for (const cell of shape.cells) {
+        const target = checkSightline(cell, preferred);
+        if (target) return target;
+      }
+    }
+    for (const cell of shape.cells) {
+      const [x, y, z] = cell;
       for (const [dx, dz] of [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, 2], [2, -2]]) {
-        const a = x + dx + .5, b = z + dz + .5;
         for (const feet of [y - 1, y, y - 2, y + 1, y - 3]) {
-          if (V.collides(world, a, feet + .01, b) || !V.collides(world, a, feet - .02, b)) continue;
-          const eye = [a, feet + 1.55, b], direction = [x + .5 - a, y + .5 - eye[1], z + .5 - b];
-          if (V.raycast(world, eye, direction, 6)?.hit.join(',') !== key) continue;
-          if (replace) {
-            const mined = Object.create(world, { get: { value: (c, d, e) =>
-              c === x && d === y && e === z ? V.BLOCK.AIR : world.get(c, d, e) } });
-            if (V.raycast(mined, eye, direction, 6)?.adjacent?.join(',') !== key) continue;
-          }
-          return { name: shape.name, point, camera: [x + dx, feet, z + dz], id, replace };
+          const target = checkSightline(cell, [x + dx, feet, z + dz]);
+          if (target) return target;
         }
       }
     }
@@ -133,11 +145,11 @@ export function findCandidateGameplayTargets(world, V, { surfaceShapes, chamber 
       const a = x + dx + .5, b = z + dz + .5;
       if (V.collides(world, a, feet + .01, b) || !V.collides(world, a, feet - .02, b)) continue;
       const direction = [-dx, -2.05, -dz], hit = V.raycast(world, [a, feet + 1.55, b], direction, 6);
-      if (hit?.adjacent?.join(',') === key) return [...surface, { name: 'Wide cavern', point,
+      if (hit?.adjacent?.join(',') === key) return [...surface, { name: chamber.name ?? 'Wide cavern', point,
         camera: [x + dx, feet, z + dz], aim: [x, feet - 1, z], id: V.BLOCK.AIR, placeOnly: true,
         ...(caveEdits ? { editOwners: owners, repeat: 3, residentLimit: caveEdits.limit } : {}),
         ...(travel ? { travel } : {}) }];
     }
   }
-  throw Error('No original placement target on the wide cavern floor');
+  throw Error('No original placement target on the floor of ' + (chamber.name ?? 'Wide cavern'));
 }

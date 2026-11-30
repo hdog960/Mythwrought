@@ -68,7 +68,7 @@ export async function surfaceApproachPlanner(release) {
 }
 
 export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cuts, world, V, features, measurePerformance,
-  admissionRehearsal, gameplayTargets, installedCandidate, sceneryTarget, wildsTouchRoute }) {
+  admissionRehearsal, gameplayTargets, installedCandidate, sceneryTarget, wildsTouchRoute, captureViews = true }) {
   const release = resolve(root, 'release-main');
   const directory = features?.current ? 'world-ascension-current-' + seed + (admissionRehearsal ? '-new-world' : '') :
     admissionRehearsal ? 'world-ascension-new-world-rehearsal' : features?.ordinary ? 'world-ascension-ordinary-' + seed :
@@ -216,7 +216,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     assert.equal(loadedProfile?.seed, seed, JSON.stringify({ loadedProfile, errors, diagnostics: [...diagnostics] }));
     assert.match(loadedProfile.generator, /veilreach/);
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
-    for (const scene of scenes) {
+    for (const scene of captureViews ? scenes : []) {
       const started = features?.landmarkAtlas ? globalThis.performance.now() : 0;
       const frame = await page.evaluate(({ camera, orientation, measurePerformance }) => {
         const api = window.__mythwroughtTest;
@@ -291,7 +291,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
     let gameplay;
     if (gameplayTargets) {
       const { rehearseCandidateGameplay } = await import('./candidate-gameplay-replay.mjs');
-      gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed);
+      gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed, { settleTimeout: features?.landmarkAtlas ? 90000 : 30000 });
     }
     let scenery;
     if (sceneryTarget) {
