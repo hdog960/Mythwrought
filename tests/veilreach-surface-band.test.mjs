@@ -202,3 +202,23 @@ test('optimized mesh exact signed authored, sparse and mixed-step parity',{skip:
     assert.deepEqual(finish(chunkMesh(a,cx,cz,step,edits,opt)),finish(old.chunkMesh(b,cx,cz,step,edits,opt)));
   }
 });
+
+test('surface band allowance is independent for successive runtime atlas rebuilds',()=>{
+  const source=createSkylands(180,VEILREACH_SOURCE_V2),shared={};
+  let totalAccepted=0,totalAttempts=0;
+  for(const [x,feet,z,expected] of [[104,184,56,3],[88,184,88,3],[24,184,88,3],[56,120,40,1]]){
+    const rows=finish(prepareAtlas(source,x,z,undefined,feet,shared));
+    const fresh={},expectedRows=finish(prepareAtlas(source,x,z,undefined,feet,fresh));
+    assert.deepEqual(rows,expectedRows,'shared telemetry must not change atlas geometry');
+    assert.equal(fresh.surfaceBandAccepted,expected);
+    assert.equal(fresh.surfaceBandAttempts,4);
+    totalAttempts+=fresh.surfaceBandAttempts;
+    totalAccepted+=fresh.surfaceBandAccepted;
+    assert.equal(shared.surfaceBandAttempts,totalAttempts);
+    assert.equal(shared.surfaceBandAccepted,totalAccepted);
+    assert.ok(vertices(rows)<=36864&&veilreachAtlasStorageBytes(vertices(rows))<=884736);
+    console.log(JSON.stringify({anchor:[x,feet,z],attempts:shared.surfaceBandAttempts,accepted:shared.surfaceBandAccepted,owners:rows.length,vertices:vertices(rows)}));
+  }
+  assert.equal(totalAttempts,16);
+  assert.equal(totalAccepted,10);
+});
