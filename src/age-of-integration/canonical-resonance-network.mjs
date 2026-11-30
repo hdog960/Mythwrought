@@ -34,7 +34,9 @@ export function createCanonicalResonanceNetworkRoute({scope,actorId,circuitId,de
    if(generated.startTick!==tick||generated.endTick!==tick+1||generated.states.length!==1||
     generated.states[0].tick!==tick||generated.states[0].generated!==generated.generated||generated.deliveryAuthorized!==false)return null;
    const graph=allocateFromChannelGraph({channels:t.channels,endpoints:t.endpoints,generation:[{id:generator,available:generated.generated}],devices:row.devices,stores:row.stores,tick});
-   // Disconnected stores remain unchanged. Disconnected generators cannot feed any component.
+   // A detached or ambiguous generator cannot spend fuel in this circuit tick.
+   if(graph.disconnected.some(x=>x.id===generator))return null;
+   // Disconnected stores remain unchanged.
    const charges=new Map(graph.allocation.networks.flatMap(n=>n.stores).map(s=>[s.id,s.charge]));
    const enabled=new Set(graph.allocation.networks.flatMap(n=>n.enabled));
    const grants=row.devices.map(d=>({id:d.id,delivered:enabled.has(d.id)?d.demand:0}));

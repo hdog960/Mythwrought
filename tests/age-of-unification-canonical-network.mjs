@@ -8,9 +8,9 @@ const fuelItemId='artifice:material:dry-twig';
 const devices=[{id:'lamp',demand:5,priority:0},{id:'remote',demand:3,priority:1}];
 const stores=[{id:'battery',capacity:20,charge:2,inputRate:8,outputRate:8}];
 const initial={inventory:{revision:0,stock:{[fuelItemId]:2},capacity:{[fuelItemId]:5}},resonanceGenerators:{heat:{descriptor,fuelItemId,nextTick:0}},resonanceCircuits:{circuit:{generator:'heat',nextTick:0,topologyRevision:'r1',devices,stores}},untouched:{a:1}};
-let approve=true,heat=true,mutate=false,calls=0,foreign=false,multi=false;
+let approve=true,heat=true,mutate=false,calls=0,foreign=false,multi=false,detached=false;
 const readWindow=(q,raw)=>{const a=JSON.parse(raw),tick=a.resonanceGenerators.heat.nextTick;return {...scope,actorId,attemptId:q.attemptId,instanceKey:descriptor.instanceKey,startTick:tick,inventoryRevision:a.inventory.revision,fuelItemId,fuelUnitsPerItem:1,placementApproved:true,acquisitionApproved:true,mappingApproved:true,fuelBudget:a.inventory.stock[fuelItemId],observations:Array.from({length:multi?2:1},(_,i)=>({verified:true,observedTick:tick+i,inputs:{heatPresent:heat,fuelUnits:2}}))};};
-const readTopology=(q,raw)=>{const r=JSON.parse(raw).resonanceCircuits.circuit;return {...scope,actorId,attemptId:q.attemptId,circuitId,tick:r.nextTick,topologyRevision:foreign?'wrong':r.topologyRevision,channels:[{id:'wire',x:1,y:0,z:0,loaded:true}],endpoints:[{id:'heat',x:0,y:0,z:0,loaded:true},{id:'lamp',x:2,y:0,z:0,loaded:true},{id:'battery',x:1,y:0,z:1,loaded:true},{id:'remote',x:20,y:0,z:0,loaded:true}],devices:r.devices,stores:r.stores,...(mutate?{nonce:++calls}:{})};};
+const readTopology=(q,raw)=>{const r=JSON.parse(raw).resonanceCircuits.circuit;return {...scope,actorId,attemptId:q.attemptId,circuitId,tick:r.nextTick,topologyRevision:foreign?'wrong':r.topologyRevision,channels:[{id:'wire',x:detached?10:1,y:0,z:0,loaded:true}],endpoints:[{id:'heat',x:0,y:0,z:0,loaded:true},{id:'lamp',x:2,y:0,z:0,loaded:true},{id:'battery',x:1,y:0,z:1,loaded:true},{id:'remote',x:20,y:0,z:0,loaded:true}],devices:r.devices,stores:r.stores,...(mutate?{nonce:++calls}:{})};};
 const route=createCanonicalResonanceNetworkRoute({scope,actorId,circuitId,descriptor,fuelItemId,readWindow,verifyWindow:()=>approve,readTopology,verifyTopology:()=>approve});
 const host={scope,readContext:()=>({...scope,actorId,mode:'survival',writable:true,active:true}),canInitialize:()=>true,initialState:JSON.stringify(initial),validateState:r=>!!JSON.parse(r).inventory,plan:route.plan};
 const init=gameplayTransition(undefined,{kind:'initialize'},host);
@@ -42,3 +42,5 @@ multi=true;assert.equal(commit(init.next,req(0)).next,undefined);multi=false;
 heat=false;const cold=commit(init.next,req(0));assert.equal(cold.result.ok,true);assert.equal(state(cold).inventory.stock[fuelItemId],2);assert.equal(out(cold).totals.spent,0);
 const stale=JSON.parse(init.next);const s=JSON.parse(stale.state);s.resonanceGenerators.heat.nextTick=1;stale.state=JSON.stringify(s);
 assert.equal(commit(JSON.stringify(stale),req(0)).next,undefined);
+
+heat=true;detached=true;assert.equal(commit(init.next,req(0)).next,undefined);detached=false;
