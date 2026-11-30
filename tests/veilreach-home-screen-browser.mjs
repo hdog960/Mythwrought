@@ -13,7 +13,7 @@ const candidate=process.cwd();
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
-const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
+const priorGenerator=priorRelease==='20261129-veilreach-corrective-v2'?VEILREACH_GENERATOR:['20261127-veilreach-v1','20261128-veilreach-launch-v2',
   '20261128-unified-veilreach-v2','20261128-minimap-flight-v1','20261128-physics-v1'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
