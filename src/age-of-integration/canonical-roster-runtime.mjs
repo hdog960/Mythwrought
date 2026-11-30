@@ -57,12 +57,12 @@ export async function openCanonicalRosterRuntime({locks,indexedDB,gl,ports,actor
   capture.attach(world);
   renderer=createCanonicalRosterRenderer({gl,world,terrain,scope,actorId,verifyRetiredWriters:s=>current()&&ports.verifyAllWriters(s)===true,verifyCommittedRevision:f=>current()&&equal(f,witness)});
  }catch(error){await close();throw error;}
- async function run(fn){
+ async function run(fn,{write=false}={}){
   if(busy)return fail('busy');
   if(!healthy()){await close();return fail('lease-or-renderer');}
   busy=true;witness=null;
-  try{const result=await fn();return healthy()?result:fail('lease-or-renderer');}
-  catch{return fail('unavailable');}finally{busy=false;if(!healthy())await close();}
+  try{const result=await fn();return healthy()?result:fail(write?'commit-unresolved':'lease-or-renderer');}
+  catch{if(write){await close();return fail('commit-unresolved');}return fail('unavailable');}finally{busy=false;if(!healthy())await close();}
  }
  const tx=world.transactions;
  async function refresh(){
@@ -78,11 +78,13 @@ export async function openCanonicalRosterRuntime({locks,indexedDB,gl,ports,actor
  }
  const admitted=new Set(['mob:adopt-legacy-roster','mob:simulation-policy',...sim,...ports.routes.map(r=>r.source).filter(s=>!s.startsWith('mob:')&&!s.startsWith('health:'))]);
  // No arbitrary mob writes, direct starter damage or private world handle.
- function commit(q){if(!admitted.has(q?.source))return Promise.resolve(fail('runtime-route'));return run(()=>tx.commit(q));}
+ function commit(q){if(!admitted.has(q?.source)||q.actorId!==actorId)return Promise.resolve(fail('runtime-route'));const request=Object.freeze({...q});return run(()=>tx.commit(request),{write:true});}
+ // Recovery is a receipt lookup only, never a retry or a reconstructed action.
+ function recoverCommit(q){if(!admitted.has(q?.source)||q.actorId!==actorId)return Promise.resolve(fail('runtime-route'));const request=Object.freeze({...q});return run(()=>tx.recover(request));}
  return Object.freeze({
   initialize:()=>run(()=>tx.initialize()),
   activateLineage:decision=>run(()=>typeof tx.activateLineage==='function'?tx.activateLineage(decision):fail('lineage-unavailable')),
-  commit,attack:()=>run(()=>capture.attack()),recoverAttack:decision=>run(()=>capture.recover(decision)),
+  commit,recoverCommit,attack:()=>run(()=>capture.attack()),recoverAttack:decision=>run(()=>capture.recover(decision)),
   refresh,render(camera){const blank={draws:0,actors:0,bytes:0};if(!healthy()){void close();return blank;}if(busy||!witness)return blank;try{return renderer.render(camera);}catch{void close();return blank;}},
   inspect:()=>run(()=>tx.snapshot()),stats:()=>renderer.stats(),isCurrent:healthy,close
  });
