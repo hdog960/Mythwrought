@@ -16,6 +16,27 @@ const validRequest=q=>exact(q,requestKeys)&&requestKeys.slice(0,4).every(k=>id(q
 const signature=q=>JSON.stringify(requestKeys.map(k=>q[k]));
 const attempt=q=>JSON.stringify([q.actorId,q.source,q.attemptId]);
 const scopeKey=s=>JSON.stringify(scopeKeys.map(k=>s[k]));
+// Same profiles store; two-element key cannot collide with a generation record.
+// Old generation records remain intact. This marker is authoritative only for
+// cooperating updated writers; owner must retire old code before activation.
+const lineageKey=s=>JSON.stringify([s.worldId,s.profileId]);
+const lineagePrefix=s=>lineageKey(s).slice(0,-1)+',';
+function lineageMarker(raw,scope){
+ if(raw===undefined)return null;
+ if(typeof raw!=='string'||raw.length>20000)throw Error('Invalid lineage');
+ const m=JSON.parse(raw);
+ if(!exact(m,['version','profile','generations'])||m.version!==1||m.profile!==lineageKey(scope)||!Array.isArray(m.generations)||!m.generations.length||m.generations.length>128||!m.generations.every(id)||new Set(m.generations).size!==m.generations.length)throw Error('Invalid lineage');
+ return m;
+}
+function canCarry(raw,oldScope,host){
+ const old=decode(raw,{...host,scope:oldScope});
+ const state=JSON.parse(old.state);
+ if(state.healthPending!=null||state.adventure?.pendingTrade!=null||state.divinityPending!=null)return null;
+ if(old.version===2&&(!policy(host)||JSON.stringify(old.consumers)!==JSON.stringify(host.receiptConsumers)))return null;
+ const next=JSON.stringify({...old,scope:scopeKey(host.scope)});
+ decode(next,host);
+ return next;
+}
 const validConsumers=a=>Array.isArray(a)&&a.length>=1&&a.length<=16&&a.every(id)&&new Set(a).size===a.length&&a.every((v,i)=>i===0||a[i-1]<v);
 const policy=host=>validConsumers(host.receiptConsumers)&&typeof host.verifyAcknowledgment==='function';
 const validAcks=(r)=>validConsumers(r.consumers)&&Array.isArray(r.acknowledgments)&&r.acknowledgments.length===r.consumers.length&&r.acknowledgments.every((a,i)=>exact(a,['consumer','through','witness'])&&a.consumer===r.consumers[i]&&Number.isSafeInteger(a.through)&&a.through>=0&&a.through<=r.revision&&(a.through===0?a.witness===null:id(a.witness)));
@@ -109,11 +130,12 @@ export function gameplayTransition(raw,command,host){
   return {next,result:{ok:true,replayed:false,receipt}};
  }catch{return unchanged(fail('invalid-or-unavailable'));}
 }
-export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment,commitGuard}={}){
+export async function openGameplayTransactions({indexedDB,scope,readContext,canInitialize,initialState,validateState,plan,receiptConsumers,verifyAcknowledgment,commitGuard,lineage}={}){
  if(!indexedDB||typeof indexedDB.open!=='function'||!validScope(scope)||![readContext,canInitialize,validateState,plan].every(f=>typeof f==='function'))
   throw Error('Invalid trusted gameplay host');
  if(receiptConsumers!==undefined&&(!validConsumers(receiptConsumers)||typeof verifyAcknowledgment!=='function'))throw Error('Invalid receipt consumer policy');
  if(commitGuard!==undefined&&typeof commitGuard!=='function')throw Error('Invalid commit guard');
+ if(lineage!==undefined&&(!lineage||typeof lineage.keyRange?.bound!=='function'||typeof lineage.authorize!=='function'))throw Error('Invalid lineage authority');
  const host=Object.freeze({scope:Object.freeze({...scope}),readContext,canInitialize,initialState,validateState,plan,
   ...(commitGuard===undefined?{}:{commitGuard}),
   ...(receiptConsumers===undefined?{}:{receiptConsumers:Object.freeze([...receiptConsumers]),verifyAcknowledgment})});
@@ -133,21 +155,68 @@ export async function openGameplayTransactions({indexedDB,scope,readContext,canI
    const store=tx.objectStore(GAMEPLAY_STORE),key=scopeKey(host.scope);let result,failure;
    tx.oncomplete=()=>resolve(result);
    tx.onabort=()=>reject(failure??tx.error??Error('Gameplay transaction aborted'));
-   const req=store.get(key);
-   req.onsuccess=()=>{
-    try{
+   const safe=fn=>()=>{try{fn();}catch(e){failure=e;tx.abort();}};
+   const markerRequest=store.get(lineageKey(host.scope));
+   markerRequest.onsuccess=safe(()=>{
+    const marker=lineageMarker(markerRequest.result,host.scope);
+    const active=marker?.generations.at(-1);
+    if(command.kind==='activateLineage'){
+     if(!lineage||!allowed(host)){result=fail('lineage-authority');return;}
+     const {previousGeneration,expectedRevision}=command;
+     if((previousGeneration!==null&&!id(previousGeneration))||!Number.isSafeInteger(expectedRevision)||expectedRevision<0){result=fail('invalid-lineage-request');return;}
+     if(active===host.scope.generation){result=fail('lineage-already-active');return;}
+     if(marker&&(active!==previousGeneration||marker.generations.includes(host.scope.generation)||marker.generations.length>=128)){result=fail('lineage-conflict');return;}
+     if(!marker&&previousGeneration!==null){result=fail('lineage-unregistered');return;}
+     const target=store.get(key);
+     target.onsuccess=safe(()=>{
+      const install=(generations,next,prior)=>{
+       const facts=Object.freeze({scope:host.scope,previousGeneration,expectedRevision,prior,next});
+       if(lineage.authorize(facts)!==true||!allowed(host)){result=fail('lineage-denied');return;}
+       if(next!==undefined)store.put(next,key);
+       store.put(JSON.stringify({version:1,profile:lineageKey(host.scope),generations}),lineageKey(host.scope));
+       result={ok:true,generation:host.scope.generation,revision:expectedRevision};
+      };
+      if(marker){
+       if(target.result!==undefined){result=fail('lineage-target-exists');return;}
+       const oldScope={...host.scope,generation:active},old=store.get(scopeKey(oldScope));
+       old.onsuccess=safe(()=>{
+        if(old.result===undefined){result=fail('lineage-source-missing');return;}
+        const next=canCarry(old.result,oldScope,host);
+        if(next===null||JSON.parse(next).revision!==expectedRevision){result=fail('lineage-source-denied');return;}
+        install([...marker.generations,host.scope.generation],next,old.result);
+       });
+       return;
+      }
+      // Bounded legacy discovery: any other generation or ambiguity requires
+      // explicit reconciliation, never silently adopt a stale roster.
+      const prefix=lineagePrefix(host.scope),range=lineage.keyRange.bound(prefix,prefix+'\uffff',false,true);
+      const keys=store.getAllKeys(range,2);
+      keys.onsuccess=safe(()=>{
+       if(!Array.isArray(keys.result)||keys.result.some(k=>k!==key)||keys.result.length>1||(keys.result.length===1)!==(target.result!==undefined)){result=fail('lineage-legacy-conflict');return;}
+       if(target.result===undefined){if(expectedRevision!==0){result=fail('lineage-source-denied');return;}}
+       else if(decode(target.result,host).revision!==expectedRevision){result=fail('lineage-source-denied');return;}
+       install([host.scope.generation],undefined,target.result);
+      });
+     });
+     return;
+    }
+    if(marker&&(!lineage||active!==host.scope.generation)){result=fail('lineage-inactive');return;}
+    if(lineage&&!marker){result=fail('lineage-unregistered');return;}
+    const req=store.get(key);
+    req.onsuccess=safe(()=>{
      const step=gameplayTransition(req.result,command,host);result=step.result;
      if(Object.hasOwn(step,'next')){
       if(!write)throw Error('Unexpected write');
       store.put(step.next,key);
      }
-    }catch(e){failure=e;tx.abort();}
-   };
+    });
+   });
   }catch(e){try{tx?.abort();}catch{}reject(e);}
  });
  const request=q=>validRequest(q)?Object.freeze({...q}):null;
  return Object.freeze({
   initialize:()=>transact({kind:'initialize'},true),
+  ...(lineage===undefined?{}:{activateLineage:({previousGeneration=null,expectedRevision}={})=>transact({kind:'activateLineage',previousGeneration,expectedRevision},true)}),
   read:()=>transact({kind:'read'},false),
   snapshot:()=>transact({kind:'snapshot'},false),
   acknowledge(ack){return transact({kind:'acknowledge',ack:ack&&Object.freeze({...ack})},true);},
