@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createAetherwildsProvider} from '../src/aetherwilds/provider.mjs';
+import {createComposedWorld} from '../src/aetherwilds/composed-world.mjs';
+import {planAerial22} from '../src/aetherwilds/aerial-family-twentytwo.mjs';
+import {createStageLifecycle24} from '../src/aetherwilds/staging-lifecycle-twentyfour.mjs';
+let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;};
+const make=()=>createComposedWorld(createAetherwildsProvider({worldSeed:2200,isolatedCandidate:true}),{expandedMorphology:true}),w=make(),other=make();
+const req=(w,i,j,family)=>({kind:'aerial',plan:planAerial22(w,i,j,{experimental:true,family})});
+const a=req(w,-4,-16,4),b=req(w,-17,-10,5),foreign=req(other,-4,-16,4);
+const l=createStageLifecycle24(w,{experimental:true});ok(l);eq(l.snapshot().revision,0);eq(l.snapshot().bytes,0);
+const first=l.replace(0,[a]);ok(first.ok);eq(first.state.revision,1);eq(first.state.sites,[a.plan.id]);eq(first.peakDescriptorBytes,first.state.bytes);
+const old=l.snapshot();eq(l.replace(0,[b]).reason,'revision');eq(l.snapshot(),old);eq(l.replace(1,[foreign]).reason,'invalid-plan');eq(l.snapshot(),old);eq(l.replace(1,[a,a]).reason,'duplicate');eq(l.snapshot(),old);
+const next=l.replace(1,[b]);ok(next.ok);eq(next.state.sites,[b.plan.id]);eq(next.peakDescriptorBytes,old.bytes+next.state.bytes);eq(next.state.revision,2);
+const limited=createStageLifecycle24(w,{experimental:true,byteCap:first.state.bytes+next.state.bytes-1});ok(limited.replace(0,[a]).ok);const before=limited.snapshot();eq(limited.replace(1,[b]).reason,'byte-cap');eq(limited.snapshot(),before);ok(limited.release(1).ok);ok(limited.replace(2,[b]).ok);
+eq(l.release(1).reason,'revision');ok(l.release(2).ok);eq(l.snapshot().bytes,0);eq(l.snapshot().sites,[]);ok(l.close(3).ok);eq(l.snapshot().closed,true);eq(l.replace(4,[a]).reason,'closed');eq(l.release(4).reason,'closed');eq(createStageLifecycle24(w),null);
+console.log(JSON.stringify({checks,firstBytes:first.state.bytes,nextBytes:next.state.bytes,peak:next.peakDescriptorBytes}));
