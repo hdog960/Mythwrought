@@ -260,7 +260,7 @@ export function composeCanonicalPrivateContinuity({ports,world,sourceCommit,spec
        const credited=strike&&d.companions.slots().find(v=>v.id===strike.source&&v.owner===q.actorId);
        if(!credited||!['goblin','zombie','skeleton','giant-spider'].includes(m.species.id)||ownership(before).has(m.id)||
           m.important||m.juvenile||m.encounter||!['idle','active'].includes(m.state)||!Number.isFinite(strike.amount)||
-          strike.amount<m.health||!verifyTerminal(Object.freeze({scope,actorId:q.actorId,sourceId:credited.id,deathId:m.id,speciesId:m.species.id,healthBefore:m.health,amount:strike.amount}),q,raw))return null;
+          strike.amount<m.health||verifyTerminal(Object.freeze({scope,actorId:q.actorId,sourceId:credited.id,deathId:m.id,speciesId:m.species.id,healthBefore:m.health,amount:strike.amount}),q,raw)!==true)return null;
        const inventory=readInventory(raw,q.actorId);
        if(!inventory)return null;
        const death={...scope,actorId:q.actorId,creditedActorId:q.actorId,sourceRevision:q.sourceRevision,deathId:m.id,seed:'seed-'+(base.engine.seed>>>0).toString(36),mode:'survival',natural:true,defeated:true,speciesId:m.species.id,inventoryRevision:inventory.revision};
