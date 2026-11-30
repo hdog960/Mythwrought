@@ -1,4 +1,4 @@
-name: Veilreach surface-band representation trial
+name: Veilreach guarded V4 surface-band successor
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8ea4ffa5035962cb3c684311b3e5332535288d2a
+          ref: 2d8fc68abe0d01e49df97ab8bc91a7e91db2a292
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -19,7 +19,7 @@ jobs:
       - name: Affected native geometry, original contour and seams
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 8ea4ffa5035962cb3c684311b3e5332535288d2a
+          test "$(git rev-parse HEAD)" = 2d8fc68abe0d01e49df97ab8bc91a7e91db2a292
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
           node --test tests/veilreach-surface-band.test.mjs tests/veilreach-near-field.test.mjs tests/veilreach.test.mjs | tee artifacts/geometry-native.txt
@@ -31,5 +31,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-surface-band-trial
+          name: veilreach-surface-band-guarded
           path: artifacts/
