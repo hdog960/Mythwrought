@@ -9,7 +9,7 @@ const specs=[
 {category:'house',biome:'enchanted-forest',size:'small',index:11,title:'Fernwhistle Lantern Spine Cottage',w:26,d:42,plan:'north lantern foyer and reading nook, long central weaving gallery around an eastern root recess, two offset southern sleeping rooms',roof:'butterfly',skin:'live:wood',roofAsset:'pack3:023',
 exteriorNotches:[[0,0,8,10],[19,17,25,28],[0,34,6,41]],
 segments:[[16,2,16,12],[1,12,24,12],[1,30,24,30],[15,31,15,40]],
-entry:[13,1,'foyer'],doors:[D(16,6,'foyer','reading'),D(13,12,'foyer','gallery'),D(21,12,'reading','gallery'),D(11,30,'gallery','bedroom'),D(20,30,'gallery','guest'),D(15,36,'bedroom','guest')],
+entry:[13,1,'foyer'],doors:[D(16,6,'foyer','reading'),D(13,12,'foyer','gallery'),D(17,12,'reading','gallery'),D(11,30,'gallery','bedroom'),D(17,30,'gallery','guest'),D(15,36,'bedroom','guest')],
 rooms:[R('foyer',10,2,15,11),R('reading',17,2,23,11),R('gallery',2,13,17,29),R('bedroom',8,31,14,39),R('guest',16,31,23,39)],
 windows:[[11,1,'north'],[21,1,'north'],[9,5,'west'],[24,7,'east'],[4,11,'north'],[1,18,'west'],[1,25,'west'],[18,21,'east'],[18,26,'east'],[24,32,'east'],[7,37,'west'],[10,40,'south'],[20,40,'south']],
 fixtures:[F(12,5,'foyer','pack4:059'),F(20,8,'reading','pack5:084','starbound-scrollcase'),F(5,18,'gallery','pack4:058'),F(11,24,'gallery','pack4:057'),F(10,33,'bedroom','pack5:082','wanderer-quilt'),F(19,34,'guest','pack5:082','moonwatch-canopy'),F(21,38,'guest','pack4:059')],
