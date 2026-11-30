@@ -1,0 +1,45 @@
+{
+  "sourceParent": "55d5a8a695006f6c441e1282561e9372c23d9d9b",
+  "assertions": 8813,
+  "retainedVoxelIdentities": 8803,
+  "id": "r2:market-square:enchanted-forest:medium:03",
+  "cells": 8807,
+  "piers": 10,
+  "increment": {
+    "piers": [
+      {
+        "x": 49,
+        "z": 15,
+        "previousDistance": 3
+      }
+    ],
+    "addedCells": 4,
+    "before": {
+      "positions": 1808,
+      "over5": 1,
+      "max": 6,
+      "anchors": 337
+    },
+    "after": {
+      "positions": 1808,
+      "over5": 0,
+      "max": 5,
+      "anchors": 338
+    }
+  },
+  "remainingReachable": 1408,
+  "selection": {
+    "residual": [
+      54,
+      15
+    ],
+    "nearby": 61,
+    "eligible": 51,
+    "routeSafe": 51,
+    "chosen": [
+      49,
+      15
+    ]
+  },
+  "execution": "transformed V8 source-space; actual physical incremental clearance pending"
+}
