@@ -10,7 +10,7 @@ import {planWildsLandmark} from './enchanted-wilds-landmarks.mjs';
 import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
 const GRID=32,MAX_SITES=128,MAX_CHUNKS=64;
 export const WILDS_UPPER_GENERATOR='mythwrought-upper-enchanted-wilds-e3-e4-research';
-export const WILDS_SOURCE_VERSION='wilds-physical-families-5';
+export const WILDS_SOURCE_VERSION='wilds-physical-families-6';
 export const WILDS_REGIONS=Object.freeze(['Ancientwood','Moonveil Groves','Sporewilds','Starlight Glades','Whispering Ruinwood']);
 const weights=[[0,0,2,2,3,4,5,9],[0,1,1,3,4,5,6],[0,5,5,6,7,8,9],[0,1,3,4,5,6],[0,2,3,3,4,7,8]];
 const hash=(a,b,c,d=0)=>{let n=Math.imul(a,0x7feb352d)^Math.imul(b,0x846ca68b)^Math.imul(c,0x9e3779b1)^Math.imul(d,0x85ebca6b);n=Math.imul(n^(n>>>16),0x45d9f3b);return (n^(n>>>16))>>>0;};
@@ -26,6 +26,7 @@ const bounded=(m,k,v,n)=>{m.set(k,v);if(m.size>n)m.delete(m.keys().next().value)
 export function createWildsFamilySource(ground){
  if(!ground.experimentalEnchantedWilds||ground.generationProfile.generator!==M8_MOUNTAIN_GENERATOR)throw Error('Private current Wilds ground required');
  const seed=ground.seed,sites=new Map(),chunks=new Map();
+ const protectedAt=(x,y,z)=>ground.edits.has([x,y,z].join(','))||ground.environmentCaves.get(x,y,z)!==undefined;
  const site=(tx,tz)=>{
    const k=tx+','+tz;if(sites.has(k))return sites.get(k);
    let plan=null;
@@ -41,12 +42,16 @@ export function createWildsFamilySource(ground){
      const floor=Math.max(...column.keys());
      const p=buildWildsFamily(id,x,floor,z,seed,hash(tx,tz,seed,109+i*11)%4);if(!p)continue;
      // Full physical feet and every crown column must remain source-safe.
-     if(p.footprint.some(([a,c])=>{const col=ground._columnPlan(a,c);return !col.size||Math.max(...col.keys())!==floor||ground.get(a,floor,c)!==col.get(floor)||ground.get(a,floor-1,c)===BLOCK.AIR;}))continue;
+     if(p.footprint.some(([a,c])=>{
+       const col=ground._columnPlan(a,c);
+       return !col.size||Math.max(...col.keys())!==floor||ground.get(a,floor,c)!==col.get(floor)||
+         ground.get(a,floor-1,c)===BLOCK.AIR||protectedAt(a,floor,c)||protectedAt(a,floor-1,c);
+     }))continue;
      const seen=new Set();let clear=true;
      for(const [a,b,c] of p.cells){
        const k=a+','+c;
        if(!seen.has(k)){seen.add(k);if(v6BiomeAt(a,c,seed)?.name!=='enchanted'){clear=false;break;}}
-       if(b<=LEGACY_GENERATION_MAX_Y&&ground.get(a,b,c)!==BLOCK.AIR){clear=false;break;}
+       if(b<=LEGACY_GENERATION_MAX_Y&&(protectedAt(a,b,c)||ground.get(a,b,c)!==BLOCK.AIR)){clear=false;break;}
      }
      if(clear){plan=p;break;}
    }

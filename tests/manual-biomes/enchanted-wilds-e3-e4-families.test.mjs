@@ -7,7 +7,7 @@ import {ENVIRONMENT_GROUND as G} from '../../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,M8_MOUNTAIN_GENERATOR} from '../../src/manual-biomes/profile-world.mjs';
 import {v6BiomeAt} from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import {WILDS_FAMILIES,WILDS_MAX_CELLS,buildWildsFamily} from '../../src/manual-biomes/enchanted-wilds-families.mjs';
-import {WildsFamilyResearchWorld,wildsRegionAt,WILDS_REGIONS} from '../../src/manual-biomes/enchanted-wilds-family-source.mjs';
+import {createWildsFamilySource,WildsFamilyResearchWorld,wildsRegionAt,WILDS_REGIONS} from '../../src/manual-biomes/enchanted-wilds-family-source.mjs';
 import {upperOccupancy,physicalRegionAt,PHYSICAL_MAX_Y} from '../../src/world-height.mjs';
 import {validateUpperSectionGeometry} from '../../src/world-height-budget.mjs';
 const key=(x,y,z)=>[x,y,z].join(',');
@@ -71,4 +71,33 @@ test('current historical M8 and nonforest natural meshes exactly preserved',()=>
  }
  assert.deepEqual(current.save(),prior.save());
  console.log('WILDS HISTORICAL CURRENT MAIN PARITY 5 mesh stations');
+});
+
+
+test('physical Wilds families yield to authored cave air and protected footing records', () => {
+ const seed=179,profile=fourRegionProfile(seed,M8_MOUNTAIN_GENERATOR);
+ const ground=new FourRegionWorld(seed,profile,{experimentalEnchantedWilds:true});
+ const source=createWildsFamilySource(ground);
+ let witness;
+ outer:for(let cx=-8;cx<=3;cx++)for(let cz=-38;cz<=-28;cz++){
+  const plan=source.plans(cx,cz)[0];
+  if(plan){witness={plan,cx,cz};break outer;}
+ }
+ assert.ok(witness);
+ const {plan,cx,cz}=witness;
+ const [root, ,rootZ]=plan.origin;
+ const occupied=plan.cells.find(([x,y,z])=>x===root&&z===rootZ&&y<19).slice(0,3);
+ const [x,z]=plan.footprint[0],footing=[x,plan.origin[1]-1,z];
+ const naturalFooting=ground.get(...footing);
+ assert.notEqual(naturalFooting,BLOCK.AIR);
+ for(const [point,id] of [[occupied,BLOCK.AIR],[footing,naturalFooting]]){
+  assert.equal(ground.environmentCaves.get(...point),undefined);
+  const guarded=Object.create(ground,{environmentCaves:{value:{get(x,y,z){
+   return key(x,y,z)===key(...point)?id:ground.environmentCaves.get(x,y,z);
+  }}}});
+  const next=createWildsFamilySource(guarded);
+  assert.ok(!next.plans(cx,cz).some(candidate=>candidate.origin.join()===plan.origin.join()));
+  const cell=point.join();
+  assert.ok(!next.entries(Math.floor(point[0]/16),Math.floor(point[2]/16)).some(([entry])=>entry===cell));
+ }
 });
