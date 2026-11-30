@@ -5,83 +5,89 @@ const SPECS=[
     "biome": "temperate",
     "size": "small",
     "variation": 4,
-    "title": "Willowknife Forked Provision Court",
+    "title": "Willowknife Stepped Provision Court",
     "extents": {
-      "x": 37,
+      "x": 39,
       "y": 10,
-      "z": 35
+      "z": 45
     },
     "parts": [
       [
-        4,
         3,
-        32,
-        11
+        3,
+        17,
+        12
       ],
       [
-        4,
-        11,
         13,
-        26
-      ],
-      [
-        23,
         11,
-        32,
-        24
+        24,
+        23
       ],
       [
-        10,
-        22,
-        22,
-        31
+        21,
+        20,
+        34,
+        28
+      ],
+      [
+        16,
+        23,
+        24,
+        34
+      ],
+      [
+        5,
+        32,
+        24,
+        40
       ]
     ],
     "partitions": [
       [
-        "z",
+        "x",
+        17,
         11,
-        4,
-        13,
+        12,
         [
-          8,
-          9
-        ]
-      ],
-      [
-        "z",
-        11,
-        23,
-        32,
-        [
-          27,
-          28
+          11,
+          12
         ]
       ],
       [
         "x",
-        13,
-        22,
-        26,
+        21,
+        20,
+        23,
         [
-          24,
-          25
+          21,
+          22
+        ]
+      ],
+      [
+        "z",
+        32,
+        16,
+        24,
+        [
+          19,
+          20
         ]
       ]
     ],
     "entry": [
       [
-        17,
+        9,
         3
       ],
       [
-        18,
+        10,
         3
       ]
     ],
     "windows": [
       [
-        7,
+        6,
         3
       ],
       [
@@ -89,65 +95,57 @@ const SPECS=[
         3
       ],
       [
-        25,
-        3
-      ],
-      [
-        30,
-        3
-      ],
-      [
-        4,
+        3,
         7
       ],
       [
-        32,
+        17,
         7
       ],
       [
-        4,
-        16
-      ],
-      [
-        4,
-        23
+        24,
+        15
       ],
       [
         13,
-        17
+        18
       ],
       [
-        32,
-        16
+        34,
+        23
       ],
       [
-        23,
-        17
-      ],
-      [
-        26,
-        24
-      ],
-      [
-        10,
-        29
-      ],
-      [
-        22,
+        29,
         28
       ],
       [
-        14,
-        31
+        16,
+        27
       ],
       [
-        19,
-        31
+        5,
+        35
+      ],
+      [
+        5,
+        38
+      ],
+      [
+        24,
+        36
+      ],
+      [
+        10,
+        40
+      ],
+      [
+        20,
+        40
       ]
     ],
     "posts": [
       [
-        7,
+        6,
         6
       ],
       [
@@ -155,68 +153,72 @@ const SPECS=[
         8
       ],
       [
-        27,
-        6
+        16,
+        15
       ],
       [
-        8,
-        16
+        22,
+        19
       ],
       [
-        28,
-        17
-      ],
-      [
-        15,
-        25
+        29,
+        24
       ],
       [
         19,
-        28
+        29
+      ],
+      [
+        9,
+        35
+      ],
+      [
+        21,
+        37
       ]
     ],
     "ridge": [],
     "fixtures": [
       [
-        10,
-        7,
+        6,
+        9,
         "service-counter",
         "pack5:086"
       ],
       [
-        21,
-        7,
+        13,
+        6,
         "meat-display",
         "pack5:087"
       ],
       [
-        7,
-        20,
+        18,
+        17,
         "cutting-table",
         "pack4:059"
       ],
       [
-        29,
-        20,
+        30,
+        25,
         "inspection-table",
         "pack4:059"
       ],
       [
-        15,
-        29,
+        10,
+        37,
         "stock-crate",
         "pack4:057"
       ]
     ],
     "decor": [
       [
-        18,
-        7,
+        11,
+        8,
         "unlit-lantern"
       ],
       [
-        16,
-        24,
+        20,
+        37,
         "unlit-lantern"
       ]
     ],
@@ -228,62 +230,62 @@ const SPECS=[
           "service-counter"
         ],
         "bounds": {
-          "x0": 5,
-          "x1": 31,
+          "x0": 4,
+          "x1": 16,
           "z0": 4,
           "z1": 10
         },
         "target": [
-          17,
+          10,
           7
         ]
       },
       {
-        "name": "West cutting arm",
+        "name": "Stepped preparation gallery",
         "uses": [
           "butcher-workspace"
         ],
         "bounds": {
-          "x0": 5,
-          "x1": 12,
-          "z0": 12,
-          "z1": 25
+          "x0": 14,
+          "x1": 20,
+          "z0": 13,
+          "z1": 22
         },
         "target": [
-          8,
-          19
+          18,
+          18
         ]
       },
       {
-        "name": "East inspection arm",
+        "name": "East inspection spur",
         "uses": [
           "inspection"
         ],
         "bounds": {
-          "x0": 24,
-          "x1": 31,
-          "z0": 12,
-          "z1": 23
+          "x0": 22,
+          "x1": 33,
+          "z0": 21,
+          "z1": 27
         },
         "target": [
-          27,
-          14
+          28,
+          24
         ]
       },
       {
-        "name": "Offset stock chamber",
+        "name": "Long rear stock hall",
         "uses": [
           "cold-storage"
         ],
         "bounds": {
-          "x0": 14,
-          "x1": 21,
-          "z0": 23,
-          "z1": 30
+          "x0": 6,
+          "x1": 23,
+          "z0": 33,
+          "z1": 39
         },
         "target": [
-          16,
-          27
+          15,
+          36
         ]
       }
     ],
@@ -296,20 +298,20 @@ const SPECS=[
       [
         "sales-floor",
         "butcher-workspace",
-        "west double portal"
+        "offset portal"
       ],
       [
-        "sales-floor",
+        "butcher-workspace",
         "inspection",
         "east double portal"
       ],
       [
-        "butcher-workspace",
+        "inspection",
         "cold-storage",
-        "rear double portal"
+        "south stepped passage"
       ]
     ],
-    "signature": "Wide crossbar provision salon with two unequal process arms and a sheltered offset stock pavilion, open central recess."
+    "signature": "Staggered narrow longitudinal preparation spine with an east inspection spur and transverse rear stockroom, opposed open exterior notches."
   },
   {
     "category": "bookshop",
