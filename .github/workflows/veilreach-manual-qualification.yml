@@ -1,39 +1,39 @@
-name: Veilreach guarded surface-band isolated online orbit
+name: Veilreach direct near replacement qualification
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
 permissions:
   contents: read
 jobs:
-  orbit:
+  geometry:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 2d8fc68abe0d01e49df97ab8bc91a7e91db2a292
+          ref: 75f532791917c3272e36826576e28e5c2c684ccc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f9d3da14dd11608bab83b7ca312cf3db68c5e06c
+          path: .veilreach-v4-reference
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Same pinned browser tools as V4
-        run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
-          npx playwright install chromium
-      - name: Exact trial online orbit only (not installed or release qualification)
+      - name: Exact candidate and protected reference; new paired geometry only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 2d8fc68abe0d01e49df97ab8bc91a7e91db2a292
-          test "$(git hash-object src/veilreach/distance.mjs)" = 97f50e44ca44b53517f336bf27f73b403873844c
+          test "$(git rev-parse HEAD)" = 75f532791917c3272e36826576e28e5c2c684ccc
+          test "$(git hash-object src/veilreach/distance.mjs)" = c625c946187ae63b9e16df843292b552cb82cef7
+          test "$(git hash-object tests/veilreach-surface-band.test.mjs)" = d2b541cd233ef4ddd85395709ee86f831ca6879d
+          test "$(git -C .veilreach-v4-reference rev-parse HEAD)" = f9d3da14dd11608bab83b7ca312cf3db68c5e06c
           mkdir -p artifacts
-          python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
-          site=$!
-          trap 'kill "$site" 2>/dev/null || true' EXIT
-          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          curl -fsS http://127.0.0.1:4211/src/veilreach/distance.mjs | cmp - src/veilreach/distance.mjs
-          VEILREACH_SOURCE=2d8fc68abe0d01e49df97ab8bc91a7e91db2a292 VEILREACH_ORBIT_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-orbit node tests/veilreach-approach-evidence.mjs
+          node --check src/veilreach/distance.mjs
+          node --check tests/veilreach-surface-band.test.mjs
+          VEILREACH_V4_ROOT="$PWD/.veilreach-v4-reference" node --test --test-name-pattern='direct near admission' tests/veilreach-surface-band.test.mjs | tee artifacts/direct-paired-native.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-guarded-surface-band-online-orbit
+          name: veilreach-direct-near-paired-geometry
           path: artifacts/
