@@ -1,0 +1,36 @@
+import {composeCanonicalRosterMotionPorts} from '../src/age-of-integration/canonical-roster-motion.mjs';
+import {createCanonicalDurableStarterCombat} from '../src/age-of-integration/canonical-durable-starter-combat.mjs';
+import {createGuardedGameplayHost} from '../src/age-of-integration/guarded-gameplay-host.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {MobEngine} from '../src/mobs/engine.mjs';
+import {serializeRoster,restoreRoster} from '../src/mobs/roster-persistence.mjs';
+let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player';
+let active=true,writers=true,allowed=true,revision=1,changed=false,observation=null,raw;
+const world={volume:p=>p[1]<1?'solid':'clear',grounded:()=>true,residentAt:()=>true,revision:()=>revision,lineOfSight:()=>true};
+const engine=new MobEngine(world,1),g=engine.spawn('goblin',[1,1,1]),z=engine.spawn('zombie',[3,1,1]);
+const legacy=serializeRoster({engine,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});engine.dispose();
+const initial={roster:null,inventory:{revision:0},protected:7};
+const base={scope,initialState:JSON.stringify(initial),readContext:()=>({...scope,actorId,mode:'survival',writable:true,active:true}),canInitialize:()=>true,validateState:s=>JSON.parse(s).protected===7};
+const ports={base,lease:()=>active,verifyAllWriters:()=>writers,routes:[{source:'other:write',plan(q,s){return {claim:'other:'+q.attemptId,state:s,outcome:'{}'}}}],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}};
+const capture=createCanonicalDurableStarterCombat({ports,actorId,readInput:()=>null,verifyInput:()=>false,makeBookkeeping:()=>null,authorizeReserve:()=>false,authorizeCancel:()=>false,combat:{world,readLegacy:()=>legacy,verifyLegacy:()=>true,verifyNatural:()=>true,readInventory:s=>JSON.parse(s).inventory,replaceInventory:(s,a,i)=>JSON.stringify({...JSON.parse(s),inventory:i})}});
+const composed=composeCanonicalRosterMotionPorts({ports:capture.ports,world,readMotion:()=>observation,verifyMotion:()=>{if(changed)revision++;return allowed;}});
+const owner=composed.makeRosterOwner({scope,lease:composed.lease,verifyAllWriters:composed.verifyAllWriters}),routes=composed.makeRosterRoutes(owner);
+eq(routes.map(r=>r.source),['mob:starter-nonlethal-hit','mob:starter-lethal-hit','mob:motion-checkpoint']);
+const mount=createGuardedGameplayHost({...composed,rosterOwner:owner,rosterRoutes:routes.map(r=>r.source),routes:[...composed.routes,...routes]});const host=mount.host;
+raw=gameplayTransition(undefined,{kind:'initialize'},host).next;
+const apply=q=>{const t=gameplayTransition(raw,{kind:'commit',request:q},host);if(t.next)raw=t.next;return t.result;};
+const state=()=>JSON.parse(JSON.parse(raw).state),rev=()=>JSON.parse(raw).revision;
+function snapshot(){const x=restoreRoster(state().roster,world);try{return x.engine.checkpoint();}finally{x.engine.dispose();}}
+eq(apply({actorId,source:'mob:adopt-legacy-roster',sourceRevision:'legacy',attemptId:'adopt',expectedRevision:0,evidence:''}).ok,true);
+const before=snapshot();eq(state().roster,legacy);
+function frame(i,overrides={}){observation={...scope,actorId,attemptId:'a'+i,sourceRevision:'r'+i,mode:'survival',frameId:'frame'+i,rosterChecksum:JSON.parse(state().roster).checksum,worldRevision:revision,steps:3,headings:[{id:g,direction:[1,0]},{id:z,direction:[0,0]}],...overrides};return {actorId,source:'mob:motion-checkpoint',sourceRevision:observation.sourceRevision,attemptId:observation.attemptId,expectedRevision:rev(),evidence:JSON.stringify(observation)};}
+const q=frame(1);allowed=false;eq(apply(q).ok,false);allowed=true;eq(rev(),1);eq(snapshot(),before);
+eq(apply(frame(2,{steps:5})).ok,false);eq(apply(frame(3,{headings:[{id:g,direction:[1,0]}]})).ok,false);eq(apply(frame(4,{headings:[{id:g,direction:[2,0]},{id:z,direction:[0,0]}]})).ok,false);eq(apply(frame(5,{rosterChecksum:'bad'})).ok,false);
+const stale=frame(6);revision++;eq(apply(stale).ok,false);
+const shifting=frame(7);changed=true;eq(apply(shifting).ok,false);changed=false;
+const good=frame(8),result=apply(good);eq(result.ok,true);eq(result.receipt.claim,'mob:motion:frame8');eq(JSON.parse(result.receipt.outcome).steps,3);
+const after=snapshot();eq(after.entities[0].position[0]>before.entities[0].position[0],true);eq(after.entities[1].position,before.entities[1].position);eq(after.entities.map(e=>e.health),before.entities.map(e=>e.health));eq(after.entities.map(e=>e.origin),before.entities.map(e=>e.origin));eq(after.next,before.next);eq(state().inventory,initial.inventory);eq(state().protected,7);
+eq(apply(good).replayed,true);eq(snapshot(),after);const semantic=frame(9,{frameId:'frame8'});eq(apply(semantic).reason,'semantic-duplicate');eq(snapshot(),after);eq(apply({...frame(10),expectedRevision:1}).reason,'stale-revision');
+writers=false;eq(apply(frame(11)).ok,false);eq(mount.isCurrent(),false);eq(snapshot(),after);
+console.log('S47 ordinary roster motion assertions',n);
