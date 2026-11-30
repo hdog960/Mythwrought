@@ -2,16 +2,19 @@ import {createSkylands,VEILREACH_SOURCE_V2} from './generation.mjs';
 import {BLOCK,voxelTerrainAppearance} from '../voxel.mjs';
 import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
 import {runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY} from '../world-height.mjs';
-import {GpuUploadRetry,validateChunkUploadBytes} from '../gpu-recovery.mjs';
+import {GpuUploadRetry} from '../gpu-recovery.mjs';
 import {createMobSourceRevision} from '../mobs/source-edit-epoch.mjs';
 
 export const VEILREACH_DISTANCE_OFFSET=512;
 export const VEILREACH_DISTANCE_MAX_BYTES=24_576*36;
 const standardVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
-// A face's two triangles use four unique vertices and six unsigned indices.
-// Keep the shared index upload to one existing 64 KiB slice.
-const faceIndexBytes=6*Uint16Array.BYTES_PER_ELEMENT;
-const indexFaces=Math.floor(65_536/faceIndexBytes);
+const uploadBytes=65_536;
+// Store each quad as four vertices and a triangle strip with fixed restart.
+// This retains the existing vertex count and transfer limits.
+const vertexBytes=28;
+const stripIndices=5;
+const faceIndexBytes=stripIndices*Uint16Array.BYTES_PER_ELEMENT;
+const indexFaces=Math.min(standardVertices/4,Math.floor(uploadBytes/faceIndexBytes));
 const indexBytes=indexFaces*faceIndexBytes;
 const indexedVertices=indexFaces*6;
 const quadCorners=[0,1,2,5];
@@ -20,7 +23,6 @@ const handoffRadius=112;
 const atlasMoveThreshold=64;
 const localCoverageVertices=3072;
 const localSectionVertices=384;
-const uploadFloats=16_384;
 const light=[[.73,.77],[.48,1],[.67,.85]];
 const planes=[
   {axis:0,axes:[1,2]}, {axis:1,axes:[0,2]}, {axis:2,axes:[0,1]}
@@ -358,8 +360,8 @@ function* prepareAtlas(terrain,x,z,world,feet){
     // first useful upload. Start with the successful contour/detail split.
     const nearTiers=[[16,16,32],[16,24,24],[16,32,16],[16,40,16],[16,48]];
     const fullForest=Math.max(island.rx,island.rz)<48&&count<selectionVertices*.75;
-    // Keep fine landing contours when a narrower transition band can pay for them.
-    const monumentTiers=nearMonument?[[16,32,22],[16,40,22],[16,48,22,12],[16,48,16],[16,48]]:
+    // A wider transition band breaks up oversized terraces beyond the landing.
+    const monumentTiers=nearMonument?[[16,48,28],[16,32,22],[16,40,22],[16,48,22,12],[16,48,16],[16,48]]:
       [[8,12],[16,24],[16,32],[16,48]];
     const tiers=island.monumental?monumentTiers:
       adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
@@ -420,24 +422,32 @@ function* prepareAtlas(terrain,x,z,world,feet){
 }
 
 export function veilreachAtlasStorageBytes(triangleVertices){
-  return triangleVertices/6*4*36+indexBytes;
+  return triangleVertices/6*4*vertexBytes+indexBytes;
 }
 
-function pack(rows,indexed=false){
+function packAtlas(rows){
   const length=rows.reduce((n,row)=>n+row.values.length,0);
-  const data=new Float32Array(indexed?length*2/3:length);
+  const data=new Uint8Array(length/54*4*vertexBytes);
+  const floats=new Float32Array(data.buffer),shorts=new Uint16Array(data.buffer);
   const owners=[];
-  let offset=0;
+  let offset=0,first=0;
   for(const row of rows){
-    if(indexed){
-      let next=offset*2/3;
-      for(let i=0;i<row.values.length;i+=54)for(const corner of quadCorners){
-        const start=i+corner*9;
-        for(let component=0;component<9;component++)data[next++]=row.values[start+component];
-      }
-    }else data.set(row.values,offset);
-    owners.push({key:row.key,first:offset/9,count:row.values.length/9});
-    offset+=row.values.length;
+    const {values}=row;
+    for(let i=0;i<values.length;i+=54)for(const corner of quadCorners){
+      const start=i+corner*9,next=offset/4;
+      floats[next]=values[start];
+      floats[next+1]=values[start+1];
+      floats[next+2]=values[start+2];
+      floats[next+3]=values[start+6];
+      floats[next+4]=values[start+7];
+      for(let channel=0;channel<3;channel++)
+        data[offset+20+channel]=Math.round(Math.max(0,Math.min(1,values[start+3+channel]))*255);
+      shorts[(offset+24)/2]=values[start+8];
+      offset+=vertexBytes;
+    }
+    const count=values.length/9;
+    owners.push({key:row.key,first,count});
+    first+=count;
   }
   return {data,owners};
 }
@@ -464,13 +474,21 @@ export function farSkyMesh(terrain,x,z,detail=[],world){
     return !detail.some(({min,max})=>cx*16>=min[0]&&(cx+1)*16<=max[0]&&
       cz*16>=min[2]&&(cz+1)*16<=max[2]&&minY>=min[1]&&maxY+1<=max[1]);
   });
-  return pack(rows).data;
+  const data=new Float32Array(rows.reduce((length,row)=>length+row.values.length,0));
+  let offset=0;
+  for(const {values} of rows){
+    data.set(values,offset);
+    offset+=values.length;
+  }
+  return data;
 }
 
 // The staging vertex buffer stays private until all bounded writes succeed.
 // The index buffer is shared by both published and staged vertices.
 function stageUpload(gl,{data,owners},ensureIndices){
-  const bytes=validateChunkUploadBytes(data,VEILREACH_DISTANCE_MAX_BYTES-indexBytes);
+  const bytes=data.byteLength;
+  if(bytes%(4*vertexBytes)||bytes>indexFaces*4*vertexBytes||bytes+indexBytes>VEILREACH_DISTANCE_MAX_BYTES)
+    throw Error('Veilreach geometry exceeds the safe staging budget or is not packed as quads');
   let buffer=null,offset=0;
   const check=measure=>{
     const error=measure('check',()=>gl.getError());
@@ -491,12 +509,12 @@ function stageUpload(gl,{data,owners},ensureIndices){
       check(measure);
       return false;
     }
-    const end=Math.min(offset+uploadFloats,data.length);
+    const end=Math.min(offset+uploadBytes,bytes);
     measure('bind',()=>gl.bindBuffer(gl.ARRAY_BUFFER,buffer));
-    measure('transfer',()=>gl.bufferSubData(gl.ARRAY_BUFFER,offset*4,data.subarray(offset,end)));
+    measure('transfer',()=>gl.bufferSubData(gl.ARRAY_BUFFER,offset,data.subarray(offset,end)));
     check(measure);
     offset=end;
-    return offset===data.length;
+    return offset===bytes;
   }
   return {slice,finish:()=>({buffer,owners,bytes}),
     dispose(lost){if(buffer&&!lost)gl.deleteBuffer(buffer);}};
@@ -518,10 +536,11 @@ export function createVeilreachDistanceRenderer(gl){
   }
   function ensureIndices(measure,check){
     if(indexBuffer)return;
-    const indices=new Uint16Array(indexFaces*6);
+    const indices=new Uint16Array(indexFaces*stripIndices);
     for(let face=0;face<indexFaces;face++){
       const base=face*4;
-      indices.set([base,base+1,base+2,base,base+2,base+3],face*6);
+      // The strip keeps the two original triangles and their winding.
+      indices.set([base+1,base+2,base,base+3,0xffff],face*stripIndices);
     }
     const next=measure('create',()=>gl.createBuffer());
     if(!next)throw Error('Veilreach index buffer unavailable');
@@ -662,7 +681,7 @@ export function createVeilreachDistanceRenderer(gl){
               // Dropping a fresh fence between slices can leave a ready area
               // uncovered while the player crosses several streaming boundaries.
               let slices=job.upload?3:1;
-              if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,pack(job.ready,true),ensureIndices));
+              if(!job.upload)job.upload=measureUpload('pack',()=>stageUpload(gl,packAtlas(job.ready),ensureIndices));
               do{
                 if(job.upload.slice(measureUpload)){
                   publish(job.upload.finish());
@@ -702,13 +721,13 @@ export function createVeilreachDistanceRenderer(gl){
     if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
-    gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-    gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-    gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-    gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+    gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,vertexBytes,0);
+    gl.vertexAttribPointer(atColor,3,gl.UNSIGNED_BYTE,true,vertexBytes,20);
+    gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,vertexBytes,12);
+    gl.vertexAttribPointer(atMat,1,gl.UNSIGNED_SHORT,false,vertexBytes,24);
     let visible=0;
     for(const {first,count} of ranges){
-      gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,first*Uint16Array.BYTES_PER_ELEMENT);
+      gl.drawElements(gl.TRIANGLE_STRIP,count/6*stripIndices,gl.UNSIGNED_SHORT,first/6*faceIndexBytes);
       visible+=count*2/3;
     }
     return visible;

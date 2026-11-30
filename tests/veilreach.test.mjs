@@ -137,6 +137,17 @@ test('the monumental landing approach follows physical surface contours at usefu
     close+=Number(Math.abs(visible-top-1)<=4);
   }
   assert.ok(close>=100,`${close} of 121 sample roofs are within four blocks of the physical surface`);
+
+  let coarseErrors=0;
+  for(let x=-3356;x<=-3316;x+=4)for(let z=1688;z<=1728;z+=4){
+    const top=terrain.topAt(x,z);
+    assert.ok(Number.isInteger(top));
+    const roof=tops.filter(face=>topContains(face,x+.5,z+.5))
+      .reduce((highest,face)=>face.y>highest.y?face:highest,{y:-Infinity});
+    assert.ok(Number.isFinite(roof.y),`missing terrain at ${x},${z}`);
+    if(Math.min(roof.x1-roof.x0,roof.z1-roof.z0)>8&&Math.abs(roof.y-top-1)>4)coarseErrors++;
+  }
+  assert.ok(coarseErrors<=8,`${coarseErrors} of 121 sample roofs are oversized and more than four blocks too high or low`);
 });
 
 test('Veilreach v2 preserves the approaching Crown surface under atlas pressure',()=>{
@@ -209,17 +220,17 @@ test('monumental approach retains exposed cliff sections in the published distan
   let uploaded,indexSize=0;
   const gl={ARRAY_BUFFER:1,ELEMENT_ARRAY_BUFFER:2,STATIC_DRAW:3,NO_ERROR:0,isContextLost:()=>false,
     createBuffer:()=>({}),bindBuffer(){},deleteBuffer(){},getError:()=>0,
-    bufferSubData(_target,offset,vertices){uploaded.set(vertices,offset/4);},
+    bufferSubData(_target,offset,vertices){uploaded.set(vertices,offset);},
     bufferData(target,bytes){
       if(target===gl.ELEMENT_ARRAY_BUFFER){
         assert.ok(bytes instanceof Uint16Array);
         assert.ok(bytes.byteLength<=65536);
-        assert.deepEqual([...bytes.slice(0,12)],[0,1,2,0,2,3,4,5,6,4,6,7]);
+        assert.deepEqual([...bytes.slice(0,10)],[1,2,0,3,65535,5,6,4,7,65535]);
         indexSize=bytes.byteLength;
         return;
       }
       assert.ok(bytes+indexSize<=VEILREACH_DISTANCE_MAX_BYTES);
-      uploaded=new Float32Array(bytes/4);
+      uploaded=new Uint8Array(bytes);
     }};
   // Exact atlas centers that precede recorded cliff and canopy retirements
   // on the approach and descent across seed 180's fractured monument.
@@ -236,8 +247,9 @@ test('monumental approach retains exposed cliff sections in the published distan
     }
     assert.equal(renderer.pendingVisuals(),false);
     let west=Infinity,east=-Infinity,north=Infinity,south=-Infinity;
-    for(let i=0;i<uploaded.length;i+=9){
-      const px=uploaded[i],pz=uploaded[i+2];
+    const positions=new Float32Array(uploaded.buffer);
+    for(let i=0;i<positions.length;i+=7){
+      const px=positions[i],pz=positions[i+2];
       if(!terrain.shapeAt(monument,px,pz))continue;
       west=Math.min(west,px);east=Math.max(east,px);
       north=Math.min(north,pz);south=Math.max(south,pz);
@@ -555,8 +567,8 @@ test('distance publication keeps the previous buffer if a replacement upload fai
   let current=null,error=0,reject=false,busy=true,failures=0,largestTransfer=0,allocations=0;
   const deleted=new Set(),drawn=[],fences=new Set();
   const gl={
-    canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLES:3,FLOAT:4,ELEMENT_ARRAY_BUFFER:5,
-    UNSIGNED_SHORT:6,NO_ERROR:0,
+    canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLE_STRIP:3,FLOAT:4,ELEMENT_ARRAY_BUFFER:5,
+    UNSIGNED_SHORT:6,UNSIGNED_BYTE:7,NO_ERROR:0,
     SYNC_GPU_COMMANDS_COMPLETE:37143,ALREADY_SIGNALED:37146,TIMEOUT_EXPIRED:37147,
     isContextLost:()=>false,createBuffer:()=>({}),
     fenceSync:()=>{const sync={};fences.add(sync);return sync;},
@@ -575,10 +587,15 @@ test('distance publication keeps the previous buffer if a replacement upload fai
       if(reject){error=1285;failures++;}
     },
     getError:()=>{const result=error;error=0;return result;},
-    deleteBuffer:buffer=>deleted.add(buffer),vertexAttribPointer:()=>{},
-    drawElements:(_mode,count,type,offset)=>{
-      assert.equal(count%6,0);
-      assert.equal(offset%12,0);
+    deleteBuffer:buffer=>deleted.add(buffer),
+    vertexAttribPointer:(index,...args)=>assert.deepEqual(args,[
+      [3,gl.FLOAT,false,28,0], [3,gl.UNSIGNED_BYTE,true,28,20],
+      [2,gl.FLOAT,false,28,12], [1,gl.UNSIGNED_SHORT,false,28,24]
+    ][index]),
+    drawElements:(mode,count,type,offset)=>{
+      assert.equal(mode,gl.TRIANGLE_STRIP);
+      assert.equal(count%5,0);
+      assert.equal(offset%10,0);
       assert.equal(type,gl.UNSIGNED_SHORT);
       drawn.push(current);
     }
