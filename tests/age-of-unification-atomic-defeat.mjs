@@ -1,0 +1,24 @@
+import {createAtomicStarterDefeatPlan} from '../src/age-of-integration/atomic-starter-defeat.mjs';
+import {saveFingerprint} from '../src/persistence.mjs';
+import {known,mobIds} from '../src/age-of-artifice/lr/loot.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createGuardedGameplayHost} from '../src/age-of-integration/guarded-gameplay-host.mjs';
+let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+': '+JSON.stringify([a,b]));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player',source='mob:starter-lethal-hit',mobId='mob-1-1';
+const q=(attemptId,expectedRevision)=>({actorId,source,sourceRevision:'hit-r1',attemptId,expectedRevision,evidence:'controlled-owner-hit'});
+const envelope=x=>{const payload=JSON.stringify(x);return JSON.stringify({schema:1,payload,checksum:saveFingerprint(payload)});};
+function fixture(species,{change=()=>{},rowChange=()=>{},stateChange=()=>{},verify=true,continuity=true,capacity=100,corrupt=false}={}){
+ const row={id:mobId,species,state:'idle',health:8,important:false,juvenile:false},peer={...row,id:'mob-1-2'};rowChange(row);
+ const roster={engine:{seed:1,next:2,entities:[row,peer]},companions:{slots:[]},tamed:[]};stateChange(roster);
+ const initialState=JSON.stringify({health:{healthRevision:'initial'},healthPending:null,adventure:{pendingTrade:null},divinityPending:null,roster:envelope(roster),inventory:{revision:0,stock:Object.fromEntries(known.map(k=>[k,0])),capacity:Object.fromEntries(known.map(k=>[k,capacity]))},protected:7});
+ const readRoster=raw=>JSON.parse(raw).roster,readInventory=raw=>JSON.parse(raw).inventory;
+ const plan=createAtomicStarterDefeatPlan({scope,readRoster,readInventory,replaceRoster:(raw,roster)=>JSON.stringify({...JSON.parse(raw),roster,...(corrupt?{protected:8}:{})}),replaceInventory:(raw,actor,inventory)=>JSON.stringify({...JSON.parse(raw),inventory}),validateRoster:bytes=>{const e=JSON.parse(bytes);return e.checksum===saveFingerprint(e.payload);},verifyContinuity:()=>continuity,resolveHit(request,raw){const hit={...scope,actorId,creditedActorId:actorId,sourceRevision:request.sourceRevision,mode:'survival',natural:true,mobId,rosterChecksum:JSON.parse(readRoster(raw)).checksum,amount:8,healthBefore:8,recoverable:false};change(hit);return hit;},verifyHit:()=>verify});
+ const base={scope,initialState,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,validateState:s=>!!JSON.parse(s).roster};
+ const host=createGuardedGameplayHost({base,lease:()=>true,verifyAllWriters:()=>true,routes:[{source,plan}],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}}).host;
+ let raw=gameplayTransition(undefined,{kind:'initialize'},host).next;
+ return {raw:()=>raw,state:()=>JSON.parse(JSON.parse(raw).state),act(request){const step=gameplayTransition(raw,{kind:'commit',request},host);if(Object.hasOwn(step,'next'))raw=step.next;return step.result;}};
+}
+for(const species of mobIds){const f=fixture(species),before=f.state(),request=q('a',0),result=f.act(request);eq(result.ok,true);eq(result.receipt.claim,'loot:'+mobId);const after=f.state(),roster=JSON.parse(JSON.parse(after.roster).payload),out=JSON.parse(result.receipt.outcome);eq(out.kind,'starter-mob-defeat');eq(out.actorId,actorId);eq(out.healthBefore,8);eq(out.healthAfter,0);eq(out.rosterBefore,JSON.parse(before.roster).checksum);eq(out.rosterAfter,JSON.parse(after.roster).checksum);eq(roster.engine.entities.map(x=>x.id),['mob-1-2']);eq(roster.engine.next,2);eq(after.inventory.revision,1);eq(after.protected,7);for(const k of known)eq(after.inventory.stock[k],out.awards.find(a=>a.itemId===k)?.quantity??0);const saved=f.raw();eq(f.act(request).replayed,true);eq(f.raw(),saved);eq(f.act(q('b',1)).reason,'owner-denied');eq(f.raw(),saved);}
+for(const opt of [{verify:false},{continuity:false},{corrupt:true},{change:h=>h.amount=7},{change:h=>h.healthBefore=9},{change:h=>h.recoverable=true},{change:h=>h.mode='creative'},{change:h=>h.natural=false},{change:h=>h.actorId='other'},{change:h=>h.creditedActorId='other'},{change:h=>h.generation='other'},{change:h=>h.rosterChecksum='wrong'},{rowChange:r=>r.important=true},{rowChange:r=>r.juvenile=true},{rowChange:r=>r.encounter=true},{rowChange:r=>r.state='dormant'},{stateChange:s=>s.creativeSpawnIds=[mobId]},{stateChange:s=>s.companions.slots=[{id:mobId}]},{stateChange:s=>s.tamed=[[mobId,{}]]}]){const f=fixture('goblin',opt),old=f.raw();eq(f.act(q('a',0)).reason,'owner-denied');eq(f.raw(),old);}
+const invalid=fixture('unmapped'),old=invalid.raw();eq(invalid.act(q('a',0)).reason,'owner-denied');eq(invalid.raw(),old);
+console.log('AU2 atomic defeat assertions:',n);
