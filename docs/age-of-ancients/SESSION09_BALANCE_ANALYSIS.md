@@ -28,7 +28,7 @@ Required owner qualification: Nonzero cost floors, integer rounding, cooldown, a
 
 ## Master craftsman — prospector + artificer
 
-10% additional ore chance target; personal eligible resonance cost 100 → 90. Under one extra unit per eligible event assumption, 100 single-unit events yield expected 110.00000000000001 units.
+10% additional ore chance target; personal eligible resonance cost 100 → 90. Under one extra unit per eligible event assumption, 100 single-unit events yield expected 110 units.
 
 Required owner qualification: Do not discount shared machinery or activation by default. No mined-output recycling, recursive bonuses, invalid reservations or rounding-to-zero cost.
 
