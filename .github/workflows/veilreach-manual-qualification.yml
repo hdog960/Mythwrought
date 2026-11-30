@@ -1,70 +1,36 @@
-name: Veilreach failed edit-return replay and fixed-anchor surface evidence
+name: Veilreach isolated surface-error priority trial
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
 permissions:
   contents: read
 jobs:
-  edit-return:
+  geometry:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5966408befc3ee9ba9cd0810959f6111b27b647e
-          fetch-depth: 0
+          ref: e3248b8cdc9733ebeb889c76ec6508df93e25fd8
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Confirm unchanged previously qualified runtime package
+      - name: Affected near-field and seam contracts only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 5966408befc3ee9ba9cd0810959f6111b27b647e
-          git diff --exit-code 36be4476cd62bbf6df15f2f377c673e7c932826c HEAD -- src index.html nonblock-stage-assets.json sw-m5.js sw-nonblock-stage.js
-          node --check tests/veilreach-browser.mjs
-      - name: Install same pinned browser tools
-        run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
-          npx playwright install chromium
-      - name: Replay only failed continuous edit-return route
-        run: |
-          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e3248b8cdc9733ebeb889c76ec6508df93e25fd8
           mkdir -p artifacts
-          python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/edit-server.log 2>&1 &
-          site=$!
-          trap 'kill "$site" 2>/dev/null || true' EXIT
-          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=5966408befc3ee9ba9cd0810959f6111b27b647e VEILREACH_EDIT_RETURN=1 VEILREACH_EVIDENCE=artifacts/veilreach-edit node tests/veilreach-browser.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: veilreach-edit-return-target-diagnostic
-          path: artifacts/
-  surface-fidelity:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 5966408befc3ee9ba9cd0810959f6111b27b647e
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
-          path: reference-v2
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: New exact native top-surface comparison at four recorded anchors
+          node --check src/veilreach/distance.mjs
+          node --test tests/veilreach-near-field.test.mjs tests/veilreach-mixed-seams.test.mjs | tee artifacts/geometry-native.txt
+      - name: Candidate-only fixed-anchor terrain measurement
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 5966408befc3ee9ba9cd0810959f6111b27b647e
           node --check tests/veilreach-surface-fidelity-evidence.mjs
-          VEILREACH_REFERENCE_ROOT=reference-v2 node tests/veilreach-surface-fidelity-evidence.mjs
+          VEILREACH_CANDIDATE_ONLY=1 node tests/veilreach-surface-fidelity-evidence.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-surface-fidelity-evidence
+          name: veilreach-error-priority-trial
           path: artifacts/
