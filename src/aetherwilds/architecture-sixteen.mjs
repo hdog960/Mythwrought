@@ -5,7 +5,7 @@ export const MATERIAL16=Object.freeze([
  ['aw:gill-slate','#ab89bc','#e3c1d8'],['aw:cap-lattice','#83b4a6','#d8e4c6'],['aw:spore-porcelain','#c5a5d3','#efcddc'],
  ['aw:fen-slate','#60756e','#b2bfb7'],['aw:veil-lattice','#777587','#b6b0cb'],['aw:mist-mosaic','#69677c','#9faeb8'],
  ['aw:facet-slate','#9bbdd9','#e6d3ed'],['aw:lumen-lattice','#9cd1c6','#deead6'],['aw:aurora-porcelain','#b3b7e0','#f1d9e2'],
- ['aw:dune-slate','#bd975d','#f0d1a2'],['aw:bone-lattice','#cfbc9a','#f0e4c7'],['aw:titan-porcelain','#cbb178','#e9cd9c']
+ ['aw:dune-slate','#bd975d','#f0d1a2'],['aw:bone-lattice','#cfbc9a','#f0e4c7'],['aw:titan-fired-porcelain','#cbb178','#e9cd9c']
 ].map(Object.freeze));
 const name16=[['Petal cloister court','Wind smithy','Cloud signal station','Meadow covered bridge','Sky bell refuge'],['Root cloister court','Sap smithy','Canopy signal station','Bough covered bridge','Canopy sky refuge'],['Cap cloister court','Spore smithy','Gill signal station','Mycelium covered bridge','Spore sky refuge'],['Fen cloister court','Veil smithy','Mist signal station','Eclipse covered bridge','Spectral sky refuge'],['Facet cloister court','Lumen smithy','Aurora signal station','Prism covered bridge','Glint sky refuge'],['Sun cloister court','Bone smithy','Titan signal station','Dune covered bridge','Sun sky refuge']];
 export function architecture16(b,k){
