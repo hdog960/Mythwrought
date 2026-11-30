@@ -20,16 +20,18 @@ const cathedralMode=process.argv.includes('--glass-cathedral');
 const hallMode=process.argv.includes('--echoing-hall');
 const crownMode=process.argv.includes('--obsidian-crown');
 const sanctuaryMode=process.argv.includes('--crystal-sanctuary');
-const scopedLandmark=cathedralMode||hallMode||crownMode||sanctuaryMode;
+const stoneVaultMode=process.argv.includes('--vault-of-stone');
+const scopedLandmark=cathedralMode||hallMode||crownMode||sanctuaryMode||stoneVaultMode;
 const groundRoute=ascentMode||ridgeMode||brokenMode||shrineMode||crossingMode||scopedLandmark;
-assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode,crossingMode,cathedralMode,hallMode,crownMode,sanctuaryMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
+assert.ok([measure,flight,ascentMode,ridgeMode,brokenMode,shrineMode,crossingMode,cathedralMode,hallMode,crownMode,sanctuaryMode,stoneVaultMode].filter(Boolean).length<=1,'Choose one Shattered Peaks control');
 const study=measure||flight||groundRoute;
 const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifacts',
  flight?'shattered-peaks-upper-flight':ascentMode?'shattered-peaks-forgotten-ascent':
   ridgeMode?'shattered-peaks-ground-route':brokenMode?'shattered-peaks-broken-stair':
    shrineMode?'shattered-peaks-skyward-shrine':crossingMode?'shattered-peaks-heavens-crossing':
     cathedralMode?'shattered-peaks-glass-cathedral':hallMode?'shattered-peaks-echoing-hall':
-     crownMode?'shattered-peaks-obsidian-crown':sanctuaryMode?'shattered-peaks-crystal-sanctuary':'shattered-peaks-sp13-performance'):
+     crownMode?'shattered-peaks-obsidian-crown':sanctuaryMode?'shattered-peaks-crystal-sanctuary':
+      stoneVaultMode?'shattered-peaks-vault-of-stone':'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 const release=scopedLandmark&&process.env.UNIFIED_GAME_SOURCE?path.resolve(process.env.UNIFIED_GAME_SOURCE):root;
 if(release!==root)assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:release,encoding:'utf8'}).trim(),
@@ -120,6 +122,22 @@ if(crownMode||sanctuaryMode){
  vault={...plan,camera,target,ids,route:plan.route.map(([x,feet,z])=>({x,feet,z}))};
  shapeRange={seed,approach:landmark(vault.route[0]),peak:landmark(vault.route.at(-1))};
 }
+if(stoneVaultMode){
+ const seed=-743;
+ const [{ShatteredPeaksStrataWorld},{surveyVaultOfStone,openVaultOfStoneWitness},{raycast}]=await Promise.all([
+  import('../../src/manual-biomes/shattered-peaks-strata.mjs'),
+  import('../../src/manual-biomes/shattered-peaks-vault-of-stone.mjs'),
+  import('../../src/voxel.mjs')
+ ]);
+ const terrain=new ShatteredPeaksStrataWorld(seed),plan=surveyVaultOfStone(terrain,{x:-391,z:-148,turn:0});
+ assert.equal(plan?.cells.length,243);
+ const world=openVaultOfStoneWitness(terrain,plan),camera=plan.route[12],target=plan.marker;
+ const eye=[camera[0]+.5,camera[1]+1.55,camera[2]+.5],roof=[-391,38,-148],ids=[504,500];
+ assert.deepEqual(raycast(world,eye,target.map((n,i)=>n+.5-eye[i]),6)?.hit,target);
+ assert.deepEqual([world.get(...target),world.get(...roof)],ids);
+ vault={...plan,camera,target,crest:roof,ids,route:plan.route.map(([x,feet,z])=>({x,feet,z}))};
+ shapeRange={seed,approach:landmark(vault.route[0]),peak:landmark(vault.route.at(-1))};
+}
 const range=shapeRange??(groundRoute?{seed:33571,approach:{x:-3123,y:159,z:-3077},peak:ascentMode?crest:ridge}:
  measure||flight?{seed:19777,approach:{x:-2097,y:41,z:-6141},shoulder:{x:-2085,y:149,z:-6146},peak:{x:-2085,y:221,z:-6157}}:
  JSON.parse(await readFile(path.join(out,'range.json'),'utf8'))[0]);
@@ -149,10 +167,12 @@ if(groundRoute&&!localShape){
 const formation=localShape??ascent;
 const open=brokenMode?'openBrokenStairWitness':shrineMode?'openSkywardShrineWitness':
  crossingMode?'openHeavensCrossingWitness':cathedralMode?'openGlassCathedralWitness':hallMode?'openEchoingHallWitness':
- crownMode?'openObsidianCrownWitness':sanctuaryMode?'openCrystalSanctuaryWitness':'openForgottenAscentWitness';
+ crownMode?'openObsidianCrownWitness':sanctuaryMode?'openCrystalSanctuaryWitness':
+ stoneVaultMode?'openVaultOfStoneWitness':'openForgottenAscentWitness';
 const formationFile=brokenMode?'shattered-peaks-broken-stair.mjs':shrineMode?'shattered-peaks-skyward-shrine.mjs':
  crossingMode?'shattered-peaks-heavens-crossing.mjs':cathedralMode?'shattered-peaks-glass-cathedral.mjs':hallMode?'shattered-peaks-echoing-hall.mjs':
- crownMode?'shattered-peaks-obsidian-crown.mjs':sanctuaryMode?'shattered-peaks-crystal-sanctuary.mjs':'shattered-peaks-forgotten-ascent.mjs';
+ crownMode?'shattered-peaks-obsidian-crown.mjs':sanctuaryMode?'shattered-peaks-crystal-sanctuary.mjs':
+ stoneVaultMode?'shattered-peaks-vault-of-stone.mjs':'shattered-peaks-forgotten-ascent.mjs';
 let injected=(release===root?mountRegionalPeaks:mountReleasedPeaks)+`import {${worldClass}} from '${donor}${source}';\n`+
  (formation?`import {${open}} from '${donor}${formationFile}';\n`:'')+
  main.replace(anchor,anchor+`\n    if(developerWorldFixtures&&new URLSearchParams(location.search).has('sp6-fixture')){
@@ -375,14 +395,15 @@ try{
    assert.deepEqual(view.ids,ids);
    assert.equal(view.focus,target.join(','),JSON.stringify(view));
    assert.ok(view.upperOwners<=8&&view.upperBytes<=7077888&&view.error===0);
-   const file=sanctuaryMode?'crystal-sanctuary.png':crownMode?'obsidian-crown.png':hallMode?'echoing-hall.png':'glass-cathedral.png';
+   const file=stoneVaultMode?'vault-of-stone.png':sanctuaryMode?'crystal-sanctuary.png':
+    crownMode?'obsidian-crown.png':hallMode?'echoing-hall.png':'glass-cathedral.png';
    const png=await page.screenshot({path:path.join(out,file)});
    vaultProof={camera,target,crest,footings:vault.footings.length,cells:vault.cells.length,...view,
-    file,sha256:createHash('sha256').update(png).digest('hex')};
+    ...(stoneVaultMode?{roofCells:vault.roof.length}:{}),file,sha256:createHash('sha256').update(png).digest('hex')};
   }
   groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{}),
    ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{}),...(crossingProof?{crossing:crossingProof}:{}),
-   ...(vaultProof?{[sanctuaryMode?'sanctuary':crownMode?'crown':hallMode?'hall':'cathedral']:vaultProof}:{})};
+   ...(vaultProof?{[stoneVaultMode?'stoneVault':sanctuaryMode?'sanctuary':crownMode?'crown':hallMode?'hall':'cathedral']:vaultProof}:{})};
  }
  if(flight){
   const state=()=>page.evaluate(()=>{
