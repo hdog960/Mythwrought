@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {structuralFingerprint} from '../src/building-pool/roadmap-1a/legacy-schema.mjs';
+import {getHearthsSession16Houses} from '../src/building-pool/builder-b-hearths/session16-houses.mjs';
+const paths=['m2-housing-wave8','m2-housing-wave9','m3-hospitality-wave1','m3-hospitality-wave2','m3-hospitality-wave3','m3-hospitality-wave4','m3-hospitality-wave5'];
+const points=(b,t=0)=>{const a=b.placements.filter(p=>p.role==='foundation').map(p=>{let [x,,z]=p.at;if(t&1)x=-x;if(t&2)[x,z]=[z,x];if(t&4)z=-z;return[x,z]});const mx=Math.min(...a.map(p=>p[0])),mz=Math.min(...a.map(p=>p[1]));return new Set(a.map(([x,z])=>(x-mx)+','+(z-mz)));};
+const iou=(a,b)=>{let n=0;for(const p of a)if(b.has(p))n++;return n/(a.size+b.size-n||1);};
+const sil=b=>{const {width:w,depth:d}=b.footprint,n=b.architecturalIdentity.exteriorNotches??[],s=new Set();for(let x=0;x<16;x++)for(let z=0;z<16;z++){const a=Math.min(w-1,Math.floor((x+.5)*w/16)),q=Math.min(d-1,Math.floor((z+.5)*d/16));if(n.every(c=>a<c[0]||a>c[2]||q<c[1]||q>c[3]))s.add(x+','+z);}return s;};
+const part=b=>new Set(b.placements.filter(p=>p.role==='partition'&&p.at[1]===1).map(p=>Math.floor(16*p.at[0]/b.footprint.width)+','+Math.floor(16*p.at[2]/b.footprint.depth)));
+test('S18 S16 historical housing8–9 and hospitality1–5',async()=>{const pool=[];for(const p of paths){const m=await import('../src/building-pool/roadmap-1a/'+p+'.mjs'),names=Object.keys(m).filter(k=>/^get/.test(k)&&typeof m[k]==='function'&&m[k].length===0);assert.equal(names.length,1);pool.push(...m[names[0]]());}assert.equal(pool.length,88);assert.equal(new Set(pool.map(b=>b.id)).size,88);let count=0;for(const b of getHearthsSession16Houses())for(const a of pool){assert.ok(b.id!==a.id&&structuralFingerprint(b)!==structuralFingerprint(a));assert.ok(Math.max(...Array.from({length:8},(_,j)=>iou(points(b,j),points(a))))<.89);assert.ok(iou(sil(b),sil(a))<.975);assert.ok(iou(part(b),part(a))<.88);count++;}assert.equal(count,176);});
