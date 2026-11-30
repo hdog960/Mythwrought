@@ -11,7 +11,7 @@ const rows=[
   [
     "guardian",
     "martial",
-    "stone:6,2,6,10,12,10 bronze:5,12,5,11,15,11 steel:2,4,3,7,11,5 gold:3,5,2,6,10,3 stone:10,5,7,13,10,10",
+    "stone:6,2,6,10,12,10 bronze:5,12,5,11,15,11 steel:2,4,3,7,11,5 gold:3,5,2,6,10,3 stone:10,5,7,13,10,10 bronze:5,7,4,7,9,7",
     {
       "incomingDamage": -0.1
     }
@@ -27,7 +27,7 @@ const rows=[
   [
     "gambler",
     "forbidden",
-    "obsidian:6,2,6,10,5,10 gold:3,5,3,8,10,8 obsidian:8,8,8,13,13,13 ivory:4,6,2,5,7,3 ivory:10,10,7,11,11,8",
+    "obsidian:6,2,6,10,5,10 gold:3,5,3,8,10,8 obsidian:8,8,8,13,13,13 ivory:4,6,2,5,7,3 ivory:10,10,7,11,11,8 bronze:7,8,7,9,10,9",
     {
       "eligibleRarityWeight": 0.1,
       "incomingDamage": 0.2
@@ -52,7 +52,7 @@ const rows=[
   [
     "arcanist",
     "arcane",
-    "obsidian:6,2,6,10,9,10 amethyst:5,9,5,11,12,11 gold:7,12,7,9,15,9 amethyst:2,5,7,5,7,9 amethyst:11,5,7,14,7,9 amethyst:7,7,2,9,9,5",
+    "obsidian:6,2,6,10,9,10 amethyst:5,9,5,11,12,11 gold:7,12,7,9,15,9 amethyst:2,5,7,5,7,9 amethyst:11,5,7,14,7,9 amethyst:7,7,2,9,9,5 gold:4,5,7,7,7,9 gold:9,5,7,12,7,9 gold:7,7,4,9,9,7",
     {
       "magicalDamage": 0.1
     }
@@ -60,7 +60,7 @@ const rows=[
   [
     "mystic",
     "arcane",
-    "stone:7,2,7,9,6,9 bronze:4,6,7,12,8,9 bronze:3,8,7,5,13,9 bronze:11,8,7,13,13,9 bronze:5,12,7,11,14,9 amethyst:7,9,7,9,11,9",
+    "stone:7,2,7,9,6,9 bronze:4,6,7,12,8,9 bronze:3,8,7,5,13,9 bronze:11,8,7,13,13,9 bronze:5,12,7,11,14,9 amethyst:7,9,7,9,11,9 gold:7,7,7,9,10,9",
     {
       "manaConsumption": -0.1
     }
@@ -68,7 +68,7 @@ const rows=[
   [
     "hunter",
     "martial",
-    "stone:6,2,6,10,11,10 bronze:6,11,6,10,14,10 wood:2,5,4,4,12,6 wood:4,4,4,6,6,6 wood:4,11,4,6,13,6 steel:10,8,7,14,10,9",
+    "stone:6,2,6,10,11,10 bronze:6,11,6,10,14,10 wood:2,5,4,4,12,6 wood:4,4,4,6,6,6 wood:4,11,4,6,13,6 steel:10,8,7,14,10,9 wood:3,7,4,7,9,7",
     {
       "rangedDamage": 0.1
     }
@@ -76,7 +76,7 @@ const rows=[
   [
     "assassin",
     "forbidden",
-    "obsidian:6,2,6,10,10,10 obsidian:5,10,5,11,13,11 obsidian:6,13,6,10,15,10 steel:3,4,5,5,8,7 steel:11,7,9,13,11,11 amethyst:6,11,4,10,12,5",
+    "obsidian:6,2,6,10,10,10 obsidian:5,10,5,11,13,11 obsidian:6,13,6,10,15,10 steel:3,4,5,5,8,7 steel:11,7,9,13,11,11 amethyst:6,11,4,10,12,5 obsidian:4,6,6,7,8,8",
     {
       "criticalChancePoints": 0.08
     }
@@ -132,7 +132,7 @@ const rows=[
   [
     "oceanborn",
     "natural",
-    "stone:6,2,6,10,5,10 jade:6,5,6,9,9,10 jade:8,9,6,12,12,10 ivory:10,12,6,14,14,10 bronze:3,6,6,5,14,8 gold:2,13,5,6,15,9",
+    "stone:6,2,6,10,5,10 jade:6,5,6,9,9,10 jade:8,9,6,12,12,10 ivory:10,12,6,14,14,10 bronze:3,6,6,5,14,8 gold:2,13,5,6,15,9 bronze:4,7,7,7,9,8",
     {
       "underwaterDuration": 0.5
     }
