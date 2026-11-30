@@ -107,6 +107,8 @@ The latest local same-install update used gameplay source `491498f`, package mar
 
 The final `491498f` slow touch flight held measured 0.22 forward input for 634 samples, landed and walked after 34 swaps, and recorded zero uncovered retirements and zero loading pauses. The same gameplay source passed the cliff edit-and-return after both shared cliff meshes refreshed. Mining and placing survived return, GPU context recovery, reload and offline boot. The rollback fixture at `332eb58` withheld the candidate renderer during installation. The previous-good installation rebooted offline and retained historical save bytes. Once the complete package was available, all 371 digests verified and normal New World plus offline reload succeeded.
 
+The updated `f65be55` install rehearsal repeated the same rollback from exact Physics release `e237994d21538461584ce29cffd3ba770f8c71a4`. The deliberately missing distance renderer left the previous launch usable offline. The complete candidate verified all 371 public cache digests, preserved historical save bytes, created Veilreach V2 through normal New World, and reloaded it offline. The mixed-response launch loaded only the candidate's pinned module. `20261129-veilreach-packed-rehearsal` identifies the local package used by this fixture.
+
 [Renderer coordination](https://github.com/hdog960/Mythwrought/pull/500#issuecomment-7239556374) · [Current shared source scope](https://github.com/hdog960/Mythwrought/pull/508#issuecomment-7239565855) · [Cache packaging scope](https://github.com/hdog960/Mythwrought/pull/508#issuecomment-7239616081)
 
 ## Limits of this checkpoint
