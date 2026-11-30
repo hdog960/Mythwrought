@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession24Commerce} from '../../../src/building-pool/builder-c-bastions/session24-commerce.mjs';
+import {occupiedD4} from '../../../src/building-pool/builder-c-bastions/session12-d4.mjs';
+import * as m0 from '../../../src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs';
+import * as m1 from '../../../src/building-pool/roadmap-2b/m1-concave-courts.mjs';
+import * as m2 from '../../../src/building-pool/roadmap-2b/m1-sculpted-regional.mjs';
+import * as m3 from '../../../src/building-pool/roadmap-2b/m1-five-courts.mjs';
+import * as m4 from '../../../src/building-pool/roadmap-2b/m1-bespoke-courts.mjs';
+import * as m5 from '../../../src/building-pool/roadmap-2b/m1-ritual-trades.mjs';
+import * as m6 from '../../../src/building-pool/roadmap-2b/m1-shadowstage.mjs';
+import * as m7 from '../../../src/building-pool/roadmap-2b/m1-northern-arcades.mjs';
+const groups=[[m0,8,"m1-cliff-and-festival"],[m1,5,"m1-concave-courts"],[m2,6,"m1-sculpted-regional"],[m3,5,"m1-five-courts"],[m4,3,"m1-bespoke-courts"],[m5,2,"m1-ritual-trades"],[m6,1,"m1-shadowstage"],[m7,4,"m1-northern-arcades"]];
+test('S24 protected historical D4 cohort 2',()=>{for(const [m,count,name] of groups){const rows=[...new Map(Object.values(m).flatMap(x=>Array.isArray(x)?x:[x]).filter(x=>x?.id&&Array.isArray(x.voxels)).map(x=>[x.id,x])).values()];assert.equal(rows.length,count,name);for(const a of getBuilderCSession24Commerce())for(const b of rows)assert.ok(occupiedD4(a,b)<.85,a.id+' '+b.id);}});
