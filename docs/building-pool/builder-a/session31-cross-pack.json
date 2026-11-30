@@ -1,0 +1,32 @@
+{
+  "session": 31,
+  "source": "667a98be43677d7424a766ea8a764e1e59c9a9c7",
+  "execution": "Actual transformed V8 on pinned physical producers and prior cross harness; no native ESM",
+  "blobs": {
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "tests/builder-a-session30-cross-pack.test.mjs": "5707db300d9957bf03b2222c753a04516d06faae",
+    "docs/building-pool/builder-a/session30-pack4.json": "18f4d1541a686dafd804f307faae191f89c42735",
+    "docs/building-pool/builder-a/session30-pack1-2-5-entrances.json": "726c76c4c09d4ee039dc4f2f5adc51502e3c4da9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "rows": [
+    {
+      "id": "r2:bakery:snow:medium:02",
+      "comparisons": 31155,
+      "overlaps": []
+    },
+    {
+      "id": "r2:pet-shop:desert:small:04",
+      "comparisons": 15028,
+      "overlaps": []
+    }
+  ],
+  "limitations": "Static actual Pack4/5 cross-instance boxes, no integrated collision or new support clearance."
+}
