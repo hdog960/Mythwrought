@@ -1,0 +1,104 @@
+{
+  "sourceParent": "94b144cc88c16727c6621c9574b57497c010017d",
+  "assertions": 20359,
+  "retainedVoxelIdentities": 20341,
+  "results": [
+    {
+      "id": "r2:butcher:enchanted-forest:medium:03",
+      "cells": 10440,
+      "piers": 15,
+      "increment": {
+        "piers": [
+          {
+            "x": 17,
+            "z": 16,
+            "previousDistance": 6
+          },
+          {
+            "x": 39,
+            "z": 46,
+            "previousDistance": 6
+          },
+          {
+            "x": 40,
+            "z": 53,
+            "previousDistance": 6
+          },
+          {
+            "x": 48,
+            "z": 46,
+            "previousDistance": 6
+          },
+          {
+            "x": 50,
+            "z": 20,
+            "previousDistance": 6
+          },
+          {
+            "x": 52,
+            "z": 49,
+            "previousDistance": 6
+          },
+          {
+            "x": 55,
+            "z": 13,
+            "previousDistance": 6
+          }
+        ],
+        "addedCells": 28,
+        "before": {
+          "positions": 2184,
+          "over5": 36,
+          "max": 7,
+          "anchors": 364
+        },
+        "after": {
+          "positions": 2184,
+          "over5": 1,
+          "max": 6,
+          "anchors": 371
+        }
+      },
+      "remainingReachable": 1751
+    },
+    {
+      "id": "r2:jeweler:snow:medium:04",
+      "cells": 9937,
+      "piers": 10,
+      "increment": {
+        "piers": [
+          {
+            "x": 50,
+            "z": 48,
+            "previousDistance": 6
+          },
+          {
+            "x": 52,
+            "z": 41,
+            "previousDistance": 6
+          }
+        ],
+        "addedCells": 8,
+        "before": {
+          "positions": 2084,
+          "over5": 14,
+          "max": 6,
+          "anchors": 349
+        },
+        "after": {
+          "positions": 2084,
+          "over5": 2,
+          "max": 6,
+          "anchors": 351
+        }
+      },
+      "remainingReachable": 1677
+    }
+  ],
+  "sunspire": {
+    "unchanged": true,
+    "residual": 1,
+    "reason": "bounded predecessor selector returned no safe reinforcement"
+  },
+  "execution": "isolated transformed V8; native not executed; physical clearance and structural strength pending"
+}
