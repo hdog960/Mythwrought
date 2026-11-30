@@ -1,0 +1,66 @@
+{
+  "source": "40247ad44eb220b95d34e135f009959dbd7eb5a5",
+  "assertions": 31380,
+  "results": [
+    {
+      "id": "r2:butcher:snow:small:03",
+      "posts": [],
+      "beforeMax": 5,
+      "afterMax": 5,
+      "beforeBeyondTarget": 0,
+      "afterBeyondTarget": 0
+    },
+    {
+      "id": "r2:bookshop:mountain:large:03",
+      "posts": [
+        {
+          "x": 14,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 11,
+          "z": 19,
+          "roofElevation": 6
+        },
+        {
+          "x": 16,
+          "z": 11,
+          "roofElevation": 6
+        },
+        {
+          "x": 17,
+          "z": 18,
+          "roofElevation": 6
+        },
+        {
+          "x": 14,
+          "z": 22,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 9,
+      "afterMax": 7,
+      "beforeBeyondTarget": 89,
+      "afterBeyondTarget": 14,
+      "metrics": {
+        "id": "r2:bookshop:mountain:large:03",
+        "cells": 11237,
+        "walkable": 1766,
+        "rooms": 8,
+        "windows": 29,
+        "doors": 24,
+        "foundation": 2291,
+        "piers": 21
+      },
+      "collision": {
+        "posts": 5,
+        "addedCells": 20,
+        "fixtures": 46,
+        "boxPairs": 9900,
+        "overlaps": []
+      }
+    }
+  ],
+  "limits": "Actual unchanged full oak producer contact reused. Added cells checked against actual prior Pack4/5 fixture shapes, not full load capacity or live entrance qualification. No new identity or quota."
+}
