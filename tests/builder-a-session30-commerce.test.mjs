@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderASession30} from '../src/building-pool/builder-a/session30-commerce.mjs';
+import {ownerIndex} from '../src/building-pool/builder-a/ownership.mjs';
+test('S30 originals retain scoped source invariants',()=>{const bs=getBuilderASession30();assert.equal(bs.length,2);assert.deepEqual(bs.map(b=>b.id),["r2:magic-shop:snow:small:03","r2:potion-shop:temperate:small:01"]);for(const b of bs){assert.equal(ownerIndex(b.biome,b.size,b.variation,5),0);const map=new Map(b.voxels.map(v=>[[v.x,v.y,v.z].join(','),v]));assert.equal(map.size,b.voxels.length);for(const v of b.voxels){assert.ok(v.x>=0&&v.x<b.extents.x&&v.y>=0&&v.y<b.extents.y&&v.z>=0&&v.z<b.extents.z);if(v.y===7)assert.equal(map.get([v.x,6,v.z].join(',')).material,'pack2:013');}for(const o of b.openings.filter(o=>o.type!=='window'))for(let y=2;y<=4;y++)assert.ok(!map.has([o.x,y,o.z].join(',')));}assert.deepEqual(bs.map(b=>b.voxels.length),[2989,2874]);});
