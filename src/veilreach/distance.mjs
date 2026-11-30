@@ -133,7 +133,7 @@ export function veilreachSurfaceBandColumn(fine,coarse,depth=8){
   return {values,minY:Math.min(coarse.minY,join),maxY:fine.maxY};
 }
 
-export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0,columnCache=null,surfaceBand=0}={}){
+export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0,columnCache=null,surfaceBand=0,surfaceBandDeepStep=0}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
@@ -184,9 +184,14 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
     // retain their original exact sampling context.
     let result=raw;
     if(surfaceBand&&rootFocused&&!readEdits&&width===step){
-      const coarseWidth=interiorBaseStep;
-      const coarse=column(Math.floor(x/coarseWidth)*coarseWidth,
-        Math.floor(z/coarseWidth)*coarseWidth,coarseWidth);
+      // A successor must not discard the intermediate band's deep detail.
+      // Reconstruct its original outer ring before taking the deep sample.
+      let coarseWidth=surfaceBandDeepStep||interiorBaseStep;
+      let a=Math.floor(x/coarseWidth)*coarseWidth,b=Math.floor(z/coarseWidth)*coarseWidth;
+      if(surfaceBandDeepStep&&(a===x0||b===z0||a+coarseWidth===x0+16||b+coarseWidth===z0+16)){
+        coarseWidth=interiorBaseStep;a=Math.floor(x/coarseWidth)*coarseWidth;b=Math.floor(z/coarseWidth)*coarseWidth;
+      }
+      const coarse=column(a,b,coarseWidth);
       result=veilreachSurfaceBandColumn(raw,coarse,surfaceBand);
     }
     columns.set(key,result);
@@ -740,7 +745,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
     const previous=bundles.get(key);
     const stepAt=(a,b)=>tileKey(a,b)===key?finer:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
     const next=yield* chunkMesh(terrain,cfg.cx,cfg.cz,finer,edits,{foliageGrid:cfg.foliageGrid,
-      stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache,surfaceBand:8});
+      stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache,surfaceBand:8,surfaceBandDeepStep:step});
     yield;
     const keys=new Set(next.map(row=>row.key));
     if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
