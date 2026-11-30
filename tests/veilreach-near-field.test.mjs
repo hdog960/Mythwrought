@@ -28,11 +28,11 @@ test('altitude and lateral drift recenter without cancelling a bounded pending j
 // witnesses, increase near-field vertex representation, and stay bounded.
 // Vertex count is a geometry proxy, not a visual or performance acceptance.
 const scenarios=[
- {x:56,z:40,feet:120,baselineNear:15576,baselineOwners:188,keys:[
+ {x:56,z:40,feet:120,baselineNear:15576,refinedNear:18528,baselineOwners:188,keys:[
  'sky:3,3,4','sky:4,2,5','sky:4,1,4','sky:1,2,2','sky:3,0,4','sky:3,0,3',
  'sky:3,4,5','sky:5,2,6','sky:1,1,2','sky:1,3,2','sky:2,0,3','sky:4,0,4',
  'sky:3,4,4','sky:2,4,4','sky:5,1,5','sky:5,3,5']},
- {x:-1876,z:-280,feet:130,baselineNear:9966,baselineOwners:687,keys:[
+ {x:-1876,z:-280,feet:130,baselineNear:9966,refinedNear:12246,baselineOwners:687,keys:[
  'sky:-119,-18,0','sky:-119,-19,0','sky:-118,-16,1','sky:-119,-16,1',
  'sky:-120,-17,1','sky:-117,-16,1','sky:-119,-20,1']}
 ];
@@ -47,7 +47,7 @@ for(const pose of scenarios)test('near-field refinement preserves contour witnes
   const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-pose.x,0,pose.x-(row.cx+1)*16),
     Math.max(row.cz*16-pose.z,0,pose.z-(row.cz+1)*16))<=32);
   const nearVertices=near.reduce((n,row)=>n+row.values.length/9,0);
-  assert.ok(nearVertices>pose.baselineNear);
+  assert.ok(nearVertices>=pose.refinedNear&&nearVertices>pose.baselineNear);
   const vertices=rows.reduce((n,row)=>n+row.values.length/9,0);
   assert.equal(vertices%6,0);
   assert.ok(vertices<=36864);
@@ -69,8 +69,8 @@ test('flight lead is visual-only, bounded in 3D and ignores stale frames and tel
 });
 
 for(const pose of [
- {x:-1876,z:408,feet:140,owners:442,near:12312,plants:1140},
- {x:-568,z:-1912,feet:150,owners:557,near:11550,plants:1392}
+ {x:-1876,z:408,feet:140,owners:442,near:15228,plants:1140},
+ {x:-568,z:-1912,feet:150,owners:557,near:14544,plants:1392}
 ])test('signed regional atlas retains near vegetation and geometry at '+pose.x+','+pose.z,()=>{
   const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
   const g=prepareAtlas(terrain,pose.x,pose.z,undefined,pose.feet);
@@ -85,5 +85,21 @@ for(const pose of [
   for(const row of near)for(let i=8;i<row.values.length;i+=9)
     if(row.values[i]===516||row.values[i]===530)plants++;
   assert.ok(plants>=pose.plants);
+  assert.ok(veilreachAtlasStorageBytes(rows.reduce((n,row)=>n+row.values.length/9,0))<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+// Two authored columns straddle a signed-owner boundary in the same Crown
+// survey. This is an edit-snapshot test, not an export/import acceptance.
+test('protected-neighbor interior refinement retains both edited owner columns',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const world={edits:new Map([['63,120,40',3],['64,120,40',0]])};
+  const g=prepareAtlas(terrain,56,40,world,120);
+  let r;do{r=g.next();}while(!r.done);
+  const rows=r.value,keys=new Set(rows.map(row=>row.key));
+  assert.equal(keys.size,rows.length);
+  assert.ok(keys.has('sky:3,2,6'),'stone edit owner remains visible');
+  const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-56,0,56-(row.cx+1)*16),
+    Math.max(row.cz*16-40,0,40-(row.cz+1)*16))<=32);
+  assert.ok(near.reduce((n,row)=>n+row.values.length/9,0)>=25266);
   assert.ok(veilreachAtlasStorageBytes(rows.reduce((n,row)=>n+row.values.length/9,0))<=VEILREACH_DISTANCE_MAX_BYTES);
 });
