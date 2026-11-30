@@ -9,7 +9,8 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {FrostboundSceneryCandidate,SNOW_SCENERY} from '../../src/frostbound/s3-scenery.mjs';
 import {FourRegionWorld,fourRegionProfile,M8_MOUNTAIN_GENERATOR} from '../../src/manual-biomes/profile-world.mjs';
-import {collides,raycast} from '../../src/voxel.mjs';
+import {BLOCK,VoxelWorld,collides,raycast} from '../../src/voxel.mjs';
+import {DEFAULT_WORLD_SEED,worldSlotKey} from '../../src/seeds.mjs';
 const decorations=[
  ['--snow-laden-bough',SNOW_SCENERY.snowLadenBough],
  ['--canopy-icicle',SNOW_SCENERY.canopyIcicle],
@@ -22,7 +23,9 @@ const decoration=selectedDecorations[0];
 const decorationFamily=decoration?.[1];
 const decorationName=decoration?.[0].slice(2);
 const groundCover=decorationFamily===SNOW_SCENERY.frostLichen||decorationFamily===SNOW_SCENERY.rimedSeedheads;
-const root=process.cwd(),out=path.resolve(process.env.RUNNER_TEMP??'artifacts',decoration?'frostbound-'+decorationName:'frostbound-s4');
+const persistDecoration=process.argv.includes('--persist-decoration');
+assert.ok(!persistDecoration||groundCover,'Choose a winter ground cover to test removal');
+const root=process.cwd(),out=path.resolve(process.env.RUNNER_TEMP??'artifacts',decoration?'frostbound-'+decorationName+(persistDecoration?'-removal':''):'frostbound-s4');
 const {chromium}=createRequire(import.meta.url)('playwright');
 await mkdir(out,{recursive:true});
 const source=new FrostboundSceneryCandidate(179),base=new FourRegionWorld(179,fourRegionProfile(179,M8_MOUNTAIN_GENERATOR));
@@ -45,7 +48,7 @@ function replaceOnce(before,after){assert.equal(boot.split(before).length,2,befo
 replaceOnce('    if(storageReadOnly)return null;\n    const streamed=', '    const frostboundReadOnly=storageReadOnly&&world.base instanceof FrostboundSceneryCandidate;\n    if(storageReadOnly&&!frostboundReadOnly)return null;\n    const streamed=');
 replaceOnce('const worldId=caveSession?.profile??world.base?.generationProfile?.generator??\'legacy\';', "const worldId=frostboundReadOnly?'frostbound-scenery-research':(caveSession?.profile??world.base?.generationProfile?.generator??'legacy');");
 replaceOnce('const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;', `const layout=frostboundReadOnly?(caveSection===null?world.base.sceneryLayout(cx,cz).filter(p=>!frostboundDecorationControl||p.sceneId!==${JSON.stringify(decorationFamily)}||p.anchor.join()!==${JSON.stringify(decorationScene?.anchor.join())}):[]):streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;`);
-replaceOnce('storage:localStorage,\n          residentAt:', 'storage:frostboundReadOnly?{getItem:()=>null}:localStorage,\n          residentAt:');
+replaceOnce('storage:localStorage,\n          residentAt:', `storage:frostboundReadOnly&&!${persistDecoration}?{getItem:()=>null}:localStorage,\n          residentAt:`);
 const injected="import {FrostboundSceneryCandidate} from './frostbound/s3-scenery.mjs';\nimport {fourRegionProfile as frostboundProfile} from './manual-biomes/profile-world.mjs';\n"+
  `const frostboundDecorationControl=${Boolean(decoration)}&&new URLSearchParams(location.search).get('frostbound-test')==='baseline';\n`+boot;
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
@@ -94,6 +97,7 @@ try{
    }
    const filename=mode+'-'+scene.name+'.png';const bytes=await page.screenshot({path:path.join(out,filename)});const afterCapture=await page.evaluate(()=>{const d=document.querySelector('#scene').dataset;return {center:d.chunkCenter,pending:Number(d.pendingChunks),owners:Number(d.loadedChunks)};});assert.deepEqual(afterCapture,{center:row.center,pending:0,owners:25});report.shots.push({mode,scene:scene.name,file:filename,sha256:digest(bytes),cell:scene.cell,id,...row});console.log('FROSTBOUND VISUAL '+JSON.stringify(report.shots.at(-1)));
   }
+  if(mode==='candidate'&&persistDecoration)report.removal=await verifyRemoval(page,decorationScene);
   if(mode==='candidate'&&!decoration){
    const before=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());await page.keyboard.down('KeyW');await page.waitForTimeout(600);await page.keyboard.up('KeyW');const fence=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));const after=await settled(page,true,true,fence);
    assert.ok(Math.hypot(after.pose.x-before.x,after.pose.z-before.z)>.1,'Actual keyboard movement required');report.walk={before,after};
@@ -137,4 +141,50 @@ function witnessInChunk(world,cx,cz){
   if(hit?.instanceKey===object.instanceKey)return {name:decorationName,camera:[a,feet,b],aim,cell:object.supports[0],anchor:object.anchor};
  }
  return null;
+}
+
+
+async function verifyRemoval(page, scene){
+ const key='mythwrought:nonblock-stage:v1:frostbound-scenery-research:179';
+ const historical=new VoxelWorld(DEFAULT_WORLD_SEED);
+ assert.ok(historical.set(4,17,5,BLOCK.WOOD));
+ const historicalKey=worldSlotKey(DEFAULT_WORLD_SEED),historicalBytes=JSON.stringify(historical.save());
+ await page.evaluate(([name,bytes])=>{localStorage.setItem(name,bytes);},[historicalKey,historicalBytes]);
+ const readStorage=()=>page.evaluate(key=>({
+  primary:localStorage.getItem(key),backup:localStorage.getItem(key+':previous-good'),
+  released:Object.keys(localStorage).filter(name=>name.includes('-world-')).sort()
+    .map(name=>[name,localStorage.getItem(name)]),
+  target:document.querySelector('#scene').dataset.nonblockTarget,
+ }),key);
+ const before=await readStorage();
+ assert.equal(before.primary,null);
+ assert.equal(before.backup,null);
+ assert.equal(before.released.find(([name])=>name===historicalKey)?.[1],historicalBytes);
+ assert.ok(before.target.startsWith('nb1:'+encodeURIComponent(decorationFamily)+':179:'+scene.anchor.join(',')+':'));
+ await page.locator('#dig').click();
+ const removed=await readStorage();
+ assert.deepEqual(JSON.parse(removed.primary).tombstones,[before.target]);
+ assert.equal(removed.backup,removed.primary);
+ assert.deepEqual(removed.released,before.released);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.__mythwroughtTest?.snapshot()?.graphics?.shaderReady,null,{timeout:90000});
+ if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').click();
+ const fence=await page.evaluate(({camera,aim})=>{
+  const api=window.__mythwroughtTest;
+  const frame=Number(document.querySelector('#scene').dataset.renderedFrames);
+  api.teleportCave(...camera);api.aimAtStagedPoint(...aim);
+  return frame;
+ },scene);
+ const reopened=await settled(page,false,true,fence);
+ const after=await readStorage(),earlier=report.shots.at(-1);
+ assert.equal(after.primary,removed.primary);
+ assert.equal(after.backup,removed.backup);
+ assert.deepEqual(after.released,before.released);
+ assert.notEqual(after.target,before.target);
+ assert.equal(reopened.sceneryInstances,earlier.sceneryInstances-1);
+ assert.equal(reopened.vertices,earlier.vertices);
+ assert.ok(reopened.pose.onGround&&reopened.sceneryVertices<earlier.sceneryVertices);
+ return {target:before.target,tombstoneSha256:digest(after.primary),historicalSha256:digest(historicalBytes),
+  coldReopened:true,originalSaveBytesUnchanged:true,
+  owners:reopened.owners,sceneryInstances:reopened.sceneryInstances,sceneryVertices:reopened.sceneryVertices,error:reopened.error};
 }
