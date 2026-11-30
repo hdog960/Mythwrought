@@ -1,0 +1,128 @@
+{
+  "parent": "5e21487a8783590b763f23882c3d2254e808a24c",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "reservation": 7291072241,
+  "execution": "Exact source transformed V8; native ESM not executed.",
+  "summaries": [
+    {
+      "id": "r2:general-store:mountain:medium:02",
+      "cells": 7662,
+      "foundations": 1578,
+      "walk": 1233,
+      "rooms": 4,
+      "windows": 40,
+      "doors": 12,
+      "assertions": 4806,
+      "schema": {
+        "valid": true,
+        "voxels": 7662,
+        "uniqueCells": 7662,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:magic-shop:desert:small:02",
+      "cells": 4962,
+      "foundations": 991,
+      "walk": 738,
+      "rooms": 3,
+      "windows": 29,
+      "doors": 16,
+      "assertions": 3048,
+      "schema": {
+        "valid": true,
+        "voxels": 4962,
+        "uniqueCells": 4962,
+        "rooms": 3
+      }
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "cells": 8870,
+      "foundations": 1840,
+      "walk": 1453,
+      "rooms": 5,
+      "windows": 38,
+      "doors": 16,
+      "assertions": 5613,
+      "schema": {
+        "valid": true,
+        "voxels": 8870,
+        "uniqueCells": 8870,
+        "rooms": 5
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:general-store:mountain:medium:02",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "score": 0.19539396137455797
+    },
+    {
+      "a": "r2:general-store:mountain:medium:02",
+      "b": "r2:market-square:mountain:large:01",
+      "score": 0.2621031644598947
+    },
+    {
+      "a": "r2:general-store:mountain:medium:02",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "score": 0.24295153074090886
+    },
+    {
+      "a": "r2:magic-shop:desert:small:02",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "score": 0.1731932189947457
+    },
+    {
+      "a": "r2:magic-shop:desert:small:02",
+      "b": "r2:market-square:mountain:large:01",
+      "score": 0.1970167129402798
+    },
+    {
+      "a": "r2:magic-shop:desert:small:02",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "score": 0.1351127663976826
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "score": 0.14943103663873952
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:market-square:mountain:large:01",
+      "score": 0.3053735255570118
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "score": 0.3670350589603934
+    },
+    {
+      "a": "r2:general-store:mountain:medium:02",
+      "b": "r2:magic-shop:desert:small:02",
+      "score": 0.30818652849740935
+    },
+    {
+      "a": "r2:general-store:mountain:medium:02",
+      "b": "r2:pet-shop:snow:medium:04",
+      "score": 0.34691217207104447
+    },
+    {
+      "a": "r2:magic-shop:desert:small:02",
+      "b": "r2:pet-shop:snow:medium:04",
+      "score": 0.21258876128692908
+    }
+  ],
+  "assertions": 13467,
+  "originals": 3,
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs": "c8b8aeee7eb3b11bb189f8fec2b3f9266f2bf081",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "tests/builder-c-bastions-session28-commerce.test.mjs": "306cece6aea36fde7c27e87d627b312efceb89a0",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1"
+  }
+}
