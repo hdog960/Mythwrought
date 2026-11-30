@@ -1,4 +1,4 @@
-name: Veilreach targeted refresh cadence and offline qualification
+name: Veilreach bounded sampled-column and middle-field qualification
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
+          ref: 36be4476cd62bbf6df15f2f377c673e7c932826c
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -19,15 +19,15 @@ jobs:
       - name: Changed renderer lifecycle and release contract only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
+          test "$(git rev-parse HEAD)" = 36be4476cd62bbf6df15f2f377c673e7c932826c
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
-          node --test --test-name-pattern='distance-conditioned|altitude replacement|cold v2 background|distance publication|visual ownership' tests/veilreach-near-field.test.mjs tests/veilreach-v2-upload-lifecycle.test.mjs tests/veilreach.test.mjs | tee artifacts/refresh-native.txt
+          node --test tests/veilreach-near-field.test.mjs tests/veilreach-v2-upload-lifecycle.test.mjs tests/veilreach-mixed-seams.test.mjs tests/veilreach.test.mjs | tee artifacts/refresh-native.txt
           node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/compact-menu.test.mjs | tee artifacts/release-contract.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-refresh-native
+          name: veilreach-midfield-native
           path: artifacts/
   orbit:
     needs: native
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
+          ref: 36be4476cd62bbf6df15f2f377c673e7c932826c
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -45,20 +45,20 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
           npx playwright install chromium
-      - name: Candidate orbit only; reuse prior matched baseline artifact 15405908252
+      - name: Candidate orbit only; reuse prior baseline and refresh artifacts 15405908252 and 15407423915
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
+          test "$(git rev-parse HEAD)" = 36be4476cd62bbf6df15f2f377c673e7c932826c
           mkdir -p artifacts
           python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=3242afb8b5a7b97086a9d79644634d0f8fb98d2a VEILREACH_ORBIT_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-orbit node tests/veilreach-approach-evidence.mjs
+          VEILREACH_SOURCE=36be4476cd62bbf6df15f2f377c673e7c932826c VEILREACH_ORBIT_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-orbit node tests/veilreach-approach-evidence.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-refresh-orbit
+          name: veilreach-midfield-orbit
           path: artifacts/
   installed:
     needs: native
@@ -67,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
+          ref: 36be4476cd62bbf6df15f2f377c673e7c932826c
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -81,7 +81,7 @@ jobs:
         id: package
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 3242afb8b5a7b97086a9d79644634d0f8fb98d2a
+          test "$(git rev-parse HEAD)" = 36be4476cd62bbf6df15f2f377c673e7c932826c
           test "$(git -C prior-production rev-parse HEAD)" = 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f
           mkdir -p artifacts
           python3 - <<'PY'
@@ -107,11 +107,11 @@ jobs:
                   assert hashlib.sha256(p.read_bytes()).hexdigest()==digest,name
               return m['assets']
           old=verify(Path('prior-production'),'20261129-veilreach-corrective-v2','20261129-v54')
-          new=verify(Path('.'),'20261130-veilreach-near-field-v2','20261130-v56')
+          new=verify(Path('.'),'20261130-veilreach-near-field-v3','20261130-v57')
           assert set(old)==set(new)
           changed={k for k in old if old[k]!=new[k]}
           assert changed=={'./','./index.html','./src/veilreach/distance.mjs','./src/app-update.mjs','./sw-m5.js','./sw-nonblock-stage.js'},changed
-          evidence={'sourceHead':'3242afb8b5a7b97086a9d79644634d0f8fb98d2a','priorHead':'9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f','priorDigestsVerified':len(old),'candidateDigestsVerified':len(new),'changedDigests':sorted(changed)}
+          evidence={'sourceHead':'36be4476cd62bbf6df15f2f377c673e7c932826c','priorHead':'9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f','priorDigestsVerified':len(old),'candidateDigestsVerified':len(new),'changedDigests':sorted(changed)}
           Path('artifacts/package-evidence.json').write_text(json.dumps(evidence,indent=2))
           print(evidence)
           PY
@@ -127,7 +127,7 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=3242afb8b5a7b97086a9d79644634d0f8fb98d2a VEILREACH_EDIT_RETURN=1 VEILREACH_EVIDENCE=artifacts/veilreach-edit node tests/veilreach-browser.mjs
+          VEILREACH_SOURCE=36be4476cd62bbf6df15f2f377c673e7c932826c VEILREACH_EDIT_RETURN=1 VEILREACH_EVIDENCE=artifacts/veilreach-edit node tests/veilreach-browser.mjs
       - name: Actual previous-good rollback and installed upgrade
         if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.tools.outcome == 'success' }}
         run: |
@@ -136,5 +136,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-refresh-installed
+          name: veilreach-midfield-installed
           path: artifacts/
