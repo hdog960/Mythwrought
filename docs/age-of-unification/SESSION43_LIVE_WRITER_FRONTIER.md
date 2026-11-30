@@ -1,0 +1,91 @@
+# S43 live mob writer conflict and bounded dependency frontier
+Candidate 3be65da4980b702bf1299f273edf3b606f708e6c; exact main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f. Authenticated 17 inherited source blobs against complete candidate tree, using bounded direct imports of mob runtime, health adapters and actual legacy voxel root; no runtime execution or full transitive closure. 43 distinct unresolved static import/re-export targets outside this cohort; 0 absent from tree; 39 have literal reference in at least one of three inspected current-main cache texts. Existing S42 64-path/61-absent inventory remains original scope; no new union count claimed. Dynamic imports, assets, full terrain and mob closure outstanding.
+## Actual writer conflict (not hypothetical)
+Current main src/main.mjs 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf directly imports and opens legacy createLiveMobSession, advances, attacks and saves it:
+- L51 import {createLiveMobSession} from './mobs/live-game.mjs';
+- L523 mobSession=createLiveMobSession({
+- L564 if(mobSession){mobSession.save();mobSession.dispose();mobSession=null;}
+- L592 mobInfo.textContent=result;mobSession?.save();message(result);
+- L604 if(mobSession&&!mobSession.status().readonly)mobSession.save();
+- L1327 const hit=mobSession?.attack(eye(),facing());
+- L1328 if(hit){mobSession.save();message('Hit '+hit.name+' · '+
+- L1830 mobSession.advance(dt,regions);
+- L1836 if(now-mobLastSave>12000){mobSession.save();mobLastSave=now;}
+- L3654 mobSession?.save();
+Inherited actual live-game b65eb6407636f9b222bfafba4a24a45275e21e94:
+- L122 const raw=storage.getItem(key);
+- L184 function advance(seconds,regions=[]){
+- L222 function attack(eye,forward){
+- L237 if(!engine.damage(best.id,amount))return null;
+- L371 function save({quarantineOnAuthorityError=false}={}){
+- L380 const previous=storage.getItem(key);
+- L388 if(storage.getItem(key)!==previous)
+- L393 if(previous!==null && previous!==value)storage.setItem(key+'.backup',previous);
+- L397 if(storage.getItem(key)!==previous)
+- L402 storage.setItem(key,value);
+- L403 if(storage.getItem(key)!==value)throw Error('Mob sidecar write not verified');
+- L427 export async function openCanonicalLiveMobSession(options,authority){
+openCanonicalLiveMobSession only substitutes health controller; it still calls createLiveMobSession, whose roster persistence writes per-seed primary and backup and whose direct attack mutates engine. Existing canonical roster owner and starter combat routes are separate. Do not advertise legacy writer retirement or sole roster authority through this entry. Before real live mount, authorized owner must replace direct legacy attack/save/simulation mutation paths with canonical roster CAS settlement or retire their writes; retain old sidecar bytes, migrate once using existing owner, and prevent old tabs/legacy writers. Source observation and actual owner authorization required. No shared main/live-game modification; no fabricated authorization.
+## Authenticated inspected inputs and direct static edges
+- src/mobs/host-view.mjs 4aaaadbc437cf38dbb31ce379325fde6a15aa60f -> src/depth.mjs, src/mobs/world-query.mjs
+- src/mobs/ecosystem-world-geometry.mjs cc3fece9526dbee3b368d4dfc2cb0ef4fc346759 -> src/voxel.mjs, src/environment-ground.mjs, src/manual-biomes/profile-world.mjs, src/manual-biomes/mountain-v8-materials.mjs
+- src/manual-biomes/profile-world.mjs 6dacd72da229a93de29bebba775901c46b923d60 -> src/voxel.mjs, src/depth.mjs, src/world-height.mjs, src/biome130-registry.mjs, src/surface-regions/regions.mjs, src/manual-biomes/desert-m3.mjs, src/manual-biomes/three-regions-m4.mjs, src/manual-biomes/mountain-pass-v5.mjs, src/manual-biomes/v6-balanced-biomes.mjs, src/manual-biomes/environment-v7.mjs, src/manual-biomes/snowy-s17-fresh-source.mjs, src/manual-biomes/enchanted-tree-site-biome-cache.mjs, src/manual-biomes/environment-oasis.mjs, src/environment-ground.mjs, src/manual-biomes/mountain-v8-runtime-terrain.mjs, src/manual-biomes/mountain-v8-runtime-conifers.mjs, src/manual-biomes/mountain-v8-materials.mjs, src/manual-biomes/mountain-v8-source-adapter.mjs, src/manual-biomes/mountain-v8-vegetation-cells.mjs, src/live-voxel-world.mjs, src/veilreach/source.mjs, src/manual-caves/opt-in-runtime.mjs
+- src/mobs/engine.mjs 94d50e8104d4a79c39d2a7bc16d245b1cad66836 -> src/mobs/species.mjs, src/mobs/movement.mjs, src/mobs/world-query.mjs, src/mobs/age-of-beasts/complete-catalog.mjs
+- src/mobs/behavior.mjs d49360f523b5afa83a953fd14a04d64fb81d7bba -> src/mobs/navigation.mjs, src/mobs/movement.mjs, src/mobs/world-query.mjs, src/mobs/familiar-wildlife.mjs, src/mobs/original-wildlife.mjs, src/mobs/hostile-tactics.mjs
+- src/mobs/combat.mjs 13520c19c2478ac9e2f76d3b97e805650fc04af3 -> src/mobs/engine.mjs, src/mobs/hostile-tactics.mjs, src/mobs/behavior.mjs, src/mobs/world-query.mjs
+- src/mobs/live-projectile-budget.mjs 41b5717ddead1dd5c9ef42c2c3fd83175d8c5882 -> 
+- src/mobs/companion.mjs ec68e335d2eac825efc4247e15841c65b02281aa -> src/mobs/behavior.mjs, src/mobs/movement.mjs, src/mobs/world-query.mjs
+- src/mobs/animal-interactions.mjs 76df03e6a79f960186aef9687dd5d9bb0c11886c -> src/mobs/behavior.mjs
+- src/mobs/ecology.mjs 2cfc4d101bd4a4ebf6a20e125cc057d060365404 -> src/voxel.mjs, src/depth.mjs, src/mobs/species.mjs, src/mobs/world-query.mjs, src/mobs/age-of-beasts/complete-catalog.mjs, src/mobs/movement.mjs, src/mobs/behavior.mjs, src/mobs/cave-spawn-column.mjs
+- src/mobs/roster-persistence.mjs 63c200aff0de9b51599db2437ac14f8d3bfdd12e -> src/persistence.mjs, src/mobs/engine.mjs, src/mobs/behavior.mjs, src/mobs/combat.mjs, src/mobs/companion.mjs, src/mobs/animal-interactions.mjs, src/age-of-integration/dungeon-engine-recovery.mjs
+- src/mobs/species.mjs bcb57110664fff598ecbde492a0d36513d156fd5 -> src/mobs/familiar-wildlife.mjs, src/mobs/original-wildlife.mjs, src/mobs/hostile-tactics.mjs
+- src/age-of-integration/health-commit-ack.mjs c99b994f7f914af3c28576cabd82238a4bee960d -> src/age-of-integration/gameplay-transactions.mjs
+- src/mobs/live-game.mjs b65eb6407636f9b222bfafba4a24a45275e21e94 -> src/mobs/host-view.mjs, src/mobs/ecosystem-world-geometry.mjs, src/manual-biomes/profile-world.mjs, src/mobs/engine.mjs, src/mobs/behavior.mjs, src/mobs/combat.mjs, src/mobs/live-projectile-budget.mjs, src/mobs/companion.mjs, src/mobs/animal-interactions.mjs, src/mobs/ecology.mjs, src/mobs/roster-persistence.mjs, src/mobs/species.mjs, src/depth.mjs, src/age-of-integration/canonical-mob-health.mjs, src/age-of-integration/reserved-mob-health.mjs
+- src/age-of-integration/canonical-mob-health.mjs ba255f44c5460162320463ecbafefc75d4ceff51 -> src/age-of-integration/gameplay-transactions.mjs, src/age-of-integration/health-commit-ack.mjs
+- src/age-of-integration/reserved-mob-health.mjs 44039c5277fe81269bc7e9ca79d3eb66274ecd97 -> src/age-of-integration/gameplay-transactions.mjs, src/age-of-integration/health-reservation.mjs, src/age-of-integration/health-commit-ack.mjs
+- src/voxel.mjs 71f7fe1fe96dd6f28d0d3671e718834fd4789284 -> src/veilreach/flora.mjs, src/mobs/source-edit-epoch.mjs, src/manual-biomes/snowy-s14-edge-pigment.mjs, src/depth.mjs, src/world-height.mjs, src/world-height-mesh-pages.mjs, src/pack2-integration.mjs, src/biome130-registry.mjs, src/manual-biomes/mountain-v8-materials.mjs, src/environment-ground.mjs, src/manual-biomes/v6-balanced-biomes.mjs, src/manual-biomes/desert-seam-vertex-tint.mjs, src/manual-biomes/desert-bilateral-rgb.mjs, src/shape-prototypes.mjs, src/voxel-shape-interactions.mjs, src/depth.mjs, src/voxel-landmarks.mjs, src/live-voxel-world.mjs
+## Unexpanded frontier (tree blob, not source execution)
+- src/age-of-integration/dungeon-engine-recovery.mjs 9808497e3fd3eefaafbbe62ebdb5a45d1864d668; no literal in inspected cache texts
+- src/age-of-integration/gameplay-transactions.mjs 2ad28065550bb87b3fa646205c42126a0fbb3db1; no literal in inspected cache texts
+- src/age-of-integration/health-reservation.mjs b6a3d6b4caa8f7ac8cd3412024a973a3f9be8900; no literal in inspected cache texts
+- src/biome130-registry.mjs 934a0e33b90155f5b2f49b6e8c69dafc234e282f; literal in current main cache text
+- src/depth.mjs b54b7fd8c422699a328b60135178f97508e277c8; literal in current main cache text
+- src/environment-ground.mjs 9922a7a931595700837a111698344a033e5901ae; literal in current main cache text
+- src/live-voxel-world.mjs aa274dfc5752c566cfd671e297aa8bc1b6b32d83; literal in current main cache text
+- src/manual-biomes/desert-bilateral-rgb.mjs 5605d19064c216736d69e4422481637989110718; literal in current main cache text
+- src/manual-biomes/desert-m3.mjs 30412e8bea6de63011b4d8cd74bab2e3e9225495; literal in current main cache text
+- src/manual-biomes/desert-seam-vertex-tint.mjs 023bc3bad89cc524c68d675b3ed8e724d3f3fed8; literal in current main cache text
+- src/manual-biomes/enchanted-tree-site-biome-cache.mjs 4604341021411dc77929cfbd785ad08644578a25; literal in current main cache text
+- src/manual-biomes/environment-oasis.mjs 4b76acd0751ee522eec09582f158c1b61b9610a7; literal in current main cache text
+- src/manual-biomes/environment-v7.mjs 7a6969a50e00bb490c4b06a13bb236a82fc3789a; literal in current main cache text
+- src/manual-biomes/mountain-pass-v5.mjs c4652116430eecb18ee136ea9f207efbbd3ce0b4; literal in current main cache text
+- src/manual-biomes/mountain-v8-materials.mjs c5fc9d7ba8f51989b071355af643b2e7760e5fbe; literal in current main cache text
+- src/manual-biomes/mountain-v8-runtime-conifers.mjs 10c1d778aaa60a22edacd44f5293d9ba52edfc80; literal in current main cache text
+- src/manual-biomes/mountain-v8-runtime-terrain.mjs c389609c71ac9b011773bbbfa98d82ac590e4488; literal in current main cache text
+- src/manual-biomes/mountain-v8-source-adapter.mjs 2480cd1d6552f148c5ef06c7bb4154cd11e32cd8; literal in current main cache text
+- src/manual-biomes/mountain-v8-vegetation-cells.mjs e2a61b63ff7a2c5bbad244a8ddc2c5a078272fc5; literal in current main cache text
+- src/manual-biomes/snowy-s14-edge-pigment.mjs 02fa2493b0ebaa0e6665a83653f3a9e861d306cd; literal in current main cache text
+- src/manual-biomes/snowy-s17-fresh-source.mjs c04300cc3ad920f3900d76f35cf267393b0ce6a7; literal in current main cache text
+- src/manual-biomes/three-regions-m4.mjs 97a1b3cd15773797b9d5da71e13558bc317c297c; literal in current main cache text
+- src/manual-biomes/v6-balanced-biomes.mjs 10fcbaf1bf28e1210268a57e660c1ef06b32f4e1; literal in current main cache text
+- src/manual-caves/opt-in-runtime.mjs ccec95f25452831dcb6793bf7d29eecdc63c3b82; literal in current main cache text
+- src/mobs/age-of-beasts/complete-catalog.mjs 45941cc26d53fa860cb7e9f2efd2b5b0c17daf74; no literal in inspected cache texts
+- src/mobs/cave-spawn-column.mjs 7add46bc15f45ebcbb3db82010bffed846f0540c; literal in current main cache text
+- src/mobs/familiar-wildlife.mjs 64f7e9a4dad79523201d7646572f65fd93dda9ea; literal in current main cache text
+- src/mobs/hostile-tactics.mjs 46ea5d437db2c2ff615cc9a61d8058e85de7c3e2; literal in current main cache text
+- src/mobs/movement.mjs 72671c1340c63984581128ba585eec72d5875acc; literal in current main cache text
+- src/mobs/navigation.mjs f62eb0918ce5bc07050a1bb1fdb7c9ca7ce9c292; literal in current main cache text
+- src/mobs/original-wildlife.mjs c04543445e73e0b21ea35c54d3901363a21be462; literal in current main cache text
+- src/mobs/source-edit-epoch.mjs f8cbe0a65a2864e4b57858c3134e3637f75d4ac5; literal in current main cache text
+- src/mobs/world-query.mjs b47e6b76484fc127c7370b57f60332ac834da18d; literal in current main cache text
+- src/pack2-integration.mjs 9bf889866a266de3338d267a05c16de0dba65c4b; literal in current main cache text
+- src/persistence.mjs 6bba03b23fa094b7cd42288c7691d54f2ae5f6d1; literal in current main cache text
+- src/shape-prototypes.mjs 868bbb9372b09e321f8db38b54c4ca52fabb7bc6; literal in current main cache text
+- src/surface-regions/regions.mjs acbb18d941349acacfa0a25dbc13a99fdc98db04; literal in current main cache text
+- src/veilreach/flora.mjs 1f8e5d9b398d1d9ee24e85a83040167d28127095; literal in current main cache text
+- src/veilreach/source.mjs 1bc97d06e1efa8b912594902f9e7e722ac216d6b; literal in current main cache text
+- src/voxel-landmarks.mjs f4907793f1e2b8a3cb882254020b7cba720658b0; literal in current main cache text
+- src/voxel-shape-interactions.mjs 01be82e6c308e47a35fa6588cc6ed1ebeafca307; literal in current main cache text
+- src/world-height-mesh-pages.mjs a925b620efb9e0465ff7612766efc1b81229fb27; literal in current main cache text
+- src/world-height.mjs 1f5fe4411967223bbfcb7e85a804ce34f91fbb90; literal in current main cache text
+No tests rerun, no CI/merge/deploy. Protected Polish7 unchanged. Remaining actual legacy terrain regression requires full exact dependency closure; no pass claimed.
