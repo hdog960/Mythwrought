@@ -89,13 +89,20 @@ function* editSnapshot(world,x,z){
 // One proxy column samples one actual physical column. Use every occupied
 // layer and material along that column, so cliffs, undercuts and strata are
 // sourced from voxels. Grid footprints still simplify horizontal detail.
-export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling}={}){
+export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
   function column(x,z,width=step){
     const key=x+','+z+','+width;
     if(columns.has(key))return columns.get(key);
+    // Keep the original sampled column on the outside ring of a protected
+    // tile. Subdivide only its interior, without altering neighboring faces.
+    if(interiorBaseStep&&width===step&&x>=x0&&x<x0+16&&z>=z0&&z<z0+16&&
+      (x===x0||x+step===x0+16||z===z0||z+step===z0+16)){
+      width=interiorBaseStep;
+      x=Math.floor(x/width)*width;z=Math.floor(z/width)*width;
+    }
     const half=Math.floor(width/2);
     let sampleX=x+half,sampleZ=z+half;
     let span=terrain.rockSpan(sampleX,sampleZ);
@@ -357,6 +364,32 @@ const cardinal=[[0,0],[-1,0],[1,0],[0,-1],[0,1]];
 const tileKey=(cx,cz)=>cx+','+cz;
 function meshVertexCount(rows){return rows.reduce((sum,row)=>sum+row.values.length/9,0);}
 
+// Exact oriented, material/color-bearing unit face multiset on all four
+// outer planes. Includes vegetation; merge partitioning may change, not faces.
+export function veilreachEdgeFaces(rows,cx,cz){
+  const faces=new Map();
+  for(const {section,values:v} of rows)for(let i=0;i<v.length;i+=54){
+    const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
+    for(const axis of [0,2]){
+      const plane=p[axis],lo=(axis===0?cx:cz)*16;
+      if(plane!==lo&&plane!==lo+16||q[axis]!==plane||r[axis]!==plane)continue;
+      const n=axis===0?(q[1]-p[1])*(r[2]-p[2])-(q[2]-p[2])*(r[1]-p[1]):
+        (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+      if(!n)continue;
+      const a=axis===0?2:0;
+      const color=v.slice(i+3,i+6).join(','),tag=v[i+8];
+      const u0=Math.min(p[a],q[a],r[a]),u1=Math.max(p[a],q[a],r[a]);
+      const y0=Math.min(p[1],q[1],r[1]),y1=Math.max(p[1],q[1],r[1]);
+      for(let u=u0;u<u1;u++)for(let y=y0;y<y1;y++){
+        const key=[section,axis,plane,Math.sign(n),u,y,tag,color].join('|');
+        faces.set(key,(faces.get(key)??0)+1);
+      }
+    }
+  }
+  return faces;
+}
+function equalFaceMaps(a,b){return a.size===b.size&&[...a].every(([key,count])=>b.get(key)===count);}
+
 // Refine already admitted terrain after base contour/coverage selection. Each
 // transaction rebuilds the target and its visible cardinal neighbors, with a
 // single shared target step. Keep the old rows if any owner or budget is lost.
@@ -389,9 +422,36 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
   for(const {key,target} of candidates){
     if(attempts>=12)break;
     const cfg=configs.get(key);
+    if(!cfg)continue;
     const affected=cardinal.map(([dx,dz])=>tileKey(cfg.cx+dx,cfg.cz+dz));
     // Exact authored/fallback owners need separate seam proof; do not replace.
-    if(affected.some(k=>edits.has(k)||bundles.has(k)&&!configs.has(k)))continue;
+    if(affected.some(k=>edits.has(k)||bundles.has(k)&&!configs.has(k))){
+      // An interior-only transaction does not touch protected neighbors.
+      // Retain the exact outer face multiset and every prior section owner.
+      // No mutation of edited tiles, or of a tile that already has fallback rows.
+      if(edits.has(key))continue;
+      const previous=bundles.get(key),oldCount=meshVertexCount(previous);
+      const edges=veilreachEdgeFaces(previous,cfg.cx,cfg.cz);
+      for(let step=target;step<cfg.step&&attempts<12;step*=2){
+        if(step>=8)continue; // at least one interior sample is required
+        attempts++;
+        const stepAt=(a,b)=>tileKey(a,b)===key?step:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
+        const next=yield* chunkMesh(terrain,cfg.cx,cfg.cz,step,edits,{foliageGrid:cfg.foliageGrid,
+          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step});
+        yield;
+        const keys=new Set(next.map(row=>row.key));
+        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
+        if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
+        const total=count-oldCount+meshVertexCount(next);
+        if(total>maxVertices||total>initialCount+localCoverageVertices)continue;
+        bundles.set(key,next);
+        // Lock the hybrid tile; ordinary transactions cannot reinterpret it
+        // as a uniform grid. Future interior-only neighbors preserve edges.
+        configs.delete(key);
+        count=total;changed=true;break;
+      }
+      continue;
+    }
     const visible=affected.filter(k=>bundles.has(k));
     for(let step=target;step<cfg.step&&attempts<12;step*=2){
       attempts++;
