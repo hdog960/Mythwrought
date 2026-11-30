@@ -611,6 +611,214 @@ function noFidelityRegression(before,after){
     after.phantom<=before.phantom&&after.severe<=before.severe;
 }
 
+
+// Native shell: unit source occupancy in the interior, exact old perimeter
+// and vegetation outside it. Unlike sampled columns, each interior face is
+// emitted only where an occupied source voxel borders air. The 1-cell seam
+// collar reconstructs the old solid intervals from its oriented horizontal
+// faces. An ambiguous/non-closed collar rejects the transaction, not terrain.
+// One tile is staged at a time; the original atlas remains the fallback.
+export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
+  const x0=cx*16,z0=cz*16,H=257,lo=1,hi=15;
+  const inside=(x,z)=>x>=lo&&x<hi&&z>=lo&&z<hi;
+  const idx=(x,z,y)=>(x*16+z)*H+y;
+  const occupancy=new Uint16Array(256*H);
+  // Collar cells encode style ids rather than physical material ids.
+  const styles=[null],styleIds=new Map(),events=new Map(),out=new Map(),groups=new Map();
+  let vertices=0;
+  const rowFor=section=>{
+    if(!out.has(section))out.set(section,{key:runtimeMeshKey(cx,cz,section),section,cx,cz,values:[]});
+    return out.get(section).values;
+  };
+  function styleFor(v,i,axis,positive){
+    const tag=v[i+8]-VEILREACH_DISTANCE_OFFSET;
+    const rgb=v.slice(i+3,i+6).map(n=>n/light[axis][Number(positive)]);
+    const key=tag+'|'+rgb.join(',');
+    if(!styleIds.has(key)){styleIds.set(key,styles.length);styles.push({tag,rgb});}
+    return styleIds.get(key);
+  }
+  function styledFace(dst,axis,positive,plane,rect,style){
+    const [u,v]=planes[axis].axes,{rgb,tag}=style;
+    const color=rgb.map(n=>n*light[axis][Number(positive)]);
+    const [u0,v0,u1,v1]=rect;
+    const corners=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
+    for(const j of positive===(axis!==1)?[0,1,2,0,2,3]:[0,3,2,0,2,1]){
+      const p=[];p[axis]=plane;p[u]=corners[j][0];p[v]=corners[j][1];
+      const [x,y,z]=p;
+      const uv=tag>=40?[axis===0?z:x,axis===1?z:y]:
+        axis===0?[positive?z:-z,y]:axis===1?[positive?-z:z,x]:[positive?-x:x,y];
+      dst.push(x,y,z,...color,...uv,tag+VEILREACH_DISTANCE_OFFSET);
+    }
+  }
+  const emitOld=(section,v,i)=>{rowFor(section).push(...v.slice(i,i+54));vertices+=6;};
+  const clip=(section,v,i,axis,positive,plane,rect)=>{
+    const style=styleFor(v,i,axis,positive);
+    styledFace(rowFor(section),axis,positive,plane,rect,styles[style]);vertices+=6;
+  };
+  const addEvent=(x,z,y,delta,style)=>{
+    const k=x*16+z;
+    if(!events.has(k))events.set(k,[]);
+    events.get(k).push({y,delta,style});
+  };
+  for(const {section,values:v} of previous)for(let i=0;i<v.length;i+=54){
+    if(vertices>vertexLimit)return null;
+    const tag=v[i+8]-VEILREACH_DISTANCE_OFFSET;
+    if(tag===4||tag===18){emitOld(section,v,i);continue;}
+    const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
+    const a=q.map((n,j)=>n-p[j]),b=r.map((n,j)=>n-p[j]);
+    const normal=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const axis=normal.findIndex(n=>n!==0);
+    if(axis<0||normal.some((n,j)=>j!==axis&&n!==0))return null;
+    const positive=normal[axis]>0,plane=p[axis],[u,w]=planes[axis].axes;
+    const rect=[Math.min(p[u],q[u],r[u]),Math.min(p[w],q[w],r[w]),Math.max(p[u],q[u],r[u]),Math.max(p[w],q[w],r[w])];
+    if(![plane,...rect].every(Number.isInteger))return null;
+    if(axis===1){
+      // Record the old collar's exact vertical occupancy, including holes.
+      // Clip only the old horizontal face: four nonoverlapping collar strips.
+      const style=styleFor(v,i,axis,positive);
+      for(let x=rect[0]-x0;x<rect[2]-x0;x++)for(let z=rect[1]-z0;z<rect[3]-z0;z++){
+        if(x<0||x>=16||z<0||z>=16)return null;
+        if(!inside(x,z))addEvent(x,z,plane,positive?-1:1,style);
+      }
+      const strips=[[x0,z0,x0+1,z0+16],[x0+15,z0,x0+16,z0+16],
+        [x0+1,z0,x0+15,z0+1],[x0+1,z0+15,x0+15,z0+16]];
+      for(const t of strips){
+        const c=[Math.max(rect[0],t[0]),Math.max(rect[1],t[1]),Math.min(rect[2],t[2]),Math.min(rect[3],t[3])];
+        if(c[0]<c[2]&&c[1]<c[3])clip(section,v,i,axis,positive,plane,c);
+      }
+    }else{
+      const local=plane-(axis===0?x0:z0),origin=axis===0?z0:x0;
+      if(local===0||local===16){emitOld(section,v,i);continue;}
+      if(local<1||local>15)return null;
+      // Interior walls are rebuilt; keep only the transverse collar strips.
+      const along=axis===0?1:0;
+      for(const [l,h] of [[origin,origin+1],[origin+15,origin+16]]){
+        const c=rect.slice();c[along]=Math.max(c[along],l);c[along+2]=Math.min(c[along+2],h);
+        if(c[0]<c[2]&&c[1]<c[3])clip(section,v,i,axis,positive,plane,c);
+      }
+    }
+  }
+  for(const [k,list] of events){
+    const x=Math.floor(k/16),z=k%16;
+    list.sort((a,b)=>a.y-b.y||a.delta-b.delta);
+    let depth=0,start=0,style=0;
+    for(let i=0;i<list.length;){
+      const y=list[i].y;
+      if(y<0||y>H)return null;
+      let delta=0,nextStyle=0;
+      while(i<list.length&&list[i].y===y){
+        delta+=list[i].delta;if(list[i].delta>0)nextStyle=list[i].style;i++;
+      }
+      const next=depth+delta;
+      if(next<0||next>1)return null;
+      if(!depth&&next){start=y;style=nextStyle;}
+      else if(depth&&!next){if(!style)return null;for(let h=start;h<y;h++)occupancy[idx(x,z,h)]=style;}
+      depth=next;
+    }
+    if(depth)return null;
+  }
+  // Exact source occupancy, no duplicated sample columns. A missing span is
+  // air, and internal voids remain air. Source arrays never mutate.
+  for(let x=lo;x<hi;x++){
+    for(let z=lo;z<hi;z++){
+      const span=terrain.rockSpan(x0+x,z0+z);
+      if(!span)continue;
+      for(let y=Math.max(0,span.minY);y<=Math.min(256,span.maxY);y++)
+        occupancy[idx(x,z,y)]=terrain.rock(x0+x,y,z);
+    }
+    if(x%3===0)yield;
+  }
+  const get=(x,z,y)=>y>=0&&y<H?occupancy[idx(x,z,y)]:0;
+  function face(y,axis,positive,plane,rect,id,collar=false){
+    const section=runtimeSectionForY(y);
+    if(section<=0)return;
+    const key=[section,axis,positive,plane,collar?1:0,id].join('|');
+    if(!groups.has(key))groups.set(key,{section,axis,positive,plane,id,collar,rects:[]});
+    groups.get(key).rects.push(rect);
+  }
+  for(let x=lo;x<hi;x++){
+    for(let z=lo;z<hi;z++)for(let y=0;y<H;y++){
+      const id=get(x,z,y),px=x0+x,pz=z0+z;
+      if(id){
+        if(!get(x,z,y-1))face(y,1,false,y,[px,pz,px+1,pz+1],id);
+        if(!get(x,z,y+1))face(y,1,true,y+1,[px,pz,px+1,pz+1],id);
+      }
+      for(const [dx,dz,axis,positive] of [[-1,0,0,false],[1,0,0,true],[0,-1,2,false],[0,1,2,true]]){
+        const nx=x+dx,nz=z+dz,neighbor=get(nx,nz,y),edge=!inside(nx,nz);
+        if(Boolean(id)===Boolean(neighbor)||!id&&!edge)continue;
+        const plane=(axis===0?px:pz)+Number(positive),rect=axis===0?[y,pz,y+1,pz+1]:[px,y,px+1,y+1];
+        if(id)face(y,axis,positive,plane,rect,id);
+        else face(y,axis,!positive,plane,rect,neighbor,true);
+      }
+    }
+    if(x%2===0)yield;
+  }
+  // Greedy merge only coplanar, identical material faces inside one owner.
+  for(const {section,axis,positive,plane,id,collar,rects} of groups.values()){
+    const merged=mergeRectangles(mergeRectangles(rects,0),1);
+    if(vertices+merged.length*6>vertexLimit)return null;
+    for(const rect of merged){
+      const dst=rowFor(section);
+      if(collar)styledFace(dst,axis,positive,plane,rect,styles[id]);
+      else pushFace(dst,axis,positive,plane,rect,id);
+      vertices+=6;
+    }
+  }
+  return [...out.values()];
+}
+
+function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
+  if(!Number.isFinite(feet))return;
+  const bundles=new Map();
+  for(const row of rows){
+    const key=tileKey(row.cx,row.cz);
+    if(!bundles.has(key))bundles.set(key,[]);
+    bundles.get(key).push(row);
+  }
+  const candidates=[];
+  for(const [key,previous] of bundles){
+    if(edits.has(key))continue;
+    const {cx,cz}=previous[0];
+    const dx=Math.max(cx*16-x,0,x-(cx+1)*16),dz=Math.max(cz*16-z,0,z-(cz+1)*16);
+    const dy=Math.min(...previous.map(({section})=>{
+      const {minY,maxY}=runtimeSectionBounds(section);return Math.max(minY-feet,0,feet-maxY-1);
+    }));
+    const distance=Math.hypot(dx,dy,dz);
+    if(distance>48)continue;
+    // Never alter a tile adjacent to authored edits in this first design.
+    if(cardinal.some(([a,b])=>edits.has(tileKey(cx+a,cz+b))))continue;
+    const top=veilreachTileTopFidelity(terrain,cx,cz,previous);
+    const bottom=veilreachTileBottomFidelity(terrain,cx,cz,previous);
+    if(top.score+bottom.score>0)candidates.push({key,cx,cz,previous,top,bottom,distance});
+    yield;
+  }
+  candidates.sort((a,b)=>a.distance-b.distance||b.top.score+b.bottom.score-a.top.score-a.bottom.score||a.key.localeCompare(b.key));
+  let count=meshVertexCount(rows),attempts=0,changed=false;
+  for(const {key,cx,cz,previous,top,bottom} of candidates){
+    if(attempts>=8)break;
+    const oldCount=meshVertexCount(previous);
+    const available=maxVertices-count+oldCount;
+    if(available<6)continue;
+    attempts++;stats.nativeShellAttempts=(stats.nativeShellAttempts??0)+1;
+    const next=yield* veilreachNativeShell(terrain,cx,cz,previous,available);
+    if(!next){stats.nativeShellRefused=(stats.nativeShellRefused??0)+1;continue;}
+    const keys=new Set(next.map(r=>r.key));
+    const t=veilreachTileTopFidelity(terrain,cx,cz,next),b=veilreachTileBottomFidelity(terrain,cx,cz,next);
+    const total=count-oldCount+meshVertexCount(next);
+    if(keys.size!==next.length||previous.some(r=>!keys.has(r.key))||total>maxVertices||
+      !equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(next,cx,cz))||
+      !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,next))||
+      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.score+b.score>=top.score+bottom.score){
+      stats.nativeShellRefused=(stats.nativeShellRefused??0)+1;continue;
+    }
+    bundles.set(key,next);count=total;changed=true;
+    stats.nativeShellAccepted=(stats.nativeShellAccepted??0)+1;
+    stats.nativeShellErrorReduction=(stats.nativeShellErrorReduction??0)+top.score+bottom.score-t.score-b.score;
+    stats.nativeShellInteriorColumns=(stats.nativeShellInteriorColumns??0)+196;
+  }
+  if(changed){rows.length=0;for(const bundle of bundles.values())rows.push(...bundle);}
+}
+
 function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats){
   const bundles=new Map();
   for(const row of rows){
@@ -929,6 +1137,8 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
     yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
+    // Native shell replaces eligible visual tiles; no changes to physical owners.
+    yield* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
   }
   return rows;
 }
