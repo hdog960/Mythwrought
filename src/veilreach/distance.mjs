@@ -89,7 +89,32 @@ function* editSnapshot(world,x,z){
 // One proxy column samples one actual physical column. Use every occupied
 // layer and material along that column, so cliffs, undercuts and strata are
 // sourced from voxels. Grid footprints still simplify horizontal detail.
-export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0}={}){
+// One immutable sampled-column cache per atlas job, shared by candidate tiers
+// and seam transactions. No rows, GPU buffers or world edits are cached here.
+// Include the source edit column owner in the key; a new snapshot/revision
+// always creates a new cache. The fixed 192-entry ceiling is 98,688 bytes of
+// typed cell data, plus bounded key/map overhead.
+export function createVeilreachColumnCache(stats={},limit=192){
+  if(!Number.isInteger(limit)||limit<1||limit>192)throw Error('Invalid Veilreach column cache limit');
+  const samples=new Map();
+  return Object.freeze({
+    read(key,build){
+      if(samples.has(key)){
+        stats.columnCacheHits=(stats.columnCacheHits??0)+1;
+        return samples.get(key);
+      }
+      stats.columnCacheMisses=(stats.columnCacheMisses??0)+1;
+      const value=build();
+      if(samples.size>=limit)samples.delete(samples.keys().next().value);
+      samples.set(key,value);
+      stats.columnCachePeak=Math.max(stats.columnCachePeak??0,samples.size);
+      return value;
+    },
+    size:()=>samples.size
+  });
+}
+
+export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0,columnCache=null}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
@@ -121,16 +146,20 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
         span=terrain.rockSpan(sampleX,sampleZ);
       }
     }
-    const outside=edits.get(Math.floor(x/16)+','+Math.floor(z/16));
-    const values=new Uint16Array(257);
-    let minY=span?.minY??257,maxY=span?.maxY??19;
-    if(span)for(let y=minY;y<=maxY;y++)values[y]=terrain.rock(sampleX,y,sampleZ);
-    for(const [y,id] of outside?.columns.get(sampleX+','+sampleZ)??[]){
-      minY=Math.min(minY,y);
-      maxY=Math.max(maxY,y);
-      values[y]=id;
-    }
-    const result={values,minY,maxY};
+    const outsideKey=Math.floor(x/16)+','+Math.floor(z/16);
+    const outside=edits.get(outsideKey),sampleKey=sampleX+','+sampleZ;
+    const build=()=>{
+      const values=new Uint16Array(257);
+      let minY=span?.minY??257,maxY=span?.maxY??19;
+      if(span)for(let y=minY;y<=maxY;y++)values[y]=terrain.rock(sampleX,y,sampleZ);
+      for(const [y,id] of outside?.columns.get(sampleKey)??[]){
+        minY=Math.min(minY,y);
+        maxY=Math.max(maxY,y);
+        values[y]=id;
+      }
+      return {values,minY,maxY};
+    };
+    const result=columnCache?columnCache.read(outsideKey+'|'+sampleKey,build):build();
     columns.set(key,result);
     return result;
   }
@@ -276,7 +305,7 @@ function islandChunks(island,x,z){
     Math.hypot(b.cx*16+8-x,b.cz*16+8-z));
 }
 
-function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
+function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY,columnCache){
   const ownership=new Map(),missingOwners=[];
   for(const {cx,cz,section} of rows){
     const key=cx+','+cz;
@@ -313,7 +342,7 @@ function* fillLocalCoverage(terrain,x,z,rows,edits,budget,monumentY){
     const steps=sample?[8,4,2,1]:[1];
     for(const step of steps){
       if(!replicas.has(step)){
-        replicas.set(step,yield* chunkMesh(terrain,cx,cz,step,edits,{sectionMask:mask}));
+        replicas.set(step,yield* chunkMesh(terrain,cx,cz,step,edits,{sectionMask:mask,columnCache}));
         yield;
       }
       const row=replicas.get(step).find(row=>row.section===section);
@@ -446,7 +475,11 @@ function retainsRootContacts(before,after){
 // Refine already admitted terrain after base contour/coverage selection. Each
 // transaction rebuilds the target and its visible cardinal neighbors, with a
 // single shared target step. Keep the old rows if any owner or budget is lost.
-function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
+export function veilreachMiddleFieldEligible(horizontal,distance,step){
+  return horizontal<=80&&distance>64&&distance<=96&&step>=8;
+}
+
+function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats){
   const bundles=new Map();
   for(const row of rows){
     const key=tileKey(row.cx,row.cz);
@@ -461,7 +494,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
     const {cx,cz}=cfg;
     const horizontal=Math.hypot(Math.max(cx*16-x,0,x-(cx+1)*16),
       Math.max(cz*16-z,0,z-(cz+1)*16));
-    if(horizontal>64)continue;
+    if(horizontal>80)continue;
     const vertical=Number.isFinite(feet)?Math.min(...bundles.get(key).map(row=>{
       const {minY,maxY}=runtimeSectionBounds(row.section);
       return Math.max(minY-feet,0,feet-maxY-1);
@@ -469,16 +502,22 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
     const distance=Math.hypot(horizontal,vertical);
     const horizontalTarget=veilreachNearFieldStep(16,48,16,x,z,cx,cz);
     const target=Math.max(horizontalTarget,distance<=16?2:distance<=48?4:distance<=64?8:16);
-    if(target<cfg.step)candidates.push({key,distance,target});
+    if(horizontal<=64&&target<cfg.step)candidates.push({key,distance,target,middle:false});
+    else if(Number.isFinite(feet)&&veilreachMiddleFieldEligible(horizontal,distance,cfg.step))
+      candidates.push({key,distance,target:4,middle:true});
   }
-  candidates.sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key));
-  for(const {key,target} of candidates){
+  // Spend the original close-range allowance first. A mid-range refinement
+  // may only consume spare attempts/vertices and must preserve all edges.
+  candidates.sort((a,b)=>Number(a.middle)-Number(b.middle)||a.distance-b.distance||a.key.localeCompare(b.key));
+  let middleAttempts=0;
+  for(const {key,target,middle} of candidates){
     if(attempts>=12)break;
     const cfg=configs.get(key);
     if(!cfg)continue;
+    if(middle&&(middleAttempts>=2||count>=maxVertices-6||count>=initialCount+localCoverageVertices-6))break;
     const affected=cardinal.map(([dx,dz])=>tileKey(cfg.cx+dx,cfg.cz+dz));
     // Exact authored/fallback owners need separate seam proof; do not replace.
-    if(affected.some(k=>edits.has(k)||bundles.has(k)&&!configs.has(k))){
+    if(middle||affected.some(k=>edits.has(k)||bundles.has(k)&&!configs.has(k))){
       // An interior-only transaction does not touch protected neighbors.
       // Retain the exact outer face multiset and every prior section owner.
       // No mutation of edited tiles, or of a tile that already has fallback rows.
@@ -488,17 +527,26 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
       const roots=veilreachRootContacts(terrain,cfg.cx,cfg.cz,previous);
       for(let step=target;step<cfg.step&&attempts<12;step*=2){
         if(step>=8)continue; // at least one interior sample is required
+        if(middle&&middleAttempts>=2)break;
         attempts++;
+        if(middle){
+          middleAttempts++;
+          stats.middleAttempts=(stats.middleAttempts??0)+1;
+        }
         const stepAt=(a,b)=>tileKey(a,b)===key?step:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
         const next=yield* chunkMesh(terrain,cfg.cx,cfg.cz,step,edits,{foliageGrid:cfg.foliageGrid,
-          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step});
+          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache});
         yield;
         const keys=new Set(next.map(row=>row.key));
         if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
         if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
         if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
         const total=count-oldCount+meshVertexCount(next);
-        if(total>maxVertices||total>initialCount+localCoverageVertices)continue;
+        if(total>maxVertices||total>initialCount+localCoverageVertices||middle&&total<=count)continue;
+        if(middle){
+          stats.middleAccepted=(stats.middleAccepted??0)+1;
+          stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
+        }
         bundles.set(key,next);
         // Lock the hybrid tile; ordinary transactions cannot reinterpret it
         // as a uniform grid. Future interior-only neighbors preserve edges.
@@ -527,7 +575,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
         }else neighborSampling.set(key,cfg.foliageGrid);
         const stepAt=(a,b)=>neighborSteps.get(tileKey(a,b))??width;
         const next=yield* chunkMesh(terrain,c.cx,c.cz,width,edits,
-          {foliageGrid:c.foliageGrid,stepAt,neighborSampling});
+          {foliageGrid:c.foliageGrid,stepAt,neighborSampling,columnCache});
         yield;
         const keys=new Set(next.map(row=>row.key));
         if(keys.size!==next.length||bundles.get(k).some(row=>!keys.has(row.key))){
@@ -557,9 +605,10 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
 }
 
 // Export the same yielded builder for focused native terrain qualification.
-export function* prepareAtlas(terrain,x,z,world,feet){
+export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
+  const columnCache=adaptiveSource?createVeilreachColumnCache(stats):null;
   const islands=terrain.nearby(x,z,radius)
     .map(island=>{
       const distance=Math.hypot(island.x-x,island.z-z);
@@ -582,7 +631,7 @@ export function* prepareAtlas(terrain,x,z,world,feet){
     return {key,cx,cz,distance:Math.hypot(cx*16+8-x,cz*16+8-z)};
   }).filter(tile=>tile.distance<radius).sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key)).slice(0,24);
   for(const {key,cx,cz} of authored){
-    const tile=yield* chunkMesh(terrain,cx,cz,1,edits);
+    const tile=yield* chunkMesh(terrain,cx,cz,1,edits,{columnCache});
     const vertices=tile.reduce((sum,row)=>sum+row.values.length/9,0);
     yield;
     if(count+vertices>selectionVertices/3)continue;
@@ -631,7 +680,7 @@ export function* prepareAtlas(terrain,x,z,world,feet){
         // on side stripes and represent each patch with a real native tree.
         const foliageGrid=modified?0:forestSpacing;
         const tileStep=modified?1:stepAt?.(cx,cz)??step;
-        const tile=yield* chunkMesh(terrain,cx,cz,tileStep,edits,{foliageGrid,stepAt});
+        const tile=yield* chunkMesh(terrain,cx,cz,tileStep,edits,{foliageGrid,stepAt,columnCache});
         let exactFallback=false;
         if(!modified&&!foliageGrid&&Math.hypot(cx*16+8-x,cz*16+8-z)<=handoffRadius){
           const covered=tile.reduce((mask,row)=>mask|1<<(row.section-1),0);
@@ -641,7 +690,7 @@ export function* prepareAtlas(terrain,x,z,world,feet){
             // section. Keep those owners from disappearing at handoff.
             yield;
             exactFallback=true;
-            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,{sectionMask:missing})));
+            tile.push(...(yield* chunkMesh(terrain,cx,cz,1,edits,{sectionMask:missing,columnCache})));
           }
         }
         groupCount+=tile.reduce((sum,row)=>sum+row.values.length/9,0);
@@ -670,7 +719,7 @@ export function* prepareAtlas(terrain,x,z,world,feet){
   // nearby owners before the final publication and preserve the bank cap.
   if(adaptiveSource&&count<=maxVertices-6)
     yield* fillLocalCoverage(terrain,x,z,rows,edits,Math.min(maxVertices-count,localCoverageVertices),
-      nearbyMonument?(feet??nearbyMonument.y+48):undefined);
+      nearbyMonument?(feet??nearbyMonument.y+48):undefined,columnCache);
   if(adaptiveSource){
     // Local coverage may have added exact or differently sampled rows to a
     // contour tile. Do not remesh those bundles without separate proof.
@@ -678,7 +727,7 @@ export function* prepareAtlas(terrain,x,z,world,feet){
       const key=tileKey(row.cx,row.cz),cfg=configs.get(key);
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
-    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices);
+    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
   }
   return rows;
 }
@@ -791,6 +840,7 @@ export function createVeilreachDistanceRenderer(gl){
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
   let fence=null,gpuDeferredFrames=0;
   let anchorRequests=0,abandonedJobs=0,nearAnchorRequests=0,farAnchorRequests=0;
+  let atlasWorkStats={};
   let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
   function measureUpload(name,action){
@@ -901,6 +951,7 @@ export function createVeilreachDistanceRenderer(gl){
     atlasBytes=0;
     backgroundPreparationMs=0;
     anchorRequests=abandonedJobs=nearAnchorRequests=farAnchorRequests=0;
+    atlasWorkStats={};
     drawKey='';
     job=null;
     lastFlightPose=null;
@@ -959,7 +1010,7 @@ export function createVeilreachDistanceRenderer(gl){
       cancelPreparation();
       job?.upload?.dispose(false);
       drawKey=key;
-      job={prep:prepareAtlas(terrain,center.x,center.z,world,center.feet),ready:null,upload:null,done:false};
+      job={prep:prepareAtlas(terrain,center.x,center.z,world,center.feet,atlasWorkStats),ready:null,upload:null,done:false};
     }
     const retryKey='veilreach-distance';
     const now=performance.now();
@@ -968,7 +1019,7 @@ export function createVeilreachDistanceRenderer(gl){
         if(job.error){
           const error=job.error;
           job.error=null;
-          job.prep=prepareAtlas(terrain,center.x,center.z,world,center.feet);
+          job.prep=prepareAtlas(terrain,center.x,center.z,world,center.feet,atlasWorkStats);
           throw error;
         }
         if(terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareBetweenFrames(job);
@@ -1017,7 +1068,7 @@ export function createVeilreachDistanceRenderer(gl){
       gl.canvas.dataset.veilreachAtlas=JSON.stringify({bytes:atlasBytes,rebuilds,preparedTiles,
         pending:Boolean(job),center,drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
         uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames,anchorRequests,abandonedJobs,
-        nearAnchorRequests,farAnchorRequests});
+        nearAnchorRequests,farAnchorRequests,...atlasWorkStats});
     }
     if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachVisualNear,veilreachFlightLead,veilreachRootContacts,veilreachDrawRanges,chunkMesh,veilreachEdgeFaces,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+import {createVeilreachColumnCache,veilreachMiddleFieldEligible,prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachVisualNear,veilreachFlightLead,veilreachRootContacts,veilreachDrawRanges,chunkMesh,veilreachEdgeFaces,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 
 test('player-relative detail bands preserve finer steps and signed positions',()=>{
   for(const [cx,cz,expected] of [[0,0,2],[2,0,4],[3,0,8],[5,0,16]]){
@@ -160,4 +160,43 @@ test('distance-conditioned atlas anchor preserves near responsiveness and bounds
   assert.notEqual(veilreachAtlasAnchor(c,{...far,x:73},true,null,false),c);
   assert.equal(veilreachAtlasAnchor(c,{...c,feet:160},false,null,false),c);
   assert.notEqual(veilreachAtlasAnchor(c,{...c,feet:161},false,null,false),c);
+});
+
+test('sampled column cache preserves exact native signed mixed-step geometry and authored samples',()=>{
+  const stats={},cache=createVeilreachColumnCache(stats,192);
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const edits=new Map([['3,2',{cells:new Map([['63,120,40',3],['62,120,40',0]]),
+    columns:new Map([['63,40',[[120,3]]],['62,40',[[120,0]]]])}]]);
+  const finish=g=>{let r;do{r=g.next();}while(!r.done);return r.value;};
+  for(const [cx,cz,step,grid] of [[3,2,2,0],[2,2,4,16],[-118,-18,4,48],[-118,-18,2,48],[-118,-18,2,48]]){
+    const options={foliageGrid:grid,stepAt:(a,b)=>a===cx&&b===cz?step:4};
+    const plain=finish(chunkMesh(terrain,cx,cz,step,edits,options));
+    const cached=finish(chunkMesh(terrain,cx,cz,step,edits,{...options,columnCache:cache}));
+    assert.deepEqual(cached,plain);
+  }
+  assert.ok(stats.columnCacheHits>0);
+  assert.ok(stats.columnCachePeak<=192&&cache.size()<=192);
+  const small=createVeilreachColumnCache({},2);
+  small.read('a',()=>1);small.read('b',()=>2);small.read('c',()=>3);
+  assert.equal(small.size(),2);
+  assert.equal(small.read('a',()=>4),4);
+  assert.throws(()=>createVeilreachColumnCache({},193));
+});
+
+test('spare middle-field refinement stays within original attempt and geometry limits',()=>{
+  assert.equal(veilreachMiddleFieldEligible(80,96,8),true);
+  assert.equal(veilreachMiddleFieldEligible(81,96,8),false);
+  assert.equal(veilreachMiddleFieldEligible(64,64,16),false);
+  assert.equal(veilreachMiddleFieldEligible(64,97,16),false);
+  assert.equal(veilreachMiddleFieldEligible(64,80,4),false);
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2),stats={};
+  const g=prepareAtlas(terrain,8,72,undefined,184,stats);
+  let r;do{r=g.next();}while(!r.done);
+  const rows=r.value,vertices=rows.reduce((n,row)=>n+row.values.length/9,0);
+  assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
+  assert.ok(vertices<=36864&&veilreachAtlasStorageBytes(vertices)<=VEILREACH_DISTANCE_MAX_BYTES);
+  assert.ok((stats.middleAttempts??0)<=2);
+  assert.ok((stats.middleAccepted??0)<=(stats.middleAttempts??0));
+  assert.ok((stats.middleAddedVertices??0)<=3072);
+  assert.ok(stats.columnCacheHits>0&&stats.columnCachePeak<=192);
 });
