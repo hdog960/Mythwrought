@@ -15,7 +15,8 @@ const regionRoute=process.env.VEILREACH_REGION_ROUTE==='1';
 const slowRoute=process.env.VEILREACH_SLOW_ROUTE==='1';
 const monumentRoute=process.env.VEILREACH_MONUMENT_ROUTE==='1';
 const orbitRoute=process.env.VEILREACH_ORBIT_ROUTE==='1';
-assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute].filter(Boolean).length<=1);
+const closeRoute=process.env.VEILREACH_CLOSE_ROUTE==='1';
+assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,closeRoute].filter(Boolean).length<=1);
 const seed=Number(process.env.VEILREACH_SEED??180);
 assert.ok(seed===(seed|0)&&(seed===180||regionRoute),'alternate seeds use the source-resolved regional route');
 const viewport={width:844,height:390};
@@ -33,7 +34,7 @@ const hold=async(key,fn,arg)=>{
   await page.keyboard.down(key);
   try{await wait(fn,arg);}finally{await page.keyboard.up(key);}
 };
-const report={revision,viewport,seed,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,errors};
+const report={revision,viewport,seed,engine:'Chromium SwiftShader',recordVideo,boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,closeRoute,errors};
 try{
   await page.addInitScript(seed=>{
     const random=crypto.getRandomValues.bind(crypto);
@@ -94,7 +95,7 @@ try{
   };
   const tag=segment=>page.evaluate(segment=>{window.approachSegment=segment;},segment);
   const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
-  const terrain=regionRoute||monumentRoute||orbitRoute?createSkylands(seed,source):null;
+  const terrain=regionRoute||monumentRoute||orbitRoute||closeRoute?createSkylands(seed,source):null;
   const monument=monumentRoute?terrain.region(-5,2)[0]:null;
   if(monument){
     assert.equal(source,VEILREACH_SOURCE_V2);
@@ -173,6 +174,59 @@ try{
     assert.ok(report.farOrbit.arc>=Math.PI&&report.nearOrbit.arc>=Math.PI);
     assert.ok(report.farOrbit.minRadius-report.nearOrbit.maxRadius>=18);
     assert.ok((await pose()).resident);
+  }else if(closeRoute){
+    // New fixture: original continuous flight at the normal approach altitude,
+    // not another 54-block high-altitude half-orbit. No teleport or edits.
+    const crown=terrain.region(0,0)[0],center={x:crown.x,y:terrain.topAt(crown.x,crown.z),z:crown.z};
+    assert.ok(Number.isInteger(center.y));
+    // Actual distance from feet to the closest occupied native rock voxel
+    // AABB within a bounded 32-block query. Not distance to a proxy face.
+    function sourceDistance(p){
+      let best=32,witness=null;
+      for(let x=Math.floor(p.x)-32;x<=Math.floor(p.x)+32;x++)
+        for(let z=Math.floor(p.z)-32;z<=Math.floor(p.z)+32;z++){
+          const dx=Math.max(x-p.x,0,p.x-x-1),dz=Math.max(z-p.z,0,p.z-z-1);
+          if(Math.hypot(dx,dz)>best)continue;
+          const span=terrain.rockSpan(x,z);if(!span)continue;
+          const lo=Math.max(span.minY,Math.floor(p.y-best)),hi=Math.min(span.maxY,Math.floor(p.y+best));
+          for(let y=lo;y<=hi;y++){
+            const dy=Math.max(y-p.y,0,p.y-y-1),d=Math.hypot(dx,dy,dz);
+            if(d<=best&&terrain.rock(x,y,z)){best=d;witness=[x,y,z];}
+          }
+        }
+      return {distance:witness?best:null,witness,searchRadius:32};
+    }
+    report.closeApproach={center,stations:[]};
+    for(const radius of [64,48,32,16]){
+      await tag('close '+radius);
+      await aim(center.x,center.y,center.z);
+      const before=(await pose()).position;
+      assert.ok(Math.hypot(before.x-center.x-.5,before.z-center.z-.5)>=radius,'station must be reached continuously from outside');
+      await hold('w',({center,radius})=>{
+        const p=window.__mythwroughtTest.flightInfo().position;
+        return Math.hypot(p.x-center.x-.5,p.z-center.z-.5)<=radius;
+      },{center,radius});
+      const reached=await pose();
+      const actualRadius=Math.hypot(reached.position.x-center.x-.5,reached.position.z-center.z-.5);
+      assert.ok(reached.active&&reached.resident&&reached.bodyClear);
+      assert.ok(actualRadius<=radius&&actualRadius>=radius-3,'station radius');
+      await wait(()=>{
+        const d=document.querySelector('#scene').dataset,a=JSON.parse(d.veilreachAtlas);
+        return !a.pending&&+d.veilreachDistanceVertices>0;
+      });
+      const atlas=await page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.veilreachAtlas));
+      const distance=sourceDistance(reached.position);
+      report.closeApproach.stations.push({radius,actualRadius,position:reached.position,sourceDistance:distance,atlas});
+      await page.screenshot({path:join(out,'close-'+radius+'.png')});
+    }
+    assert.ok(report.closeApproach.stations.some(s=>s.sourceDistance.distance!==null&&s.sourceDistance.distance<=32),'actual near native terrain witness required');
+    await tag('approach');
+    report.approach=await travel(center);
+    await tag('landing');
+    await doubleTap();
+    await wait(()=>!window.__mythwroughtTest.flightInfo().active&&window.__mythwroughtTest.m5ObservedPose().onGround);
+    report.landed=await pose();
+    assert.ok(report.landed.resident&&report.landed.position.y>100);
   }else if(regionRoute){
     const targets=[terrain.region(0,0)[0],terrain.region(0,-1)[0],terrain.region(0,-1)[1]];
     report.waypoints=[];
@@ -238,7 +292,7 @@ try{
     assert.ok(trace.every(f=>f.owners<=25&&f.upper<=8&&f.upperBytes<=7077888));
     assert.ok(trace.some(f=>f.segment==='monument approach'&&f.far>6000));
   }
-  if(boundaryRoute||regionRoute||orbitRoute){
+  if(boundaryRoute||regionRoute||orbitRoute||closeRoute){
     const trace=await page.evaluate(()=>window.approachFrames);
     assert.ok(trace.every(f=>f.owners<=25&&f.upper<=8&&f.upperBytes<=7077888));
     if(boundaryRoute){
@@ -247,6 +301,11 @@ try{
       assert.ok(trace.some(f=>f.physical?.served>0),'the prediction reached the production mesh queue');
     }else if(regionRoute){
       assert.ok(report.waypoints.every(w=>trace.some(f=>f.segment==='island '+w.id&&f.far>0)));
+    }else if(closeRoute){
+      assert.ok(report.closeApproach.stations.length===4);
+      assert.ok(trace.every(f=>!f.physical?.uncovered&&!f.physical?.bodyWaiting&&!f.physical?.flightWaits));
+      assert.ok(trace.every(f=>(f.atlas?.bytes??0)<=884736));
+      assert.ok([64,48,32,16].every(r=>trace.some(f=>f.segment==='close '+r&&f.far>0)));
     }else{
       assert.ok(['far orbit','near orbit'].every(segment=>trace.some(f=>f.segment===segment&&f.far>0)));
     }
@@ -263,6 +322,7 @@ try{
   if(regionRoute)report.regionFrameMs=Object.fromEntries((report.waypoints??[])
     .map(({id})=>[id,timing('island '+id)]));
   if(orbitRoute)report.orbitFrameMs={far:timing('far orbit'),near:timing('near orbit')};
+  if(closeRoute)report.closeFrameMs=Object.fromEntries([64,48,32,16].map(r=>[r,timing('close '+r)]));
   await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
   const clip=page.video();
   await context.close();
