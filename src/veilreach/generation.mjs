@@ -399,11 +399,12 @@ export function createSkylands(seed,version=VEILREACH_SOURCE_V1){
           yield tree;
       }
   }
-  function treeSample(x,z,spacing){
+  function treeSample(x,z,spacing,forestSpacing=0){
     const minX=Math.floor(x/spacing)*spacing,minZ=Math.floor(z/spacing)*spacing;
-    return remember(forestSamples,`${minX},${minZ},${spacing}`,512,()=>{
+    return remember(forestSamples,`${minX},${minZ},${spacing},${forestSpacing}`,512,()=>{
       let closest=Infinity,selected=null;
       for(const {x,z,top,key} of treesWithin(minX,minZ,spacing)){
+        if(forestSpacing&&!treeRepresentative(key,forestSpacing))continue;
         const distance=(x-minX-spacing/2)**2+(z-minZ-spacing/2)**2;
         if(distance<closest){closest=distance;selected={x,z,top,key};}
       }

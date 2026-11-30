@@ -9,12 +9,11 @@ export const VEILREACH_DISTANCE_OFFSET=512;
 export const VEILREACH_DISTANCE_MAX_BYTES=24_576*36;
 const standardVertices=VEILREACH_DISTANCE_MAX_BYTES/36;
 const uploadBytes=65_536;
-// Store each quad as four vertices and a triangle strip with fixed restart.
-// This retains the existing vertex count and transfer limits.
+// Store each quad as four vertices and reuse its two triangle indices.
+// Retain the existing vertex count and per-transfer limits.
 const vertexBytes=28;
-const stripIndices=5;
-const faceIndexBytes=stripIndices*Uint16Array.BYTES_PER_ELEMENT;
-const indexFaces=Math.min(standardVertices/4,Math.floor(uploadBytes/faceIndexBytes));
+const faceIndexBytes=6*Uint16Array.BYTES_PER_ELEMENT;
+const indexFaces=standardVertices/4;
 const indexBytes=indexFaces*faceIndexBytes;
 const indexedVertices=indexFaces*6;
 const quadCorners=[0,1,2,5];
@@ -100,10 +99,11 @@ function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepA
     const half=Math.floor(width/2);
     let sampleX=x+half,sampleZ=z+half;
     let span=terrain.rockSpan(sampleX,sampleZ);
-    // Use a real tree's supporting column when the center of its small
-    // sample would otherwise leave the crown visibly stranded above a cliff.
-    if(stepAt&&width>=4&&width<=8){
-      const trunk=terrain.treeSample(x,z,width);
+    // Prefer the native root column of a tree shown in this detail tier.
+    // A nearby tree that the tier skips cannot keep that crown grounded.
+    if(stepAt&&width>=4){
+      const representative=foliageGrid?terrain.treeSample(x,z,width,foliageGrid):null;
+      const trunk=representative??(width<=8?terrain.treeSample(x,z,width):null);
       if(trunk&&(!span||trunk.top-span.maxY>=3)){
         sampleX=trunk.x;
         sampleZ=trunk.z;
@@ -501,7 +501,7 @@ function stageUpload(gl,{data,owners},ensureIndices){
         if(measure('drain',()=>gl.getError())===gl.NO_ERROR)break;
         if(i===7)throw Error('Veilreach upload error queue did not clear');
       }
-      ensureIndices(measure,check);
+      if(!ensureIndices(measure,check))return false;
       buffer=measure('create',()=>gl.createBuffer());
       if(!buffer)throw Error('Veilreach visual buffer unavailable');
       measure('bind',()=>gl.bindBuffer(gl.ARRAY_BUFFER,buffer));
@@ -523,7 +523,7 @@ function stageUpload(gl,{data,owners},ensureIndices){
 export function createVeilreachDistanceRenderer(gl){
   const retry=new GpuUploadRetry();
   let identity=null,terrain=null,readRevision=null,buffer=null,owners=[],drawKey='',job=null;
-  let indexBuffer=null;
+  let indexBuffer=null,indexData=null,indexOffset=0;
   let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
   let fence=null,gpuDeferredFrames=0;
@@ -535,22 +535,32 @@ export function createVeilreachDistanceRenderer(gl){
     finally{uploadPhases[name]=(uploadPhases[name]??0)+performance.now()-started;}
   }
   function ensureIndices(measure,check){
-    if(indexBuffer)return;
-    const indices=new Uint16Array(indexFaces*stripIndices);
-    for(let face=0;face<indexFaces;face++){
-      const base=face*4;
-      // The strip keeps the two original triangles and their winding.
-      indices.set([base+1,base+2,base,base+3,0xffff],face*stripIndices);
-    }
-    const next=measure('create',()=>gl.createBuffer());
-    if(!next)throw Error('Veilreach index buffer unavailable');
+    if(indexOffset===indexBytes)return true;
+    const target=gl.ELEMENT_ARRAY_BUFFER;
     try{
-      measure('bind',()=>gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,next));
-      measure('indices',()=>gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW));
+      if(!indexBuffer){
+        indexData=new Uint16Array(indexFaces*6);
+        for(let face=0;face<indexFaces;face++){
+          const base=face*4;
+          indexData.set([base,base+1,base+2,base,base+2,base+3],face*6);
+        }
+        indexBuffer=measure('create',()=>gl.createBuffer());
+        if(!indexBuffer)throw Error('Veilreach index buffer unavailable');
+        measure('bind',()=>gl.bindBuffer(target,indexBuffer));
+        measure('allocate',()=>gl.bufferData(target,indexBytes,gl.STATIC_DRAW));
+        check(measure);
+      }else measure('bind',()=>gl.bindBuffer(target,indexBuffer));
+      const end=Math.min(indexOffset+uploadBytes,indexBytes);
+      const piece=indexData.subarray(indexOffset/Uint16Array.BYTES_PER_ELEMENT,end/Uint16Array.BYTES_PER_ELEMENT);
+      measure('indices',()=>gl.bufferSubData(target,indexOffset,piece));
       check(measure);
-      indexBuffer=next;
+      indexOffset=end;
+      if(end===indexBytes)indexData=null;
+      return end===indexBytes;
     }catch(error){
-      if(!gl.isContextLost())gl.deleteBuffer(next);
+      if(indexBuffer&&!gl.isContextLost())gl.deleteBuffer(indexBuffer);
+      indexBuffer=indexData=null;
+      indexOffset=0;
       throw error;
     }
   }
@@ -619,7 +629,8 @@ export function createVeilreachDistanceRenderer(gl){
     if(buffer&&!lost)gl.deleteBuffer(buffer);
     if(indexBuffer&&!lost)gl.deleteBuffer(indexBuffer);
     buffer=null;
-    indexBuffer=null;
+    indexBuffer=indexData=null;
+    indexOffset=0;
     job?.upload?.dispose(lost);
     owners=[];
     visualKeys.clear();
@@ -727,7 +738,7 @@ export function createVeilreachDistanceRenderer(gl){
     gl.vertexAttribPointer(atMat,1,gl.UNSIGNED_SHORT,false,vertexBytes,24);
     let visible=0;
     for(const {first,count} of ranges){
-      gl.drawElements(gl.TRIANGLE_STRIP,count/6*stripIndices,gl.UNSIGNED_SHORT,first/6*faceIndexBytes);
+      gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,first*Uint16Array.BYTES_PER_ELEMENT);
       visible+=count*2/3;
     }
     return visible;

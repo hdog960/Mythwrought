@@ -148,6 +148,12 @@ test('the monumental landing approach follows physical surface contours at usefu
     if(Math.min(roof.x1-roof.x0,roof.z1-roof.z0)>8&&Math.abs(roof.y-top-1)>4)coarseErrors++;
   }
   assert.ok(coarseErrors<=8,`${coarseErrors} of 121 sample roofs are oversized and more than four blocks too high or low`);
+
+  const [treeX,treeZ]=[-3393,1770];
+  const root=terrain.topAt(treeX,treeZ)+1;
+  assert.equal(terrain.get(treeX,root,treeZ),BLOCK.WOOD);
+  assert.ok(tops.some(face=>topContains(face,treeX+.5,treeZ+.5)&&face.y===root),
+    'the distant cliff supports the native trunk at its source elevation');
 });
 
 test('Veilreach v2 preserves the approaching Crown surface under atlas pressure',()=>{
@@ -217,18 +223,26 @@ test('monumental approach retains exposed cliff sections in the published distan
   const source=createVeilreachSource(180,VEILREACH_GENERATOR);
   const terrain=createSkylands(180,VEILREACH_SOURCE_V2),monument=terrain.region(-5,2)[0];
   const world={upperSourceProfile:source.profile,get:source.get};
-  let uploaded,indexSize=0;
+  let uploaded,indexSize=0,indexUploaded=0;
   const gl={ARRAY_BUFFER:1,ELEMENT_ARRAY_BUFFER:2,STATIC_DRAW:3,NO_ERROR:0,isContextLost:()=>false,
     createBuffer:()=>({}),bindBuffer(){},deleteBuffer(){},getError:()=>0,
-    bufferSubData(_target,offset,vertices){uploaded.set(vertices,offset);},
+    bufferSubData(target,offset,data){
+      assert.ok(data.byteLength<=65536);
+      if(target===gl.ELEMENT_ARRAY_BUFFER){
+        assert.ok(data instanceof Uint16Array);
+        assert.equal(offset,indexUploaded);
+        if(!offset)assert.deepEqual([...data.slice(0,12)],[0,1,2,0,2,3,4,5,6,4,6,7]);
+        indexUploaded+=data.byteLength;
+      }else uploaded.set(data,offset);
+    },
     bufferData(target,bytes){
       if(target===gl.ELEMENT_ARRAY_BUFFER){
-        assert.ok(bytes instanceof Uint16Array);
-        assert.ok(bytes.byteLength<=65536);
-        assert.deepEqual([...bytes.slice(0,10)],[1,2,0,3,65535,5,6,4,7,65535]);
-        indexSize=bytes.byteLength;
+        assert.equal(bytes,73_728);
+        indexSize=bytes;
+        indexUploaded=0;
         return;
       }
+      assert.equal(indexUploaded,indexSize);
       assert.ok(bytes+indexSize<=VEILREACH_DISTANCE_MAX_BYTES);
       uploaded=new Uint8Array(bytes);
     }};
@@ -567,7 +581,7 @@ test('distance publication keeps the previous buffer if a replacement upload fai
   let current=null,error=0,reject=false,busy=true,failures=0,largestTransfer=0,allocations=0;
   const deleted=new Set(),drawn=[],fences=new Set();
   const gl={
-    canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLE_STRIP:3,FLOAT:4,ELEMENT_ARRAY_BUFFER:5,
+    canvas:{dataset:{}},ARRAY_BUFFER:1,STATIC_DRAW:2,TRIANGLES:3,FLOAT:4,ELEMENT_ARRAY_BUFFER:5,
     UNSIGNED_SHORT:6,UNSIGNED_BYTE:7,NO_ERROR:0,
     SYNC_GPU_COMMANDS_COMPLETE:37143,ALREADY_SIGNALED:37146,TIMEOUT_EXPIRED:37147,
     isContextLost:()=>false,createBuffer:()=>({}),
@@ -579,8 +593,8 @@ test('distance publication keeps the previous buffer if a replacement upload fai
     deleteSync:sync=>fences.delete(sync),flush:()=>{},
     bindBuffer:(target,buffer)=>{if(target===gl.ARRAY_BUFFER)current=buffer;},
     bufferData:(target,size)=>{
-      if(target===gl.ARRAY_BUFFER){assert.equal(typeof size,'number');allocations++;}
-      else assert.ok(size instanceof Uint16Array);
+      assert.equal(typeof size,'number');
+      if(target===gl.ARRAY_BUFFER)allocations++;
     },
     bufferSubData:(_target,_offset,piece)=>{
       largestTransfer=Math.max(largestTransfer,piece.byteLength);
@@ -593,9 +607,9 @@ test('distance publication keeps the previous buffer if a replacement upload fai
       [2,gl.FLOAT,false,28,12], [1,gl.UNSIGNED_SHORT,false,28,24]
     ][index]),
     drawElements:(mode,count,type,offset)=>{
-      assert.equal(mode,gl.TRIANGLE_STRIP);
-      assert.equal(count%5,0);
-      assert.equal(offset%10,0);
+      assert.equal(mode,gl.TRIANGLES);
+      assert.equal(count%6,0);
+      assert.equal(offset%12,0);
       assert.equal(type,gl.UNSIGNED_SHORT);
       drawn.push(current);
     }
