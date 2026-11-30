@@ -38,8 +38,8 @@ assert.ok(!caveEditReplay || physicsRelease, 'The deep edit replay uses the Phys
 assert.ok(!strictCaveResidency || caveEditReplay, 'The 25-owner cave rehearsal includes the six-section edit replay');
 assert.ok(!caveTransitReplay || strictCaveResidency, 'The cave travel rehearsal uses the 25-owner window');
 assert.ok(!regionalLandmarks || physicsRelease, 'Current regional landmarks use the released Physics P1–P4 source');
-assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && !installedCandidate && !wildsScenery && !caveEditReplay,
-  'The signed atlas replay uses released Physics and separate landmark fixtures');
+assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && (!installedCandidate || expandedAtlas) && !wildsScenery && !caveEditReplay,
+  'The signed atlas replay uses released Physics and separate landmark fixtures. Use --expanded-atlas for installed replay');
 assert.ok(!frostboundRoster || landmarkAtlas, 'The Frostbound roster replay uses the signed landmark atlas');
 const pins = expandedAtlas ? expandedAtlasCompositionPins : frostboundRoster ? rosterAtlasCompositionPins : landmarkAtlas ? atlasCompositionPins :
   regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :

@@ -41,7 +41,7 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
       const api = window.__mythwroughtTest, d = document.querySelector('#scene').dataset;
       api.teleportCave(...camera);
       api.aimAt(...(aim ?? point));
-      return Number(d.renderedFrames);
+      return Number(d.renderedFrames ?? 0);
     }, target);
     const ready = await page.waitForFunction(({ key, start, placeOnly, camera: [x, , z] }) => {
       const d = document.querySelector('#scene').dataset, pose = window.__mythwroughtTest.m5ObservedPose();
@@ -55,7 +55,7 @@ export async function rehearseCandidateGameplay(page, rehearsal, targets, V, see
         return { pose: api.m5ObservedPose(), center: d.chunkCenter, frame: d.renderedFrames, pending: d.pendingChunks,
           block: d.targetBlock, place: d.targetPlace, scenery: d.nonblockTarget, physical: api.heightTarget() };
       });
-      throw Error('Candidate target did not settle ' + JSON.stringify({ target, observation }), { cause: error });
+      throw Error('Candidate target did not settle ' + JSON.stringify({ target, start, observation }), { cause: error });
     });
     await ready.dispose();
     const before = await page.locator('#scene').getAttribute('data-mesh-edit-batches');

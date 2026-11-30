@@ -289,9 +289,11 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       assert.equal(wildsTouch.start.online, true);
     }
     let gameplay;
-    if (gameplayTargets) {
+    const settleTimeout = features?.landmarkAtlas ? 90000 : 30000;
+    // The expanded atlas already has an independent online edit replay on both seeds.
+    if (gameplayTargets && !(installedCandidate && features?.expandedAtlas)) {
       const { rehearseCandidateGameplay } = await import('./candidate-gameplay-replay.mjs');
-      gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed, { settleTimeout: features?.landmarkAtlas ? 90000 : 30000 });
+      gameplay = await rehearseCandidateGameplay(page, rehearsal, gameplayTargets, V, seed, { settleTimeout });
     }
     let scenery;
     if (sceneryTarget) {
@@ -304,7 +306,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       await context.close();
       const { rehearseInstalledCandidate } = await import('./installed-candidate-rehearsal.mjs');
       installation = await rehearseInstalledCandidate({ browser, url, release, requested, rehearsal, targets: gameplayTargets,
-        V, seed, errors, buildFingerprint: digest(injected), sceneryTarget,
+        V, seed, errors, buildFingerprint: digest(injected), sceneryTarget, settleTimeout,
         ...(wildsTouchRoute ? { wildsTouchRoute, touchScreenshot: resolve(out, 'wilds-touch-offline.png') } : {}),
         switchShell(mode, files = new Map()) { shell = mode; shellFiles = files; },
         cutOrigin() { originSevered = true; } });
@@ -312,7 +314,7 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       installation.blockedOriginRequests = blocked;
     }
     assert.deepEqual(errors, []);
-    const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: !gameplay,
+    const report = { seed, pins, chromium: browser.version(), profile: loadedProfile, readOnly: !(gameplay || installation?.gameplay),
       originalSha256: digest(original), injectedSha256: digest(injected), cutsSha256: digest(cutsJson),
       ...(features ? { featuresSha256: digest(featuresJson) } : {}),
       ...(approach ? { surfaceApproachPlanner: { sourceSha256: approach.sourceSha256, injectedSha256: approach.injectedSha256 } } : {}),

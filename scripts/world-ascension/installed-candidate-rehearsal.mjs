@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { rehearseCandidateGameplay } from './candidate-gameplay-replay.mjs';
 
 export async function rehearseInstalledCandidate({ browser, url, release, requested, switchShell, cutOrigin,
-  rehearsal, targets, V, seed, errors, buildFingerprint, sceneryTarget, wildsTouchRoute, touchScreenshot }) {
+  rehearsal, targets, V, seed, errors, buildFingerprint, sceneryTarget, wildsTouchRoute, touchScreenshot, settleTimeout }) {
   assert.equal(new URL(url).hostname, '127.0.0.1');
   const [index, originalWorker] = await Promise.all(['index.html', 'sw-m5.js'].map(file => readFile(resolve(release, file), 'utf8')));
   const tag = index.match(/data-mw-release="([^"]+)"/)?.[1];
@@ -91,7 +91,7 @@ export async function rehearseInstalledCandidate({ browser, url, release, reques
       wildsTouch = await touchReplay.rehearseWildsTouch(page, wildsTouchRoute, rehearsal.gameplayKey, touchScreenshot);
       assert.equal(wildsTouch.start.online, false);
     }
-    const gameplay = await rehearseCandidateGameplay(page, rehearsal, targets, V, seed);
+    const gameplay = await rehearseCandidateGameplay(page, rehearsal, targets, V, seed, { settleTimeout });
     let scenery;
     if (sceneryTarget) {
       const { rehearseWildsSceneryRemoval } = await import('./candidate-scenery-replay.mjs');
