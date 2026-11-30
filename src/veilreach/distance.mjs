@@ -114,7 +114,26 @@ export function createVeilreachColumnCache(stats={},limit=192){
   });
 }
 
-export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0,columnCache=null}={}){
+// A visual-only column joins fine surface geology to the existing coarse
+// deep rock at a common solid interval. Preserve every upper fine cell,
+// including exposed cliff strata; never invent a bridge across an air gap.
+// If a safe solid join does not exist, retain the full fine column.
+export function veilreachSurfaceBandColumn(fine,coarse,depth=8){
+  if(!Number.isInteger(depth)||depth<4||depth>16)throw Error('Invalid Veilreach surface band');
+  if(fine.minY>fine.maxY||coarse.minY>coarse.maxY)return fine;
+  const highest=Math.min(fine.maxY,coarse.maxY)-depth;
+  let join=-1;
+  for(let y=highest;y>=Math.max(fine.minY,coarse.minY)+2;y--){
+    if(fine.values[y]&&coarse.values[y]&&fine.values[y-1]&&coarse.values[y-1]&&
+      fine.values[y-2]&&coarse.values[y-2]){join=y;break;}
+  }
+  if(join<0)return fine;
+  const values=new Uint16Array(fine.values);
+  values.set(coarse.values.subarray(0,join),0);
+  return {values,minY:Math.min(coarse.minY,join),maxY:fine.maxY};
+}
+
+export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling,interiorBaseStep=0,columnCache=null,surfaceBand=0}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
@@ -159,7 +178,17 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
       }
       return {values,minY,maxY};
     };
-    const result=columnCache?columnCache.read(outsideKey+'|'+sampleKey,build):build();
+    const raw=columnCache?columnCache.read(outsideKey+'|'+sampleKey,build):build();
+    // Never cache the composed representation in the raw source cache.
+    // Only the natural interior is eligible; outer ring and edited columns
+    // retain their original exact sampling context.
+    let result=raw;
+    if(surfaceBand&&rootFocused&&!readEdits&&width===step){
+      const coarseWidth=interiorBaseStep;
+      const coarse=column(Math.floor(x/coarseWidth)*coarseWidth,
+        Math.floor(z/coarseWidth)*coarseWidth,coarseWidth);
+      result=veilreachSurfaceBandColumn(raw,coarse,surfaceBand);
+    }
     columns.set(key,result);
     return result;
   }
@@ -176,7 +205,7 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
   // Merge collinear side faces within an owner. Keep real Y planes instead
   // of rounding elevations or painting the whole vertical interval a color.
   for(let x=x0;x<x0+16;x+=step)for(let z=z0;z<z0+16;z+=step){
-    if(step===1&&z===z0&&x!==x0&&(x-x0)%4===0)yield;
+    if((step===1||surfaceBand)&&z===z0&&x!==x0&&(x-x0)%4===0)yield;
     const {values:cells,minY,maxY}=column(x,z);
     if(minY>maxY)continue;
     for(let y=minY;y<=maxY;y++){
@@ -563,7 +592,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         const distance=Math.hypot(horizontal,vertical);
         if(distance>128)continue;
         const quality=veilreachTileTopFidelity(terrain,cx,cz,bundles.get(key));
-        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality});
+        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?2:1,quality});
         yield;
       }
       candidates.sort((a,b)=>b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
@@ -591,14 +620,15 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         }
         const stepAt=(a,b)=>tileKey(a,b)===key?step:cfg.neighborSteps.get(tileKey(a,b))??cfg.step;
         const next=yield* chunkMesh(terrain,cfg.cx,cfg.cz,step,edits,{foliageGrid:cfg.foliageGrid,
-          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache});
+          stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache,
+          surfaceBand:middle?8:0});
         yield;
         const keys=new Set(next.map(row=>row.key));
         if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
         if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
         if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
         const total=count-oldCount+meshVertexCount(next);
-        if(total>vertexLimit||middle&&total<=count)continue;
+        if(total>vertexLimit)continue;
         if(middle){
           const before=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
           const after=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
@@ -608,6 +638,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
           stats.middleErrorReduction=(stats.middleErrorReduction??0)+before.score-after.score;
           stats.middleAccepted=(stats.middleAccepted??0)+1;
           stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
+          stats.surfaceBandAccepted=(stats.surfaceBandAccepted??0)+1;
+          stats.surfaceBandFinest=Math.min(stats.surfaceBandFinest??16,step);
         }
         bundles.set(key,next);
         // Lock the hybrid tile; ordinary transactions cannot reinterpret it
