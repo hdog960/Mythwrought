@@ -1,0 +1,167 @@
+{
+  "sourceHead": "a39d0afb12c675e99427d46da7776472753d00ae",
+  "protectedHistory": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "execution": "isolated transformed V8 actual producers and historical D4; native tests authored not executed",
+  "historyCandidates": [
+    "Thornroot original",
+    "Frostglass original",
+    "Sunspire S17 effective",
+    "Fernweave S17 effective",
+    "Wintergate S17 final 20 piers"
+  ],
+  "historicalCohorts": [
+    {
+      "scope": "original modules1–6",
+      "perCandidate": 40,
+      "maxima": [
+        0.1710292249047014,
+        0.1926336375488918,
+        0.12462987886944818,
+        0.49947121921740445,
+        0.10522071079090274
+      ]
+    },
+    {
+      "scope": "original modules7–12",
+      "perCandidate": 40,
+      "maxima": [
+        0.315354713313897,
+        0.3768267223382046,
+        0.18544141976237027,
+        0.46044914890573596,
+        0.1789218165267523
+      ]
+    },
+    {
+      "scope": "original modules13–18",
+      "perCandidate": 17,
+      "maxima": [
+        0.2775202380128693,
+        0.3233973651284316,
+        0.1783885879019832,
+        0.4184774787739243,
+        0.17392396162925017
+      ]
+    },
+    {
+      "scope": "original modules19–23",
+      "perCandidate": 14,
+      "maxima": [
+        0.30781227846306536,
+        0.3655366372757677,
+        0.16121734446539188,
+        0.41341314106924226,
+        0.15676301742370832
+      ]
+    },
+    {
+      "scope": "original modules24–28+legacy",
+      "perCandidate": 35,
+      "maxima": [
+        0.35329983249581237,
+        0.38877997285477306,
+        0.1819434872501723,
+        0.4269695227142036,
+        0.20326719048253208
+      ]
+    },
+    {
+      "scope": "staged waves1–8",
+      "perCandidate": 30,
+      "maxima": [
+        0.2795256236942362,
+        0.279729294231389,
+        0.15470452867873735,
+        0.30151252169600795,
+        0.17652329749103943
+      ]
+    },
+    {
+      "scope": "staged waves9–15+Ironpass",
+      "perCandidate": 29,
+      "maxima": [
+        0.27789421772900996,
+        0.2872224010299324,
+        0.2331137943651665,
+        0.3127629733520337,
+        0.2458740945411097
+      ]
+    }
+  ],
+  "newSibling": {
+    "pairs": 53,
+    "max": 0.6017980314655507
+  },
+  "effectiveSibling": {
+    "pairs": 87,
+    "max": 0.5165012583693432
+  },
+  "totalNewD4": 1165,
+  "s17Materials": [
+    {
+      "id": "r2:butcher:enchanted-forest:medium:03",
+      "foundation": 2184,
+      "oak": 5950,
+      "deckWall": 418,
+      "wallOak": 1520,
+      "spans": 1766,
+      "other": 62,
+      "roof": 2184,
+      "roofBoxes": 19656,
+      "pack4": 59,
+      "pack4Boxes": 440,
+      "pack4Review": 11,
+      "pack5": 3,
+      "pack5Checks": 78,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 6,
+      "panels": 28,
+      "atomic": 6
+    },
+    {
+      "id": "r2:jeweler:snow:medium:04",
+      "foundation": 2084,
+      "oak": 5673,
+      "deckWall": 400,
+      "wallOak": 1446,
+      "spans": 1684,
+      "other": 59,
+      "roof": 2084,
+      "roofBoxes": 18756,
+      "pack4": 53,
+      "pack4Boxes": 423,
+      "pack4Review": 12,
+      "pack5": 3,
+      "pack5Checks": 78,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 8,
+      "panels": 36,
+      "atomic": 8
+    }
+  ],
+  "effectivePierClearance": [
+    {
+      "id": "Sunspire S17",
+      "pack4": 16800,
+      "pack5": 3328,
+      "doorBoxes": 7680,
+      "sweeps": 320
+    },
+    {
+      "id": "Fernweave S17",
+      "pack4": 1212,
+      "pack5": 312,
+      "doorBoxes": 672,
+      "sweeps": 28
+    }
+  ],
+  "totalPierComparisons": 30352,
+  "overlaps": 0,
+  "limitations": [
+    "S18 originals historical and physical qualification pending",
+    "S18 new eight Sunspire piers require incremental actual clearance and changed-version D4; eight residual positions remain",
+    "Original translated 3B D4 outstanding; native, load, visual, terrain, live and PWA gates pending"
+  ]
+}
