@@ -1,0 +1,18 @@
+import {trailRationRecipe,approvedStarterRecipes} from '../src/age-of-endurance/approved-starter-recipes.mjs';
+import {pendingTrailRation,starterRecipes} from '../src/age-of-endurance/starter-acquisition.mjs';
+import {craftPreview} from '../src/age-of-artifice/cp/craft.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error('assert '+n+': '+JSON.stringify([a,b]));};
+const ingredient=pendingTrailRation.proposedIngredientId,output=pendingTrailRation.outputId;
+eq(trailRationRecipe.id,pendingTrailRation.id);eq(trailRationRecipe.ingredients[0].itemId,ingredient);eq(trailRationRecipe.ingredients[0].quantity,2);eq(trailRationRecipe.outputs[0].itemId,output);eq(trailRationRecipe.outputs[0].quantity,1);
+eq(approvedStarterRecipes.length,2);eq(approvedStarterRecipes[0],starterRecipes[0]);eq(new Set(approvedStarterRecipes.map(x=>x.id)).size,2);eq(Object.isFrozen(trailRationRecipe.ingredients[0]),true);eq(trailRationRecipe.requirements.status,'pending-owner-mapping');
+const state={revision:0,applied:[],stock:{[ingredient]:4,[output]:0},capacity:{[ingredient]:4,[output]:2}};
+const q={authority:'isolated-preview',expectedRevision:0,transactionId:'ration-1',recipeId:trailRationRecipe.id,stationRef:trailRationRecipe.stationRef,elapsedTicks:24};
+const run=(s=state,request=q,ids=[ingredient,output])=>craftPreview(s,request,approvedStarterRecipes,ids);
+const first=run();eq(first.ok,true);eq(first.state.stock[ingredient],2);eq(first.state.stock[output],1);eq(first.state.revision,1);eq(state.stock[ingredient],4);eq(state.stock[output],0);
+const second=run(first.state,{...q,transactionId:'ration-2',expectedRevision:1});eq(second.ok,true);eq(second.state.stock[ingredient],0);eq(second.state.stock[output],2);
+eq(run(second.state,{...q,transactionId:'ration-3',expectedRevision:2}).reason,'insufficient-input');
+eq(run(first.state,{...q,expectedRevision:1}).reason,'invalid-or-replay');
+eq(run(first.state,{...q,transactionId:'stale'}).reason,'invalid-or-replay');
+eq(run(state,{...q,authority:'live'}).ok,false);eq(run(state,{...q,elapsedTicks:23}).ok,false);eq(run(state,{...q,stationRef:'unverified'}).ok,false);
+eq(run({...state,capacity:{...state.capacity,[output]:0}}).reason,'insufficient-capacity');eq(run(state,q,[ingredient]).ok,false);
+console.log('AU3 ration preview assertions:',n);
