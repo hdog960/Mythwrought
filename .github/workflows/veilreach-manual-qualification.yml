@@ -1,13 +1,13 @@
-name: Veilreach guarded V4 surface-band successor
+name: Veilreach guarded surface-band isolated online orbit
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
 permissions:
   contents: read
 jobs:
-  geometry:
+  orbit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,20 +16,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Affected native geometry, original contour and seams
+      - name: Same pinned browser tools as V4
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+          npx playwright install chromium
+      - name: Exact trial online orbit only (not installed or release qualification)
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 2d8fc68abe0d01e49df97ab8bc91a7e91db2a292
+          test "$(git hash-object src/veilreach/distance.mjs)" = 97f50e44ca44b53517f336bf27f73b403873844c
           mkdir -p artifacts
-          node --check src/veilreach/distance.mjs
-          node --test tests/veilreach-surface-band.test.mjs tests/veilreach-near-field.test.mjs tests/veilreach.test.mjs | tee artifacts/geometry-native.txt
-      - name: Candidate-only fixed-anchor surface evidence
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          VEILREACH_CANDIDATE_ONLY=1 node tests/veilreach-surface-fidelity-evidence.mjs
+          python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
+          site=$!
+          trap 'kill "$site" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
+          curl -fsS http://127.0.0.1:4211/src/veilreach/distance.mjs | cmp - src/veilreach/distance.mjs
+          VEILREACH_SOURCE=2d8fc68abe0d01e49df97ab8bc91a7e91db2a292 VEILREACH_ORBIT_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-orbit node tests/veilreach-approach-evidence.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-surface-band-guarded
+          name: veilreach-guarded-surface-band-online-orbit
           path: artifacts/
