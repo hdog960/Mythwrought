@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {BLOCK} from '../src/voxel.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {chunkMesh,veilreachNativeShell,veilreachEdgeFaces,veilreachRootContacts,
+import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachEdgeFaces,veilreachRootContacts,
   veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
 const verts=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
@@ -66,6 +66,40 @@ test('native shell exact interior faces on signed split-volume source and bounde
   console.log(JSON.stringify({syntheticFaces:faces,oldVertices:verts(old),newVertices:verts(next)}));
 });
 
+test('native shell uses absolute signed world coordinates, nonperiodic source and exact greedy coverage',()=>{
+  // The former periodic test used moduli dividing 16, which masked a
+  // missing world-Z origin. Nonperiodic geology catches it directly.
+  const mod=(a,n)=>(a%n+n)%n;
+  const terrain={
+    rockSpan:(x,z)=>({minY:70+mod(x*2+z*3,7),maxY:100+mod(x*3+z*5,11)}),
+    rock(x,y,z){const s=this.rockSpan(x,z);return y>=s.minY&&y<=s.maxY&&y!==89+mod(z,3)?
+      y===s.maxY?BLOCK.GRASS:y===s.minY?BLOCK.DEEPSTONE:BLOCK.STONE:0;},
+    vegetationCells:()=>[],treeSample:()=>null,treeRepresentative:()=>false
+  };
+  let faces=0;
+  for(const [cx,cz] of [[-2,1],[2,-3]]){
+    const old=finish(chunkMesh(terrain,cx,cz,4,new Map(),{foliageGrid:16,stepAt:()=>4}));
+    const next=finish(veilreachNativeShell(terrain,cx,cz,old));
+    assert.ok(next);
+    faces+=compareInterior(terrain,cx,cz,next);
+    assert.ok(sameMap(veilreachEdgeFaces(old,cx,cz),veilreachEdgeFaces(next,cx,cz)));
+  }
+  let masks=0;
+  for(let bits=1;bits<65536;bits+=31){
+    const input=[];
+    for(let i=0;i<16;i++)if(bits&(1<<i))input.push([Math.floor(i/4),i%4,Math.floor(i/4)+1,i%4+1]);
+    const unchanged=JSON.stringify(input),out=veilreachShellRectangles(input);
+    let actual=0;
+    for(const [u,v,w,h] of out)for(let x=u;x<w;x++)for(let z=v;z<h;z++){
+      const bit=1<<(x*4+z);assert.equal(actual&bit,0);actual|=bit;
+    }
+    assert.equal(actual,bits);assert.equal(JSON.stringify(input),unchanged);assert.ok(out.length<=input.length);
+    masks++;
+  }
+  assert.equal(masks,2115);
+  console.log(JSON.stringify({signedNonperiodicFaces:faces,exactMaskCovers:masks}));
+});
+
 test('actual native-shell atlas preserves old owners, roots, seams and source interior',async()=>{
   const root=process.env.VEILREACH_SHELL_REFERENCE;
   assert.ok(root,'exact reference checkout required');
@@ -75,7 +109,7 @@ test('actual native-shell atlas preserves old owners, roots, seams and source in
   const old=await import(pathToFileURL(resolve(root,'src/veilreach/distance.mjs')).href);
   const gen=await import(pathToFileURL(resolve(root,'src/veilreach/generation.mjs')).href);
   const bundle=rows=>{const m=new Map();for(const r of rows){const k=r.cx+','+r.cz;if(!m.has(k))m.set(k,[]);m.get(k).push(r);}return m;};
-  let admissions=0,faces=0;
+  let admissions=0,faces=0,coveredAnchors=0;
   const failures=[];
   for(const [x,feet,z] of [[104,184,56],[88,184,88],[24,184,88],[56,120,40]]){
     const terrain=createSkylands(180,VEILREACH_SOURCE_V2),prior=gen.createSkylands(180,gen.VEILREACH_SOURCE_V2);
@@ -102,9 +136,12 @@ test('actual native-shell atlas preserves old owners, roots, seams and source in
     assert.equal(changed.length,stats.nativeShellAccepted??0);
     assert.ok((stats.nativeShellAttempts??0)<=8);
     admissions+=changed.length;
+    if(changed.length)coveredAnchors++;
+    assert.equal((stats.nativeShellRefused??0)+(stats.nativeShellAccepted??0),stats.nativeShellAttempts??0);
     console.log(JSON.stringify({anchor:[x,feet,z],beforeOwners:before.length,afterOwners:after.length,beforeVertices:verts(before),afterVertices:verts(after),beforeMs,afterMs,stats,changed}));
   }
-  assert.ok(admissions>0,'native shell must actually enter the visual bank');
+  assert.ok(admissions>=6,'at least six real native shells must enter the four visual banks');
+  assert.equal(coveredAnchors,4,'native coverage must reach every recorded anchor');
   assert.ok(faces>0);
-  console.log(JSON.stringify({admissions,exactNativeInteriorFaces:faces}));
+  console.log(JSON.stringify({admissions,coveredAnchors,exactNativeInteriorFaces:faces}));
 });
