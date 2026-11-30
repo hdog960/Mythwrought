@@ -109,10 +109,13 @@ export function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=
     // Prefer the native root column of a tree shown in this detail tier.
     // A nearby tree that the tier skips cannot keep that crown grounded.
     const sampleGrid=neighborSampling?.get(Math.floor(x/16)+','+Math.floor(z/16))??foliageGrid;
-    if(stepAt&&width>=4){
+    const rootFocused=Boolean(interiorBaseStep&&width<interiorBaseStep&&
+      x>=x0&&x<x0+16&&z>=z0&&z<z0+16);
+    if(stepAt&&(width>=4||rootFocused)){
       const representative=sampleGrid?terrain.treeSample(x,z,width,sampleGrid):null;
-      const trunk=representative??(width<=8?terrain.treeSample(x,z,width):null);
-      if(trunk&&(!span||trunk.top-span.maxY>=3)){
+      const trunk=representative??(width<=8&&!rootFocused?terrain.treeSample(x,z,width):null)??
+        (rootFocused&&!sampleGrid?terrain.treeSample(x,z,width):null);
+      if(trunk&&(rootFocused||!span||trunk.top-span.maxY>=3)){
         sampleX=trunk.x;
         sampleZ=trunk.z;
         span=terrain.rockSpan(sampleX,sampleZ);
@@ -390,6 +393,39 @@ export function veilreachEdgeFaces(rows,cx,cz){
 }
 function equalFaceMaps(a,b){return a.size===b.size&&[...a].every(([key,count])=>b.get(key)===count);}
 
+// Root contacts are derived from the actual source trunk base and emitted
+// horizontal faces, not from canopy counts or guessed heights.
+export function veilreachRootContacts(terrain,cx,cz,rows){
+  const roots=new Map();
+  for(const {cell:[x,y,z],id,owner} of terrain.vegetationCells(cx,cz)){
+    if(!trunks.has(id)||!owner.startsWith('tree:'))continue;
+    const [rx,rz]=owner.slice(5).split(',').map(Number);
+    if(rx!==x||rz!==z)continue;
+    const old=roots.get(owner);
+    if(!old||y<old.y)roots.set(owner,{x,y,z});
+  }
+  if(!roots.size)return new Map();
+  const visible=new Set(),ground=new Set();
+  for(const {values:v} of rows)for(let i=0;i<v.length;i+=54){
+    const x=v[i],y=v[i+1],z=v[i+2],qx=v[i+9],qy=v[i+10],qz=v[i+11],
+      rx=v[i+18],ry=v[i+19],rz=v[i+20];
+    if(y!==qy||y!==ry)continue;
+    const normal=(qz-z)*(rx-x)-(qx-x)*(rz-z);
+    const tag=v[i+8]-VEILREACH_DISTANCE_OFFSET;
+    if(!(normal<0&&tag===4||normal>0&&tag!==4&&tag!==18))continue;
+    const x0=Math.min(x,qx,rx),x1=Math.max(x,qx,rx),
+      z0=Math.min(z,qz,rz),z1=Math.max(z,qz,rz);
+    for(const [key,p] of roots)if(y===p.y&&p.x>=x0&&p.x<x1&&p.z>=z0&&p.z<z1)
+      (normal<0?visible:ground).add(key);
+  }
+  return new Map([...visible].map(key=>[key,ground.has(key)]));
+}
+function retainsRootContacts(before,after){
+  return [...before].every(([key,grounded])=>after.has(key)&&(!grounded||after.get(key)));
+}
+
+
+
 // Refine already admitted terrain after base contour/coverage selection. Each
 // transaction rebuilds the target and its visible cardinal neighbors, with a
 // single shared target step. Keep the old rows if any owner or budget is lost.
@@ -432,6 +468,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
       if(edits.has(key))continue;
       const previous=bundles.get(key),oldCount=meshVertexCount(previous);
       const edges=veilreachEdgeFaces(previous,cfg.cx,cfg.cz);
+      const roots=veilreachRootContacts(terrain,cfg.cx,cfg.cz,previous);
       for(let step=target;step<cfg.step&&attempts<12;step*=2){
         if(step>=8)continue; // at least one interior sample is required
         attempts++;
@@ -442,6 +479,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
         const keys=new Set(next.map(row=>row.key));
         if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
         if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
+        if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
         const total=count-oldCount+meshVertexCount(next);
         if(total>maxVertices||total>initialCount+localCoverageVertices)continue;
         bundles.set(key,next);
@@ -478,6 +516,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
         if(keys.size!==next.length||bundles.get(k).some(row=>!keys.has(row.key))){
           valid=false;break;
         }
+        if(!retainsRootContacts(veilreachRootContacts(terrain,c.cx,c.cz,bundles.get(k)),
+          veilreachRootContacts(terrain,c.cx,c.cz,next))){valid=false;break;}
         staged.set(k,{rows:next,neighborSteps,neighborSampling,step:width});
       }
       if(!valid)continue;
