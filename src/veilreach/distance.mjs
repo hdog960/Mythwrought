@@ -420,7 +420,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
   }
 }
 
-function* prepareAtlas(terrain,x,z,world,feet){
+// Export the same yielded builder for focused native terrain qualification.
+export function* prepareAtlas(terrain,x,z,world,feet){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const islands=terrain.nearby(x,z,radius)
