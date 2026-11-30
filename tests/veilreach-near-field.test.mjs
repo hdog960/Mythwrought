@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachFlightLead,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 
 test('player-relative detail bands preserve finer steps and signed positions',()=>{
   for(const [cx,cz,expected] of [[0,0,2],[2,0,4],[3,0,8],[5,0,16]]){
@@ -52,4 +52,38 @@ for(const pose of scenarios)test('near-field refinement preserves contour witnes
   assert.equal(vertices%6,0);
   assert.ok(vertices<=36864);
   assert.ok(veilreachAtlasStorageBytes(vertices)<=VEILREACH_DISTANCE_MAX_BYTES);
+});
+
+test('flight lead is visual-only, bounded in 3D and ignores stale frames and teleports',()=>{
+  const p={x:0,z:0,feet:100,at:10};
+  assert.equal(veilreachFlightLead(p,{x:1,z:0,feet:100},60).x,5);
+  const v=veilreachFlightLead(p,{x:4,z:4,feet:104},30);
+  assert.ok(Math.abs(Math.hypot(v.x,v.z,v.feet)-8)<1e-10);
+  assert.equal(veilreachFlightLead(p,{x:9,z:0,feet:100},60),null);
+  assert.equal(veilreachFlightLead(p,{x:1,z:0,feet:100},300),null);
+  assert.equal(veilreachFlightLead(p,{x:1,z:0,feet:100},14),null);
+  assert.equal(veilreachFlightLead(p,p,60),null);
+  assert.equal(veilreachFlightLead(null,p,60),null);
+  assert.deepEqual(veilreachAtlasAnchor(null,{x:15,z:8,feet:104},false,{x:5,z:0,feet:0}),
+    {x:24,z:8,feet:104});
+});
+
+for(const pose of [
+ {x:-1876,z:408,feet:140,owners:442,near:12312,plants:1140},
+ {x:-568,z:-1912,feet:150,owners:557,near:11550,plants:1392}
+])test('signed regional atlas retains near vegetation and geometry at '+pose.x+','+pose.z,()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const g=prepareAtlas(terrain,pose.x,pose.z,undefined,pose.feet);
+  let r;do{r=g.next();}while(!r.done);
+  const rows=r.value;
+  assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
+  assert.ok(rows.length>=pose.owners);
+  const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-pose.x,0,pose.x-(row.cx+1)*16),
+    Math.max(row.cz*16-pose.z,0,pose.z-(row.cz+1)*16))<=32);
+  assert.ok(near.reduce((n,row)=>n+row.values.length/9,0)>=pose.near);
+  let plants=0;
+  for(const row of near)for(let i=8;i<row.values.length;i+=9)
+    if(row.values[i]===516||row.values[i]===530)plants++;
+  assert.ok(plants>=pose.plants);
+  assert.ok(veilreachAtlasStorageBytes(rows.reduce((n,row)=>n+row.values.length/9,0))<=VEILREACH_DISTANCE_MAX_BYTES);
 });
