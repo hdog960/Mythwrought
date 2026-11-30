@@ -29,6 +29,10 @@ function lineageMarker(raw,scope){
  return m;
 }
 function canCarry(raw,oldScope,host){
+ // An attack reservation is generation-bound. Reject before applying the
+ // successor's scope-bound validator to predecessor bytes, which would
+ // otherwise abort the transaction instead of returning a lineage denial.
+ if(typeof raw==='string'&&raw.length<=EXT_BYTES&&JSON.parse(JSON.parse(raw).state).attackPending!=null)return null;
  const old=decode(raw,{...host,scope:oldScope});
  const state=JSON.parse(old.state);
  if(state.healthPending!=null||state.adventure?.pendingTrade!=null||state.divinityPending!=null)return null;
