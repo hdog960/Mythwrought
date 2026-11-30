@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
+import {prepareAtlas,veilreachNearFieldStep,veilreachAtlasAnchor,veilreachAtlasStorageBytes,VEILREACH_DISTANCE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+
+test('player-relative detail bands preserve finer steps and signed positions',()=>{
+  for(const [cx,cz,expected] of [[0,0,2],[2,0,4],[3,0,8],[5,0,16]]){
+    assert.equal(veilreachNearFieldStep(16,32,24,8,8,cx,cz),expected);
+    assert.equal(veilreachNearFieldStep(16,32,24,8-160,8+320,cx-10,cz+20),expected);
+  }
+  assert.equal(veilreachNearFieldStep(2,32,24,8,8,5,0),2);
+  assert.equal(veilreachNearFieldStep(16,0,24,8,8,0,0),16);
+});
+
+test('altitude and lateral drift recenter without cancelling a bounded pending job',()=>{
+  const anchor={x:8,z:8,feet:104};
+  assert.equal(veilreachAtlasAnchor(anchor,{x:8,z:8,feet:128},false),anchor);
+  assert.equal(veilreachAtlasAnchor(anchor,{x:8,z:8,feet:129},false).feet,136);
+  assert.equal(veilreachAtlasAnchor(anchor,{x:8,z:8,feet:152},true),anchor);
+  assert.equal(veilreachAtlasAnchor(anchor,{x:8,z:8,feet:153},true).feet,152);
+  assert.equal(veilreachAtlasAnchor(anchor,{x:32,z:8,feet:104},false),anchor);
+  assert.equal(veilreachAtlasAnchor(anchor,{x:33,z:8,feet:104},false).x,40);
+  assert.deepEqual(veilreachAtlasAnchor(null,{x:-1,z:-17,feet:100}),{x:-8,z:-24,feet:104});
+});
+
+// Exact released seed-180 source survey: the initial whole-island tier change
+// lost the named near owners. The corrected candidate must retain those
+// witnesses, increase near-field vertex representation, and stay bounded.
+// Vertex count is a geometry proxy, not a visual or performance acceptance.
+const scenarios=[
+ {x:56,z:40,feet:120,baselineNear:15576,baselineOwners:188,keys:[
+ 'sky:3,3,4','sky:4,2,5','sky:4,1,4','sky:1,2,2','sky:3,0,4','sky:3,0,3',
+ 'sky:3,4,5','sky:5,2,6','sky:1,1,2','sky:1,3,2','sky:2,0,3','sky:4,0,4',
+ 'sky:3,4,4','sky:2,4,4','sky:5,1,5','sky:5,3,5']},
+ {x:-1876,z:-280,feet:130,baselineNear:9966,baselineOwners:687,keys:[
+ 'sky:-119,-18,0','sky:-119,-19,0','sky:-118,-16,1','sky:-119,-16,1',
+ 'sky:-120,-17,1','sky:-117,-16,1','sky:-119,-20,1']}
+];
+for(const pose of scenarios)test('near-field refinement preserves contour witnesses at '+pose.x+','+pose.z,()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const work=prepareAtlas(terrain,pose.x,pose.z,undefined,pose.feet);
+  let r;do{r=work.next();}while(!r.done);
+  const rows=r.value,keys=new Set(rows.map(row=>row.key));
+  assert.equal(keys.size,rows.length);
+  assert.ok(rows.length>=pose.baselineOwners);
+  for(const key of pose.keys)assert.ok(keys.has(key),key);
+  const near=rows.filter(row=>Math.hypot(Math.max(row.cx*16-pose.x,0,pose.x-(row.cx+1)*16),
+    Math.max(row.cz*16-pose.z,0,pose.z-(row.cz+1)*16))<=32);
+  const nearVertices=near.reduce((n,row)=>n+row.values.length/9,0);
+  assert.ok(nearVertices>pose.baselineNear);
+  const vertices=rows.reduce((n,row)=>n+row.values.length/9,0);
+  assert.equal(vertices%6,0);
+  assert.ok(vertices<=36864);
+  assert.ok(veilreachAtlasStorageBytes(vertices)<=VEILREACH_DISTANCE_MAX_BYTES);
+});
