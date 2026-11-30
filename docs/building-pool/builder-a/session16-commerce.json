@@ -1,0 +1,55 @@
+{
+  "reservation": 7267377269,
+  "sourceBase": "7f0e180373c6bdc2426bc1b9ca8330f161c6fab4",
+  "metrics": [
+    {
+      "id": "r2:market-square:mountain:medium:04",
+      "cells": 6593,
+      "walkable": 981,
+      "rooms": 4,
+      "windows": 25,
+      "doors": 14,
+      "foundation": 1317,
+      "piers": 11
+    },
+    {
+      "id": "r2:jeweler:enchanted-forest:medium:01",
+      "cells": 5762,
+      "walkable": 858,
+      "rooms": 5,
+      "windows": 30,
+      "doors": 14,
+      "foundation": 1152,
+      "piers": 11
+    }
+  ],
+  "isolatedAssertions": 21948,
+  "comparisons": [
+    {
+      "a": "r2:market-square:mountain:medium:04",
+      "b": "r2:market-square:snow:small:03",
+      "max": 0.2426043146880248
+    },
+    {
+      "a": "r2:market-square:mountain:medium:04",
+      "b": "r2:tailor:temperate:medium:04",
+      "max": 0.35537839658657083
+    },
+    {
+      "a": "r2:jeweler:enchanted-forest:medium:01",
+      "b": "r2:market-square:snow:small:03",
+      "max": 0.29865523865819416
+    },
+    {
+      "a": "r2:jeweler:enchanted-forest:medium:01",
+      "b": "r2:tailor:temperate:medium:04",
+      "max": 0.43349062619563833
+    },
+    {
+      "a": "r2:jeweler:enchanted-forest:medium:01",
+      "b": "r2:market-square:mountain:medium:04",
+      "max": 0.3557555141007352
+    }
+  ],
+  "limitations": "Executed transformed V8 source geometry only; original schema, protected205 comparisons, actual producer qualification, paired entrances and visual acceptance pending."
+}
