@@ -1,0 +1,133 @@
+{
+  "sourceParent": "106d93ffb94dcda1d7940eb67de4691e33dbd37b",
+  "assertions": 36599,
+  "retainedVoxelIdentities": 36572,
+  "results": [
+    {
+      "id": "r2:jeweler:desert:large:04",
+      "cells": 16199,
+      "piers": 20,
+      "increment": {
+        "piers": [
+          {
+            "x": 22,
+            "z": 12,
+            "previousDistance": 1
+          }
+        ],
+        "addedCells": 4,
+        "before": {
+          "positions": 3437,
+          "over5": 1,
+          "max": 6,
+          "anchors": 538
+        },
+        "after": {
+          "positions": 3437,
+          "over5": 0,
+          "max": 5,
+          "anchors": 539
+        }
+      },
+      "remainingReachable": 2818
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:medium:03",
+      "cells": 10444,
+      "piers": 16,
+      "increment": {
+        "piers": [
+          {
+            "x": 5,
+            "z": 17,
+            "previousDistance": 2
+          }
+        ],
+        "addedCells": 4,
+        "before": {
+          "positions": 2184,
+          "over5": 1,
+          "max": 6,
+          "anchors": 371
+        },
+        "after": {
+          "positions": 2184,
+          "over5": 0,
+          "max": 5,
+          "anchors": 372
+        }
+      },
+      "remainingReachable": 1750
+    },
+    {
+      "id": "r2:jeweler:snow:medium:04",
+      "cells": 9945,
+      "piers": 12,
+      "increment": {
+        "piers": [
+          {
+            "x": 4,
+            "z": 43,
+            "previousDistance": 1
+          },
+          {
+            "x": 15,
+            "z": 9,
+            "previousDistance": 3
+          }
+        ],
+        "addedCells": 8,
+        "before": {
+          "positions": 2084,
+          "over5": 2,
+          "max": 6,
+          "anchors": 351
+        },
+        "after": {
+          "positions": 2084,
+          "over5": 0,
+          "max": 5,
+          "anchors": 353
+        }
+      },
+      "remainingReachable": 1675
+    }
+  ],
+  "selection": {
+    "residualCoordinates": [
+      [
+        27,
+        12
+      ],
+      [
+        9,
+        17
+      ],
+      [
+        20,
+        9
+      ],
+      [
+        9,
+        43
+      ]
+    ],
+    "nearbyCandidates": [
+      61,
+      61,
+      122
+    ],
+    "eligible": [
+      52,
+      47,
+      102
+    ],
+    "routeSafe": [
+      52,
+      47,
+      102
+    ],
+    "method": "Search already within five-cell roof-path positions that shorten uncovered target distances; no unsafe direct pier; both Frostglass positions applied and tested together."
+  },
+  "execution": "isolated transformed V8; actual new physical clearance and native pending; load not certified"
+}
