@@ -1,66 +1,41 @@
-name: Veilreach repeated atlas and corrected online orbit
+name: Veilreach true close approach evidence
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
 permissions:
   contents: read
 jobs:
-  repeated-atlas:
+  close-approach:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fa9ecae461eacdd906dc3adfaa239a8532af4a60
+          ref: e09a6b934680c7e4729d42719de907c66ef8c980
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exact repeated-atlas regression
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = fa9ecae461eacdd906dc3adfaa239a8532af4a60
-          test "$(git hash-object src/veilreach/distance.mjs)" = 477ff02806c897c98967699b4d4faca22eaad9a3
-          test "$(git hash-object tests/veilreach-surface-band.test.mjs)" = f39de71d8de6964eb552ac7ba29a9e98e4dbfd50
-          mkdir -p artifacts
-          node --check src/veilreach/distance.mjs
-          node --check tests/veilreach-surface-band.test.mjs
-          node --test --test-name-pattern='surface band allowance is independent' tests/veilreach-surface-band.test.mjs | tee artifacts/repeated-atlas-native.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: veilreach-repeated-atlas-native
-          path: artifacts/
-  orbit:
-    needs: repeated-atlas
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: fa9ecae461eacdd906dc3adfaa239a8532af4a60
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Same pinned browser tools as V4
+      - name: Pinned browser tools
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
           npx playwright install chromium
-      - name: Exact corrected online orbit only
+      - name: New continuous close approach only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = fa9ecae461eacdd906dc3adfaa239a8532af4a60
+          test "$(git rev-parse HEAD)" = e09a6b934680c7e4729d42719de907c66ef8c980
           test "$(git hash-object src/veilreach/distance.mjs)" = 477ff02806c897c98967699b4d4faca22eaad9a3
+          test "$(git hash-object tests/veilreach-approach-evidence.mjs)" = 300d775a1bf455c41f3f8493d15e286f564b91c3
+          node --check tests/veilreach-approach-evidence.mjs
           mkdir -p artifacts
           python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
           curl -fsS http://127.0.0.1:4211/src/veilreach/distance.mjs | cmp - src/veilreach/distance.mjs
-          VEILREACH_SOURCE=fa9ecae461eacdd906dc3adfaa239a8532af4a60 VEILREACH_ORBIT_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-orbit node tests/veilreach-approach-evidence.mjs
+          VEILREACH_SOURCE=e09a6b934680c7e4729d42719de907c66ef8c980 VEILREACH_CLOSE_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-close node tests/veilreach-approach-evidence.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-repeated-atlas-corrected-orbit
+          name: veilreach-true-close-approach
           path: artifacts/
