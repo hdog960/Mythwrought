@@ -1,0 +1,146 @@
+{
+  "sourceHead": "df4b6950004c972746e5cae5ab702dfe39873248",
+  "protectedHistory": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "execution": "isolated transformed V8 actual producer and D4 cohorts; native tests authored not executed",
+  "historyCandidates": [
+    "Wintergate original",
+    "Cragthread original",
+    "Briarcleft effective S14",
+    "Sablequill effective S14"
+  ],
+  "historicalCohorts": [
+    {
+      "scope": "original modules 1–12",
+      "perCandidate": 80,
+      "maxima": [
+        0.17964862394637962,
+        0.4768431001890359,
+        0.41315555555555555,
+        0.40383141762452107
+      ]
+    },
+    {
+      "scope": "original modules 13–23",
+      "perCandidate": 31,
+      "maxima": [
+        0.1743295019157088,
+        0.44167542411049393,
+        0.40055452865064695,
+        0.37687756030951297
+      ]
+    },
+    {
+      "scope": "original modules 24–28+legacy",
+      "perCandidate": 35,
+      "maxima": [
+        0.20334832361191504,
+        0.38091988535553434,
+        0.3648854961832061,
+        0.40259529602595295
+      ]
+    },
+    {
+      "scope": "staged waves1–8",
+      "perCandidate": 30,
+      "maxima": [
+        0.17673498741459906,
+        0.2832369942196532,
+        0.24840579710144928,
+        0.2766851824050443
+      ]
+    },
+    {
+      "scope": "staged waves9–15+Ironpass",
+      "perCandidate": 29,
+      "maxima": [
+        0.24623736428304005,
+        0.28906765132533296,
+        0.24152482768321845,
+        0.2714148219441771
+      ]
+    }
+  ],
+  "newSibling": {
+    "pairs": 41,
+    "max": 0.5864513924483171
+  },
+  "effectiveS14Sibling": {
+    "pairs": 45,
+    "max": 0.5310306612486148
+  },
+  "moonvineNew": {
+    "pairs": 2,
+    "scores": [
+      0.584653381025379,
+      0.41628359953252825
+    ]
+  },
+  "totalNewD4": 908,
+  "s14Materials": [
+    {
+      "id": "r2:market-square:snow:large:03",
+      "foundation": 3369,
+      "oak": 8920,
+      "deckWall": 578,
+      "wallOak": 2096,
+      "spans": 2791,
+      "other": 86,
+      "roof": 3369,
+      "roofBoxes": 30321,
+      "pack4": 75,
+      "pack4Boxes": 520,
+      "pack4Review": 11,
+      "pack5": 4,
+      "pack5Checks": 104,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 10,
+      "panels": 44,
+      "atomic": 10
+    },
+    {
+      "id": "r2:tailor:mountain:small:03",
+      "foundation": 924,
+      "oak": 2777,
+      "deckWall": 248,
+      "wallOak": 890,
+      "spans": 676,
+      "other": 39,
+      "roof": 924,
+      "roofBoxes": 8316,
+      "pack4": 37,
+      "pack4Boxes": 319,
+      "pack4Review": 10,
+      "pack5": 3,
+      "pack5Checks": 78,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 5,
+      "panels": 24,
+      "atomic": 5
+    }
+  ],
+  "effectivePierClearance": [
+    {
+      "id": "Briarcleft",
+      "pack4": 904,
+      "pack5": 312,
+      "doorBoxes": 480,
+      "sweeps": 20
+    },
+    {
+      "id": "Sablequill",
+      "pack4": 1152,
+      "pack5": 616,
+      "doorBoxes": 576,
+      "sweeps": 24
+    }
+  ],
+  "totalPierComparisons": 4084,
+  "overlaps": 0,
+  "limitations": [
+    "S15 originals protected history and producers pending",
+    "S15 effective Wintergate and Cragthread require changed-version D4 and actual pier clearance",
+    "No complete cross-pack, final orientation, load, native, browser or live certification; original translated 3B outstanding"
+  ]
+}
