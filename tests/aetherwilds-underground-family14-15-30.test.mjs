@@ -4,7 +4,7 @@ import {createComposedWorld} from '../src/aetherwilds/composed-world.mjs';
 import {architecture14} from '../src/aetherwilds/architecture-fourteen.mjs';
 import {architecture15} from '../src/aetherwilds/architecture-fifteen.mjs';
 import {diagnoseFamily30,familyUnderground30} from '../src/aetherwilds/underground-family-thirty.mjs';
-const specs=[[5,2820,-3400,-46,-3800,0],[0,2820,-696,-65,-3752,1],[2,2820,-2232,-65,-2600,1],[1,2820,-1096,-51,40,0],[3,2821,824,-59,3112,3],[4,2823,-2248,-60,-2984,3],[5,2800,1224,-64,-3416,1],[0,2911,3912,-60,-680,1],[1,2900,3896,-63,856,2],[3,2903,56,-64,2008,3],[4,2900,-712,-63,424,3],[2,2803,3896,-60,3496,3]];
+const specs=[[5,2820,-3400,-46,-3800,0],[0,2820,-696,-65,-3752,1],[2,2820,-2232,-65,-2600,1],[1,2820,-1096,-51,40,0],[3,2821,824,-59,3112,3],[4,2823,-2248,-60,-2984,3],[5,2800,1224,-64,-3416,1],[0,2911,3912,-60,-680,1],[1,2900,3896,-63,856,2],[3,2903,56,-64,2008,3],[4,2900,-712,-63,424,3],[2,2803,3896,-60,3496,3],[1,2702,2376,-65,-2600,1]];
 let checks=0,attempts=0,carved=0,lined=0,positions=0;const found=new Map(),reasons={},worlds=new Map();const ok=(v,m)=>{assert.ok(v,m);checks++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;};
 for(const [b,seed,x,y,z,r] of specs){
  if(!worlds.has(seed))worlds.set(seed,createComposedWorld(createAetherwildsProvider({worldSeed:seed,isolatedCandidate:true}),{expandedMorphology:true}));const w=worlds.get(seed);
