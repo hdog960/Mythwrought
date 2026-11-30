@@ -1,0 +1,25 @@
+import {createCanonicalMushroomRoute} from '../src/age-of-integration/canonical-mushroom-route.mjs';
+import {createReservedCraftPlan} from '../src/age-of-integration/reserved-craft-settlement.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {createGuardedGameplayHost} from '../src/age-of-integration/guarded-gameplay-host.mjs';
+let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player',item='artifice:material:button-mushroom',ration='artifice:consumable:trail-ration',recipe='artifice:recipe:trail-ration';
+function fixture({capacity=32,admitted=true,verify=true,change=()=>{}}={}){
+ const descriptors=[1,2].map(x=>({kind:'planned-fungal-candidate',eligibility:'unverified',instanceKey:'nb1:scene48%3Abutton-mushroom:179:'+x+',10,2:0',sceneId:'scene48:button-mushroom',seed:179,anchor:[x,10,2],generator:'fixture-generator'}));
+ const routes=descriptors.map(d=>createCanonicalMushroomRoute({scope,actorId,descriptor:d,verifyObservation:()=>verify,readObservation(q,raw){
+  const a=JSON.parse(raw),row=a.harvestSources[q.source],request={version:'harvest-activity-v1',world:'w',profile:'p',actor:actorId,attempt:q.attemptId,source:q.source,kind:'foraging',outcome:'harvest-request',cell:d.anchor,expectedRevision:row.revision};
+  const v={generation:'g',inventoryRevision:String(a.inventory.revision),sourcePlacementApproved:true,acquisitionApproved:true,request,host:{...request,authorized:true,generation:'g',generator:d.generator,seed:d.seed,instanceKey:d.instanceKey,revision:row.revision,mounted:true,resident:true,natural:true,placed:false,protected:false,allowed:true,creative:false,depleted:row.depleted,available:true,toolId:'artifice:tool:foragers-sickle',toolEligible:true,obstructed:false,distance:3}};change(v);return v;
+ }}));
+ const initialState=JSON.stringify({health:{healthRevision:'initial'},healthPending:null,adventure:{pendingTrade:null},divinityPending:null,inventory:{revision:0,applied:[],stock:{[item]:0,[ration]:0},capacity:{[item]:capacity,[ration]:10}},harvestSources:admitted?Object.fromEntries(routes.map((r,i)=>[r.source,{instanceKey:descriptors[i].instanceKey,revision:7,depleted:false}])):{},protected:7});
+ const craft=createReservedCraftPlan({scope,knownIds:[item,ration],readInventory:raw=>JSON.parse(raw).inventory,replaceInventory:(raw,a,inventory)=>JSON.stringify({...JSON.parse(raw),inventory}),resolveAttempt(q,raw){return {...scope,actorId,attemptId:q.attemptId,recipeId:recipe,inventoryRevision:JSON.parse(raw).inventory.revision,claim:'ration:'+q.attemptId,stationId:'fixture-station',preparationId:'fixture-prep',stationApproved:true,preparationApproved:true,ingredientsApproved:true,acquisitionApproved:true,elapsedTicks:24};}});
+ const host=createGuardedGameplayHost({base:{scope,initialState,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,validateState:s=>JSON.parse(s).protected===7},lease:()=>true,verifyAllWriters:()=>true,routes:[...routes,{source:recipe,plan:craft}],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}}).host;
+ let raw=gameplayTransition(undefined,{kind:'initialize'},host).next;
+ return {routes,raw:()=>raw,state:()=>JSON.parse(JSON.parse(raw).state),act(q){const s=gameplayTransition(raw,{kind:'commit',request:q},host);if(Object.hasOwn(s,'next'))raw=s.next;return s.result;}};
+}
+const request=(source,attemptId,expectedRevision,sourceRevision='7')=>({actorId,source,attemptId,expectedRevision,sourceRevision,evidence:'controlled'});
+const f=fixture(),q1=request(f.routes[0].source,'one',0),q2=request(f.routes[1].source,'two',1);
+eq(f.act(q1).ok,true);eq(f.state().inventory.stock[item],1);eq(f.state().harvestSources[q1.source].depleted,true);eq(f.state().harvestSources[q2.source].depleted,false);eq(f.act(q1).replayed,true);eq(f.act(request(q1.source,'again',1,'8')).reason,'owner-denied');
+eq(f.act(q2).ok,true);eq(f.state().inventory.stock[item],2);eq(f.state().inventory.revision,2);const saved=f.state().harvestSources;
+eq(f.act(request(recipe,'cook',2,'2')).ok,true);eq(f.state().inventory.stock[item],0);eq(f.state().inventory.stock[ration],1);eq(f.state().inventory.revision,3);eq(f.state().harvestSources,saved);eq(f.state().protected,7);eq(f.act(request(recipe,'cook',2,'2')).replayed,true);
+for(const opt of [{capacity:0},{admitted:false},{verify:false},{change:v=>v.host.resident=false},{change:v=>v.host.natural=false},{change:v=>v.host.protected=true},{change:v=>v.host.placed=true},{change:v=>v.host.toolEligible=false},{change:v=>v.host.distance=7},{change:v=>v.inventoryRevision='99'},{change:v=>v.sourcePlacementApproved=false},{change:v=>v.acquisitionApproved=false}]){const x=fixture(opt),before=x.raw();eq(x.act(request(x.routes[0].source,'a',0)).reason,'owner-denied');eq(x.raw(),before);}
+console.log('AU4 canonical mushroom acquisition and ration assertions:',n);
