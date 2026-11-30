@@ -1,0 +1,81 @@
+{
+  "session": 31,
+  "source": "c0090c9a384f2fc7a5a1ca3b9dfc94f8fcfb90ac",
+  "scope": "Final exact-version coverage dedup across S30 retained cohort and S31 new evidence, six target versions",
+  "blobs": {
+    "session30-2a-historical-cohort1": "d1bb4c145717d5644e5445a6d69f76470cf1a6e6",
+    "session31-2a-historical-cohort1-2a": "d1b196e56465e74d84e94eb80a66ecb2545d6531",
+    "session31-2a-historical-cohort2b": "62adb22f203355ba40709ed2ba95b9e9f55c6681",
+    "session31-2a-historical-cohort3a": "50ca460d8a410f616a0f3137469ab9958a5a4700",
+    "session31-2a-historical-cohort3b": "8971c29fc99b7732608ddf778dc653aa4cc2b21f",
+    "session31-2a-staged-waves02-03": "c0d0d07c96ce5b342364738fe2d4eaddf6cceb8b",
+    "session31-2a-staged-waves04-05": "a9cce7e43baceca057d07e2827c4b2d59a682428",
+    "session31-2a-staged-waves06-07": "1958af03991fb75c8eda06c0d5630384ebbb3e01",
+    "session31-2a-wave01-pr239": "80a42f9d4f37f493cf3c8346bc718454bfafa69f"
+  },
+  "summary": [
+    {
+      "target": "r2:general-store:desert:medium:03:7528",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.1768415611269062
+    },
+    {
+      "target": "r2:pet-shop:snow:small:03:3539",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.28335759340126154
+    },
+    {
+      "target": "r2:bakery:snow:medium:02:6860",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.21470978556960257
+    },
+    {
+      "target": "r2:pet-shop:desert:small:04:3485",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.2711699435468172
+    },
+    {
+      "target": "r2:bank:snow:medium:02:7376",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.22645255978589313
+    },
+    {
+      "target": "r2:magic-shop:desert:small:04:3714",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.26794725704053396
+    }
+  ],
+  "newPairs": 1162,
+  "retainedPairs": 152,
+  "limitations": "Occupied geometry D4 comparison coverage only; no release qualification."
+}
