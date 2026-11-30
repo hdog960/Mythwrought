@@ -1,0 +1,66 @@
+# S42 authenticated utility dependency and protected live entry inventory
+Exact main 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f; candidate ddb58da060f42ca682f4ded57e6a3c69cd66c416. Reuse S39 38-path inventory, S41 39 actual loaded module inputs and add S42 lifecycle/projection roots. Unique union 64 paths; 3 appear literally in at least one of three current main cache texts; 61 absent. This is a bounded literal audit, not dynamic import, asset or full offline closure; no service worker modification or offline failure claim. Source vector from S41 and S42, original 38 path inventory from full current tree (not truncated: true). Current main cache blobs: nonblock-stage-assets.json 41d4784c38e4a7a74c7fe4aebcf89fb5c2e23743; sw-m5.js 1decd7574c8ef6671948bf771040650576777419; sw-nonblock-stage.js 9f01cfee92d59652dae2357a2c5454e5a963ae72. Current main src/main.mjs 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf: 0 direct literal references to canonical lifecycle/exclusive host entry names ([]); this does not establish all legacy writer paths retired or rule out indirect mounts. No shared main change authorized. Actual mob transitive closure not included in 41-module S42 controlled harness, must be measured before any offline release. Protected Polish7 and 24/25 original native files unchanged. 
+- src/age-of-ancients/blessing-policy.mjs: not literal in three inspected caches
+- src/age-of-ancients/catalog.mjs: not literal in three inspected caches
+- src/age-of-ancients/complete-catalog.mjs: not literal in three inspected caches
+- src/age-of-ancients/journal.mjs: not literal in three inspected caches
+- src/age-of-ancients/lifecycle.mjs: not literal in three inspected caches
+- src/age-of-ancients/local-interaction.mjs: not literal in three inspected caches
+- src/age-of-ancients/portable-continuity.mjs: not literal in three inspected caches
+- src/age-of-ancients/portable-selection.mjs: not literal in three inspected caches
+- src/age-of-ancients/portable-state.mjs: not literal in three inspected caches
+- src/age-of-ancients/released-shape-geometry.mjs: not literal in three inspected caches
+- src/age-of-ancients/shrine-blueprints-01.mjs: not literal in three inspected caches
+- src/age-of-ancients/shrine-blueprints-02.mjs: not literal in three inspected caches
+- src/age-of-ancients/shrine-blueprints-03.mjs: not literal in three inspected caches
+- src/age-of-ancients/shrine-blueprints-04.mjs: not literal in three inspected caches
+- src/age-of-ancients/shrine-blueprints-05.mjs: not literal in three inspected caches
+- src/age-of-ancients/shrine-support-successors.mjs: not literal in three inspected caches
+- src/age-of-ancients/statue-assets.mjs: not literal in three inspected caches
+- src/age-of-ancients/statue-body-sweep.mjs: not literal in three inspected caches
+- src/age-of-ancients/statue-interaction.mjs: not literal in three inspected caches
+- src/age-of-ancients/statue-meshes.mjs: not literal in three inspected caches
+- src/age-of-ancients/statue-packed.mjs: not literal in three inspected caches
+- src/age-of-ancients/statue-residency.mjs: not literal in three inspected caches
+- src/age-of-discovery/adventure-commit-guard.mjs: not literal in three inspected caches
+- src/age-of-divinity/pending-plans.mjs: not literal in three inspected caches
+- src/age-of-endurance/starter-acquisition.mjs: not literal in three inspected caches
+- src/age-of-integration/ancients-committed-energy-guard.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-ancients-energy.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-ancients-physical-projection.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-ancients-routes.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-exclusive-utilities.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-prepared-water-route.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-resonance-fuel.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-resonance-network.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-utility-field-fence.mjs: not literal in three inspected caches
+- src/age-of-integration/canonical-world-lifecycle.mjs: not literal in three inspected caches
+- src/age-of-integration/exclusive-gameplay-world.mjs: not literal in three inspected caches
+- src/age-of-integration/gameplay-transactions.mjs: not literal in three inspected caches
+- src/age-of-integration/guarded-gameplay-host.mjs: not literal in three inspected caches
+- src/age-of-integration/health-reservation.mjs: not literal in three inspected caches
+- src/age-of-integration/prepared-water-settlement.mjs: not literal in three inspected caches
+- src/age-of-integration/unified-pending-guard.mjs: not literal in three inspected caches
+- src/depth.mjs: nonblock-stage-assets.json, sw-m5.js
+- src/floating-islands/sky-runtime-adapter.mjs: nonblock-stage-assets.json, sw-m5.js
+- src/liquids/core/engine.mjs: not literal in three inspected caches
+- src/liquids/core/owner-handoff.mjs: not literal in three inspected caches
+- src/liquids/core/persistence.mjs: not literal in three inspected caches
+- src/liquids/water/content/prepared-water-stage.mjs: not literal in three inspected caches
+- src/liquids/water/physics/definition.mjs: not literal in three inspected caches
+- src/liquids/water/physics/sources.mjs: not literal in three inspected caches
+- src/resonance/generation24/fuel-continuity.mjs: not literal in three inspected caches
+- src/resonance/generation24/fuel-window.mjs: not literal in three inspected caches
+- src/resonance/generation24/index.mjs: not literal in three inspected caches
+- src/resonance/network36/channel-graph.mjs: not literal in three inspected caches
+- src/resonance/network36/chunk-graph-admission.mjs: not literal in three inspected caches
+- src/resonance/network36/chunk-invalidation.mjs: not literal in three inspected caches
+- src/resonance/network36/graph-allocation.mjs: not literal in three inspected caches
+- src/resonance/network36/network-allocation.mjs: not literal in three inspected caches
+- src/resonance/network36/private-circuit-snapshot.mjs: not literal in three inspected caches
+- src/resonance/network36/starter-circuit.mjs: not literal in three inspected caches
+- src/resonance/network36/storage-allocation.mjs: not literal in three inspected caches
+- src/resonance/network36/wireless-links.mjs: not literal in three inspected caches
+- src/resonance/network36/wireless-spatial-admission.mjs: not literal in three inspected caches
+- src/resonance/network36/wireless-spatial.mjs: not literal in three inspected caches
+- src/world-height.mjs: nonblock-stage-assets.json, sw-m5.js
