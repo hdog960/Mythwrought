@@ -1,4 +1,4 @@
-name: Veilreach isolated surface-error priority trial
+name: Veilreach two-stage spare bank surface trial
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e3248b8cdc9733ebeb889c76ec6508df93e25fd8
+          ref: be5a145cc71d6ca5868b28ed4d8c4e98b508679b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -19,7 +19,7 @@ jobs:
       - name: Affected near-field and seam contracts only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = e3248b8cdc9733ebeb889c76ec6508df93e25fd8
+          test "$(git rev-parse HEAD)" = be5a145cc71d6ca5868b28ed4d8c4e98b508679b
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
           node --test tests/veilreach-near-field.test.mjs tests/veilreach-mixed-seams.test.mjs | tee artifacts/geometry-native.txt
@@ -32,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-error-priority-trial
+          name: veilreach-two-stage-surface-trial
           path: artifacts/
