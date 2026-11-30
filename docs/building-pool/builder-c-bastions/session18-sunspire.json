@@ -1,0 +1,178 @@
+{
+  "sourceHead": "a39d0afb12c675e99427d46da7776472753d00ae",
+  "checks": 16151,
+  "schema": {
+    "valid": true,
+    "voxels": 16183,
+    "uniqueCells": 16183,
+    "rooms": 5
+  },
+  "roof": {
+    "originalId": "r2:jeweler:desert:large:04",
+    "quotaDelta": 0,
+    "piers": [
+      {
+        "x": 11,
+        "z": 52,
+        "previousDistance": 8
+      },
+      {
+        "x": 15,
+        "z": 48,
+        "previousDistance": 8
+      },
+      {
+        "x": 38,
+        "z": 11,
+        "previousDistance": 8
+      },
+      {
+        "x": 69,
+        "z": 47,
+        "previousDistance": 8
+      },
+      {
+        "x": 18,
+        "z": 44,
+        "previousDistance": 7
+      },
+      {
+        "x": 22,
+        "z": 11,
+        "previousDistance": 7
+      },
+      {
+        "x": 48,
+        "z": 11,
+        "previousDistance": 7
+      },
+      {
+        "x": 19,
+        "z": 32,
+        "previousDistance": 6
+      },
+      {
+        "x": 25,
+        "z": 8,
+        "previousDistance": 6
+      },
+      {
+        "x": 33,
+        "z": 12,
+        "previousDistance": 6
+      },
+      {
+        "x": 52,
+        "z": 9,
+        "previousDistance": 6
+      },
+      {
+        "x": 55,
+        "z": 12,
+        "previousDistance": 6
+      },
+      {
+        "x": 61,
+        "z": 12,
+        "previousDistance": 6
+      },
+      {
+        "x": 64,
+        "z": 9,
+        "previousDistance": 6
+      },
+      {
+        "x": 64,
+        "z": 23,
+        "previousDistance": 6
+      },
+      {
+        "x": 64,
+        "z": 33,
+        "previousDistance": 6
+      }
+    ],
+    "addedCells": 64,
+    "priorReachable": 2838,
+    "remainingReachable": 2822,
+    "before": {
+      "positions": 3437,
+      "over5": 192,
+      "max": 8
+    },
+    "after": {
+      "positions": 3437,
+      "over5": 8,
+      "max": 6
+    },
+    "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+    "structuralStrengthQualified": false,
+    "terrainContactQualified": false,
+    "visualQualified": false,
+    "previousStage": {
+      "piers": 8,
+      "after": {
+        "positions": 3437,
+        "over5": 28,
+        "max": 6
+      },
+      "remainingReachable": 2830
+    },
+    "increment": {
+      "piers": [
+        {
+          "x": 25,
+          "z": 8,
+          "previousDistance": 6
+        },
+        {
+          "x": 33,
+          "z": 12,
+          "previousDistance": 6
+        },
+        {
+          "x": 52,
+          "z": 9,
+          "previousDistance": 6
+        },
+        {
+          "x": 55,
+          "z": 12,
+          "previousDistance": 6
+        },
+        {
+          "x": 61,
+          "z": 12,
+          "previousDistance": 6
+        },
+        {
+          "x": 64,
+          "z": 9,
+          "previousDistance": 6
+        },
+        {
+          "x": 64,
+          "z": 23,
+          "previousDistance": 6
+        },
+        {
+          "x": 64,
+          "z": 33,
+          "previousDistance": 6
+        }
+      ],
+      "addedCells": 32,
+      "before": {
+        "positions": 3437,
+        "over5": 28,
+        "max": 6
+      },
+      "after": {
+        "positions": 3437,
+        "over5": 8,
+        "max": 6
+      }
+    }
+  },
+  "limitations": "incremental actual clearance and changed-version D4 separately gated"
+}

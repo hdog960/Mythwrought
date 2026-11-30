@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {getBuilderCSession17RoofSuccessors} from '../src/building-pool/builder-c-bastions/session17-roof-support.mjs';
+import {getBuilderCSession18Sunspire} from '../src/building-pool/builder-c-bastions/session18-sunspire.mjs';
+test('S18 incremental Sunspire support preserves all prior cells and access',()=>{const a=getBuilderCSession17RoofSuccessors()[0],b=getBuilderCSession18Sunspire(),d=b.roofBearingSuccessor,m=new Map(b.voxels.map(v=>[[v.x,v.y,v.z].join(','),v]));for(const v of a.voxels)assert.deepEqual(m.get([v.x,v.y,v.z].join(',')),v);assert.equal(d.increment.before.over5,28);assert.ok(d.after.over5<28);assert.equal(d.remainingReachable,a.roofBearingSuccessor.remainingReachable-d.increment.piers.length);assert.equal(d.quotaDelta,0);});
