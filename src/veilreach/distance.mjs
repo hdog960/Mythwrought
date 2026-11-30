@@ -367,7 +367,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
       return Math.max(minY-feet,0,feet-maxY-1);
     })):0;
     const distance=Math.hypot(horizontal,vertical);
-    const target=distance<=16?2:distance<=48?4:distance<=64?8:16;
+    const horizontalTarget=veilreachNearFieldStep(16,48,16,x,z,cx,cz);
+    const target=Math.max(horizontalTarget,distance<=16?2:distance<=48?4:distance<=64?8:16);
     if(target<cfg.step)candidates.push({key,distance,target});
   }
   candidates.sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key));
@@ -455,7 +456,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
   for(const {island,distance} of islands){
     if(count>=contourBudget)break;
     const tiles=islandChunks(island,x,z).filter(({cx,cz})=>!claimed.has(cx+','+cz));
-    const nearMonument=island.monumental&&distance<(adaptiveSource?Math.max(144,(island.reach??Math.max(island.rx,island.rz))+32):144);
+    const nearMonument=island.monumental&&distance<144;
     const adaptive=adaptiveSource&&(!island.monumental||nearMonument);
     // Large v2 landforms repeatedly exceeded the full-forest tiers before the
     // first useful upload. Start with the successful contour/detail split.
@@ -467,6 +468,9 @@ function* prepareAtlas(terrain,x,z,world,feet){
     const tiers=island.monumental?monumentTiers:
       adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
         distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
+    // Preserve the released contour selection; player-relative detail is
+    // admitted in the independent coverage-preserving refinement below.
+    const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
     for(const tier of tiers){
       const [step,forestSpacing,detailRadius=0,transitionBand=24]=tier;
       // The coarsest contour for the foreground landmass can borrow from
@@ -479,7 +483,10 @@ function* prepareAtlas(terrain,x,z,world,feet){
         const key=cx+','+cz;
         if(claimed.has(key))return claimed.get(key);
         if(edits.has(key))return 1;
-        return veilreachNearFieldStep(step,detailRadius,transitionBand,x,z,cx,cz);
+        if(!detailRadius)return step;
+        const proximity=Math.hypot(cx*16+8-detailX,cz*16+8-detailZ);
+        if(proximity<=detailRadius)return 4;
+        return proximity<=detailRadius+transitionBand?Math.min(8,step):step;
       }:undefined;
       for(const {cx,cz} of tiles){
         const modified=edits.has(cx+','+cz);
@@ -506,7 +513,7 @@ function* prepareAtlas(terrain,x,z,world,feet){
         if(tile.length){
           const key=tileKey(cx,cz);
           group.push(...tile);admitted.push([key,tileStep]);
-          if(adaptiveSource&&!modified&&!exactFallback){
+          if(adaptiveSource&&stepAt&&!modified&&!exactFallback){
             const neighborSteps=new Map(cardinal.map(([dx,dz])=>[
               tileKey(cx+dx,cz+dz),stepAt?.(cx+dx,cz+dz)??tileStep]));
             groupConfigs.set(key,{cx,cz,step:tileStep,foliageGrid,neighborSteps,
@@ -530,8 +537,9 @@ function* prepareAtlas(terrain,x,z,world,feet){
   if(adaptiveSource){
     // Local coverage may have added exact or differently sampled rows to a
     // contour tile. Do not remesh those bundles without separate proof.
-    for(const [key,cfg] of configs){
-      if(rows.some(row=>tileKey(row.cx,row.cz)===key&&!cfg.ownerKeys?.has(row.key)))configs.delete(key);
+    for(const row of rows){
+      const key=tileKey(row.cx,row.cz),cfg=configs.get(key);
+      if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
     yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices);
   }
