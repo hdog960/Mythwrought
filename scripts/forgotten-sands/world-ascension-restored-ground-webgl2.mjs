@@ -19,11 +19,14 @@ import { openDesertGlassScarWitness, prepareDesertGlassScarFlames, surveyDesertG
   from '../../src/manual-biomes/forgotten-sands-glass-scar.mjs';
 import { openLostOasisWitness, surveyLostOasis } from '../../src/manual-biomes/forgotten-sands-lost-oasis.mjs';
 import { openTwinMawSentinelWitness, surveyTwinMawSentinel } from '../../src/manual-biomes/forgotten-sands-twin-maw.mjs';
+import { openLostTempleWitness, surveyLostTemple } from '../../src/manual-biomes/forgotten-sands-lost-temple.mjs';
 
 const swim = process.argv.includes('--lost-oasis-swim');
-const sourceCommit = swim ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
-const source = swim ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
-assert.ok(source, swim ? 'Set UNIFIED_GAME_SOURCE to the pinned Physics P1–P4 release' : 'Set P0_CURRENT_SOURCE');
+const lostTemple = process.argv.includes('--lost-temple');
+const physicsRelease = swim || lostTemple;
+const sourceCommit = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
+const source = physicsRelease ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
+assert.ok(source, physicsRelease ? 'Set UNIFIED_GAME_SOURCE to the pinned Physics P1–P4 release' : 'Set P0_CURRENT_SOURCE');
 const root = resolve(source);
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceCommit);
 const duneField = process.argv.includes('--dune-field');
@@ -38,9 +41,9 @@ const glass = process.argv.includes('--glass-scar');
 const lostOasis = swim || process.argv.includes('--lost-oasis');
 const twinMaw = process.argv.includes('--twin-maw');
 const celestialFamily = spires ? 'singing-spires' : altar ? 'serpent-altars' : null;
-assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass, lostOasis, twinMaw].filter(Boolean).length <= 1,
+assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass, lostOasis, twinMaw, lostTemple].filter(Boolean).length <= 1,
   'Choose one Desert fixture');
-const landform = dunes || fossil || observatory || discoveries || hollow || glass || lostOasis || twinMaw || celestialFamily !== null;
+const landform = dunes || fossil || observatory || discoveries || hollow || glass || lostOasis || twinMaw || lostTemple || celestialFamily !== null;
 const scarSite = { x: 510, z: -75, axis: 'x' };
 const oasisSite = { x: 566, z: 34, turn: 1 };
 const fossilSite = { x: 711, z: -230, axis: 'z' };
@@ -48,6 +51,7 @@ const celestialSite = { x: spires ? 713 : 714, z: -241, axis: 'z', family: celes
 const observatorySite = { x: 700, z: -241 };
 const sunSite = { x: 705, z: -238, axis: 'z' };
 const twinMawSite = { x: 695, z: 141, axis: 'z' };
+const templeSite = { x: 1559, z: 1336, axis: 'x' };
 const discoverySites = [{ x: 693, z: -222, axis: 'x', family: 'exposed-fossil' },
   { x: 714, z: -222, axis: 'z', family: 'buried-fragment' }];
 const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-ground.mjs',
@@ -55,10 +59,13 @@ const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-grou
   '/src/manual-biomes/forgotten-sands-three-moon-observatory.mjs', '/src/manual-biomes/forgotten-sands-small-discoveries.mjs',
   '/src/manual-biomes/forgotten-sands-hollow-sun.mjs', '/src/manual-biomes/forgotten-sands-celestial-forms.mjs',
   '/src/manual-biomes/forgotten-sands-glass-scar.mjs', '/src/manual-biomes/forgotten-sands-lost-oasis.mjs',
-  '/src/manual-biomes/forgotten-sands-twin-maw.mjs']);
+  '/src/manual-biomes/forgotten-sands-twin-maw.mjs', '/src/manual-biomes/forgotten-sands-lost-temple.mjs']);
 const [P, V, { physicalRegionAt }] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs', 'src/world-height.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
-const seed = landform && !dunes && !lostOasis ? 42 : 10301, profile = P.fourRegionProfile(seed, P.M8_MOUNTAIN_GENERATOR);
+const seed = landform && !dunes && !lostOasis && !lostTemple ? 42 : 10301;
+const generator = lostTemple ? (await import(pathToFileURL(resolve(root, 'src/environment-ground.mjs')).href)).VEILREACH_GENERATOR :
+  P.M8_MOUNTAIN_GENERATOR;
+const profile = P.fourRegionProfile(seed, generator);
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const restored = new Restored(seed, profile);
 const baseline = landform ? restored : new P.FourRegionWorld(seed, profile);
@@ -71,6 +78,7 @@ const celestial = celestialFamily ? surveyDesertCelestialForm(restored, celestia
 const scar = glass ? surveyDesertGlassScar(restored, scarSite) : null;
 const oasis = lostOasis ? surveyLostOasis(restored, oasisSite) : null;
 const sentinel = twinMaw ? surveyTwinMawSentinel(restored, twinMawSite) : null;
+const temple = lostTemple ? surveyLostTemple(restored, templeSite) : null;
 let candidate = restored;
 if (dunes) candidate = openDesertDuneWitness(restored, relief);
 if (fossil) candidate = openDesertWorldwyrmWitness(restored, formation);
@@ -81,6 +89,7 @@ if (celestialFamily) candidate = openDesertCelestialFormWitness(restored, celest
 if (glass) candidate = openDesertGlassScarWitness(restored, scar);
 if (lostOasis) candidate = openLostOasisWitness(restored, oasis);
 if (twinMaw) candidate = openTwinMawSentinelWitness(restored, sentinel, physicalRegionAt);
+if (lostTemple) candidate = openLostTempleWitness(restored, temple);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const swimFixtures = [
@@ -156,6 +165,16 @@ function cameraFor(cell) {
   return null;
 }
 const scenes = [];
+if (temple) {
+  const camera = temple.route[13], cell = [1563, 7, 1332];
+  const eye = [camera[0] + .5, camera[1] + 1.55, camera[2] + .5];
+  const [a, b, c] = cell.map((coordinate, axis) => coordinate + .5 - eye[axis]);
+  assert.deepEqual(V.raycast(candidate, eye, [a, b, c], 6)?.hit, cell);
+  const after = candidate.get(...cell);
+  assert.equal(after, 262);
+  scenes.push({ name: 'temple-interior', cell, camera, after,
+    angles: [Math.atan2(a, c), Math.atan2(b, Math.hypot(a, c))] });
+}
 if (sentinel) {
   for (const [index, crest] of sentinel.crests.entries()) {
     const camera = sentinel.routes[index][2];
@@ -300,12 +319,13 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
   "import { openLostOasisWitness, surveyLostOasis } from './manual-biomes/forgotten-sands-lost-oasis.mjs';\n" +
   (twinMaw ? "import { physicalRegionAt as sentinelOwner } from './world-height.mjs';\n" +
     "import { openTwinMawSentinelWitness, surveyTwinMawSentinel } from './manual-biomes/forgotten-sands-twin-maw.mjs';\n" : '') +
+  (lostTemple ? "import { openLostTempleWitness, surveyLostTemple } from './manual-biomes/forgotten-sands-lost-temple.mjs';\n" : '') +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
     if(sandsMode){
       const World=${landform}||sandsMode==='candidate'?createRestoredDesertResearchWorld(FourRegionWorld,sandsTerrainHeight):FourRegionWorld;
-      const world=new World(${seed},sandsProfile(${seed},M8_MOUNTAIN_GENERATOR));
+      const world=new World(${seed},sandsProfile(${seed},${JSON.stringify(generator)}));
       if(${fossil}&&sandsMode==='candidate'){
         storageReadOnly=true;return new Pack2LiveWorld(openDesertWorldwyrmWitness(world,surveyDesertWorldwyrm(world,${JSON.stringify(fossilSite)})));
       }
@@ -335,6 +355,9 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
       ${twinMaw ? `if(sandsMode==='candidate'){
         const plan=surveyTwinMawSentinel(world,${JSON.stringify(twinMawSite)});
         storageReadOnly=true;return new Pack2LiveWorld(openTwinMawSentinelWitness(world,plan,sentinelOwner));
+      }` : ''}
+      ${lostTemple ? `if(sandsMode==='candidate'){
+        storageReadOnly=true;return new Pack2LiveWorld(openLostTempleWitness(world,surveyLostTemple(world,${JSON.stringify(templeSite)})));
       }` : ''}
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75,{radius:${duneRadius}})):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
@@ -370,7 +393,7 @@ const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', duneField ? 'forgott
   fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' :
     discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' :
       'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : swim ? 'lost-oasis-swim' :
-        lostOasis ? 'lost-oasis' : twinMaw ? 'twin-maw' : 'restored-ground')));
+        lostOasis ? 'lost-oasis' : twinMaw ? 'twin-maw' : lostTemple ? 'lost-temple' : 'restored-ground')));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -379,7 +402,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [], diagnostics = new Set();
-  for (const mode of ['baseline', 'candidate']) {
+  for (const mode of temple ? ['candidate'] : ['baseline', 'candidate']) {
     const viewport = swim ? { width: 640, height: 300 } : { width: 844, height: 390 };
     const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -430,6 +453,7 @@ try {
       assert.ok(state.pose.onGround && Math.abs(state.pose.feet - scene.camera[1]) < .12);
       assert.equal(state.error, 0);
       assert.deepEqual(state.worldKeys, []);
+      if (temple) assert.match(state.target, /^BANDED DESERT ROCK/);
       if (lostOasis) assert.ok(state.waterOwners > 0);
       if (glass) {
         const expected = mode === 'candidate' ? scene.flameCount : 0;
@@ -446,7 +470,8 @@ try {
       rows.push({ mode, ...scene, file, sha256: digest(image), ...state });
     }
     if (swim) rows.push({ mode, ...await crossOasis(page, swimFixtures[0].banks, mode) });
-    if (sentinel) rows.push({ mode, ...await crossSentinel(page, sentinel.routes) });
+    if (sentinel) rows.push({ mode, ...await walkDesertPassages(page, sentinel.routes, 'twin-maw-walks') });
+    if (temple) rows.push({ mode, ...await walkDesertPassages(page, [temple.route], 'lost-temple-walks') });
     await context.close();
   }
   assert.deepEqual(errors, []);
@@ -458,32 +483,35 @@ try {
   await new Promise(resolve => server.close(resolve));
 }
 
-async function crossSentinel(page, routes) {
+async function walkDesertPassages(page, routes, name) {
   const readPose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
   const walks = [];
   for (const route of routes) {
     const banks = [route[0], route.at(-1)];
+    const along = banks[0][0] === banks[1][0] ? 'z' : 'x', across = along === 'x' ? 'z' : 'x';
+    const axis = along === 'x' ? 0 : 2, crossAxis = 2 - axis;
     await page.evaluate(start => window.__mythwroughtTest.teleportCave(...start), banks[0]);
     for (const [start, end] of [banks, [...banks].reverse()]) {
-      const sign = Math.sign(end[2] - start[2]);
+      const sign = Math.sign(end[axis] - start[axis]);
       const before = await readPose();
       assert.ok(before.onGround && !before.creative && Math.abs(before.feet - start[1]) < .12);
-      assert.ok(Math.abs(before.x - start[0] - .5) < .1 && Math.abs(before.z - start[2] - .5) < .7);
-      await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), sign > 0 ? 0 : Math.PI);
+      assert.ok(Math.abs(before[across] - start[crossAxis] - .5) < .1 && Math.abs(before[along] - start[axis] - .5) < .7);
+      const yaw = along === 'x' ? sign * Math.PI / 2 : sign > 0 ? 0 : Math.PI;
+      await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), yaw);
       await page.keyboard.down('w');
       let after;
       try {
-        const arrival = await page.waitForFunction(({ end: [x, feet, z], sign }) => {
+        const arrival = await page.waitForFunction(({ end, sign, axis, crossAxis, along, across }) => {
           const pose = window.__mythwroughtTest.m5ObservedPose();
           const canvas = document.querySelector('#scene');
-          if (!pose.onGround || pose.creative || Math.abs(pose.x - x - .5) > .1 || Math.abs(pose.feet - feet) > .12 ||
-              (z + .5 - pose.z) * sign > .12) return false;
+          if (!pose.onGround || pose.creative || Math.abs(pose[across] - end[crossAxis] - .5) > .1 || Math.abs(pose.feet - end[1]) > .12 ||
+              (end[axis] + .5 - pose[along]) * sign > .12) return false;
           return { pose, owners: Number(canvas.dataset.loadedChunks), error: canvas.getContext('webgl2').getError() };
-        }, { end, sign }, { timeout: 45000 });
+        }, { end, sign, axis, crossAxis, along, across }, { timeout: 45000 });
         after = await arrival.jsonValue();
         await arrival.dispose();
       } catch (error) {
-        throw new Error('Twin-Maw passage stopped at ' + JSON.stringify(await readPose()), { cause: error });
+        throw new Error(name + ' stopped at ' + JSON.stringify(await readPose()), { cause: error });
       } finally {
         await page.keyboard.up('w');
       }
@@ -493,7 +521,7 @@ async function crossSentinel(page, routes) {
     }
   }
   assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('-world-'))), []);
-  return { name: 'twin-maw-walks', walks };
+  return { name, walks };
 }
 
 async function crossOasis(page, banks, mode) {
