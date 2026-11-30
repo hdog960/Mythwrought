@@ -11,6 +11,8 @@ const rosterFrostTerritories = new Map([
   [-743, [-26, 8, 17, 'Shattered Spire']],
   [10301, [-22, 10, 17, 'Hollow Glacier']]
 ]);
+const templeTerritories = new Map([[-743, [13, 9]], [10301, [12, 10]]]);
+const crownTerritory = [-5, -2];
 export const landmarkAtlasSeeds = [...territories.keys()];
 
 function surveyTerritory(world, [tx, tz], survey, options = {}) {
@@ -35,7 +37,7 @@ const groundStations = route => route.map(point => {
 });
 
 export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
-  { frostboundRoster = false, expandedAtlas = false } = {}) {
+  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false } = {}) {
   const [desert, frost, forest, peaks, caves] = await Promise.all([
     load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
     load('frostbound', 'frostbound/s9-landmark-tiles.mjs'),
@@ -74,6 +76,28 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     shapes.push({ name: 'Dune field', cells: field.cells });
     duneCells = field.cells.length;
   }
+  const extraPlacements = [], extraRoutes = [], extraCounts = {};
+  if (newLandmarks) {
+    const desertSource = sources.desert.candidate;
+    const tile = templeTerritories.get(current.seed);
+    const { plan, probes } = surveyTerritory(desertSource, tile, desert.surveyDesertDiscoveryTile, { catalog: 'buried' });
+    assert.equal(plan.name, 'Lost Temple');
+    const cells = plan.cells.map(([x, y, z, id]) => [x, y, z, id, desertSource.get(x, y, z)])
+      .filter(([, , , id, previous]) => id !== previous);
+    shapes.push({ ...plan, cells, backing: plan.roof });
+    extraPlacements.push({ name: plan.name, point: plan.origin, tile, probes });
+    extraRoutes.push([plan.name, groundStations(plan.route)]);
+    extraCounts.lostTemple = cells.length;
+    if (current.seed === 10301) {
+      const { family, discovery, probes } = surveyTerritory(sources.mountain.candidate, crownTerritory,
+        peaks.surveyShatteredPeaksDiscoveryTile, { version: 5 });
+      assert.equal(family, 'The Obsidian Crown');
+      shapes.push(discovery);
+      extraPlacements.push({ name: family, point: discovery.origin, tile: crownTerritory, probes });
+      extraRoutes.push([family, groundStations(discovery.route)]);
+      extraCounts.obsidianCrown = discovery.cells.length;
+    }
+  }
   const geometry = compositionFeatureCells(shapes, baseline, current, V, H);
   const walk = forest.inspectWildsLandmarkWalk(sources.enchanted.candidate, circle, { centered: true });
   assert.ok(walk);
@@ -92,22 +116,24 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
   return {
     cuts, targets,
     features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true,
-      ...(frostboundRoster ? { frostboundRoster: true } : {}), ...(expandedAtlas ? { expandedAtlas: true } : {}), cutCount: cuts.size, ...geometry },
+      ...(frostboundRoster ? { frostboundRoster: true } : {}), ...(expandedAtlas ? { expandedAtlas: true } : {}),
+      ...(newLandmarks ? { newLandmarks: true } : {}), cutCount: cuts.size, ...geometry },
     counts: { twinMaw: sentinel.cells.length, frost: ice.cells.length, runestoneCircle: circle.cells.length,
       [expandedAtlas ? 'echoingHall' : 'brokenStair']: stair.cells.length, chamberSourceCells: sourceCells.size,
-      ...(expandedAtlas ? { duneCells } : {}) },
+      ...(expandedAtlas ? { duneCells } : {}), ...extraCounts },
     routes: [portal.route],
     surfaceShapes: [sentinel, ice, circle, stair],
     gameplayCameras: targets.slice(0, 4).map(([, , camera]) => camera),
     chamber: { name: 'Cross-region gallery', cuts, routes: [portal.route] },
     regionalRoutes: [['Twin-Maw Sentinel first passage', groundStations(sentinel.routes[0])],
       ['Twin-Maw Sentinel second passage', groundStations(sentinel.routes[1])], [ice.name, groundStations(ice.route)],
-      [circle.name, forestRoute], [stair.name, stairRoute]],
+      [circle.name, forestRoute], [stair.name, stairRoute], ...extraRoutes],
     placements: [
       { name: sentinel.name, point: sentinel.origin, tile: region.desert, probes: sands.probes },
       { name: ice.name, point: ice.origin, tile: [tx, tz], probes: winter.probes },
       { name: circle.name, point: circle.origin, chunk: region.forest },
       { name: stair.name, point: stair.origin, tile: region.mountain, probes: mountain.probes },
+      ...extraPlacements,
       { name: 'Cross-region gallery', point: [x, feet, z], cells: cuts.size }
     ]
   };

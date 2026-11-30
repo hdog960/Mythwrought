@@ -48,10 +48,11 @@ export function compositionFeatureCells(shapes, baseline, current, V, H) {
   for (const shape of shapes) {
     for (const point of shape.footings ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
     for (const point of shape.backing ?? []) assert.notEqual(baseline.get(...point), V.BLOCK.AIR);
-    for (const [x, y, z, id] of shape.cells) {
+    for (const [x, y, z, id, previous = V.BLOCK.AIR] of shape.cells) {
       const key = V.worldKey(x, y, z);
-      assert.equal(baseline.get(x, y, z), V.BLOCK.AIR, shape.name + ' at ' + key);
+      assert.equal(baseline.get(x, y, z), previous, shape.name + ' at ' + key);
       assert.equal(current.environmentCaves.get(x, y, z), undefined);
+      assert.equal(current.edits.has(key), false);
       assert.equal(additions.has(key), false);
       additions.set(key, id);
       const owner = H.physicalRegionAt(x, y, z);

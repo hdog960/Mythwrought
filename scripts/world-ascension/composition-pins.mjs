@@ -60,3 +60,9 @@ export const expandedAtlasCompositionPins = Object.freeze({
   'shattered-peaks': '9a0c08df644c1f91bbd3b1df8ead051ebf009aed',
   underworld: '42856f74008f1004566b5cfedff42bbefa7f6a06'
 });
+
+export const newLandmarkCompositionPins = Object.freeze({
+  ...expandedAtlasCompositionPins,
+  'forgotten-sands': '0742384ef5877f9187f4e1f6fa1786a4f9fd3d69',
+  'shattered-peaks': '5881239e1567d5589f9150f7fa4c35960eb05f23'
+});
