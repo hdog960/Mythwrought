@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {BLOCK} from '../src/voxel.mjs';
+import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
+import {chunkMesh,veilreachNativeShell,veilreachEdgeFaces,veilreachRootContacts,
+  veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes} from '../src/veilreach/distance.mjs';
+const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
+const verts=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
+const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
+const axes=[[1,2],[0,2],[0,1]];
+// Compare the full interior exposed-face set, not just height statistics.
+// Exclude the deliberate seam collar and its connecting faces.
+function compareInterior(terrain,cx,cz,rows){
+  const x0=cx*16,z0=cz*16;
+  const inside=(x,z)=>x>=x0+1&&x<x0+15&&z>=z0+1&&z<z0+15;
+  const actual=new Map(),expected=new Map();
+  const add=(m,key)=>m.set(key,(m.get(key)??0)+1);
+  for(const {values:v} of rows)for(let i=0;i<v.length;i+=54){
+    if(v[i+8]===516||v[i+8]===530)continue;
+    const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
+    const a=q.map((n,j)=>n-p[j]),b=r.map((n,j)=>n-p[j]);
+    const norm=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const axis=norm.findIndex(n=>n!==0),plane=p[axis],[u,w]=axes[axis];
+    if(axis===0&&(plane<=x0+1||plane>=x0+15)||axis===2&&(plane<=z0+1||plane>=z0+15))continue;
+    for(let j=Math.min(p[u],q[u],r[u]);j<Math.max(p[u],q[u],r[u]);j++)
+      for(let k=Math.min(p[w],q[w],r[w]);k<Math.max(p[w],q[w],r[w]);k++){
+        const pos=[];pos[axis]=plane;pos[u]=j;pos[w]=k;
+        if(!inside(pos[0],pos[2]))continue;
+        add(actual,[axis,Math.sign(norm[axis]),...pos].join(','));
+      }
+  }
+  for(let x=x0+1;x<x0+15;x++)for(let z=z0+1;z<z0+15;z++){
+    const span=terrain.rockSpan(x,z);if(!span)continue;
+    for(let y=span.minY;y<=span.maxY;y++){
+      if(!terrain.rock(x,y,z))continue;
+      for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+        const p=[x,y,z],n=p.slice();n[axis]+=sign;
+        if(axis!==1&&!inside(n[0],n[2]))continue;
+        if(terrain.rock(...n))continue;
+        p[axis]+=Number(sign>0);
+        add(expected,[axis,sign,...p].join(','));
+      }
+    }
+  }
+  assert.ok(expected.size>0);
+  assert.equal(actual.size,expected.size);
+  for(const [key,n] of expected){assert.equal(n,1);assert.equal(actual.get(key),1,key);}
+  return expected.size;
+}
+
+test('native shell exact interior faces on signed split-volume source and bounded rejection',()=>{
+  const terrain={
+    rockSpan:(x,z)=>({minY:75+((x+z)&1),maxY:100+((x*3+z*2)&7)}),
+    rock(x,y,z){const s=this.rockSpan(x,z);return y>=s.minY&&y<=s.maxY&&y!==90?BLOCK.STONE:0;},
+    vegetationCells:()=>[],treeSample:()=>null,treeRepresentative:()=>false
+  };
+  const cx=-2,cz=1,old=finish(chunkMesh(terrain,cx,cz,4,new Map(),{foliageGrid:16,stepAt:()=>4}));
+  const original=JSON.stringify(old),next=finish(veilreachNativeShell(terrain,cx,cz,old));
+  assert.ok(next);
+  const faces=compareInterior(terrain,cx,cz,next);
+  assert.ok(sameMap(veilreachEdgeFaces(old,cx,cz),veilreachEdgeFaces(next,cx,cz)));
+  assert.ok(veilreachTileTopFidelity(terrain,cx,cz,next).error<veilreachTileTopFidelity(terrain,cx,cz,old).error);
+  assert.ok(veilreachTileBottomFidelity(terrain,cx,cz,next).error<veilreachTileBottomFidelity(terrain,cx,cz,old).error);
+  assert.equal(finish(veilreachNativeShell(terrain,cx,cz,old,600)),null);
+  assert.equal(JSON.stringify(old),original);
+  console.log(JSON.stringify({syntheticFaces:faces,oldVertices:verts(old),newVertices:verts(next)}));
+});
+
+test('actual native-shell atlas preserves old owners, roots, seams and source interior',async()=>{
+  const root=process.env.VEILREACH_SHELL_REFERENCE;
+  assert.ok(root,'exact reference checkout required');
+  const {resolve}=await import('node:path'),{pathToFileURL}=await import('node:url');
+  const {execFileSync}=await import('node:child_process');
+  assert.equal(execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),'e09a6b934680c7e4729d42719de907c66ef8c980');
+  const old=await import(pathToFileURL(resolve(root,'src/veilreach/distance.mjs')).href);
+  const gen=await import(pathToFileURL(resolve(root,'src/veilreach/generation.mjs')).href);
+  const bundle=rows=>{const m=new Map();for(const r of rows){const k=r.cx+','+r.cz;if(!m.has(k))m.set(k,[]);m.get(k).push(r);}return m;};
+  let admissions=0,faces=0;
+  const failures=[];
+  for(const [x,feet,z] of [[104,184,56],[88,184,88],[24,184,88],[56,120,40]]){
+    const terrain=createSkylands(180,VEILREACH_SOURCE_V2),prior=gen.createSkylands(180,gen.VEILREACH_SOURCE_V2);
+    const priorStats={},stats={};
+    const start=performance.now(),before=finish(old.prepareAtlas(prior,x,z,undefined,feet,priorStats)),beforeMs=performance.now()-start;
+    const now=performance.now(),after=finish(prepareAtlas(terrain,x,z,undefined,feet,stats)),afterMs=performance.now()-now;
+    const a=bundle(before),b=bundle(after),keys=new Set(after.map(r=>r.key)),changed=[];
+    assert.equal(keys.size,after.length);
+    for(const r of before)assert.ok(keys.has(r.key),r.key);
+    assert.ok(verts(after)<=36864&&veilreachAtlasStorageBytes(verts(after))<=884736);
+    for(const [key,previous] of a){
+      const next=b.get(key);
+      if(JSON.stringify(previous)===JSON.stringify(next))continue;
+      const [cx,cz]=key.split(',').map(Number);
+      assert.ok(sameMap(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(next,cx,cz)),key+' exterior');
+      const roots=veilreachRootContacts(terrain,cx,cz,next);
+      for(const [k,v] of veilreachRootContacts(terrain,cx,cz,previous))assert.ok(roots.has(k)&&(!v||roots.get(k)),k);
+      const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,next);
+      const bottom=veilreachTileBottomFidelity(terrain,cx,cz,previous),d=veilreachTileBottomFidelity(terrain,cx,cz,next);
+      for(const metric of ['missing','phantom','severe','error']){assert.ok(t[metric]<=top[metric],key+' top '+metric);assert.ok(d[metric]<=bottom[metric],key+' bottom '+metric);}
+      const f=compareInterior(terrain,cx,cz,next);faces+=f;
+      changed.push({key,faces:f,verticesBefore:verts(previous),verticesAfter:verts(next),topBefore:top.error,topAfter:t.error,bottomBefore:bottom.error,bottomAfter:d.error});
+    }
+    assert.equal(changed.length,stats.nativeShellAccepted??0);
+    assert.ok((stats.nativeShellAttempts??0)<=8);
+    admissions+=changed.length;
+    console.log(JSON.stringify({anchor:[x,feet,z],beforeOwners:before.length,afterOwners:after.length,beforeVertices:verts(before),afterVertices:verts(after),beforeMs,afterMs,stats,changed}));
+  }
+  assert.ok(admissions>0,'native shell must actually enter the visual bank');
+  assert.ok(faces>0);
+  console.log(JSON.stringify({admissions,exactNativeInteriorFaces:faces}));
+});
