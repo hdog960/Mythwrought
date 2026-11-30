@@ -714,14 +714,19 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
     // A wider transition band breaks up oversized terraces beyond the landing.
     const monumentTiers=nearMonument?[[16,48,28],[16,32,22],[16,40,22],[16,48,22,12],[16,48,16],[16,48]]:
       [[8,12],[16,24],[16,32],[16,48]];
-    const tiers=island.monumental?monumentTiers:
+    const historicalTiers=island.monumental?monumentTiers:
       adaptive&&distance<160?(fullForest?[[4,0],[8,0,72],[16,0,56],[16,0,32],[16,0],...nearTiers]:nearTiers):
         distance<160?[[4,0],[8,0],[16,0]]:[[8,0],[16,0]];
-    // Preserve the released contour selection; player-relative detail is
-    // admitted in the independent coverage-preserving refinement below.
+    // Try allocating contour detail around the flight anchor before spending
+    // work on whole-island fallback tiers. Preserve the historical alternatives.
+    // Only activate for the nearby ordinary V2 landmass; monumental and legacy
+    // islands retain their existing selection. All tiles in a tier share one
+    // step/foliage function, including neighboring samples.
+    const foreground=adaptiveSource&&!island.monumental&&distance<96&&Number.isFinite(feet)&&Math.abs(feet-island.y)<112;
+    const tiers=foreground?[[16,16,32,32,true],[16,24,24,32,true],...historicalTiers]:historicalTiers;
     const detailX=(x+island.x)/2,detailZ=(z+island.z)/2;
     for(const tier of tiers){
-      const [step,forestSpacing,detailRadius=0,transitionBand=24]=tier;
+      const [step,forestSpacing,detailRadius=0,transitionBand=24,playerTier=false]=tier;
       // The coarsest contour for the foreground landmass can borrow from
       // the reserve. Never drop the whole island to protect secondary detail.
       const minimumMonument=island===nearbyMonument&&tier===tiers.at(-1);
@@ -733,6 +738,10 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
         if(claimed.has(key))return claimed.get(key);
         if(edits.has(key))return 1;
         if(!detailRadius)return step;
+        if(playerTier){
+          const proximity=Math.hypot(Math.max(cx*16-x,0,x-(cx+1)*16),Math.max(cz*16-z,0,z-(cz+1)*16));
+          return proximity<=16?2:proximity<=detailRadius?4:proximity<=detailRadius+transitionBand?8:16;
+        }
         const proximity=Math.hypot(cx*16+8-detailX,cz*16+8-detailZ);
         if(proximity<=detailRadius)return 4;
         return proximity<=detailRadius+transitionBand?Math.min(8,step):step;
@@ -771,6 +780,10 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
         }
       }
       if(count+groupCount>budget)continue;
+      if(playerTier){
+        stats.playerContourTiers=(stats.playerContourTiers??0)+1;
+        stats.playerContourVertices=(stats.playerContourVertices??0)+groupCount;
+      }
       for(const [key,tileStep] of admitted)claimed.set(key,tileStep);
       for(const [key,cfg] of groupConfigs)configs.set(key,cfg);
       rows.push(...group);count+=groupCount;
