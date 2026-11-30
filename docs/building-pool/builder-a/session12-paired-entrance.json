@@ -1,0 +1,206 @@
+{
+  "candidateHead": "6d2790c3bb9e5c50d55006089cedd1fe15243c56",
+  "playerMain": "e237994d21538461584ce29cffd3ba770f8c71a4",
+  "playerSourceBlob": "71f7fe1fe96dd6f28d0d3671e718834fd4789284",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ]
+  ],
+  "results": [
+    {
+      "id": "r2:market-square:mountain:large:03",
+      "body": {
+        "radius": 0.28,
+        "height": 1.78
+      },
+      "normal": [
+        -1,
+        0
+      ],
+      "center": [
+        4.5,
+        2,
+        17
+      ],
+      "sweep": [
+        2.7199999999999998,
+        2,
+        16.72,
+        6.28,
+        3.7800000000000002,
+        17.28
+      ],
+      "leaves": [
+        {
+          "at": [
+            4,
+            2,
+            16
+          ],
+          "symbol": "pack2:020",
+          "rotation": 1
+        },
+        {
+          "at": [
+            4,
+            3,
+            16
+          ],
+          "symbol": "pack2:020",
+          "rotation": 1
+        },
+        {
+          "at": [
+            4,
+            2,
+            17
+          ],
+          "symbol": "pack2:020",
+          "rotation": 3
+        },
+        {
+          "at": [
+            4,
+            3,
+            17
+          ],
+          "symbol": "pack2:020",
+          "rotation": 3
+        }
+      ],
+      "openClear": true,
+      "closedBlocks": true,
+      "largestClosedProjectedGap": 0.11999999999999744,
+      "closedBoxes": 12,
+      "openBoxes": 12,
+      "allVariants": [
+        {
+          "openClear": false,
+          "closedBlocks": true,
+          "largestClosedProjectedGap": 0.14000000000000057,
+          "closedBoxes": 12,
+          "openBoxes": 12
+        },
+        {
+          "openClear": true,
+          "closedBlocks": true,
+          "largestClosedProjectedGap": 0.11999999999999744,
+          "closedBoxes": 12,
+          "openBoxes": 12
+        }
+      ],
+      "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+    },
+    {
+      "id": "r2:tailor:temperate:large:03",
+      "body": {
+        "radius": 0.28,
+        "height": 1.78
+      },
+      "normal": [
+        -1,
+        0
+      ],
+      "center": [
+        4.5,
+        2,
+        32
+      ],
+      "sweep": [
+        2.7199999999999998,
+        2,
+        31.72,
+        6.28,
+        3.7800000000000002,
+        32.28
+      ],
+      "leaves": [
+        {
+          "at": [
+            4,
+            2,
+            31
+          ],
+          "symbol": "pack2:020",
+          "rotation": 1
+        },
+        {
+          "at": [
+            4,
+            3,
+            31
+          ],
+          "symbol": "pack2:020",
+          "rotation": 1
+        },
+        {
+          "at": [
+            4,
+            2,
+            32
+          ],
+          "symbol": "pack2:020",
+          "rotation": 3
+        },
+        {
+          "at": [
+            4,
+            3,
+            32
+          ],
+          "symbol": "pack2:020",
+          "rotation": 3
+        }
+      ],
+      "openClear": true,
+      "closedBlocks": true,
+      "largestClosedProjectedGap": 0.120000000000001,
+      "closedBoxes": 12,
+      "openBoxes": 12,
+      "allVariants": [
+        {
+          "openClear": false,
+          "closedBlocks": true,
+          "largestClosedProjectedGap": 0.14000000000000057,
+          "closedBoxes": 12,
+          "openBoxes": 12
+        },
+        {
+          "openClear": true,
+          "closedBlocks": true,
+          "largestClosedProjectedGap": 0.120000000000001,
+          "closedBoxes": 12,
+          "openBoxes": 12
+        }
+      ],
+      "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+    }
+  ],
+  "limitations": "Closed projected gap diagnostic is not proof of every possible route; continuous straight open body sweep verified against actual static leaf boxes and conservative nearby source occupancy. No live state, swept hinge, threshold change or runtime edit."
+}
