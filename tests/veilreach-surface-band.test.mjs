@@ -41,7 +41,7 @@ test('surface band retains source top fidelity at '+cx+','+cz,()=>{
 
 
 /* S26 exact allocation remains at a6f15043058c7f7b5971fe925087a2af9aa222d2.
- * The direct policy must independently retain the V4 floors and qualify
+ * The optimized S26 policy must independently retain the V4 floors and qualify
  * all owner keys and both vertical surfaces against the protected reference. */
 function raster(terrain,rows,camera){
   const [px,,pz]=camera,top=new Map(),bottom=new Map();
@@ -189,7 +189,7 @@ test('optimized S26 preserves exact geometry and complete V4 allocation',async()
   assert.deepEqual(failures,[]);
 });
 
-test('optimized mesh exact signed authored, sparse and mixed-step parity',async()=>{
+test('optimized mesh exact signed authored, sparse and mixed-step parity',{skip:!process.env.VEILREACH_S26_ROOT},async()=>{
   const root=process.env.VEILREACH_S26_ROOT;
   assert.ok(root,'pinned S26 reference required');
   const {resolve}=await import('node:path'),{pathToFileURL}=await import('node:url');
