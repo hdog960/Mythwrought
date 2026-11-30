@@ -1,0 +1,61 @@
+{
+  "candidateHead": "326fd200598d188e2b77e658fa5226ed68105e64",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ],
+    [
+      "src/block-packs/pack-1/core-masonry.mjs",
+      "d790c7189b139383deb4c218740895c17080d683"
+    ]
+  ],
+  "count": 16187,
+  "results": [
+    {
+      "id": "r2:market-square:temperate:medium:04",
+      "oakCells": 4261,
+      "actualBoxes": 4261,
+      "floorContacts": 1549,
+      "wallContacts": 1130,
+      "deckWallContacts": 306,
+      "deckSpanCells": 1243,
+      "windowOrDoorLintelSpan": 33
+    },
+    {
+      "id": "r2:tailor:mountain:medium:04",
+      "oakCells": 3550,
+      "actualBoxes": 3550,
+      "floorContacts": 1152,
+      "wallContacts": 1208,
+      "deckWallContacts": 330,
+      "deckSpanCells": 822,
+      "windowOrDoorLintelSpan": 38
+    }
+  ],
+  "limitations": "Direct physical box face contact only, no interior deck span, lintel load, doors, cross-pack runtime or native acceptance."
+}
