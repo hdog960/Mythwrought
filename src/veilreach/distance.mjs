@@ -618,6 +618,43 @@ function noFidelityRegression(before,after){
 // collar reconstructs the old solid intervals from its oriented horizontal
 // faces. An ambiguous/non-closed collar rejects the transaction, not terrain.
 // One tile is staged at a time; the original atlas remains the fallback.
+// Exact owner-plane rectangle cover. Two greedy sweeps may repartition
+// partial overlaps that the old collinear passes cannot merge. Keep the
+// smallest exact cover, so this never costs additional triangles.
+// Scratch is at most three 16x16 byte masks, independent of island size.
+export function veilreachShellRectangles(rects){
+  if(rects.length<2)return rects;
+  let minU=Infinity,minV=Infinity,maxU=-Infinity,maxV=-Infinity;
+  for(const [a,b,c,d] of rects){minU=Math.min(minU,a);minV=Math.min(minV,b);maxU=Math.max(maxU,c);maxV=Math.max(maxV,d);}
+  const w=maxU-minU,h=maxV-minV;
+  const baseline=mergeRectangles(mergeRectangles(rects.map(r=>r.slice()),0),1);
+  if(w<=0||h<=0||w>16||h>16)return baseline;
+  const mask=new Uint8Array(w*h);
+  for(const [a,b,c,d] of rects)for(let u=a;u<c;u++)for(let v=b;v<d;v++){
+    const i=(u-minU)*h+v-minV;
+    if(mask[i])return baseline; // never silently erase duplicate input faces
+    mask[i]=1;
+  }
+  function cover(transpose){
+    const cells=mask.slice(),out=[],width=transpose?h:w,height=transpose?w:h;
+    const idx=(a,b)=>transpose?b*h+a:a*h+b;
+    for(let b=0;b<height;b++)for(let a=0;a<width;a++){
+      if(!cells[idx(a,b)])continue;
+      let c=a+1,d=b+1;
+      while(c<width&&cells[idx(c,b)])c++;
+      outer:while(d<height){
+        for(let i=a;i<c;i++)if(!cells[idx(i,d)])break outer;
+        d++;
+      }
+      for(let i=a;i<c;i++)for(let j=b;j<d;j++)cells[idx(i,j)]=0;
+      out.push(transpose?[b+minU,a+minV,d+minU,c+minV]:[a+minU,b+minV,c+minU,d+minV]);
+    }
+    return out;
+  }
+  const a=cover(false),b=cover(true);
+  return a.length<baseline.length&&a.length<=b.length?a:b.length<baseline.length?b:baseline;
+}
+
 export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
   const x0=cx*16,z0=cz*16,H=257,lo=1,hi=15;
   const inside=(x,z)=>x>=lo&&x<hi&&z>=lo&&z<hi;
@@ -725,12 +762,14 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
       const span=terrain.rockSpan(x0+x,z0+z);
       if(!span)continue;
       for(let y=Math.max(0,span.minY);y<=Math.min(256,span.maxY);y++)
-        occupancy[idx(x,z,y)]=terrain.rock(x0+x,y,z);
+        occupancy[idx(x,z,y)]=terrain.rock(x0+x,y,z0+z);
     }
     if(x%3===0)yield;
   }
   const get=(x,z,y)=>y>=0&&y<H?occupancy[idx(x,z,y)]:0;
   let rectangleCount=0;
+  const rockClass=n=>n===BLOCK.STONE||n===BLOCK.DEEPSTONE||
+    n===G.slate||n===G.scree||n===G.gneiss;
   function face(y,axis,positive,plane,rect,id,collar=false){
     const section=runtimeSectionForY(y);
     if(section<=0)return;
@@ -764,9 +803,13 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
           if(section<=0){y++;continue;}
           const end=Math.min(H,runtimeSectionBounds(section).maxY+1);
           let top=y+1;
-          while(top<end&&code(top)===id)top++;
+          // Share one source-derived material across contiguous deep-rock
+          // wall bands, without changing a single exposed cell. Soil, grass,
+          // ores, crystals, collar styles and horizontal faces stay exact.
+          while(top<end&&(code(top)===id||id>0&&rockClass(id)&&rockClass(code(top))))top++;
           const rect=axis===0?[y,pz,top,pz+1]:[px,y,px+1,top];
-          face(y,axis,id>0?positive:!positive,plane,rect,Math.abs(id),id<0);
+          const material=id>0&&rockClass(id)?code(Math.floor((y+top-1)/2)):Math.abs(id);
+          face(y,axis,id>0?positive:!positive,plane,rect,material,id<0);
           y=top;
         }
       }
@@ -776,7 +819,7 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
   }
   // Greedy merge only coplanar, identical material faces inside one owner.
   for(const {section,axis,positive,plane,id,collar,rects} of groups.values()){
-    const merged=mergeRectangles(mergeRectangles(rects,0),1);
+    const merged=veilreachShellRectangles(rects);
     if(vertices+merged.length*6>vertexLimit)return null;
     for(const rect of merged){
       const dst=rowFor(section);
@@ -822,15 +865,20 @@ function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
     if(available<6)continue;
     attempts++;stats.nativeShellAttempts=(stats.nativeShellAttempts??0)+1;
     const next=yield* veilreachNativeShell(terrain,cx,cz,previous,available);
-    if(!next){stats.nativeShellRefused=(stats.nativeShellRefused??0)+1;continue;}
+    if(!next){stats.nativeShellRefused=(stats.nativeShellRefused??0)+1;stats.nativeShellBuildRefused=(stats.nativeShellBuildRefused??0)+1;continue;}
     const keys=new Set(next.map(r=>r.key));
     const t=veilreachTileTopFidelity(terrain,cx,cz,next),b=veilreachTileBottomFidelity(terrain,cx,cz,next);
     const total=count-oldCount+meshVertexCount(next);
-    if(keys.size!==next.length||previous.some(r=>!keys.has(r.key))||total>maxVertices||
-      !equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(next,cx,cz))||
-      !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,next))||
-      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.score+b.score>=top.score+bottom.score){
-      stats.nativeShellRefused=(stats.nativeShellRefused??0)+1;continue;
+    const reject=keys.size!==next.length||previous.some(r=>!keys.has(r.key))?'Owner':
+      total>maxVertices?'Budget':
+      !equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(next,cx,cz))?'Edge':
+      !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,next))?'Root':
+      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)?'Fidelity':
+      t.score+b.score>=top.score+bottom.score?'NoGain':null;
+    if(reject){
+      stats.nativeShellRefused=(stats.nativeShellRefused??0)+1;
+      const reason='nativeShell'+reject+'Refused';stats[reason]=(stats[reason]??0)+1;
+      continue;
     }
     bundles.set(key,next);count=total;changed=true;
     stats.nativeShellAccepted=(stats.nativeShellAccepted??0)+1;
