@@ -1,3 +1,4 @@
+import {hasOverlay16} from './experimental-boundary-sixteen.mjs';
 import {BIOMES} from './provider.mjs';
 import {terrain11} from './dungeon-morphology-eleven.mjs';
 export const FORMS14=Object.freeze([['petal drumlins','wind-cut saddles'],['root terraces','canopy bowls'],['cap ridges','spore kettles'],['mist ravines','eclipse hummocks'],['facet fans','rainbow steps'],['sun dunes','titan mesas']].map(Object.freeze));
@@ -16,7 +17,7 @@ export function cave14(b,k,x,y,z){if(!Number.isInteger(b)||b<0||b>5||![0,1].incl
  switch(b){case 0:return a<24&&d<9&&(c<6||Math.abs(z-x*.5)<6);case 1:return a<24&&d<12&&Math.abs(z-6*Math.sin(x/8))<9;case 2:return a<23&&d<10&&Math.abs(z-8*Math.sin(x/9))<10;case 3:return a<25&&Math.abs(z+x*.5)<6&&d<13;case 4:return (x/24)**2+(z/25)**2+(y/8)**2<1&&!(a>7&&c>7&&a+c>24);case 5:return a<27&&c<8&&d<14;}return false;}
 const mix14=v=>{v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return(v^(v>>>16))>>>0;};
 export function morphologyExperiment14(world,{experimental=false}={}){
- if(experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.expandedMorphology!==true||world.metadata.caveExperiment12||world.metadata.deepAnomalyExperiment||world.metadata.treeExperiment||world.metadata.structureExperiment)throw Error('compatible isolated world required');
+ if(experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.expandedMorphology!==true||hasOverlay16(world.metadata))throw Error('compatible isolated world required');
  const seed=world.metadata.seed,cache=new Map(),surfaceCache=new Map();
  function protectedColumn(x,z){const e=world.entrance(Math.floor(x/256),Math.floor(z/256));if(e&&x>=e.start-1&&x<=e.end+4&&Math.abs(z-e.z)<=3)return true;
  for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,zz=z+dz,i=Math.floor(xx/128),j=Math.floor(zz/128);if((world.deepRoute(i,j)??[]).some(v=>v.x===xx&&v.z===zz)||world.endpointPads(i,j).some(v=>v.x===xx&&v.z===zz))return true;}return false;}

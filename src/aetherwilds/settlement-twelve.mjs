@@ -1,10 +1,11 @@
+import {hasOverlay16} from './experimental-boundary-sixteen.mjs';
 import {guardedTree11,CULTURE_MODELS11} from './settlement-eleven.mjs';
 const k12=(x,y,z)=>[x,y,z].join(',');
 const hash12=(s,i,j)=>{let n=Math.imul(s^Math.imul(i,0x61c88647)^Math.imul(j,0x3c6ef35f),0x85ebca6b);return(n^(n>>>16))>>>0;};
 const cache12=new Map(),plans12=new WeakMap();
 function tree12(b){if(!cache12.has(b)){const a=guardedTree11(b),r=a.route[0].x;cache12.set(b,Object.freeze({...a,cells:Object.freeze(a.cells.filter(v=>!(v.x===r+1&&v.z===0&&(v.y===1||v.y===2))))}));}return cache12.get(b);}
 export function planAdaptiveTree12(world,i,j,{experimental=false}={}){
- if(experimental!==true||world?.metadata?.compositionRevision!==11||![i,j].every(Number.isSafeInteger)||Math.abs(i)>100000||Math.abs(j)>100000)return null;
+ if(experimental!==true||world?.metadata?.compositionRevision!==11||hasOverlay16(world.metadata)||![i,j].every(Number.isSafeInteger)||Math.abs(i)>100000||Math.abs(j)>100000)return null;
  const h=hash12(world.metadata.seed,i,j);if(h%7!==0)return null;const b=(h>>>9)%6,r=[7,8,9,7,8,9][b];
  for(const [ox,oz] of [[0,0],[-32,0],[32,0],[0,-32],[0,32],[-32,-32],[32,32],[-32,32],[32,-32]]){
  const x=i*192+64+ox,z=j*192+64+oz,L=x-r-Math.max(7,5+b),R=x+r+28,F=z-r-Math.max(7,5+b),B=z+r+Math.max(7,5+b);if(world.surface(x,z).biome!=='elderwood')continue;

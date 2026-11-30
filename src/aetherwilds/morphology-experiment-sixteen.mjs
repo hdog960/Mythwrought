@@ -1,3 +1,4 @@
+import {hasOverlay16} from './experimental-boundary-sixteen.mjs';
 import {BIOMES} from './provider.mjs';
 import {terrain11} from './dungeon-morphology-eleven.mjs';
 import {terrain14,cave14} from './morphology-fourteen.mjs';
@@ -5,7 +6,7 @@ import {terrain15,cave15} from './morphology-fifteen.mjs';
 import {terrain16,cave16} from './morphology-sixteen.mjs';
 const mix16=v=>{v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return(v^(v>>>16))>>>0;};
 export function morphologyExperiment16(world,{experimental=false}={}){
- if(experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.expandedMorphology!==true||world.metadata.caveExperiment12||world.metadata.deepAnomalyExperiment||world.metadata.treeExperiment||world.metadata.structureExperiment||world.metadata.morphologyExperiment14||world.metadata.morphologyExperiment16)throw Error('compatible isolated world required');
+ if(experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.expandedMorphology!==true||hasOverlay16(world.metadata))throw Error('compatible isolated world required');
  const seed=world.metadata.seed,cache=new Map(),surfaceCache=new Map();
  function protectedColumn(x,z){const e=world.entrance(Math.floor(x/256),Math.floor(z/256));if(e&&x>=e.start-1&&x<=e.end+4&&Math.abs(z-e.z)<=3)return true;
  for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,zz=z+dz,i=Math.floor(xx/128),j=Math.floor(zz/128);if((world.deepRoute(i,j)??[]).some(v=>v.x===xx&&v.z===zz)||world.endpointPads(i,j).some(v=>v.x===xx&&v.z===zz))return true;}return false;}

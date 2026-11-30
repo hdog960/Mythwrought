@@ -1,3 +1,4 @@
+import {hasOverlay16} from './experimental-boundary-sixteen.mjs';
 import {BIOMES} from './provider.mjs';
 import {skullRuin11,raiderCamp11} from './architecture-eleven.mjs';
 import {architecture12} from './architecture-twelve.mjs';
@@ -31,7 +32,7 @@ function tryStructure13(world,i,j,ox,oz,{experimental=false}={}){
  const plan=Object.freeze({id:'aw:structure13:'+world.metadata.seed+':'+i+':'+j,kind,biome:BIOMES[b],variant,x,y,z,blueprint:a,approaches:Object.freeze(approaches),bounds:Object.freeze({L,R,F,B})});plans13.set(plan,world);return plan;
 }
 export function planStructure13(world,i,j,options={}){
- if(options.experimental!==true||world?.metadata?.compositionRevision!==11||world.metadata.treeExperiment||world.metadata.structureExperiment||world.metadata.deepAnomalyExperiment||world.metadata.caveExperiment12||world.metadata.morphologyExperiment14)return null;
+ if(options.experimental!==true||world?.metadata?.compositionRevision!==11||hasOverlay16(world.metadata))return null;
  if(![i,j].every(Number.isSafeInteger)||Math.abs(i)>100000||Math.abs(j)>100000||mix13(world.metadata.seed,i,j)%5!==0)return null;
  for(const [ox,oz] of [[0,0],[-32,0],[32,0],[0,-32],[0,32],[-32,-32],[32,32],[-32,32],[32,-32]]){const p=tryStructure13(world,i,j,ox,oz,options);if(p)return p;}return null;
 }

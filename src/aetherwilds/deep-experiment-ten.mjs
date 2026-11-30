@@ -1,7 +1,8 @@
+import {hasOverlay16} from './experimental-boundary-sixteen.mjs';
 import {anomaly9} from './anomaly-nine.mjs';
 // Internal experimental natural reader only. Preserves all existing route/support columns.
 export function expandDeepAnomalies10(world,{experimental=false}={}){
- if(experimental!==true||world?.metadata?.expandedMorphology!==true||world.metadata.compositionRevision!==11)throw Error('explicit compatible experimental provider required');
+ if(experimental!==true||world?.metadata?.expandedMorphology!==true||world.metadata.compositionRevision!==11||hasOverlay16(world.metadata))throw Error('explicit compatible experimental provider required');
  const cache=new Map(),seed=world.metadata.seed;
  function site(i,j){
  const k=i+','+j;if(cache.has(k))return cache.get(k);
