@@ -31,7 +31,18 @@ export async function openExclusiveGameplayWorld({locks,indexedDB,ports}={}){
    if(!lock||lock.name!==name||lock.mode!=='exclusive')throw Error('Exclusive writer busy or invalid');
    held=true;
    try{
-    mount=createGuardedGameplayHost({...ports,lease:scope=>held&&!closing&&ports.lease(scope)===true});
+    const lease=scope=>held&&!closing&&ports.lease(scope)===true;
+    if(ports.rosterOwner!==undefined||ports.rosterRoutes!==undefined)throw Error('Roster owner must be constructed inside lock');
+    let roster={};
+    if(ports.makeRosterOwner!==undefined){
+     if(typeof ports.makeRosterOwner!=='function'||typeof ports.makeRosterRoutes!=='function')throw Error('Missing roster owner factory');
+     const owner=ports.makeRosterOwner({scope:ports.base.scope,lease,verifyAllWriters:ports.verifyAllWriters});
+     if(!owner||owner.isCurrent()!==true)throw Error('Roster owner unavailable');
+     const routes=ports.makeRosterRoutes(owner);
+     if(!Array.isArray(routes))throw Error('Invalid roster routes');
+     roster={rosterOwner:owner,rosterRoutes:routes.map(r=>r.source),routes:[...ports.routes,...routes]};
+    }else if(ports.makeRosterRoutes!==undefined)throw Error('Missing roster owner');
+    mount=createGuardedGameplayHost({...ports,...roster,lease});
     tx=await mount.open(indexedDB);
     if(!current())throw Error('Owner lease lost during open');
     const transactions=Object.freeze(Object.fromEntries(methods.map(method=>[method,(...args)=>dispatch(method,args)])));
