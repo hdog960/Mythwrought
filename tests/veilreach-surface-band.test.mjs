@@ -88,7 +88,7 @@ function groups(rows){
   for(const r of rows){const k=r.cx+','+r.cz;if(!m.has(k))m.set(k,[]);m.get(k).push(r);}
   return m;
 }
-test('direct near admission uses original allowance and protects complete V4 allocation',async()=>{
+test('optimized S26 preserves exact geometry and complete V4 allocation',async()=>{
   const fixtures=[
     {anchor:[104,184,56],camera:[106.68356,180.69947,64.31545],floor:189,keys:['sky:1,2,2']},
     {anchor:[88,184,88],camera:[55.24455,180.69947,94.82866],floor:184,keys:['sky:3,2,2','sky:3,2,3','sky:2,2,1','sky:1,0,4']},
@@ -105,6 +105,14 @@ test('direct near admission uses original allowance and protects complete V4 all
     const dist=await import(pathToFileURL(resolve(root,'src/veilreach/distance.mjs')).href);
     const gen=await import(pathToFileURL(resolve(root,'src/veilreach/generation.mjs')).href);
     reference={dist,gen};
+  }
+  const parityRoot=process.env.VEILREACH_S26_ROOT;
+  let parity=null;
+  if(parityRoot){
+    const {resolve}=await import('node:path'),{pathToFileURL}=await import('node:url');
+    const {execFileSync}=await import('node:child_process');
+    assert.equal(execFileSync('git',['-C',parityRoot,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),'a6f15043058c7f7b5971fe925087a2af9aa222d2');
+    parity={dist:await import(pathToFileURL(resolve(parityRoot,'src/veilreach/distance.mjs')).href),gen:await import(pathToFileURL(resolve(parityRoot,'src/veilreach/generation.mjs')).href)};
   }
   const failures=[];
   const check=(ok,message)=>{if(!ok)failures.push(message);};
@@ -125,12 +133,18 @@ test('direct near admission uses original allowance and protects complete V4 all
     check(keys.size>=floor,label+' owner floor');
     for(const key of protectedKeys)check(keys.has(key),label+' protected '+key);
     check((stats.middleAttempts??0)<=10,label+' middle attempts');
-    check((stats.directBandAttempts??0)<=(stats.middleAttempts??0),label+' direct attempts');
-    check((stats.directBandAccepted??0)<=(stats.directBandAttempts??0),label+' accepted attempts');
-    check(stats.surfaceBandAttempts===undefined,label+' no additive pass');
+    check((stats.surfaceBandAttempts??0)<=4,label+' band attempts');
+    check((stats.surfaceBandAccepted??0)<=(stats.surfaceBandAttempts??0),label+' band accepted attempts');
+    let parityMs=null;
+    if(parity){
+      const t=parity.gen.createSkylands(180,parity.gen.VEILREACH_SOURCE_V2),ps={};
+      const start=performance.now(),old=finish(parity.dist.prepareAtlas(t,x,z,undefined,feet,ps));parityMs=performance.now()-start;
+      assert.deepEqual(rows,old,label+' exact S26 atlas rows');
+      assert.deepEqual(stats,ps,label+' exact S26 allocation diagnostics');
+    }
     check(vertices(rows)<=36864&&veilreachAtlasStorageBytes(vertices(rows))<=884736,label+' cap');
-    accepted+=stats.directBandAccepted??0;
-    if(stats.directBandAccepted)check(stats.directBandErrorReduction>0,label+' positive direct gain');
+    accepted+=stats.surfaceBandAccepted??0;
+    if(stats.surfaceBandAccepted)check(stats.surfaceBandErrorReduction>0,label+' positive band gain');
     const lost=[],edgeChanged=[],rootLost=[];
     if(baseline){
       for(const r of baseline.rows)if(!keys.has(r.key))lost.push(r.key);
@@ -168,9 +182,23 @@ test('direct near admission uses original allowance and protects complete V4 all
     console.log(JSON.stringify({anchor,reference:baseline?{owners:baseline.rows.length,vertices:vertices(baseline.rows),
       stats:baseline.stats,ms:baseline.ms,top:baseline.raster.top,bottom:baseline.raster.bottom}:null,
       candidate:{owners:keys.size,vertices:vertices(rows),bytes:veilreachAtlasStorageBytes(vertices(rows)),
-        stats,ms,top:data.top,bottom:data.bottom},lost,edgeChanged,rootLost}));
+        stats,ms,parityMs,top:data.top,bottom:data.bottom},lost,edgeChanged,rootLost}));
   }
-  check(accepted>0,'direct path must be genuinely exercised');
+  check(accepted===10,'exact S26 accepted transactions');
   if(reference)check(nearImproved>0,'at least one actual near/mid top band must improve over V4');
   assert.deepEqual(failures,[]);
+});
+
+test('optimized mesh exact signed authored, sparse and mixed-step parity',async()=>{
+  const root=process.env.VEILREACH_S26_ROOT;
+  assert.ok(root,'pinned S26 reference required');
+  const {resolve}=await import('node:path'),{pathToFileURL}=await import('node:url');
+  const old=await import(pathToFileURL(resolve(root,'src/veilreach/distance.mjs')).href);
+  const gen=await import(pathToFileURL(resolve(root,'src/veilreach/generation.mjs')).href);
+  const a=createSkylands(180,VEILREACH_SOURCE_V2),b=gen.createSkylands(180,gen.VEILREACH_SOURCE_V2);
+  const edits=new Map([['3,2',{cells:new Map([['63,120,40',3],['62,120,40',0]]),columns:new Map([['63,40',[[120,3]]],['62,40',[[120,0]]]])}]]);
+  for(const [cx,cz,step,grid] of [[3,2,1,0],[2,2,4,16],[-118,-18,4,48],[-39,-123,2,16],[4,6,2,48]]){
+    const opt={foliageGrid:grid,stepAt:(x,z)=>x===cx&&z===cz?step:4};
+    assert.deepEqual(finish(chunkMesh(a,cx,cz,step,edits,opt)),finish(old.chunkMesh(b,cx,cz,step,edits,opt)));
+  }
 });
