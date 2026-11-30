@@ -26,7 +26,9 @@ const source = swim ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_S
 assert.ok(source, swim ? 'Set UNIFIED_GAME_SOURCE to the pinned Physics P1–P4 release' : 'Set P0_CURRENT_SOURCE');
 const root = resolve(source);
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceCommit);
-const dunes = process.argv.includes('--dunes');
+const duneField = process.argv.includes('--dune-field');
+const dunes = duneField || process.argv.includes('--dunes');
+const duneRadius = duneField ? 64 : 24;
 const fossil = process.argv.includes('--worldwyrm');
 const observatory = process.argv.includes('--observatory');
 const discoveries = process.argv.includes('--discoveries');
@@ -60,7 +62,7 @@ const seed = landform && !dunes && !lostOasis ? 42 : 10301, profile = P.fourRegi
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
 const restored = new Restored(seed, profile);
 const baseline = landform ? restored : new P.FourRegionWorld(seed, profile);
-const relief = dunes ? surveyDesertDuneRelief(restored, 510, -75) : null;
+const relief = dunes ? surveyDesertDuneRelief(restored, 510, -75, { radius: duneRadius }) : null;
 const formation = fossil ? surveyDesertWorldwyrm(restored, fossilSite) : null;
 const monument = observatory ? surveyThreeMoonObservatory(restored, observatorySite) : null;
 const finds = discoveries ? discoverySites.map(site => surveyDesertDiscovery(restored, site)) : [];
@@ -188,8 +190,9 @@ if (glass) {
   scenes.push({ name: 'culled-flames', cell: farCell, ...far, before: id, after: id, flameCount: 0 });
 }
 if (dunes) {
+  const desiredViews = duneField ? 2 : 1;
   for (const [x, z, bottom, top] of relief.columns) {
-    if (top - bottom < 5) continue;
+    if (top - bottom < 5 || scenes.some(({ cell }) => Math.hypot(x - cell[0], z - cell[2]) < 42)) continue;
     const cell = [x, top, z];
     for (const [dx, dz] of [[-10, -7], [10, 7], [-7, 10], [7, -10], [0, -8], [8, 0]]) {
       const a = x + dx, b = z + dz, feet = Math.max(...baseline._columnPlan(a, b).keys()) + 1;
@@ -198,13 +201,14 @@ if (dunes) {
       const pitch = Math.atan2(top + .9 - feet - 1.55, Math.hypot(dx, dz));
       const hit = V.raycast(candidate, [a + .5, feet + 1.55, b + .5], [-dx, top + .9 - feet - 1.55, -dz], 24);
       if (!hit?.hit.every((value, axis) => value === cell[axis])) continue;
-      scenes.push({ name: 'dune-relief', cell, camera: [a, feet, b], angles: [Math.atan2(-dx, -dz), pitch],
+      const name = duneField ? 'dune-field-' + (scenes.length + 1) : 'dune-relief';
+      scenes.push({ name, cell, camera: [a, feet, b], angles: [Math.atan2(-dx, -dz), pitch],
         before: baseline.get(...cell), after: candidate.get(...cell) });
       break;
     }
-    if (scenes.length) break;
+    if (scenes.length === desiredViews) break;
   }
-  assert.equal(scenes.length, 1, 'No supported original camera can see an added dune crest');
+  assert.equal(scenes.length, desiredViews, 'No supported original camera can see the added dune crests');
 }
 if (fossil) {
   const camera = [695, 9, -243], look = [711, 12, -232];
@@ -332,7 +336,7 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
         const plan=surveyTwinMawSentinel(world,${JSON.stringify(twinMawSite)});
         storageReadOnly=true;return new Pack2LiveWorld(openTwinMawSentinelWitness(world,plan,sentinelOwner));
       }` : ''}
-      const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75)):world;
+      const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75,{radius:${duneRadius}})):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
     }`);
 if (glass) {
@@ -362,7 +366,7 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', dunes ? 'forgotten-sands-dune-relief' :
+const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', duneField ? 'forgotten-sands-dune-field' : dunes ? 'forgotten-sands-dune-relief' :
   fossil ? 'forgotten-sands-worldwyrm' : observatory ? 'forgotten-sands-observatory' :
     discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' :
       'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : swim ? 'lost-oasis-swim' :
