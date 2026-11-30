@@ -15,3 +15,6 @@ Historical ref f54995fd818e805c2c17a7fcf6467f1e862f827b; schema/catalog c109f534
 - r2:temple:mountain:medium:02: 3691 cells; 16 new pairs; source 1ef444752a5fe1823964b9573e03f6b7a73bfbf8
 
 Unresolved: [{"path":"src/building-pool/roadmap-2b/legacy-temples.mjs","error":"TypeError: models.find is not a function"}]
+
+## Corrected legacy export lookup
+The first cohort's export regex missed whitespace around the LEGACY_TEMPLES assignment. Explicitly resolved the actual export and executed only the missing scope: 60/60 comparisons (four new shrine designs vs 15 original inherited temple geometries). Original 180 not repeated. Blobs: c109f5349cc5aa32fac39e029109da837912cb08, 7acbaed0b0ebbedeff80cec0acfa79d4946adfdf, a041465355bc18ed61856715bba4b2861426aef1. Legacy lookup resolved; 236 new comparisons in canonical cohort and no remaining source lookup failures.
