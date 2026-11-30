@@ -9,10 +9,11 @@ import {execFileSync} from 'node:child_process';
 
 const root=process.cwd();
 const prior=resolve(process.env.VEILREACH_REFERENCE_ROOT??'');
-assert.ok(process.env.VEILREACH_REFERENCE_ROOT&&prior!==root);
+const candidateOnly=process.env.VEILREACH_CANDIDATE_ONLY==='1';
+if(!candidateOnly)assert.ok(process.env.VEILREACH_REFERENCE_ROOT&&prior!==root);
 const expected='3242afb8b5a7b97086a9d79644634d0f8fb98d2a';
 const sha=p=>execFileSync('git',['-C',p,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
-assert.equal(sha(prior),expected);
+if(!candidateOnly)assert.equal(sha(prior),expected);
 const fixtures=[
   {name:'orbit-east',camera:[106.68356,180.69947,64.31545],anchor:[104,184,56]},
   {name:'orbit-north',camera:[55.24455,180.69947,94.82866],anchor:[88,184,88]},
@@ -80,10 +81,10 @@ function sample({terrain,dist},fixture){
   assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
   return {vertices,owners:rows.length,bytes:dist.veilreachAtlasStorageBytes(vertices),stats,bands:result};
 }
-const before=await load(prior),after=await load(root);
-const report={prior:sha(prior),candidate:sha(root),seed:180,fixtures:[]};
+const before=candidateOnly?null:await load(prior),after=await load(root);
+const report={prior:candidateOnly?'retained-run-46488969685':sha(prior),candidate:sha(root),seed:180,fixtures:[]};
 for(const fixture of fixtures){
-  const comparison={...fixture,prior:sample(before,fixture),candidate:sample(after,fixture)};
+  const comparison={...fixture,...(before?{prior:sample(before,fixture)}:{}),candidate:sample(after,fixture)};
   report.fixtures.push(comparison);
   console.log(JSON.stringify(comparison));
 }

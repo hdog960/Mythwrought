@@ -479,6 +479,39 @@ export function veilreachMiddleFieldEligible(horizontal,distance,step){
   return horizontal<=80&&distance>64&&distance<=96&&step>=8;
 }
 
+// Score actual native top surfaces inside a tile, excluding proxy vegetation.
+// Missing and phantom columns are counted separately from height errors.
+export function veilreachTileTopFidelity(terrain,cx,cz,rows){
+  const x0=cx*16,z0=cz*16,top=new Int16Array(256);
+  top.fill(-1);
+  for(const {values:v} of rows)for(let i=0;i<v.length;i+=54){
+    if(v[i+8]===516||v[i+8]===530)continue;
+    const y=v[i+1],x=v[i],z=v[i+2];
+    if(v[i+10]!==y||v[i+19]!==y)continue;
+    const ny=(v[i+11]-z)*(v[i+18]-x)-(v[i+9]-x)*(v[i+20]-z);
+    if(ny<=0)continue;
+    let minX=Infinity,minZ=Infinity,maxX=-Infinity,maxZ=-Infinity;
+    for(let j=0;j<6;j++){
+      minX=Math.min(minX,v[i+j*9]);maxX=Math.max(maxX,v[i+j*9]);
+      minZ=Math.min(minZ,v[i+j*9+2]);maxZ=Math.max(maxZ,v[i+j*9+2]);
+    }
+    for(let a=Math.max(x0,minX);a<Math.min(x0+16,maxX);a++)
+      for(let b=Math.max(z0,minZ);b<Math.min(z0+16,maxZ);b++){
+        const index=(a-x0)*16+b-z0;
+        top[index]=Math.max(top[index],y);
+      }
+  }
+  let missing=0,phantom=0,error=0,severe=0;
+  for(let a=0;a<16;a++)for(let b=0;b<16;b++){
+    const native=terrain.rockSpan(x0+a,z0+b)?.maxY,proxy=top[a*16+b];
+    if(native===undefined){if(proxy>=0)phantom++;continue;}
+    if(proxy<0){missing++;continue;}
+    const e=Math.abs(proxy-native-1);
+    error+=e;if(e>=8)severe++;
+  }
+  return {missing,phantom,error,severe,score:error+16*(missing+phantom)};
+}
+
 function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats){
   const bundles=new Map();
   for(const row of rows){
@@ -488,13 +521,16 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   }
   let count=meshVertexCount(rows),attempts=0,changed=false;
   const initialCount=count;
-  const candidates=[];
+  // Phase one retains the original near work allowance and selection order.
+  // Phase two ranks the *remaining* tile configs after near transactions.
+  // It may spend unused bank capacity, not raise the GPU ceiling.
+  const nearCandidates=[];
   for(const [key,cfg] of configs){
     if(cfg.step<=2||!bundles.has(key))continue;
     const {cx,cz}=cfg;
     const horizontal=Math.hypot(Math.max(cx*16-x,0,x-(cx+1)*16),
       Math.max(cz*16-z,0,z-(cz+1)*16));
-    if(horizontal>80)continue;
+    if(horizontal>64)continue;
     const vertical=Number.isFinite(feet)?Math.min(...bundles.get(key).map(row=>{
       const {minY,maxY}=runtimeSectionBounds(row.section);
       return Math.max(minY-feet,0,feet-maxY-1);
@@ -502,19 +538,40 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
     const distance=Math.hypot(horizontal,vertical);
     const horizontalTarget=veilreachNearFieldStep(16,48,16,x,z,cx,cz);
     const target=Math.max(horizontalTarget,distance<=16?2:distance<=48?4:distance<=64?8:16);
-    if(horizontal<=64&&target<cfg.step)candidates.push({key,distance,target,middle:false});
-    else if(Number.isFinite(feet)&&veilreachMiddleFieldEligible(horizontal,distance,cfg.step))
-      candidates.push({key,distance,target:4,middle:true});
+    if(target<cfg.step)nearCandidates.push({key,distance,target});
   }
-  // Spend the original close-range allowance first. A mid-range refinement
-  // may only consume spare attempts/vertices and must preserve all edges.
-  candidates.sort((a,b)=>Number(a.middle)-Number(b.middle)||a.distance-b.distance||a.key.localeCompare(b.key));
+  nearCandidates.sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key));
   let middleAttempts=0;
-  for(const {key,target,middle} of candidates){
-    if(attempts>=12)break;
-    const cfg=configs.get(key);
-    if(!cfg)continue;
-    if(middle&&(middleAttempts>=2||count>=maxVertices-6||count>=initialCount+localCoverageVertices-6))break;
+  for(const middle of [false,true]){
+    const attemptLimit=middle?10:12;
+    const vertexLimit=Math.min(maxVertices,initialCount+(middle?6144:localCoverageVertices));
+    attempts=0;
+    let candidates=nearCandidates;
+    if(middle){
+      candidates=[];
+      if(!Number.isFinite(feet)||count>=vertexLimit-6)continue;
+      for(const [key,cfg] of configs){
+        if(cfg.step<=2||!bundles.has(key)||edits.has(key))continue;
+        const {cx,cz}=cfg;
+        const horizontal=Math.hypot(Math.max(cx*16-x,0,x-(cx+1)*16),
+          Math.max(cz*16-z,0,z-(cz+1)*16));
+        if(horizontal>96)continue;
+        const vertical=Math.min(...bundles.get(key).map(row=>{
+          const {minY,maxY}=runtimeSectionBounds(row.section);
+          return Math.max(minY-feet,0,feet-maxY-1);
+        }));
+        const distance=Math.hypot(horizontal,vertical);
+        if(distance>128)continue;
+        const quality=veilreachTileTopFidelity(terrain,cx,cz,bundles.get(key));
+        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality});
+        yield;
+      }
+      candidates.sort((a,b)=>b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
+    }
+    for(const {key,target} of candidates){
+      if(attempts>=attemptLimit||middle&&count>=vertexLimit-6)break;
+      const cfg=configs.get(key);
+      if(!cfg||target>=cfg.step)continue;
     const affected=cardinal.map(([dx,dz])=>tileKey(cfg.cx+dx,cfg.cz+dz));
     // Exact authored/fallback owners need separate seam proof; do not replace.
     if(middle||affected.some(k=>edits.has(k)||bundles.has(k)&&!configs.has(k))){
@@ -525,9 +582,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       const previous=bundles.get(key),oldCount=meshVertexCount(previous);
       const edges=veilreachEdgeFaces(previous,cfg.cx,cfg.cz);
       const roots=veilreachRootContacts(terrain,cfg.cx,cfg.cz,previous);
-      for(let step=target;step<cfg.step&&attempts<12;step*=2){
+      for(let step=target;step<cfg.step&&attempts<attemptLimit;step*=2){
         if(step>=8)continue; // at least one interior sample is required
-        if(middle&&middleAttempts>=2)break;
         attempts++;
         if(middle){
           middleAttempts++;
@@ -542,8 +598,14 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
         if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
         const total=count-oldCount+meshVertexCount(next);
-        if(total>maxVertices||total>initialCount+localCoverageVertices||middle&&total<=count)continue;
+        if(total>vertexLimit||middle&&total<=count)continue;
         if(middle){
+          const before=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
+          const after=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
+          // Do not trade away coverage or introduce more large deviations.
+          if(after.score>=before.score||after.missing>before.missing||
+            after.phantom>before.phantom||after.severe>before.severe)continue;
+          stats.middleErrorReduction=(stats.middleErrorReduction??0)+before.score-after.score;
           stats.middleAccepted=(stats.middleAccepted??0)+1;
           stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
         }
@@ -556,7 +618,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       continue;
     }
     const visible=affected.filter(k=>bundles.has(k));
-    for(let step=target;step<cfg.step&&attempts<12;step*=2){
+    for(let step=target;step<cfg.step&&attempts<attemptLimit;step*=2){
       attempts++;
       const staged=new Map();
       let valid=true;
@@ -589,7 +651,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       const oldCount=visible.reduce((n,k)=>n+meshVertexCount(bundles.get(k)),0);
       const newCount=[...staged.values()].reduce((n,v)=>n+meshVertexCount(v.rows),0);
       const total=count-oldCount+newCount;
-      if(total>maxVertices||total>initialCount+localCoverageVertices)continue;
+      if(total>vertexLimit)continue;
       for(const [k,v] of staged){
         bundles.set(k,v.rows);
         configs.set(k,{...configs.get(k),step:v.step,neighborSteps:v.neighborSteps,neighborSampling:v.neighborSampling});
@@ -597,6 +659,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       count=total;changed=true;
       break;
     }
+  }
   }
   if(changed){
     rows.length=0;
