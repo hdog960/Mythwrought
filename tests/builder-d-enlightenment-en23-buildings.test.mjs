@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {getEn22Buildings} from '../src/building-pool/builder-d-enlightenment/en23-buildings.mjs';
+import {getEn23Buildings} from '../src/building-pool/builder-d-enlightenment/en23-buildings.mjs';
 function checkBlueprint(bp,assert){
  const dirs=[[1,0],[-1,0],[0,1],[0,-1]],k=(x,y,z)=>[x,y,z].join(','),g=(x,z)=>[x,z].join(',');
  const cells=new Map(bp.voxels.map(v=>[k(v.x,v.y,v.z),v]));assert(cells.size===bp.voxels.length,'duplicate cell');
@@ -17,4 +17,4 @@ function checkBlueprint(bp,assert){
 }
 
 
-test('EN23 original full-deck architecture and clear routes',()=>{const bps=getEn22Buildings();assert.equal(bps.length,2);for(const bp of bps){assert.equal((bp.variation-1+['temperate','desert','snow','enchanted-forest','mountain'].indexOf(bp.biome)+['small','medium','large'].indexOf(bp.size))%4,3);checkBlueprint(bp,(condition,message)=>assert.ok(condition,message));const floor=new Set(bp.voxels.filter(v=>v.kind==='floor').map(v=>v.x+','+v.z));for(const o of bp.openings.filter(o=>o.type==='window'))assert.equal([[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dz])=>!floor.has((o.x+dx)+','+(o.z+dz))).length,1,'ambiguous facade');}});
+test('EN23 original full-deck architecture and clear routes',()=>{const bps=getEn23Buildings();assert.equal(bps.length,2);for(const bp of bps){assert.equal((bp.variation-1+['temperate','desert','snow','enchanted-forest','mountain'].indexOf(bp.biome)+['small','medium','large'].indexOf(bp.size))%4,3);checkBlueprint(bp,(condition,message)=>assert.ok(condition,message));const floor=new Set(bp.voxels.filter(v=>v.kind==='floor').map(v=>v.x+','+v.z));for(const o of bp.openings.filter(o=>o.type==='window'))assert.equal([[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dz])=>!floor.has((o.x+dx)+','+(o.z+dz))).length,1,'ambiguous facade');}});
