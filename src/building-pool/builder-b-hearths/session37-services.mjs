@@ -15,7 +15,7 @@ const specs=[
     "w": 43,
     "h": 21,
     "d": 39,
-    "program": "offset transverse passage, northern tack wing and separate southern feed wing, eastern stall chamber; no animal simulation",
+    "program": "offset transverse passage, northern tack wing and separate southern feed wing, eastern stall chamber; no animal simulation; extended south feed wing and deeper eastern stall hall",
     "wings": [
       {
         "r": [
@@ -40,7 +40,7 @@ const specs=[
           20,
           28,
           33,
-          34
+          37
         ],
         "y": 12
       },
@@ -48,7 +48,7 @@ const specs=[
         "r": [
           30,
           18,
-          38,
+          41,
           26
         ],
         "y": 9
@@ -142,7 +142,7 @@ const specs=[
         "max": [
           33,
           5,
-          34
+          37
         ]
       },
       {
@@ -153,7 +153,7 @@ const specs=[
           19
         ],
         "max": [
-          38,
+          41,
           5,
           26
         ]
@@ -274,12 +274,12 @@ const specs=[
       ],
       [
         24,
-        34,
+        37,
         "south"
       ],
       [
         30,
-        34,
+        37,
         "south"
       ],
       [
@@ -293,7 +293,7 @@ const specs=[
         "north"
       ],
       [
-        38,
+        41,
         21,
         "east"
       ],
@@ -339,6 +339,14 @@ const specs=[
       [
         35,
         24
+      ],
+      [
+        30,
+        35
+      ],
+      [
+        39,
+        23
       ]
     ],
     "fixtures": [
