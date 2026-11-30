@@ -1,0 +1,38 @@
+{
+  "source": "60594b26d7d83301fa1a24fca3677f4b93a3f03b",
+  "modules": 11,
+  "assertions": 10654,
+  "results": [
+    {
+      "id": "r2:market-square:snow:small:03",
+      "oakCells": 1844,
+      "actualBoxes": 1844,
+      "floorContacts": 579,
+      "wallContacts": 660,
+      "deckWallContacts": 183,
+      "deckSpanCells": 396,
+      "windowOrDoorLintelSpan": 26,
+      "pack5Placed": 2,
+      "doorGap": 0.120000000000001
+    },
+    {
+      "id": "r2:tailor:temperate:medium:04",
+      "oakCells": 3212,
+      "actualBoxes": 3212,
+      "floorContacts": 1112,
+      "wallContacts": 948,
+      "deckWallContacts": 262,
+      "deckSpanCells": 850,
+      "windowOrDoorLintelSpan": 40,
+      "pack5Placed": 3,
+      "doorGap": 0.11999999999999744
+    }
+  ],
+  "highquill": {
+    "id": "r2:bookshop:mountain:large:03",
+    "doorGap": 0.11999999999999744,
+    "openClear": true,
+    "closedBlocks": true
+  },
+  "limitations": "Actual transformed V8 producer checks passed; first persistence attempt exceeded tool-call cap after results, this compact summary preserves emitted observations without rerunning. Native ESM, simultaneous five-pack host, synchronized runtime, load and visual acceptance not qualified."
+}
