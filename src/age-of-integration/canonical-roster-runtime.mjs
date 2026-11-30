@@ -40,19 +40,29 @@ export async function openCanonicalRosterRuntime({locks,indexedDB,gl,ports,actor
  const configured=composeDurableSimulationPolicy({ports:movement,world:terrain,readResidency:residency.read,verifyResidency:residency.verify,policy,authorizePolicy});
  const guarded=fenceSimulationCadence({ports:configured,minTickGap,verifyClock});
  const world=await openExclusiveGameplayWorld({locks,indexedDB,ports:guarded});
- let renderer,closed=false,busy=false,witness=null,closing=null,operation=null;
+ let renderer,closed=false,busy=false,witness=null,closing=null;
  const current=()=>!closed&&world.isCurrent()===true;
- function close(){if(closing)return closing;closed=true;witness=null;capture.retire();try{renderer?.dispose();}finally{closing=world.close();}return closing;}
+ function healthy(){try{return current()&&renderer?.isCurrent()===true;}catch{return false;}}
+ function close(){
+  if(closing)return closing;
+  closed=true;witness=null;capture.retire();
+  // Retire the exclusive host synchronously; always drain even if GPU cleanup fails.
+  let draining;try{draining=world.close();}catch(error){draining=Promise.reject(error);}
+  let cleanupFailed=false;
+  try{renderer?.dispose();}catch{cleanupFailed=true;}
+  closing=Promise.resolve(draining).then(()=>cleanupFailed?fail('renderer-dispose'):{ok:true},()=>fail('world-close'));
+  return closing;
+ }
  try{
   capture.attach(world);
   renderer=createCanonicalRosterRenderer({gl,world,terrain,scope,actorId,verifyRetiredWriters:s=>current()&&ports.verifyAllWriters(s)===true,verifyCommittedRevision:f=>current()&&equal(f,witness)});
  }catch(error){await close();throw error;}
  async function run(fn){
   if(busy)return fail('busy');
-  if(!current()){await close();return fail('lease');}
+  if(!healthy()){await close();return fail('lease-or-renderer');}
   busy=true;witness=null;
-  try{operation=Promise.resolve(fn());const result=await operation;return current()?result:fail('lease');}
-  catch{return fail('unavailable');}finally{operation=null;busy=false;if(!current())await close();}
+  try{const result=await fn();return healthy()?result:fail('lease-or-renderer');}
+  catch{return fail('unavailable');}finally{busy=false;if(!healthy())await close();}
  }
  const tx=world.transactions;
  async function refresh(){
@@ -73,7 +83,7 @@ export async function openCanonicalRosterRuntime({locks,indexedDB,gl,ports,actor
   initialize:()=>run(()=>tx.initialize()),
   activateLineage:decision=>run(()=>typeof tx.activateLineage==='function'?tx.activateLineage(decision):fail('lineage-unavailable')),
   commit,attack:()=>run(()=>capture.attack()),recoverAttack:decision=>run(()=>capture.recover(decision)),
-  refresh,render(camera){if(!current()){void close();return {draws:0,actors:0,bytes:0};}return busy||!witness?{draws:0,actors:0,bytes:0}:renderer.render(camera);},
-  inspect:()=>run(()=>tx.snapshot()),stats:()=>renderer.stats(),isCurrent:current,close
+  refresh,render(camera){const blank={draws:0,actors:0,bytes:0};if(!healthy()){void close();return blank;}if(busy||!witness)return blank;try{return renderer.render(camera);}catch{void close();return blank;}},
+  inspect:()=>run(()=>tx.snapshot()),stats:()=>renderer.stats(),isCurrent:healthy,close
  });
 }
