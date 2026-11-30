@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createAetherwildsProvider} from '../src/aetherwilds/provider.mjs';
+import {createComposedWorld} from '../src/aetherwilds/composed-world.mjs';
+import {diagnoseSpine28} from '../src/aetherwilds/natural-spine-twentyeight.mjs';
+import {spineController30} from '../src/aetherwilds/spine-interaction-thirty.mjs';
+const w=createComposedWorld(createAetherwildsProvider({worldSeed:2911,isolatedCandidate:true}),{expandedMorphology:true});
+const make=()=>diagnoseSpine28(w,3912,-60,-680,{experimental:true,kind:'four',rotation:1}).plan;
+const a=make(),b=make();assert.ok(a&&b);assert.notEqual(a,b);assert.equal(a.id,b.id);
+assert.equal(spineController30(w,{...a},{experimental:true}),null);
+assert.equal(spineController30(w,a,{experimental:true,revision:-1}),null);
+const c=spineController30(w,a,{experimental:true,revision:30});assert.ok(c);
+assert.equal(spineController30(w,b,{experimental:true}),null);
+const old=c.snapshot(),next=c.advance(old,{kind:'gate',gate:0,from:a.roomIds[0],to:a.roomIds[1],dimension:'aetherwilds_v1',resident:true,pending:false,expectedRevision:old.revision});
+assert.ok(next);assert.equal(c.close(next),true);assert.equal(spineController30(w,make(),{experimental:true}),null);
