@@ -112,12 +112,22 @@ if (jointProjection) {
   if (jointBrowser) {
     const { walkReleasedInterlayer } = await import('./world-ascension-interlayer-walk-webgl2.mjs');
     const { stations } = jointRoutes.find(({ target }) => target === result.peak.target);
-    readerReport.jointReadOnly.webgl2 = await walkReleasedInterlayer({
-      root, planner, seed, cuts, route: stations, costs: new Map(buckets.map(row => [row.key, row.faces])),
+    const { x, feet, z } = result.peak.player;
+    const peakStation = stations.findIndex(point => point.x === x - .5 && point.feet === feet && point.z === z - .5);
+    assert.ok(peakStation >= 0);
+    const length = 21;
+    const start = Math.max(0, Math.min(peakStation - Math.floor(length / 2), stations.length - length));
+    const route = stations.slice(start, start + length);
+    assert.equal(route.length, length);
+    const walk = await walkReleasedInterlayer({
+      root, planner, seed, cuts, route, costs: new Map(buckets.map(row => [row.key, row.faces])),
       limits: GALLERY_CONSTRUCTION_LIMITS, ownerLimit: projection.limit,
       output: resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-joint-gallery'),
       viewNames: ['gallery-entry', 'gallery-end', 'gallery-return'],
     });
+    assert.ok(walk.ascent.windows > 1 && walk.descent.windows > 1);
+    readerReport.jointReadOnly.webgl2 = { target: result.peak.target, firstStation: start, peakStation,
+      galleryStations: stations.length, ...walk };
   }
 }
 if (process.argv.includes('--engine-windows')) {
