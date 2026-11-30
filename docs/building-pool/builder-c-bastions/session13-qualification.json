@@ -1,0 +1,133 @@
+{
+  "sourceHead": "bceccaaf0fe5bbe33d6c1e18378fcdebb0d66bbf",
+  "incrementHead": "6df732743953655b9b4c162a48154c894bbca4e4",
+  "protectedHistory": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "execution": "separate isolated transformed V8 producer and D4 cohorts; native tests authored not executed",
+  "s12Materials": [
+    {
+      "id": "r2:market-square:temperate:small:03",
+      "foundation": 761,
+      "oak": 2300,
+      "deckWall": 208,
+      "wallOak": 744,
+      "spans": 553,
+      "other": 34,
+      "roof": 761,
+      "roofBoxes": 6849,
+      "pack4": 31,
+      "pack4Boxes": 254,
+      "pack4Review": 7,
+      "pack5": 3,
+      "pack5Checks": 78,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 4,
+      "panels": 20,
+      "atomic": 4
+    },
+    {
+      "id": "r2:jeweler:snow:small:01",
+      "foundation": 796,
+      "oak": 2435,
+      "deckWall": 225,
+      "wallOak": 810,
+      "spans": 571,
+      "other": 33,
+      "roof": 796,
+      "roofBoxes": 7164,
+      "pack4": 29,
+      "pack4Boxes": 247,
+      "pack4Review": 8,
+      "pack5": 3,
+      "pack5Checks": 78,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 5,
+      "panels": 24,
+      "atomic": 5
+    }
+  ],
+  "historyCandidates": [
+    "Thornbrook original",
+    "Frostvein original",
+    "Moonvine S12 eight-pier effective successor"
+  ],
+  "historicalCohorts": [
+    {
+      "scope": "original modules 1–12",
+      "perCandidate": 80,
+      "maxima": [
+        0.39387823747056844,
+        0.4888655093810275,
+        0.37827778717645066
+      ]
+    },
+    {
+      "scope": "original modules 13–23",
+      "perCandidate": 31,
+      "maxima": [
+        0.3537053979871912,
+        0.4077082939731721,
+        0.33939490192964344
+      ]
+    },
+    {
+      "scope": "original modules 24–28 + legacy",
+      "perCandidate": 35,
+      "maxima": [
+        0.36724109084825163,
+        0.3640661938534279,
+        0.3758776143670091
+      ]
+    },
+    {
+      "scope": "staged waves1–8",
+      "perCandidate": 30,
+      "maxima": [
+        0.24311275205907412,
+        0.2874163538436429,
+        0.2625025240627314
+      ]
+    },
+    {
+      "scope": "staged waves9–15+Ironpass",
+      "perCandidate": 29,
+      "maxima": [
+        0.21804102703437034,
+        0.23771598272138228,
+        0.261203234205838
+      ]
+    }
+  ],
+  "s13Sibling": {
+    "pairs": 33,
+    "max": 0.5314232902033271
+  },
+  "moonvineS12EffectiveSibling": {
+    "pairs": 17,
+    "max": 0.4445972177288903
+  },
+  "totalNewD4": 665,
+  "moonvinePierCollision": {
+    "s12Piers": {
+      "pack4": 13792,
+      "pack5": 2496,
+      "doorBoxes": 5376,
+      "sweeps": 224
+    },
+    "s13Increment": {
+      "pack4": 1724,
+      "pack5": 312,
+      "doorBoxes": 672,
+      "sweeps": 28
+    },
+    "total": 24624,
+    "overlaps": 0
+  },
+  "limitations": [
+    "New S13 originals historical and actual producer qualification pending",
+    "Moonvine S13 ninth-pier effective D4 not executed; S12 eight-pier comparisons explicitly distinct",
+    "Pack4 default-preview orientations and Pack5 proposed north variants only; no full cross-pack, dynamic hinge, live, structural load, terrain, native or visual acceptance",
+    "Final one roof position remains at (54,15), adjacent fixture clearance"
+  ]
+}
