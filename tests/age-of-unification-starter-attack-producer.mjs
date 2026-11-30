@@ -1,0 +1,20 @@
+import {createStarterAttackProducer} from '../src/age-of-integration/starter-attack-producer.mjs';
+import {MobEngine} from '../src/mobs/engine.mjs';
+import {serializeRoster} from '../src/mobs/roster-persistence.mjs';
+let n=0;const eq=(a,b)=>{n++;if(!Object.is(a,b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+let revision=1,visible=true,authorized=true,natural=true,active=true;
+const world={volume:()=> 'clear',grounded:()=>true,residentAt:()=>true,revision:()=>revision,lineOfSight:()=>visible};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player';
+const engine=new MobEngine(world,1),g=engine.spawn('goblin',[1,1,1]),z=engine.spawn('zombie',[2,1,1]);
+const bytes=()=>serializeRoster({engine,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});
+let roster=bytes(),event;
+const q={actorId,source:'mob:starter-nonlethal-hit',attemptId:'a',sourceRevision:'r1'};
+const aim=()=>({...scope,actorId,attemptId:q.attemptId,sourceRevision:q.sourceRevision,mode:'survival',playerAlive:true,rosterChecksum:JSON.parse(roster).checksum,hitId:'hit1',eye:[0,1+engine.get(g).species.body.height*.58,1],forward:[1,0,0],worldRevision:revision});
+event=aim();
+const owner={readRoster:()=>roster,verifyContinuity:(s,b)=>b===roster,isCurrent:()=>active};
+const producer=createStarterAttackProducer({scope,owner,world,readAttack:()=>event,verifyAttack:()=>authorized,verifyNatural:()=>natural});
+const hit=producer.resolveHit(q,'{}');eq(hit.mobId,g);eq(hit.amount,8);eq(hit.actorId,actorId);eq(hit.healthBefore,engine.get(g).health);eq(producer.verifyHit(hit,q,'{}'),true);eq(producer.verifyHit({...hit,amount:9},q,'{}'),false);eq(engine.get(g).health,hit.healthBefore);
+for(const [k,v] of [['actorId','other'],['attemptId','other'],['mode','creative'],['playerAlive',false],['rosterChecksum','bad'],['forward',[2,0,0]],['forward',[-1,0,0]],['worldRevision',0],['generation','other']]){event={...aim(),[k]:v};eq(producer.resolveHit(q,'{}'),null);}
+event=aim();visible=false;eq(producer.resolveHit(q,'{}'),null);visible=true;authorized=false;eq(producer.resolveHit(q,'{}'),null);authorized=true;natural=false;eq(producer.resolveHit(q,'{}'),null);natural=true;revision++;eq(producer.resolveHit(q,'{}'),null);event=aim();active=false;eq(producer.resolveHit(q,'{}'),null);active=true;
+engine.damage(g,engine.get(g).health-4);roster=bytes();event=aim();eq(producer.resolveHit(q,'{}'),null);const lethal=producer.resolveHit({...q,source:'mob:starter-lethal-hit'},'{}');eq(lethal.mobId,g);eq(lethal.healthBefore,4);eq(engine.get(g).health,4);eq(engine.get(z).species.id,'zombie');engine.dispose();
+console.log('AU6 real restored attack selection assertions:',n);
