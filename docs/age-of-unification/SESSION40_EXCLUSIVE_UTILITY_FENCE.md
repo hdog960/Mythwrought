@@ -1,0 +1,14 @@
+# UNI S40 — fixed exclusive utilities constructor and utility field fence
+Intake a83f009d633522743bd02cf02ea8f386b7b533c6, checkpoint7280100170/HQ7280100860. Read S39 ledgers. Main9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f and former Shrine0c0df16719590a648734e68881b409b7f41eaac8 observed unchanged. New fixed entry imports actual exclusive world, fixed S39 network/Ancients constructor, original canonical water and standalone fuel constructors. No competing circuit standalone fuel writer; scope and actor checks; actual base/authority supplied by owner. New utility field fence preserves liquidEncoded, resonanceCircuits and resonanceGenerators against unrelated routes; only admitted water, single circuit and specific generator allowed to modify designated field/member, existing upstream guard retained. No new save store. 36 scoped transformed V8 assertions using actual exclusive world/guard/GI2 and original standalone fuel planner, controlled lock and event storage adapters, controlled water/network delta fixtures. Rejected forged fields, cross-generator/circuit writes, duplicate generator routes, upstream denial, lease revocation; genuine fuel inventory debit and replay, lock exclusion and reopen recovery. No actual water or fixed network reexecution in this cohort, full fixed entry not executed; no native browser/Web Locks/IDB, real physical owner or actual blessings. Existing S39 56, S38 52, S37 33, S36 77, S35 103 retained within exact scopes; no inherited suite rerun. Preserve18 workstreams, AU0–AU13 AS0–AS11,1430 Artifice targets,64/64 Ancients paths,24/25 native files,20 shrines/statues/blessings,12742 cells,2 successors,64024 packed bytes,190 pairs,1120 comparisons,12 gates and8 decisions. Physical suppression, live effect/event/owner integration, legacy native closure,38 audited offline paths, Polish7 outstanding. No shared external writes/CI/merge/deploy.
+Exact inherited inputs:
+- src/age-of-integration/exclusive-gameplay-world.mjs f2bf925421af11300a91a67626fa2622caab914e
+- src/age-of-integration/guarded-gameplay-host.mjs 6f2a32ccfa98949cd1102f7b48aa829ce0bd1473
+- src/age-of-integration/gameplay-transactions.mjs 2ad28065550bb87b3fa646205c42126a0fbb3db1
+- src/age-of-integration/health-reservation.mjs b6a3d6b4caa8f7ac8cd3412024a973a3f9be8900
+- src/age-of-integration/unified-pending-guard.mjs 1bad6d6e1804042b584e4a4b42ce89ef90677177
+- src/age-of-integration/canonical-resonance-fuel.mjs 7414b93cdce4d4384daabcd8d6b805c0417018fc
+- src/age-of-discovery/adventure-commit-guard.mjs 6dbb894c828be344bb34e7fe9d4561506269fdd5
+- src/age-of-divinity/pending-plans.mjs 0d67c4c9a79e117a25fc99965aa9d4b4554f9ea6
+- src/resonance/generation24/index.mjs 1baf8e038f8c7206772bbdf00480ad7b732bc101
+- src/resonance/generation24/fuel-window.mjs 5f4294af9358fca76a25179bc7d5c4d0ad574c5d
+- src/resonance/generation24/fuel-continuity.mjs 66fe150d694117d4681d41219544cf44cac40992
