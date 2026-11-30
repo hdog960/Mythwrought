@@ -89,7 +89,7 @@ function* editSnapshot(world,x,z){
 // One proxy column samples one actual physical column. Use every occupied
 // layer and material along that column, so cliffs, undercuts and strata are
 // sourced from voxels. Grid footprints still simplify horizontal detail.
-function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt}={}){
+function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepAt,neighborSampling}={}){
   const x0=cx*16,z0=cz*16;
   const columns=new Map(),owners=new Map();
   const readEdits=edits.get(cx+','+cz);
@@ -101,8 +101,9 @@ function* chunkMesh(terrain,cx,cz,step,edits,{sectionMask=-1,foliageGrid=0,stepA
     let span=terrain.rockSpan(sampleX,sampleZ);
     // Prefer the native root column of a tree shown in this detail tier.
     // A nearby tree that the tier skips cannot keep that crown grounded.
+    const sampleGrid=neighborSampling?.get(Math.floor(x/16)+','+Math.floor(z/16))??foliageGrid;
     if(stepAt&&width>=4){
-      const representative=foliageGrid?terrain.treeSample(x,z,width,foliageGrid):null;
+      const representative=sampleGrid?terrain.treeSample(x,z,width,sampleGrid):null;
       const trunk=representative??(width<=8?terrain.treeSample(x,z,width):null);
       if(trunk&&(!span||trunk.top-span.maxY>=3)){
         sampleX=trunk.x;
@@ -331,12 +332,25 @@ export function veilreachNearFieldStep(step,detailRadius,transitionBand,x,z,cx,c
 
 // Do not continually cancel a bounded preparation/upload as the player crosses
 // chunk boundaries. Source revisions always supersede the pending candidate.
-export function veilreachAtlasAnchor(center,player,pending=false){
+export function veilreachAtlasAnchor(center,player,pending=false,lead=null){
   const drift=center?Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z),
     Math.abs(player.feet-center.feet)):Infinity;
   if(center&&drift<= (pending?48:24))return center;
   const snap=n=>Math.floor(n/16)*16+8;
-  return {x:snap(player.x),z:snap(player.z),feet:snap(player.feet)};
+  return {x:snap(player.x+(lead?.x??0)),z:snap(player.z+(lead?.z??0)),feet:snap(player.feet+(lead?.feet??0))};
+}
+
+// A short measured velocity sample is visual-only, never collision authority.
+// Ignore stale frames and teleports; cap the 3-D prediction to eight blocks.
+export function veilreachFlightLead(previous,player,now){
+  if(!previous)return null;
+  const dt=now-previous.at;
+  if(!Number.isFinite(dt)||dt<8||dt>250)return null;
+  const x=player.x-previous.x,z=player.z-previous.z,feet=player.feet-previous.feet;
+  const distance=Math.hypot(x,z,feet);
+  if(!Number.isFinite(distance)||distance>8||distance<.01)return null;
+  const scale=Math.min(250/dt,8/distance);
+  return {x:x*scale,z:z*scale,feet:feet*scale};
 }
 
 const cardinal=[[0,0],[-1,0],[1,0],[0,-1],[0,1]];
@@ -391,15 +405,20 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
         // Both sides of the changed edge use the same actual neighbor widths.
         if(k===key)for(const other of visible)if(other!==key)
           neighborSteps.set(other,configs.get(other).step);
+        const neighborSampling=new Map(c.neighborSampling);
+        if(k===key){
+          for(const other of visible)if(other!==key)
+            neighborSampling.set(other,configs.get(other).foliageGrid);
+        }else neighborSampling.set(key,cfg.foliageGrid);
         const stepAt=(a,b)=>neighborSteps.get(tileKey(a,b))??width;
         const next=yield* chunkMesh(terrain,c.cx,c.cz,width,edits,
-          {foliageGrid:c.foliageGrid,stepAt});
+          {foliageGrid:c.foliageGrid,stepAt,neighborSampling});
         yield;
         const keys=new Set(next.map(row=>row.key));
         if(keys.size!==next.length||bundles.get(k).some(row=>!keys.has(row.key))){
           valid=false;break;
         }
-        staged.set(k,{rows:next,neighborSteps,step:width});
+        staged.set(k,{rows:next,neighborSteps,neighborSampling,step:width});
       }
       if(!valid)continue;
       const oldCount=visible.reduce((n,k)=>n+meshVertexCount(bundles.get(k)),0);
@@ -408,7 +427,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices){
       if(total>maxVertices||total>initialCount+localCoverageVertices)continue;
       for(const [k,v] of staged){
         bundles.set(k,v.rows);
-        configs.set(k,{...configs.get(k),step:v.step,neighborSteps:v.neighborSteps});
+        configs.set(k,{...configs.get(k),step:v.step,neighborSteps:v.neighborSteps,neighborSampling:v.neighborSampling});
       }
       count=total;changed=true;
       break;
@@ -764,6 +783,7 @@ export function createVeilreachDistanceRenderer(gl){
     backgroundPreparationMs=0;
     drawKey='';
     job=null;
+    lastFlightPose=null;
     retry.clear();
   }
   function publish(next){
@@ -775,6 +795,7 @@ export function createVeilreachDistanceRenderer(gl){
     rebuilds++;
   }
 
+  let lastFlightPose=null;
   function prepare({world,player,caveShade}){
     const source=world?.upperSourceProfile;
     if(source!==identity){
@@ -784,12 +805,18 @@ export function createVeilreachDistanceRenderer(gl){
       readRevision=source?createMobSourceRevision(world):null;
       center=null;
     }
-    if(!terrain||caveShade>.35||gl.isContextLost()){cancelPreparation();return;}
+    if(!terrain||caveShade>.35||gl.isContextLost()){lastFlightPose=null;cancelPreparation();return;}
     lastPreparationMs=0;
     lastUploadMs=0;
     uploadPhases={};
     const adaptive=terrain.version===VEILREACH_SOURCE_V2;
-    if(adaptive)center=veilreachAtlasAnchor(center,player,Boolean(job));
+    if(adaptive){
+      const at=performance.now();
+      const lead=veilreachFlightLead(lastFlightPose,player,at);
+      if(!lastFlightPose||at-lastFlightPose.at>=8)
+        lastFlightPose={x:player.x,z:player.z,feet:player.feet,at};
+      center=veilreachAtlasAnchor(center,player,Boolean(job),lead);
+    }
     else if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>atlasMoveThreshold)
       center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
     const revision=readRevision();
