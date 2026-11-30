@@ -1,0 +1,44 @@
+import {composeSimulationCheckpointPorts} from '../src/age-of-integration/canonical-simulation-checkpoints.mjs';
+import {composeCanonicalRosterMotionPorts} from '../src/age-of-integration/canonical-roster-motion.mjs';
+import {createCanonicalDurableStarterCombat} from '../src/age-of-integration/canonical-durable-starter-combat.mjs';
+import {createGuardedGameplayHost} from '../src/age-of-integration/guarded-gameplay-host.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {MobEngine} from '../src/mobs/engine.mjs';
+import {serializeRoster,restoreRoster} from '../src/mobs/roster-persistence.mjs';
+let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+' '+JSON.stringify([a,b]));};
+const scope={worldId:'w',profileId:'p',generation:'g'},actorId='player';
+let active=true,allowed=true,revision=1,resident=true,observation,raw;
+const world={volume:p=>p[1]<1?'solid':'clear',grounded:()=>true,residentAt:()=>resident,revision:()=>revision,lineOfSight:()=>true};
+const engine=new MobEngine(world,1),g=engine.spawn('goblin',[1,1,1]),z=engine.spawn('zombie',[24,1,1]);
+const legacy=serializeRoster({engine,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});engine.dispose();
+const base={scope,initialState:JSON.stringify({roster:null,protected:7}),readContext:()=>({...scope,actorId,mode:'survival',writable:true,active:true}),canInitialize:()=>true,validateState:s=>JSON.parse(s).protected===7};
+const ports={base,lease:()=>active,verifyAllWriters:()=>true,routes:[{source:'other:write',plan(q,s){return {claim:'other:'+q.attemptId,state:s,outcome:'{}'}}}],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}};
+const capture=createCanonicalDurableStarterCombat({ports,actorId,readInput:()=>null,verifyInput:()=>false,makeBookkeeping:()=>null,authorizeReserve:()=>false,authorizeCancel:()=>false,combat:{world,readLegacy:()=>legacy,verifyLegacy:()=>true,verifyNatural:()=>true,readInventory:()=>null,replaceInventory:()=>null}});
+const motion=composeCanonicalRosterMotionPorts({ports:capture.ports,world,readMotion:()=>observation,verifyMotion:()=>allowed});
+const config={ports:motion,world,readResidency:()=>observation,verifyResidency:()=>allowed,policy:{maxCheckpoints:2,minRevisionGap:2,reserveReceipts:128,reserveBytes:1000000}};
+let rejected=false;try{composeSimulationCheckpointPorts({...config,policy:{...config.policy,reserveReceipts:0}});}catch{rejected=true;}eq(rejected,true);
+function mount(){const composed=composeSimulationCheckpointPorts(config),owner=composed.makeRosterOwner({scope,lease:composed.lease,verifyAllWriters:composed.verifyAllWriters}),routes=composed.makeRosterRoutes(owner);return createGuardedGameplayHost({...composed,rosterOwner:owner,rosterRoutes:routes.map(r=>r.source),routes:[...composed.routes,...routes]}).host;}
+let host=mount();raw=gameplayTransition(undefined,{kind:'initialize'},host).next;
+const apply=q=>{const t=gameplayTransition(raw,{kind:'commit',request:q},host);if(t.next)raw=t.next;return t.result;};
+const state=()=>JSON.parse(JSON.parse(raw).state),rev=()=>JSON.parse(raw).revision;
+function read(){const x=restoreRoster(state().roster,world);try{return x.engine.checkpoint();}finally{x.engine.dispose();}}
+eq(apply({actorId,source:'mob:adopt-legacy-roster',sourceRevision:'legacy',attemptId:'adopt',expectedRevision:0,evidence:''}).ok,true);
+const first=read();
+function frame(i,source='mob:residency-checkpoint',overrides={}){observation={...scope,actorId,attemptId:'a'+i,sourceRevision:'r'+i,mode:'survival',frameId:'f'+i,rosterChecksum:JSON.parse(state().roster).checksum,worldRevision:revision,...(source==='mob:residency-checkpoint'?{observer:[0,1,1]}:{steps:3,headings:[{id:g,direction:[1,0]}]}),...overrides};return {actorId,source,sourceRevision:observation.sourceRevision,attemptId:observation.attemptId,expectedRevision:rev(),evidence:JSON.stringify(observation)};}
+allowed=false;eq(apply(frame(1)).ok,false);allowed=true;eq(read(),first);
+const stale=frame(2);revision++;eq(apply(stale).ok,false);
+const sleep=frame(3);eq(apply(sleep).ok,true);eq(read().entities.map(e=>e.state),['idle','dormant']);eq(read().entities.map(e=>e.health),first.entities.map(e=>e.health));eq(read().next,first.next);eq(apply(sleep).replayed,true);
+eq(apply(frame(4,'mob:motion-checkpoint')).reason,'commit-guard-denied');eq(rev(),2);
+eq(apply({actorId,source:'other:write',sourceRevision:'r',attemptId:'other',expectedRevision:rev(),evidence:''}).ok,true);
+host=mount();const moved=frame(5,'mob:motion-checkpoint');eq(apply(moved).ok,true);eq(read().entities[0].position[0]>first.entities[0].position[0],true);eq(read().entities[1].state,'dormant');
+eq(apply({actorId,source:'other:write',sourceRevision:'r',attemptId:'other2',expectedRevision:rev(),evidence:''}).ok,true);
+const prior=raw;eq(apply(frame(6,'mob:residency-checkpoint',{observer:[24,1,1]})).reason,'commit-guard-denied');eq(raw,prior);
+host=mount();eq(apply(frame(7,'mob:residency-checkpoint',{observer:[24,1,1]})).reason,'commit-guard-denied');eq(raw,prior);eq(state().protected,7);
+const guard=composeSimulationCheckpointPorts(config).additionalCommitGuard;
+const row={request:{source:'other:write'}},a={version:1,revision:1920,state:JSON.stringify({roster:null,protected:7}),receipts:[]},b={...a,revision:1921,receipts:[row]};
+eq(guard(JSON.stringify(a),JSON.stringify(b),{source:'mob:motion-checkpoint'}),false);
+eq(guard(JSON.stringify({...a,revision:1919}),JSON.stringify({...b,revision:1920}),{source:'mob:motion-checkpoint'}),true);
+eq(guard(JSON.stringify(a),JSON.stringify({...b,padding:'x'.repeat(1100000)}),{source:'mob:motion-checkpoint'}),false);
+eq(guard(JSON.stringify(a),JSON.stringify(b),{source:'other:write'}),true);
+active=false;eq(apply(frame(8)).ok,false);eq(raw,prior);
+console.log('S48 simulation checkpoint assertions',n);
