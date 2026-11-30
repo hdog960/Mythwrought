@@ -14,6 +14,7 @@ const rosterFrostTerritories = new Map([
 const templeTerritories = new Map([[-743, [13, 9]], [10301, [12, 10]]]);
 const crownTerritory = [-5, -2];
 const sanctuaryTerritory = [-4, -1];
+const dragonspineTerritory = [-6, -2];
 const landformTerritories = new Map([
   [-743, [['Sandstone Arch', 'sandstoneArch', [13, 8]], ['Fallen Stone Giant', 'fallenStoneGiant', [11, 6]]]],
   [10301, [['Sandstone Arch', 'sandstoneArch', [11, 12]], ['Fallen Stone Giant', 'fallenStoneGiant', [19, 14]]]]
@@ -41,8 +42,13 @@ const groundStations = route => route.map(point => {
   return { x, feet, z };
 });
 
+function changedCells(plan, source) {
+  return plan.cells.map(([x, y, z, id]) => [x, y, z, id, source.get(x, y, z)])
+    .filter(([, , , id, previous]) => id !== previous);
+}
+
 export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
-  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false, atlasV6 = false } = {}) {
+  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false, atlasVersion = 0 } = {}) {
   const [desert, frost, forest, peaks, caves] = await Promise.all([
     load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
     load('frostbound', 'frostbound/s9-landmark-tiles.mjs'),
@@ -87,8 +93,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     const tile = templeTerritories.get(current.seed);
     const { plan, probes } = surveyTerritory(desertSource, tile, desert.surveyDesertDiscoveryTile, { catalog: 'buried' });
     assert.equal(plan.name, 'Lost Temple');
-    const cells = plan.cells.map(([x, y, z, id]) => [x, y, z, id, desertSource.get(x, y, z)])
-      .filter(([, , , id, previous]) => id !== previous);
+    const cells = changedCells(plan, desertSource);
     shapes.push({ ...plan, cells, backing: plan.roof });
     extraGameplayShapes.push({ ...plan, cells: cells.filter(([, , , id]) => id !== V.BLOCK.AIR) });
     extraGameplayCameras.push(plan.route[13]);
@@ -108,7 +113,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
       extraCounts.obsidianCrown = discovery.cells.length;
     }
   }
-  if (atlasV6) {
+  if (atlasVersion >= 6) {
     for (const [name, countKey, tile] of landformTerritories.get(current.seed)) {
       const { plan, probes } = surveyTerritory(sources.desert.candidate, tile,
         desert.surveyDesertDiscoveryTile, { catalog: 'landforms' });
@@ -127,6 +132,20 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
       extraRoutes.push([family, groundStations(discovery.route)]);
       extraCounts.crystalSanctuary = discovery.cells.length;
     }
+  }
+  if (atlasVersion >= 8 && current.seed === -743) {
+    const mountainSource = sources.mountain.candidate;
+    const vault = surveyTerritory(mountainSource, region.mountain, peaks.surveyShatteredPeaksDiscoveryTile, { version: 7 });
+    const ridge = surveyTerritory(mountainSource, dragonspineTerritory, peaks.surveyShatteredPeaksDiscoveryTile, { version: 8 });
+    assert.deepEqual([vault.family, ridge.family], ['The Vault of Stone', 'Dragonspine Ridge']);
+    const chamberCells = changedCells(vault.discovery, mountainSource);
+    shapes.push({ ...vault.discovery, cells: chamberCells, backing: vault.discovery.roof }, ridge.discovery);
+    for (const [result, tile] of [[vault, region.mountain], [ridge, dragonspineTerritory]]) {
+      extraPlacements.push({ name: result.family, point: result.discovery.origin, tile, probes: result.probes });
+      extraRoutes.push([result.family, groundStations(result.discovery.route)]);
+    }
+    extraCounts.stoneVault = chamberCells.length;
+    extraCounts.dragonspineRidge = ridge.discovery.cells.length;
   }
   const geometry = compositionFeatureCells(shapes, baseline, current, V, H);
   const walk = forest.inspectWildsLandmarkWalk(sources.enchanted.candidate, circle, { centered: true });
@@ -147,7 +166,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     cuts, targets,
     features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true,
       ...(frostboundRoster ? { frostboundRoster: true } : {}), ...(expandedAtlas ? { expandedAtlas: true } : {}),
-      ...(newLandmarks ? { newLandmarks: true } : {}), ...(atlasV6 ? { atlasVersion: 6 } : {}), cutCount: cuts.size, ...geometry },
+      ...(newLandmarks ? { newLandmarks: true } : {}), ...(atlasVersion ? { atlasVersion } : {}), cutCount: cuts.size, ...geometry },
     counts: { twinMaw: sentinel.cells.length, frost: ice.cells.length, runestoneCircle: circle.cells.length,
       [expandedAtlas ? 'echoingHall' : 'brokenStair']: stair.cells.length, chamberSourceCells: sourceCells.size,
       ...(expandedAtlas ? { duneCells } : {}), ...extraCounts },
