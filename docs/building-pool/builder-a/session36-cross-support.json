@@ -1,0 +1,98 @@
+{
+  "session": 36,
+  "base": "dca07025e091f71c5f0b8f61b795fea9bf652114",
+  "reservation": 7294553716,
+  "execution": "Actual transformed V8 producer cross and reinforcement trial completed; tool-call limit hit after trial before publication. Recovered trial results without repeating cross or pier checks; separately executed emitted successor and residual readback. Native ESM not run.",
+  "blobs": {
+    "src/building-pool/builder-a/session34-commerce.mjs": "da4da70b38b05f83a6372c38de82d3b2aadcbe49",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "docs/building-pool/builder-a/session35-pack4.json": "73b7710fa38192cbdf4cc183bcde50da1c36f0fc",
+    "docs/building-pool/builder-a/session35-pack1-2-5-entrances.json": "034b4d5f3b4672dc5346920ac7606432212100c6",
+    "tests/builder-a-session31-cross-pack.test.mjs": "a914bc8fb968a2de1c1f98f6fc06776cfbcffc79",
+    "docs/building-pool/builder-a/session35-cross-support-trial.json": "eb3f7f5426ff2500de467d99ddc294bfe50cd3e3",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+  },
+  "trialAssertions": 13366,
+  "successorReadbackAssertions": 4,
+  "rows": [
+    {
+      "id": "r2:pet-shop:desert:medium:03",
+      "originalCells": 6607,
+      "effectiveCells": 6615,
+      "cross": {
+        "comparisons": 31122,
+        "overlaps": []
+      },
+      "primaryPosts": [
+        {
+          "x": 17,
+          "z": 11,
+          "roofElevation": 6
+        },
+        {
+          "x": 14,
+          "z": 14,
+          "roofElevation": 6
+        }
+      ],
+      "primaryCollision": {
+        "posts": 2,
+        "addedCells": 8,
+        "fixtures": 56,
+        "boxPairs": 3816,
+        "overlaps": []
+      },
+      "beforeMax": 6,
+      "primaryMax": 5,
+      "beforeResidual": 12,
+      "primaryResidual": 0,
+      "alternatePosts": [],
+      "attempts": [],
+      "remaining": 0,
+      "admissible": true
+    },
+    {
+      "id": "r2:bakery:temperate:medium:04",
+      "originalCells": 6749,
+      "effectiveCells": 6753,
+      "cross": {
+        "comparisons": 28073,
+        "overlaps": []
+      },
+      "primaryPosts": [
+        {
+          "x": 16,
+          "z": 11,
+          "roofElevation": 6
+        }
+      ],
+      "primaryCollision": {
+        "posts": 1,
+        "addedCells": 4,
+        "fixtures": 60,
+        "boxPairs": 1944,
+        "overlaps": []
+      },
+      "beforeMax": 6,
+      "primaryMax": 5,
+      "beforeResidual": 6,
+      "primaryResidual": 0,
+      "alternatePosts": [],
+      "attempts": [],
+      "remaining": 0,
+      "admissible": true
+    }
+  ],
+  "limitations": "Static fixture cross-box and full-cell pier comparisons; exact source preservation and graph bearing proxy. Not physical load certification or live runtime. Producer blob digests carried from exact unchanged S35 trial record."
+}
