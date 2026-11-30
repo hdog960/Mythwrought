@@ -35,3 +35,7 @@ UNI S30 pinned c85809e693db7d30a32beeba2d716cf7d404f9cb, actual sources inspecte
 - src/age-of-discovery/economic-progression.mjs e4359c987579f1831d7d45cea2f3b5e4ce444f17: classifyEconomicActivity requires committed verified receipt and excludes trade from acquisition review; no currency or XP grant. Not a Fortune/Scholar proc hook.
 
 Seven actual files inspected. Existing interfaces constrain candidate mapping only. Remaining movement, stamina, breath, mana cost, gathering, XP, detection, personal Resonance and receipt seams require actual owner confirmation. No live route registration or actual effect applied. UNI S30 roster/attack producer does not grant shrine ownership; WA/Builder still no grant. Eight creator decisions unchanged. No shared writes or canonical backup mapping.
+
+## Additional actual native selection test
+
+The exact new portable-selection source blob 95c4d86296ef39e8e68090b70aa225ed2a9c0cac and regression blob 7a7f6af74913c6c0c37b472d1d8f80e3b9a56b29 were transferred and authenticated by git hash-object. Existing catalog, lifecycle, blessing policy, portable-state and continuity blobs as pinned in Session09 and above remained exact. Node 22.16.0 command `node --test tests/age-of-ancients-portable-selection.test.mjs`: TAP 1/1 pass, 0 failed/skipped/cancelled, duration 353.884292 ms. Same 583 assertion scope as transformed V8, not additional distinct assertions. Total session native tests 4/4, 1195 assertion executions within native scopes (612 prior-scope, 583 new). No full repository/live/browser/backup qualification.
