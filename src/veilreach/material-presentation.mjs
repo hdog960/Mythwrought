@@ -17,10 +17,11 @@ export function veilreachMaterialShader(source){
   if(!source.includes('float veilreachArtFilter('))return null;
   once('flat in int vVeilreachSky,vVeilreachRepeat;',
     'flat in int vVeilreachSky,vVeilreachRepeat; flat in int vVeilreachProxy; in vec3 vVeilreachEyeDelta; uniform int uVeilreachMaterialProbe;');
-  // Explicit natural stone only; not grass, leaves, crafted masonry, ore,
+  // Explicit native Veilreach stone/deepstone/slate-scree-gneiss tag 42;
+  // not grass, leaves, crafted masonry, ore,
   // snow, water or physical meshes. The shared shader and IDs stay intact.
   once('float veilreachArtFilter(vec2 uv,float distanceToEye){',
-    `bool veilreachProbeRock(){return vVeilreachProxy==1&&(vMat==3||vMat==19);}
+    `bool veilreachProbeRock(){return vVeilreachProxy==1&&(vMat==3||vMat==19||vMat==42);}
     float veilreachProbeDistance(){return length(vVeilreachEyeDelta);}
     float veilreachProbeBlend(){
       return veilreachProbeRock()?1.0-smoothstep(32.0,56.0,veilreachProbeDistance()):0.0;
@@ -40,11 +41,7 @@ export function veilreachMaterialShader(source){
   // Mode 2 leaves high-frequency artwork/filter unchanged and adds
   // derivative-limited block-scale relief to the existing world-space UV.
   // This is pigment, not invented physical strata or a fake geometry claim.
-  once('if(vVeilreachSky==1&&near==0.0)',
-    'if(vVeilreachSky==1&&near==0.0&&!(uVeilreachMaterialProbe==2&&veilreachProbeBlend()>0.0)&&!(uVeilreachMaterialProbe==3&&veilreachProbeBlend()>0.0))');
-  once('vec3 colored=mix(vColor,base*shade,near*.92);',
-    `vec3 colored=mix(vColor,base*shade,near*.92);
-    if(uVeilreachMaterialProbe==2&&veilreachProbeRock()){
+  once('void main(){',`float veilreachProbeRelief(){
       vec2 cell=floor(vTextureUv),local=fract(vTextureUv);
       vec2 footprint=fwidth(vTextureUv);
       float size=max(footprint.x,footprint.y);
@@ -53,10 +50,23 @@ export function veilreachMaterialShader(source){
       vec2 border=min(local,1.0-local);
       vec2 aa=clamp(footprint,vec2(.012),vec2(.25));
       float seam=1.0-min(smoothstep(.025,.025+aa.x,border.x),smoothstep(.025,.025+aa.y,border.y));
-      float relief=.17*variation-.055*seam;
-      colored*=1.0+relief*readable*veilreachProbeBlend();
+      return 1.0+(.17*variation-.055*seam)*readable*veilreachProbeBlend();
     }
-    if(uVeilreachMaterialProbe==3&&veilreachProbeBlend()>0.0){outColor=vec4(1.0,0.0,1.0,1.0);return;}`);
+    void main(){`);
+  // Mask mode writes only the actual eligible rock pixels; depth testing,
+  // physical exclusions and geometry are unchanged. Economy stays intact
+  // for both proposed material modes.
+  once('if(uArtQuality<.5){',
+    'if(uVeilreachMaterialProbe==3&&veilreachProbeBlend()>0.0){outColor=vec4(1.0,0.0,1.0,1.0);return;} if(uArtQuality<.5){');
+  once('if(vVeilreachSky==1&&near==0.0){ outColor=vec4(mix(vColor*uSkyLight,uFog,worldFog(vDistance)),1.0); return; }',
+    `if(vVeilreachSky==1&&near==0.0){
+      vec3 flatColor=vColor;
+      if(uVeilreachMaterialProbe==2&&veilreachProbeRock())flatColor*=veilreachProbeRelief();
+      outColor=vec4(mix(flatColor*uSkyLight,uFog,worldFog(vDistance)),1.0);return;
+    }`);
+  once('vec3 colored=mix(vColor,base*shade,near*.92);',
+    `vec3 colored=mix(vColor,base*shade,near*.92);
+    if(uVeilreachMaterialProbe==2&&veilreachProbeRock())colored*=veilreachProbeRelief();`);
   return {role:'fragment',source};
 }
 
