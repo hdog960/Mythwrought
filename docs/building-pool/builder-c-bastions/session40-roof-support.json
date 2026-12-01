@@ -1,0 +1,398 @@
+{
+  "parent": "0906e4e7e190f29a12721798d1537487b15084bc",
+  "scope": "S40 rotated S36 corrected/S37 original versions, conservative candidates preferred with actual clearance alternatives, up to24 piers per identity; full route/fixture access guards",
+  "execution": "actual authenticated transformed V8; only auditS16RoofPaths used from audit module; unused import removed, no native execution",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session39-roof-support.mjs": "8334d2083ac32ac53e7f6e011b6f5c01e7620c24",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/building-pool/builder-c-bastions/session40-orientation-successor.mjs": "cb069c6709c3f75cb16aeff539f51dc4d99f19bb",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/building-pool/builder-c-bastions/session36-semantic-successor.mjs": "982cabd18ad2ae4f31930d584faa08319e9e8fb2",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/building-pool/builder-c-bastions/session37-commerce.mjs": "00add6a66d44b09c3c7b1ee9369df363049622a5",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session36-commerce.mjs": "51544f7a4234c237fa54004a46472cc0d92bdf75",
+    "docs/building-pool/builder-c-bastions/session38-s36-door-shapes.json": "a6956e5790a5d040b7b316f661ae4e4bed906d91",
+    "docs/building-pool/builder-c-bastions/session39-s37-door-shapes.json": "299af68646a1f6579c5ee8192e2e91d9b198364a"
+  },
+  "total": 21810,
+  "results": [
+    {
+      "id": "r2:pet-shop:desert:large:04",
+      "predecessor": "S40 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 45,
+          "z": 11,
+          "previousDistance": 8,
+          "residualBefore": 171,
+          "residualAfter": 148,
+          "alternate": false
+        },
+        {
+          "x": 11,
+          "z": 54,
+          "previousDistance": 7,
+          "residualBefore": 148,
+          "residualAfter": 130,
+          "alternate": false
+        },
+        {
+          "x": 31,
+          "z": 11,
+          "previousDistance": 7,
+          "residualBefore": 130,
+          "residualAfter": 111,
+          "alternate": false
+        },
+        {
+          "x": 33,
+          "z": 38,
+          "previousDistance": 7,
+          "residualBefore": 111,
+          "residualAfter": 91,
+          "alternate": false
+        },
+        {
+          "x": 39,
+          "z": 12,
+          "previousDistance": 7,
+          "residualBefore": 91,
+          "residualAfter": 75,
+          "alternate": false
+        },
+        {
+          "x": 53,
+          "z": 37,
+          "previousDistance": 7,
+          "residualBefore": 75,
+          "residualAfter": 58,
+          "alternate": false
+        },
+        {
+          "x": 57,
+          "z": 55,
+          "previousDistance": 7,
+          "residualBefore": 58,
+          "residualAfter": 45,
+          "alternate": false
+        },
+        {
+          "x": 57,
+          "z": 65,
+          "previousDistance": 7,
+          "residualBefore": 45,
+          "residualAfter": 31,
+          "alternate": false
+        },
+        {
+          "x": 9,
+          "z": 59,
+          "previousDistance": 6,
+          "residualBefore": 31,
+          "residualAfter": 29,
+          "alternate": false
+        },
+        {
+          "x": 17,
+          "z": 38,
+          "previousDistance": 6,
+          "residualBefore": 29,
+          "residualAfter": 18,
+          "alternate": false
+        },
+        {
+          "x": 22,
+          "z": 37,
+          "previousDistance": 6,
+          "residualBefore": 18,
+          "residualAfter": 16,
+          "alternate": false
+        },
+        {
+          "x": 35,
+          "z": 9,
+          "previousDistance": 6,
+          "residualBefore": 16,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 38,
+          "z": 36,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 9,
+          "alternate": false
+        },
+        {
+          "x": 47,
+          "z": 37,
+          "previousDistance": 6,
+          "residualBefore": 9,
+          "residualAfter": 4,
+          "alternate": false
+        },
+        {
+          "x": 62,
+          "z": 38,
+          "previousDistance": 6,
+          "residualBefore": 4,
+          "residualAfter": 2,
+          "alternate": false
+        },
+        {
+          "x": 73,
+          "z": 37,
+          "previousDistance": 6,
+          "residualBefore": 2,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 64,
+      "priorReachable": 2216,
+      "remainingReachable": 2200,
+      "before": {
+        "positions": 2740,
+        "over5": 171,
+        "max": 8,
+        "anchors": 448
+      },
+      "after": {
+        "positions": 2740,
+        "over5": 0,
+        "max": 5,
+        "anchors": 464
+      },
+      "counts": {
+        "fixture": 10336,
+        "door": 2688,
+        "sweep": 112
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:potion-shop:snow:small:05",
+      "predecessor": "S40 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 35,
+          "z": 17,
+          "previousDistance": 8,
+          "residualBefore": 38,
+          "residualAfter": 7,
+          "alternate": false
+        },
+        {
+          "x": 10,
+          "z": 16,
+          "previousDistance": 6,
+          "residualBefore": 7,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 12,
+          "z": 12,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 12,
+      "priorReachable": 755,
+      "remainingReachable": 752,
+      "before": {
+        "positions": 1021,
+        "over5": 38,
+        "max": 8,
+        "anchors": 228
+      },
+      "after": {
+        "positions": 1021,
+        "over5": 0,
+        "max": 5,
+        "anchors": 231
+      },
+      "counts": {
+        "fixture": 1128,
+        "door": 432,
+        "sweep": 18
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:magic-shop:temperate:medium:02",
+      "predecessor": "S40 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 47,
+          "z": 20,
+          "previousDistance": 10,
+          "residualBefore": 156,
+          "residualAfter": 97,
+          "alternate": false
+        },
+        {
+          "x": 13,
+          "z": 16,
+          "previousDistance": 9,
+          "residualBefore": 97,
+          "residualAfter": 51,
+          "alternate": false
+        },
+        {
+          "x": 48,
+          "z": 14,
+          "previousDistance": 7,
+          "residualBefore": 51,
+          "residualAfter": 36,
+          "alternate": false
+        },
+        {
+          "x": 49,
+          "z": 51,
+          "previousDistance": 7,
+          "residualBefore": 36,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 44,
+          "z": 16,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 12,
+          "alternate": false
+        },
+        {
+          "x": 44,
+          "z": 23,
+          "previousDistance": 6,
+          "residualBefore": 12,
+          "residualAfter": 9,
+          "alternate": false
+        },
+        {
+          "x": 48,
+          "z": 25,
+          "previousDistance": 6,
+          "residualBefore": 9,
+          "residualAfter": 3,
+          "alternate": false
+        },
+        {
+          "x": 51,
+          "z": 17,
+          "previousDistance": 6,
+          "residualBefore": 3,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 32,
+      "priorReachable": 1489,
+      "remainingReachable": 1481,
+      "before": {
+        "positions": 1900,
+        "over5": 156,
+        "max": 10,
+        "anchors": 348
+      },
+      "after": {
+        "positions": 1900,
+        "over5": 0,
+        "max": 5,
+        "anchors": 356
+      },
+      "counts": {
+        "fixture": 4456,
+        "door": 1344,
+        "sweep": 56
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:potion-shop:desert:small:02",
+      "predecessor": "S40 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 36,
+          "z": 32,
+          "previousDistance": 6,
+          "residualBefore": 6,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 38,
+          "z": 27,
+          "previousDistance": 6,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 8,
+      "priorReachable": 845,
+      "remainingReachable": 843,
+      "before": {
+        "positions": 1122,
+        "over5": 6,
+        "max": 6,
+        "anchors": 235
+      },
+      "after": {
+        "positions": 1122,
+        "over5": 0,
+        "max": 5,
+        "anchors": 237
+      },
+      "counts": {
+        "fixture": 840,
+        "door": 384,
+        "sweep": 16
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ],
+  "generatedSource": "// Builder C isolated incremental bearing reinforcement of S36 rotated versions.\nimport {getBuilderCSession40OrientationSuccessors} from './session40-orientation-successor.mjs';\nimport {auditS16RoofPaths} from './session17-roof-support.mjs';\nimport {pack4BuilderPlacement} from '../../block-packs/pack-4/builder-handoff.mjs';\nimport {getResidentialFurniture} from '../../block-packs/pack-5/residential-furnishings.mjs';\nimport {getShopFixture} from '../../block-packs/pack-5/shop-workshop.mjs';\nimport {orientedParts} from '../../block-packs/pack-5/fixture.mjs';\nconst k=(x,z)=>x+','+z,key=(x,y,z)=>[x,y,z].join(','),dirs=[[1,0],[-1,0],[0,1],[0,-1]],oak='pack2:013';\nconst shift=(b,at)=>b.map((v,i)=>v+at[i%3]),overlap=(a,b)=>a[3]>b[0]+1e-7&&a[0]<b[3]-1e-7&&a[4]>b[1]+1e-7&&a[1]<b[4]-1e-7&&a[5]>b[2]+1e-7&&a[2]<b[5]-1e-7;\nfunction distances(deck,anchors){const d=new Map(),q=[...anchors];for(const a of q)d.set(a,0);for(let i=0;i<q.length;i++){const [x,z]=q[i].split(',').map(Number);for(const [a,b] of dirs){const p=k(x+a,z+b);if(deck.has(p)&&!d.has(p)){d.set(p,d.get(q[i])+1);q.push(p)}}}if(d.size!==deck.size)throw Error('disconnected deck');return d;}\nconst metrics=d=>({positions:d.size,over5:[...d.values()].filter(v=>v>5).length,max:Math.max(...d.values())});\nfunction walk(bp,map,blocked){const e=bp.openings.find(o=>o.type==='entrance'),clear=(x,z)=>!blocked.has(k(x,z))&&map.get(key(x,1,z))?.kind==='floor'&&[2,3,4].every(y=>!map.has(key(x,y,z)));if(!clear(e.x,e.z))throw Error('entrance');let q=[[e.x,e.z]],seen=new Set([k(e.x,e.z)]);for(let i=0;i<q.length;i++){const [x,z]=q[i];for(const [a,b] of dirs){const p=k(x+a,z+b);if(!seen.has(p)&&clear(x+a,z+b)){seen.add(p);q.push([x+a,z+b])}}}return seen;}\nfunction actualBoxes(bp){return bp.voxels.filter(v=>/^pack[45]:/.test(v.material)).map(v=>{const at=[v.x,v.y,v.z],yaw=v.orientation??0;if(v.material.startsWith('pack4:')){const p=pack4BuilderPlacement({at,asset:v.material,orientation:yaw});return p.physical.collision.map(b=>shift(b,at));}const d=v.material==='pack5:084'?getResidentialFurniture(v.material,'scholar-oak-stack'):getShopFixture(v.material,v.material==='pack5:086'?'ledger-service':'curio-arcade');return orientedParts(d,yaw).flatMap(p=>p.collisionBoxes.map(b=>shift(b,p.cell.map((n,j)=>n+at[j]))));}).flat();}\nconst TARGETS=['r2:pet-shop:desert:large:04','r2:potion-shop:snow:small:05','r2:magic-shop:temperate:medium:02','r2:potion-shop:desert:small:02'];\nexport function reinforceS40(shapes){\nreturn getBuilderCSession40OrientationSuccessors().filter(b=>TARGETS.includes(b.id)).map(bp=>{\n const doors=shapes.find(d=>d.id===bp.id);if(!doors||doors.unresolved.length||!doors.exteriorClear)throw Error('door scope');\n const map=new Map(bp.voxels.map(v=>[key(v.x,v.y,v.z),v])),deck=new Set(bp.voxels.filter(v=>v.y===6&&v.material===oak).map(v=>k(v.x,v.z))),anchors=new Set([...deck].filter(p=>{const [x,z]=p.split(',').map(Number);return map.get(key(x,0,z))?.material==='pack1:002'&&[1,2,3,4,5].every(y=>map.get(key(x,y,z))?.material===oak)}));\n const blocked=new Set(),prior=walk(bp,map,blocked),fixtures=bp.voxels.filter(v=>['fixture','decor'].includes(v.kind)),openings=bp.openings.filter(o=>o.type!=='window'),boxes=actualBoxes(bp),before=auditS16RoofPaths(bp),piers=[],counts={fixture:0,door:0,sweep:0},rejections={physical:0,access:0},d0=distances(deck,anchors);let d=d0;\n if(metrics(d).over5!==before.over5)throw Error('audit parity');\n const conservative=(x,z)=>openings.every(v=>Math.max(Math.abs(v.x-x),Math.abs(v.z-z))>=3)&&fixtures.every(v=>Math.max(Math.abs(v.x-x),Math.abs(v.z-z))>=2); const safe=(x,z)=>bp.routeTargets.every(v=>v.x!==x||v.z!==z)&&map.get(key(x,0,z))?.material==='pack1:002'&&map.get(key(x,1,z))?.material===oak&&[2,3,4,5].every(y=>!map.has(key(x,y,z)));\n for(let n=0;n<24&&metrics(d).over5>0;n++){\n const candidates=[...prior].filter(p=>!blocked.has(p)&&!anchors.has(p)&&(d.get(p)>5||dirs.some(([a,b])=>{const [x,z]=p.split(',').map(Number);return d.get(k(x+a,z+b))>5}))).map(p=>{const [x,z]=p.split(',').map(Number);return {p,x,z,d:d.get(p)}}).filter(c=>safe(c.x,c.z)).sort((a,b)=>Number(conservative(b.x,b.z))-Number(conservative(a.x,a.z))||b.d-a.d||a.x-b.x||a.z-b.z);let picked=null;\n for(const c of candidates){const column=[c.x,2,c.z,c.x+1,6,c.z+1];let conflicts=0;for(const [group,items] of [['fixture',boxes],['door',doors.boxes],['sweep',doors.sweeps]])for(const b of items){counts[group]++;if(overlap(column,b))conflicts++;}if(conflicts){rejections.physical++;continue;}const trial=new Set([...blocked,c.p]),seen=walk(bp,map,trial);if(seen.size!==prior.size-trial.size||bp.routeTargets.some(t=>!seen.has(k(t.x,t.z)))||fixtures.some(v=>!dirs.some(([a,b])=>seen.has(k(v.x+a,v.z+b))))){rejections.access++;continue;}picked=c;break;}\n if(!picked)break;const old=metrics(d).over5;blocked.add(picked.p);anchors.add(picked.p);d=distances(deck,anchors);piers.push({x:picked.x,z:picked.z,previousDistance:picked.d,residualBefore:old,residualAfter:metrics(d).over5,alternate:!conservative(picked.x,picked.z)});\n }\n if(!piers.length||metrics(d).over5>=before.over5)return {blueprint:bp,evidence:{id:bp.id,before,after:before,piers:[],addedCells:0,counts,rejections,notAdmitted:true}};\n const added=piers.flatMap(({x,z})=>[2,3,4,5].map(y=>({x,y,z,kind:'wall',material:oak,role:'S40 bounded roof bearing pier'}))),out={...bp,voxels:[...bp.voxels,...added].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x),sourceSupportAudits:[...bp.sourceSupportAudits,...piers.map(({x,z})=>({x,z,roofElevation:6}))]};const after=auditS16RoofPaths(out);if(after.over5!==metrics(d).over5)throw Error('final audit parity');const evidence={id:bp.id,predecessor:'S40 orientation successor',quotaDelta:0,piers,addedCells:added.length,priorReachable:prior.size,remainingReachable:walk(bp,map,blocked).size,before,after,counts,rejections,structuralStrengthQualified:false,terrainContactQualified:false,visualQualified:false};return {blueprint:{...out,roofBearingSuccessor:evidence},evidence};\n});\n}\n"
+}
