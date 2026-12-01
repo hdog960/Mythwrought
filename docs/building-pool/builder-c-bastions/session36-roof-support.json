@@ -1,0 +1,114 @@
+{
+  "parent": "ce98d6bc6ad1f0494d8b83032ad7f3d930c38b8d",
+  "scope": "Bounded bearing path reinforcement of actual S36 rotated Emberwillow/Mosslantern; exact original orientation sources retained; incremental physical checks vs actual Pack4/5 and authenticated door shapes; no final structural-strength or live claim",
+  "execution": "actual transformed V8 source and original S17 roof-distance audit parity",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session32-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session33-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session36-orientation-successor.mjs",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "docs/building-pool/builder-c-bastions/session35-door-shapes.json"
+  ],
+  "results": [
+    {
+      "id": "r2:magic-shop:temperate:small:03",
+      "predecessor": "S36 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 14,
+          "z": 36,
+          "previousDistance": 6,
+          "residualBefore": 9,
+          "residualAfter": 2
+        },
+        {
+          "x": 19,
+          "z": 35,
+          "previousDistance": 6,
+          "residualBefore": 2,
+          "residualAfter": 0
+        }
+      ],
+      "addedCells": 8,
+      "priorReachable": 681,
+      "remainingReachable": 679,
+      "before": {
+        "positions": 933,
+        "over5": 9,
+        "max": 6,
+        "anchors": 213
+      },
+      "after": {
+        "positions": 933,
+        "over5": 0,
+        "max": 5,
+        "anchors": 215
+      },
+      "counts": {
+        "fixture": 694,
+        "door": 240,
+        "sweep": 10
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:general-store:enchanted-forest:small:04",
+      "predecessor": "S36 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 13,
+          "z": 10,
+          "previousDistance": 6,
+          "residualBefore": 2,
+          "residualAfter": 0
+        }
+      ],
+      "addedCells": 4,
+      "priorReachable": 655,
+      "remainingReachable": 654,
+      "before": {
+        "positions": 900,
+        "over5": 2,
+        "max": 6,
+        "anchors": 211
+      },
+      "after": {
+        "positions": 900,
+        "over5": 0,
+        "max": 5,
+        "anchors": 212
+      },
+      "counts": {
+        "fixture": 343,
+        "door": 144,
+        "sweep": 6
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ]
+}
