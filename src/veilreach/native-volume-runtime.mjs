@@ -73,7 +73,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
       if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,bytes:r.bytes};}
       else stats.refused++;
       return result;
-    }finally{stats.commitMs+=clock()-t;}
+    }finally{exchange.discardPrepared(r.ticket);stats.commitMs+=clock()-t;}
   }
   function draw(args){
     if(closed)return {drawn:false};
