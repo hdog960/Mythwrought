@@ -1,0 +1,251 @@
+{
+  "session": 8,
+  "base": "76fad480cc7342884927572e92d580bcd6a443e3",
+  "scope": "New S07 originals only, exact frozen early six protected producers and strict normalized D4. Adapted V8, no repeat credit.",
+  "targetBlob": "2d05ca35b8772d31a1716e9ff547b75c1b0040b2",
+  "predicateBlob": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+  "threshold": 0.85,
+  "sourceCounts": [
+    {
+      "blob": "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "count": 1
+    },
+    {
+      "blob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "count": 5
+    },
+    {
+      "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "count": 7
+    },
+    {
+      "blob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "count": 9
+    },
+    {
+      "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "count": 9
+    },
+    {
+      "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "count": 9
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:temperate:small:001",
+      "sourceBlob": "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "mode": "floor",
+      "iou": 0.09725400457665904,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:temperate:small:001",
+      "sourceBlob": "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "mode": "volume",
+      "iou": 0.030225988700564973,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:temperate:large:003",
+      "historical": "r1:fishing-lodge:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "floor",
+      "iou": 0.10204081632653061,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:temperate:large:003",
+      "historical": "r1:fishing-lodge:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "volume",
+      "iou": 0.04251510405012307,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:desert:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "floor",
+      "iou": 0.16995447647951442,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:desert:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "volume",
+      "iou": 0.07674772036474165,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:temperate:large:003",
+      "historical": "r1:fishing-lodge:desert:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "floor",
+      "iou": 0.1823734729493892,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:temperate:large:003",
+      "historical": "r1:fishing-lodge:desert:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "volume",
+      "iou": 0.07308510638297873,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:snow:small:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "floor",
+      "iou": 0.13615560640732266,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:snow:small:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "volume",
+      "iou": 0.05265130222971707,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:medium:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "floor",
+      "iou": 0.21066368381804623,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:medium:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "volume",
+      "iou": 0.08241353936718175,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:mountain:large:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "floor",
+      "iou": 0.2538015930485156,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:mountain:large:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "volume",
+      "iou": 0.09521276595744681,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:temperate:medium:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "floor",
+      "iou": 0.20097670924117206,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:temperate:medium:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "volume",
+      "iou": 0.08947904136208014,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:desert:small:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "floor",
+      "iou": 0.12318840579710146,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:desert:small:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "volume",
+      "iou": 0.04131054131054131,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:snow:medium:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "floor",
+      "iou": 0.22383073496659242,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:snow:medium:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "volume",
+      "iou": 0.07192982456140351,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:temperate:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "floor",
+      "iou": 0.2843551797040169,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:temperate:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "volume",
+      "iou": 0.09264305177111716,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:desert:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "floor",
+      "iou": 0.2821710999281093,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:desert:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "volume",
+      "iou": 0.08655227791395487,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:snow:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "floor",
+      "iou": 0.2843551797040169,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:large:003",
+      "historical": "r1:bathhouse:snow:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "volume",
+      "iou": 0.08995393194859776,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 26,
+    "pairs": 13,
+    "transforms": 208,
+    "max": 0.2843551797040169,
+    "failed": []
+  }
+}
