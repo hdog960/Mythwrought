@@ -2,10 +2,14 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {buildClosure} from './uni-aw-offline-closure.mjs';
+import {init,parse} from 'es-module-lexer';
+import {ROOTS,buildClosure} from './uni-aw-offline-closure.mjs';
 const root='uni-s89-isolated',refs={uni:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),aw:'8540637a96455919916bc54a32531982a2790ffb'};
-const read=(s,p)=>readFile((s==='aw'?'aw-source/':'')+p),m=await buildClosure({refs,read});
-if(!m.completeStatic||m.rows.length!==363)throw Error('unexpected scoped closure');
+const read=(s,p)=>readFile((s==='aw'?'aw-source/':'')+p);
+await init;const fixture=await readFile('tests/age-of-unification-s89-recovery.browser.mjs','utf8'),roots={uni:[...ROOTS.uni],aw:[...ROOTS.aw]};
+for(const i of parse(fixture)[0]){if(i.d===-2)continue;const match=i.n?.match(/^\.\/(uni|aw)\/(.+)$/);if(!match)throw Error('unresolved fixture import '+i.n);if(!roots[match[1]].includes(match[2]))roots[match[1]].push(match[2]);}
+const m=await buildClosure({refs,read,roots});
+if(!m.completeStatic||m.rows.length<363)throw Error('unexpected scoped closure');
 await mkdir(root,{recursive:true});
 for(const r of m.rows){const path=root+'/'+r.source+'/'+r.path;await mkdir(dirname(path),{recursive:true});await writeFile(path,await read(r.source,r.path));}
 await copyFile('tests/uni-s89-isolated-worker.js',root+'/worker.js');
