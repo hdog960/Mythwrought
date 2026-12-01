@@ -1,4 +1,4 @@
-name: Veilreach isolated host bridge (mixed raster acceptance remains open)
+name: Veilreach R17 continuous focus host qualification
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8319850ec3d130eb67f640008fd37195a926e114
+          ref: a8b978882d66b454fdba40bfb154304fe6696bee
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -28,7 +28,7 @@ jobs:
             test "$object" = "$expected"
             test "$work" = "$expected"
           }
-          test "$(git rev-parse HEAD)" = 8319850ec3d130eb67f640008fd37195a926e114
+          test "$(git rev-parse HEAD)" = a8b978882d66b454fdba40bfb154304fe6696bee
           {
             pin src/main.mjs 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf
             pin src/storybook-materials.mjs ed1987c34514cda73287ac7bcdfd0fde170da4a4
@@ -38,29 +38,29 @@ jobs:
             pin src/veilreach/native-volume-hybrid.mjs 51b0b3580c6ccd369bdab029568ec07b6e0a9c0f
             pin src/veilreach/native-volume-exchange.mjs 8fb7998a442d6d7a746b14934846fdd95ebc44f2
             pin src/veilreach/native-volume-runtime.mjs d91f5983ee740f2a6fbe1fc5735e70b1f9d32aac
-            pin src/veilreach/native-volume-host.mjs dfb1a799f76951d943790ee12af3942d1f9f8d6f
-            pin tests/veilreach-native-volume-host.test.mjs 72167e8a496b84d65b688200f2ace3c0d1715da7
-            pin tests/veilreach-native-volume-host-browser.mjs 4db1c70f91d6edf5c3ea981d36eb5d403eead399
+            pin src/veilreach/native-volume-host.mjs 7c80a1a033a0abd3c68fa8950d6aedff1e83e197
+            pin tests/veilreach-native-volume-host.test.mjs 74a69598a9b9abf2468887a38b1db32fa1db53f6
+            pin tests/veilreach-native-volume-flight-host-browser.mjs 066e8585fdcdada307097f6435922bc577aa6167
           } | tee artifacts/source-verification.txt
           node --check src/veilreach/native-volume-host.mjs
           node --check src/veilreach/native-volume-runtime.mjs
-          node --check tests/veilreach-native-volume-host-browser.mjs
+          node --check tests/veilreach-native-volume-flight-host-browser.mjs
           node --test tests/veilreach-native-volume-host.test.mjs | tee artifacts/host-native.txt
-          echo 'Run 46738933614: exact volume GPU rays and tight/legacy parity passed; strict mixed raw silhouette/depth failed 10/9. Host-only qualification is not a replacement gate.' | tee artifacts/scope.txt
+          echo 'Reuse 46738933614 exact rays and tight/legacy parity; creator amendment 7325784249 and checkpoint 7325821925 independently account for all 14 raw mixed differences. No geometry or shader changes. Focused host scheduling qualification only, not gameplay or physical-device acceptance.' | tee artifacts/scope.txt
       - name: Pinned browser tools
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
           npx playwright install chromium
-      - name: Actual isolated host GPU fence and owner lifecycle
+      - name: Actual continuous focus offers and host CPU timings
         run: |
           set -euo pipefail
           python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/server.log 2>&1 &
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=8319850ec3d130eb67f640008fd37195a926e114 VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-host-browser.mjs
+          VEILREACH_SOURCE=a8b978882d66b454fdba40bfb154304fe6696bee VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-flight-host-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-isolated-host-qualification
+          name: veilreach-r17-continuous-focus-host
           path: artifacts/
