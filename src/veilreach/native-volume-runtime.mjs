@@ -5,10 +5,11 @@ import {prepareVeilreachHybridBank} from './native-volume-hybrid.mjs';
 import {VEILREACH_FIXED_VOLUME_CAPACITY} from './native-volume-exchange.mjs';
 
 export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now()}={}){
-  let pending=null,source=null,revision=null,last=null,closed=false;
+  let pending=null,ready=null,source=null,revision=null,last=null,closed=false;
   const stats={requests:0,canceled:0,completed:0,refused:0,steps:0,frames:0,maxStepMs:0,maxAdvanceMs:0,commitMs:0};
   const cancel=()=>{
     if(pending){pending.iterator.return();pending=null;stats.canceled++;}
+    if(ready){ready=null;stats.canceled++;}
   };
   const options=r=>({revision:r.revision,readRevision:r.readRevision,
     expectedOwners:r.owners,masked:new Set(r.readMasked()),protectedOwners:r.protectedOwners,editedTiles:r.editedTiles});
@@ -33,7 +34,9 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
   function advance({maxSteps=8,maxMs=4}={}){
     if(!Number.isInteger(maxSteps)||maxSteps<1||maxSteps>64||!Number.isFinite(maxMs)||maxMs<=0||maxMs>16)throw Error('invalid preparation budget');
     stats.frames++;
-    if(closed||!pending)return {pending:false};
+    if(closed)return {pending:false};
+    if(ready){if(ready.readRevision()!==ready.revision){cancel();return {pending:false,reason:'stale'};}return {pending:false,ready:true};}
+    if(!pending)return {pending:false};
     const r=pending,start=clock();
     if(r.readRevision()!==r.revision){cancel();return {pending:false,reason:'stale'};}
     try{
@@ -43,10 +46,11 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
           pending=null;
           if(r.readRevision()!==r.revision){stats.canceled++;return {pending:false,reason:'stale'};}
           if(!step.value.volumes.length){stats.refused++;return {pending:false,reason:'no-volume'};}
-          const t=clock(),result=exchange.commit(step.value,options(r));stats.commitMs+=clock()-t;
-          if(result.accepted){stats.completed++;last={kind:'hybrid',owners:step.value.volumes.length,bytes:step.value.bytes};}
-          else stats.refused++;
-          return {pending:false,...result};
+          // Never hide the synchronous GPU publication inside the
+          // cooperative CPU preparation budget. The host chooses its
+          // frame boundary and can cancel a ready-but-unpublished bank.
+          ready={...r,iterator:null,bank:step.value};
+          return {pending:false,ready:true};
         }
         if(clock()-start>=maxMs)break;
       }
@@ -54,10 +58,22 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     }catch(e){cancel();stats.refused++;return {pending:false,reason:'preparation-error',error:String(e.message??e)};}
     finally{stats.maxAdvanceMs=Math.max(stats.maxAdvanceMs,clock()-start);}
   }
+  function publish(){
+    if(closed||!ready)return {accepted:false,reason:'not-ready'};
+    const r=ready;ready=null;
+    if(r.readRevision()!==r.revision){stats.canceled++;return {accepted:false,reason:'stale'};}
+    const t=clock();
+    try{
+      const result=exchange.commit(r.bank,options(r));
+      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.bank.volumes.length,bytes:r.bank.bytes};}
+      else stats.refused++;
+      return result;
+    }finally{stats.commitMs+=clock()-t;}
+  }
   function draw(args){
     if(closed)return {drawn:false};
     return exchange.draw(args);
   }
-  return {request,advance,draw,stats:()=>({...stats,pending:Boolean(pending),last: last?{...last}:null}),
+  return {request,advance,publish,draw,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),last: last?{...last}:null}),
     dispose(){if(closed)return;cancel();closed=true;source=null;last=null;exchange.dispose();}};
 }
