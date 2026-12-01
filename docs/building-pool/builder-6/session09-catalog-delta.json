@@ -1,0 +1,279 @@
+{
+  "parent": "48f022754ea941d40dc5967e146b235e520b24b4",
+  "priorLedger": "eefc127022b781452fd596cd8bc8ec5543f16c98",
+  "originalEvidence": "6526d9624960ee0f6fac350650f0b19adc7871d7",
+  "reservation": 7329409986,
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scans": [
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+      "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec",
+      "lane": "roadmap-1a",
+      "plans": 15
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "lane": "roadmap-1a",
+      "plans": 15
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+      "blob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1",
+      "lane": "roadmap-1a",
+      "plans": 15
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "blob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "lane": "roadmap-1a",
+      "plans": 15
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave8.mjs",
+      "blob": "9935d395d4b20ef35a99832daef0594f73328bfa",
+      "lane": "roadmap-1a",
+      "plans": 5
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "blob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "lane": "roadmap-1a",
+      "plans": 22
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+      "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e",
+      "lane": "roadmap-4b",
+      "plans": 10
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+      "blob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5",
+      "lane": "roadmap-4b",
+      "plans": 10
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant02-completion.mjs",
+      "blob": "b0837e3cbfe24062e0af7f2ab593d27381e8abff",
+      "lane": "roadmap-4b",
+      "plans": 10
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant03-first10.mjs",
+      "blob": "93322a0f203a5e72473267e85bc7df554844c4a6",
+      "lane": "roadmap-4b",
+      "plans": 10
+    }
+  ],
+  "errors": [
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave4.mjs",
+      "blob": "a457d53bc7f7d912fdf90f7ca3c15e2a9f22de59",
+      "error": "ReferenceError: S is not defined"
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+      "blob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+      "error": "unparsed literal array"
+    }
+  ],
+  "newOriginals": [
+    {
+      "id": "r1:bathhouse:mountain:small:003",
+      "source": {
+        "ref": "48f022754ea941d40dc5967e146b235e520b24b4",
+        "path": "src/building-pool/builder-6/session09-services.mjs",
+        "blob": "6bded8d0a313d32af3313769544753b9fbfffbff"
+      }
+    },
+    {
+      "id": "r1:greenhouse:desert:small:002",
+      "source": {
+        "ref": "48f022754ea941d40dc5967e146b235e520b24b4",
+        "path": "src/building-pool/builder-6/session09-services.mjs",
+        "blob": "6bded8d0a313d32af3313769544753b9fbfffbff"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "id": "r1:house:desert:large:004",
+      "title": "Qamar Caravan Innercourt Residence",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+        "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec"
+      }
+    },
+    {
+      "id": "r1:house:mountain:large:005",
+      "title": "Highcairn Open-Atrium Ridgehome",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+        "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec"
+      }
+    },
+    {
+      "id": "r1:house:temperate:large:005",
+      "title": "Coppice Watchlight Hall",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    },
+    {
+      "id": "r1:house:desert:medium:005",
+      "title": "Hajar Screened Windcourt",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:004",
+      "title": "Thistleglow Side-Bower Cottage",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+        "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3"
+      }
+    },
+    {
+      "id": "r1:house:temperate:small:007",
+      "title": "Foxmarsh Trestle Cottage",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+        "blob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1"
+      }
+    },
+    {
+      "id": "r1:house:mountain:small:007",
+      "title": "Cairnfox Split-Ridge Hut",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+        "blob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1"
+      }
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:012",
+      "title": "Mossveil Starfold Hut",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave8.mjs",
+        "blob": "9935d395d4b20ef35a99832daef0594f73328bfa"
+      }
+    },
+    {
+      "id": "r1:house:temperate:medium:010",
+      "title": "Bellhollow West Orchard Hall",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+        "blob": "8fc11b1ea780f90354d6826f1b2d728a522689f8"
+      }
+    },
+    {
+      "id": "r1:house:desert:small:010",
+      "title": "Suncleft Masons' Dwelling",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+        "blob": "8fc11b1ea780f90354d6826f1b2d728a522689f8"
+      }
+    },
+    {
+      "id": "r1:house:desert:medium:013",
+      "title": "Namarra Twin-Mirage Family House",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+        "blob": "8fc11b1ea780f90354d6826f1b2d728a522689f8"
+      }
+    },
+    {
+      "id": "r1:house:enchanted-forest:large:010",
+      "title": "Sylvanspire Moonwatch Hall",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+        "blob": "8fc11b1ea780f90354d6826f1b2d728a522689f8"
+      }
+    },
+    {
+      "id": "r4:library:temperate:medium:02",
+      "title": "Circular Twin-Stacks Athenaeum",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
+      }
+    },
+    {
+      "id": "r4:library:desert:small:02",
+      "title": "Zigzag Manuscript Study",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
+      }
+    },
+    {
+      "id": "r4:library:enchanted-forest:large:02",
+      "title": "Moonwell Open-Air Lore Library",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
+      }
+    },
+    {
+      "id": "r4:library:mountain:medium:02",
+      "title": "Spur-Wing Codex Library",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02.mjs",
+        "blob": "d9edd7205fc439eeb96260d8b9f85b1574b9b36e"
+      }
+    },
+    {
+      "id": "r4:healers-house:desert:small:02",
+      "title": "Dustgate Dual-Round Apothecary",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02-completion.mjs",
+        "blob": "b0837e3cbfe24062e0af7f2ab593d27381e8abff"
+      }
+    },
+    {
+      "id": "r4:healers-house:enchanted-forest:large:02",
+      "title": "Moonpetal Grand Recovery House",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02-completion.mjs",
+        "blob": "b0837e3cbfe24062e0af7f2ab593d27381e8abff"
+      }
+    },
+    {
+      "id": "r4:healers-house:mountain:medium:02",
+      "title": "Skybridge Curative Lodge",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-4b/m2-variant02-completion.mjs",
+        "blob": "b0837e3cbfe24062e0af7f2ab593d27381e8abff"
+      }
+    }
+  ],
+  "counts": {
+    "protected-historical": 119,
+    "unreconciled": 179,
+    "provisional": 79,
+    "protected-reservation": 7
+  },
+  "scope": "Exact protected source identity only, no effective or physical credit."
+}
