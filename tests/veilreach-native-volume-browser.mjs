@@ -41,6 +41,21 @@ try{
     const hybridBank=hybrid?finish(H.prepareVeilreachHybridBank(terrain,rows,focus,{masked})):null;
     const entries=hybridBank?.volumes??plan.entries;
     const bank=N.packVeilreachVolumeBank(entries),canvas=document.querySelector('#volume');
+    let occupiedBoundsChecks=0;
+    // Independently verify each uploaded bounds word against all cell
+    // nibbles, including signed world origins and patchTop preservation.
+    for(const [i,v] of entries.entries()){
+      const word=bank.origins[i*4+3],lo=[0,1,2].map(a=>(word>>(5+4*a))&15),hi=[0,1,2].map(a=>(word>>(17+4*a))&15);
+      if((word&31)!==(v.patchTop??0))throw Error('bounds patchTop mismatch');
+      const min=[16,16,16],max=[-1,-1,-1];
+      for(let x=0;x<16;x++)for(let y=0;y<16;y++)for(let z=0;z<16;z++){
+        if(N.veilreachVolumeSlot(v,x,y,z)){
+          const p=[x,y,z];for(let a=0;a<3;a++){min[a]=Math.min(min[a],p[a]);max[a]=Math.max(max[a],p[a]);}
+        }
+        occupiedBoundsChecks++;
+      }
+      if(lo.some((n,a)=>n!==min[a]||hi[a]!==max[a]))throw Error('bounds census mismatch');
+    }
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
     if(!gl)throw Error('WebGL2 required');
     const gpu=N.createVeilreachVolumeGpu(gl);
@@ -77,6 +92,28 @@ try{
     gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
     const clear=()=>{gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);};
     const read=()=>{const p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);return p;};
+    // CPU projection area estimate; identical occupied-box endpoints,
+    // but independent vector math and explicit edge enumeration.
+    function rectanglePixels(vp,w,h,tight){
+      let total=0,fullscreen=0,empty=0;
+      for(let i=0;i<entries.length;i++){
+        const v=entries[i],word=bank.origins[i*4+3],lo=tight?[0,1,2].map(a=>(word>>(5+4*a))&15):[0,0,0],hi=tight?[0,1,2].map(a=>1+((word>>(17+4*a))&15)):[16,16,16];
+        const clips=Array.from({length:8},(_,k)=>transform(vp,[...v.origin.map((n,a)=>n+((k>>a)&1?hi[a]:lo[a])),1]));
+        const points=clips.filter(p=>p[3]>0&&p[2]+p[3]>0);
+        if(!tight&&points.length!==8){total+=w*h;fullscreen++;continue;}
+        if(tight)for(let a=0;a<3;a++)for(let k=0;k<8;k++){
+          if(k&(1<<a))continue;
+          const p=clips[k],q=clips[k|(1<<a)],f=p[2]+p[3],g=q[2]+q[3];
+          if((f<0&&g>=0)||(g<0&&f>=0)){const t=f/(f-g);points.push(p.map((n,j)=>n+(q[j]-n)*t));}
+        }
+        if(!points.length){empty++;continue;}
+        if(points.some(p=>p[3]<=.000001)){total+=w*h;fullscreen++;continue;}
+        const ndc=points.map(p=>[p[0]/p[3],p[1]/p[3]]);
+        const span=[w,h].map((size,a)=>Math.max(0,Math.min(1,Math.max(...ndc.map(p=>p[a]))+2/size)-Math.max(-1,Math.min(...ndc.map(p=>p[a]))-2/size))*size/2);
+        const area=span[0]*span[1];total+=area;if(area===w*h)fullscreen++;if(!area)empty++;
+      }
+      return {estimatedPixels:Math.round(total),fullscreen,empty};
+    }
     const checks=[];
     for(const pose of poses){
       if(terrain.rock(...pose.eye.map(Math.floor)))throw Error('camera begins inside native source rock');
@@ -94,6 +131,11 @@ try{
       };
       clear();const start=performance.now();gpu.draw(vp,pose.eye,1);gl.finish();const drawMs=performance.now()-start;
       const pixels=read(),oracle=[];
+      clear();gpu.draw(vp,pose.eye,1,new Set(),false);const legacyPixels=read();
+      let coverageMismatch=0;for(let i=0;i<pixels.length;i+=4)if(pixels.slice(i,i+4).some((n,j)=>n!==legacyPixels[i+j]))coverageMismatch++;
+      const coverage={legacy:rectanglePixels(vp,w,h,false),tight:rectanglePixels(vp,w,h,true),coverageMismatch};
+      // Restore tight coverage for the subsequent real depth check.
+      clear();gpu.draw(vp,pose.eye,1);
       let exact=0,edge=0,mismatch=0,hits=0;
       const errors=[];
       for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -114,6 +156,8 @@ try{
       if(occupiedDepths.length<2)throw Error('no depth cut witnesses');
       const cut=occupiedDepths[Math.floor(occupiedDepths.length/2)];
       gl.useProgram(plane);gl.uniform1f(planeDepth,cut);gl.drawArrays(gl.TRIANGLES,0,3);const occluded=read();
+      clear();gpu.draw(vp,pose.eye,1,new Set(),false);gl.useProgram(plane);gl.uniform1f(planeDepth,cut);gl.drawArrays(gl.TRIANGLES,0,3);const legacyDepth=read();
+      coverage.depthParityMismatch=0;for(let i=0;i<occluded.length;i+=4)if(occluded.slice(i,i+4).some((n,j)=>n!==legacyDepth[i+j]))coverage.depthParityMismatch++;
       let depthChecks=0,depthMismatch=0,depthAmbiguous=0,planeWins=0,terrainWins=0;
       for(let i=0;i<oracle.length;i++){
         const e=oracle[i],j=i*4,actual=occluded[j]===0&&occluded[j+1]===255&&occluded[j+2]===255;
@@ -128,7 +172,7 @@ try{
         }
         depthChecks++;if(expectedPlane)planeWins++;else terrainWins++;
       }
-      checks.push({name:pose.name,exact,edge,mismatch,hits,drawMs,depthChecks,depthMismatch,depthAmbiguous,planeWins,terrainWins,errors});
+      checks.push({name:pose.name,exact,edge,mismatch,hits,drawMs,depthChecks,depthMismatch,depthAmbiguous,planeWins,terrainWins,errors,coverage});
     }
     const combined=[];let exchange=null;
     if(hybridBank){
@@ -167,6 +211,18 @@ try{
         return list;
       }
       const referenceFaces=meshFaces(hybridBank.witnesses),retainedFaces=meshFaces(hybridBank.rows);
+      // Recompose the original mesh from its exact retained and removed
+      // quads, without volume shaders. Distinguish draw partition effects
+      // from ray-vs-raster effects while preserving the original raw gate.
+      const retainedByKey=new Map(hybridBank.rows.map(r=>[r.key,r]));
+      const removedRows=hybridBank.witnesses.map(r=>{
+        const counts=new Map(),v=retainedByKey.get(r.key).values;
+        for(let i=0;i<v.length;i+=54){const k=JSON.stringify(v.slice(i,i+54));counts.set(k,(counts.get(k)??0)+1);}
+        const removed=[];
+        for(let i=0;i<r.values.length;i+=54){const quad=r.values.slice(i,i+54),k=JSON.stringify(quad),n=counts.get(k)??0;if(n)counts.set(k,n-1);else removed.push(...quad);}
+        if([...counts.values()].some(n=>n))throw Error('retained quad absent from witness');
+        return {...r,values:removed};
+      });
       function meshHit(faces,eye,d){
         let best=null;
         for(const f of faces){
@@ -188,12 +244,23 @@ try{
           return {pixels:read(),meshBytes};
         };
         const reference=frame(true,false),candidate=frame(false,false),referenceDepth=frame(true,true),candidateDepth=frame(false,true);
+        const recomposed=occlude=>{
+          clear();renderMesh(hybridBank.rows,vp);renderMesh(removedRows,vp);
+          if(occlude){gl.useProgram(plane);gl.uniform1f(planeDepth,cut);gl.drawArrays(gl.TRIANGLES,0,3);}
+          return read();
+        };
+        const split=recomposed(false),splitDepth=recomposed(true);
+        let partitionSilhouette=0,partitionDepth=0;
+        for(let i=0;i<split.length;i+=4){
+          if(split[i]!==reference.pixels[i])partitionSilhouette++;
+          if(splitDepth[i]!==referenceDepth.pixels[i]||splitDepth[i+1]!==referenceDepth.pixels[i+1])partitionDepth++;
+        }
         let silhouetteMismatch=0,depthMismatch=0,occupied=0;const differences=[];
         for(let i=0;i<reference.pixels.length;i+=4){
           occupied+=Number(reference.pixels[i]===255);
           const silhouette=reference.pixels[i]!==candidate.pixels[i],depthDiff=referenceDepth.pixels[i]!==candidateDepth.pixels[i]||referenceDepth.pixels[i+1]!==candidateDepth.pixels[i+1];
           if(silhouette)silhouetteMismatch++;if(depthDiff)depthMismatch++;
-          if((silhouette||depthDiff)&&differences.length<24)differences.push({x:i/4%canvas.width,y:Math.floor(i/4/canvas.width),reference:reference.pixels[i],candidate:candidate.pixels[i],referenceDepth:referenceDepth.pixels[i],candidateDepth:candidateDepth.pixels[i],silhouette,depthDiff});
+          if((silhouette||depthDiff)&&differences.length<24)differences.push({x:i/4%canvas.width,y:Math.floor(i/4/canvas.width),reference:reference.pixels[i],candidate:candidate.pixels[i],referenceDepth:referenceDepth.pixels[i],candidateDepth:candidateDepth.pixels[i],partition:split[i],partitionDepth:splitDepth[i],silhouette,depthDiff});
         }
         for(const q of differences){
           const direction=ray(q.x+.5,q.y+.5),reference=meshHit(referenceFaces,pose.eye,direction),mesh=meshHit(retainedFaces,pose.eye,direction);
@@ -204,7 +271,7 @@ try{
           q.analytic={reference,mesh,volume,referenceDepth:projected(reference),candidateDepth:projected(nearest),cut,
             exact:!reference&&!nearest||Boolean(reference&&nearest&&Math.abs(reference.t-nearest.t)<1e-7)};
         }
-        combined.push({name:pose.name,occupied,silhouetteMismatch,depthMismatch,meshBytes:candidate.meshBytes,differences});
+        combined.push({name:pose.name,occupied,silhouetteMismatch,depthMismatch,partitionSilhouette,partitionDepth,meshBytes:candidate.meshBytes,differences});
       }
       // Real fixed-capacity exchange; direct draw above is the independent
       // reference. No simultaneous second live atlas is allowed in the
@@ -313,7 +380,7 @@ try{
     if(hybridBank)picture.upload(bank);
     gl.viewport(0,0,640,480);gl.clearColor(.45,.66,.83,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);picture.draw(cam.vp,p.eye,0);gl.finish();
     window.__disposeVolume=()=>{picture.dispose();return picture.stats();};
-    return {plan:{owners:entries.length,bytes:hybridBank?.bytes??plan.bytes,vertices:hybridBank?.triangleVertices??plan.vertices},gpuStats,error,checks,combined,exchange};
+    return {plan:{owners:entries.length,bytes:hybridBank?.bytes??plan.bytes,vertices:hybridBank?.triangleVertices??plan.vertices},gpuStats,error,checks,combined,exchange,occupiedBoundsChecks};
   },hybrid);
   Object.assign(report,result);
   await page.screenshot({path:join(out,'native-volume-actual.png')});
@@ -322,7 +389,11 @@ try{
   assert.deepEqual(report.errors,[]);assert.equal(report.error,0);
   assert.equal(report.gpuStats.count,hybrid?32:64);assert.equal(report.gpuStats.bytes,report.gpuStats.count*(hybrid?2384:2128));
   assert.equal(report.gpuStats.triangleVertices,report.gpuStats.count*36);
+  assert.equal(report.occupiedBoundsChecks,report.gpuStats.count*4096);
   for(const c of report.checks){
+    assert.equal(c.coverage.coverageMismatch,0,c.name+' tight/legacy ray parity');
+    assert.equal(c.coverage.depthParityMismatch,0,c.name+' tight/legacy depth parity');
+    assert.ok(c.coverage.tight.estimatedPixels<=c.coverage.legacy.estimatedPixels,c.name+' conservative coverage cost');
     assert.ok(c.hits>0,c.name+' occupied pixel witness');
     assert.equal(c.exact+c.edge+c.mismatch,128*96);
     assert.equal(c.mismatch,0,JSON.stringify(c.errors));
