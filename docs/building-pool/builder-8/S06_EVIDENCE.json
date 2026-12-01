@@ -1,0 +1,285 @@
+{
+  "parent": "a17518bd29a8667b1501f7dc9793f9c04115b0d9",
+  "reservation": 7328139214,
+  "physical": [
+    {
+      "physical": {
+        "id": "r1:stable:enchanted-forest:small:005",
+        "counts": {
+          "oak": 4158,
+          "roof": 1245,
+          "roofBoxes": 11205,
+          "live": 1245,
+          "mounts": 41,
+          "fixtureBoxes": 419,
+          "visibleBoxes": 487,
+          "solidChecks": 6958752,
+          "interChecks": 84156,
+          "portalChecks": 136216,
+          "staticPairs": 8,
+          "stateRoundtrips": 41
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:stable:enchanted-forest:small:005",
+        "roofCells": 1245,
+        "baseContacts": 1245,
+        "roofBoxes": 11205,
+        "fullCells": 5403,
+        "groundConnected": 5403,
+        "directedContactChecks": 23934,
+        "maxPath": 15,
+        "direct": 262,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 403,
+          "8": 373,
+          "9": 325,
+          "10": 144
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    },
+    {
+      "physical": {
+        "id": "r1:fishing-lodge:desert:medium:002",
+        "counts": {
+          "oak": 6916,
+          "roof": 2163,
+          "roofBoxes": 19467,
+          "live": 2163,
+          "mounts": 61,
+          "fixtureBoxes": 600,
+          "visibleBoxes": 687,
+          "solidChecks": 17127600,
+          "interChecks": 175026,
+          "portalChecks": 320606,
+          "staticPairs": 11,
+          "stateRoundtrips": 61
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:fishing-lodge:desert:medium:002",
+        "roofCells": 2163,
+        "baseContacts": 2163,
+        "roofBoxes": 19467,
+        "fullCells": 9079,
+        "groundConnected": 9079,
+        "directedContactChecks": 40850,
+        "maxPath": 18,
+        "direct": 368,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 893,
+          "8": 309,
+          "9": 499,
+          "10": 462
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    }
+  ],
+  "pen": {
+    "id": "r1:stable:enchanted-forest:small:005",
+    "pens": [
+      {
+        "name": "pen-one",
+        "usable": 127,
+        "storage": [
+          6,
+          1,
+          40
+        ],
+        "portal": [
+          9,
+          1,
+          28
+        ],
+        "opening": [
+          [
+            9,
+            1,
+            28
+          ],
+          [
+            9,
+            2,
+            28
+          ],
+          [
+            9,
+            3,
+            28
+          ],
+          [
+            10,
+            1,
+            28
+          ],
+          [
+            10,
+            2,
+            28
+          ],
+          [
+            10,
+            3,
+            28
+          ]
+        ]
+      },
+      {
+        "name": "pen-two",
+        "usable": 107,
+        "storage": [
+          20,
+          1,
+          38
+        ],
+        "portal": [
+          23,
+          1,
+          28
+        ],
+        "opening": [
+          [
+            23,
+            1,
+            28
+          ],
+          [
+            23,
+            2,
+            28
+          ],
+          [
+            23,
+            3,
+            28
+          ],
+          [
+            24,
+            1,
+            28
+          ],
+          [
+            24,
+            2,
+            28
+          ],
+          [
+            24,
+            3,
+            28
+          ]
+        ]
+      },
+      {
+        "name": "pen-three",
+        "usable": 85,
+        "storage": [
+          35,
+          1,
+          35
+        ],
+        "portal": [
+          38,
+          1,
+          28
+        ],
+        "opening": [
+          [
+            38,
+            1,
+            28
+          ],
+          [
+            38,
+            2,
+            28
+          ],
+          [
+            38,
+            3,
+            28
+          ],
+          [
+            39,
+            1,
+            28
+          ],
+          [
+            39,
+            2,
+            28
+          ],
+          [
+            39,
+            3,
+            28
+          ]
+        ]
+      }
+    ],
+    "scope": "three distinct access and dry storage programs, no live containment, feeding or animal navigation claim"
+  },
+  "newOriginals": [
+    {
+      "id": "r1:farm-barn:temperate:medium:003",
+      "title": "Alderthresh Forked Harvest Barn",
+      "placements": 10248,
+      "walk": 1582,
+      "rooms": 9,
+      "portals": 9,
+      "windows": 34,
+      "roofProfiles": [
+        "entry",
+        "main-spine",
+        "west-store",
+        "east-store",
+        "grain-vault",
+        "crop-store",
+        "loading"
+      ]
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:medium:004",
+      "title": "Moonbloom Recessed Court Bathhouse",
+      "placements": 10699,
+      "walk": 1634,
+      "rooms": 9,
+      "portals": 9,
+      "windows": 40,
+      "roofProfiles": [
+        "entry",
+        "main-spine",
+        "west-changing",
+        "east-changing",
+        "rest-wing",
+        "linen",
+        "quiet"
+      ]
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "farm-barn/temperate/medium": 1,
+      "bathhouse/enchanted-forest/medium": 1
+    }
+  },
+  "producerSources": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "a19d5103bd19c58d311288147f8f27536194df55",
+    "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  ],
+  "checks": 16905,
+  "scope": "actual candidate producer bodies in adapted V8; no native or live animal/load claim"
+}
