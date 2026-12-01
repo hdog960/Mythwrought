@@ -88,9 +88,9 @@ export async function run(){
  // One original durable gate is prerequisite setup, not a repeated result.
  const e=ev0();pose=e.start;await sync(pose);const cmd=controller.prepare(s,e);eq(!!cmd,true);const r=await bridge.submit(db,cmd,'setup');eq(r.ok,true);const rec=await bridge.recover(db,r.request);pose=rec.destination;await sync(pose);s=controller.settle(s,cmd,rec.controllerReceipt);eq(!!s,true);seenRevision=1;
  const canonical=(await db.transactions.snapshot()).raw;
- render=start();const first=await render.refresh(windows[0]);eq(!!first,true);eq(first.patches,2);await seamCheck(windows[0]);const a=await pixels();eq(a.some((v,i)=>i%4!==3&&v!==0),true);
+ render=start();const first=await render.refresh(windows[0]);eq(!!first,true);eq(first.patches,2);await seamCheck(windows[0]);const initialPixels=await pixels();eq(initialPixels.some((v,i)=>i%4!==3&&v!==0),true);
  for(const window of windows.slice(1)){const q=await render.refresh(window);eq(!!q,true);eq(q.patches,2);eq(q.uploadedBytes,0);shiftUploads+=q.uploadedBytes;await seamCheck(window);await pixels();}
- const back=await render.refresh(windows[0]);eq(!!back,true);eq(back.uploadedBytes,0);eq((await pixels()).every((v,i)=>v===a[i]),true);peakTotal=back.accountedPeakBytes;meshUploads=back.meshUploads;
+ const back=await render.refresh(windows[0]);eq(!!back,true);eq(back.uploadedBytes,0);eq((await pixels()).every((v,i)=>v===initialPixels[i]),true);peakTotal=back.accountedPeakBytes;meshUploads=back.meshUploads;
  eq(await render.refresh([origin,origin]),null);eq(await render.refresh([origin,shift(2)]),null);eq(await render.refresh([origin,shift(1),shift(2),shift(3)]),null);
  windowAuth={};await pixels(false);eq(render.stats().totalGPUBytes,0);windowAuth=true;eq(!!(await render.refresh(windows[0])),true);
  epoch++;await pixels(false);eq(render.stats().totalGPUBytes,0);epoch--;eq(!!(await render.refresh(windows[0])),true);
@@ -99,7 +99,7 @@ export async function run(){
  // Dispose while actual canonical read is suspended: no late GPU resurrection.
  d=suspend();pending=render.refresh(windows[1]);await d.entered;render.dispose();d.release();eq(await pending,null);eq(render.stats().totalGPUBytes,0);eq(render.stats().closed,true);
  render=start();eq(!!(await render.refresh(windows[0])),true);d=suspend();pending=render.draw(cam);await d.entered;render.dispose();d.release();eq(await pending,false);eq(render.stats().totalGPUBytes,0);
- render=start();eq(!!(await render.refresh(windows[0])),true);const final=await pixels();eq(final.every((v,i)=>v===a[i]),true);for(let i=0;i<final.length;i+=4)if(final[i]||final[i+1]||final[i+2])visible++;
+ render=start();eq(!!(await render.refresh(windows[0])),true);const final=await pixels();eq(final.every((v,i)=>v===initialPixels[i]),true);for(let i=0;i<final.length;i+=4)if(final[i]||final[i+1]||final[i+2])visible++;
  eq((await db.transactions.snapshot()).raw,canonical);render.dispose();eq(render.stats().totalGPUBytes,0);eq(controller.close(s),true);
  return {assertions:n,actualSeamFaceComparisons:comparisons,windows:3,patchesPerWindow:2,streamingMeshUploads:meshUploads,packedShiftUploadBytes:shiftUploads,actualVisiblePixels:visible,exactReturnPixels:true,asyncDisposalCases:2,accountedPeakBytes:peakTotal,disposedBytes:render.stats().totalGPUBytes,revision:1,stageRevision:s.stageRevision};
  }finally{render?.dispose();await db?.close();}
