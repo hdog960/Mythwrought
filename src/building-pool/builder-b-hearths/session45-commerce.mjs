@@ -665,7 +665,7 @@ export function buildHearthsCommercial(s){
  for(const [x,z,facing] of s.windows){const [dx,dz]={north:[0,-1],south:[0,1],west:[-1,0],east:[1,0]}[facing];if(has(x+dx,z+dz))throw Error('not exterior window '+x+','+z);if(V.get(key(x,3,z))?.kind!=='wall')throw Error('window wall absent');V.set(key(x,3,z),{x,y:3,z,kind:'window',material:'pack4:030',orientation:facing});openings.push({type:'window',x,y:3,z,material:'pack4:030'});}
  for(const [x,z] of s.posts)for(let y=2;y<=5;y++)add(x,y,z,'wall',s.wall,{architecturalRole:'grounded-pier'});
  for(const [x,z,material,physicalVariant,role] of s.fixtures)add(x,2,z,'fixture',material,{physicalVariant,role,orientation:'north',supportIntent:'real-floor'});
- const [dx,dz]=s.decor;add(dx,5,dz,'decor','pack4:035',{orientation:'north',supportIntent:'ceiling'});
+ const [dx,dz]=s.decor;add(dx,2,dz,'decor','pack4:035',{orientation:'north',supportIntent:'real-floor'});
  const voxels=[...V.values()].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x);
  const rooms=s.rooms.map(([role,x0,z0,x1,z1])=>({name:s.title+' '+role,uses:[role],bounds:{x0,x1,z0,z1}}));
  const circulation=s.doors.map(([from,to,x,z])=>({from,to,via:'paired physical three-high opening '+x+','+z}));
