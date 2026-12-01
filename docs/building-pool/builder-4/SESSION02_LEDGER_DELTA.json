@@ -1,0 +1,22 @@
+{
+  "baseLedger": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+  "base": "4950fd5441de8412d8b41ed385cd4b2e1df7d194",
+  "rows": [
+    {
+      "id": "r2:pet-shop:snow:medium:03",
+      "status": "new-provisional",
+      "reservation": 7326754627
+    },
+    {
+      "id": "r2:magic-shop:desert:medium:04",
+      "status": "new-provisional",
+      "reservation": 7326754627
+    }
+  ],
+  "sameIdSuccessors": [
+    "r1:farm-barn:snow:medium:003",
+    "r2:general-store:snow:medium:03"
+  ],
+  "remainingClaimFreePreliminary": 17,
+  "note": "Preliminary only; no additional reservation. Original ledger unchanged; apply additive status delta. 8 classified, 371 unreconciled, no final acceptance."
+}
