@@ -4,7 +4,7 @@
 import {runtimeSectionBounds} from '../world-height.mjs';
 import {veilreachSectionShell,veilreachEdgeFaces,veilreachRootContacts,veilreachTileTopFidelity,
   veilreachTileBottomFidelity,veilreachCliffFidelity,veilreachAtlasStorageBytes} from './distance.mjs';
-import {buildVeilreachVolume,veilreachVolumeSlot,VEILREACH_VOLUME_OWNER_BYTES,
+import {buildVeilreachVolume,veilreachVolumeSlot,veilreachVolumeFaceRetained,VEILREACH_HYBRID_OWNER_BYTES,VEILREACH_VOLUME_RETAINED_RECTS,
   VEILREACH_VOLUME_MAX_OWNERS,VEILREACH_VOLUME_ATLAS_BYTES,VEILREACH_VOLUME_TRIANGLE_VERTICES} from './native-volume.mjs';
 
 const axes=[[1,2],[0,2],[0,1]];
@@ -65,7 +65,8 @@ export function volumeInteriorFaces(volume){
 export function splitVeilreachVolumeShell(shell,volume){
   if(shell.key!==volume.key||!volume.patchTop||shell.values.length%54)return null;
   const lo=volume.origin.map(n=>n+1),hi=volume.origin.map((n,i)=>n+(i===1?volume.patchTop:15));
-  const retained=[],removed=new Map(),v=shell.values;
+  const retained=[],removed=new Map(),retainedRects=new Uint8Array(VEILREACH_VOLUME_RETAINED_RECTS*4),v=shell.values;
+  let rectCount=0,retainedInterior=0;const partition=new Map();
   for(let i=0;i<v.length;i+=54){
     if(v[i+8]===516||v[i+8]===530){retained.push(...v.slice(i,i+54));continue;}
     const f=quad(v,i);if(!f)return null;
@@ -73,20 +74,37 @@ export function splitVeilreachVolumeShell(shell,volume){
     if(plane<=lo[axis]||plane>=hi[axis]){retained.push(...v.slice(i,i+54));continue;}
     const A=Math.max(a,lo[u]),B=Math.max(b,lo[w]),C=Math.min(c,hi[u]),D=Math.min(d,hi[w]);
     if(A>=C||B>=D){retained.push(...v.slice(i,i+54));continue;}
+    const crossing=A!==a||B!==b||C!==c||D!==d;
     for(let x=A;x<C;x++)for(let y=B;y<D;y++){
-      const k=faceKey(axis,positive,plane,x,y);removed.set(k,(removed.get(k)??0)+1);
+      const k=faceKey(axis,positive,plane,x,y);partition.set(k,(partition.get(k)??0)+1);
+      if(!crossing)removed.set(k,(removed.get(k)??0)+1);
+      else retainedInterior++;
     }
-    for(const q of [[a,b,A,d],[C,b,c,d],[A,b,C,B],[A,D,C,d]])clipQuad(v,i,f,q,retained);
+    if(crossing){
+      if(rectCount>=VEILREACH_VOLUME_RETAINED_RECTS)return null;
+      const origin=volume.origin;
+      retainedRects.set([1+axis*2+Number(positive),plane-origin[axis],(A-origin[u])|((C-origin[u])<<4),(B-origin[w])|((D-origin[w])<<4)],rectCount++*4);
+      retained.push(...v.slice(i,i+54));
+    }
   }
   const expected=volumeInteriorFaces(volume);
-  if(!expected.size||!sameMap(removed,expected))return null;
-  return {row:{...shell,values:retained,nativeVolume:true},removedFaces:removed.size};
+  if(!removed.size||!sameMap(partition,expected))return null;
+  const delegated={...volume,retainedRects};
+  // Verify actual encoded exclusions independently against the source faces.
+  const encoded=new Map();
+  for(const [k,n] of expected){
+    const [axis,pos,plane,a,b]=k.split('|').map(Number),[u,w]=axes[axis],cell=[];
+    cell[axis]=plane-pos-volume.origin[axis];cell[u]=a-volume.origin[u];cell[w]=b-volume.origin[w];
+    if(!veilreachVolumeFaceRetained(delegated,cell,axis,Boolean(pos)))encoded.set(k,n);
+  }
+  if(!sameMap(encoded,removed))return null;
+  return {row:{...shell,values:retained,nativeVolume:true},volume:delegated,removedFaces:removed.size,retainedInterior,rectCount};
 }
 
 export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set(),protectedOwners=new Set(),editedTiles=new Set(),maxVolumes=VEILREACH_VOLUME_MAX_OWNERS,retainWitnesses=true}={}){
   if(!Number.isInteger(maxVolumes)||maxVolumes<0||maxVolumes>VEILREACH_VOLUME_MAX_OWNERS)throw Error('invalid hybrid capacity');
   // Original rows are immutable fallback. All changes remain private.
-  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0};
+  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0,retainedInterior:0,retainedRects:0};
   for(const r of rows){const k=tileKey(r);if(!bundles.has(k))bundles.set(k,[]);bundles.get(k).push(r);}
   let count=vertices(rows),payload=0;
   if(count>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(count)>VEILREACH_VOLUME_ATLAS_BYTES)throw Error('over-budget fallback');
@@ -119,11 +137,11 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     const split=splitVeilreachVolumeShell(shell,volume);
     if(!split){stats.refused++;continue;}
     const current=bundles.get(key),prior=current.find(q=>q.key===r.key);
-    const newCount=count-prior.values.length/9+split.row.values.length/9,newPayload=payload+VEILREACH_VOLUME_OWNER_BYTES;
+    const newCount=count-prior.values.length/9+split.row.values.length/9,newPayload=payload+VEILREACH_HYBRID_OWNER_BYTES;
     if(newCount+36*(selected.length+1)>VEILREACH_VOLUME_TRIANGLE_VERTICES||
       veilreachAtlasStorageBytes(newCount)+newPayload>VEILREACH_VOLUME_ATLAS_BYTES){stats.refused++;continue;}
     bundles.set(key,current.map(q=>q.key===r.key?split.row:q));witnesses.set(key,next);
-    selected.push(volume);count=newCount;payload=newPayload;stats.accepted++;stats.removedFaces+=split.removedFaces;stats.cliffGain+=a.error-b.error;
+    selected.push(split.volume);count=newCount;payload=newPayload;stats.accepted++;stats.removedFaces+=split.removedFaces;stats.cliffGain+=a.error-b.error;stats.retainedInterior+=split.retainedInterior;stats.retainedRects+=split.rectCount;
     yield;
   }
   const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
