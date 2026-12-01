@@ -126,10 +126,10 @@ export async function openLineageIndexedGameplayTransactions({indexedDB,keyRange
      if(!token(previousGeneration)||previousGeneration===scope.generation||typeof expectedRaw!=='string'||(generations&&(generations.at(-1)!==previousGeneration||generations.includes(scope.generation)||generations.length>=128))){result=fail('lineage-conflict');return;}
      const previousScope={...scope,generation:previousGeneration},oldKey=keyFor(previousScope);
      const profilePrefix=markerFor(scope).slice(0,-1)+',';
-     const keys=store.getAllKeys(keyRange.bound(profilePrefix,profilePrefix+'\\uffff',false,true),2);
+     const keys=store.getAllKeys(keyRange.bound(profilePrefix,profilePrefix+'\uffff',false,true),2);
      keys.onsuccess=safe(()=>{
       if(keys.result.length!==1||keys.result[0]!==oldKey){result=fail('lineage-source-conflict');return;}
-      const targetPrefix=segmentPrefix(scope),orphans=store.getAllKeys(keyRange.bound(targetPrefix,targetPrefix+'\\uffff',false,true),1);
+      const targetPrefix=segmentPrefix(scope),orphans=store.getAllKeys(keyRange.bound(targetPrefix,targetPrefix+'\uffff',false,true),1);
       orphans.onsuccess=safe(()=>{
        if(orphans.result.length){result=fail('lineage-target-orphan');return;}
        const source=store.get(oldKey);
@@ -139,7 +139,7 @@ export async function openLineageIndexedGameplayTransactions({indexedDB,keyRange
         const finish=()=>{
          let v,next,representation;
          try{
-          const priorHost={...host,scope:previousScope,validateState:r=>{const changed=rebindOwnedState(r,previousScope,scope);return changed!==null&&host.validateState(changed)===true;}};
+          const priorHost={...host,scope:previousScope,readContext:()=>{const c=host.readContext();return c?.worldId===scope.worldId&&c.profileId===scope.profileId&&c.generation===scope.generation?{...c,generation:previousGeneration}:null;},validateState:r=>{const changed=rebindOwnedState(r,previousScope,scope);return changed!==null&&host.validateState(changed)===true;}};
           v=hydrate(m,source.result,blocks,priorHost,null);
           if(v.logical!==expectedRaw){result=fail('lineage-cas');return;}
           const state=rebindOwnedState(v.a.state,previousScope,scope);if(state===null){result=fail('lineage-state');return;}
