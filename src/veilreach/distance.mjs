@@ -655,6 +655,68 @@ export function veilreachShellRectangles(rects){
   return a.length<baseline.length&&a.length<=b.length?a:b.length<baseline.length?b:baseline;
 }
 
+// Decode only canonical axis-aligned quads with constant material/color and
+// exact original world UV. Unrecognized faces stay byte-for-byte unchanged.
+function shellQuad(v,i){
+  const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
+  const a=q.map((n,j)=>n-p[j]),b=r.map((n,j)=>n-p[j]);
+  const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const axis=n.findIndex(k=>k!==0);
+  if(axis<0||n.some((k,j)=>j!==axis&&k!==0))return null;
+  const positive=n[axis]>0,plane=p[axis],[u,w]=planes[axis].axes;
+  const color=v.slice(i+3,i+6),material=v[i+8],tag=material-VEILREACH_DISTANCE_OFFSET;
+  const rect=[Math.min(p[u],q[u],r[u]),Math.min(p[w],q[w],r[w]),Math.max(p[u],q[u],r[u]),Math.max(p[w],q[w],r[w])];
+  if(![plane,...rect].every(Number.isSafeInteger)||rect[0]>=rect[2]||rect[1]>=rect[3])return null;
+  const decoded={axis,positive,plane,rect,color,material,tag};
+  const canonical=[];
+  writeShellQuad(canonical,decoded,rect);
+  if(canonical.some((n,j)=>n!==v[i+j]))return null;
+  return decoded;
+}
+function writeShellQuad(out,{axis,positive,plane,color,material,tag},[u0,v0,u1,v1]){
+  const [u,v]=planes[axis].axes,corners=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
+  for(const j of positive===(axis!==1)?[0,1,2,0,2,3]:[0,3,2,0,2,1]){
+    const p=[];p[axis]=plane;p[u]=corners[j][0];p[v]=corners[j][1];
+    const [x,y,z]=p;
+    const uv=tag>=40?[axis===0?z:x,axis===1?z:y]:
+      axis===0?[positive?z:-z,y]:axis===1?[positive?-z:z,x]:[positive?-x:x,y];
+    out.push(x,y,z,...color,...uv,material);
+  }
+}
+// Lossless reclaim: keep orientation, exact RGB, material, UV and owner.
+// Never merge overlapping rectangles, as multiplicity must be retained.
+export function veilreachCompactRow(row){
+  const v=row.values,groups=new Map(),out=[];
+  if(v.length%54)return row;
+  for(let i=0;i<v.length;i+=54){
+    const face=shellQuad(v,i);
+    if(!face){out.push(...v.slice(i,i+54));continue;}
+    const {axis,positive,plane,color,material}=face;
+    const key=[axis,positive,plane,material,...color].join('|');
+    if(!groups.has(key))groups.set(key,{face,rects:[],offsets:[]});
+    const group=groups.get(key);group.rects.push(face.rect);group.offsets.push(i);
+  }
+  for(const {face,rects,offsets} of groups.values()){
+    const merged=veilreachShellRectangles(rects);
+    if(merged.length>=rects.length){for(const i of offsets)out.push(...v.slice(i,i+54));continue;}
+    for(const rect of merged)writeShellQuad(out,face,rect);
+  }
+  return out.length<v.length?{...row,values:out}:row;
+}
+function* reclaimNativeShellBudget(rows,edits,stats){
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i];
+    if(edits.has(tileKey(row.cx,row.cz)))continue;
+    const next=veilreachCompactRow(row);
+    if(next!==row){
+      stats.shellReclaimedVertices=(stats.shellReclaimedVertices??0)+(row.values.length-next.values.length)/9;
+      stats.shellCompactedOwners=(stats.shellCompactedOwners??0)+1;
+      rows[i]=next;
+    }
+    if(i%8===7)yield;
+  }
+}
+
 export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
   const x0=cx*16,z0=cz*16,H=257,lo=1,hi=15;
   const inside=(x,z)=>x>=lo&&x<hi&&z>=lo&&z<hi;
@@ -770,6 +832,7 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
   let rectangleCount=0;
   const rockClass=n=>n===BLOCK.STONE||n===BLOCK.DEEPSTONE||
     n===G.slate||n===G.scree||n===G.gneiss;
+  const ROCK_WALL=-1;
   function face(y,axis,positive,plane,rect,id,collar=false){
     const section=runtimeSectionForY(y);
     if(section<=0)return;
@@ -808,7 +871,9 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
           // ores, crystals, collar styles and horizontal faces stay exact.
           while(top<end&&(code(top)===id||id>0&&rockClass(id)&&rockClass(code(top))))top++;
           const rect=axis===0?[y,pz,top,pz+1]:[px,y,px+1,top];
-          const material=id>0&&rockClass(id)?code(Math.floor((y+top-1)/2)):Math.abs(id);
+          // Merge deep-rock walls across adjacent columns as well as Y.
+          // Choose actual material at the final rectangle midpoint.
+          const material=id>0&&rockClass(id)?ROCK_WALL:Math.abs(id);
           face(y,axis,id>0?positive:!positive,plane,rect,material,id<0);
           y=top;
         }
@@ -824,11 +889,17 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
     for(const rect of merged){
       const dst=rowFor(section);
       if(collar)styledFace(dst,axis,positive,plane,rect,styles[id]);
-      else pushFace(dst,axis,positive,plane,rect,id);
+      else if(id===ROCK_WALL){
+        const [u,v]=planes[axis].axes,p=[];
+        p[axis]=plane-Number(positive);p[u]=Math.floor((rect[0]+rect[2]-1)/2);p[v]=Math.floor((rect[1]+rect[3]-1)/2);
+        const material=get(p[0]-x0,p[2]-z0,p[1]);
+        if(!rockClass(material))return null;
+        pushFace(dst,axis,positive,plane,rect,material);
+      }else pushFace(dst,axis,positive,plane,rect,id);
       vertices+=6;
     }
   }
-  return [...out.values()];
+  return [...out.values()].map(row=>({...veilreachCompactRow(row),nativeShell:true}));
 }
 
 function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
@@ -1206,6 +1277,8 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
     yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
+    // Recover exact representational waste before allocating native shells.
+    yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
     yield* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
   }
