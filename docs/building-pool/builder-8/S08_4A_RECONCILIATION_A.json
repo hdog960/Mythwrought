@@ -1,0 +1,182 @@
+{
+  "parent": "801ea80b9d03dedcd89029878798173cbe47a1e1",
+  "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+  "schema": "475a1b07edb2381eb98dd89b5229c0ca9bba5afc",
+  "scope": "protected 4A authored source, no effective or final acceptance",
+  "delta": [
+    {
+      "rank": 623,
+      "id": "r4:civic-hall:mountain:small:04",
+      "cells": 5894,
+      "path": "src/building-pool/roadmap-4a/m2-final-civic-guild.mjs",
+      "blob": "a28cb1ccd6eedc177aed43bc0145af45c313096d",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 649,
+      "id": "r4:guildhall:temperate:medium:03",
+      "cells": 9055,
+      "path": "src/building-pool/roadmap-4a/m2-final-civic-guild.mjs",
+      "blob": "a28cb1ccd6eedc177aed43bc0145af45c313096d",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 651,
+      "id": "r4:guildhall:desert:small:03",
+      "cells": 3173,
+      "path": "src/building-pool/roadmap-4a/m2-district-architecture.mjs",
+      "blob": "ae655ce6aac9dc22f391b28970e49c75c9baa792",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 621,
+      "id": "r4:civic-hall:enchanted-forest:medium:04",
+      "cells": 6399,
+      "path": "src/building-pool/roadmap-4a/m2-public-works.mjs",
+      "blob": "ab9852cf9b6a908ce83c794257bee7af0f468cbb",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 659,
+      "id": "r4:guildhall:enchanted-forest:large:03",
+      "cells": 9407,
+      "path": "src/building-pool/roadmap-4a/m2-public-works.mjs",
+      "blob": "ab9852cf9b6a908ce83c794257bee7af0f468cbb",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 617,
+      "id": "r4:civic-hall:snow:medium:05",
+      "cells": 6253,
+      "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 633,
+      "id": "r4:embassy:enchanted-forest:small:01",
+      "cells": 4709,
+      "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+      "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 667,
+      "id": "r4:observatory:desert:large:01",
+      "cells": 14363,
+      "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+      "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 643,
+      "id": "r4:grand-archive:snow:medium:01",
+      "cells": 9007,
+      "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+      "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    },
+    {
+      "rank": 641,
+      "id": "r4:grand-archive:desert:large:01",
+      "cells": 10483,
+      "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+      "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+    }
+  ],
+  "sources": [
+    {
+      "name": "m2-final-civic-guild.mjs",
+      "blob": "a28cb1ccd6eedc177aed43bc0145af45c313096d",
+      "factories": [
+        "allM2FinalCivicGuild"
+      ],
+      "count": 10
+    },
+    {
+      "name": "m2-district-architecture.mjs",
+      "blob": "ae655ce6aac9dc22f391b28970e49c75c9baa792",
+      "factories": [
+        "allM2Districts"
+      ],
+      "count": 8
+    },
+    {
+      "name": "m2-frontier-districts.mjs",
+      "blob": "f36c85f657a6a523858249502d5d3d743cab3069",
+      "factories": [
+        "allM2FrontierDistricts"
+      ],
+      "count": 8
+    },
+    {
+      "name": "m2-profile-architecture.mjs",
+      "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+      "factories": [
+        "allM2Profiles"
+      ],
+      "count": 8
+    },
+    {
+      "name": "m2-public-works.mjs",
+      "blob": "ab9852cf9b6a908ce83c794257bee7af0f468cbb",
+      "factories": [
+        "allM2PublicWorks"
+      ],
+      "count": 8
+    },
+    {
+      "name": "m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "factories": [
+        "allM2RegionalCourts"
+      ],
+      "count": 8
+    },
+    {
+      "name": "m2-silhouettes.mjs",
+      "blob": "ee4886e188b0139704dde1ee339ad9c4f61c9a7b",
+      "factories": [
+        "allM2Silhouettes"
+      ],
+      "count": 8
+    },
+    {
+      "name": "m3-state-knowledge.mjs",
+      "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+      "factories": [
+        "allM3StateKnowledge"
+      ],
+      "count": 14
+    }
+  ],
+  "errors": [],
+  "remaining": [
+    "castle-palace:temperate:medium:3",
+    "castle-palace:desert:small:3",
+    "castle-palace:enchanted-forest:large:3",
+    "castle-palace:mountain:large:2",
+    "civic-hall:temperate:medium:3",
+    "civic-hall:desert:small:3",
+    "civic-hall:snow:small:2",
+    "civic-hall:mountain:large:2",
+    "embassy:temperate:large:2",
+    "embassy:desert:medium:2",
+    "embassy:snow:small:2",
+    "embassy:mountain:medium:3",
+    "grand-archive:temperate:medium:3",
+    "grand-archive:desert:small:3",
+    "grand-archive:enchanted-forest:large:3",
+    "grand-archive:mountain:large:2",
+    "guildhall:desert:large:1",
+    "guildhall:snow:medium:1",
+    "guildhall:enchanted-forest:small:1",
+    "guildhall:mountain:medium:3",
+    "observatory:temperate:medium:3",
+    "observatory:desert:small:3",
+    "observatory:snow:medium:1",
+    "observatory:enchanted-forest:large:3",
+    "observatory:mountain:large:2"
+  ]
+}
