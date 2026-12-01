@@ -1372,7 +1372,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
 }
 
 // Export the same yielded builder for focused native terrain qualification.
-export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null){
+export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const columnCache=adaptiveSource?createVeilreachColumnCache(stats):null;
@@ -1498,14 +1498,69 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=nu
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
-    // The broad contour bank and its ownership are already complete. Sample
-    // the current focus only now, after lengthy contour construction.
-    const focus=readDetailFocus?.()??{x,z,feet};
-    const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,maxVertices,stats);
-    // Do not spend a second whole-tile pass after successful section coverage.
-    // The protected full shell is the fallback for an empty section plan.
-    if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,maxVertices,stats);
+    // Retain only a bounded, exact compact CPU representation of the
+    // pre-shell contour. A focus-only refresh can skip contour meshing.
+    if(captureContour)captureContour(yield* encodeVeilreachContour(rows));
+    yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus);
   }
+  return rows;
+}
+
+// The retained contour stores one canonical rectangle per quad, not six
+// expanded JS vertices. 48 bytes preserves exact RGB doubles and signed
+// absolute integer positions. At 6144 quads this is <=294912 bytes; one
+// contour per renderer and no new GPU allocations or triangle allowance.
+export const VEILREACH_CONTOUR_CACHE_MAX_BYTES=294912;
+const contourStride=48;
+export function* encodeVeilreachContour(rows){
+  const vertices=meshVertexCount(rows),bytes=vertices/6*contourStride;
+  if(!Number.isSafeInteger(bytes)||bytes<0||bytes>VEILREACH_CONTOUR_CACHE_MAX_BYTES)return null;
+  const data=new ArrayBuffer(bytes),view=new DataView(data),owners=[];
+  let offset=0;
+  for(const row of rows){
+    const {values:v,...owner}=row;
+    if(v.length%54||row.nativeShell||row.nativeSectionShell)return null;
+    owners.push({owner,first:offset,count:v.length/54});
+    for(let i=0;i<v.length;i+=54){
+      const face=shellQuad(v,i);
+      if(!face)return null;
+      const coords=[face.plane,...face.rect];
+      if(coords.some(n=>n<-2147483648||n>2147483647)||!Number.isInteger(face.material)||face.material<0||face.material>65535||
+        face.color.some(n=>!Number.isFinite(n)))return null;
+      coords.forEach((n,j)=>view.setInt32(offset+j*4,n,true));
+      view.setUint16(offset+20,face.material,true);
+      view.setUint8(offset+22,face.axis*2+Number(face.positive));
+      face.color.forEach((n,j)=>view.setFloat64(offset+24+j*8,n,true));
+      offset+=contourStride;
+    }
+    yield;
+  }
+  return {data,owners};
+}
+export function* decodeVeilreachContour(cache){
+  const view=new DataView(cache.data),rows=[];
+  for(const {owner,first,count} of cache.owners){
+    const values=[];
+    for(let i=0;i<count;i++){
+      const offset=first+i*contourStride,flags=view.getUint8(offset+22),material=view.getUint16(offset+20,true);
+      const rect=Array.from({length:4},(_,j)=>view.getInt32(offset+4+j*4,true));
+      writeShellQuad(values,{axis:Math.floor(flags/2),positive:Boolean(flags%2),plane:view.getInt32(offset,true),
+        material,tag:material-VEILREACH_DISTANCE_OFFSET,color:Array.from({length:3},(_,j)=>view.getFloat64(offset+24+j*8,true))},rect);
+    }
+    rows.push({...owner,values});yield;
+  }
+  return rows;
+}
+function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
+  const focus=readDetailFocus?.()??{x,z,feet};
+  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats);
+  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats);
+}
+export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDetailFocus){
+  const edits=yield* editSnapshot(world,x,z);
+  const rows=yield* decodeVeilreachContour(cache);
+  stats.contourCacheReuses=(stats.contourCacheReuses??0)+1;
+  yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus);
   return rows;
 }
 
@@ -1619,6 +1674,7 @@ export function createVeilreachDistanceRenderer(gl){
   let anchorRequests=0,abandonedJobs=0,nearAnchorRequests=0,farAnchorRequests=0;
   let atlasWorkStats={};
   let latestDetailPose=null,publishedFocus=null,focusEpoch=0,focusRefreshes=0;
+  let contourCache=null,contourKey='';
   let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
   function measureUpload(name,action){
@@ -1731,6 +1787,7 @@ export function createVeilreachDistanceRenderer(gl){
     anchorRequests=abandonedJobs=nearAnchorRequests=farAnchorRequests=0;
     atlasWorkStats={};
     latestDetailPose=publishedFocus=null;focusEpoch=focusRefreshes=0;
+    contourCache=null;contourKey='';
     drawKey='';
     job=null;
     lastFlightPose=null;
@@ -1745,6 +1802,16 @@ export function createVeilreachDistanceRenderer(gl){
     rebuilds++;
   }
 
+  function startPreparation(current,world,adaptive){
+    const {anchor}=current;
+    const focus=adaptive?()=>{
+      current.focus=veilreachDetailFocus(anchor,latestDetailPose);return current.focus;
+    }:null;
+    if(current.cached)return prepareFocusedAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,current.cached,focus);
+    return prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,focus,adaptive?cache=>{
+      current.base=cache;
+    }:null);
+  }
   let lastFlightPose=null;
   function prepare({world,player,caveShade}){
     const source=world?.upperSourceProfile;
@@ -1783,7 +1850,9 @@ export function createVeilreachDistanceRenderer(gl){
     else if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>atlasMoveThreshold)
       center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
     const revision=readRevision();
-    if(adaptive&&veilreachDetailRefresh(publishedFocus,player,Boolean(job),veilreachVisualNear(owners,player))){
+    const baseKey=[center.x,center.z,center.feet,revision].join('|');
+    if(contourKey!==baseKey){contourCache=null;contourKey=baseKey;}
+    if(adaptive&&veilreachDetailRefresh(publishedFocus,player,Boolean(job),true)&&veilreachVisualNear(owners,player)){
       const focus=veilreachDetailFocus(center,player);
       if(focus&&(focus.x!==publishedFocus.x||focus.z!==publishedFocus.z||focus.feet!==publishedFocus.feet)){
         focusEpoch++;focusRefreshes++;
@@ -1797,10 +1866,8 @@ export function createVeilreachDistanceRenderer(gl){
       job?.upload?.dispose(false);
       drawKey=key;
       const anchor={...center};
-      const current={prep:null,ready:null,upload:null,done:false,focus:null,anchor};
-      current.prep=prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,adaptive?()=>{
-        current.focus=veilreachDetailFocus(anchor,latestDetailPose);return current.focus;
-      }:null);
+      const current={prep:null,ready:null,upload:null,done:false,focus:null,anchor,baseKey,cached:adaptive?contourCache:null,base:null};
+      current.prep=startPreparation(current,world,adaptive);
       job=current;
     }
     const retryKey='veilreach-distance';
@@ -1812,9 +1879,8 @@ export function createVeilreachDistanceRenderer(gl){
           job.error=null;
           const current=job,anchor=current.anchor;
           current.focus=null;current.done=false;current.ready=null;
-          current.prep=prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,adaptive?()=>{
-            current.focus=veilreachDetailFocus(anchor,latestDetailPose);return current.focus;
-          }:null);
+          current.base=null;
+          current.prep=startPreparation(current,world,adaptive);
           throw error;
         }
         if(terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareBetweenFrames(job);
@@ -1831,7 +1897,10 @@ export function createVeilreachDistanceRenderer(gl){
               do{
                 if(job.upload.slice(measureUpload)){
                   publish(job.upload.finish());
-                  if(job.done)publishedFocus=job.focus;
+                  if(job.done){
+                    publishedFocus=job.focus;
+                    if(job.baseKey===contourKey)contourCache=job.cached??job.base;
+                  }
                   job.upload=null;job.ready=null;
                   retry.success(retryKey);
                   break;
@@ -1865,6 +1934,7 @@ export function createVeilreachDistanceRenderer(gl){
         pending:Boolean(job),center,drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
         uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames,anchorRequests,abandonedJobs,
         nearAnchorRequests,farAnchorRequests,detailFocus:publishedFocus,focusRefreshes,
+        contourCacheBytes:contourCache?.data.byteLength??0,
         visibleNative:veilreachVisibleNative(owners,detailed,latestDetailPose),...atlasWorkStats});
     }
     if(!buffer||!ranges.length)return 0;
