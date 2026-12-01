@@ -1,0 +1,132 @@
+{
+  "scope": "Exact 3B protected original source pools and selected Master S58 fortification source plans; only actual instantiated owned identities counted. No blanket effective descendant acceptance.",
+  "auth": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "masterHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "mods": [
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+      "sha": "7007760e21a76443101602823af0285564419ffa",
+      "count": 5,
+      "matched": 1
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "sha": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "count": 10,
+      "matched": 1
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "sha": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "count": 10,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "sha": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "count": 10,
+      "matched": 3
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "sha": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "count": 10,
+      "matched": 1
+    },
+    {
+      "path": "src/building-pool/master-builder/session50-gatehouse-correction.mjs",
+      "sha": "5161d36efdf2a23b902f3768dcd14037f9febb1d",
+      "count": 1,
+      "matched": 0,
+      "ids": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session49-gatehouses.mjs",
+      "sha": "05ce29eb06552d5d9f69ab1ae0a05b848df6e9ce",
+      "count": 1,
+      "matched": 0,
+      "ids": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session56-city-walls.mjs",
+      "sha": "5e10de1b126ddf68cc238c9401d0304b00266f88",
+      "count": 3,
+      "matched": 1,
+      "ids": [
+        "r3:city-wall:desert:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session57-city-walls.mjs",
+      "sha": "1bffc53c2186589c7de2cf6fabfeaf10295f41ab",
+      "count": 3,
+      "matched": 0,
+      "ids": []
+    }
+  ],
+  "entries": [
+    {
+      "id": "r3:watchtower:snow:small:2",
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+      "blob": "7007760e21a76443101602823af0285564419ffa",
+      "cells": 3125,
+      "master": false
+    },
+    {
+      "id": "r3:watchtower:mountain:large:2",
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "cells": 12098,
+      "master": false
+    },
+    {
+      "id": "r3:lumberyard:temperate:medium:3",
+      "source": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "blob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "cells": 5042,
+      "master": false
+    },
+    {
+      "id": "r3:lumberyard:desert:small:3",
+      "source": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "blob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "cells": 3252,
+      "master": false
+    },
+    {
+      "id": "r3:lumberyard:enchanted-forest:large:3",
+      "source": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "blob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "cells": 9217,
+      "master": false
+    },
+    {
+      "id": "r3:lumberyard:mountain:medium:3",
+      "source": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "blob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "cells": 6425,
+      "master": false
+    },
+    {
+      "id": "r3:city-wall:desert:medium:2",
+      "source": "src/building-pool/master-builder/session56-city-walls.mjs",
+      "blob": "5e10de1b126ddf68cc238c9401d0304b00266f88",
+      "cells": 250156,
+      "master": true
+    }
+  ],
+  "stats": {
+    "unreconciled": 278,
+    "provisional-new-source-producer-pass": 8,
+    "occupied-protected-source": 64,
+    "scoped-published-vacancy-candidate": 6,
+    "occupied-inherited-published-source": 3,
+    "provisional-new-source-schema-pass": 4,
+    "provisional-source-physical-scope": 3,
+    "occupied-master-source": 6
+  }
+}
