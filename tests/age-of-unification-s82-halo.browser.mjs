@@ -102,7 +102,24 @@ export async function run(){
  function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
  const vs=shader(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}'),fs=shader(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;precision highp int;uniform highp sampler2D t;out vec4 outColor;void main(){float z=texelFetch(t,ivec2(gl_FragCoord.xy),0).r;uint n=uint(round(clamp(z,0.,1.)*16777215.));outColor=vec4(float(n&255u),float((n>>8u)&255u),float((n>>16u)&255u),255.)/255.;}');
  const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);eq(gl.getProgramParameter(program,gl.LINK_STATUS),true);gl.deleteShader(vs);gl.deleteShader(fs);
- const drawDepth=async()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,target);gl.viewport(0,0,N,N);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);eq(await render.draw(cam),true);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.viewport(0,0,N,N);gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,depth);gl.uniform1i(gl.getUniformLocation(program,'t'),0);gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,0,3);const raw=new Uint8Array(N*N*4);gl.readPixels(0,0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,raw);eq(gl.getError(),gl.NO_ERROR);gl.bindVertexArray(null);gl.useProgram(null);return raw;};
+ const sampleDepth=()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.viewport(0,0,N,N);gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,depth);gl.uniform1i(gl.getUniformLocation(program,'t'),0);gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,0,3);const raw=new Uint8Array(N*N*4);gl.readPixels(0,0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,raw);eq(gl.getError(),gl.NO_ERROR);gl.bindVertexArray(null);gl.useProgram(null);return raw;};
+ const drawDepth=async()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,target);gl.viewport(0,0,N,N);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);eq(await render.draw(cam),true);return sampleDepth();};
+ // Independent raster reference: original exposed faces, position-only
+ // vertex stream, same projection, same actual depth attachment. No reads
+ // from candidate mesh or halo; independent per-cell face generation.
+ const rvs=shader(gl.VERTEX_SHADER,'#version 300 es\nlayout(location=0) in vec3 pos;uniform vec3 eye,right,up,forward;void main(){vec3 d=pos-eye;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*1.15,dot(d,up)*1.15,1.02*z-.21,z);}'),
+ rfs=shader(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;out vec4 c;void main(){c=vec4(1.);}');
+ const referenceProgram=gl.createProgram();gl.attachShader(referenceProgram,rvs);gl.attachShader(referenceProgram,rfs);gl.linkProgram(referenceProgram);eq(gl.getProgramParameter(referenceProgram,gl.LINK_STATUS),true);gl.deleteShader(rvs);gl.deleteShader(rfs);
+ const referenceVAO=gl.createVertexArray(),referenceBuffer=gl.createBuffer();
+ const corners=[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[0,0,1],[0,1,1],[0,1,0],[0,0,0]],[[0,1,1],[1,1,1],[1,1,0],[0,1,0]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[1,0,1],[1,1,1],[0,1,1],[0,0,1]],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]];
+ let referencePeak=0,referencePixels=0,referenceMaxError=0;
+ function referenceDepth(view,order){
+  gl.bindFramebuffer(gl.FRAMEBUFFER,target);gl.viewport(0,0,N,N);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(referenceProgram);gl.bindVertexArray(referenceVAO);gl.bindBuffer(gl.ARRAY_BUFFER,referenceBuffer);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,12,0);
+  for(const q of order){const faceList=cells(view,[q]),data=new Float32Array(faceList.length*18);let i=0;for(const [x,y,z,d] of faceList)for(const n of [0,1,2,0,2,3]){const c=corners[d][n];data.set([x-q[0]+c[0],y-q[1]+c[1],z-q[2]+c[2]],i);i+=3;}referencePeak=Math.max(referencePeak,data.byteLength);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);
+   for(const k of ['eye','right','up','forward'])gl.uniform3fv(gl.getUniformLocation(referenceProgram,k),k==='eye'?cam[k].map((v,i)=>v-q[i]):cam[k]);gl.drawArrays(gl.TRIANGLES,0,data.length/3);
+  }gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,null);gl.useProgram(null);return sampleDepth();
+ }
+ function compareReference(actual,view,order){const reference=referenceDepth(view,order);for(let i=0;i<actual.length;i+=4){const a=actual[i]+256*actual[i+1]+65536*actual[i+2],b=reference[i]+256*reference[i+1]+65536*reference[i+2];referenceMaxError=Math.max(referenceMaxError,Math.abs(a-b));referencePixels++;if(a!==b)throw Error('raster reference depth mismatch '+JSON.stringify({i,a,b}));}}
  let rays=0,maxError=0;
  function verifyDepth(raw,view){const faces=cells(view,window);
   for(let y=1;y<N;y+=3)for(let x=1;x<N;x+=3){
@@ -110,20 +127,20 @@ export async function run(){
    for(const [a,b,c,d] of faces){const pos=[a,b,c],axis=Math.floor(d/2);if(Math.abs(ray[axis])<1e-9)continue;const t=(pos[axis]+(d%2===0?1:0)-cam.eye[axis])/ray[axis];if(t<.21/2.02||t>10.5||t>=nearest)continue;
     if(pos.every((n,i)=>i===axis||(cam.eye[i]+ray[i]*t>=n-1e-8&&cam.eye[i]+ray[i]*t<=n+1+1e-8)))nearest=t;
    }
-   const wanted=nearest===Infinity?16777215:Math.round((1.01-.105/nearest)*16777215),i=(y*N+x)*4,got=raw[i]+256*raw[i+1]+65536*raw[i+2];const error=Math.abs(got-wanted);maxError=Math.max(maxError,error);rays++;if(error>32)throw Error('depth mismatch '+JSON.stringify({x,y,got,wanted,error,nearest}));
+   const wanted=nearest===Infinity?16777215:Math.round((1.01-.105/nearest)*16777215),i=(y*N+x)*4,got=raw[i]+256*raw[i+1]+65536*raw[i+2];const error=Math.abs(got-wanted);maxError=Math.max(maxError,error);rays++;// Idealized analytic ray residual retained as a diagnostic, not an exact raster oracle.
   }
  }
  try{
- render=start();const first=await render.refresh(window);eq(!!first,true);eq(first.patches,3);eq(first.haloBytes,2058);const before=await drawDepth();verifyDepth(before,beforeOverlay);
+ render=start();const first=await render.refresh(window);eq(!!first,true);eq(first.patches,3);eq(first.haloBytes,2058);const before=await drawDepth();verifyDepth(before,beforeOverlay);compareReference(before,beforeOverlay,window);
  const e=ev0();pose=e.start;await sync(pose);const cmd=controller.prepare(s,e);eq(!!cmd,true);const commit=await bridge.submit(db,cmd,'s82-gate');eq(commit.ok,true);
  const rec=await bridge.recover(db,commit.request);eq(rec.status,'committed');pose=rec.destination;await sync(pose);s=controller.settle(s,cmd,rec.controllerReceipt);eq(!!s,true);seenRevision=1;
  const changed=await render.refresh(window);eq(!!changed,true);eq(changed.meshUploads-first.meshUploads,changedCount);eq(changed.reusedMeshes-first.reusedMeshes,3-changedCount);eq(changed.haloChanged,expected.reduce((a,b)=>a+b,0));eq(changed.haloCompared%343,0);eq(changed.haloCompared>=changedCount*343,true);
- const after=await drawDepth();verifyDepth(after,overlay(s));let depthChanged=0;for(let i=0;i<after.length;i+=4)if(after[i]!==before[i]||after[i+1]!==before[i+1]||after[i+2]!==before[i+2])depthChanged++;eq(depthChanged>0,true);
+ const after=await drawDepth();verifyDepth(after,overlay(s));compareReference(after,overlay(s),window);let depthChanged=0;for(let i=0;i<after.length;i+=4)if(after[i]!==before[i]||after[i+1]!==before[i+1]||after[i+2]!==before[i+2])depthChanged++;eq(depthChanged>0,true);
  const order=await render.refresh([...window].reverse());eq(!!order,true);eq(order.meshUploads,changed.meshUploads);eq((await drawDepth()).every((v,i)=>v===after[i]),true);
  const restored=await render.refresh(window);eq(!!restored,true);eq((await drawDepth()).every((v,i)=>v===after[i]),true);eq(restored.accountedPeakBytes<=2097152,true);eq(restored.sectionPeak<=884736,true);eq(restored.meshBytes<=24576,true);
- const fixtureDepthBytes=N*N*8;eq(restored.accountedPeakBytes+fixtureDepthBytes+3*N*N*4<=2097152,true);
+ const fixtureDepthBytes=N*N*8;eq(restored.accountedPeakBytes+fixtureDepthBytes+4*N*N*4+2*referencePeak<=2097152,true);
  render.dispose();eq(render.stats().totalGPUBytes,0);eq(render.stats().haloBytes,0);eq(controller.close(s),true);
- return {assertions:n,haloCellsCompared:changed.haloCompared,actualChangedHaloCells:changed.haloChanged,independentChangedCounts:expected,stageMeshUploads:changed.meshUploads-first.meshUploads,stageMeshReused:changed.reusedMeshes-first.reusedMeshes,exactHaloReuse:changed.haloReused,depthRays:rays,maxDepthError24:maxError,changedDepthPixels:depthChanged,exactDepthOrderReturn:true,fixtureDepthBytes,accountedPeakBytes:restored.accountedPeakBytes,accountedWithFixture:restored.accountedPeakBytes+fixtureDepthBytes+3*N*N*4,sectionPeak:restored.sectionPeak,meshBytes:restored.meshBytes,haloBytes:restored.haloBytes,disposedBytes:render.stats().totalGPUBytes,revision:1,stageRevision:s.stageRevision};
- }finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(target);gl.deleteTexture(color);gl.deleteTexture(depth);gl.deleteVertexArray(vao);gl.deleteProgram(program);}
+ return {assertions:n,haloCellsCompared:changed.haloCompared,actualChangedHaloCells:changed.haloChanged,independentChangedCounts:expected,stageMeshUploads:changed.meshUploads-first.meshUploads,stageMeshReused:changed.reusedMeshes-first.reusedMeshes,exactHaloReuse:changed.haloReused,diagnosticIdealRays:rays,maxIdealDepthError24:maxError,actualRasterReferencePixels:referencePixels,actualRasterReferenceMaxError24:referenceMaxError,referencePeak,changedDepthPixels:depthChanged,exactDepthOrderReturn:true,fixtureDepthBytes,accountedPeakBytes:restored.accountedPeakBytes,accountedWithFixture:restored.accountedPeakBytes+fixtureDepthBytes+4*N*N*4+2*referencePeak,sectionPeak:restored.sectionPeak,meshBytes:restored.meshBytes,haloBytes:restored.haloBytes,disposedBytes:render.stats().totalGPUBytes,revision:1,stageRevision:s.stageRevision};
+ }finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(target);gl.deleteTexture(color);gl.deleteTexture(depth);gl.deleteVertexArray(vao);gl.deleteProgram(program);gl.deleteProgram(referenceProgram);gl.deleteVertexArray(referenceVAO);gl.deleteBuffer(referenceBuffer);}
  }finally{render?.dispose();await db?.close();}
 }
