@@ -1,0 +1,426 @@
+{
+  "session": 7,
+  "base": "84b610d50d2a1a88851e3b1501a2bed81a25b497",
+  "scope": "Changed effective S06 versions only, exact later six protected producers and original normalized D4 predicate. Prior occupied-volume-only evidence retained; no unchanged comparisons credited.",
+  "predicateBlob": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+  "threshold": 0.85,
+  "sourceCounts": [
+    {
+      "blob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "count": 9
+    },
+    {
+      "blob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "count": 9
+    },
+    {
+      "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "count": 9
+    },
+    {
+      "blob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "count": 9
+    },
+    {
+      "blob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "count": 9
+    },
+    {
+      "blob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "count": 9
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:temperate:medium:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.1931067044381492,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:temperate:medium:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.0874466455072781,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:desert:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.3149749658625398,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:desert:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.13943179528510982,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:snow:small:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.14305949008498584,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:snow:small:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.06728202846975088,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:desert:small:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.1386615310544054,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:desert:small:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.055990648743424895,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:snow:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.32231404958677684,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:snow:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.12182998579833637,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:mountain:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.23087818696883852,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:mountain:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.09615799697819986,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:enchanted-forest:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.2985927880386983,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:enchanted-forest:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.13162509742790335,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:snow:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.3109600679694138,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:snow:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.12502367872703163,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:temperate:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.3216814159292035,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:temperate:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.12850678733031673,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:mountain:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.2440944881889764,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:mountain:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.09862045376809941,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:temperate:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.345446584938704,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:temperate:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.12665460432339778,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:desert:medium:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.2475294117647059,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:desert:medium:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.09544399915629614,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:mountain:small:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.1794145420207743,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:mountain:small:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.07628686472956796,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:desert:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.32671081677704195,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:desert:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.14026369168356997,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.4076062639821029,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.14309370738359634,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:snow:medium:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.2837167343256653,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:snow:medium:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.12425549394126104,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:enchanted-forest:medium:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.2841579664094417,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:enchanted-forest:medium:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.11514227642276423,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:desert:small:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.18083097261567516,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:desert:small:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.07523850823937554,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:mountain:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.4140730717185386,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:mountain:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.12248682412648838,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:snow:small:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.15016271501627151,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:snow:small:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.05836489195811985,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:temperate:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.20381572824569566,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:temperate:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.10048811544991511,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:snow:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.31893382352941174,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:snow:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.12383933229003652,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.14106728538283062,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.06470848056537103,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:desert:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.26855287569573283,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:desert:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.11630582575044451,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 48,
+    "pairs": 24,
+    "transforms": 384,
+    "max": 0.4140730717185386,
+    "failed": []
+  }
+}
