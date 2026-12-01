@@ -1,0 +1,63 @@
+{
+  "parent": "66862cf41e7505edf4d851ba7abad465723b775f",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session46-s45-door-shapes.json": "76107cad6015457ef1ca003b6a3b25228a25d56c",
+    "tests/builder-c-bastions-session46-s44-combined.test.mjs": "69cd777a6d7a8084c0c90f4964a8f1aaa7d47bf6",
+    "tests/builder-c-bastions-session46-s45-pack45.test.mjs": "1a218667d2518c66adcba3199bda6d4b08174c01"
+  },
+  "scope": "S45 original default fixture combined clearance; prior door shapes reused",
+  "total": 15272894,
+  "results": [
+    {
+      "id": "r2:magic-shop:snow:large:03",
+      "solids": 14292,
+      "pack4Anchors": 76,
+      "pack5Anchors": 6,
+      "doorPairs": 8,
+      "counts": {
+        "pack4Solid": 7717680,
+        "pack5Solid": 2229552,
+        "pack4Pair": 142908,
+        "pack5Pair": 10140,
+        "crossPack": 84240,
+        "pack4Door": 103680,
+        "pack5Door": 29952,
+        "pack4Sweep": 4320,
+        "pack5Sweep": 1248
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:02",
+      "solids": 8833,
+      "pack4Anchors": 60,
+      "pack5Anchors": 5,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 3568532,
+        "pack5Solid": 1148290,
+        "pack4Pair": 79622,
+        "pack5Pair": 6760,
+        "crossPack": 52520,
+        "pack4Door": 67872,
+        "pack5Door": 21840,
+        "pack4Sweep": 2828,
+        "pack5Sweep": 910
+      },
+      "conflicts": []
+    }
+  ]
+}
