@@ -57,7 +57,7 @@ export function createVeilreachHybridExchange(gl){
     }
   }
   let mesh,index,vao,gpu,current=null,token=null,closed=false,failed=false,updates=0,rollbacks=0,peakCpu=0;
-  const check=()=>{if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('hybrid GL failure');};
+  const check=(phase)=>{if(gl.isContextLost())throw Error('hybrid context lost: '+phase);const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('hybrid GL '+error+' at '+phase);};
   function cleanup(){
     if(mesh)gl.deleteBuffer(mesh);if(index)gl.deleteBuffer(index);if(vao)gl.deleteVertexArray(vao);gpu?.dispose();
     mesh=index=vao=gpu=null;
@@ -69,17 +69,17 @@ export function createVeilreachHybridExchange(gl){
     const indices=new Uint16Array(maxFaces*6);
     for(let i=0;i<maxFaces;i++)indices.set([i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3],i*6);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
-    gpu=createVeilreachVolumeGpu(gl,{fixedCapacity:VEILREACH_FIXED_VOLUME_CAPACITY});check();
-  });}catch(e){cleanup();throw e;}
+    gpu=createVeilreachVolumeGpu(gl,{fixedCapacity:VEILREACH_FIXED_VOLUME_CAPACITY});check('allocation');
+  });check('allocation state restore');}catch(e){cleanup();throw e;}
   function upload(bank){
     gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
-    gl.bufferSubData(gl.ARRAY_BUFFER,0,bank.data);check();
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,bank.data);check('mesh upload');
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     if(bank.volume)gpu.upload(bank.volume);else gpu.clear();
-    check();
+    check('volume upload');
   }
   function commit(bank,{revision,readRevision,masked=new Set(),protectedOwners=new Set(),editedTiles=new Set(),expectedOwners}){
-    if(closed||failed)throw Error('hybrid exchange unavailable');
+    if(closed||failed)return {accepted:false,reason:'unavailable'};
     // A revision token covers world/source/anchor/edit and physical
     // snapshots; a caller must change it on any relevant mutation.
     if(typeof readRevision!=='function'||readRevision()!==revision)return {accepted:false,reason:'stale'};
@@ -97,10 +97,10 @@ export function createVeilreachHybridExchange(gl){
       isolated(()=>{
         upload(next);
         if(readRevision()!==revision)throw Error('revision changed during upload');
-      });
+      });check('commit state restore');
     }catch(e){
       if(current&&!gl.isContextLost()){
-        try{isolated(()=>upload(current));rollbacks++;}catch{failed=true;}
+        try{isolated(()=>upload(current));check('rollback state restore');rollbacks++;}catch{failed=true;}
       }else failed=true;
       return {accepted:false,reason:failed?'unavailable':'rolled-back',error:String(e.message??e)};
     }
@@ -109,14 +109,14 @@ export function createVeilreachHybridExchange(gl){
   function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0}){
     if(closed||failed||!current||revision!==token)return {drawn:false};
     if(typeof drawMesh!=='function')throw Error('mesh draw callback required');
-    return isolated(()=>{
+    const result=isolated(()=>{
       gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
       const meshRanges=ranges(current.owners,masked);
       drawMesh({gl,mesh,index,vao,ranges:meshRanges,stride:28});
       gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);
       const volume=gpu.draw(vp,eye,debug,masked)??{calls:0,drawn:0};
       return {drawn:true,meshRanges:meshRanges.length,volume};
-    });
+    });check('draw state restore');return result;
   }
   return {commit,draw,stats:()=>({updates,rollbacks,failed,peakCpu,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
     dispose(){if(closed)return;closed=true;current=null;token=null;cleanup();}};
