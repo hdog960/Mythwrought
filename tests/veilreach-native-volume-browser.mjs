@@ -154,8 +154,32 @@ try{
         gl.bindVertexArray(null);gl.disable(gl.CULL_FACE);gl.deleteBuffer(vb);gl.deleteBuffer(ib);gl.deleteVertexArray(vao);
         return positions.byteLength+indices.byteLength;
       }
+      // Independent geometric nearest-hit oracle for every raw mixed
+      // raster discrepancy. Record rather than waive the strict gate.
+      function meshFaces(rows){
+        const list=[];
+        for(const row of rows)for(let i=0;i<row.values.length;i+=54){
+          const v=row.values,p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21),n=cross(sub(q,p),sub(r,p)),axis=n.findIndex(x=>x!==0);
+          if(axis<0)continue;
+          const uv=[0,1,2].filter(a=>a!==axis);
+          list.push({key:row.key,axis,positive:n[axis]>0,plane:p[axis],uv,bounds:uv.map(a=>[Math.min(p[a],q[a],r[a]),Math.max(p[a],q[a],r[a])])});
+        }
+        return list;
+      }
+      const referenceFaces=meshFaces(hybridBank.witnesses),retainedFaces=meshFaces(hybridBank.rows);
+      function meshHit(faces,eye,d){
+        let best=null;
+        for(const f of faces){
+          const a=f.axis;if(d[a]===0||f.positive===(d[a]>0))continue;
+          const t=(f.plane-eye[a])/d[a];if(t<=0||best&&t>=best.t)continue;
+          const margins=f.uv.map((u,i)=>{const p=eye[u]+d[u]*t;return Math.min(p-f.bounds[i][0],f.bounds[i][1]-p);});
+          if(margins.some(n=>n<0))continue;
+          best={key:f.key,axis:a,t,plane:f.plane,margins};
+        }
+        return best;
+      }
       for(const pose of poses){
-        const {vp,depth,f}=camera(pose.eye,pose.target,canvas.width,canvas.height);
+        const {vp,ray,depth,f}=camera(pose.eye,pose.target,canvas.width,canvas.height);
         const cut=depth(pose.eye.map((n,i)=>n+f[i]*48));
         const frame=(witness,occlude)=>{
           clear();const meshBytes=renderMesh(witness?hybridBank.witnesses:hybridBank.rows,vp);
@@ -170,6 +194,15 @@ try{
           const silhouette=reference.pixels[i]!==candidate.pixels[i],depthDiff=referenceDepth.pixels[i]!==candidateDepth.pixels[i]||referenceDepth.pixels[i+1]!==candidateDepth.pixels[i+1];
           if(silhouette)silhouetteMismatch++;if(depthDiff)depthMismatch++;
           if((silhouette||depthDiff)&&differences.length<24)differences.push({x:i/4%canvas.width,y:Math.floor(i/4/canvas.width),reference:reference.pixels[i],candidate:candidate.pixels[i],referenceDepth:referenceDepth.pixels[i],candidateDepth:candidateDepth.pixels[i],silhouette,depthDiff});
+        }
+        for(const q of differences){
+          const direction=ray(q.x+.5,q.y+.5),reference=meshHit(referenceFaces,pose.eye,direction),mesh=meshHit(retainedFaces,pose.eye,direction);
+          let volume=null;
+          for(const v of entries){const h=N.traceVeilreachVolume(v,pose.eye,direction);if(h&&(!volume||h.t<volume.t))volume={...h,key:v.key};}
+          const nearest=mesh&&(!volume||mesh.t<=volume.t)?mesh:volume;
+          const projected=hit=>hit?depth(pose.eye.map((n,i)=>n+direction[i]*hit.t)):1;
+          q.analytic={reference,mesh,volume,referenceDepth:projected(reference),candidateDepth:projected(nearest),cut,
+            exact:!reference&&!nearest||Boolean(reference&&nearest&&Math.abs(reference.t-nearest.t)<1e-7)};
         }
         combined.push({name:pose.name,occupied,silhouetteMismatch,depthMismatch,meshBytes:candidate.meshBytes,differences});
       }
@@ -242,7 +275,7 @@ try{
         }});
         drawTimes.push(performance.now()-at);
         if(!info.drawn)missing++;frames++;
-        if(!progress.pending){finished=progress;break;}
+        if(!progress.pending){finished=progress.ready?{pending:false,...driver.publish()}:progress;break;}
       }
       const driverStats=driver.stats(),driverGpu=runtime.stats();
       // A world/edit revision change cancels an in-flight job and prevents
@@ -275,7 +308,7 @@ try{
   report.disposed=await page.evaluate(()=>window.__disposeVolume());
   console.log(JSON.stringify(result));
   assert.deepEqual(report.errors,[]);assert.equal(report.error,0);
-  assert.equal(report.gpuStats.count,hybrid?31:64);assert.equal(report.gpuStats.bytes,report.gpuStats.count*2128);
+  assert.equal(report.gpuStats.count,hybrid?32:64);assert.equal(report.gpuStats.bytes,report.gpuStats.count*(hybrid?2384:2128));
   assert.equal(report.gpuStats.triangleVertices,report.gpuStats.count*36);
   for(const c of report.checks){
     assert.ok(c.hits>0,c.name+' occupied pixel witness');
@@ -287,16 +320,16 @@ try{
   }
   if(hybrid){
     const e=report.exchange;
-    assert.ok(e.initial.accepted&&e.upgraded.accepted);assert.equal(e.capacity,57);assert.equal(e.limit,883152);
+    assert.ok(e.initial.accepted&&e.upgraded.accepted);assert.equal(e.capacity,51);assert.equal(e.limit,883440);
     assert.equal(e.after.allocatedBytes,e.limit);assert.ok(e.before.allocatedBytes<e.limit);
-    assert.equal(e.first.volume.drawn,31);assert.equal(e.excluded.volume.drawn,30);
+    assert.equal(e.first.volume.drawn,32);assert.equal(e.excluded.volume.drawn,31);
     assert.equal(e.protectedResult.reason,'protected');assert.equal(e.stale.reason,'stale');
     assert.equal(e.rolled.reason,'rolled-back');assert.ok(e.same);assert.ok(e.stateRestored&&e.directParity&&e.excludedParity);assert.equal(e.restored.rollbacks,1);
     assert.equal(e.staleDraw.drawn,false);assert.equal(e.disposed.allocatedBytes,0);
     assert.ok(e.restored.peakCpu<=2097152);
     const f=e.flight;assert.ok(f.firstRequest.accepted&&f.replacement.accepted&&f.finished?.accepted);
     assert.equal(f.missing,0);assert.ok(f.frames>1&&f.driverStats.completed===1&&f.driverStats.canceled===1);
-    assert.equal(f.driverStats.last.owners,31);assert.equal(f.driverGpu.allocatedBytes,e.limit);
+    assert.equal(f.driverStats.last.owners,32);assert.equal(f.driverGpu.allocatedBytes,e.limit);
     assert.equal(f.canceled.reason,'stale');assert.equal(f.staleFlight.drawn,false);
     assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
   assert.deepEqual(report.disposed,{count:0,bytes:0,triangleVertices:0});
