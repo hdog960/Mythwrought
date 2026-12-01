@@ -20,8 +20,8 @@ export function createVeilreachVolumeHost(gl,{
   makeExchange=()=>createVeilreachHybridExchange(gl),
   makeRuntime=exchange=>createVeilreachVolumeRuntime(exchange)
 }={}){
-  let exchange=null,runtime=null,current=null,queued=null,identity=null,fence=null,used=false,closed=false;
-  const counters={offers:0,accepted:0,publications:0,refusals:0,deferred:0,fences:0,invalidations:0,coalesced:0,duplicateOffers:0};
+  let exchange=null,runtime=null,current=null,queued=null,identity=null,fence=null,used=false,closed=false,committedDetail=null;
+  const counters={offers:0,accepted:0,publications:0,refusals:0,deferred:0,fences:0,invalidations:0,coalesced:0,duplicateOffers:0,settledOffers:0};
   const sameSet=(a,b)=>a.size===b.size&&[...a].every(k=>b.has(k));
   const compatible=(a,b)=>Boolean(a&&b&&a.identity===b.identity&&a.terrain===b.terrain&&
     a.rows===b.rows&&a.revision===b.revision&&sameSet(a.protectedOwners,b.protectedOwners)&&sameSet(a.editedTiles,b.editedTiles));
@@ -34,7 +34,7 @@ export function createVeilreachVolumeHost(gl,{
   function invalidate(lost=gl.isContextLost()){
     clearFence(lost);
     try{runtime?.dispose();}finally{
-      runtime=exchange=current=queued=identity=null;used=false;counters.invalidations++;
+      runtime=exchange=current=queued=identity=committedDetail=null;used=false;counters.invalidations++;
     }
   }
   function ensure(){
@@ -67,6 +67,14 @@ export function createVeilreachVolumeHost(gl,{
     // sets. Finish one bank, retain at most the latest desired focus, and
     // avoid canceling preparation on every frame of continuous flight.
     // Source, revision, rows or protection changes remain immediate cancels.
+    // Repeated stationary offers are free only with identical trusted readers,
+    // source/guards and the exact mask witnessed at the start of a successful
+    // preparation. Never suppress a retry after a rejected/stale bank.
+    if(!queued&&!active()&&available()&&committedDetail?.request===current&&
+      compatible(current,next)&&sameFocus(current,next)&&current.readRevision===readRevision&&current.readPhysical===readPhysical&&
+      sameSet(committedDetail.mask,readMasked(next))){
+      counters.settledOffers++;return {accepted:true,reason:'already-settled'};
+    }
     if(active()&&compatible(current,next)&&valid(current)){
       if(sameFocus(current,next)){queued=null;counters.duplicateOffers++;}
       else {queued=next;counters.coalesced++;}
@@ -114,8 +122,8 @@ export function createVeilreachVolumeHost(gl,{
           if(exchange.stats().failed)invalidate();
           return {pending:false,...result};
         }
-        if(baseline)uploaded();
-        current=q;counters.accepted++;
+        if(baseline){uploaded();committedDetail=null;}
+        q.startMask=readMasked(q);current=q;counters.accepted++;
       }
       if(!runtime)return {pending:false};
       if(!available()){
@@ -126,7 +134,7 @@ export function createVeilreachVolumeHost(gl,{
       if(!progress.ready)return progress;
       if(!fenceReady())return {pending:true,ready:true,reason:'gpu-fence'};
       const result=runtime.publish();
-      if(result.accepted){uploaded();counters.publications++;}
+      if(result.accepted){uploaded();counters.publications++;committedDetail={request:current,mask:current.startMask};}
       else {counters.refusals++;if(exchange.stats().failed)invalidate();}
       return {pending:Boolean(queued),...result};
     }catch(error){
@@ -161,6 +169,8 @@ export function createVeilreachVolumeHost(gl,{
   }
   return Object.freeze({offer,prepare,draw,finishFrame,hasVisual,pendingVisuals,invalidate,
     stats:()=>({...counters,drawable:available(),owners:available()?current.keys.size:0,
-      queued:Boolean(queued),fenced:Boolean(fence),runtime:runtime?.stats()??null,gpu:exchange?.stats()??null}),
+      queued:Boolean(queued),fenced:Boolean(fence),requestedFocus:available()?{...current.focus}:null,
+      queuedFocus:queued?{...queued.focus}:null,committedFocus:available()&&committedDetail?.request?.revision===current.revision&&committedDetail.request.rows===current.rows?{...committedDetail.request.focus}:null,
+      runtime:runtime?.stats()??null,gpu:exchange?.stats()??null}),
     dispose(){if(closed)return;closed=true;invalidate();}});
 }

@@ -91,3 +91,18 @@ test('continuous focus offers retain one active preparation and latest focus wit
   f.setRevision(2);assert.equal(h.hasVisual('old'),false);assert.equal(h.draw({}).drawn,false);
   h.dispose();assert.equal(f.counts().live,0);
 });
+
+test('settled focus deduplicates only identical trusted readers and mask, then refocus publishes',()=>{
+  const f=fixture(),h=f.host;f.setStatus(f.gl.CONDITION_SATISFIED);
+  const readRevision=()=>1,readPhysical=()=>({world:f.world,chunks:f.physical});
+  const stable={readRevision,readPhysical};assert.ok(f.offer(stable).accepted);assert.ok(h.prepare().accepted);
+  const initial=f.counts();for(let i=0;i<60;i++)assert.equal(f.offer(stable).reason,'already-settled');
+  assert.equal(f.counts().requests,initial.requests);assert.equal(f.counts().publishes,initial.publishes);
+  assert.equal(h.pendingVisuals(),false);assert.deepEqual(h.stats().committedFocus,{x:1,z:2,feet:120});
+  f.setPhysical(new Map());assert.ok(f.offer(stable).accepted);assert.ok(h.pendingVisuals());assert.ok(h.prepare().accepted);
+  assert.equal(f.counts().requests,initial.requests+1);assert.equal(h.stats().settledOffers,60);
+  assert.ok(h.draw({}).drawn);assert.ok(f.offer({...stable,focus:{x:40,z:20,feet:110}}).accepted);
+  assert.equal(h.prepare().reason,'gpu-fence');assert.deepEqual(h.stats().requestedFocus,{x:40,z:20,feet:110});
+  assert.deepEqual(h.stats().committedFocus,{x:1,z:2,feet:120});assert.ok(h.finishFrame());assert.ok(h.prepare().accepted);
+  assert.deepEqual(h.stats().committedFocus,{x:40,z:20,feet:110});h.dispose();assert.equal(f.counts().live,0);
+});
