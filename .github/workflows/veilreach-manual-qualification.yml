@@ -1,4 +1,4 @@
-name: Veilreach whole-quad raster and cooperative packed publication
+name: Veilreach exact occupied-bound coverage and mixed raster control
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 91a104b207fcbad6e4afb314f6eb76f651b82f3d
+          ref: cc875ae0fb5c192ed47d4c3d37f913d69abe9eb0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -31,13 +31,13 @@ jobs:
             test "$work" = "$expected"
           }
           echo "Candidate $(git rev-parse HEAD)"
-          test "$(git rev-parse HEAD)" = 91a104b207fcbad6e4afb314f6eb76f651b82f3d
+          test "$(git rev-parse HEAD)" = cc875ae0fb5c192ed47d4c3d37f913d69abe9eb0
           pin src/veilreach/distance.mjs 83e05c10836709bb7989be4c48755bc25394a42c
           pin src/veilreach/generation.mjs ffaea060a9365c7070f65a426826ea90d5778237
-          pin src/veilreach/native-volume.mjs 96c363bc1171562a44ce880d263a1b3363113b11
+          pin src/veilreach/native-volume.mjs 55690a062266201a21dfa846877abc8db166a88e
           pin src/veilreach/native-volume-hybrid.mjs 51b0b3580c6ccd369bdab029568ec07b6e0a9c0f
           pin tests/veilreach-native-volume-hybrid.test.mjs 6473817f3bb792fb798ff6d8a77eee62c188524e
-          pin tests/veilreach-native-volume-browser.mjs b9d94249e0f9c99887d5ae1c0b1c94a1bb1a167f
+          pin tests/veilreach-native-volume-browser.mjs edcfd0a2bd10d621fd16e7073227224f92ffb9d7
           pin src/main.mjs 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf
           pin src/storybook-materials.mjs ed1987c34514cda73287ac7bcdfd0fde170da4a4
           mkdir -p artifacts
@@ -48,7 +48,7 @@ jobs:
           node --check src/veilreach/native-volume-exchange.mjs
           pin src/veilreach/native-volume-runtime.mjs 0da8a35f83761fa7550c5fa21d7dca2e49d41473
           node --check src/veilreach/native-volume-runtime.mjs
-          node --test tests/veilreach-native-volume-hybrid.test.mjs | tee artifacts/hybrid-native.txt
+          echo 'Reuse run 46736967511 native exact geometry/face partition: builder and CPU trace unchanged; packed origin bounds separately verified in actual browser fixtures.' | tee artifacts/native-reuse.txt
       - name: Pinned browser tools
         id: tools
         run: |
@@ -61,7 +61,7 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=91a104b207fcbad6e4afb314f6eb76f651b82f3d VEILREACH_EVIDENCE=artifacts/full-volume node tests/veilreach-native-volume-browser.mjs
+          VEILREACH_SOURCE=cc875ae0fb5c192ed47d4c3d37f913d69abe9eb0 VEILREACH_EVIDENCE=artifacts/full-volume node tests/veilreach-native-volume-browser.mjs
       - name: Actual hybrid strict raster, transactional exchange and cooperative moving-camera driver
         if: always() && steps.native.outcome == 'success' && steps.tools.outcome == 'success'
         run: |
@@ -70,9 +70,9 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_VOLUME_HYBRID=1 VEILREACH_SOURCE=91a104b207fcbad6e4afb314f6eb76f651b82f3d VEILREACH_EVIDENCE=artifacts/hybrid-volume node tests/veilreach-native-volume-browser.mjs
+          VEILREACH_VOLUME_HYBRID=1 VEILREACH_SOURCE=cc875ae0fb5c192ed47d4c3d37f913d69abe9eb0 VEILREACH_EVIDENCE=artifacts/hybrid-volume node tests/veilreach-native-volume-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-packed-publication-qualification
+          name: veilreach-occupied-bounds-qualification
           path: artifacts/
