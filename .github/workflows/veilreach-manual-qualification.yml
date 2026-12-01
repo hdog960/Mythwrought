@@ -1,4 +1,4 @@
-name: Veilreach conservative ray coverage and cooperative hybrid runtime
+name: Veilreach whole-quad ownership and explicit frame publication
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 68ef39cb7cabbf8a9ce123eeb369dda1bf86f16e
+          ref: f83d03135d4187cd1dbba4bb4e1afdc29db048cc
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -20,22 +20,22 @@ jobs:
         id: native
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 68ef39cb7cabbf8a9ce123eeb369dda1bf86f16e
+          test "$(git rev-parse HEAD)" = f83d03135d4187cd1dbba4bb4e1afdc29db048cc
           test "$(git hash-object src/veilreach/distance.mjs)" = 83e05c10836709bb7989be4c48755bc25394a42c
           test "$(git hash-object src/veilreach/generation.mjs)" = ffaea060a9365c7070f65a426826ea90d5778237
-          test "$(git hash-object src/veilreach/native-volume.mjs)" = 9d9ba98627633984cb5b94f13a42126b92229126
-          test "$(git hash-object src/veilreach/native-volume-hybrid.mjs)" = 764fa3c9512de890b4a64258cd3fb703d0cccd3f
-          test "$(git hash-object tests/veilreach-native-volume-hybrid.test.mjs)" = 67229da822f1207017dd6918c5b361eb3c8e2cf5
-          test "$(git hash-object tests/veilreach-native-volume-browser.mjs)" = 9a4f187c7f27a7471f32705b65722a3c832ae492
+          test "$(git hash-object src/veilreach/native-volume.mjs)" = 96c363bc1171562a44ce880d263a1b3363113b11
+          test "$(git hash-object src/veilreach/native-volume-hybrid.mjs)" = 51b0b3580c6ccd369bdab029568ec07b6e0a9c0f
+          test "$(git hash-object tests/veilreach-native-volume-hybrid.test.mjs)" = 6473817f3bb792fb798ff6d8a77eee62c188524e
+          test "$(git hash-object tests/veilreach-native-volume-browser.mjs)" = 6d8053df7ec9f1dea332d65d06d3caa6e8ac
           test "$(git hash-object src/main.mjs)" = 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf
           test "$(git hash-object src/storybook-materials.mjs)" = ed1987c34514cda73287ac7bcdfd0fde170da4a4
           mkdir -p artifacts
           node --check src/veilreach/native-volume.mjs
           node --check src/veilreach/native-volume-hybrid.mjs
           node --check tests/veilreach-native-volume-browser.mjs
-          test "$(git hash-object src/veilreach/native-volume-exchange.mjs)" = 039f652cce7b1fff315eb1b606638ddcd6e2f43e
+          test "$(git hash-object src/veilreach/native-volume-exchange.mjs)" = 20655e484b3358e2549b81d8992b2b685f6ec2ef
           node --check src/veilreach/native-volume-exchange.mjs
-          test "$(git hash-object src/veilreach/native-volume-runtime.mjs)" = 52a1dde20718e87365b98e9440db365e8b830ab0
+          test "$(git hash-object src/veilreach/native-volume-runtime.mjs)" = e637458d5270ed1ea4945698050f09e5f776473a
           node --check src/veilreach/native-volume-runtime.mjs
           node --test tests/veilreach-native-volume-hybrid.test.mjs | tee artifacts/hybrid-native.txt
       - name: Pinned browser tools
@@ -50,7 +50,7 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=68ef39cb7cabbf8a9ce123eeb369dda1bf86f16e VEILREACH_EVIDENCE=artifacts/full-volume node tests/veilreach-native-volume-browser.mjs
+          VEILREACH_SOURCE=f83d03135d4187cd1dbba4bb4e1afdc29db048cc VEILREACH_EVIDENCE=artifacts/full-volume node tests/veilreach-native-volume-browser.mjs
       - name: Actual hybrid strict raster, transactional exchange and cooperative moving-camera driver
         if: always() && steps.native.outcome == 'success' && steps.tools.outcome == 'success'
         run: |
@@ -59,9 +59,9 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_VOLUME_HYBRID=1 VEILREACH_SOURCE=68ef39cb7cabbf8a9ce123eeb369dda1bf86f16e VEILREACH_EVIDENCE=artifacts/hybrid-volume node tests/veilreach-native-volume-browser.mjs
+          VEILREACH_VOLUME_HYBRID=1 VEILREACH_SOURCE=f83d03135d4187cd1dbba4bb4e1afdc29db048cc VEILREACH_EVIDENCE=artifacts/hybrid-volume node tests/veilreach-native-volume-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-cooperative-runtime-qualification
+          name: veilreach-whole-quad-qualification
           path: artifacts/
