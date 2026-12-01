@@ -122,6 +122,23 @@ export function planVeilreachVolumeBank(candidates,{atlasBytes,triangleVertices,
   return {entries,keys,bytes,vertices,volumeBytes:entries.length*VEILREACH_VOLUME_OWNER_BYTES};
 }
 
+// Exact occupied bounding box packed in the previously unused origin.w
+// bits. Low 5 bits retain patchTop, six nibbles encode inclusive extrema.
+// Derive from the uploaded occupancy rather than trusting caller metadata.
+export function veilreachVolumeBoundsWord(volume){
+  const lo=[16,16,16],hi=[-1,-1,-1];
+  for(let i=0;i<4096;i++){
+    if(!((volume.cells[i>>1]>>((i&1)*4))&15))continue;
+    const x=i>>8,z=(i>>4)&15,y=i&15;
+    lo[0]=Math.min(lo[0],x);lo[1]=Math.min(lo[1],y);lo[2]=Math.min(lo[2],z);
+    hi[0]=Math.max(hi[0],x);hi[1]=Math.max(hi[1],y);hi[2]=Math.max(hi[2],z);
+  }
+  const top=volume.patchTop??0;
+  if(hi[0]<0||!Number.isInteger(top)||top<0||top>15)throw Error('invalid volume bounds');
+  let word=top;
+  for(let a=0;a<3;a++)word|=lo[a]<<(5+a*4)|hi[a]<<(17+a*4);
+  return word;
+}
 export function packVeilreachVolumeBank(entries){
   if(!entries.length||entries.length>VEILREACH_VOLUME_MAX_OWNERS)throw Error('invalid native volume bank size');
   const count=entries.length,hybrid=entries.some(e=>e.retainedRects),paletteWidth=hybrid?16+VEILREACH_VOLUME_RETAINED_RECTS:16;
@@ -132,7 +149,7 @@ export function packVeilreachVolumeBank(entries){
     if(hybrid&&(!e.patchTop||!(e.retainedRects instanceof Uint8Array)||e.retainedRects.length!==VEILREACH_VOLUME_RETAINED_RECTS*4))throw Error('invalid hybrid rectangle bank');
     keys.add(e.key);cells.set(e.cells,i*2048);colors.set(e.colors,i*paletteWidth*4);
     if(hybrid)colors.set(e.retainedRects,i*paletteWidth*4+64);
-    origins.set([...e.origin,e.patchTop??0],i*4);
+    origins.set([...e.origin,veilreachVolumeBoundsWord(e)],i*4);
   }
   return {count,cells,colors,origins,paletteWidth,keys:[...keys],bytes:cells.byteLength+colors.byteLength+origins.byteLength};
 }
@@ -144,6 +161,7 @@ uniform highp isampler2D uOrigins;
 uniform mat4 uVP;
 uniform vec4 uViewport;
 uniform int uLayerBase;
+uniform int uTightBounds;
 flat out int vLayer;
 flat out ivec3 vOrigin;
 flat out int vPatchTop;
@@ -154,19 +172,41 @@ void main(){
   // and let the exact slab intersection discard all non-section pixels.
   vLayer=gl_InstanceID+uLayerBase;
   ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);
-  vOrigin=origin.xyz;vPatchTop=origin.w;
-  vec2 lo=vec2(1e20),hi=vec2(-1e20);bool nearCross=false;
+  vOrigin=origin.xyz;vPatchTop=origin.w&31;
+  vec3 lower=vec3(0.),upper=vec3(16.);
+  if(uTightBounds==1){
+    for(int a=0;a<3;a++){lower[a]=float((origin.w>>(5+a*4))&15);upper[a]=1.+float((origin.w>>(17+a*4))&15);}
+  }
+  vec2 lo=vec2(1e20),hi=vec2(-1e20);bool nearCross=false,valid=false;
+  vec4 clips[8];
   for(int i=0;i<8;i++){
-    vec3 p=vec3(vOrigin)+16.*vec3(float(i&1),float((i>>1)&1),float((i>>2)&1));
-    vec4 c=uVP*vec4(p,1.);
+    vec3 p=vec3(vOrigin)+mix(lower,upper,vec3(float(i&1),float((i>>1)&1),float((i>>2)&1)));
+    vec4 c=uVP*vec4(p,1.);clips[i]=c;
     if(c.w<=0.||c.z<=-c.w){nearCross=true;continue;}
-    vec2 q=c.xy/c.w;lo=min(lo,q);hi=max(hi,q);
+    vec2 q=c.xy/c.w;lo=min(lo,q);hi=max(hi,q);valid=true;
   }
-  if(nearCross){lo=vec2(-1.);hi=vec2(1.);}
-  else{
-    vec2 pad=2./uViewport.zw;
-    lo=max(vec2(-1.),lo-pad);hi=min(vec2(1.),hi+pad);
+  if(nearCross){
+    if(uTightBounds==0){lo=vec2(-1.);hi=vec2(1.);valid=true;}
+    else{
+      // Clip the convex box against the near plane: extrema of its
+      // projected clipped polyhedron occur at original corners or the
+      // twelve box-edge intersections. No full-screen fallback unless
+      // projection itself is numerically singular.
+      for(int i=0;i<8;i++)for(int a=0;a<3;a++){
+        int bit=1<<a;if((i&bit)!=0)continue;
+        vec4 p=clips[i],q=clips[i|bit];
+        float f=p.z+p.w,g=q.z+q.w;
+        if((f<0.&&g>=0.)||(g<0.&&f>=0.)){
+          vec4 c=mix(p,q,f/(f-g));
+          if(c.w<=.000001){lo=vec2(-1.);hi=vec2(1.);valid=true;}
+          else{vec2 k=c.xy/c.w;lo=min(lo,k);hi=max(hi,k);valid=true;}
+        }
+      }
+    }
   }
+  if(!valid){gl_Position=vec4(2.,2.,0.,1.);return;}
+  vec2 pad=2./uViewport.zw;
+  lo=max(vec2(-1.),lo-pad);hi=min(vec2(1.),hi+pad);
   // Degenerate offscreen rectangles, never inverted.
   if(any(greaterThanEqual(lo,hi))){gl_Position=vec4(2.,2.,0.,1.);return;}
   int k=gl_VertexID;
@@ -283,7 +323,7 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   }catch(e){if(program)gl.deleteProgram(program);throw e;}
   finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
-  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase','uTightBounds'].map(k=>[k,gl.getUniformLocation(program,k)]));
   let textures=[],count=0,bytes=0,allocated=0;
   let keys=[];
   const destroy=list=>{for(const t of list)gl.deleteTexture(t);};
@@ -321,14 +361,14 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     }catch(e){destroy(staged);throw e;}
     destroy(textures);textures=staged;count=bank.count;bytes=bank.bytes;allocated=capacity*(2048+width*4+16);keys=bank.keys.slice();
   }
-  function draw(vp,eye,debug=0,masked=new Set()){
+  function draw(vp,eye,debug=0,masked=new Set(),tightBounds=true){
     if(!count)return;
     gl.useProgram(program);
     for(const [i,target] of [gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D].entries()){
       gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(target,textures[i]);
     }
     gl.uniform1i(u.uCells,0);gl.uniform1i(u.uColors,1);gl.uniform1i(u.uOrigins,2);
-    gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4f(u.uViewport,...gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);
+    gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4f(u.uViewport,...gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);gl.uniform1i(u.uTightBounds,tightBounds?1:0);
     let calls=0,drawn=0;
     for(let i=0;i<count;){
       if(masked.has(keys[i])){i++;continue;}
