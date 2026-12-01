@@ -1,0 +1,151 @@
+{
+  "parent": "979d3ace86dc904ed5a082f338aac4dfba0283b7",
+  "reservation": 7327488813,
+  "physical": [
+    {
+      "physical": {
+        "id": "r1:fishing-lodge:snow:small:002",
+        "counts": {
+          "oak": 2545,
+          "roof": 856,
+          "roofBoxes": 5992,
+          "live": 856,
+          "mounts": 33,
+          "fixtureBoxes": 316,
+          "visibleBoxes": 360,
+          "solidChecks": 2968188,
+          "interChecks": 47380,
+          "portalChecks": 48545,
+          "staticPairs": 5,
+          "stateRoundtrips": 33
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:fishing-lodge:snow:small:002",
+        "roofCells": 856,
+        "baseContacts": 856,
+        "roofBoxes": 5992,
+        "fullCells": 3401,
+        "groundConnected": 3401,
+        "directedContactChecks": 14652,
+        "maxPath": 14,
+        "direct": 177,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 330,
+          "8": 364,
+          "9": 162
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    },
+    {
+      "physical": {
+        "id": "r1:harbor-office:temperate:small:004",
+        "counts": {
+          "oak": 2756,
+          "roof": 906,
+          "roofBoxes": 8154,
+          "live": 906,
+          "mounts": 33,
+          "fixtureBoxes": 323,
+          "visibleBoxes": 368,
+          "solidChecks": 3816568,
+          "interChecks": 49557,
+          "portalChecks": 97112,
+          "staticPairs": 8,
+          "stateRoundtrips": 33
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:harbor-office:temperate:small:004",
+        "roofCells": 906,
+        "baseContacts": 906,
+        "roofBoxes": 8154,
+        "fullCells": 3662,
+        "groundConnected": 3662,
+        "directedContactChecks": 15950,
+        "maxPath": 14,
+        "direct": 182,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 442,
+          "8": 112,
+          "9": 352
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    }
+  ],
+  "newOriginals": [
+    {
+      "id": "r1:harbor-office:snow:small:002",
+      "title": "Frostquay Twin-Archive Office",
+      "placements": 5296,
+      "walk": 752,
+      "rooms": 7,
+      "portals": 8,
+      "windows": 26,
+      "roofHeights": [
+        9,
+        7,
+        8,
+        10
+      ],
+      "roofProfiles": [
+        "intake-cap",
+        "main-spine",
+        "inspection-cap",
+        "archive-roof",
+        "chart-cap"
+      ]
+    },
+    {
+      "id": "r1:fishing-lodge:mountain:small:004",
+      "title": "Cragstream Switchback Net Lodge",
+      "placements": 6530,
+      "walk": 960,
+      "rooms": 7,
+      "portals": 7,
+      "windows": 28,
+      "roofHeights": [
+        8,
+        7,
+        10,
+        9
+      ],
+      "roofProfiles": [
+        "arrival-roof",
+        "main-spine",
+        "chart-spur",
+        "net-shed",
+        "catch-gallery",
+        "east-store"
+      ]
+    }
+  ],
+  "pool": {
+    "authored": 2,
+    "target": 885,
+    "remaining": 883,
+    "buckets": {
+      "harbor-office/snow/small": 1,
+      "fishing-lodge/mountain/small": 1
+    }
+  },
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "harbor-office/snow/small": 1,
+      "fishing-lodge/mountain/small": 1
+    }
+  },
+  "producerSources": {
+    "audit": "e81e7c883046a623cb13ae481c2685ef1edc376d"
+  },
+  "scope": "actual candidate producer bodies in adapted V8, no native or real browser; geometric contact graph not load proof"
+}
