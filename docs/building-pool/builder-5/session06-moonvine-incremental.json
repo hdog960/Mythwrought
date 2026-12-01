@@ -1,0 +1,63 @@
+{
+  "session": 6,
+  "sourceRef": "79783072ff6848c43182a351f30cc42dc71fa555",
+  "execution": "actual transformed V8 exact inherited S13 and S22 source; selected added column against candidate physical collision and door shapes; not live or structural strength qualification",
+  "result": {
+    "id": "r2:market-square:enchanted-forest:medium:03",
+    "priorCells": 8803,
+    "effectiveCells": 8807,
+    "added": [
+      "49,2,15",
+      "49,3,15",
+      "49,4,15",
+      "49,5,15"
+    ],
+    "before": {
+      "positions": 1808,
+      "over5": 1,
+      "max": 6
+    },
+    "after": {
+      "positions": 1808,
+      "over5": 0,
+      "max": 5,
+      "anchors": 338
+    },
+    "priorReachable": 1409,
+    "remainingReachable": 1408,
+    "counts": {
+      "fixture": 509,
+      "door": 168,
+      "sweep": 7
+    },
+    "conflicts": []
+  },
+  "sourceBlobs": {
+    "session22-moonvine.mjs": "3af7f87a7c54f4dc5bc5dce764d9c1ced171168d",
+    "session13-roof-support.mjs": "490518f887b9c53313ced550603ddcb82b207f95",
+    "session12-roof-support.mjs": "765be52d8e4690bbd12873b848b21250f1fc00e6",
+    "session10-commerce.mjs": "19f63de967f5d32723489f29859f2cf02a0dd7c8",
+    "session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "pack4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "pack4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "pack4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "pack4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "pack4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "pack4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "pack5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "pack5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "pack2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54"
+  },
+  "quotaDelta": 0,
+  "newGeometry": false,
+  "remaining": [
+    "load",
+    "terrain",
+    "native physical",
+    "visual",
+    "controller",
+    "PWA"
+  ]
+}
