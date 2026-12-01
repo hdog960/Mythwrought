@@ -19,13 +19,13 @@ export async function run(){
  const raw=JSON.stringify({version:1,seed:179,cellSize:4,cells:[]});localStorage.setItem(key,raw);
  let permit=true,history=true,attempts=0,eligible=0,refused=0,sourceReads=0;
  const saved=JSON.stringify(base.save()),requests=[];
- const options=qs=>({world:base,worldKey,scope,storage:localStorage,requests:qs,isCurrent:()=>writer,verifyExploration:f=>history&&f.raw===raw,verifyProtectedClearance:()=>permit});
+ const options=qs=>({world:base,worldKey,scope,storage:localStorage,requests:qs,isCurrent:()=>writer,verifyExploration:f=>history===true?f.raw===raw:history,verifyProtectedClearance:()=>permit});
  try{
  for(const [i,slug] of ['warrior','scholar'].entries()){
   let found=null;
   // Bounded review grid, not an approved spawn rate or occurrence policy.
-  for(let k=0;k<8192&&!found;k++){
-   const q={slug,x:512+(k%128)*32,z:512+Math.floor(k/128)*32+i*8192,turn:i+1};attempts++;
+  for(let k=0;k<32768&&!found;k++){
+   const q={slug,x:512+(k%256)*32,z:512+Math.floor(k/256)*32+i*8192,turn:i+1};attempts++;
    if(!surfaceCandidateGeometry(base.seed,q))continue;eligible++;
    const candidate=createNaturalShrineReview(options([q]));
    if(!candidate.ok){refused++;continue;}found=q;sourceReads+=candidate.stats().sourceReads;candidate.close();
