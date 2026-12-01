@@ -201,7 +201,7 @@ void main(){
       bool positive=stepDir[axis]<0;
       vec3 rgb=texelFetch(uColors,ivec3(int(slot),0,vLayer),0).rgb;
       float shade=axis==0?(positive?.77:.73):axis==1?(positive?1.:.48):(positive?.85:.67);
-      outColor=uDebug==1?vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.:vec4(rgb*shade,1.);
+      outColor=uDebug==1?vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.:uDebug==2?vec4(1.):vec4(rgb*shade,1.);
       return;
     }
     priorSolid=slot!=0u;
