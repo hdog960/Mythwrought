@@ -1,0 +1,51 @@
+{
+  "parent": "56d90e6a4b699c81c7ec55b22ad9fda15c91f1e9",
+  "scope": "S35 actual Pack4/5 vs authenticated static door states and traversal sweeps; default preview yaw only",
+  "execution": "actual V8 transformed source",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session35-commerce.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "docs/building-pool/builder-c-bastions/session37-door-shapes.json",
+    "tests/builder-c-bastions-session36-combined-doors.test.mjs"
+  ],
+  "total": 337250,
+  "results": [
+    {
+      "id": "r2:pet-shop:temperate:large:01",
+      "version": "S35 original",
+      "pairs": 10,
+      "doorBoxes": 240,
+      "sweeps": 10,
+      "counts": {
+        "pack4Door": 143040,
+        "pack4Sweep": 5960,
+        "pack5Door": 18720,
+        "pack5Sweep": 780
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:05",
+      "version": "S35 original",
+      "pairs": 10,
+      "doorBoxes": 240,
+      "sweeps": 10,
+      "counts": {
+        "pack4Door": 137040,
+        "pack4Sweep": 5710,
+        "pack5Door": 24960,
+        "pack5Sweep": 1040
+      },
+      "conflicts": []
+    }
+  ]
+}
