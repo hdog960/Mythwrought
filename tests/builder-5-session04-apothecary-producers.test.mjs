@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilder5Session03Commerce,SPECS} from '../src/building-pool/builder-5/session03-commerce.mjs';
+import {qualifyBuilder5Apothecaries} from '../src/building-pool/builder-5/session04-apothecary-producers.mjs';
+import * as masonry from '../src/block-packs/pack-1/core-masonry.mjs';
+import * as p2 from '../src/block-packs/pack-2/definitions.mjs';
+import * as joinery from '../src/block-packs/pack-2/joinery.mjs';
+import * as roofing from '../src/block-packs/pack-3/roofing-materials.mjs';
+import * as p4 from '../src/block-packs/pack-4/builder-handoff.mjs';
+import * as f4 from '../src/block-packs/pack-4/fixture.mjs';
+import * as p5 from '../src/block-packs/pack-5/fixture.mjs';
+import * as shop from '../src/block-packs/pack-5/shop-workshop.mjs';
+import * as workshop from '../src/block-packs/pack-5/workshop-fixtures.mjs';
+import * as exterior from '../src/building-pool/builder-c-bastions/session6-exterior-doors.mjs';
+import * as interior from '../src/building-pool/builder-c-bastions/session7-interior-doors.mjs';
+test('S03 apothecaries exact five-pack and candidate static doors',()=>{const results=qualifyBuilder5Apothecaries(getBuilder5Session03Commerce(),SPECS,{masonry,p2,joinery,roofing,p4,f4,p5,shop,workshop,exterior,interior});assert.equal(results.length,2);assert.ok(results.every(r=>r.conflicts.length===0&&r.still.length===2));});
