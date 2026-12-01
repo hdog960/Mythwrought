@@ -1,5 +1,5 @@
 // Owner-local host bridge. NOT mounted in main/distance. Strict mixed
-// raster acceptance and shared-owner acknowledgment remain prerequisites.
+// revised raster acceptance is qualified; shared-owner acknowledgment remains a prerequisite.
 // One exchange, one queued request, one cooperative preparation, no second
 // resident atlas. The real game must supply immutable baseline rows.
 import {createVeilreachHybridExchange} from './native-volume-exchange.mjs';
@@ -21,7 +21,12 @@ export function createVeilreachVolumeHost(gl,{
   makeRuntime=exchange=>createVeilreachVolumeRuntime(exchange)
 }={}){
   let exchange=null,runtime=null,current=null,queued=null,identity=null,fence=null,used=false,closed=false;
-  const counters={offers:0,accepted:0,publications:0,refusals:0,deferred:0,fences:0,invalidations:0};
+  const counters={offers:0,accepted:0,publications:0,refusals:0,deferred:0,fences:0,invalidations:0,coalesced:0,duplicateOffers:0};
+  const sameSet=(a,b)=>a.size===b.size&&[...a].every(k=>b.has(k));
+  const compatible=(a,b)=>Boolean(a&&b&&a.identity===b.identity&&a.terrain===b.terrain&&
+    a.rows===b.rows&&a.revision===b.revision&&sameSet(a.protectedOwners,b.protectedOwners)&&sameSet(a.editedTiles,b.editedTiles));
+  const sameFocus=(a,b)=>a.focus.x===b.focus.x&&a.focus.z===b.focus.z&&a.focus.feet===b.focus.feet;
+  const active=()=>{const s=runtime?.stats();return Boolean(s?.pending||s?.ready);};
   function clearFence(lost=false){
     if(fence&&!lost)gl.deleteSync(fence);
     fence=null;
@@ -55,10 +60,22 @@ export function createVeilreachVolumeHost(gl,{
     // revision. Dispose the old exchange before allocating a successor.
     if(identity!==null&&identity!==sourceIdentity)invalidate(false);
     identity=sourceIdentity;
-    runtime?.cancelPreparation();
-    queued={identity:sourceIdentity,terrain,rows,keys,focus:{...focus},revision,readRevision,readPhysical,
+    const next={identity:sourceIdentity,terrain,rows,keys,focus:{...focus},revision,readRevision,readPhysical,
       protectedOwners:new Set(protectedOwners),editedTiles:new Set(editedTiles)};
     counters.offers++;
+    // Focus-only movement cannot invalidate the exact baseline or its guard
+    // sets. Finish one bank, retain at most the latest desired focus, and
+    // avoid canceling preparation on every frame of continuous flight.
+    // Source, revision, rows or protection changes remain immediate cancels.
+    if(active()&&compatible(current,next)&&valid(current)){
+      if(sameFocus(current,next)){queued=null;counters.duplicateOffers++;}
+      else {queued=next;counters.coalesced++;}
+      return {accepted:true,reason:'focus-coalesced'};
+    }
+    if(compatible(queued,next)&&sameFocus(queued,next)){
+      queued=next;counters.duplicateOffers++;return {accepted:true,reason:'duplicate-offer'};
+    }
+    runtime?.cancelPreparation();queued=next;
     return {accepted:true};
   }
   const readMasked=s=>{
@@ -84,7 +101,7 @@ export function createVeilreachVolumeHost(gl,{
     if(closed)return {pending:false,reason:'disposed'};
     if(gl.isContextLost()){invalidate(true);return {pending:false,reason:'context-lost'};}
     try{
-      if(queued){
+      if(queued&&!(active()&&compatible(current,queued)&&valid(current))){
         const q=queued;
         if(!valid(q)){queued=null;counters.refusals++;return {pending:false,reason:'stale'};}
         const baseline=!current||current.rows!==q.rows||current.revision!==q.revision;
@@ -111,7 +128,7 @@ export function createVeilreachVolumeHost(gl,{
       const result=runtime.publish();
       if(result.accepted){uploaded();counters.publications++;}
       else {counters.refusals++;if(exchange.stats().failed)invalidate();}
-      return {pending:false,...result};
+      return {pending:Boolean(queued),...result};
     }catch(error){
       invalidate();return {pending:false,reason:'host-failure',error:String(error.message??error)};
     }

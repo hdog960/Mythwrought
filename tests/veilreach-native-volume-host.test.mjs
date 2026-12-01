@@ -3,27 +3,28 @@ import assert from 'node:assert/strict';
 import {createVeilreachVolumeHost,veilreachHostPhysicalOwners} from '../src/veilreach/native-volume-host.mjs';
 
 function fixture(){
-  let lost=false,status=1,live=0,disposals=0,draws=0,requests=0,publishes=0,cancels=0,refuse=false;
+  let lost=false,status=1,live=0,disposals=0,draws=0,requests=0,publishes=0,cancels=0,refuse=false,delay=0;
+  const seenFocus=[];
   const deleted=[],issued=[],seenMasks=[];
   const gl={SYNC_GPU_COMMANDS_COMPLETE:4,TIMEOUT_EXPIRED:1,ALREADY_SIGNALED:2,CONDITION_SATISFIED:3,
     isContextLost:()=>lost,fenceSync:()=>{const f={id:issued.length};issued.push(f);return f;},flush(){},
     clientWaitSync:f=>{assert.ok(issued.includes(f));return status;},deleteSync:f=>deleted.push(f)};
   const makeExchange=()=>{live++;assert.equal(live,1);return {stats:()=>({failed:false}),dispose(){live--;disposals++;}};};
   const makeRuntime=exchange=>{
-    let pending=false,ready=false,revision=null,request=null;
-    return {request:r=>{requests++;if(refuse)return {accepted:false,reason:'rolled-back'};request=r;revision=r.revision;pending=true;ready=false;return {accepted:true};},
+    let pending=false,ready=false,revision=null,request=null,remaining=0;
+    return {request:r=>{requests++;if(refuse)return {accepted:false,reason:'rolled-back'};request=r;seenFocus.push({...r.focus});revision=r.revision;remaining=delay;pending=true;ready=false;return {accepted:true};},
       cancelPreparation(){cancels++;pending=ready=false;},
-      advance(){if(pending){pending=false;ready=true;}return ready?{ready:true,pending:false}:{pending:false};},
+      advance(){if(pending&&remaining-->0)return {pending:true};if(pending){pending=false;ready=true;}return ready?{ready:true,pending:false}:{pending:false};},
       publish(){assert.ok(ready);assert.equal(request.readRevision(),revision);ready=false;publishes++;return {accepted:true};},
       draw:r=>{assert.equal(r.revision,revision);seenMasks.push([...r.masked].sort());draws++;return {drawn:true};},
       stats:()=>({pending,ready}),dispose(){exchange.dispose();}};
   };
   const host=createVeilreachVolumeHost(gl,{makeExchange,makeRuntime}),world={upperNaturalOccupied:key=>key==='natural'};
   let rev=1,physical=new Map([['natural',{section:1}],['buffered',{section:2,buffer:{},count:6}],['empty',{section:1}],['base',{section:0,buffer:{},count:6}]]);
-  const id={},rows=[{key:'old',values:[]}],offer=(opts={})=>host.offer({sourceIdentity:id,terrain:{},rows,
+  const id={},terrain={},rows=[{key:'old',values:[]}],offer=(opts={})=>host.offer({sourceIdentity:id,terrain,rows,
     focus:{x:1,z:2,feet:120},revision:rev,readRevision:()=>rev,readPhysical:()=>({world,chunks:physical}),...opts});
   return {host,offer,rows,gl,id,world,get physical(){return physical;},setPhysical:p=>physical=p,setRevision:r=>rev=r,
-    setLost:v=>lost=v,setStatus:v=>status=v,setRefuse:v=>refuse=v,counts:()=>({live,disposals,draws,requests,publishes,cancels,deleted:deleted.length,issued:issued.length}),seenMasks};
+    setLost:v=>lost=v,setStatus:v=>status=v,setRefuse:v=>refuse=v,setDelay:v=>delay=v,seenFocus,counts:()=>({live,disposals,draws,requests,publishes,cancels,deleted:deleted.length,issued:issued.length}),seenMasks};
 }
 test('physical mask exactly follows the existing upper owner predicate',()=>{
   const f=fixture();
@@ -70,4 +71,23 @@ test('superseded queued requests never publish and a failed fence fails closed',
   assert.ok(h.draw({}).drawn);assert.ok(f.offer().accepted);assert.ok(h.finishFrame());f.setStatus(99);
   assert.equal(h.prepare().reason,'host-failure');assert.equal(h.hasVisual('latest'),false);assert.equal(f.counts().live,0);
   h.dispose();
+});
+
+test('continuous focus offers retain one active preparation and latest focus without starving publication',()=>{
+  const f=fixture(),h=f.host;f.setDelay(4);f.setStatus(f.gl.CONDITION_SATISFIED);
+  assert.ok(f.offer().accepted);assert.ok(h.prepare().pending);const initialCancels=f.counts().cancels;
+  for(let i=0;i<4;i++){
+    assert.ok(h.draw({}).drawn);
+    assert.equal(f.offer({focus:{x:i+4,z:2,feet:120+i}}).reason,'focus-coalesced');
+    h.prepare();h.finishFrame();assert.equal(f.counts().requests,1);
+  }
+  assert.equal(f.counts().cancels,initialCancels);assert.ok(h.pendingVisuals());
+  assert.ok(h.prepare().accepted);assert.equal(f.counts().publishes,1);
+  assert.ok(h.prepare().pending);assert.equal(f.counts().requests,2);
+  assert.deepEqual(f.seenFocus.at(-1),{x:7,z:2,feet:123});
+  // Guard changes supersede rather than coalesce and stale revision denies draw.
+  assert.ok(f.offer({protectedOwners:new Set(['old'])}).accepted);
+  assert.ok(f.counts().cancels>initialCancels);assert.ok(h.prepare().pending);
+  f.setRevision(2);assert.equal(h.hasVisual('old'),false);assert.equal(h.draw({}).drawn,false);
+  h.dispose();assert.equal(f.counts().live,0);
 });
