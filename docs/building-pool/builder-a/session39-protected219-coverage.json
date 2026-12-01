@@ -1,0 +1,102 @@
+{
+  "session": 39,
+  "source": "7923bdfc50afe2ae9c13aa1ce2a5172e52df6f4c",
+  "scope": "Exact protected version coverage and effective pair uniqueness metadata audit, no geometry rerun",
+  "evidence": [
+    [
+      "historical-cohort1",
+      "45ea4ce0074ad4d6bd75d7ffa925c447fe203612"
+    ],
+    [
+      "historical-cohort2",
+      "2c98462adc0b5a0c9cd7755751b51226ff614c55"
+    ],
+    [
+      "historical-cohort3",
+      "ef4c164f557d4053fb1fe0311883e9e79ced881a"
+    ],
+    [
+      "staged-waves01-07-pr239",
+      "2aec806d196ee92a9d2e284bb1de59563707dc6b"
+    ]
+  ],
+  "effectiveEvidence": [
+    [
+      "mutual-27-34",
+      "2ece23681b0f82ddfb35e781a642f728f4927b07"
+    ],
+    [
+      "frontier",
+      "bdc4d6bab1b5c26044cdb2db88ee1a4cc055365c"
+    ],
+    [
+      "early",
+      "cd2c9e62d0b0869b5029417d457599284192c3c1"
+    ],
+    [
+      "middle",
+      "ca7a8f5ea9b4fd70c25b9c0ff21a4a378f779246"
+    ],
+    [
+      "recent",
+      "ba14a01c1b9d651cab680b976b578143b2899b90"
+    ]
+  ],
+  "totalComparisons": 876,
+  "targets": [
+    {
+      "id": "r2:magic-shop:snow:medium:02",
+      "cells": [
+        6853
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.23689416419386747
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:04",
+      "cells": [
+        5897
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.2554638173870811
+    },
+    {
+      "id": "r2:bakery:snow:small:03",
+      "cells": [
+        3261
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.2838641932096605
+    },
+    {
+      "id": "r2:bakery:mountain:small:05",
+      "cells": [
+        3117
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.2818068794032325
+    }
+  ],
+  "effectiveComparisons": 321,
+  "uniqueEffectivePairs": 321
+}
