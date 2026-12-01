@@ -321,6 +321,12 @@ try{
         assert.ok(stations.filter(s=>s.atlas.visibleNative.nearSections>0).length>=2,'actual native owners must survive physical exclusion');
         assert.ok(trace.some(f=>(f.atlas?.contourCacheReuses??0)>0),'actual focus refresh must exercise retained contour');
         assert.ok(trace.every(f=>(f.atlas?.contourCacheBytes??0)<=294912));
+        if(process.env.VEILREACH_CLIFF_GATE==='1'){
+          assert.ok(trace.some(f=>(f.atlas?.sectionShellPhysicalSkipped??0)>0),'actual physical exclusions must inform visual admission');
+          assert.ok(stations.filter(s=>s.atlas.visibleNative.nearCliffGain>0).length>=2,'actual native cliff corrections must survive draw exclusion');
+          const close32=stations.find(s=>s.radius===32);
+          assert.ok(close32.atlas.visibleNative.nearCliffSections>=2,'32-block delivery must exceed one R5 native section');
+        }
       }
     }else{
       assert.ok(['far orbit','near orbit'].every(segment=>trace.some(f=>f.segment===segment&&f.far>0)));
