@@ -1,0 +1,38 @@
+name: UNI S80 AW streaming seams
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s80-stream.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '8540637a96455919916bc54a32531982a2790ffb'
+          path: aw-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          test "$(git -C aw-source rev-parse HEAD)" = "8540637a96455919916bc54a32531982a2790ffb"
+          test "$(git -C aw-source hash-object src/aetherwilds/folded-host-controller-sixtyfour.mjs)" = "cb77d16f22b2e4ac6cdc03915d5eb6f5ae77ea42"
+          node --check src/age-of-integration/aw-streaming-rendering.mjs
+          node --check tests/age-of-unification-s80-stream.browser.mjs
+          npm install --no-save --no-audit --no-fund playwright@1.58.2
+          npx playwright install chromium
+      - run: |
+          python3 -m http.server 4173 >/tmp/uni-s77-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/tests/age-of-unification-s58-fixture.html >/dev/null && break; sleep 1; done
+          node tests/age-of-unification-s80-stream-runner.mjs
