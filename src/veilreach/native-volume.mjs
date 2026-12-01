@@ -120,6 +120,7 @@ precision highp float;
 precision highp int;
 uniform highp isampler2D uOrigins;
 uniform mat4 uVP;
+uniform int uLayerBase;
 flat out int vLayer;
 flat out ivec3 vOrigin;
 flat out int vPatchTop;
@@ -133,7 +134,7 @@ void main(){
   vec2 corners[4]=vec2[4](vec2(0,0),vec2(16,0),vec2(16,16),vec2(0,16));
   vec2 q=corners[corner];
   vec3 p=axis==0?vec3(float(positive)*16.,q.x,q.y):axis==1?vec3(q.x,float(positive)*16.,q.y):vec3(q.x,q.y,float(positive)*16.);
-  vLayer=gl_InstanceID;ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);vOrigin=origin.xyz;vPatchTop=origin.w;
+  vLayer=gl_InstanceID+uLayerBase;ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);vOrigin=origin.xyz;vPatchTop=origin.w;
   vWorld=vec3(vOrigin)+p;
   gl_Position=uVP*vec4(vWorld,1.);
 }`;
@@ -179,7 +180,13 @@ void main(){
   }
   float t=max(0.,enter);
   if(leave<=t)discard;
-  ivec3 c=ivec3(clamp(floor(o+d*(t+.0001)),vec3(0.),vec3(15.)));
+  // Do not advance by a fixed epsilon: that can skip a thin entry
+  // segment near a voxel edge. Use the entering plane's known cell.
+  vec3 entry=o+d*t;
+  ivec3 c=ivec3(floor(entry));
+  for(int i=0;i<3;i++)if(d[i]<0.&&entry[i]==floor(entry[i]))c[i]--;
+  if(enter>=0.)c[axis]=d[axis]>0.?0:15;
+  c=clamp(c,ivec3(0),ivec3(15));
   ivec3 stepDir=ivec3(sign(d));
   vec3 delta=vec3(1e20),nextT=vec3(1e20);
   for(int i=0;i<3;i++)if(abs(d[i])>=1e-8){
@@ -193,6 +200,7 @@ void main(){
     int plane=c[axis]+int(stepDir[axis]<0),top=axis==1?vPatchTop:15;
     if(slot!=0u&&(vPatchTop==0||(!priorSolid&&t>0.&&plane>1&&plane<top))){
       vec3 p=uEye+d*t;
+      p[axis]=float(vOrigin[axis]+plane);
       vec4 clip=uVP*vec4(p,1.);
       if(clip.w<=0.)discard;
       float depth=.5+.5*clip.z/clip.w;
@@ -216,7 +224,8 @@ void main(){
 
 // Independent WebGL2 prototype. The caller owns render state and matrices.
 // No shared terrain shader modifications. GPU allocations are transactional.
-export function createVeilreachVolumeGpu(gl){
+export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
+  if(!Number.isInteger(fixedCapacity)||fixedCapacity<0||fixedCapacity>VEILREACH_VOLUME_MAX_OWNERS)throw Error('invalid fixed volume capacity');
   const compile=(type,source)=>{
     const s=gl.createShader(type);if(!s)throw Error('native volume shader allocation');
     gl.shaderSource(s,source);gl.compileShader(s);
@@ -231,13 +240,15 @@ export function createVeilreachVolumeGpu(gl){
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   }catch(e){if(program)gl.deleteProgram(program);throw e;}
   finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
-  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug'].map(k=>[k,gl.getUniformLocation(program,k)]));
-  let textures=[],count=0,bytes=0;
+  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  let textures=[],count=0,bytes=0,allocated=0;
+  let keys=[];
   const destroy=list=>{for(const t of list)gl.deleteTexture(t);};
   function upload(bank){
     if(bank.count<1||bank.count>VEILREACH_VOLUME_MAX_OWNERS||bank.bytes!==bank.count*VEILREACH_VOLUME_OWNER_BYTES||
       bank.cells.byteLength!==bank.count*2048||bank.colors.byteLength!==bank.count*64||bank.origins.byteLength!==bank.count*16)
       throw Error('invalid packed volume bank');
+    if(fixedCapacity&&bank.count>fixedCapacity)throw Error('fixed volume capacity exceeded');
     const staged=[];
     const tex=(target,unit)=>{
       const t=gl.createTexture();if(!t)throw Error('native volume texture allocation');staged.push(t);
@@ -245,18 +256,27 @@ export function createVeilreachVolumeGpu(gl){
       gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
       gl.texParameteri(target,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(target,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     };
+    const bind=(i,target)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(target,textures[i]);};
+    if(fixedCapacity&&textures.length){
+      bind(0,gl.TEXTURE_2D_ARRAY);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,128,bank.count,gl.RED_INTEGER,gl.UNSIGNED_BYTE,bank.cells);
+      bind(1,gl.TEXTURE_2D_ARRAY);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,1,bank.count,gl.RGBA,gl.UNSIGNED_BYTE,bank.colors);
+      bind(2,gl.TEXTURE_2D);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,bank.count,gl.RGBA_INTEGER,gl.INT,bank.origins);
+      if(gl.getError()!==gl.NO_ERROR)throw Error('fixed volume update failed');
+      count=bank.count;bytes=bank.bytes;keys=bank.keys.slice();return;
+    }
+    const capacity=fixedCapacity||bank.count;
     try{
-      tex(gl.TEXTURE_2D_ARRAY,0);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.R8UI,16,128,bank.count);
+      tex(gl.TEXTURE_2D_ARRAY,0);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.R8UI,16,128,capacity);
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,128,bank.count,gl.RED_INTEGER,gl.UNSIGNED_BYTE,bank.cells);
-      tex(gl.TEXTURE_2D_ARRAY,1);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA8,16,1,bank.count);
+      tex(gl.TEXTURE_2D_ARRAY,1);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA8,16,1,capacity);
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,1,bank.count,gl.RGBA,gl.UNSIGNED_BYTE,bank.colors);
-      tex(gl.TEXTURE_2D,2);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32I,1,bank.count);
+      tex(gl.TEXTURE_2D,2);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32I,1,capacity);
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,bank.count,gl.RGBA_INTEGER,gl.INT,bank.origins);
       if(gl.getError()!==gl.NO_ERROR)throw Error('native volume texture upload failed');
     }catch(e){destroy(staged);throw e;}
-    destroy(textures);textures=staged;count=bank.count;bytes=bank.bytes;
+    destroy(textures);textures=staged;count=bank.count;bytes=bank.bytes;allocated=capacity*VEILREACH_VOLUME_OWNER_BYTES;keys=bank.keys.slice();
   }
-  function draw(vp,eye,debug=0){
+  function draw(vp,eye,debug=0,masked=new Set()){
     if(!count)return;
     gl.useProgram(program);
     for(const [i,target] of [gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D].entries()){
@@ -264,7 +284,15 @@ export function createVeilreachVolumeGpu(gl){
     }
     gl.uniform1i(u.uCells,0);gl.uniform1i(u.uColors,1);gl.uniform1i(u.uOrigins,2);
     gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4f(u.uViewport,...gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);
-    gl.drawArraysInstanced(gl.TRIANGLES,0,36,count);
+    let calls=0,drawn=0;
+    for(let i=0;i<count;){
+      if(masked.has(keys[i])){i++;continue;}
+      let end=i+1;while(end<count&&!masked.has(keys[end]))end++;
+      gl.uniform1i(u.uLayerBase,i);gl.drawArraysInstanced(gl.TRIANGLES,0,36,end-i);
+      calls++;drawn+=end-i;i=end;
+    }
+    return {calls,drawn};
   }
-  return {upload,draw,stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){destroy(textures);textures=[];count=bytes=0;gl.deleteProgram(program);}};
+  return {upload,draw,clear(){count=bytes=0;keys=[];},allocatedBytes:()=>allocated,
+    stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){destroy(textures);textures=[];count=bytes=allocated=0;keys=[];gl.deleteProgram(program);}};
 }
