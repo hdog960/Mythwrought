@@ -53,7 +53,7 @@ export async function run(){
  eq(aborts,1);eq(await block(),undefined);eq((await snap()).raw,original.raw);
  let receipts;
  try{const r=await w.transactions.commitTerminalGroup(requests);eq(r.ok,true);eq(r.replayed,false);eq(r.atomicPublication,true);receipts=r.receipts;rev+=2;throw Error('lost group acknowledgment');}catch(e){if(e.message!=='lost group acknowledgment')throw e;lost++;}
- const final=await snap(),s=state(final),old=state(original);eq(receipts.map(x=>x.claim),['loot:'+goblin,'loot:'+skeleton']);eq(receipts.map(x=>x.revision),[32,33]);eq(receipts.map(x=>x.outcome),[p1.outcome,p2.outcome]);eq(s,JSON.parse(p2.state));eq(s.inventory.revision,2);eq(s.ownedContinuity[1][4],1);eq(s.health,old.health);
+ const final=await snap(),s=state(final),old=state(original);eq(receipts.map(x=>x.claim),['loot:'+goblin,'loot:'+skeleton]);eq(receipts.map(x=>x.revision),[32,33]);eq(receipts.map(x=>x.outcome),[p1.outcome,p2.outcome]);eq(s,JSON.parse(p2.state));eq(s.inventory.revision,2);eq(s.ownedContinuity[1][4],1);eq(s.health,old.health);
  const expected={...old.inventory.stock};for(const row of receipts)for(const award of JSON.parse(row.outcome).awards)expected[award.itemId]+=award.quantity;eq(s.inventory.stock,expected);
  const d=restoreOwnedManagers({scope,sourceCommit,world,roster:s.roster,simulation:s.simulationContinuity,entry:s.ownedContinuity,species,verifyCommitted:(sc,r,e,o)=>JSON.stringify(sc)===JSON.stringify(scope)&&r===s.roster&&JSON.stringify(e)===JSON.stringify(s.simulationContinuity)&&JSON.stringify(o)===JSON.stringify(s.ownedContinuity),verifyMount:()=>false});
  try{eq(d.engine.get(goblin),undefined);eq(d.engine.get(skeleton),undefined);eq(d.companions.slots()[0].id,pet);}finally{d.engine.dispose();}
