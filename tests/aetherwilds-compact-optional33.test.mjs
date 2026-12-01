@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {createAetherwildsProvider} from '../src/aetherwilds/provider.mjs';
+import {createComposedWorld} from '../src/aetherwilds/composed-world.mjs';
+import {roomCatalog19} from '../src/aetherwilds/functionality-nineteen.mjs';
+import {diagnoseCompact33,compactOverlay33} from '../src/aetherwilds/compact-spine-thirtythree.mjs';
+import {reserveCompactApproach33} from '../src/aetherwilds/compact-approach-thirtythree.mjs';
+import {diagnoseOptional33,optionalOverlay33} from '../src/aetherwilds/compact-optional-thirtythree.mjs';
+const key=v=>[v.x,v.y,v.z].join(',');
+for(const [b,seed,x,y,z,rotation] of [[1,2900,3896,-63,856,2],[2,2803,3896,-60,3496,3]]){
+ const w=createComposedWorld(createAetherwildsProvider({worldSeed:seed,isolatedCandidate:true}),{expandedMorphology:true}),p=diagnoseCompact33(w,x,y,z,{experimental:true,kind:'four',rotation}).plan,a=reserveCompactApproach33(w,p,{experimental:true});
+ const {reason,plan:q}=diagnoseOptional33(w,p,a,{experimental:true,side:1,offset:2});assert.ok(q,reason);assert.equal(q.edge.from,p.roomIds[2]);assert.equal(q.edge.to,roomCatalog19(b)[4].id);
+ const get=(mainOpen,branchOpen)=>optionalOverlay33(w,p,q,{experimental:true,mainOpen,branchOpen});
+ assert.equal(get([],true),null);assert.equal(get([0],true),null);assert.equal(optionalOverlay33(w,p,{...q},{experimental:true}),null);
+ const base=compactOverlay33(w,p,{experimental:true,open:[0,1,2]}),closed=get([0,1],false),open=get([0,1],true),last=get([0,1,2],true);assert.ok(closed&&open&&last);
+ const bounds={L:Math.min(p.bounds.L,q.bounds.L),R:Math.max(p.bounds.R,q.bounds.R),F:Math.min(p.bounds.F,q.bounds.F),B:Math.max(p.bounds.B,q.bounds.B)};
+ function flood(view){const queue=[p.route[0]],seen=new Set([key(queue[0])]);for(let i=0;i<queue.length;i++){const v=queue[i];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const n={x:v.x+dx,y:v.y,z:v.z+dz};if(n.x<bounds.L||n.x>bounds.R||n.z<bounds.F||n.z>bounds.B||seen.has(key(n))||view.cell(n.x,n.y-1,n.z)==='aw:air'||view.cell(n.x,n.y,n.z)!=='aw:air'||view.cell(n.x,n.y+1,n.z)!=='aw:air')continue;seen.add(key(n));queue.push(n);}}return seen;}
+ for(const [v,i,branch] of [[get([],false),0,false],[get([0],false),1,false],[closed,2,false],[open,2,true],[last,3,true]]){const seen=flood(v);for(let j=0;j<4;j++)assert.equal(seen.has(key(p.anchors[j])),j<=i,'primary isolation');assert.equal(seen.has(key(q.anchor)),branch,'optional isolation');}
+ const door=new Set(q.door.map(key));for(const c of base.changes){if(door.has(key(c)))continue;assert.equal(last.cell(c.x,c.y,c.z),c.material,'primary preserved');}
+ const rot=(u,v)=>{for(let i=0;i<rotation;i++)[u,v]=[-v,u];return [u,v];};
+ for(const c of roomCatalog19(b)[4].cells){const [dx,dz]=rot(c.z,c.x);assert.equal(last.cell(q.anchor.x+dx,q.anchor.y-1+c.y,q.anchor.z+dz),c.material,'crossing original');}
+ for(const v of q.route){assert.ok(open.cell(v.x,v.y-1,v.z)!=='aw:air');assert.equal(open.cell(v.x,v.y,v.z),'aw:air');assert.equal(open.cell(v.x,v.y+1,v.z),'aw:air');}
+ for(const v of q.gate){assert.ok(closed.cell(v.x,v.y,v.z)!=='aw:air');assert.equal(open.cell(v.x,v.y,v.z),'aw:air');}
+ for(const c of a.cells)assert.equal(last.cell(c.x,c.y,c.z),c.material);
+ console.log(JSON.stringify({b,door:q.door.length,gate:q.gate.length,route:q.route.length,changes:q.changes,closedReach:flood(closed).size,openReach:flood(open).size,allReach:flood(last).size}));
+}

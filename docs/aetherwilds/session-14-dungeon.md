@@ -1,0 +1,2 @@
+# Session14 dungeon expansion and material registry
+{"checks":21510,"cells":21388,"walk":6164,"rooms":12,"blocks":135}. Twelve additional optional room prototypes, six eight-room graphs preserving old edges, controlled transition requests only. Reservoirs are dry geometry candidates, no actual liquid engine. Eighteen symbolic block descriptors added; no numeric assignment. Transformed V8 harness private name normalization, not native ESM. No actual dungeon host, progression receipts, placement or rewards.

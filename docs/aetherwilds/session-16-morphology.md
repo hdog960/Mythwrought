@@ -1,0 +1,2 @@
+# Session16 protected morphology expansion
+{"checks":45161,"cavity":294788,"raised":369,"carved":4269,"protectedSamples":440,"forms":12,"caves":12,"families":[2,0,1]}. Twelve new local terrain and twelve locally connected cave candidates; experimental reader selects previous and new families with original protected column and spawn checks; no default change, no physical traversal or complete coverage of all variants. Scoped transformed V8.

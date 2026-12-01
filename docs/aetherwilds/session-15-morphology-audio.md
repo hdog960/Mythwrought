@@ -1,0 +1,2 @@
+# Session15 morphology, materials and ambience
+{"checks":388432,"cavity":127156,"pcmSamples":384000,"peak":2340,"forms":6,"caves":6,"audio":6,"blocks":153}. Six unmounted local terrain and cave prototypes. Six original deterministic procedural PCM generators, no external samples; bounded allocation, repeatability, peak and zero endpoints checked, not listened to or rendered in browser, no playback or asset manifest integration. Eighteen symbolic block descriptors added, no numeric IDs. Safe experimental composition of new forms remains outstanding. Scoped transformed V8.

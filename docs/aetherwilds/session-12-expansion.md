@@ -1,0 +1,2 @@
+# Session12 wildlife and architecture expansion
+{"checks":15458,"buildingCells":15316,"walkable":4032,"buildings":12,"creatures":78}. Twelve additional independent structures and twelve balanced original wildlife body and intent candidates. Eighteen material descriptor proposals local to the module; no global registry or numeric assignment. Scoped transformed V8 only, no actual placement, movement, AI, rendering or durable transaction.

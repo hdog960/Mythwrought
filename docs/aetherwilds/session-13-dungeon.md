@@ -1,0 +1,2 @@
+# Session13 dungeon optional branch and material registry
+{"checks":21834,"cells":21712,"walk":5428,"rooms":12,"blocks":117}. Twelve additional room blueprints and controlled optional branch transition intents, retained original graph edges. All materials symbolic, no numeric allocation or authority. Scoped transformed V8; harness privately renames colliding local arch name for concatenation, not native ESM. No actual dungeon host/receipt, movement, rewards, locks or renderer.

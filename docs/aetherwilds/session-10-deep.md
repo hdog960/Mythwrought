@@ -1,0 +1,2 @@
+# Session 10 experimental deep anomaly composition
+Explicit compatible experimental revision11 provider only, route and two supported endpoint pads required; preserves prior route support and clearance, additional cave void only. {"checks":155847,"sites":52,"added":19398,"routeColumns":8372,"pads":104,"variants":[0,1,2]}. Scoped transformed V8 sample only; not complete cave connectivity, physical player movement, default promotion, native or host qualification. No new UI, numeric ID, registry or save changes.

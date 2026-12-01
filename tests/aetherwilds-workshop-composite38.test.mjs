@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {createAetherwildsProvider} from '../src/aetherwilds/provider.mjs';
+import {createComposedWorld} from '../src/aetherwilds/composed-world.mjs';
+import {roomCatalog19} from '../src/aetherwilds/functionality-nineteen.mjs';
+import {diagnoseCompact33} from '../src/aetherwilds/compact-spine-thirtythree.mjs';
+import {reserveCompactApproach33} from '../src/aetherwilds/compact-approach-thirtythree.mjs';
+import {diagnoseOptional33} from '../src/aetherwilds/compact-optional-thirtythree.mjs';
+import {diagnoseArchive34} from '../src/aetherwilds/compact-archive-thirtyfour.mjs';
+import {diagnoseReservoir36} from '../src/aetherwilds/reservoir-wing-thirtysix.mjs';
+import {diagnoseCouncil37} from '../src/aetherwilds/council-wing-thirtyseven.mjs';
+import {regionalComposite37} from '../src/aetherwilds/regional-composite-thirtyseven.mjs';
+import {diagnoseWorkshop38,workshopComposite38} from '../src/aetherwilds/workshop-wing-thirtyeight.mjs';
+import {undergroundStaging38,issuedOverlay38,decodeSection38} from '../src/aetherwilds/packed-staging-thirtyeight.mjs';
+const key=v=>[v.x,v.y,v.z].join(',');
+const w=createComposedWorld(createAetherwildsProvider({worldSeed:2911,isolatedCandidate:true}),{expandedMorphology:true}),p=diagnoseCompact33(w,3912,-60,-680,{experimental:true,kind:'four',rotation:1}).plan,a=reserveCompactApproach33(w,p,{experimental:true}),wing=diagnoseOptional33(w,p,a,{experimental:true,side:1,offset:2}).plan,archive=diagnoseArchive34(w,p,wing,a,{experimental:true,gap:5}).plan,res=diagnoseReservoir36(w,p,a,{experimental:true,side:1,offset:-4}).plan,council=diagnoseCouncil37(w,p,res,a,{experimental:true,gap:5}).plan,base={plan:p,approach:a,wing,archive,variant:'compact-archive',open:[0,1,2],branchOpen:true,archiveOpen:true};
+const q=diagnoseWorkshop38(w,base,res,council,{experimental:true,gap:5}).plan;assert.ok(q);assert.equal(q.edge.from,archive.edge.to);assert.equal(q.edge.to,roomCatalog19(0)[8].id);
+const get=(b,ro,co,wo)=>workshopComposite38(w,b,res,council,q,{experimental:true,reservoirOpen:ro,councilOpen:co,workshopOpen:wo});
+assert.equal(get({...base,archiveOpen:false},true,true,true),null);assert.equal(workshopComposite38(w,base,res,council,{...q},{experimental:true}),null);
+const anchors=[...p.anchors,wing.anchor,archive.anchor,res.anchor,council.anchor,q.anchor],states=[[[],false,false,false,false,false],[ [0],false,false,false,false,false],[[0,1],false,false,false,false,false],[[0,1,2],true,false,false,false,false],[[0,1,2],true,true,false,false,false],[[0,1,2],true,true,true,false,false],[[0,1,2],true,true,true,true,false],[[0,1,2],true,true,true,true,true]];
+const reaches=[];for(const [main,cr,ar,re,co,wo] of states){const v=get({...base,open:main,branchOpen:cr,archiveOpen:ar},re,co,wo);assert.ok(v);const queue=[p.route[0]],seen=new Set([key(queue[0])]),b=v.bounds;for(let i=0;i<queue.length;i++){const u=queue[i];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const n={x:u.x+dx,y:u.y,z:u.z+dz};if(n.x<b.L||n.x>b.R||n.z<b.F||n.z>b.B||seen.has(key(n))||v.cell(n.x,n.y-1,n.z)==='aw:air'||v.cell(n.x,n.y,n.z)!=='aw:air'||v.cell(n.x,n.y+1,n.z)!=='aw:air')continue;seen.add(key(n));queue.push(n);}}for(let j=0;j<9;j++)assert.equal(seen.has(key(anchors[j])),j<4?j<=main.length:[cr,ar,re,co,wo][j-4]);reaches.push(seen.size);}
+const prior=regionalComposite37(w,base,{experimental:true,reservoir:res,reservoirOpen:true,council,councilOpen:true}),open=get(base,true,true,true),closed=get(base,true,true,false),door=new Set(q.door.map(key));for(const c of prior.changes)if(!door.has(key(c)))assert.equal(open.cell(c.x,c.y,c.z),c.material);
+const prev=archive.route.at(-2),dx=archive.anchor.x-prev.x,dz=archive.anchor.z-prev.z;for(const c of roomCatalog19(0)[8].cells)assert.equal(open.cell(q.anchor.x+dx*c.z-dz*c.x,q.anchor.y-1+c.y,q.anchor.z+dz*c.z+dx*c.x),c.material);
+for(const c of q.route){assert.ok(open.cell(c.x,c.y-1,c.z)!=='aw:air');assert.equal(open.cell(c.x,c.y,c.z),'aw:air');assert.equal(open.cell(c.x,c.y+1,c.z),'aw:air');}for(const c of q.gate){assert.ok(closed.cell(c.x,c.y,c.z)!=='aw:air');assert.equal(open.cell(c.x,c.y,c.z),'aw:air');}for(const c of a.cells)assert.equal(open.cell(c.x,c.y,c.z),c.material);
+const req={plan:p,variant:'workshop-composite',base,approach:a,open:base.open,reservoir:res,reservoirOpen:true,council,councilOpen:true,workshop:q,workshopOpen:true},s=undergroundStaging38(w,{experimental:true,byteCap:800000});assert.ok(s.replace(0,[{...req,workshopOpen:false}]).ok);const next=s.replace(1,[req]);assert.ok(next.ok,next.reason);assert.ok(next.peakBytes<800000);assert.equal(next.state.sites[0].workshopOpen,true);
+const v=s.inspect(2)[0],m=new Map(issuedOverlay38(w,req).changes.map(c=>[key(c),c])),seen=new Set();for(const {id,data} of v.buffers)for(const c of decodeSection38(id,data,v.palette)){const k=key(c),t=m.get(k);assert.ok(t&&!seen.has(k));seen.add(k);assert.equal(c.old,t.old);assert.equal(c.material,t.material);}assert.equal(seen.size,m.size);assert.ok(s.release(2,true).ok);
+console.log(JSON.stringify({workshop:q.changes,combined:seen.size,route:q.route.length,reaches,peak:next.peakBytes,maxSection:Math.max(...next.peakSections.map(v=>v.bytes))}));

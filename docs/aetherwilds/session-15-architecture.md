@@ -1,0 +1,2 @@
+# Session15 architecture expansion
+{"checks":63546,"cells":63436,"walk":18126,"structures":36,"underground":6,"surface":30}. Thirty surface and six underground blueprint candidates; distinct within this batch, foundation/identified ground-floor graph only, no cross-catalog normalized duplicate audit, actual placement, furniture functions, or physical traversal. Eighteen local material proposals. Scoped transformed V8.

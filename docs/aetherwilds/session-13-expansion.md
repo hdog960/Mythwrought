@@ -1,0 +1,2 @@
+# Session13 architecture/wildlife
+{"checks":37814,"cells":37634,"walk":10202,"structures":24,"creatures":90}. 24 independent structures (12 surface/12 underground) with floor/support graph witnesses, 12 native body/intent candidates, 18 exclusive material proposals. First combined V8 harness failed duplicate names12 from unrelated modules; excluded unrelated imports in corrected harness. No world stamp, physical collision, canonical actor or resource execution. Transformed V8 only.

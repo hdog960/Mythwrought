@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {createAetherwildsProvider} from '../src/aetherwilds/provider.mjs';
+import {createComposedWorld} from '../src/aetherwilds/composed-world.mjs';
+import {roomCatalog19} from '../src/aetherwilds/functionality-nineteen.mjs';
+import {diagnoseCompact33} from '../src/aetherwilds/compact-spine-thirtythree.mjs';
+import {reserveCompactApproach33} from '../src/aetherwilds/compact-approach-thirtythree.mjs';
+import {diagnoseOptional33} from '../src/aetherwilds/compact-optional-thirtythree.mjs';
+import {diagnoseArchive34} from '../src/aetherwilds/compact-archive-thirtyfour.mjs';
+import {diagnoseReturn35} from '../src/aetherwilds/archive-return-thirtyfive.mjs';
+import {diagnoseReservoir36} from '../src/aetherwilds/reservoir-wing-thirtysix.mjs';
+import {regionalBranches36} from '../src/aetherwilds/regional-branches-thirtysix.mjs';
+import {diagnoseBent40,bentCouncilComposite40} from '../src/aetherwilds/bent-extension-forty.mjs';
+import {undergroundStaging40,issuedOverlay40,decodeSection40} from '../src/aetherwilds/packed-staging-forty.mjs';
+const key=v=>[v.x,v.y,v.z].join(',');
+for(const [bi,seed,x,y,z,rotation,side,bs,off] of [[2,2803,3896,-60,3496,3,1,-1,-3],[5,2800,1224,-64,-3416,1,-1,1,1]]){
+ const w=createComposedWorld(createAetherwildsProvider({worldSeed:seed,isolatedCandidate:true}),{expandedMorphology:true}),p=diagnoseCompact33(w,x,y,z,{experimental:true,kind:'four',rotation}).plan,a=reserveCompactApproach33(w,p,{experimental:true}),wing=diagnoseOptional33(w,p,a,{experimental:true,side,offset:2}).plan,res=diagnoseReservoir36(w,p,a,{experimental:true,side,offset:-4}).plan,archive=bi===2?diagnoseArchive34(w,p,wing,a,{experimental:true,gap:5}).plan:null,ret=archive?diagnoseReturn35(w,p,wing,archive,a,{experimental:true,side:-1,offset:2,clearance:3,width:1}).plan:null;
+ const base={plan:p,approach:a,wing,archive,returnPlan:ret,variant:archive?'compact-return':'compact-wing',open:[0,1,2],branchOpen:true,archiveOpen:!!archive,returnOpen:!!ret},q=diagnoseBent40(w,p,res,a,{experimental:true,kind:'council',side:bs,offset:off,gap:3}).plan;assert.ok(q);assert.equal(q.edge.to,roomCatalog19(bi)[7].id);
+ const get=(b,ro,co)=>bentCouncilComposite40(w,b,{experimental:true,reservoir:res,reservoirOpen:ro,council:q,councilOpen:co});assert.equal(get(base,false,true),null);assert.equal(bentCouncilComposite40(w,base,{experimental:true,reservoir:res,reservoirOpen:true,council:{...q},councilOpen:true}),null);
+ const reaches=[];for(const [main,cr,ar,re,co] of [[[],false,false,false,false],[[0],false,false,false,false],[[0,1],false,false,false,false],[[0,1,2],true,false,false,false],[[0,1,2],true,!!archive,true,false],[[0,1,2],true,!!archive,true,true]]){const v=get({...base,open:main,branchOpen:cr,archiveOpen:ar,returnOpen:ar},re,co);assert.ok(v);const queue=[p.route[0]],seen=new Set([key(queue[0])]),b=v.bounds;for(let i=0;i<queue.length;i++){const u=queue[i];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const n={x:u.x+dx,y:u.y,z:u.z+dz};if(n.x<b.L||n.x>b.R||n.z<b.F||n.z>b.B||seen.has(key(n))||v.cell(n.x,n.y-1,n.z)==='aw:air'||v.cell(n.x,n.y,n.z)!=='aw:air'||v.cell(n.x,n.y+1,n.z)!=='aw:air')continue;seen.add(key(n));queue.push(n);}}for(let j=0;j<4;j++)assert.equal(seen.has(key(p.anchors[j])),j<=main.length);for(const [v,on] of [[wing,cr],[res,re],[q,co],...(archive?[[archive,ar]]:[])])assert.equal(seen.has(key(v.anchor)),on);reaches.push(seen.size);}
+ const prior=regionalBranches36(w,base,{experimental:true,reservoir:res,reservoirOpen:true}),open=get(base,true,true),closed=get(base,true,false),door=new Set(q.door.map(key));for(const c of prior.changes)if(!door.has(key(c)))assert.equal(open.cell(c.x,c.y,c.z),c.material);
+ const prev=q.route.at(-2),dx=q.anchor.x-prev.x,dz=q.anchor.z-prev.z;for(const c of roomCatalog19(bi)[7].cells)assert.equal(open.cell(q.anchor.x+dx*c.z-dz*c.x,q.anchor.y-1+c.y,q.anchor.z+dz*c.z+dx*c.x),c.material);
+ for(const c of q.route){assert.ok(open.cell(c.x,c.y-1,c.z)!=='aw:air');assert.equal(open.cell(c.x,c.y,c.z),'aw:air');assert.equal(open.cell(c.x,c.y+1,c.z),'aw:air');}for(const c of q.gate){assert.ok(closed.cell(c.x,c.y,c.z)!=='aw:air');assert.equal(open.cell(c.x,c.y,c.z),'aw:air');}for(const c of a.cells)assert.equal(open.cell(c.x,c.y,c.z),c.material);
+ const req={plan:p,variant:'bent-council',base,approach:a,open:base.open,reservoir:res,reservoirOpen:true,council:q,councilOpen:true},s=undergroundStaging40(w,{experimental:true,byteCap:800000});assert.ok(s.replace(0,[{...req,councilOpen:false}]).ok);const next=s.replace(1,[req]);assert.ok(next.ok,next.reason);assert.ok(next.peakBytes<800000);assert.equal(next.state.sites[0].councilOpen,true);
+ const v=s.inspect(2)[0],m=new Map(issuedOverlay40(w,req).changes.map(c=>[key(c),c])),seen=new Set();for(const {id,data} of v.buffers)for(const c of decodeSection40(id,data,v.palette)){const k=key(c),t=m.get(k);assert.ok(t&&!seen.has(k));seen.add(k);assert.equal(c.old,t.old);assert.equal(c.material,t.material);assert.equal(w.cell(c.x,c.y,c.z),c.old);assert.equal(open.cell(c.x,c.y,c.z),c.material);}assert.equal(seen.size,m.size);assert.ok(s.release(2,true).ok);
+ console.log(JSON.stringify({bi,council:q.changes,combined:seen.size,route:q.route.length,reaches,peak:next.peakBytes,maxSection:Math.max(...next.peakSections.map(v=>v.bytes))}));
+}

@@ -1,0 +1,4 @@
+# Session60 — orthogonal Council departure
+Parent f2f912db17101db1d09d0c8bc58fae07ea1e8e8a. Actual original Reservoir source, orthogonal axis (front/rear rather than S60 side departures), swapped source extents, same natural/descriptor guards and protected prior routes. No prior council side search repeated. Scoped transformed V8 3 assertions, 81 modules. Results:
+- [{"kind":"council","reason":"budget","attempts":480,"columns":966,"reasons":{"prior-volume":234,"mixed-biome":246},"doors":37}]
+Independent geometry only; no combined controller or room credit beyond best previous single-site frontier. No native ESM or live actor/durable/GPU/iPhone qualification.

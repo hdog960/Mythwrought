@@ -1,0 +1,2 @@
+# Session16 mutually exclusive experimental readers
+{"checks":85,"markers":6,"readers":6}. Six overlay entry points reject all six explicit marker keys including zero-valued markers before accessing world cells. Controlled metadata fixtures and transformed V8 rejection bodies; unrelated culture catalog stub only in rejection harness. Native test imports genuine dependencies. No production change, no qualified composition of multiple overlays.

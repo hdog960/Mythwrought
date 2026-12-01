@@ -1,0 +1,2 @@
+# Session15 dungeon authoring milestone
+{"checks":49428,"cells":49156,"walk":15378,"rooms":24,"graphIdentities":72}. Twenty-four additional room blueprints and six 12-room directed graphs, 72 distinct graph identities, retained prior edges and controlled optional transition intents. Graph reachability is not physical corridor placement; no authenticated owner proof, durable progression, actual rewards or host. Scoped transformed V8, private name normalization for harness only.
