@@ -13,7 +13,7 @@ const index=(x,y,z)=>(x*16+z)*16+y;
 const light=[[.73,.77],[.48,1],[.67,.85]];
 const byte=n=>Math.round(Math.max(0,Math.min(1,n))*255);
 
-export function buildVeilreachVolume(terrain,cx,cz,section){
+export function buildVeilreachVolume(terrain,cx,cz,section,interiorOnly=false){
   if(!Number.isSafeInteger(cx)||!Number.isSafeInteger(cz)||!Number.isInteger(section)||section<=0)return null;
   const {minY,maxY}=runtimeSectionBounds(section),origin=[cx*16,minY,cz*16];
   if(!origin.every(n=>Number.isSafeInteger(n)&&n>=-2147483648&&n<=2147483631)||maxY<minY||maxY-minY>=16)return null;
@@ -22,6 +22,7 @@ export function buildVeilreachVolume(terrain,cx,cz,section){
   for(let x=0;x<16;x++)for(let z=0;z<16;z++){
     const span=terrain.rockSpan(origin[0]+x,origin[2]+z);if(!span)continue;
     for(let y=Math.max(0,span.minY-minY);y<=Math.min(maxY-minY,span.maxY-minY);y++){
+      if(interiorOnly&&(x===0||x===15||z===0||z===15||y===0||y>=maxY-minY))continue;
       const id=terrain.rock(origin[0]+x,minY+y,origin[2]+z);
       if(!id)continue;
       if(!Number.isInteger(id)||id<1||id>65535)return null;
@@ -37,7 +38,7 @@ export function buildVeilreachVolume(terrain,cx,cz,section){
     }
   }
   if(!occupied)return null;
-  return {key:runtimeMeshKey(cx,cz,section),cx,cz,section,origin,cells,colors,materials,occupied};
+  return {key:runtimeMeshKey(cx,cz,section),cx,cz,section,origin,cells,colors,materials,occupied,patchTop:interiorOnly?maxY-minY:0};
 }
 export function veilreachVolumeSlot(volume,x,y,z){
   if(![x,y,z].every(n=>Number.isInteger(n)&&n>=0&&n<16))return 0;
@@ -66,10 +67,13 @@ export function traceVeilreachVolume(volume,eye,direction){
   const cell=o.map((n,i)=>Math.max(0,Math.min(15,Math.floor(n+direction[i]*(t+1e-7)))));
   const step=direction.map(Math.sign),delta=direction.map(n=>Math.abs(n)<1e-12?Infinity:Math.abs(1/n));
   const next=direction.map((d,i)=>Math.abs(d)<1e-12?Infinity:(cell[i]+Number(d>0)-o[i])/d);
+  let priorSolid=false;
   for(let k=0;k<49;k++){
     if(cell.some(n=>n<0||n>=16)||t>=exit)return null;
     const slot=veilreachVolumeSlot(volume,...cell);
-    if(slot)return {t,cell:cell.map((n,i)=>n+volume.origin[i]),axis,positive:step[axis]<0,slot,material:volume.materials[slot]};
+    const plane=cell[axis]+Number(step[axis]<0),top=axis===1?volume.patchTop:15;
+    if(slot&&(!volume.patchTop||!priorSolid&&t>0&&plane>1&&plane<top))return {t,cell:cell.map((n,i)=>n+volume.origin[i]),axis,positive:step[axis]<0,slot,material:volume.materials[slot]};
+    priorSolid=Boolean(slot);
     const nt=Math.min(...next);if(!Number.isFinite(nt)||nt>=exit)return null;
     axis=next.findIndex(n=>Math.abs(n-nt)<=1e-8);
     for(let i=0;i<3;i++)if(Math.abs(next[i]-nt)<=1e-8){cell[i]+=step[i];next[i]+=delta[i];}
@@ -106,7 +110,7 @@ export function packVeilreachVolumeBank(entries){
   for(const [i,e] of entries.entries()){
     if(keys.has(e.key)||e.cells.length!==2048||e.colors.length!==64||e.origin.length!==3||
       !e.origin.every(n=>Number.isInteger(n)&&n>=-2147483648&&n<=2147483631))throw Error('invalid volume owner');
-    keys.add(e.key);cells.set(e.cells,i*2048);colors.set(e.colors,i*64);origins.set([...e.origin,0],i*4);
+    keys.add(e.key);cells.set(e.cells,i*2048);colors.set(e.colors,i*64);origins.set([...e.origin,e.patchTop??0],i*4);
   }
   return {count,cells,colors,origins,keys:[...keys],bytes:cells.byteLength+colors.byteLength+origins.byteLength};
 }
@@ -118,6 +122,7 @@ uniform highp isampler2D uOrigins;
 uniform mat4 uVP;
 flat out int vLayer;
 flat out ivec3 vOrigin;
+flat out int vPatchTop;
 out vec3 vWorld;
 void main(){
   int face=gl_VertexID/6,axis=face/2,positive=face%2;
@@ -128,7 +133,7 @@ void main(){
   vec2 corners[4]=vec2[4](vec2(0,0),vec2(16,0),vec2(16,16),vec2(0,16));
   vec2 q=corners[corner];
   vec3 p=axis==0?vec3(float(positive)*16.,q.x,q.y):axis==1?vec3(q.x,float(positive)*16.,q.y):vec3(q.x,q.y,float(positive)*16.);
-  vLayer=gl_InstanceID;vOrigin=texelFetch(uOrigins,ivec2(0,vLayer),0).xyz;
+  vLayer=gl_InstanceID;ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);vOrigin=origin.xyz;vPatchTop=origin.w;
   vWorld=vec3(vOrigin)+p;
   gl_Position=uVP*vec4(vWorld,1.);
 }`;
@@ -144,6 +149,7 @@ uniform vec4 uViewport;
 uniform int uDebug;
 flat in int vLayer;
 flat in ivec3 vOrigin;
+flat in int vPatchTop;
 in vec3 vWorld;
 out vec4 outColor;
 uint cellAt(ivec3 c){
@@ -180,10 +186,12 @@ void main(){
     delta[i]=abs(1./d[i]);
     nextT[i]=(float(c[i])+float(d[i]>0.)-o[i])/d[i];
   }
+  bool priorSolid=false;
   for(int k=0;k<49;k++){
     if(any(lessThan(c,ivec3(0)))||any(greaterThanEqual(c,ivec3(16)))||t>=leave)discard;
     uint slot=cellAt(c);
-    if(slot!=0u){
+    int plane=c[axis]+int(stepDir[axis]<0),top=axis==1?vPatchTop:15;
+    if(slot!=0u&&(vPatchTop==0||(!priorSolid&&t>0.&&plane>1&&plane<top))){
       vec3 p=uEye+d*t;
       vec4 clip=uVP*vec4(p,1.);
       if(clip.w<=0.)discard;
@@ -196,6 +204,7 @@ void main(){
       outColor=uDebug==1?vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.:vec4(rgb*shade,1.);
       return;
     }
+    priorSolid=slot!=0u;
     float nt=min(nextT.x,min(nextT.y,nextT.z));
     if(nt>=leave)discard;
     axis=nextT.x==nt?0:nextT.y==nt?1:2;
