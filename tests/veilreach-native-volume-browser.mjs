@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {chromium} from 'playwright';
+
+const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
+const out=process.env.VEILREACH_EVIDENCE??'artifacts/volume';
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:640,height:480},deviceScaleFactor:1});
+const report={revision:process.env.VEILREACH_SOURCE,engine:'Chromium SwiftShader',errors:[]};
+page.on('pageerror',e=>report.errors.push(e.message));
+try{
+  await page.goto(new URL('tests/',origin).href);
+  await page.setContent('<html><body style="margin:0;background:#172536"><canvas id="volume" width="128" height="96"></canvas></body></html>');
+  const result=await page.evaluate(async()=>{
+    const N=await import('/src/veilreach/native-volume.mjs');
+    const G=await import('/src/veilreach/generation.mjs');
+    const D=await import('/src/veilreach/distance.mjs');
+    const W=await import('/src/world-height.mjs');
+    const terrain=G.createSkylands(180,G.VEILREACH_SOURCE_V2),focus={x:24,z:24,feet:120};
+    const masked=new Set(['sky:0,1,5','sky:1,1,6','sky:2,0,6','sky:1,2,6']);
+    const gen=D.prepareAtlas(terrain,8,8,undefined,120,{},()=>({...focus,masked}));
+    let r;do{r=gen.next()}while(!r.done);
+    const rows=r.value,vertices=rows.reduce((n,r)=>n+r.values.length/9,0),candidates=[];
+    for(const row of rows){
+      const {minY,maxY}=W.runtimeSectionBounds(row.section);
+      const distance=Math.hypot(Math.max(row.cx*16-focus.x,0,focus.x-(row.cx+1)*16),
+        Math.max(minY-focus.feet,0,focus.feet-maxY-1),Math.max(row.cz*16-focus.z,0,focus.z-(row.cz+1)*16));
+      if(distance>48||masked.has(row.key))continue;
+      let oldRockVertices=0;
+      for(let i=0;i<row.values.length;i+=54)if(![516,530].includes(row.values[i+8]))oldRockVertices+=6;
+      const volume=N.buildVeilreachVolume(terrain,row.cx,row.cz,row.section);
+      if(volume)candidates.push({volume,oldRockVertices,distance});
+    }
+    candidates.sort((a,b)=>a.distance-b.distance||a.volume.key.localeCompare(b.volume.key));
+    const plan=N.planVeilreachVolumeBank(candidates,{atlasBytes:D.veilreachAtlasStorageBytes(vertices),triangleVertices:vertices,masked});
+    const bank=N.packVeilreachVolumeBank(plan.entries),canvas=document.querySelector('#volume');
+    const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+    if(!gl)throw Error('WebGL2 required');
+    const gpu=N.createVeilreachVolumeGpu(gl);
+    gpu.upload(bank);
+    const norm=a=>{const l=Math.hypot(...a);return a.map(n=>n/l);};
+    const sub=(a,b)=>a.map((n,i)=>n-b[i]),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
+    const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const mul=(a,b)=>Array.from({length:16},(_,i)=>{const row=i%4,col=Math.floor(i/4);let n=0;for(let k=0;k<4;k++)n+=a[k*4+row]*b[col*4+k];return n;});
+    const transform=(m,p)=>Array.from({length:4},(_,i)=>m[i]*p[0]+m[i+4]*p[1]+m[i+8]*p[2]+m[i+12]*p[3]);
+    function camera(eye,target,w,h){
+      const f=norm(sub(target,eye)),right=norm(cross(f,[0,1,0])),up=cross(right,f);
+      const view=[right[0],up[0],-f[0],0,right[1],up[1],-f[1],0,right[2],up[2],-f[2],0,-dot(right,eye),-dot(up,eye),dot(f,eye),1];
+      const tan=Math.tan(Math.PI/6),aspect=w/h,near=.5,far=256;
+      const projection=[1/(tan*aspect),0,0,0,0,1/tan,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0];
+      const vp=new Float32Array(mul(projection,view));
+      const ray=(x,y)=>norm(f.map((v,i)=>v+right[i]*(2*x/w-1)*tan*aspect+up[i]*(2*y/h-1)*tan));
+      const depth=p=>{const c=transform(vp,[...p,1]);return .5+.5*c[2]/c[3];};
+      return {vp,ray,depth,f};
+    }
+    const poses=[
+      {name:'approach',eye:[31.24352078881717,127.591325553,21.535040539716967],target:[57,109,39]},
+      {name:'underside',eye:[9.271,63.739,14.319],target:[45,99,30]},
+      {name:'upper-side',eye:[11.319,165.271,20.713],target:[48,120,37]}
+    ];
+    const compile=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;};
+    const planeVS=compile(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p[3]=vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3));gl_Position=vec4(p[gl_VertexID],0,1);}');
+    const planeFS=compile(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;uniform float uDepth;out vec4 outColor;void main(){gl_FragDepth=uDepth;outColor=vec4(0,1,1,1);}');
+    const plane=gl.createProgram();gl.attachShader(plane,planeVS);gl.attachShader(plane,planeFS);gl.linkProgram(plane);
+    if(!gl.getProgramParameter(plane,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(plane));
+    const planeDepth=gl.getUniformLocation(plane,'uDepth');gl.deleteShader(planeVS);gl.deleteShader(planeFS);
+    gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
+    const clear=()=>{gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);};
+    const read=()=>{const p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);return p;};
+    const checks=[];
+    for(const pose of poses){
+      if(terrain.rock(...pose.eye.map(Math.floor)))throw Error('camera begins inside native source rock');
+      const {vp,ray,depth,f}=camera(pose.eye,pose.target,canvas.width,canvas.height),w=canvas.width,h=canvas.height;
+      const expected=(x,y)=>{
+        const direction=ray(x,y);let best=null;
+        for(const [layer,v] of plan.entries.entries()){
+          const hit=N.traceVeilreachVolume(v,pose.eye,direction);
+          if(hit&&(!best||hit.t<best.t-1e-8))best={...hit,layer,direction};
+        }
+        if(!best)return {rgb:[0,0,0],depth:1};
+        const point=pose.eye.map((n,i)=>n+best.direction[i]*best.t);
+        return {rgb:[best.layer+1,best.slot,best.axis*2+Number(best.positive)+1],depth:depth(point)};
+      };
+      clear();const start=performance.now();gpu.draw(vp,pose.eye,1);gl.finish();const drawMs=performance.now()-start;
+      const pixels=read(),oracle=[];
+      let exact=0,edge=0,mismatch=0,hits=0;
+      const errors=[];
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const e=expected(x+.5,y+.5),i=(y*w+x)*4,a=[pixels[i],pixels[i+1],pixels[i+2]];
+        oracle.push(e);hits+=Number(e.rgb[0]!==0);
+        if(a.every((n,k)=>n===e.rgb[k]))exact++;
+        else if([[-.002,0],[.002,0],[0,-.002],[0,.002],[-.002,-.002],[.002,.002]].some(([dx,dy])=>expected(x+.5+dx,y+.5+dy).rgb.every((n,k)=>n===a[k])))edge++;
+        else {mismatch++;if(errors.length<8)errors.push({x,y,actual:a,expected:e.rgb});}
+      }
+      const cut=depth(pose.eye.map((n,i)=>n+f[i]*32));
+      gl.useProgram(plane);gl.uniform1f(planeDepth,cut);gl.drawArrays(gl.TRIANGLES,0,3);const occluded=read();
+      let depthChecks=0,depthMismatch=0,depthAmbiguous=0,planeWins=0,terrainWins=0;
+      for(let i=0;i<oracle.length;i++){
+        const e=oracle[i],j=i*4,actual=occluded[j]===0&&occluded[j+1]===255&&occluded[j+2]===255;
+        // Only equality at the exact depth cut or a raster boundary can be
+        // ambiguous; count the same pixel as an exception, never hide it.
+        const x=i%w,y=Math.floor(i/w);
+        const expectedPlane=e.depth>cut;
+        if(Math.abs(e.depth-cut)<2e-6){depthAmbiguous++;continue;}
+        if(actual!==expectedPlane){
+          if([[-.002,0],[.002,0],[0,-.002],[0,.002]].some(([dx,dy])=>(expected(x+.5+dx,y+.5+dy).depth>cut)===actual)){depthAmbiguous++;continue;}
+          depthMismatch++;
+        }
+        depthChecks++;if(expectedPlane)planeWins++;else terrainWins++;
+      }
+      checks.push({name:pose.name,exact,edge,mismatch,hits,drawMs,depthChecks,depthMismatch,depthAmbiguous,planeWins,terrainWins,errors});
+    }
+    gl.deleteProgram(plane);
+    const gpuStats=gpu.stats(),error=gl.getError();
+    // Actual projected native-volume rendering, not a game screenshot.
+    canvas.width=640;canvas.height=480;const p=poses[0],cam=camera(p.eye,p.target,640,480);
+    gl.viewport(0,0,640,480);gl.clearColor(.45,.66,.83,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gpu.draw(cam.vp,p.eye,0);gl.finish();
+    window.__disposeVolume=()=>{gpu.dispose();return gpu.stats();};
+    return {plan:{owners:plan.entries.length,bytes:plan.bytes,vertices:plan.vertices},gpuStats,error,checks};
+  });
+  Object.assign(report,result);
+  await page.screenshot({path:join(out,'native-volume-actual.png')});
+  report.disposed=await page.evaluate(()=>window.__disposeVolume());
+  console.log(JSON.stringify(result));
+  assert.deepEqual(report.errors,[]);assert.equal(report.error,0);
+  assert.equal(report.gpuStats.count,64);assert.equal(report.gpuStats.bytes,136192);
+  assert.equal(report.gpuStats.triangleVertices,2304);
+  for(const c of report.checks){
+    assert.ok(c.hits>0,c.name+' occupied pixel witness');
+    assert.equal(c.exact+c.edge+c.mismatch,128*96);
+    assert.equal(c.mismatch,0,JSON.stringify(c.errors));
+    assert.ok(c.exact>12000,c.name+' strict raster coverage');
+    assert.equal(c.depthMismatch,0,c.name+' depth occlusion');
+    assert.ok(c.depthChecks>12000&&c.terrainWins>0&&c.planeWins>0,c.name+' depth witnesses');
+  }
+  assert.deepEqual(report.disposed,{count:0,bytes:0,triangleVertices:0});
+  report.pass=true;
+}finally{
+  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();
+}
