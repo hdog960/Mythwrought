@@ -6,7 +6,7 @@ import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mj
 import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachCompactRow,veilreachEdgeFaces,veilreachRootContacts,
   veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes,
   encodeVeilreachContour,decodeVeilreachContour,prepareFocusedAtlas,veilreachDetailFocus,
-  veilreachDetailRefresh,veilreachVisibleNative,VEILREACH_CONTOUR_CACHE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+  veilreachDetailRefresh,veilreachVisibleNative,veilreachCliffFidelity,VEILREACH_CONTOUR_CACHE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
 const verts=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
@@ -297,4 +297,67 @@ test('late detail focus and cached contour preserve exact geometry while followi
   const malformed={...base[0],values:base[0].values.slice()};malformed.values[6]+=.125;
   assert.equal(finish(encodeVeilreachContour([malformed])),null);
   assert.ok(compared>0);console.log(JSON.stringify({exactCachedScalars:compared,cacheBytes:cache.data.byteLength}));
+});
+
+test('masked owner budget is redirected to exact native cliff sections including wall-only slabs',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
+  const fixtures=[
+    {anchor:[8,8,120],focus:{x:24,z:24,feet:120},mask:['sky:0,1,5','sky:1,1,6','sky:2,0,6','sky:1,2,6'],floor:2,gain:848,wallOnly:true},
+    {anchor:[40,24,120],focus:{x:40,z:24,feet:120},mask:['sky:2,1,6','sky:1,1,6','sky:2,0,6','sky:2,2,6'],floor:5,gain:1522}
+  ];
+  let totalFaces=0,totalGain=0,totalProtected=0,admitted=0;
+  for(const {anchor,focus,mask,floor,gain,wallOnly} of fixtures){
+    let cache;const [x,z,feet]=anchor;
+    finish(prepareAtlas(terrain,x,z,undefined,feet,{},()=>focus,c=>cache=c));
+    assert.ok(cache);
+    const base=finish(decodeVeilreachContour(cache)),byKey=new Map(base.map(r=>[r.key,r]));
+    const cacheBytes=new Uint8Array(cache.data).slice();
+    const masked=new Set(mask),stats={};
+    const next=finish(prepareFocusedAtlas(terrain,x,z,undefined,feet,stats,cache,()=>({...focus,masked})));
+    const nextByKey=new Map(next.map(r=>[r.key,r]));
+    assert.equal(next.length,base.length);assert.equal(nextByKey.size,byKey.size);
+    for(const r of base)assert.ok(nextByKey.has(r.key),r.key);
+    for(const key of masked){assert.ok(byKey.has(key));assert.deepEqual(nextByKey.get(key),byKey.get(key),key+' exact proxy fallback');}
+    assert.ok(verts(next)<=36864&&veilreachAtlasStorageBytes(verts(next))<=884736);
+    const changed=next.filter(r=>r.nativeSectionShell);
+    assert.ok(changed.length>=floor);
+    assert.equal(stats.sectionShellPhysicalSkipped,masked.size);
+    assert.equal(stats.sectionShellCliffAccepted,changed.length);
+    assert.ok(stats.sectionShellCliffReduction>=gain);
+    for(const row of changed){
+      assert.ok(!masked.has(row.key));
+      const old=byKey.get(row.key),before=veilreachCliffFidelity(terrain,old),after=veilreachCliffFidelity(terrain,row);
+      assert.ok(before.error>0);assert.equal(after.error,0);
+      assert.equal(row.nativeCliffGain,before.error);
+      const c=checkSection(terrain,old,row);
+      totalFaces+=c.faces;totalProtected+=c.protectedFaces;totalGain+=row.nativeCliffGain;admitted++;
+      const oldTile=base.filter(r=>r.cx===row.cx&&r.cz===row.cz);
+      const newTile=next.filter(r=>r.cx===row.cx&&r.cz===row.cz);
+      assert.ok(sameMap(veilreachEdgeFaces(oldTile,row.cx,row.cz),veilreachEdgeFaces(newTile,row.cx,row.cz)));
+      const roots=veilreachRootContacts(terrain,row.cx,row.cz,newTile);
+      for(const [k,v] of veilreachRootContacts(terrain,row.cx,row.cz,oldTile))assert.ok(roots.has(k)&&(!v||roots.get(k)),k);
+      for(const metric of ['missing','phantom','severe','error']){
+        assert.ok(veilreachTileTopFidelity(terrain,row.cx,row.cz,newTile)[metric]<=veilreachTileTopFidelity(terrain,row.cx,row.cz,oldTile)[metric]);
+        assert.ok(veilreachTileBottomFidelity(terrain,row.cx,row.cz,newTile)[metric]<=veilreachTileBottomFidelity(terrain,row.cx,row.cz,oldTile)[metric]);
+      }
+    }
+    const owners=next.map(r=>({...runtimeSectionBounds(r.section),key:r.key,cx:r.cx,cz:r.cz,count:r.values.length/9,nativeShell:Boolean(r.nativeSectionShell||r.nativeShell),nativeCliffGain:r.nativeCliffGain??0}));
+    const visible=veilreachVisibleNative(owners,masked,focus);
+    assert.equal(visible.cliffSections,changed.length);assert.equal(visible.cliffGain,stats.sectionShellCliffReduction);
+    const subsequentlyMasked=new Set([...masked,...changed.map(r=>r.key)]);
+    assert.equal(veilreachVisibleNative(owners,subsequentlyMasked,focus).nearCliffGain,0);
+    assert.deepEqual(new Uint8Array(cache.data),cacheBytes);
+    console.log(JSON.stringify({anchor,mask,stats,visible,vertices:verts(next),changed:changed.map(r=>({key:r.key,gain:r.nativeCliffGain}))}));
+    if(wallOnly){
+      const unmaskedStats={},unmasked=finish(prepareFocusedAtlas(terrain,x,z,undefined,feet,unmaskedStats,cache,()=>({...focus,masked:new Set()})));
+      assert.ok(unmaskedStats.sectionShellCliffOnly>=1,'side walls with no height improvement must qualify');
+      assert.ok(verts(unmasked)<=36864);
+      const key='sky:2,2,4',row=unmasked.find(r=>r.key===key);
+      assert.ok(row?.nativeCliffGain>0);assert.equal(veilreachCliffFidelity(terrain,row).error,0);
+      checkSection(terrain,byKey.get(key),row);
+      console.log(JSON.stringify({wallOnly:unmaskedStats.sectionShellCliffOnly,key,gain:row.nativeCliffGain}));
+    }
+  }
+  assert.ok(admitted>=7&&totalGain>=2370&&totalFaces>0&&totalProtected>0);
+  console.log(JSON.stringify({admitted,totalGain,totalFaces,totalProtected}));
 });
