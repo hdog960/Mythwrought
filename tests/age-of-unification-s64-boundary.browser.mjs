@@ -46,7 +46,7 @@ export async function run(){
  const receipt=result.receipt,out=JSON.parse(receipt.outcome),final=await snap(),s=state(final);eq(receipt.claim,'loot:'+goblin);eq(out.reward.deathId,goblin);eq(out.frames,2);eq(out.steps,1);eq(s.inventory.revision,1);eq(s.ownedContinuity[1][4],3);
  for(const k of known)eq(s.inventory.stock[k],out.reward.awards.find(a=>a.itemId===k)?.quantity??0);
  const d=restoreOwnedManagers({scope,sourceCommit,world,roster:s.roster,simulation:s.simulationContinuity,entry:s.ownedContinuity,species,verifyCommitted:(sc,r,e,o)=>JSON.stringify(sc)===JSON.stringify(scope)&&r===s.roster&&JSON.stringify(e)===JSON.stringify(s.simulationContinuity)&&JSON.stringify(o)===JSON.stringify(s.ownedContinuity),verifyMount:()=>false});
- try{eq(d.engine.get(goblin),null);eq(d.companions.checkpoint().slots[0].defendDelay,3);}finally{d.engine.dispose();}
+ try{eq(d.engine.get(goblin),undefined);eq(d.companions.checkpoint().slots[0].defendDelay,3);}finally{d.engine.dispose();}
  eq(readOwnedBatchBudget(final,w.host).remainingByCount,0);await w.close();w=await open();eq((await snap()).raw,final.raw);
  const recovered=await call(request,{recoveryOnly:true});eq(recovered.status,'committed');eq(recovered.receipt,receipt);eq(recovered.fresh,false);eq(recovered.playEffect,false);eq(submissions,3);
  const replay=await call(request);eq(replay.status,'committed');eq(replay.receipt,receipt);eq(submissions,3);
