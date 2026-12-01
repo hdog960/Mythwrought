@@ -4340,10 +4340,15 @@
       "biome": "snow",
       "size": "large",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r3:gatehouse:snow:large:3",
+      "title": "Rimeward Double-Portal Provision Bastion",
+      "status": "provisional",
+      "openWork": "S07 exact S58 original source declaration; effective overlays, physical and final qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session46-gatehouses.mjs",
+        "blob": "8f38719ed7f704587509d7882afa4cd23d6234dc"
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -4383,10 +4388,15 @@
       "biome": "mountain",
       "size": "large",
       "variant": 1,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r3:gatehouse:mountain:large:1",
+      "title": "Granite Crown Switchback Bastion",
+      "status": "provisional",
+      "openWork": "S07 exact S58 original source declaration; effective overlays, physical and final qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session44-gatehouses.mjs",
+        "blob": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75"
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -5601,10 +5611,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "edca169ed3c6aa61188045ea9e003ee2d76b1423",
+  "lastReconciled": "359c59e037c0866e455cb4e3e169cb4374a2f1d4",
   "statusCounts": {
-    "unreconciled": 213,
-    "provisional": 71,
+    "unreconciled": 211,
+    "provisional": 73,
     "protected-historical": 93,
     "protected-reservation": 7
   }
