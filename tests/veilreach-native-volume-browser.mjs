@@ -89,6 +89,7 @@ try{
         }
         if(!best)return {rgb:[0,0,0],depth:1};
         const point=pose.eye.map((n,i)=>n+best.direction[i]*best.t);
+        point[best.axis]=best.cell[best.axis]+Number(best.positive);
         return {rgb:[best.layer+1,best.slot,best.axis*2+Number(best.positive)+1],depth:depth(point)};
       };
       clear();const start=performance.now();gpu.draw(vp,pose.eye,1);gl.finish();const drawMs=performance.now()-start;
@@ -125,7 +126,7 @@ try{
       }
       checks.push({name:pose.name,exact,edge,mismatch,hits,drawMs,depthChecks,depthMismatch,depthAmbiguous,planeWins,terrainWins,errors});
     }
-    const combined=[];
+    const combined=[];let exchange=null;
     if(hybridBank){
       const vs=compile(gl.VERTEX_SHADER,'#version 300 es\nlayout(location=0) in vec3 aPosition;uniform mat4 uVP;void main(){gl_Position=uVP*vec4(aPosition,1.);}');
       const fs=compile(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;out vec4 outColor;void main(){outColor=vec4(1.);}');
@@ -167,15 +168,58 @@ try{
         }
         combined.push({name:pose.name,occupied,silhouetteMismatch,depthMismatch,meshBytes:candidate.meshBytes});
       }
+      // Real fixed-capacity exchange; direct draw above is the independent
+      // reference. No simultaneous second live atlas is allowed in the
+      // eventual game; these isolated fixture resources are disposed first.
+      gpu.dispose();
+      const X=await import('/src/veilreach/native-volume-exchange.mjs');
+      const runtime=X.createVeilreachHybridExchange(gl);
+      const ownerSet=new Set(rows.map(r=>r.key));let revision=1;
+      const options=()=>({revision,readRevision:()=>revision,expectedOwners:ownerSet,masked});
+      const fallback={rows,volumes:[]};
+      const initial=runtime.commit(fallback,options());
+      const before=runtime.stats();
+      const upgraded=runtime.commit(hybridBank,options());
+      const after=runtime.stats();
+      const pose=poses[0],cam=camera(pose.eye,pose.target,canvas.width,canvas.height);
+      const drawMesh=({ranges,stride})=>{
+        gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.useProgram(meshProgram);
+        gl.uniformMatrix4fv(vpLocation,false,cam.vp);
+        gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,stride,0);
+        for(const r of ranges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_SHORT,r.first*2);
+      };
+      const draw=(mask=masked)=>{
+        clear();const info=runtime.draw({vp:cam.vp,eye:pose.eye,masked:mask,revision,drawMesh,debug:2});
+        return {info,pixels:read()};
+      };
+      const first=draw();
+      const chosen=hybridBank.volumes[0].key;
+      const excluded=new Set([...masked,chosen]);
+      const excludedFrame=draw(excluded);
+      const protectedResult=runtime.commit(hybridBank,{...options(),masked:excluded});
+      const stale=runtime.commit(fallback,{...options(),revision:0});
+      // Inject a revision change after upload, forcing byte rollback.
+      let reads=0;
+      const rolled=runtime.commit(fallback,{...options(),readRevision:()=>++reads<3?revision:revision+1});
+      const recovered=draw();
+      const same=first.pixels.every((n,i)=>n===recovered.pixels[i]);
+      const staleDraw=runtime.draw({vp:cam.vp,eye:pose.eye,masked,revision:2,drawMesh,debug:2});
+      const restored=runtime.stats();
+      runtime.dispose();
+      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,
+        first:first.info,excluded:excludedFrame.info,restored,disposed:runtime.stats(),capacity:X.VEILREACH_FIXED_VOLUME_CAPACITY,limit:X.VEILREACH_FIXED_GPU_BYTES};
+      // Recreate standalone screenshot resources outside the exchange test.
       gl.deleteProgram(meshProgram);
     }
     gl.deleteProgram(plane);
-    const gpuStats=gpu.stats(),error=gl.getError();
+    const gpuStats=hybridBank?{count:bank.count,bytes:bank.bytes,triangleVertices:bank.count*36}:gpu.stats(),error=gl.getError();
     // Actual projected native-volume rendering, not a game screenshot.
     canvas.width=640;canvas.height=480;const p=poses[0],cam=camera(p.eye,p.target,640,480);
-    gl.viewport(0,0,640,480);gl.clearColor(.45,.66,.83,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gpu.draw(cam.vp,p.eye,0);gl.finish();
-    window.__disposeVolume=()=>{gpu.dispose();return gpu.stats();};
-    return {plan:{owners:entries.length,bytes:hybridBank?.bytes??plan.bytes,vertices:hybridBank?.triangleVertices??plan.vertices},gpuStats,error,checks,combined};
+    const picture=hybridBank?N.createVeilreachVolumeGpu(gl):gpu;
+    if(hybridBank)picture.upload(bank);
+    gl.viewport(0,0,640,480);gl.clearColor(.45,.66,.83,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);picture.draw(cam.vp,p.eye,0);gl.finish();
+    window.__disposeVolume=()=>{picture.dispose();return picture.stats();};
+    return {plan:{owners:entries.length,bytes:hybridBank?.bytes??plan.bytes,vertices:hybridBank?.triangleVertices??plan.vertices},gpuStats,error,checks,combined,exchange};
   },hybrid);
   Object.assign(report,result);
   await page.screenshot({path:join(out,'native-volume-actual.png')});
@@ -192,7 +236,16 @@ try{
     assert.equal(c.depthMismatch,0,c.name+' depth occlusion');
     assert.ok(c.depthChecks>12000&&c.terrainWins>0&&c.planeWins>0,c.name+' depth witnesses');
   }
-  if(hybrid){assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
+  if(hybrid){
+    const e=report.exchange;
+    assert.ok(e.initial.accepted&&e.upgraded.accepted);assert.equal(e.capacity,57);assert.equal(e.limit,883152);
+    assert.equal(e.after.allocatedBytes,e.limit);assert.ok(e.before.allocatedBytes<e.limit);
+    assert.equal(e.first.volume.drawn,31);assert.equal(e.excluded.volume.drawn,30);
+    assert.equal(e.protectedResult.reason,'protected');assert.equal(e.stale.reason,'stale');
+    assert.equal(e.rolled.reason,'rolled-back');assert.ok(e.same);assert.equal(e.restored.rollbacks,1);
+    assert.equal(e.staleDraw.drawn,false);assert.equal(e.disposed.allocatedBytes,0);
+    assert.ok(e.restored.peakCpu<=2097152);
+    assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
   assert.deepEqual(report.disposed,{count:0,bytes:0,triangleVertices:0});
   report.pass=true;
 }finally{
