@@ -1,0 +1,80 @@
+{
+  "parent": "c73e03b47066e99b5917350123f9ccca12b46ed7",
+  "reservation": 7319934722,
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "two vacant C-owned provisional 2A original source designs, focused geometry and protected schema, mutual and S42 D4; other historical and producer scopes pending",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "tests/builder-c-bastions-session42-commerce.test.mjs": "9647b2e900c2773de5dc7d1f58a03d48d6eb763c",
+    "src/building-pool/builder-c-bastions/session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774"
+  },
+  "results": [
+    {
+      "id": "r2:general-store:mountain:small:03",
+      "cells": 4151,
+      "foundations": 822,
+      "walk": 602,
+      "rooms": 3,
+      "windows": 22,
+      "doors": 10,
+      "assertions": 2521,
+      "schema": {
+        "valid": true,
+        "voxels": 4151,
+        "uniqueCells": 4151,
+        "rooms": 3
+      },
+      "canonicalSlot": "reserved-not-authored"
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:small:04",
+      "cells": 5968,
+      "foundations": 1192,
+      "walk": 886,
+      "rooms": 4,
+      "windows": 31,
+      "doors": 12,
+      "assertions": 3644,
+      "schema": {
+        "valid": true,
+        "voxels": 5968,
+        "uniqueCells": 5968,
+        "rooms": 4
+      },
+      "canonicalSlot": "reserved-not-authored"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:enchanted-forest:small:04",
+      "score": 0.27878175154808543
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:snow:medium:04",
+      "score": 0.3451133878208818
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:enchanted-forest:small:04",
+      "score": 0.3838985640085548
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:snow:medium:04",
+      "score": 0.3692323293783592
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:enchanted-forest:small:04",
+      "score": 0.3229534119936747
+    }
+  ],
+  "threshold": 0.85,
+  "remainingPotential": 20
+}
