@@ -1,0 +1,83 @@
+{
+  "intake": "5a6176dd9524f403d41bcd2cf2946a59c9ef3225",
+  "rows": [
+    {
+      "id": "r1:stable:enchanted-forest:small:003",
+      "raw": 228,
+      "standard": 51,
+      "alternate": 21,
+      "s49Before": 51,
+      "s49After": 0,
+      "alternateCredit": 30,
+      "s49Credit": 51,
+      "uniqueNet": 228,
+      "altRoots": 8,
+      "altCells": 14,
+      "s49Roots": 11,
+      "s49Cells": 44,
+      "overlapCells": 8,
+      "altOnlyCells": 6,
+      "canonical": "S49 standard-base full closure; S38 alternate retained as historical noncanonical branch"
+    },
+    {
+      "id": "r1:lighthouse:mountain:small:002",
+      "raw": 253,
+      "standard": 68,
+      "alternate": 38,
+      "s49Before": 68,
+      "s49After": 0,
+      "alternateCredit": 30,
+      "s49Credit": 68,
+      "uniqueNet": 253,
+      "altRoots": 8,
+      "altCells": 21,
+      "s49Roots": 16,
+      "s49Cells": 105,
+      "overlapCells": 11,
+      "altOnlyCells": 10,
+      "canonical": "S49 standard-base full closure; S38 alternate retained as historical noncanonical branch"
+    }
+  ],
+  "blobs": {
+    "src/building-pool/builder-b-hearths/session38-bearing.mjs": "e89f6c518726b12c7497f4c5b6319946f650474a",
+    "src/building-pool/builder-b-hearths/session24-bearing.mjs": "d07eefe9d93e7004bc4f938168f57e4be2aa3203",
+    "src/building-pool/builder-b-hearths/session37-services.mjs": "0a18b06284f72603ed12c807509e0018dcb67a61",
+    "src/building-pool/builder-b-hearths/session49-older-service-bearing.mjs": "49187cadd5a944aa27e89cd87f8f6a6fe8524925",
+    "src/building-pool/builder-b-hearths/session38-wall-extensions.mjs": "58c848e9aec9a5f66e5f4714f2d88d3bbc61c745",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "correction": {
+    "duplicateResolved": 60,
+    "noncanonicalAlternateRoots": 16,
+    "noncanonicalAlternateCells": 35,
+    "inheritedS51": {
+      "remaining": 5401,
+      "resolved": 29674,
+      "columns": 1834,
+      "cells": 17851
+    },
+    "s51Reconciled": {
+      "remaining": 5461,
+      "resolved": 29614,
+      "columns": 1818,
+      "cells": 17816
+    },
+    "s52New": {
+      "resolved": 3023,
+      "columns": 144,
+      "cells": 915
+    },
+    "s52Reconciled": {
+      "remaining": 2438,
+      "resolved": 32637,
+      "columns": 1962,
+      "cells": 18731
+    }
+  },
+  "scope": "S38 alternate and S49 standard-base closure actually reconstructed and compared; historical branch files and historical work counters remain intact. Net effective ledger excludes noncanonical alternate branch credit, not a claim that alternate physical checks failed. No new repair credit for these two IDs."
+}
