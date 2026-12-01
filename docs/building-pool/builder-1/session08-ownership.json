@@ -16,8 +16,8 @@
   ],
   "summary": {
     "occupied-published-source-record": 79,
-    "unreconciled": 93,
-    "occupied-protected-source": 181,
+    "unreconciled": 91,
+    "occupied-protected-source": 183,
     "new-provisional": 12,
     "preliminary-vacancy": 12,
     "inherited-provisional": 3
@@ -37,7 +37,8 @@
     "S08 retained 4A staging explicit authored ID declarations, batch A; no effective or geometry acceptance.",
     "S08 retained 4A staging explicit authored ID declarations, batch B; no effective or geometry acceptance.",
     "S08 retained 4A staging A2 state-knowledge waves 2–12 explicit authored IDs; no effective or geometry acceptance.",
-    "S08 A2 wave13 retained 4A exact source declarations checked."
+    "S08 A2 wave13 retained 4A exact source declarations checked.",
+    "S08 corrected initial 3A logical r3 aliases to actual canonical r3a prefixes via pinned original roster; all 40 ownership tuples unchanged, no duplicate credit. Final two 3A/4A unresolved logical identities instantiated via exact original producers and validators."
   ],
   "rows": [
     {
@@ -4117,10 +4118,10 @@
       "biome": "temperate",
       "size": "small",
       "variant": 5,
-      "canonicalId": "r3:armorer:temperate:small:5",
+      "canonicalId": "r3a:armorer:temperate:small:5",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:temperate:small:5",
+        "id": "r3a:armorer:temperate:small:5",
         "category": "armorer",
         "biome": "temperate",
         "size": "small",
@@ -4128,7 +4129,8 @@
         "title": "greenbridge-harness-court",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
-        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599"
+        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+        "logicalAlias": "r3:armorer:temperate:small:5"
       },
       "effective": null,
       "open": [
@@ -4141,10 +4143,10 @@
       "biome": "temperate",
       "size": "large",
       "variant": 3,
-      "canonicalId": "r3:armorer:temperate:large:3",
+      "canonicalId": "r3a:armorer:temperate:large:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:temperate:large:3",
+        "id": "r3a:armorer:temperate:large:3",
         "category": "armorer",
         "biome": "temperate",
         "size": "large",
@@ -4152,7 +4154,8 @@
         "title": "regimental-plate-pavilion",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
-        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca"
+        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+        "logicalAlias": "r3:armorer:temperate:large:3"
       },
       "effective": null,
       "open": [
@@ -4165,10 +4168,10 @@
       "biome": "desert",
       "size": "medium",
       "variant": 3,
-      "canonicalId": "r3:armorer:desert:medium:3",
+      "canonicalId": "r3a:armorer:desert:medium:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:desert:medium:3",
+        "id": "r3a:armorer:desert:medium:3",
         "category": "armorer",
         "biome": "desert",
         "size": "medium",
@@ -4176,7 +4179,8 @@
         "title": "sunshield-armor-arcade",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
-        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca"
+        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+        "logicalAlias": "r3:armorer:desert:medium:3"
       },
       "effective": null,
       "open": [
@@ -4189,10 +4193,10 @@
       "biome": "snow",
       "size": "small",
       "variant": 3,
-      "canonicalId": "r3:armorer:snow:small:3",
+      "canonicalId": "r3a:armorer:snow:small:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:snow:small:3",
+        "id": "r3a:armorer:snow:small:3",
         "category": "armorer",
         "biome": "snow",
         "size": "small",
@@ -4200,7 +4204,8 @@
         "title": "frostguard-sallet-gallery",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
-        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca"
+        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+        "logicalAlias": "r3:armorer:snow:small:3"
       },
       "effective": null,
       "open": [
@@ -4213,10 +4218,10 @@
       "biome": "snow",
       "size": "large",
       "variant": 1,
-      "canonicalId": "r3:armorer:snow:large:1",
+      "canonicalId": "r3a:armorer:snow:large:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:snow:large:1",
+        "id": "r3a:armorer:snow:large:1",
         "category": "armorer",
         "biome": "snow",
         "size": "large",
@@ -4224,7 +4229,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
-        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc"
+        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+        "logicalAlias": "r3:armorer:snow:large:1"
       },
       "effective": null,
       "open": [
@@ -4237,10 +4243,10 @@
       "biome": "enchanted-forest",
       "size": "small",
       "variant": 2,
-      "canonicalId": "r3:armorer:enchanted-forest:small:2",
+      "canonicalId": "r3a:armorer:enchanted-forest:small:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:enchanted-forest:small:2",
+        "id": "r3a:armorer:enchanted-forest:small:2",
         "category": "armorer",
         "biome": "enchanted-forest",
         "size": "small",
@@ -4248,7 +4254,8 @@
         "title": "silverleaf-mailmaker",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
-        "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f"
+        "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+        "logicalAlias": "r3:armorer:enchanted-forest:small:2"
       },
       "effective": null,
       "open": [
@@ -4261,10 +4268,10 @@
       "biome": "enchanted-forest",
       "size": "medium",
       "variant": 5,
-      "canonicalId": "r3:armorer:enchanted-forest:medium:5",
+      "canonicalId": "r3a:armorer:enchanted-forest:medium:5",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:enchanted-forest:medium:5",
+        "id": "r3a:armorer:enchanted-forest:medium:5",
         "category": "armorer",
         "biome": "enchanted-forest",
         "size": "medium",
@@ -4272,7 +4279,8 @@
         "title": "starlit-mail-and-plate-yard",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
-        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599"
+        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+        "logicalAlias": "r3:armorer:enchanted-forest:medium:5"
       },
       "effective": null,
       "open": [
@@ -4285,10 +4293,10 @@
       "biome": "mountain",
       "size": "small",
       "variant": 1,
-      "canonicalId": "r3:armorer:mountain:small:1",
+      "canonicalId": "r3a:armorer:mountain:small:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:mountain:small:1",
+        "id": "r3a:armorer:mountain:small:1",
         "category": "armorer",
         "biome": "mountain",
         "size": "small",
@@ -4296,7 +4304,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
-        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8"
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "logicalAlias": "r3:armorer:mountain:small:1"
       },
       "effective": null,
       "open": [
@@ -4309,10 +4318,10 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 4,
-      "canonicalId": "r3:armorer:mountain:medium:4",
+      "canonicalId": "r3a:armorer:mountain:medium:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:armorer:mountain:medium:4",
+        "id": "r3a:armorer:mountain:medium:4",
         "category": "armorer",
         "biome": "mountain",
         "size": "medium",
@@ -4320,7 +4329,8 @@
         "title": "highspur-harness-courtyard",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
-        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31"
+        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+        "logicalAlias": "r3:armorer:mountain:medium:4"
       },
       "effective": null,
       "open": [
@@ -4368,10 +4378,10 @@
       "biome": "temperate",
       "size": "medium",
       "variant": 4,
-      "canonicalId": "r3:blacksmith:temperate:medium:4",
+      "canonicalId": "r3a:blacksmith:temperate:medium:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:temperate:medium:4",
+        "id": "r3a:blacksmith:temperate:medium:4",
         "category": "blacksmith",
         "biome": "temperate",
         "size": "medium",
@@ -4379,7 +4389,8 @@
         "title": "copper-quay-crosshall",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
-        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31"
+        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+        "logicalAlias": "r3:blacksmith:temperate:medium:4"
       },
       "effective": null,
       "open": [
@@ -4392,10 +4403,10 @@
       "biome": "desert",
       "size": "small",
       "variant": 4,
-      "canonicalId": "r3:blacksmith:desert:small:4",
+      "canonicalId": "r3a:blacksmith:desert:small:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:desert:small:4",
+        "id": "r3a:blacksmith:desert:small:4",
         "category": "blacksmith",
         "biome": "desert",
         "size": "small",
@@ -4403,7 +4414,8 @@
         "title": "windward-shade-bloomery",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
-        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31"
+        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+        "logicalAlias": "r3:blacksmith:desert:small:4"
       },
       "effective": null,
       "open": [
@@ -4416,10 +4428,10 @@
       "biome": "desert",
       "size": "large",
       "variant": 2,
-      "canonicalId": "r3:blacksmith:desert:large:2",
+      "canonicalId": "r3a:blacksmith:desert:large:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:desert:large:2",
+        "id": "r3a:blacksmith:desert:large:2",
         "category": "blacksmith",
         "biome": "desert",
         "size": "large",
@@ -4427,7 +4439,8 @@
         "title": "grand-bazaar-foundry-shell",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
-        "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f"
+        "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+        "logicalAlias": "r3:blacksmith:desert:large:2"
       },
       "effective": null,
       "open": [
@@ -4440,10 +4453,10 @@
       "biome": "snow",
       "size": "medium",
       "variant": 2,
-      "canonicalId": "r3:blacksmith:snow:medium:2",
+      "canonicalId": "r3a:blacksmith:snow:medium:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:snow:medium:2",
+        "id": "r3a:blacksmith:snow:medium:2",
         "category": "blacksmith",
         "biome": "snow",
         "size": "medium",
@@ -4451,7 +4464,8 @@
         "title": "frost-hammer-vestibule",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
-        "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f"
+        "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+        "logicalAlias": "r3:blacksmith:snow:medium:2"
       },
       "effective": null,
       "open": [
@@ -4464,10 +4478,10 @@
       "biome": "snow",
       "size": "large",
       "variant": 5,
-      "canonicalId": "r3:blacksmith:snow:large:5",
+      "canonicalId": "r3a:blacksmith:snow:large:5",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:snow:large:5",
+        "id": "r3a:blacksmith:snow:large:5",
         "category": "blacksmith",
         "biome": "snow",
         "size": "large",
@@ -4475,7 +4489,8 @@
         "title": "frost-iron-guild-enclosure",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
-        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599"
+        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+        "logicalAlias": "r3:blacksmith:snow:large:5"
       },
       "effective": null,
       "open": [
@@ -4523,10 +4538,10 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 4,
-      "canonicalId": "r3:blacksmith:enchanted-forest:large:4",
+      "canonicalId": "r3a:blacksmith:enchanted-forest:large:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:enchanted-forest:large:4",
+        "id": "r3a:blacksmith:enchanted-forest:large:4",
         "category": "blacksmith",
         "biome": "enchanted-forest",
         "size": "large",
@@ -4534,7 +4549,8 @@
         "title": "elder-copse-forge-cloister",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
-        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31"
+        "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+        "logicalAlias": "r3:blacksmith:enchanted-forest:large:4"
       },
       "effective": null,
       "open": [
@@ -4547,10 +4563,10 @@
       "biome": "mountain",
       "size": "small",
       "variant": 5,
-      "canonicalId": "r3:blacksmith:mountain:small:5",
+      "canonicalId": "r3a:blacksmith:mountain:small:5",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:mountain:small:5",
+        "id": "r3a:blacksmith:mountain:small:5",
         "category": "blacksmith",
         "biome": "mountain",
         "size": "small",
@@ -4558,7 +4574,8 @@
         "title": "river-crag-hammer-annex",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
-        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599"
+        "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+        "logicalAlias": "r3:blacksmith:mountain:small:5"
       },
       "effective": null,
       "open": [
@@ -4571,10 +4588,10 @@
       "biome": "mountain",
       "size": "large",
       "variant": 3,
-      "canonicalId": "r3:blacksmith:mountain:large:3",
+      "canonicalId": "r3a:blacksmith:mountain:large:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:blacksmith:mountain:large:3",
+        "id": "r3a:blacksmith:mountain:large:3",
         "category": "blacksmith",
         "biome": "mountain",
         "size": "large",
@@ -4582,7 +4599,8 @@
         "title": "ironpass-cliff-forge",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
-        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca"
+        "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+        "logicalAlias": "r3:blacksmith:mountain:large:3"
       },
       "effective": null,
       "open": [
@@ -4595,10 +4613,10 @@
       "biome": "temperate",
       "size": "small",
       "variant": 5,
-      "canonicalId": "r3:carpenter:temperate:small:5",
+      "canonicalId": "r3a:carpenter:temperate:small:5",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:temperate:small:5",
+        "id": "r3a:carpenter:temperate:small:5",
         "category": "carpenter",
         "biome": "temperate",
         "size": "small",
@@ -4606,7 +4624,8 @@
         "title": "rushbrook-sawmill-threeblade",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
-        "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159"
+        "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+        "logicalAlias": "r3:carpenter:temperate:small:5"
       },
       "effective": null,
       "open": [
@@ -4619,10 +4638,10 @@
       "biome": "temperate",
       "size": "large",
       "variant": 3,
-      "canonicalId": "r3:carpenter:temperate:large:3",
+      "canonicalId": "r3a:carpenter:temperate:large:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:temperate:large:3",
+        "id": "r3a:carpenter:temperate:large:3",
         "category": "carpenter",
         "biome": "temperate",
         "size": "large",
@@ -4630,7 +4649,8 @@
         "title": "gilded-woodwright-courts",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
-        "blob": "3ace63d116737238e1ed770704ab6b9640b707d6"
+        "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+        "logicalAlias": "r3:carpenter:temperate:large:3"
       },
       "effective": null,
       "open": [
@@ -4643,10 +4663,10 @@
       "biome": "desert",
       "size": "medium",
       "variant": 3,
-      "canonicalId": "r3:carpenter:desert:medium:3",
+      "canonicalId": "r3a:carpenter:desert:medium:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:desert:medium:3",
+        "id": "r3a:carpenter:desert:medium:3",
         "category": "carpenter",
         "biome": "desert",
         "size": "medium",
@@ -4654,7 +4674,8 @@
         "title": "oasis-pergola-framing-guild",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
-        "blob": "3ace63d116737238e1ed770704ab6b9640b707d6"
+        "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+        "logicalAlias": "r3:carpenter:desert:medium:3"
       },
       "effective": null,
       "open": [
@@ -4667,10 +4688,10 @@
       "biome": "snow",
       "size": "small",
       "variant": 3,
-      "canonicalId": "r3:carpenter:snow:small:3",
+      "canonicalId": "r3a:carpenter:snow:small:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:snow:small:3",
+        "id": "r3a:carpenter:snow:small:3",
         "category": "carpenter",
         "biome": "snow",
         "size": "small",
@@ -4678,7 +4699,8 @@
         "title": "cold-cedar-joinery-cross",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
-        "blob": "3ace63d116737238e1ed770704ab6b9640b707d6"
+        "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+        "logicalAlias": "r3:carpenter:snow:small:3"
       },
       "effective": null,
       "open": [
@@ -4691,10 +4713,10 @@
       "biome": "snow",
       "size": "large",
       "variant": 1,
-      "canonicalId": "r3:carpenter:snow:large:1",
+      "canonicalId": "r3a:carpenter:snow:large:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:snow:large:1",
+        "id": "r3a:carpenter:snow:large:1",
         "category": "carpenter",
         "biome": "snow",
         "size": "large",
@@ -4702,7 +4724,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
-        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8"
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "logicalAlias": "r3:carpenter:snow:large:1"
       },
       "effective": null,
       "open": [
@@ -4715,10 +4738,10 @@
       "biome": "enchanted-forest",
       "size": "small",
       "variant": 2,
-      "canonicalId": "r3:carpenter:enchanted-forest:small:2",
+      "canonicalId": "r3a:carpenter:enchanted-forest:small:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:enchanted-forest:small:2",
+        "id": "r3a:carpenter:enchanted-forest:small:2",
         "category": "carpenter",
         "biome": "enchanted-forest",
         "size": "small",
@@ -4726,7 +4749,8 @@
         "title": "bentbranch-woodwright-hall",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
-        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+        "logicalAlias": "r3:carpenter:enchanted-forest:small:2"
       },
       "effective": null,
       "open": [
@@ -4739,10 +4763,10 @@
       "biome": "enchanted-forest",
       "size": "medium",
       "variant": 5,
-      "canonicalId": "r3:carpenter:enchanted-forest:medium:5",
+      "canonicalId": "r3a:carpenter:enchanted-forest:medium:5",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:enchanted-forest:medium:5",
+        "id": "r3a:carpenter:enchanted-forest:medium:5",
         "category": "carpenter",
         "biome": "enchanted-forest",
         "size": "medium",
@@ -4750,7 +4774,8 @@
         "title": "lumenbark-inlay-craftyard",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
-        "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159"
+        "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+        "logicalAlias": "r3:carpenter:enchanted-forest:medium:5"
       },
       "effective": null,
       "open": [
@@ -4763,10 +4788,10 @@
       "biome": "mountain",
       "size": "small",
       "variant": 1,
-      "canonicalId": "r3:carpenter:mountain:small:1",
+      "canonicalId": "r3a:carpenter:mountain:small:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:mountain:small:1",
+        "id": "r3a:carpenter:mountain:small:1",
         "category": "carpenter",
         "biome": "mountain",
         "size": "small",
@@ -4774,7 +4799,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
-        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8"
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "logicalAlias": "r3:carpenter:mountain:small:1"
       },
       "effective": null,
       "open": [
@@ -4787,10 +4813,10 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 4,
-      "canonicalId": "r3:carpenter:mountain:medium:4",
+      "canonicalId": "r3a:carpenter:mountain:medium:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:carpenter:mountain:medium:4",
+        "id": "r3a:carpenter:mountain:medium:4",
         "category": "carpenter",
         "biome": "mountain",
         "size": "medium",
@@ -4798,7 +4824,8 @@
         "title": "stonepass-bridgewrights-square",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
-        "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+        "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+        "logicalAlias": "r3:carpenter:mountain:medium:4"
       },
       "effective": null,
       "open": [
@@ -4811,12 +4838,28 @@
       "biome": "temperate",
       "size": "small",
       "variant": 1,
-      "canonicalId": null,
-      "status": "unreconciled",
-      "source": null,
+      "canonicalId": "r3a:mining-workshop:temperate:small:1",
+      "status": "occupied-protected-source",
+      "source": {
+        "lane": "roadmap-3a",
+        "category": "mining-workshop",
+        "biome": "temperate",
+        "size": "small",
+        "variant": 1,
+        "id": "r3a:mining-workshop:temperate:small:1",
+        "head": "86c11322464e64111ba82af7441dc31f7d799a58",
+        "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+        "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656",
+        "readback": {
+          "id": "r3a:mining-workshop:temperate:small:1",
+          "coordinateCells": 2163,
+          "rooms": 2,
+          "live": false
+        }
+      },
       "effective": null,
       "open": [
-        "authenticate canonical ID and current source/reservation"
+        "effective descendant and physical/visual qualification"
       ]
     },
     {
@@ -4825,10 +4868,10 @@
       "biome": "temperate",
       "size": "large",
       "variant": 3,
-      "canonicalId": "r3:mining-workshop:temperate:large:3",
+      "canonicalId": "r3a:mining-workshop:temperate:large:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:temperate:large:3",
+        "id": "r3a:mining-workshop:temperate:large:3",
         "category": "mining-workshop",
         "biome": "temperate",
         "size": "large",
@@ -4836,7 +4879,8 @@
         "title": "barrowford-deep-lime-quarries",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
-        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
+        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+        "logicalAlias": "r3:mining-workshop:temperate:large:3"
       },
       "effective": null,
       "open": [
@@ -4849,10 +4893,10 @@
       "biome": "desert",
       "size": "medium",
       "variant": 3,
-      "canonicalId": "r3:mining-workshop:desert:medium:3",
+      "canonicalId": "r3a:mining-workshop:desert:medium:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:desert:medium:3",
+        "id": "r3a:mining-workshop:desert:medium:3",
         "category": "mining-workshop",
         "biome": "desert",
         "size": "medium",
@@ -4860,7 +4904,8 @@
         "title": "oasis-dry-ore-twin-arcades",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
-        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
+        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+        "logicalAlias": "r3:mining-workshop:desert:medium:3"
       },
       "effective": null,
       "open": [
@@ -4873,10 +4918,10 @@
       "biome": "snow",
       "size": "small",
       "variant": 3,
-      "canonicalId": "r3:mining-workshop:snow:small:3",
+      "canonicalId": "r3a:mining-workshop:snow:small:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:snow:small:3",
+        "id": "r3a:mining-workshop:snow:small:3",
         "category": "mining-workshop",
         "biome": "snow",
         "size": "small",
@@ -4884,7 +4929,8 @@
         "title": "frostmere-quoin-grading-courts",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
-        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
+        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+        "logicalAlias": "r3:mining-workshop:snow:small:3"
       },
       "effective": null,
       "open": [
@@ -4897,10 +4943,10 @@
       "biome": "snow",
       "size": "large",
       "variant": 1,
-      "canonicalId": "r3:mining-workshop:snow:large:1",
+      "canonicalId": "r3a:mining-workshop:snow:large:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:snow:large:1",
+        "id": "r3a:mining-workshop:snow:large:1",
         "category": "mining-workshop",
         "biome": "snow",
         "size": "large",
@@ -4908,7 +4954,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
-        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8"
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "logicalAlias": "r3:mining-workshop:snow:large:1"
       },
       "effective": null,
       "open": [
@@ -4921,10 +4968,10 @@
       "biome": "enchanted-forest",
       "size": "medium",
       "variant": 1,
-      "canonicalId": "r3:mining-workshop:enchanted-forest:medium:1",
+      "canonicalId": "r3a:mining-workshop:enchanted-forest:medium:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:enchanted-forest:medium:1",
+        "id": "r3a:mining-workshop:enchanted-forest:medium:1",
         "category": "mining-workshop",
         "biome": "enchanted-forest",
         "size": "medium",
@@ -4932,7 +4979,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
-        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8"
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "logicalAlias": "r3:mining-workshop:enchanted-forest:medium:1"
       },
       "effective": null,
       "open": [
@@ -4945,10 +4993,10 @@
       "biome": "mountain",
       "size": "small",
       "variant": 1,
-      "canonicalId": "r3:mining-workshop:mountain:small:1",
+      "canonicalId": "r3a:mining-workshop:mountain:small:1",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:mountain:small:1",
+        "id": "r3a:mining-workshop:mountain:small:1",
         "category": "mining-workshop",
         "biome": "mountain",
         "size": "small",
@@ -4956,7 +5004,8 @@
         "title": null,
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
-        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8"
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "logicalAlias": "r3:mining-workshop:mountain:small:1"
       },
       "effective": null,
       "open": [
@@ -4969,10 +5018,10 @@
       "biome": "mountain",
       "size": "large",
       "variant": 3,
-      "canonicalId": "r3:mining-workshop:mountain:large:3",
+      "canonicalId": "r3a:mining-workshop:mountain:large:3",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:mining-workshop:mountain:large:3",
+        "id": "r3a:mining-workshop:mountain:large:3",
         "category": "mining-workshop",
         "biome": "mountain",
         "size": "large",
@@ -4980,7 +5029,8 @@
         "title": "summit-shaftgate-mineral-forum",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
-        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea"
+        "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+        "logicalAlias": "r3:mining-workshop:mountain:large:3"
       },
       "effective": null,
       "open": [
@@ -4993,10 +5043,10 @@
       "biome": "temperate",
       "size": "medium",
       "variant": 4,
-      "canonicalId": "r3:stonemason:temperate:medium:4",
+      "canonicalId": "r3a:stonemason:temperate:medium:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:temperate:medium:4",
+        "id": "r3a:stonemason:temperate:medium:4",
         "category": "stonemason",
         "biome": "temperate",
         "size": "medium",
@@ -5004,7 +5054,8 @@
         "title": "guild-quarter-archcutters-court",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
-        "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+        "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+        "logicalAlias": "r3:stonemason:temperate:medium:4"
       },
       "effective": null,
       "open": [
@@ -5017,10 +5068,10 @@
       "biome": "desert",
       "size": "small",
       "variant": 4,
-      "canonicalId": "r3:stonemason:desert:small:4",
+      "canonicalId": "r3a:stonemason:desert:small:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:desert:small:4",
+        "id": "r3a:stonemason:desert:small:4",
         "category": "stonemason",
         "biome": "desert",
         "size": "small",
@@ -5028,7 +5079,8 @@
         "title": "dune-chisel-open-stone-loggia",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
-        "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+        "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+        "logicalAlias": "r3:stonemason:desert:small:4"
       },
       "effective": null,
       "open": [
@@ -5041,10 +5093,10 @@
       "biome": "desert",
       "size": "large",
       "variant": 2,
-      "canonicalId": "r3:stonemason:desert:large:2",
+      "canonicalId": "r3a:stonemason:desert:large:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:desert:large:2",
+        "id": "r3a:stonemason:desert:large:2",
         "category": "stonemason",
         "biome": "desert",
         "size": "large",
@@ -5052,7 +5104,8 @@
         "title": "dune-ornament-stonemasons",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
-        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+        "logicalAlias": "r3:stonemason:desert:large:2"
       },
       "effective": null,
       "open": [
@@ -5065,10 +5118,10 @@
       "biome": "snow",
       "size": "medium",
       "variant": 2,
-      "canonicalId": "r3:stonemason:snow:medium:2",
+      "canonicalId": "r3a:stonemason:snow:medium:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:snow:medium:2",
+        "id": "r3a:stonemason:snow:medium:2",
         "category": "stonemason",
         "biome": "snow",
         "size": "medium",
@@ -5076,7 +5129,8 @@
         "title": "winter-column-finishing-yard",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
-        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+        "logicalAlias": "r3:stonemason:snow:medium:2"
       },
       "effective": null,
       "open": [
@@ -5089,10 +5143,10 @@
       "biome": "enchanted-forest",
       "size": "small",
       "variant": 2,
-      "canonicalId": "r3:stonemason:enchanted-forest:small:2",
+      "canonicalId": "r3a:stonemason:enchanted-forest:small:2",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:enchanted-forest:small:2",
+        "id": "r3a:stonemason:enchanted-forest:small:2",
         "category": "stonemason",
         "biome": "enchanted-forest",
         "size": "small",
@@ -5100,7 +5154,8 @@
         "title": "glimmerstone-carving-bower",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
-        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657"
+        "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+        "logicalAlias": "r3:stonemason:enchanted-forest:small:2"
       },
       "effective": null,
       "open": [
@@ -5113,10 +5168,10 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 4,
-      "canonicalId": "r3:stonemason:enchanted-forest:large:4",
+      "canonicalId": "r3a:stonemason:enchanted-forest:large:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:enchanted-forest:large:4",
+        "id": "r3a:stonemason:enchanted-forest:large:4",
         "category": "stonemason",
         "biome": "enchanted-forest",
         "size": "large",
@@ -5124,7 +5179,8 @@
         "title": "rune-quartz-colonnade-basin",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
-        "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+        "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+        "logicalAlias": "r3:stonemason:enchanted-forest:large:4"
       },
       "effective": null,
       "open": [
@@ -5137,10 +5193,10 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 4,
-      "canonicalId": "r3:stonemason:mountain:medium:4",
+      "canonicalId": "r3a:stonemason:mountain:medium:4",
       "status": "occupied-protected-source",
       "source": {
-        "id": "r3:stonemason:mountain:medium:4",
+        "id": "r3a:stonemason:mountain:medium:4",
         "category": "stonemason",
         "biome": "mountain",
         "size": "medium",
@@ -5148,7 +5204,8 @@
         "title": "highridge-piercutters-terrace",
         "head": "86c11322464e64111ba82af7441dc31f7d799a58",
         "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
-        "blob": "31baf35160e58ff954046bcac6bfa62066e62489"
+        "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+        "logicalAlias": "r3:stonemason:mountain:medium:4"
       },
       "effective": null,
       "open": [
@@ -6923,12 +6980,37 @@
       "biome": "temperate",
       "size": "small",
       "variant": 1,
-      "canonicalId": null,
-      "status": "unreconciled",
-      "source": null,
+      "canonicalId": "r4:guildhall:temperate:small:01",
+      "status": "occupied-protected-source",
+      "source": {
+        "lane": "roadmap-4a",
+        "category": "guildhall",
+        "biome": "temperate",
+        "size": "small",
+        "variant": 1,
+        "id": "r4:guildhall:temperate:small:01",
+        "head": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/m2-blueprints.mjs",
+        "blob": "bb3a641ea75beaa1a01bb19def41eceda7b6b3e1",
+        "readback": {
+          "id": "r4:guildhall:temperate:small:01",
+          "cells": 1038,
+          "spaces": 2,
+          "navigation": 254,
+          "validation": {
+            "id": "r4:guildhall:temperate:small:01",
+            "occupiedCells": 1038,
+            "walkableCells": 254,
+            "rooms": 2,
+            "unresolvedAssets": 3,
+            "levels": 1,
+            "theoreticalOnly": true
+          }
+        }
+      },
       "effective": null,
       "open": [
-        "authenticate canonical ID and current source/reservation"
+        "effective descendant and physical/visual qualification"
       ]
     },
     {
