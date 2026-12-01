@@ -1,0 +1,164 @@
+// S65 isolated segmented representation for original GI2. Same database/store,
+// same full logical aggregate and same guards. No receipt compaction or reset.
+import {GAMEPLAY_DB,GAMEPLAY_STORE,gameplayTransition} from './gameplay-transactions.mjs';
+import {saveFingerprint} from '../persistence.mjs';
+const TAG='gi2-receipt-segments-v1',BLOCK=32,MAX_BLOCK=1048576,MAX_SEGMENTS=4096;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),nat=x=>Number.isSafeInteger(x)&&x>=0;
+const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const token=x=>typeof x==='string'&&/^[A-Za-z0-9:._/-]{1,128}$/.test(x);
+const fail=reason=>({ok:false,reason});
+const requireOK=x=>{if(!x)throw Error('Invalid segmented GI2 representation');};
+const keyFor=s=>JSON.stringify([s.worldId,s.profileId,s.generation]);
+const markerFor=s=>JSON.stringify([s.worldId,s.profileId]);
+const segmentKey=(s,i)=>JSON.stringify([TAG,s.worldId,s.profileId,s.generation,i]);
+const segmentPrefix=s=>JSON.stringify([TAG,s.worldId,s.profileId,s.generation]).slice(0,-1)+',';
+const cap=a=>a.version===2&&a.acknowledgments.every(x=>x.through>=2048)?4194304:2097152;
+const checked=(raw,host)=>{
+ const r=gameplayTransition(raw,{kind:'snapshot'},host).result;
+ requireOK(r.ok&&r.raw===raw);
+ const a=JSON.parse(raw);requireOK(JSON.stringify(a)===raw);
+ return a;
+};
+function descriptor(rows){const raw=JSON.stringify(rows);return {raw,facts:[rows[0].revision,rows.length,raw.length,saveFingerprint(raw)]};}
+function partition(rows){
+ const blocks=[];let tail=[];
+ for(const row of rows){
+  const next=[...tail,row],raw=JSON.stringify(next);
+  if(tail.length&&(next.length>BLOCK||raw.length>MAX_BLOCK)){blocks.push(descriptor(tail));tail=[row];}
+  else tail=next;
+  requireOK(JSON.stringify(tail).length<=MAX_BLOCK);
+  if(tail.length===BLOCK){blocks.push(descriptor(tail));tail=[];}
+ }
+ return {blocks,tail};
+}
+function envelope(a,descriptors,tail){
+ return JSON.stringify({format:TAG,scope:a.scope,header:{...a,receipts:[]},segments:descriptors,tail});
+}
+function parseEnvelope(raw,scope){
+ requireOK(typeof raw==='string'&&raw.length<=4194304);
+ const m=JSON.parse(raw);
+ requireOK(exact(m,['format','scope','header','segments','tail'])&&m.format===TAG&&m.scope===keyFor(scope)&&
+   m.header?.scope===m.scope&&Array.isArray(m.header.receipts)&&m.header.receipts.length===0&&
+   nat(m.header.revision)&&m.header.revision<=4096&&Array.isArray(m.segments)&&m.segments.length<=MAX_SEGMENTS&&
+   Array.isArray(m.tail)&&m.tail.length<BLOCK&&JSON.stringify(m.tail).length<=MAX_BLOCK&&JSON.stringify(m)===raw);
+ let revision=1;
+ for(const d of m.segments){
+  requireOK(Array.isArray(d)&&d.length===4&&d[0]===revision&&nat(d[1])&&d[1]>0&&d[1]<=BLOCK&&nat(d[2])&&d[2]>2&&d[2]<=MAX_BLOCK&&typeof d[3]==='string');
+  revision+=d[1];requireOK(revision<=4097);
+ }
+ requireOK(revision+m.tail.length===m.header.revision+1&&m.tail.every((r,i)=>r?.revision===revision+i));
+ return m;
+}
+function hydrate(manifest,raw,blocks,host){
+ const rows=[];let stored=raw.length;
+ requireOK(blocks.length===manifest.segments.length);
+ for(let i=0;i<blocks.length;i++){
+  const block=blocks[i],d=manifest.segments[i];
+  requireOK(typeof block==='string'&&block.length===d[2]&&saveFingerprint(block)===d[3]);
+  const r=JSON.parse(block);
+  requireOK(Array.isArray(r)&&r.length===d[1]&&r.every((x,j)=>x?.revision===d[0]+j)&&JSON.stringify(r)===block);
+  rows.push(...r);stored+=block.length;
+ }
+ rows.push(...manifest.tail);
+ const logical=JSON.stringify({...manifest.header,receipts:rows}),a=checked(logical,host);
+ requireOK(stored<=cap(a)&&logical.length<=cap(a));
+ return {logical,a,stored,manifest};
+}
+function nextRepresentation(a,prior=null){
+ const old=prior?.manifest, sealed=old?old.segments.reduce((n,x)=>n+x[1],0):0;
+ if(prior){
+  requireOK(a.revision===prior.a.revision||a.revision===prior.a.revision+1);
+  requireOK(same(a.receipts.slice(0,prior.a.revision),prior.a.receipts));
+ }
+ const {blocks,tail}=partition(a.receipts.slice(sealed));
+ const descriptors=[...(old?.segments??[]),...blocks.map(x=>x.facts)],raw=envelope(a,descriptors,tail);
+ const stored=raw.length+descriptors.reduce((n,d)=>n+d[2],0);
+ requireOK(descriptors.length<=MAX_SEGMENTS&&stored<=cap(a)&&JSON.stringify(a).length<=cap(a));
+ return {raw,blocks,offset:old?.segments.length??0,stored};
+}
+export async function openSegmentedGameplayTransactions({indexedDB,keyRange,host,isCurrent,authorizeArchive}={}){
+ if(typeof indexedDB?.open!=='function'||typeof keyRange?.bound!=='function'||typeof isCurrent!=='function'||
+    typeof authorizeArchive!=='function'||!host?.scope||!['worldId','profileId','generation'].every(k=>token(host.scope[k]))||
+    typeof host.commitGuard!=='function'||isCurrent()!==true)throw Error('Missing exclusive archive owner');
+ const scope=Object.freeze({...host.scope}),key=keyFor(scope);
+ const db=await new Promise((resolve,reject)=>{
+  let abandoned=false;const req=indexedDB.open(GAMEPLAY_DB,1);
+  req.onupgradeneeded=()=>{if(abandoned){req.transaction.abort();return;}req.result.createObjectStore(GAMEPLAY_STORE);};
+  req.onblocked=()=>{abandoned=true;reject(Error('Gameplay database blocked'));};
+  req.onerror=()=>{abandoned=true;reject(req.error);};
+  req.onsuccess=()=>abandoned?req.result.close():resolve(req.result);
+ });
+ let closed=false;const close=()=>{closed=true;db.close();};db.onversionchange=close;
+ if(isCurrent()!==true){close();throw Error('Archive owner lost');}
+ const current=()=>!closed&&isCurrent()===true;
+ const transact=(command,write)=>new Promise((resolve,reject)=>{
+  if(!current()){resolve(fail('owner-lease'));return;}
+  let tx,result,failure;
+  try{
+   tx=write?db.transaction(GAMEPLAY_STORE,'readwrite',{durability:'strict'}):db.transaction(GAMEPLAY_STORE,'readonly');
+   if(write&&tx.durability!=='strict')throw Error('Strict durability unavailable');
+   const store=tx.objectStore(GAMEPLAY_STORE);
+   tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error??Error('Segmented GI2 transaction aborted'));
+   const safe=fn=>()=>{try{if(!current())throw Error('Archive owner lost');fn();}catch(e){failure=e;tx.abort();}};
+   const marker=store.get(markerFor(scope));
+   marker.onsuccess=safe(()=>{
+    if(marker.result!==undefined){result=fail('lineage-unsupported');return;}
+    const req=store.get(key);
+    req.onsuccess=safe(()=>{
+     const raw=req.result;
+     const persist=(representation,step)=>{
+      // add, never put, for immutable archive blocks. Duplicate keys abort.
+      for(let i=0;i<representation.blocks.length;i++)store.add(representation.blocks[i].raw,segmentKey(scope,representation.offset+i));
+      if(!current())throw Error('Archive owner lost');
+      store.put(representation.raw,key);result=step;
+     };
+     if(command.kind==='activateArchive'){
+      if(typeof raw!=='string'||raw!==command.expectedRaw){result=fail('archive-cas');return;}
+      let a;try{a=checked(raw,host);}catch{result=fail('archive-source');return;}
+      const s=JSON.parse(a.state);
+      if(s.healthPending!=null||s.adventure?.pendingTrade!=null||s.divinityPending!=null||s.attackPending!=null){result=fail('archive-pending');return;}
+      const profilePrefix=markerFor(scope).slice(0,-1)+',';
+      const keys=store.getAllKeys(keyRange.bound(profilePrefix,profilePrefix+'\uffff',false,true),2);
+      keys.onsuccess=safe(()=>{
+       if(keys.result.length!==1||keys.result[0]!==key){result=fail('archive-generation-conflict');return;}
+       const prefix=segmentPrefix(scope),orphans=store.getAllKeys(keyRange.bound(prefix,prefix+'\uffff',false,true),1);
+       orphans.onsuccess=safe(()=>{
+        if(orphans.result.length){result=fail('archive-orphan');return;}
+        if(authorizeArchive(Object.freeze({scope,revision:a.revision,raw}),host)!==true||!current()){result=fail('archive-denied');return;}
+        let representation;try{representation=nextRepresentation(a);}catch{result=fail('archive-capacity');return;}
+        persist(representation,{ok:true,revision:a.revision,segments:representation.blocks.length});
+       });
+      });return;
+     }
+     if(raw===undefined){result=fail('archive-not-activated');return;}
+     let m;try{m=parseEnvelope(raw,scope);}catch{result=fail('archive-not-activated');return;}
+     const blocks=new Array(m.segments.length);let pending=blocks.length;
+     const finish=()=>{
+      let v;try{v=hydrate(m,raw,blocks,host);}catch{result=fail('archive-corrupt');return;}
+      if(command.kind==='archiveStatus'){result={ok:true,revision:v.a.revision,segments:m.segments.length,tail:m.tail.length,storedChars:v.stored,logicalChars:v.logical.length};return;}
+      const step=gameplayTransition(v.logical,command,host);
+      result=step.result;
+      if(Object.hasOwn(step,'next')){
+       if(!write)throw Error('Unexpected archive write');
+       let representation;
+       try{representation=nextRepresentation(checked(step.next,host),v);}catch{result=fail('archive-capacity');return;}
+       persist(representation,step.result);
+      }
+     };
+     // All reads stay in this one transaction; no network or async gap.
+     if(!pending){finish();return;}
+     for(let i=0;i<blocks.length;i++){const r=store.get(segmentKey(scope,i));r.onsuccess=safe(()=>{blocks[i]=r.result;if(--pending===0)finish();});}
+    });
+   });
+  }catch(e){try{tx?.abort();}catch{}reject(e);}
+ });
+ const copy=q=>q&&Object.freeze({...q});
+ return Object.freeze({
+  activateArchive:expectedRaw=>transact({kind:'activateArchive',expectedRaw},true),
+  archiveStatus:()=>transact({kind:'archiveStatus'},false),
+  read:()=>transact({kind:'read'},false),snapshot:()=>transact({kind:'snapshot'},false),
+  commit:q=>transact({kind:'commit',request:copy(q)},true),recover:q=>transact({kind:'recover',request:copy(q)},false),
+  acknowledge:ack=>transact({kind:'acknowledge',ack:copy(ack)},true),
+  receiptPage:(actorId,afterRevision=0,limit=32)=>transact({kind:'receiptPage',actorId,afterRevision,limit},false),close
+ });
+}
