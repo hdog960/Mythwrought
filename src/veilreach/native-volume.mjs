@@ -120,23 +120,36 @@ precision highp float;
 precision highp int;
 uniform highp isampler2D uOrigins;
 uniform mat4 uVP;
+uniform vec4 uViewport;
 uniform int uLayerBase;
 flat out int vLayer;
 flat out ivec3 vOrigin;
 flat out int vPatchTop;
-out vec3 vWorld;
 void main(){
-  int face=gl_VertexID/6,axis=face/2,positive=face%2;
-  int k=gl_VertexID%6;
-  int regular[6]=int[6](0,1,2,0,2,3);
-  int reverseOrder[6]=int[6](0,3,2,0,2,1);
-  int corner=(positive==1)==(axis!=1)?regular[k]:reverseOrder[k];
-  vec2 corners[4]=vec2[4](vec2(0,0),vec2(16,0),vec2(16,16),vec2(0,16));
-  vec2 q=corners[corner];
-  vec3 p=axis==0?vec3(float(positive)*16.,q.x,q.y):axis==1?vec3(q.x,float(positive)*16.,q.y):vec3(q.x,q.y,float(positive)*16.);
-  vLayer=gl_InstanceID+uLayerBase;ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);vOrigin=origin.xyz;vPatchTop=origin.w;
-  vWorld=vec3(vOrigin)+p;
-  gl_Position=uVP*vec4(vWorld,1.);
+  // Conservative screen-space section coverage. A projected back-face
+  // sliver may be lost to hardware subpixel rasterization even when the
+  // pixel-center ray crosses a real source voxel. Draw a padded rectangle
+  // and let the exact slab intersection discard all non-section pixels.
+  vLayer=gl_InstanceID+uLayerBase;
+  ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);
+  vOrigin=origin.xyz;vPatchTop=origin.w;
+  vec2 lo=vec2(1e20),hi=vec2(-1e20);bool nearCross=false;
+  for(int i=0;i<8;i++){
+    vec3 p=vec3(vOrigin)+16.*vec3(float(i&1),float((i>>1)&1),float((i>>2)&1));
+    vec4 c=uVP*vec4(p,1.);
+    if(c.w<=0.||c.z<=-c.w){nearCross=true;continue;}
+    vec2 q=c.xy/c.w;lo=min(lo,q);hi=max(hi,q);
+  }
+  if(nearCross){lo=vec2(-1.);hi=vec2(1.);}
+  else{
+    vec2 pad=2./uViewport.zw;
+    lo=max(vec2(-1.),lo-pad);hi=min(vec2(1.),hi+pad);
+  }
+  // Degenerate offscreen rectangles, never inverted.
+  if(any(greaterThanEqual(lo,hi))){gl_Position=vec4(2.,2.,0.,1.);return;}
+  int k=gl_VertexID;
+  vec2 corners[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
+  gl_Position=vec4(mix(lo,hi,corners[k]),0.,1.);
 }`;
 
 export const VEILREACH_VOLUME_FRAGMENT_SHADER=`#version 300 es
@@ -151,7 +164,6 @@ uniform int uDebug;
 flat in int vLayer;
 flat in ivec3 vOrigin;
 flat in int vPatchTop;
-in vec3 vWorld;
 out vec4 outColor;
 uint cellAt(ivec3 c){
   int i=(c.x*16+c.z)*16+c.y;
@@ -160,8 +172,6 @@ uint cellAt(ivec3 c){
   return (word>>uint((i%2)*4))&15u;
 }
 void main(){
-  // Back faces cover the projected box once, even when the eye is inside.
-  if(gl_FrontFacing)discard;
   // A single ray at the pixel center, independent of proxy triangle
   // interpolation and raster subpixel quantization. Perspective VP rows
   // contain scaled orthogonal camera right/up and forward vectors.
@@ -288,11 +298,11 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     for(let i=0;i<count;){
       if(masked.has(keys[i])){i++;continue;}
       let end=i+1;while(end<count&&!masked.has(keys[end]))end++;
-      gl.uniform1i(u.uLayerBase,i);gl.drawArraysInstanced(gl.TRIANGLES,0,36,end-i);
+      gl.uniform1i(u.uLayerBase,i);gl.drawArraysInstanced(gl.TRIANGLES,0,6,end-i);
       calls++;drawn+=end-i;i=end;
     }
     return {calls,drawn};
   }
   return {upload,draw,clear(){count=bytes=0;keys=[];},allocatedBytes:()=>allocated,
-    stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){destroy(textures);textures=[];count=bytes=allocated=0;keys=[];gl.deleteProgram(program);}};
+    stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){if(gl.getParameter(gl.CURRENT_PROGRAM)===program)gl.useProgram(null);destroy(textures);textures=[];count=bytes=allocated=0;keys=[];gl.deleteProgram(program);}};
 }
