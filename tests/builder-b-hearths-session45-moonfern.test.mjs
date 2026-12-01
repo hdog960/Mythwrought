@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {getHearthsSession45MoonfernClosure} from '../src/building-pool/builder-b-hearths/session45-moonfern-closure.mjs';
+test('Moonfern actual final residual closure',()=>{const s=getHearthsSession45MoonfernClosure();assert.deepEqual([s.after.unreachable.length,s.after.beyond5.length,s.after.groundedRoots],[0,0,87]);assert.equal(s.effective.placements.length-s.original.placements.length,10);assert.equal(s.original.walkable.length-s.effective.walkable.length,1);assert.equal(s.comparisons,6540);});

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getHearthsSession20Services} from '../src/building-pool/builder-b-hearths/session20-services.mjs';
+import {getHearthsSession21Services} from '../src/building-pool/builder-b-hearths/session21-services.mjs';
+import {getHearthsSession22Services} from '../src/building-pool/builder-b-hearths/session22-services.mjs';
+import {getHearthsSession23Services} from '../src/building-pool/builder-b-hearths/session23-services.mjs';
+const points=(b,t=0)=>{let a=b.placements.filter(p=>p.role==='foundation').map(p=>{let [x,,z]=p.at;if(t&1)x=-x;if(t&2)[x,z]=[z,x];if(t&4)z=-z;return[x,z]});let mx=Math.min(...a.map(p=>p[0])),mz=Math.min(...a.map(p=>p[1]));return new Set(a.map(([x,z])=>(x-mx)+','+(z-mz)))};
+const iou=(a,b)=>{let n=0;for(let p of a)if(b.has(p))n++;return n/(a.size+b.size-n||1)};
+const sil=b=>{let {width:w,depth:d}=b.footprint,foot=new Set(b.placements.filter(p=>p.role==='foundation').map(p=>p.at[0]+','+p.at[2])),s=new Set;for(let x=0;x<16;x++)for(let z=0;z<16;z++)if(foot.has(Math.floor((x+.5)*w/16)+','+Math.floor((z+.5)*d/16)))s.add(x+','+z);return s};
+const part=b=>new Set(b.placements.filter(p=>p.role==='partition'&&p.at[1]===1).map(p=>Math.floor(16*p.at[0]/b.footprint.width)+','+Math.floor(16*p.at[2]/b.footprint.depth)));
+test('S24 eight service originals: 28 geometric sibling pairs',()=>{const bs=[...getHearthsSession20Services(),...getHearthsSession21Services(),...getHearthsSession22Services(),...getHearthsSession23Services()];let n=0;for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const b=bs[i],a=bs[j];assert.notEqual(b.id,a.id);assert.ok(Math.max(...Array.from({length:8},(_,t)=>iou(points(b,t),points(a))))<.89);assert.ok(iou(sil(b),sil(a))<.975);assert.ok(iou(part(b),part(a))<.88);n++;}assert.equal(n,28);});

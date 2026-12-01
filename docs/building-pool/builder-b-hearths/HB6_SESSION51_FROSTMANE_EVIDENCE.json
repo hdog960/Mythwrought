@@ -1,0 +1,111 @@
+{
+  "intake": "e14584aa43cbb73802ad89b48681dfba546d1f70",
+  "id": "r1:stable:snow:large:002",
+  "stages": [
+    {
+      "n": 43,
+      "after": 1102,
+      "roots": 47
+    },
+    {
+      "n": 44,
+      "after": 707,
+      "roots": 67
+    },
+    {
+      "n": 45,
+      "after": 435,
+      "roots": 87
+    },
+    {
+      "n": 48,
+      "after": 106,
+      "roots": 111
+    },
+    {
+      "n": 49,
+      "after": 12,
+      "roots": 135
+    }
+  ],
+  "before": 12,
+  "after": 0,
+  "unreachable": 0,
+  "roots": 145,
+  "plans": [
+    [
+      53,
+      17,
+      41
+    ],
+    [
+      70,
+      17,
+      42
+    ],
+    [
+      48,
+      10,
+      58
+    ],
+    [
+      62,
+      15,
+      23
+    ],
+    [
+      41,
+      15,
+      35
+    ],
+    [
+      71,
+      16,
+      36
+    ],
+    [
+      4,
+      19,
+      45
+    ],
+    [
+      27,
+      10,
+      62
+    ],
+    [
+      45,
+      11,
+      63
+    ],
+    [
+      32,
+      15,
+      23
+    ]
+  ],
+  "cells": 111,
+  "checks": 77367,
+  "trial": 77367,
+  "portals": 100,
+  "loss": 5,
+  "independentChecks": 77603,
+  "blobs": {
+    "src/building-pool/builder-b-hearths/session43-services.mjs": "0f425e0a95989c90c37f823c611c9ea14ea927e4",
+    "src/building-pool/builder-b-hearths/session44-wall-extensions.mjs": "f0c26b6d47e2a7718fce94721d93fa9e370fefe4",
+    "src/building-pool/builder-b-hearths/session43-wall-extensions.mjs": "98e3c02dd8fcf66b7de4cc73859d5319ae096dbf",
+    "src/building-pool/builder-b-hearths/session45-wall-extensions.mjs": "3bf35a995bf046b326d169776c2642cd38f8a887",
+    "src/building-pool/builder-b-hearths/session24-bearing.mjs": "d07eefe9d93e7004bc4f938168f57e4be2aa3203",
+    "src/building-pool/builder-b-hearths/session49-service-bearing.mjs": "ab7758fe2edef90420274aa0a2aca8f3390c10a4",
+    "src/building-pool/builder-b-hearths/session50-frostmane-bearing.mjs": "4eeb7c06ed917a00bcceeb4e74d8f7d1cc10c8d1",
+    "src/building-pool/builder-b-hearths/session48-service-bearing.mjs": "31693f2e40019ace38503331395957fa30940d87",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "tests/builder-b-hearths-session50-frostmane-bearing.test.mjs": "ff2136cf671b935c2f89338f688a10e945611b80"
+  },
+  "scope": "Actual transformed source execution of one lineage. S43-45 standard and exact wall plans reconstructed; S48/49 fixed plans reproduced; only S50 new candidate and independent regression counted. Fixed S51 source authored, native not run. No load/live acceptance."
+}
