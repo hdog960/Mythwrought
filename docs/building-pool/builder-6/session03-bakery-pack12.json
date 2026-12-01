@@ -1,0 +1,101 @@
+{
+  "parent": "0b4098ce4a1ba0d93ebc4eb3cbdaf8673e283a48",
+  "execution": "actual transformed V8 producer sources",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session02-bakeries.mjs": "e2a0a793da63a2e4c8d4f1bb7675cc3b4d37fe76",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "tests/builder-c-bastions-session47-s46-pack12-doors.test.mjs": "44fb7d5d1e5b0f6a38965634f01cd27ef8f47464",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "results": [
+    {
+      "id": "r2:bakery:temperate:medium:02",
+      "foundations": 1538,
+      "oak": 4263,
+      "deckWall": 315,
+      "wallOak": 1138,
+      "spans": 1223,
+      "other": 49,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "17,2,22|18,2,22",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "17,2,31|18,2,31",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "38,2,39|38,2,40",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "26,2,48|27,2,48",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "26,2,55|27,2,55",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:bakery:snow:small:05",
+      "foundations": 850,
+      "oak": 2534,
+      "deckWall": 222,
+      "wallOak": 800,
+      "spans": 628,
+      "other": 34,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "29,2,14|30,2,14",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "29,2,24|30,2,24",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "18,2,30|18,2,31",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "33,2,35|34,2,35",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "assertions": 2430,
+  "scope": "static paired doors and source supports only"
+}
