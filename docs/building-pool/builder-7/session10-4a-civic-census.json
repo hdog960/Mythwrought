@@ -1,0 +1,516 @@
+{
+  "scope": "Actual retained staged civic source constructors and original validator; not effective or accepted.",
+  "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+  "schema": "475a1b07edb2381eb98dd89b5229c0ca9bba5afc",
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-4a/m2-additional.mjs",
+      "blob": "17a3ab83669445d394b32de65ff84046db11871c",
+      "plans": 2,
+      "getter": "allM2Additional"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-chambers-crafts.mjs",
+      "blob": "b55739c8b5e822bf5c6cdce7acd8dbeb1169294b",
+      "plans": 8,
+      "getter": "allM2ChambersCrafts"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+      "blob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c",
+      "plans": 8,
+      "getter": "allM2CivicWorks"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-courtyard-architecture.mjs",
+      "blob": "affdc213f3e59e25aa1ce3b9f0260faa571defe3",
+      "plans": 8,
+      "getter": "allM2Courtyards"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-district-architecture.mjs",
+      "blob": "ae655ce6aac9dc22f391b28970e49c75c9baa792",
+      "plans": 8,
+      "getter": "allM2Districts"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-expansion.mjs",
+      "blob": "07e37a38b87caf4173eb72bda40c824b0e5b104f",
+      "plans": 6,
+      "getter": "allM2Expansion"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-final-civic-guild.mjs",
+      "blob": "a28cb1ccd6eedc177aed43bc0145af45c313096d",
+      "plans": 10,
+      "getter": "allM2FinalCivicGuild"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-frontier-districts.mjs",
+      "blob": "f36c85f657a6a523858249502d5d3d743cab3069",
+      "plans": 8,
+      "getter": "allM2FrontierDistricts"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-guild-civic.mjs",
+      "blob": "860c244bb9909abae79be7be0b4e4a2f86dc8b82",
+      "plans": 8,
+      "getter": "allM2GuildAndCivic"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+      "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca",
+      "plans": 8,
+      "getter": "allM2Next"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+      "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+      "plans": 8,
+      "getter": "allM2Profiles"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-public-works.mjs",
+      "blob": "ab9852cf9b6a908ce83c794257bee7af0f468cbb",
+      "plans": 8,
+      "getter": "allM2PublicWorks"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "plans": 8,
+      "getter": "allM2RegionalCourts"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-regional.mjs",
+      "blob": "0906c749c481533950c037e6da9792362fa73ba8",
+      "plans": 4,
+      "getter": "allM2Regional"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-silhouettes.mjs",
+      "blob": "ee4886e188b0139704dde1ee339ad9c4f61c9a7b",
+      "plans": 8,
+      "getter": "allM2Silhouettes"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+      "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+      "plans": 8,
+      "getter": "allM2Tranche"
+    }
+  ],
+  "delta": [
+    {
+      "id": "r4:civic-hall:desert:medium:02",
+      "category": "civic-hall",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-4a/m2-additional.mjs",
+      "blob": "17a3ab83669445d394b32de65ff84046db11871c",
+      "cells": 1532,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "openings",
+        "spaces",
+        "navigation",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:enchanted-forest:large:03",
+      "category": "civic-hall",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+      "blob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c",
+      "cells": 8082,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:snow:large:04",
+      "category": "civic-hall",
+      "biome": "snow",
+      "size": "large",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+      "blob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c",
+      "cells": 8599,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:snow:small:02",
+      "category": "guildhall",
+      "biome": "snow",
+      "size": "small",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+      "blob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c",
+      "cells": 3710,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:temperate:large:02",
+      "category": "guildhall",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-4a/m2-courtyard-architecture.mjs",
+      "blob": "affdc213f3e59e25aa1ce3b9f0260faa571defe3",
+      "cells": 8925,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:enchanted-forest:small:05",
+      "category": "civic-hall",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-4a/m2-final-civic-guild.mjs",
+      "blob": "a28cb1ccd6eedc177aed43bc0145af45c313096d",
+      "cells": 6061,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:desert:large:05",
+      "category": "civic-hall",
+      "biome": "desert",
+      "size": "large",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-4a/m2-frontier-districts.mjs",
+      "blob": "f36c85f657a6a523858249502d5d3d743cab3069",
+      "cells": 10950,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:snow:large:04",
+      "category": "guildhall",
+      "biome": "snow",
+      "size": "large",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-4a/m2-frontier-districts.mjs",
+      "blob": "f36c85f657a6a523858249502d5d3d743cab3069",
+      "cells": 13405,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:temperate:large:02",
+      "category": "civic-hall",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+      "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca",
+      "cells": 5192,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:temperate:small:04",
+      "category": "civic-hall",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+      "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+      "cells": 2783,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:desert:medium:02",
+      "category": "guildhall",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+      "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+      "cells": 4483,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:mountain:large:02",
+      "category": "guildhall",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+      "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+      "cells": 7562,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:temperate:small:04",
+      "category": "guildhall",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "cells": 4662,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:mountain:small:04",
+      "category": "guildhall",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "cells": 5017,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:guildhall:enchanted-forest:medium:04",
+      "category": "guildhall",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "cells": 7084,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:mountain:medium:03",
+      "category": "civic-hall",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-4a/m2-silhouettes.mjs",
+      "blob": "ee4886e188b0139704dde1ee339ad9c4f61c9a7b",
+      "cells": 3095,
+      "keys": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "unreconciled": 196,
+    "provisional-new-source-producer-pass": 12,
+    "occupied-protected-source": 64,
+    "occupied-inherited-published-source": 82,
+    "provisional-source-physical-scope": 3,
+    "provisional-new-source-schema-pass": 4,
+    "contested-historical-allocation": 2,
+    "occupied-master-source": 9
+  }
+}
