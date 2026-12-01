@@ -9,7 +9,7 @@ export const VEILREACH_FIXED_VOLUME_CAPACITY=Math.floor((VEILREACH_VOLUME_ATLAS_
 export const VEILREACH_FIXED_GPU_BYTES=meshBytes+indexBytes+VEILREACH_FIXED_VOLUME_CAPACITY*VEILREACH_HYBRID_OWNER_BYTES;
 const stagingLimit=2097152;
 const corners=[0,1,2,5];
-function pack(rows,volumes){
+function* pack(rows,volumes,retainedBytes){
   const owners=[],keys=new Set(),volKeys=new Set(volumes.map(v=>v.key));
   if(volKeys.size!==volumes.length||volumes.length>VEILREACH_FIXED_VOLUME_CAPACITY)throw Error('invalid volume owners');
   let count=0;
@@ -18,17 +18,23 @@ function pack(rows,volumes){
     keys.add(r.key);owners.push({key:r.key,first:count,count:r.values.length/9});count+=r.values.length/9;
   }
   if([...volKeys].some(k=>!keys.has(k))||count+volumes.length*36>VEILREACH_VOLUME_TRIANGLE_VERTICES)throw Error('hybrid triangle cap');
+  const payload=count/6*112+volumes.length*VEILREACH_HYBRID_OWNER_BYTES;
+  if(retainedBytes+payload>stagingLimit)throw Error('hybrid staging cap');
   const data=new Uint8Array(count/6*112),floats=new Float32Array(data.buffer),shorts=new Uint16Array(data.buffer);
-  let offset=0;
-  for(const {values:v} of rows)for(let i=0;i<v.length;i+=54)for(const c of corners){
+  let offset=0,quads=0;
+  for(const {values:v} of rows)for(let i=0;i<v.length;i+=54){
+    if(quads++%128===0)yield;
+    for(const c of corners){
     const start=i+c*9,p=offset/4;
-    for(const n of v.slice(start,start+9))if(!Number.isFinite(n))throw Error('nonfinite vertex');
-    floats.set([v[start],v[start+1],v[start+2],v[start+6],v[start+7]],p);
+    for(let j=0;j<9;j++)if(!Number.isFinite(v[start+j]))throw Error('nonfinite vertex');
+    floats[p]=v[start];floats[p+1]=v[start+1];floats[p+2]=v[start+2];floats[p+3]=v[start+6];floats[p+4]=v[start+7];
     for(let k=0;k<3;k++)data[offset+20+k]=Math.round(Math.max(0,Math.min(1,v[start+3+k]))*255);
     shorts[(offset+24)/2]=v[start+8];offset+=28;
+    }
   }
+  yield;
   const volume=volumes.length?packVeilreachVolumeBank(volumes):null;
-  return {owners,keys,volKeys,data,volume,triangleVertices:count+volumes.length*36,bytes:data.byteLength+(volume?.bytes??0)};
+  return {owners,keys,volKeys,data,volume,guards:volumes.map(({key,cx,cz})=>({key,cx,cz})),triangleVertices:count+volumes.length*36,bytes:data.byteLength+(volume?.bytes??0)};
 }
 function sameSet(a,b){return a.size===b.size&&[...a].every(k=>b.has(k));}
 function ranges(owners,masked){
@@ -57,6 +63,7 @@ export function createVeilreachHybridExchange(gl){
     }
   }
   let mesh,index,vao,gpu,current=null,token=null,closed=false,failed=false,updates=0,rollbacks=0,peakCpu=0;
+  let staged=null,packing=false,preparedCount=0;
   const check=(phase)=>{if(gl.isContextLost())throw Error('hybrid context lost: '+phase);const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('hybrid GL '+error+' at '+phase);};
   function cleanup(){
     if(mesh)gl.deleteBuffer(mesh);if(index)gl.deleteBuffer(index);if(vao)gl.deleteVertexArray(vao);gpu?.dispose();
@@ -78,16 +85,44 @@ export function createVeilreachHybridExchange(gl){
     if(bank.volume)gpu.upload(bank.volume);else gpu.clear();
     check('volume upload');
   }
-  function commit(bank,{revision,readRevision,masked=new Set(),protectedOwners=new Set(),editedTiles=new Set(),expectedOwners}){
+  function guard(guards,{revision,readRevision,masked=new Set(),protectedOwners=new Set(),editedTiles=new Set()}){
     if(closed||failed)return {accepted:false,reason:'unavailable'};
-    // A revision token covers world/source/anchor/edit and physical
-    // snapshots; a caller must change it on any relevant mutation.
     if(typeof readRevision!=='function'||readRevision()!==revision)return {accepted:false,reason:'stale'};
-    for(const v of bank.volumes){
-      if(masked.has(v.key)||protectedOwners.has(v.key)||[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,z])=>editedTiles.has((v.cx+x)+','+(v.cz+z))))
-        return {accepted:false,reason:'protected'};
-    }
-    const next=pack(bank.rows,bank.volumes);
+    for(const v of guards)if(masked.has(v.key)||protectedOwners.has(v.key)||[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,z])=>editedTiles.has((v.cx+x)+','+(v.cz+z))))return {accepted:false,reason:'protected'};
+    return null;
+  }
+  // One private packing transaction, no GPU writes. Opaque ticket cannot
+  // be forged or mutate the packed vertex/texture arrays.
+  function* prepare(bank){
+    if(closed||failed||packing||staged)throw Error('hybrid preparation unavailable');
+    packing=true;
+    try{
+      const next=yield* pack(bank.rows,bank.volumes,current?.bytes??0);
+      if(closed||failed)throw Error('hybrid preparation canceled');
+      const ticket=Object.freeze({bytes:next.bytes});
+      staged={ticket,next};preparedCount++;
+      peakCpu=Math.max(peakCpu,(current?.bytes??0)+next.bytes);
+      return ticket;
+    }finally{packing=false;}
+  }
+  function discardPrepared(ticket){
+    if(staged&&staged.ticket===ticket){staged=null;return true;}
+    return false;
+  }
+  function commitPrepared(ticket,options){
+    if(!staged||staged.ticket!==ticket)return {accepted:false,reason:'not-prepared'};
+    const next=staged.next;staged=null;
+    const denied=guard(next.guards,options);if(denied)return denied;
+    return commitPacked(next,options);
+  }
+  function commit(bank,options){
+    const denied=guard(bank.volumes,options);if(denied)return denied;
+    if(packing||staged)return {accepted:false,reason:'preparation-busy'};
+    const iter=pack(bank.rows,bank.volumes,current?.bytes??0);let result;
+    do{result=iter.next();}while(!result.done);
+    return commitPacked(result.value,options);
+  }
+  function commitPacked(next,{revision,readRevision,expectedOwners}){
     if(!(expectedOwners instanceof Set)||!sameSet(expectedOwners,next.keys))return {accepted:false,reason:'owner-set'};
     const staged=(current?.bytes??0)+next.bytes;
     if(staged>stagingLimit)return {accepted:false,reason:'staging-cap'};
@@ -118,6 +153,6 @@ export function createVeilreachHybridExchange(gl){
       return {drawn:true,meshRanges:meshRanges.length,volume};
     });check('draw state restore');return result;
   }
-  return {commit,draw,stats:()=>({updates,rollbacks,failed,peakCpu,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
-    dispose(){if(closed)return;closed=true;current=null;token=null;cleanup();}};
+  return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
+    dispose(){if(closed)return;closed=true;current=null;staged=null;token=null;cleanup();}};
 }
