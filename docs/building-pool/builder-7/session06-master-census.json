@@ -1,0 +1,99 @@
+{
+  "scope": "Master S58 exact source compiler and selected owned plans instantiated with original validator; original source identity, not effective descendant or acceptance claim. No other owner edits.",
+  "auth": {
+    "schema": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "compiler": "4a3bddd06d4d8d91f65279649c7545661c81729d"
+  },
+  "mods": [
+    {
+      "name": "session6-institutions",
+      "sha": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+      "plans": 3,
+      "matched": 0
+    },
+    {
+      "name": "session7-schools",
+      "sha": "52e95f8abfdb9743a98e4818cdd71c469704ab6b",
+      "plans": 3,
+      "matched": 0
+    },
+    {
+      "name": "session8-schools",
+      "sha": "49fa9b7c6244e9d8cf11f1b979d2ebd658c64761",
+      "plans": 3,
+      "matched": 1
+    },
+    {
+      "name": "session9-research",
+      "sha": "5b96c9e0d836fcf6c511d05aa5f2e851bb31968d",
+      "plans": 3,
+      "matched": 2
+    },
+    {
+      "name": "session10-research",
+      "sha": "92d981ef8d9f0bd39953f90fc11b574770079741",
+      "plans": 3,
+      "matched": 0
+    },
+    {
+      "name": "session11-arcane",
+      "sha": "b167cff1a5392518cac4fc5ad58048f511497731",
+      "plans": 3,
+      "matched": 2
+    },
+    {
+      "name": "session12-arcane",
+      "sha": "35f764f45cc8e1a21df237afab3bf77c8d53cd2e",
+      "plans": 3,
+      "matched": 0
+    },
+    {
+      "name": "session13-arcane",
+      "sha": "d127d44a466f3dc387e4a574d4dd16f73e62ce53",
+      "plans": 3,
+      "matched": 0
+    }
+  ],
+  "entries": [
+    {
+      "id": "r4:schoolhouse:enchanted-forest:small:01",
+      "cells": 3733,
+      "source": "src/building-pool/master-builder/session8-schools.mjs",
+      "blob": "49fa9b7c6244e9d8cf11f1b979d2ebd658c64761"
+    },
+    {
+      "id": "r4:magical-research-institute:desert:small:03",
+      "cells": 6306,
+      "source": "src/building-pool/master-builder/session9-research.mjs",
+      "blob": "5b96c9e0d836fcf6c511d05aa5f2e851bb31968d"
+    },
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:large:03",
+      "cells": 17924,
+      "source": "src/building-pool/master-builder/session9-research.mjs",
+      "blob": "5b96c9e0d836fcf6c511d05aa5f2e851bb31968d"
+    },
+    {
+      "id": "r4:arcane-academy:temperate:medium:03",
+      "cells": 11295,
+      "source": "src/building-pool/master-builder/session11-arcane.mjs",
+      "blob": "b167cff1a5392518cac4fc5ad58048f511497731"
+    },
+    {
+      "id": "r4:arcane-academy:desert:small:03",
+      "cells": 5119,
+      "source": "src/building-pool/master-builder/session11-arcane.mjs",
+      "blob": "b167cff1a5392518cac4fc5ad58048f511497731"
+    }
+  ],
+  "stats": {
+    "unreconciled": 285,
+    "provisional-new-source-producer-pass": 6,
+    "occupied-protected-source": 58,
+    "scoped-published-vacancy-candidate": 8,
+    "occupied-inherited-published-source": 3,
+    "provisional-source-physical-scope": 3,
+    "provisional-new-source-schema-pass": 4,
+    "occupied-master-source": 5
+  }
+}
