@@ -1,0 +1,143 @@
+{
+  "scope": "fresh scoped published-source vacancy reconciliation; protected source freeze and current deltas; no unpublished guarantee",
+  "reservation": 7326601035,
+  "auth": {
+    "compiler": "a9fc448af970ff16a118bc58e8604e7837d17c16",
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "ledger": "b8b9e12d6f39e623ae749834bfbf4f1d01c1d104",
+    "prior": "bd6fe469892f74e4c43a631a706730a34bd86477",
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "partner": "86a34e9a1b427e5b8c5f012b21835a31ae4b235e"
+  },
+  "visibleComments": 582,
+  "conflicts": [
+    {
+      "id": "r1:bathhouse:temperate:medium:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:large:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:bathhouse:mountain:medium:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:farm-barn:mountain:large:002",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:medium:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:large:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:fishing-lodge:mountain:medium:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:greenhouse:snow:large:004",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:harbor-office:temperate:medium:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:harbor-office:enchanted-forest:large:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:lighthouse:temperate:small:004",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:lighthouse:snow:large:004",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:medium:004",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:stable:temperate:medium:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:stable:desert:large:001",
+      "source": false,
+      "claims": []
+    },
+    {
+      "id": "r1:stable:snow:medium:005",
+      "source": false,
+      "claims": []
+    }
+  ],
+  "report": [
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "title": "Saltreed Split-Quay Chart Office",
+      "placements": 3294,
+      "walk": 594,
+      "rooms": 5,
+      "portals": 5,
+      "windows": 19,
+      "foundations": 784,
+      "groundedPostCells": 45,
+      "explicitChecks": 1378,
+      "schema": true
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "title": "Dunebridle Long-Spine Stable",
+      "placements": 3596,
+      "walk": 648,
+      "rooms": 5,
+      "portals": 5,
+      "windows": 23,
+      "foundations": 856,
+      "groundedPostCells": 55,
+      "explicitChecks": 1504,
+      "schema": true
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "harbor-office/desert/small": 1,
+      "stable/desert/small": 1
+    }
+  }
+}
