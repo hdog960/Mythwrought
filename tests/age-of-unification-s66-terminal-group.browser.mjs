@@ -14,7 +14,7 @@ export async function run(){
  const scope={worldId:'s66-'+crypto.randomUUID(),profileId:'fixture',generation:'g1'},actorId='player',sourceCommit='bc4ea6c08165b57905e3b8d6a3943208039fb46a',species=['goblin','skeleton'];
  const world={revision:()=>1,volume:p=>p[1]<1?'solid':'clear',grounded:p=>Math.abs(p[1]-1)<.08,residentAt:()=>true,lineOfSight:()=>true,environment:()=>({hazard:false,biome:'cave',light:.25,dayPhase:'night',objects:[],climbable:false}),medium:()=> 'air'};
  const seed=new MobEngine(world,66),pet=seed.spawn('glownewt',[10,1,1]),goblin=seed.spawn('goblin',[0,1,0]),skeleton=seed.spawn('skeleton',[4,1,0]);
- seed.damage(goblin,22);seed.damage(skeleton,16);const mobs=[seed.get(goblin),seed.get(skeleton)];
+ seed.damage(goblin,seed.get(goblin).health-8);seed.damage(skeleton,seed.get(skeleton).health-8);const mobs=[seed.get(goblin),seed.get(skeleton)];eq(mobs.map(m=>m.health),[8,8]);
  const roster=serializeRoster({engine:seed,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});seed.dispose();
  const inventory={revision:0,stock:Object.fromEntries(known.map(k=>[k,0])),capacity:Object.fromEntries(known.map(k=>[k,100]))};
  const initialState=JSON.stringify({roster:null,simulationContinuity:null,ownedContinuity:null,health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0},healthPending:null,adventure:{pendingTrade:null},divinityPending:null,inventory,protected:7});
