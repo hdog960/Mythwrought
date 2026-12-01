@@ -6,6 +6,8 @@ import {runtimeSectionBounds,runtimeMeshKey} from '../world-height.mjs';
 
 export const VEILREACH_VOLUME_MAX_OWNERS=64;
 export const VEILREACH_VOLUME_OWNER_BYTES=2048+64+16;
+export const VEILREACH_VOLUME_RETAINED_RECTS=64;
+export const VEILREACH_HYBRID_OWNER_BYTES=VEILREACH_VOLUME_OWNER_BYTES+VEILREACH_VOLUME_RETAINED_RECTS*4;
 export const VEILREACH_VOLUME_ATLAS_BYTES=884736;
 export const VEILREACH_VOLUME_TRIANGLE_VERTICES=36864;
 export const VEILREACH_VOLUME_PROXY_VERTICES=36;
@@ -49,6 +51,22 @@ export function veilreachVolumeMaterial(volume,x,y,z){
   return volume.materials[veilreachVolumeSlot(volume,x,y,z)];
 }
 
+// Whole crossing quads stay in the conventional mesh, so their original
+// rasterization and vertex attributes are not changed by collar splitting.
+// The volume relinquishes only these oriented interior face rectangles.
+// Four bytes encode direction, local plane and two packed intervals.
+export function veilreachVolumeFaceRetained(volume,cell,axis,positive){
+  const rects=volume.retainedRects;if(!rects)return false;
+  const u=axis===0?1:0,w=axis===2?1:2,plane=cell[axis]+Number(positive);
+  for(let i=0;i<rects.length;i+=4){
+    const direction=rects[i];if(!direction)break;
+    if(direction!==1+axis*2+Number(positive)||rects[i+1]!==plane)continue;
+    const a=rects[i+2],b=rects[i+3];
+    if(cell[u]>=(a&15)&&cell[u]<(a>>4)&&cell[w]>=(b&15)&&cell[w]<(b>>4))return true;
+  }
+  return false;
+}
+
 // Exact ray-box entry followed by grid traversal. Coordinates are relative
 // to the section. Simultaneous boundary crossings advance all tied axes.
 export function traceVeilreachVolume(volume,eye,direction){
@@ -72,7 +90,7 @@ export function traceVeilreachVolume(volume,eye,direction){
     if(cell.some(n=>n<0||n>=16)||t>=exit)return null;
     const slot=veilreachVolumeSlot(volume,...cell);
     const plane=cell[axis]+Number(step[axis]<0),top=axis===1?volume.patchTop:15;
-    if(slot&&(!volume.patchTop||!priorSolid&&t>0&&plane>1&&plane<top))return {t,cell:cell.map((n,i)=>n+volume.origin[i]),axis,positive:step[axis]<0,slot,material:volume.materials[slot]};
+    if(slot&&(!volume.patchTop||!priorSolid&&t>0&&plane>1&&plane<top&&!veilreachVolumeFaceRetained(volume,cell,axis,step[axis]<0)))return {t,cell:cell.map((n,i)=>n+volume.origin[i]),axis,positive:step[axis]<0,slot,material:volume.materials[slot]};
     priorSolid=Boolean(slot);
     const nt=Math.min(...next);if(!Number.isFinite(nt)||nt>=exit)return null;
     axis=next.findIndex(n=>Math.abs(n-nt)<=1e-8);
@@ -106,13 +124,17 @@ export function planVeilreachVolumeBank(candidates,{atlasBytes,triangleVertices,
 
 export function packVeilreachVolumeBank(entries){
   if(!entries.length||entries.length>VEILREACH_VOLUME_MAX_OWNERS)throw Error('invalid native volume bank size');
-  const count=entries.length,cells=new Uint8Array(2048*count),colors=new Uint8Array(64*count),origins=new Int32Array(4*count),keys=new Set();
+  const count=entries.length,hybrid=entries.some(e=>e.retainedRects),paletteWidth=hybrid?16+VEILREACH_VOLUME_RETAINED_RECTS:16;
+  const cells=new Uint8Array(2048*count),colors=new Uint8Array(paletteWidth*4*count),origins=new Int32Array(4*count),keys=new Set();
   for(const [i,e] of entries.entries()){
     if(keys.has(e.key)||e.cells.length!==2048||e.colors.length!==64||e.origin.length!==3||
       !e.origin.every(n=>Number.isInteger(n)&&n>=-2147483648&&n<=2147483631))throw Error('invalid volume owner');
-    keys.add(e.key);cells.set(e.cells,i*2048);colors.set(e.colors,i*64);origins.set([...e.origin,e.patchTop??0],i*4);
+    if(hybrid&&(!e.patchTop||!(e.retainedRects instanceof Uint8Array)||e.retainedRects.length!==VEILREACH_VOLUME_RETAINED_RECTS*4))throw Error('invalid hybrid rectangle bank');
+    keys.add(e.key);cells.set(e.cells,i*2048);colors.set(e.colors,i*paletteWidth*4);
+    if(hybrid)colors.set(e.retainedRects,i*paletteWidth*4+64);
+    origins.set([...e.origin,e.patchTop??0],i*4);
   }
-  return {count,cells,colors,origins,keys:[...keys],bytes:cells.byteLength+colors.byteLength+origins.byteLength};
+  return {count,cells,colors,origins,paletteWidth,keys:[...keys],bytes:cells.byteLength+colors.byteLength+origins.byteLength};
 }
 
 export const VEILREACH_VOLUME_VERTEX_SHADER=`#version 300 es
@@ -171,6 +193,17 @@ uint cellAt(ivec3 c){
   uint word=texelFetch(uCells,ivec3(packedIndex%16,packedIndex/16,vLayer),0).r;
   return (word>>uint((i%2)*4))&15u;
 }
+bool retainedFace(ivec3 c,int axis,bool positive){
+  if(textureSize(uColors,0).x==16)return false;
+  int u=axis==0?1:0,w=axis==2?1:2;
+  int plane=c[axis]+int(positive),direction=1+axis*2+int(positive);
+  for(int i=0;i<64;i++){
+    ivec4 r=ivec4(floor(texelFetch(uColors,ivec3(16+i,0,vLayer),0)*255.+.5));
+    if(r.x==0)break;
+    if(r.x==direction&&r.y==plane&&c[u]>=(r.z&15)&&c[u]<(r.z>>4)&&c[w]>=(r.w&15)&&c[w]<(r.w>>4))return true;
+  }
+  return false;
+}
 void main(){
   // A single ray at the pixel center, independent of proxy triangle
   // interpolation and raster subpixel quantization. Perspective VP rows
@@ -208,7 +241,7 @@ void main(){
     if(any(lessThan(c,ivec3(0)))||any(greaterThanEqual(c,ivec3(16)))||t>=leave)discard;
     uint slot=cellAt(c);
     int plane=c[axis]+int(stepDir[axis]<0),top=axis==1?vPatchTop:15;
-    if(slot!=0u&&(vPatchTop==0||(!priorSolid&&t>0.&&plane>1&&plane<top))){
+    if(slot!=0u&&(vPatchTop==0||(!priorSolid&&t>0.&&plane>1&&plane<top&&!retainedFace(c,axis,stepDir[axis]<0)))){
       vec3 p=uEye+d*t;
       p[axis]=float(vOrigin[axis]+plane);
       vec4 clip=uVP*vec4(p,1.);
@@ -255,8 +288,10 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
   let keys=[];
   const destroy=list=>{for(const t of list)gl.deleteTexture(t);};
   function upload(bank){
-    if(bank.count<1||bank.count>VEILREACH_VOLUME_MAX_OWNERS||bank.bytes!==bank.count*VEILREACH_VOLUME_OWNER_BYTES||
-      bank.cells.byteLength!==bank.count*2048||bank.colors.byteLength!==bank.count*64||bank.origins.byteLength!==bank.count*16)
+    const width=bank.paletteWidth??16;
+    if(bank.count<1||bank.count>VEILREACH_VOLUME_MAX_OWNERS||![16,16+VEILREACH_VOLUME_RETAINED_RECTS].includes(width)||
+      (fixedCapacity&&width!==16+VEILREACH_VOLUME_RETAINED_RECTS)||bank.bytes!==bank.count*(2048+width*4+16)||
+      bank.cells.byteLength!==bank.count*2048||bank.colors.byteLength!==bank.count*width*4||bank.origins.byteLength!==bank.count*16)
       throw Error('invalid packed volume bank');
     if(fixedCapacity&&bank.count>fixedCapacity)throw Error('fixed volume capacity exceeded');
     const staged=[];
@@ -269,7 +304,7 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     const bind=(i,target)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(target,textures[i]);};
     if(fixedCapacity&&textures.length){
       bind(0,gl.TEXTURE_2D_ARRAY);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,128,bank.count,gl.RED_INTEGER,gl.UNSIGNED_BYTE,bank.cells);
-      bind(1,gl.TEXTURE_2D_ARRAY);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,1,bank.count,gl.RGBA,gl.UNSIGNED_BYTE,bank.colors);
+      bind(1,gl.TEXTURE_2D_ARRAY);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,width,1,bank.count,gl.RGBA,gl.UNSIGNED_BYTE,bank.colors);
       bind(2,gl.TEXTURE_2D);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,bank.count,gl.RGBA_INTEGER,gl.INT,bank.origins);
       if(gl.getError()!==gl.NO_ERROR)throw Error('fixed volume update failed');
       count=bank.count;bytes=bank.bytes;keys=bank.keys.slice();return;
@@ -278,13 +313,13 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     try{
       tex(gl.TEXTURE_2D_ARRAY,0);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.R8UI,16,128,capacity);
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,128,bank.count,gl.RED_INTEGER,gl.UNSIGNED_BYTE,bank.cells);
-      tex(gl.TEXTURE_2D_ARRAY,1);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA8,16,1,capacity);
-      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,16,1,bank.count,gl.RGBA,gl.UNSIGNED_BYTE,bank.colors);
+      tex(gl.TEXTURE_2D_ARRAY,1);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA8,width,1,capacity);
+      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,0,width,1,bank.count,gl.RGBA,gl.UNSIGNED_BYTE,bank.colors);
       tex(gl.TEXTURE_2D,2);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32I,1,capacity);
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,bank.count,gl.RGBA_INTEGER,gl.INT,bank.origins);
       if(gl.getError()!==gl.NO_ERROR)throw Error('native volume texture upload failed');
     }catch(e){destroy(staged);throw e;}
-    destroy(textures);textures=staged;count=bank.count;bytes=bank.bytes;allocated=capacity*VEILREACH_VOLUME_OWNER_BYTES;keys=bank.keys.slice();
+    destroy(textures);textures=staged;count=bank.count;bytes=bank.bytes;allocated=capacity*(2048+width*4+16);keys=bank.keys.slice();
   }
   function draw(vp,eye,debug=0,masked=new Set()){
     if(!count)return;
