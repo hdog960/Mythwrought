@@ -117,7 +117,11 @@ function appearanceCells(row){
       const det=(q[u]-p[u])*(r[w]-p[w])-(q[w]-p[w])*(r[u]-p[u]);
       const aa=((a-p[u])*(r[w]-p[w])-(b-p[w])*(r[u]-p[u]))/det;
       const bb=((q[u]-p[u])*(b-p[w])-(q[w]-p[w])*(a-p[u]))/det;
-      return v[i+k]+aa*(v[i+9+k]-v[i+k])+bb*(v[i+18+k]-v[i+k]);
+      const value=v[i+k]+aa*(v[i+9+k]-v[i+k])+bb*(v[i+18+k]-v[i+k]);
+      // Canonical UV is integral/half-integral here. Normalize only floating
+      // arithmetic noise in the independent barycentric reconstruction.
+      assert.ok(Math.abs(value*2-Math.round(value*2))<1e-8);
+      return Math.round(value*2)/2;
     };
     for(let a=loU;a<hiU;a++)for(let b=loV;b<hiV;b++){
       const k=[axis,Math.sign(n[axis]),plane,a,b,tag,...color,
