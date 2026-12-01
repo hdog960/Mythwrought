@@ -1,0 +1,158 @@
+{
+  "base": "7272c6f4b7f97ce3abca5eb58c1f86519270329f",
+  "sourceBlobs": {
+    "docs/building-pool/builder-4/OWNERSHIP_LEDGER.json": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+    "docs/building-pool/builder-b-hearths/HB6_SESSION49_OLDER_SERVICE_EVIDENCE.json": "12a6c9a682ec2e375aea448a8165b3d3377bb12e",
+    "docs/building-pool/builder-b-hearths/HB6_SESSION51_OLDER_SERVICE_EVIDENCE.json": "6687699f2baec1c61777b72d7dfc660b84458630",
+    "docs/building-pool/builder-b-hearths/HB6_SESSION52_OLDER_SERVICE_EVIDENCE.json": "9f1a61a25fbaaf97b9bb460be722fc9521eace66",
+    "docs/building-pool/builder-b-hearths/HB6_SESSION52_LINEAGE_RECONCILIATION.json": "51497a9a80fa98a4d9582e97d8336e86d559c6fd",
+    "docs/building-pool/builder-3/S01_EVIDENCE.json": "8519e1d82aef6b80caddd5ba79254070cb7e4029"
+  },
+  "rows": [
+    {
+      "id": "r1:stable:enchanted-forest:small:003",
+      "owner": 3,
+      "source": "S49",
+      "before": 51,
+      "after": 0,
+      "blob": "12a6c9a682ec2e375aea448a8165b3d3377bb12e"
+    },
+    {
+      "id": "r1:lighthouse:mountain:small:002",
+      "owner": 3,
+      "source": "S49",
+      "before": 68,
+      "after": 0,
+      "blob": "12a6c9a682ec2e375aea448a8165b3d3377bb12e"
+    },
+    {
+      "id": "r1:farm-barn:mountain:small:002",
+      "owner": 3,
+      "source": "S51",
+      "before": 39,
+      "after": 0,
+      "blob": "6687699f2baec1c61777b72d7dfc660b84458630"
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:small:003",
+      "owner": 3,
+      "source": "S51",
+      "before": 27,
+      "after": 0,
+      "blob": "6687699f2baec1c61777b72d7dfc660b84458630"
+    },
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:small:003",
+      "owner": 3,
+      "source": "S51",
+      "before": 77,
+      "after": 0,
+      "blob": "6687699f2baec1c61777b72d7dfc660b84458630"
+    },
+    {
+      "id": "r1:harbor-office:snow:small:004",
+      "owner": 4,
+      "source": "S51",
+      "before": 37,
+      "after": 0,
+      "blob": "6687699f2baec1c61777b72d7dfc660b84458630"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:small:003",
+      "owner": 4,
+      "source": "S52",
+      "before": 395,
+      "after": 10,
+      "blob": "9f1a61a25fbaaf97b9bb460be722fc9521eace66"
+    },
+    {
+      "id": "r1:stable:desert:small:005",
+      "owner": 3,
+      "source": "S52",
+      "before": 418,
+      "after": 11,
+      "blob": "9f1a61a25fbaaf97b9bb460be722fc9521eace66"
+    },
+    {
+      "id": "r1:farm-barn:snow:medium:003",
+      "owner": 4,
+      "source": "S52",
+      "before": 944,
+      "after": 137,
+      "blob": "9f1a61a25fbaaf97b9bb460be722fc9521eace66"
+    },
+    {
+      "id": "r1:harbor-office:desert:medium:004",
+      "owner": 4,
+      "source": "S52",
+      "before": 841,
+      "after": 101,
+      "blob": "9f1a61a25fbaaf97b9bb460be722fc9521eace66"
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:small:003",
+      "owner": 4,
+      "source": "S52",
+      "before": 419,
+      "after": 8,
+      "blob": "9f1a61a25fbaaf97b9bb460be722fc9521eace66"
+    },
+    {
+      "id": "r1:bathhouse:snow:small:004",
+      "owner": 4,
+      "source": "S52",
+      "before": 274,
+      "after": 1,
+      "blob": "9f1a61a25fbaaf97b9bb460be722fc9521eace66"
+    }
+  ],
+  "closedS52B4": [
+    {
+      "id": "r1:greenhouse:enchanted-forest:small:003",
+      "prior": 10,
+      "current": 0,
+      "closure": "S01/S02 checkpoint7326792798"
+    },
+    {
+      "id": "r1:farm-barn:snow:medium:003",
+      "prior": 137,
+      "current": 0,
+      "closure": "S01/S02 checkpoint7326792798"
+    },
+    {
+      "id": "r1:harbor-office:desert:medium:004",
+      "prior": 101,
+      "current": 0,
+      "closure": "S01/S02 checkpoint7326792798"
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:small:003",
+      "prior": 8,
+      "current": 0,
+      "closure": "S01/S02 checkpoint7326792798"
+    },
+    {
+      "id": "r1:bathhouse:snow:small:004",
+      "prior": 1,
+      "current": 0,
+      "closure": "S01/S02 checkpoint7326792798"
+    }
+  ],
+  "newlyClassified": [
+    {
+      "id": "r1:harbor-office:snow:small:004",
+      "owner": 4,
+      "status": "inherited-provisional",
+      "bearing": "S51 scoped closure37→0"
+    }
+  ],
+  "partnerHead": "65fe630d918d4a3679678f40981bc8c3c0c70320",
+  "aggregate": {
+    "S52PairWideResidual": 2438,
+    "S52SixScoped": 268,
+    "otherUnattributedPairWideResidual": 2170,
+    "knownB4ScopedS01S02Resolved": 257,
+    "partnerS52ScopedResidual": 11
+  },
+  "note": "Routes twelve exact published older service lineage IDs across B3/B4 from ownership ledger; all prior zero closures reused without credit. Pair-wide remaining 2170 outside S52 six identities is not assigned to either successor without exact current lineage reconstruction. No new physical service repairs in S03."
+}
