@@ -1,0 +1,316 @@
+{
+  "base": "ddf916fcf3a2a3a961ac610c45486811403334bb",
+  "scope": "Actual pinned modules; exact proposed source and tests transformed to V8 with JSON equality assertion shim; no native Node/browser/live/load/dynamic sweep qualification. Prior S08 evidence not recredited.",
+  "producerRows": [
+    [
+      "r2:potion-shop:mountain:large:04",
+      2852,
+      19964,
+      21,
+      2,
+      5,
+      3947768,
+      72804,
+      620460,
+      20,
+      180
+    ],
+    [
+      "r2:bank:mountain:medium:01",
+      2004,
+      14028,
+      20,
+      1,
+      4,
+      2393479,
+      53248,
+      353280,
+      16,
+      144
+    ]
+  ],
+  "producerAssertions": 7468194,
+  "bearingAssertions": 22104,
+  "bearing": [
+    {
+      "id": "r2:potion-shop:mountain:large:04",
+      "before": 798,
+      "after": 0,
+      "addedCells": 140,
+      "upperDoor": 1240920,
+      "pairUpper": 1440,
+      "persistence": 6,
+      "selectedClearance": 80780,
+      "walk": 2463
+    },
+    {
+      "id": "r2:bank:mountain:medium:01",
+      "before": 516,
+      "after": 0,
+      "addedCells": 92,
+      "upperDoor": 706560,
+      "pairUpper": 1152,
+      "persistence": 4,
+      "selectedClearance": 44620,
+      "walk": 1723
+    }
+  ],
+  "plans": {
+    "r2:potion-shop:mountain:large:04": [
+      [
+        46,
+        16
+      ],
+      [
+        68,
+        45
+      ],
+      [
+        69,
+        55
+      ],
+      [
+        19,
+        18
+      ],
+      [
+        39,
+        36
+      ],
+      [
+        39,
+        44
+      ],
+      [
+        26,
+        18
+      ],
+      [
+        27,
+        37
+      ],
+      [
+        28,
+        45
+      ],
+      [
+        73,
+        48
+      ],
+      [
+        63,
+        51
+      ],
+      [
+        42,
+        17
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        47,
+        21
+      ],
+      [
+        48,
+        34
+      ],
+      [
+        48,
+        44
+      ],
+      [
+        67,
+        58
+      ],
+      [
+        67,
+        41
+      ],
+      [
+        48,
+        12
+      ],
+      [
+        73,
+        57
+      ],
+      [
+        73,
+        40
+      ],
+      [
+        22,
+        18
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        40,
+        9
+      ],
+      [
+        52,
+        37
+      ],
+      [
+        51,
+        14
+      ],
+      [
+        38,
+        46
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        63,
+        39
+      ],
+      [
+        28,
+        17
+      ],
+      [
+        40,
+        18
+      ],
+      [
+        25,
+        37
+      ],
+      [
+        43,
+        42
+      ],
+      [
+        63,
+        55
+      ]
+    ],
+    "r2:bank:mountain:medium:01": [
+      [
+        31,
+        16
+      ],
+      [
+        16,
+        37
+      ],
+      [
+        41,
+        36
+      ],
+      [
+        41,
+        46
+      ],
+      [
+        38,
+        16
+      ],
+      [
+        25,
+        17
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        34,
+        47
+      ],
+      [
+        12,
+        38
+      ],
+      [
+        32,
+        21
+      ],
+      [
+        46,
+        47
+      ],
+      [
+        48,
+        33
+      ],
+      [
+        19,
+        37
+      ],
+      [
+        31,
+        12
+      ],
+      [
+        40,
+        16
+      ],
+      [
+        23,
+        16
+      ],
+      [
+        17,
+        40
+      ],
+      [
+        11,
+        31
+      ],
+      [
+        40,
+        17
+      ],
+      [
+        22,
+        16
+      ],
+      [
+        38,
+        28
+      ],
+      [
+        31,
+        33
+      ],
+      [
+        38,
+        44
+      ]
+    ]
+  },
+  "sourceBlobs": {
+    "tests/builder-4-session08-bearing.test.mjs": "8b7f22630b7c97d0a7a8706599fe0a08aeb38a6d",
+    "tests/builder-4-session08-producers.test.mjs": "e364d7837f84bd3db5b7dcb5f5356b2542aebf00",
+    "src/building-pool/builder-4/session08-commerce-bearing.mjs": "32dfb441e4afb864211dc3bee331bbd76a57fe89",
+    "src/building-pool/builder-4/session08-commerce.mjs": "9d93dc8dddfa31429a7429bcd79a30c207492bc9",
+    "src/building-pool/builder-4/session07-commerce.mjs": "8f89da8d6885f6d79726d612cdd43c0435194d78",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/building-pool/builder-b-hearths/session45-commerce.mjs": "6d0dbceda902d82038955bd38d160cba23c30c43",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+  }
+}
