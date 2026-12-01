@@ -263,7 +263,7 @@ export function createVeilreachVolumeGpu(gl){
       gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(target,textures[i]);
     }
     gl.uniform1i(u.uCells,0);gl.uniform1i(u.uColors,1);gl.uniform1i(u.uOrigins,2);
-    gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4fv(u.uViewport,gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);
+    gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4f(u.uViewport,...gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);
     gl.drawArraysInstanced(gl.TRIANGLES,0,36,count);
   }
   return {upload,draw,stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){destroy(textures);textures=[];count=bytes=0;gl.deleteProgram(program);}};
