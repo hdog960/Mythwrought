@@ -6,7 +6,7 @@ import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mj
 import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachCompactRow,veilreachEdgeFaces,veilreachRootContacts,
   veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes,
   encodeVeilreachContour,decodeVeilreachContour,prepareFocusedAtlas,veilreachDetailFocus,
-  veilreachDetailRefresh,veilreachVisibleNative,veilreachCliffFidelity,VEILREACH_CONTOUR_CACHE_MAX_BYTES} from '../src/veilreach/distance.mjs';
+  veilreachDetailRefresh,veilreachVisibleNative,veilreachCliffFidelity,veilreachCliffPatch,veilreachSectionShell,VEILREACH_CONTOUR_CACHE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
 const verts=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
@@ -163,7 +163,7 @@ function patchFace(key,patch,strict=false){
     a>=patch.lo[u]&&a<patch.hi[u]&&b>=patch.lo[w]&&b<patch.hi[w];
 }
 function checkSection(terrain,old,next){
-  const patch=sectionPatch(next),a=appearanceCells(old),b=appearanceCells(next);
+  const patch=next.nativeCliffPatch??sectionPatch(next),a=appearanceCells(old),b=appearanceCells(next);
   // All old material/UV/geometry outside the six-sided patch is exact,
   // including every external section seam and all vegetation.
   const protectedFace=k=>[516,530].includes(Number(k.split('|')[5]))||!patchFace(k,patch);
@@ -327,8 +327,12 @@ test('masked owner budget is redirected to exact native cliff sections including
     for(const row of changed){
       assert.ok(!masked.has(row.key));
       const old=byKey.get(row.key),before=veilreachCliffFidelity(terrain,old),after=veilreachCliffFidelity(terrain,row);
-      assert.ok(before.error>0);assert.equal(after.error,0);
-      assert.equal(row.nativeCliffGain,before.error);
+      assert.ok(before.error>0);
+      if(row.nativeCliffPatch){
+        assert.equal(veilreachCliffFidelity(terrain,row,row.nativeCliffPatch).error,0);
+        assert.ok(after.missing<=before.missing&&after.phantom<=before.phantom&&after.duplicate<=before.duplicate);
+      }else assert.equal(after.error,0);
+      assert.equal(row.nativeCliffGain,before.error-after.error);
       const c=checkSection(terrain,old,row);
       totalFaces+=c.faces;totalProtected+=c.protectedFaces;totalGain+=row.nativeCliffGain;admitted++;
       const oldTile=base.filter(r=>r.cx===row.cx&&r.cz===row.cz);
@@ -360,4 +364,53 @@ test('masked owner budget is redirected to exact native cliff sections including
   }
   assert.ok(admitted>=7&&totalGain>=2370&&totalFaces>0&&totalProtected>0);
   console.log(JSON.stringify({admitted,totalGain,totalFaces,totalProtected}));
+});
+
+test('budget-refused full cliff becomes an exact smaller source prism without changing surrounding appearance',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2),anchor=[40,24,120],focus={x:40,z:24,feet:120};
+  const [x,z,feet]=anchor,mask=new Set(['sky:2,1,6','sky:1,1,6','sky:2,0,6','sky:2,2,6']);
+  let cache;finish(prepareAtlas(terrain,x,z,undefined,feet,{},()=>focus,c=>cache=c));
+  assert.ok(cache);
+  const bytes=new Uint8Array(cache.data).slice(),base=finish(decodeVeilreachContour(cache)),stats={};
+  const next=finish(prepareFocusedAtlas(terrain,x,z,undefined,feet,stats,cache,()=>({...focus,masked:mask})));
+  const byKey=new Map(base.map(r=>[r.key,r])),after=new Map(next.map(r=>[r.key,r]));
+  assert.equal(after.size,byKey.size);
+  for(const k of byKey.keys())assert.ok(after.has(k));
+  for(const k of mask)assert.deepEqual(after.get(k),byKey.get(k));
+  const key='sky:1,1,4',row=after.get(key),old=byKey.get(key);
+  assert.ok(row?.nativeCliffPatch);
+  assert.deepEqual(row.nativeCliffPatch,veilreachCliffPatch(terrain,old,focus));
+  const previous=base.filter(r=>r.cx===old.cx&&r.cz===old.cz);
+  // The available budget for the smaller transaction is strictly below the
+  // full section's cost. Reconstruct the exact smaller result independently.
+  const limit=row.values.length/9;
+  assert.equal(finish(veilreachSectionShell(terrain,old.cx,old.cz,previous,old.section,limit)),null);
+  const again=finish(veilreachSectionShell(terrain,old.cx,old.cz,previous,old.section,36864,row.nativeCliffPatch));
+  assert.ok(again);assert.deepEqual(again.values,row.values);
+  assert.equal(finish(veilreachSectionShell(terrain,old.cx,old.cz,previous,old.section,36864,{lo:[old.cx*16,85,17],hi:[28,99,31]})),null);
+  const proof=checkSection(terrain,old,row);
+  assert.ok(proof.faces>0&&proof.protectedFaces>0&&proof.sourceCells>0);
+  assert.equal(veilreachCliffFidelity(terrain,row,row.nativeCliffPatch).error,0);
+  assert.ok(veilreachCliffFidelity(terrain,old,row.nativeCliffPatch).error>0);
+  const native=next.filter(r=>r.nativeSectionShell);
+  assert.ok(native.length>=6&&stats.cliffPatchAccepted>=1&&stats.sectionShellCliffReduction>=1649);
+  assert.ok(native.some(r=>r.nativeCliffPatch)&&stats.cliffPatchGain>=127);
+  for(const k of ['sky:2,1,5','sky:2,0,5','sky:2,2,5','sky:1,2,6','sky:3,0,6'])assert.ok(after.get(k)?.nativeSectionShell,k);
+  for(const r of native){
+    const prior=byKey.get(r.key),b=veilreachCliffFidelity(terrain,prior),a=veilreachCliffFidelity(terrain,r);
+    assert.ok(a.missing<=b.missing&&a.phantom<=b.phantom&&a.duplicate<=b.duplicate);
+    assert.equal(r.nativeCliffGain,b.error-a.error);
+    checkSection(terrain,prior,r);
+    const p=base.filter(q=>q.cx===r.cx&&q.cz===r.cz),n=next.filter(q=>q.cx===r.cx&&q.cz===r.cz);
+    assert.ok(sameMap(veilreachEdgeFaces(p,r.cx,r.cz),veilreachEdgeFaces(n,r.cx,r.cz)));
+    const roots=veilreachRootContacts(terrain,r.cx,r.cz,n);
+    for(const [k,v] of veilreachRootContacts(terrain,r.cx,r.cz,p))assert.ok(roots.has(k)&&(!v||roots.get(k)),k);
+    for(const metric of ['missing','phantom','severe','error']){
+      assert.ok(veilreachTileTopFidelity(terrain,r.cx,r.cz,n)[metric]<=veilreachTileTopFidelity(terrain,r.cx,r.cz,p)[metric]);
+      assert.ok(veilreachTileBottomFidelity(terrain,r.cx,r.cz,n)[metric]<=veilreachTileBottomFidelity(terrain,r.cx,r.cz,p)[metric]);
+    }
+  }
+  assert.ok(verts(next)<=36864&&veilreachAtlasStorageBytes(verts(next))<=884736);
+  assert.deepEqual(new Uint8Array(cache.data),bytes);
+  console.log(JSON.stringify({key,proof,patch:row.nativeCliffPatch,vertices:verts(next),limit,stats}));
 });
