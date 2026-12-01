@@ -101,7 +101,11 @@ try{
         oracle.push(e);hits+=Number(e.rgb[0]!==0);
         if(a.every((n,k)=>n===e.rgb[k]))exact++;
         else if([[-.002,0],[.002,0],[0,-.002],[0,.002],[-.002,-.002],[.002,.002]].some(([dx,dy])=>expected(x+.5+dx,y+.5+dy).rgb.every((n,k)=>n===a[k])))edge++;
-        else {mismatch++;if(errors.length<8)errors.push({x,y,actual:a,expected:e.rgb});}
+        else {mismatch++;if(errors.length<8){
+          const direction=ray(x+.5,y+.5);
+          const hits=entries.map((v,i)=>({layer:i+1,key:v.key,hit:N.traceVeilreachVolume(v,pose.eye,direction)})).filter(h=>h.hit).sort((a,b)=>a.hit.t-b.hit.t);
+          errors.push({x,y,actual:a,expected:e.rgb,hits:hits.slice(0,3)});
+        }}
       }
       // Use the median actual occupied reference depth, so each camera
       // must witness both nearer and farther terrain. The previous fixed
@@ -160,13 +164,14 @@ try{
           return {pixels:read(),meshBytes};
         };
         const reference=frame(true,false),candidate=frame(false,false),referenceDepth=frame(true,true),candidateDepth=frame(false,true);
-        let silhouetteMismatch=0,depthMismatch=0,occupied=0;
+        let silhouetteMismatch=0,depthMismatch=0,occupied=0;const differences=[];
         for(let i=0;i<reference.pixels.length;i+=4){
           occupied+=Number(reference.pixels[i]===255);
-          if(reference.pixels[i]!==candidate.pixels[i])silhouetteMismatch++;
-          if(referenceDepth.pixels[i]!==candidateDepth.pixels[i]||referenceDepth.pixels[i+1]!==candidateDepth.pixels[i+1])depthMismatch++;
+          const silhouette=reference.pixels[i]!==candidate.pixels[i],depthDiff=referenceDepth.pixels[i]!==candidateDepth.pixels[i]||referenceDepth.pixels[i+1]!==candidateDepth.pixels[i+1];
+          if(silhouette)silhouetteMismatch++;if(depthDiff)depthMismatch++;
+          if((silhouette||depthDiff)&&differences.length<24)differences.push({x:i/4%canvas.width,y:Math.floor(i/4/canvas.width),reference:reference.pixels[i],candidate:candidate.pixels[i],referenceDepth:referenceDepth.pixels[i],candidateDepth:candidateDepth.pixels[i],silhouette,depthDiff});
         }
-        combined.push({name:pose.name,occupied,silhouetteMismatch,depthMismatch,meshBytes:candidate.meshBytes});
+        combined.push({name:pose.name,occupied,silhouetteMismatch,depthMismatch,meshBytes:candidate.meshBytes,differences});
       }
       // Real fixed-capacity exchange; direct draw above is the independent
       // reference. No simultaneous second live atlas is allowed in the
@@ -185,7 +190,9 @@ try{
       const fallback={rows,volumes:[]};
       const initial=runtime.commit(fallback,options());
       const before=runtime.stats();
+      if(!initial.accepted)throw Error('first exchange commit: '+JSON.stringify(initial));
       const upgraded=runtime.commit(hybridBank,options());
+      if(!upgraded.accepted)throw Error('hybrid exchange commit: '+JSON.stringify(upgraded));
       const after=runtime.stats();
       const pose=poses[0],cam=camera(pose.eye,pose.target,canvas.width,canvas.height);
       const drawMesh=({ranges,stride})=>{
@@ -212,8 +219,42 @@ try{
       const same=first.pixels.every((n,i)=>n===recovered.pixels[i]);
       const staleDraw=runtime.draw({vp:cam.vp,eye:pose.eye,masked,revision:2,drawMesh,debug:2});
       const restored=runtime.stats();
-      runtime.dispose();
-      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,stateRestored,
+      // Exercise the owner-local frame driver through actual moving-camera
+      // draws while a real source bank is cooperatively prepared. No game
+      // host mounting or change to physical terrain is implied.
+      const R=await import('/src/veilreach/native-volume-runtime.mjs');
+      const driver=R.createVeilreachVolumeRuntime(runtime);
+      let liveMasked=masked;
+      const request=(focus)=>driver.request({terrain,rows,focus,revision,readRevision:()=>revision,readMasked:()=>liveMasked});
+      const firstRequest=request(focus);
+      driver.advance({maxSteps:1,maxMs:4});
+      const replacement=request(focus);
+      let frames=0,missing=0,finished=null,flightErrors=[],drawTimes=[];
+      while(frames<1500){
+        const progress=driver.advance({maxSteps:16,maxMs:4});
+        const phase=Math.min(frames/100,1),eye=[pose.eye[0]+phase*4,pose.eye[1]+Math.sin(phase*Math.PI)*2,pose.eye[2]+phase*3];
+        const flightCam=camera(eye,pose.target,canvas.width,canvas.height);
+        const at=performance.now();clear();
+        const info=driver.draw({vp:flightCam.vp,eye,masked:liveMasked,revision,debug:2,drawMesh:({ranges,stride})=>{
+          gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.useProgram(meshProgram);
+          gl.uniformMatrix4fv(vpLocation,false,flightCam.vp);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,stride,0);
+          for(const r of ranges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_SHORT,r.first*2);
+        }});
+        drawTimes.push(performance.now()-at);
+        if(!info.drawn)missing++;frames++;
+        if(!progress.pending){finished=progress;break;}
+      }
+      const driverStats=driver.stats(),driverGpu=runtime.stats();
+      // A world/edit revision change cancels an in-flight job and prevents
+      // the stale visual bank from drawing. The host must supply new rows.
+      const staleRequest=request(focus);revision++;
+      const canceled=driver.advance({maxSteps:1,maxMs:4});
+      const staleFlight=driver.draw({vp:cam.vp,eye:pose.eye,masked,revision,drawMesh,debug:2});
+      drawTimes.sort((a,b)=>a-b);
+      const flight={firstRequest,replacement,frames,missing,finished,driverStats,driverGpu,staleRequest,canceled,staleFlight,
+        drawCpuP95:drawTimes[Math.floor((drawTimes.length-1)*.95)]};
+      driver.dispose();
+      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,stateRestored,flight,
         directParity:first.pixels.every((n,i)=>n===directFirst[i]),excludedParity:excludedFrame.pixels.every((n,i)=>n===directExcluded[i]),
         first:first.info,excluded:excludedFrame.info,restored,disposed:runtime.stats(),capacity:X.VEILREACH_FIXED_VOLUME_CAPACITY,limit:X.VEILREACH_FIXED_GPU_BYTES};
       // Recreate standalone screenshot resources outside the exchange test.
@@ -253,6 +294,10 @@ try{
     assert.equal(e.rolled.reason,'rolled-back');assert.ok(e.same);assert.ok(e.stateRestored&&e.directParity&&e.excludedParity);assert.equal(e.restored.rollbacks,1);
     assert.equal(e.staleDraw.drawn,false);assert.equal(e.disposed.allocatedBytes,0);
     assert.ok(e.restored.peakCpu<=2097152);
+    const f=e.flight;assert.ok(f.firstRequest.accepted&&f.replacement.accepted&&f.finished?.accepted);
+    assert.equal(f.missing,0);assert.ok(f.frames>1&&f.driverStats.completed===1&&f.driverStats.canceled===1);
+    assert.equal(f.driverStats.last.owners,31);assert.equal(f.driverGpu.allocatedBytes,e.limit);
+    assert.equal(f.canceled.reason,'stale');assert.equal(f.staleFlight.drawn,false);
     assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
   assert.deepEqual(report.disposed,{count:0,bytes:0,triangleVertices:0});
   report.pass=true;
