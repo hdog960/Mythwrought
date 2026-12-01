@@ -1,0 +1,61 @@
+{
+  "execution": "direct JS V8 synthetic fixture; native Node/browser not run",
+  "roofFixture": {
+    "roofTargets": 3,
+    "roles": {
+      "shelter-roof": 3
+    },
+    "directGrounded": 1,
+    "missingBelow": 2,
+    "roofWithoutBelow": 2,
+    "geometricallyConnected": 2,
+    "unanchored": 1,
+    "disconnectedShapes": 0,
+    "maxHops": 1,
+    "directedReachableEdges": 2,
+    "columns": 3,
+    "contactKinds": 4,
+    "unanchoredCoordinates": [
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "disconnectedCoordinates": [],
+    "physicalLoadQualified": false,
+    "sourceUnchanged": true
+  },
+  "floatingFixture": {
+    "roofTargets": 1,
+    "roles": {
+      "annex-roof": 1
+    },
+    "directGrounded": 0,
+    "missingBelow": 1,
+    "roofWithoutBelow": 1,
+    "geometricallyConnected": 0,
+    "unanchored": 1,
+    "disconnectedShapes": 0,
+    "maxHops": 0,
+    "directedReachableEdges": 0,
+    "columns": 1,
+    "contactKinds": 0,
+    "unanchoredCoordinates": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "disconnectedCoordinates": [],
+    "physicalLoadQualified": false,
+    "sourceUnchanged": true
+  },
+  "sourcePins": {
+    "wall": "2d1a31c2c186c459ee8e6aed7ca66eca53b7ca14",
+    "sidecar": "82995f7a85d8af982eefd7063fbc280dd2bcee2e",
+    "watchtower": "7050d2db8228a11913d1d09aff8fc28deea8c54d"
+  },
+  "limitations": "Actual owned wall topology still needs execution; no repair geometry or new original claimed; no physical load certification."
+}
