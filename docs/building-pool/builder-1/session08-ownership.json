@@ -38,7 +38,8 @@
     "S08 retained 4A staging explicit authored ID declarations, batch B; no effective or geometry acceptance.",
     "S08 retained 4A staging A2 state-knowledge waves 2–12 explicit authored IDs; no effective or geometry acceptance.",
     "S08 A2 wave13 retained 4A exact source declarations checked.",
-    "S08 corrected initial 3A logical r3 aliases to actual canonical r3a prefixes via pinned original roster; all 40 ownership tuples unchanged, no duplicate credit. Final two 3A/4A unresolved logical identities instantiated via exact original producers and validators."
+    "S08 corrected initial 3A logical r3 aliases to actual canonical r3a prefixes via pinned original roster; all 40 ownership tuples unchanged, no duplicate credit. Final two 3A/4A unresolved logical identities instantiated via exact original producers and validators.",
+    "S08 four additional exact Master source/validator readbacks; no duplicate occupancy credit or final acceptance."
   ],
   "rows": [
     {
@@ -5279,7 +5280,33 @@
       "effective": null,
       "open": [
         "effective lineage and mandatory physical/visual gates"
-      ]
+      ],
+      "masterReadback": {
+        "id": "r3:barracks:desert:medium:3",
+        "cells": 28925,
+        "modules": 9,
+        "spaces": 7,
+        "navNodes": 14,
+        "navEdges": 13,
+        "fingerprintCounts": {
+          "cells": 28925,
+          "openings": 1,
+          "spaces": 7,
+          "nodes": 14,
+          "edges": 13
+        },
+        "source": {
+          "id": "r3:barracks:desert:medium:3",
+          "type": "barracks",
+          "biome": "desert",
+          "size": "medium",
+          "variant": 3,
+          "title": "Sunveil Six-Court Caravan Garrison",
+          "head": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+          "path": "src/building-pool/master-builder/session20-barracks.mjs",
+          "blob": "a212eafae3a075be67efdc22b6afdf531157db39"
+        }
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -5336,7 +5363,33 @@
       "effective": null,
       "open": [
         "effective lineage and mandatory physical/visual gates"
-      ]
+      ],
+      "masterReadback": {
+        "id": "r3:barracks:snow:large:1",
+        "cells": 53466,
+        "modules": 9,
+        "spaces": 9,
+        "navNodes": 18,
+        "navEdges": 17,
+        "fingerprintCounts": {
+          "cells": 53466,
+          "openings": 1,
+          "spaces": 9,
+          "nodes": 18,
+          "edges": 17
+        },
+        "source": {
+          "id": "r3:barracks:snow:large:1",
+          "type": "barracks",
+          "biome": "snow",
+          "size": "large",
+          "variant": 1,
+          "title": "Whitekeep Eight-Wing Winter Citadel",
+          "head": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+          "path": "src/building-pool/master-builder/session23-barracks.mjs",
+          "blob": "41bc94f91e045bfee6fc4559482ac56f8360f8ff"
+        }
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -5659,7 +5712,33 @@
       "effective": null,
       "open": [
         "effective lineage and mandatory physical/visual gates"
-      ]
+      ],
+      "masterReadback": {
+        "id": "r3:gatehouse:desert:medium:3",
+        "cells": 45468,
+        "modules": 13,
+        "spaces": 12,
+        "navNodes": 47,
+        "navEdges": 46,
+        "fingerprintCounts": {
+          "cells": 45468,
+          "openings": 2,
+          "spaces": 12,
+          "nodes": 47,
+          "edges": 46
+        },
+        "source": {
+          "id": "r3:gatehouse:desert:medium:3",
+          "type": "gatehouse",
+          "biome": "desert",
+          "size": "medium",
+          "variant": 3,
+          "title": "Sunscar Far-Horizon Signal Bastion",
+          "head": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+          "path": "src/building-pool/master-builder/session39-gatehouses.mjs",
+          "blob": "61e8a2a26e58df5e4be1046577a1ea01358ad80a"
+        }
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -5740,7 +5819,33 @@
       "effective": null,
       "open": [
         "effective lineage and mandatory physical/visual gates"
-      ]
+      ],
+      "masterReadback": {
+        "id": "r3:gatehouse:enchanted-forest:medium:1",
+        "cells": 34281,
+        "modules": 11,
+        "spaces": 9,
+        "navNodes": 37,
+        "navEdges": 36,
+        "fingerprintCounts": {
+          "cells": 34281,
+          "openings": 2,
+          "spaces": 9,
+          "nodes": 37,
+          "edges": 36
+        },
+        "source": {
+          "id": "r3:gatehouse:enchanted-forest:medium:1",
+          "type": "gatehouse",
+          "biome": "enchanted-forest",
+          "size": "medium",
+          "variant": 1,
+          "title": "Moonfern Lantern-Bridge Guard Citadel",
+          "head": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+          "path": "src/building-pool/master-builder/session37-gatehouses.mjs",
+          "blob": "860eb6de9600c2a0f082fb70247e68ce763946b9"
+        }
+      }
     },
     {
       "lane": "roadmap-3b",
