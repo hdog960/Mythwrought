@@ -1,0 +1,353 @@
+{
+  "parent": "bd7e15a059a3712a52b2b21eed8b328b663db19f",
+  "scope": "S41 two originals and four independently changed bearing versions vs nine S10–15 effective siblings, final Wintergate; prior cohorts excluded",
+  "execution": "actual transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session41-commerce.mjs": "5277c310927957770812da65a7e7eacfa8e4e9f8",
+    "src/building-pool/builder-c-bastions/session41-bearing-versions.mjs": "34f6883e37a600f0b798a706cd62973d9ca0e275",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-c-bastions/session10-commerce.mjs": "19f63de967f5d32723489f29859f2cf02a0dd7c8",
+    "src/building-pool/builder-c-bastions/session12-commerce.mjs": "ee47b146a9105f3bbed04cf6b4d301e43046328d",
+    "src/building-pool/builder-c-bastions/session14-commerce.mjs": "4644308693090645710e222164221f94d2f894dd",
+    "src/building-pool/builder-c-bastions/session15-commerce.mjs": "ae43ca75b044665d1f9dbd3f138c712462098b3c",
+    "src/building-pool/builder-c-bastions/session13-commerce.mjs": "9730695a0145639d063163b0a0ea092988ac983b",
+    "src/building-pool/builder-c-bastions/session14-roof-support.mjs": "c1e9eb9e017f39bea8a35f94d6107fe2a0f9ff08",
+    "src/building-pool/builder-c-bastions/session17-wintergate.mjs": "fdfacb0701d82d1ee78791c1af6ae8fbca4cd27a",
+    "src/building-pool/builder-c-bastions/session15-roof-support.mjs": "7d501360fc46d93a0b71f7bbbe358e029c839413",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session41-orientation-successor.mjs": "04d914362ccfee1c0b8ec16fb9192586a49a0ad4",
+    "src/building-pool/builder-c-bastions/session16-roof-support.mjs": "813e9e05785b5ea49abcfb59259ec808cd2d793a",
+    "src/building-pool/builder-c-bastions/session38-commerce.mjs": "5c1c34319aafe143cfaf0047486bd7cfc8ddacd1",
+    "src/building-pool/builder-c-bastions/session39-commerce.mjs": "b0ef388f58466915889231496d7c071e6605f6fe"
+  },
+  "comparisons": 54,
+  "maximum": 0.5070325427468284,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:tailor:snow:small:01",
+      "version": "S41 original",
+      "score": 0.40242238143978165
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:market-square:temperate:small:03",
+      "version": "S41 original",
+      "score": 0.379400260756193
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:jeweler:snow:small:01",
+      "version": "S41 original",
+      "score": 0.37266392144440924
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:butcher:temperate:small:03",
+      "version": "S41 original",
+      "score": 0.4527050610820244
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:bookshop:desert:small:02",
+      "version": "S41 original",
+      "score": 0.40481927710843374
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:market-square:snow:large:03",
+      "version": "S41 original",
+      "score": 0.11966889595439097
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:tailor:mountain:small:03",
+      "version": "S41 original",
+      "score": 0.4950064432989691
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:market-square:temperate:medium:02",
+      "version": "S41 original",
+      "score": 0.25387158517487385
+    },
+    {
+      "a": "r2:potion-shop:mountain:small:03",
+      "b": "r2:bookshop:enchanted-forest:medium:03",
+      "version": "S41 original",
+      "score": 0.229490899498813
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:tailor:snow:small:01",
+      "version": "S41 original",
+      "score": 0.3720283609064368
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:market-square:temperate:small:03",
+      "version": "S41 original",
+      "score": 0.4474663612940166
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:jeweler:snow:small:01",
+      "version": "S41 original",
+      "score": 0.3602795727284716
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:butcher:temperate:small:03",
+      "version": "S41 original",
+      "score": 0.4023344114751793
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:bookshop:desert:small:02",
+      "version": "S41 original",
+      "score": 0.43371499517174783
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:market-square:snow:large:03",
+      "version": "S41 original",
+      "score": 0.1853820954835938
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:tailor:mountain:small:03",
+      "version": "S41 original",
+      "score": 0.5070325427468284
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:market-square:temperate:medium:02",
+      "version": "S41 original",
+      "score": 0.2685624012638231
+    },
+    {
+      "a": "r2:pet-shop:temperate:small:03",
+      "b": "r2:bookshop:enchanted-forest:medium:03",
+      "version": "S41 original",
+      "score": 0.35579842137219186
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:tailor:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.17887452670061366
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:market-square:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.17767052767052768
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:jeweler:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.17254926810721755
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:butcher:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.1560152768936983
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:bookshop:desert:small:02",
+      "version": "S41 bearing",
+      "score": 0.1624648107600876
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:market-square:snow:large:03",
+      "version": "S41 bearing",
+      "score": 0.3605790846146929
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:tailor:mountain:small:03",
+      "version": "S41 bearing",
+      "score": 0.1936067927826684
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:market-square:temperate:medium:02",
+      "version": "S41 bearing",
+      "score": 0.37473779692726344
+    },
+    {
+      "a": "r2:bank:temperate:large:01",
+      "b": "r2:bookshop:enchanted-forest:medium:03",
+      "version": "S41 bearing",
+      "score": 0.4016711780628457
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:tailor:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.27726809378185524
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:market-square:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.3177762525737817
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:jeweler:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.26611945134463766
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:butcher:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.3174345913405881
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:bookshop:desert:small:02",
+      "version": "S41 bearing",
+      "score": 0.3249129897833165
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:market-square:snow:large:03",
+      "version": "S41 bearing",
+      "score": 0.20724935732647815
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:tailor:mountain:small:03",
+      "version": "S41 bearing",
+      "score": 0.3626021647890435
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:market-square:temperate:medium:02",
+      "version": "S41 bearing",
+      "score": 0.3551590380139643
+    },
+    {
+      "a": "r2:bank:desert:medium:01",
+      "b": "r2:bookshop:enchanted-forest:medium:03",
+      "version": "S41 bearing",
+      "score": 0.4452078032230704
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:tailor:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.2922830374753452
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:market-square:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.3186624047209245
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:jeweler:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.2788439035806225
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:butcher:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.3116094659893446
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:bookshop:desert:small:02",
+      "version": "S41 bearing",
+      "score": 0.33905109489051094
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:market-square:snow:large:03",
+      "version": "S41 bearing",
+      "score": 0.1857523650237809
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:tailor:mountain:small:03",
+      "version": "S41 bearing",
+      "score": 0.3121518699556667
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:market-square:temperate:medium:02",
+      "version": "S41 bearing",
+      "score": 0.31239669421487604
+    },
+    {
+      "a": "r2:bank:temperate:medium:02",
+      "b": "r2:bookshop:enchanted-forest:medium:03",
+      "version": "S41 bearing",
+      "score": 0.35127266677757446
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:tailor:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.19001904157410346
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:market-square:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.20053560176433521
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:jeweler:snow:small:01",
+      "version": "S41 bearing",
+      "score": 0.20017095345403682
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:butcher:temperate:small:03",
+      "version": "S41 bearing",
+      "score": 0.2020057306590258
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:bookshop:desert:small:02",
+      "version": "S41 bearing",
+      "score": 0.21046475358702432
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:market-square:snow:large:03",
+      "version": "S41 bearing",
+      "score": 0.31168330199141714
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:tailor:mountain:small:03",
+      "version": "S41 bearing",
+      "score": 0.2627978296768106
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:market-square:temperate:medium:02",
+      "version": "S41 bearing",
+      "score": 0.4178655068584811
+    },
+    {
+      "a": "r2:bank:enchanted-forest:large:02",
+      "b": "r2:bookshop:enchanted-forest:medium:03",
+      "version": "S41 bearing",
+      "score": 0.4346624283048856
+    }
+  ]
+}
