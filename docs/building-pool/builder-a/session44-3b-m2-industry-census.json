@@ -1,0 +1,751 @@
+{
+  "session": 44,
+  "source": "394c211f4b0d1c87cf336dcac13348b8185d61d2",
+  "scope": "Executable protected PR181 M2 industry pools, no earlier text-only checks credited",
+  "protectedHead": "af1ba6f1259d094c4d3ed34f5ed8183fb3948424",
+  "blobs": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "m2-frontier": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+    "m2-hinterland": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+    "m2-industry": "6cd3f2538ea95cb1fe2c1bd141aab983c4104301",
+    "m2-missing-sizes": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+    "m2-regional": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+    "m2-variant2-completion": "51436374defd2f7d8556d46d2164340a6b6d3049",
+    "m2-variant2-expansion": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+    "m2-variant2": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+    "m2-variant3-final": "a77d96feb7d07ff0e896840594c002876ef20b75",
+    "m2-variant3-first": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+    "m2-variant3-second": "daa832caf187f25657a1287fbbf3dd6321a87316",
+    "m2-variant4-completion": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+    "m2-variant4-first": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+  },
+  "rows": [
+    {
+      "source": "m2-frontier",
+      "producer": "createFrontierIndustryPool",
+      "id": "r3:lumberyard:snow:small:1",
+      "cells": 2267
+    },
+    {
+      "source": "m2-frontier",
+      "producer": "createFrontierIndustryPool",
+      "id": "r3:lumberyard:enchanted-forest:medium:1",
+      "cells": 3337
+    },
+    {
+      "source": "m2-frontier",
+      "producer": "createFrontierIndustryPool",
+      "id": "r3:lumberyard:mountain:large:1",
+      "cells": 5767
+    },
+    {
+      "source": "m2-frontier",
+      "producer": "createFrontierIndustryPool",
+      "id": "r3:mill:desert:medium:1",
+      "cells": 3871
+    },
+    {
+      "source": "m2-frontier",
+      "producer": "createFrontierIndustryPool",
+      "id": "r3:mill:snow:medium:1",
+      "cells": 4467
+    },
+    {
+      "source": "m2-frontier",
+      "producer": "createFrontierIndustryPool",
+      "id": "r3:mill:enchanted-forest:large:1",
+      "cells": 6575
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:lumberyard:desert:large:1",
+      "cells": 5483
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:lumberyard:snow:large:1",
+      "cells": 5534
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:lumberyard:enchanted-forest:small:1",
+      "cells": 1818
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:lumberyard:mountain:medium:1",
+      "cells": 3971
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:mill:desert:large:1",
+      "cells": 9173
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:mill:snow:large:1",
+      "cells": 8948
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:mill:enchanted-forest:small:1",
+      "cells": 3404
+    },
+    {
+      "source": "m2-hinterland",
+      "producer": "createHinterlandPool",
+      "id": "r3:mill:mountain:medium:1",
+      "cells": 6110
+    },
+    {
+      "source": "m2-industry",
+      "producer": "createM2IndustryPool",
+      "id": "r3:lumberyard:temperate:small:1",
+      "cells": 1479
+    },
+    {
+      "source": "m2-industry",
+      "producer": "createM2IndustryPool",
+      "id": "r3:mill:temperate:small:1",
+      "cells": 2703
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:lumberyard:temperate:large:1",
+      "cells": 7188
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:lumberyard:desert:medium:1",
+      "cells": 3649
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:lumberyard:snow:medium:1",
+      "cells": 4464
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:lumberyard:enchanted-forest:large:1",
+      "cells": 7121
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:lumberyard:mountain:small:1",
+      "cells": 3308
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:mill:temperate:large:1",
+      "cells": 11465
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:mill:desert:small:1",
+      "cells": 2993
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:mill:snow:small:1",
+      "cells": 4548
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:mill:enchanted-forest:medium:1",
+      "cells": 6558
+    },
+    {
+      "source": "m2-missing-sizes",
+      "producer": "createMissingSlotIndustryPool",
+      "id": "r3:mill:mountain:large:1",
+      "cells": 12203
+    },
+    {
+      "source": "m2-regional",
+      "producer": "createRegionalIndustryPool",
+      "id": "r3:lumberyard:temperate:medium:1",
+      "cells": 2767
+    },
+    {
+      "source": "m2-regional",
+      "producer": "createRegionalIndustryPool",
+      "id": "r3:lumberyard:desert:small:1",
+      "cells": 1806
+    },
+    {
+      "source": "m2-regional",
+      "producer": "createRegionalIndustryPool",
+      "id": "r3:mill:temperate:medium:1",
+      "cells": 4000
+    },
+    {
+      "source": "m2-regional",
+      "producer": "createRegionalIndustryPool",
+      "id": "r3:mill:mountain:small:1",
+      "cells": 2692
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:temperate:large:2",
+      "cells": 7187
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:desert:medium:2",
+      "cells": 3286
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:snow:small:2",
+      "cells": 2925
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:snow:medium:2",
+      "cells": 4301
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:enchanted-forest:small:2",
+      "cells": 2353
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:enchanted-forest:large:2",
+      "cells": 8369
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:mountain:small:2",
+      "cells": 3530
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:lumberyard:mountain:medium:2",
+      "cells": 6176
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:temperate:medium:2",
+      "cells": 5685
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:temperate:large:2",
+      "cells": 9984
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:desert:small:2",
+      "cells": 2865
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:desert:large:2",
+      "cells": 7965
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:snow:small:2",
+      "cells": 3391
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:snow:large:2",
+      "cells": 8970
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:enchanted-forest:small:2",
+      "cells": 3056
+    },
+    {
+      "source": "m2-variant2-completion",
+      "producer": "createVariant2CompletionPool",
+      "id": "r3:mill:mountain:medium:2",
+      "cells": 6254
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:lumberyard:temperate:medium:2",
+      "cells": 4237
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:lumberyard:desert:small:2",
+      "cells": 1808
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:lumberyard:enchanted-forest:medium:2",
+      "cells": 3885
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:lumberyard:mountain:large:2",
+      "cells": 6593
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:mill:temperate:small:2",
+      "cells": 2387
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:mill:snow:medium:2",
+      "cells": 4633
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:mill:enchanted-forest:large:2",
+      "cells": 8367
+    },
+    {
+      "source": "m2-variant2-expansion",
+      "producer": "createVariant2ExpansionPool",
+      "id": "r3:mill:mountain:large:2",
+      "cells": 8735
+    },
+    {
+      "source": "m2-variant2",
+      "producer": "createVariant2IndustryPool",
+      "id": "r3:lumberyard:temperate:small:2",
+      "cells": 1760
+    },
+    {
+      "source": "m2-variant2",
+      "producer": "createVariant2IndustryPool",
+      "id": "r3:lumberyard:snow:large:2",
+      "cells": 5217
+    },
+    {
+      "source": "m2-variant2",
+      "producer": "createVariant2IndustryPool",
+      "id": "r3:lumberyard:desert:large:2",
+      "cells": 4841
+    },
+    {
+      "source": "m2-variant2",
+      "producer": "createVariant2IndustryPool",
+      "id": "r3:mill:desert:medium:2",
+      "cells": 2863
+    },
+    {
+      "source": "m2-variant2",
+      "producer": "createVariant2IndustryPool",
+      "id": "r3:mill:mountain:small:2",
+      "cells": 2889
+    },
+    {
+      "source": "m2-variant2",
+      "producer": "createVariant2IndustryPool",
+      "id": "r3:mill:enchanted-forest:medium:2",
+      "cells": 4315
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:lumberyard:temperate:large:3",
+      "cells": 10294
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:lumberyard:desert:medium:3",
+      "cells": 5279
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:lumberyard:snow:small:3",
+      "cells": 3253
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:lumberyard:enchanted-forest:medium:3",
+      "cells": 6948
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:lumberyard:mountain:medium:3",
+      "cells": 6425
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:mill:temperate:large:3",
+      "cells": 11696
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:mill:desert:large:3",
+      "cells": 11160
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:mill:snow:small:3",
+      "cells": 3691
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:mill:enchanted-forest:small:3",
+      "cells": 3962
+    },
+    {
+      "source": "m2-variant3-final",
+      "producer": "createVariant3FinalPool",
+      "id": "r3:mill:mountain:medium:3",
+      "cells": 7317
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:lumberyard:temperate:small:3",
+      "cells": 3126
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:lumberyard:desert:large:3",
+      "cells": 8865
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:lumberyard:snow:medium:3",
+      "cells": 7160
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:lumberyard:enchanted-forest:small:3",
+      "cells": 3678
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:lumberyard:mountain:large:3",
+      "cells": 10872
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:mill:temperate:medium:3",
+      "cells": 6598
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:mill:desert:small:3",
+      "cells": 3567
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:mill:snow:large:3",
+      "cells": 11423
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:mill:enchanted-forest:medium:3",
+      "cells": 6322
+    },
+    {
+      "source": "m2-variant3-first",
+      "producer": "createVariant3FirstPool",
+      "id": "r3:mill:mountain:small:3",
+      "cells": 4244
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:lumberyard:temperate:medium:3",
+      "cells": 5042
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:lumberyard:desert:small:3",
+      "cells": 3252
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:lumberyard:snow:large:3",
+      "cells": 10406
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:lumberyard:enchanted-forest:large:3",
+      "cells": 9217
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:lumberyard:mountain:small:3",
+      "cells": 4603
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:mill:temperate:small:3",
+      "cells": 3880
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:mill:desert:medium:3",
+      "cells": 6792
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:mill:snow:medium:3",
+      "cells": 7864
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:mill:enchanted-forest:large:3",
+      "cells": 11316
+    },
+    {
+      "source": "m2-variant3-second",
+      "producer": "createVariant3SecondPool",
+      "id": "r3:mill:mountain:large:3",
+      "cells": 13088
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:temperate:medium:4",
+      "cells": 5328
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:temperate:large:4",
+      "cells": 11367
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:desert:small:4",
+      "cells": 3806
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:desert:medium:4",
+      "cells": 6347
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:snow:small:4",
+      "cells": 3809
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:snow:large:4",
+      "cells": 10883
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:enchanted-forest:medium:4",
+      "cells": 6774
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:enchanted-forest:large:4",
+      "cells": 12565
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:mountain:small:4",
+      "cells": 4410
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:lumberyard:mountain:medium:4",
+      "cells": 6747
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:temperate:small:4",
+      "cells": 3726
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:temperate:large:4",
+      "cells": 10428
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:desert:medium:4",
+      "cells": 6446
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:desert:large:4",
+      "cells": 11638
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:snow:small:4",
+      "cells": 4069
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:snow:medium:4",
+      "cells": 6385
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:enchanted-forest:small:4",
+      "cells": 4232
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:enchanted-forest:large:4",
+      "cells": 12614
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:mountain:medium:4",
+      "cells": 6569
+    },
+    {
+      "source": "m2-variant4-completion",
+      "producer": "createVariant4CompletionPool",
+      "id": "r3:mill:mountain:large:4",
+      "cells": 12823
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:lumberyard:temperate:small:4",
+      "cells": 3528
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:lumberyard:desert:large:4",
+      "cells": 10346
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:lumberyard:snow:medium:4",
+      "cells": 6088
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:lumberyard:enchanted-forest:small:4",
+      "cells": 3800
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:lumberyard:mountain:large:4",
+      "cells": 11613
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:mill:temperate:medium:4",
+      "cells": 7180
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:mill:desert:small:4",
+      "cells": 3660
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:mill:snow:large:4",
+      "cells": 12440
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:mill:enchanted-forest:medium:4",
+      "cells": 7254
+    },
+    {
+      "source": "m2-variant4-first",
+      "producer": "createVariant4FirstPool",
+      "id": "r3:mill:mountain:small:4",
+      "cells": 4449
+    }
+  ],
+  "uniqueIDs": 120,
+  "expected": 120,
+  "missing": [],
+  "wallConflicts": [],
+  "limitations": "Actual source schema and exact ID census only. Watchtower and M3 barracks cohorts remain separate; no wall reservation."
+}
