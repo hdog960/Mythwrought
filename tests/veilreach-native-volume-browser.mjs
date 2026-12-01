@@ -8,12 +8,13 @@ const out=process.env.VEILREACH_EVIDENCE??'artifacts/volume';
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:640,height:480},deviceScaleFactor:1});
-const report={revision:process.env.VEILREACH_SOURCE,engine:'Chromium SwiftShader',errors:[]};
+const hybrid=process.env.VEILREACH_VOLUME_HYBRID==='1';
+const report={revision:process.env.VEILREACH_SOURCE,engine:'Chromium SwiftShader',hybrid,errors:[]};
 page.on('pageerror',e=>report.errors.push(e.message));
 try{
   await page.goto(new URL('tests/',origin).href);
   await page.setContent('<html><body style="margin:0;background:#172536"><canvas id="volume" width="128" height="96"></canvas></body></html>');
-  const result=await page.evaluate(async()=>{
+  const result=await page.evaluate(async hybrid=>{
     const N=await import('/src/veilreach/native-volume.mjs');
     const G=await import('/src/veilreach/generation.mjs');
     const D=await import('/src/veilreach/distance.mjs');
@@ -35,7 +36,11 @@ try{
     }
     candidates.sort((a,b)=>a.distance-b.distance||a.volume.key.localeCompare(b.volume.key));
     const plan=N.planVeilreachVolumeBank(candidates,{atlasBytes:D.veilreachAtlasStorageBytes(vertices),triangleVertices:vertices,masked});
-    const bank=N.packVeilreachVolumeBank(plan.entries),canvas=document.querySelector('#volume');
+    const H=await import('/src/veilreach/native-volume-hybrid.mjs');
+    const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
+    const hybridBank=hybrid?finish(H.prepareVeilreachHybridBank(terrain,rows,focus,{masked})):null;
+    const entries=hybridBank?.volumes??plan.entries;
+    const bank=N.packVeilreachVolumeBank(entries),canvas=document.querySelector('#volume');
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
     if(!gl)throw Error('WebGL2 required');
     const gpu=N.createVeilreachVolumeGpu(gl);
@@ -51,7 +56,10 @@ try{
       const tan=Math.tan(Math.PI/6),aspect=w/h,near=.5,far=256;
       const projection=[1/(tan*aspect),0,0,0,0,1/tan,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0];
       const vp=new Float32Array(mul(projection,view));
-      const ray=(x,y)=>norm(f.map((v,i)=>v+right[i]*(2*x/w-1)*tan*aspect+up[i]*(2*y/h-1)*tan));
+      // Derive the independent CPU reference from the actual Float32
+      // projection rows submitted to WebGL, not the pre-rounding camera.
+      const R=[vp[0],vp[4],vp[8]],U=[vp[1],vp[5],vp[9]],F=[vp[3],vp[7],vp[11]];
+      const ray=(x,y)=>norm(F.map((v,i)=>v+R[i]*(2*x/w-1)/dot(R,R)+U[i]*(2*y/h-1)/dot(U,U)));
       const depth=p=>{const c=transform(vp,[...p,1]);return .5+.5*c[2]/c[3];};
       return {vp,ray,depth,f};
     }
@@ -75,7 +83,7 @@ try{
       const {vp,ray,depth,f}=camera(pose.eye,pose.target,canvas.width,canvas.height),w=canvas.width,h=canvas.height;
       const expected=(x,y)=>{
         const direction=ray(x,y);let best=null;
-        for(const [layer,v] of plan.entries.entries()){
+        for(const [layer,v] of entries.entries()){
           const hit=N.traceVeilreachVolume(v,pose.eye,direction);
           if(hit&&(!best||hit.t<best.t-1e-8))best={...hit,layer,direction};
         }
@@ -94,7 +102,12 @@ try{
         else if([[-.002,0],[.002,0],[0,-.002],[0,.002],[-.002,-.002],[.002,.002]].some(([dx,dy])=>expected(x+.5+dx,y+.5+dy).rgb.every((n,k)=>n===a[k])))edge++;
         else {mismatch++;if(errors.length<8)errors.push({x,y,actual:a,expected:e.rgb});}
       }
-      const cut=depth(pose.eye.map((n,i)=>n+f[i]*32));
+      // Use the median actual occupied reference depth, so each camera
+      // must witness both nearer and farther terrain. The previous fixed
+      // 32-unit plane lay entirely ahead of the upper-side fixture.
+      const occupiedDepths=oracle.filter(e=>e.rgb[0]!==0).map(e=>e.depth).sort((a,b)=>a-b);
+      if(occupiedDepths.length<2)throw Error('no depth cut witnesses');
+      const cut=occupiedDepths[Math.floor(occupiedDepths.length/2)];
       gl.useProgram(plane);gl.uniform1f(planeDepth,cut);gl.drawArrays(gl.TRIANGLES,0,3);const occluded=read();
       let depthChecks=0,depthMismatch=0,depthAmbiguous=0,planeWins=0,terrainWins=0;
       for(let i=0;i<oracle.length;i++){
@@ -118,15 +131,15 @@ try{
     canvas.width=640;canvas.height=480;const p=poses[0],cam=camera(p.eye,p.target,640,480);
     gl.viewport(0,0,640,480);gl.clearColor(.45,.66,.83,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gpu.draw(cam.vp,p.eye,0);gl.finish();
     window.__disposeVolume=()=>{gpu.dispose();return gpu.stats();};
-    return {plan:{owners:plan.entries.length,bytes:plan.bytes,vertices:plan.vertices},gpuStats,error,checks};
-  });
+    return {plan:{owners:entries.length,bytes:hybridBank?.bytes??plan.bytes,vertices:hybridBank?.triangleVertices??plan.vertices},gpuStats,error,checks};
+  },hybrid);
   Object.assign(report,result);
   await page.screenshot({path:join(out,'native-volume-actual.png')});
   report.disposed=await page.evaluate(()=>window.__disposeVolume());
   console.log(JSON.stringify(result));
   assert.deepEqual(report.errors,[]);assert.equal(report.error,0);
-  assert.equal(report.gpuStats.count,64);assert.equal(report.gpuStats.bytes,136192);
-  assert.equal(report.gpuStats.triangleVertices,2304);
+  assert.equal(report.gpuStats.count,hybrid?31:64);assert.equal(report.gpuStats.bytes,report.gpuStats.count*2128);
+  assert.equal(report.gpuStats.triangleVertices,report.gpuStats.count*36);
   for(const c of report.checks){
     assert.ok(c.hits>0,c.name+' occupied pixel witness');
     assert.equal(c.exact+c.edge+c.mismatch,128*96);
