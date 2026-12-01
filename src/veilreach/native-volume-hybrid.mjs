@@ -1,0 +1,130 @@
+// Transactional hybrid native volumes. Keep the exact qualified mesh
+// collar/vegetation; delegate only strictly interior exposed source faces.
+// This is a prepared bank, not a live renderer mount.
+import {runtimeSectionBounds} from '../world-height.mjs';
+import {veilreachSectionShell,veilreachEdgeFaces,veilreachRootContacts,veilreachTileTopFidelity,
+  veilreachTileBottomFidelity,veilreachCliffFidelity,veilreachAtlasStorageBytes} from './distance.mjs';
+import {buildVeilreachVolume,veilreachVolumeSlot,VEILREACH_VOLUME_OWNER_BYTES,
+  VEILREACH_VOLUME_MAX_OWNERS,VEILREACH_VOLUME_ATLAS_BYTES,VEILREACH_VOLUME_TRIANGLE_VERTICES} from './native-volume.mjs';
+
+const axes=[[1,2],[0,2],[0,1]];
+const vertices=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
+const tileKey=r=>r.cx+','+r.cz;
+const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
+function safeTile(terrain,old,next){
+  const {cx,cz}=old[0],keys=new Set(next.map(r=>r.key));
+  if(keys.size!==old.length||next.length!==old.length||old.some(r=>!keys.has(r.key)))return false;
+  if(!sameMap(veilreachEdgeFaces(old,cx,cz),veilreachEdgeFaces(next,cx,cz)))return false;
+  const roots=veilreachRootContacts(terrain,cx,cz,next);
+  for(const [k,v] of veilreachRootContacts(terrain,cx,cz,old))if(!roots.has(k)||v&&!roots.get(k))return false;
+  for(const metric of [veilreachTileTopFidelity,veilreachTileBottomFidelity]){
+    const a=metric(terrain,cx,cz,old),b=metric(terrain,cx,cz,next);
+    for(const k of ['missing','phantom','severe','error','score'])if(b[k]>a[k])return false;
+  }
+  return true;
+}
+function quad(v,i){
+  const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
+  const a=q.map((n,j)=>n-p[j]),b=r.map((n,j)=>n-p[j]);
+  const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const axis=n.findIndex(k=>k!==0);
+  if(axis<0||n.some((k,j)=>j!==axis&&k!==0))return null;
+  const [u,w]=axes[axis],rect=[Math.min(p[u],q[u],r[u]),Math.min(p[w],q[w],r[w]),
+    Math.max(p[u],q[u],r[u]),Math.max(p[w],q[w],r[w])];
+  if(![p[axis],...rect].every(Number.isInteger))return null;
+  return {axis,u,w,plane:p[axis],positive:n[axis]>0,rect};
+}
+function clipQuad(v,i,f,rect,out){
+  const {axis,u,w,plane,positive}=f,[a,b,c,d]=rect;
+  if(a>=c||b>=d)return;
+  const corners=[[a,b],[c,b],[c,d],[a,d]],tag=v[i+8]-512;
+  for(const j of positive===(axis!==1)?[0,1,2,0,2,3]:[0,3,2,0,2,1]){
+    const p=[];p[axis]=plane;p[u]=corners[j][0];p[w]=corners[j][1];
+    const [x,y,z]=p,uv=tag>=40?[axis===0?z:x,axis===1?z:y]:
+      axis===0?[positive?z:-z,y]:axis===1?[positive?-z:z,x]:[positive?-x:x,y];
+    out.push(...p,...v.slice(i+3,i+6),...uv,v[i+8]);
+  }
+}
+const faceKey=(axis,positive,plane,a,b)=>[axis,Number(positive),plane,a,b].join('|');
+// An independent occupancy-derived face census: no shell sampling or
+// rectangle merging. Only strict interior front faces are delegated.
+export function volumeInteriorFaces(volume){
+  const lo=[1,1,1],hi=[15,volume.patchTop,15],faces=new Map();
+  const inside=p=>p.every((n,i)=>n>=lo[i]&&n<hi[i]);
+  for(let x=1;x<15;x++)for(let y=1;y<hi[1];y++)for(let z=1;z<15;z++){
+    const p=[x,y,z];if(!veilreachVolumeSlot(volume,...p))continue;
+    for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+      const q=p.slice();q[axis]+=sign;
+      if(!inside(q)||veilreachVolumeSlot(volume,...q))continue;
+      const [u,w]=axes[axis],o=volume.origin;
+      faces.set(faceKey(axis,sign>0,o[axis]+p[axis]+Number(sign>0),o[u]+p[u],o[w]+p[w]),1);
+    }
+  }
+  return faces;
+}
+export function splitVeilreachVolumeShell(shell,volume){
+  if(shell.key!==volume.key||!volume.patchTop||shell.values.length%54)return null;
+  const lo=volume.origin.map(n=>n+1),hi=volume.origin.map((n,i)=>n+(i===1?volume.patchTop:15));
+  const retained=[],removed=new Map(),v=shell.values;
+  for(let i=0;i<v.length;i+=54){
+    if(v[i+8]===516||v[i+8]===530){retained.push(...v.slice(i,i+54));continue;}
+    const f=quad(v,i);if(!f)return null;
+    const {axis,u,w,plane,positive,rect}=f,[a,b,c,d]=rect;
+    if(plane<=lo[axis]||plane>=hi[axis]){retained.push(...v.slice(i,i+54));continue;}
+    const A=Math.max(a,lo[u]),B=Math.max(b,lo[w]),C=Math.min(c,hi[u]),D=Math.min(d,hi[w]);
+    if(A>=C||B>=D){retained.push(...v.slice(i,i+54));continue;}
+    for(let x=A;x<C;x++)for(let y=B;y<D;y++){
+      const k=faceKey(axis,positive,plane,x,y);removed.set(k,(removed.get(k)??0)+1);
+    }
+    for(const q of [[a,b,A,d],[C,b,c,d],[A,b,C,B],[A,D,C,d]])clipQuad(v,i,f,q,retained);
+  }
+  const expected=volumeInteriorFaces(volume);
+  if(!expected.size||!sameMap(removed,expected))return null;
+  return {row:{...shell,values:retained,nativeVolume:true},removedFaces:removed.size};
+}
+
+export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set(),protectedOwners=new Set(),editedTiles=new Set()}={}){
+  // Original rows are immutable fallback. All changes remain private.
+  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0};
+  for(const r of rows){const k=tileKey(r);if(!bundles.has(k))bundles.set(k,[]);bundles.get(k).push(r);}
+  let count=vertices(rows),payload=0;
+  if(count>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(count)>VEILREACH_VOLUME_ATLAS_BYTES)throw Error('over-budget fallback');
+  for(const r of rows){
+    if(masked.has(r.key)||protectedOwners.has(r.key)||
+      [[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,z])=>editedTiles.has((r.cx+x)+','+(r.cz+z))))continue;
+    const {minY,maxY}=runtimeSectionBounds(r.section);
+    const distance=Math.hypot(Math.max(r.cx*16-focus.x,0,focus.x-(r.cx+1)*16),
+      Math.max(minY-focus.feet,0,focus.feet-maxY-1),Math.max(r.cz*16-focus.z,0,focus.z-(r.cz+1)*16));
+    if(distance<=48)candidates.push({r,distance});
+  }
+  candidates.sort((a,b)=>a.distance-b.distance||a.r.key.localeCompare(b.r.key));
+  // Evaluate against full exact shell witnesses, but publish only compact
+  // collar rows. Separate full witnesses avoid measuring a missing mesh
+  // interior as a terrain hole.
+  const witnesses=new Map(bundles);
+  for(const {r} of candidates){
+    if(stats.attempts>=64||selected.length>=VEILREACH_VOLUME_MAX_OWNERS)break;
+    stats.attempts++;
+    const key=tileKey(r),before=witnesses.get(key),old=before.find(q=>q.key===r.key);
+    const volume=buildVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
+    if(!volume){stats.refused++;continue;}
+    const shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
+    if(!shell){stats.refused++;continue;}
+    const next=before.map(q=>q.key===r.key?shell:q);
+    const a=veilreachCliffFidelity(terrain,old),b=veilreachCliffFidelity(terrain,shell);
+    if(!safeTile(terrain,before,next)||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;continue;}
+    const split=splitVeilreachVolumeShell(shell,volume);
+    if(!split){stats.refused++;continue;}
+    const current=bundles.get(key),prior=current.find(q=>q.key===r.key);
+    const newCount=count-prior.values.length/9+split.row.values.length/9,newPayload=payload+VEILREACH_VOLUME_OWNER_BYTES;
+    if(newCount+36*(selected.length+1)>VEILREACH_VOLUME_TRIANGLE_VERTICES||
+      veilreachAtlasStorageBytes(newCount)+newPayload>VEILREACH_VOLUME_ATLAS_BYTES){stats.refused++;continue;}
+    bundles.set(key,current.map(q=>q.key===r.key?split.row:q));witnesses.set(key,next);
+    selected.push(volume);count=newCount;payload=newPayload;stats.accepted++;stats.removedFaces+=split.removedFaces;stats.cliffGain+=a.error-b.error;
+    yield;
+  }
+  const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
+  const witnessByKey=new Map([...witnesses.values()].flat().map(r=>[r.key,r]));
+  return {rows:rows.map(r=>byKey.get(r.key)),witnesses:rows.map(r=>witnessByKey.get(r.key)),volumes:selected,
+    bytes:veilreachAtlasStorageBytes(count)+payload,triangleVertices:count+selected.length*36,stats};
+}
