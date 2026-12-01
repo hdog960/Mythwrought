@@ -1,0 +1,254 @@
+{
+  "parent": "bb53efd605d0caeb1ceb0ed8f6bb8e0181f1c1c3",
+  "reservation": 7328548011,
+  "physical": [
+    {
+      "physical": {
+        "id": "r1:farm-barn:temperate:medium:003",
+        "counts": {
+          "oak": 6257,
+          "roof": 1971,
+          "roofBoxes": 17739,
+          "live": 1971,
+          "mounts": 49,
+          "fixtureBoxes": 514,
+          "visibleBoxes": 599,
+          "solidChecks": 13347038,
+          "interChecks": 127573,
+          "portalChecks": 238329,
+          "staticPairs": 9,
+          "stateRoundtrips": 49
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:farm-barn:temperate:medium:003",
+        "roofCells": 1971,
+        "baseContacts": 1971,
+        "roofBoxes": 17739,
+        "fullCells": 8228,
+        "groundConnected": 8228,
+        "directedContactChecks": 36930,
+        "maxPath": 18,
+        "direct": 340,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 832,
+          "8": 340,
+          "9": 323,
+          "10": 476
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    },
+    {
+      "physical": {
+        "id": "r1:bathhouse:enchanted-forest:medium:004",
+        "counts": {
+          "oak": 6534,
+          "roof": 2051,
+          "roofBoxes": 18459,
+          "live": 2059,
+          "mounts": 55,
+          "fixtureBoxes": 492,
+          "visibleBoxes": 563,
+          "solidChecks": 13309584,
+          "interChecks": 117324,
+          "portalChecks": 247896,
+          "staticPairs": 9,
+          "stateRoundtrips": 55
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:bathhouse:enchanted-forest:medium:004",
+        "roofCells": 2051,
+        "baseContacts": 2051,
+        "roofBoxes": 18459,
+        "fullCells": 8585,
+        "groundConnected": 8585,
+        "directedContactChecks": 38574,
+        "maxPath": 18,
+        "direct": 354,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 848,
+          "8": 384,
+          "9": 324,
+          "10": 495
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    }
+  ],
+  "functional": [
+    {
+      "id": "r1:farm-barn:temperate:medium:003",
+      "rooms": [
+        {
+          "id": "threshing",
+          "fixtures": 1,
+          "walk": 262
+        },
+        {
+          "id": "sorting",
+          "fixtures": 1,
+          "walk": 206
+        },
+        {
+          "id": "implements",
+          "fixtures": 1,
+          "walk": 192
+        },
+        {
+          "id": "grain-vault",
+          "fixtures": 2,
+          "walk": 268
+        },
+        {
+          "id": "crop-store",
+          "fixtures": 2,
+          "walk": 191
+        },
+        {
+          "id": "loading",
+          "fixtures": 1,
+          "walk": 61
+        }
+      ],
+      "basins": []
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:medium:004",
+      "rooms": [
+        {
+          "id": "west-bath",
+          "fixtures": 1,
+          "walk": 202
+        },
+        {
+          "id": "east-bath",
+          "fixtures": 1,
+          "walk": 160
+        },
+        {
+          "id": "linen",
+          "fixtures": 2,
+          "walk": 191
+        },
+        {
+          "id": "resting",
+          "fixtures": 2,
+          "walk": 268
+        }
+      ],
+      "basins": [
+        {
+          "id": "west-bath",
+          "cells": [
+            [
+              12,
+              1,
+              22
+            ],
+            [
+              13,
+              1,
+              22
+            ],
+            [
+              12,
+              1,
+              23
+            ],
+            [
+              13,
+              1,
+              23
+            ]
+          ]
+        },
+        {
+          "id": "east-bath",
+          "cells": [
+            [
+              49,
+              1,
+              28
+            ],
+            [
+              50,
+              1,
+              28
+            ],
+            [
+              49,
+              1,
+              29
+            ],
+            [
+              50,
+              1,
+              29
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "newOriginals": [
+    {
+      "id": "r1:farm-barn:mountain:medium:003",
+      "title": "Granitebarley Stepped Granary",
+      "placements": 10523,
+      "walk": 1592,
+      "rooms": 8,
+      "portals": 8,
+      "windows": 43,
+      "roofProfiles": [
+        "arrival",
+        "main-spine",
+        "tool-store",
+        "west-vault",
+        "south-vault",
+        "loading"
+      ]
+    },
+    {
+      "id": "r1:greenhouse:mountain:medium:003",
+      "title": "Cloudfern Terraced Seed Conservatory",
+      "placements": 10870,
+      "walk": 1609,
+      "rooms": 8,
+      "portals": 8,
+      "windows": 38,
+      "roofProfiles": [
+        "arrival",
+        "main-spine",
+        "seed-store",
+        "west-growing",
+        "middle-growing",
+        "east-growing"
+      ]
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "farm-barn/mountain/medium": 1,
+      "greenhouse/mountain/medium": 1
+    }
+  },
+  "producerSources": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "a19d5103bd19c58d311288147f8f27536194df55",
+    "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  ],
+  "checks": 16834,
+  "scope": "actual candidate producer bodies in adapted V8; no native or live service/load claim"
+}

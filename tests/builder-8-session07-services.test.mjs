@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilder8Session07Services} from '../src/building-pool/builder-8/session07-services.mjs';
+import {getBuilder8Session06Services} from '../src/building-pool/builder-8/session06-services.mjs';
+import {inspectS06ServicePrograms} from '../src/building-pool/builder-8/session07-functional.mjs';
+const expected=[{"id":"r1:farm-barn:mountain:medium:003","title":"Granitebarley Stepped Granary","placements":10523,"walk":1592,"rooms":8,"portals":8,"windows":43,"roofProfiles":["arrival","main-spine","tool-store","west-vault","south-vault","loading"]},{"id":"r1:greenhouse:mountain:medium:003","title":"Cloudfern Terraced Seed Conservatory","placements":10870,"walk":1609,"rooms":8,"portals":8,"windows":38,"roofProfiles":["arrival","main-spine","seed-store","west-growing","middle-growing","east-growing"]}];
+test('S07 unique originals and backed roof source',()=>{for(const [i,b] of getBuilder8Session07Services().entries()){const e=expected[i],m=new Map(b.placements.map(p=>[p.at.join(','),p]));assert.equal(b.id,e.id);assert.equal(m.size,e.placements);assert.equal(b.walkable.length,e.walk);assert.equal(b.portals.length,e.portals);assert.equal(b.worldPlacement,false);assert.equal(b.liveIntegration,false);for(const p of b.placements.filter(p=>p.role==='roof'))assert.equal(m.get([p.at[0],p.at[1]-1,p.at[2]].join(',')).asset,'pack2:013');for(const [x,y,z] of b.walkable){assert.ok(m.has([x,y-1,z].join(',')));for(let j=0;j<3;j++)assert.ok(!m.has([x,y+j,z].join(',')));}}});
+test('dry functional service programs',()=>{for(let b of getBuilder8Session06Services()){let r=inspectS06ServicePrograms(b);assert.ok(r.rooms.length>=4);for(let p of r.rooms){assert.ok(p.walk>0);assert.ok(p.fixtures>0);}if(b.category==='bathhouse')assert.equal(r.basins.length,2);}});
+
