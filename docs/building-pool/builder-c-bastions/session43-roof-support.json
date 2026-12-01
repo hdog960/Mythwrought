@@ -1,0 +1,199 @@
+{
+  "parent": "b5b7c72ea6bd52c70bf87f93d6795660c642fe93",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "S43 two rotated S42 originals actual bounded bearing reinforcement with fixture/door/sweep clearance and route access; independent protected schema",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session43-orientation-successor.mjs": "7d5ee14320d4ac338bbbce341a6191ca24a8e112",
+    "src/building-pool/builder-c-bastions/session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session42-roof-support.mjs": "9cbbd853115c9a5d94153005f89a0f7c4182d6d6",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session43-s42-door-shapes.json": "a173930ccca005084bc330caeaf820d65d1d7c85",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1"
+  },
+  "results": [
+    {
+      "id": "r2:magic-shop:snow:medium:04",
+      "predecessor": "S43 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 32,
+          "z": 15,
+          "previousDistance": 10,
+          "residualBefore": 145,
+          "residualAfter": 89,
+          "alternate": false
+        },
+        {
+          "x": 32,
+          "z": 42,
+          "previousDistance": 8,
+          "residualBefore": 89,
+          "residualAfter": 68,
+          "alternate": false
+        },
+        {
+          "x": 42,
+          "z": 42,
+          "previousDistance": 8,
+          "residualBefore": 68,
+          "residualAfter": 47,
+          "alternate": false
+        },
+        {
+          "x": 23,
+          "z": 42,
+          "previousDistance": 7,
+          "residualBefore": 47,
+          "residualAfter": 23,
+          "alternate": false
+        },
+        {
+          "x": 28,
+          "z": 18,
+          "previousDistance": 7,
+          "residualBefore": 23,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 29,
+          "z": 11,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 5,
+          "alternate": false
+        },
+        {
+          "x": 34,
+          "z": 19,
+          "previousDistance": 6,
+          "residualBefore": 5,
+          "residualAfter": 2,
+          "alternate": false
+        },
+        {
+          "x": 35,
+          "z": 11,
+          "previousDistance": 6,
+          "residualBefore": 2,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 32,
+      "priorReachable": 1197,
+      "remainingReachable": 1189,
+      "before": {
+        "positions": 1543,
+        "over5": 145,
+        "max": 10,
+        "anchors": 294
+      },
+      "after": {
+        "positions": 1543,
+        "over5": 0,
+        "max": 5,
+        "anchors": 302
+      },
+      "counts": {
+        "fixture": 3584,
+        "door": 1344,
+        "sweep": 56
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 7566,
+        "uniqueCells": 7566,
+        "rooms": 4
+      },
+      "predecessorPreserved": true
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:small:04",
+      "predecessor": "S43 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 36,
+          "z": 35,
+          "previousDistance": 7,
+          "residualBefore": 24,
+          "residualAfter": 13,
+          "alternate": false
+        },
+        {
+          "x": 15,
+          "z": 14,
+          "previousDistance": 6,
+          "residualBefore": 13,
+          "residualAfter": 6,
+          "alternate": false
+        },
+        {
+          "x": 22,
+          "z": 14,
+          "previousDistance": 6,
+          "residualBefore": 6,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 12,
+      "priorReachable": 732,
+      "remainingReachable": 729,
+      "before": {
+        "positions": 982,
+        "over5": 24,
+        "max": 7,
+        "anchors": 211
+      },
+      "after": {
+        "positions": 982,
+        "over5": 0,
+        "max": 5,
+        "anchors": 214
+      },
+      "counts": {
+        "fixture": 1077,
+        "door": 360,
+        "sweep": 15
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 4920,
+        "uniqueCells": 4920,
+        "rooms": 3
+      },
+      "predecessorPreserved": true
+    }
+  ],
+  "total": 6436
+}
