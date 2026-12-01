@@ -1058,7 +1058,60 @@ export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimi
   return {...veilreachCompactRow({...old,values:out}),nativeSectionShell:true};
 }
 
-function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
+// Measure actual vertical exposed faces inside the protected patch, not
+// merely the top/bottom heights. A coarse cliff can have acceptable height
+// statistics while placing a large vertical plane in the wrong location.
+export function veilreachCliffFidelity(terrain,row){
+  const {minY,maxY}=runtimeSectionBounds(row.section),x0=row.cx*16,z0=row.cz*16;
+  const lo=[x0+1,minY+1,z0+1],hi=[x0+15,maxY,z0+15];
+  const expected=new Set(),actual=new Map();
+  const inside=p=>p.every((v,i)=>v>=lo[i]&&v<hi[i]);
+  // Cache the exact unit occupancy once for the section interior.
+  const h=Math.max(0,hi[1]-lo[1]),cells=new Uint8Array(196*h);
+  const idx=(x,y,z)=>((x-lo[0])*14+z-lo[2])*h+y-lo[1];
+  for(let x=lo[0];x<hi[0];x++)for(let z=lo[2];z<hi[2];z++){
+    const span=terrain.rockSpan(x,z);if(!span)continue;
+    for(let y=Math.max(lo[1],span.minY);y<Math.min(hi[1],span.maxY+1);y++)
+      cells[idx(x,y,z)]=Number(Boolean(terrain.rock(x,y,z)));
+  }
+  for(let x=lo[0];x<hi[0];x++)for(let z=lo[2];z<hi[2];z++)for(let y=lo[1];y<hi[1];y++){
+    if(!cells[idx(x,y,z)])continue;
+    for(const axis of [0,2])for(const sign of [-1,1]){
+      const p=[x,y,z],n=p.slice();n[axis]+=sign;
+      if(!inside(n)||cells[idx(...n)])continue;
+      const [u,w]=planes[axis].axes;p[axis]+=Number(sign>0);
+      expected.add([axis,sign,p[axis],p[u],p[w]].join('|'));
+    }
+  }
+  const v=row.values;
+  for(let i=0;i<v.length;i+=54){
+    if(v[i+8]===516||v[i+8]===530)continue;
+    const face=shellQuad(v,i);if(!face||face.axis===1)continue;
+    const {axis,positive,plane,rect}=face,[u,w]=planes[axis].axes;
+    if(plane<=lo[axis]||plane>=hi[axis])continue;
+    for(let a=Math.max(rect[0],lo[u]);a<Math.min(rect[2],hi[u]);a++)
+      for(let b=Math.max(rect[1],lo[w]);b<Math.min(rect[3],hi[w]);b++){
+        const k=[axis,positive?1:-1,plane,a,b].join('|');
+        actual.set(k,(actual.get(k)??0)+1);
+      }
+  }
+  let missing=0,phantom=0,duplicate=0;
+  for(const k of expected)if(!actual.has(k))missing++;
+  for(const [k,n] of actual){if(!expected.has(k))phantom++;duplicate+=Math.max(0,n-1);}
+  return {native:expected.size,missing,phantom,duplicate,error:missing+phantom+duplicate};
+}
+// Identify cliff candidates from actual native occupancy discrepancies on
+// large vertical proxy rectangles, including slabs with no top/bottom.
+function hasCoarseCliff(row){
+  const v=row.values;
+  for(let i=0;i<v.length;i+=54){
+    if(v[i+8]===516||v[i+8]===530)continue;
+    const f=shellQuad(v,i);
+    if(f&&f.axis!==1&&(f.rect[2]-f.rect[0])*(f.rect[3]-f.rect[1])>=24)return true;
+  }
+  return false;
+}
+function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,delivery=null){
   if(!Number.isFinite(feet))return;
   const bundles=new Map();
   for(const row of rows){
@@ -1084,15 +1137,22 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
     }
     for(const row of bundle){
       const {minY,maxY}=runtimeSectionBounds(row.section),dy=Math.max(minY-feet,0,feet-maxY-1),distance=Math.hypot(dx,dy,dz);
+      if(distance>48)continue;
+      // A physical owner has exclusive draw authority. Preserve its proxy
+      // fallback, but do not spend extra native visual triangles on it.
+      if(delivery?.masked?.has(row.key)){
+        stats.sectionShellPhysicalSkipped=(stats.sectionShellPhysicalSkipped??0)+1;continue;
+      }
       const weight=weights.get(row.section)??0;
-      if(distance<=48&&weight>=8)candidates.push({key,cx,cz,section:row.section,distance,weight});
+      const cliff=Boolean(delivery&&hasCoarseCliff(row));
+      if(weight>=8||cliff)candidates.push({key,cx,cz,section:row.section,distance,weight,cliff});
     }
     yield;
   }
-  candidates.sort((a,b)=>a.distance-b.distance||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
+  candidates.sort((a,b)=>a.distance-b.distance||Number(b.cliff)-Number(a.cliff)||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
   let count=meshVertexCount(rows),attempts=0,changed=false;
   const touched=new Set();
-  for(const {key,cx,cz,section} of candidates){
+  for(const {key,cx,cz,section,cliff} of candidates){
     if(attempts>=16)break;
     // First pass spreads detail across horizontal tiles.
     if(touched.has(key))continue;
@@ -1100,27 +1160,37 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
     const available=maxVertices-count+old.values.length/9;
     if(available<6)continue;
     attempts++;stats.sectionShellAttempts=(stats.sectionShellAttempts??0)+1;
+    const cliffBefore=delivery?veilreachCliffFidelity(terrain,old):null;
     const next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available);
     if(!next){stats.sectionShellBuildRefused=(stats.sectionShellBuildRefused??0)+1;continue;}
     const proposal=previous.map(r=>r===old?next:r);
     const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,proposal);
     const bottom=veilreachTileBottomFidelity(terrain,cx,cz,previous),b=veilreachTileBottomFidelity(terrain,cx,cz,proposal);
     const total=count-old.values.length/9+next.values.length/9;
+    const cliffAfter=delivery?veilreachCliffFidelity(terrain,next):null;
+    const cliffGain=cliffBefore?cliffBefore.error-cliffAfter.error:0;
+    const cliffSafe=!cliffBefore||(cliffAfter.missing<=cliffBefore.missing&&cliffAfter.phantom<=cliffBefore.phantom&&cliffAfter.duplicate<=cliffBefore.duplicate);
+    const heightGain=top.score+bottom.score-t.score-b.score;
     if(total>maxVertices||!equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(proposal,cx,cz))||
       !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,proposal))||
-      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.error>top.error||b.error>bottom.error||t.score+b.score>=top.score+bottom.score){
+      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.error>top.error||b.error>bottom.error||!cliffSafe||heightGain<=0&&cliffGain<=0){
       stats.sectionShellGuardRefused=(stats.sectionShellGuardRefused??0)+1;continue;
     }
     bundles.set(key,proposal);count=total;changed=true;touched.add(key);
     stats.sectionShellAccepted=(stats.sectionShellAccepted??0)+1;
-    stats.sectionShellErrorReduction=(stats.sectionShellErrorReduction??0)+top.score+bottom.score-t.score-b.score;
+    stats.sectionShellErrorReduction=(stats.sectionShellErrorReduction??0)+heightGain;
+    if(delivery){
+      stats.sectionShellCliffReduction=(stats.sectionShellCliffReduction??0)+cliffGain;
+      if(cliffGain>0)stats.sectionShellCliffAccepted=(stats.sectionShellCliffAccepted??0)+1;
+      if(heightGain<=0&&cliffGain>0)stats.sectionShellCliffOnly=(stats.sectionShellCliffOnly??0)+1;
+    }
     stats.sectionShellInteriorColumns=(stats.sectionShellInteriorColumns??0)+196;
   }
   if(changed){rows.length=0;for(const bundle of bundles.values())rows.push(...bundle);}
   return touched.size;
 }
 
-function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
+function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats,delivery=null){
   if(!Number.isFinite(feet))return;
   const bundles=new Map();
   for(const row of rows){
@@ -1130,7 +1200,7 @@ function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
   }
   const candidates=[];
   for(const [key,previous] of bundles){
-    if(edits.has(key)||previous.some(r=>r.nativeSectionShell))continue;
+    if(edits.has(key)||previous.some(r=>r.nativeSectionShell)||delivery&&previous.some(r=>delivery.masked?.has(r.key)))continue;
     const {cx,cz}=previous[0];
     const dx=Math.max(cx*16-x,0,x-(cx+1)*16),dz=Math.max(cz*16-z,0,z-(cz+1)*16);
     const dy=Math.min(...previous.map(({section})=>{
@@ -1553,8 +1623,9 @@ export function* decodeVeilreachContour(cache){
 }
 function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
   const focus=readDetailFocus?.()??{x,z,feet};
-  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats);
-  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats);
+  const delivery=focus.masked instanceof Set?{masked:focus.masked}:null;
+  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
+  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
 }
 export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDetailFocus){
   const edits=yield* editSnapshot(world,x,z);
@@ -1674,6 +1745,7 @@ export function createVeilreachDistanceRenderer(gl){
   let anchorRequests=0,abandonedJobs=0,nearAnchorRequests=0,farAnchorRequests=0;
   let atlasWorkStats={};
   let latestDetailPose=null,publishedFocus=null,focusEpoch=0,focusRefreshes=0;
+  let latestPhysicalOwners=new Set();
   let contourCache=null,contourKey='';
   let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
@@ -1786,7 +1858,7 @@ export function createVeilreachDistanceRenderer(gl){
     backgroundPreparationMs=0;
     anchorRequests=abandonedJobs=nearAnchorRequests=farAnchorRequests=0;
     atlasWorkStats={};
-    latestDetailPose=publishedFocus=null;focusEpoch=focusRefreshes=0;
+    latestDetailPose=publishedFocus=null;focusEpoch=focusRefreshes=0;latestPhysicalOwners=new Set();
     contourCache=null;contourKey='';
     drawKey='';
     job=null;
@@ -1805,7 +1877,8 @@ export function createVeilreachDistanceRenderer(gl){
   function startPreparation(current,world,adaptive){
     const {anchor}=current;
     const focus=adaptive?()=>{
-      current.focus=veilreachDetailFocus(anchor,latestDetailPose);return current.focus;
+      current.focus=veilreachDetailFocus(anchor,latestDetailPose);
+      return {...current.focus,masked:new Set(latestPhysicalOwners)};
     }:null;
     if(current.cached)return prepareFocusedAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,current.cached,focus);
     return prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,focus,adaptive?cache=>{
@@ -1928,6 +2001,7 @@ export function createVeilreachDistanceRenderer(gl){
     for(const [key,c] of chunks){
       if(c.section>0&&(c.buffer&&c.count||world.upperNaturalOccupied(key)))detailed.add(key);
     }
+    latestPhysicalOwners=detailed;
     const ranges=veilreachDrawRanges(owners,detailed);
     if(gl.canvas?.dataset){
       gl.canvas.dataset.veilreachAtlas=JSON.stringify({bytes:atlasBytes,rebuilds,preparedTiles,
