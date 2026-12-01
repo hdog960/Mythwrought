@@ -479,19 +479,23 @@ export function veilreachDetailRefresh(published,player,pending,near){
 // Report the owners that survive actual physical-mesh exclusion. Cumulative
 // admissions are not equivalent to detail delivered to the player.
 export function veilreachVisibleNative(owners,detailed,player){
-  let sections=0,vertices=0,nearSections=0,nearVertices=0,masked=0;
+  let sections=0,vertices=0,nearSections=0,nearVertices=0,masked=0,cliffSections=0,cliffGain=0,nearCliffSections=0,nearCliffGain=0;
   const tiles=new Set(),nearTiles=new Set();
   for(const o of owners){
     if(!o.nativeShell)continue;
     if(detailed.has(o.key)){masked++;continue;}
     sections++;vertices+=o.count;tiles.add(o.cx+','+o.cz);
+    if(o.nativeCliffGain>0){cliffSections++;cliffGain+=o.nativeCliffGain;}
     if(!player)continue;
     const dx=Math.max(o.cx*16-player.x,0,player.x-(o.cx+1)*16),
       dz=Math.max(o.cz*16-player.z,0,player.z-(o.cz+1)*16),
       dy=Math.max(o.minY-player.feet,0,player.feet-o.maxY-1);
-    if(dx*dx+dy*dy+dz*dz<=32*32){nearSections++;nearVertices+=o.count;nearTiles.add(o.cx+','+o.cz);}
+    if(dx*dx+dy*dy+dz*dz<=32*32){
+      nearSections++;nearVertices+=o.count;nearTiles.add(o.cx+','+o.cz);
+      if(o.nativeCliffGain>0){nearCliffSections++;nearCliffGain+=o.nativeCliffGain;}
+    }
   }
-  return {sections,vertices,tiles:tiles.size,nearSections,nearVertices,nearTiles:nearTiles.size,masked};
+  return {sections,vertices,tiles:tiles.size,nearSections,nearVertices,nearTiles:nearTiles.size,masked,cliffSections,cliffGain,nearCliffSections,nearCliffGain};
 }
 export function veilreachFlightLead(previous,player,now){
   if(!previous)return null;
@@ -1176,6 +1180,7 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
       !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.error>top.error||b.error>bottom.error||!cliffSafe||heightGain<=0&&cliffGain<=0){
       stats.sectionShellGuardRefused=(stats.sectionShellGuardRefused??0)+1;continue;
     }
+    if(delivery&&cliffGain>0)next.nativeCliffGain=cliffGain;
     bundles.set(key,proposal);count=total;changed=true;touched.add(key);
     stats.sectionShellAccepted=(stats.sectionShellAccepted??0)+1;
     stats.sectionShellErrorReduction=(stats.sectionShellErrorReduction??0)+heightGain;
@@ -1661,7 +1666,7 @@ function packAtlas(rows){
     }
     const count=values.length/9;
     const {minY,maxY}=runtimeSectionBounds(row.section);
-    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY,nativeShell:Boolean(row.nativeShell||row.nativeSectionShell)});
+    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY,nativeShell:Boolean(row.nativeShell||row.nativeSectionShell),nativeCliffGain:row.nativeCliffGain??0});
     first+=count;
   }
   return {data,owners};
