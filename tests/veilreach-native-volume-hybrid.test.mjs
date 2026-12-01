@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {prepareAtlas,veilreachEdgeFaces,veilreachRootContacts,veilreachTileTopFidelity,veilreachTileBottomFidelity} from '../src/veilreach/distance.mjs';
 import {prepareVeilreachHybridBank,volumeInteriorFaces} from '../src/veilreach/native-volume-hybrid.mjs';
-import {traceVeilreachVolume,veilreachVolumeMaterial,packVeilreachVolumeBank} from '../src/veilreach/native-volume.mjs';
+import {traceVeilreachVolume,veilreachVolumeMaterial,veilreachVolumeFaceRetained,packVeilreachVolumeBank} from '../src/veilreach/native-volume.mjs';
 const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
 const axes=[[1,2],[0,2],[0,1]],key=r=>r.cx+','+r.cz;
 const equal=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
@@ -50,8 +50,8 @@ test('native volume hybrid transactions preserve all old owners and exact mesh c
   const terrain=createSkylands(180,VEILREACH_SOURCE_V2);
   let removed=0,protectedFaces=0,rayChecks=0,rayHits=0,owners=0;
   for(const f of [
-    {anchor:[8,8,120],focus:{x:24,z:24,feet:120},mask:['sky:0,1,5','sky:1,1,6','sky:2,0,6','sky:1,2,6'],count:31,tiles:14,bytes:804640,vertices:36738},
-    {anchor:[40,24,120],focus:{x:40,z:24,feet:120},mask:['sky:2,1,6','sky:1,1,6','sky:2,0,6','sky:2,2,6'],count:43,tiles:18,bytes:819984,vertices:36624}
+    {anchor:[8,8,120],focus:{x:24,z:24,feet:120},mask:['sky:0,1,5','sky:1,1,6','sky:2,0,6','sky:1,2,6'],count:32,tiles:14,bytes:816640,vertices:36864},
+    {anchor:[40,24,120],focus:{x:40,z:24,feet:120},mask:['sky:2,1,6','sky:1,1,6','sky:2,0,6','sky:2,2,6'],count:43,tiles:18,bytes:830768,vertices:36612}
   ]){
     const [x,z,feet]=f.anchor,masked=new Set(f.mask),old=finish(prepareAtlas(terrain,x,z,undefined,feet,{},()=>({...f.focus,masked})));
     const saved=JSON.stringify(old),bank=finish(prepareVeilreachHybridBank(terrain,old,f.focus,{masked}));
@@ -59,7 +59,7 @@ test('native volume hybrid transactions preserve all old owners and exact mesh c
     assert.equal(bank.volumes.length,f.count);assert.equal(new Set(bank.volumes.map(key)).size,f.tiles);
     assert.equal(bank.bytes,f.bytes);assert.equal(bank.triangleVertices,f.vertices);
     assert.deepEqual(bank.rows.map(r=>r.key),old.map(r=>r.key));owners+=old.length;
-    assert.equal(packVeilreachVolumeBank(bank.volumes).bytes,f.count*2128);
+    assert.equal(packVeilreachVolumeBank(bank.volumes).bytes,f.count*2384);
     const byKey=new Map(bank.rows.map(r=>[r.key,r])),witness=new Map(bank.witnesses.map(r=>[r.key,r]));
     for(const r of old)if(!bank.volumes.some(v=>v.key===r.key))assert.deepEqual(byKey.get(r.key),r);
     for(const v of bank.volumes){
@@ -67,9 +67,20 @@ test('native volume hybrid transactions preserve all old owners and exact mesh c
       const row=byKey.get(v.key),shell=witness.get(v.key),faces=volumeInteriorFaces(v);
       const collar=census(shell,v,false),remaining=census(row,v,false);
       assert.ok(equal(collar,remaining),v.key+' exact collar');
-      assert.equal(census(row,v,true).size,0);
-      assert.ok(equal(census(shell,v,true),faces),v.key+' exact delegated faces');
-      removed+=faces.size;protectedFaces+=collar.size;
+      const retained=census(row,v,true),delegated=new Map();
+      for(const [k,n] of faces){
+        const [axis,pos,plane,a,b]=k.split('|').map(Number),[u,w]=axes[axis],cell=[];
+        cell[axis]=plane-pos-v.origin[axis];cell[u]=a-v.origin[u];cell[w]=b-v.origin[w];
+        if(veilreachVolumeFaceRetained(v,cell,axis,Boolean(pos)))assert.equal(retained.get(k),n);
+        else {assert.ok(!retained.has(k));delegated.set(k,n);}
+      }
+      assert.equal(retained.size+delegated.size,faces.size);
+      assert.ok(equal(census(shell,v,true),faces),v.key+' exact face partition');
+      // Every retained quad is byte-for-byte an original shell quad.
+      const originalQuads=new Set();
+      for(let i=0;i<shell.values.length;i+=54)originalQuads.add(JSON.stringify(shell.values.slice(i,i+54)));
+      for(let i=0;i<row.values.length;i+=54)assert.ok(originalQuads.has(JSON.stringify(row.values.slice(i,i+54))),v.key+' no retessellation');
+      removed+=delegated.size;protectedFaces+=collar.size;
       for(let a=0;a<16;a++)for(let b=0;b<16;b++)for(let c=0;c<16;c++){
         const inside=a>0&&a<15&&b>0&&b<v.patchTop&&c>0&&c<15;
         assert.equal(veilreachVolumeMaterial(v,a,b,c),inside?terrain.rock(v.origin[0]+a,v.origin[1]+b,v.origin[2]+c):0);
@@ -78,7 +89,7 @@ test('native volume hybrid transactions preserve all old owners and exact mesh c
         const axis=i%3,eye=v.origin.map((n,j)=>n+7.311+Math.sin(i*1.731+j*.93)*11);
         eye[axis]=v.origin[axis]+(i%2?28.319:-11.337);
         const target=v.origin.map((n,j)=>n+8.137+Math.sin(i*3.511+j*1.67)*8),d=target.map((n,j)=>n-eye[j]),l=Math.hypot(...d),dir=d.map(n=>n/l);
-        const expected=bruteFace(v,faces,eye,dir),actual=traceVeilreachVolume(v,eye,dir);
+        const expected=bruteFace(v,delegated,eye,dir),actual=traceVeilreachVolume(v,eye,dir);
         assert.equal(Boolean(actual),Boolean(expected),v.key+' interior ray');
         if(actual){assert.ok(Math.abs(actual.t-expected.t)<1e-7);assert.deepEqual(actual.cell,expected.cell);assert.equal(actual.axis,expected.axis);assert.equal(actual.positive,expected.positive);rayHits++;}
         rayChecks++;
@@ -96,6 +107,6 @@ test('native volume hybrid transactions preserve all old owners and exact mesh c
     }
     console.log(JSON.stringify({anchor:f.anchor,stats:bank.stats,bytes:bank.bytes,vertices:bank.triangleVertices}));
   }
-  assert.equal(removed,18454);assert.equal(owners,396);assert.equal(rayChecks,288);assert.ok(rayHits>0);
+  assert.equal(removed,18582);assert.equal(owners,396);assert.equal(rayChecks,288);assert.ok(rayHits>0);
   console.log(JSON.stringify({removed,protectedFaces,owners,rayChecks,rayHits}));
 });
