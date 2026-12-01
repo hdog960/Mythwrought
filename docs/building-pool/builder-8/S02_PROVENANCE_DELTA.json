@@ -1,0 +1,192 @@
+{
+  "scope": "S02 additive staged comparison and pinned provenance reconciliation. D4 screen only; no strict historical completion.",
+  "stagedSource": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+  "sourcePlan": "64b93c02e262b7fe4049408c2458faa985a710a3",
+  "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "records": [
+    {
+      "candidate": "r1:bathhouse:temperate:small:004",
+      "other": "r1:bathhouse:enchanted-forest:large:004",
+      "metric": "floor",
+      "value": 0.39525222551928785
+    },
+    {
+      "candidate": "r1:bathhouse:temperate:small:004",
+      "other": "r1:bathhouse:enchanted-forest:large:004",
+      "metric": "volume",
+      "value": 0.14532230462065032
+    },
+    {
+      "candidate": "r1:bathhouse:snow:small:002",
+      "other": "r1:bathhouse:enchanted-forest:large:004",
+      "metric": "floor",
+      "value": 0.4288277511961722
+    },
+    {
+      "candidate": "r1:bathhouse:snow:small:002",
+      "other": "r1:bathhouse:enchanted-forest:large:004",
+      "metric": "volume",
+      "value": 0.15678803274061529
+    }
+  ],
+  "provenanceLedgers": [
+    "a5feda4d80603a25cb73802819689ebd63564902",
+    "76b086bfead434101a54adb57a752f37847e69f2",
+    "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+    "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+    "d43cb62f9b473f484ddbdc6248c8f63c51f39b75"
+  ],
+  "matched": [
+    {
+      "id": "r1:stable:desert:medium:002",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "blob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8"
+    },
+    {
+      "id": "r1:stable:enchanted-forest:large:003",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "blob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:small:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "blob": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "id": "r1:lighthouse:snow:medium:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "id": "r1:farm-barn:desert:large:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "blob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "id": "r1:stable:snow:large:004",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-diverse-regions.mjs",
+      "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "id": "r1:farm-barn:snow:medium:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-diverse-regions.mjs",
+      "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "id": "r1:stable:temperate:small:004",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
+      "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:small:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
+      "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
+    },
+    {
+      "id": "r1:greenhouse:desert:large:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "blob": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "id": "r1:lighthouse:desert:large:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2-beacon-regions.mjs",
+      "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
+    },
+    {
+      "id": "r1:greenhouse:snow:medium:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2i-regional-source.mjs",
+      "blob": "159bec275114ba4f5333e7df06338afca0f6130a"
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:small:001",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2k-regional-source.mjs",
+      "blob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6"
+    },
+    {
+      "id": "r1:fishing-lodge:mountain:large:002",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2n-regional-source.mjs",
+      "blob": "6ebc092017614ad9b9b4e374db1584362394988d"
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:large:002",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2o-regional-source.mjs",
+      "blob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a"
+    },
+    {
+      "id": "r1:bathhouse:temperate:large:002",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "blob": "c90a41ad5d5deb5b0954b073963290da7d018c07"
+    },
+    {
+      "id": "r1:greenhouse:temperate:medium:003",
+      "group": "protected",
+      "source": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "blob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "id": "r1:fishing-lodge:snow:large:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "blob": "f3bea3c2044101c56859fee1d9a8614ebe026566"
+    },
+    {
+      "id": "r1:bathhouse:mountain:small:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8"
+    },
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "blob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba"
+    },
+    {
+      "id": "r1:harbor-office:mountain:small:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07"
+    },
+    {
+      "id": "r1:bathhouse:snow:large:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "blob": "7789686160ed18e187f16831fb77469361d0869c"
+    },
+    {
+      "id": "r1:harbor-office:enchanted-forest:medium:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "blob": "7789686160ed18e187f16831fb77469361d0869c"
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:004",
+      "group": "staged",
+      "source": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "blob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5"
+    }
+  ],
+  "counts": {
+    "unreconciled": 318,
+    "new-provisional": 4,
+    "published-source-provenance": 24,
+    "inherited-provisional": 1,
+    "preliminary-vacancy": 25
+  }
+}
