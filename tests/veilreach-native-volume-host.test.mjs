@@ -106,3 +106,14 @@ test('settled focus deduplicates only identical trusted readers and mask, then r
   assert.deepEqual(h.stats().committedFocus,{x:1,z:2,feet:120});assert.ok(h.finishFrame());assert.ok(h.prepare().accepted);
   assert.deepEqual(h.stats().committedFocus,{x:40,z:20,feet:110});h.dispose();assert.equal(f.counts().live,0);
 });
+
+test('visible priority changes coalesce and are never mistaken for settled focus',()=>{
+  const f=fixture(),h=f.host;f.setStatus(f.gl.CONDITION_SATISFIED);f.setDelay(1);
+  const stable={readRevision:()=>1,readPhysical:()=>({world:f.world,chunks:f.physical})};
+  assert.ok(f.offer({...stable,priorityOwners:['old']}).accepted);assert.ok(h.prepare().pending);
+  assert.equal(f.offer({...stable,priorityOwners:['other','old']}).reason,'focus-coalesced');
+  assert.ok(h.prepare().accepted);assert.ok(h.prepare().pending);assert.ok(h.prepare().accepted);
+  assert.equal(f.counts().requests,2);assert.equal(f.offer({...stable,priorityOwners:['other','old']}).reason,'already-settled');
+  assert.notEqual(f.offer({...stable,priorityOwners:['old','other']}).reason,'already-settled');
+  assert.throws(()=>f.offer({...stable,priorityOwners:['old','old']}));h.dispose();assert.equal(f.counts().live,0);
+});

@@ -1,7 +1,7 @@
 // Owner-local frame driver for the hybrid exchange. Not mounted in main.
 // Source rows and revision identity are supplied by the authorized host.
 // Keep one drawable bank and one cooperative preparation; no queued banks.
-import {prepareVeilreachHybridBank} from './native-volume-hybrid.mjs';
+import {prepareVeilreachHybridBank,veilreachPriorityOwners} from './native-volume-hybrid.mjs';
 import {VEILREACH_FIXED_VOLUME_CAPACITY} from './native-volume-exchange.mjs';
 
 export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now()}={}){
@@ -13,7 +13,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
   };
   const options=r=>({revision:r.revision,readRevision:r.readRevision,
     expectedOwners:r.owners,masked:new Set(r.readMasked()),protectedOwners:r.protectedOwners,editedTiles:r.editedTiles});
-  function request({terrain,rows,focus,revision:nextRevision,readRevision,readMasked,protectedOwners=new Set(),editedTiles=new Set()}){
+  function request({terrain,rows,focus,revision:nextRevision,readRevision,readMasked,protectedOwners=new Set(),editedTiles=new Set(),priorityOwners=[]}){
     if(closed)throw Error('volume runtime disposed');
     if(typeof readRevision!=='function'||typeof readMasked!=='function'||readRevision()!==nextRevision)return {accepted:false,reason:'stale'};
     if(![focus.x,focus.z,focus.feet].every(Number.isFinite))throw Error('invalid volume focus');
@@ -21,7 +21,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     if(owners.size!==rows.length||rows.some(r=>r.nativeVolume))throw Error('invalid immutable baseline');
     cancel();stats.requests++;
     const r={terrain,rows,focus:{...focus},revision:nextRevision,readRevision,readMasked,owners,
-      protectedOwners:new Set(protectedOwners),editedTiles:new Set(editedTiles)};
+      protectedOwners:new Set(protectedOwners),editedTiles:new Set(editedTiles),priorityOwners:veilreachPriorityOwners(priorityOwners)};
     if(source!==rows||revision!==nextRevision){
       const t=clock(),result=exchange.commit({rows,volumes:[]},options(r));stats.commitMs+=clock()-t;
       if(!result.accepted){stats.refused++;return result;}
@@ -29,10 +29,10 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     }
     function* prepare(){
       const bank=yield* prepareVeilreachHybridBank(terrain,rows,r.focus,{masked:new Set(readMasked()),
-        protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false});
+        protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false,priorityOwners:r.priorityOwners});
       if(!bank.volumes.length)return null;
       const ticket=yield* exchange.prepare(bank);
-      return {ticket,ownersCount:bank.volumes.length,bytes:bank.bytes};
+      return {ticket,ownersCount:bank.volumes.length,bytes:bank.bytes,priorityOutcomes:bank.priorityOutcomes};
     }
     pending={...r,iterator:prepare()};return {accepted:true};
   }
@@ -70,7 +70,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     const t=clock();
     try{
       const result=exchange.commitPrepared(r.ticket,options(r));
-      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,bytes:r.bytes};}
+      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
       else stats.refused++;
       return result;
     }finally{exchange.discardPrepared(r.ticket);stats.commitMs+=clock()-t;}
@@ -79,6 +79,6 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     if(closed)return {drawn:false};
     return exchange.draw(args);
   }
-  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),last: last?{...last}:null}),
+  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),last: last?{...last,...(last.priorityOutcomes?{priorityOutcomes:last.priorityOutcomes.map(x=>({...x}))}:{})}:null}),
     dispose(){if(closed)return;cancel();closed=true;source=null;last=null;exchange.dispose();}};
 }

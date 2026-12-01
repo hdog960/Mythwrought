@@ -11,18 +11,28 @@ const axes=[[1,2],[0,2],[0,1]];
 const vertices=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 const tileKey=r=>r.cx+','+r.cz;
 const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
+// Priority is visual-only and bounded. It cannot override owner, edit, distance,
+// geometry, partition, triangle or byte admission gates.
+export function veilreachPriorityOwners(keys=[]){
+  if(!Array.isArray(keys)||keys.length>16||keys.some(k=>typeof k!=='string'||!k.length||k.length>128)||new Set(keys).size!==keys.length)throw Error('invalid visible priorities');
+  return keys.slice();
+}
+export function orderVeilreachCandidates(candidates,priorityOwners=[]){
+  const ranks=new Map(veilreachPriorityOwners(priorityOwners).map((k,i)=>[k,i]));
+  return candidates.slice().sort((a,b)=>(ranks.get(a.r.key)??16)-(ranks.get(b.r.key)??16)||a.distance-b.distance||a.r.key.localeCompare(b.r.key));
+}
 function* safeTile(terrain,old,next){
   const {cx,cz}=old[0],keys=new Set(next.map(r=>r.key));
-  if(keys.size!==old.length||next.length!==old.length||old.some(r=>!keys.has(r.key)))return false;
+  if(keys.size!==old.length||next.length!==old.length||old.some(r=>!keys.has(r.key)))return 'owner-set';
   const edgeBefore=veilreachEdgeFaces(old,cx,cz);yield;
-  if(!sameMap(edgeBefore,veilreachEdgeFaces(next,cx,cz)))return false;yield;
+  if(!sameMap(edgeBefore,veilreachEdgeFaces(next,cx,cz)))return 'edge-fidelity';yield;
   const roots=veilreachRootContacts(terrain,cx,cz,next);yield;
-  for(const [k,v] of veilreachRootContacts(terrain,cx,cz,old))if(!roots.has(k)||v&&!roots.get(k))return false;
+  for(const [k,v] of veilreachRootContacts(terrain,cx,cz,old))if(!roots.has(k)||v&&!roots.get(k))return 'root-fidelity';
   for(const metric of [veilreachTileTopFidelity,veilreachTileBottomFidelity]){
     yield;const a=metric(terrain,cx,cz,old);yield;const b=metric(terrain,cx,cz,next);
-    for(const k of ['missing','phantom','severe','error','score'])if(b[k]>a[k])return false;
+    for(const k of ['missing','phantom','severe','error','score'])if(b[k]>a[k])return (metric===veilreachTileTopFidelity?'top-':'bottom-')+k;
   }
-  return true;
+  return null;
 }
 function quad(v,i){
   const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
@@ -111,51 +121,67 @@ function* prepareSplitShell(shell,volume){
   return {row:{...shell,values:retained,nativeVolume:true},volume:delegated,removedFaces:removed.size,retainedInterior,rectCount};
 }
 
-export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set(),protectedOwners=new Set(),editedTiles=new Set(),maxVolumes=VEILREACH_VOLUME_MAX_OWNERS,retainWitnesses=true}={}){
+export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set(),protectedOwners=new Set(),editedTiles=new Set(),maxVolumes=VEILREACH_VOLUME_MAX_OWNERS,retainWitnesses=true,priorityOwners=[]}={}){
   if(!Number.isInteger(maxVolumes)||maxVolumes<0||maxVolumes>VEILREACH_VOLUME_MAX_OWNERS)throw Error('invalid hybrid capacity');
+  const priority=veilreachPriorityOwners(priorityOwners),prioritySet=new Set(priority),outcomes=new Map(priority.map(k=>[k,{key:k,reason:'absent',attempts:0}]));
+  const note=(key,reason,extra={})=>{if(prioritySet.has(key))outcomes.set(key,{...outcomes.get(key),reason,...extra});};
   // Original rows are immutable fallback. All changes remain private.
   const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0,retainedInterior:0,retainedRects:0};
   for(const r of rows){const k=tileKey(r);if(!bundles.has(k))bundles.set(k,[]);bundles.get(k).push(r);}
   let count=vertices(rows),payload=0;
   if(count>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(count)>VEILREACH_VOLUME_ATLAS_BYTES)throw Error('over-budget fallback');
   for(const r of rows){
-    if(masked.has(r.key)||protectedOwners.has(r.key)||
-      [[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,z])=>editedTiles.has((r.cx+x)+','+(r.cz+z))))continue;
+    if(masked.has(r.key)){note(r.key,'physical-mask');continue;}
+    if(protectedOwners.has(r.key)){note(r.key,'protected-owner');continue;}
+    if([[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,z])=>editedTiles.has((r.cx+x)+','+(r.cz+z)))){note(r.key,'edited-neighbor');continue;}
     const {minY,maxY}=runtimeSectionBounds(r.section);
     const distance=Math.hypot(Math.max(r.cx*16-focus.x,0,focus.x-(r.cx+1)*16),
       Math.max(minY-focus.feet,0,focus.feet-maxY-1),Math.max(r.cz*16-focus.z,0,focus.z-(r.cz+1)*16));
-    if(distance<=48)candidates.push({r,distance});
+    if(distance<=48){candidates.push({r,distance});note(r.key,'unattempted',{distance});}
+    else note(r.key,'outside-radius',{distance});
   }
-  candidates.sort((a,b)=>a.distance-b.distance||a.r.key.localeCompare(b.r.key));
+  const ordered=orderVeilreachCandidates(candidates,priority),retry=new Map();
   // Evaluate against full exact shell witnesses, but publish only compact
   // collar rows. Separate full witnesses avoid measuring a missing mesh
   // interior as a terrain hole.
   const witnesses=new Map(bundles);
-  for(const {r} of candidates){
+  for(let i=0;i<ordered.length;i++){
+    const candidate=ordered[i],{r}=candidate;
     if(stats.attempts>=64||selected.length>=maxVolumes)break;
     // Refused candidates must also yield during flight preparation.
     yield;
     stats.attempts++;
+    if(prioritySet.has(r.key))note(r.key,'attempted',{attempts:outcomes.get(r.key).attempts+1});
     const key=tileKey(r),before=witnesses.get(key),old=before.find(q=>q.key===r.key);
     const volume=yield* prepareVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
-    if(!volume){stats.refused++;continue;}
+    if(!volume){stats.refused++;note(r.key,'no-volume');continue;}
     const shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
-    if(!shell){stats.refused++;continue;}
+    if(!shell){stats.refused++;note(r.key,'shell-refused');continue;}
     const next=before.map(q=>q.key===r.key?shell:q);
     yield;const a=veilreachCliffFidelity(terrain,old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
-    if(!(yield* safeTile(terrain,before,next))||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;continue;}
+    const unsafe=yield* safeTile(terrain,before,next);
+    if(unsafe||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;note(r.key,unsafe??'cliff-fidelity');continue;}
     const split=yield* prepareSplitShell(shell,volume);
-    if(!split){stats.refused++;continue;}
+    if(!split){stats.refused++;note(r.key,'partition-refused');continue;}
     const current=bundles.get(key),prior=current.find(q=>q.key===r.key);
     const newCount=count-prior.values.length/9+split.row.values.length/9,newPayload=payload+VEILREACH_HYBRID_OWNER_BYTES;
-    if(newCount+36*(selected.length+1)>VEILREACH_VOLUME_TRIANGLE_VERTICES||
-      veilreachAtlasStorageBytes(newCount)+newPayload>VEILREACH_VOLUME_ATLAS_BYTES){stats.refused++;continue;}
+    const proposedVertices=newCount+36*(selected.length+1),proposedBytes=veilreachAtlasStorageBytes(newCount)+newPayload;
+    if(proposedVertices>VEILREACH_VOLUME_TRIANGLE_VERTICES||proposedBytes>VEILREACH_VOLUME_ATLAS_BYTES){
+      stats.refused++;note(r.key,'budget',{proposedVertices,proposedBytes});
+      // Retry at most once, only after another admission releases enough
+      // capacity to satisfy the previously observed budget. No retained shell.
+      if(prioritySet.has(r.key)&&outcomes.get(r.key).attempts===1)retry.set(r.key,{candidate,vertexDelta:proposedVertices-(count+36*selected.length),byteDelta:proposedBytes-(veilreachAtlasStorageBytes(count)+payload)});
+      continue;
+    }
     bundles.set(key,current.map(q=>q.key===r.key?split.row:q));witnesses.set(key,next);
     selected.push(split.volume);count=newCount;payload=newPayload;stats.accepted++;stats.removedFaces+=split.removedFaces;stats.cliffGain+=a.error-b.error;stats.retainedInterior+=split.retainedInterior;stats.retainedRects+=split.rectCount;
+    note(r.key,'admitted',{removedFaces:split.removedFaces,cliffGain:a.error-b.error});
+    const eligible=[];for(const k of priority){const pending=retry.get(k);if(pending&&count+36*selected.length+pending.vertexDelta<=VEILREACH_VOLUME_TRIANGLE_VERTICES&&veilreachAtlasStorageBytes(count)+payload+pending.byteDelta<=VEILREACH_VOLUME_ATLAS_BYTES){eligible.push(pending.candidate);retry.delete(k);}}
+    if(eligible.length)ordered.splice(i+1,0,...eligible);
     yield;
   }
   const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
   const witnessByKey=retainWitnesses?new Map([...witnesses.values()].flat().map(r=>[r.key,r])):null;
   return {rows:rows.map(r=>byKey.get(r.key)),...(witnessByKey?{witnesses:rows.map(r=>witnessByKey.get(r.key))}:{}),volumes:selected,
-    bytes:veilreachAtlasStorageBytes(count)+payload,triangleVertices:count+selected.length*36,stats};
+    bytes:veilreachAtlasStorageBytes(count)+payload,triangleVertices:count+selected.length*36,stats,...(priority.length?{priorityOutcomes:priority.map(k=>({...outcomes.get(k)}))}:{})};
 }

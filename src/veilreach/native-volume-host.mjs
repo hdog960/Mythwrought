@@ -4,6 +4,7 @@
 // resident atlas. The real game must supply immutable baseline rows.
 import {createVeilreachHybridExchange} from './native-volume-exchange.mjs';
 import {createVeilreachVolumeRuntime} from './native-volume-runtime.mjs';
+import {veilreachPriorityOwners} from './native-volume-hybrid.mjs';
 
 // Exact physical exclusion predicate used by the existing distance host.
 // Occupied upper natural sections suppress proxy drawing even before
@@ -26,6 +27,7 @@ export function createVeilreachVolumeHost(gl,{
   const compatible=(a,b)=>Boolean(a&&b&&a.identity===b.identity&&a.terrain===b.terrain&&
     a.rows===b.rows&&a.revision===b.revision&&sameSet(a.protectedOwners,b.protectedOwners)&&sameSet(a.editedTiles,b.editedTiles));
   const sameFocus=(a,b)=>a.focus.x===b.focus.x&&a.focus.z===b.focus.z&&a.focus.feet===b.focus.feet;
+  const sameIntent=(a,b)=>sameFocus(a,b)&&a.priorityOwners.length===b.priorityOwners.length&&a.priorityOwners.every((k,i)=>k===b.priorityOwners[i]);
   const active=()=>{const s=runtime?.stats();return Boolean(s?.pending||s?.ready);};
   function clearFence(lost=false){
     if(fence&&!lost)gl.deleteSync(fence);
@@ -49,7 +51,7 @@ export function createVeilreachVolumeHost(gl,{
     if(closed||gl.isContextLost()||!runtime||exchange.stats().failed)return false;
     try{return valid(current);}catch{return false;}
   }
-  function offer({sourceIdentity,terrain,rows,focus,revision,readRevision,readPhysical,protectedOwners=new Set(),editedTiles=new Set()}){
+  function offer({sourceIdentity,terrain,rows,focus,revision,readRevision,readPhysical,protectedOwners=new Set(),editedTiles=new Set(),priorityOwners=[]}){
     if(closed||gl.isContextLost())return {accepted:false,reason:'unavailable'};
     if(sourceIdentity==null||revision==null||typeof readRevision!=='function'||typeof readPhysical!=='function'||
       !Array.isArray(rows)||![focus?.x,focus?.z,focus?.feet].every(Number.isFinite))throw Error('invalid host request');
@@ -61,7 +63,7 @@ export function createVeilreachVolumeHost(gl,{
     if(identity!==null&&identity!==sourceIdentity)invalidate(false);
     identity=sourceIdentity;
     const next={identity:sourceIdentity,terrain,rows,keys,focus:{...focus},revision,readRevision,readPhysical,
-      protectedOwners:new Set(protectedOwners),editedTiles:new Set(editedTiles)};
+      protectedOwners:new Set(protectedOwners),editedTiles:new Set(editedTiles),priorityOwners:veilreachPriorityOwners(priorityOwners)};
     counters.offers++;
     // Focus-only movement cannot invalidate the exact baseline or its guard
     // sets. Finish one bank, retain at most the latest desired focus, and
@@ -71,16 +73,16 @@ export function createVeilreachVolumeHost(gl,{
     // source/guards and the exact mask witnessed at the start of a successful
     // preparation. Never suppress a retry after a rejected/stale bank.
     if(!queued&&!active()&&available()&&committedDetail?.request===current&&
-      compatible(current,next)&&sameFocus(current,next)&&current.readRevision===readRevision&&current.readPhysical===readPhysical&&
+      compatible(current,next)&&sameIntent(current,next)&&current.readRevision===readRevision&&current.readPhysical===readPhysical&&
       sameSet(committedDetail.mask,readMasked(next))){
       counters.settledOffers++;return {accepted:true,reason:'already-settled'};
     }
     if(active()&&compatible(current,next)&&valid(current)){
-      if(sameFocus(current,next)){queued=null;counters.duplicateOffers++;}
+      if(sameIntent(current,next)){queued=null;counters.duplicateOffers++;}
       else {queued=next;counters.coalesced++;}
       return {accepted:true,reason:'focus-coalesced'};
     }
-    if(compatible(queued,next)&&sameFocus(queued,next)){
+    if(compatible(queued,next)&&sameIntent(queued,next)){
       queued=next;counters.duplicateOffers++;return {accepted:true,reason:'duplicate-offer'};
     }
     runtime?.cancelPreparation();queued=next;
