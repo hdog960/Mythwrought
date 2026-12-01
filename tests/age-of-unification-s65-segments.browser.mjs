@@ -9,12 +9,12 @@ export async function run(){
  const initialState=JSON.stringify({healthPending:null,adventure:{pendingTrade:null},divinityPending:null,value:0,protected:7});
  const ports=()=>({base:{scope,initialState,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,validateState:r=>{const s=JSON.parse(r);return s.protected===7&&Number.isSafeInteger(s.value);}},lease:()=>lease,verifyAllWriters:()=>lease,
  routes:[{source:'fixture:step',plan(q,r){const s=JSON.parse(r);return {claim:'step:'+q.evidence,state:JSON.stringify({...s,value:s.value+1}),outcome:JSON.stringify({value:s.value+1,evidence:q.evidence})};}}],
- health:{authorizeReserve:()=>false,authorizeClear:()=>false},adventure:{authorize:()=>false,route:()=>null,headroom:()=>false},divinity:{authorize:()=>false,headroom:()=>false,owner:{}}});
+ health:{authorizeReserve:()=>false,authorizeClear:()=>false},adventure:{authorize:()=>true,route:()=>null,headroom:()=>false},divinity:{authorize:()=>false,headroom:()=>false,owner:{}}});
  const openLegacy=()=>openExclusiveGameplayWorld({locks:navigator.locks,indexedDB,ports:ports()});
  const open=()=>openExclusiveSegmentedWorld({locks:navigator.locks,indexedDB,keyRange:IDBKeyRange,ports:ports(),authorizeArchive:f=>allow===true?f.scope.worldId===scope.worldId&&f.revision===rev:allow});
  const q=(attemptId,evidence)=>({actorId,source:'fixture:step',attemptId,sourceRevision:'source-1',expectedRevision:rev,evidence});
  const snap=async tx=>{const s=await tx.snapshot();eq(s.ok,true);eq(s.revision,rev);return s;};
- async function commit(tx){const request=q('a'+rev,'v'+rev),r=await tx.commit(request);eq(r.ok,true);eq(r.replayed,false);rev++;requests.push(request);receipts.push(r.receipt);return r;}
+ async function commit(tx){const request=q('a'+rev,'v'+rev),r=await tx.commit(request);if(!r.ok)throw Error('original commit '+JSON.stringify(r));eq(r.ok,true);eq(r.replayed,false);rev++;requests.push(request);receipts.push(r.receipt);return r;}
  async function rawRecord(key){const db=await new Promise((resolve,reject)=>{const r=indexedDB.open(GAMEPLAY_DB,1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{return await new Promise((resolve,reject)=>{const t=db.transaction(GAMEPLAY_STORE,'readonly'),r=t.objectStore(GAMEPLAY_STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}}
  const activeKey=JSON.stringify([scope.worldId,scope.profileId,scope.generation]),blockKey=i=>JSON.stringify(['gi2-receipt-segments-v1',scope.worldId,scope.profileId,scope.generation,i]);
  try{
