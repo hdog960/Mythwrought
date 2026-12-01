@@ -1,0 +1,321 @@
+{
+  "parent": "038e40e0d15b0da4adf2ac3141c0abb6cf937774",
+  "reservation": 7327862981,
+  "newOriginals": [
+    {
+      "id": "r1:stable:enchanted-forest:small:005",
+      "title": "Thornbridle Three-Pen Livery",
+      "placements": 6689,
+      "walk": 942,
+      "rooms": 8,
+      "portals": 8,
+      "windows": 29,
+      "roofProfiles": [
+        "arrival-cap",
+        "main-spine",
+        "grooming-cap",
+        "west-pen",
+        "middle-pen",
+        "east-pen",
+        "hay-store"
+      ]
+    },
+    {
+      "id": "r1:fishing-lodge:desert:medium:002",
+      "title": "Sunhook Twin-Quay Net Exchange",
+      "placements": 11303,
+      "walk": 1734,
+      "rooms": 10,
+      "portals": 11,
+      "windows": 44,
+      "roofProfiles": [
+        "arrival-cap",
+        "main-spine",
+        "west-gear",
+        "east-gear",
+        "west-catch",
+        "east-catch",
+        "chart-archive",
+        "rear-crossing"
+      ]
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "stable/enchanted-forest/small": 1,
+      "fishing-lodge/desert/medium": 1
+    }
+  },
+  "physical": [
+    {
+      "physical": {
+        "id": "r1:harbor-office:snow:small:002",
+        "counts": {
+          "oak": 3260,
+          "roof": 999,
+          "roofBoxes": 6993,
+          "live": 999,
+          "mounts": 38,
+          "fixtureBoxes": 382,
+          "visibleBoxes": 436,
+          "solidChecks": 4298264,
+          "interChecks": 69817,
+          "portalChecks": 93072,
+          "staticPairs": 8,
+          "stateRoundtrips": 38
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:harbor-office:snow:small:002",
+        "roofCells": 999,
+        "baseContacts": 999,
+        "roofBoxes": 6993,
+        "fullCells": 4259,
+        "groundConnected": 4259,
+        "directedContactChecks": 18712,
+        "maxPath": 16,
+        "direct": 209,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 489,
+          "8": 135,
+          "9": 180,
+          "10": 195
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    },
+    {
+      "physical": {
+        "id": "r1:fishing-lodge:mountain:small:004",
+        "counts": {
+          "oak": 3977,
+          "roof": 1256,
+          "roofBoxes": 8792,
+          "live": 1256,
+          "mounts": 41,
+          "fixtureBoxes": 424,
+          "visibleBoxes": 486,
+          "solidChecks": 5946600,
+          "interChecks": 86290,
+          "portalChecks": 101143,
+          "staticPairs": 7,
+          "stateRoundtrips": 41
+        },
+        "issues": []
+      },
+      "roof": {
+        "id": "r1:fishing-lodge:mountain:small:004",
+        "roofCells": 1256,
+        "baseContacts": 1256,
+        "roofBoxes": 8792,
+        "fullCells": 5233,
+        "groundConnected": 5233,
+        "directedContactChecks": 22980,
+        "maxPath": 15,
+        "direct": 255,
+        "unsupported": [],
+        "heightCounts": {
+          "7": 530,
+          "8": 296,
+          "9": 280,
+          "10": 150
+        },
+        "scope": "full-cell positive-face connectivity and actual roof base contacts; no structural load claim"
+      }
+    }
+  ],
+  "producerSources": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "a19d5103bd19c58d311288147f8f27536194df55",
+    "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  ],
+  "checks": 14124,
+  "beacon": {
+    "source": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+    "dependency": "a84b1694f0492bc09988935e5074948d59232ac7",
+    "sourcePlan": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "instances": [
+      {
+        "id": "r1:greenhouse:mountain:medium:001",
+        "cells": 1708
+      },
+      {
+        "id": "r1:greenhouse:enchanted-forest:large:001",
+        "cells": 3166
+      },
+      {
+        "id": "r1:greenhouse:snow:large:001",
+        "cells": 3429
+      },
+      {
+        "id": "r1:fishing-lodge:snow:medium:001",
+        "cells": 2766
+      },
+      {
+        "id": "r1:fishing-lodge:enchanted-forest:medium:001",
+        "cells": 1910
+      },
+      {
+        "id": "r1:harbor-office:temperate:large:001",
+        "cells": 3529
+      },
+      {
+        "id": "r1:harbor-office:mountain:medium:001",
+        "cells": 1942
+      },
+      {
+        "id": "r1:lighthouse:desert:large:001",
+        "cells": 3886
+      },
+      {
+        "id": "r1:lighthouse:snow:large:001",
+        "cells": 3933
+      }
+    ],
+    "history": [
+      {
+        "candidate": "r1:harbor-office:snow:small:002",
+        "other": "r1:harbor-office:temperate:large:001",
+        "floorScore": 0.559190031152648,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:harbor-office:snow:small:002",
+        "other": "r1:harbor-office:mountain:medium:001",
+        "floorScore": 0.4181985294117647,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:fishing-lodge:mountain:small:004",
+        "other": "r1:fishing-lodge:snow:medium:001",
+        "floorScore": 0.5254752851711026,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:fishing-lodge:mountain:small:004",
+        "other": "r1:fishing-lodge:enchanted-forest:medium:001",
+        "floorScore": 0.3959469992205768,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:fishing-lodge:snow:small:002",
+        "other": "r1:fishing-lodge:snow:medium:001",
+        "floorScore": 0.49256505576208176,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:fishing-lodge:snow:small:002",
+        "other": "r1:fishing-lodge:enchanted-forest:medium:001",
+        "floorScore": 0.5336273428886439,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:harbor-office:temperate:small:004",
+        "other": "r1:harbor-office:temperate:large:001",
+        "floorScore": 0.4856031128404669,
+        "floorPass": true,
+        "roleScores": [
+          {
+            "mirror": false,
+            "rot": 0,
+            "iou": 0.09186140209508462
+          },
+          {
+            "mirror": false,
+            "rot": 1,
+            "iou": 0.1053704962610469
+          },
+          {
+            "mirror": false,
+            "rot": 2,
+            "iou": 0.08011159824631327
+          },
+          {
+            "mirror": false,
+            "rot": 3,
+            "iou": 0.09054325955734406
+          },
+          {
+            "mirror": true,
+            "rot": 0,
+            "iou": 0.09480204686237544
+          },
+          {
+            "mirror": true,
+            "rot": 1,
+            "iou": 0.08981233243967829
+          },
+          {
+            "mirror": true,
+            "rot": 2,
+            "iou": 0.08428914377167245
+          },
+          {
+            "mirror": true,
+            "rot": 3,
+            "iou": 0.10371979364648384
+          }
+        ],
+        "roleSkipped": 0,
+        "rolePass": true
+      },
+      {
+        "candidate": "r1:harbor-office:temperate:small:004",
+        "other": "r1:harbor-office:mountain:medium:001",
+        "floorScore": 0.5167364016736402,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:fishing-lodge:desert:medium:002",
+        "other": "r1:fishing-lodge:snow:medium:001",
+        "floorScore": 0.3216878402903811,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      },
+      {
+        "candidate": "r1:fishing-lodge:desert:medium:002",
+        "other": "r1:fishing-lodge:enchanted-forest:medium:001",
+        "floorScore": 0.2473416551086454,
+        "floorPass": true,
+        "roleScores": [],
+        "roleSkipped": 8,
+        "rolePass": null
+      }
+    ],
+    "upgrades": [
+      "r1:lighthouse:desert:large:001"
+    ]
+  },
+  "scope": "adapted V8 actual producer and source bodies; no native/browser/load proof"
+}
