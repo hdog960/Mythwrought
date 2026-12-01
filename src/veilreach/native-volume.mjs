@@ -148,8 +148,8 @@ out vec4 outColor;
 uint cellAt(ivec3 c){
   int i=(c.x*16+c.z)*16+c.y;
   int packedIndex=i/2;
-  uint packed=texelFetch(uCells,ivec3(packedIndex%16,packedIndex/16,vLayer),0).r;
-  return (packed>>uint((i%2)*4))&15u;
+  uint word=texelFetch(uCells,ivec3(packedIndex%16,packedIndex/16,vLayer),0).r;
+  return (word>>uint((i%2)*4))&15u;
 }
 void main(){
   // Back faces cover the projected box once, even when the eye is inside.
