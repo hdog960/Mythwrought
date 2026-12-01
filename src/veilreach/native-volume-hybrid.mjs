@@ -2,6 +2,7 @@
 // collar/vegetation; delegate only strictly interior exposed source faces.
 // This is a prepared bank, not a live renderer mount.
 import {runtimeSectionBounds} from '../world-height.mjs';
+import {prepareVeilreachWitnessedShell} from './native-volume-witnessed-shell.mjs';
 import {veilreachSectionShell,veilreachEdgeFaces,veilreachRootContacts,veilreachTileTopFidelity,
   veilreachTileBottomFidelity,veilreachCliffFidelity,veilreachAtlasStorageBytes} from './distance.mjs';
 import {prepareVeilreachVolume,veilreachVolumeSlot,veilreachVolumeFaceRetained,VEILREACH_HYBRID_OWNER_BYTES,VEILREACH_VOLUME_RETAINED_RECTS,
@@ -155,7 +156,11 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     const key=tileKey(r),before=witnesses.get(key),old=before.find(q=>q.key===r.key);
     const volume=yield* prepareVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
     if(!volume){stats.refused++;note(r.key,'no-volume');continue;}
-    const shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
+    let shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
+    if(!shell&&prioritySet.has(r.key)){
+      const diagnostic={};shell=yield* prepareVeilreachWitnessedShell(terrain,r.cx,r.cz,before,r.section,36864,diagnostic);
+      note(r.key,'witnessed-shell',{shellDiagnostic:diagnostic});
+    }
     if(!shell){stats.refused++;note(r.key,'shell-refused');continue;}
     const next=before.map(q=>q.key===r.key?shell:q);
     yield;const a=veilreachCliffFidelity(terrain,old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
