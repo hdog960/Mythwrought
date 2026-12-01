@@ -1,0 +1,37 @@
+name: UNI S75 recoverable terrain runtime
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s75-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          node --check src/age-of-integration/recoverable-terrain-runtime-mount.mjs
+          node --check src/age-of-integration/recoverable-terrain-gameplay-transactions.mjs
+          node --check src/age-of-integration/exclusive-recoverable-terrain-world.mjs
+          node --check src/age-of-integration/audited-lineage-gameplay-transactions.mjs
+          node --check src/age-of-integration/exclusive-audited-lineage-world.mjs
+          node --check src/age-of-integration/oriented-statue-residency.mjs
+          node --check tests/age-of-unification-s75-recovery.browser.mjs
+          node --check tests/age-of-unification-s75-recovery-runner.mjs
+          npm install --no-save --no-audit --no-fund playwright@1.58.2
+          npx playwright install chromium
+      - run: |
+          python3 -m http.server 4173 >/tmp/uni-s69-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/tests/age-of-unification-s58-fixture.html >/dev/null && break; sleep 1; done
+          node tests/age-of-unification-s75-recovery-runner.mjs
