@@ -1,0 +1,58 @@
+{
+  "parent": "a204493531f23f5d757096c015dd1ba095e18b49",
+  "scope": "S34 actual Pack4/5 separate producer scopes, default preview orientation not admission, no combined fixture/solid/door sweep or native run",
+  "execution": "Actual GitHub source V8 import/export transform",
+  "results": [
+    {
+      "pack": 5,
+      "assertions": 236,
+      "result": [
+        {
+          "id": "r2:general-store:enchanted-forest:large:02",
+          "fixtures": 4,
+          "colliderProbes": 104,
+          "snapshots": 1
+        },
+        {
+          "id": "r2:magic-shop:desert:large:04",
+          "fixtures": 4,
+          "colliderProbes": 104,
+          "snapshots": 1
+        }
+      ]
+    },
+    {
+      "pack": 4,
+      "assertions": 2,
+      "result": [
+        {
+          "id": "r2:general-store:enchanted-forest:large:02",
+          "mounts": 85,
+          "boxes": 623,
+          "orientationReview": 14
+        },
+        {
+          "id": "r2:magic-shop:desert:large:04",
+          "mounts": 66,
+          "boxes": 520,
+          "orientationReview": 14
+        }
+      ]
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session34-commerce.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "tests/builder-c-bastions-session34-pack5.test.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "tests/builder-c-bastions-session34-pack4.test.mjs"
+  ]
+}
