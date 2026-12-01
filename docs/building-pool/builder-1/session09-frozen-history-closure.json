@@ -1,0 +1,65 @@
+{
+  "session": 9,
+  "base": "6987fa72a3b9deaac6a57491fe7a0f2f5520175a",
+  "pins": {
+    "docs/building-pool/builder-1/session09-frozen-history-a.json": "e1a7680af66db9153debde1f9ab116f963187684",
+    "docs/building-pool/builder-1/session09-frozen-history-b.json": "bec4ba2c5b19308a80d32d0abb14d4ad09366e0f",
+    "docs/building-pool/builder-1/session09-frozen-history-c.json": "00ae5a711b6a0d1a2b5fd14a96524ca33c6c37a5",
+    "docs/building-pool/builder-1/session09-frozen-history-d.json": "504fabee296010cf8db3e9d6cf210aa33954a388",
+    "docs/building-pool/builder-1/session07-frozen-history-a.json": "2ebae0c61f652d37f7b89aff49446f615342cc39",
+    "docs/building-pool/builder-1/session08-history-b.json": "30c5aac15059b1029d58a23a2f729c361fd9cecc",
+    "docs/building-pool/builder-1/session08-history-c.json": "1c3ec558f6ab8afb777bcba42254bdf4701a9757",
+    "docs/building-pool/builder-1/session08-history-d.json": "de4fed9ce910e2e5d452be27a9770fffac4946df",
+    "docs/building-pool/builder-1/session08-history-closure.json": "e384d60f1425908b05ac26362a370140efd705fd"
+  },
+  "scope": "Exact historical ID and metric reconciliation against earlier closed S07/S08 same-category frozen history, no geometry rerun.",
+  "summary": [
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "expected": 31,
+      "actual": 31,
+      "metrics": 62,
+      "duplicateMetrics": 0,
+      "missing": [],
+      "extra": [],
+      "failed": [],
+      "max": 0.4681165852936825
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "expected": 35,
+      "actual": 35,
+      "metrics": 70,
+      "duplicateMetrics": 0,
+      "missing": [],
+      "extra": [],
+      "failed": [],
+      "max": 0.5227103499627699
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "expected": 31,
+      "actual": 31,
+      "metrics": 62,
+      "duplicateMetrics": 0,
+      "missing": [],
+      "extra": [],
+      "failed": [],
+      "max": 0.4916175804259175
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "expected": 35,
+      "actual": 35,
+      "metrics": 70,
+      "duplicateMetrics": 0,
+      "missing": [],
+      "extra": [],
+      "failed": [],
+      "max": 0.5091250213201433
+    }
+  ],
+  "newMetrics": 264,
+  "cumulativeMetrics": 976,
+  "limitations": "Current post-freeze effective descendants remain open; source census not final acceptance."
+}
