@@ -641,9 +641,10 @@
       "status": "new-provisional",
       "sourceBlob": null,
       "remaining": [
-        "actual producers, historical D4, native, load, visuals/PWA"
+        "changed-version protected historical D4, actual producers, native/load/visuals/PWA"
       ],
-      "sourcePath": "src/building-pool/builder-2/session06-services.mjs"
+      "sourcePath": "src/building-pool/builder-2/session06-services.mjs",
+      "effectiveSourcePath": "src/building-pool/builder-2/session06-successors.mjs"
     },
     {
       "logicalKey": "roadmap-1b/greenhouse/enchanted-forest/small/2",
@@ -693,9 +694,10 @@
       "status": "new-provisional",
       "sourceBlob": null,
       "remaining": [
-        "actual producers, historical D4, native, load, visuals/PWA"
+        "changed-version protected historical D4, actual producers, native/load/visuals/PWA"
       ],
-      "sourcePath": "src/building-pool/builder-2/session06-services.mjs"
+      "sourcePath": "src/building-pool/builder-2/session06-services.mjs",
+      "effectiveSourcePath": "src/building-pool/builder-2/session06-successors.mjs"
     },
     {
       "logicalKey": "roadmap-1b/harbor-office/snow/small/3",
@@ -1721,10 +1723,14 @@
     },
     {
       "logicalKey": "roadmap-3a/blacksmith/snow/large/1",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r3:blacksmith:snow:large:1",
+      "status": "occupied-protected-source",
+      "sourceBlob": "189ac4deb11042534743045b5087a7a7525e3bf1",
+      "remaining": [
+        "effective lineage and acceptance reconciliation"
+      ],
+      "sourcePath": "src/building-pool/roadmap-3/m1.mjs",
+      "sourceHead": "e35b8eca644f6de06e76ab946103ce64a6b7fb91"
     },
     {
       "logicalKey": "roadmap-3a/blacksmith/enchanted-forest/small/2",
@@ -1742,10 +1748,14 @@
     },
     {
       "logicalKey": "roadmap-3a/blacksmith/mountain/small/1",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r3:blacksmith:mountain:small:1",
+      "status": "occupied-protected-source",
+      "sourceBlob": "189ac4deb11042534743045b5087a7a7525e3bf1",
+      "remaining": [
+        "effective lineage and acceptance reconciliation"
+      ],
+      "sourcePath": "src/building-pool/roadmap-3/m1.mjs",
+      "sourceHead": "e35b8eca644f6de06e76ab946103ce64a6b7fb91"
     },
     {
       "logicalKey": "roadmap-3a/blacksmith/mountain/medium/4",
@@ -2302,17 +2312,25 @@
     },
     {
       "logicalKey": "roadmap-4a/castle-palace/mountain/small/1",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r4:castle-palace:mountain:small:01",
+      "status": "occupied-protected-source",
+      "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+      "remaining": [
+        "effective lineage and acceptance reconciliation"
+      ],
+      "sourcePath": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+      "sourceHead": "564330635f18e10215a3bf93901923fbf5af528d"
     },
     {
       "logicalKey": "roadmap-4a/civic-hall/temperate/small/1",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r4:civic-hall:temperate:small:01",
+      "status": "occupied-protected-source",
+      "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+      "remaining": [
+        "effective lineage and acceptance reconciliation"
+      ],
+      "sourcePath": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+      "sourceHead": "564330635f18e10215a3bf93901923fbf5af528d"
     },
     {
       "logicalKey": "roadmap-4a/civic-hall/temperate/medium/4",
@@ -2351,10 +2369,14 @@
     },
     {
       "logicalKey": "roadmap-4a/civic-hall/enchanted-forest/medium/1",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r4:civic-hall:enchanted-forest:medium:01",
+      "status": "occupied-protected-source",
+      "sourceBlob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+      "remaining": [
+        "effective lineage and acceptance reconciliation"
+      ],
+      "sourcePath": "src/building-pool/roadmap-4/m1-blueprints.mjs",
+      "sourceHead": "564330635f18e10215a3bf93901923fbf5af528d"
     },
     {
       "logicalKey": "roadmap-4a/civic-hall/enchanted-forest/large/4",
