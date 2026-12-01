@@ -1,0 +1,57 @@
+{
+  "base": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+  "reservation": 7326396311,
+  "execution": "authenticated source transformed V8; not native Node/browser",
+  "sourcePins": {
+    "producer": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "catalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "schema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "priorTest": "b112169a6e40891adc93be326a6b1d6f8a98782a",
+    "shortlist": "433930fe20dffcdb327a748eb8492aae622d8ff6"
+  },
+  "proofs": [
+    {
+      "id": "r2:bakery:desert:small:02",
+      "cells": 4304,
+      "foundations": 861,
+      "walk": 641,
+      "rooms": 3,
+      "windows": 25,
+      "doors": 10,
+      "assertions": 2640,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 4304,
+        "uniqueCells": 4304,
+        "rooms": 3
+      }
+    },
+    {
+      "id": "r2:bakery:snow:small:01",
+      "cells": 4615,
+      "foundations": 954,
+      "walk": 748,
+      "rooms": 3,
+      "windows": 23,
+      "doors": 8,
+      "assertions": 2915,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 4615,
+        "uniqueCells": 4615,
+        "rooms": 3
+      }
+    }
+  ],
+  "assertions": 5555,
+  "mutualExactFingerprintDistinct": true,
+  "remainingPreliminary": [
+    "r2:potion-shop:temperate:large:01",
+    "r2:potion-shop:enchanted-forest:large:02",
+    "r2:bakery:enchanted-forest:small:04",
+    "r2:bakery:mountain:medium:02"
+  ],
+  "native": "not run",
+  "visual": "not run",
+  "physical": "not qualified"
+}
