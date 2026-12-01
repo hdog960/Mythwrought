@@ -1,0 +1,55 @@
+{
+  "base": "b08a425f0ab8d0345adea8a873dabacb0d30adb4",
+  "rows": [
+    {
+      "roomWalk": [
+        [
+          "public-hall",
+          372
+        ],
+        [
+          "administrative-office",
+          280
+        ],
+        [
+          "vault",
+          175
+        ]
+      ],
+      "witnesses": 8
+    },
+    {
+      "roomWalk": [
+        [
+          "public-hall",
+          368
+        ],
+        [
+          "administrative-office",
+          278
+        ],
+        [
+          "vault",
+          174
+        ]
+      ],
+      "witnesses": 8
+    }
+  ],
+  "assertions": 121,
+  "scope": "Original/effective actual geometry role fixtures, room interior floor and doorway witnesses; no security/locks, commerce simulation, vault access policy or live acceptance",
+  "blobs": [
+    {
+      "path": "src/building-pool/builder-4/session07-commerce.mjs",
+      "sha": "8f89da8d6885f6d79726d612cdd43c0435194d78"
+    },
+    {
+      "path": "src/building-pool/builder-4/session08-commerce-bearing.mjs",
+      "sha": "32dfb441e4afb864211dc3bee331bbd76a57fe89"
+    },
+    {
+      "path": "src/building-pool/builder-b-hearths/session45-commerce.mjs",
+      "sha": "6d0dbceda902d82038955bd38d160cba23c30c43"
+    }
+  ]
+}
