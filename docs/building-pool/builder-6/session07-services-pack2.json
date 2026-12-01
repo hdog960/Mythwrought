@@ -1,0 +1,71 @@
+{
+  "parent": "6b0792b7e4fe50f5249ab5b2ab40f5dde87d619a",
+  "execution": "Actual committed Pack2 resolver and source transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session06-services.mjs": "560f19e5b407e3016ca8f428c73a7d7340df71dd",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "scope": "Pack2 oak cell geometry, directly aligned post/backing contacts and same-cell walk/portal clearance; no roof span, Pack3 or structural-load qualification. Empty below backing intentionally excluded.",
+  "results": [
+    {
+      "id": "r1:bathhouse:temperate:small:003",
+      "pack2Cells": 1911,
+      "asset": {
+        "symbol": "pack2:013",
+        "blockId": 59,
+        "boxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "triangleCount": 66
+      },
+      "counts": {
+        "wallBoxes": 1911,
+        "portal": 0,
+        "walk": 0,
+        "postContacts": 50,
+        "backingContacts": 203
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:003",
+      "pack2Cells": 1865,
+      "asset": {
+        "symbol": "pack2:013",
+        "blockId": 59,
+        "boxes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "triangleCount": 66
+      },
+      "counts": {
+        "wallBoxes": 1865,
+        "portal": 0,
+        "walk": 0,
+        "postContacts": 45,
+        "backingContacts": 209
+      },
+      "failures": []
+    }
+  ]
+}
