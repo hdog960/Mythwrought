@@ -2,7 +2,7 @@
 // collar/vegetation; delegate only strictly interior exposed source faces.
 // This is a prepared bank, not a live renderer mount.
 import {runtimeSectionBounds} from '../world-height.mjs';
-import {prepareVeilreachWitnessedShell,prepareVeilreachDirectPatch,prepareVeilreachClosedPatch} from './native-volume-witnessed-shell.mjs';
+import {prepareVeilreachWitnessedShell,prepareVeilreachDirectPatch,prepareVeilreachClosedPatch,prepareVeilreachConnectedPatch,veilreachConnectedBounds} from './native-volume-witnessed-shell.mjs';
 import {veilreachSectionShell,veilreachEdgeFaces,veilreachRootContacts,veilreachTileTopFidelity,
   veilreachTileBottomFidelity,veilreachCliffFidelity,veilreachAtlasStorageBytes} from './distance.mjs';
 import {prepareVeilreachVolume,veilreachVolumeSlot,veilreachVolumeFaceRetained,VEILREACH_HYBRID_OWNER_BYTES,VEILREACH_VOLUME_RETAINED_RECTS,
@@ -157,11 +157,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     const volume=yield* prepareVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
     if(!volume){stats.refused++;note(r.key,'no-volume');continue;}
     let shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
-    if(!shell&&prioritySet.has(r.key)){
-      const closureDiagnostic={};
-      shell=yield* prepareVeilreachClosedPatch(terrain,r.cx,r.cz,before,r.section,36864,closureDiagnostic);
-      note(r.key,'closed-patch',{closureDiagnostic});
-    }
+    // Refused priority owners are handled as one connected transaction below.
     if(!shell){stats.refused++;note(r.key,'shell-refused');continue;}
     const next=before.map(q=>q.key===r.key?shell:q);
     yield;const a=veilreachCliffFidelity(terrain,old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
@@ -186,6 +182,53 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     if(eligible.length)ordered.splice(i+1,0,...eligible);
     yield;
   }
+  // Try the full connected rectangle first, then disjoint vertical pairs,
+  // then individual globally closed patches. All stages private. The old
+  // complete bank is retained if a transaction fails any strict guard.
+  const eligibleKeys=new Set(candidates.map(x=>x.r.key)),groupReports=[];
+  const proposed=priority.filter(k=>eligibleKeys.has(k)&&!selected.some(v=>v.key===k));
+  const byOriginal=new Map(rows.map(r=>[r.key,r]));
+  const tileGroups=new Map();for(const k of proposed){const r=byOriginal.get(k),t=tileKey(r);if(!tileGroups.has(t))tileGroups.set(t,[]);tileGroups.get(t).push(k);}
+  const trials=[proposed,...tileGroups.values(),...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,9);
+  for(const keys of trials){
+    if(keys.some(k=>selected.some(v=>v.key===k))||selected.length+keys.length>maxVolumes)continue;
+    const old=keys.map(k=>witnesses.get(tileKey(byOriginal.get(k))).find(r=>r.key===k));
+    if(!veilreachConnectedBounds(old))continue;
+    const diagnostic={},record={keys,diagnostic};groupReports.push(record);
+    const shells=yield* prepareVeilreachConnectedPatch(terrain,old,VEILREACH_VOLUME_TRIANGLE_VERTICES,diagnostic);
+    if(!shells){record.reason=diagnostic.reason;continue;}
+    const changes=new Map(shells.map(r=>[r.key,r])),tiles=new Map(),splits=[];
+    let refusal=null,delta=0,cliffGain=0;
+    for(const row of old){const key=tileKey(row);if(!tiles.has(key))tiles.set(key,witnesses.get(key));}
+    for(const [key,before] of tiles){
+      const next=before.map(r=>changes.get(r.key)??r);
+      const unsafe=yield* safeTile(terrain,before,next);
+      if(unsafe){refusal=unsafe;break;}
+    }
+    if(!refusal)for(const row of old){
+      const shell=changes.get(row.key),a=veilreachCliffFidelity(terrain,row);yield;
+      const b=veilreachCliffFidelity(terrain,shell);yield;
+      if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){refusal='cliff-fidelity';break;}
+      const volume=yield* prepareVeilreachVolume(terrain,row.cx,row.cz,row.section,true);
+      if(!volume){refusal='no-volume';break;}
+      const split=yield* prepareSplitShell(shell,volume);if(!split){refusal='partition-refused';break;}
+      delta+=split.row.values.length/9-row.values.length/9;cliffGain+=a.error-b.error;splits.push(split);
+    }
+    if(refusal){record.reason=refusal;continue;}
+    const nextCount=count+delta,nextPayload=payload+splits.length*VEILREACH_HYBRID_OWNER_BYTES;
+    if(nextCount+36*(selected.length+splits.length)>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(nextCount)+nextPayload>VEILREACH_VOLUME_ATLAS_BYTES){
+      record.reason='budget';record.proposedVertices=nextCount+36*(selected.length+splits.length);continue;
+    }
+    for(const split of splits){
+      const key=tileKey(split.row),k=split.row.key;
+      bundles.set(key,bundles.get(key).map(r=>r.key===k?split.row:r));
+      witnesses.set(key,witnesses.get(key).map(r=>r.key===k?changes.get(k):r));
+      selected.push(split.volume);stats.accepted++;stats.removedFaces+=split.removedFaces;stats.retainedInterior+=split.retainedInterior;stats.retainedRects+=split.rectCount;
+      note(k,'connected-admitted',{removedFaces:split.removedFaces,group:keys});
+    }
+    stats.cliffGain+=cliffGain;count=nextCount;payload=nextPayload;record.reason='admitted';record.cliffGain=cliffGain;yield;
+  }
+  if(priority.length)for(const k of priority)note(k,outcomes.get(k).reason,{connectedTrials:groupReports.filter(r=>r.keys.includes(k))});
   const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
   const witnessByKey=retainWitnesses?new Map([...witnesses.values()].flat().map(r=>[r.key,r])):null;
   return {rows:rows.map(r=>byKey.get(r.key)),...(witnessByKey?{witnesses:rows.map(r=>witnessByKey.get(r.key))}:{}),volumes:selected,

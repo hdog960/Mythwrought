@@ -5,7 +5,7 @@
 // edge/root/fidelity/partition/capacity gates.
 import {BLOCK,voxelTerrainAppearance} from '../voxel.mjs';
 import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
-import {runtimeSectionBounds} from '../world-height.mjs';
+import {runtimeSectionBounds,runtimeSectionForY,runtimeMeshKey} from '../world-height.mjs';
 import {veilreachShellRectangles,veilreachCompactRow,VEILREACH_DISTANCE_OFFSET} from './distance.mjs';
 const light=[[.73,.77],[.48,1],[.67,.85]];
 const planes=[
@@ -473,4 +473,162 @@ export function* prepareVeilreachClosedPatch(terrain,cx,cz,previous,section,vert
   if((patch.length+retained.length)/9>vertexLimit)return refuse('vertex-cap');
   if(!patch.length)return refuse('empty-native');
   diagnostic.reason='accepted';return {...veilreachCompactRow({...old,values:retained.concat(patch)}),nativeSectionShell:true};
+}
+
+// Rectangular group of existing owners, with one unchanged exterior collar.
+// Source geometry crosses internal owner planes without artificial cuts.
+// No new owners; no missing rectangle cells; cap the entire working box.
+export function veilreachConnectedBounds(rows){
+  if(!Array.isArray(rows)||!rows.length||rows.length>8)return null;
+  const xs=rows.map(r=>r.cx),zs=rows.map(r=>r.cz),ys=rows.map(r=>r.section);
+  if([...xs,...zs,...ys].some(n=>!Number.isSafeInteger(n))||Math.min(...ys)<1)return null;
+  const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...zs),d=Math.max(...zs),e=Math.min(...ys),f=Math.max(...ys);
+  if(b-a>1||d-c>1||f-e>1||(b-a+1)*(d-c+1)*(f-e+1)!==rows.length)return null;
+  const keys=new Set(rows.map(r=>r.key));
+  if(keys.size!==rows.length)return null;
+  for(let x=a;x<=b;x++)for(let z=c;z<=d;z++)for(let y=e;y<=f;y++)if(!keys.has(runtimeMeshKey(x,z,y)))return null;
+  return {origin:[a*16,runtimeSectionBounds(e).minY,c*16],end:[(b+1)*16,runtimeSectionBounds(f).maxY+1,(d+1)*16]};
+}
+// Every signed plane solution satisfying local equations; global seam
+// equations select the unique compatible combination, including corners.
+export function veilreachSeamPlaneOptions(width,height,edgeU,edgeV,allowed){
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>32||height>32||allowed.length!==width*height)return [];
+  const at=(u,v)=>u*height+v,base=new Int16Array(width*height);
+  for(let u=0;u<width;u++)for(let v=0;v<height;v++){
+    if(u)base[at(u,v)]=base[at(u-1,v)]-edgeV(u,v);
+    else if(v)base[at(u,v)]=base[at(u,v-1)]+edgeU(u,v);
+    if(v&&base[at(u,v)]-base[at(u,v-1)]!==edgeU(u,v))return [];
+  }
+  return [0,-1,1].map(shift=>Array.from(base,n=>n+shift)).filter(result=>result.every((n,i)=>n===0||n===allowed[i]));
+}
+function planeEdgeMap(axis,plane,lower,upper,coeff){
+  const [u,w]=planes[axis].axes,width=upper[u]-lower[u],height=upper[w]-lower[w],out=new Map();
+  const add=(a,b,k,sign)=>{const p=[];p[axis]=plane;p[u]=lower[u]+a;p[w]=lower[w]+b;const key=unitEdgeKey(k,p),n=(out.get(key)??0)+sign;if(n)out.set(key,n);else out.delete(key);};
+  for(let a=0;a<width;a++)for(let b=0;b<height;b++){
+    const n=coeff[a*height+b];if(!n)continue;
+    add(a,b,u,n);add(a+1,b,w,n);add(a,b+1,u,-n);add(a,b,w,-n);
+  }
+  return out;
+}
+export function chooseVeilreachGlobalSeam(options,delta){
+  if(options.length!==6||options.some(p=>!p.length||p.length>2))return null;
+  let solution=null,ambiguous=false,checked=0;
+  function visit(i,remaining,chosen){
+    if(i===options.length){checked++;if(remaining.size)return;if(solution)ambiguous=true;else solution=chosen.slice();return;}
+    for(const opt of options[i]){if(ambiguous)break;visit(i+1,edgeDifference(remaining,opt.edges),[...chosen,opt]);}
+  }
+  visit(0,delta,[]);return ambiguous||!solution?null:{solution,checked};
+}
+export function* prepareVeilreachConnectedPatch(terrain,rows,vertexLimit=36864,diagnostic={}){
+  const refuse=(reason,extra={})=>{Object.assign(diagnostic,{reason,...extra});return null;};
+  const bounds=veilreachConnectedBounds(rows);if(!bounds)return refuse('invalid-connected-group');
+  const {origin,end}=bounds,lower=origin.map(n=>n+1),upper=end.map(n=>n-1),dims=end.map((n,i)=>n-origin[i]);
+  const [W,H,D]=dims;if(W*H*D>32768||dims.some(n=>n<3||n>32))return refuse('source-cap');
+  const keys=new Map(rows.map(r=>[r.key,{...r,values:[]}]));
+  const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
+  const inBox=p=>p.every((v,i)=>v>=origin[i]&&v<end[i]);
+  const index=p=>((p[0]-origin[0])*D+p[2]-origin[2])*H+p[1]-origin[1];
+  const owner=p=>keys.get(runtimeMeshKey(Math.floor(p[0]/16),Math.floor(p[2]/16),runtimeSectionForY(p[1])));
+  const oldSeam=new Map(),oldFaces=[],groups=new Map(),source=new Uint16Array(W*H*D);
+  let retainedVertices=0,unitFaces=0;
+  const combine=(target,src)=>{for(const [k,v] of src){const n=(target.get(k)??0)+v;if(n)target.set(k,n);else target.delete(k);}};
+  for(const row of rows){
+    const seam=veilreachPatchSeam(row.values,lower,upper,true);if(!seam)return refuse('noncanonical-old');combine(oldSeam,seam);
+    const out=keys.get(row.key).values;
+    for(let i=0;i<row.values.length;i+=54){
+      if(i%3456===0)yield;
+      const v=row.values;
+      if(v[i+8]===516||v[i+8]===530){out.push(...v.slice(i,i+54));continue;}
+      const f=shellQuad(v,i);if(!f)return refuse('noncanonical-old');
+      oldFaces.push(f);
+      const {axis,plane,rect}=f,[u,w]=planes[axis].axes;
+      if(plane<lower[axis]||plane>upper[axis]){out.push(...v.slice(i,i+54));continue;}
+      const [a,b,c,d]=rect,A=Math.max(a,lower[u]),B=Math.max(b,lower[w]),C=Math.min(c,upper[u]),E=Math.min(d,upper[w]);
+      if(A>=C||B>=E){out.push(...v.slice(i,i+54));continue;}
+      for(const q of [[a,b,A,d],[C,b,c,d],[A,b,C,B],[A,E,C,d]])if(q[0]<q[2]&&q[1]<q[3])writeShellQuad(out,f,q);
+    }
+    retainedVertices+=out.length/9;
+  }
+  for(let x=origin[0];x<end[0];x++){
+    for(let z=origin[2];z<end[2];z++){const span=terrain.rockSpan(x,z);if(!span)continue;
+      for(let y=Math.max(origin[1],span.minY);y<=Math.min(end[1]-1,span.maxY);y++)source[index([x,y,z])]=terrain.rock(x,y,z);}
+    yield;
+  }
+  const at=p=>inBox(p)?source[index(p)]:0;
+  const add=(p,axis,positive,id,style=null)=>{
+    const row=owner(p);if(!row)throw Error('connected owner missing');
+    const [u,w]=planes[axis].axes,plane=p[axis]+Number(positive),k=[row.key,axis,positive,plane,id,style?style.color.join(','):''].join('|');
+    if(!groups.has(k))groups.set(k,{row,axis,positive,plane,id,style,rects:[]});
+    groups.get(k).rects.push([p[u],p[w],p[u]+1,p[w]+1]);unitFaces++;
+  };
+  for(let x=lower[0];x<upper[0];x++){
+    for(let z=lower[2];z<upper[2];z++)for(let y=lower[1];y<upper[1];y++){
+      const p=[x,y,z],id=at(p);if(!id)continue;
+      for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+        const n=p.slice();n[axis]+=sign;if(inside(n)&&!at(n))add(p,axis,sign>0,id);
+      }
+    }
+    if(unitFaces>24576)return refuse('rectangle-cap',{unitFaces});yield;
+  }
+  const interiorSeam=new Map();
+  let builtVertices=0;
+  function* emit(){
+    for(const {row,axis,positive,plane,id,style,rects} of groups.values()){
+      const values=[];
+      for(const rect of veilreachShellRectangles(rects)){
+        if(style){const color=style.color.map(n=>n/light[style.axis][Number(style.positive)]*light[axis][Number(positive)]);
+          writeShellQuad(values,{axis,positive,plane,color,material:style.material,tag:style.tag},rect);}
+        else pushFace(values,axis,positive,plane,rect,id);
+      }
+      builtVertices+=values.length/9;if(builtVertices+retainedVertices>vertexLimit)return false;
+      const seam=veilreachPatchSeam(values,lower,upper,false);if(!seam)return false;combine(interiorSeam,seam);
+      row.values.push(...values);yield;
+    }
+    groups.clear();return true;
+  }
+  if(!(yield* emit()))return refuse('interior-cap');
+  const delta=edgeDifference(oldSeam,interiorSeam),options=[],planeInfo=[];
+  for(let axis=0;axis<3;axis++)for(const high of [false,true]){
+    const [u,w]=planes[axis].axes,plane=high?upper[axis]:lower[axis],width=upper[u]-lower[u],height=upper[w]-lower[w];
+    const point=(a,b)=>{const p=[];p[axis]=plane;p[u]=lower[u]+a;p[w]=lower[w]+b;return p;};
+    const allowed=[];
+    for(let a=0;a<width;a++)for(let b=0;b<height;b++){
+      const p=point(a,b);if(high)p[axis]--;const id=at(p),normal=id?(high?1:-1):(high?-1:1);allowed.push(normal*(axis===1?-1:1));
+    }
+    const candidates=veilreachSeamPlaneOptions(width,height,(a,b)=>delta.get(unitEdgeKey(u,point(a,b)))??0,(a,b)=>delta.get(unitEdgeKey(w,point(a,b)))??0,allowed);
+    if(!candidates.length)return refuse('plane-unsolved',{axis,high,planeInfo,oldSeam:oldSeam.size,interiorSeam:interiorSeam.size});
+    planeInfo.push({axis,high,options:candidates.length});
+    options.push(candidates.map(coeff=>({axis,high,plane,width,height,coeff,edges:planeEdgeMap(axis,plane,lower,upper,coeff)})));yield;
+  }
+  const global=chooseVeilreachGlobalSeam(options,delta);if(!global)return refuse('global-seam-unsolved',{planeInfo});
+  let transitions=0,sourceStyles=0,proxyStyles=0;
+  for(const {axis,high,plane,width,height,coeff} of global.solution){
+    const [u,w]=planes[axis].axes;
+    for(let a=0;a<width;a++)for(let b=0;b<height;b++){
+      const sign=coeff[a*height+b];if(!sign)continue;
+      const positive=sign*(axis===1?-1:1)>0,p=[];p[axis]=plane-Number(positive);p[u]=lower[u]+a;p[w]=lower[w]+b;
+      const id=at(p);
+      if(id){add(p,axis,positive,id);sourceStyles++;}
+      else {
+        // The global seam equations prove a proxy transition face, not
+        // source occupancy. Recover its appearance from a literal old
+        // face touching the same occupied-side column, never invent an id.
+        const candidates=oldFaces.filter(f=>{
+          const [U,V]=planes[f.axis].axes;
+          return p[U]>=f.rect[0]&&p[U]<f.rect[2]&&p[V]>=f.rect[1]&&p[V]<f.rect[3]&&Math.abs(f.plane-p[f.axis])<=16;
+        }).sort((a,b)=>Math.abs(a.plane-p[a.axis])-Math.abs(b.plane-p[b.axis]));
+        if(!candidates.length)return refuse('transition-style',{position:p,planeInfo});
+        add(p,axis,positive,candidates[0].material,candidates[0]);proxyStyles++;
+      }
+      transitions++;
+    }
+    yield;
+  }
+  if(!(yield* emit()))return refuse('transition-cap');
+  const remaining=edgeDifference(oldSeam,interiorSeam);
+  if(remaining.size)return refuse('global-seam-mismatch',{remaining:remaining.size});
+  const result=rows.map(r=>({...veilreachCompactRow(keys.get(r.key)),nativeSectionShell:true,connectedNative:true}));
+  if(result.some(r=>!r.values.length))return refuse('empty-owner');
+  Object.assign(diagnostic,{reason:'accepted',owners:result.length,sourceBytes:source.byteLength,unitFaces,transitions,sourceStyles,proxyStyles,globalChecked:global.checked,oldSeam:oldSeam.size,newSeam:interiorSeam.size});
+  return result;
 }
