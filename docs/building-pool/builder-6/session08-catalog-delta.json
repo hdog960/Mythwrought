@@ -1,0 +1,98 @@
+{
+  "parent": "d82618a820e7a2adaeea351702499ad5ca83cc32",
+  "priorLedger": "21d9b838302f4fe4fc53a17707f4050230ce3614",
+  "originalEvidence": "393d7bef8aaeb3049cb06049787fb4491dbc8955",
+  "sourceBlob": "d2987018d707611d5f48bd6f4cae1e44970a1829",
+  "reservation": 7328915971,
+  "priorReservation": 7328239203,
+  "screen": {
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "claims": {
+      "pages": [
+        7,
+        8
+      ],
+      "visibleTotal": 675,
+      "postPriorReservationLiteralHits": 0
+    },
+    "retainedNoNewCommitsSince": "2026-12-01T22:43:12Z",
+    "successorComparisons": [
+      [
+        "1",
+        "c6ac695897f826f3f84033287f22b982d7abc31a",
+        "0fa898132a722fdeee5ee43c5be272588ad7338c"
+      ],
+      [
+        "2",
+        "52943a8483bc172766bcdb71d64849485272d3a1",
+        "cb7fdc0aa36977550c132a5f91ee92c850545380"
+      ],
+      [
+        "3",
+        "f3bf7d90c9e13952bf01680559efe272191fcf13",
+        "784f34aeca9d9aa6bdae16a832abddbe269de8d7"
+      ],
+      [
+        "4",
+        "b5be0d54d478dae577d43833b182bffba16e590e",
+        "6710fd2d18de337948b22cd18543c4545f8a2883"
+      ],
+      [
+        "5",
+        "f23ef9b6368b920804f74f72027afee30ac8ef9c",
+        "4525a9d7fada116ce4dcf4e4798f91f7f9415b"
+      ],
+      [
+        "7",
+        "cc9ac38776fc5f02b3cab9009f74f998d26815c1",
+        "ffd2f774a2670c0d6befa597f0da509734a41fe2"
+      ],
+      [
+        "8",
+        "bb53efd605d0caeb1ceb0ed8f6bb8e0181f1c1c3",
+        "a6045e90af159bef68ba3db675617e8ef67e1d6c"
+      ]
+    ],
+    "selectedHits": 0
+  },
+  "records": [
+    {
+      "id": "r1:farm-barn:temperate:medium:002",
+      "title": "Oakfurrow Four-Wing Harvest Barn",
+      "placements": 7642,
+      "walk": 1586,
+      "rooms": 7,
+      "portals": 7,
+      "dependencies": [
+        "pack2:013",
+        "pack3:023",
+        "pack4:030",
+        "pack4:057",
+        "pack4:058",
+        "pack4:059"
+      ]
+    },
+    {
+      "id": "r1:stable:temperate:small:003",
+      "title": "Willowhalter Split-Court Stable",
+      "placements": 3635,
+      "walk": 609,
+      "rooms": 6,
+      "portals": 8,
+      "dependencies": [
+        "pack2:013",
+        "pack3:023",
+        "pack4:030",
+        "pack4:057",
+        "pack4:058"
+      ]
+    }
+  ],
+  "counts": {
+    "unreconciled": 202,
+    "provisional": 75,
+    "protected-historical": 100,
+    "protected-reservation": 7
+  },
+  "limitations": "Published-source scoped revalidation only, not exhaustive nonliteral/unpublished occupancy. No final acceptance; quarantine any conflicting future source."
+}

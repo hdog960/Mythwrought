@@ -755,10 +755,15 @@
       "biome": "temperate",
       "size": "medium",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:farm-barn:temperate:medium:002",
+      "title": "Oakfurrow Four-Wing Harvest Barn",
+      "status": "provisional",
+      "openWork": "S08 reserved provisional source; connected walk/room/portal tested; frozen legacy, actual physical, historical and final acceptance pending",
+      "originalSource": {
+        "ref": "d82618a820e7a2adaeea351702499ad5ca83cc32",
+        "path": "src/building-pool/builder-6/session08-husbandry.mjs",
+        "blob": "d2987018d707611d5f48bd6f4cae1e44970a1829"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1321,10 +1326,15 @@
       "biome": "temperate",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:stable:temperate:small:003",
+      "title": "Willowhalter Split-Court Stable",
+      "status": "provisional",
+      "openWork": "S08 reserved provisional source; connected walk/room/portal tested; frozen legacy, actual physical, historical and final acceptance pending",
+      "originalSource": {
+        "ref": "d82618a820e7a2adaeea351702499ad5ca83cc32",
+        "path": "src/building-pool/builder-6/session08-husbandry.mjs",
+        "blob": "d2987018d707611d5f48bd6f4cae1e44970a1829"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -5646,10 +5656,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "15f95847fdc66620ff4b788fca13445b85ef6d9e",
+  "lastReconciled": "d82618a820e7a2adaeea351702499ad5ca83cc32",
   "statusCounts": {
-    "unreconciled": 204,
-    "provisional": 73,
+    "unreconciled": 202,
+    "provisional": 75,
     "protected-historical": 100,
     "protected-reservation": 7
   }
