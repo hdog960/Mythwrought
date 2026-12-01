@@ -1,0 +1,60 @@
+{
+  "parent": "4a26ef11c89cdb3b4da59ef65dc576ad8bbe1ca5",
+  "scope": "S37 originals combined physical fixture-solid/interfixture/static door and sweep; default fixture orientation",
+  "execution": "actual authenticated source transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session37-commerce.mjs": "00add6a66d44b09c3c7b1ee9369df363049622a5",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "docs/building-pool/builder-c-bastions/session39-s37-door-shapes.json": "299af68646a1f6579c5ee8192e2e91d9b198364a"
+  },
+  "total": 6304607,
+  "results": [
+    {
+      "id": "r2:magic-shop:temperate:medium:02",
+      "solids": 7247,
+      "pack4Anchors": 59,
+      "pack5Anchors": 4,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 3282891,
+        "pack5Solid": 753688,
+        "pack4Pair": 99959,
+        "pack5Pair": 4056,
+        "crossPack": 47112,
+        "pack4Door": 76104,
+        "pack5Door": 17472,
+        "pack4Sweep": 3171,
+        "pack5Sweep": 728
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:potion-shop:desert:small:02",
+      "solids": 4406,
+      "pack4Anchors": 39,
+      "pack5Anchors": 3,
+      "doorPairs": 8,
+      "counts": {
+        "pack4Solid": 1506852,
+        "pack5Solid": 343668,
+        "pack4Pair": 56202,
+        "pack5Pair": 2028,
+        "crossPack": 26676,
+        "pack4Door": 65664,
+        "pack5Door": 14976,
+        "pack4Sweep": 2736,
+        "pack5Sweep": 624
+      },
+      "conflicts": []
+    }
+  ]
+}
