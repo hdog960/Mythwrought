@@ -366,3 +366,111 @@ export function* prepareVeilreachDirectPatch(terrain,cx,cz,previous,section,vert
   if(!native.length)return refuse('empty-native');
   diagnostic.reason='accepted';return {...veilreachCompactRow({...old,values:retained.concat(native)}),nativeSectionShell:true};
 }
+
+// Solve a bounded oriented unit-face plane. Internal edge equations fix
+// every coefficient up to one constant. Native inside occupancy limits
+// each cell to zero or its one physically consistent face direction.
+// A unique solution is mandatory; no arbitrary filling of unknown space.
+export function solveVeilreachSeamPlane(width,height,edgeU,edgeV,allowed){
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>64||height>64||allowed.length!==width*height)return null;
+  const at=(u,v)=>u*height+v,base=new Int16Array(width*height);
+  for(let u=0;u<width;u++)for(let v=0;v<height;v++){
+    if(u)base[at(u,v)]=base[at(u-1,v)]-edgeV(u,v);
+    else if(v)base[at(u,v)]=base[at(u,v-1)]+edgeU(u,v);
+    if(v&&base[at(u,v)]-base[at(u,v-1)]!==edgeU(u,v))return null;
+  }
+  let answer=null;
+  for(const shift of [0,-1,1]){
+    const result=Array.from(base,n=>n+shift);
+    if(result.some((n,i)=>n!==0&&n!==allowed[i]))continue;
+    if(answer)return null;answer=result;
+  }
+  return answer;
+}
+function unitEdgeKey(axis,p){return axis+'|'+p.join(',');}
+function edgeDifference(a,b){
+  const m=new Map(a);for(const [k,v] of b){const n=(m.get(k)??0)-v;if(n)m.set(k,n);else m.delete(k);}return m;
+}
+// Construct a native exact interior, keeping the existing visual collar.
+// Unlike the R23 direct patch, solve the *difference* between the native
+// interior and the old cut boundary on each of the six cut planes.
+// The original outer faces and vegetation remain exact. Only the derived
+// transition faces are proxy geometry, never physical authority.
+export function* prepareVeilreachClosedPatch(terrain,cx,cz,previous,section,vertexLimit=36864,diagnostic={}){
+  const refuse=(reason,extra={})=>{Object.assign(diagnostic,{reason,...extra});return null;};
+  const old=previous.find(r=>r.section===section);if(!old)return refuse('missing-owner');
+  const {minY,maxY}=runtimeSectionBounds(section),lower=[cx*16+1,minY+1,cz*16+1],upper=[cx*16+15,maxY,cz*16+15];
+  const oldSeam=veilreachPatchSeam(old.values,lower,upper,true);if(!oldSeam)return refuse('noncanonical-old');
+  const retained=[],interior=[],transition=[],groups=new Map(),oldFaces=[];
+  for(let i=0;i<old.values.length;i+=54){
+    if(i%3456===0)yield;const v=old.values;
+    if(v[i+8]===516||v[i+8]===530){retained.push(...v.slice(i,i+54));continue;}
+    const f=shellQuad(v,i);if(!f)return refuse('noncanonical-old');oldFaces.push(f);
+    const {axis,plane,rect}=f,[u,w]=planes[axis].axes;
+    if(plane<lower[axis]||plane>upper[axis]){retained.push(...v.slice(i,i+54));continue;}
+    const [a,b,c,d]=rect,A=Math.max(a,lower[u]),B=Math.max(b,lower[w]),C=Math.min(c,upper[u]),D=Math.min(d,upper[w]);
+    if(A>=C||B>=D){retained.push(...v.slice(i,i+54));continue;}
+    for(const q of [[a,b,A,d],[C,b,c,d],[A,b,C,B],[A,D,C,d]])if(q[0]<q[2]&&q[1]<q[3])writeShellQuad(retained,f,q);
+  }
+  const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
+  const source=new Uint16Array(4096),origin=[cx*16,minY,cz*16],index=p=>((p[0]-origin[0])*16+p[2]-origin[2])*16+p[1]-origin[1];
+  for(let x=0;x<16;x++){
+    for(let z=0;z<16;z++){const span=terrain.rockSpan(origin[0]+x,origin[2]+z);if(!span)continue;
+      for(let y=Math.max(minY,span.minY);y<=Math.min(maxY,span.maxY);y++)source[index([origin[0]+x,y,origin[2]+z])]=terrain.rock(origin[0]+x,y,origin[2]+z);}
+    yield;
+  }
+  let unitFaces=0;
+  const add=(p,axis,positive,id)=>{const [u,w]=planes[axis].axes,plane=p[axis]+Number(positive),k=[axis,positive,plane,id].join('|');
+    if(!groups.has(k))groups.set(k,{axis,positive,plane,id,rects:[]});groups.get(k).rects.push([p[u],p[w],p[u]+1,p[w]+1]);unitFaces++;};
+  for(let x=lower[0];x<upper[0];x++){
+    for(let z=lower[2];z<upper[2];z++)for(let y=lower[1];y<upper[1];y++){
+      const p=[x,y,z],id=source[index(p)];if(!id)continue;
+      for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+        const n=p.slice();n[axis]+=sign;if(inside(n)&&!source[index(n)])add(p,axis,sign>0,id);
+      }
+    }
+    if(unitFaces>12288)return refuse('rectangle-cap',{unitFaces});yield;
+  }
+  for(const {axis,positive,plane,id,rects} of groups.values()){
+    for(const rect of veilreachShellRectangles(rects))pushFace(interior,axis,positive,plane,rect,id);
+    if((interior.length+retained.length)/9>vertexLimit)return refuse('vertex-cap');yield;
+  }
+  const interiorSeam=veilreachPatchSeam(interior,lower,upper,false);if(!interiorSeam)return refuse('noncanonical-native');
+  const delta=edgeDifference(oldSeam,interiorSeam),planesSolved=[];
+  for(let axis=0;axis<3;axis++)for(const high of [false,true]){
+    const [u,w]=planes[axis].axes,plane=high?upper[axis]:lower[axis],width=upper[u]-lower[u],height=upper[w]-lower[w];
+    const point=(a,b)=>{const p=[];p[axis]=plane;p[u]=lower[u]+a;p[w]=lower[w]+b;return p;};
+    const allowed=[],materials=[];
+    for(let a=0;a<width;a++)for(let b=0;b<height;b++){
+      const p=point(a,b);if(high)p[axis]--;
+      const id=source[index(p)],normal=id?(high?1:-1):(high?-1:1);
+      allowed.push(normal*(axis===1?-1:1));materials.push(id);
+    }
+    const solved=solveVeilreachSeamPlane(width,height,(a,b)=>delta.get(unitEdgeKey(u,point(a,b)))??0,(a,b)=>delta.get(unitEdgeKey(w,point(a,b)))??0,allowed);
+    if(!solved)return refuse('plane-unsolved',{axis,high,planesSolved,oldSeam:oldSeam.size,interiorSeam:interiorSeam.size});
+    let faces=0;
+    for(let a=0;a<width;a++)for(let b=0;b<height;b++){
+      const i=a*height+b,sign=solved[i];if(!sign)continue;
+      const positive=sign*(axis===1?-1:1)>0,rect=[lower[u]+a,lower[w]+b,lower[u]+a+1,lower[w]+b+1];
+      if(materials[i])pushFace(transition,axis,positive,plane,rect,materials[i]);
+      else {
+        // Use a literal existing proxy style facing the same occupied
+        // side on this cut plane, or a genuine adjacent source material.
+        // No guessed material when neither witness exists.
+        const p=point(a,b);if(!high)p[axis]--;const id=source[index(p)];
+        const f=oldFaces.find(f=>f.axis===axis&&f.positive===positive&&f.plane===plane&&f.rect[0]<=rect[0]&&f.rect[1]<=rect[1]&&f.rect[2]>=rect[2]&&f.rect[3]>=rect[3]);
+        if(f)writeShellQuad(transition,f,rect);else if(id)pushFace(transition,axis,positive,plane,rect,id);else return refuse('transition-style',{axis,high,position:p,planesSolved});
+      }
+      faces++;
+    }
+    planesSolved.push({axis,high,faces});yield;
+  }
+  const patch=interior.concat(transition),nextSeam=veilreachPatchSeam(patch,lower,upper,false);
+  if(!nextSeam)return refuse('noncanonical-transition');
+  const remaining=edgeDifference(oldSeam,nextSeam);
+  Object.assign(diagnostic,{oldSeam:oldSeam.size,newSeam:nextSeam.size,remaining:remaining.size,unitFaces,planesSolved});
+  if(remaining.size)return refuse('global-seam-mismatch');
+  if((patch.length+retained.length)/9>vertexLimit)return refuse('vertex-cap');
+  if(!patch.length)return refuse('empty-native');
+  diagnostic.reason='accepted';return {...veilreachCompactRow({...old,values:retained.concat(patch)}),nativeSectionShell:true};
+}
