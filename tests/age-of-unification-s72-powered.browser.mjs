@@ -13,7 +13,7 @@ export async function run(){
  const scope={worldId:'s72-'+crypto.randomUUID(),profileId:'fixture',generation:'g1'},worldKey='seed179-fixture',actorId='actor',ps={worldKey,actorId},codec=createContinuityCodec();
  const terrain=new VoxelWorld(179),terrainRevision=createMobSourceRevision(terrain),placements=new Map();
  let world,view,obs,rev=0,committedRevision=0,allow=true,removal=false,physical=true,policy=true,topology=true,writer=true,architecture=0;
- const originals=[['warrior',[40,13,40]],['warrior',[72,13,40]]];
+ const originals=[['scholar',[40,13,40]],['warrior',[72,13,40]]];
  for(const [slug,origin] of originals){
   const plan=effectiveShrines.find(x=>x.slug===slug),identity=knownLifecycle.create(worldKey,slug,origin).identity,cell=plan.statue.map((v,i)=>v+origin[i]);
   // Explicit disposable authored architecture fixture via actual original VoxelWorld setters.
@@ -24,7 +24,7 @@ export async function run(){
  }
  const ids=[...placements.keys()],a=placements.get(ids[0]),b=placements.get(ids[1]),asset=statueAssets.entries.find(x=>x.statueId==='ancients:statue:warrior');
  const codecState=codec.encode({version:1,...ps,records:[],blessings:blessingPolicy.initial(worldKey)},ps);
- const anchor=[a.origin[0]-5,a.origin[1]+1,a.origin[2]],wire=[anchor[0]+1,anchor[1],anchor[2]],deviceCell=[anchor[0]+2,anchor[1],anchor[2]];
+ const anchor=[a.origin[0]-7,a.origin[1]+1,a.origin[2]],wire=[anchor[0]+1,anchor[1],anchor[2]],deviceCell=[anchor[0]+2,anchor[1],anchor[2]];
  // Controlled topology witnesses are actual terrain markers, not production
  // device registration or an approved machine tier.
  for(const p of [anchor,wire,deviceCell])ok(terrain.set(...p,BLOCK.STONE));
@@ -61,7 +61,7 @@ export async function run(){
  physical=false;await action('connection',a.identity,1,false,extras);eq((await snap()).raw,before);physical=true;
  policy=false;await action('connection',a.identity,1,false,extras);eq((await snap()).raw,before);policy=true;
  const activated=await action('connection',a.identity,1,true,extras);eq(await view.refresh(ids),true);
- const awakeA=frame(a),awakeB=frame(b),lit=diff(awakeA.pixels,dormantA.pixels);ok(lit>0);eq(awakeA.stats.powered,1);eq(diff(awakeB.pixels,dormantB.pixels),0);
+ const awakeA=frame(a),awakeB=frame(b),lit=diff(awakeA.pixels,dormantA.pixels);eq(awakeA.stats.powered,1);ok(lit>0);eq(diff(awakeB.pixels,dormantB.pixels),0);
  physical={};eq(diff(frame(a).pixels,dormantA.pixels),0);physical=true;eq(diff(frame(a).pixels,awakeA.pixels),0);
  topology=false;eq(diff(frame(a).pixels,dormantA.pixels),0);topology=true;
  const committed=(await snap()).raw;view.close();await world.close();world=await open();view=makeView();eq((await snap()).raw,committed);eq((await world.transactions.recover(activated.q)).receipt,activated.result.receipt);eq(await view.refresh(ids),true);eq(diff(frame(a).pixels,awakeA.pixels),0);
