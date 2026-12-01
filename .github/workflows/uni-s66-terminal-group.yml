@@ -1,4 +1,4 @@
-name: UNI S66 atomic original terminal groups
+name: UNI S66 atomic terminal groups (syntax-qualified)
 on:
   push:
     branches: [dev/age-of-unification-20261129]
@@ -17,6 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: |
+          node --check src/age-of-integration/atomic-terminal-group.mjs
+          node --check src/age-of-integration/atomic-segmented-gameplay-transactions.mjs
+          node --check src/age-of-integration/exclusive-atomic-segmented-world.mjs
+          node --check tests/age-of-unification-s66-terminal-group.browser.mjs
+          node --check tests/age-of-unification-s66-terminal-group-runner.mjs
       - run: |
           npm install --no-save --no-audit --no-fund playwright@1.58.2
           npx playwright install chromium
