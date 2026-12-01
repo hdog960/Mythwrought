@@ -18,8 +18,8 @@
     "occupied-published-source-record": 79,
     "unreconciled": 166,
     "occupied-protected-source": 108,
-    "new-provisional": 10,
-    "preliminary-vacancy": 14,
+    "new-provisional": 12,
+    "preliminary-vacancy": 12,
     "inherited-provisional": 3
   },
   "notes": [
@@ -31,7 +31,8 @@
     "S04: 146 frozen 2B source records screened, 24 exact Master institutional plan literals, four owned mappings; remaining 3A/4A and Master descendant cohorts unresolved. All 70 frozen same-category bathhouse/greenhouse IDs reconciled; not current sibling closure.",
     "S05: actual legacy PR122/123 60 source blueprints, nine owned records including two already classified watchtowers, four exact Master institution producers executed; no broad 3A/4A descendant coverage claimed. Paired door candidate endpoint states isolated; no live registration.",
     "S06: 26 exact Master S49–57 wall plan records, three owned missing identities instantiated. Rimewatch S06 upper candidate retained separately from effective frozen S05; original door evidence not carried over to changed version. 3A/4A later source reconciliation still outstanding.",
-    "S07 exact Master S14–28 and S29–50 census: 103 plan declarations (42 barracks, 61 gatehouses including correction), 13 newly matched owned identities, four actual source/validator readbacks; no physical or final acceptance credit."
+    "S07 exact Master S14–28 and S29–50 census: 103 plan declarations (42 barracks, 61 gatehouses including correction), 13 newly matched owned identities, four actual source/validator readbacks; no physical or final acceptance credit.",
+    "S07 two new provisional original designs, scoped published source/reservation screening, 20 prior-original pairs plus mutual strict normalized D4 passed. No full historical or physical approval."
   ],
   "rows": [
     {
@@ -1202,11 +1203,24 @@
       "size": "large",
       "variant": 3,
       "canonicalId": "r1:farm-barn:temperate:large:003",
-      "status": "preliminary-vacancy",
-      "source": null,
+      "status": "new-provisional",
+      "source": {
+        "id": "r1:farm-barn:temperate:large:003",
+        "title": "Oakridge Seven-Bay Harvest Exchange",
+        "placements": 14273,
+        "walk": 3339,
+        "rooms": 7,
+        "portals": 7,
+        "windows": 53,
+        "roof": 3871,
+        "path": "src/building-pool/builder-1/session07-services.mjs",
+        "reservation": 7328593256
+      },
       "effective": null,
       "open": [
-        "fresh exact protected/current source/reservation revalidation before reservation"
+        "actual producer geometry",
+        "frozen and current historical D4",
+        "door/physical/load/visual/native/browser and creator acceptance"
       ]
     },
     {
@@ -1652,11 +1666,24 @@
       "size": "large",
       "variant": 3,
       "canonicalId": "r1:greenhouse:mountain:large:003",
-      "status": "preliminary-vacancy",
-      "source": null,
+      "status": "new-provisional",
+      "source": {
+        "id": "r1:greenhouse:mountain:large:003",
+        "title": "Cragroot Four-Terrace Seed Conservatory",
+        "placements": 11532,
+        "walk": 2580,
+        "rooms": 6,
+        "portals": 6,
+        "windows": 50,
+        "roof": 3076,
+        "path": "src/building-pool/builder-1/session07-services.mjs",
+        "reservation": 7328593256
+      },
       "effective": null,
       "open": [
-        "fresh exact protected/current source/reservation revalidation before reservation"
+        "actual producer geometry",
+        "frozen and current historical D4",
+        "door/physical/load/visual/native/browser and creator acceptance"
       ]
     },
     {
