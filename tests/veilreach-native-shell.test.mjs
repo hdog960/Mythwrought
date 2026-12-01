@@ -4,7 +4,9 @@ import {BLOCK} from '../src/voxel.mjs';
 import {runtimeSectionBounds} from '../src/world-height.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachCompactRow,veilreachEdgeFaces,veilreachRootContacts,
-  veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes} from '../src/veilreach/distance.mjs';
+  veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes,
+  encodeVeilreachContour,decodeVeilreachContour,prepareFocusedAtlas,veilreachDetailFocus,
+  veilreachDetailRefresh,veilreachVisibleNative,VEILREACH_CONTOUR_CACHE_MAX_BYTES} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
 const verts=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
@@ -244,4 +246,55 @@ test('section-local wide native shell preserves complete ownership and six-sided
   assert.ok(partial>=33&&full>=1);
   assert.ok(faces>0&&sourceCells>0&&protectedFaces>0&&appearanceChecks>0);
   console.log(JSON.stringify({partial,full,exactNativeInteriorFaces:faces,sourceCells,protectedFaces,appearanceChecks}));
+});
+
+test('late detail focus and cached contour preserve exact geometry while following actual approach stations',()=>{
+  const terrain=createSkylands(180,VEILREACH_SOURCE_V2),anchor={x:8,z:8,feet:104};
+  const stations=[{x:17.9961,z:12.471,feet:127.6877},{x:31.4886,z:21.7027,feet:127.6877}];
+  let cache=null,late=null,reads=0;
+  const work=prepareAtlas(terrain,anchor.x,anchor.z,undefined,anchor.feet,{},()=>{reads++;return late;},c=>cache=c);
+  assert.equal(work.next().done,false);
+  assert.equal(reads,0);
+  late=anchor;
+  const initial=finish(work);assert.equal(reads,1);assert.ok(cache);
+  assert.ok(cache.data.byteLength>0&&cache.data.byteLength<=VEILREACH_CONTOUR_CACHE_MAX_BYTES);
+  const base=finish(decodeVeilreachContour(cache)),round=finish(encodeVeilreachContour(base));
+  assert.ok(round);assert.deepEqual(new Uint8Array(round.data),new Uint8Array(cache.data));
+  assert.deepEqual(round.owners,cache.owners);
+  const cacheBefore=new Uint8Array(cache.data).slice();
+  const toOwners=rows=>rows.map(row=>({...runtimeSectionBounds(row.section),key:row.key,cx:row.cx,cz:row.cz,
+    count:row.values.length/9,nativeShell:Boolean(row.nativeShell||row.nativeSectionShell)}));
+  assert.equal(veilreachDetailRefresh(anchor,stations[0],true,true),false);
+  assert.equal(veilreachDetailRefresh(anchor,stations[0],false,false),false);
+  assert.equal(veilreachDetailRefresh(anchor,stations[0],false,true),true);
+  assert.equal(veilreachDetailFocus(anchor,{x:1000,z:8,feet:104}),anchor);
+  let compared=0;
+  for(const [i,pose] of stations.entries()){
+    const focus=veilreachDetailFocus(anchor,pose),stats={};
+    assert.deepEqual(focus,i===0?{x:24,z:8,feet:120}:{x:24,z:24,feet:120});
+    const fresh=finish(prepareAtlas(terrain,8,8,undefined,104,{},()=>focus));
+    const next=finish(prepareFocusedAtlas(terrain,8,8,undefined,104,stats,cache,()=>focus));
+    assert.equal(stats.contourCacheReuses,1);assert.equal(stats.columnCacheMisses,undefined);
+    assert.equal(next.length,fresh.length);
+    for(let j=0;j<next.length;j++){
+      const a=next[j],b=fresh[j];
+      assert.equal(a.key,b.key);assert.equal(a.values.length,b.values.length);
+      assert.equal(Boolean(a.nativeSectionShell),Boolean(b.nativeSectionShell));
+      assert.ok(a.values.every((v,k)=>v===b.values[k]),a.key+' cached versus fresh');
+      compared+=a.values.length;
+    }
+    assert.ok(initial.every(row=>next.some(n=>n.key===row.key)));
+    assert.ok(verts(next)<=36864&&veilreachAtlasStorageBytes(verts(next))<=884736);
+    const owners=toOwners(next),before=veilreachVisibleNative(toOwners(initial),new Set(),pose),visible=veilreachVisibleNative(owners,new Set(),pose);
+    assert.equal(before.nearTiles,4);assert.equal(visible.nearTiles,5);
+    const masked=new Set(owners.filter(o=>o.nativeShell).map(o=>o.key));
+    const hidden=veilreachVisibleNative(owners,masked,pose);
+    assert.equal(hidden.nearTiles,0);assert.equal(hidden.sections,0);assert.equal(hidden.masked,visible.sections);
+    assert.deepEqual(new Uint8Array(cache.data),cacheBefore);
+    console.log(JSON.stringify({focus,pose,cacheBytes:cache.data.byteLength,visible,stats,vertices:verts(next)}));
+  }
+  assert.equal(veilreachVisibleNative(toOwners(initial),new Set(),null).nearTiles,0);
+  const malformed={...base[0],values:base[0].values.slice()};malformed.values[6]+=.125;
+  assert.equal(finish(encodeVeilreachContour([malformed])),null);
+  assert.ok(compared>0);console.log(JSON.stringify({exactCachedScalars:compared,cacheBytes:cache.data.byteLength}));
 });
