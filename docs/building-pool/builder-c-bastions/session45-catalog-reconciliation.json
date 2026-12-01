@@ -1,0 +1,77 @@
+{
+  "parent": "f80d24dff9c94f0ff95bb1c48f40f0305dcacaa6",
+  "scope": "incremental beyond2A ownership reconciliation only; actual A48 wall source/evidence and D50 service source/reconciliation read-only",
+  "sourceRefs": [
+    {
+      "ref": "3dad4031e4b04dfbf78236d9c647b25085058cb3",
+      "path": "src/building-pool/builder-a/session48-city-walls.mjs",
+      "sha": "221ddb994e68c3a3e1c3b57d48729e639ee365f6"
+    },
+    {
+      "ref": "3dad4031e4b04dfbf78236d9c647b25085058cb3",
+      "path": "docs/building-pool/builder-a/session48-city-wall-source-physical.json",
+      "sha": "072e37d5c08e3acd51bda584222f02be8b312440"
+    },
+    {
+      "ref": "ebc45f0d0f019f8a49620ca1ede3a84ed4aef234",
+      "path": "src/building-pool/builder-d-enlightenment/en50-services.mjs",
+      "sha": "89f44943e09d01fb89569d8c3ef1ec33262d5d5f"
+    },
+    {
+      "ref": "ebc45f0d0f019f8a49620ca1ede3a84ed4aef234",
+      "path": "docs/building-pool/builder-d-enlightenment/EN50_1B_RECONCILIATION.json",
+      "sha": "bd6fe469892f74e4c43a631a706730a34bd86477"
+    },
+    {
+      "ref": "f80d24dff9c94f0ff95bb1c48f40f0305dcacaa6",
+      "path": "docs/building-pool/builder-c-bastions/session44-catalog-reconciliation.json",
+      "sha": "26696e269bb7f0a1d5b8104d7df99d25f7251144"
+    }
+  ],
+  "main": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "pr378": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb",
+  "masterS58Reserved": [
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:snow:medium:3",
+    "r3:city-wall:enchanted-forest:medium:3"
+  ],
+  "rows": [
+    {
+      "id": "r3:city-wall:temperate:large:3",
+      "residue": 0,
+      "disposition": "A47 reservation7320784225 and actual published A source/evidence; protected from C"
+    },
+    {
+      "id": "r3:city-wall:desert:large:2",
+      "residue": 0,
+      "disposition": "A47 reservation7320784225 and actual published A source/evidence; protected from C"
+    },
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "residue": 0,
+      "disposition": "A48 reservation7324411043 and published A source/evidence; protected from C"
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "residue": 0,
+      "disposition": "A48 reservation7324411043 and published A source/evidence; protected from C"
+    }
+  ],
+  "serviceExclusions": [
+    {
+      "id": "r1:bathhouse:desert:medium:002",
+      "owner": "D",
+      "reservation": 7324626993,
+      "disposition": "published D50 source/reconciliation; no C reservation"
+    },
+    {
+      "id": "r1:harbor-office:mountain:medium:003",
+      "owner": "D",
+      "reservation": 7324626993,
+      "disposition": "published D50 source/reconciliation; no C reservation"
+    }
+  ],
+  "decision": "Four previously identified A-only walls now protected by A47/A48 reservations and published source. Two newly published D-only 1B identities excluded. All Master S58 reservations and original ordinal ambiguity preserved; no new C reservation or claim of full catalog census.",
+  "remainingPotential2A": 16
+}
