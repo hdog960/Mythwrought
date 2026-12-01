@@ -1,0 +1,102 @@
+{
+  "session": 6,
+  "base": "927914f9514c1559178c1b065e07809026040fa6",
+  "scope": "Actual full source V8 changed-path execution, direct disjoint interval construction, all decoded section bytes verified against intervals, exact prior route metrics and compressed backing length; no whole-wall dense section allocation. JS interval arrays, original wall source and sidecar global map are NOT accounted, not runtime heap/GPU qualification.",
+  "directBlob": "d218ceb4f7c5a46bcc0315d9ddd99e370761f7f1",
+  "routeSourceBlob": "c9a8bd256599b720acd1700fcc60e2ec1c76c7d7",
+  "priorEvidence": "8529fa568bd5ea6f7c07bf4a4f4cc3a6ecc88518",
+  "rows": [
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "body": {
+        "radius": 0.28,
+        "height": 1.78,
+        "maxGeometricStep": 0.5
+      },
+      "edges": 120,
+      "passedEdges": 120,
+      "positions": 18516,
+      "supportedPositions": 18516,
+      "staticBodies": 18516,
+      "horizontalSweeps": 18396,
+      "verticalSweeps": 116,
+      "boxComparisons": 332664,
+      "maximumRise": 0.5,
+      "failedEdges": [],
+      "reachableFacilities": 5,
+      "alternateReachableFacilities": 5,
+      "facilities": 5,
+      "livePlaced": false,
+      "physicsControllerQualified": false,
+      "index": {
+        "sourceCells": 668396,
+        "regionalCells": 591186,
+        "verifiedCells": 668396,
+        "backingBytes": 464190,
+        "denseSections": 0,
+        "runSections": 696,
+        "paletteEntries": 10,
+        "paletteNumericPayloadBytes": 3552,
+        "cache": {
+          "limit": 8,
+          "requests": 308889,
+          "hits": 306642,
+          "misses": 605,
+          "absent": 1642,
+          "evictions": 597,
+          "peakDecodedBytes": 32768
+        },
+        "peakIntervals": 77365,
+        "conversionPeakAccountedTypedBytes": 468286,
+        "sectionCount": 696
+      },
+      "decodedBytesAfterDisposal": 0
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "body": {
+        "radius": 0.28,
+        "height": 1.78,
+        "maxGeometricStep": 0.5
+      },
+      "edges": 128,
+      "passedEdges": 128,
+      "positions": 19728,
+      "supportedPositions": 19728,
+      "staticBodies": 19728,
+      "horizontalSweeps": 19600,
+      "verticalSweeps": 128,
+      "boxComparisons": 824042,
+      "maximumRise": 0.5,
+      "failedEdges": [],
+      "reachableFacilities": 5,
+      "alternateReachableFacilities": 5,
+      "facilities": 5,
+      "livePlaced": false,
+      "physicsControllerQualified": false,
+      "index": {
+        "sourceCells": 751360,
+        "regionalCells": 672018,
+        "verifiedCells": 751360,
+        "backingBytes": 431820,
+        "denseSections": 0,
+        "runSections": 712,
+        "paletteEntries": 8,
+        "paletteNumericPayloadBytes": 3600,
+        "cache": {
+          "limit": 8,
+          "requests": 325112,
+          "hits": 324796,
+          "misses": 316,
+          "absent": 0,
+          "evictions": 308,
+          "peakDecodedBytes": 32768
+        },
+        "peakIntervals": 71970,
+        "conversionPeakAccountedTypedBytes": 435916,
+        "sectionCount": 712
+      },
+      "decodedBytesAfterDisposal": 0
+    }
+  ]
+}
