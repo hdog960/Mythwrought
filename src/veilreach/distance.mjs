@@ -911,16 +911,19 @@ export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimi
   const x0=cx*16,z0=cz*16,{minY,maxY}=runtimeSectionBounds(section);
   const lo=minY+1,hi=maxY,H=maxY-minY+1;
   if(hi<=lo)return null;
-  const origin=[x0,minY,z0],lower=[x0+1,lo,z0+1],upper=[x0+15,hi,z0+15];
+  const lower=[x0+1,lo,z0+1],upper=[x0+15,hi,z0+15];
   const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
   const idx=(x,y,z)=>((x-x0)*16+z-z0)*H+y-minY;
   const cells=new Uint16Array(256*H),styles=[null],events=Array.from({length:256},()=>[]);
-  const groups=new Map(),out=[];
+  const groups=new Map(),out=[],styleIds=new Map();
+  let eventCount=0;
   const count=()=>out.length/9;
   const rockClass=n=>n===BLOCK.STONE||n===BLOCK.DEEPSTONE||n===G.slate||n===G.scree||n===G.gneiss;
   function styleFor(face){
     const rgb=face.color.map(n=>n/light[face.axis][Number(face.positive)]);
-    const id=styles.length;styles.push({rgb,tag:face.tag});return id;
+    const key=face.tag+'|'+rgb.join(',');
+    if(!styleIds.has(key)){styleIds.set(key,styles.length);styles.push({rgb,tag:face.tag});}
+    return styleIds.get(key);
   }
   // Read oriented horizontal faces across the entire old tile to recover
   // its boundary occupancy. Only retain the selected section's cell data.
@@ -933,6 +936,7 @@ export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimi
       const [a,b,c,d]=f.rect,id=styleFor(f);
       for(let x=a;x<c;x++)for(let z=b;z<d;z++){
         if(x<x0||x>=x0+16||z<z0||z>=z0+16)return null;
+        if(++eventCount>16384)return null;
         events[(x-x0)*16+z-z0].push({y:f.plane,delta:f.positive?-1:1,id});
       }
     }
@@ -1073,7 +1077,7 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
     const total=count-old.values.length/9+next.values.length/9;
     if(total>maxVertices||!equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(proposal,cx,cz))||
       !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,proposal))||
-      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.score+b.score>=top.score+bottom.score){
+      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.error>top.error||b.error>bottom.error||t.score+b.score>=top.score+bottom.score){
       stats.sectionShellGuardRefused=(stats.sectionShellGuardRefused??0)+1;continue;
     }
     bundles.set(key,proposal);count=total;changed=true;touched.add(key);
@@ -1082,6 +1086,7 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
     stats.sectionShellInteriorColumns=(stats.sectionShellInteriorColumns??0)+196;
   }
   if(changed){rows.length=0;for(const bundle of bundles.values())rows.push(...bundle);}
+  return touched.size;
 }
 
 function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
@@ -1462,8 +1467,10 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
-    yield* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
-    yield* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
+    const sectionCoverage=yield* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
+    // Do not spend a second whole-tile pass after successful section coverage.
+    // The protected full shell is the fallback for an empty section plan.
+    if(!sectionCoverage)yield* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
   }
   return rows;
 }
