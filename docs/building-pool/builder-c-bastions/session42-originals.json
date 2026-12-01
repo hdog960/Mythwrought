@@ -1,0 +1,49 @@
+{
+  "parent": "9150d1b43dffbe48cc4fa55dfad36ed8f1fc7669",
+  "reservation": 7319138189,
+  "scope": "two provisional vacant C-owned 2A originals, source geometry checks and protected schema before admission, mutual D4 only; historical/producer scopes pending",
+  "execution": "actual authenticated source transformed V8, native ESM regression authored not executed",
+  "sourceBlobs": {
+    "9150d1b43dffbe48cc4fa55dfad36ed8f1fc7669:src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "9150d1b43dffbe48cc4fa55dfad36ed8f1fc7669:src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "9150d1b43dffbe48cc4fa55dfad36ed8f1fc7669:tests/builder-c-bastions-session41-commerce.test.mjs": "4cdadc55d4f89a0b1bad0ffb1b1ed302c16c4d5e"
+  },
+  "results": [
+    {
+      "id": "r2:magic-shop:snow:medium:04",
+      "cells": 7534,
+      "foundations": 1543,
+      "walk": 1197,
+      "rooms": 4,
+      "windows": 40,
+      "doors": 14,
+      "assertions": 4703,
+      "schema": {
+        "valid": true,
+        "voxels": 7534,
+        "uniqueCells": 7534,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:small:04",
+      "cells": 4908,
+      "foundations": 982,
+      "walk": 732,
+      "rooms": 3,
+      "windows": 29,
+      "doors": 10,
+      "assertions": 3003,
+      "schema": {
+        "valid": true,
+        "voxels": 4908,
+        "uniqueCells": 4908,
+        "rooms": 3
+      }
+    }
+  ],
+  "mutual": 0.3879964301651049,
+  "threshold": 0.85
+}
