@@ -1,0 +1,919 @@
+{
+  "scope": "S04 new exact historical comparison pairs only; S03 evidence retained; original floor .85 and role .89 with size filter",
+  "sources": [
+    {
+      "id": "r1:farm-barn:temperate:small:001",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:small:001",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:001",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:harbor-office:temperate:small:001",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:lighthouse:mountain:small:001",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:bathhouse:desert:medium:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:stable:snow:medium:004",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:farm-barn:mountain:medium:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:greenhouse:mountain:large:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:fishing-lodge:desert:medium:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:harbor-office:enchanted-forest:medium:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:lighthouse:snow:medium:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:bathhouse:snow:small:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:medium:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:bathhouse:mountain:large:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:stable:desert:small:004",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:stable:mountain:large:004",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:stable:enchanted-forest:small:004",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:farm-barn:desert:large:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:farm-barn:snow:small:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:farm-barn:enchanted-forest:medium:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:greenhouse:temperate:medium:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:greenhouse:desert:large:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:greenhouse:snow:small:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:large:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:fishing-lodge:mountain:medium:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:harbor-office:desert:small:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:harbor-office:snow:large:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:lighthouse:temperate:medium:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:large:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:bathhouse:desert:small:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:farm-barn:snow:small:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:greenhouse:temperate:medium:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:fishing-lodge:snow:large:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:harbor-office:enchanted-forest:small:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:small:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "group": "protected"
+    },
+    {
+      "id": "r1:stable:snow:large:005",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:004",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:bathhouse:temperate:large:004",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:harbor-office:mountain:medium:004",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:bathhouse:desert:large:004",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:stable:enchanted-forest:medium:003",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "group": "staged"
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:004",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "group": "staged"
+    }
+  ],
+  "summary": {
+    "pairs": 28,
+    "floorPass": 28,
+    "roleExecuted": 56,
+    "roleSkipped": 168,
+    "roleFailures": [],
+    "floorFailures": [],
+    "maxFloor": 0.7168539325842697,
+    "maxRole": 0.3309575040344271
+  },
+  "records": [
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:temperate:small:001",
+      "floorScore": 0.31542056074766356,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:desert:medium:001",
+      "floorScore": 0.4427083333333333,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:temperate:large:001",
+      "floorScore": 0.7168539325842697,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:mountain:medium:001",
+      "floorScore": 0.34710743801652894,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:snow:large:003",
+      "floorScore": 0.3238578680203046,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "floorScore": 0.41594454072790293,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.08887091182248931
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.10263311878291398
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.10470160628444132
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.08585916791517806
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.09967320261437909
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.08648523985239852
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.09647387408355639
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.08748845798707294
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "staged",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba"
+    },
+    {
+      "candidate": "r1:fishing-lodge:snow:small:002",
+      "other": "r1:fishing-lodge:temperate:small:004",
+      "floorScore": 0.26824034334763946,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "staged",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5"
+    },
+    {
+      "candidate": "r1:harbor-office:temperate:small:004",
+      "other": "r1:harbor-office:temperate:small:001",
+      "floorScore": 0.26054852320675104,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "candidate": "r1:harbor-office:temperate:small:004",
+      "other": "r1:harbor-office:enchanted-forest:medium:001",
+      "floorScore": 0.4918032786885246,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "candidate": "r1:harbor-office:temperate:small:004",
+      "other": "r1:harbor-office:desert:small:001",
+      "floorScore": 0.3619047619047619,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:harbor-office:temperate:small:004",
+      "other": "r1:harbor-office:snow:large:001",
+      "floorScore": 0.494195688225539,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:harbor-office:temperate:small:004",
+      "other": "r1:harbor-office:enchanted-forest:small:003",
+      "floorScore": 0.46856772521062867,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.1049618320610687
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.09984566069096522
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.09997625267157445
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.10588516175241733
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.10562119584675976
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.1046983067016456
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.10667781627045753
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.09646111965913126
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "protected",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "candidate": "r1:harbor-office:temperate:small:004",
+      "other": "r1:harbor-office:mountain:medium:004",
+      "floorScore": 0.1687041564792176,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "staged",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:temperate:small:001",
+      "floorScore": 0.21052631578947367,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:enchanted-forest:medium:001",
+      "floorScore": 0.42110091743119266,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:desert:small:001",
+      "floorScore": 0.3006597549481621,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:snow:large:001",
+      "floorScore": 0.4968404423380727,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:enchanted-forest:small:003",
+      "floorScore": 0.5318181818181819,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.09837873607587956
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.0964439061983926
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.10766321877432988
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1023909674562763
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.09983434566537824
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.10361258865248227
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.11373294564974279
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.10178117048346055
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "protected",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:mountain:medium:004",
+      "floorScore": 0.18211316163050092,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "staged",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:temperate:small:001",
+      "floorScore": 0.2006294256490952,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:desert:medium:001",
+      "floorScore": 0.36155606407322655,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:temperate:large:001",
+      "floorScore": 0.5241106719367589,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:mountain:medium:001",
+      "floorScore": 0.35668789808917195,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "protected",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:snow:large:003",
+      "floorScore": 0.500998003992016,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.10648396919219058
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.09978636282713192
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.11982235112843288
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.10926557730292692
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.11396627896492652
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.09598154883349597
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.11961939284096058
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.10916599335667475
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "protected",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "floorScore": 0.6291428571428571,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11769216024535173
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.12220939183987682
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.12361499181038636
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.11193745232646835
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.11779929071216333
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.11598086124401914
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.11854977939765969
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.11544715447154472
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "staged",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:temperate:small:004",
+      "floorScore": 0.37587168758716877,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.09998514336651315
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.08198158702323542
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.0738994850968163
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.09098946437780889
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.08563049853372434
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.09163287873203096
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.08970490838177939
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.0793002915451895
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "staged",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:small:002",
+      "other": "r1:harbor-office:temperate:small:004",
+      "floorScore": 0.6048862679022746,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.3309575040344271
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.21093845589134957
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.2933873497124935
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.21405789990186458
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.27112766503981506
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.25262624984179216
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.2762088974854932
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.2223045572434235
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "group": "mutual",
+      "source": "S03/S04"
+    },
+    {
+      "candidate": "r1:fishing-lodge:mountain:small:004",
+      "other": "r1:fishing-lodge:snow:small:002",
+      "floorScore": 0.6308880308880309,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "group": "mutual",
+      "source": "S03/S04"
+    }
+  ],
+  "errors": [
+    {
+      "name": "m2-beacon-regions.mjs",
+      "error": "ReferenceError: irregular is not defined"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "r1:greenhouse:enchanted-forest:small:001",
+      "source": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "placements": 822
+    },
+    {
+      "id": "r1:lighthouse:snow:medium:001",
+      "source": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "placements": 2186
+    },
+    {
+      "id": "r1:farm-barn:desert:large:001",
+      "source": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "placements": 2586
+    },
+    {
+      "id": "r1:greenhouse:desert:large:001",
+      "source": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "placements": 2861
+    },
+    {
+      "id": "r1:greenhouse:temperate:medium:003",
+      "source": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "placements": 4390
+    },
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "source": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "placements": 5132
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:004",
+      "source": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "placements": 8278
+    }
+  ]
+}
