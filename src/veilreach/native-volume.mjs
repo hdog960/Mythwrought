@@ -16,12 +16,18 @@ const light=[[.73,.77],[.48,1],[.67,.85]];
 const byte=n=>Math.round(Math.max(0,Math.min(1,n))*255);
 
 export function buildVeilreachVolume(terrain,cx,cz,section,interiorOnly=false){
+  const iterator=prepareVeilreachVolume(terrain,cx,cz,section,interiorOnly);let r;
+  do{r=iterator.next();}while(!r.done);return r.value;
+}
+// Same visitation/palette order and bytes; yield before each x-slice.
+export function* prepareVeilreachVolume(terrain,cx,cz,section,interiorOnly=false){
   if(!Number.isSafeInteger(cx)||!Number.isSafeInteger(cz)||!Number.isInteger(section)||section<=0)return null;
   const {minY,maxY}=runtimeSectionBounds(section),origin=[cx*16,minY,cz*16];
   if(!origin.every(n=>Number.isSafeInteger(n)&&n>=-2147483648&&n<=2147483631)||maxY<minY||maxY-minY>=16)return null;
   const cells=new Uint8Array(2048),colors=new Uint8Array(64),materials=new Uint16Array(16),slots=new Map();
   let occupied=0;
   for(let x=0;x<16;x++)for(let z=0;z<16;z++){
+    if(z===0)yield;
     const span=terrain.rockSpan(origin[0]+x,origin[2]+z);if(!span)continue;
     for(let y=Math.max(0,span.minY-minY);y<=Math.min(maxY-minY,span.maxY-minY);y++){
       if(interiorOnly&&(x===0||x===15||z===0||z===15||y===0||y>=maxY-minY))continue;

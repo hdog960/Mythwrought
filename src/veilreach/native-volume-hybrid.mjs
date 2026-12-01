@@ -4,21 +4,22 @@
 import {runtimeSectionBounds} from '../world-height.mjs';
 import {veilreachSectionShell,veilreachEdgeFaces,veilreachRootContacts,veilreachTileTopFidelity,
   veilreachTileBottomFidelity,veilreachCliffFidelity,veilreachAtlasStorageBytes} from './distance.mjs';
-import {buildVeilreachVolume,veilreachVolumeSlot,veilreachVolumeFaceRetained,VEILREACH_HYBRID_OWNER_BYTES,VEILREACH_VOLUME_RETAINED_RECTS,
+import {prepareVeilreachVolume,veilreachVolumeSlot,veilreachVolumeFaceRetained,VEILREACH_HYBRID_OWNER_BYTES,VEILREACH_VOLUME_RETAINED_RECTS,
   VEILREACH_VOLUME_MAX_OWNERS,VEILREACH_VOLUME_ATLAS_BYTES,VEILREACH_VOLUME_TRIANGLE_VERTICES} from './native-volume.mjs';
 
 const axes=[[1,2],[0,2],[0,1]];
 const vertices=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
 const tileKey=r=>r.cx+','+r.cz;
 const sameMap=(a,b)=>a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
-function safeTile(terrain,old,next){
+function* safeTile(terrain,old,next){
   const {cx,cz}=old[0],keys=new Set(next.map(r=>r.key));
   if(keys.size!==old.length||next.length!==old.length||old.some(r=>!keys.has(r.key)))return false;
-  if(!sameMap(veilreachEdgeFaces(old,cx,cz),veilreachEdgeFaces(next,cx,cz)))return false;
-  const roots=veilreachRootContacts(terrain,cx,cz,next);
+  const edgeBefore=veilreachEdgeFaces(old,cx,cz);yield;
+  if(!sameMap(edgeBefore,veilreachEdgeFaces(next,cx,cz)))return false;yield;
+  const roots=veilreachRootContacts(terrain,cx,cz,next);yield;
   for(const [k,v] of veilreachRootContacts(terrain,cx,cz,old))if(!roots.has(k)||v&&!roots.get(k))return false;
   for(const metric of [veilreachTileTopFidelity,veilreachTileBottomFidelity]){
-    const a=metric(terrain,cx,cz,old),b=metric(terrain,cx,cz,next);
+    yield;const a=metric(terrain,cx,cz,old);yield;const b=metric(terrain,cx,cz,next);
     for(const k of ['missing','phantom','severe','error','score'])if(b[k]>a[k])return false;
   }
   return true;
@@ -49,9 +50,13 @@ const faceKey=(axis,positive,plane,a,b)=>[axis,Number(positive),plane,a,b].join(
 // An independent occupancy-derived face census: no shell sampling or
 // rectangle merging. Only strict interior front faces are delegated.
 export function volumeInteriorFaces(volume){
+  const iterator=prepareInteriorFaces(volume);let r;do{r=iterator.next();}while(!r.done);return r.value;
+}
+function* prepareInteriorFaces(volume){
   const lo=[1,1,1],hi=[15,volume.patchTop,15],faces=new Map();
   const inside=p=>p.every((n,i)=>n>=lo[i]&&n<hi[i]);
   for(let x=1;x<15;x++)for(let y=1;y<hi[1];y++)for(let z=1;z<15;z++){
+    if(y===1&&z===1)yield;
     const p=[x,y,z];if(!veilreachVolumeSlot(volume,...p))continue;
     for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
       const q=p.slice();q[axis]+=sign;
@@ -63,11 +68,15 @@ export function volumeInteriorFaces(volume){
   return faces;
 }
 export function splitVeilreachVolumeShell(shell,volume){
+  const iterator=prepareSplitShell(shell,volume);let r;do{r=iterator.next();}while(!r.done);return r.value;
+}
+function* prepareSplitShell(shell,volume){
   if(shell.key!==volume.key||!volume.patchTop||shell.values.length%54)return null;
   const lo=volume.origin.map(n=>n+1),hi=volume.origin.map((n,i)=>n+(i===1?volume.patchTop:15));
   const retained=[],removed=new Map(),retainedRects=new Uint8Array(VEILREACH_VOLUME_RETAINED_RECTS*4),v=shell.values;
   let rectCount=0,retainedInterior=0;const partition=new Map();
   for(let i=0;i<v.length;i+=54){
+    if(i%(54*64)===0)yield;
     if(v[i+8]===516||v[i+8]===530){retained.push(...v.slice(i,i+54));continue;}
     const f=quad(v,i);if(!f)return null;
     const {axis,u,w,plane,positive,rect}=f,[a,b,c,d]=rect;
@@ -87,12 +96,13 @@ export function splitVeilreachVolumeShell(shell,volume){
       retained.push(...v.slice(i,i+54));
     }
   }
-  const expected=volumeInteriorFaces(volume);
+  const expected=yield* prepareInteriorFaces(volume);
   if(!removed.size||!sameMap(partition,expected))return null;
   const delegated={...volume,retainedRects};
   // Verify actual encoded exclusions independently against the source faces.
-  const encoded=new Map();
+  const encoded=new Map();let checked=0;
   for(const [k,n] of expected){
+    if(checked++%128===0)yield;
     const [axis,pos,plane,a,b]=k.split('|').map(Number),[u,w]=axes[axis],cell=[];
     cell[axis]=plane-pos-volume.origin[axis];cell[u]=a-volume.origin[u];cell[w]=b-volume.origin[w];
     if(!veilreachVolumeFaceRetained(delegated,cell,axis,Boolean(pos)))encoded.set(k,n);
@@ -127,14 +137,14 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     yield;
     stats.attempts++;
     const key=tileKey(r),before=witnesses.get(key),old=before.find(q=>q.key===r.key);
-    const volume=buildVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
+    const volume=yield* prepareVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
     if(!volume){stats.refused++;continue;}
     const shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
     if(!shell){stats.refused++;continue;}
     const next=before.map(q=>q.key===r.key?shell:q);
-    const a=veilreachCliffFidelity(terrain,old),b=veilreachCliffFidelity(terrain,shell);
-    if(!safeTile(terrain,before,next)||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;continue;}
-    const split=splitVeilreachVolumeShell(shell,volume);
+    yield;const a=veilreachCliffFidelity(terrain,old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
+    if(!(yield* safeTile(terrain,before,next))||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;continue;}
+    const split=yield* prepareSplitShell(shell,volume);
     if(!split){stats.refused++;continue;}
     const current=bundles.get(key),prior=current.find(q=>q.key===r.key);
     const newCount=count-prior.values.length/9+split.row.values.length/9,newPayload=payload+VEILREACH_HYBRID_OWNER_BYTES;
