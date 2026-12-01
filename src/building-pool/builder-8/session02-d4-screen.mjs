@@ -1,0 +1,3 @@
+export function normalizedD4(a,b,mode){const coords=p=>mode==='floor'?p.placements.filter(v=>v.role==='foundation'||v.role==='floor').filter(v=>v.at[1]===0).map(v=>[v.at[0],0,v.at[2]]):p.placements.map(v=>v.at);
+ const norm=arr=>{const min=[0,1,2].map(i=>Math.min(...arr.map(v=>v[i])));return new Set(arr.map(v=>v.map((n,i)=>n-min[i]).join(',')));};const aa=norm(coords(a));let best=0;const cc=coords(b);
+ for(let flip=0;flip<2;flip++)for(let rot=0;rot<4;rot++){const bb=norm(cc.map(([x,y,z])=>{if(flip)x=-x;for(let j=0;j<rot;j++)[x,z]=[-z,x];return [x,y,z];}));let common=0;for(const q of bb)if(aa.has(q))common++;best=Math.max(best,common/(aa.size+bb.size-common));}return best;}

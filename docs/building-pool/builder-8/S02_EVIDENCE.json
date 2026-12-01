@@ -1,0 +1,163 @@
+{
+  "parent": "8ea5b84d0d90409bf3bde6cd08465e13975f0714",
+  "predecessor": 7326436331,
+  "reservation": 7326634157,
+  "newOriginals": [
+    {
+      "id": "r1:farm-barn:desert:small:003",
+      "title": "Sunthresh Forked Grain Barn",
+      "placements": 3522,
+      "walk": 626,
+      "rooms": 5,
+      "portals": 5,
+      "found": 836,
+      "windows": 20
+    },
+    {
+      "id": "r1:greenhouse:desert:small:003",
+      "title": "Dunefrond Split Nursery",
+      "placements": 3842,
+      "walk": 702,
+      "rooms": 6,
+      "portals": 6,
+      "found": 924,
+      "windows": 20
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "farm-barn/desert/small": 1,
+      "greenhouse/desert/small": 1
+    }
+  },
+  "producerSources": {
+    "pack2": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "pack3": "a19d5103bd19c58d311288147f8f27536194df55",
+    "windows": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "furnishing": "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  },
+  "physical": [
+    {
+      "id": "r1:bathhouse:temperate:small:004",
+      "counts": {
+        "oak": 1725,
+        "roof": 799,
+        "roofBoxes": 7191,
+        "live": 805,
+        "mounts": 27,
+        "fixtureBoxes": 253,
+        "visibleBoxes": 289,
+        "solidChecks": 2459413,
+        "interChecks": 30037,
+        "portalChecks": 49870,
+        "staticPairs": 5,
+        "stateRoundtrips": 27
+      },
+      "issues": []
+    },
+    {
+      "id": "r1:bathhouse:snow:small:002",
+      "counts": {
+        "oak": 1819,
+        "roof": 837,
+        "roofBoxes": 7533,
+        "live": 843,
+        "mounts": 23,
+        "fixtureBoxes": 219,
+        "visibleBoxes": 248,
+        "solidChecks": 2232705,
+        "interChecks": 22329,
+        "portalChecks": 83312,
+        "staticPairs": 8,
+        "stateRoundtrips": 23
+      },
+      "issues": []
+    }
+  ],
+  "dunewell": {
+    "id": "r1:bathhouse:desert:medium:002",
+    "staticApertures": 7,
+    "doorCells": 0,
+    "pack5": 0,
+    "sourceOnly": true,
+    "decision": "retain EN51 physical evidence; no dynamic leaf in original source. Mandatory paired-door applicability remains unresolved, not waived."
+  },
+  "historical": {
+    "scope": "explicit normalized coordinate D4 Jaccard screen on 2 exact protected original sources and mutual sibling; not claimed equivalent to all original strict historical predicates",
+    "sources": [
+      "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    ],
+    "records": [
+      {
+        "candidate": "r1:bathhouse:temperate:small:004",
+        "other": "r1:bathhouse:temperate:small:001",
+        "metric": "floor",
+        "value": 0.30284301606922126
+      },
+      {
+        "candidate": "r1:bathhouse:temperate:small:004",
+        "other": "r1:bathhouse:temperate:small:001",
+        "metric": "volume",
+        "value": 0.10657476139978792
+      },
+      {
+        "candidate": "r1:bathhouse:temperate:small:004",
+        "other": "r1:bathhouse:desert:medium:001",
+        "metric": "floor",
+        "value": 0.45109321058688145
+      },
+      {
+        "candidate": "r1:bathhouse:temperate:small:004",
+        "other": "r1:bathhouse:desert:medium:001",
+        "metric": "volume",
+        "value": 0.17153846153846153
+      },
+      {
+        "candidate": "r1:bathhouse:snow:small:002",
+        "other": "r1:bathhouse:temperate:small:001",
+        "metric": "floor",
+        "value": 0.07586206896551724
+      },
+      {
+        "candidate": "r1:bathhouse:snow:small:002",
+        "other": "r1:bathhouse:temperate:small:001",
+        "metric": "volume",
+        "value": 0.03210463733650416
+      },
+      {
+        "candidate": "r1:bathhouse:snow:small:002",
+        "other": "r1:bathhouse:desert:medium:001",
+        "metric": "floor",
+        "value": 0.23127962085308057
+      },
+      {
+        "candidate": "r1:bathhouse:snow:small:002",
+        "other": "r1:bathhouse:desert:medium:001",
+        "metric": "volume",
+        "value": 0.12872467222884387
+      },
+      {
+        "candidate": "r1:bathhouse:temperate:small:004",
+        "other": "r1:bathhouse:snow:small:002",
+        "metric": "floor",
+        "value": 0.7257383966244726
+      },
+      {
+        "candidate": "r1:bathhouse:temperate:small:004",
+        "other": "r1:bathhouse:snow:small:002",
+        "metric": "volume",
+        "value": 0.5404255319148936
+      }
+    ]
+  },
+  "limitations": [
+    "actual native and real browser not executed",
+    "all other historical and staged sources remain pending",
+    "static aperture not dynamic door or continuous physical body proof",
+    "load/weather/terrain and visual qualification outstanding"
+  ]
+}
