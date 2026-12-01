@@ -1,0 +1,49 @@
+{
+  "parent": "39ccce772ab6a11277bf61990daaba3a875a527f",
+  "reservation": 7300155206,
+  "scope": "two provisional vacant C-owned 2A originals, source geometry checks and protected schema before admission, mutual D4 only; historical/producer scopes pending",
+  "execution": "actual authenticated source transformed V8, native ESM regression authored not executed",
+  "sourceBlobs": {
+    "39ccce772ab6a11277bf61990daaba3a875a527f:src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "39ccce772ab6a11277bf61990daaba3a875a527f:src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d"
+  },
+  "regressionTemplateBlob": "d9efca35a26f1b20ff3d05444c624988e8a8099a",
+  "results": [
+    {
+      "id": "r2:bank:temperate:large:01",
+      "cells": 14357,
+      "foundations": 3052,
+      "walk": 2508,
+      "rooms": 5,
+      "windows": 64,
+      "doors": 18,
+      "assertions": 9249,
+      "schema": {
+        "valid": true,
+        "voxels": 14357,
+        "uniqueCells": 14357,
+        "rooms": 5
+      }
+    },
+    {
+      "id": "r2:bank:desert:medium:01",
+      "cells": 7632,
+      "foundations": 1574,
+      "walk": 1234,
+      "rooms": 4,
+      "windows": 39,
+      "doors": 12,
+      "assertions": 4790,
+      "schema": {
+        "valid": true,
+        "voxels": 7632,
+        "uniqueCells": 7632,
+        "rooms": 4
+      }
+    }
+  ],
+  "mutual": 0.34456402103460926,
+  "threshold": 0.85
+}
