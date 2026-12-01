@@ -1,0 +1,961 @@
+{
+  "scope": "Exact retained staged 3A specification and canonical roster binding; selected original constructors run when exposed; original source, not effective or acceptance.",
+  "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+  "roster": "22c36b683b140af2438e422674379c0c4317a99c",
+  "contract": "d5e74b8ac239f2dbbe41cb2ac2623534b9d74f59",
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+      "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+      "variant": 1,
+      "sourceRows": 44,
+      "selected": [
+        "r3a:armorer:snow:medium:1",
+        "r3a:carpenter:snow:medium:1",
+        "r3a:stonemason:enchanted-forest:small:1"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+      "variant": 1,
+      "sourceRows": 12,
+      "selected": [
+        "r3a:stonemason:desert:large:1",
+        "r3a:stonemason:snow:medium:1"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "variant": 2,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:blacksmith:temperate:large:2",
+        "r3a:blacksmith:desert:medium:2",
+        "r3a:armorer:temperate:large:2",
+        "r3a:armorer:desert:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "variant": 3,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:blacksmith:enchanted-forest:large:3",
+        "r3a:blacksmith:mountain:medium:3",
+        "r3a:armorer:enchanted-forest:large:3",
+        "r3a:armorer:mountain:medium:3"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "variant": 4,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:blacksmith:temperate:small:4",
+        "r3a:blacksmith:snow:large:4",
+        "r3a:armorer:temperate:small:4",
+        "r3a:armorer:snow:large:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "variant": 5,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:blacksmith:desert:large:5",
+        "r3a:blacksmith:enchanted-forest:small:5",
+        "r3a:armorer:desert:large:5",
+        "r3a:armorer:enchanted-forest:small:5"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "variant": 2,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:carpenter:temperate:large:2",
+        "r3a:carpenter:desert:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "variant": 3,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:carpenter:enchanted-forest:large:3",
+        "r3a:carpenter:mountain:medium:3",
+        "r3a:stonemason:temperate:medium:3",
+        "r3a:stonemason:desert:small:3",
+        "r3a:stonemason:enchanted-forest:large:3",
+        "r3a:stonemason:mountain:medium:3"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "variant": 4,
+      "sourceRows": 30,
+      "selected": [
+        "r3a:carpenter:temperate:small:4",
+        "r3a:carpenter:snow:large:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
+      "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+      "variant": 5,
+      "sourceRows": 15,
+      "selected": [
+        "r3a:carpenter:desert:large:5",
+        "r3a:carpenter:enchanted-forest:small:5"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+      "blob": "27279ff765ff080652bbc031bf9648d09817b5b0",
+      "variant": 2,
+      "sourceRows": 15,
+      "selected": [
+        "r3a:mining-workshop:temperate:large:2",
+        "r3a:mining-workshop:desert:medium:2",
+        "r3a:mining-workshop:snow:small:2",
+        "r3a:mining-workshop:mountain:large:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+      "blob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+      "variant": 3,
+      "sourceRows": 15,
+      "selected": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m4-mining-fourth-variants.mjs",
+      "blob": "8b3b240db8e9f4feeb505537b40d7e73a4640d7d",
+      "variant": 4,
+      "sourceRows": 15,
+      "selected": [
+        "r3a:mining-workshop:temperate:small:4",
+        "r3a:mining-workshop:snow:large:4",
+        "r3a:mining-workshop:enchanted-forest:medium:4",
+        "r3a:mining-workshop:mountain:small:4"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r3a:armorer:snow:medium:1",
+      "category": "armorer",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 1,
+      "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+      "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+      "title": "winter-sheltered-armory",
+      "geom": null,
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:snow:medium:1",
+      "category": "carpenter",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 1,
+      "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+      "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+      "title": "fir-beam-drying-hall",
+      "geom": null,
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:enchanted-forest:small:1",
+      "category": "stonemason",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 1,
+      "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+      "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+      "title": "glimmerstone-cutter",
+      "geom": null,
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:desert:large:1",
+      "category": "stonemason",
+      "biome": "desert",
+      "size": "large",
+      "variant": 1,
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+      "title": "colonnaded-cutting-court",
+      "geom": {
+        "modules": 10,
+        "cells": 4102,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:snow:medium:1",
+      "category": "stonemason",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 1,
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+      "title": "frost-quarry-gallery",
+      "geom": {
+        "modules": 11,
+        "cells": 2807,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:temperate:large:2",
+      "category": "blacksmith",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "guild-courtyard-smithy",
+      "geom": {
+        "modules": 12,
+        "cells": 5006,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:desert:medium:2",
+      "category": "blacksmith",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "oasis-metals-workyard",
+      "geom": {
+        "modules": 12,
+        "cells": 3660,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:temperate:large:2",
+      "category": "armorer",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "royal-armory-barracks",
+      "geom": {
+        "modules": 11,
+        "cells": 5177,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:desert:medium:2",
+      "category": "armorer",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "blob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "copper-harness-arcade",
+      "geom": {
+        "modules": 11,
+        "cells": 3845,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:3",
+      "category": "blacksmith",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "elder-branch-smith-cloister",
+      "geom": {
+        "modules": 10,
+        "cells": 6345,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:mountain:medium:3",
+      "category": "blacksmith",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "ridge-ore-forging-house",
+      "geom": {
+        "modules": 10,
+        "cells": 4543,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:enchanted-forest:large:3",
+      "category": "armorer",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "moonsteel-harness-compound",
+      "geom": {
+        "modules": 9,
+        "cells": 6668,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:mountain:medium:3",
+      "category": "armorer",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "blob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "highridge-breastplate-hall",
+      "geom": {
+        "modules": 9,
+        "cells": 4603,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:temperate:small:4",
+      "category": "blacksmith",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "riverbend-bellows-court",
+      "geom": {
+        "modules": 9,
+        "cells": 2723,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:snow:large:4",
+      "category": "blacksmith",
+      "biome": "snow",
+      "size": "large",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "frosthall-smithworks",
+      "geom": {
+        "modules": 9,
+        "cells": 6338,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:temperate:small:4",
+      "category": "armorer",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "heraldic-shield-courtyard",
+      "geom": {
+        "modules": 8,
+        "cells": 2572,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:snow:large:4",
+      "category": "armorer",
+      "biome": "snow",
+      "size": "large",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "blob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "fort-north-harness-compound",
+      "geom": {
+        "modules": 8,
+        "cells": 6541,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:desert:large:5",
+      "category": "blacksmith",
+      "biome": "desert",
+      "size": "large",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "copper-dune-metallurgists-yard",
+      "geom": {
+        "modules": 9,
+        "cells": 7331,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:small:5",
+      "category": "blacksmith",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "witchwood-cold-iron-cloister",
+      "geom": {
+        "modules": 9,
+        "cells": 3842,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:desert:large:5",
+      "category": "armorer",
+      "biome": "desert",
+      "size": "large",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "copper-guard-regalia-court",
+      "geom": {
+        "modules": 8,
+        "cells": 7328,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:armorer:enchanted-forest:small:5",
+      "category": "armorer",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "blob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "thornshield-pier-workshop",
+      "geom": {
+        "modules": 8,
+        "cells": 3855,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:temperate:large:2",
+      "category": "carpenter",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "timberyard-five-aisle-workhouse",
+      "geom": {
+        "modules": 11,
+        "cells": 7166,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:desert:medium:2",
+      "category": "carpenter",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "blob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "oasis-furniture-lumbercourt",
+      "geom": {
+        "modules": 11,
+        "cells": 5293,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:enchanted-forest:large:3",
+      "category": "carpenter",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "title": "elderbranch-open-roof-framing",
+      "geom": {
+        "modules": 11,
+        "cells": 7933,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:mountain:medium:3",
+      "category": "carpenter",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "title": "granite-terrace-woodwork",
+      "geom": {
+        "modules": 11,
+        "cells": 6045,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:temperate:medium:3",
+      "category": "stonemason",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "title": "civic-pier-sculptors-cross",
+      "geom": {
+        "modules": 11,
+        "cells": 5230,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:desert:small:3",
+      "category": "stonemason",
+      "biome": "desert",
+      "size": "small",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "title": "sandstone-arch-carvers-court",
+      "geom": {
+        "modules": 11,
+        "cells": 3797,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:enchanted-forest:large:3",
+      "category": "stonemason",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "title": "moonquartz-great-carvers-forum",
+      "geom": {
+        "modules": 11,
+        "cells": 8178,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:stonemason:mountain:medium:3",
+      "category": "stonemason",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 3,
+      "path": "src/building-pool/roadmap-3a/m3-craft-third-variants.mjs",
+      "blob": "3ace63d116737238e1ed770704ab6b9640b707d6",
+      "title": "highspur-quarry-column-yard",
+      "geom": {
+        "modules": 11,
+        "cells": 6138,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:temperate:small:4",
+      "category": "carpenter",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "briarbank-wheelwright-open-yard",
+      "geom": {
+        "modules": 9,
+        "cells": 4074,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:snow:large:4",
+      "category": "carpenter",
+      "biome": "snow",
+      "size": "large",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "blob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "glacier-bridgewright-stave-court",
+      "geom": {
+        "modules": 8,
+        "cells": 7756,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:desert:large:5",
+      "category": "carpenter",
+      "biome": "desert",
+      "size": "large",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
+      "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+      "title": "sandquay-longboard-frameworks",
+      "geom": {
+        "modules": 12,
+        "cells": 9710,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:carpenter:enchanted-forest:small:5",
+      "category": "carpenter",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 5,
+      "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
+      "blob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+      "title": "fernwhorl-branch-carver",
+      "geom": {
+        "modules": 12,
+        "cells": 6524,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:temperate:large:2",
+      "category": "mining-workshop",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+      "blob": "27279ff765ff080652bbc031bf9648d09817b5b0",
+      "title": "lowvale-great-cold-washworks",
+      "geom": {
+        "modules": 12,
+        "cells": 8666,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:desert:medium:2",
+      "category": "mining-workshop",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+      "blob": "27279ff765ff080652bbc031bf9648d09817b5b0",
+      "title": "sunquay-amber-ore-transfer",
+      "geom": {
+        "modules": 12,
+        "cells": 6936,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:snow:small:2",
+      "category": "mining-workshop",
+      "biome": "snow",
+      "size": "small",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+      "blob": "27279ff765ff080652bbc031bf9648d09817b5b0",
+      "title": "firpass-frozen-ore-headhouse",
+      "geom": {
+        "modules": 12,
+        "cells": 5694,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:mountain:large:2",
+      "category": "mining-workshop",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 2,
+      "path": "src/building-pool/roadmap-3a/m4-mining-second-variants.mjs",
+      "blob": "27279ff765ff080652bbc031bf9648d09817b5b0",
+      "title": "skyquarry-crosscut-transferworks",
+      "geom": {
+        "modules": 12,
+        "cells": 9940,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:temperate:small:4",
+      "category": "mining-workshop",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m4-mining-fourth-variants.mjs",
+      "blob": "8b3b240db8e9f4feeb505537b40d7e73a4640d7d",
+      "title": "fernford-radial-quartz-tram-cross",
+      "geom": {
+        "modules": 11,
+        "cells": 8083,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:snow:large:4",
+      "category": "mining-workshop",
+      "biome": "snow",
+      "size": "large",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m4-mining-fourth-variants.mjs",
+      "blob": "8b3b240db8e9f4feeb505537b40d7e73a4640d7d",
+      "title": "icegate-cold-radial-sorting-fort",
+      "geom": {
+        "modules": 11,
+        "cells": 11484,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:enchanted-forest:medium:4",
+      "category": "mining-workshop",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m4-mining-fourth-variants.mjs",
+      "blob": "8b3b240db8e9f4feeb505537b40d7e73a4640d7d",
+      "title": "moonfen-oreway-spoked-workshop",
+      "geom": {
+        "modules": 11,
+        "cells": 9091,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    },
+    {
+      "id": "r3a:mining-workshop:mountain:small:4",
+      "category": "mining-workshop",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 4,
+      "path": "src/building-pool/roadmap-3a/m4-mining-fourth-variants.mjs",
+      "blob": "8b3b240db8e9f4feeb505537b40d7e73a4640d7d",
+      "title": "cliffpath-four-slope-quarry",
+      "geom": {
+        "modules": 11,
+        "cells": 8806,
+        "keys": [
+          "id",
+          "role",
+          "cells"
+        ]
+      },
+      "geomError": null
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "unreconciled": 212,
+    "provisional-new-source-producer-pass": 12,
+    "occupied-protected-source": 64,
+    "occupied-inherited-published-source": 66,
+    "provisional-source-physical-scope": 3,
+    "provisional-new-source-schema-pass": 4,
+    "contested-historical-allocation": 2,
+    "occupied-master-source": 9
+  }
+}
