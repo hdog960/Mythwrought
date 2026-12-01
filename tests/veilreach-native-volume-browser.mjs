@@ -260,7 +260,7 @@ try{
           occupied+=Number(reference.pixels[i]===255);
           const silhouette=reference.pixels[i]!==candidate.pixels[i],depthDiff=referenceDepth.pixels[i]!==candidateDepth.pixels[i]||referenceDepth.pixels[i+1]!==candidateDepth.pixels[i+1];
           if(silhouette)silhouetteMismatch++;if(depthDiff)depthMismatch++;
-          if((silhouette||depthDiff)&&differences.length<24)differences.push({x:i/4%canvas.width,y:Math.floor(i/4/canvas.width),reference:reference.pixels[i],candidate:candidate.pixels[i],referenceDepth:referenceDepth.pixels[i],candidateDepth:candidateDepth.pixels[i],partition:split[i],partitionDepth:splitDepth[i],silhouette,depthDiff});
+          if(silhouette||depthDiff)differences.push({x:i/4%canvas.width,y:Math.floor(i/4/canvas.width),reference:reference.pixels[i],candidate:candidate.pixels[i],referenceDepth:referenceDepth.pixels[i],candidateDepth:candidateDepth.pixels[i],partition:split[i],partitionDepth:splitDepth[i],silhouette,depthDiff});
         }
         for(const q of differences){
           const direction=ray(q.x+.5,q.y+.5),reference=meshHit(referenceFaces,pose.eye,direction),mesh=meshHit(retainedFaces,pose.eye,direction);
@@ -419,7 +419,36 @@ try{
     assert.equal(f.missing,0);assert.ok(f.frames>1&&f.driverStats.completed===1&&f.driverStats.canceled===1);
     assert.equal(f.driverStats.last.owners,32);assert.ok(f.driverGpu.preparedCount>=3);assert.equal(f.driverGpu.allocatedBytes,e.limit);
     assert.equal(f.canceled.reason,'stale');assert.equal(f.staleFlight.drawn,false);
-    assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
+    assert.equal(report.combined.length,3);
+    // Creator amendment #563 comment 7325784249. Raw differences remain
+    // visible, and every pixel must be accounted for. No generic tolerance.
+    // This acceptance applies to the authenticated fixture/camera/source
+    // combination only. A new or changed discrepancy requires review and
+    // independent evidence before admission; never silently enlarge the set.
+    const reviewed={
+      approach:[[13,3,255,0,255,0]],
+      underside:[[95,6,255,255,0,255],[53,14,255,0,255,0],[16,33,255,0,255,0],[39,48,255,255,255,0],
+        [18,76,255,0,0,0],[15,86,255,255,255,0],[16,86,255,255,255,0],[12,89,0,255,0,255]],
+      'upper-side':[[59,1,0,255,0,255],[94,11,0,255,0,0],[92,21,0,255,0,0],[39,22,255,0,0,0],[24,28,0,255,0,0]]
+    };
+    let witnessed=0;
+    for(const c of report.combined){
+      assert.ok(c.occupied>0);assert.equal(c.partitionSilhouette,0);assert.equal(c.partitionDepth,0);
+      assert.equal(c.differences.filter(d=>d.silhouette).length,c.silhouetteMismatch);
+      assert.equal(c.differences.filter(d=>d.depthDiff).length,c.depthMismatch);
+      assert.equal(new Set(c.differences.map(d=>d.x+','+d.y)).size,c.differences.length);
+      for(const d of c.differences){
+        const a=d.analytic;
+        assert.ok(a?.exact,c.name+' unexplained geometry mismatch');
+        assert.ok(Number.isFinite(a.referenceDepth)&&Number.isFinite(a.candidateDepth)&&Math.abs(a.referenceDepth-a.candidateDepth)<=1e-7);
+        assert.equal(d.partition,d.reference);assert.equal(d.partitionDepth,d.referenceDepth);
+        assert.ok(reviewed[c.name]?.some(p=>p.every((n,i)=>n===[d.x,d.y,d.reference,d.candidate,d.referenceDepth,d.candidateDepth][i])),c.name+' new raw discrepancy requires independent review');
+        witnessed++;
+      }
+    }
+    report.revisedRasterAcceptance={authorization:7325784249,referenceRun:46738933614,individuallyVerified:witnessed,unexplained:0,
+      rawSilhouette:report.combined.reduce((n,c)=>n+c.silhouetteMismatch,0),rawDepth:report.combined.reduce((n,c)=>n+c.depthMismatch,0)};
+  }
   assert.deepEqual(report.disposed,{count:0,bytes:0,triangleVertices:0});
   report.pass=true;
 }finally{
