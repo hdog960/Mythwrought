@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {BLOCK} from '../src/voxel.mjs';
+import {runtimeSectionBounds} from '../src/world-height.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachCompactRow,veilreachEdgeFaces,veilreachRootContacts,
   veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes} from '../src/veilreach/distance.mjs';
@@ -149,7 +150,45 @@ test('lossless atlas compaction preserves exact unit appearance and duplicate mu
   console.log(JSON.stringify({syntheticAppearanceCells:cells}));
 });
 
-test('actual native-shell atlas preserves old owners, roots, seams and source interior',async()=>{
+
+function sectionPatch(row){
+  const {minY,maxY}=runtimeSectionBounds(row.section);
+  return {lo:[row.cx*16+1,minY+1,row.cz*16+1],hi:[row.cx*16+15,maxY,row.cz*16+15]};
+}
+function patchFace(key,patch,strict=false){
+  const [axis,sign,plane,a,b]=key.split('|').slice(0,5).map(Number),[u,w]=axes[axis];
+  return (strict?plane>patch.lo[axis]&&plane<patch.hi[axis]:plane>=patch.lo[axis]&&plane<=patch.hi[axis])&&
+    a>=patch.lo[u]&&a<patch.hi[u]&&b>=patch.lo[w]&&b<patch.hi[w];
+}
+function checkSection(terrain,old,next){
+  const patch=sectionPatch(next),a=appearanceCells(old),b=appearanceCells(next);
+  // All old material/UV/geometry outside the six-sided patch is exact,
+  // including every external section seam and all vegetation.
+  const protectedFace=k=>[516,530].includes(Number(k.split('|')[5]))||!patchFace(k,patch);
+  const filter=m=>new Map([...m].filter(([k])=>protectedFace(k)));
+  const before=filter(a);assert.ok(sameMap(before,filter(b)),next.key+' outside patch');
+  const actual=new Map(),expected=new Map();
+  for(const [k,n] of b){
+    if(protectedFace(k)||!patchFace(k,patch,true))continue;
+    const face=k.split('|').slice(0,5).join('|');
+    actual.set(face,(actual.get(face)??0)+n);
+  }
+  const inside=p=>p.every((v,i)=>v>=patch.lo[i]&&v<patch.hi[i]);
+  let sourceCells=0;
+  for(let x=patch.lo[0];x<patch.hi[0];x++)for(let y=patch.lo[1];y<patch.hi[1];y++)
+    for(let z=patch.lo[2];z<patch.hi[2];z++){
+      if(!terrain.rock(x,y,z))continue;sourceCells++;
+      for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+        const p=[x,y,z],n=p.slice();n[axis]+=sign;
+        if(!inside(n)||terrain.rock(...n))continue;
+        const [u,w]=axes[axis];p[axis]+=Number(sign>0);
+        expected.set([axis,sign,p[axis],p[u],p[w]].join('|'),1);
+      }
+    }
+  assert.ok(sameMap(actual,expected),next.key+' exact internal exposed faces');
+  return {faces:expected.size,sourceCells,protectedFaces:before.size};
+}
+test('section-local wide native shell preserves complete ownership and six-sided boundaries',async()=>{
   const root=process.env.VEILREACH_SHELL_REFERENCE;
   assert.ok(root,'exact reference checkout required');
   const {resolve}=await import('node:path'),{pathToFileURL}=await import('node:url');
@@ -158,52 +197,51 @@ test('actual native-shell atlas preserves old owners, roots, seams and source in
   const old=await import(pathToFileURL(resolve(root,'src/veilreach/distance.mjs')).href);
   const gen=await import(pathToFileURL(resolve(root,'src/veilreach/generation.mjs')).href);
   const bundle=rows=>{const m=new Map();for(const r of rows){const k=r.cx+','+r.cz;if(!m.has(k))m.set(k,[]);m.get(k).push(r);}return m;};
-  let admissions=0,faces=0,coveredAnchors=0,appearanceChecks=0,reclaimed=0;
-  const required=[['5,2','6,3'],['6,4','6,3'],['3,4'],['2,2','3,3']];
-  const failures=[];
-  for(const [x,feet,z] of [[104,184,56],[88,184,88],[24,184,88],[56,120,40]]){
+  let partial=0,full=0,faces=0,sourceCells=0,protectedFaces=0,appearanceChecks=0;
+  const fixtures=[[104,184,56,7],[88,184,88,6],[24,184,88,1],[56,120,40,7],[8,104,8,4],[40,120,24,9]];
+  for(const [x,feet,z,minTiles] of fixtures){
     const terrain=createSkylands(180,VEILREACH_SOURCE_V2),prior=gen.createSkylands(180,gen.VEILREACH_SOURCE_V2);
-    const priorStats={},stats={};
-    const start=performance.now(),before=finish(old.prepareAtlas(prior,x,z,undefined,feet,priorStats)),beforeMs=performance.now()-start;
-    const now=performance.now(),after=finish(prepareAtlas(terrain,x,z,undefined,feet,stats)),afterMs=performance.now()-now;
+    const start=performance.now(),before=finish(old.prepareAtlas(prior,x,z,undefined,feet,{})),beforeMs=performance.now()-start;
+    const stats={},now=performance.now(),after=finish(prepareAtlas(terrain,x,z,undefined,feet,stats)),afterMs=performance.now()-now;
     const a=bundle(before),b=bundle(after),keys=new Set(after.map(r=>r.key)),changed=[];
     assert.equal(keys.size,after.length);
     for(const r of before)assert.ok(keys.has(r.key),r.key);
     assert.ok(verts(after)<=36864&&veilreachAtlasStorageBytes(verts(after))<=884736);
     for(const [key,previous] of a){
-      const next=b.get(key);
-      if(JSON.stringify(previous)===JSON.stringify(next))continue;
+      const next=b.get(key);assert.ok(next);
       const [cx,cz]=key.split(',').map(Number);
+      if(JSON.stringify(previous)===JSON.stringify(next))continue;
       assert.ok(sameMap(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(next,cx,cz)),key+' exterior');
       const roots=veilreachRootContacts(terrain,cx,cz,next);
       for(const [k,v] of veilreachRootContacts(terrain,cx,cz,previous))assert.ok(roots.has(k)&&(!v||roots.get(k)),k);
       const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,next);
       const bottom=veilreachTileBottomFidelity(terrain,cx,cz,previous),d=veilreachTileBottomFidelity(terrain,cx,cz,next);
-      for(const metric of ['missing','phantom','severe','error']){assert.ok(t[metric]<=top[metric],key+' top '+metric);assert.ok(d[metric]<=bottom[metric],key+' bottom '+metric);}
-      if(!next.some(r=>r.nativeShell)){
-        for(const r of previous){const n=next.find(s=>s.key===r.key);assert.ok(n);
-          if(JSON.stringify(r.values)===JSON.stringify(n.values))continue;
-          const cells=appearanceCells(r);assert.ok(sameMap(cells,appearanceCells(n)),r.key+' full appearance');appearanceChecks+=cells.size;
-        }
+      for(const metric of ['missing','phantom','severe','error']){
+        assert.ok(t[metric]<=top[metric],key+' top '+metric);assert.ok(d[metric]<=bottom[metric],key+' bottom '+metric);
+      }
+      if(next.some(r=>r.nativeShell)){
+        assert.ok(next.every(r=>r.nativeShell));
+        const f=compareInterior(terrain,cx,cz,next);faces+=f;full++;changed.push({key,full:true,faces:f});
         continue;
       }
-      assert.ok(next.every(r=>r.nativeShell));
-      const f=compareInterior(terrain,cx,cz,next);faces+=f;
-      changed.push({key,faces:f,verticesBefore:verts(previous),verticesAfter:verts(next),topBefore:top.error,topAfter:t.error,bottomBefore:bottom.error,bottomAfter:d.error});
+      for(const r of previous){
+        const n=next.find(s=>s.key===r.key);assert.ok(n);
+        if(n.nativeSectionShell){
+          const c=checkSection(terrain,r,n);faces+=c.faces;sourceCells+=c.sourceCells;protectedFaces+=c.protectedFaces;
+          partial++;changed.push({key,section:n.section,...c,verticesBefore:verts([r]),verticesAfter:verts([n])});
+        }else if(JSON.stringify(r.values)!==JSON.stringify(n.values)){
+          const cells=appearanceCells(r);assert.ok(sameMap(cells,appearanceCells(n)),r.key+' full appearance');appearanceChecks+=cells.size;
+        }
+      }
     }
-    assert.equal(changed.length,stats.nativeShellAccepted??0);
-    assert.ok((stats.nativeShellAttempts??0)<=8);
-    for(const key of required[coveredAnchors])assert.ok(changed.some(r=>r.key===key),'retain and expand '+key);
-    reclaimed+=stats.shellReclaimedVertices??0;
-    admissions+=changed.length;
-    if(changed.length)coveredAnchors++;
-    assert.equal((stats.nativeShellRefused??0)+(stats.nativeShellAccepted??0),stats.nativeShellAttempts??0);
+    assert.equal(new Set(changed.map(c=>c.key)).size,changed.length);
+    assert.equal(changed.length,(stats.sectionShellAccepted??0)+(stats.nativeShellAccepted??0));
+    assert.ok(changed.length>=minTiles,JSON.stringify({x,feet,z,changed,stats}));
+    assert.ok((stats.sectionShellAttempts??0)<=16&&(stats.nativeShellAttempts??0)<=8);
+    assert.ok(!(stats.sectionShellAccepted&&stats.nativeShellAttempts),'full fallback only for empty section plan');
     console.log(JSON.stringify({anchor:[x,feet,z],beforeOwners:before.length,afterOwners:after.length,beforeVertices:verts(before),afterVertices:verts(after),beforeMs,afterMs,stats,changed}));
   }
-  assert.ok(admissions>=7,'retain six prior shells and add a second landing shell');
-  assert.ok(reclaimed>=750,'recover at least 750 original triangle vertices across fixtures');
-  assert.ok(appearanceChecks>0,'lossless compaction must be independently exercised');
-  assert.equal(coveredAnchors,4,'native coverage must reach every recorded anchor');
-  assert.ok(faces>0);
-  console.log(JSON.stringify({admissions,coveredAnchors,exactNativeInteriorFaces:faces,appearanceChecks,reclaimed}));
+  assert.ok(partial>=33&&full>=1);
+  assert.ok(faces>0&&sourceCells>0&&protectedFaces>0&&appearanceChecks>0);
+  console.log(JSON.stringify({partial,full,exactNativeInteriorFaces:faces,sourceCells,protectedFaces,appearanceChecks}));
 });
