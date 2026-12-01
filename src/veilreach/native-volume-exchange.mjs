@@ -1,12 +1,12 @@
 // Isolated runtime-ready exchange: fixed GPU capacity, no second atlas.
 // The caller owns the frame boundary, physical owner snapshot and shared
 // terrain program. Never mount this prototype before raster qualification.
-import {createVeilreachVolumeGpu,packVeilreachVolumeBank,VEILREACH_VOLUME_OWNER_BYTES,
+import {createVeilreachVolumeGpu,packVeilreachVolumeBank,VEILREACH_HYBRID_OWNER_BYTES,
   VEILREACH_VOLUME_ATLAS_BYTES,VEILREACH_VOLUME_TRIANGLE_VERTICES} from './native-volume.mjs';
 
 const maxFaces=VEILREACH_VOLUME_TRIANGLE_VERTICES/6,meshBytes=maxFaces*4*28,indexBytes=maxFaces*6*2;
-export const VEILREACH_FIXED_VOLUME_CAPACITY=Math.floor((VEILREACH_VOLUME_ATLAS_BYTES-meshBytes-indexBytes)/VEILREACH_VOLUME_OWNER_BYTES);
-export const VEILREACH_FIXED_GPU_BYTES=meshBytes+indexBytes+VEILREACH_FIXED_VOLUME_CAPACITY*VEILREACH_VOLUME_OWNER_BYTES;
+export const VEILREACH_FIXED_VOLUME_CAPACITY=Math.floor((VEILREACH_VOLUME_ATLAS_BYTES-meshBytes-indexBytes)/VEILREACH_HYBRID_OWNER_BYTES);
+export const VEILREACH_FIXED_GPU_BYTES=meshBytes+indexBytes+VEILREACH_FIXED_VOLUME_CAPACITY*VEILREACH_HYBRID_OWNER_BYTES;
 const stagingLimit=2097152;
 const corners=[0,1,2,5];
 function pack(rows,volumes){
