@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {BLOCK} from '../src/voxel.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
-import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachEdgeFaces,veilreachRootContacts,
+import {chunkMesh,veilreachNativeShell,veilreachShellRectangles,veilreachCompactRow,veilreachEdgeFaces,veilreachRootContacts,
   veilreachTileTopFidelity,veilreachTileBottomFidelity,prepareAtlas,veilreachAtlasStorageBytes} from '../src/veilreach/distance.mjs';
 const finish=g=>{let r;do{r=g.next()}while(!r.done);return r.value;};
 const verts=rows=>rows.reduce((n,r)=>n+r.values.length/9,0);
@@ -100,6 +100,51 @@ test('native shell uses absolute signed world coordinates, nonperiodic source an
   console.log(JSON.stringify({signedNonperiodicFaces:faces,exactMaskCovers:masks}));
 });
 
+// Independent exact per-unit appearance census. UV is affine on each
+// original quad; reconstruct its value at each unit face center.
+function appearanceCells(row){
+  const m=new Map(),v=row.values;
+  for(let i=0;i<v.length;i+=54){
+    const p=v.slice(i,i+3),q=v.slice(i+9,i+12),r=v.slice(i+18,i+21);
+    const a=q.map((n,j)=>n-p[j]),b=r.map((n,j)=>n-p[j]);
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const axis=n.findIndex(k=>k!==0),[u,w]=axes[axis],plane=p[axis];
+    const loU=Math.min(p[u],q[u],r[u]),hiU=Math.max(p[u],q[u],r[u]);
+    const loV=Math.min(p[w],q[w],r[w]),hiV=Math.max(p[w],q[w],r[w]);
+    const color=v.slice(i+3,i+6),tag=v[i+8];
+    const sample=(a,b,k)=>{
+      // Solve the affine map from the first triangle's two edge vectors.
+      const det=(q[u]-p[u])*(r[w]-p[w])-(q[w]-p[w])*(r[u]-p[u]);
+      const aa=((a-p[u])*(r[w]-p[w])-(b-p[w])*(r[u]-p[u]))/det;
+      const bb=((q[u]-p[u])*(b-p[w])-(q[w]-p[w])*(a-p[u]))/det;
+      return v[i+k]+aa*(v[i+9+k]-v[i+k])+bb*(v[i+18+k]-v[i+k]);
+    };
+    for(let a=loU;a<hiU;a++)for(let b=loV;b<hiV;b++){
+      const k=[axis,Math.sign(n[axis]),plane,a,b,tag,...color,
+        sample(a+.5,b+.5,6),sample(a+.5,b+.5,7)].join('|');
+      m.set(k,(m.get(k)??0)+1);
+    }
+  }
+  return m;
+}
+test('lossless atlas compaction preserves exact unit appearance and duplicate multiplicity',()=>{
+  const terrain={rockSpan:()=>({minY:80,maxY:82}),
+    rock:(x,y,z)=>y>=80&&y<=82?BLOCK.STONE:0,
+    vegetationCells:()=>[],treeSample:()=>null,treeRepresentative:()=>false};
+  const rows=finish(chunkMesh(terrain,-2,1,1,new Map()));
+  assert.ok(rows.length);
+  let cells=0;
+  for(const row of rows){
+    const before=appearanceCells(row),next=veilreachCompactRow(row);
+    assert.ok(sameMap(before,appearanceCells(next)));
+    const duplicate={...row,values:[...row.values,...row.values]};
+    assert.ok(sameMap(appearanceCells(duplicate),appearanceCells(veilreachCompactRow(duplicate))));
+    cells+=before.size;
+  }
+  assert.ok(cells>0);
+  console.log(JSON.stringify({syntheticAppearanceCells:cells}));
+});
+
 test('actual native-shell atlas preserves old owners, roots, seams and source interior',async()=>{
   const root=process.env.VEILREACH_SHELL_REFERENCE;
   assert.ok(root,'exact reference checkout required');
@@ -109,7 +154,8 @@ test('actual native-shell atlas preserves old owners, roots, seams and source in
   const old=await import(pathToFileURL(resolve(root,'src/veilreach/distance.mjs')).href);
   const gen=await import(pathToFileURL(resolve(root,'src/veilreach/generation.mjs')).href);
   const bundle=rows=>{const m=new Map();for(const r of rows){const k=r.cx+','+r.cz;if(!m.has(k))m.set(k,[]);m.get(k).push(r);}return m;};
-  let admissions=0,faces=0,coveredAnchors=0;
+  let admissions=0,faces=0,coveredAnchors=0,appearanceChecks=0,reclaimed=0;
+  const required=[['5,2','6,3'],['6,4','6,3'],['3,4'],['2,2','3,3']];
   const failures=[];
   for(const [x,feet,z] of [[104,184,56],[88,184,88],[24,184,88],[56,120,40]]){
     const terrain=createSkylands(180,VEILREACH_SOURCE_V2),prior=gen.createSkylands(180,gen.VEILREACH_SOURCE_V2);
@@ -130,18 +176,30 @@ test('actual native-shell atlas preserves old owners, roots, seams and source in
       const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,next);
       const bottom=veilreachTileBottomFidelity(terrain,cx,cz,previous),d=veilreachTileBottomFidelity(terrain,cx,cz,next);
       for(const metric of ['missing','phantom','severe','error']){assert.ok(t[metric]<=top[metric],key+' top '+metric);assert.ok(d[metric]<=bottom[metric],key+' bottom '+metric);}
+      if(!next.some(r=>r.nativeShell)){
+        for(const r of previous){const n=next.find(s=>s.key===r.key);assert.ok(n);
+          if(JSON.stringify(r.values)===JSON.stringify(n.values))continue;
+          const cells=appearanceCells(r);assert.ok(sameMap(cells,appearanceCells(n)),r.key+' full appearance');appearanceChecks+=cells.size;
+        }
+        continue;
+      }
+      assert.ok(next.every(r=>r.nativeShell));
       const f=compareInterior(terrain,cx,cz,next);faces+=f;
       changed.push({key,faces:f,verticesBefore:verts(previous),verticesAfter:verts(next),topBefore:top.error,topAfter:t.error,bottomBefore:bottom.error,bottomAfter:d.error});
     }
     assert.equal(changed.length,stats.nativeShellAccepted??0);
     assert.ok((stats.nativeShellAttempts??0)<=8);
+    for(const key of required[coveredAnchors])assert.ok(changed.some(r=>r.key===key),'retain and expand '+key);
+    reclaimed+=stats.shellReclaimedVertices??0;
     admissions+=changed.length;
     if(changed.length)coveredAnchors++;
     assert.equal((stats.nativeShellRefused??0)+(stats.nativeShellAccepted??0),stats.nativeShellAttempts??0);
     console.log(JSON.stringify({anchor:[x,feet,z],beforeOwners:before.length,afterOwners:after.length,beforeVertices:verts(before),afterVertices:verts(after),beforeMs,afterMs,stats,changed}));
   }
-  assert.ok(admissions>=6,'at least six real native shells must enter the four visual banks');
+  assert.ok(admissions>=7,'retain six prior shells and add a second landing shell');
+  assert.ok(reclaimed>=750,'recover at least 750 original triangle vertices across fixtures');
+  assert.ok(appearanceChecks>0,'lossless compaction must be independently exercised');
   assert.equal(coveredAnchors,4,'native coverage must reach every recorded anchor');
   assert.ok(faces>0);
-  console.log(JSON.stringify({admissions,coveredAnchors,exactNativeInteriorFaces:faces}));
+  console.log(JSON.stringify({admissions,coveredAnchors,exactNativeInteriorFaces:faces,appearanceChecks,reclaimed}));
 });
