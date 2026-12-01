@@ -1,0 +1,81 @@
+// S06 fixed measured grounded piers, same IDs, no quota delta.
+import {getBuilder3Session03Commerce} from './session03-commerce.mjs';
+export const S06_SUPPORTS={
+  "r2:general-store:enchanted-forest:medium:02": [
+    [
+      15,
+      17
+    ],
+    [
+      39,
+      29
+    ],
+    [
+      21,
+      18
+    ],
+    [
+      45,
+      29
+    ],
+    [
+      38,
+      13
+    ],
+    [
+      22,
+      35
+    ],
+    [
+      12,
+      17
+    ],
+    [
+      35,
+      28
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      45,
+      24
+    ],
+    [
+      45,
+      30
+    ],
+    [
+      42,
+      6
+    ],
+    [
+      22,
+      39
+    ]
+  ],
+  "r2:bank:mountain:small:02": [
+    [
+      17,
+      12
+    ],
+    [
+      21,
+      26
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      12,
+      8
+    ]
+  ]
+};
+export function getBuilder3S06BearingSuccessors(){return getBuilder3Session03Commerce().map(b=>{const seen=new Set(b.voxels.map(v=>[v.x,v.y,v.z].join(','))),add=S06_SUPPORTS[b.id].flatMap(([x,z])=>[2,3,4,5].map(y=>({x,y,z,kind:'wall',material:'pack2:013',architecturalRole:'grounded-commercial-bearing-pier'})));for(const v of add){const k=[v.x,v.y,v.z].join(',');if(seen.has(k))throw Error('occupied pier '+k);seen.add(k);}return {...b,voxels:[...b.voxels,...add].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x)};});}
