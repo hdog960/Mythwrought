@@ -1,0 +1,32 @@
+name: UNI S69 physical statue terrain GPU
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s69-statues.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          node --check src/age-of-integration/physical-ancient-statues.mjs
+          node --check tests/age-of-unification-s69-statues.browser.mjs
+          node --check tests/age-of-unification-s69-statues-runner.mjs
+          npm install --no-save --no-audit --no-fund playwright@1.58.2
+          npx playwright install chromium
+      - run: |
+          python3 -m http.server 4173 >/tmp/uni-s69-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/tests/age-of-unification-s58-fixture.html >/dev/null && break; sleep 1; done
+          node tests/age-of-unification-s69-statues-runner.mjs
