@@ -221,7 +221,9 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   const proposed=priority.filter(k=>eligibleKeys.has(k)&&!selected.some(v=>v.key===k));
   const byOriginal=new Map(rows.map(r=>[r.key,r]));
   const tileGroups=new Map();for(const k of proposed){const r=byOriginal.get(k),t=tileKey(r);if(!tileGroups.has(t))tileGroups.set(t,[]);tileGroups.get(t).push(k);}
-  const trials=[proposed,...tileGroups.values(),...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,9);
+  // Prefer strict same-tile pairs before crossing a historical protected tile edge.
+  // If both pairs qualify, no redundant cross-tile construction is needed.
+  const trials=[...tileGroups.values(),proposed,...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,9);
   for(const keys of trials){
     if(keys.some(k=>selected.some(v=>v.key===k))||keys.length>maxVolumes)continue;
     const old=keys.map(k=>witnesses.get(tileKey(byOriginal.get(k))).find(r=>r.key===k));
