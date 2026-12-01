@@ -1,0 +1,145 @@
+{
+  "parent": "cdb8e9f6d25a0c098d3bcc7e87518c9013aa4cd3",
+  "scope": "S35 actual Pack1/2 and individual static paired doors; unresolved not admitted; no load or live claims",
+  "execution": "actual V8 transformed source",
+  "assertions": 5652,
+  "results": [
+    {
+      "id": "r2:pet-shop:temperate:large:01",
+      "foundations": 2752,
+      "oak": 7552,
+      "deckWall": 543,
+      "wallOak": 1964,
+      "spans": 2209,
+      "other": 84,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "21,2,19|22,2,19",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "21,2,39|22,2,39",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "39,2,46|39,2,47",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "53,2,46|53,2,47",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "58,2,33|59,2,33",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "58,2,19|59,2,19",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "31,2,11|31,2,12",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "44,2,11|44,2,12",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "21,2,54|22,2,54",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:05",
+      "foundations": 2824,
+      "oak": 7883,
+      "deckWall": 589,
+      "wallOak": 2154,
+      "spans": 2235,
+      "other": 81,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "23,2,22|23,2,23",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "35,2,22|35,2,23",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "58,2,19|58,2,20",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "73,2,19|73,2,20",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "43,2,32|44,2,32",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "43,2,46|44,2,46",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "19,2,51|19,2,52",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "12,2,56|13,2,56",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "49,2,57|50,2,57",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session35-commerce.mjs",
+    "src/block-packs/pack-1/core-masonry.mjs",
+    "src/builder-assets/pack2.mjs",
+    "src/pack2-integration.mjs",
+    "src/block-packs/pack-2/definitions.mjs",
+    "src/block-packs/pack-2/joinery.mjs",
+    "src/block-packs/pack-2/ground.mjs",
+    "src/block-packs/pack-2/infrastructure.mjs",
+    "src/block-packs/pack-2/water.mjs",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs",
+    "tests/builder-c-bastions-session35-pack12-doors.test.mjs"
+  ]
+}
