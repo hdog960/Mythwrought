@@ -46,13 +46,14 @@ export function createVeilreachHybridExchange(gl){
   function isolated(fn){
     const active=gl.getParameter(gl.ACTIVE_TEXTURE),program=gl.getParameter(gl.CURRENT_PROGRAM),
       vao=gl.getParameter(gl.VERTEX_ARRAY_BINDING),array=gl.getParameter(gl.ARRAY_BUFFER_BINDING),
-      unpack=gl.getParameter(gl.UNPACK_ALIGNMENT),cull=gl.isEnabled(gl.CULL_FACE),bindings=[];
+      unpack=gl.getParameter(gl.UNPACK_ALIGNMENT),cull=gl.isEnabled(gl.CULL_FACE),
+      cullMode=gl.getParameter(gl.CULL_FACE_MODE),front=gl.getParameter(gl.FRONT_FACE),bindings=[];
     for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);bindings.push([gl.getParameter(gl.TEXTURE_BINDING_2D),gl.getParameter(gl.TEXTURE_BINDING_2D_ARRAY)]);}
     try{return fn();}
     finally{
       for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,bindings[i][0]);gl.bindTexture(gl.TEXTURE_2D_ARRAY,bindings[i][1]);}
       gl.activeTexture(active);gl.useProgram(program);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,array);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT,unpack);if(cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT,unpack);gl.cullFace(cullMode);gl.frontFace(front);if(cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);
     }
   }
   let mesh,index,vao,gpu,current=null,token=null,closed=false,failed=false,updates=0,rollbacks=0,peakCpu=0;
