@@ -1,0 +1,526 @@
+{
+  "session": 8,
+  "base": "78f6e0f972b6cf22d9119892857829ca17bab89e",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session07-houses.mjs": "a806c7c7938a82bf02477cf49fc59314d844fd87",
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057"
+  },
+  "execution": "actual transformed V8 individual source producer geometry; original source geometry unchanged",
+  "results": [
+    {
+      "id": "r1:house:snow:small:017",
+      "counts": {
+        "live": 3154,
+        "pack1": 0,
+        "pack2": 14,
+        "pack3": 804,
+        "pack4": 11,
+        "pack5": 3,
+        "collisionBoxes": 9040,
+        "visibleBoxes": 9057,
+        "fixtureSolid": 1900800,
+        "interfixture": 20187,
+        "bodyFixture": 115344,
+        "roofContact": 804,
+        "postGroundContacts": 2,
+        "doorSweep": 72320,
+        "doorClosed": 48,
+        "doorStates": 16
+      },
+      "descriptorCount": 17,
+      "supports": [
+        {
+          "at": [
+            16,
+            1,
+            4
+          ],
+          "asset": "pack4:059",
+          "support": [
+            16,
+            0,
+            4
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            25,
+            1,
+            6
+          ],
+          "asset": "pack5:084",
+          "support": [
+            25,
+            0,
+            6
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            5,
+            1,
+            14
+          ],
+          "asset": "pack4:057",
+          "support": [
+            5,
+            0,
+            14
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            23,
+            1,
+            15
+          ],
+          "asset": "pack4:064",
+          "support": [
+            23,
+            1,
+            16
+          ],
+          "solid": false
+        },
+        {
+          "at": [
+            5,
+            1,
+            22
+          ],
+          "asset": "pack5:082",
+          "support": [
+            5,
+            0,
+            22
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            17,
+            1,
+            22
+          ],
+          "asset": "pack5:082",
+          "support": [
+            17,
+            0,
+            22
+          ],
+          "solid": true
+        }
+      ],
+      "errors": [],
+      "blockedWalk": [],
+      "portals": [
+        {
+          "at": [
+            15,
+            1,
+            1
+          ],
+          "stow": [
+            14,
+            1,
+            1
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            20,
+            1,
+            5
+          ],
+          "stow": [
+            20,
+            1,
+            4
+          ],
+          "rotation": 1,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            15,
+            1,
+            10
+          ],
+          "stow": [
+            14,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            27,
+            1,
+            10
+          ],
+          "stow": [
+            26,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            13,
+            1,
+            14
+          ],
+          "stow": [
+            13,
+            1,
+            13
+          ],
+          "rotation": 1,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            7,
+            1,
+            19
+          ],
+          "stow": [
+            6,
+            1,
+            19
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            19,
+            1,
+            19
+          ],
+          "stow": [
+            18,
+            1,
+            19
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            11,
+            1,
+            24
+          ],
+          "stow": [
+            11,
+            1,
+            23
+          ],
+          "rotation": 1,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        }
+      ],
+      "allStaticPortalEndpoints": true,
+      "scope": "actual per-pack source producers; stowed open geometry, candidate two-high closed throat preview, straight body sweep; no continuous leaf animation or live controller",
+      "roofLoadCertified": false,
+      "terrainCertified": false
+    },
+    {
+      "id": "r1:house:mountain:small:019",
+      "counts": {
+        "live": 2553,
+        "pack1": 631,
+        "pack2": 14,
+        "pack3": 793,
+        "pack4": 14,
+        "pack5": 3,
+        "collisionBoxes": 9038,
+        "visibleBoxes": 9056,
+        "fixtureSolid": 2284533,
+        "interfixture": 30010,
+        "bodyFixture": 138330,
+        "roofContact": 793,
+        "postGroundContacts": 2,
+        "doorSweep": 72304,
+        "doorClosed": 48,
+        "doorStates": 16
+      },
+      "descriptorCount": 17,
+      "supports": [
+        {
+          "at": [
+            5,
+            1,
+            4
+          ],
+          "asset": "pack5:084",
+          "support": [
+            5,
+            0,
+            4
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            15,
+            1,
+            4
+          ],
+          "asset": "pack4:059",
+          "support": [
+            15,
+            0,
+            4
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            13,
+            1,
+            16
+          ],
+          "asset": "pack4:057",
+          "support": [
+            13,
+            0,
+            16
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            24,
+            1,
+            16
+          ],
+          "asset": "pack4:064",
+          "support": [
+            24,
+            1,
+            17
+          ],
+          "solid": false
+        },
+        {
+          "at": [
+            13,
+            1,
+            24
+          ],
+          "asset": "pack5:082",
+          "support": [
+            13,
+            0,
+            24
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            24,
+            1,
+            28
+          ],
+          "asset": "pack4:059",
+          "support": [
+            24,
+            0,
+            28
+          ],
+          "solid": true
+        },
+        {
+          "at": [
+            25,
+            1,
+            24
+          ],
+          "asset": "pack5:084",
+          "support": [
+            25,
+            0,
+            24
+          ],
+          "solid": true
+        }
+      ],
+      "errors": [],
+      "blockedWalk": [],
+      "portals": [
+        {
+          "at": [
+            14,
+            1,
+            1
+          ],
+          "stow": [
+            13,
+            1,
+            1
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            10,
+            1,
+            6
+          ],
+          "stow": [
+            10,
+            1,
+            5
+          ],
+          "rotation": 1,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            14,
+            1,
+            10
+          ],
+          "stow": [
+            13,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            5,
+            1,
+            10
+          ],
+          "stow": [
+            4,
+            1,
+            10
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            18,
+            1,
+            13
+          ],
+          "stow": [
+            18,
+            1,
+            12
+          ],
+          "rotation": 1,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            15,
+            1,
+            21
+          ],
+          "stow": [
+            14,
+            1,
+            21
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            25,
+            1,
+            21
+          ],
+          "stow": [
+            24,
+            1,
+            21
+          ],
+          "rotation": 0,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        },
+        {
+          "at": [
+            20,
+            1,
+            26
+          ],
+          "stow": [
+            20,
+            1,
+            25
+          ],
+          "rotation": 1,
+          "openHits": 0,
+          "closedHits": 4,
+          "pass": true
+        }
+      ],
+      "allStaticPortalEndpoints": true,
+      "scope": "actual per-pack source producers; stowed open geometry, candidate two-high closed throat preview, straight body sweep; no continuous leaf animation or live controller",
+      "roofLoadCertified": false,
+      "terrainCertified": false
+    }
+  ]
+}
