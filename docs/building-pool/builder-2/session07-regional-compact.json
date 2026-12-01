@@ -1,0 +1,48 @@
+{
+  "session": 7,
+  "base": "3e4de945073ff3af52c14b07405da9fea5031304",
+  "scope": "Actual full immutable S48 wall source, ordered sidecar row parity on every original placement against exact S49 policy. Source object-map eliminated in candidate sidecar only; original generator and reference oracle still materialize source. Occupancy typed bytes exclude JS section keys, yaw cache, original arrays and producer overhead. No route rerun or runtime memory claim.",
+  "sourceBlobs": [
+    "221ddb994e68c3a3e1c3b57d48729e639ee365f6",
+    "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "82995f7a85d8af982eefd7063fbc280dd2bcee2e",
+    "270660ddb328e2e9e72fe33d3cfdd877f3ce9f9c"
+  ],
+  "rows": [
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "exactOrderedRowComparisons": 668396,
+      "changedRows": 636943,
+      "sourceCells": 668396,
+      "sections": 696,
+      "occupancyBytes": 356352,
+      "peakYawEntries": 2048,
+      "aboveChecks": 668396,
+      "yielded": 668396,
+      "remainingOccupancyBytes": 0,
+      "remainingYawEntries": 0
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "exactOrderedRowComparisons": 751360,
+      "changedRows": 719021,
+      "sourceCells": 751360,
+      "sections": 712,
+      "occupancyBytes": 364544,
+      "peakYawEntries": 2048,
+      "aboveChecks": 751360,
+      "yielded": 751360,
+      "remainingOccupancyBytes": 0,
+      "remainingYawEntries": 0
+    }
+  ],
+  "fixture": {
+    "orderedRows": 5,
+    "negativeCoordinates": true,
+    "crossSectionUpper": true,
+    "duplicateRejected": true,
+    "earlyDisposal": true
+  }
+}
