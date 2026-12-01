@@ -1155,17 +1155,21 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
   }
   candidates.sort((a,b)=>a.distance-b.distance||Number(b.cliff)-Number(a.cliff)||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
   let count=meshVertexCount(rows),attempts=0,changed=false;
-  const touched=new Set();
-  for(const {key,cx,cz,section,cliff} of candidates){
-    if(attempts>=16)break;
-    // First pass spreads detail across horizontal tiles.
-    if(touched.has(key))continue;
+  const touched=new Set(),acceptedOwners=new Set();
+  const baseBundles=delivery?.nativeFirst?new Map(bundles):null;
+  // First sweep spreads native detail horizontally. The second may cover
+  // adjacent vertical owners of the same tile, with original collars intact.
+  for(const vertical of delivery?.nativeFirst?[false,true]:[false])for(const {key,cx,cz,section,cliff} of candidates){
+    if(attempts>=(delivery?.nativeFirst?32:16))break;
+    if(!vertical&&touched.has(key)||vertical&&!touched.has(key))continue;
+    const ownerKey=runtimeMeshKey(cx,cz,section);
+    if(acceptedOwners.has(ownerKey))continue;
     const previous=bundles.get(key),old=previous.find(r=>r.section===section);
     const available=maxVertices-count+old.values.length/9;
     if(available<6)continue;
     attempts++;stats.sectionShellAttempts=(stats.sectionShellAttempts??0)+1;
     const cliffBefore=delivery?veilreachCliffFidelity(terrain,old):null;
-    const next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available);
+    const next=yield* veilreachSectionShell(terrain,cx,cz,baseBundles?.get(key)??previous,section,available);
     if(!next){stats.sectionShellBuildRefused=(stats.sectionShellBuildRefused??0)+1;continue;}
     const proposal=previous.map(r=>r===old?next:r);
     const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,proposal);
@@ -1181,7 +1185,11 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
       stats.sectionShellGuardRefused=(stats.sectionShellGuardRefused??0)+1;continue;
     }
     if(delivery&&cliffGain>0)next.nativeCliffGain=cliffGain;
-    bundles.set(key,proposal);count=total;changed=true;touched.add(key);
+    bundles.set(key,proposal);count=total;changed=true;touched.add(key);acceptedOwners.add(ownerKey);
+    if(delivery?.nativeFirst){
+      stats.nativeFirstSections=(stats.nativeFirstSections??0)+1;
+      if(vertical)stats.nativeFirstVerticalSections=(stats.nativeFirstVerticalSections??0)+1;
+    }
     stats.sectionShellAccepted=(stats.sectionShellAccepted??0)+1;
     stats.sectionShellErrorReduction=(stats.sectionShellErrorReduction??0)+heightGain;
     if(delivery){
@@ -1447,7 +1455,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
 }
 
 // Export the same yielded builder for focused native terrain qualification.
-export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null){
+export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null,captureContour=null,nativeFirst=false){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const columnCache=adaptiveSource?createVeilreachColumnCache(stats):null;
@@ -1569,14 +1577,25 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=nu
       const key=tileKey(row.cx,row.cz),cfg=configs.get(key);
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
-    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
+    if(!nativeFirst){
+      yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
+    }else{
+      // Spend the existing near reserve directly on source-native owners.
+      // The initial complete contour and mandatory local coverage remain
+      // the immutable fallback; no intermediate sampled replacement.
+      stats.nativeFirstContourVertices=meshVertexCount(rows);
+    }
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
     // Retain only a bounded, exact compact CPU representation of the
     // pre-shell contour. A focus-only refresh can skip contour meshing.
-    if(captureContour)captureContour(yield* encodeVeilreachContour(rows));
-    yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus);
+    if(captureContour){
+      const contour=yield* encodeVeilreachContour(rows);
+      if(contour)contour.nativeFirst=nativeFirst;
+      captureContour(contour);
+    }
+    yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst);
   }
   return rows;
 }
@@ -1626,9 +1645,9 @@ export function* decodeVeilreachContour(cache){
   }
   return rows;
 }
-function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
+function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst=false){
   const focus=readDetailFocus?.()??{x,z,feet};
-  const delivery=focus.masked instanceof Set?{masked:focus.masked}:null;
+  const delivery=focus.masked instanceof Set?{masked:focus.masked,nativeFirst}:nativeFirst?{masked:new Set(),nativeFirst}:null;
   const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
   if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
 }
@@ -1636,7 +1655,7 @@ export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDeta
   const edits=yield* editSnapshot(world,x,z);
   const rows=yield* decodeVeilreachContour(cache);
   stats.contourCacheReuses=(stats.contourCacheReuses??0)+1;
-  yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus);
+  yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,Boolean(cache.nativeFirst));
   return rows;
 }
 
@@ -1888,7 +1907,7 @@ export function createVeilreachDistanceRenderer(gl){
     if(current.cached)return prepareFocusedAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,current.cached,focus);
     return prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,focus,adaptive?cache=>{
       current.base=cache;
-    }:null);
+    }:null,adaptive);
   }
   let lastFlightPose=null;
   function prepare({world,player,caveShade}){
