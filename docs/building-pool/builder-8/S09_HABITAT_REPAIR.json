@@ -1,0 +1,381 @@
+{
+  "parent": "e326f5666884b74e061490909aafc3a09937c964",
+  "scope": "actual independent same-ID bearing proxy repair; no structural load, native, or historical claim",
+  "auth": {
+    "snow": "98dd6e67a2d272991d0a11e392df42b0f86886ec",
+    "cliff": "7630930e622525152e2aff9698dd2f07ab3d961d",
+    "audit": "08d597f5da274f424039cf9d3279db6e71e95501",
+    "repair": "2339d56f6fa1d3a0b291ea7ad43da0ec985ceacf",
+    "pairs": "017a9aa244a16e69d04d7a631fb0861a2effba38",
+    "body": "f799780d66965a601e3954f287d4d7c66e2e86a0",
+    "oak": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "joinery": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "window": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "light": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "furnish": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "fixture": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "shop": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45"
+  },
+  "results": [
+    {
+      "id": "r2:pet-shop:snow:small:02",
+      "originalCells": 3531,
+      "finalCells": 3539,
+      "metadata": {
+        "sourceOnly": true,
+        "quotaDelta": 0,
+        "sites": [
+          [
+            16,
+            12
+          ],
+          [
+            18,
+            18
+          ]
+        ],
+        "added": [
+          {
+            "x": 16,
+            "y": 2,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 3,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 4,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 5,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 2,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 3,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 5,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          }
+        ],
+        "before": {
+          "max": 6,
+          "over5": 4,
+          "over8": 0
+        },
+        "after": {
+          "max": 5,
+          "over5": 0,
+          "over8": 0
+        },
+        "initialReach": 519,
+        "reachable": 517,
+        "fixtureBoxes": 366,
+        "doorBoxes": 144,
+        "sweeps": 4,
+        "selectedChecks": 4112,
+        "rejectedPhysical": 0,
+        "rejectedRoutes": 0
+      },
+      "chosenPairs": [
+        {
+          "at": [
+            [
+              17,
+              2,
+              4
+            ],
+            [
+              18,
+              2,
+              4
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              0,
+              2
+            ]
+          },
+          "conflicts": false
+        },
+        {
+          "at": [
+            [
+              12,
+              2,
+              15
+            ],
+            [
+              12,
+              2,
+              16
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              1,
+              3
+            ]
+          },
+          "conflicts": false
+        },
+        {
+          "at": [
+            [
+              23,
+              2,
+              22
+            ],
+            [
+              23,
+              2,
+              23
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              1,
+              3
+            ]
+          },
+          "conflicts": false
+        },
+        {
+          "at": [
+            [
+              19,
+              2,
+              33
+            ],
+            [
+              20,
+              2,
+              33
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              0,
+              2
+            ]
+          },
+          "conflicts": false
+        }
+      ],
+      "pairAuditScope": "exact retained source pair geometry selected to construct new support obstacles; no repeated pair credit"
+    },
+    {
+      "id": "r2:pet-shop:mountain:small:04",
+      "originalCells": 3459,
+      "finalCells": 3463,
+      "metadata": {
+        "sourceOnly": true,
+        "quotaDelta": 0,
+        "sites": [
+          [
+            11,
+            9
+          ]
+        ],
+        "added": [
+          {
+            "x": 11,
+            "y": 2,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 11,
+            "y": 3,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          },
+          {
+            "x": 11,
+            "y": 5,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S09 grounded bearing pier"
+          }
+        ],
+        "before": {
+          "max": 6,
+          "over5": 2,
+          "over8": 0
+        },
+        "after": {
+          "max": 5,
+          "over5": 0,
+          "over8": 0
+        },
+        "initialReach": 497,
+        "reachable": 496,
+        "fixtureBoxes": 401,
+        "doorBoxes": 144,
+        "sweeps": 4,
+        "selectedChecks": 2196,
+        "rejectedPhysical": 0,
+        "rejectedRoutes": 0
+      },
+      "chosenPairs": [
+        {
+          "at": [
+            [
+              10,
+              2,
+              5
+            ],
+            [
+              11,
+              2,
+              5
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              0,
+              2
+            ]
+          },
+          "conflicts": false
+        },
+        {
+          "at": [
+            [
+              18,
+              2,
+              14
+            ],
+            [
+              18,
+              2,
+              15
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              1,
+              3
+            ]
+          },
+          "conflicts": false
+        },
+        {
+          "at": [
+            [
+              31,
+              2,
+              20
+            ],
+            [
+              32,
+              2,
+              20
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              0,
+              2
+            ]
+          },
+          "conflicts": false
+        },
+        {
+          "at": [
+            [
+              29,
+              2,
+              31
+            ],
+            [
+              29,
+              2,
+              32
+            ]
+          ],
+          "chosen": {
+            "openClear": true,
+            "closedBlocks": true,
+            "rotations": [
+              1,
+              3
+            ]
+          },
+          "conflicts": false
+        }
+      ],
+      "pairAuditScope": "exact retained source pair geometry selected to construct new support obstacles; no repeated pair credit"
+    }
+  ]
+}
