@@ -68,10 +68,10 @@ try{
         for(const r of ranges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_SHORT,r.first*2);
       }});
     }
-    const initial=offer();let frames=0,missing=0,errors=[],result=null;
+    const initial=offer();let frames=0,missing=0,frameErrors=[],result=null;
     while(frames<1500){
       result=host.prepare({maxSteps:16,maxMs:4});
-      if(result.reason&&!['gpu-fence'].includes(result.reason)){errors.push(result);break;}
+      if(result.reason&&!['gpu-fence'].includes(result.reason)){frameErrors.push(result);break;}
       const phase=Math.min(frames/80,1),eye=eye0.map((n,i)=>n+[3,1,2][i]*phase);
       const info=draw(eye);if(!info.drawn)missing++;
       host.finishFrame();frames++;
@@ -105,11 +105,11 @@ try{
     sourceIdentity={};const replaced=offer(),oldDisposed=exchange.stats().allocatedBytes;
     const replacement=host.prepare({maxSteps:1,maxMs:4}),newWorldDraw=draw(),worldOwners=rows.filter(r=>host.hasVisual(r.key)).length;
     host.dispose();const final=exchange.stats();gl.deleteProgram(program);const error=gl.getError();
-    return {initial,frames,missing,errors,result,upgraded,ownerChecks,owners:rows.length,first,occupied,masked,black,maskedCoverage,restored,same,
+    return {initial,frames,missing,frameErrors,result,upgraded,ownerChecks,owners:rows.length,first,occupied,masked,black,maskedCoverage,restored,same,
       staleDraw,staleOwners,next,deferred,fence,nextResult,freshOwners,newBaseline,replaced,oldDisposed,replacement,newWorldDraw,worldOwners,allocations,final,error};
   });
   Object.assign(report,result);console.log(JSON.stringify(result));
-  assert.deepEqual(report.errors,[]);assert.equal(report.error,0);assert.ok(report.initial.accepted);
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.frameErrors,[]);assert.equal(report.error,0);assert.ok(report.initial.accepted);
   assert.ok(report.frames>1&&report.upgraded.publications===1&&report.upgraded.fences>0);
   assert.equal(report.missing,0);assert.equal(report.upgraded.runtime.last.owners,32);
   assert.equal(report.upgraded.gpu.allocatedBytes,883440);assert.ok(report.upgraded.gpu.peakCpu<=2097152);
