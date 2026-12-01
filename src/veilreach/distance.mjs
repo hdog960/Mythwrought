@@ -479,13 +479,14 @@ export function veilreachDetailRefresh(published,player,pending,near){
 // Report the owners that survive actual physical-mesh exclusion. Cumulative
 // admissions are not equivalent to detail delivered to the player.
 export function veilreachVisibleNative(owners,detailed,player){
-  let sections=0,vertices=0,nearSections=0,nearVertices=0,masked=0,cliffSections=0,cliffGain=0,nearCliffSections=0,nearCliffGain=0;
+  let sections=0,vertices=0,nearSections=0,nearVertices=0,masked=0,cliffSections=0,cliffGain=0,nearCliffSections=0,nearCliffGain=0,patchSections=0,nearPatchSections=0;
   const tiles=new Set(),nearTiles=new Set();
   for(const o of owners){
     if(!o.nativeShell)continue;
     if(detailed.has(o.key)){masked++;continue;}
     sections++;vertices+=o.count;tiles.add(o.cx+','+o.cz);
     if(o.nativeCliffGain>0){cliffSections++;cliffGain+=o.nativeCliffGain;}
+    if(o.nativeCliffPatch)patchSections++;
     if(!player)continue;
     const dx=Math.max(o.cx*16-player.x,0,player.x-(o.cx+1)*16),
       dz=Math.max(o.cz*16-player.z,0,player.z-(o.cz+1)*16),
@@ -493,9 +494,10 @@ export function veilreachVisibleNative(owners,detailed,player){
     if(dx*dx+dy*dy+dz*dz<=32*32){
       nearSections++;nearVertices+=o.count;nearTiles.add(o.cx+','+o.cz);
       if(o.nativeCliffGain>0){nearCliffSections++;nearCliffGain+=o.nativeCliffGain;}
+      if(o.nativeCliffPatch)nearPatchSections++;
     }
   }
-  return {sections,vertices,tiles:tiles.size,nearSections,nearVertices,nearTiles:nearTiles.size,masked,cliffSections,cliffGain,nearCliffSections,nearCliffGain};
+  return {sections,vertices,tiles:tiles.size,nearSections,nearVertices,nearTiles:nearTiles.size,masked,cliffSections,cliffGain,nearCliffSections,nearCliffGain,patchSections,nearPatchSections};
 }
 export function veilreachFlightLead(previous,player,now){
   if(!previous)return null;
@@ -1709,7 +1711,7 @@ function packAtlas(rows){
     }
     const count=values.length/9;
     const {minY,maxY}=runtimeSectionBounds(row.section);
-    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY,nativeShell:Boolean(row.nativeShell||row.nativeSectionShell),nativeCliffGain:row.nativeCliffGain??0});
+    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY,nativeShell:Boolean(row.nativeShell||row.nativeSectionShell),nativeCliffGain:row.nativeCliffGain??0,nativeCliffPatch:Boolean(row.nativeCliffPatch)});
     first+=count;
   }
   return {data,owners};
