@@ -462,6 +462,37 @@ export function veilreachAtlasAnchor(center,player,pending=false,lead=null,near=
 
 // A short measured velocity sample is visual-only, never collision authority.
 // Ignore stale frames and teleports; cap the 3-D prediction to eight blocks.
+// Detail focus has its own lifetime, independent of the broad contour
+// anchor. A pending atlas must not be canceled just to change its focus.
+export function veilreachDetailFocus(anchor,player){
+  if(!anchor||!player||![anchor.x,anchor.z,anchor.feet,player.x,player.z,player.feet].every(Number.isFinite))return anchor;
+  const snap=n=>Math.floor(n/16)*16+8;
+  const candidate={x:snap(player.x),z:snap(player.z),feet:snap(player.feet)};
+  if(Math.max(Math.abs(candidate.x-anchor.x),Math.abs(candidate.z-anchor.z),Math.abs(candidate.feet-anchor.feet))>48)return anchor;
+  return candidate;
+}
+export function veilreachDetailRefresh(published,player,pending,near){
+  if(!published||pending||!near)return false;
+  return Math.max(Math.abs(player.x-published.x),Math.abs(player.z-published.z),
+    Math.abs(player.feet-published.feet))>16;
+}
+// Report the owners that survive actual physical-mesh exclusion. Cumulative
+// admissions are not equivalent to detail delivered to the player.
+export function veilreachVisibleNative(owners,detailed,player){
+  let sections=0,vertices=0,nearSections=0,nearVertices=0,masked=0;
+  const tiles=new Set(),nearTiles=new Set();
+  for(const o of owners){
+    if(!o.nativeShell)continue;
+    if(detailed.has(o.key)){masked++;continue;}
+    sections++;vertices+=o.count;tiles.add(o.cx+','+o.cz);
+    if(!player)continue;
+    const dx=Math.max(o.cx*16-player.x,0,player.x-(o.cx+1)*16),
+      dz=Math.max(o.cz*16-player.z,0,player.z-(o.cz+1)*16),
+      dy=Math.max(o.minY-player.feet,0,player.feet-o.maxY-1);
+    if(dx*dx+dy*dy+dz*dz<=32*32){nearSections++;nearVertices+=o.count;nearTiles.add(o.cx+','+o.cz);}
+  }
+  return {sections,vertices,tiles:tiles.size,nearSections,nearVertices,nearTiles:nearTiles.size,masked};
+}
 export function veilreachFlightLead(previous,player,now){
   if(!previous)return null;
   const dt=now-previous.at;
@@ -1341,7 +1372,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
 }
 
 // Export the same yielded builder for focused native terrain qualification.
-export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
+export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=null){
   const edits=yield* editSnapshot(world,x,z);
   const adaptiveSource=terrain.version===VEILREACH_SOURCE_V2;
   const columnCache=adaptiveSource?createVeilreachColumnCache(stats):null;
@@ -1467,10 +1498,13 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
-    const sectionCoverage=yield* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
+    // The broad contour bank and its ownership are already complete. Sample
+    // the current focus only now, after lengthy contour construction.
+    const focus=readDetailFocus?.()??{x,z,feet};
+    const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,maxVertices,stats);
     // Do not spend a second whole-tile pass after successful section coverage.
     // The protected full shell is the fallback for an empty section plan.
-    if(!sectionCoverage)yield* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
+    if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,maxVertices,stats);
   }
   return rows;
 }
@@ -1501,7 +1535,7 @@ function packAtlas(rows){
     }
     const count=values.length/9;
     const {minY,maxY}=runtimeSectionBounds(row.section);
-    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY});
+    owners.push({key:row.key,first,count,cx:row.cx,cz:row.cz,minY,maxY,nativeShell:Boolean(row.nativeShell||row.nativeSectionShell)});
     first+=count;
   }
   return {data,owners};
@@ -1584,6 +1618,7 @@ export function createVeilreachDistanceRenderer(gl){
   let fence=null,gpuDeferredFrames=0;
   let anchorRequests=0,abandonedJobs=0,nearAnchorRequests=0,farAnchorRequests=0;
   let atlasWorkStats={};
+  let latestDetailPose=null,publishedFocus=null,focusEpoch=0,focusRefreshes=0;
   let preparationTimer=null,backgroundPreparationMs=0;
   let uploadPhases={};
   function measureUpload(name,action){
@@ -1695,6 +1730,7 @@ export function createVeilreachDistanceRenderer(gl){
     backgroundPreparationMs=0;
     anchorRequests=abandonedJobs=nearAnchorRequests=farAnchorRequests=0;
     atlasWorkStats={};
+    latestDetailPose=publishedFocus=null;focusEpoch=focusRefreshes=0;
     drawKey='';
     job=null;
     lastFlightPose=null;
@@ -1725,6 +1761,7 @@ export function createVeilreachDistanceRenderer(gl){
     uploadPhases={};
     const adaptive=terrain.version===VEILREACH_SOURCE_V2;
     if(adaptive){
+      latestDetailPose={x:player.x,z:player.z,feet:player.feet};
       const at=performance.now();
       const lead=veilreachFlightLead(lastFlightPose,player,at);
       if(!lastFlightPose||at-lastFlightPose.at>=8)
@@ -1746,14 +1783,25 @@ export function createVeilreachDistanceRenderer(gl){
     else if(!center||Math.max(Math.abs(player.x-center.x),Math.abs(player.z-center.z))>atlasMoveThreshold)
       center={x:Math.floor(player.x/32)*32+16,z:Math.floor(player.z/32)*32+16,feet:player.feet};
     const revision=readRevision();
-    const key=(adaptive?[center.x,center.z,center.feet,revision]:[center.x,center.z,revision]).join('|');
+    if(adaptive&&veilreachDetailRefresh(publishedFocus,player,Boolean(job),veilreachVisualNear(owners,player))){
+      const focus=veilreachDetailFocus(center,player);
+      if(focus&&(focus.x!==publishedFocus.x||focus.z!==publishedFocus.z||focus.feet!==publishedFocus.feet)){
+        focusEpoch++;focusRefreshes++;
+      }
+    }
+    const key=(adaptive?[center.x,center.z,center.feet,revision,focusEpoch]:[center.x,center.z,revision]).join('|');
     if(key!==drawKey){
       if(job)abandonedJobs++;
       releaseFence();
       cancelPreparation();
       job?.upload?.dispose(false);
       drawKey=key;
-      job={prep:prepareAtlas(terrain,center.x,center.z,world,center.feet,atlasWorkStats),ready:null,upload:null,done:false};
+      const anchor={...center};
+      const current={prep:null,ready:null,upload:null,done:false,focus:null,anchor};
+      current.prep=prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,adaptive?()=>{
+        current.focus=veilreachDetailFocus(anchor,latestDetailPose);return current.focus;
+      }:null);
+      job=current;
     }
     const retryKey='veilreach-distance';
     const now=performance.now();
@@ -1762,7 +1810,11 @@ export function createVeilreachDistanceRenderer(gl){
         if(job.error){
           const error=job.error;
           job.error=null;
-          job.prep=prepareAtlas(terrain,center.x,center.z,world,center.feet,atlasWorkStats);
+          const current=job,anchor=current.anchor;
+          current.focus=null;current.done=false;current.ready=null;
+          current.prep=prepareAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,atlasWorkStats,adaptive?()=>{
+            current.focus=veilreachDetailFocus(anchor,latestDetailPose);return current.focus;
+          }:null);
           throw error;
         }
         if(terrain.version===VEILREACH_SOURCE_V2&&typeof document==='object')prepareBetweenFrames(job);
@@ -1779,6 +1831,7 @@ export function createVeilreachDistanceRenderer(gl){
               do{
                 if(job.upload.slice(measureUpload)){
                   publish(job.upload.finish());
+                  if(job.done)publishedFocus=job.focus;
                   job.upload=null;job.ready=null;
                   retry.success(retryKey);
                   break;
@@ -1811,7 +1864,8 @@ export function createVeilreachDistanceRenderer(gl){
       gl.canvas.dataset.veilreachAtlas=JSON.stringify({bytes:atlasBytes,rebuilds,preparedTiles,
         pending:Boolean(job),center,drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
         uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames,anchorRequests,abandonedJobs,
-        nearAnchorRequests,farAnchorRequests,...atlasWorkStats});
+        nearAnchorRequests,farAnchorRequests,detailFocus:publishedFocus,focusRefreshes,
+        visibleNative:veilreachVisibleNative(owners,detailed,latestDetailPose),...atlasWorkStats});
     }
     if(!buffer||!ranges.length)return 0;
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
