@@ -1,0 +1,198 @@
+{
+  "intake": "2a8d965926069956ece6a7507ee5387611ace29a",
+  "rows": [
+    {
+      "id": "r1:fishing-lodge:desert:large:003",
+      "before": 10,
+      "after": 0,
+      "roots": 91,
+      "plans": [
+        [
+          52,
+          12,
+          32
+        ],
+        [
+          58,
+          13,
+          13
+        ],
+        [
+          52,
+          14,
+          16
+        ],
+        [
+          25,
+          12,
+          33
+        ],
+        [
+          51,
+          12,
+          28
+        ]
+      ],
+      "cells": 49,
+      "checks": 33908,
+      "trial": 33908,
+      "portals": 45,
+      "floorLoss": 3
+    },
+    {
+      "id": "r1:farm-barn:desert:large:003",
+      "before": 61,
+      "after": 0,
+      "roots": 92,
+      "plans": [
+        [
+          28,
+          13,
+          37
+        ],
+        [
+          34,
+          13,
+          37
+        ],
+        [
+          40,
+          12,
+          46
+        ],
+        [
+          55,
+          12,
+          35
+        ],
+        [
+          38,
+          12,
+          35
+        ],
+        [
+          13,
+          10,
+          14
+        ],
+        [
+          46,
+          12,
+          36
+        ],
+        [
+          28,
+          13,
+          23
+        ],
+        [
+          30,
+          13,
+          47
+        ],
+        [
+          33,
+          13,
+          24
+        ],
+        [
+          28,
+          13,
+          11
+        ],
+        [
+          32,
+          13,
+          13
+        ],
+        [
+          49,
+          11,
+          45
+        ],
+        [
+          14,
+          9,
+          45
+        ]
+      ],
+      "cells": 137,
+      "checks": 88639,
+      "trial": 88639,
+      "portals": 126,
+      "floorLoss": 10
+    },
+    {
+      "id": "r1:bathhouse:desert:large:003",
+      "before": 29,
+      "after": 0,
+      "roots": 85,
+      "plans": [
+        [
+          44,
+          15,
+          18
+        ],
+        [
+          52,
+          15,
+          18
+        ],
+        [
+          42,
+          11,
+          30
+        ],
+        [
+          13,
+          12,
+          23
+        ],
+        [
+          10,
+          13,
+          14
+        ],
+        [
+          49,
+          11,
+          35
+        ],
+        [
+          20,
+          11,
+          34
+        ],
+        [
+          28,
+          8,
+          45
+        ],
+        [
+          25,
+          11,
+          35
+        ]
+      ],
+      "cells": 82,
+      "checks": 46412,
+      "trial": 46412,
+      "portals": 72,
+      "floorLoss": 5
+    }
+  ],
+  "blobs": {
+    "src/building-pool/builder-b-hearths/session31-services.mjs": "eddb6f45c9b30db7f474efdc17483d102a3ba9c4",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-b-hearths/session44-wall-extensions.mjs": "f0c26b6d47e2a7718fce94721d93fa9e370fefe4",
+    "src/building-pool/builder-b-hearths/session24-bearing.mjs": "d07eefe9d93e7004bc4f938168f57e4be2aa3203",
+    "src/building-pool/builder-b-hearths/session30-services.mjs": "ee929e6b2a2713ed48ada83551f1f06659a2d727",
+    "src/building-pool/builder-b-hearths/session45-wall-extensions.mjs": "3bf35a995bf046b326d169776c2642cd38f8a887",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9"
+  },
+  "scope": "Exact older S30/S31 lineage reconstructed with authenticated unchanged S24 repair and selected S44/S45 wall extension plans; baseline readback matched S45. Newly selected actual Pack4 collision/visible comparisons, room-side portal guards and connected floor; trial counts excluded. Native test authored not run; full load/visual/live unqualified."
+}
