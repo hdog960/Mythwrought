@@ -171,8 +171,6 @@ export async function run(){
  const fixtureDepthBytes=N*N*8,accountedWithFixture=restored.accountedPeakBytes+fixtureDepthBytes+8*N*N*4+2*referencePeak+2*farPeak;eq(accountedWithFixture<=2097152,true);eq(restored.meshBytes<=24576,true);
  render.dispose();eq(render.stats().totalGPUBytes,0);eq(controller.close(s),true);
  return {assertions:n,actualColorComponents:colorComparisons84,actualDepthPixels:depthComparisons,farFrames,farMeshBytes,farDepthChanged,farPeak,referencePeak,meshBytes:restored.meshBytes,accountedPeakBytes:restored.accountedPeakBytes,accountedWithFixture,sectionPeak:restored.sectionPeak,frameRevocationRetry:true,anchorChangeZeroUploads:true,disposedBytes:render.stats().totalGPUBytes,revision:1,stageRevision:s.stageRevision};
- }finally{gl.deleteProgram(farProgram);gl.deleteVertexArray(farVAO);gl.deleteBuffer(farBuffer);}
-
- }finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(target);gl.deleteTexture(color);gl.deleteTexture(depth);gl.deleteVertexArray(vao);gl.deleteProgram(program);gl.deleteProgram(referenceProgram);gl.deleteVertexArray(referenceVAO);gl.deleteBuffer(referenceBuffer);}
+ }finally{gl.deleteProgram(farProgram);gl.deleteVertexArray(farVAO);gl.deleteBuffer(farBuffer);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(target);gl.deleteTexture(color);gl.deleteTexture(depth);gl.deleteVertexArray(vao);gl.deleteProgram(program);gl.deleteProgram(referenceProgram);gl.deleteVertexArray(referenceVAO);gl.deleteBuffer(referenceBuffer);}
  }finally{render?.dispose();await db?.close();}
 }
