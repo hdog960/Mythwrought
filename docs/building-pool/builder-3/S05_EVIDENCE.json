@@ -1,0 +1,59 @@
+{
+  "session": 5,
+  "priorHead": "5dd95745f4e3f8fd8bc2fd116e0c415a47be64d9",
+  "priorCheckpoint": 7327619837,
+  "reservation": 7327851801,
+  "scope": "Adapted V8 authenticated source bodies, no native/browser acceptance.",
+  "newOriginals": [
+    {
+      "id": "r2:bakery:desert:medium:04",
+      "title": "Saffrongrain Bent-Court Bakehouse",
+      "cells": 9360,
+      "walk": 1711,
+      "rooms": 5,
+      "pairs": 7,
+      "windows": 23,
+      "deck": 2026
+    },
+    {
+      "id": "r2:potion-shop:desert:large:03",
+      "title": "Sunvial Four-Terrace Apothecary",
+      "cells": 14255,
+      "walk": 2809,
+      "rooms": 4,
+      "pairs": 5,
+      "windows": 21,
+      "deck": 3187
+    }
+  ],
+  "constructionAssertions": 95,
+  "priorFingerprints": 22,
+  "protectedSchema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+  "protectedCatalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+  "visibleComments": 628,
+  "screenedDelta": [
+    "e734576787dd033c06ef4f8f35f10f48c1bde65e",
+    "ffaa6566634a775bf5f9d14737e32bc821f5be4c"
+  ],
+  "exactCommittedS04Regressions": [
+    {
+      "blob": "0fdf80857722c8b19aa680a913631538ca9e4e21",
+      "assertions": 4124601,
+      "pass": true
+    },
+    {
+      "blob": "b086d2c1d46eb474d2fa2e035d7ad73f5a4393b1",
+      "assertions": 12639,
+      "pass": true
+    }
+  ],
+  "protected56": {
+    "comparisons": 280,
+    "pass": 280,
+    "commit": "5c1ae624e4437c74b079d8c6ae06ab3738233339"
+  },
+  "stagedCorrection": "Prior predecessor staged evidence 0896b76e contains 79, not 91 identities; extra 12 PR239 must be independently executed. No staged pass yet.",
+  "limits": [
+    "No native, dynamic door, load, visual or final acceptance. Unpublished conflicts unobservable."
+  ]
+}
