@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {ROOTS,buildClosure,verifyClosure,readReleaseGap} from '../scripts/ci/uni-aw-offline-closure.mjs';
+const refs={uni:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),aw:'8540637a96455919916bc54a32531982a2790ffb'};
+const read=(source,path)=>readFile((source==='aw'?'aw-source/':'')+path);
+let assertions=0;const eq=(a,b)=>{assertions++;assert.deepEqual(a,b);};
+const manifest=await buildClosure({refs,read});eq(manifest.productionActivation,false);eq(manifest.refs.aw,refs.aw);
+const keys=new Set(manifest.rows.map(r=>r.source+':'+r.path));eq(keys.size,manifest.rows.length);
+let edges=0,totalBytes=0;
+for(const r of manifest.rows){eq(/^[a-f0-9]{64}$/.test(r.sha256),true);eq(r.bytes>0,true);totalBytes+=r.bytes;for(const dep of r.dependencies){eq(keys.has(r.source+':'+dep),true);edges++;}}
+for(const source of ['uni','aw'])for(const root of ROOTS[source])eq(keys.has(source+':'+root),true);
+const verified=await verifyClosure(manifest,read);eq(verified,manifest.completeStatic);
+const first=manifest.rows.find(r=>r.source==='uni'&&r.path.endsWith('aw-shared-origin-gpu.mjs')),second=manifest.rows.find(r=>r.source==='aw'&&r.path.endsWith('material-port.mjs'));
+eq(!!first,true);eq(!!second,true);
+eq(await verifyClosure(manifest,(k,p)=>k===first.source&&p===first.path?Promise.reject(Error('missing')):read(k,p)),false);
+eq(await verifyClosure(manifest,async(k,p)=>{const b=await read(k,p);return k===second.source&&p===second.path?Buffer.concat([b,Buffer.from('\n// stale')]):b;}),false);
+const wrong=structuredClone(manifest);wrong.rows[0].sha256='0'.repeat(64);eq(await verifyClosure(wrong,read),false);
+const gap=await readReleaseGap(manifest);eq(gap.productionActivation,false);eq(gap.aw.length,manifest.rows.filter(r=>r.source==='aw').length);eq(gap.present.length+gap.absent.length,manifest.rows.filter(r=>r.source==='uni').length);
+eq(gap.absent.includes('src/age-of-integration/aw-shared-origin-rendering.mjs'),true);
+console.log('S87 AW offline dependency closure',JSON.stringify({assertions,refs,roots:ROOTS.uni.length+ROOTS.aw.length,modules:manifest.rows.length,uniModules:manifest.rows.filter(r=>r.source==='uni').length,awModules:gap.aw.length,edges,totalBytes,completeStatic:manifest.completeStatic,unresolved:manifest.unresolved,verified,release:gap.release,present:gap.present.length,absent:gap.absent.length,stale:gap.stale.length,stalePaths:gap.stale,missingAndModifiedDenied:true,productionActivation:false}));

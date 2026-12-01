@@ -1,0 +1,29 @@
+name: UNI S87 AW offline dependency closure
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s87-offline.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '8540637a96455919916bc54a32531982a2790ffb'
+          path: aw-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          test "$(git -C aw-source rev-parse HEAD)" = "8540637a96455919916bc54a32531982a2790ffb"
+          npm install --no-save --no-audit --no-fund es-module-lexer@1.7.0
+          node tests/age-of-unification-s87-offline.mjs
