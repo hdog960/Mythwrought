@@ -1125,7 +1125,7 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
   }
   const candidates=[];
   for(const [key,bundle] of bundles){
-    if(edits.has(key)||bundle.some(r=>r.nativeShell)||cardinal.some(([a,b])=>edits.has(tileKey(bundle[0].cx+a,bundle[0].cz+b))))continue;
+    if(edits.has(key)||bundle.some(r=>r.nativeShell||r.nativeSectionShell)||cardinal.some(([a,b])=>edits.has(tileKey(bundle[0].cx+a,bundle[0].cz+b))))continue;
     const {cx,cz}=bundle[0],dx=Math.max(cx*16-x,0,x-(cx+1)*16),dz=Math.max(cz*16-z,0,z-(cz+1)*16);
     if(Math.hypot(dx,dz)>48)continue;
     // Native top/bottom sources identify useful owner slices. Select the
@@ -1577,25 +1577,30 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=nu
       const key=tileKey(row.cx,row.cz),cfg=configs.get(key);
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
-    if(!nativeFirst){
-      yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
-    }else{
-      // Spend the existing near reserve directly on source-native owners.
-      // The initial complete contour and mandatory local coverage remain
-      // the immutable fallback; no intermediate sampled replacement.
-      stats.nativeFirstContourVertices=meshVertexCount(rows);
-    }
+    // Keep the previously admitted refined contour. A cheaper pre-refine
+    // representation is only escrowed, never published unconditionally.
+    const coarse=nativeFirst?rows.slice():null;
+    if(coarse)stats.nativeFirstContourVertices=meshVertexCount(coarse);
+    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
     // Retain only a bounded, exact compact CPU representation of the
     // pre-shell contour. A focus-only refresh can skip contour meshing.
-    if(captureContour){
+    let alternate=null;
+    if(nativeFirst&&coarse){
+      // Budget escrow shares the existing retained CPU cap with the
+      // refined contour. An alternate is never an additional visual owner.
       const contour=yield* encodeVeilreachContour(rows);
-      if(contour)contour.nativeFirst=nativeFirst;
-      captureContour(contour);
-    }
-    yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst);
+      if(contour){
+        alternate=yield* collectNativeFirstAlternates(terrain,rows,coarse,edits,x,z,feet,
+          VEILREACH_CONTOUR_CACHE_MAX_BYTES-contour.data.byteLength,stats);
+        if(alternate)contour.alternate=alternate;
+        contour.nativeFirst=true;
+      }
+      if(captureContour)captureContour(contour);
+    }else if(captureContour)captureContour(yield* encodeVeilreachContour(rows));
+    yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst,alternate);
   }
   return rows;
 }
@@ -1645,17 +1650,128 @@ export function* decodeVeilreachContour(cache){
   }
   return rows;
 }
-function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst=false){
+// Candidate bank escrow: only exact owner/exterior/root-compatible,
+// cheaper pre-refinement tiles may be considered. The old refined rows
+// remain the fallback. No terrain sampling or draw allocation changes here.
+function nativeFirstBundles(rows){
+  const tiles=new Map();
+  for(const row of rows){const key=tileKey(row.cx,row.cz);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push(row);}
+  return tiles;
+}
+function nativeFirstSameOwners(a,b){
+  const keys=new Set(a.map(r=>r.key));return keys.size===a.length&&b.length===a.length&&b.every(r=>keys.has(r.key));
+}
+function* collectNativeFirstAlternates(terrain,refined,coarse,edits,x,z,feet,bytes,stats){
+  if(bytes<48)return null;
+  const a=nativeFirstBundles(refined),b=nativeFirstBundles(coarse),candidates=[];
+  for(const [key,prior] of a){
+    const original=b.get(key);
+    if(!original||edits.has(key)||!nativeFirstSameOwners(prior,original))continue;
+    const {cx,cz}=prior[0];
+    if(cardinal.some(([dx,dz])=>edits.has(tileKey(cx+dx,cz+dz))))continue;
+    const dx=Math.max(cx*16-x,0,x-(cx+1)*16),dz=Math.max(cz*16-z,0,z-(cz+1)*16);
+    if(Math.hypot(dx,dz)>96)continue;
+    const next=original.map(veilreachCompactRow),saved=meshVertexCount(prior)-meshVertexCount(next);
+    if(saved<=0)continue;
+    if(!equalFaceMaps(veilreachEdgeFaces(prior,cx,cz),veilreachEdgeFaces(next,cx,cz))||
+      !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,prior),veilreachRootContacts(terrain,cx,cz,next)))continue;
+    candidates.push({key,rows:next,saved,distance:Math.hypot(dx,dz)});yield;
+  }
+  candidates.sort((a,b)=>a.distance-b.distance||b.saved-a.saved||a.key.localeCompare(b.key));
+  const retained=[];let used=0;
+  for(const c of candidates){
+    const cost=meshVertexCount(c.rows)/6*contourStride;
+    if(used+cost>bytes)continue;
+    retained.push(...c.rows);used+=cost;
+  }
+  if(!retained.length)return null;
+  const cache=yield* encodeVeilreachContour(retained);
+  if(!cache||cache.data.byteLength>bytes)return null;
+  stats.nativeFirstEscrowTiles=(stats.nativeFirstEscrowTiles??0)+nativeFirstBundles(retained).size;
+  stats.nativeFirstEscrowBytes=cache.data.byteLength;
+  return cache;
+}
+function nativeFirstTileSafe(terrain,cx,cz,previous,next){
+  if(!nativeFirstSameOwners(previous,next)||
+    !equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(next,cx,cz))||
+    !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,next)))return false;
+  for(const metric of [veilreachTileTopFidelity,veilreachTileBottomFidelity]){
+    const a=metric(terrain,cx,cz,previous),b=metric(terrain,cx,cz,next);
+    if(!noFidelityRegression(a,b)||b.error>a.error)return false;
+  }
+  const byKey=new Map(previous.map(r=>[r.key,r]));
+  for(const row of next){
+    const old=byKey.get(row.key);
+    if(old===row||old.values.length===row.values.length&&old.values.every((v,i)=>v===row.values[i]))continue;
+    const a=veilreachCliffFidelity(terrain,old),b=veilreachCliffFidelity(terrain,row);
+    if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate)return false;
+  }
+  return true;
+}
+function* commitNativeFirstEscrow(terrain,rows,edits,focus,alternate,stats){
+  if(!alternate||!Number.isFinite(focus.feet))return;
+  const old=nativeFirstBundles(rows),coarse=nativeFirstBundles(yield* decodeVeilreachContour(alternate));
+  let count=meshVertexCount(rows),attempts=0;
+  const candidates=[];
+  for(const [key,base] of coarse){
+    const previous=old.get(key);
+    if(!previous||edits.has(key)||!nativeFirstSameOwners(previous,base))continue;
+    const {cx,cz}=base[0];
+    if(cardinal.some(([dx,dz])=>edits.has(tileKey(cx+dx,cz+dz))))continue;
+    const dx=Math.max(cx*16-focus.x,0,focus.x-(cx+1)*16),dz=Math.max(cz*16-focus.z,0,focus.z-(cz+1)*16);
+    if(Math.hypot(dx,dz)>48)continue;
+    const priorByKey=new Map(previous.map(r=>[r.key,r]));
+    // Physical fallback bytes are immutable, even for an escrowed tile.
+    if(base.some(r=>focus.masked?.has(r.key)&&!r.values.every((v,i)=>v===priorByKey.get(r.key).values[i])||
+      focus.masked?.has(r.key)&&r.values.length!==priorByKey.get(r.key).values.length))continue;
+    const sections=base.map(r=>{
+      const {minY,maxY}=runtimeSectionBounds(r.section);
+      const dy=Math.max(minY-focus.feet,0,focus.feet-maxY-1);
+      return {r,distance:Math.hypot(dx,dz,dy)};
+    }).filter(({r,distance})=>distance<=48&&!focus.masked?.has(r.key)).sort((a,b)=>a.distance-b.distance||a.r.section-b.r.section);
+    if(sections.length)candidates.push({key,base,previous,cx,cz,sections,distance:sections[0].distance});
+  }
+  candidates.sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key));
+  for(const c of candidates){
+    if(attempts>=8)break;
+    const {key,base,previous,cx,cz,sections}=c,oldCount=meshVertexCount(previous);
+    let next=base.slice(),nativeCount=0,gain=0;
+    attempts++;stats.nativeFirstEscrowAttempts=(stats.nativeFirstEscrowAttempts??0)+1;
+    for(const {r} of sections.slice(0,4)){
+      const available=indexedVertices-count+oldCount-meshVertexCount(next)+r.values.length/9;
+      if(available<6)continue;
+      const shell=yield* veilreachSectionShell(terrain,cx,cz,base,r.section,available);
+      if(!shell)continue;
+      const prior=previous.find(q=>q.key===r.key);
+      const before=veilreachCliffFidelity(terrain,prior),after=veilreachCliffFidelity(terrain,shell);
+      if(after.error>before.error)continue;
+      const diff=before.error-after.error;
+      if(diff>0)shell.nativeCliffGain=diff;
+      next=next.map(q=>q.key===r.key?shell:q);nativeCount++;gain+=diff;
+    }
+    const total=count-oldCount+meshVertexCount(next);
+    if(!nativeCount||gain<=0||total>indexedVertices||!nativeFirstTileSafe(terrain,cx,cz,previous,next)){
+      stats.nativeFirstEscrowRefused=(stats.nativeFirstEscrowRefused??0)+1;continue;
+    }
+    old.set(key,next);count=total;
+    stats.nativeFirstEscrowAccepted=(stats.nativeFirstEscrowAccepted??0)+1;
+    stats.nativeFirstEscrowSections=(stats.nativeFirstEscrowSections??0)+nativeCount;
+    stats.nativeFirstEscrowCliffGain=(stats.nativeFirstEscrowCliffGain??0)+gain;
+  }
+  rows.length=0;for(const bundle of old.values())rows.push(...bundle);
+}
+function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst=false,alternate=null){
   const focus=readDetailFocus?.()??{x,z,feet};
   const delivery=focus.masked instanceof Set?{masked:focus.masked,nativeFirst}:nativeFirst?{masked:new Set(),nativeFirst}:null;
+  if(nativeFirst&&alternate)yield* commitNativeFirstEscrow(terrain,rows,edits,focus,alternate,stats);
   const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
-  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
+  if(!sectionCoverage&&!rows.some(r=>r.nativeSectionShell))yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
 }
 export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDetailFocus){
   const edits=yield* editSnapshot(world,x,z);
   const rows=yield* decodeVeilreachContour(cache);
   stats.contourCacheReuses=(stats.contourCacheReuses??0)+1;
-  yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,Boolean(cache.nativeFirst));
+  yield* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,Boolean(cache.nativeFirst),cache.alternate??null);
   return rows;
 }
 
@@ -2032,7 +2148,7 @@ export function createVeilreachDistanceRenderer(gl){
         pending:Boolean(job),center,drawCalls:ranges.length,prepareMs:lastPreparationMs,backgroundPreparationMs,
         uploadMs:lastUploadMs,uploadPhases,gpuDeferredFrames,anchorRequests,abandonedJobs,
         nearAnchorRequests,farAnchorRequests,detailFocus:publishedFocus,focusRefreshes,
-        contourCacheBytes:contourCache?.data.byteLength??0,
+        contourCacheBytes:(contourCache?.data.byteLength??0)+(contourCache?.alternate?.data.byteLength??0),
         visibleNative:veilreachVisibleNative(owners,detailed,latestDetailPose),...atlasWorkStats});
     }
     if(!buffer||!ranges.length)return 0;
