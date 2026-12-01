@@ -1,0 +1,298 @@
+{
+  "scope": "Actual original inherited stable cohort 15 source identities, compared independently against S02 Dunebridle and S04 Frostrein. Original protected predicates with role-size exclusions not passes; adapted V8. Not full historical acceptance.",
+  "auth": {
+    "legacy-stable-schema": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "schema": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "legacy-stable-designs": "66ee8938d9a21080c70697229723ec9a5823f241",
+    "legacy-stable-footprints": "0a0401d88a491b8b1fba4edf7d3a23f5673633f7",
+    "legacy-stable-buildings": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+    "legacy-import": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+    "S02": "801d8d996124bdb262ccd7f9e95c84a03e25211c",
+    "S04": "c48b47136f656fedea7d7a0fa527b25ed6660642"
+  },
+  "predicates": {
+    "floor": "732b72c118a89142ccf9c2812161cb563d41eaf5",
+    "role": "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  },
+  "counts": {
+    "pairs": 30,
+    "floorPass": 30,
+    "roleExecuted": 0,
+    "roleSkipped": 240,
+    "roleFailed": 0,
+    "maxFloor": 0.4661885245901639,
+    "maxRole": 0
+  },
+  "results": [
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:temperate:small:001",
+      "floorScore": 0.1394072447859495,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:temperate:medium:002",
+      "floorScore": 0.27552140504939626,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:temperate:large:003",
+      "floorScore": 0.4661016949152542,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:desert:small:001",
+      "floorScore": 0.1394072447859495,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:desert:medium:002",
+      "floorScore": 0.29418221734357847,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:desert:large:003",
+      "floorScore": 0.45699481865284974,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:snow:small:001",
+      "floorScore": 0.15477497255762898,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:snow:medium:002",
+      "floorScore": 0.3150384193194292,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:snow:large:003",
+      "floorScore": 0.4661885245901639,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:enchanted-forest:small:001",
+      "floorScore": 0.15367727771679474,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:enchanted-forest:medium:002",
+      "floorScore": 0.3150384193194292,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:enchanted-forest:large:003",
+      "floorScore": 0.44758909853249473,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:mountain:small:001",
+      "floorScore": 0.17014270032930845,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:mountain:medium:002",
+      "floorScore": 0.3358946212952799,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:mountain:large:003",
+      "floorScore": 0.4482758620689655,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:temperate:small:001",
+      "floorScore": 0.11117898594990837,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:temperate:medium:002",
+      "floorScore": 0.18692730604764812,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:temperate:large:003",
+      "floorScore": 0.2879238548483046,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:desert:small:001",
+      "floorScore": 0.11117898594990837,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:desert:medium:002",
+      "floorScore": 0.1973121563836286,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:desert:large:003",
+      "floorScore": 0.3010113027959548,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:snow:small:001",
+      "floorScore": 0.11973121563836286,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:snow:medium:002",
+      "floorScore": 0.20891875381795968,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:snow:large:003",
+      "floorScore": 0.3073286052009456,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:enchanted-forest:small:001",
+      "floorScore": 0.11912034208918754,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:enchanted-forest:medium:002",
+      "floorScore": 0.20891875381795968,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:enchanted-forest:large:003",
+      "floorScore": 0.2946107784431138,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:mountain:small:001",
+      "floorScore": 0.12828344532681735,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:mountain:medium:002",
+      "floorScore": 0.21237864077669902,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:mountain:large:003",
+      "floorScore": 0.314098750743605,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    }
+  ]
+}
