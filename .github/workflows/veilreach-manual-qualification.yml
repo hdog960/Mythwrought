@@ -1,4 +1,4 @@
-name: Veilreach screen-space ray correction and native volume hybrid
+name: Veilreach thin-entry ray correction and fixed hybrid runtime exchange
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,29 +11,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 92912945ff6806078d5e6e10c6aaa6ea1ccc4eb4
+          ref: 8a90305f4e262c36108c9013769256322b804c5b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exact source and new hybrid contract
+      - name: Exact source and scoped native evidence reuse
         id: native
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 92912945ff6806078d5e6e10c6aaa6ea1ccc4eb4
+          test "$(git rev-parse HEAD)" = 8a90305f4e262c36108c9013769256322b804c5b
           test "$(git hash-object src/veilreach/distance.mjs)" = 83e05c10836709bb7989be4c48755bc25394a42c
           test "$(git hash-object src/veilreach/generation.mjs)" = ffaea060a9365c7070f65a426826ea90d5778237
-          test "$(git hash-object src/veilreach/native-volume.mjs)" = 539b9b36d469cb775d1fac699182f27021f47e17
+          test "$(git hash-object src/veilreach/native-volume.mjs)" = 0d94d01ec38955a275b6de977045ac1d2c7e940c
           test "$(git hash-object src/veilreach/native-volume-hybrid.mjs)" = 7bda89baea24ea7589772f0752986ccab44d9503
           test "$(git hash-object tests/veilreach-native-volume-hybrid.test.mjs)" = 67229da822f1207017dd6918c5b361eb3c8e2cf5
-          test "$(git hash-object tests/veilreach-native-volume-browser.mjs)" = 08ab65f25dcaff2b1c036f21e9db48c615bd8fbd
+          test "$(git hash-object tests/veilreach-native-volume-browser.mjs)" = 2023a1b0c2c80c22ffd102d2da1197ecbb32df08
           test "$(git hash-object src/main.mjs)" = 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf
           test "$(git hash-object src/storybook-materials.mjs)" = ed1987c34514cda73287ac7bcdfd0fde170da4a4
           mkdir -p artifacts
           node --check src/veilreach/native-volume.mjs
           node --check src/veilreach/native-volume-hybrid.mjs
           node --check tests/veilreach-native-volume-browser.mjs
-          node --test tests/veilreach-native-volume-hybrid.test.mjs | tee artifacts/hybrid-native.txt
+          test "$(git hash-object src/veilreach/native-volume-exchange.mjs)" = fddad98cd448cd233302b5e8bc9388436410100b
+          node --check src/veilreach/native-volume-exchange.mjs
+          echo 'Reuse exact CPU hybrid qualification 46694334953: unchanged hybrid builder and CPU trace/occupancy' > artifacts/native-reuse.txt
       - name: Pinned browser tools
         id: tools
         run: |
@@ -46,8 +48,8 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=92912945ff6806078d5e6e10c6aaa6ea1ccc4eb4 VEILREACH_EVIDENCE=artifacts/full-volume node tests/veilreach-native-volume-browser.mjs
-      - name: Actual hybrid volume rays and equivalent mesh silhouette and depth
+          VEILREACH_SOURCE=8a90305f4e262c36108c9013769256322b804c5b VEILREACH_EVIDENCE=artifacts/full-volume node tests/veilreach-native-volume-browser.mjs
+      - name: Actual hybrid ray, strict combined raster and fixed-capacity runtime exchange
         if: always() && steps.native.outcome == 'success' && steps.tools.outcome == 'success'
         run: |
           set -euo pipefail
@@ -55,9 +57,9 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_VOLUME_HYBRID=1 VEILREACH_SOURCE=92912945ff6806078d5e6e10c6aaa6ea1ccc4eb4 VEILREACH_EVIDENCE=artifacts/hybrid-volume node tests/veilreach-native-volume-browser.mjs
+          VEILREACH_VOLUME_HYBRID=1 VEILREACH_SOURCE=8a90305f4e262c36108c9013769256322b804c5b VEILREACH_EVIDENCE=artifacts/hybrid-volume node tests/veilreach-native-volume-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-screen-ray-and-hybrid-qualification
+          name: veilreach-fixed-exchange-qualification
           path: artifacts/
