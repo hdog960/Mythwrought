@@ -1,0 +1,135 @@
+{
+  "parent": "1ab5f1ab848c4c7baf822d7abdc5771430cc0c7d",
+  "scope": "S43 two new originals and two frozen bearing versions vs four S42 independently changed bearing versions; no prior cohort repeated",
+  "execution": "authenticated source transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session43-commerce.mjs": "0eb43197d3c10a72bacca4ea3f352e1814c03135",
+    "src/building-pool/builder-c-bastions/session43-orientation-successor.mjs": "7d5ee14320d4ac338bbbce341a6191ca24a8e112",
+    "src/building-pool/builder-c-bastions/session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-c-bastions/session42-bearing-versions.mjs": "9886fbff66cf71df8bf44d4aa4e62dfe779a0177",
+    "src/building-pool/builder-c-bastions/session42-orientation-successor.mjs": "2dd4ccb39ce469fb697c4dfbb8c2db367cac367c",
+    "src/building-pool/builder-c-bastions/session40-commerce.mjs": "8e69effb60aff54208c0141209f3b9845be9ac54",
+    "src/building-pool/builder-c-bastions/session41-commerce.mjs": "5277c310927957770812da65a7e7eacfa8e4e9f8",
+    "docs/building-pool/builder-c-bastions/session43-roof-support.json": "92ffe5a469f4da1541b158aadcf50553d5ecc2bc"
+  },
+  "comparisons": 16,
+  "maximum": 0.49282296650717705,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:temperate:small:03",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.45405982905982906
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:enchanted-forest:small:04",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.43715675506041113
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:mountain:small:03",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.47411764705882353
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:temperate:small:03",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.41258457374830854
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:temperate:small:03",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.3385250737463127
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:enchanted-forest:small:04",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.3597621407333994
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:mountain:small:03",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.31544291216300163
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:temperate:small:03",
+      "version": "S43 original",
+      "peerVersion": "S42 bearing",
+      "score": 0.4124697476086205
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:temperate:small:03",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.4085764040052242
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:enchanted-forest:small:04",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.34870749758661373
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:mountain:small:03",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.3457758144671452
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:temperate:small:03",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.4132408446393961
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:temperate:small:03",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.49282296650717705
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:enchanted-forest:small:04",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.44491340416242176
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:mountain:small:03",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.46386374098511585
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:temperate:small:03",
+      "version": "S43 bearing",
+      "peerVersion": "S42 bearing",
+      "score": 0.4870638184954226
+    }
+  ]
+}
