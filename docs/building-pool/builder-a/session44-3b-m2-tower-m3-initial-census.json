@@ -1,0 +1,538 @@
+{
+  "session": 44,
+  "source": "df4f04411e0469ac6c9ac03e7dbe8a3e2d397467",
+  "scope": "Executable protected PR181 M2 watchtower and M3 initial barracks pools",
+  "protectedHead": "af1ba6f1259d094c4d3ed34f5ed8183fb3948424",
+  "blobs": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "legacy-watchtowers": "2d4e1c7161072717009023cda132208bc9ea2234",
+    "m2-watchtower-variant2-first": "7007760e21a76443101602823af0285564419ffa",
+    "m2-watchtower-variant2-medium-large": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+    "m2-watchtower-variant3-first": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+    "m2-watchtower-variant4-first": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+    "m2-watchtower-variant5-final": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+    "m3-barracks-small-first": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+    "m3-barracks-small-second": "d75c778f5c5e2bf562f17a64229df4d373a4f686"
+  },
+  "rows": [
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:temperate:small:1",
+      "cells": 1564
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:temperate:medium:1",
+      "cells": 2381
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:temperate:large:1",
+      "cells": 3365
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:desert:small:1",
+      "cells": 1726
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:desert:medium:1",
+      "cells": 2587
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:desert:large:1",
+      "cells": 3619
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:snow:small:1",
+      "cells": 2040
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:snow:medium:1",
+      "cells": 3093
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:snow:large:1",
+      "cells": 4309
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:enchanted-forest:small:1",
+      "cells": 1884
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:enchanted-forest:medium:1",
+      "cells": 2780
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:enchanted-forest:large:1",
+      "cells": 3850
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:mountain:small:1",
+      "cells": 2140
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:mountain:medium:1",
+      "cells": 3091
+    },
+    {
+      "source": "legacy-watchtowers",
+      "producer": "createLegacyWatchtowerPool",
+      "id": "r3:watchtower:mountain:large:1",
+      "cells": 4213
+    },
+    {
+      "source": "m2-watchtower-variant2-first",
+      "producer": "createWatchtowerVariant2FirstPool",
+      "id": "r3:watchtower:temperate:small:2",
+      "cells": 2603
+    },
+    {
+      "source": "m2-watchtower-variant2-first",
+      "producer": "createWatchtowerVariant2FirstPool",
+      "id": "r3:watchtower:desert:small:2",
+      "cells": 2843
+    },
+    {
+      "source": "m2-watchtower-variant2-first",
+      "producer": "createWatchtowerVariant2FirstPool",
+      "id": "r3:watchtower:snow:small:2",
+      "cells": 3125
+    },
+    {
+      "source": "m2-watchtower-variant2-first",
+      "producer": "createWatchtowerVariant2FirstPool",
+      "id": "r3:watchtower:enchanted-forest:small:2",
+      "cells": 3369
+    },
+    {
+      "source": "m2-watchtower-variant2-first",
+      "producer": "createWatchtowerVariant2FirstPool",
+      "id": "r3:watchtower:mountain:small:2",
+      "cells": 3736
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:temperate:medium:2",
+      "cells": 5280
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:desert:medium:2",
+      "cells": 5143
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:snow:medium:2",
+      "cells": 6275
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:enchanted-forest:medium:2",
+      "cells": 5842
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:mountain:medium:2",
+      "cells": 6020
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:temperate:large:2",
+      "cells": 10470
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:desert:large:2",
+      "cells": 9733
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:snow:large:2",
+      "cells": 9780
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:enchanted-forest:large:2",
+      "cells": 11457
+    },
+    {
+      "source": "m2-watchtower-variant2-medium-large",
+      "producer": "createWatchtowerVariant2MediumLargePool",
+      "id": "r3:watchtower:mountain:large:2",
+      "cells": 12098
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:temperate:small:3",
+      "cells": 4049
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:desert:small:3",
+      "cells": 3794
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:snow:small:3",
+      "cells": 4277
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:enchanted-forest:small:3",
+      "cells": 4680
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:mountain:small:3",
+      "cells": 4828
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:temperate:medium:3",
+      "cells": 7420
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:desert:medium:3",
+      "cells": 7385
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:snow:medium:3",
+      "cells": 8342
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:enchanted-forest:medium:3",
+      "cells": 8508
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:mountain:medium:3",
+      "cells": 8500
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:temperate:large:3",
+      "cells": 13124
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:desert:large:3",
+      "cells": 11015
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:snow:large:3",
+      "cells": 15714
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:enchanted-forest:large:3",
+      "cells": 15737
+    },
+    {
+      "source": "m2-watchtower-variant3-first",
+      "producer": "createWatchtowerVariant3FirstPool",
+      "id": "r3:watchtower:mountain:large:3",
+      "cells": 16446
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:temperate:small:4",
+      "cells": 5573
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:desert:small:4",
+      "cells": 5753
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:snow:small:4",
+      "cells": 6453
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:enchanted-forest:small:4",
+      "cells": 6550
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:mountain:small:4",
+      "cells": 7063
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:temperate:medium:4",
+      "cells": 10000
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:desert:medium:4",
+      "cells": 10068
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:snow:medium:4",
+      "cells": 11794
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:enchanted-forest:medium:4",
+      "cells": 11988
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:mountain:medium:4",
+      "cells": 11836
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:temperate:large:4",
+      "cells": 17945
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:desert:large:4",
+      "cells": 18677
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:snow:large:4",
+      "cells": 21732
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:enchanted-forest:large:4",
+      "cells": 19486
+    },
+    {
+      "source": "m2-watchtower-variant4-first",
+      "producer": "createWatchtowerVariant4FirstPool",
+      "id": "r3:watchtower:mountain:large:4",
+      "cells": 21044
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:temperate:small:5",
+      "cells": 5377
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:desert:small:5",
+      "cells": 5949
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:snow:small:5",
+      "cells": 6100
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:enchanted-forest:small:5",
+      "cells": 6874
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:mountain:small:5",
+      "cells": 6605
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:temperate:medium:5",
+      "cells": 9914
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:desert:medium:5",
+      "cells": 9024
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:snow:medium:5",
+      "cells": 11372
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:enchanted-forest:medium:5",
+      "cells": 11487
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:mountain:medium:5",
+      "cells": 10892
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:temperate:large:5",
+      "cells": 16477
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:desert:large:5",
+      "cells": 16762
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:snow:large:5",
+      "cells": 19163
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:enchanted-forest:large:5",
+      "cells": 16632
+    },
+    {
+      "source": "m2-watchtower-variant5-final",
+      "producer": "createWatchtowerVariant5FinalPool",
+      "id": "r3:watchtower:mountain:large:5",
+      "cells": 20031
+    },
+    {
+      "source": "m3-barracks-small-first",
+      "producer": "createM3BarracksSmallFirstPool",
+      "id": "r3:barracks:temperate:small:1",
+      "cells": 4499
+    },
+    {
+      "source": "m3-barracks-small-first",
+      "producer": "createM3BarracksSmallFirstPool",
+      "id": "r3:barracks:desert:small:1",
+      "cells": 5209
+    },
+    {
+      "source": "m3-barracks-small-first",
+      "producer": "createM3BarracksSmallFirstPool",
+      "id": "r3:barracks:snow:small:1",
+      "cells": 5359
+    },
+    {
+      "source": "m3-barracks-small-first",
+      "producer": "createM3BarracksSmallFirstPool",
+      "id": "r3:barracks:enchanted-forest:small:1",
+      "cells": 6104
+    },
+    {
+      "source": "m3-barracks-small-first",
+      "producer": "createM3BarracksSmallFirstPool",
+      "id": "r3:barracks:mountain:small:1",
+      "cells": 6612
+    },
+    {
+      "source": "m3-barracks-small-second",
+      "producer": "createM3BarracksSmallSecondPool",
+      "id": "r3:barracks:temperate:small:2",
+      "cells": 6292
+    },
+    {
+      "source": "m3-barracks-small-second",
+      "producer": "createM3BarracksSmallSecondPool",
+      "id": "r3:barracks:desert:small:2",
+      "cells": 7998
+    },
+    {
+      "source": "m3-barracks-small-second",
+      "producer": "createM3BarracksSmallSecondPool",
+      "id": "r3:barracks:snow:small:2",
+      "cells": 8872
+    },
+    {
+      "source": "m3-barracks-small-second",
+      "producer": "createM3BarracksSmallSecondPool",
+      "id": "r3:barracks:enchanted-forest:small:2",
+      "cells": 9248
+    },
+    {
+      "source": "m3-barracks-small-second",
+      "producer": "createM3BarracksSmallSecondPool",
+      "id": "r3:barracks:mountain:small:2",
+      "cells": 9603
+    }
+  ],
+  "uniqueIDs": 85,
+  "towerCount": 75,
+  "towerExpected": 75,
+  "towerMissing": [],
+  "barracksCount": 10,
+  "wallConflicts": [],
+  "limitations": "Actual source schema and exact ID census only, no physical qualification; PR378 additional M3 separate; no reservation."
+}
