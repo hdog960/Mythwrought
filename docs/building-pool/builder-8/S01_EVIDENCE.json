@@ -1,0 +1,63 @@
+{
+  "scope": "new coordinate source only; exact legacy and allocation validator bodies executed after removing ESM export syntax in V8; not native Node, actual mesh/collider or browser",
+  "sourceCompiler": "89f44943e09d01fb89569d8c3ef1ec33262d5d5f",
+  "protectedLegacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+  "protectedAllocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+  "reservation": 7326421190,
+  "priorVacancyLedger": "bd6fe469892f74e4c43a631a706730a34bd86477",
+  "priorCheckpoint": 7325434309,
+  "results": [
+    {
+      "id": "r1:bathhouse:temperate:small:004",
+      "title": "Brooklinen Offset Bath Pavilion",
+      "placements": 3356,
+      "walk": 600,
+      "rooms": 5,
+      "portals": 5,
+      "found": 799,
+      "roof": 799,
+      "windows": 19,
+      "postCells": 40
+    },
+    {
+      "id": "r1:bathhouse:snow:small:002",
+      "title": "Rimehearth Bent-Wing Bath Shelter",
+      "placements": 3522,
+      "walk": 630,
+      "rooms": 6,
+      "portals": 8,
+      "found": 837,
+      "roof": 837,
+      "windows": 15,
+      "postCells": 50
+    }
+  ],
+  "pool": {
+    "authored": 2,
+    "target": 885,
+    "remaining": 883,
+    "buckets": {
+      "bathhouse/temperate/small": 1,
+      "bathhouse/snow/small": 1
+    }
+  },
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "bathhouse/temperate/small": 1,
+      "bathhouse/snow/small": 1
+    }
+  },
+  "unresolved": [
+    "actual Pack2/3/4/5 as applicable",
+    "strict historical D4",
+    "paired dynamic door leaves if required",
+    "load and weather",
+    "native",
+    "browser visual captures",
+    "settlement handoff"
+  ],
+  "noQuotaChange": true
+}
