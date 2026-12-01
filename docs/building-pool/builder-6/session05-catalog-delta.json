@@ -1,0 +1,134 @@
+{
+  "parent": "f5f320b817fc918862cf32f5eeec438b626c5598",
+  "sourceRecords": {
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "templeFence": "a6a93bd10126206e1cadba1c3f11bb321ba0bea7",
+    "prior1b": "bd6fe469892f74e4c43a631a706730a34bd86477"
+  },
+  "previousLedgerBlob": "8da1ef2cdf04dba9c41ae61365a1f86a941b8bc6",
+  "temples": [
+    {
+      "id": "r2:temple:temperate:medium:02",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    },
+    {
+      "id": "r2:temple:temperate:large:05",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    },
+    {
+      "id": "r2:temple:desert:large:04",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    },
+    {
+      "id": "r2:temple:snow:small:05",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    },
+    {
+      "id": "r2:temple:snow:large:03",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    },
+    {
+      "id": "r2:temple:enchanted-forest:medium:03",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    },
+    {
+      "id": "r2:temple:mountain:small:03",
+      "owner": "D",
+      "state": "exclusively-reserved",
+      "origin": "Roadmap-D-v1",
+      "file": null
+    }
+  ],
+  "new1b": [
+    "r1:bathhouse:temperate:large:001",
+    "r1:bathhouse:desert:medium:001",
+    "r1:bathhouse:snow:small:001",
+    "r1:bathhouse:mountain:large:001",
+    "r1:farm-barn:desert:small:002",
+    "r1:farm-barn:desert:large:004",
+    "r1:farm-barn:snow:medium:004",
+    "r1:farm-barn:enchanted-forest:large:002",
+    "r1:farm-barn:mountain:medium:002",
+    "r1:fishing-lodge:temperate:large:001",
+    "r1:fishing-lodge:desert:medium:001",
+    "r1:fishing-lodge:snow:small:001",
+    "r1:fishing-lodge:snow:large:003",
+    "r1:fishing-lodge:mountain:large:001",
+    "r1:greenhouse:temperate:medium:002",
+    "r1:greenhouse:desert:large:004",
+    "r1:greenhouse:snow:medium:004",
+    "r1:greenhouse:enchanted-forest:small:004",
+    "r1:harbor-office:temperate:large:001",
+    "r1:harbor-office:desert:medium:001",
+    "r1:harbor-office:snow:small:001",
+    "r1:harbor-office:mountain:large:001",
+    "r1:lighthouse:desert:large:004",
+    "r1:lighthouse:snow:medium:004",
+    "r1:lighthouse:enchanted-forest:small:004",
+    "r1:lighthouse:enchanted-forest:large:002",
+    "r1:stable:desert:medium:005",
+    "r1:stable:snow:small:001",
+    "r1:stable:snow:medium:004",
+    "r1:stable:enchanted-forest:small:004",
+    "r1:stable:mountain:medium:002",
+    "r1:stable:mountain:large:005"
+  ],
+  "claimsScreen": 642,
+  "claimed": [
+    {
+      "id": "r1:harbor-office:temperate:small:003",
+      "claims": [],
+      "priorB": true,
+      "priorD": false
+    }
+  ],
+  "potential": [
+    "r1:bathhouse:temperate:small:003",
+    "r1:bathhouse:snow:large:003",
+    "r1:bathhouse:enchanted-forest:medium:003",
+    "r1:bathhouse:mountain:small:003",
+    "r1:farm-barn:temperate:medium:002",
+    "r1:farm-barn:enchanted-forest:small:004",
+    "r1:fishing-lodge:temperate:small:003",
+    "r1:fishing-lodge:enchanted-forest:medium:003",
+    "r1:fishing-lodge:mountain:small:003",
+    "r1:greenhouse:desert:small:002",
+    "r1:greenhouse:enchanted-forest:large:002",
+    "r1:greenhouse:mountain:medium:002",
+    "r1:harbor-office:snow:large:003",
+    "r1:harbor-office:enchanted-forest:medium:003",
+    "r1:harbor-office:mountain:small:003",
+    "r1:lighthouse:temperate:medium:002",
+    "r1:lighthouse:desert:small:002",
+    "r1:lighthouse:mountain:medium:002",
+    "r1:stable:temperate:small:003",
+    "r1:stable:temperate:large:001",
+    "r1:stable:desert:small:002",
+    "r1:stable:enchanted-forest:large:002"
+  ],
+  "counts": {
+    "unreconciled": 246,
+    "protected-historical": 75,
+    "provisional": 56,
+    "protected-reservation": 7
+  },
+  "limitations": "1B potential rows only have prior unfilled allocation and exact published claim screen; current complete source/reservation reconciliation still required before reservation or construction. No new vacancy claim, no new original, no acceptance. Temple fence is historical, not authority override."
+}
