@@ -1,5 +1,6 @@
 // B2 S06 direct compressed section construction. No whole-wall dense section staging.
-import {wallMaterialSidecar,resolveRegionalWall} from '../builder-a/session49-wall-material-sidecar.mjs';
+import {resolveRegionalWall} from '../builder-a/session49-wall-material-sidecar.mjs';
+import {compactWallMaterialSidecar} from './regional-compact-sidecar.mjs';
 import {regionalMortarCandidate,REGIONAL_WALLS} from './regional-mortar.mjs';
 import {decodeRegionalSection,createRegionalDecodeCache} from './regional-stream-index.mjs';
 const sectionKey=(x,y,z)=>[Math.floor(x/16),Math.floor(y/16),Math.floor(z/16)].join(',');
@@ -14,8 +15,8 @@ export function insertRegionalCell(a,i,c){
 }
 export function buildDirectRegionalIndex(bp,plan,crate){
  const ref=REGIONAL_WALLS[bp.id];if(!ref)throw Error('ownership fence');
- const intervals=new Map(),palette=[null],codes=new Map();let count=0,regional=0,runCount=0,peakRuns=0;
- for(const s of wallMaterialSidecar(bp,plan)){
+ const intervals=new Map(),palette=[null],codes=new Map(),sidecar={};let count=0,regional=0,runCount=0,peakRuns=0;
+ for(const s of compactWallMaterialSidecar(bp,plan,sidecar)){
   const isRegional=s.sourceRef===ref,key=isRegional?ref+'|'+s.sourceYaw:s.alternateRef+'|'+s.alternateYaw;
   let code=codes.get(key);if(!code){let boxes;if(isRegional){const a=regionalMortarCandidate(bp.id,ref,s.sourceYaw);boxes=[...a.originalBoxes,...a.mortarBoxes];}else if(s.alternateRef==='pack4:057'){if(crate.id!==bp.id||crate.at.join(',')!==s.at.join(',')||crate.rotation!==s.alternateYaw)throw Error('crate mismatch');boxes=crate.collisionBoxes;}else boxes=resolveRegionalWall(s.alternateRef,s.alternateYaw)?.boxes;
   if(!boxes||palette.length>255)throw Error('palette overflow or unresolved geometry');code=palette.length;palette.push(boxes);codes.set(key,code);}
@@ -28,5 +29,5 @@ export function buildDirectRegionalIndex(bp,plan,crate){
  }
  if(verified!==count)throw Error('count mismatch');
  const cache=createRegionalDecodeCache(backing,8);
- return {get(x,y,z){return palette[cache.get(sectionKey(x,y,z))?.[offset(x,y,z)]??0]??undefined;},stats:{sourceCells:count,regionalCells:regional,verifiedCells:verified,sectionCount:backing.size,backingBytes,denseSections:dense,runSections:runs,peakIntervals:peakRuns,conversionPeakAccountedTypedBytes:peakTyped,paletteEntries:palette.length-1,paletteNumericPayloadBytes:palette.slice(1).reduce((n,b)=>n+b.length*48,0),cache:cache.stats},dispose(){cache.dispose();return cache.residentBytes();}};
+ return {get(x,y,z){return palette[cache.get(sectionKey(x,y,z))?.[offset(x,y,z)]??0]??undefined;},stats:{sourceCells:count,regionalCells:regional,verifiedCells:verified,sectionCount:backing.size,backingBytes,denseSections:dense,runSections:runs,peakIntervals:peakRuns,conversionPeakAccountedTypedBytes:peakTyped,paletteEntries:palette.length-1,paletteNumericPayloadBytes:palette.slice(1).reduce((n,b)=>n+b.length*48,0),sidecar,cache:cache.stats},dispose(){cache.dispose();return cache.residentBytes();}};
 }
