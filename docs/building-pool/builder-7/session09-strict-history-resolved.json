@@ -1,0 +1,159 @@
+{
+  "scope": "Actual frozen author sources instantiated with exact sourcePlan and schema/allocation dependency injection; prior attempted import errors superseded, mutual floor evidence retained separately.",
+  "target": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+  "auth": [
+    "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+    "6ebc092017614ad9b9b4e374db1584362394988d",
+    "c90a41ad5d5deb5b0954b073963290da7d018c07",
+    "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "732b72c118a89142ccf9c2812161cb563d41eaf5",
+    "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  ],
+  "sources": [
+    {
+      "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "getter": "getM2LRegional1BPlans",
+      "count": 9,
+      "ids": [
+        "r1:lighthouse:mountain:large:002"
+      ]
+    },
+    {
+      "blob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "getter": "getM2NRegional1BPlans",
+      "count": 6,
+      "ids": [
+        "r1:lighthouse:desert:medium:002"
+      ]
+    },
+    {
+      "blob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "getter": "getM2PRegional1BPlans",
+      "count": 6,
+      "ids": [
+        "r1:lighthouse:temperate:large:002"
+      ]
+    },
+    {
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "getter": "getRoadmapBWave4B1",
+      "count": 4,
+      "ids": [
+        "r1:lighthouse:snow:medium:004"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:mountain:large:002",
+      "floorScore": 0.46632124352331605,
+      "floorPass": true,
+      "roleScores": [
+        0.0688646636532837,
+        0.05641205325858444,
+        0.07104795737122557,
+        0.05585711784275959,
+        0.07152376721457131,
+        0.05622700998423542,
+        0.060126582278481014,
+        0.0595677385345282
+      ],
+      "skipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:desert:medium:002",
+      "floorScore": 0.5393794749403341,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:temperate:large:002",
+      "floorScore": 0.3586521987435751,
+      "floorPass": true,
+      "roleScores": [
+        0.046030787805614246,
+        0.05102737129426037,
+        0.047374386097468836,
+        0.05126649476717731,
+        0.0447693699125716,
+        0.057280146441919,
+        0.04634661835748792,
+        0.04753268344290788
+      ],
+      "skipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:snow:medium:004",
+      "floorScore": 0.5318518518518518,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:mountain:large:002",
+      "floorScore": 0.35471100554235946,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:desert:medium:002",
+      "floorScore": 0.35918367346938773,
+      "floorPass": true,
+      "roleScores": [
+        0.05564803804994055,
+        0.06170772542453958,
+        0.062342946033265526,
+        0.0527688841456184,
+        0.0546448087431694,
+        0.052145058070632855,
+        0.05615036878420176,
+        0.05841678588459704
+      ],
+      "skipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:temperate:large:002",
+      "floorScore": 0.2797330097087379,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:snow:medium:004",
+      "floorScore": 0.3220588235294118,
+      "floorPass": true,
+      "roleScores": [
+        0.06488960689283792,
+        0.06863009997298028,
+        0.06488960689283792,
+        0.0660377358490566,
+        0.06431646932185145,
+        0.0677645788336933,
+        0.0634579187953751,
+        0.06431646932185145
+      ],
+      "skipped": 0,
+      "rolePass": true
+    }
+  ]
+}
