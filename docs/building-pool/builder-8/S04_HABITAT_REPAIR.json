@@ -1,0 +1,3439 @@
+{
+  "scope": "actual original auditEn41Bearing + candidate producer obstacle boxes; chosen prior pairs reused as configuration; new selected pier clearance only, native/load/full effective history not claimed",
+  "auth": {
+    "src/building-pool/builder-d-enlightenment/en47-buildings.mjs": "4c8fa51ba2108dd0097ad2855e7508709c28b84f",
+    "src/building-pool/builder-d-enlightenment/en48-buildings.mjs": "a13b13ebdf107f9b427504c6ab05cfd4c5ff5864",
+    "src/building-pool/builder-d-enlightenment/en41-bearing-successors.mjs": "08d597f5da274f424039cf9d3279db6e71e95501",
+    "docs/building-pool/builder-d-enlightenment/EN49_EN47_PHYSICAL.json": "8f44f1636e906045398133e06c9a67ceab29d91a",
+    "docs/building-pool/builder-d-enlightenment/EN49_EN45_EN48_PHYSICAL.json": "c87f21f178f2fbf57309bcd752a97f3be6cc00a1",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45"
+  },
+  "results": [
+    {
+      "id": "r2:pet-shop:desert:large:01",
+      "originalBlob": "4c8fa51ba2108dd0097ad2855e7508709c28b84f",
+      "priorPhysical": "8f44f1636e906045398133e06c9a67ceab29d91a",
+      "priorPhysicalCounts": {
+        "id": "r2:pet-shop:desert:large:01",
+        "oak": 11113,
+        "found": 4378,
+        "roof": 4378,
+        "roofBoxes": 39402,
+        "mounts": 90,
+        "items": 90,
+        "boxes": 821,
+        "seats": 8,
+        "contacts": 32,
+        "inter": 330530,
+        "solid": 45067153,
+        "doorChecks": 389998,
+        "leafChecks": 18719904,
+        "pairs": 7,
+        "maxGap": 0.12000000000000455
+      },
+      "finalCells": 20123,
+      "metadata": {
+        "sourceOnly": true,
+        "quotaDelta": 0,
+        "sites": [
+          [
+            17,
+            21
+          ],
+          [
+            88,
+            70
+          ],
+          [
+            91,
+            54
+          ],
+          [
+            67,
+            18
+          ],
+          [
+            83,
+            16
+          ],
+          [
+            31,
+            18
+          ],
+          [
+            39,
+            60
+          ],
+          [
+            15,
+            55
+          ],
+          [
+            16,
+            42
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            57,
+            72
+          ],
+          [
+            93,
+            64
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            26,
+            24
+          ],
+          [
+            85,
+            54
+          ],
+          [
+            38,
+            66
+          ],
+          [
+            78,
+            21
+          ],
+          [
+            71,
+            17
+          ],
+          [
+            32,
+            65
+          ],
+          [
+            84,
+            69
+          ],
+          [
+            47,
+            21
+          ],
+          [
+            91,
+            70
+          ],
+          [
+            19,
+            34
+          ],
+          [
+            31,
+            13
+          ],
+          [
+            83,
+            13
+          ],
+          [
+            93,
+            55
+          ],
+          [
+            33,
+            55
+          ],
+          [
+            34,
+            68
+          ],
+          [
+            66,
+            71
+          ],
+          [
+            72,
+            12
+          ],
+          [
+            64,
+            17
+          ],
+          [
+            17,
+            22
+          ],
+          [
+            19,
+            48
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            14,
+            13
+          ],
+          [
+            88,
+            46
+          ],
+          [
+            84,
+            55
+          ],
+          [
+            42,
+            59
+          ],
+          [
+            85,
+            70
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            95,
+            63
+          ]
+        ],
+        "added": [
+          {
+            "x": 17,
+            "y": 2,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 3,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 5,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 2,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 3,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 4,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 5,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 2,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 3,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 4,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 5,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 67,
+            "y": 2,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 67,
+            "y": 3,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 67,
+            "y": 4,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 67,
+            "y": 5,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 2,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 3,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 4,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 5,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 2,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 3,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 4,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 5,
+            "z": 18,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 2,
+            "z": 60,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 3,
+            "z": 60,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 4,
+            "z": 60,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 5,
+            "z": 60,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 15,
+            "y": 2,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 15,
+            "y": 3,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 15,
+            "y": 5,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 2,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 3,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 4,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 5,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 2,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 3,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 4,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 5,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 2,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 3,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 4,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 5,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 2,
+            "z": 64,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 3,
+            "z": 64,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 4,
+            "z": 64,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 5,
+            "z": 64,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 2,
+            "z": 15,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 3,
+            "z": 15,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "z": 15,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 18,
+            "y": 5,
+            "z": 15,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 26,
+            "y": 2,
+            "z": 24,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 26,
+            "y": 3,
+            "z": 24,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 26,
+            "y": 4,
+            "z": 24,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 26,
+            "y": 5,
+            "z": 24,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 2,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 3,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 4,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 5,
+            "z": 54,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 38,
+            "y": 2,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 38,
+            "y": 3,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 38,
+            "y": 4,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 38,
+            "y": 5,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 78,
+            "y": 2,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 78,
+            "y": 3,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 78,
+            "y": 4,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 78,
+            "y": 5,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 71,
+            "y": 2,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 71,
+            "y": 3,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 71,
+            "y": 4,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 71,
+            "y": 5,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 32,
+            "y": 2,
+            "z": 65,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 32,
+            "y": 3,
+            "z": 65,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 32,
+            "y": 4,
+            "z": 65,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 32,
+            "y": 5,
+            "z": 65,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 2,
+            "z": 69,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 3,
+            "z": 69,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 4,
+            "z": 69,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 5,
+            "z": 69,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 47,
+            "y": 2,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 47,
+            "y": 3,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 47,
+            "y": 4,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 47,
+            "y": 5,
+            "z": 21,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 2,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 3,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 4,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 91,
+            "y": 5,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 2,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 3,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 5,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 2,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 3,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 4,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 31,
+            "y": 5,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 2,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 3,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 4,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 5,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 2,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 3,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 4,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 93,
+            "y": 5,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 33,
+            "y": 2,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 33,
+            "y": 3,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 33,
+            "y": 4,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 33,
+            "y": 5,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 34,
+            "y": 2,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 34,
+            "y": 3,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 34,
+            "y": 4,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 34,
+            "y": 5,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 2,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 3,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 4,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 5,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 72,
+            "y": 2,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 72,
+            "y": 3,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 72,
+            "y": 4,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 72,
+            "y": 5,
+            "z": 12,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 64,
+            "y": 2,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 64,
+            "y": 3,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 64,
+            "y": 4,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 64,
+            "y": 5,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 2,
+            "z": 22,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 3,
+            "z": 22,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "z": 22,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 17,
+            "y": 5,
+            "z": 22,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 2,
+            "z": 48,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 3,
+            "z": 48,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "z": 48,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 19,
+            "y": 5,
+            "z": 48,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 2,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 3,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 4,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 5,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 2,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 3,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 5,
+            "z": 13,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 2,
+            "z": 46,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 3,
+            "z": 46,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 4,
+            "z": 46,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 5,
+            "z": 46,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 2,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 3,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 4,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 84,
+            "y": 5,
+            "z": 55,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 42,
+            "y": 2,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 42,
+            "y": 3,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 42,
+            "y": 4,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 42,
+            "y": 5,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 2,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 3,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 4,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 5,
+            "z": 70,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 23,
+            "y": 2,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 23,
+            "y": 3,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 23,
+            "y": 4,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 23,
+            "y": 5,
+            "z": 9,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 95,
+            "y": 2,
+            "z": 63,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 95,
+            "y": 3,
+            "z": 63,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 95,
+            "y": 4,
+            "z": 63,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 95,
+            "y": 5,
+            "z": 63,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          }
+        ],
+        "before": {
+          "max": 10,
+          "over5": 793,
+          "over8": 47
+        },
+        "after": {
+          "max": 5,
+          "over5": 0,
+          "over8": 0
+        },
+        "initialReach": 3754,
+        "reachable": 3713,
+        "fixtureBoxes": 821,
+        "doorBoxes": 252,
+        "sweeps": 7,
+        "selectedChecks": 177120,
+        "rejectedPhysical": 0,
+        "rejectedRoutes": 0
+      },
+      "pairs": [
+        {
+          "at": [
+            [
+              20,
+              2,
+              8
+            ],
+            [
+              21,
+              2,
+              8
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.11999999999999744,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              40,
+              2,
+              22
+            ],
+            [
+              40,
+              2,
+              23
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.11999999999999744,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              57,
+              2,
+              22
+            ],
+            [
+              57,
+              2,
+              23
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.11999999999999744,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              16,
+              2,
+              30
+            ],
+            [
+              17,
+              2,
+              30
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.11999999999999744,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              25,
+              2,
+              58
+            ],
+            [
+              25,
+              2,
+              59
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              48,
+              2,
+              68
+            ],
+            [
+              48,
+              2,
+              69
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              78,
+              2,
+              70
+            ],
+            [
+              78,
+              2,
+              71
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        }
+      ]
+    },
+    {
+      "id": "r2:pet-shop:mountain:large:02",
+      "originalBlob": "a13b13ebdf107f9b427504c6ab05cfd4c5ff5864",
+      "priorPhysical": "c87f21f178f2fbf57309bcd752a97f3be6cc00a1",
+      "priorPhysicalCounts": {
+        "id": "r2:pet-shop:mountain:large:02",
+        "oak": 11235,
+        "found": 4429,
+        "roof": 4429,
+        "roofBoxes": 31003,
+        "mounts": 93,
+        "items": 93,
+        "boxes": 889,
+        "seats": 10,
+        "contacts": 40,
+        "inter": 387866,
+        "solid": 41486963,
+        "doorChecks": 428004,
+        "leafChecks": 20544192,
+        "pairs": 9,
+        "maxGap": 0.12000000000000455
+      },
+      "finalCells": 20346,
+      "metadata": {
+        "sourceOnly": true,
+        "quotaDelta": 0,
+        "sites": [
+          [
+            63,
+            81
+          ],
+          [
+            54,
+            34
+          ],
+          [
+            94,
+            62
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            81,
+            41
+          ],
+          [
+            88,
+            58
+          ],
+          [
+            24,
+            56
+          ],
+          [
+            16,
+            59
+          ],
+          [
+            75,
+            42
+          ],
+          [
+            52,
+            16
+          ],
+          [
+            48,
+            34
+          ],
+          [
+            36,
+            35
+          ],
+          [
+            97,
+            68
+          ],
+          [
+            69,
+            81
+          ],
+          [
+            25,
+            49
+          ],
+          [
+            46,
+            66
+          ],
+          [
+            14,
+            50
+          ],
+          [
+            57,
+            33
+          ],
+          [
+            41,
+            71
+          ],
+          [
+            81,
+            77
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            39,
+            62
+          ],
+          [
+            60,
+            81
+          ],
+          [
+            74,
+            85
+          ],
+          [
+            99,
+            59
+          ],
+          [
+            66,
+            81
+          ],
+          [
+            58,
+            14
+          ],
+          [
+            21,
+            58
+          ],
+          [
+            35,
+            29
+          ],
+          [
+            41,
+            36
+          ],
+          [
+            83,
+            80
+          ],
+          [
+            12,
+            52
+          ],
+          [
+            85,
+            57
+          ],
+          [
+            73,
+            74
+          ],
+          [
+            52,
+            8
+          ],
+          [
+            52,
+            17
+          ],
+          [
+            51,
+            32
+          ],
+          [
+            85,
+            34
+          ],
+          [
+            61,
+            72
+          ]
+        ],
+        "added": [
+          {
+            "x": 63,
+            "y": 2,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 63,
+            "y": 3,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 63,
+            "y": 4,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 63,
+            "y": 5,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 54,
+            "y": 2,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 54,
+            "y": 3,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 54,
+            "y": 4,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 54,
+            "y": 5,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 94,
+            "y": 2,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 94,
+            "y": 3,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 94,
+            "y": 4,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 94,
+            "y": 5,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 30,
+            "y": 2,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 30,
+            "y": 3,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 30,
+            "y": 4,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 30,
+            "y": 5,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 2,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 3,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 4,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 5,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 2,
+            "z": 41,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 3,
+            "z": 41,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 4,
+            "z": 41,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 5,
+            "z": 41,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 2,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 3,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 4,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 88,
+            "y": 5,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 24,
+            "y": 2,
+            "z": 56,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 24,
+            "y": 3,
+            "z": 56,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 24,
+            "y": 4,
+            "z": 56,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 24,
+            "y": 5,
+            "z": 56,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 2,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 3,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 4,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 16,
+            "y": 5,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 75,
+            "y": 2,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 75,
+            "y": 3,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 75,
+            "y": 4,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 75,
+            "y": 5,
+            "z": 42,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 2,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 3,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 4,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 5,
+            "z": 16,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 48,
+            "y": 2,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 48,
+            "y": 3,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 48,
+            "y": 4,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 48,
+            "y": 5,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 36,
+            "y": 2,
+            "z": 35,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 36,
+            "y": 3,
+            "z": 35,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 36,
+            "y": 4,
+            "z": 35,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 36,
+            "y": 5,
+            "z": 35,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 97,
+            "y": 2,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 97,
+            "y": 3,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 97,
+            "y": 4,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 97,
+            "y": 5,
+            "z": 68,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 2,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 3,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 4,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 69,
+            "y": 5,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 2,
+            "z": 49,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 3,
+            "z": 49,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 4,
+            "z": 49,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 5,
+            "z": 49,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 46,
+            "y": 2,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 46,
+            "y": 3,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 46,
+            "y": 4,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 46,
+            "y": 5,
+            "z": 66,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 2,
+            "z": 50,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 3,
+            "z": 50,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "z": 50,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 14,
+            "y": 5,
+            "z": 50,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 2,
+            "z": 33,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 3,
+            "z": 33,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 4,
+            "z": 33,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 57,
+            "y": 5,
+            "z": 33,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 2,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 3,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 4,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 5,
+            "z": 71,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 2,
+            "z": 77,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 3,
+            "z": 77,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 4,
+            "z": 77,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 81,
+            "y": 5,
+            "z": 77,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 2,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 3,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 4,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 25,
+            "y": 5,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 2,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 3,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 4,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 39,
+            "y": 5,
+            "z": 62,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 2,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 3,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 4,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 60,
+            "y": 5,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 74,
+            "y": 2,
+            "z": 85,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 74,
+            "y": 3,
+            "z": 85,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 74,
+            "y": 4,
+            "z": 85,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 74,
+            "y": 5,
+            "z": 85,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 99,
+            "y": 2,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 99,
+            "y": 3,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 99,
+            "y": 4,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 99,
+            "y": 5,
+            "z": 59,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 2,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 3,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 4,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 66,
+            "y": 5,
+            "z": 81,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 58,
+            "y": 2,
+            "z": 14,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 58,
+            "y": 3,
+            "z": 14,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 58,
+            "y": 4,
+            "z": 14,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 58,
+            "y": 5,
+            "z": 14,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 21,
+            "y": 2,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 21,
+            "y": 3,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 21,
+            "y": 4,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 21,
+            "y": 5,
+            "z": 58,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 35,
+            "y": 2,
+            "z": 29,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 35,
+            "y": 3,
+            "z": 29,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 35,
+            "y": 4,
+            "z": 29,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 35,
+            "y": 5,
+            "z": 29,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 2,
+            "z": 36,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 3,
+            "z": 36,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 4,
+            "z": 36,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 41,
+            "y": 5,
+            "z": 36,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 2,
+            "z": 80,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 3,
+            "z": 80,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 4,
+            "z": 80,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 83,
+            "y": 5,
+            "z": 80,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 12,
+            "y": 2,
+            "z": 52,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 12,
+            "y": 3,
+            "z": 52,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 12,
+            "y": 4,
+            "z": 52,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 12,
+            "y": 5,
+            "z": 52,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 2,
+            "z": 57,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 3,
+            "z": 57,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 4,
+            "z": 57,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 5,
+            "z": 57,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 73,
+            "y": 2,
+            "z": 74,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 73,
+            "y": 3,
+            "z": 74,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 73,
+            "y": 4,
+            "z": 74,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 73,
+            "y": 5,
+            "z": 74,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 2,
+            "z": 8,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 3,
+            "z": 8,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 4,
+            "z": 8,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 5,
+            "z": 8,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 2,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 3,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 4,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 52,
+            "y": 5,
+            "z": 17,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 51,
+            "y": 2,
+            "z": 32,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 51,
+            "y": 3,
+            "z": 32,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 51,
+            "y": 4,
+            "z": 32,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 51,
+            "y": 5,
+            "z": 32,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 2,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 3,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 4,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 85,
+            "y": 5,
+            "z": 34,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 61,
+            "y": 2,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 61,
+            "y": 3,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 61,
+            "y": 4,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          },
+          {
+            "x": 61,
+            "y": 5,
+            "z": 72,
+            "kind": "wall",
+            "material": "pack2:013",
+            "role": "B8 S04 grounded bearing pier"
+          }
+        ],
+        "before": {
+          "max": 10,
+          "over5": 814,
+          "over8": 60
+        },
+        "after": {
+          "max": 5,
+          "over5": 0,
+          "over8": 0
+        },
+        "initialReach": 3798,
+        "reachable": 3758,
+        "fixtureBoxes": 889,
+        "doorBoxes": 324,
+        "sweeps": 9,
+        "selectedChecks": 195520,
+        "rejectedPhysical": 0,
+        "rejectedRoutes": 0
+      },
+      "pairs": [
+        {
+          "at": [
+            [
+              53,
+              2,
+              6
+            ],
+            [
+              54,
+              2,
+              6
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              53,
+              2,
+              25
+            ],
+            [
+              54,
+              2,
+              25
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              25,
+              2,
+              43
+            ],
+            [
+              26,
+              2,
+              43
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.11999999999999744,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              32,
+              2,
+              61
+            ],
+            [
+              32,
+              2,
+              62
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              53,
+              2,
+              74
+            ],
+            [
+              53,
+              2,
+              75
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              91,
+              2,
+              75
+            ],
+            [
+              91,
+              2,
+              76
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              66,
+              2,
+              37
+            ],
+            [
+              66,
+              2,
+              38
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              1,
+              3
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              84,
+              2,
+              50
+            ],
+            [
+              85,
+              2,
+              50
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        },
+        {
+          "at": [
+            [
+              84,
+              2,
+              71
+            ],
+            [
+              85,
+              2,
+              71
+            ]
+          ],
+          "chosen": {
+            "rotations": [
+              0,
+              2
+            ],
+            "gap": 0.12000000000000455,
+            "clashes": 0,
+            "openClear": true,
+            "closedBlocks": true
+          },
+          "conflicts": 0
+        }
+      ]
+    }
+  ]
+}
