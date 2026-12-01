@@ -137,7 +137,7 @@ export const VEILREACH_VOLUME_FRAGMENT_SHADER=`#version 300 es
 precision highp float;
 precision highp int;
 uniform highp usampler2DArray uCells;
-uniform sampler2DArray uColors;
+uniform highp sampler2DArray uColors;
 uniform mat4 uVP;
 uniform vec3 uEye;
 uniform int uDebug;
