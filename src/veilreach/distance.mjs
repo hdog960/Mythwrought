@@ -1715,7 +1715,7 @@ function* commitNativeFirstEscrow(terrain,rows,edits,focus,alternate,stats){
   const candidates=[];
   for(const [key,base] of coarse){
     const previous=old.get(key);
-    if(!previous||edits.has(key)||!nativeFirstSameOwners(previous,base))continue;
+    if(!previous||edits.has(key)||previous.some(r=>r.nativeShell||r.nativeSectionShell)||!nativeFirstSameOwners(previous,base))continue;
     const {cx,cz}=base[0];
     if(cardinal.some(([dx,dz])=>edits.has(tileKey(cx+dx,cz+dz))))continue;
     const dx=Math.max(cx*16-focus.x,0,focus.x-(cx+1)*16),dz=Math.max(cz*16-focus.z,0,focus.z-(cz+1)*16);
@@ -1735,7 +1735,7 @@ function* commitNativeFirstEscrow(terrain,rows,edits,focus,alternate,stats){
   for(const c of candidates){
     if(attempts>=8)break;
     const {key,base,previous,cx,cz,sections}=c,oldCount=meshVertexCount(previous);
-    let next=base.slice(),nativeCount=0,gain=0;
+    let next=base.slice(),nativeCount=0,gain=0,best=null;
     attempts++;stats.nativeFirstEscrowAttempts=(stats.nativeFirstEscrowAttempts??0)+1;
     for(const {r} of sections.slice(0,4)){
       const available=indexedVertices-count+oldCount-meshVertexCount(next)+r.values.length/9;
@@ -1748,24 +1748,32 @@ function* commitNativeFirstEscrow(terrain,rows,edits,focus,alternate,stats){
       const diff=before.error-after.error;
       if(diff>0)shell.nativeCliffGain=diff;
       next=next.map(q=>q.key===r.key?shell:q);nativeCount++;gain+=diff;
+      const total=count-oldCount+meshVertexCount(next);
+      if(gain>0&&total<=indexedVertices&&nativeFirstTileSafe(terrain,cx,cz,previous,next)){
+        if(!best||nativeCount>best.nativeCount||nativeCount===best.nativeCount&&gain>best.gain)
+          best={next:next.slice(),nativeCount,gain,total};
+      }
     }
-    const total=count-oldCount+meshVertexCount(next);
-    if(!nativeCount||gain<=0||total>indexedVertices||!nativeFirstTileSafe(terrain,cx,cz,previous,next)){
+    if(!best){
       stats.nativeFirstEscrowRefused=(stats.nativeFirstEscrowRefused??0)+1;continue;
     }
-    old.set(key,next);count=total;
+    old.set(key,best.next);count=best.total;
     stats.nativeFirstEscrowAccepted=(stats.nativeFirstEscrowAccepted??0)+1;
-    stats.nativeFirstEscrowSections=(stats.nativeFirstEscrowSections??0)+nativeCount;
-    stats.nativeFirstEscrowCliffGain=(stats.nativeFirstEscrowCliffGain??0)+gain;
+    stats.nativeFirstEscrowSections=(stats.nativeFirstEscrowSections??0)+best.nativeCount;
+    stats.nativeFirstEscrowCliffGain=(stats.nativeFirstEscrowCliffGain??0)+best.gain;
   }
   rows.length=0;for(const bundle of old.values())rows.push(...bundle);
 }
 function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus,nativeFirst=false,alternate=null){
   const focus=readDetailFocus?.()??{x,z,feet};
   const delivery=focus.masked instanceof Set?{masked:focus.masked,nativeFirst}:nativeFirst?{masked:new Set(),nativeFirst}:null;
+  // The old R6 bank is the committed starting point, not a speculative
+  // competing allocation. Escrow cannot displace a previously qualified
+  // native section or consume a physical fallback.
+  const baselineDelivery=delivery?{masked:delivery.masked}:null;
+  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,baselineDelivery);
+  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,baselineDelivery);
   if(nativeFirst&&alternate)yield* commitNativeFirstEscrow(terrain,rows,edits,focus,alternate,stats);
-  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
-  if(!sectionCoverage&&!rows.some(r=>r.nativeSectionShell))yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
 }
 export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDetailFocus){
   const edits=yield* editSnapshot(world,x,z);
