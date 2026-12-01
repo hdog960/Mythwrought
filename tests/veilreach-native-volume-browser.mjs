@@ -224,7 +224,19 @@ try{
       const initial=runtime.commit(fallback,options());
       const before=runtime.stats();
       if(!initial.accepted)throw Error('first exchange commit: '+JSON.stringify(initial));
-      const upgraded=runtime.commit(hybridBank,options());
+      // Packing does not publish or allocate another GPU bank. A canceled
+      // iterator and a discarded ticket must both allow a subsequent bank.
+      const canceledPack=runtime.prepare(hybridBank);canceledPack.next();canceledPack.return();
+      const abandoned=finish(runtime.prepare(hybridBank));
+      const abandonedResult=runtime.discardPrepared(abandoned);
+      const stagedBefore=runtime.stats();
+      const ticket=finish(runtime.prepare(hybridBank));
+      const stagedAfter=runtime.stats();
+      const forged=runtime.commitPrepared({bytes:ticket.bytes},options());
+      const busy=runtime.commit(fallback,options());
+      const upgraded=runtime.commitPrepared(ticket,options());
+      const stagedAgain=runtime.commitPrepared(ticket,options());
+      const stagedContract={abandonedResult,stagedBefore,stagedAfter,forged,busy,stagedAgain};
       if(!upgraded.accepted)throw Error('hybrid exchange commit: '+JSON.stringify(upgraded));
       const after=runtime.stats();
       const pose=poses[0],cam=camera(pose.eye,pose.target,canvas.width,canvas.height);
@@ -287,7 +299,7 @@ try{
       const flight={firstRequest,replacement,frames,missing,finished,driverStats,driverGpu,staleRequest,canceled,staleFlight,
         drawCpuP95:drawTimes[Math.floor((drawTimes.length-1)*.95)]};
       driver.dispose();
-      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,stateRestored,flight,
+      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,stateRestored,flight,stagedContract,
         directParity:first.pixels.every((n,i)=>n===directFirst[i]),excludedParity:excludedFrame.pixels.every((n,i)=>n===directExcluded[i]),
         first:first.info,excluded:excludedFrame.info,restored,disposed:runtime.stats(),capacity:X.VEILREACH_FIXED_VOLUME_CAPACITY,limit:X.VEILREACH_FIXED_GPU_BYTES};
       // Recreate standalone screenshot resources outside the exchange test.
@@ -327,9 +339,14 @@ try{
     assert.equal(e.rolled.reason,'rolled-back');assert.ok(e.same);assert.ok(e.stateRestored&&e.directParity&&e.excludedParity);assert.equal(e.restored.rollbacks,1);
     assert.equal(e.staleDraw.drawn,false);assert.equal(e.disposed.allocatedBytes,0);
     assert.ok(e.restored.peakCpu<=2097152);
+    const st=e.stagedContract;assert.ok(st.abandonedResult);
+    assert.equal(st.stagedBefore.updates,st.stagedAfter.updates);
+    assert.equal(st.stagedBefore.allocatedBytes,st.stagedAfter.allocatedBytes);
+    assert.equal(st.forged.reason,'not-prepared');assert.equal(st.busy.reason,'preparation-busy');assert.equal(st.stagedAgain.reason,'not-prepared');
+    assert.ok(st.stagedAfter.peakCpu<=2097152);
     const f=e.flight;assert.ok(f.firstRequest.accepted&&f.replacement.accepted&&f.finished?.accepted);
     assert.equal(f.missing,0);assert.ok(f.frames>1&&f.driverStats.completed===1&&f.driverStats.canceled===1);
-    assert.equal(f.driverStats.last.owners,32);assert.equal(f.driverGpu.allocatedBytes,e.limit);
+    assert.equal(f.driverStats.last.owners,32);assert.ok(f.driverGpu.preparedCount>=3);assert.equal(f.driverGpu.allocatedBytes,e.limit);
     assert.equal(f.canceled.reason,'stale');assert.equal(f.staleFlight.drawn,false);
     assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
   assert.deepEqual(report.disposed,{count:0,bytes:0,triangleVertices:0});
