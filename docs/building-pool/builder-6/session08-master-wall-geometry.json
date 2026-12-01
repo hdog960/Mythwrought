@@ -1,0 +1,82 @@
+{
+  "parent": "1613e8aa90c159d9b3a1464155dfbcdd9cb55224",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "previousLedgerBlob": "c620169e2aa852528f4d00eb1595ee58b6ff9892",
+  "sourceBlobs": {
+    "src/building-pool/master-builder/session54-city-walls.mjs": "0dd636a6f8af370efa5645c345659c09a303d71e",
+    "src/building-pool/master-builder/session57-city-walls.mjs": "1bffc53c2186589c7de2cf6fabfeaf10295f41ab",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "execution": "Actual transformed V8 original Master compiler and original protected contract; compact noncryptographic fingerprint, no effective overlay or physical producer credit",
+  "updates": [
+    {
+      "id": "r3:city-wall:desert:medium:1",
+      "title": "Ambercourt Caravan Provision Wall",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session54-city-walls.mjs",
+        "blob": "0dd636a6f8af370efa5645c345659c09a303d71e"
+      },
+      "placements": 153532,
+      "modules": 16,
+      "fingerprintLength": 1710180,
+      "fingerprintFNV32": "465dd396"
+    },
+    {
+      "id": "r3:city-wall:mountain:medium:2",
+      "title": "Ironridge Highpass Supply Bastion",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session57-city-walls.mjs",
+        "blob": "1bffc53c2186589c7de2cf6fabfeaf10295f41ab"
+      },
+      "placements": 322929,
+      "modules": 18,
+      "fingerprintLength": 3732941,
+      "fingerprintFNV32": "c54b3400"
+    }
+  ],
+  "remaining": [
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    }
+  ],
+  "counts": {
+    "unreconciled": 200,
+    "provisional": 77,
+    "protected-historical": 100,
+    "protected-reservation": 7
+  }
+}

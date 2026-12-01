@@ -4247,10 +4247,15 @@
       "biome": "desert",
       "size": "medium",
       "variant": 1,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r3:city-wall:desert:medium:1",
+      "title": "Ambercourt Caravan Provision Wall",
+      "status": "provisional",
+      "openWork": "S08 exact Master S58 original geometry and protected contract validation; effective overlays and standalone physical/final qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session54-city-walls.mjs",
+        "blob": "0dd636a6f8af370efa5645c345659c09a303d71e"
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -4280,10 +4285,15 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r3:city-wall:mountain:medium:2",
+      "title": "Ironridge Highpass Supply Bastion",
+      "status": "provisional",
+      "openWork": "S08 exact Master S58 original geometry and protected contract validation; effective overlays and standalone physical/final qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session57-city-walls.mjs",
+        "blob": "1bffc53c2186589c7de2cf6fabfeaf10295f41ab"
+      }
     },
     {
       "lane": "roadmap-3b",
@@ -5656,10 +5666,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "d82618a820e7a2adaeea351702499ad5ca83cc32",
+  "lastReconciled": "1613e8aa90c159d9b3a1464155dfbcdd9cb55224",
   "statusCounts": {
-    "unreconciled": 202,
-    "provisional": 75,
+    "unreconciled": 200,
+    "provisional": 77,
     "protected-historical": 100,
     "protected-reservation": 7
   }
