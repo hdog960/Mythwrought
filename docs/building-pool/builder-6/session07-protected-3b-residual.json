@@ -1,0 +1,142 @@
+{
+  "parent": "15f95847fdc66620ff4b788fca13445b85ef6d9e",
+  "previousLedgerBlob": "24431207e726cdf5f885ba48aa37e37e29f06f7b",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "rosterBlob": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+  "updates": [
+    {
+      "id": "r3:barracks:desert:small:2",
+      "title": "Suncut asymmetric caravan barracks with paired open shade courts",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+        "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686"
+      },
+      "proof": "literal plans + assertSlot('barracks',p.biome,'small',2)"
+    },
+    {
+      "id": "r3:lumberyard:desert:large:4",
+      "title": "Dune caravanserai with twin hardwood courtyards and separated north and south cutting halls",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+        "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+      },
+      "proof": "literal plans + assertSlot(p.type,p.biome,p.size,4)"
+    },
+    {
+      "id": "r3:lumberyard:snow:medium:4",
+      "title": "Glacier saw cathedral with south avalanche quay and staggered east sled gantry",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+        "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+      },
+      "proof": "literal plans + assertSlot(p.type,p.biome,p.size,4)"
+    },
+    {
+      "id": "r3:lumberyard:enchanted-forest:small:4",
+      "title": "Four-wing moonroot craft pier with separate livingwood and spore-curing sheds",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+        "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30"
+      },
+      "proof": "literal plans + assertSlot(p.type,p.biome,p.size,4)"
+    },
+    {
+      "id": "r3:mill:desert:medium:1",
+      "title": null,
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+        "blob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743"
+      },
+      "proof": "builders map mill:desert:medium → desertMediumMill → studio('mill','desert','medium',...) + assertSlot(type,biome,size,1)"
+    },
+    {
+      "id": "r3:watchtower:desert:medium:1",
+      "title": null,
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+        "blob": "2d4e1c7161072717009023cda132208bc9ea2234"
+      },
+      "proof": "createLegacyWatchtowerPool enumerates BIOMES × SIZES; blank('watchtower',biome,size) and slotId(type,biome,size,1)"
+    },
+    {
+      "id": "r3:watchtower:mountain:large:1",
+      "title": null,
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+        "blob": "2d4e1c7161072717009023cda132208bc9ea2234"
+      },
+      "proof": "createLegacyWatchtowerPool enumerates BIOMES × SIZES; blank('watchtower',biome,size) and slotId(type,biome,size,1)"
+    }
+  ],
+  "counts": {
+    "unreconciled": 204,
+    "provisional": 73,
+    "protected-historical": 100,
+    "protected-reservation": 7
+  },
+  "remaining": [
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "canonicalId": null,
+      "title": null,
+      "status": "unreconciled",
+      "openWork": "authenticate original/effective source and reservation before classification"
+    }
+  ],
+  "scope": "Protected exact source identity only; no geometry or effective successor credit; remaining wall rows not classified vacant."
+}
