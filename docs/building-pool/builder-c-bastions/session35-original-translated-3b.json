@@ -1,0 +1,1363 @@
+{
+  "parent": "052836b01a63f09b4ed395adb8a6a419afececa5",
+  "masterHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Original unscaled translation-to-origin normalized eight-way D4 on actual 3B foundation cells; both directions, not arbitrary sliding translation; distinct from 24x24 normalized comparison.",
+  "execution": "Actual source prefix through original foundation/floor insertion; exact cached original D4, one direct parity. No full validator/native ESM.",
+  "comparatorSource": "function normalized(points){\n const minX=Math.min(...points.map(x=>x[0])),minZ=Math.min(...points.map(x=>x[1]));\n return new Set(points.map(([x,z])=>(x-minX)+','+(z-minZ)));\n}\nfunction d4IoU(a,b){\n const B=normalized(b);let maximum=0;\n for(let mirror=0;mirror<2;mirror++)for(let rotation=0;rotation<4;rotation++){\n  const A=normalized(a.map(([xx,zz])=>{\n   let x=mirror?-xx:xx,z=zz;\n   for(let n=0;n<rotation;n++){const previous=x;x=-z;z=previous;}\n   return [x,z];\n  }));\n  let same=0;for(const p of A)if(B.has(p))same++;\n  maximum=Math.max(maximum,same/(A.size+B.size-same));\n }\n return maximum;\n}\n",
+  "candidates": [
+    {
+      "id": "r3:city-wall:enchanted-forest:large:2",
+      "foundations": 17581
+    },
+    {
+      "id": "r3:city-wall:temperate:large:1",
+      "foundations": 18358
+    },
+    {
+      "id": "r3:city-wall:snow:large:3",
+      "foundations": 17722
+    },
+    {
+      "id": "r3:city-wall:mountain:large:1",
+      "foundations": 18190
+    }
+  ],
+  "predecessors": [
+    {
+      "id": "r3:city-wall:snow:small:1",
+      "foundations": 2604,
+      "session": 50
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:small:1",
+      "foundations": 3392,
+      "session": 50
+    },
+    {
+      "id": "r3:city-wall:mountain:small:1",
+      "foundations": 2764,
+      "session": 50
+    },
+    {
+      "id": "r3:city-wall:temperate:small:2",
+      "foundations": 3060,
+      "session": 51
+    },
+    {
+      "id": "r3:city-wall:desert:small:2",
+      "foundations": 3148,
+      "session": 51
+    },
+    {
+      "id": "r3:city-wall:snow:small:2",
+      "foundations": 3476,
+      "session": 51
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:small:2",
+      "foundations": 3760,
+      "session": 52
+    },
+    {
+      "id": "r3:city-wall:mountain:small:2",
+      "foundations": 3408,
+      "session": 52
+    },
+    {
+      "id": "r3:city-wall:temperate:small:3",
+      "foundations": 4382,
+      "session": 52
+    },
+    {
+      "id": "r3:city-wall:desert:small:3",
+      "foundations": 4625,
+      "session": 53
+    },
+    {
+      "id": "r3:city-wall:snow:small:3",
+      "foundations": 4447,
+      "session": 53
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:small:3",
+      "foundations": 4890,
+      "session": 53
+    },
+    {
+      "id": "r3:city-wall:mountain:small:3",
+      "foundations": 5410,
+      "session": 54
+    },
+    {
+      "id": "r3:city-wall:temperate:medium:1",
+      "foundations": 7150,
+      "session": 54
+    },
+    {
+      "id": "r3:city-wall:desert:medium:1",
+      "foundations": 7874,
+      "session": 54
+    },
+    {
+      "id": "r3:city-wall:snow:medium:1",
+      "foundations": 8089,
+      "session": 55
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:medium:1",
+      "foundations": 9293,
+      "session": 55
+    },
+    {
+      "id": "r3:city-wall:mountain:medium:1",
+      "foundations": 10125,
+      "session": 55
+    },
+    {
+      "id": "r3:city-wall:temperate:medium:2",
+      "foundations": 9731,
+      "session": 56
+    },
+    {
+      "id": "r3:city-wall:desert:medium:2",
+      "foundations": 11099,
+      "session": 56
+    },
+    {
+      "id": "r3:city-wall:snow:medium:2",
+      "foundations": 11313,
+      "session": 56
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:medium:2",
+      "foundations": 12046,
+      "session": 57
+    },
+    {
+      "id": "r3:city-wall:mountain:medium:2",
+      "foundations": 12648,
+      "session": 57
+    },
+    {
+      "id": "r3:city-wall:temperate:medium:3",
+      "foundations": 14505,
+      "session": 57
+    }
+  ],
+  "comparisons": 192,
+  "result": [
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:snow:small:1",
+      "masterSession": 50,
+      "score": 0.05752606486090009
+    },
+    {
+      "a": "r3:city-wall:snow:small:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 50,
+      "score": 0.05863533854303246
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:enchanted-forest:small:1",
+      "masterSession": 50,
+      "score": 0.06977811782708493
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 50,
+      "score": 0.0637553256238588
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:mountain:small:1",
+      "masterSession": 50,
+      "score": 0.06306824119552722
+    },
+    {
+      "a": "r3:city-wall:mountain:small:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 50,
+      "score": 0.049847773362918624
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:temperate:small:2",
+      "masterSession": 51,
+      "score": 0.05834999743629185
+    },
+    {
+      "a": "r3:city-wall:temperate:small:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 51,
+      "score": 0.06085213547823405
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:desert:small:2",
+      "masterSession": 51,
+      "score": 0.07398580384436039
+    },
+    {
+      "a": "r3:city-wall:desert:small:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 51,
+      "score": 0.08093028106586014
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:snow:small:2",
+      "masterSession": 51,
+      "score": 0.0767539374105134
+    },
+    {
+      "a": "r3:city-wall:snow:small:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 51,
+      "score": 0.07067676819036965
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:enchanted-forest:small:2",
+      "masterSession": 52,
+      "score": 0.0778827213495631
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 52,
+      "score": 0.0778827213495631
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:mountain:small:2",
+      "masterSession": 52,
+      "score": 0.05647556249056224
+    },
+    {
+      "a": "r3:city-wall:mountain:small:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 52,
+      "score": 0.05647556249056224
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:temperate:small:3",
+      "masterSession": 52,
+      "score": 0.08593325092707045
+    },
+    {
+      "a": "r3:city-wall:temperate:small:3",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 52,
+      "score": 0.08593325092707045
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:desert:small:3",
+      "masterSession": 53,
+      "score": 0.10241771334955072
+    },
+    {
+      "a": "r3:city-wall:desert:small:3",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 53,
+      "score": 0.10241771334955072
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:snow:small:3",
+      "masterSession": 53,
+      "score": 0.09054903708104362
+    },
+    {
+      "a": "r3:city-wall:snow:small:3",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 53,
+      "score": 0.09054903708104362
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:enchanted-forest:small:3",
+      "masterSession": 53,
+      "score": 0.09694898706370515
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:3",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 53,
+      "score": 0.09941777973482069
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:mountain:small:3",
+      "masterSession": 54,
+      "score": 0.08709631661071446
+    },
+    {
+      "a": "r3:city-wall:mountain:small:3",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 54,
+      "score": 0.08576151121605667
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:temperate:medium:1",
+      "masterSession": 54,
+      "score": 0.11090647740544425
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 54,
+      "score": 0.11090647740544425
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:desert:medium:1",
+      "masterSession": 54,
+      "score": 0.11152351425701934
+    },
+    {
+      "a": "r3:city-wall:desert:medium:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 54,
+      "score": 0.11152351425701934
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:snow:medium:1",
+      "masterSession": 55,
+      "score": 0.12964266854427037
+    },
+    {
+      "a": "r3:city-wall:snow:medium:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 55,
+      "score": 0.13568995266115116
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:enchanted-forest:medium:1",
+      "masterSession": 55,
+      "score": 0.1163544219665185
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 55,
+      "score": 0.10711048858861333
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:mountain:medium:1",
+      "masterSession": 55,
+      "score": 0.135631430093864
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:1",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 55,
+      "score": 0.135631430093864
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:temperate:medium:2",
+      "masterSession": 56,
+      "score": 0.1692781916259954
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 56,
+      "score": 0.1387116948092558
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:desert:medium:2",
+      "masterSession": 56,
+      "score": 0.14968331596247894
+    },
+    {
+      "a": "r3:city-wall:desert:medium:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 56,
+      "score": 0.14968331596247894
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:snow:medium:2",
+      "masterSession": 56,
+      "score": 0.1625492878409914
+    },
+    {
+      "a": "r3:city-wall:snow:medium:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 56,
+      "score": 0.1360830417174537
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:enchanted-forest:medium:2",
+      "masterSession": 57,
+      "score": 0.1427083735102403
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 57,
+      "score": 0.13726920271774595
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:mountain:medium:2",
+      "masterSession": 57,
+      "score": 0.19975392919511034
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:2",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 57,
+      "score": 0.19975392919511034
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:large:2",
+      "b": "r3:city-wall:temperate:medium:3",
+      "masterSession": 57,
+      "score": 0.16152620909354184
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:3",
+      "b": "r3:city-wall:enchanted-forest:large:2",
+      "masterSession": 57,
+      "score": 0.16152620909354184
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:snow:small:1",
+      "masterSession": 50,
+      "score": 0.057191849909219286
+    },
+    {
+      "a": "r3:city-wall:snow:small:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 50,
+      "score": 0.05772530023211222
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:enchanted-forest:small:1",
+      "masterSession": 50,
+      "score": 0.0841932107073426
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 50,
+      "score": 0.06144160851105363
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:mountain:small:1",
+      "masterSession": 50,
+      "score": 0.05800440793428171
+    },
+    {
+      "a": "r3:city-wall:mountain:small:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 50,
+      "score": 0.049905557212446564
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:temperate:small:2",
+      "masterSession": 51,
+      "score": 0.062717078495584
+    },
+    {
+      "a": "r3:city-wall:temperate:small:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 51,
+      "score": 0.05471019845373516
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:desert:small:2",
+      "masterSession": 51,
+      "score": 0.07578410284628083
+    },
+    {
+      "a": "r3:city-wall:desert:small:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 51,
+      "score": 0.07831929402326514
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:snow:small:2",
+      "masterSession": 51,
+      "score": 0.07029411764705883
+    },
+    {
+      "a": "r3:city-wall:snow:small:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 51,
+      "score": 0.07652105315057686
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:enchanted-forest:small:2",
+      "masterSession": 52,
+      "score": 0.07924270518200449
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 52,
+      "score": 0.07698300628134587
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:mountain:small:2",
+      "masterSession": 52,
+      "score": 0.059378954541029885
+    },
+    {
+      "a": "r3:city-wall:mountain:small:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 52,
+      "score": 0.06191149924379177
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:temperate:small:3",
+      "masterSession": 52,
+      "score": 0.08663449132699383
+    },
+    {
+      "a": "r3:city-wall:temperate:small:3",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 52,
+      "score": 0.08663449132699383
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:desert:small:3",
+      "masterSession": 53,
+      "score": 0.09099971518086016
+    },
+    {
+      "a": "r3:city-wall:desert:small:3",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 53,
+      "score": 0.09099971518086016
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:snow:small:3",
+      "masterSession": 53,
+      "score": 0.0758597914799264
+    },
+    {
+      "a": "r3:city-wall:snow:small:3",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 53,
+      "score": 0.0758597914799264
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:enchanted-forest:small:3",
+      "masterSession": 53,
+      "score": 0.08574631048010461
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:3",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 53,
+      "score": 0.09629350183910214
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:mountain:small:3",
+      "masterSession": 54,
+      "score": 0.09227941176470589
+    },
+    {
+      "a": "r3:city-wall:mountain:small:3",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 54,
+      "score": 0.09227941176470589
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:temperate:medium:1",
+      "masterSession": 54,
+      "score": 0.1261312966314953
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 54,
+      "score": 0.1261312966314953
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:desert:medium:1",
+      "masterSession": 54,
+      "score": 0.10795742524075012
+    },
+    {
+      "a": "r3:city-wall:desert:medium:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 54,
+      "score": 0.10795742524075012
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:snow:medium:1",
+      "masterSession": 55,
+      "score": 0.12794813835458693
+    },
+    {
+      "a": "r3:city-wall:snow:medium:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 55,
+      "score": 0.1306002051983584
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:enchanted-forest:medium:1",
+      "masterSession": 55,
+      "score": 0.11150862242231781
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 55,
+      "score": 0.11491472118059756
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:mountain:medium:1",
+      "masterSession": 55,
+      "score": 0.14656629900974158
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:1",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 55,
+      "score": 0.14656629900974158
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:temperate:medium:2",
+      "masterSession": 56,
+      "score": 0.15535538005923
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 56,
+      "score": 0.14963369213768266
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:desert:medium:2",
+      "masterSession": 56,
+      "score": 0.170647379088344
+    },
+    {
+      "a": "r3:city-wall:desert:medium:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 56,
+      "score": 0.170647379088344
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:snow:medium:2",
+      "masterSession": 56,
+      "score": 0.15698966660167674
+    },
+    {
+      "a": "r3:city-wall:snow:medium:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 56,
+      "score": 0.15698966660167674
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:enchanted-forest:medium:2",
+      "masterSession": 57,
+      "score": 0.14610977080820264
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 57,
+      "score": 0.14610977080820264
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:mountain:medium:2",
+      "masterSession": 57,
+      "score": 0.20057306590257878
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:2",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 57,
+      "score": 0.20057306590257878
+    },
+    {
+      "a": "r3:city-wall:temperate:large:1",
+      "b": "r3:city-wall:temperate:medium:3",
+      "masterSession": 57,
+      "score": 0.19047274044557144
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:3",
+      "b": "r3:city-wall:temperate:large:1",
+      "masterSession": 57,
+      "score": 0.19523549736315693
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:snow:small:1",
+      "masterSession": 50,
+      "score": 0.06642182581322141
+    },
+    {
+      "a": "r3:city-wall:snow:small:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 50,
+      "score": 0.057324178110694964
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:enchanted-forest:small:1",
+      "masterSession": 50,
+      "score": 0.07058107696988135
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 50,
+      "score": 0.058823529411764705
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:mountain:small:1",
+      "masterSession": 50,
+      "score": 0.06090108751941999
+    },
+    {
+      "a": "r3:city-wall:mountain:small:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 50,
+      "score": 0.04948770491803279
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:temperate:small:2",
+      "masterSession": 51,
+      "score": 0.06749537702897061
+    },
+    {
+      "a": "r3:city-wall:temperate:small:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 51,
+      "score": 0.0628548048892753
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:desert:small:2",
+      "masterSession": 51,
+      "score": 0.07821864021492043
+    },
+    {
+      "a": "r3:city-wall:desert:small:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 51,
+      "score": 0.08291822332918224
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:snow:small:2",
+      "masterSession": 51,
+      "score": 0.08363153051835191
+    },
+    {
+      "a": "r3:city-wall:snow:small:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 51,
+      "score": 0.06898638426626323
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:enchanted-forest:small:2",
+      "masterSession": 52,
+      "score": 0.08341738955013113
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 52,
+      "score": 0.0757135703555333
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:mountain:small:2",
+      "masterSession": 52,
+      "score": 0.06512753301744127
+    },
+    {
+      "a": "r3:city-wall:mountain:small:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 52,
+      "score": 0.05333998005982054
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:temperate:small:3",
+      "masterSession": 52,
+      "score": 0.08758118480614052
+    },
+    {
+      "a": "r3:city-wall:temperate:small:3",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 52,
+      "score": 0.08758118480614052
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:desert:small:3",
+      "masterSession": 53,
+      "score": 0.10273871206513693
+    },
+    {
+      "a": "r3:city-wall:desert:small:3",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 53,
+      "score": 0.10273871206513693
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:snow:small:3",
+      "masterSession": 53,
+      "score": 0.08273504273504273
+    },
+    {
+      "a": "r3:city-wall:snow:small:3",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 53,
+      "score": 0.08273504273504273
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:enchanted-forest:small:3",
+      "masterSession": 53,
+      "score": 0.09617994958309095
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:3",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 53,
+      "score": 0.10984588200647885
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:mountain:small:3",
+      "masterSession": 54,
+      "score": 0.10000475533786675
+    },
+    {
+      "a": "r3:city-wall:mountain:small:3",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 54,
+      "score": 0.08590742653271993
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:temperate:medium:1",
+      "masterSession": 54,
+      "score": 0.14765596160945
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 54,
+      "score": 0.1087237551820978
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:desert:medium:1",
+      "masterSession": 54,
+      "score": 0.12061643535747121
+    },
+    {
+      "a": "r3:city-wall:desert:medium:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 54,
+      "score": 0.12204103103629668
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:snow:medium:1",
+      "masterSession": 55,
+      "score": 0.12392771608970173
+    },
+    {
+      "a": "r3:city-wall:snow:medium:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 55,
+      "score": 0.13945788451350874
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:enchanted-forest:medium:1",
+      "masterSession": 55,
+      "score": 0.13227712812775053
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 55,
+      "score": 0.11844829013827937
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:mountain:medium:1",
+      "masterSession": 55,
+      "score": 0.13819177634267965
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:1",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 55,
+      "score": 0.13084263959390863
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:temperate:medium:2",
+      "masterSession": 56,
+      "score": 0.1566950366562737
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 56,
+      "score": 0.1578658793757908
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:desert:medium:2",
+      "masterSession": 56,
+      "score": 0.14119976242328253
+    },
+    {
+      "a": "r3:city-wall:desert:medium:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 56,
+      "score": 0.1415161596958175
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:snow:medium:2",
+      "masterSession": 56,
+      "score": 0.16010068723030207
+    },
+    {
+      "a": "r3:city-wall:snow:medium:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 56,
+      "score": 0.16010068723030207
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:enchanted-forest:medium:2",
+      "masterSession": 57,
+      "score": 0.1442629252354411
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 57,
+      "score": 0.12804577664936148
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:mountain:medium:2",
+      "masterSession": 57,
+      "score": 0.1779993018114115
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:2",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 57,
+      "score": 0.171139904365263
+    },
+    {
+      "a": "r3:city-wall:snow:large:3",
+      "b": "r3:city-wall:temperate:medium:3",
+      "masterSession": 57,
+      "score": 0.2156544700113165
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:3",
+      "b": "r3:city-wall:snow:large:3",
+      "masterSession": 57,
+      "score": 0.2156544700113165
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:snow:small:1",
+      "masterSession": 50,
+      "score": 0.05778817784108251
+    },
+    {
+      "a": "r3:city-wall:snow:small:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 50,
+      "score": 0.05286075949367089
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:enchanted-forest:small:1",
+      "masterSession": 50,
+      "score": 0.062420005907256076
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 50,
+      "score": 0.056956755962583865
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:mountain:small:1",
+      "masterSession": 50,
+      "score": 0.05774861181221605
+    },
+    {
+      "a": "r3:city-wall:mountain:small:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 50,
+      "score": 0.05774861181221605
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:temperate:small:2",
+      "masterSession": 51,
+      "score": 0.05010871713777426
+    },
+    {
+      "a": "r3:city-wall:temperate:small:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 51,
+      "score": 0.05057596282197063
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:desert:small:2",
+      "masterSession": 51,
+      "score": 0.07528724047571055
+    },
+    {
+      "a": "r3:city-wall:desert:small:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 51,
+      "score": 0.07102344024494303
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:snow:small:2",
+      "masterSession": 51,
+      "score": 0.06419765214401493
+    },
+    {
+      "a": "r3:city-wall:snow:small:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 51,
+      "score": 0.06419765214401493
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:enchanted-forest:small:2",
+      "masterSession": 52,
+      "score": 0.07319219674375398
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 52,
+      "score": 0.06522372124623896
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:mountain:small:2",
+      "masterSession": 52,
+      "score": 0.0490067511778134
+    },
+    {
+      "a": "r3:city-wall:mountain:small:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 52,
+      "score": 0.0490067511778134
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:temperate:small:3",
+      "masterSession": 52,
+      "score": 0.08036184367970134
+    },
+    {
+      "a": "r3:city-wall:temperate:small:3",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 52,
+      "score": 0.08036184367970134
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:desert:small:3",
+      "masterSession": 53,
+      "score": 0.09555822328931572
+    },
+    {
+      "a": "r3:city-wall:desert:small:3",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 53,
+      "score": 0.09555822328931572
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:snow:small:3",
+      "masterSession": 53,
+      "score": 0.08098944654027983
+    },
+    {
+      "a": "r3:city-wall:snow:small:3",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 53,
+      "score": 0.08098944654027983
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:enchanted-forest:small:3",
+      "masterSession": 53,
+      "score": 0.09130455340678047
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:small:3",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 53,
+      "score": 0.09130455340678047
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:mountain:small:3",
+      "masterSession": 54,
+      "score": 0.08445914897527801
+    },
+    {
+      "a": "r3:city-wall:mountain:small:3",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 54,
+      "score": 0.08445914897527801
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:temperate:medium:1",
+      "masterSession": 54,
+      "score": 0.1194557342286623
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 54,
+      "score": 0.1194557342286623
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:desert:medium:1",
+      "masterSession": 54,
+      "score": 0.11451295646968272
+    },
+    {
+      "a": "r3:city-wall:desert:medium:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 54,
+      "score": 0.11451295646968272
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:snow:medium:1",
+      "masterSession": 55,
+      "score": 0.13120399466230467
+    },
+    {
+      "a": "r3:city-wall:snow:medium:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 55,
+      "score": 0.12853216524950614
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:enchanted-forest:medium:1",
+      "masterSession": 55,
+      "score": 0.12713775991469467
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 55,
+      "score": 0.12713775991469467
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:mountain:medium:1",
+      "masterSession": 55,
+      "score": 0.13605360295297705
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:1",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 55,
+      "score": 0.13605360295297705
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:temperate:medium:2",
+      "masterSession": 56,
+      "score": 0.15266482268917972
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 56,
+      "score": 0.1295816813658063
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:desert:medium:2",
+      "masterSession": 56,
+      "score": 0.14840809284818068
+    },
+    {
+      "a": "r3:city-wall:desert:medium:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 56,
+      "score": 0.14840809284818068
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:snow:medium:2",
+      "masterSession": 56,
+      "score": 0.1439261757977589
+    },
+    {
+      "a": "r3:city-wall:snow:medium:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 56,
+      "score": 0.18234280447240814
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:enchanted-forest:medium:2",
+      "masterSession": 57,
+      "score": 0.15532459592678918
+    },
+    {
+      "a": "r3:city-wall:enchanted-forest:medium:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 57,
+      "score": 0.15532459592678918
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:mountain:medium:2",
+      "masterSession": 57,
+      "score": 0.16290821328908667
+    },
+    {
+      "a": "r3:city-wall:mountain:medium:2",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 57,
+      "score": 0.16290821328908667
+    },
+    {
+      "a": "r3:city-wall:mountain:large:1",
+      "b": "r3:city-wall:temperate:medium:3",
+      "masterSession": 57,
+      "score": 0.17485357001688887
+    },
+    {
+      "a": "r3:city-wall:temperate:medium:3",
+      "b": "r3:city-wall:mountain:large:1",
+      "masterSession": 57,
+      "score": 0.17485357001688887
+    }
+  ],
+  "maximum": 0.2156544700113165,
+  "threshold": 0.89,
+  "failures": [],
+  "sourcePaths": [
+    {
+      "ref": "052836b01a63f09b4ed395adb8a6a419afececa5",
+      "path": "src/building-pool/roadmap-3b/roster.mjs"
+    },
+    {
+      "ref": "052836b01a63f09b4ed395adb8a6a419afececa5",
+      "path": "src/building-pool/roadmap-3b/assets.mjs"
+    },
+    {
+      "ref": "052836b01a63f09b4ed395adb8a6a419afececa5",
+      "path": "src/building-pool/builder-c-bastions/session1-city-wall.mjs"
+    },
+    {
+      "ref": "052836b01a63f09b4ed395adb8a6a419afececa5",
+      "path": "src/building-pool/builder-c-bastions/session2-city-walls.mjs"
+    },
+    {
+      "ref": "052836b01a63f09b4ed395adb8a6a419afececa5",
+      "path": "src/building-pool/builder-c-bastions/session3-city-wall.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session50-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session51-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session52-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session53-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session54-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session55-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session56-city-walls.mjs"
+    },
+    {
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session57-city-walls.mjs"
+    },
+    {
+      "ref": "052836b01a63f09b4ed395adb8a6a419afececa5",
+      "path": "docs/building-pool/builder-c-bastions/session34-original-translated-3b.json"
+    }
+  ]
+}
