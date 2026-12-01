@@ -1,0 +1,59 @@
+{
+  "parent": "6ad07537235a40f6d6ea0a3126696d5cd5b8d350",
+  "scope": "S36 corrected semantic versions actual Pack4/5 separate producer scopes, default preview orientation, no combined fixture/solid/door sweep or native run",
+  "execution": "Actual GitHub source V8 import/export transform",
+  "results": [
+    {
+      "pack": 5,
+      "assertions": 178,
+      "result": [
+        {
+          "id": "r2:pet-shop:desert:large:04",
+          "fixtures": 3,
+          "colliderProbes": 78,
+          "snapshots": 1
+        },
+        {
+          "id": "r2:potion-shop:snow:small:05",
+          "fixtures": 3,
+          "colliderProbes": 78,
+          "snapshots": 1
+        }
+      ]
+    },
+    {
+      "pack": 4,
+      "assertions": 2,
+      "result": [
+        {
+          "id": "r2:pet-shop:desert:large:04",
+          "mounts": 73,
+          "boxes": 568,
+          "orientationReview": 15
+        },
+        {
+          "id": "r2:potion-shop:snow:small:05",
+          "mounts": 35,
+          "boxes": 298,
+          "orientationReview": 9
+        }
+      ]
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session36-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session36-semantic-successor.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "tests/builder-c-bastions-session36-pack5.test.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "tests/builder-c-bastions-session36-pack4.test.mjs"
+  ]
+}
