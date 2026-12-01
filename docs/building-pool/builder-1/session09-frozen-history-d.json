@@ -1,0 +1,377 @@
+{
+  "session": 9,
+  "base": "a5a5938f4cf281f0c17d0836619339b865299e68",
+  "frozenSource": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "pins": {
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "src/building-pool/roadmap-b/wave9-community-b1.mjs": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+    "src/building-pool/roadmap-b/wave10-community-b1.mjs": "e9757fbb44c063089c70782a5d01687d5442e489",
+    "src/building-pool/roadmap-b/wave11-community-b1.mjs": "7fd3168479e8231422343c1107c31bb217b82a50",
+    "src/building-pool/roadmap-b/wave12-community-b1.mjs": "fd20a303880296e6ac4c1489a92a415fd031290c",
+    "src/building-pool/roadmap-b/wave13-community-b1.mjs": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+    "src/building-pool/roadmap-b/wave14-community-b1.mjs": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+    "src/building-pool/roadmap-b/wave15-community-b1.mjs": "60da76f1f2cfb2b389370dccc709d2cac537efaf",
+    "src/building-pool/builder-1/session07-services.mjs": "3210344259faa86ee628e128bebb22d66d43d8eb",
+    "src/building-pool/builder-1/session08-services.mjs": "985c998fb3ef42f5e7dcaa0eafa5ec9f62363a43",
+    "src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "src/building-pool/builder-1/session08-cragroot-semantic.mjs": "826da53fe62bd77f0ddcd834985e5d5074db8c36"
+  },
+  "scope": "Exact staged waves 9–15; S07/S08 farm/greenhouse originals only.",
+  "strictThreshold": 0.85,
+  "summary": [
+    {
+      "id": "r1:farm-barn:temperate:large:003",
+      "metrics": 10,
+      "pairs": 5,
+      "passed": 10,
+      "max": 0.4681165852936825
+    },
+    {
+      "id": "r1:greenhouse:mountain:large:003",
+      "metrics": 10,
+      "pairs": 5,
+      "passed": 10,
+      "max": 0.5227103499627699
+    },
+    {
+      "id": "r1:farm-barn:mountain:large:003",
+      "metrics": 10,
+      "pairs": 5,
+      "passed": 10,
+      "max": 0.4916175804259175
+    },
+    {
+      "id": "r1:greenhouse:temperate:large:003",
+      "metrics": 10,
+      "pairs": 5,
+      "passed": 10,
+      "max": 0.5091250213201433
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:mountain:medium:004",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.3214881946100644,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:mountain:medium:004",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.1276752349677273,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:snow:medium:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4559199813910212,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:snow:medium:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.13747595640094037,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4101953311100524,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.14218347315896254,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4220566318926975,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.13695413399992426,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4681165852936825,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:temperate:large:003",
+      "historical": "r1:farm-barn:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.15108438126480772,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:small:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.44978046103183317,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:small:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.1443661971830986,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.5227103499627699,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.17339371638833853,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.45031905195989064,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.15620047002240806,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:medium:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4454934093338083,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:medium:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.14118596208148446,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4219500852580995,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:mountain:large:003",
+      "historical": "r1:greenhouse:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.13431236356419923,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:mountain:medium:004",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.3087184373511196,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:mountain:medium:004",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.11228207859184931,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:snow:medium:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.3906424893664652,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:snow:medium:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.12130662297161583,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.3670856610800745,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.12456653662765496,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.44213244228432563,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.14146304273243623,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.4916175804259175,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:mountain:large:003",
+      "historical": "r1:farm-barn:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.14484537955594318,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:small:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.3864945840055312,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:small:004",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.12756510910173804,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.49531896364032224,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.15323456790123458,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.3929342492639843,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:mountain:small:004",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.1225453172205438,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:medium:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.5091250213201433,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:enchanted-forest:medium:004",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.15871116795247328,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "floor",
+      "score": 0.47674418604651164,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:temperate:large:003",
+      "historical": "r1:greenhouse:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "volume",
+      "score": 0.1518216381824222,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "limitations": "Current post-freeze descendants separate."
+}
