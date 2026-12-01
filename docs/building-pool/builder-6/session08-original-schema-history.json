@@ -1,0 +1,83 @@
+{
+  "parent": "29bf9d077e1137281b246feac8aeafc9e67d2c04",
+  "reservation": 7328915971,
+  "execution": "Actual transformed V8 frozen legacy and allocation contracts and original occupiedD4 predicate",
+  "sourceBlobs": {
+    "new": "d2987018d707611d5f48bd6f4cae1e44970a1829",
+    "prior": "560f19e5b407e3016ca8f428c73a7d7340df71dd",
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "occupiedD4": "819bfa7be5ff0cfef4510999dca03eb23c0e0187"
+  },
+  "schema": [
+    {
+      "id": "r1:farm-barn:temperate:medium:002",
+      "validation": true
+    },
+    {
+      "id": "r1:stable:temperate:small:003",
+      "validation": true
+    }
+  ],
+  "pool": {
+    "authored": 4,
+    "target": 885,
+    "remaining": 881,
+    "buckets": {
+      "bathhouse/temperate/small": 1,
+      "fishing-lodge/temperate/small": 1,
+      "farm-barn/temperate/medium": 1,
+      "stable/temperate/small": 1
+    }
+  },
+  "allocation": {
+    "authored": 4,
+    "target": 435,
+    "remaining": 431,
+    "buckets": {
+      "bathhouse/temperate/small": 1,
+      "fishing-lodge/temperate/small": 1,
+      "farm-barn/temperate/medium": 1,
+      "stable/temperate/small": 1
+    }
+  },
+  "hist": [
+    {
+      "a": "r1:bathhouse:temperate:small:003",
+      "b": "r1:fishing-lodge:temperate:small:003",
+      "score": 0.47608695652173916,
+      "pass": true
+    },
+    {
+      "a": "r1:bathhouse:temperate:small:003",
+      "b": "r1:farm-barn:temperate:medium:002",
+      "score": 0.26505891421649597,
+      "pass": true
+    },
+    {
+      "a": "r1:bathhouse:temperate:small:003",
+      "b": "r1:stable:temperate:small:003",
+      "score": 0.49261771747805266,
+      "pass": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:small:003",
+      "b": "r1:farm-barn:temperate:medium:002",
+      "score": 0.2865463682046597,
+      "pass": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:small:003",
+      "b": "r1:stable:temperate:small:003",
+      "score": 0.5058091286307054,
+      "pass": true
+    },
+    {
+      "a": "r1:farm-barn:temperate:medium:002",
+      "b": "r1:stable:temperate:small:003",
+      "score": 0.3043025676613463,
+      "pass": true
+    }
+  ],
+  "scope": "Four S06/S08 1B originals compared mutually; no protected/staged historical cohort credit."
+}
