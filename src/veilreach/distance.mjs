@@ -940,13 +940,15 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
 // Section-local shell: preserve the old one-cell boundary in all six
 // directions. Native occupancy is confined to one existing visual owner;
 // adjacent vertical owners never need to be rebuilt or allocated together.
-export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimit=36864){
+export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimit=36864,patch=null){
   const old=previous.find(r=>r.section===section);
   if(!old)return null;
   const x0=cx*16,z0=cz*16,{minY,maxY}=runtimeSectionBounds(section);
-  const lo=minY+1,hi=maxY,H=maxY-minY+1;
-  if(hi<=lo)return null;
-  const lower=[x0+1,lo,z0+1],upper=[x0+15,hi,z0+15];
+  const H=maxY-minY+1;
+  const lower=patch?.lo??[x0+1,minY+1,z0+1],upper=patch?.hi??[x0+15,maxY,z0+15];
+  if(lower.some((n,i)=>!Number.isInteger(n)||n>upper[i]-2)||upper.some(n=>!Number.isInteger(n))||
+    lower[0]<x0+1||upper[0]>x0+15||lower[1]<minY+1||upper[1]>maxY||lower[2]<z0+1||upper[2]>z0+15)return null;
+  const lo=lower[1],hi=upper[1];
   const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
   const idx=(x,y,z)=>((x-x0)*16+z-z0)*H+y-minY;
   const cells=new Uint16Array(256*H),styles=[null],events=Array.from({length:256},()=>[]);
@@ -1059,20 +1061,20 @@ export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimi
     }
   }
   if(!out.length||count()>vertexLimit)return null;
-  return {...veilreachCompactRow({...old,values:out}),nativeSectionShell:true};
+  return {...veilreachCompactRow({...old,values:out}),nativeSectionShell:true,...(patch?{nativeCliffPatch:{lo:[...lower],hi:[...upper]}}:{})};
 }
 
 // Measure actual vertical exposed faces inside the protected patch, not
 // merely the top/bottom heights. A coarse cliff can have acceptable height
 // statistics while placing a large vertical plane in the wrong location.
-export function veilreachCliffFidelity(terrain,row){
+export function veilreachCliffFidelity(terrain,row,patch=null){
   const {minY,maxY}=runtimeSectionBounds(row.section),x0=row.cx*16,z0=row.cz*16;
-  const lo=[x0+1,minY+1,z0+1],hi=[x0+15,maxY,z0+15];
+  const lo=patch?.lo??[x0+1,minY+1,z0+1],hi=patch?.hi??[x0+15,maxY,z0+15];
   const expected=new Set(),actual=new Map();
   const inside=p=>p.every((v,i)=>v>=lo[i]&&v<hi[i]);
   // Cache the exact unit occupancy once for the section interior.
-  const h=Math.max(0,hi[1]-lo[1]),cells=new Uint8Array(196*h);
-  const idx=(x,y,z)=>((x-lo[0])*14+z-lo[2])*h+y-lo[1];
+  const h=Math.max(0,hi[1]-lo[1]),depth=hi[2]-lo[2],width=hi[0]-lo[0],cells=new Uint8Array(width*depth*h);
+  const idx=(x,y,z)=>((x-lo[0])*depth+z-lo[2])*h+y-lo[1];
   for(let x=lo[0];x<hi[0];x++)for(let z=lo[2];z<hi[2];z++){
     const span=terrain.rockSpan(x,z);if(!span)continue;
     for(let y=Math.max(lo[1],span.minY);y<Math.min(hi[1],span.maxY+1);y++)
@@ -1115,6 +1117,31 @@ function hasCoarseCliff(row){
   }
   return false;
 }
+// A complete section can exceed the remaining atlas budget even when
+// its most visible cliff occupies a narrow band. Partition the section into
+// overlapping half-width native prisms; keep a six-sided original collar.
+// Choose a facing band using actual missing/phantom source faces, not the
+// area of the old coarse rectangle. This is a replacement, not an overlay.
+export function veilreachCliffPatch(terrain,row,focus){
+  const {minY,maxY}=runtimeSectionBounds(row.section),x=row.cx*16,z=row.cz*16;
+  const baseLo=[x+1,minY+1,z+1],baseHi=[x+15,maxY,z+15];
+  if(baseHi[1]-baseLo[1]<2)return null;
+  const dx=focus.x-(x+8),dz=focus.z-(z+8);
+  const axis=Math.abs(dx)>=Math.abs(dz)?0:2;
+  const sign=(axis===0?dx:dz)>=0?1:-1;
+  const choices=[];
+  // Face the approaching player, then compare with the central band.
+  // Each prism covers 8 of 14 horizontal cells along the view axis.
+  for(const start of [sign>0?6:0,3]){
+    const lo=baseLo.slice(),hi=baseHi.slice();
+    lo[axis]+=start;hi[axis]=lo[axis]+8;
+    const patch={lo,hi},fidelity=veilreachCliffFidelity(terrain,row,patch);
+    if(fidelity.native>0&&fidelity.error>0)choices.push({patch,error:fidelity.error});
+  }
+  choices.sort((a,b)=>b.error-a.error);
+  return choices[0]?.patch??null;
+}
+
 function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,delivery=null){
   if(!Number.isFinite(feet))return;
   const bundles=new Map();
@@ -1165,7 +1192,16 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
     if(available<6)continue;
     attempts++;stats.sectionShellAttempts=(stats.sectionShellAttempts??0)+1;
     const cliffBefore=delivery?veilreachCliffFidelity(terrain,old):null;
-    const next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available);
+    let next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available);
+    // One bounded fallback: build a smaller source-exact cliff prism only
+    // when the full section cannot fit. Never consume a second owner slot.
+    if(!next&&delivery&&cliff){
+      const patch=veilreachCliffPatch(terrain,old,{x,z,feet});
+      if(patch){
+        stats.cliffPatchAttempts=(stats.cliffPatchAttempts??0)+1;
+        next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available,patch);
+      }
+    }
     if(!next){stats.sectionShellBuildRefused=(stats.sectionShellBuildRefused??0)+1;continue;}
     const proposal=previous.map(r=>r===old?next:r);
     const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,proposal);
@@ -1180,6 +1216,12 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
       !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.error>top.error||b.error>bottom.error||!cliffSafe||heightGain<=0&&cliffGain<=0){
       stats.sectionShellGuardRefused=(stats.sectionShellGuardRefused??0)+1;continue;
     }
+    if(next.nativeCliffPatch){
+      const before=veilreachCliffFidelity(terrain,old,next.nativeCliffPatch),after=veilreachCliffFidelity(terrain,next,next.nativeCliffPatch);
+      if(after.error!==0||before.error<=0||cliffGain<=0){stats.cliffPatchGuardRefused=(stats.cliffPatchGuardRefused??0)+1;continue;}
+      stats.cliffPatchAccepted=(stats.cliffPatchAccepted??0)+1;
+      stats.cliffPatchGain=(stats.cliffPatchGain??0)+cliffGain;
+    }
     if(delivery&&cliffGain>0)next.nativeCliffGain=cliffGain;
     bundles.set(key,proposal);count=total;changed=true;touched.add(key);
     stats.sectionShellAccepted=(stats.sectionShellAccepted??0)+1;
@@ -1189,7 +1231,8 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
       if(cliffGain>0)stats.sectionShellCliffAccepted=(stats.sectionShellCliffAccepted??0)+1;
       if(heightGain<=0&&cliffGain>0)stats.sectionShellCliffOnly=(stats.sectionShellCliffOnly??0)+1;
     }
-    stats.sectionShellInteriorColumns=(stats.sectionShellInteriorColumns??0)+196;
+    const footprint=next.nativeCliffPatch?(next.nativeCliffPatch.hi[0]-next.nativeCliffPatch.lo[0])*(next.nativeCliffPatch.hi[2]-next.nativeCliffPatch.lo[2]):196;
+    stats.sectionShellInteriorColumns=(stats.sectionShellInteriorColumns??0)+footprint;
   }
   if(changed){rows.length=0;for(const bundle of bundles.values())rows.push(...bundle);}
   return touched.size;
