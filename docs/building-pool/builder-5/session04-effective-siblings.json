@@ -1,0 +1,217 @@
+{
+  "parent": "9c5738e93667ad51f07c4b3d755d0ef19d8b2294",
+  "scope": "New changed-version comparisons; no same-ID predecessor comparisons counted; Granitewind exact frozen version not predecessor",
+  "execution": "authenticated transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session01-commerce.mjs": "23402f7ea162f9ff0df9d04a9939cf4e828fd1ef",
+    "src/building-pool/builder-5/session02-commerce.mjs": "a6861f1797d1bd9ce4b028b76b302ffb34de8fa6",
+    "src/building-pool/builder-5/session03-commerce.mjs": "c400a3f5044e22554f5cedadc2c3907f1125d0f8",
+    "src/building-pool/builder-5/session03-bearing-frozen.mjs": "e79731be47ea4f27d237cad9e632634b8958fc90",
+    "src/building-pool/builder-5/session03-cragspire-snowglass-alternates.mjs": "63a2a3b350747cfc064c6ffa0f924b4bfe6e6f1e",
+    "src/building-pool/builder-5/session02-granitewind-frozen.mjs": "48504c6c4969fde16ec70d7edc04db0904f6a58e",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs": "c8b8aeee7eb3b11bb189f8fec2b3f9266f2bf081",
+    "src/building-pool/builder-c-bastions/session47-early-orientation-successor.mjs": "8ccf074744c4151cb7dcdeee592b2a1005b599e2",
+    "src/building-pool/builder-c-bastions/session47-bearing-versions.mjs": "4dd386e4a2219701b46057d15561b629a7bbd88e",
+    "src/building-pool/builder-c-bastions/session47-orientation-successor.mjs": "b529c4167b07be99080113ecb184dde422956434",
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-c-bastions/session47-first-bearing-versions.mjs": "7394d83000d960e146d701375166b85e14e419e9"
+  },
+  "comparisons": 27,
+  "maximum": 0.4753199969341611,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:bakery:desert:small:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.315700338712891
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:bakery:snow:small:01",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.30444851876869633
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:bakery:enchanted-forest:small:04",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.3388421670252298
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:bakery:mountain:medium:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.2968962532459503
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:potion-shop:temperate:large:01",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.2498551204569915
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:potion-shop:enchanted-forest:large:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.19802772978212313
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:magic-shop:snow:large:03",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "retained C S47 frozen bearing",
+      "score": 0.24322977991123992
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:potion-shop:temperate:medium:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "retained C S47 frozen bearing",
+      "score": 0.2710832025117739
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:bakery:desert:small:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.2410291647579783
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:bakery:snow:small:01",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.3041013933716445
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:bakery:enchanted-forest:small:04",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.2703194960916749
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:bakery:mountain:medium:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.42137025204117856
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:potion-shop:temperate:large:01",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.34072759538598046
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:potion-shop:enchanted-forest:large:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 original",
+      "score": 0.3274291497975709
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:magic-shop:snow:large:03",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "retained C S47 frozen bearing",
+      "score": 0.31930446818634023
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:potion-shop:temperate:medium:02",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "retained C S47 frozen bearing",
+      "score": 0.4202085493017867
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:potion-shop:snow:medium:04",
+      "version": "B5 S03 frozen bearing",
+      "peerVersion": "B5 S03 frozen bearing",
+      "score": 0.4067728008634647
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:magic-shop:mountain:medium:02",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 S03 frozen bearing",
+      "score": 0.3126036901111055
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:potion-shop:snow:medium:04",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 S03 frozen bearing",
+      "score": 0.39333843066042246
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:magic-shop:snow:large:03",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "retained C S47 frozen bearing",
+      "score": 0.4047852905354968
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:potion-shop:temperate:medium:02",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "retained C S47 frozen bearing",
+      "score": 0.34709768758848514
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bakery:desert:small:02",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 original",
+      "score": 0.1596312469674915
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bakery:snow:small:01",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 original",
+      "score": 0.19875844640993243
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bakery:enchanted-forest:small:04",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 original",
+      "score": 0.19273318872017353
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bakery:mountain:medium:02",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 original",
+      "score": 0.3779001364770107
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:potion-shop:temperate:large:01",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 original",
+      "score": 0.4753199969341611
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:potion-shop:enchanted-forest:large:02",
+      "version": "B5 frozen Granitewind",
+      "peerVersion": "B5 original",
+      "score": 0.3785842966521543
+    }
+  ]
+}
