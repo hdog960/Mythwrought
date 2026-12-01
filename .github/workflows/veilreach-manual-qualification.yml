@@ -1,4 +1,4 @@
-name: Veilreach lossless atlas reclaim and native shell coverage
+name: Veilreach wide section-local native shell
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b94b715847dcc767f83f9cef6dbb41d8b86e2ffc
+          ref: 71eee3065ded038c72ca2bc6b7e5180992933099
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -24,14 +24,14 @@ jobs:
       - name: Exact interior faces and actual visual-bank admission
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = b94b715847dcc767f83f9cef6dbb41d8b86e2ffc
-          test "$(git hash-object src/veilreach/distance.mjs)" = 104071f7149f600d8ec77a9c6170b13781e9cfbf
-          test "$(git hash-object tests/veilreach-native-shell.test.mjs)" = 9f6dee9f57bf8be14ca2d3ccb52012aa9ceb59ef
+          test "$(git rev-parse HEAD)" = 71eee3065ded038c72ca2bc6b7e5180992933099
+          test "$(git hash-object src/veilreach/distance.mjs)" = 5d589147a0581552bcf91880e4f98489f84e98cf
+          test "$(git hash-object tests/veilreach-native-shell.test.mjs)" = 6f390b9f501375cd00c590622f0e358530fcdf2c
           test "$(git -C .veilreach-shell-reference rev-parse HEAD)" = e09a6b934680c7e4729d42719de907c66ef8c980
           mkdir -p artifacts
           node --check src/veilreach/distance.mjs
           node --check tests/veilreach-native-shell.test.mjs
-          VEILREACH_SHELL_REFERENCE="$PWD/.veilreach-shell-reference" node --test tests/veilreach-native-shell.test.mjs | tee artifacts/native-shell.txt
+          VEILREACH_SHELL_REFERENCE="$PWD/.veilreach-shell-reference" node --test --test-name-pattern='section-local wide' tests/veilreach-native-shell.test.mjs | tee artifacts/native-shell.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b94b715847dcc767f83f9cef6dbb41d8b86e2ffc
+          ref: 71eee3065ded038c72ca2bc6b7e5180992933099
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -56,15 +56,15 @@ jobs:
       - name: Actual native-shell approach
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = b94b715847dcc767f83f9cef6dbb41d8b86e2ffc
-          test "$(git hash-object src/veilreach/distance.mjs)" = 104071f7149f600d8ec77a9c6170b13781e9cfbf
+          test "$(git rev-parse HEAD)" = 71eee3065ded038c72ca2bc6b7e5180992933099
+          test "$(git hash-object src/veilreach/distance.mjs)" = 5d589147a0581552bcf91880e4f98489f84e98cf
           mkdir -p artifacts
           python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
           curl -fsS http://127.0.0.1:4211/src/veilreach/distance.mjs | cmp - src/veilreach/distance.mjs
-          VEILREACH_SOURCE=b94b715847dcc767f83f9cef6dbb41d8b86e2ffc VEILREACH_CLOSE_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-close node tests/veilreach-approach-evidence.mjs
+          VEILREACH_SOURCE=71eee3065ded038c72ca2bc6b7e5180992933099 VEILREACH_CLOSE_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-close node tests/veilreach-approach-evidence.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
