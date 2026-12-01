@@ -9,11 +9,12 @@ import {serializeRoster} from '../src/mobs/roster-persistence.mjs';
 export async function run(){
  let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+' '+JSON.stringify([a,b]).slice(0,1800));};
  const scope={worldId:'s67-render-'+crypto.randomUUID(),profileId:'fixture',generation:'g1'},actorId='player',sourceCommit='d3319c24b5770784910e662b684e80854a069669',species=['skeleton'];
+ let terrainVersion=1;
  const world={revision:()=>terrainVersion,volume:p=>p[1]<1?'solid':'clear',grounded:p=>Math.abs(p[1]-1)<.08,residentAt:()=>true,lineOfSight:()=>true,environment:p=>({hazard:false,biome:p[0]>8?'meadow':'cave',light:p[0]>8?.8:.25,dayPhase:'night',objects:[],climbable:false}),medium:()=> 'air'};
  const seed=new MobEngine(world,63),horse=seed.spawn('horse',[10,1,0]),skeleton=seed.spawn('skeleton',[0,1,0]);
  const roster=serializeRoster({engine:seed,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});seed.dispose();
  const initialState=JSON.stringify({roster:null,simulationContinuity:null,ownedContinuity:null,health:{health:100,healthMax:100,healthRevision:'initial',lastActiveMs:0,cooldownUntilMs:0},healthPending:null,adventure:{pendingTrade:null},divinityPending:null,protected:7});
- const policy={maxCheckpoints:8,minRevisionGap:1,reserveReceipts:128,reserveBytes:1000000};let observed,batch,w,rt,rev=0,seq=0,submissions=0,terrainVersion=1,writerCurrent=true,renderRevision=0,renderChecksum=null;
+ const policy={maxCheckpoints:8,minRevisionGap:1,reserveReceipts:128,reserveBytes:1000000};let observed,batch,w,rt,rev=0,seq=0,submissions=0,writerCurrent=true,renderRevision=0,renderChecksum=null;
  const ports=()=>{
  const starter=createStarterCombatPorts({world,readLegacy:()=>roster,verifyLegacy:()=>true,readAttack:()=>null,verifyAttack:()=>false,verifyNatural:()=>false,readInventory:()=>null,replaceInventory:()=>null});
  const base={...starter,base:{scope,initialState,readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),canInitialize:()=>true,validateState:r=>JSON.parse(r).protected===7},lease:()=>true,verifyAllWriters:()=>writerCurrent,routes:[{source:'fixture:ordinary',plan:(q,r)=>({claim:'ordinary:'+q.attemptId,state:JSON.stringify({...JSON.parse(r),ordinary:q.attemptId}),outcome:'{}'})}],health:{authorizeReserve:()=>true,authorizeClear:()=>true},adventure:{authorize:()=>true,route:()=>null,headroom:()=>true},divinity:{authorize:()=>true,headroom:()=>true,owner:{}}};
