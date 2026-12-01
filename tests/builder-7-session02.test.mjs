@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilder7Session02Originals} from '../src/building-pool/builder-7/session02-originals.mjs';
+test('S02 exact original identities, connected floors and backed roof cells',()=>{const bs=getBuilder7Session02Originals();assert.deepEqual(bs.map(b=>b.id),['r1:harbor-office:desert:small:003','r1:stable:desert:small:003']);assert.deepEqual(bs.map(b=>b.placements.length),[3294,3596]);assert.deepEqual(bs.map(b=>b.walkable.length),[594,648]);for(const b of bs){const m=new Map(b.placements.map(p=>[p.at.join(','),p]));assert.equal(m.size,b.placements.length);assert.equal(b.worldPlacement,false);assert.equal(b.liveIntegration,false);for(const [x,y,z] of b.walkable){assert.ok(m.has([x,0,z].join(',')));assert.ok([1,2,3].every(n=>!m.has([x,n,z].join(','))));}for(const p of b.placements.filter(p=>p.role==='roof'))assert.ok(m.get([p.at[0],p.at[1]-1,p.at[2]].join(','))?.roofBacking);}});
