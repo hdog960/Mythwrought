@@ -1,0 +1,934 @@
+{
+  "parent": "caf928e97761f4982cef7a9c1100fe007ad9a995",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "S43 two originals and two frozen bearing versions independent protected cohort4 D4",
+  "execution": "authenticated source transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session43-commerce.mjs": "0eb43197d3c10a72bacca4ea3f352e1814c03135",
+    "src/building-pool/builder-c-bastions/session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774",
+    "src/building-pool/builder-c-bastions/session43-bearing-versions.mjs": "a9720671de53cadc5e1254d6d1ceb7f269878f2f",
+    "src/building-pool/builder-c-bastions/session43-orientation-successor.mjs": "7d5ee14320d4ac338bbbce341a6191ca24a8e112",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "docs/building-pool/builder-c-bastions/session43-s42-protected-cohort4.json": "289d37926002aa8eb94ab2b9c5395b83b0bc02f6",
+    "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae",
+    "src/building-pool/roadmap-2a/m1-arcaded-front-shops.mjs": "27664d46983d6b5e6a52bbdcacce6a9195a16db6",
+    "src/building-pool/roadmap-2a/m1-sculpted-markets.mjs": "05d60e9aa7e0a3417ab28291c9dbfd5ad1c24d70",
+    "src/building-pool/roadmap-2a/m1-profiled-arcade-shops.mjs": "afae91844d3c4932b05269ca1e2348ebe2acb8b7",
+    "src/building-pool/roadmap-2a/m1-signature-skyline.mjs": "1c35173361f5cac4df4862768e9cdabaeb7169c0",
+    "src/building-pool/roadmap-2a/m1-tower-court-shops.mjs": "26030035e25d0766486f2bf51b164ac9c3795b4a",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "src/building-pool/roadmap-2a/m1-arcaded-front-specs.mjs": "97650c7a0ac5f5a3e5dd1b4909b471c17687a0fd",
+    "src/building-pool/roadmap-2a/m1-profiled-arcade-specs.mjs": "6371faa728dc53145e69be27c4cca05f73088beb",
+    "src/building-pool/roadmap-2a/m1-tower-court-specs.mjs": "bc36b848f255ed73ac383db9c3a1b74e8b83806d"
+  },
+  "protectedCohort": [
+    "r2:general-store:enchanted-forest:large:03",
+    "r2:pet-shop:desert:large:03",
+    "r2:magic-shop:mountain:large:03",
+    "r2:potion-shop:snow:large:03",
+    "r2:bakery:enchanted-forest:large:03",
+    "r2:bank:desert:large:03",
+    "r2:general-store:enchanted-forest:medium:03",
+    "r2:pet-shop:mountain:large:03",
+    "r2:magic-shop:desert:medium:03",
+    "r2:potion-shop:snow:large:04",
+    "r2:bakery:temperate:small:03",
+    "r2:bank:enchanted-forest:small:02",
+    "r2:general-store:desert:large:04",
+    "r2:pet-shop:enchanted-forest:medium:03",
+    "r2:magic-shop:temperate:small:02",
+    "r2:potion-shop:mountain:medium:03",
+    "r2:bakery:snow:small:02",
+    "r2:bank:desert:small:02",
+    "r2:general-store:desert:small:04",
+    "r2:pet-shop:temperate:large:03",
+    "r2:magic-shop:snow:medium:03",
+    "r2:potion-shop:enchanted-forest:medium:03",
+    "r2:bakery:mountain:small:03",
+    "r2:bank:temperate:small:02",
+    "r2:general-store:snow:small:03",
+    "r2:pet-shop:enchanted-forest:small:03",
+    "r2:magic-shop:temperate:medium:03",
+    "r2:potion-shop:mountain:large:03",
+    "r2:bakery:desert:medium:03",
+    "r2:bank:enchanted-forest:medium:02",
+    "r2:general-store:desert:medium:04",
+    "r2:pet-shop:snow:small:04",
+    "r2:magic-shop:mountain:small:03",
+    "r2:potion-shop:temperate:large:03",
+    "r2:bakery:enchanted-forest:medium:03",
+    "r2:bank:mountain:medium:02"
+  ],
+  "comparisons": 144,
+  "maximum": 0.21522997924177864,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:general-store:enchanted-forest:large:03",
+      "version": "S43 original",
+      "score": 0.18488243011403774
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:desert:large:03",
+      "version": "S43 original",
+      "score": 0.16692202928157984
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:mountain:large:03",
+      "version": "S43 original",
+      "score": 0.12172611623846345
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:snow:large:03",
+      "version": "S43 original",
+      "score": 0.18432957936278757
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bakery:enchanted-forest:large:03",
+      "version": "S43 original",
+      "score": 0.14036520190023752
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bank:desert:large:03",
+      "version": "S43 original",
+      "score": 0.13109345542687853
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:general-store:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.15491111657245843
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:mountain:large:03",
+      "version": "S43 original",
+      "score": 0.1488262910798122
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:desert:medium:03",
+      "version": "S43 original",
+      "score": 0.1429872495446266
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:snow:large:04",
+      "version": "S43 original",
+      "score": 0.12626921961125617
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bakery:temperate:small:03",
+      "version": "S43 original",
+      "score": 0.16498075373735566
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bank:enchanted-forest:small:02",
+      "version": "S43 original",
+      "score": 0.14229049473532382
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:general-store:desert:large:04",
+      "version": "S43 original",
+      "score": 0.10415962123774096
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.10749441391388369
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:temperate:small:02",
+      "version": "S43 original",
+      "score": 0.11094943615860313
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:mountain:medium:03",
+      "version": "S43 original",
+      "score": 0.12182170300493535
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bakery:snow:small:02",
+      "version": "S43 original",
+      "score": 0.12128579146407348
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bank:desert:small:02",
+      "version": "S43 original",
+      "score": 0.10986597589818674
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:general-store:desert:small:04",
+      "version": "S43 original",
+      "score": 0.15884051770242807
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:temperate:large:03",
+      "version": "S43 original",
+      "score": 0.13467589679043424
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:snow:medium:03",
+      "version": "S43 original",
+      "score": 0.13998592320325332
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.1305379746835443
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bakery:mountain:small:03",
+      "version": "S43 original",
+      "score": 0.15712988192552224
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bank:temperate:small:02",
+      "version": "S43 original",
+      "score": 0.1310046618471725
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:general-store:snow:small:03",
+      "version": "S43 original",
+      "score": 0.1706048615036744
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:enchanted-forest:small:03",
+      "version": "S43 original",
+      "score": 0.1811977999592585
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:temperate:medium:03",
+      "version": "S43 original",
+      "score": 0.1507988799209356
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:mountain:large:03",
+      "version": "S43 original",
+      "score": 0.15006275494195168
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bakery:desert:medium:03",
+      "version": "S43 original",
+      "score": 0.16178422869280468
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bank:enchanted-forest:medium:02",
+      "version": "S43 original",
+      "score": 0.1418085940283617
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:general-store:desert:medium:04",
+      "version": "S43 original",
+      "score": 0.1420773199730801
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:pet-shop:snow:small:04",
+      "version": "S43 original",
+      "score": 0.1386987589319293
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:magic-shop:mountain:small:03",
+      "version": "S43 original",
+      "score": 0.1241387949392459
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:potion-shop:temperate:large:03",
+      "version": "S43 original",
+      "score": 0.10835322195704057
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bakery:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.10952916198326465
+    },
+    {
+      "a": "r2:general-store:mountain:small:03",
+      "b": "r2:bank:mountain:medium:02",
+      "version": "S43 original",
+      "score": 0.11609713695876568
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:enchanted-forest:large:03",
+      "version": "S43 original",
+      "score": 0.18596920923722884
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:desert:large:03",
+      "version": "S43 original",
+      "score": 0.18185278221816245
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:mountain:large:03",
+      "version": "S43 original",
+      "score": 0.17908033582376953
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:snow:large:03",
+      "version": "S43 original",
+      "score": 0.1677003225006202
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:enchanted-forest:large:03",
+      "version": "S43 original",
+      "score": 0.18991550076187838
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bank:desert:large:03",
+      "version": "S43 original",
+      "score": 0.15233673785205817
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.17792909481163496
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:mountain:large:03",
+      "version": "S43 original",
+      "score": 0.18552849033556082
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:desert:medium:03",
+      "version": "S43 original",
+      "score": 0.1954242810596402
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:snow:large:04",
+      "version": "S43 original",
+      "score": 0.18040149710785983
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:temperate:small:03",
+      "version": "S43 original",
+      "score": 0.19383401754809626
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bank:enchanted-forest:small:02",
+      "version": "S43 original",
+      "score": 0.18911637931034483
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:desert:large:04",
+      "version": "S43 original",
+      "score": 0.13552938680246127
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.14607380451469837
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:temperate:small:02",
+      "version": "S43 original",
+      "score": 0.15394751919330812
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:mountain:medium:03",
+      "version": "S43 original",
+      "score": 0.14274156264447527
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:snow:small:02",
+      "version": "S43 original",
+      "score": 0.15993955040614571
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bank:desert:small:02",
+      "version": "S43 original",
+      "score": 0.141236348213339
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:desert:small:04",
+      "version": "S43 original",
+      "score": 0.16706642066420666
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:temperate:large:03",
+      "version": "S43 original",
+      "score": 0.16285364439002384
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:snow:medium:03",
+      "version": "S43 original",
+      "score": 0.18299898975321113
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.1635591533408533
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:mountain:small:03",
+      "version": "S43 original",
+      "score": 0.1562351072279587
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bank:temperate:small:02",
+      "version": "S43 original",
+      "score": 0.1674740484429066
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:snow:small:03",
+      "version": "S43 original",
+      "score": 0.15135748746570807
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:enchanted-forest:small:03",
+      "version": "S43 original",
+      "score": 0.16602920723226705
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:temperate:medium:03",
+      "version": "S43 original",
+      "score": 0.1780065652044166
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:mountain:large:03",
+      "version": "S43 original",
+      "score": 0.17775712958330356
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:desert:medium:03",
+      "version": "S43 original",
+      "score": 0.18209144122765386
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bank:enchanted-forest:medium:02",
+      "version": "S43 original",
+      "score": 0.17206491032126667
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:desert:medium:04",
+      "version": "S43 original",
+      "score": 0.15527614412221996
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:snow:small:04",
+      "version": "S43 original",
+      "score": 0.17815453029460812
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:mountain:small:03",
+      "version": "S43 original",
+      "score": 0.1314328238594081
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:temperate:large:03",
+      "version": "S43 original",
+      "score": 0.14935467508313138
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:enchanted-forest:medium:03",
+      "version": "S43 original",
+      "score": 0.1488151102768653
+    },
+    {
+      "a": "r2:magic-shop:enchanted-forest:small:04",
+      "b": "r2:bank:mountain:medium:02",
+      "version": "S43 original",
+      "score": 0.13369499087406206
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:general-store:enchanted-forest:large:03",
+      "version": "S43 bearing",
+      "score": 0.17088998763906058
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:desert:large:03",
+      "version": "S43 bearing",
+      "score": 0.1852159468438538
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:magic-shop:mountain:large:03",
+      "version": "S43 bearing",
+      "score": 0.1558077527859438
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:snow:large:03",
+      "version": "S43 bearing",
+      "score": 0.17314724979476082
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bakery:enchanted-forest:large:03",
+      "version": "S43 bearing",
+      "score": 0.20071615832214337
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bank:desert:large:03",
+      "version": "S43 bearing",
+      "score": 0.16185768479135532
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:general-store:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.19632488557961608
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:mountain:large:03",
+      "version": "S43 bearing",
+      "score": 0.19673323634439888
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:magic-shop:desert:medium:03",
+      "version": "S43 bearing",
+      "score": 0.19990907319607715
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:snow:large:04",
+      "version": "S43 bearing",
+      "score": 0.17972350230414746
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bakery:temperate:small:03",
+      "version": "S43 bearing",
+      "score": 0.19266787658802179
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bank:enchanted-forest:small:02",
+      "version": "S43 bearing",
+      "score": 0.19367637941723498
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:general-store:desert:large:04",
+      "version": "S43 bearing",
+      "score": 0.1657545353197527
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.14936334337190257
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:magic-shop:temperate:small:02",
+      "version": "S43 bearing",
+      "score": 0.1516740834922653
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:mountain:medium:03",
+      "version": "S43 bearing",
+      "score": 0.14965034965034965
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bakery:snow:small:02",
+      "version": "S43 bearing",
+      "score": 0.17392834105435995
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bank:desert:small:02",
+      "version": "S43 bearing",
+      "score": 0.14628463788231794
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:general-store:desert:small:04",
+      "version": "S43 bearing",
+      "score": 0.1752721873968987
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:temperate:large:03",
+      "version": "S43 bearing",
+      "score": 0.1707695058711331
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:magic-shop:snow:medium:03",
+      "version": "S43 bearing",
+      "score": 0.17879840136277272
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.1585129571324776
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bakery:mountain:small:03",
+      "version": "S43 bearing",
+      "score": 0.16256476683937823
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bank:temperate:small:02",
+      "version": "S43 bearing",
+      "score": 0.15873289640105784
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:general-store:snow:small:03",
+      "version": "S43 bearing",
+      "score": 0.1653829877274651
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:enchanted-forest:small:03",
+      "version": "S43 bearing",
+      "score": 0.16797634793433439
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:magic-shop:temperate:medium:03",
+      "version": "S43 bearing",
+      "score": 0.17581823099810656
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:mountain:large:03",
+      "version": "S43 bearing",
+      "score": 0.192426941091101
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bakery:desert:medium:03",
+      "version": "S43 bearing",
+      "score": 0.18393930718580018
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bank:enchanted-forest:medium:02",
+      "version": "S43 bearing",
+      "score": 0.1903974523853267
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:general-store:desert:medium:04",
+      "version": "S43 bearing",
+      "score": 0.1693886490207121
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:pet-shop:snow:small:04",
+      "version": "S43 bearing",
+      "score": 0.17252275025278058
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:magic-shop:mountain:small:03",
+      "version": "S43 bearing",
+      "score": 0.14848664050319876
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:potion-shop:temperate:large:03",
+      "version": "S43 bearing",
+      "score": 0.16533305071273383
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bakery:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.15849056603773584
+    },
+    {
+      "a": "r2:magic-shop:snow:medium:04",
+      "b": "r2:bank:mountain:medium:02",
+      "version": "S43 bearing",
+      "score": 0.14883720930232558
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:enchanted-forest:large:03",
+      "version": "S43 bearing",
+      "score": 0.1853325753268903
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:desert:large:03",
+      "version": "S43 bearing",
+      "score": 0.18351998692062454
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:mountain:large:03",
+      "version": "S43 bearing",
+      "score": 0.14253665571668936
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:snow:large:03",
+      "version": "S43 bearing",
+      "score": 0.1698434004474273
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:enchanted-forest:large:03",
+      "version": "S43 bearing",
+      "score": 0.1712771364263414
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bank:desert:large:03",
+      "version": "S43 bearing",
+      "score": 0.1460630178093809
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.17053775293283993
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:mountain:large:03",
+      "version": "S43 bearing",
+      "score": 0.16479457218243498
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:desert:medium:03",
+      "version": "S43 bearing",
+      "score": 0.1693137327325109
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:snow:large:04",
+      "version": "S43 bearing",
+      "score": 0.15147661438462626
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:temperate:small:03",
+      "version": "S43 bearing",
+      "score": 0.20092358630304086
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bank:enchanted-forest:small:02",
+      "version": "S43 bearing",
+      "score": 0.16269952394287315
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:desert:large:04",
+      "version": "S43 bearing",
+      "score": 0.12263578715191618
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.13488151095800915
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:temperate:small:02",
+      "version": "S43 bearing",
+      "score": 0.12729527070909843
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:mountain:medium:03",
+      "version": "S43 bearing",
+      "score": 0.1359417652411283
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:snow:small:02",
+      "version": "S43 bearing",
+      "score": 0.1381682389937107
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bank:desert:small:02",
+      "version": "S43 bearing",
+      "score": 0.1288242103522408
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:desert:small:04",
+      "version": "S43 bearing",
+      "score": 0.18895378624859105
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:temperate:large:03",
+      "version": "S43 bearing",
+      "score": 0.15211496746203904
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:snow:medium:03",
+      "version": "S43 bearing",
+      "score": 0.160729143030028
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.15421771088554428
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:mountain:small:03",
+      "version": "S43 bearing",
+      "score": 0.18302828618968386
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bank:temperate:small:02",
+      "version": "S43 bearing",
+      "score": 0.16068942658269805
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:snow:small:03",
+      "version": "S43 bearing",
+      "score": 0.21522997924177864
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:enchanted-forest:small:03",
+      "version": "S43 bearing",
+      "score": 0.21223409469659837
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:temperate:medium:03",
+      "version": "S43 bearing",
+      "score": 0.17120838960832604
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:mountain:large:03",
+      "version": "S43 bearing",
+      "score": 0.16067398826538287
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:desert:medium:03",
+      "version": "S43 bearing",
+      "score": 0.1959721146398141
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bank:enchanted-forest:medium:02",
+      "version": "S43 bearing",
+      "score": 0.15830861557563633
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:general-store:desert:medium:04",
+      "version": "S43 bearing",
+      "score": 0.15801631415577852
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:pet-shop:snow:small:04",
+      "version": "S43 bearing",
+      "score": 0.15627271405727577
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:magic-shop:mountain:small:03",
+      "version": "S43 bearing",
+      "score": 0.13532694407375956
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:potion-shop:temperate:large:03",
+      "version": "S43 bearing",
+      "score": 0.12379458580225398
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bakery:enchanted-forest:medium:03",
+      "version": "S43 bearing",
+      "score": 0.1272804670396497
+    },
+    {
+      "a": "r2:potion-shop:enchanted-forest:small:04",
+      "b": "r2:bank:mountain:medium:02",
+      "version": "S43 bearing",
+      "score": 0.12250487175435824
+    }
+  ]
+}
