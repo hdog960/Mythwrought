@@ -1,0 +1,2106 @@
+{
+  "parent": "ad1590b06e58100472c089bbcd7a3f0908cfc7b8",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "six independently changed S39 bearing versions vs first56 protected 2A original geometries",
+  "execution": "actual transformed V8 cached normalized occupied XYZ D4",
+  "sourceBlobs": {
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-general-stores.mjs": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session39-bearing-versions.mjs": "e49a96d4b15087f87b25c31c608e3282d8ac2cb8",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session39-final-bearing-versions.mjs": "c760559ec83cda25c183ace78be5dd1ae3d4c594",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-additional-shops.mjs": "92521fe9949a5e6cd030cbf2a149a970f388b8f2",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-regional-shops.mjs": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-biome-expansion.mjs": "1e5ed3fae5ff88eb88dcd9bf1e58c59dc56768c6",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-category-arcades.mjs": "48c4c8932a8cba7356ce259a3c9b64781b9c3025",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-market-fronts.mjs": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-courtyard-shops.mjs": "067f655defee1fb41d3bc5835719e9571e297b0f",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/temperate-store.mjs": "7211223b2cc51290b89f5f886c1cbb59cc495747",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session38-orientation-successor.mjs": "04d9e4b583491f52dddb22732c1e0a6852d81ae2",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session34-commerce.mjs": "59c6f65333df8230a2d1ec20766db1be38b7cfb6",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session35-commerce.mjs": "56d0f9fabc7766bcd3884e0d14e033a9621640f2",
+    "ad1590b06e58100472c089bbcd7a3f0908cfc7b8:src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8"
+  },
+  "protectedCohort": [
+    "r2:general-store:temperate:small:01",
+    "r2:general-store:temperate:medium:01",
+    "r2:general-store:temperate:large:01",
+    "r2:general-store:desert:small:01",
+    "r2:general-store:desert:medium:01",
+    "r2:general-store:desert:large:01",
+    "r2:general-store:snow:small:01",
+    "r2:general-store:snow:medium:01",
+    "r2:general-store:snow:large:01",
+    "r2:general-store:enchanted-forest:small:01",
+    "r2:general-store:enchanted-forest:medium:01",
+    "r2:general-store:enchanted-forest:large:01",
+    "r2:general-store:mountain:small:01",
+    "r2:general-store:mountain:medium:01",
+    "r2:general-store:mountain:large:01",
+    "r2:pet-shop:temperate:small:01",
+    "r2:magic-shop:enchanted-forest:medium:01",
+    "r2:potion-shop:snow:medium:01",
+    "r2:bakery:desert:small:01",
+    "r2:bank:mountain:large:01",
+    "r2:general-store:desert:medium:02",
+    "r2:pet-shop:mountain:medium:01",
+    "r2:magic-shop:snow:large:01",
+    "r2:potion-shop:desert:small:01",
+    "r2:bakery:temperate:large:01",
+    "r2:bank:enchanted-forest:medium:01",
+    "r2:general-store:temperate:medium:02",
+    "r2:pet-shop:desert:medium:01",
+    "r2:magic-shop:mountain:medium:01",
+    "r2:potion-shop:enchanted-forest:large:01",
+    "r2:bakery:snow:medium:01",
+    "r2:bank:desert:large:01",
+    "r2:general-store:mountain:large:02",
+    "r2:pet-shop:enchanted-forest:large:01",
+    "r2:magic-shop:temperate:large:01",
+    "r2:potion-shop:snow:small:01",
+    "r2:bakery:enchanted-forest:medium:01",
+    "r2:bank:snow:medium:01",
+    "r2:general-store:desert:large:02",
+    "r2:pet-shop:mountain:small:01",
+    "r2:magic-shop:desert:medium:01",
+    "r2:potion-shop:mountain:large:01",
+    "r2:bakery:snow:large:01",
+    "r2:bank:temperate:medium:01",
+    "r2:general-store:snow:medium:02",
+    "r2:pet-shop:temperate:medium:01",
+    "r2:magic-shop:enchanted-forest:small:01",
+    "r2:potion-shop:desert:large:01",
+    "r2:bakery:mountain:medium:01",
+    "r2:bank:enchanted-forest:large:01",
+    "r2:general-store:enchanted-forest:small:02",
+    "r2:pet-shop:snow:large:01",
+    "r2:magic-shop:snow:medium:01",
+    "r2:potion-shop:temperate:medium:01",
+    "r2:bakery:desert:medium:01",
+    "r2:bank:mountain:small:01"
+  ],
+  "comparisons": 336,
+  "maximum": 0.10362583136665951,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.03125783011776497
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.037905582039058895
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.037117251680358475
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.03012912482065997
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.031210908181135852
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.03788228062086983
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.05277658727729137
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.06011620977353993
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.05628612716763006
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.049294305777654174
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.05269915021091887
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.06008040500297796
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.06390539438424793
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.09348867128868558
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.07777396083819993
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.06927810494276451
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.06381617219313554
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.09343524537466961
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.03726474278544542
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.04529348328454783
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.044213361262811404
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.03797741494641444
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.03720871961914307
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.045265588914549654
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.05377271327379119
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.061622757637168804
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.05856643356643357
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.05150665732305536
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.053693339073743775
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.061585777511064435
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.06861409018190437
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.10095697275184455
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.07660700605891775
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.0753965575430307
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.0685166558191823
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.10089800686281668
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.0325775507661642
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.0397952948365414
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.03857280617164899
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.03142592460628518
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.0325289215076502
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.03977099236641221
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.05199317322930635
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.05928121526491293
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.055116412762288014
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.04878555117292921
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.05191722458916616
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.05924609346071243
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.06365526802218115
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.0913329095147277
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.0756587883727248
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.06740396570905045
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.0635671435163821
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.09128132721496647
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.03423255813953489
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.04146730462519936
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.040203599881971086
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.03574728164309573
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.03418168307635148
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.04144212523719165
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.05559944096736951
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.06363502140853389
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.059278350515463915
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.054853195164075996
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.05551847582064195
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.06359746200383651
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.06669738509388319
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.09696072209294126
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.07933929054968861
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.07195559908586353
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.0666053146209594
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.09690605398548172
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.030691336417052132
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.037272796993634484
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.0361185582365207
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.030515759312320916
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.030645362626388714
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.03724994251552081
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.049935507646950435
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.057476425684777725
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.05424442669377678
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.048248374239563664
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.04986200551977921
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.057442034405385194
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.06363743102031232
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.09029426577451616
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.07594323295257875
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.0698062792251169
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.06354789541564075
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.09024232400949163
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.05950216314502477
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.06921424186617557
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.07112407448956698
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.05603140613847252
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.059412759030864584
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.0691717791411043
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.054884675763796645
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.07157630373762743
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.06218355558724952
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.057746575813889464
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.05480525744603883
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.07153403218662335
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.05534074432092798
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.07159216845216107
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.062121104058198415
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.05717627631760011
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.05526061776061776
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.07154987816584213
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.06326338866269965
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.07314644607843138
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.06738324684951816
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.05986316989737742
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.06316842829445243
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.07310165339865278
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.07446994918521115
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.10362583136665951
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.07986348122866894
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.07857804845756652
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.07436570428696412
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.10356657851475949
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.05184823715993656
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.06606942889137737
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.05783931919803837
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.05299394950970165
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.0517724448775734
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.06602999328508542
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.05969609261939218
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.07846755739278069
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.06588017909174898
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.06792296541727065
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.05960982658959538
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.0784212467724087
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.0712898098545947
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.09368942494077105
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.07641424929373665
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.07249950023322449
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.07118923049791312
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.09363564612183396
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.06603301650825413
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.07717017208413002
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.07120651369356032
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.06339832076277216
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.06593406593406594
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.0771229840250707
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.07336972471679286
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.1026120745484637
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.0787558363087064
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.07635009310986965
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.07326651427231698
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.10255303847536858
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.06014087050749503
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.07841837861718577
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.0657876081100241
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.06834309335170513
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.06005410279531109
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.07837221281919199
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.05507474429583006
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.0709051883650359
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.061517576450414405
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.057314297537761225
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.05499486311718136
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.0708632295288113
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.05433665760048353
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.07124361914626026
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.060863360684980376
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.057416597739178385
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.05425795159635464
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.0712014787430684
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.061153001246808766
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.0853170270073524
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.06874869000209599
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.06417437074026587
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.06106598683820478
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.08526736995271007
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.07443290595811336
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.09172573513930803
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.0781714903976197
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.07850479569044803
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.0743294131278605
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.09167426527319913
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.05441114647768903
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.07018187151657378
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.06082707831751877
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.05697284727446823
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.054332833583208395
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.07014072119613017
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.071780599524555
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.10101440022699865
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.0766055356296948
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.07620549205097885
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.0716808522957559
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.10095710740872031
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.0760230612706308
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.09317826293953616
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.08338817954455706
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.08045683659797104
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.07592007225107247
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.09312759159812385
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.07168438077634011
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.10099583303905643
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.07581981011379706
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.07650022904260192
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.0715851407475773
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.10093880143996611
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.06780633318035796
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.09173351935821417
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.07435691318327975
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.07458509599739668
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.06771310724106325
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.09168235376141672
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.050773025326355053
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.06412796243304718
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.05737413903287652
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.0513925956340245
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.050699825794437436
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.06409034245068564
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.06014725092031825
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.07976216372996882
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.06652240681278794
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.06930961917045686
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.060061662516304994
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.07971592144358287
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.06179642137694039
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.08968381174413521
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.07270185249912618
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.07182545060306275
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.06170867352975979
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.08963157128294744
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.07220794058840331
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.09075224292615597
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.0870703544575725
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.0803837676649812
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.07210907638770038
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.09070216581597462
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.04884865423172732
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.06256966634465334
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.05487323134381958
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.04942544649037796
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.04877752836255536
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.06253249164500557
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.058788598574821854
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.07607672819399204
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.06388617659366717
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.06594821743256066
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.058704933586337764
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.07603269912464733
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.07173559479553904
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.10157194679564692
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.07619822384923056
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.07758222925318041
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.07163573085846868
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.10151418212838559
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.07088563860416906
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.10021817158139208
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.0753792455363136
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.07670213460408642
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.07078780908568143
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.10016177815291552
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.06379716981132076
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.08498237029574729
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.07023735381634488
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.07470838109365519
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.06370701837023081
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.08493347716648687
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.059521690107412026
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.08448652585579024
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.06786887537569022
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.06476035962955452
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.05943703703703704
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.0844373271218518
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.060330480266286256
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.07993320749237694
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.06808957312806158
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.07003943968448252
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.060244539411206076
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.07988680888114932
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.05110505600968816
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.06511283758786533
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.057136727688787185
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.05148528499552002
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.05103089666848056
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.06507431782888412
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.07174399265928773
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.09315906562847609
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.07916945746818486
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.07961202968363494
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.07164538113510108
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.09310728182323513
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.06353739068356237
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.08909661871028993
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.07330246913580248
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.07225885391883624
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.06344680092675102
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.0890445952850157
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.07474724525729864
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.1010073133710501
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.08481550305282719
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.08132956152758133
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.07464549064095292
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.10095159288374017
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.04693492421014184
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.058841032507624784
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.05315471045808125
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.04775456375373083
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.046866451887423256
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.05880603672589398
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.07419205374724892
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.09438865088840509
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.08007033204842091
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.0765302782324059
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.07408906882591093
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.0943356496104443
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.05817703978019353
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.07326300472899236
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.06424855897652186
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.0646437095124446
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.05809376118334725
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.07322038827892097
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.058285509325681495
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.07317605941459153
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.06400787789266371
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.06441048034934498
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.05820200573065903
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.07313345946732644
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.06231383295603479
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.08525547445255474
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.07421489930995634
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.07036406941136442
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.06222486615110054
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.085205719288007
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.05110681020926575
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.06446610544971201
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.05758376795027506
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "version": "S39 first bearing",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.05279117849758787
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.05103273342191086
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "version": "S39 alternate final bearing",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.0644280442804428
+    }
+  ]
+}
