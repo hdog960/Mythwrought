@@ -89,6 +89,38 @@ export function witnessVeilreachColumn(events,minY,maxY,side){
   return {accepted:true,cells};
 }
 
+
+// Query a unit cell along each oriented axis. Incident faces prove the
+// adjacent occupancy on their own. Remote faces only prove it when two
+// unique, opposite bounds agree. Conflicting evidence never votes.
+export function witnessVeilreachCell(lines,position){
+  let found=null;
+  for(let axis=0;axis<3;axis++){
+    const events=lines[axis]??[],p=position[axis];
+    const lower=events.filter(e=>e.plane<=p),upper=events.filter(e=>e.plane>p);
+    const lo=lower.length?Math.max(...lower.map(e=>e.plane)):null,hi=upper.length?Math.min(...upper.map(e=>e.plane)):null;
+    const A=lower.filter(e=>e.plane===lo),B=upper.filter(e=>e.plane===hi);
+    const proposals=[];
+    const add=(arr,occupied)=>{
+      if(arr.length!==1)return false;
+      const e=arr[0],solid=occupied(e);
+      if(solid&&(!Number.isInteger(e.id)||e.id<=0))return false;
+      proposals.push({solid,id:solid?e.id:0});return true;
+    };
+    if(lo===p&&!add(A,e=>!e.positive))return {accepted:false,reason:'duplicate-incident',axis};
+    if(hi===p+1&&!add(B,e=>e.positive))return {accepted:false,reason:'duplicate-incident',axis};
+    if(lo!==null&&hi!==null&&A.length===1&&B.length===1&&A[0].positive!==B[0].positive){
+      if(!add(A,e=>!e.positive))return {accepted:false,reason:'missing-style',axis};
+    }
+    for(const proposal of proposals){
+      if(found&&found.solid!==proposal.solid)return {accepted:false,reason:'conflicting-axis',axis};
+      // Prefer the first literal source face style; occupancy must agree.
+      if(!found)found=proposal;
+    }
+  }
+  return found?{accepted:true,id:found.id}:{accepted:false,reason:'no-axis-witness'};
+}
+
 export function* prepareVeilreachWitnessedShell(terrain,cx,cz,previous,section,vertexLimit=36864,diagnostic={},local=true){
   const refuse=(reason,detail={})=>{Object.assign(diagnostic,{reason,...detail});return null;};
   diagnostic.reason='in-progress';diagnostic.localColumns=0;
@@ -101,7 +133,9 @@ export function* prepareVeilreachWitnessedShell(terrain,cx,cz,previous,section,v
   const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
   const idx=(x,y,z)=>((x-x0)*16+z-z0)*H+y-minY;
   const cells=new Uint16Array(256*H),styles=[null],events=Array.from({length:256},()=>[]);
-  const groups=new Map(),out=[],styleIds=new Map();
+  const groups=new Map(),out=[],styleIds=new Map(),lines=[new Map(),new Map(),new Map()];
+  const lineKey=(axis,p)=>planes[axis].axes.map(a=>p[a]).join(',');
+  let axisEvents=0;
   let eventCount=0;
   const count=()=>out.length/9;
   const rockClass=n=>n===BLOCK.STONE||n===BLOCK.DEEPSTONE||n===G.slate||n===G.scree||n===G.gneiss;
@@ -118,8 +152,19 @@ export function* prepareVeilreachWitnessedShell(terrain,cx,cz,previous,section,v
       if(v[i+8]===516||v[i+8]===530)continue;
       const f=shellQuad(v,i);
       if(!f)return refuse('noncanonical-quad',{offset:i});
-      if(f.axis!==1)continue;
       const [a,b,c,d]=f.rect,id=styleFor(f);
+      if(local==='axes'){
+        const [u,w]=planes[f.axis].axes;
+        // Only lines crossing the selected section's box are retained.
+        const mins=[x0,minY,z0],maxs=[x0+16,maxY+1,z0+16];
+        for(let U=Math.max(a,mins[u]);U<Math.min(c,maxs[u]);U++)for(let V=Math.max(b,mins[w]);V<Math.min(d,maxs[w]);V++){
+          const p=[];p[u]=U;p[w]=V;const k=lineKey(f.axis,p);
+          if(++axisEvents>32768)return refuse('axis-event-cap',{axisEvents});
+          if(!lines[f.axis].has(k))lines[f.axis].set(k,[]);
+          lines[f.axis].get(k).push({plane:f.plane,positive:f.positive,id});
+        }
+      }
+      if(f.axis!==1)continue;
       for(let x=a;x<c;x++)for(let z=b;z<d;z++){
         if(x<x0||x>=x0+16||z<z0||z>=z0+16)return refuse('outside-tile',{x,z});
         if(++eventCount>16384)return refuse('event-cap',{eventCount});
@@ -150,6 +195,21 @@ export function* prepareVeilreachWitnessedShell(terrain,cx,cz,previous,section,v
     // Only the old one-cell collar is read by the replacement. Every used
     // cell in an otherwise invalid column needs two agreeing oriented faces
     // bracketing it, with no event between. No guessed occupancy or style.
+    if(local==='axes'){
+      // Corners are never neighbors of the 14x14 interior. Neither are
+      // vertical endpoints on the lateral collar. Prove only used cells.
+      const side=(x===0||x===15)!==(z===0||z===15),interior=x>0&&x<15&&z>0&&z<15;
+      if(side||interior){
+        for(let y=minY;y<=maxY;y++){
+          if(side?(y===minY||y===maxY):(y!==minY&&y!==maxY))continue;
+          const p=[x0+x,y,z0+z],proof=witnessVeilreachCell(lines.map((m,axis)=>m.get(lineKey(axis,p))),p);
+          if(!proof.accepted)return refuse('axis-'+proof.reason,{position:p,global:bad,proof,axisEvents});
+          cells[idx(...p)]=proof.id;diagnostic.axisCells=(diagnostic.axisCells??0)+1;
+        }
+      }
+      diagnostic.localColumns++;if(!diagnostic.firstGlobalFailure)diagnostic.firstGlobalFailure={x:x0+x,z:z0+z,...bad};
+      continue;
+    }
     const witness=witnessVeilreachColumn(list,minY,maxY,x===0||x===15||z===0||z===15);
     if(!witness.accepted)return refuse('local-'+witness.reason,{x:x0+x,z:z0+z,global:bad,witness});
     for(const {y,id} of witness.cells)cells[idx(x0+x,y,z0+z)]=id;
@@ -226,3 +286,83 @@ export function* prepareVeilreachWitnessedShell(terrain,cx,cz,previous,section,v
   return {...veilreachCompactRow({...old,values:out}),nativeSectionShell:true};
 }
 
+
+// Exact source replacement patch. At the six cut planes, compare signed
+// unit edge incidence of removed old faces and new native faces. This
+// preserves the existing retained mesh's seam, including multiplicity.
+// No inference of original collar occupancy is required.
+export function veilreachPatchSeam(values,lower,upper,clip){
+  const edges=new Map();
+  const add=(a,b)=>{
+    const axis=a.findIndex((v,i)=>v!==b[i]);if(axis<0)return;
+    const sign=Math.sign(b[axis]-a[axis]),start=Math.min(a[axis],b[axis]),end=Math.max(a[axis],b[axis]);
+    if(![...a,...b].every(Number.isSafeInteger)||a.some((v,i)=>i!==axis&&v!==b[i]))throw Error('invalid seam edge');
+    if(![0,1,2].some(i=>i!==axis&&(a[i]===lower[i]||a[i]===upper[i])))return;
+    const p=a.slice();for(let i=start;i<end;i++){p[axis]=i;const k=axis+'|'+p.join(',');const n=(edges.get(k)??0)+sign;if(n)edges.set(k,n);else edges.delete(k);}
+  };
+  for(let i=0;i<values.length;i+=54){
+    if(values[i+8]===516||values[i+8]===530)continue;
+    const f=shellQuad(values,i);if(!f)return null;
+    const {axis,plane,rect,positive}=f,[u,w]=planes[axis].axes;
+    if(plane<lower[axis]||plane>upper[axis])continue;
+    const [a,b,c,d]=rect,A=Math.max(a,lower[u]),B=Math.max(b,lower[w]),C=Math.min(c,upper[u]),D=Math.min(d,upper[w]);
+    if(A>=C||B>=D)continue;
+    const corners=[[A,B],[C,B],[C,D],[A,D]].map(([a,b])=>{const p=[];p[axis]=plane;p[u]=a;p[w]=b;return p;});
+    if(positive!==(axis!==1))corners.reverse();
+    for(let j=0;j<4;j++)add(corners[j],corners[(j+1)%4]);
+  }
+  return edges;
+}
+export function* prepareVeilreachDirectPatch(terrain,cx,cz,previous,section,vertexLimit=36864,diagnostic={}){
+  const refuse=(reason,extra={})=>{Object.assign(diagnostic,{reason,...extra});return null;};
+  const old=previous.find(r=>r.section===section);if(!old)return refuse('missing-owner');
+  const {minY,maxY}=runtimeSectionBounds(section),lower=[cx*16+1,minY+1,cz*16+1],upper=[cx*16+15,maxY,cz*16+15];
+  const oldSeam=veilreachPatchSeam(old.values,lower,upper,true);if(!oldSeam)return refuse('noncanonical-old');
+  const retained=[],native=[],groups=new Map();
+  for(let i=0;i<old.values.length;i+=54){
+    if(i%3456===0)yield;
+    const v=old.values;if(v[i+8]===516||v[i+8]===530){retained.push(...v.slice(i,i+54));continue;}
+    const f=shellQuad(v,i);if(!f)return refuse('noncanonical-old');
+    const {axis,plane,rect}=f,[u,w]=planes[axis].axes;
+    if(plane<lower[axis]||plane>upper[axis]){retained.push(...v.slice(i,i+54));continue;}
+    const [a,b,c,d]=rect,A=Math.max(a,lower[u]),B=Math.max(b,lower[w]),C=Math.min(c,upper[u]),D=Math.min(d,upper[w]);
+    if(A>=C||B>=D){retained.push(...v.slice(i,i+54));continue;}
+    for(const q of [[a,b,A,d],[C,b,c,d],[A,b,C,B],[A,D,C,d]])if(q[0]<q[2]&&q[1]<q[3])writeShellQuad(retained,f,q);
+  }
+  const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
+  // Exactly one bounded 16^3 source window, no dense world allocation.
+  const source=new Uint16Array(4096),origin=[cx*16,minY,cz*16],index=p=>((p[0]-origin[0])*16+p[2]-origin[2])*16+p[1]-origin[1];
+  for(let x=0;x<16;x++){
+    for(let z=0;z<16;z++){const span=terrain.rockSpan(origin[0]+x,origin[2]+z);if(!span)continue;
+      for(let y=Math.max(minY,span.minY);y<=Math.min(maxY,span.maxY);y++)source[index([origin[0]+x,y,origin[2]+z])]=terrain.rock(origin[0]+x,y,origin[2]+z);}
+    yield;
+  }
+  let unitFaces=0;
+  const add=(p,axis,positive,id)=>{const [u,w]=planes[axis].axes,plane=p[axis]+Number(positive),k=[axis,positive,plane,id].join('|');
+    if(!groups.has(k))groups.set(k,{axis,positive,plane,id,rects:[]});groups.get(k).rects.push([p[u],p[w],p[u]+1,p[w]+1]);unitFaces++;};
+  for(let x=lower[0];x<upper[0];x++){
+    for(let z=lower[2];z<upper[2];z++)for(let y=lower[1];y<upper[1];y++){
+      const p=[x,y,z],id=source[index(p)];
+      for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+        const n=p.slice();n[axis]+=sign;const neighbor=source[index(n)];
+        if(id&&!neighbor)add(p,axis,sign>0,id);
+        else if(!id&&neighbor&&!inside(n))add(n,axis,sign<0,neighbor);
+      }
+    }
+    if(unitFaces>12288)return refuse('rectangle-cap',{unitFaces});yield;
+  }
+  for(const {axis,positive,plane,id,rects} of groups.values()){
+    const merged=veilreachShellRectangles(rects);
+    for(const rect of merged)pushFace(native,axis,positive,plane,rect,id);
+    if((native.length+retained.length)/9>vertexLimit)return refuse('vertex-cap');yield;
+  }
+  const nextSeam=veilreachPatchSeam(native,lower,upper,false);
+  if(!nextSeam)return refuse('noncanonical-native');
+  let missing=0,extra=0;
+  for(const [k,v] of oldSeam)if(nextSeam.get(k)!==v)missing++;
+  for(const [k,v] of nextSeam)if(oldSeam.get(k)!==v)extra++;
+  Object.assign(diagnostic,{oldSeam:oldSeam.size,newSeam:nextSeam.size,missing,extra,unitFaces});
+  if(missing||extra)return refuse('seam-mismatch');
+  if(!native.length)return refuse('empty-native');
+  diagnostic.reason='accepted';return {...veilreachCompactRow({...old,values:retained.concat(native)}),nativeSectionShell:true};
+}
