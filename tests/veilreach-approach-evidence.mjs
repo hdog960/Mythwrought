@@ -326,6 +326,11 @@ try{
           assert.ok(stations.filter(s=>s.atlas.visibleNative.nearCliffGain>0).length>=2,'actual native cliff corrections must survive draw exclusion');
           const close32=stations.find(s=>s.radius===32);
           assert.ok(close32.atlas.visibleNative.nearCliffSections>=2,'32-block delivery must exceed one R5 native section');
+          if(process.env.VEILREACH_PRISM_GATE==='1'){
+            assert.ok(trace.some(f=>(f.atlas?.cliffPatchAccepted??0)>0),'actual flight must admit a compact prism');
+            assert.ok(trace.some(f=>(f.atlas?.visibleNative?.nearPatchSections??0)>0),'compact prism must reach the actual near draw');
+            assert.ok(trace.every(f=>(f.atlas?.visibleNative?.nearPatchSections??0)<=(f.atlas?.visibleNative?.nearCliffSections??0)));
+          }
         }
       }
     }else{
