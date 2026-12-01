@@ -1,0 +1,13 @@
+// EN50 frozen immutable additive bearing successors. Independent actual producer qualification in EN50_BEARING.json.
+import {getEn49En50EffectiveBuildings} from './en50-fixture-successor.mjs';
+const sitesById=Object.freeze({"r2:pet-shop:enchanted-forest:large:03":[[65,31],[93,20],[20,56],[40,70],[68,16],[20,19],[72,20],[71,27],[17,30],[24,31],[45,32],[68,36],[94,46],[36,49],[87,55],[35,56],[60,59],[70,60],[36,64],[59,66],[36,74],[44,75],[63,18],[87,19],[25,21],[16,22],[63,26],[39,33],[87,47],[95,54],[72,65],[21,67],[15,68],[35,81],[73,15],[85,23],[90,24],[14,26],[26,27],[50,31],[73,31],[14,33],[20,33],[62,34],[64,38],[72,38],[85,51],[17,53]],"r2:bakery:desert:large:01":[[77,16],[20,17],[91,15],[74,22],[90,23],[33,37],[34,15],[24,21],[33,22],[81,23],[90,38],[66,53],[73,54],[39,68],[47,68],[39,76],[49,76],[84,13],[25,15],[95,18],[18,22],[54,21],[88,47],[22,54],[16,56],[75,59],[64,60],[16,63],[24,63],[71,63],[74,13],[72,17],[36,19],[59,22],[28,23],[49,23],[77,25],[85,25],[37,35],[95,37],[29,39],[36,40],[87,41],[32,42],[96,46],[93,49],[62,55],[25,57]]});
+const key=(x,y,z)=>[x,y,z].join(','),dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+export function reinforceEn50(bp){
+ const sites=sitesById[bp.id];if(!sites||bp.id==='r2:pet-shop:enchanted-forest:large:03'&&!bp.en50FixtureRelocation)throw Error('unexpected predecessor');
+ const m=new Map(bp.voxels.map(v=>[key(v.x,v.y,v.z),v])),added=[];
+ for(const [x,z] of sites){if(m.get(key(x,0,z))?.material!=='pack1:002'||[1,6].some(y=>m.get(key(x,y,z))?.material!=='pack2:013'))throw Error('bearing contact');for(let y=2;y<=5;y++){const k=key(x,y,z);if(m.has(k))throw Error('occupied pier');const v={x,y,z,kind:'wall',material:'pack2:013',role:'EN50 bearing pier'};m.set(k,v);added.push(v);}}
+ const voxels=[...m.values()].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x),walk=(x,z)=>m.get(key(x,1,z))?.kind==='floor'&&[2,3,4].every(y=>!m.has(key(x,y,z))),e=bp.openings.find(o=>o.type==='entrance'),q=[[e.x,e.z]],seen=new Set([key(e.x,1,e.z)]);if(!walk(e.x,e.z))throw Error('entry blocked');for(let i=0;i<q.length;i++)for(const [dx,dz] of dirs){const x=q[i][0]+dx,z=q[i][1]+dz,k=key(x,1,z);if(walk(x,z)&&!seen.has(k)){seen.add(k);q.push([x,z]);}}
+ if(!voxels.filter(v=>v.kind==='floor').every(v=>!walk(v.x,v.z)||seen.has(key(v.x,1,v.z)))||![...bp.routeTargets,...bp.openings.filter(o=>o.type!=='window')].every(v=>seen.has(key(v.x,1,v.z))))throw Error('route disconnected');
+ return {...bp,voxels,sourceSupportAudits:[...bp.sourceSupportAudits,...sites.map(([x,z])=>({x,z,roofElevation:6}))],en50Bearing:{sites,added,quotaDelta:0,sourceOnly:true,reachable:seen.size}};
+}
+export function getEn50BearingSuccessors(){return getEn49En50EffectiveBuildings().map(reinforceEn50);}
