@@ -1666,7 +1666,7 @@ function stageUpload(gl,{data,owners},ensureIndices){
 
 export function createVeilreachDistanceRenderer(gl){
   const retry=new GpuUploadRetry();
-  let identity=null,terrain=null,readRevision=null,buffer=null,owners=[],drawKey='',job=null;
+  let identity=null,worldIdentity=null,terrain=null,readRevision=null,buffer=null,owners=[],drawKey='',job=null;
   let indexBuffer=null,indexData=null,indexOffset=0;
   let visualKeys=new Set();
   let center=null,atlasBytes=0,rebuilds=0,preparedTiles=0,lastPreparationMs=0,lastUploadMs=0;
@@ -1815,9 +1815,9 @@ export function createVeilreachDistanceRenderer(gl){
   let lastFlightPose=null;
   function prepare({world,player,caveShade}){
     const source=world?.upperSourceProfile;
-    if(source!==identity){
+    if(source!==identity||world!==worldIdentity){
       invalidate();
-      identity=source;
+      identity=source;worldIdentity=world;
       terrain=source?createSkylands(source.seed,source.sourceVersion):null;
       readRevision=source?createMobSourceRevision(world):null;
       center=null;
@@ -1877,7 +1877,7 @@ export function createVeilreachDistanceRenderer(gl){
         if(job.error){
           const error=job.error;
           job.error=null;
-          const current=job,anchor=current.anchor;
+          const current=job;
           current.focus=null;current.done=false;current.ready=null;
           current.base=null;
           current.prep=startPreparation(current,world,adaptive);
