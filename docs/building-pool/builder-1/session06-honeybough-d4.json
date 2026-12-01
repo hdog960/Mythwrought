@@ -1,0 +1,91 @@
+{
+  "session": 6,
+  "head": "59e2d71f712693c4f3aa886b11eeae9417090ee6",
+  "scope": "Honeybough S48 effective volume vs S25/S26 originals overlaid with S27/S28 exact support and Saffronwell successors; counts matched S46 earlier record",
+  "pins": {
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session46-commerce.mjs": "f47b5765e4a74eff16ff2c4ad2db222b0ed8c876",
+    "src/building-pool/builder-a/session48-support-successors.mjs": "16237e29361fd0b26b8a81471b081c5a22709ece",
+    "src/building-pool/builder-a/session25-commerce.mjs": "2c959d0044e48c49cdfb56794026ed13db2b18fa",
+    "src/building-pool/builder-a/session26-commerce.mjs": "a2854459641461bd31f08f6eacca4d94879ef890",
+    "src/building-pool/builder-a/session27-support-successors.mjs": "5facdf6e33bfa34cc7392b101a4ed9aa4ec4efd4",
+    "src/building-pool/builder-a/session28-support-successors.mjs": "16dc1c26fa6583d9b7c4250ec0d8e34b723f1174",
+    "src/building-pool/builder-a/session28-saffronwell-successor.mjs": "9858f2d44e0457340bd15302ba795b2f39570731"
+  },
+  "earlierCohort": "6b30b9ed9be92c1c51285cc2dc6b5dd124834822",
+  "execution": "actual frozen source functions adapted V8",
+  "pairs": [
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bank:temperate:small:01",
+      "bCells": 2503,
+      "scores": [
+        0.09885854056257644,
+        0.08640233764925186,
+        0.09008189262966333,
+        0.09312110305672429,
+        0.09024723191263462,
+        0.08318264014466546,
+        0.0948971820258949,
+        0.1044302176696543
+      ],
+      "max": 0.1044302176696543
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:magic-shop:enchanted-forest:small:02",
+      "bCells": 3365,
+      "scores": [
+        0.1268780463293302,
+        0.11278717808762963,
+        0.09662591687041565,
+        0.10277340676632572,
+        0.10315313099513011,
+        0.10277340676632572,
+        0.11777899616208942,
+        0.1089353706176136
+      ],
+      "max": 0.1268780463293302
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bakery:temperate:small:01",
+      "bCells": 3117,
+      "scores": [
+        0.11475245036441317,
+        0.11464039804995728,
+        0.11548133990544211,
+        0.109399229653344,
+        0.11318576519600462,
+        0.10967677374161913,
+        0.11632355161826144,
+        0.10574861644313706
+      ],
+      "max": 0.11632355161826144
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:potion-shop:desert:small:04",
+      "bCells": 2831,
+      "scores": [
+        0.09252420401237649,
+        0.1188225072826698,
+        0.08731498956988179,
+        0.08677521842732328,
+        0.07938073168326595,
+        0.08736899617543337,
+        0.10226071194803887,
+        0.09296055916125812
+      ],
+      "max": 0.1188225072826698
+    }
+  ],
+  "max": 0.1268780463293302,
+  "threshold": 0.85
+}
