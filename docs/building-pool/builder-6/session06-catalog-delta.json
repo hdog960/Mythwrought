@@ -1,0 +1,112 @@
+{
+  "parent": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
+  "previousLedgerBlob": "caaa1f552cdc40079f3f9f2ebb22267a993ea9ad",
+  "sourceRecords": {
+    "prior": "ad0dcb9b399f175c035ac20ae4c1951ae6b16607",
+    "originals": "0c9d0c01b5cbb9ea1e85bb9133db0cda9385979f",
+    "newSource": "560f19e5b407e3016ca8f428c73a7d7340df71dd"
+  },
+  "reservation": 7328239203,
+  "records": [
+    {
+      "id": "r1:bathhouse:temperate:small:003",
+      "source": {
+        "ref": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
+        "path": "src/building-pool/builder-6/session06-services.mjs",
+        "blob": "560f19e5b407e3016ca8f428c73a7d7340df71dd"
+      },
+      "reservation": 7328239203,
+      "placements": 3846,
+      "walk": 754
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:003",
+      "source": {
+        "ref": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
+        "path": "src/building-pool/builder-6/session06-services.mjs",
+        "blob": "560f19e5b407e3016ca8f428c73a7d7340df71dd"
+      },
+      "reservation": 7328239203,
+      "placements": 3623,
+      "walk": 661
+    }
+  ],
+  "history": [
+    {
+      "id": "r2:pet-shop:enchanted-forest:large:02",
+      "version": "finalBearing",
+      "before": 24,
+      "after": 74,
+      "remaining": 145
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:01",
+      "version": "finalBearing",
+      "before": 24,
+      "after": 74,
+      "remaining": 145
+    },
+    {
+      "id": "r2:magic-shop:snow:large:03",
+      "version": "existing",
+      "before": 74,
+      "after": 92,
+      "remaining": 127
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:02",
+      "version": "existing",
+      "before": 74,
+      "after": 92,
+      "remaining": 127
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "version": "existing",
+      "before": 56,
+      "after": 74,
+      "remaining": 145
+    },
+    {
+      "id": "r2:bakery:temperate:large:05",
+      "before": 0,
+      "after": 50,
+      "remaining": 169
+    },
+    {
+      "id": "r2:bakery:snow:large:03",
+      "before": 0,
+      "after": 50,
+      "remaining": 169
+    }
+  ],
+  "counts": {
+    "unreconciled": 226,
+    "provisional": 58,
+    "protected-historical": 93,
+    "protected-reservation": 7
+  },
+  "remainingPreliminary": [
+    "r1:bathhouse:snow:large:003",
+    "r1:bathhouse:enchanted-forest:medium:003",
+    "r1:bathhouse:mountain:small:003",
+    "r1:farm-barn:temperate:medium:002",
+    "r1:farm-barn:enchanted-forest:small:004",
+    "r1:fishing-lodge:enchanted-forest:medium:003",
+    "r1:fishing-lodge:mountain:small:003",
+    "r1:greenhouse:desert:small:002",
+    "r1:greenhouse:enchanted-forest:large:002",
+    "r1:greenhouse:mountain:medium:002",
+    "r1:harbor-office:snow:large:003",
+    "r1:harbor-office:enchanted-forest:medium:003",
+    "r1:harbor-office:mountain:small:003",
+    "r1:lighthouse:temperate:medium:002",
+    "r1:lighthouse:desert:small:002",
+    "r1:lighthouse:mountain:medium:002",
+    "r1:stable:temperate:small:003",
+    "r1:stable:temperate:large:001",
+    "r1:stable:desert:small:002",
+    "r1:stable:enchanted-forest:large:002"
+  ],
+  "scope": "published-source screen: frozen228, B47/oldB8, later B/D deltas and seven successor source compares; B4 omitted patches separately fetched; 651 visible comments at reservation, zero exact selected literal conflicts. Remaining 20 candidates require new exact revalidation. Nonliteral or unpublished occupancy cannot be guaranteed. No final acceptance."
+}

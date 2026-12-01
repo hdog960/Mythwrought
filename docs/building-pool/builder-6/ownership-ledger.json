@@ -634,10 +634,15 @@
       "biome": "temperate",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:bathhouse:temperate:small:003",
+      "title": "Aldersteam Three-Court Bath House",
+      "status": "provisional",
+      "openWork": "S06 frozen legacy and allocation validation, connected walk and room/portal checks; full physical/historical/native acceptance pending",
+      "originalSource": {
+        "ref": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
+        "path": "src/building-pool/builder-6/session06-services.mjs",
+        "blob": "560f19e5b407e3016ca8f428c73a7d7340df71dd"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -862,10 +867,15 @@
       "biome": "temperate",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:fishing-lodge:temperate:small:003",
+      "title": "Reedshoal Hooked Net Lodge",
+      "status": "provisional",
+      "openWork": "S06 frozen legacy and allocation validation, connected walk and room/portal checks; full physical/historical/native acceptance pending",
+      "originalSource": {
+        "ref": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
+        "path": "src/building-pool/builder-6/session06-services.mjs",
+        "blob": "560f19e5b407e3016ca8f428c73a7d7340df71dd"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1482,11 +1492,21 @@
       "canonicalId": "r2:bakery:temperate:large:05",
       "title": "Oakcrust Three-Spoke Bread Exchange",
       "status": "provisional",
-      "openWork": "S05 actual five-pack producers incl specialist090, static pairs and roof pass; combined physical and historical/final gates pending",
+      "openWork": "S06 actual combined default static clearance zero conflicts, five-pack prior evidence retained,50/219 historical pairs; alternate orientation/bearing and final gates pending",
       "originalSource": {
         "path": "src/building-pool/builder-6/session04-bakeries.mjs",
         "blob": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
         "ref": "18a67cdc5612aaaaff88105fd506da2869b69a17"
+      },
+      "historicalProgress": {
+        "executedProtected": 50,
+        "remaining": 169,
+        "detailedPairs": 50,
+        "summaryOnly": 0,
+        "records": [
+          "docs/building-pool/builder-6/session06-bearing-bakery-protected32.json",
+          "docs/building-pool/builder-6/session06-bearing-bakery-protected18.json"
+        ]
       }
     },
     {
@@ -1556,11 +1576,21 @@
       "canonicalId": "r2:bakery:snow:large:03",
       "title": "Frostgrain Lantern-Spine Bakery",
       "status": "provisional",
-      "openWork": "S05 actual five-pack producers incl specialist090, static pairs and roof pass; combined physical and historical/final gates pending",
+      "openWork": "S06 actual combined default static clearance zero conflicts, five-pack prior evidence retained,50/219 historical pairs; alternate orientation/bearing and final gates pending",
       "originalSource": {
         "path": "src/building-pool/builder-6/session04-bakeries.mjs",
         "blob": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
         "ref": "18a67cdc5612aaaaff88105fd506da2869b69a17"
+      },
+      "historicalProgress": {
+        "executedProtected": 50,
+        "remaining": 169,
+        "detailedPairs": 50,
+        "summaryOnly": 0,
+        "records": [
+          "docs/building-pool/builder-6/session06-bearing-bakery-protected32.json",
+          "docs/building-pool/builder-6/session06-bearing-bakery-protected18.json"
+        ]
       }
     },
     {
@@ -2095,14 +2125,15 @@
         "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
       },
       "historicalProgress": {
-        "executedProtected": 74,
-        "remaining": 145,
+        "executedProtected": 92,
+        "remaining": 127,
         "summaryOnly": 32,
-        "detailedPairs": 42,
+        "detailedPairs": 60,
         "records": [
           "docs/building-pool/builder-6/session04-protected32-summary.json",
           "docs/building-pool/builder-6/session04-frozen-protected24.json",
-          "docs/building-pool/builder-6/session05-frozen-protected18.json"
+          "docs/building-pool/builder-6/session05-frozen-protected18.json",
+          "docs/building-pool/builder-6/session06-frozen-protected36a.json"
         ],
         "detailedPairRetentionPending": true
       }
@@ -2159,7 +2190,7 @@
       "canonicalId": "r2:magic-shop:mountain:large:01",
       "title": "Granitevein",
       "status": "provisional",
-      "openWork": "S05 changed orientation and bearing proxy closure, protected schema pass; final bearing historical24/219 and remaining final gates",
+      "openWork": "S05 final bearing geometry/physical proxy closed; final bearing74/219 detailed history, remaining gates",
       "originalSource": {
         "path": "src/building-pool/builder-c-bastions/session47-commerce.mjs",
         "blob": "96f766d8658423afc2009050da6324206ab30765",
@@ -2172,10 +2203,15 @@
           "remaining": 187
         },
         "finalBearing": {
-          "executedProtected": 24,
-          "detailedPairs": 24,
-          "remaining": 195,
-          "record": "docs/building-pool/builder-6/session05-final-bearing-protected24.json"
+          "executedProtected": 74,
+          "detailedPairs": 74,
+          "remaining": 145,
+          "record": "docs/building-pool/builder-6/session05-final-bearing-protected24.json",
+          "records": [
+            "docs/building-pool/builder-6/session05-final-bearing-protected24.json",
+            "docs/building-pool/builder-6/session06-bearing-bakery-protected32.json",
+            "docs/building-pool/builder-6/session06-bearing-bakery-protected18.json"
+          ]
         }
       },
       "effectiveCandidate": {
@@ -2290,13 +2326,14 @@
         "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
       },
       "historicalProgress": {
-        "executedProtected": 56,
-        "remaining": 163,
+        "executedProtected": 74,
+        "remaining": 145,
         "summaryOnly": 32,
-        "detailedPairs": 24,
+        "detailedPairs": 42,
         "records": [
           "docs/building-pool/builder-6/session04-protected32-summary.json",
-          "docs/building-pool/builder-6/session05-frostden-protected24.json"
+          "docs/building-pool/builder-6/session05-frostden-protected24.json",
+          "docs/building-pool/builder-6/session06-frostden-protected18.json"
         ],
         "detailedPairRetentionPending": true
       }
@@ -2326,7 +2363,7 @@
       "canonicalId": "r2:pet-shop:enchanted-forest:large:02",
       "title": "Mosswhisker",
       "status": "provisional",
-      "openWork": "S05 changed orientation and bearing proxy closure, protected schema pass; final bearing historical24/219 and remaining final gates",
+      "openWork": "S05 final bearing geometry/physical proxy closed; final bearing74/219 detailed history, remaining gates",
       "originalSource": {
         "path": "src/building-pool/builder-c-bastions/session47-commerce.mjs",
         "blob": "96f766d8658423afc2009050da6324206ab30765",
@@ -2339,10 +2376,15 @@
           "remaining": 187
         },
         "finalBearing": {
-          "executedProtected": 24,
-          "detailedPairs": 24,
-          "remaining": 195,
-          "record": "docs/building-pool/builder-6/session05-final-bearing-protected24.json"
+          "executedProtected": 74,
+          "detailedPairs": 74,
+          "remaining": 145,
+          "record": "docs/building-pool/builder-6/session05-final-bearing-protected24.json",
+          "records": [
+            "docs/building-pool/builder-6/session05-final-bearing-protected24.json",
+            "docs/building-pool/builder-6/session06-bearing-bakery-protected32.json",
+            "docs/building-pool/builder-6/session06-bearing-bakery-protected18.json"
+          ]
         }
       },
       "effectiveCandidate": {
@@ -2409,14 +2451,15 @@
         "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
       },
       "historicalProgress": {
-        "executedProtected": 74,
-        "remaining": 145,
+        "executedProtected": 92,
+        "remaining": 127,
         "summaryOnly": 32,
-        "detailedPairs": 42,
+        "detailedPairs": 60,
         "records": [
           "docs/building-pool/builder-6/session04-protected32-summary.json",
           "docs/building-pool/builder-6/session04-frozen-protected24.json",
-          "docs/building-pool/builder-6/session05-frozen-protected18.json"
+          "docs/building-pool/builder-6/session05-frozen-protected18.json",
+          "docs/building-pool/builder-6/session06-frozen-protected36a.json"
         ],
         "detailedPairRetentionPending": true
       }
@@ -5493,11 +5536,11 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "b12167a9d1dd7becac3a8a5f0780e88e72ce77d7",
+  "lastReconciled": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
   "statusCounts": {
-    "unreconciled": 228,
+    "unreconciled": 226,
+    "provisional": 58,
     "protected-historical": 93,
-    "provisional": 56,
     "protected-reservation": 7
   }
 }
