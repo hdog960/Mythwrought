@@ -171,6 +171,12 @@ try{
       // Real fixed-capacity exchange; direct draw above is the independent
       // reference. No simultaneous second live atlas is allowed in the
       // eventual game; these isolated fixture resources are disposed first.
+      const referencePose=poses[0],referenceCam=camera(referencePose.eye,referencePose.target,canvas.width,canvas.height);
+      const directMasked=mask=>{
+        clear();renderMesh(hybridBank.rows.filter(r=>!mask.has(r.key)),referenceCam.vp);
+        gpu.draw(referenceCam.vp,referencePose.eye,2,mask);return read();
+      };
+      const directFirst=directMasked(masked),directExcluded=directMasked(new Set([...masked,hybridBank.volumes[0].key]));
       gpu.dispose();
       const X=await import('/src/veilreach/native-volume-exchange.mjs');
       const runtime=X.createVeilreachHybridExchange(gl);
@@ -192,7 +198,8 @@ try{
         clear();const info=runtime.draw({vp:cam.vp,eye:pose.eye,masked:mask,revision,drawMesh,debug:2});
         return {info,pixels:read()};
       };
-      const first=draw();
+      const state=()=>[gl.getParameter(gl.CURRENT_PROGRAM),gl.getParameter(gl.VERTEX_ARRAY_BINDING),gl.getParameter(gl.ARRAY_BUFFER_BINDING),gl.getParameter(gl.ACTIVE_TEXTURE),gl.getParameter(gl.CULL_FACE_MODE),gl.getParameter(gl.FRONT_FACE),gl.isEnabled(gl.CULL_FACE)];
+      const previousState=state(),first=draw(),stateRestored=state().every((v,i)=>v===previousState[i]);
       const chosen=hybridBank.volumes[0].key;
       const excluded=new Set([...masked,chosen]);
       const excludedFrame=draw(excluded);
@@ -206,7 +213,8 @@ try{
       const staleDraw=runtime.draw({vp:cam.vp,eye:pose.eye,masked,revision:2,drawMesh,debug:2});
       const restored=runtime.stats();
       runtime.dispose();
-      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,
+      exchange={initial,upgraded,before,after,protectedResult,stale,rolled,same,staleDraw,stateRestored,
+        directParity:first.pixels.every((n,i)=>n===directFirst[i]),excludedParity:excludedFrame.pixels.every((n,i)=>n===directExcluded[i]),
         first:first.info,excluded:excludedFrame.info,restored,disposed:runtime.stats(),capacity:X.VEILREACH_FIXED_VOLUME_CAPACITY,limit:X.VEILREACH_FIXED_GPU_BYTES};
       // Recreate standalone screenshot resources outside the exchange test.
       gl.deleteProgram(meshProgram);
@@ -242,7 +250,7 @@ try{
     assert.equal(e.after.allocatedBytes,e.limit);assert.ok(e.before.allocatedBytes<e.limit);
     assert.equal(e.first.volume.drawn,31);assert.equal(e.excluded.volume.drawn,30);
     assert.equal(e.protectedResult.reason,'protected');assert.equal(e.stale.reason,'stale');
-    assert.equal(e.rolled.reason,'rolled-back');assert.ok(e.same);assert.equal(e.restored.rollbacks,1);
+    assert.equal(e.rolled.reason,'rolled-back');assert.ok(e.same);assert.ok(e.stateRestored&&e.directParity&&e.excludedParity);assert.equal(e.restored.rollbacks,1);
     assert.equal(e.staleDraw.drawn,false);assert.equal(e.disposed.allocatedBytes,0);
     assert.ok(e.restored.peakCpu<=2097152);
     assert.equal(report.combined.length,3);for(const c of report.combined){assert.ok(c.occupied>0);assert.equal(c.silhouetteMismatch,0,c.name+' combined mesh-volume silhouette');assert.equal(c.depthMismatch,0,c.name+' combined mesh-volume depth');}}
