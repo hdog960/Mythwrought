@@ -2,6 +2,7 @@
 // geometry. No shared renderer mounting, generation, collision or save writes.
 // One 4-bit cell palette index per source voxel; no per-face mesh allocation.
 import {voxelTerrainAppearance} from '../voxel.mjs';
+import {veilreachProductionAppearance} from './native-volume-appearance.mjs';
 import {runtimeSectionBounds,runtimeMeshKey} from '../world-height.mjs';
 
 export const VEILREACH_VOLUME_MAX_OWNERS=64;
@@ -229,6 +230,8 @@ uniform mat4 uVP;
 uniform vec3 uEye;
 uniform vec4 uViewport;
 uniform int uDebug;
+uniform int uProduction;
+uniform vec3 uSkyLight,uFog;
 flat in int vLayer;
 flat in ivec3 vOrigin;
 flat in int vPatchTop;
@@ -292,13 +295,17 @@ void main(){
       p[axis]=float(vOrigin[axis]+plane);
       vec4 clip=uVP*vec4(p,1.);
       if(clip.w<=0.)discard;
+      // Production upper-world depth uses the same piecewise clip-Z as main.
+      if(uProduction==1)clip.z=clip.w>68.?clip.w-.0481:1.0015*clip.w-.1501;
       float depth=.5+.5*clip.z/clip.w;
       if(depth<0.||depth>1.)discard;
       gl_FragDepth=depth;
       bool positive=stepDir[axis]<0;
       vec3 rgb=texelFetch(uColors,ivec3(int(slot),0,vLayer),0).rgb;
       float shade=axis==0?(positive?.77:.73):axis==1?(positive?1.:.48):(positive?.85:.67);
-      outColor=uDebug==1?vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.:uDebug==2?vec4(1.):vec4(rgb*shade,1.);
+      vec3 color=rgb*shade;
+      if(uProduction==1)color=mix(color*uSkyLight,uFog,.88*smoothstep(55.,460.,length(p-uEye)));
+      outColor=uDebug==1?vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.:uDebug==2?vec4(1.):vec4(color,1.);
       return;
     }
     priorSolid=slot!=0u;
@@ -329,7 +336,7 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   }catch(e){if(program)gl.deleteProgram(program);throw e;}
   finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
-  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase','uTightBounds'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase','uTightBounds','uProduction','uSkyLight','uFog'].map(k=>[k,gl.getUniformLocation(program,k)]));
   let textures=[],count=0,bytes=0,allocated=0;
   let keys=[];
   const destroy=list=>{for(const t of list)gl.deleteTexture(t);};
@@ -367,7 +374,7 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     }catch(e){destroy(staged);throw e;}
     destroy(textures);textures=staged;count=bank.count;bytes=bank.bytes;allocated=capacity*(2048+width*4+16);keys=bank.keys.slice();
   }
-  function draw(vp,eye,debug=0,masked=new Set(),tightBounds=true){
+  function draw(vp,eye,debug=0,masked=new Set(),tightBounds=true,appearance=null){
     if(!count)return;
     gl.useProgram(program);
     for(const [i,target] of [gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D].entries()){
@@ -375,6 +382,9 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     }
     gl.uniform1i(u.uCells,0);gl.uniform1i(u.uColors,1);gl.uniform1i(u.uOrigins,2);
     gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4f(u.uViewport,...gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);gl.uniform1i(u.uTightBounds,tightBounds?1:0);
+    const production=veilreachProductionAppearance(appearance);
+    gl.uniform1i(u.uProduction,production?1:0);
+    if(production){gl.uniform3fv(u.uSkyLight,production.skyLight);gl.uniform3fv(u.uFog,production.fog);}
     let calls=0,drawn=0;
     for(let i=0;i<count;){
       if(masked.has(keys[i])){i++;continue;}

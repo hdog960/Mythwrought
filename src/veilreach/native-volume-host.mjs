@@ -151,10 +151,10 @@ export function createVeilreachVolumeHost(gl,{
       invalidate();return {pending:false,reason:'host-failure',error:String(error.message??error)};
     }
   }
-  function draw({vp,eye,drawMesh,debug=0}){
+  function draw({vp,eye,drawMesh,debug=0,appearance=null}){
     if(!available())return {drawn:false};
     try{
-      const out=runtime.draw({vp,eye,drawMesh,debug,revision:current.revision,masked:readMasked(current)});
+      const out=runtime.draw({vp,eye,drawMesh,debug,appearance,revision:current.revision,masked:readMasked(current)});
       if(out.drawn)used=true;
       return out;
     }catch(error){invalidate();return {drawn:false,reason:'host-failure',error:String(error.message??error)};}

@@ -141,7 +141,7 @@ export function createVeilreachHybridExchange(gl){
     }
     current=next;token=revision;updates++;return {accepted:true};
   }
-  function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0}){
+  function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null}){
     if(closed||failed||!current||revision!==token)return {drawn:false};
     if(typeof drawMesh!=='function')throw Error('mesh draw callback required');
     const result=isolated(()=>{
@@ -149,7 +149,7 @@ export function createVeilreachHybridExchange(gl){
       const meshRanges=ranges(current.owners,masked);
       drawMesh({gl,mesh,index,vao,ranges:meshRanges,stride:28});
       gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);
-      const volume=gpu.draw(vp,eye,debug,masked)??{calls:0,drawn:0};
+      const volume=gpu.draw(vp,eye,debug,masked,true,appearance)??{calls:0,drawn:0};
       return {drawn:true,meshRanges:meshRanges.length,volume};
     });check('draw state restore');return result;
   }
