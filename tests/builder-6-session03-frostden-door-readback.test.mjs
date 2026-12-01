@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {getBuilder6FrostdenComposedCandidate} from '../src/building-pool/builder-6/frostden-composed.mjs';
+import {FROSTDEN_SPEC} from '../src/building-pool/builder-c-bastions/session31-frostden-door.mjs';
+import * as p2 from '../src/builder-assets/pack2.mjs';
+import {planBuilderCExteriorDoorOverlay} from '../src/building-pool/builder-c-bastions/session6-exterior-doors.mjs';
+import {planInteriorPairs} from '../src/building-pool/builder-c-bastions/session7-interior-doors.mjs';
+import {extractDoorShapes} from '../src/building-pool/builder-6/static-door-shapes.mjs';
+test('Frostden fresh corrected static shapes equal pinned door geometry',()=>{const [fresh]=extractDoorShapes([getBuilder6FrostdenComposedCandidate()],[FROSTDEN_SPEC],p2,planBuilderCExteriorDoorOverlay,planInteriorPairs),old=JSON.parse(readFileSync(new URL('../docs/building-pool/builder-c-bastions/session32-door-shapes.json',import.meta.url),'utf8')).results.find(r=>r.id===fresh.id);const k=a=>a.map(x=>x.join(',')).sort();assert.deepEqual(k(fresh.boxes),k(old.boxes));assert.deepEqual(k(fresh.sweeps),k(old.sweeps));assert.equal(fresh.pairs,old.pairs);});
