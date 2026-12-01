@@ -1,0 +1,632 @@
+{
+  "base": "56b866ad1c18fd4bc2fe905b49b4a3aed66b0b41",
+  "baseLedger": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+  "priorDelta": "5cee637971180d7b8caea9472919a16192da52f9",
+  "scope": "Additive owned source identity classifications only. No effective geometry qualification for protected lanes. Reuse prior exact 2B source inventory. Previously classified 79 unchanged; no source absence is vacancy evidence.",
+  "counts": {
+    "priorClassified": 79,
+    "newlyClassified": 67,
+    "classified": 146,
+    "unreconciled": 233,
+    "roadmap2a": {
+      "total": 53,
+      "occupied": 48,
+      "preliminary": 5
+    },
+    "roadmap2b": {
+      "total": 52,
+      "sourcePresent": 2
+    },
+    "roadmap3a": {
+      "total": 44,
+      "sourcePresent": 36
+    },
+    "roadmap4a": {
+      "total": 39,
+      "sourcePresent": 27
+    },
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 15
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 18
+    }
+  },
+  "remainingPreliminary": [
+    "r2:bakery:temperate:medium:01",
+    "r2:bakery:snow:medium:03",
+    "r2:bakery:enchanted-forest:small:03",
+    "r2:bakery:enchanted-forest:large:01",
+    "r2:bakery:mountain:small:02"
+  ],
+  "rows": [
+    {
+      "id": "r4:grand-archive:snow:medium:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave3-state-knowledge.mjs",
+      "sourceBlob": "b2b3c508b75177d4bf56e10129fa197084799bb2"
+    },
+    {
+      "id": "r4:grand-archive:enchanted-forest:small:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave3-state-knowledge.mjs",
+      "sourceBlob": "b2b3c508b75177d4bf56e10129fa197084799bb2"
+    },
+    {
+      "id": "r4:embassy:enchanted-forest:medium:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave4-state-knowledge.mjs",
+      "sourceBlob": "446f95df9b72a58405c45fa05c6cda56fd7051b7"
+    },
+    {
+      "id": "r4:grand-archive:temperate:small:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave4-state-knowledge.mjs",
+      "sourceBlob": "446f95df9b72a58405c45fa05c6cda56fd7051b7"
+    },
+    {
+      "id": "r4:observatory:desert:small:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave5-state-knowledge.mjs",
+      "sourceBlob": "d3d155cd02ef0f596b93b6e8be5f75082fad18f1"
+    },
+    {
+      "id": "r4:observatory:mountain:medium:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave5-state-knowledge.mjs",
+      "sourceBlob": "d3d155cd02ef0f596b93b6e8be5f75082fad18f1"
+    },
+    {
+      "id": "r4:castle-palace:desert:large:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave7-state-knowledge.mjs",
+      "sourceBlob": "de704022df8662b399b500f55f80a556c947cb67"
+    },
+    {
+      "id": "r4:castle-palace:enchanted-forest:medium:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave8-state-knowledge.mjs",
+      "sourceBlob": "25b40b43e47896c9abc51322bf581fe2fe353b8e"
+    },
+    {
+      "id": "r4:castle-palace:mountain:small:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave8-state-knowledge.mjs",
+      "sourceBlob": "25b40b43e47896c9abc51322bf581fe2fe353b8e"
+    },
+    {
+      "id": "r4:embassy:snow:large:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave8-state-knowledge.mjs",
+      "sourceBlob": "25b40b43e47896c9abc51322bf581fe2fe353b8e"
+    },
+    {
+      "id": "r4:grand-archive:enchanted-forest:large:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave8-state-knowledge.mjs",
+      "sourceBlob": "25b40b43e47896c9abc51322bf581fe2fe353b8e"
+    },
+    {
+      "id": "r4:observatory:temperate:small:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave9-state-knowledge.mjs",
+      "sourceBlob": "117d51e0e6ab94ce1a6b5cc4ff827131da6f5c52"
+    },
+    {
+      "id": "r4:embassy:temperate:medium:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave11-state-knowledge.mjs",
+      "sourceBlob": "086a3fa70e9f5c3808db986698396ecd52886f8e"
+    },
+    {
+      "id": "r4:embassy:desert:large:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave11-state-knowledge.mjs",
+      "sourceBlob": "086a3fa70e9f5c3808db986698396ecd52886f8e"
+    },
+    {
+      "id": "r4:observatory:snow:medium:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave11-state-knowledge.mjs",
+      "sourceBlob": "086a3fa70e9f5c3808db986698396ecd52886f8e"
+    },
+    {
+      "id": "r4:embassy:mountain:small:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave12-state-knowledge.mjs",
+      "sourceBlob": "5e0be6c7e92ff9c61a066dcb5b77da505c52f4cf"
+    },
+    {
+      "id": "r4:grand-archive:desert:small:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave12-state-knowledge.mjs",
+      "sourceBlob": "5e0be6c7e92ff9c61a066dcb5b77da505c52f4cf"
+    },
+    {
+      "id": "r4:grand-archive:mountain:medium:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave13-state-knowledge.mjs",
+      "sourceBlob": "55d5a5ccf5d51aba547ca0fd97d24744ded2e3a3"
+    },
+    {
+      "id": "r4:observatory:enchanted-forest:large:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/a2-wave13-state-knowledge.mjs",
+      "sourceBlob": "55d5a5ccf5d51aba547ca0fd97d24744ded2e3a3"
+    },
+    {
+      "id": "r3:blacksmith:mountain:small:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "sourceBlob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "cliffside-blackiron-smith"
+    },
+    {
+      "id": "r3:armorer:temperate:small:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "sourceBlob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "squire-harness-house"
+    },
+    {
+      "id": "r3:armorer:snow:large:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "sourceBlob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "winter-guard-harness-hall"
+    },
+    {
+      "id": "r3:armorer:enchanted-forest:medium:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-second-variants.mjs",
+      "sourceBlob": "46d9359a9a54f6984e8cdfab94e1c58d4c61c36f",
+      "title": "thornward-armor-atelier"
+    },
+    {
+      "id": "r3:blacksmith:desert:large:3",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "sourceBlob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "desert-iron-smelter-court"
+    },
+    {
+      "id": "r3:blacksmith:snow:medium:3",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "sourceBlob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "snowguard-forge-hall"
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:small:3",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-third-variants.mjs",
+      "sourceBlob": "7d6817009f24a4bec1dbbda9cfedb5f856f811ca",
+      "title": "glowwood-forge-wings"
+    },
+    {
+      "id": "r3:blacksmith:temperate:large:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "sourceBlob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "three-arch-smith-commons"
+    },
+    {
+      "id": "r3:armorer:desert:medium:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "sourceBlob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "amber-shieldmakers-court"
+    },
+    {
+      "id": "r3:armorer:snow:small:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "sourceBlob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "cedar-sallet-atelier"
+    },
+    {
+      "id": "r3:armorer:mountain:large:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fourth-variants.mjs",
+      "sourceBlob": "f9be71f8f2c7449962a36e4404a4813301c29d31",
+      "title": "bastion-forgefree-armory"
+    },
+    {
+      "id": "r3:blacksmith:desert:small:5",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "sourceBlob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "sandshadow-copper-atelier"
+    },
+    {
+      "id": "r3:blacksmith:mountain:medium:5",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "sourceBlob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "skybridge-blackiron-works"
+    },
+    {
+      "id": "r3:armorer:temperate:medium:5",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "sourceBlob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "armorers-arcade-and-courtyard"
+    },
+    {
+      "id": "r3:armorer:enchanted-forest:large:5",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m2-metalwork-fifth-variants.mjs",
+      "sourceBlob": "3f6b4a3bcadff57114ece44909155f5418f5e599",
+      "title": "ancient-warden-regalia-forum"
+    },
+    {
+      "id": "r3:carpenter:temperate:small:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "riverside-framing-lodge"
+    },
+    {
+      "id": "r3:carpenter:snow:large:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "snowline-log-seasoning-barns"
+    },
+    {
+      "id": "r3:carpenter:enchanted-forest:medium:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "moonbough-joinery-bowers"
+    },
+    {
+      "id": "r3:stonemason:temperate:small:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "brookstone-masons-court"
+    },
+    {
+      "id": "r3:stonemason:snow:large:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "icepass-block-masonry-forum"
+    },
+    {
+      "id": "r3:stonemason:enchanted-forest:medium:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "rune-etched-block-atelier"
+    },
+    {
+      "id": "r3:stonemason:mountain:small:2",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-second-variants.mjs",
+      "sourceBlob": "1843380e6599b4c635d027f088f6726f0cdbe657",
+      "title": "cliffcarver-stonebay"
+    },
+    {
+      "id": "r3:carpenter:desert:medium:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "sandquay-arched-timber-court"
+    },
+    {
+      "id": "r3:carpenter:snow:small:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "frostpine-high-frame-yard"
+    },
+    {
+      "id": "r3:carpenter:mountain:large:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "skybridge-joinery-fortified-yard"
+    },
+    {
+      "id": "r3:stonemason:temperate:large:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "bridgegate-master-keystone-forum"
+    },
+    {
+      "id": "r3:stonemason:desert:medium:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "sandstone-quoin-walled-court"
+    },
+    {
+      "id": "r3:stonemason:snow:small:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "icequoin-lime-free-court"
+    },
+    {
+      "id": "r3:stonemason:mountain:large:4",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-craft-fourth-variants.mjs",
+      "sourceBlob": "31baf35160e58ff954046bcac6bfa62066e62489",
+      "title": "summit-quarry-capital-works"
+    },
+    {
+      "id": "r3:armorer:mountain:medium:1",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "sourceBlob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+      "title": null
+    },
+    {
+      "id": "r3:mining-workshop:enchanted-forest:large:1",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "sourceBlob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+      "title": null
+    },
+    {
+      "id": "r3:carpenter:temperate:medium:5",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
+      "sourceBlob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+      "title": "canal-furniture-five-shop"
+    },
+    {
+      "id": "r3:carpenter:enchanted-forest:large:5",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m3-carpenter-fifth-variants.mjs",
+      "sourceBlob": "ad978abdad2dde5d4a9917a09b8ecbc8d90e0159",
+      "title": "moonroot-bentwood-guild"
+    },
+    {
+      "id": "r3:mining-workshop:desert:large:3",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+      "sourceBlob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+      "title": "dunecliff-multipart-mineral-forum"
+    },
+    {
+      "id": "r3:mining-workshop:snow:medium:3",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+      "sourceBlob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+      "title": "northwatch-two-pit-oreworks"
+    },
+    {
+      "id": "r3:mining-workshop:enchanted-forest:small:3",
+      "lane": "roadmap-3a",
+      "status": "protected-source-present",
+      "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+      "path": "src/building-pool/roadmap-3a/m4-mining-third-variants.mjs",
+      "sourceBlob": "907c16c6f2df20b7261bf0228c341355d126a6ea",
+      "title": "glowslate-buried-court-counters"
+    },
+    {
+      "id": "r4:guildhall:enchanted-forest:small:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-chambers-crafts.mjs",
+      "sourceBlob": "b55739c8b5e822bf5c6cdce7acd8dbeb1169294b"
+    },
+    {
+      "id": "r4:guildhall:desert:large:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-civic-works.mjs",
+      "sourceBlob": "a1c2453dcbee7d7b35adb45cbfd12efe0620920c"
+    },
+    {
+      "id": "r4:guildhall:temperate:medium:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-expansion.mjs",
+      "sourceBlob": "07e37a38b87caf4173eb72bda40c824b0e5b104f"
+    },
+    {
+      "id": "r4:guildhall:mountain:medium:01",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-expansion.mjs",
+      "sourceBlob": "07e37a38b87caf4173eb72bda40c824b0e5b104f"
+    },
+    {
+      "id": "r4:civic-hall:enchanted-forest:large:05",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-final-civic-guild.mjs",
+      "sourceBlob": "a28cb1ccd6eedc177aed43bc0145af45c313096d"
+    },
+    {
+      "id": "r4:guildhall:snow:medium:03",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-final-civic-guild.mjs",
+      "sourceBlob": "a28cb1ccd6eedc177aed43bc0145af45c313096d"
+    },
+    {
+      "id": "r4:civic-hall:snow:small:04",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-guild-civic.mjs",
+      "sourceBlob": "860c244bb9909abae79be7be0b4e4a2f86dc8b82"
+    },
+    {
+      "id": "r4:civic-hall:mountain:large:04",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-guild-civic.mjs",
+      "sourceBlob": "860c244bb9909abae79be7be0b4e4a2f86dc8b82"
+    },
+    {
+      "id": "r2:market-square:enchanted-forest:medium:02",
+      "lane": "roadmap-2b",
+      "status": "protected-source-present",
+      "path": "src/building-pool/roadmap-2b/m1-crescent-merchants.mjs",
+      "sourceBlob": "b4b228ef9cf430f2c14b748169e9a6386166647f",
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "scope": "Reused exact partner literal source inventory; no effective geometry or acceptance."
+    },
+    {
+      "id": "r2:temple:enchanted-forest:medium:02",
+      "lane": "roadmap-2b",
+      "status": "protected-source-present",
+      "path": "src/building-pool/roadmap-2b/m1-highland-grove-six.mjs",
+      "sourceBlob": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "scope": "Reused exact partner literal source inventory; no effective geometry or acceptance."
+    },
+    {
+      "id": "r2:potion-shop:mountain:large:04",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "title": "Frostwort Three-Wing Apothecary",
+      "reservation": 7328995470,
+      "evidenceBlob": "424657584db79872706d0e45fb7bdbc4d6a3e012"
+    },
+    {
+      "id": "r2:bank:mountain:medium:01",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "title": "Stoneledger Terrace Exchange",
+      "reservation": 7328995470,
+      "evidenceBlob": "424657584db79872706d0e45fb7bdbc4d6a3e012"
+    }
+  ],
+  "sourceBlobs": {
+    "ledger": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+    "prior": "5cee637971180d7b8caea9472919a16192da52f9",
+    "4A_OCCUPANCY": "b2f03371f936e930e76370cb7d2bae0099c72955",
+    "3A_OCCUPANCY": "497ab9e03764ba843de3544fd2555f42fa735c76",
+    "3A_ADDITIONAL_OCCUPANCY": "b13fe9db78651169b77437cf9145d9847200278b",
+    "4A_CIVIC_OCCUPANCY": "02251dbcdf3f9dd58f4bcacf7e4e3cbe52d724a3",
+    "COMMERCE": "424657584db79872706d0e45fb7bdbc4d6a3e012",
+    "partner2b": "e1b99251b475617dabd87321c9495880f8e645be"
+  },
+  "pairWideArithmeticResidual": 1838,
+  "notOwnerTotal": true
+}
