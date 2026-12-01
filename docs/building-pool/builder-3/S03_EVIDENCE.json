@@ -1,0 +1,117 @@
+{
+  "session": 3,
+  "head": "692db5542865e62ee531066122c1ee0482362b67",
+  "transfer": 7326298691,
+  "priorCheckpoint": 7326710374,
+  "reservation": 7326970137,
+  "scope": "Adapted V8 execution of authenticated source bodies, not native/browser.",
+  "newOriginals": [
+    {
+      "id": "r2:general-store:enchanted-forest:medium:02",
+      "title": "Willowfern Long-Gallery Mercantile",
+      "cells": 7361,
+      "walk": 1329,
+      "rooms": 4,
+      "pairs": 6,
+      "windows": 19,
+      "deck": 1585
+    },
+    {
+      "id": "r2:bank:mountain:small:02",
+      "title": "Cragledger Triple-Chamber Treasury",
+      "cells": 3768,
+      "walk": 619,
+      "rooms": 3,
+      "pairs": 4,
+      "windows": 10,
+      "deck": 781
+    }
+  ],
+  "constructionAssertions": 79,
+  "protectedSchema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+  "protectedCatalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+  "priorFingerprints": 18,
+  "visibleComments": 602,
+  "screenedNewCommercialBlobs": [
+    "11f180a99b791b3e63c5c920ac2d7d7ebb112865",
+    "a6861f1797d1bd9ce4b028b76b302ffb34de8fa6",
+    "e2a0a793da63a2e4c8d4f1bb7675cc3b4d37fe76",
+    "6b96de14d878f02dbeaed595151783343da30dc0"
+  ],
+  "priorCommittedRegressions": {
+    "construction": {
+      "blob": "153ea6daf8ff7c3ed0a4ac424aef51e765aca1b9",
+      "assertions": 81
+    },
+    "bearing": {
+      "blob": "8ec442b243d0ea402174899c7f457a49610ac3f1",
+      "assertions": 14206
+    },
+    "protectedSuccessorSchema": [
+      [
+        "r2:bakery:temperate:small:02",
+        4536
+      ],
+      [
+        "r2:bakery:snow:small:04",
+        5348
+      ],
+      [
+        "r2:potion-shop:mountain:small:02",
+        4345
+      ]
+    ],
+    "priorDiscoveryNotDoubleCredited": true
+  },
+  "newProducer": {
+    "assertions": 4864104,
+    "template": "7b1666819f31ea4ae0222f62f77ed7629b20fef4",
+    "rows": [
+      [
+        "r2:magic-shop:temperate:medium:01",
+        1637,
+        14733,
+        20,
+        3,
+        5,
+        2530008,
+        82848,
+        383460,
+        20,
+        180
+      ],
+      [
+        "r2:potion-shop:enchanted-forest:small:03",
+        1044,
+        10440,
+        20,
+        2,
+        5,
+        1523619,
+        68934,
+        259440,
+        20,
+        180
+      ]
+    ],
+    "columns": [
+      "id",
+      "roofContacts",
+      "roofBoxes",
+      "pack4",
+      "pack5",
+      "mounts",
+      "fixtureSolid",
+      "interfixture",
+      "lowerDoor",
+      "doorStates",
+      "pairedStatic"
+    ]
+  },
+  "limitations": [
+    "Strict protected historical metrics remain pending.",
+    "Saffronrein protected legacy/allocation validation and historical metrics remain pending.",
+    "Native, live, dynamic doors, load, six-view visual and final acceptance not claimed.",
+    "Bank vault exterior windows removed before final source admission, no actual banking gameplay implied."
+  ]
+}
