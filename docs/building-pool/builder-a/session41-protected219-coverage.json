@@ -1,0 +1,106 @@
+{
+  "session": 41,
+  "source": "ff8ebe0c555754ecee4356cf406ea083d45b90dc",
+  "scope": "Exact protected version coverage and effective pair uniqueness metadata audit, no geometry rerun",
+  "evidence": [
+    [
+      "historical-cohort1",
+      "5a99be67f44468c7d73f6b1bf725ba00c227c8a0"
+    ],
+    [
+      "historical-cohort2",
+      "55fa494e86ea8fc77f55031a77bcb29e06d38500"
+    ],
+    [
+      "historical-cohort3",
+      "ebed50c78b159504aaeb2500a4051ca9a3e2d7bd"
+    ],
+    [
+      "staged-waves01-07",
+      "6103c16c7cde1e1481154e29df5cf36a951ab242"
+    ],
+    [
+      "pr239",
+      "c070bce63dee66a6b372b799d703a02708afdd64"
+    ]
+  ],
+  "effectiveEvidence": [
+    [
+      "mutual-27-34",
+      "dd3988bc89d2b5f606260601e5ac9f1f0cafffcb"
+    ],
+    [
+      "frontier",
+      "fee1110a24481e7d2da0425da9d694e590d75d3a"
+    ],
+    [
+      "early",
+      "42ebda4c3a935bb1bf319efc13f542d034d672d6"
+    ],
+    [
+      "middle",
+      "e29174c76ede82d2fd1fa23a0da65e5728ae1066"
+    ],
+    [
+      "recent",
+      "32212d7375a51207fe44d71ab2e7cabf391c1dd9"
+    ]
+  ],
+  "totalComparisons": 876,
+  "targets": [
+    {
+      "id": "r2:bakery:desert:large:02",
+      "cells": [
+        14935
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.21552727023882845
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:medium:01",
+      "cells": [
+        7526
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.19606262951876582
+    },
+    {
+      "id": "r2:magic-shop:snow:medium:02",
+      "cells": [
+        6889
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.23659980269648143
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:04",
+      "cells": [
+        5901
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.25533980582524274
+    }
+  ],
+  "effectiveComparisons": 339,
+  "uniqueEffectivePairs": 339
+}
