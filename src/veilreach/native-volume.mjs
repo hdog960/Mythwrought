@@ -140,6 +140,7 @@ uniform highp usampler2DArray uCells;
 uniform highp sampler2DArray uColors;
 uniform mat4 uVP;
 uniform vec3 uEye;
+uniform vec4 uViewport;
 uniform int uDebug;
 flat in int vLayer;
 flat in ivec3 vOrigin;
@@ -154,7 +155,15 @@ uint cellAt(ivec3 c){
 void main(){
   // Back faces cover the projected box once, even when the eye is inside.
   if(gl_FrontFacing)discard;
-  vec3 o=uEye-vec3(vOrigin),d=normalize(vWorld-uEye);
+  // A single ray at the pixel center, independent of proxy triangle
+  // interpolation and raster subpixel quantization. Perspective VP rows
+  // contain scaled orthogonal camera right/up and forward vectors.
+  vec3 right=vec3(uVP[0][0],uVP[1][0],uVP[2][0]);
+  vec3 up=vec3(uVP[0][1],uVP[1][1],uVP[2][1]);
+  vec3 forward=vec3(uVP[0][3],uVP[1][3],uVP[2][3]);
+  vec2 ndc=(gl_FragCoord.xy-uViewport.xy)/uViewport.zw*2.-1.;
+  vec3 o=uEye-vec3(vOrigin);
+  vec3 d=normalize(forward+right*(ndc.x/dot(right,right))+up*(ndc.y/dot(up,up)));
   float enter=-1e20,leave=1e20;int axis=0;
   for(int i=0;i<3;i++){
     if(abs(d[i])<1e-8){if(o[i]<0.||o[i]>=16.)discard;continue;}
@@ -189,8 +198,8 @@ void main(){
     }
     float nt=min(nextT.x,min(nextT.y,nextT.z));
     if(nt>=leave)discard;
-    axis=abs(nextT.x-nt)<=.00001?0:abs(nextT.y-nt)<=.00001?1:2;
-    for(int i=0;i<3;i++)if(abs(nextT[i]-nt)<=.00001){c[i]+=stepDir[i];nextT[i]+=delta[i];}
+    axis=nextT.x==nt?0:nextT.y==nt?1:2;
+    for(int i=0;i<3;i++)if(nextT[i]==nt){c[i]+=stepDir[i];nextT[i]=(float(c[i])+float(d[i]>0.)-o[i])/d[i];}
     t=nt;
   }
   discard;
@@ -213,7 +222,7 @@ export function createVeilreachVolumeGpu(gl){
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   }catch(e){if(program)gl.deleteProgram(program);throw e;}
   finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
-  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uDebug'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug'].map(k=>[k,gl.getUniformLocation(program,k)]));
   let textures=[],count=0,bytes=0;
   const destroy=list=>{for(const t of list)gl.deleteTexture(t);};
   function upload(bank){
@@ -245,7 +254,7 @@ export function createVeilreachVolumeGpu(gl){
       gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(target,textures[i]);
     }
     gl.uniform1i(u.uCells,0);gl.uniform1i(u.uColors,1);gl.uniform1i(u.uOrigins,2);
-    gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform1i(u.uDebug,debug);
+    gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4fv(u.uViewport,gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);
     gl.drawArraysInstanced(gl.TRIANGLES,0,36,count);
   }
   return {upload,draw,stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){destroy(textures);textures=[];count=bytes=0;gl.deleteProgram(program);}};
