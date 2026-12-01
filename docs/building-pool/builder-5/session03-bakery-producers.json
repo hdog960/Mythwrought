@@ -1,0 +1,175 @@
+{
+  "parent": "c0bf74a3b2447fb3c37fb2f9e0164903486e6e24",
+  "scope": "S02 exact original producer and static paired door qualification; actual transformed V8 results captured before tool-call limit, persisted without rerun",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/building-pool/builder-5/session02-commerce.mjs": "a6861f1797d1bd9ce4b028b76b302ffb34de8fa6",
+    "src/building-pool/builder-5/session02-bakery-producers.mjs": "1de8b1c547e43565f6f6a91149f410f5cd2246df"
+  },
+  "results": [
+    {
+      "id": "r2:bakery:enchanted-forest:small:04",
+      "assertions": 2124,
+      "foundations": 969,
+      "oak": 2821,
+      "roof": {
+        "contacts": 969,
+        "boxes": 8721
+      },
+      "placements": {
+        "pack4": 25,
+        "pack5": 4,
+        "pack4Boxes": 205,
+        "pack5ColliderProbes": 93,
+        "mounts": 10
+      },
+      "oven": [
+        {
+          "at": [
+            37,
+            2,
+            23
+          ],
+          "variant": "ashstone-bake-oven",
+          "yaw": 0,
+          "boxes": 18,
+          "vertices": 432,
+          "triangles": 216
+        }
+      ],
+      "doors": [
+        {
+          "id": "exterior",
+          "panels": 4,
+          "gap": 0.11999999999999922
+        },
+        {
+          "id": "24,2,16|24,2,17",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "32,2,16|32,2,17",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "15,2,23|16,2,23",
+          "panels": 4,
+          "gap": 0.11999999999999922
+        },
+        {
+          "id": "15,2,30|16,2,30",
+          "panels": 4,
+          "gap": 0.11999999999999922
+        }
+      ],
+      "counts": {
+        "fixtureSolid": 2319480,
+        "interfixture": 177009,
+        "doorSolid": 454800,
+        "doorFixture": 73440,
+        "bodyFixture": 3060,
+        "panelPairs": 0
+      },
+      "conflicts": [],
+      "execution": "actual isolated producer and candidate joinery; no live Physics or browser"
+    },
+    {
+      "id": "r2:bakery:mountain:medium:02",
+      "assertions": 5429,
+      "foundations": 2577,
+      "oak": 6850,
+      "roof": {
+        "contacts": 2577,
+        "boxes": 23193
+      },
+      "placements": {
+        "pack4": 65,
+        "pack5": 4,
+        "pack4Boxes": 476,
+        "pack5ColliderProbes": 93,
+        "mounts": 15
+      },
+      "oven": [
+        {
+          "at": [
+            46,
+            2,
+            16
+          ],
+          "variant": "ashstone-bake-oven",
+          "yaw": 0,
+          "boxes": 18,
+          "vertices": 432,
+          "triangles": 216
+        }
+      ],
+      "doors": [
+        {
+          "id": "exterior",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "26,2,17|26,2,18",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "37,2,17|37,2,18",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "49,2,29|50,2,29",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "49,2,38|50,2,38",
+          "panels": 4,
+          "gap": 0.12000000000000455
+        },
+        {
+          "id": "38,2,49|38,2,50",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        },
+        {
+          "id": "26,2,49|26,2,50",
+          "panels": 4,
+          "gap": 0.11999999999999744
+        }
+      ],
+      "counts": {
+        "fixtureSolid": 11001309,
+        "interfixture": 664500,
+        "doorSolid": 1583736,
+        "doorFixture": 196056,
+        "bodyFixture": 8169,
+        "panelPairs": 0
+      },
+      "conflicts": [],
+      "execution": "actual isolated producer and candidate joinery; no live Physics or browser"
+    }
+  ],
+  "qualified": true,
+  "comparisons": 16481559,
+  "native": false
+}
