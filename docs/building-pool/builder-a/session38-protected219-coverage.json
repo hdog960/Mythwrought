@@ -1,0 +1,48 @@
+{
+  "session": 38,
+  "source": "1dbe784c9172af451644e5405e056494cda09557",
+  "scope": "Exact protected version coverage metadata audit, no geometry rerun",
+  "evidence": [
+    [
+      "historical-cohorts1-2",
+      "071b633c4337f195136ae42aef7c2843451b778e"
+    ],
+    [
+      "historical-cohort3",
+      "bc4c92bebdbaf0418cbbcd706ac58b53d4cd4053"
+    ],
+    [
+      "staged-waves01-07-pr239",
+      "f9ac29872273fdc7e0a48243a41ed249d39d4b3c"
+    ]
+  ],
+  "totalComparisons": 438,
+  "targets": [
+    {
+      "id": "r2:magic-shop:enchanted-forest:medium:05",
+      "cells": [
+        6465
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.20830682541125148
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:small:02",
+      "cells": [
+        3008
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.33793103448275863
+    }
+  ]
+}
