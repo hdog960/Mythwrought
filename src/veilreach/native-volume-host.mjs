@@ -22,7 +22,7 @@ export function createVeilreachVolumeHost(gl,{
   makeRuntime=exchange=>createVeilreachVolumeRuntime(exchange)
 }={}){
   let exchange=null,runtime=null,current=null,queued=null,identity=null,fence=null,used=false,closed=false,committedDetail=null;
-  const counters={offers:0,accepted:0,publications:0,refusals:0,deferred:0,fences:0,invalidations:0,coalesced:0,duplicateOffers:0,settledOffers:0};
+  const counters={offers:0,accepted:0,publications:0,refusals:0,deferred:0,fences:0,invalidations:0,coalesced:0,duplicateOffers:0,settledOffers:0,residentReturns:0};
   const sameSet=(a,b)=>a.size===b.size&&[...a].every(k=>b.has(k));
   const compatible=(a,b)=>Boolean(a&&b&&a.identity===b.identity&&a.terrain===b.terrain&&
     a.rows===b.rows&&a.revision===b.revision&&sameSet(a.protectedOwners,b.protectedOwners)&&sameSet(a.editedTiles,b.editedTiles));
@@ -72,10 +72,18 @@ export function createVeilreachVolumeHost(gl,{
     // Repeated stationary offers are free only with identical trusted readers,
     // source/guards and the exact mask witnessed at the start of a successful
     // preparation. Never suppress a retry after a rejected/stale bank.
-    if(!queued&&!active()&&available()&&committedDetail?.request===current&&
-      compatible(current,next)&&sameIntent(current,next)&&current.readRevision===readRevision&&current.readPhysical===readPhysical&&
+    const committed=committedDetail?.request;
+    // Exact return to a still-resident bank: the active detour has not
+    // published and cannot replace it. Cancel only the now-obsolete work.
+    // No relaxed spatial equivalence, no change of revision/guards/readers.
+    if(available()&&committed&&compatible(committed,current)&&compatible(committed,next)&&
+      sameIntent(committed,next)&&committed.readRevision===readRevision&&committed.readPhysical===readPhysical&&
       sameSet(committedDetail.mask,readMasked(next))){
-      counters.settledOffers++;return {accepted:true,reason:'already-settled'};
+      if(queued||active()){
+        runtime.cancelPreparation();queued=null;clearFence();current=committed;
+        counters.residentReturns++;return {accepted:true,reason:'resident-return'};
+      }
+      if(committed===current){counters.settledOffers++;return {accepted:true,reason:'already-settled'};}
     }
     if(active()&&compatible(current,next)&&valid(current)){
       if(sameIntent(current,next)){queued=null;counters.duplicateOffers++;}
@@ -172,7 +180,7 @@ export function createVeilreachVolumeHost(gl,{
   return Object.freeze({offer,prepare,draw,finishFrame,hasVisual,pendingVisuals,invalidate,
     stats:()=>({...counters,drawable:available(),owners:available()?current.keys.size:0,
       queued:Boolean(queued),fenced:Boolean(fence),requestedFocus:available()?{...current.focus}:null,
-      queuedFocus:queued?{...queued.focus}:null,committedFocus:available()&&committedDetail?.request?.revision===current.revision&&committedDetail.request.rows===current.rows?{...committedDetail.request.focus}:null,
+      queuedFocus:queued?{...queued.focus}:null,committedFocus:available()&&compatible(committedDetail?.request,current)?{...committedDetail.request.focus}:null,
       runtime:runtime?.stats()??null,gpu:exchange?.stats()??null}),
     dispose(){if(closed)return;closed=true;invalidate();}});
 }

@@ -117,3 +117,31 @@ test('visible priority changes coalesce and are never mistaken for settled focus
   assert.notEqual(f.offer({...stable,priorityOwners:['old','other']}).reason,'already-settled');
   assert.throws(()=>f.offer({...stable,priorityOwners:['old','old']}));h.dispose();assert.equal(f.counts().live,0);
 });
+
+test('exact return cancels only the obsolete detour, retains the committed bank and requires unchanged mask',()=>{
+  const f=fixture(),h=f.host;f.setStatus(f.gl.CONDITION_SATISFIED);
+  const stable={readRevision:()=>1,readPhysical:()=>({world:f.world,chunks:f.physical}),priorityOwners:['old']};
+  assert.ok(f.offer(stable).accepted);assert.ok(h.prepare().accepted);
+  const initial=f.counts();f.setDelay(4);
+  assert.ok(f.offer({...stable,focus:{x:20,z:2,feet:120}}).accepted);
+  assert.ok(h.prepare().pending);assert.ok(h.draw({}).drawn);
+  assert.equal(f.offer({...stable,focus:{x:40,z:2,feet:120}}).reason,'focus-coalesced');
+  assert.equal(f.offer(stable).reason,'resident-return');assert.equal(h.pendingVisuals(),false);
+  assert.equal(f.counts().publishes,initial.publishes);assert.equal(f.counts().requests,initial.requests+1);
+  assert.deepEqual(h.stats().committedFocus,{x:1,z:2,feet:120});assert.equal(h.stats().residentReturns,1);
+  assert.ok(h.draw({}).drawn);assert.equal(f.offer(stable).reason,'already-settled');
+  assert.ok(f.offer({...stable,focus:{x:20,z:2,feet:120}}).accepted);assert.ok(h.prepare().pending);
+  f.setPhysical(new Map());assert.notEqual(f.offer(stable).reason,'resident-return');
+  assert.equal(h.stats().residentReturns,1);h.dispose();assert.equal(f.counts().live,0);
+});
+test('return cannot reuse a committed bank across guard, reader, source or revision changes',()=>{
+  for(const change of ['guard','reader','source','revision']){
+    const f=fixture(),h=f.host;f.setStatus(f.gl.CONDITION_SATISFIED);
+    const stable={readRevision:()=>1,readPhysical:()=>({world:f.world,chunks:f.physical}),priorityOwners:['old']};
+    assert.ok(f.offer(stable).accepted);assert.ok(h.prepare().accepted);f.setDelay(3);
+    assert.ok(f.offer({...stable,focus:{x:20,z:2,feet:120}}).accepted);assert.ok(h.prepare().pending);
+    const altered=change==='guard'?{editedTiles:new Set(['0,0'])}:change==='reader'?{readPhysical:()=>({world:f.world,chunks:f.physical})}:change==='source'?{sourceIdentity:{}}:{revision:2,readRevision:()=>2};
+    assert.notEqual(f.offer({...stable,...altered}).reason,'resident-return');assert.equal(h.stats().residentReturns,0);
+    h.dispose();assert.equal(f.counts().live,0);
+  }
+});
