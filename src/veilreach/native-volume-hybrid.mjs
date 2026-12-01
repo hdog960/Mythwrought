@@ -83,7 +83,8 @@ export function splitVeilreachVolumeShell(shell,volume){
   return {row:{...shell,values:retained,nativeVolume:true},removedFaces:removed.size};
 }
 
-export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set(),protectedOwners=new Set(),editedTiles=new Set()}={}){
+export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set(),protectedOwners=new Set(),editedTiles=new Set(),maxVolumes=VEILREACH_VOLUME_MAX_OWNERS,retainWitnesses=true}={}){
+  if(!Number.isInteger(maxVolumes)||maxVolumes<0||maxVolumes>VEILREACH_VOLUME_MAX_OWNERS)throw Error('invalid hybrid capacity');
   // Original rows are immutable fallback. All changes remain private.
   const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0};
   for(const r of rows){const k=tileKey(r);if(!bundles.has(k))bundles.set(k,[]);bundles.get(k).push(r);}
@@ -103,7 +104,9 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   // interior as a terrain hole.
   const witnesses=new Map(bundles);
   for(const {r} of candidates){
-    if(stats.attempts>=64||selected.length>=VEILREACH_VOLUME_MAX_OWNERS)break;
+    if(stats.attempts>=64||selected.length>=maxVolumes)break;
+    // Refused candidates must also yield during flight preparation.
+    yield;
     stats.attempts++;
     const key=tileKey(r),before=witnesses.get(key),old=before.find(q=>q.key===r.key);
     const volume=buildVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
@@ -124,7 +127,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     yield;
   }
   const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
-  const witnessByKey=new Map([...witnesses.values()].flat().map(r=>[r.key,r]));
-  return {rows:rows.map(r=>byKey.get(r.key)),witnesses:rows.map(r=>witnessByKey.get(r.key)),volumes:selected,
+  const witnessByKey=retainWitnesses?new Map([...witnesses.values()].flat().map(r=>[r.key,r])):null;
+  return {rows:rows.map(r=>byKey.get(r.key)),...(witnessByKey?{witnesses:rows.map(r=>witnessByKey.get(r.key))}:{}),volumes:selected,
     bytes:veilreachAtlasStorageBytes(count)+payload,triangleVertices:count+selected.length*36,stats};
 }
