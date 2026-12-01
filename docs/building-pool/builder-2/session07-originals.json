@@ -1,0 +1,131 @@
+{
+  "session": 7,
+  "base": "dc9fee0ba4ad64acb0cd15ce52b90ffd0a2d327f",
+  "reservation": 7328371121,
+  "scope": "Scoped published vacancy, original fixed programs, adapted V8 frozen legacy/allocation validation. New pair checks only against two effective S06 designs and S07 mutual; full historical and producer qualification pending.",
+  "schemas": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96"
+  ],
+  "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+  "rows": [
+    {
+      "id": "r1:bathhouse:temperate:large:003",
+      "title": "Willowcairn Crescent Bath Exchange",
+      "placements": 10123,
+      "walk": 2157,
+      "rooms": 8,
+      "portals": 8,
+      "windows": 48,
+      "foundations": 2622,
+      "posts": 70
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:large:003",
+      "title": "Reedcrown Four-Reach Net Guild",
+      "placements": 8477,
+      "walk": 1711,
+      "rooms": 9,
+      "portals": 9,
+      "windows": 42,
+      "foundations": 2130,
+      "posts": 95
+    }
+  ],
+  "pool": {
+    "authored": 2,
+    "target": 885,
+    "remaining": 883,
+    "buckets": {
+      "bathhouse/temperate/large": 1,
+      "fishing-lodge/temperate/large": 1
+    }
+  },
+  "alloc": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "bathhouse/temperate/large": 1,
+      "fishing-lodge/temperate/large": 1
+    }
+  },
+  "metrics": [
+    {
+      "a": "r1:bathhouse:temperate:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "floor",
+      "iou": 0.644120707596254,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:temperate:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "volume",
+      "iou": 0.49689691303296524,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:temperate:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.5076923076923077,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:temperate:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.4095727848101266,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "floor",
+      "iou": 0.514978601997147,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "volume",
+      "iou": 0.3795745374521151,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.4814548073460569,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.3490447985317427,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:large:003",
+      "b": "r1:bathhouse:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.5004736343542785,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:temperate:large:003",
+      "b": "r1:bathhouse:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.3776757277238723,
+      "passed": true
+    }
+  ],
+  "counts": {
+    "unreconciled": 318,
+    "occupied-protected-source": 46,
+    "new-provisional": 12,
+    "provisional-inherited": 3
+  }
+}

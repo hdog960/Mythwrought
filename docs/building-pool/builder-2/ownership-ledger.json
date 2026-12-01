@@ -416,10 +416,14 @@
     },
     {
       "logicalKey": "roadmap-1b/bathhouse/temperate/large/3",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r1:bathhouse:temperate:large:003",
+      "status": "new-provisional",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "actual producers, frozen/staged strict histories, native collision/load/weather, visual/PWA, creator acceptance"
+      ],
+      "sourcePath": "src/building-pool/builder-2/session07-originals.mjs",
+      "reservation": 7328371121
     },
     {
       "logicalKey": "roadmap-1b/bathhouse/desert/medium/3",
@@ -549,10 +553,14 @@
     },
     {
       "logicalKey": "roadmap-1b/fishing-lodge/temperate/large/3",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r1:fishing-lodge:temperate:large:003",
+      "status": "new-provisional",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "actual producers, frozen/staged strict histories, native collision/load/weather, visual/PWA, creator acceptance"
+      ],
+      "sourcePath": "src/building-pool/builder-2/session07-originals.mjs",
+      "reservation": 7328371121
     },
     {
       "logicalKey": "roadmap-1b/fishing-lodge/desert/medium/3",
@@ -641,13 +649,17 @@
       "status": "new-provisional",
       "sourceBlob": null,
       "remaining": [
-        "changed-version protected historical D4",
+        "remaining protected/staged historical cohorts beyond 12 scoped modules",
         "native collision/controller, structural load, visual/PWA, creator acceptance"
       ],
       "sourcePath": "src/building-pool/builder-2/session06-services.mjs",
       "effectiveSourcePath": "src/building-pool/builder-2/session06-successors.mjs",
       "physicalEvidence": "docs/building-pool/builder-2/session07-effective-physical.json",
-      "effectiveSourceBlob": "68cc79f51a07c4c704091b0614832919c497773f"
+      "effectiveSourceBlob": "68cc79f51a07c4c704091b0614832919c497773f",
+      "historyEvidence": [
+        "docs/building-pool/builder-2/session07-effective-history-early.json",
+        "docs/building-pool/builder-2/session07-effective-history-later.json"
+      ]
     },
     {
       "logicalKey": "roadmap-1b/greenhouse/enchanted-forest/small/2",
@@ -697,13 +709,17 @@
       "status": "new-provisional",
       "sourceBlob": null,
       "remaining": [
-        "changed-version protected historical D4",
+        "remaining protected/staged historical cohorts beyond 12 scoped modules",
         "native collision/controller, structural load, visual/PWA, creator acceptance"
       ],
       "sourcePath": "src/building-pool/builder-2/session06-services.mjs",
       "effectiveSourcePath": "src/building-pool/builder-2/session06-successors.mjs",
       "physicalEvidence": "docs/building-pool/builder-2/session07-effective-physical.json",
-      "effectiveSourceBlob": "68cc79f51a07c4c704091b0614832919c497773f"
+      "effectiveSourceBlob": "68cc79f51a07c4c704091b0614832919c497773f",
+      "historyEvidence": [
+        "docs/building-pool/builder-2/session07-effective-history-early.json",
+        "docs/building-pool/builder-2/session07-effective-history-later.json"
+      ]
     },
     {
       "logicalKey": "roadmap-1b/harbor-office/snow/small/3",
