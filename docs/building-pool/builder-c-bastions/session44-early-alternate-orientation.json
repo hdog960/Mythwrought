@@ -1,0 +1,110 @@
+{
+  "parent": "c04d5df7800a101796868d5dcbf8984c178a1c5d",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "previously omitted S30 originals alternate fixture yaw; actual nonidentical shapes and combined clearance; independent protected schema",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session30-commerce.mjs": "15d2093a0916f7d8ab2f8ea412ce9990512e1c21",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session33-door-shapes.json": "97996f2c3b3696b6e503b7193b29349e5c6eba31",
+    "tests/builder-c-bastions-session43-s41-combined.test.mjs": "a25fd7ac05786bdddae5df0b8c15012d3b58ceb0",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1"
+  },
+  "choices": {
+    "r2:general-store:temperate:small:03": {
+      "12,2,8": 1,
+      "32,2,14": 1,
+      "8,2,15": 1,
+      "39,2,16": 1,
+      "25,2,38": 1,
+      "36,2,39": 1
+    },
+    "r2:pet-shop:snow:small:01": {
+      "15,2,8": 1,
+      "34,2,8": 1,
+      "8,2,30": 1,
+      "16,2,33": 1,
+      "33,2,34": 1,
+      "26,2,35": 1
+    }
+  },
+  "results": [
+    {
+      "id": "r2:general-store:temperate:small:03",
+      "solids": 3932,
+      "pack4Anchors": 32,
+      "pack5Anchors": 3,
+      "doorPairs": 5,
+      "counts": {
+        "pack4Solid": 1061640,
+        "pack5Solid": 306696,
+        "pack4Pair": 34672,
+        "pack5Pair": 2028,
+        "crossPack": 21060,
+        "pack4Door": 32400,
+        "pack5Door": 9360,
+        "pack4Sweep": 1350,
+        "pack5Sweep": 390
+      },
+      "conflicts": [],
+      "attempts": [
+        {
+          "rotated": 6,
+          "conflicts": 0,
+          "comparisons": 1469596
+        }
+      ],
+      "changedAnchors": 6,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 4973,
+        "uniqueCells": 4973,
+        "rooms": 3
+      }
+    },
+    {
+      "id": "r2:pet-shop:snow:small:01",
+      "solids": 4342,
+      "pack4Anchors": 40,
+      "pack5Anchors": 2,
+      "doorPairs": 5,
+      "counts": {
+        "pack4Solid": 1450228,
+        "pack5Solid": 225784,
+        "pack4Pair": 53635,
+        "pack5Pair": 676,
+        "crossPack": 17368,
+        "pack4Door": 40080,
+        "pack5Door": 6240,
+        "pack4Sweep": 1670,
+        "pack5Sweep": 260
+      },
+      "conflicts": [],
+      "attempts": [
+        {
+          "rotated": 6,
+          "conflicts": 0,
+          "comparisons": 1795941
+        }
+      ],
+      "changedAnchors": 6,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 5486,
+        "uniqueCells": 5486,
+        "rooms": 3
+      }
+    }
+  ],
+  "total": 3265537
+}
