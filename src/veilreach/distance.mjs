@@ -902,6 +902,188 @@ export function* veilreachNativeShell(terrain,cx,cz,previous,vertexLimit=36864){
   return [...out.values()].map(row=>({...veilreachCompactRow(row),nativeShell:true}));
 }
 
+// Section-local shell: preserve the old one-cell boundary in all six
+// directions. Native occupancy is confined to one existing visual owner;
+// adjacent vertical owners never need to be rebuilt or allocated together.
+export function* veilreachSectionShell(terrain,cx,cz,previous,section,vertexLimit=36864){
+  const old=previous.find(r=>r.section===section);
+  if(!old)return null;
+  const x0=cx*16,z0=cz*16,{minY,maxY}=runtimeSectionBounds(section);
+  const lo=minY+1,hi=maxY,H=maxY-minY+1;
+  if(hi<=lo)return null;
+  const origin=[x0,minY,z0],lower=[x0+1,lo,z0+1],upper=[x0+15,hi,z0+15];
+  const inside=p=>p.every((v,i)=>v>=lower[i]&&v<upper[i]);
+  const idx=(x,y,z)=>((x-x0)*16+z-z0)*H+y-minY;
+  const cells=new Uint16Array(256*H),styles=[null],events=Array.from({length:256},()=>[]);
+  const groups=new Map(),out=[];
+  const count=()=>out.length/9;
+  const rockClass=n=>n===BLOCK.STONE||n===BLOCK.DEEPSTONE||n===G.slate||n===G.scree||n===G.gneiss;
+  function styleFor(face){
+    const rgb=face.color.map(n=>n/light[face.axis][Number(face.positive)]);
+    const id=styles.length;styles.push({rgb,tag:face.tag});return id;
+  }
+  // Read oriented horizontal faces across the entire old tile to recover
+  // its boundary occupancy. Only retain the selected section's cell data.
+  for(const {values:v} of previous){
+    for(let i=0;i<v.length;i+=54){
+      if(v[i+8]===516||v[i+8]===530)continue;
+      const f=shellQuad(v,i);
+      if(!f)return null;
+      if(f.axis!==1)continue;
+      const [a,b,c,d]=f.rect,id=styleFor(f);
+      for(let x=a;x<c;x++)for(let z=b;z<d;z++){
+        if(x<x0||x>=x0+16||z<z0||z>=z0+16)return null;
+        events[(x-x0)*16+z-z0].push({y:f.plane,delta:f.positive?-1:1,id});
+      }
+    }
+    yield;
+  }
+  for(let x=0;x<16;x++)for(let z=0;z<16;z++){
+    const list=events[x*16+z].sort((a,b)=>a.y-b.y||a.delta-b.delta);
+    let depth=0,start=0,id=0;
+    for(let i=0;i<list.length;){
+      const y=list[i].y;let delta=0,style=0;
+      while(i<list.length&&list[i].y===y){delta+=list[i].delta;if(list[i].delta>0)style=list[i].id;i++;}
+      const next=depth+delta;
+      if(next<0||next>1)return null;
+      if(!depth&&next){start=y;id=style;}
+      else if(depth&&!next){
+        for(let h=Math.max(start,minY);h<Math.min(y,maxY+1);h++)cells[idx(x0+x,h,z0+z)]=id;
+      }
+      depth=next;
+    }
+    if(depth)return null;
+  }
+  // Separate native source ids from old collar style ids.
+  const native=new Uint16Array(256*H);
+  for(let x=lower[0];x<upper[0];x++){
+    for(let z=lower[2];z<upper[2];z++){
+      const span=terrain.rockSpan(x,z);
+      if(!span)continue;
+      for(let y=Math.max(lo,span.minY);y<Math.min(hi,span.maxY+1);y++)native[idx(x,y,z)]=terrain.rock(x,y,z);
+    }
+    if((x-x0)%3===0)yield;
+  }
+  const sample=p=>inside(p)?native[idx(...p)]:cells[idx(...p)];
+  // Remove only old faces incident to the native patch. Split crossing
+  // rectangles, retaining the exact color, UV, winding and owner outside.
+  for(let i=0;i<old.values.length;i+=54){
+    const v=old.values;
+    if(v[i+8]===516||v[i+8]===530){out.push(...v.slice(i,i+54));continue;}
+    const f=shellQuad(v,i);if(!f)return null;
+    const {axis,plane,rect}=f,[u,w]=planes[axis].axes;
+    if(plane<lower[axis]||plane>upper[axis]){out.push(...v.slice(i,i+54));continue;}
+    const [a,b,c,d]=rect,A=Math.max(a,lower[u]),B=Math.max(b,lower[w]),C=Math.min(c,upper[u]),D=Math.min(d,upper[w]);
+    if(A>=C||B>=D){out.push(...v.slice(i,i+54));continue;}
+    for(const q of [[a,b,A,d],[C,b,c,d],[A,b,C,B],[A,D,C,d]])
+      if(q[0]<q[2]&&q[1]<q[3])writeShellQuad(out,f,q);
+    if(count()>vertexLimit)return null;
+  }
+  let rectCount=0;
+  function add(p,axis,positive,id,collar){
+    const [u,w]=planes[axis].axes,plane=p[axis]+Number(positive);
+    // Deep-rock color is selected from native source at final face midpoint.
+    const material=!collar&&axis!==1&&rockClass(id)?-1:id;
+    const key=[axis,positive,plane,collar?1:0,material].join('|');
+    if(!groups.has(key))groups.set(key,{axis,positive,plane,id:material,collar,rects:[]});
+    groups.get(key).rects.push([p[u],p[w],p[u]+1,p[w]+1]);rectCount++;
+  }
+  for(let x=lower[0];x<upper[0];x++){
+    for(let z=lower[2];z<upper[2];z++)for(let y=lo;y<hi;y++){
+      const p=[x,y,z],id=sample(p);
+      for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+        const n=p.slice();n[axis]+=sign;const neighbor=sample(n);
+        if(id&&!neighbor)add(p,axis,sign>0,id,false);
+        else if(!id&&neighbor&&!inside(n))add(n,axis,sign<0,neighbor,true);
+      }
+    }
+    if(rectCount>12288)return null;
+    if((x-x0)%2===0)yield;
+  }
+  for(const {axis,positive,plane,id,collar,rects} of groups.values()){
+    const merged=veilreachShellRectangles(rects);
+    if(count()+merged.length*6>vertexLimit)return null;
+    for(const rect of merged){
+      if(collar){
+        const style=styles[id];if(!style)return null;
+        writeShellQuad(out,{axis,positive,plane,color:style.rgb.map(n=>n*light[axis][Number(positive)]),
+          material:style.tag+VEILREACH_DISTANCE_OFFSET,tag:style.tag},rect);
+      }else{
+        let material=id;
+        if(id===-1){
+          const [u,w]=planes[axis].axes,p=[];
+          p[axis]=plane-Number(positive);p[u]=Math.floor((rect[0]+rect[2]-1)/2);p[w]=Math.floor((rect[1]+rect[3]-1)/2);
+          material=sample(p);if(!rockClass(material))return null;
+        }
+        pushFace(out,axis,positive,plane,rect,material);
+      }
+    }
+  }
+  if(!out.length||count()>vertexLimit)return null;
+  return {...veilreachCompactRow({...old,values:out}),nativeSectionShell:true};
+}
+
+function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
+  if(!Number.isFinite(feet))return;
+  const bundles=new Map();
+  for(const row of rows){
+    const key=tileKey(row.cx,row.cz);
+    if(!bundles.has(key))bundles.set(key,[]);
+    bundles.get(key).push(row);
+  }
+  const candidates=[];
+  for(const [key,bundle] of bundles){
+    if(edits.has(key)||bundle.some(r=>r.nativeShell)||cardinal.some(([a,b])=>edits.has(tileKey(bundle[0].cx+a,bundle[0].cz+b))))continue;
+    const {cx,cz}=bundle[0],dx=Math.max(cx*16-x,0,x-(cx+1)*16),dz=Math.max(cz*16-z,0,z-(cz+1)*16);
+    if(Math.hypot(dx,dz)>48)continue;
+    // Native top/bottom sources identify useful owner slices. Select the
+    // nearest meaningful surface, not an arbitrary whole vertical tile.
+    const weights=new Map();
+    for(let a=1;a<15;a++)for(let b=1;b<15;b++){
+      const span=terrain.rockSpan(cx*16+a,cz*16+b);if(!span)continue;
+      for(const y of [span.minY,span.maxY]){
+        const section=runtimeSectionForY(y),bounds=runtimeSectionBounds(section);
+        if(y<=bounds.minY||y>=bounds.maxY)continue;
+        weights.set(section,(weights.get(section)??0)+1);
+      }
+    }
+    for(const row of bundle){
+      const {minY,maxY}=runtimeSectionBounds(row.section),dy=Math.max(minY-feet,0,feet-maxY-1),distance=Math.hypot(dx,dy,dz);
+      const weight=weights.get(row.section)??0;
+      if(distance<=48&&weight>=8)candidates.push({key,cx,cz,section:row.section,distance,weight});
+    }
+    yield;
+  }
+  candidates.sort((a,b)=>a.distance-b.distance||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
+  let count=meshVertexCount(rows),attempts=0,changed=false;
+  const touched=new Set();
+  for(const {key,cx,cz,section} of candidates){
+    if(attempts>=16)break;
+    // First pass spreads detail across horizontal tiles.
+    if(touched.has(key))continue;
+    const previous=bundles.get(key),old=previous.find(r=>r.section===section);
+    const available=maxVertices-count+old.values.length/9;
+    if(available<6)continue;
+    attempts++;stats.sectionShellAttempts=(stats.sectionShellAttempts??0)+1;
+    const next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available);
+    if(!next){stats.sectionShellBuildRefused=(stats.sectionShellBuildRefused??0)+1;continue;}
+    const proposal=previous.map(r=>r===old?next:r);
+    const top=veilreachTileTopFidelity(terrain,cx,cz,previous),t=veilreachTileTopFidelity(terrain,cx,cz,proposal);
+    const bottom=veilreachTileBottomFidelity(terrain,cx,cz,previous),b=veilreachTileBottomFidelity(terrain,cx,cz,proposal);
+    const total=count-old.values.length/9+next.values.length/9;
+    if(total>maxVertices||!equalFaceMaps(veilreachEdgeFaces(previous,cx,cz),veilreachEdgeFaces(proposal,cx,cz))||
+      !retainsRootContacts(veilreachRootContacts(terrain,cx,cz,previous),veilreachRootContacts(terrain,cx,cz,proposal))||
+      !noFidelityRegression(top,t)||!noFidelityRegression(bottom,b)||t.score+b.score>=top.score+bottom.score){
+      stats.sectionShellGuardRefused=(stats.sectionShellGuardRefused??0)+1;continue;
+    }
+    bundles.set(key,proposal);count=total;changed=true;touched.add(key);
+    stats.sectionShellAccepted=(stats.sectionShellAccepted??0)+1;
+    stats.sectionShellErrorReduction=(stats.sectionShellErrorReduction??0)+top.score+bottom.score-t.score-b.score;
+    stats.sectionShellInteriorColumns=(stats.sectionShellInteriorColumns??0)+196;
+  }
+  if(changed){rows.length=0;for(const bundle of bundles.values())rows.push(...bundle);}
+}
+
 function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
   if(!Number.isFinite(feet))return;
   const bundles=new Map();
@@ -912,7 +1094,7 @@ function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats){
   }
   const candidates=[];
   for(const [key,previous] of bundles){
-    if(edits.has(key))continue;
+    if(edits.has(key)||previous.some(r=>r.nativeSectionShell))continue;
     const {cx,cz}=previous[0];
     const dx=Math.max(cx*16-x,0,x-(cx+1)*16),dz=Math.max(cz*16-z,0,z-(cz+1)*16);
     const dy=Math.min(...previous.map(({section})=>{
@@ -1280,6 +1462,7 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={}){
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
+    yield* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
     yield* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats);
   }
   return rows;
