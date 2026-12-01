@@ -79,6 +79,6 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     if(closed)return {drawn:false};
     return exchange.draw(args);
   }
-  return {request,advance,publish,draw,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),last: last?{...last}:null}),
+  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),last: last?{...last}:null}),
     dispose(){if(closed)return;cancel();closed=true;source=null;last=null;exchange.dispose();}};
 }
