@@ -1,0 +1,104 @@
+{
+  "parent": "bfdedf1621e594dcece8e0371860c505a14b5cd7",
+  "scope": "S42 originals actual Pack1/2 supports and static paired transitions",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "assertions": 2571,
+  "results": [
+    {
+      "id": "r2:magic-shop:snow:medium:04",
+      "foundations": 1543,
+      "oak": 4396,
+      "deckWall": 348,
+      "wallOak": 1256,
+      "spans": 1195,
+      "other": 54,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "16,2,18|16,2,19",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "22,2,18|22,2,19",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "31,2,25|32,2,25",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "31,2,35|32,2,35",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "49,2,41|49,2,42",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "56,2,41|56,2,42",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:small:04",
+      "foundations": 982,
+      "oak": 2905,
+      "deckWall": 250,
+      "wallOak": 902,
+      "spans": 732,
+      "other": 39,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "32,2,20|33,2,20",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "32,2,28|33,2,28",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "27,2,35|27,2,36",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "13,2,35|13,2,36",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ]
+}
