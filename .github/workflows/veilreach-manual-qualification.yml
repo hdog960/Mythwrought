@@ -1,67 +1,51 @@
-name: Veilreach compact native cliff prism delivery
+name: Veilreach isolated same-pose rock material A B
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
 permissions:
   contents: read
 jobs:
-  native-shell:
+  material:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 373244f56f7cee73d0753f23e70d7b592c11ed5a
+          ref: 4bef252f475bfff60c3f3811aca35614d8b7f7d5
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exact interior faces and actual visual-bank admission
+      - name: Exact R6 geometry and untouched shared shader source
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 373244f56f7cee73d0753f23e70d7b592c11ed5a
-          test "$(git hash-object src/veilreach/distance.mjs)" = a59ea311927cf010276c8b10dbc11e7ea917b373
-          test "$(git hash-object tests/veilreach-native-shell.test.mjs)" = cf7fcf4123bfb0ade6c3d7d0ef9c4784121dacaa
+          test "$(git rev-parse HEAD)" = 4bef252f475bfff60c3f3811aca35614d8b7f7d5
+          test "$(git hash-object src/main.mjs)" = 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf
+          test "$(git hash-object src/storybook-materials.mjs)" = ed1987c34514cda73287ac7bcdfd0fde170da4a4
+          test "$(git hash-object src/veilreach/distance.mjs)" = 83e05c10836709bb7989be4c48755bc25394a42c
+          test "$(git hash-object src/veilreach/material-presentation.mjs)" = 172d27b8699e68da09da2ba5f2aa8e0dd2ddd946
+          test "$(git hash-object tests/veilreach-material-presentation.test.mjs)" = ccb349de7eecc05aceebd3493361609c5e3edd6f
+          test "$(git hash-object tests/veilreach-approach-evidence.mjs)" = 4730f0da8cba661fd49ec81f1b86e62e8a119ab8
           mkdir -p artifacts
-          node --check src/veilreach/distance.mjs
-          node --check tests/veilreach-native-shell.test.mjs
-          node --test --test-name-pattern='masked owner budget|budget-refused full cliff' tests/veilreach-native-shell.test.mjs | tee artifacts/native-shell.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: veilreach-native-shell-native
-          path: artifacts/
-  close-approach:
-    needs: native-shell
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 373244f56f7cee73d0753f23e70d7b592c11ed5a
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+          node --check src/veilreach/material-presentation.mjs
+          node --check tests/veilreach-approach-evidence.mjs
+          node --test tests/veilreach-material-presentation.test.mjs | tee artifacts/material-native.txt
       - name: Pinned browser tools
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
           npx playwright install chromium
-      - name: Actual native-shell approach
+      - name: One continuous route with same-pose material controls and actual rock pixel mask
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 373244f56f7cee73d0753f23e70d7b592c11ed5a
-          test "$(git hash-object src/veilreach/distance.mjs)" = a59ea311927cf010276c8b10dbc11e7ea917b373
-          mkdir -p artifacts
           python3 -m http.server 4211 --bind 127.0.0.1 > artifacts/candidate-server.log 2>&1 &
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
           curl -fsS http://127.0.0.1:4211/src/veilreach/distance.mjs | cmp - src/veilreach/distance.mjs
-          test "$(git hash-object tests/veilreach-approach-evidence.mjs)" = d85748ad0bfd6af04734e30c5c53796e44824fb6
-          VEILREACH_SOURCE=373244f56f7cee73d0753f23e70d7b592c11ed5a VEILREACH_PRISM_GATE=1 VEILREACH_CLIFF_GATE=1 VEILREACH_FOCUS_GATE=1 VEILREACH_CLOSE_ROUTE=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/candidate-close node tests/veilreach-approach-evidence.mjs
+          curl -fsS http://127.0.0.1:4211/src/main.mjs | cmp - src/main.mjs
+          VEILREACH_SOURCE=4bef252f475bfff60c3f3811aca35614d8b7f7d5 VEILREACH_MATERIAL_GATE=1 VEILREACH_FOCUS_GATE=1 VEILREACH_CLOSE_ROUTE=1 VEILREACH_EVIDENCE_NO_VIDEO=1 VEILREACH_SEED=180 VEILREACH_EXPECT_GENERATOR=mythwrought-upper-veilreach-v2 VEILREACH_EVIDENCE=artifacts/material-close node tests/veilreach-approach-evidence.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-native-shell-close
+          name: veilreach-same-pose-material-comparison
           path: artifacts/
