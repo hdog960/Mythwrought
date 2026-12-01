@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
+import {PNG} from 'pngjs';
+import {veilreachMaterialShader,installVeilreachMaterialProbe} from '../src/veilreach/material-presentation.mjs';
 import {createSkylands,VEILREACH_SOURCE_V1,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
 
@@ -17,6 +19,8 @@ const monumentRoute=process.env.VEILREACH_MONUMENT_ROUTE==='1';
 const orbitRoute=process.env.VEILREACH_ORBIT_ROUTE==='1';
 const closeRoute=process.env.VEILREACH_CLOSE_ROUTE==='1';
 const focusGate=process.env.VEILREACH_FOCUS_GATE==='1';
+const materialGate=process.env.VEILREACH_MATERIAL_GATE==='1';
+assert.ok(!materialGate||closeRoute,'material A/B uses original continuous close approach');
 assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,closeRoute].filter(Boolean).length<=1);
 const seed=Number(process.env.VEILREACH_SEED??180);
 assert.ok(seed===(seed|0)&&(seed===180||regionRoute),'alternate seeds use the source-resolved regional route');
@@ -74,6 +78,7 @@ try{
     }
     requestAnimationFrame(track);
   },seed);
+  if(materialGate)await page.addInitScript({content:'('+installVeilreachMaterialProbe.toString()+')('+veilreachMaterialShader.toString()+');'});
   await page.goto(new URL('?production-ui=1',origin).href,{waitUntil:'domcontentloaded'});
   await wait(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)>=18&&
     Number(document.querySelector('#scene')?.dataset.veilreachDistanceVertices)>0);
@@ -95,6 +100,61 @@ try{
     }
   };
   const tag=segment=>page.evaluate(segment=>{window.approachSegment=segment;},segment);
+  // Same stopped camera, same published atlas and same program. Only the
+  // experimental uniform changes. The magenta mask identifies actual
+  // depth-tested proxy rock pixels, not estimated owner visibility.
+  async function materialStation(radius){
+    const snapshot=()=>page.evaluate(()=>{
+      const d=document.querySelector('#scene').dataset,a=JSON.parse(d.veilreachAtlas);
+      return {pose:window.__mythwroughtTest.flightInfo().position,frame:d.renderedFrames,
+        atlas:a.rebuilds,far:+d.veilreachDistanceVertices,physical:+d.loadedChunks,
+        upper:+d.upperGpuOwners,quality:d.storybookQuality,pending:a.pending};
+    });
+    const before=await snapshot();
+    assert.equal(before.quality,'painted-materials');
+    assert.ok(!before.pending&&before.far>0);
+    const samples={};
+    for(const [name,mode] of [['control',0],['filter',1],['relief',2],['mask',3],['repeat',0]]){
+      const prior=await page.evaluate(mode=>{
+        const p=window.__veilreachMaterialProbe;
+        if(!p||p.vertex!==1||p.fragment!==1)throw Error('exact terrain shader probe not installed');
+        p.mode=mode;return p.applied;
+      },mode);
+      await wait(({prior,mode})=>{
+        const p=window.__veilreachMaterialProbe;
+        return p.applied>=prior+2&&p.lastMode===mode;
+      },{prior,mode});
+      const file=join(out,'material-'+radius+'-'+name+'.png');
+      const png=await page.screenshot({path:file});
+      samples[name]=PNG.sync.read(png);
+      const now=await snapshot();
+      assert.deepEqual(now.pose,before.pose,'same material comparison camera');
+      assert.equal(now.atlas,before.atlas,'same published visual bank');
+      assert.equal(now.far,before.far,'same submitted visual vertices');
+      assert.equal(now.physical,before.physical,'same physical owners');
+      assert.equal(now.upper,before.upper,'same upper owners');
+      assert.ok(!now.pending);
+    }
+    const {control,filter,relief,mask,repeat}=samples;
+    const totals={pixels:0,control:0,filter:0,relief:0,filterChanged:0,reliefChanged:0};
+    for(let i=0;i<mask.data.length;i+=4){
+      if(mask.data[i]<250||mask.data[i+1]>5||mask.data[i+2]<250)continue;
+      // Ignore any pre-existing magenta UI or pixel in the unmodified image.
+      if(control.data[i]>=250&&control.data[i+1]<=5&&control.data[i+2]>=250)continue;
+      totals.pixels++;
+      for(const [name,image] of [['control',repeat],['filter',filter],['relief',relief]]){
+        const delta=(Math.abs(control.data[i]-image.data[i])+Math.abs(control.data[i+1]-image.data[i+1])+Math.abs(control.data[i+2]-image.data[i+2]))/3;
+        totals[name]+=delta;
+        if(name!=='control'&&delta>=3)totals[name+'Changed']++;
+      }
+    }
+    const n=totals.pixels;
+    const metric={radius,pose:before.pose,atlas:before.atlas,pixels:n,
+      repeatMAE:n?totals.control/n:null,filterMAE:n?totals.filter/n:null,reliefMAE:n?totals.relief/n:null,
+      filterChanged:totals.filterChanged,reliefChanged:totals.reliefChanged};
+    report.materialStations.push(metric);
+    console.log(JSON.stringify({materialStation:metric}));
+  }
   const source=report.profile?.generator===VEILREACH_GENERATOR?VEILREACH_SOURCE_V2:VEILREACH_SOURCE_V1;
   const terrain=regionRoute||monumentRoute||orbitRoute||closeRoute?createSkylands(seed,source):null;
   const monument=monumentRoute?terrain.region(-5,2)[0]:null;
@@ -198,6 +258,7 @@ try{
       return {distance:witness?best:null,witness,searchRadius:32};
     }
     report.closeApproach={center,stations:[]};
+    if(materialGate)report.materialStations=[];
     for(const radius of [64,48,32,16]){
       await tag('close '+radius);
       await aim(center.x,center.y,center.z);
@@ -222,6 +283,7 @@ try{
       const distance=sourceDistance(reached.position);
       report.closeApproach.stations.push({radius,actualRadius,position:reached.position,sourceDistance:distance,atlas});
       await page.screenshot({path:join(out,'close-'+radius+'.png')});
+      if(materialGate)await materialStation(radius);
     }
     assert.ok(report.closeApproach.stations.some(s=>s.sourceDistance.distance!==null&&s.sourceDistance.distance<=32),'actual near native terrain witness required');
     await tag('approach');
@@ -331,6 +393,15 @@ try{
     }else{
       assert.ok(['far orbit','near orbit'].every(segment=>trace.some(f=>f.segment===segment&&f.far>0)));
     }
+  }
+  if(materialGate){
+    assert.equal(report.materialStations.length,4);
+    assert.ok(report.materialStations.some(s=>s.pixels>=100),'actual eligible proxy-rock pixels required');
+    const state=await page.evaluate(()=>window.__veilreachMaterialProbe);
+    assert.equal(state.vertex,1);assert.equal(state.fragment,1);assert.equal(state.lastMode,0);
+    report.materialProbe=state;
+    // No arbitrary assertion that filter or relief is an improvement. The
+    // measurements and actual screenshots are the outcome of the A/B.
   }
   report.pass=true;
 }finally{
