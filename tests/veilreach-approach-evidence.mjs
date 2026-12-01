@@ -16,6 +16,7 @@ const slowRoute=process.env.VEILREACH_SLOW_ROUTE==='1';
 const monumentRoute=process.env.VEILREACH_MONUMENT_ROUTE==='1';
 const orbitRoute=process.env.VEILREACH_ORBIT_ROUTE==='1';
 const closeRoute=process.env.VEILREACH_CLOSE_ROUTE==='1';
+const focusGate=process.env.VEILREACH_FOCUS_GATE==='1';
 assert.ok([boundaryRoute,regionRoute,slowRoute,monumentRoute,orbitRoute,closeRoute].filter(Boolean).length<=1);
 const seed=Number(process.env.VEILREACH_SEED??180);
 assert.ok(seed===(seed|0)&&(seed===180||regionRoute),'alternate seeds use the source-resolved regional route');
@@ -212,7 +213,10 @@ try{
       assert.ok(actualRadius<=radius&&actualRadius>=radius-3,'station radius');
       await wait(()=>{
         const d=document.querySelector('#scene').dataset,a=JSON.parse(d.veilreachAtlas);
-        return !a.pending&&+d.veilreachDistanceVertices>0;
+        if(a.pending||!(+d.veilreachDistanceVertices>0))return false;
+        if(!a.detailFocus)return !a.visibleNative;
+        const p=window.__mythwroughtTest.flightInfo().position;
+        return Math.max(Math.abs(p.x-a.detailFocus.x),Math.abs(p.y-a.detailFocus.feet),Math.abs(p.z-a.detailFocus.z))<=16;
       });
       const atlas=await page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.veilreachAtlas));
       const distance=sourceDistance(reached.position);
@@ -306,6 +310,18 @@ try{
       assert.ok(trace.every(f=>!f.physical?.uncovered&&!f.physical?.bodyWaiting&&!f.physical?.flightWaits));
       assert.ok(trace.every(f=>(f.atlas?.bytes??0)<=884736));
       assert.ok([64,48,32,16].every(r=>trace.some(f=>f.segment==='close '+r&&f.far>0)));
+      if(focusGate){
+        const stations=report.closeApproach.stations;
+        for(const {position:p,atlas:a} of stations){
+          assert.ok(a.detailFocus&&a.visibleNative);
+          assert.ok(Math.max(Math.abs(p.x-a.detailFocus.x),Math.abs(p.y-a.detailFocus.feet),Math.abs(p.z-a.detailFocus.z))<=16.5);
+          assert.ok(a.contourCacheBytes>0&&a.contourCacheBytes<=294912);
+          assert.ok(a.visibleNative.nearSections<=a.visibleNative.sections&&a.visibleNative.nearTiles<=a.visibleNative.tiles);
+        }
+        assert.ok(stations.filter(s=>s.atlas.visibleNative.nearSections>0).length>=2,'actual native owners must survive physical exclusion');
+        assert.ok(trace.some(f=>(f.atlas?.contourCacheReuses??0)>0),'actual focus refresh must exercise retained contour');
+        assert.ok(trace.every(f=>(f.atlas?.contourCacheBytes??0)<=294912));
+      }
     }else{
       assert.ok(['far orbit','near orbit'].every(segment=>trace.some(f=>f.segment===segment&&f.far>0)));
     }
