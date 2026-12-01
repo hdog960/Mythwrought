@@ -12,7 +12,7 @@ export async function run(){
  if(location.hostname!=='127.0.0.1'||!isSecureContext||!navigator.locks||!indexedDB)throw Error('Disposable browser required');
  let n=0;const eq=(a,b)=>{n++;if(JSON.stringify(a)!==JSON.stringify(b))throw Error('assert '+n+' '+JSON.stringify([a,b]).slice(0,1600));};
  const scope={worldId:'s68-'+crypto.randomUUID(),profileId:'fixture',generation:'g1'},actorId='player',sourceCommit='12c455d16a8e0a03776b934fbd952b6e0cd0b7ad',species=['goblin','skeleton'];
- const world={revision:()=>1,volume:p=>p[1]<1?'solid':'clear',grounded:p=>Math.abs(p[1]-1)<.08,residentAt:()=>true,lineOfSight:(a,b)=>!(Math.abs(a[1]-1.9216)<.0001&&Math.abs(b[1]-2.2384)<.0001),environment:()=>({hazard:false,biome:'cave',light:.25,dayPhase:'night',objects:[],climbable:false}),medium:()=> 'air'};
+ const world={revision:()=>1,volume:(p,b)=>p[1]<1?'solid':b?.height===1.28&&![[10,1.6],[11.6,0]].some(([x,z])=>Math.hypot(p[0]-x,p[2]-z)<.045)?'solid':'clear',grounded:p=>Math.abs(p[1]-1)<.08,residentAt:()=>true,lineOfSight:(a,b)=>!(Math.abs(a[1]-1.9216)<.0001&&Math.abs(b[1]-2.2384)<.0001),environment:()=>({hazard:false,biome:'cave',light:.25,dayPhase:'night',objects:[],climbable:false}),medium:()=> 'air'};
  const seed=new MobEngine(world,68),pet=seed.spawn('glownewt',[10,1,1]),pet2=seed.spawn('glownewt',[11,1,0]),goblin=seed.spawn('goblin',[10,1,1.6]),skeleton=seed.spawn('goblin',[11.6,1,0]),shooter=seed.spawn('skeleton',[6,1,0]),horse=seed.spawn('horse',[10,1,0]);
  seed.damage(goblin,seed.get(goblin).health-2);seed.damage(skeleton,seed.get(skeleton).health-2);seed.transition(goblin,'active');seed.transition(skeleton,'active');eq([seed.get(goblin).health,seed.get(skeleton).health],[2,2]);
  const roster=serializeRoster({engine:seed,companions:{checkpoint:()=>({capacity:2,slots:[]})},animals:{checkpoint:()=>[]}});seed.dispose();
@@ -55,7 +55,7 @@ export async function run(){
  allowSecond=false;eq((await w.transactions.commitCompanionFrame(request)).ok,false);allowSecond=true;eq((await snap()).raw,original.raw);
  const add=IDBObjectStore.prototype.add,sealKey=JSON.stringify(['gi2-receipt-segments-v1',scope.worldId,scope.profileId,scope.generation,Math.floor(baseRevision/32)]);
  IDBObjectStore.prototype.add=function(...args){const r=add.apply(this,args);if(this.name===GAMEPLAY_STORE&&args[1]===sealKey){aborts++;this.transaction.abort();}return r;};
- try{let failed=false;try{const x=await w.transactions.commitCompanionFrame(request);if(!x.ok)throw Error('denied:'+x.reason);}catch(e){if(String(e.message).startsWith('denied:'))throw e;failed=true;}eq(failed,true);}finally{IDBObjectStore.prototype.add=add;}
+ try{let failed=false;try{const x=await w.transactions.commitCompanionFrame(request);if(!x.ok)throw Error('denied:'+x.reason+' fixture '+JSON.stringify({target,roster:JSON.parse(JSON.parse(old.roster).payload).engine.entities.map(m=>[m.id,m.species,m.position,m.state,m.health]),bolt:p,slots:JSON.parse(JSON.parse(old.roster).payload).companions.slots}));}catch(e){if(String(e.message).startsWith('denied:'))throw e;failed=true;}eq(failed,true);}finally{IDBObjectStore.prototype.add=add;}
  eq(aborts,1);eq((await snap()).raw,original.raw);
  let receipts;try{const r=await w.transactions.commitCompanionFrame(request);if(!r.ok)throw Error(JSON.stringify(r));eq(r.replayed,false);receipts=r.receipts;rev+=3;seq++;throw Error('lost acknowledgment');}catch(e){if(e.message!=='lost acknowledgment')throw e;lost++;}
  const final=await snap(),s=state(final),out=JSON.parse(receipts[0].outcome);

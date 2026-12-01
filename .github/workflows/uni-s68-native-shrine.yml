@@ -1,0 +1,24 @@
+name: UNI S68 remaining native Shrine regression
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s68-native-shrine.yml'
+permissions:
+  contents: read
+jobs:
+  native-shrine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          git hash-object tests/age-of-ancients-legacy-shrine-comparison.test.mjs
+          test "$(git hash-object tests/age-of-ancients-legacy-shrine-comparison.test.mjs)" = 74fa75e06c3626127c448e818e73e6f0695f16b4
+          node --test tests/age-of-ancients-legacy-shrine-comparison.test.mjs
