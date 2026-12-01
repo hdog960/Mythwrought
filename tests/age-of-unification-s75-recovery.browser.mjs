@@ -59,7 +59,7 @@ export async function run(){
  const bond=await act('bond',[pet]);await act('tame',[horse]);await act('mount',[horse]);
  const first=await snap();while(rev<33)await commit(q('fixture:ordinary','ordinary-'+rev));const prior=await snap();
  await w.close();w=await open();eq((await w.transactions.activateArchive(prior.raw)).ok,true);await w.close();w=null;
- const p=[17,15,3],material=terrain.get(...p);eq(terrain.set(...p,BLOCK.STONE),true);eq(terrain.set(...p,material),true);eq(epoch(),2);eq(JSON.stringify(terrain.save()),terrainBytes);
+ const p=[17,15,3],material=terrain.get(...p);eq(terrain.set(...p,BLOCK.STONE),true);eq(epoch(),1);eq(terrain.set(...p,material),true);eq(epoch(),2);eq(JSON.stringify(terrain.save()),terrainBytes);
  scope={...scope,generation:'g2'};const move={previousGeneration:'g1',expectedRaw:prior.raw};carryPolicy=true;external=true;renderRevision=rev;renderChecksum=JSON.parse(state(prior).roster).checksum;
  recoveryProof={};eq((await mount(undefined,move)).reason,'recovery-authority');recoveryProof=true;
  eq((await mount(undefined,move)).reason,'carry-not-committed');

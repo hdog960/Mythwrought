@@ -4,7 +4,7 @@
 import {openExclusiveRecoverableTerrainWorld} from './exclusive-recoverable-terrain-world.mjs';
 import {createCommittedOwnedRuntime} from './committed-mixed-runtime.mjs';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),copy=x=>JSON.parse(JSON.stringify(x));
-const fail=(reason,carryCommitted=false)=>Object.freeze({ok:false,reason,carryCommitted});
+const fail=(reason,carryCommitted=reason==='carry-unresolved'?null:false)=>Object.freeze({ok:false,reason,carryCommitted});
 export async function mountRecoverableTerrainRuntime({locks,indexedDB,keyRange,ports,retirement,verifyOtherWriters,terrain,gl,scope,sourceCommit,species,actorId,authorizeArchive,authorizeGroup,authorizeCarry,carry,recoverCarry,verifyRecovery,verifyCommittedRevision,verifyMount,verifyRequest}={}){
  let owner,rt,carried=false,revoked=false;
  const identity=Object.freeze({...scope});
@@ -24,7 +24,8 @@ export async function mountRecoverableTerrainRuntime({locks,indexedDB,keyRange,p
   if(recoverCarry!==undefined){
    if(!recoverCarry||Object.keys(recoverCarry).length!==2||typeof recoverCarry.previousGeneration!=='string'||typeof recoverCarry.expectedRaw!=='string'){await owner.close();return fail('invalid-carry');}
    const request=Object.freeze({...recoverCarry});
-   const witness=()=>gate(identity)&&verifyRecovery(copy({scope:identity,request,terrainRevision:terrain.revision()}))===true;
+   const revision=terrain.revision();
+   const witness=()=>gate(identity)&&terrain.revision()===revision&&verifyRecovery(copy({scope:identity,request,terrainRevision:revision}))===true&&terrain.revision()===revision;
    if(!witness()){await owner.close();return fail('recovery-authority');}
    const inspected=await owner.transactions.inspectCarry(request);
    if(!inspected.ok||!witness()){await owner.close();return fail('carry-unresolved');}
