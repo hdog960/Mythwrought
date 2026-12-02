@@ -10,11 +10,11 @@ export function veilreachCloseAnchor(focus){
   return {x:snap(focus.x),z:snap(focus.z),feet:snap(focus.feet)};
 }
 
-export function* prepareVeilreachCloseBaseline({terrain,world,focus,revision,readRevision,readMasked,selectPriority,makeAtlas=prepareAtlas}){
+export function* prepareVeilreachCloseBaseline({terrain,world,focus,revision,readRevision,readMasked,selectPriority,reserveConnected=()=>false,makeAtlas=prepareAtlas}){
   if(!terrain||revision==null||typeof readRevision!=='function'||typeof readMasked!=='function')throw Error('invalid close baseline authority');
   const anchor=veilreachCloseAnchor(focus),wanted={...focus};
   if(readRevision()!==revision)return {accepted:false,reason:'stale'};
-  const stats={},iterator=makeAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,stats,()=>({...wanted,masked:new Set(readMasked()),selectPriority}));
+  const stats={},iterator=makeAtlas(terrain,anchor.x,anchor.z,world,anchor.feet,stats,()=>({...wanted,masked:new Set(readMasked()),selectPriority,reserveConnected:reserveConnected()===true}));
   let done=false;
   try{
     for(;;){
