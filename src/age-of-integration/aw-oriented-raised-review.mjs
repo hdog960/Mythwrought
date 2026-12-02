@@ -33,7 +33,7 @@ export function reviewOrientedRaisedSurface({world:w,building,x,z,solid,rotation
  }const end=route.at(-1);if(end.y!==w.surface(end.x,end.z).height+1)return deny('approach-length');routes.push(route);}
  // Connectivity from exact grounded support feet, not from all authored floors.
  const connected=new Set(),queue=[],steps=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
- for(const c of floor)if(support.has(key(c.x,0,c.z))){const xx=x+c.x,zz=z+c.z,h=heights.get(key(c.x,0,c.z)),k=key(xx,h+1,zz);connected.add(k);queue.push([xx,h+1,zz]);}
+ for(const c of m.values()){const h=w.surface(c.x,c.z).height;if(c.y===h+1&&solid(w.cell(c.x,h,c.z))){const k=key(c.x,c.y,c.z);connected.add(k);queue.push([c.x,c.y,c.z]);}}
  for(let i=0;i<queue.length;i++){const p=queue[i];for(const d of steps){const q=p.map((v,j)=>v+d[j]),k=key(...q);if(m.has(k)&&!connected.has(k)){connected.add(k);queue.push(q);}}}
  if(connected.size!==m.size)return deny('disconnected-geometry');
  const safe=new Set(floor.filter(c=>cell(x+c.x,y+1,z+c.z)===air&&cell(x+c.x,y+2,z+c.z)===air).map(c=>key(c.x,1,c.z))),reachable=new Set(),walk=[];

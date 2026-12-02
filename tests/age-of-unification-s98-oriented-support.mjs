@@ -8,7 +8,7 @@ const w=createComposedWorld(createAetherwildsProvider({worldSeed:9801,isolatedCa
 let assertions=0,connectedCells=0,authoredReads=0,groundedPiers=0,reachable=0,stationChecks=0,routeChecks=0,preserved=0,prismSites=0,prismAttempts=0;
 const eq=(a,b)=>{assertions++;assert.deepEqual(a,b);},sites=[],refusals={};
 function verify(a,x,z,rotation){
- const r=reviewOrientedRaisedSurface({world:w,building:a,x,z,rotation,solid,experimental:true});refusals[r.reason]=(refusals[r.reason]??0)+1;if(!r.plan)return false;
+ const r=reviewOrientedRaisedSurface({world:w,building:a,x,z,rotation,solid,experimental:true});refusals[r.reason]=(refusals[r.reason]??0)+1;if(!r.plan){if(rotation===0)console.log('S98 oriented refusal',JSON.stringify({biome:a.biome,x,z,rotation,reason:r.reason}));return false;}
  const q=r.plan,m=new Map(q.cells.map(c=>[key(c.x,c.y,c.z),c.material]));eq(q.connected,m.size);eq(q.originalAccepted,false);eq(q.placementAuthorized,false);
  const turn=c=>{let {x,z}=c;for(let n=0;n<rotation;n++)[x,z]=[-z,x];return {...c,x,z};};
  const base=new Set(),queue=[],support=new Set(q.supportColumns),floors=a.cells.filter(c=>c.y===0).map(turn);
