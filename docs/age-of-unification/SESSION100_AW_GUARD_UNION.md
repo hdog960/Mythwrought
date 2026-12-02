@@ -1,2 +1,3 @@
 # S100 combined guard union
 Exact predecessor 4ec6261e668a39146eaab4b2c625ae73c6ab5ead, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Reconstruct exact S99 123 full-cube proposals, reuse authenticated S100 15 panel boxes. Disjoint geometric union by subtraction, exact per-input coverage, neighboring actual original descriptor halo comparisons, retained walking sweeps, all 51 lateral and corner crossing witnesses. No physical player movement, registration, structural load acceptance or actual placement. Pending execution.
+Initial candidateaa4b7e883510ef03e9064bab9d99d7e578ea7d46 run46809970322/job143217422848 failed syntax duplicate sample declaration before execution. Correct test variable name only, retain failure.

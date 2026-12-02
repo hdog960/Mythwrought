@@ -66,7 +66,7 @@ for(const [b,x,z,rotation] of [[1,-4992,-5016,0],[2,-4236,-4986,0],[5,-3468,-501
    for(const offset of [-.49,.49]){corners++;const p=[start[0]+offset*tx,start[1],start[2]+offset*tz],q=[end[0]-offset*tx,end[1],end[2]-offset*tz],hit=union.some(u=>crossesBox(p,q,u));blockedCorners+=hit;all&&=hit;}
   }if(!all)uncovered.push(t);
  }
- const sample=union[0];if(sample){const mid=[(sample[0]+sample[3])/2,sample[1],(sample[2]+sample[5])/2];eq(crossesBox(mid,mid,sample),true);positiveProbe++;eq(crossesBox([mid[0]+10,mid[1],mid[2]],[mid[0]+10,mid[1],mid[2]],sample),false);negativeProbe++;}
+ const unionSample=union[0];if(unionSample){const mid=[(unionSample[0]+unionSample[3])/2,unionSample[1],(unionSample[2]+unionSample[5])/2];eq(crossesBox(mid,mid,unionSample),true);positiveProbe++;eq(crossesBox([mid[0]+10,mid[1],mid[2]],[mid[0]+10,mid[1],mid[2]],unionSample),false);negativeProbe++;}
  guardCells+=extra.size;
  sites.push({biome:a.biome,witnesses:targets.length,input:inputs.length,union:union.length,volume:union.reduce((n,b)=>n+volume(b),0)});
 }
