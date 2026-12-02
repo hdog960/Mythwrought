@@ -1,0 +1,2 @@
+# S101 bounded original underground section consumer
+Exact predecessor c972f9fb471980a20609443b55e9a95e0b889590, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Reconstruct twelve exact original planner witnesses, no survey. Read-only 8³ symbolic ordinal sections with four resident cap, immutable copy readbacks, actual source/overlay comparisons, eviction/reload and fail-closed owner revocation. Controlled verifier only; no live authority, persistent store or canonical settlement. Pending execution.
