@@ -1,0 +1,25 @@
+// S16 incremental actual producer qualification for the S15 same-ID candidates.
+// Reuse actual producer boxes, not expanded placeholder envelopes.
+import {joineryShape} from '../../block-packs/pack-2/joinery.mjs';
+import {pack2Shape} from '../../block-packs/pack-2/definitions.mjs';
+import {pack3RoofById} from '../../block-packs/pack-3/roofing-materials.mjs';
+import {windowShape} from '../../block-packs/pack-4/windows.mjs';
+import {furnishingShape} from '../../block-packs/pack-4/furnishings.mjs';
+const K=p=>p.join(','),eps=1e-8,over=(a,b)=>[0,1,2].every(i=>a[i]<b[i+3]-eps&&a[i+3]>b[i]+eps),rot={north:0,east:1,south:2,west:3,none:0};
+function actual(p){let b;if(p.asset.startsWith('live:'))b=[[0,0,0,1,1,1]];else if(p.asset==='pack2:013')b=pack2Shape(59,0).boxes;else if(p.asset==='pack2:017')b=joineryShape(64,{rotation:3,variant:'lower',open:false}).boxes;else if({'pack3:023':109,'pack3:025':111}[p.asset])b=pack3RoofById({'pack3:023':109,'pack3:025':111}[p.asset]).collision.boxes;else if(p.asset==='pack4:030')b=windowShape(159,rot[p.orientation]).collision;else if({'pack4:057':170,'pack4:058':171,'pack4:059':172}[p.asset])b=furnishingShape({'pack4:057':170,'pack4:058':171,'pack4:059':172}[p.asset],rot[p.orientation]).collision;else throw Error('unknown '+p.asset);return b.map(q=>q.map((v,i)=>v+p.at[i%3]));}
+const touches=(a,b,axis)=>Math.abs(a[axis+3]-b[axis])<eps&&[0,1,2].filter(i=>i!==axis).every(i=>Math.min(a[i+3],b[i+3])-Math.max(a[i],b[i])>eps);
+const body=(a,b=a)=>[Math.min(a[0],b[0])-.28,Math.min(a[1],b[1]),Math.min(a[2],b[2])-.28,Math.max(a[0],b[0])+.28,Math.max(a[1],b[1])+1.78,Math.max(a[2],b[2])+.28];
+export function auditS16Backing(base,result,physical){
+ const {out,added}=result;if(out.id!==base.id||!added.length)throw Error('wrong version');const m=new Map(out.placements.map(p=>[K(p.at),p])),old=new Map(base.placements.map(p=>[K(p.at),p])),world=new Map(out.placements.map(p=>[K(p.at),actual(p)])),newKeys=new Set(added.map(p=>K(p.at))),issues=[],counts={fixture:0,doorEndpoint:0,allChangedVsRetained:0,verticalContact:0,topRoofContact:0,groundBody:0,groundEdge:0,roofGraphContact:0},contacts=[];
+ for(const p of added){const k=K(p.at),a=actual(p)[0];if(old.has(k)||p.asset!=='live:stone')throw Error('nonadditive');for(const [q,bs] of world){if(newKeys.has(q))continue;for(const b of bs){counts.allChangedVsRetained++;if(over(a,b))issues.push({kind:'retained overlap',at:p.at,other:q});}}
+ for(const f of out.placements.filter(p=>['window','furnishing'].includes(p.role)))for(const b of actual(f)){counts.fixture++;if(over(a,b))issues.push({kind:'fixture overlap',at:p.at,other:f.at});}
+ for(const d of physical.doors.rows)for(const s of d.states)for(const b of joineryShape(67,s.state).boxes){counts.doorEndpoint++;if(over(a,b.map((v,i)=>v+s.at[i%3])))issues.push({kind:'door overlap',at:p.at,other:s.at});}
+ const [x,y,z]=p.at,below=world.get(K([x,y-1,z]))??[];counts.verticalContact+=below.length;if(!below.some(b=>touches(b,a,1)))issues.push({kind:'unsupported pier',at:p.at});
+ if(y===5){const backing=world.get(K([x,6,z]))??[],roof=world.get(K([x,7,z]))??[];counts.topRoofContact+=backing.length+backing.length*roof.length;if(!backing.some(b=>touches(a,b,1))||!backing.some(b=>roof.some(c=>touches(b,c,1))))issues.push({kind:'pier roof contact',at:p.at});else contacts.push([x,z]);}}
+ const walk=new Set(out.walkable.map(K));function check(q,kind){let hits=0;for(let x=Math.floor(q[0]);x<=Math.floor(q[3]-eps);x++)for(let y=Math.floor(q[1]);y<=Math.floor(q[4]-eps);y++)for(let z=Math.floor(q[2]);z<=Math.floor(q[5]-eps);z++){const k=K([x,y,z]);if(!newKeys.has(k))continue;for(const b of world.get(k)){counts[kind]++;if(over(q,b))hits++;}}return hits;}
+ for(const p of out.walkable){const a=[p[0]+.5,1,p[2]+.5];if(check(body(a),'groundBody'))issues.push({kind:'ground body',p});for(const [dx,dz] of [[1,0],[0,1]])if(walk.has(K([p[0]+dx,1,p[2]+dz]))&&check(body(a,[a[0]+dx,1,a[2]+dz]),'groundEdge'))issues.push({kind:'ground edge',p,dx,dz});}
+ // Verify actual backing solid face contact across every lower roof graph edge.
+ const nodes=out.placements.filter(p=>p.at[1]===6&&['live:stone','pack2:013'].includes(p.asset)&&['foundation','support','wall','partition','floor','roof'].includes(p.role));
+ let edges=0;for(const p of nodes){const [x,y,z]=p.at;for(const [dx,dz,axis] of [[1,0,0],[0,1,2]]){const q=m.get(K([x+dx,y,z+dz]));if(!q||!['live:stone','pack2:013'].includes(q.asset)||!['foundation','support','wall','partition','floor','roof'].includes(q.role))continue;let contact=false;for(const a of actual(p))for(const b of actual(q)){counts.roofGraphContact++;if(touches(a,b,axis))contact=true;}edges++;if(!contact)issues.push({kind:'backing face discontinuity',at:p.at,other:q.at});}}
+ return {id:out.id,cells:out.placements.length,added:added.length,contacts,edges,counts,issues,scope:'Actual pack2/3/4 collision producer boxes and full-cell stone; changed-vs-retained overlap, door endpoints, vertical contact, lower backing graph face contacts. Not structural capacity or native acceptance.'};
+}
