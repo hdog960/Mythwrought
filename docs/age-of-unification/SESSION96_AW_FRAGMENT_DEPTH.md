@@ -1,0 +1,2 @@
+# S96 direct fragment depth derivatives
+Exact predecessor e23a8c2c77a21692679836c0bbe2af9be58ed4ca. Eight original affected triangles. Direct shader floatBitsToUint RGBA readback of gl_FragCoord.z, dFdx, dFdy, reciprocal w and corresponding explicit full clipping replay; no gl_FragDepth writes, no per-pixel fitting or new coverage sweep. Compare original sampled D24 and fragment depth, source plane slopes, adjacent depth differences and replay slopes. Pending execution.
