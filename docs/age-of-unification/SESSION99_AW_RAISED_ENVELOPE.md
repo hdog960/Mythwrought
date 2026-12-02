@@ -1,0 +1,2 @@
+# S99 raised physical envelope review
+Exact predecessor 969fee335242481f161efb427457f403cfd5976d, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Six S98 review-only candidates, new actual descriptor AABB body samples on all interior directed edges and controlled step-up/move/down approaches. Explicit edge drop audit, full preserved natural flora descriptor boxes versus proposed solids, independent exterior shell readback. Findings are diagnostic, not structural load certification or acceptance. No terrain edit, original placement gate unchanged. Pending execution.
