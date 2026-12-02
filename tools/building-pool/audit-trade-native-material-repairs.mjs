@@ -20,6 +20,7 @@ import { buildCragwickNativeRepair, buildFenwillowNativeRepair, buildRedwashNati
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse }
   from '../../src/building-pool/unified/trade-culture-originals.mjs';
 import { stageHearthFoundation } from './native-hearth-fixture.mjs';
+import { traceTradeNavigation } from './trace-trade-navigation.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const key = at => at.join(',');
@@ -107,6 +108,8 @@ function replay(blueprint, turns, {
     assert.equal(collides(next, ...test), false, `Blocked native standing position at ${x},${y + 1},${z}`);
     openPositionChecks++;
   }
+  const navigation = traceTradeNavigation(blueprint, point => !collides(next, ...orient(point, 0)));
+  assert.equal(navigation.reachedPositions, openPositionChecks);
   for (const at of doorCells) assert.ok(next.updatePack2State(...at, { ...next.getPack2State(...at), open: false }));
   for (const { x, y, z } of openings) {
     assert.equal(collides(next, ...orient([x + .6, y, z + .5], 0)), true);
@@ -115,7 +118,7 @@ function replay(blueprint, turns, {
   assert.deepEqual(next.pack2Snapshot(), pack2);
 
   return { turns, nativeFootingCells: nativeFloor.size, pack2Cells: pack2.cells.length, manual14Cells: manual.entries.length,
-    pack5Instances: pack5.entries.length, openPositionChecks, preservedDoorPairs: openings.length,
+    pack5Instances: pack5.entries.length, openPositionChecks, navigation, preservedDoorPairs: openings.length,
     snapshotDigest: digest({ baseline, pack2, manual, pack5 }) };
 }
 
