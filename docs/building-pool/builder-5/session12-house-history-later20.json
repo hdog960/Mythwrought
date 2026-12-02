@@ -1,0 +1,192 @@
+{
+  "session": 12,
+  "base": "dd841e9cbb5dc251aeae0ab145bf9f3627dbb499",
+  "scope": "Effective Frostlarch and Wispwillow vs ten later C and Master source objects",
+  "execution": "Transformed V8 original predicate and exact D4 signature; recovery of unpersisted execution, no repeated credit",
+  "predicateTestBlob": "567d41ba31fd006477a1bd1838e6834204467f0f",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session12-frostlarch-hearth.mjs": "8b8518851fe26d38c25e56450522d119a18a8a26",
+    "src/building-pool/builder-5/session11-new-houses.mjs": "cc8e2eab999c9811f4b22523cf7f6d00911e1857",
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/legacy-uniqueness.mjs": "85898289b9d820d18a3600c1f5043e07e07b4ce5",
+    "src/building-pool/roadmap-1a/m2-housing-wave18-roadmap-c.mjs": "330d0deedb0a82e1b47dd49015c2f08f0661e117",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs": "ccf0a3e9820599155723caf179c13aa25169aeda",
+    "src/building-pool/roadmap-1a/m3-inn-wave24-roadmap-c.mjs": "86f4b22b4c415af07cc8dc6bb23522d632f66bf6",
+    "src/building-pool/master-builder/alderweir-switchback-house.mjs": "6aaae811d1dfdc9c6e9edfdc11cdce30b4f11ffc",
+    "src/building-pool/master-builder/session5-regional-taverns.mjs": "481d5e38cf94c8c47a5f29e55c41b87d2bd9b7ed"
+  },
+  "thresholds": {
+    "partition": 0.88,
+    "silhouette": 0.975
+  },
+  "counts": {
+    "historicalObjects": 10,
+    "comparisons": 20
+  },
+  "pairs": [
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:mountain:large:017",
+      "source": "m2-housing-wave18-roadmap-c",
+      "partition": 0.25,
+      "silhouette": 0.6964285714285714,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:mountain:large:017",
+      "source": "m2-housing-wave18-roadmap-c",
+      "partition": 0.12790697674418605,
+      "silhouette": 0.7327586206896551,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:large:001",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.05333333333333334,
+      "silhouette": 0.5677966101694916,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:large:001",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.14666666666666667,
+      "silhouette": 0.8064516129032258,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:small:005",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.2542372881355932,
+      "silhouette": 0.52734375,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:small:005",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.08,
+      "silhouette": 0.61328125,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:medium:001",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.14864864864864866,
+      "silhouette": 0.5595238095238095,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:medium:001",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.06976744186046512,
+      "silhouette": 0.7584745762711864,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:large:004",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.04,
+      "silhouette": 0.5040983606557377,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:large:004",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.0759493670886076,
+      "silhouette": 0.7288888888888889,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:medium:003",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.25,
+      "silhouette": 0.515625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:medium:003",
+      "source": "m3-hospitality-wave9",
+      "partition": 0.07894736842105263,
+      "silhouette": 0.659919028340081,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:large:005",
+      "source": "m3-inn-wave24-roadmap-c",
+      "partition": 0.2345679012345679,
+      "silhouette": 0.839572192513369,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:large:005",
+      "source": "m3-inn-wave24-roadmap-c",
+      "partition": 0.20224719101123595,
+      "silhouette": 0.6194690265486725,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:temperate:small:019",
+      "source": "alderweir-switchback-house",
+      "partition": 0.09523809523809523,
+      "silhouette": 0.6064814814814815,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:temperate:small:019",
+      "source": "alderweir-switchback-house",
+      "partition": 0.08571428571428572,
+      "silhouette": 0.5569620253164557,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:small:005",
+      "source": "session5-regional-taverns",
+      "partition": 0.13333333333333333,
+      "silhouette": 0.5203619909502263,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:small:005",
+      "source": "session5-regional-taverns",
+      "partition": 0.2711864406779661,
+      "silhouette": 0.5701754385964912,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:large:002",
+      "source": "session5-regional-taverns",
+      "partition": 0.17333333333333334,
+      "silhouette": 0.6696035242290749,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:large:002",
+      "source": "session5-regional-taverns",
+      "partition": 0.06741573033707865,
+      "silhouette": 0.56640625,
+      "exactD4Duplicate": false
+    }
+  ],
+  "failures": [],
+  "maxPartition": 0.2711864406779661,
+  "maxSilhouette": 0.839572192513369
+}
