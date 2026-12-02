@@ -11,6 +11,7 @@ import { surveyTwinMawSentinel } from './forgotten-sands-twin-maw.mjs';
 import { openLostTempleWitness, surveyLostTemple } from './forgotten-sands-lost-temple.mjs';
 import { surveyDesertFallenGiant } from './forgotten-sands-fallen-giant.mjs';
 import { surveySandstoneArch } from './forgotten-sands-sandstone-arch.mjs';
+import { openDesertBasinWitness, surveyDesertBasin } from './forgotten-sands-dry-basin.mjs';
 import { oasisSites } from './environment-oasis.mjs';
 
 export const DESERT_DISCOVERY_TILE_SIZE = 128;
@@ -83,11 +84,12 @@ function surveyOases(world, tx, tz, cursor, limit, identity) {
 export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, catalog = 'original' } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 7800 ||
       !Number.isInteger(limit) || limit < 1 || limit > 64 || world.edits.size !== 0 ||
-      !['original', 'celestial', 'oases', 'monuments', 'buried', 'remains', 'landforms'].includes(catalog) ||
+      !['original', 'celestial', 'oases', 'monuments', 'buried', 'remains', 'landforms', 'terrain'].includes(catalog) ||
       typeof world.generationProfile?.generator !== 'string' || typeof world.desertGroundSourceVersion !== 'string') {
     throw new TypeError('Expected a bounded unedited Desert source');
   }
-  const version = catalog === 'landforms' ? 'desert-discovery-tile-v6' : catalog === 'remains' ? 'desert-discovery-tile-v5' :
+  const version = catalog === 'terrain' ? 'desert-discovery-tile-v7' :
+    catalog === 'landforms' ? 'desert-discovery-tile-v6' : catalog === 'remains' ? 'desert-discovery-tile-v5' :
     catalog === 'buried' ? 'desert-discovery-tile-v4' :
     catalog === 'monuments' ? 'desert-discovery-tile-v3' : catalog === 'oases' ? 'desert-oasis-tile-v1' :
     catalog === 'celestial' ? 'desert-discovery-tile-v2' : 'desert-discovery-tile-v1';
@@ -95,12 +97,15 @@ export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit 
   if (catalog === 'oases') return surveyOases(world, tx, tz, cursor, limit, identity);
   const hash = tileHash(world.seed, tx, tz), ticket = hash % 100;
   const tier = ticket < 2 ? 'colossal' : ticket < 12 ? 'medium' : ticket < 37 ? 'small' : 'wilderness';
-  const slot = ['buried', 'remains', 'landforms'].includes(catalog) ? (hash >>> 20) % 6 :
+  const terrain = catalog === 'terrain', landforms = terrain || catalog === 'landforms';
+  const slot = (catalog === 'buried' || catalog === 'remains' || landforms) ? (hash >>> 20) % 6 :
     catalog === 'monuments' ? (hash >>> 20) % 5 : catalog === 'celestial' ? (hash >>> 20) & 3 : 0;
   const sentinel = tier === 'medium' && slot === 4;
   const medium = slot === 5 ? lostTemple : celestial[slot];
-  const giant = tier === 'colossal' && (catalog === 'remains' || catalog === 'landforms') && ((hash >>> 19) & 1) === 1;
-  const smallSurvey = catalog === 'landforms' && ((hash >>> 16) & 3) === 3 ? surveySandstoneArch : surveyDesertDiscovery;
+  const giant = tier === 'colossal' && (catalog === 'remains' || landforms) && ((hash >>> 19) & 1) === 1;
+  const minorRoll = (hash >>> 16) & 3, basin = terrain && minorRoll === 2;
+  const smallSurvey = basin ? surveyDesertBasin : landforms && minorRoll === 3 ? surveySandstoneArch : surveyDesertDiscovery;
+  const openSmall = basin ? openDesertBasinWitness : openDesertDiscoveryWitness;
   const colossalSurvey = giant ? surveyDesertFallenGiant : surveyDesertWorldwyrm;
   const openColossal = giant ? openDesertDiscoveryWitness : openDesertWorldwyrmWitness;
   const start = cursor?.next ?? 0;
@@ -133,7 +138,7 @@ export function surveyDesertDiscoveryTile(world, tx, tz, { cursor = null, limit 
       tier === 'medium' ? medium.survey(world, site) : smallSurvey(world, site);
     if (!plan) continue;
     const witness = tier === 'colossal' ? openColossal(world, plan) :
-      tier === 'medium' ? medium.open(world, plan) : openDesertDiscoveryWitness(world, plan);
+      tier === 'medium' ? medium.open(world, plan) : openSmall(world, plan);
     const walk = qualifyWalk(witness, plan);
     if (walk) return { state: 'admitted', tier, identity, probes: index - start + 1, cursor: null, plan, walk };
   }

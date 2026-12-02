@@ -22,16 +22,19 @@ import { openTwinMawSentinelWitness, surveyTwinMawSentinel } from '../../src/man
 import { openLostTempleWitness, surveyLostTemple } from '../../src/manual-biomes/forgotten-sands-lost-temple.mjs';
 import { surveyDesertFallenGiant } from '../../src/manual-biomes/forgotten-sands-fallen-giant.mjs';
 import { surveySandstoneArch } from '../../src/manual-biomes/forgotten-sands-sandstone-arch.mjs';
+import { openDesertBasinWitness, surveyDesertBasin } from '../../src/manual-biomes/forgotten-sands-dry-basin.mjs';
 
 const swim = process.argv.includes('--lost-oasis-swim');
 const lostTemple = process.argv.includes('--lost-temple');
 const fallenGiant = process.argv.includes('--fallen-giant');
 const sandstoneArch = process.argv.includes('--sandstone-arch');
+const dryBasin = process.argv.includes('--dry-basin');
 const geology = fallenGiant || sandstoneArch;
-const physicsRelease = swim || lostTemple || geology;
-const sourceCommit = physicsRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
-const source = physicsRelease ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
-assert.ok(source, physicsRelease ? 'Set UNIFIED_GAME_SOURCE to the pinned Physics P1–P4 release' : 'Set P0_CURRENT_SOURCE');
+const unifiedRelease = swim || lostTemple || geology || dryBasin;
+const sourceCommit = dryBasin ? '9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f' :
+  unifiedRelease ? 'e237994d21538461584ce29cffd3ba770f8c71a4' : P0_TILE_BASE;
+const source = unifiedRelease ? process.env.UNIFIED_GAME_SOURCE : process.env.P0_CURRENT_SOURCE;
+assert.ok(source, unifiedRelease ? 'Set UNIFIED_GAME_SOURCE to the pinned game release' : 'Set P0_CURRENT_SOURCE');
 const root = resolve(source);
 assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceCommit);
 const duneField = process.argv.includes('--dune-field');
@@ -46,9 +49,9 @@ const glass = process.argv.includes('--glass-scar');
 const lostOasis = swim || process.argv.includes('--lost-oasis');
 const twinMaw = process.argv.includes('--twin-maw');
 const celestialFamily = spires ? 'singing-spires' : altar ? 'serpent-altars' : null;
-assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass, lostOasis, twinMaw, lostTemple, fallenGiant, sandstoneArch].filter(Boolean).length <= 1,
+assert.ok([dunes, fossil, observatory, discoveries, hollow, spires, altar, glass, lostOasis, twinMaw, lostTemple, fallenGiant, sandstoneArch, dryBasin].filter(Boolean).length <= 1,
   'Choose one Desert fixture');
-const landform = dunes || fossil || observatory || discoveries || hollow || glass || lostOasis || twinMaw || lostTemple || geology || celestialFamily !== null;
+const landform = dunes || fossil || observatory || discoveries || hollow || glass || lostOasis || twinMaw || lostTemple || geology || dryBasin || celestialFamily !== null;
 const scarSite = { x: 510, z: -75, axis: 'x' };
 const oasisSite = { x: 566, z: 34, turn: 1 };
 const fossilSite = { x: 711, z: -230, axis: 'z' };
@@ -59,6 +62,7 @@ const twinMawSite = { x: 695, z: 141, axis: 'z' };
 const templeSite = { x: 1559, z: 1336, axis: 'x' };
 const giantSite = { x: 1429, z: 859, axis: 'x' };
 const archSite = { x: 1732, z: 1059, axis: 'z' };
+const basinSite = { x: 558, z: -157, axis: 'z' };
 const discoverySites = [{ x: 693, z: -222, axis: 'x', family: 'exposed-fossil' },
   { x: 714, z: -222, axis: 'z', family: 'buried-fragment' }];
 const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-ground.mjs',
@@ -67,11 +71,12 @@ const researchPaths = new Set(['/src/manual-biomes/forgotten-sands-restored-grou
   '/src/manual-biomes/forgotten-sands-hollow-sun.mjs', '/src/manual-biomes/forgotten-sands-celestial-forms.mjs',
   '/src/manual-biomes/forgotten-sands-glass-scar.mjs', '/src/manual-biomes/forgotten-sands-lost-oasis.mjs',
   '/src/manual-biomes/forgotten-sands-twin-maw.mjs', '/src/manual-biomes/forgotten-sands-lost-temple.mjs',
-  '/src/manual-biomes/forgotten-sands-fallen-giant.mjs', '/src/manual-biomes/forgotten-sands-sandstone-arch.mjs']);
+  '/src/manual-biomes/forgotten-sands-fallen-giant.mjs', '/src/manual-biomes/forgotten-sands-sandstone-arch.mjs',
+  '/src/manual-biomes/forgotten-sands-dry-basin.mjs']);
 const [P, V, { physicalRegionAt }] = await Promise.all(['src/manual-biomes/profile-world.mjs', 'src/voxel.mjs', 'src/world-height.mjs']
   .map(file => import(pathToFileURL(resolve(root, file)).href)));
-const seed = geology ? -743 : landform && !dunes && !lostOasis && !lostTemple ? 42 : 10301;
-const generator = lostTemple || geology ? (await import(pathToFileURL(resolve(root, 'src/environment-ground.mjs')).href)).VEILREACH_GENERATOR :
+const seed = geology ? -743 : landform && !dunes && !lostOasis && !lostTemple && !dryBasin ? 42 : 10301;
+const generator = lostTemple || geology || dryBasin ? (await import(pathToFileURL(resolve(root, 'src/environment-ground.mjs')).href)).VEILREACH_GENERATOR :
   P.M8_MOUNTAIN_GENERATOR;
 const profile = P.fourRegionProfile(seed, generator);
 const Restored = createRestoredDesertResearchWorld(P.FourRegionWorld, V.terrainHeight);
@@ -89,6 +94,7 @@ const sentinel = twinMaw ? surveyTwinMawSentinel(restored, twinMawSite) : null;
 const temple = lostTemple ? surveyLostTemple(restored, templeSite) : null;
 const giant = fallenGiant ? surveyDesertFallenGiant(restored, giantSite) : null;
 const arch = sandstoneArch ? surveySandstoneArch(restored, archSite) : null;
+const basin = dryBasin ? surveyDesertBasin(restored, basinSite) : null;
 let candidate = restored;
 if (dunes) candidate = openDesertDuneWitness(restored, relief);
 if (fossil) candidate = openDesertWorldwyrmWitness(restored, formation);
@@ -102,6 +108,7 @@ if (twinMaw) candidate = openTwinMawSentinelWitness(restored, sentinel, physical
 if (lostTemple) candidate = openLostTempleWitness(restored, temple);
 if (fallenGiant) candidate = openDesertDiscoveryWitness(restored, giant);
 if (sandstoneArch) candidate = openDesertDiscoveryWitness(restored, arch);
+if (dryBasin) candidate = openDesertBasinWitness(restored, basin);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const swimFixtures = [
@@ -177,6 +184,13 @@ function cameraFor(cell) {
   return null;
 }
 const scenes = [];
+if (basin) {
+  const camera = basin.route[14], cell = camera;
+  const before = baseline.get(...cell), after = candidate.get(...cell);
+  assert.notEqual(before, V.BLOCK.AIR);
+  assert.equal(after, V.BLOCK.AIR);
+  scenes.push({ name: 'dry-basin', cell, camera, before, after, angles: [0, -.25] });
+}
 if (arch) {
   const camera = arch.route[4], cell = [1732, 17, 1058];
   const eye = [camera[0] + .5, camera[1] + 1.55, camera[2] + .5];
@@ -354,6 +368,7 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
   (lostTemple ? "import { openLostTempleWitness, surveyLostTemple } from './manual-biomes/forgotten-sands-lost-temple.mjs';\n" : '') +
   (fallenGiant ? "import { surveyDesertFallenGiant } from './manual-biomes/forgotten-sands-fallen-giant.mjs';\n" : '') +
   (sandstoneArch ? "import { surveySandstoneArch } from './manual-biomes/forgotten-sands-sandstone-arch.mjs';\n" : '') +
+  (dryBasin ? "import { openDesertBasinWitness, surveyDesertBasin } from './manual-biomes/forgotten-sands-dry-basin.mjs';\n" : '') +
   "import { fourRegionProfile as sandsProfile } from './manual-biomes/profile-world.mjs';\n" +
   "import { terrainHeight as sandsTerrainHeight } from './voxel.mjs';\n" +
   game.replace(marker, marker + `\n    const sandsMode=developerWorldFixtures&&new URLSearchParams(location.search).get('sands-ground');
@@ -399,6 +414,9 @@ let injected = "import { createRestoredDesertResearchWorld } from './manual-biom
       ${sandstoneArch ? `if(sandsMode==='candidate'){
         storageReadOnly=true;return new Pack2LiveWorld(openDesertDiscoveryWitness(world,surveySandstoneArch(world,${JSON.stringify(archSite)})));
       }` : ''}
+      ${dryBasin ? `if(sandsMode==='candidate'){
+        storageReadOnly=true;return new Pack2LiveWorld(openDesertBasinWitness(world,surveyDesertBasin(world,${JSON.stringify(basinSite)})));
+      }` : ''}
       const witness=${dunes}&&sandsMode==='candidate'?openDesertDuneWitness(world,surveyDesertDuneRelief(world,510,-75,{radius:${duneRadius}})):world;
       storageReadOnly=true;return new Pack2LiveWorld(witness);
     }`);
@@ -434,7 +452,7 @@ const out = resolve(process.env.RUNNER_TEMP ?? 'artifacts', duneField ? 'forgott
     discoveries ? 'forgotten-sands-small-discoveries' : hollow ? 'forgotten-sands-hollow-sun' :
       'forgotten-sands-' + (celestialFamily ?? (glass ? 'flaming-wastes' : swim ? 'lost-oasis-swim' :
         lostOasis ? 'lost-oasis' : twinMaw ? 'twin-maw' : lostTemple ? 'lost-temple' :
-          fallenGiant ? 'fallen-giant' : sandstoneArch ? 'sandstone-arch' : 'restored-ground')));
+          fallenGiant ? 'fallen-giant' : sandstoneArch ? 'sandstone-arch' : dryBasin ? 'dry-basin' : 'restored-ground')));
 await mkdir(out, { recursive: true });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -443,7 +461,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const rows = [], errors = [], diagnostics = new Set();
-  for (const mode of temple ? ['candidate'] : ['baseline', 'candidate']) {
+  for (const mode of temple || basin ? ['candidate'] : ['baseline', 'candidate']) {
     const viewport = swim ? { width: 640, height: 300 } : { width: 844, height: 390 };
     const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -516,6 +534,7 @@ try {
     if (temple) rows.push({ mode, ...await walkDesertPassages(page, [temple.route], 'lost-temple-walks') });
     if (giant && mode === 'candidate') rows.push({ mode, ...await walkDesertPassages(page, [giant.route], 'fallen-giant-walks') });
     if (arch && mode === 'candidate') rows.push({ mode, ...await walkDesertPassages(page, [arch.route], 'sandstone-arch-walks') });
+    if (basin) rows.push({ mode, ...await walkDesertPassages(page, [basin.route], 'dry-basin-walks') });
     await context.close();
   }
   assert.deepEqual(errors, []);
