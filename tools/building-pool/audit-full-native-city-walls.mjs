@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs';
+import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
+import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
+import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
+
+const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const baseMaterials = new Map([['builtin:stone', BLOCK.STONE], ['builtin:wood', BLOCK.WOOD]]);
+const origin = [1024, 80, 1024];
+const mount = world => {
+  world.manual14Layer = createManual14Layer(world);
+  world.manual14Collision = box => world.manual14Layer.collision(box);
+  return world;
+};
+
+function audit(blueprint, turns) {
+  const { depth } = blueprint.envelope;
+  const { navigation, fortification } = blueprint;
+  const [ox, oy, oz] = origin;
+  function orient([x, y, z], cell = 0) {
+    return turns === 1 ? [ox + depth - cell - z, oy + y, oz + x] : [ox + x, oy + y, oz + z];
+  }
+  const world = mount(new Pack2LiveWorld(new VoxelWorld(179)));
+  const stairs = resolveManualFivePackAsset('pack2:017', { orientation: turns });
+  const lantern = resolveManualFivePackAsset('pack4:035', { orientation: turns });
+  const door = resolveManualFivePackAsset('pack2:020', { orientation: turns, state: { open: true } });
+  const placements = blueprint.modules.flatMap(group => group.cells);
+  const stairCells = [];
+  const lanterns = [];
+  for (const [x, y, z, asset] of placements) {
+    const at = orient([x, y, z], 1);
+    assert.equal(world.get(...at), BLOCK.AIR, `Source overlaps at ${x},${y},${z}`);
+    if (baseMaterials.has(asset)) {
+      assert.ok(world.set(...at, baseMaterials.get(asset)));
+    } else if (asset === 'pack2:017') {
+      stairCells.push(at);
+    } else {
+      assert.equal(asset, 'pack4:035');
+      lanterns.push({ at, asset, numericId: lantern.numericId, orientation: turns });
+    }
+  }
+  for (const at of stairCells) assert.ok(world.placePack2(...at, stairs.numericId, { rotation: turns }));
+  assert.equal(world.manual14Layer.placeMany(lanterns), lanterns.length);
+
+  const gatePanels = fortification.gateIndices.flatMap(gateX =>
+    [gateX, gateX + 1].flatMap(x => [1, 2, 3].map(y => orient([x, y, 6], 1))));
+  for (const at of gatePanels) assert.ok(world.placePack2(...at, door.numericId, { rotation: turns, open: true }));
+
+  const snapshot = { base: world.save(), sidecar: world.pack2Snapshot(), manual14: world.manual14Layer.snapshot() };
+  assert.equal(snapshot.base.edits.length + stairCells.length + lanterns.length, placements.length);
+  assert.equal(snapshot.sidecar.cells.length, stairCells.length + gatePanels.length);
+  const restored = mount(validatePack2Snapshot(structuredClone(snapshot.sidecar), VoxelWorld.restore(structuredClone(snapshot.base))));
+  restored.manual14Layer.restore(structuredClone(snapshot.manual14));
+  assert.deepEqual(restored.save(), snapshot.base);
+  assert.deepEqual(restored.pack2Snapshot(), snapshot.sidecar);
+  assert.deepEqual(restored.manual14Layer.snapshot(), snapshot.manual14);
+
+  const nodes = new Map(navigation.nodes.map(row => [row.id, row]));
+  let levelBodySamples = 0;
+  const levelRoutes = navigation.edges.filter(row => row.kind === 'level');
+  for (const { from, to } of levelRoutes) {
+    const a = nodes.get(from);
+    const b = nodes.get(to);
+    const samples = 4 * (Math.abs(a.x - b.x) + Math.abs(a.z - b.z));
+    for (const lane of [0, 1]) {
+      for (let i = 0; i <= samples; i++) {
+        const fraction = samples ? i / samples : 0;
+        const at = [a.x + lane + .6 + (b.x - a.x) * fraction, a.y, a.z + .5 + (b.z - a.z) * fraction];
+        assert.equal(collides(restored, ...orient(at)), false, `${from} to ${to} blocked at ${at}`);
+        levelBodySamples++;
+      }
+    }
+  }
+  let stairBodySamples = 0;
+  for (const run of fortification.stairRuns) {
+    for (let i = 0; i < run.rise; i++) {
+      const z = run.firstZ + i;
+      const y = 1 + i;
+      for (let x = run.x; x < run.x + run.width; x++) {
+        const waypoints = [
+          [x + .5, y, z - .31], [x + .5, y + .5, z - .31], [x + .5, y + .5, z + .19],
+          [x + .5, y + 1, z + .19], [x + .5, y + 1, z + .69],
+        ];
+        if (i === run.rise - 1) waypoints.push([x + .5, y + 1, z + 1.5]);
+        for (const [segment, end] of waypoints.slice(1).entries()) {
+          const start = waypoints[segment];
+          for (let t = 0; t <= 10; t++) {
+            const at = start.map((value, axis) => value + (end[axis] - value) * t / 10);
+            assert.equal(collides(restored, ...orient(at)), false, `Native stair blocked at ${at}`);
+            stairBodySamples++;
+          }
+        }
+      }
+    }
+  }
+
+  for (const at of gatePanels) assert.ok(restored.updatePack2State(...at, { ...restored.getPack2State(...at), open: false }));
+  const closedSnapshot = restored.pack2Snapshot();
+  const closed = mount(validatePack2Snapshot(structuredClone(closedSnapshot), restored.base));
+  closed.manual14Layer.restore(structuredClone(snapshot.manual14));
+  let sealedGateSamples = 0;
+  for (const gateX of fortification.gateIndices) {
+    for (let height = 0; height <= 1.25; height += .25) {
+      for (let x = gateX + .29; x <= gateX + 1.72; x += .04) {
+        assert.equal(collides(closed, ...orient([x, 1 + height, 6.5])), true);
+        sealedGateSamples++;
+      }
+    }
+  }
+  for (const at of gatePanels) assert.ok(closed.updatePack2State(...at, { ...closed.getPack2State(...at), open: true }));
+  assert.deepEqual(closed.pack2Snapshot(), snapshot.sidecar);
+  assert.deepEqual(closed.manual14Layer.snapshot(), snapshot.manual14);
+
+  return {
+    canonicalId: blueprint.id, version: digest(blueprint), origin, turns,
+    authoredCells: placements.length, baseEdits: snapshot.base.edits.length, pack2Stairs: stairCells.length,
+    pack4Fixtures: lanterns.length, nativeGatePanels: gatePanels.length,
+    levelRoutes: levelRoutes.length, levelBodySamples, stairRuns: fortification.stairRuns.length,
+    stairBodySamples, sealedGateSamples,
+    openSnapshotSha256: digest(snapshot), closedPack2Sha256: digest(closedSnapshot),
+  };
+}
+
+const rows = [
+  audit(buildDuneclaspFreightCircuit(), 0),
+  audit(buildAlderrootGreenwall(), 1),
+];
+const report = {
+  scope: 'Full authored geometry in two isolated native worlds at a synthetic elevation. Temporary six-panel Pack2 gates use preserved threshold coordinates. Open and closed state survives replay.',
+  remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
+  rows,
+};
+const target = new URL('../../docs/building-pool/unified/qualification/large-city-wall-full-native.json', import.meta.url);
+const text = JSON.stringify(report, null, 2) + '\n';
+if (process.argv.includes('--check')) assert.equal(text, await readFile(target, 'utf8'));
+else await writeFile(target, text);
+for (const row of rows) console.log(`${row.canonicalId}: restored all ${row.authoredCells} cells and verified native stair, level and gate collision`);
