@@ -6465,10 +6465,21 @@
       "biome": "temperate",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:magical-research-institute:temperate:small:03",
+      "title": "Duskmeadow Rainbell Crystal Observatory",
+      "status": "protected-historical",
+      "openWork": "S15 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave11.mjs",
+        "blob": "caa5c8ffaab52db3ca41be10e47d08908a618ca3"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session31-wave11-aperture-repairs.mjs",
+        "blob": "ad8e2494b4f2580514e10ed06abf64bd2d197544",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6520,10 +6531,21 @@
       "biome": "snow",
       "size": "large",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:magical-research-institute:snow:large:03",
+      "title": "Polarrose Cryowave Nexus Laboratory",
+      "status": "protected-historical",
+      "openWork": "S15 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave12.mjs",
+        "blob": "ba94b3943c83b510bfd3218370dc5787704292e8"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session34-wave12-aperture-repairs.mjs",
+        "blob": "52670d7068b6f256416399fd0b90c7d7727f393e",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6531,10 +6553,21 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:magical-research-institute:enchanted-forest:large:02",
+      "title": "Starroot Myco-Lunar Survey Institute",
+      "status": "protected-historical",
+      "openWork": "S15 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave10.mjs",
+        "blob": "d219de91f4c18560c4963e725a1ee1e06bd0b1f4"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session30-wave10-aperture-repairs.mjs",
+        "blob": "cdfef9bebecce91da42a7d6b7a5e471729e44520",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6691,10 +6724,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "dd358f5eb10d5e4923049a36372b6e8395377776",
+  "lastReconciled": "38bb5cd191120477a9941181183f781cf8dc4faa",
   "statusCounts": {
-    "protected-historical": 246,
-    "unreconciled": 41,
+    "protected-historical": 249,
+    "unreconciled": 38,
     "provisional": 90,
     "protected-reservation": 7
   }
