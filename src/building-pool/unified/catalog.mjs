@@ -10,6 +10,7 @@ const SOURCE_RECORDS = [
   'bound-roadmap-2a.json',
   'bound-roadmap-3a.json',
   'bound-roadmap-4a.json',
+  'bound-roadmap-4b.json',
   'recovered-published-sources.json',
   'recovered-regional-services.json',
   'recovered-sunquill-lineage.json',

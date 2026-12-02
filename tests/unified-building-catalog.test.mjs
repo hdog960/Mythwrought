@@ -276,7 +276,7 @@ test('the repository entry point combines the catalog and source bindings', asyn
   });
   const entries = catalog.query();
   assert.equal(entries.length, 3030);
-  assert.equal(entries.filter(entry => entry.sourceVersion).length, 950);
+  assert.equal(entries.filter(entry => entry.sourceVersion).length, 1222);
   const source = catalog.get('r1:house:desert:small:020');
   assert.equal((await catalog.inspectBlueprint(source.canonicalId, source.sourceVersion)).id,
     source.canonicalId);
@@ -297,4 +297,28 @@ test('commerce binds only compatible lineage and retains alternate published sou
   assert.equal(sha256(JSON.stringify(blueprint)), source.version);
   const [alternative] = commerce.alternateSources;
   assert.equal(await catalog.inspectBlueprint(alternative.canonicalId), null);
+});
+
+
+test('the institution index binds all 285 slots and preserves historical manifest provenance', async () => {
+  const institutions = await readJson('bound-roadmap-4b.json');
+  const recovered = moreSources.rows.filter(row => row.slot.startsWith('roadmap-4b/'));
+  const catalog = createBuildingCatalog(ledger, {
+    sources: [...institutions.rows, ...recovered],
+    loadSource: loadInheritedBuilding,
+  });
+  const entries = catalog.query().filter(entry => entry.allocation === 'roadmap-4b');
+  assert.equal(entries.length, 285);
+  assert.ok(entries.every(entry => entry.sourceVersion && entry.dimensions));
+  const [example] = institutions.rows
+    .filter(row => row.evidencePath && row.sourcePath.endsWith('/m1-exemplars.mjs'));
+  const exact = institutions.rows
+    .filter(row => row.sourceSelection === 'cohort')
+    .sort((a, b) => a.sourceGroupSize - b.sourceGroupSize)[0];
+  for (const record of [example, exact]) {
+    assert.ok(record);
+    const blueprint = await catalog.inspectBlueprint(record.canonicalId, record.version);
+    assert.equal(blueprint.cells.length, record.placements);
+    assert.equal(sha256(JSON.stringify(blueprint)), record.version);
+  }
 });

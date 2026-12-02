@@ -270,6 +270,31 @@ def make_ledger():
                 row[5] = [path, blob, record["sourceRef"]]
             else:
                 raise ValueError(f"Commerce binding requires an existing confirmed source claim at {key}")
+    institution_path = DOCS / "unified/bound-roadmap-4b.json"
+    if institution_path.exists():
+        institutions = read(institution_path)
+        if institutions.get("schema") != "mythwrought.unified-roadmap-4b-sources.v1":
+            raise ValueError("Unknown institution source binding schema")
+        slots = set()
+        for record in institutions["rows"]:
+            key = record["slot"]
+            row = output[key]
+            path = record["sourcePath"]
+            blob = record["sourceBlob"]
+            if (key in slots or not key.startswith("roadmap-4b/") or
+                    row[1] != record["canonicalId"] or manifest_blobs.get(path) != blob):
+                raise ValueError(f"Incorrect institution source pin at {key}")
+            slots.add(key)
+            if row[5]:
+                evidence_path = record.get("evidencePath", path)
+                evidence_blob = record.get("evidenceBlob", blob)
+                if (row[5][0] != evidence_path or (row[5][1] and row[5][1] != evidence_blob)
+                        or evidence_path != path and not evidence_path.endswith("/manifest.json")):
+                    raise ValueError(f"Institution binding would replace the inherited source at {key}")
+            elif row[3] == "source-reported":
+                row[5] = [path, blob, record["sourceRef"]]
+            else:
+                raise ValueError(f"Institution binding requires a confirmed historical source claim at {key}")
     for path in sorted((DOCS / "unified").glob("authored-*.json")):
         document = read(path)
         if document.get("schema") != "mythwrought.unified-original-authoring.v1":
