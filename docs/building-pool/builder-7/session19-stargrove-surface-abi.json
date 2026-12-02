@@ -1,0 +1,3561 @@
+{
+  "base": "8c28e31f31723ec10f1e00f7e4f066750a2dbe68",
+  "pins": {
+    "schema": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "m1": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "m2": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "compiler": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "masterCompiler": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "original": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+    "master": "8ef514b0384210c8e550e345c09be5f895990afa",
+    "repair": "fe668de5b7ce656fd77ff8f622ef8363cbf3e901",
+    "windows": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "cube": "01be82e6c308e47a35fa6588cc6ed1ebeafca307",
+    "producer": "2e481374ad5947a6e2b1294b2f4a482ceeafdeab",
+    "states": "4a3fd07d318cb78bae07d886bc2cb5c7419b59e9"
+  },
+  "counts": {
+    "states": 89,
+    "triangles": 2136,
+    "vertices": 6408,
+    "faceAreas": 1068,
+    "rayHits": 356,
+    "edgeRayMisses": 178,
+    "placementRefusals": 178,
+    "selectionBoxes": 623,
+    "collisionBoxes": 623,
+    "lateralNeighborFaces": 178,
+    "solidLateralFaces": 162,
+    "unresolvedLateralFaces": 16
+  },
+  "rows": [
+    {
+      "at": [
+        51,
+        3,
+        1
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            50,
+            3,
+            1
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            52,
+            3,
+            1
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        64,
+        3,
+        4
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            64,
+            3,
+            3
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            64,
+            3,
+            5
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        64,
+        3,
+        7
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            64,
+            3,
+            6
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            64,
+            3,
+            8
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        64,
+        3,
+        10
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            64,
+            3,
+            9
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            64,
+            3,
+            11
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        4,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            3,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            5,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        10,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            9,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            11,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        16,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            15,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            17,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        22,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            21,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            23,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        28,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            27,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            29,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        34,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            33,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            35,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        40,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            39,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            41,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        46,
+        3,
+        13
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            45,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            47,
+            3,
+            13
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        64,
+        3,
+        15
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            64,
+            3,
+            14
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            64,
+            3,
+            16
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        69,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            68,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            70,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        75,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            74,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            76,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        81,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            80,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            82,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        87,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            86,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            88,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        93,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            94,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        99,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            98,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            100,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        105,
+        3,
+        16
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            104,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            106,
+            3,
+            16
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        19
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            18
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            20
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        22
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            21
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            23
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        25
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            24
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            26
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        28
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            27
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            29
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        31
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            30
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            32
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        34
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            33
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            35
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        4,
+        3,
+        37
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            3,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            5,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        10,
+        3,
+        37
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            9,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            11,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        16,
+        3,
+        37
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            15,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            17,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        38
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            37
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            39
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        111,
+        3,
+        41
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            111,
+            3,
+            40
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            111,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        97,
+        3,
+        42
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            96,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            98,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        103,
+        3,
+        42
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            102,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            104,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        109,
+        3,
+        42
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            108,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            110,
+            3,
+            42
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        44
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            43
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            45
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        13,
+        3,
+        46
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            12,
+            3,
+            46
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            14,
+            3,
+            46
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        46
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            45
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            47
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        101,
+        3,
+        48
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            100,
+            3,
+            48
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            102,
+            3,
+            48
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        100,
+        3,
+        49
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            99,
+            3,
+            49
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            101,
+            3,
+            49
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        50
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            49
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            51
+          ],
+          "neighbor": {
+            "asset": "pack4:030",
+            "role": "window"
+          },
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        51
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            50
+          ],
+          "neighbor": {
+            "asset": "pack4:030",
+            "role": "window"
+          },
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            52
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        5,
+        3,
+        53
+      ],
+      "rotation": 3,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            5,
+            3,
+            52
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            5,
+            3,
+            54
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        5,
+        3,
+        56
+      ],
+      "rotation": 3,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            5,
+            3,
+            55
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            5,
+            3,
+            57
+          ],
+          "neighbor": {
+            "asset": "pack4:030",
+            "role": "window"
+          },
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        5,
+        3,
+        57
+      ],
+      "rotation": 3,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            5,
+            3,
+            56
+          ],
+          "neighbor": {
+            "asset": "pack4:030",
+            "role": "window"
+          },
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            5,
+            3,
+            58
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        100,
+        3,
+        58
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            99,
+            3,
+            58
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            101,
+            3,
+            58
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        6,
+        3,
+        60
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            5,
+            3,
+            60
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            7,
+            3,
+            60
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        109,
+        3,
+        62
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            109,
+            3,
+            61
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            109,
+            3,
+            63
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        11,
+        3,
+        64
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            10,
+            3,
+            64
+          ],
+          "neighbor": null,
+          "solidCoordinate": false,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            12,
+            3,
+            64
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        18,
+        3,
+        64
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            17,
+            3,
+            64
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            19,
+            3,
+            64
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        99,
+        3,
+        65
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            98,
+            3,
+            65
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            100,
+            3,
+            65
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        20,
+        3,
+        66
+      ],
+      "rotation": 3,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            20,
+            3,
+            65
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            20,
+            3,
+            67
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        68
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            67
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            69
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        71
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            70
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            72
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        92,
+        3,
+        74
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            92,
+            3,
+            73
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            75
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        5,
+        3,
+        77
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            4,
+            3,
+            77
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            6,
+            3,
+            77
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        11,
+        3,
+        77
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            10,
+            3,
+            77
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            12,
+            3,
+            77
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        17,
+        3,
+        77
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            16,
+            3,
+            77
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            18,
+            3,
+            77
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        94,
+        3,
+        78
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            93,
+            3,
+            78
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            95,
+            3,
+            78
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        100,
+        3,
+        78
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            99,
+            3,
+            78
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            101,
+            3,
+            78
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        106,
+        3,
+        78
+      ],
+      "rotation": 0,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            105,
+            3,
+            78
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            107,
+            3,
+            78
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        81
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            80
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            82
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        84
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            83
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            85
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        87
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            86
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            88
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        90
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            89
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            91
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        93
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            92
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            94
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        96
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            95
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            97
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        99
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            98
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            100
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        102
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            101
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            103
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        105
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            104
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            106
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        108
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            107
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            109
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        112,
+        3,
+        111
+      ],
+      "rotation": 1,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            112,
+            3,
+            110
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            112,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        9,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            8,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            10,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        15,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            14,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            16,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        21,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            20,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            22,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        27,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            26,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            28,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        33,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            32,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            34,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        39,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            38,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            40,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        45,
+        3,
+        112
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            44,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            46,
+            3,
+            112
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        50,
+        3,
+        113
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            49,
+            3,
+            113
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            51,
+            3,
+            113
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        56,
+        3,
+        113
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            55,
+            3,
+            113
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            57,
+            3,
+            113
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        62,
+        3,
+        113
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            61,
+            3,
+            113
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            63,
+            3,
+            113
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        67,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            66,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            68,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        73,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            72,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            74,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        79,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            78,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            80,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        85,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            84,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            86,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        91,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            90,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            92,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        97,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            96,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            98,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        103,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            102,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            104,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    },
+    {
+      "at": [
+        109,
+        3,
+        114
+      ],
+      "rotation": 2,
+      "lateral": [
+        {
+          "side": -1,
+          "at": [
+            108,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.045,
+          "edgeRayClear": true
+        },
+        {
+          "side": 1,
+          "at": [
+            110,
+            3,
+            114
+          ],
+          "neighbor": {
+            "asset": "live:stone",
+            "role": "wall"
+          },
+          "solidCoordinate": true,
+          "inset": 0.04500000000000004,
+          "edgeRayClear": true
+        }
+      ]
+    }
+  ],
+  "nativeApproved": false,
+  "loadApproved": false,
+  "weatherApproved": false,
+  "scope": "Actual isolated producer winding, face area, selection ray and placement tests; lateral coordinate and edge-ray witness, not enclosure closure."
+}
