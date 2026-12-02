@@ -3,6 +3,7 @@
 // One 4-bit cell palette index per source voxel; no per-face mesh allocation.
 import {voxelTerrainAppearance} from '../voxel.mjs';
 import {veilreachProductionAppearance} from './native-volume-appearance.mjs';
+import {veilreachMaterialArtSource} from './native-volume-material-art.mjs';
 import {runtimeSectionBounds,runtimeMeshKey} from '../world-height.mjs';
 
 export const VEILREACH_VOLUME_MAX_OWNERS=64;
@@ -155,6 +156,15 @@ export function packVeilreachVolumeBank(entries){
       !e.origin.every(n=>Number.isInteger(n)&&n>=-2147483648&&n<=2147483631))throw Error('invalid volume owner');
     if(hybrid&&(!e.patchTop||!(e.retainedRects instanceof Uint8Array)||e.retainedRects.length!==VEILREACH_VOLUME_RETAINED_RECTS*4))throw Error('invalid hybrid rectangle bank');
     keys.add(e.key);cells.set(e.cells,i*2048);colors.set(e.colors,i*paletteWidth*4);
+    // The occupied palette alpha was unused by every historical draw.
+    // Keep source colors immutable; encode render tags only in the upload.
+    // Legacy synthetic fixtures without material IDs retain alpha 255.
+    if(e.materials)for(let slot=1;slot<16;slot++){
+      const id=e.materials[slot];if(!id)continue;
+      const {tag}=voxelTerrainAppearance(id);
+      if(!Number.isInteger(tag)||tag<1||tag>=255)throw Error('unsupported volume material tag');
+      colors[i*paletteWidth*4+slot*4+3]=tag;
+    }
     if(hybrid)colors.set(e.retainedRects,i*paletteWidth*4+64);
     origins.set([...e.origin,veilreachVolumeBoundsWord(e)],i*4);
   }
@@ -172,6 +182,7 @@ uniform int uTightBounds;
 flat out int vLayer;
 flat out ivec3 vOrigin;
 flat out int vPatchTop;
+flat out int vBoundsWord;
 void main(){
   // Conservative screen-space section coverage. A projected back-face
   // sliver may be lost to hardware subpixel rasterization even when the
@@ -179,7 +190,7 @@ void main(){
   // and let the exact slab intersection discard all non-section pixels.
   vLayer=gl_InstanceID+uLayerBase;
   ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);
-  vOrigin=origin.xyz;vPatchTop=origin.w&31;
+  vOrigin=origin.xyz;vPatchTop=origin.w&31;vBoundsWord=origin.w;
   vec3 lower=vec3(0.),upper=vec3(16.);
   if(uTightBounds==1){
     for(int a=0;a<3;a++){lower[a]=float((origin.w>>(5+a*4))&15);upper[a]=1.+float((origin.w>>(17+a*4))&15);}
@@ -230,12 +241,25 @@ uniform mat4 uVP;
 uniform vec3 uEye;
 uniform vec4 uViewport;
 uniform int uDebug;
-uniform int uProduction;
+uniform int uProduction,uArtQuality,uFastReject;
 uniform vec3 uSkyLight,uFog;
 flat in int vLayer;
 flat in ivec3 vOrigin;
 flat in int vPatchTop;
+flat in int vBoundsWord;
 out vec4 outColor;
+${veilreachMaterialArtSource()}
+vec2 faceUV(vec3 p,int axis,bool positive,int tag){
+  if(tag>=40)return vec2(axis==0?p.z:p.x,axis==1?p.z:p.y);
+  return axis==0?vec2(positive?p.z:-p.z,p.y):axis==1?vec2(positive?-p.z:p.z,p.x):vec2(positive?-p.x:p.x,p.y);
+}
+// Analytic neighboring pixel ray/plane intersection: no derivatives in
+// the divergent traversal. Conservative filtering at grazing angles.
+vec2 planeUV(vec3 ray,int axis,float plane,bool positive,int tag,vec2 fallback){
+  if(abs(ray[axis])<1e-8)return fallback+vec2(1.);
+  float t=(plane-uEye[axis])/ray[axis];if(t<=0.)return fallback+vec2(1.);
+  return faceUV(uEye+ray*t,axis,positive,tag);
+}
 uint cellAt(ivec3 c){
   int i=(c.x*16+c.z)*16+c.y;
   int packedIndex=i/2;
@@ -263,6 +287,17 @@ void main(){
   vec2 ndc=(gl_FragCoord.xy-uViewport.xy)/uViewport.zw*2.-1.;
   vec3 o=uEye-vec3(vOrigin);
   vec3 d=normalize(forward+right*(ndc.x/dot(right,right))+up*(ndc.y/dot(up,up)));
+  // Optional conservative occupied-box rejection. Do not alter the
+  // original traversal, entry face, t, or tie logic for surviving rays.
+  if(uProduction==1&&uFastReject==1){
+    float a=-1e20,b=1e20;
+    for(int i=0;i<3;i++){
+      float lo=float((vBoundsWord>>(5+i*4))&15)-.002,hi=1.002+float((vBoundsWord>>(17+i*4))&15);
+      if(abs(d[i])<1e-8){if(o[i]<lo||o[i]>hi)discard;continue;}
+      float q=(lo-o[i])/d[i],r=(hi-o[i])/d[i];a=max(a,min(q,r));b=min(b,max(q,r));
+    }
+    if(b<max(0.,a))discard;
+  }
   float enter=-1e20,leave=1e20;int axis=0;
   for(int i=0;i<3;i++){
     if(abs(d[i])<1e-8){if(o[i]<0.||o[i]>=16.)discard;continue;}
@@ -301,11 +336,28 @@ void main(){
       if(depth<0.||depth>1.)discard;
       gl_FragDepth=depth;
       bool positive=stepDir[axis]<0;
-      vec3 rgb=texelFetch(uColors,ivec3(int(slot),0,vLayer),0).rgb;
+      if(uDebug==1){outColor=vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.;return;}
+      if(uDebug==2){outColor=vec4(1.);return;}
+      vec4 palette=texelFetch(uColors,ivec3(int(slot),0,vLayer),0);
       float shade=axis==0?(positive?.77:.73):axis==1?(positive?1.:.48):(positive?.85:.67);
-      vec3 color=rgb*shade;
-      if(uProduction==1)color=mix(color*uSkyLight,uFog,.88*smoothstep(55.,460.,length(p-uEye)));
-      outColor=uDebug==1?vec4(float(vLayer+1),float(slot),float(axis*2+int(positive)+1),255.)/255.:uDebug==2?vec4(1.):vec4(color,1.);
+      vec3 color=palette.rgb*shade;
+      if(uProduction==1){
+        float distanceToEye=length(p-uEye);
+        int tag=int(floor(palette.a*255.+.5));
+        if(uArtQuality==1&&tag>0&&tag<255&&distanceToEye<105.){
+          vec2 uv=faceUV(p,axis,positive,tag);
+          vec3 dx=normalize(forward+right*((ndc.x+2./uViewport.z)/dot(right,right))+up*(ndc.y/dot(up,up)));
+          vec3 dy=normalize(forward+right*(ndc.x/dot(right,right))+up*((ndc.y+2./uViewport.w)/dot(up,up)));
+          vec2 footprint=abs(planeUV(dx,axis,p[axis],positive,tag,uv)-uv)+abs(planeUV(dy,axis,p[axis],positive,tag,uv)-uv);
+          bool repeatArt=tag<20;
+          float nearby=repeatArt?1.-smoothstep(24.,50.,distanceToEye):0.;
+          float filter=1.-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y));
+          float detail=(1.-smoothstep(25.,105.,distanceToEye))*filter;
+          if(detail>0.)color=veilreachMaterialArt(color,repeatArt?fract(uv):uv,tag,detail);
+        }
+        color=mix(color*uSkyLight,uFog,.88*smoothstep(55.,460.,distanceToEye));
+      }
+      outColor=vec4(color,1.);
       return;
     }
     priorSolid=slot!=0u;
@@ -336,7 +388,7 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   }catch(e){if(program)gl.deleteProgram(program);throw e;}
   finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
-  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase','uTightBounds','uProduction','uSkyLight','uFog'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u=Object.fromEntries(['uOrigins','uCells','uColors','uVP','uEye','uViewport','uDebug','uLayerBase','uTightBounds','uProduction','uSkyLight','uFog','uArtQuality','uFastReject'].map(k=>[k,gl.getUniformLocation(program,k)]));
   let textures=[],count=0,bytes=0,allocated=0;
   let keys=[];
   const destroy=list=>{for(const t of list)gl.deleteTexture(t);};
@@ -384,7 +436,7 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform4f(u.uViewport,...gl.getParameter(gl.VIEWPORT));gl.uniform1i(u.uDebug,debug);gl.uniform1i(u.uTightBounds,tightBounds?1:0);
     const production=veilreachProductionAppearance(appearance);
     gl.uniform1i(u.uProduction,production?1:0);
-    if(production){gl.uniform3fv(u.uSkyLight,production.skyLight);gl.uniform3fv(u.uFog,production.fog);}
+    if(production){gl.uniform3fv(u.uSkyLight,production.skyLight);gl.uniform3fv(u.uFog,production.fog);gl.uniform1i(u.uArtQuality,production.artQuality);gl.uniform1i(u.uFastReject,Number(production.fastReject));}
     let calls=0,drawn=0;
     for(let i=0;i<count;){
       if(masked.has(keys[i])){i++;continue;}

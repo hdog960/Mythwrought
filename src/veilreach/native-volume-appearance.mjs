@@ -6,7 +6,9 @@ export function veilreachProductionAppearance(value){
   if(value==null)return null;
   const vector=a=>Array.isArray(a)&&a.length===3&&a.every(n=>Number.isFinite(n)&&n>=0&&n<=2);
   if(!vector(value.skyLight)||!vector(value.fog))throw Error('invalid sky appearance');
-  return {skyLight:value.skyLight.slice(),fog:value.fog.slice()};
+  if(value.artQuality!==undefined&&![0,1].includes(value.artQuality))throw Error('invalid art quality');
+  if(value.fastReject!==undefined&&typeof value.fastReject!=='boolean')throw Error('invalid ray reject mode');
+  return {skyLight:value.skyLight.slice(),fog:value.fog.slice(),artQuality:value.artQuality??0,fastReject:value.fastReject??true};
 }
 export function veilreachSkyFog(distance){
   const t=Math.max(0,Math.min(1,(distance-55)/405));return .88*t*t*(3-2*t);
