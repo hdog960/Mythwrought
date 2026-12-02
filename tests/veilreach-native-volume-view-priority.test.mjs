@@ -15,3 +15,20 @@ test('bounded row index preserves exact original ray selection and stable ties',
  assert.throws(()=>index.select([0,2,2],Array.from({length:193},()=>[1,0,0])));
  assert.throws(()=>createVeilreachViewPriority([{key:'x',values:[1]}]));
 });
+
+test('source-aware ranking prefers an actual false face over more numerous valid large faces and never samples protected owners',()=>{
+  const y=65;
+  const face=(key,x,z)=>({key,cx:0,cz:0,section:4,values:[[x,y,z],[x,y,z+4],[x,y+4,z+4],[x,y,z],[x,y+4,z+4],[x,y+4,z]].flatMap(p=>[...p,1,1,1,0,0,513])});
+  const rows=[face('valid',2,0),face('wrong',4,4)],index=createVeilreachViewPriority(rows);
+  let reads=0;const terrain={rock(x,y,z){reads++;return x===2&&z<4?1:0;}};
+  const eye=[0,y+2,2],rays=[[1,0,0],[1,0,0],[1,0,1]],focus={x:0,z:2,feet:y};
+  assert.deepEqual(index.select(eye,rays).priorityOwners,['valid','wrong']);
+  const result=index.selectSource(eye,rays,new Set(),{terrain,focus});
+  assert.deepEqual(result.priorityOwners,['wrong','valid']);assert.equal(result.sourceChecks,6);assert.equal(result.wrongFaces,1);assert.equal(reads,6);
+  const protectedResult=index.selectSource(eye,rays,new Set(),{terrain,focus,protectedOwners:new Set(['wrong'])});
+  assert.deepEqual(protectedResult.priorityOwners,['valid']);assert.equal(protectedResult.sourceChecks,4);
+  const edited=index.selectSource(eye,rays,new Set(),{terrain,focus,editedTiles:new Set(['1,0'])});
+  assert.equal(edited.sourceChecks,0);assert.deepEqual(edited.priorityOwners,[]);
+  const far=index.selectSource(eye,rays,new Set(),{terrain,focus:{...focus,feet:240}});
+  assert.equal(far.sourceChecks,0);assert.deepEqual(far.priorityOwners,[]);
+});
