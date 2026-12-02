@@ -1,0 +1,2 @@
+# S95 physical query and lost acknowledgments
+Intake e0d7fe89568507d39a1c2db92526bf38242eed9a. Detached actual VoxelWorld schema-1 controlled enclosure, original createWorldQuery body volume/grounding/LOS, original rescue/breed GI2 path; each original durable commit reply deliberately discarded before closing owner, recover exact receipt after reopening without resubmission. Explicit controlled residency and habitat, no natural terrain or live physical player claim. Existing capacity and original save schema unchanged. Pending execution.
