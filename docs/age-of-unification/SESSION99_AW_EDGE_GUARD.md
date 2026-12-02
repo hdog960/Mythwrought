@@ -1,0 +1,2 @@
+# S99 edge guard review
+Exact predecessor fe9e909f06d984794a4d5d7dfb4e75b9e83663e1, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Use exact 51 recorded S99 drop witnesses; bounded two-block high full-cube guard column with genuine ground contact, no source or original geometry overwrite, original protected/height boundary, exact axis-aligned swept walking corridors, actual positive/negative solid cube intersection controls. Review-only additions, not original placement acceptance or actual movement, no source writes. Pending execution.
