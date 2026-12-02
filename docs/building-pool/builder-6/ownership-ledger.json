@@ -6062,10 +6062,21 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:arcane-academy:enchanted-forest:large:02",
+      "title": "Thornmoon Celestial Spell Conservatory",
+      "status": "protected-historical",
+      "openWork": "S14 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave7.mjs",
+        "blob": "8c2f1bcd2c18486a7609a5a17ba54168a26c5dc2"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session24-wave7-aperture-repairs.mjs",
+        "blob": "6f6a2afd0c2a957242cb7ef60a5def4d647caedb",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6073,10 +6084,21 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:arcane-academy:mountain:medium:02",
+      "title": "Highcrag Switchback Sigil Academy",
+      "status": "protected-historical",
+      "openWork": "S14 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave7.mjs",
+        "blob": "8c2f1bcd2c18486a7609a5a17ba54168a26c5dc2"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session24-wave7-aperture-repairs.mjs",
+        "blob": "6f6a2afd0c2a957242cb7ef60a5def4d647caedb",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6582,10 +6604,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "4b470661f003f125cf2763de0225f47ba1355f3a",
+  "lastReconciled": "c419ff6f4d580460f02699733ccf3799b12cc961",
   "statusCounts": {
-    "protected-historical": 229,
-    "unreconciled": 60,
+    "protected-historical": 231,
+    "unreconciled": 58,
     "provisional": 88,
     "protected-reservation": 7
   }
