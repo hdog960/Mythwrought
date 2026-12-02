@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {veilreachSideFrustum,veilreachOutsideSideFrustum} from '../src/veilreach/native-volume-frustum.mjs';
+import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from '../src/veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from '../src/veilreach/native-volume-appearance.mjs';
 const norm=a=>{const n=Math.hypot(...a);return a.map(v=>v/n);};
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -27,4 +27,14 @@ test('side rejection has an independent all-corners witness and preserves bounda
  assert.equal(veilreachOutsideSideFrustum(p,[20,0,2,21,1,3]),true);
  assert.equal(comparisons,8192);assert.ok(rejected>1000&&retained>100);
  console.log(JSON.stringify({comparisons,rejected,retained}));
+});
+
+test('uploaded opaque bounds use actual Float32 positions, including overhangs and invalid input',()=>{
+ const data=new Float32Array([-17,21,33,0,0,0,0,0,1, 2,48,-8,0,0,0,0,0,1, 4,19,40,0,0,0,0,0,1]);
+ assert.deepEqual(veilreachUploadedBounds(data),[-17,19,-8,4,48,40]);
+ assert.equal(veilreachUploadedBounds(new Float32Array(0)),null);
+ assert.equal(veilreachUploadedBounds([1,2]),null);
+ data[0]=NaN;assert.equal(veilreachUploadedBounds(data),null);
+ const planes=veilreachSideFrustum(veilreachProductionVP({eye:[0,0,0],forward:[0,0,1],right:[1,0,0],up:[0,1,0],aspect:1,tan:1}));
+ assert.equal(veilreachOutsideSideFrustum(planes,veilreachUploadedBounds(data)),false);
 });
