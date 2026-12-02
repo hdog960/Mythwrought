@@ -34,7 +34,11 @@ const landmarkCases=[
  {slug:'worldscar', key:'worldscar', factory:'Worldscar', seed:-743,
   site:{x:1088,z:-1179,axis:'x'}, cells:537, cameraIndex:9, ids:[505,504]},
  {slug:'starwatch-observatory', key:'starwatchObservatory', factory:'StarwatchObservatory', seed:10301,
-  site:{x:-1593,z:-1181,axis:'x'}, cells:385, cameraIndex:9, target:[-1590,38,-1178], ids:[504,504], night:true}
+  site:{x:-1593,z:-1181,axis:'x'}, cells:385, cameraIndex:9, target:[-1590,38,-1178], ids:[504,504], night:true},
+ {slug:'marble-labyrinth', key:'marbleLabyrinth', factory:'MarbleLabyrinth', seed:10301,
+  site:{x:-520,z:-112,turn:0}, cells:395, cameraIndex:9, ids:[505,500]},
+ {slug:'lost-valley', key:'lostValley', factory:'LostValley', seed:-743,
+  site:{x:348,z:-1386,axis:'x'}, cells:138, cameraIndex:7, target:[342,25,-1390], ids:[505,505]}
 ];
 const chosenLandmarks=landmarkCases.filter(({slug})=>process.argv.includes('--'+slug));
 const [landmarkCase]=chosenLandmarks;

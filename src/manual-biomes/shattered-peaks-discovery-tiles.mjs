@@ -5,6 +5,8 @@ import { surveyDragonspineRidge } from './shattered-peaks-dragonspine-ridge.mjs'
 import { surveyEchoingHall } from './shattered-peaks-echoing-hall.mjs';
 import { surveyFrozenCascade } from './shattered-peaks-frozen-cascade.mjs';
 import { surveyGlassCathedral } from './shattered-peaks-glass-cathedral.mjs';
+import { surveyLostValley } from './shattered-peaks-lost-valley.mjs';
+import { surveyMarbleLabyrinth } from './shattered-peaks-marble-labyrinth.mjs';
 import { surveyObsidianCrown } from './shattered-peaks-obsidian-crown.mjs';
 import { surveySleepingColossus } from './shattered-peaks-sleeping-colossus.mjs';
 import { surveyStarwatchObservatory } from './shattered-peaks-starwatch-observatory.mjs';
@@ -40,6 +42,10 @@ const worldscar = { name: 'The Worldscar', survey: surveyWorldscar,
   variants: ['x', 'z'].map(axis => ({ axis })) };
 const starwatchObservatory = { name: 'The Starwatch Observatory', survey: surveyStarwatchObservatory,
   variants: ['x', 'z'].map(axis => ({ axis })) };
+const lostValley = { name: 'The Lost Valley', survey: surveyLostValley,
+  variants: ['x', 'z'].map(axis => ({ axis })) };
+const marbleLabyrinth = { name: 'The Marble Labyrinth', survey: surveyMarbleLabyrinth,
+  variants: [0, 1, 2, 3].map(turn => ({ turn })) };
 const variantsPerSite = Math.max(...families.map(recipe => recipe.variants.length));
 const size = 128, margin = 3, width = size - margin * 2, maxProbes = 8192;
 
@@ -51,7 +57,7 @@ function tileHash(seed, tx, tz) {
 
 export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, version = 1 } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78000 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 64 || !Number.isInteger(version) || version < 1 || version > 11 ||
+      !Number.isInteger(limit) || limit < 1 || limit > 64 || !Number.isInteger(version) || version < 1 || version > 13 ||
       typeof world?.terraceSourceVersion !== 'string' ||
       world.edits.size) throw TypeError('Expected an unedited mountain source and bounded tile survey');
   const roll = tileHash(world.seed, tx, tz);
@@ -68,6 +74,8 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
   const colossusTerritory = version >= 9 && (roll & 15) === 8;
   const worldscarTerritory = version >= 10 && (roll & 15) === 9;
   const observatoryTerritory = version >= 11 && (roll & 15) === 11;
+  const valleyTerritory = version >= 12 && (roll & 15) === 12;
+  const labyrinthTerritory = version >= 13 && (roll & 15) === 4;
   const inside = (x, z) => Math.floor(x / size) === tx && Math.floor(z / size) === tz;
   for (let probe = start; probe < end; probe++) {
     const slot = Math.floor(probe / variantsPerSite);
@@ -87,6 +95,8 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
     if (colossusTerritory) recipe = sleepingColossus;
     if (worldscarTerritory) recipe = worldscar;
     if (observatoryTerritory) recipe = starwatchObservatory;
+    if (valleyTerritory) recipe = lostValley;
+    if (labyrinthTerritory) recipe = marbleLabyrinth;
     const variant = recipe?.variants[(probe + (roll >>> 13)) % variantsPerSite];
     if (!variant) continue;
     const discovery = recipe.survey(world, { x, z, ...variant });
