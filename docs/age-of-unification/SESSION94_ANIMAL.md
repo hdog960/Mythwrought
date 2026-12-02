@@ -1,0 +1,2 @@
+# S94 canonical rescue and breeding
+Exact intake a4e8d07c04f128a3872c2a1bd99f9e99c18d7a62. Original downed companion and two horses in controlled world, existing canonical owned-input route, original rescue delay and breeding cooldown, real IndexedDB and Web Locks reopen, receipt recovery and unchanged denied state. Creative context explicitly refused by survival-only GI2 route, no Creative admission claim. Pending actual execution.
