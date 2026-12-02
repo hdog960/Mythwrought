@@ -1741,10 +1741,17 @@
     },
     {
       "logicalKey": "roadmap-2b/bookshop/enchanted-forest/small/2",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r2:bookshop:enchanted-forest:small:02",
+      "status": "occupied-protected-source",
+      "sourceBlob": "b22d4cee013217ba49d7c18b02464b03df9c6ee8",
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "sourcePath": "src/building-pool/roadmap-2b/m1-diadem-folios.mjs",
+      "sourceRecordBlob": "e1b99251b475617dabd87321c9495880f8e645be",
+      "sourceQualification": "partner literal exact source declaration census"
     },
     {
       "logicalKey": "roadmap-2b/bookshop/enchanted-forest/large/4",
@@ -1855,10 +1862,17 @@
     },
     {
       "logicalKey": "roadmap-2b/jeweler/snow/medium/2",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r2:jeweler:snow:medium:02",
+      "status": "occupied-protected-source",
+      "sourceBlob": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "sourcePath": "src/building-pool/roadmap-2b/m1-highland-grove-six.mjs",
+      "sourceRecordBlob": "e1b99251b475617dabd87321c9495880f8e645be",
+      "sourceQualification": "partner literal exact source declaration census"
     },
     {
       "logicalKey": "roadmap-2b/jeweler/enchanted-forest/small/2",
@@ -1999,10 +2013,17 @@
     },
     {
       "logicalKey": "roadmap-2b/tailor/enchanted-forest/small/2",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r2:tailor:enchanted-forest:small:02",
+      "status": "occupied-protected-source",
+      "sourceBlob": "eb59a46d92cb0b88f61492d788e1c71c2a3122e4",
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "sourcePath": "src/building-pool/roadmap-2b/m1-crossbar-switchback.mjs",
+      "sourceRecordBlob": "e1b99251b475617dabd87321c9495880f8e645be",
+      "sourceQualification": "partner literal exact source declaration census"
     },
     {
       "logicalKey": "roadmap-2b/tailor/enchanted-forest/large/4",
@@ -2127,10 +2148,17 @@
     },
     {
       "logicalKey": "roadmap-2b/theater/enchanted-forest/small/2",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r2:theater:enchanted-forest:small:02",
+      "status": "occupied-protected-source",
+      "sourceBlob": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "sourcePath": "src/building-pool/roadmap-2b/m1-highland-grove-six.mjs",
+      "sourceRecordBlob": "e1b99251b475617dabd87321c9495880f8e645be",
+      "sourceQualification": "partner literal exact source declaration census"
     },
     {
       "logicalKey": "roadmap-2b/theater/mountain/small/1",
@@ -2731,12 +2759,13 @@
       "status": "provisional-inherited",
       "sourceBlob": "221ddb994e68c3a3e1c3b57d48729e639ee365f6",
       "remaining": [
-        "original wall module source arrays; JS map/key/palette and production memory accounting",
+        "remaining packed source chunks, footprint/ring sets, maps and runtime heap/GPU accounting",
         "structural load",
         "regional material review",
         "native/controller/visual"
       ],
-      "regionalIndexEvidence": "docs/building-pool/builder-2/session09-regional-typed.json"
+      "regionalIndexEvidence": "docs/building-pool/builder-2/session10-packed-index.json",
+      "regionalPackedSourceEvidence": "docs/building-pool/builder-2/session10-packed-wall-source.json"
     },
     {
       "logicalKey": "roadmap-3b/city-wall/enchanted-forest/medium/1",
@@ -2756,12 +2785,13 @@
       "status": "provisional-inherited",
       "sourceBlob": "221ddb994e68c3a3e1c3b57d48729e639ee365f6",
       "remaining": [
-        "original wall module source arrays; JS map/key/palette and production memory accounting",
+        "remaining packed source chunks, footprint/ring sets, maps and runtime heap/GPU accounting",
         "structural load",
         "regional material review",
         "native/controller/visual"
       ],
-      "regionalIndexEvidence": "docs/building-pool/builder-2/session09-regional-typed.json"
+      "regionalIndexEvidence": "docs/building-pool/builder-2/session10-packed-index.json",
+      "regionalPackedSourceEvidence": "docs/building-pool/builder-2/session10-packed-wall-source.json"
     },
     {
       "logicalKey": "roadmap-3b/gatehouse/temperate/medium/4",
@@ -3497,122 +3527,224 @@
     },
     {
       "logicalKey": "roadmap-4b/healers-house/temperate/small/1",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:temperate:small:01",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/temperate/medium/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:temperate:medium:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/desert/small/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:desert:small:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/desert/large/2",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:desert:large:02",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/snow/medium/2",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:snow:medium:02",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/snow/large/5",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:snow:large:05",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/enchanted-forest/medium/1",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:enchanted-forest:medium:01",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/enchanted-forest/large/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:enchanted-forest:large:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/mountain/small/5",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:mountain:small:05",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/healers-house/mountain/large/3",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:healers-house:mountain:large:03",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/temperate/medium/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:temperate:medium:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/desert/small/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:desert:small:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/desert/large/2",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:desert:large:02",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/snow/medium/2",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:snow:medium:02",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/enchanted-forest/small/2",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:enchanted-forest:small:02",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/enchanted-forest/large/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:enchanted-forest:large:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/library/mountain/medium/4",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:library:mountain:medium:04",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/magical-research-institute/temperate/small/1",
@@ -3644,10 +3776,16 @@
     },
     {
       "logicalKey": "roadmap-4b/magical-research-institute/enchanted-forest/medium/1",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r4:magical-research-institute:enchanted-forest:medium:01",
+      "status": "occupied-protected-source",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "exact current effective lineage and actual producers",
+        "native/load/weather/visual/creator acceptance"
+      ],
+      "sourceRecordBlob": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+      "sourcePath": "src/building-pool/roadmap-4b/manifest.json",
+      "sourceQualification": "published authored ID only; current source blob and geometry not claimed"
     },
     {
       "logicalKey": "roadmap-4b/magical-research-institute/mountain/large/3",
