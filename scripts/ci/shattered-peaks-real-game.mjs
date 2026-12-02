@@ -30,7 +30,9 @@ const landmarkCases=[
  {slug:'dragonspine-ridge', key:'dragonspineRidge', factory:'DragonspineRidge', seed:-743,
   site:{x:-672,z:-141,axis:'z'}, cells:134, cameraIndex:1, target:[-669,36,-148], ids:[505,504]},
  {slug:'sleeping-colossus', key:'sleepingColossus', factory:'SleepingColossus', seed:-743,
-  site:{x:878,z:-1124,axis:'z',direction:-1}, cells:342, cameraIndex:4, target:[878,53,-1118], ids:[505,504]}
+  site:{x:878,z:-1124,axis:'z',direction:-1}, cells:342, cameraIndex:4, target:[878,53,-1118], ids:[505,504]},
+ {slug:'worldscar', key:'worldscar', factory:'Worldscar', seed:-743,
+  site:{x:1088,z:-1179,axis:'x'}, cells:537, cameraIndex:9, ids:[505,504]}
 ];
 const chosenLandmarks=landmarkCases.filter(({slug})=>process.argv.includes('--'+slug));
 const [landmarkCase]=chosenLandmarks;

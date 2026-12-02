@@ -8,6 +8,7 @@ import { surveyGlassCathedral } from './shattered-peaks-glass-cathedral.mjs';
 import { surveyObsidianCrown } from './shattered-peaks-obsidian-crown.mjs';
 import { surveySleepingColossus } from './shattered-peaks-sleeping-colossus.mjs';
 import { surveyVaultOfStone } from './shattered-peaks-vault-of-stone.mjs';
+import { surveyWorldscar } from './shattered-peaks-worldscar.mjs';
 import { surveyEmeraldEye } from './shattered-peaks-skywater.mjs';
 import { planMountainSubregionAt } from './shattered-peaks-subregions.mjs';
 
@@ -34,6 +35,8 @@ const dragonspineRidge = { name: 'Dragonspine Ridge', survey: surveyDragonspineR
   variants: ['x', 'z'].map(axis => ({ axis })) };
 const sleepingColossus = { name: 'The Sleeping Colossus', survey: surveySleepingColossus,
   variants: ['x', 'z'].flatMap(axis => [-1, 1].map(direction => ({ axis, direction }))) };
+const worldscar = { name: 'The Worldscar', survey: surveyWorldscar,
+  variants: ['x', 'z'].map(axis => ({ axis })) };
 const variantsPerSite = Math.max(...families.map(recipe => recipe.variants.length));
 const size = 128, margin = 3, width = size - margin * 2, maxProbes = 8192;
 
@@ -45,7 +48,8 @@ function tileHash(seed, tx, tz) {
 
 export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null, limit = 32, version = 1 } = {}) {
   if (![tx, tz].every(Number.isSafeInteger) || Math.max(Math.abs(tx), Math.abs(tz)) > 78000 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 64 || ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(version) || typeof world?.terraceSourceVersion !== 'string' ||
+      !Number.isInteger(limit) || limit < 1 || limit > 64 || !Number.isInteger(version) || version < 1 || version > 10 ||
+      typeof world?.terraceSourceVersion !== 'string' ||
       world.edits.size) throw TypeError('Expected an unedited mountain source and bounded tile survey');
   const roll = tileHash(world.seed, tx, tz);
   const identity = [`shattered-peaks-discovery-tile-v${version}`, world.terraceSourceVersion, world.seed, tx, tz].join(':');
@@ -59,6 +63,7 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
   const crownTerritory = version >= 5 && (roll & 7) === 7;
   const sanctuaryTerritory = version >= 6 && (roll & 7) === 2;
   const colossusTerritory = version >= 9 && (roll & 15) === 8;
+  const worldscarTerritory = version >= 10 && (roll & 15) === 9;
   const inside = (x, z) => Math.floor(x / size) === tx && Math.floor(z / size) === tz;
   for (let probe = start; probe < end; probe++) {
     const slot = Math.floor(probe / variantsPerSite);
@@ -76,12 +81,13 @@ export function surveyShatteredPeaksDiscoveryTile(world, tx, tz, { cursor = null
     if (version >= 7 && region === 'broken-ridges' && (roll & 3) === 2) recipe = stoneVault;
     if (version >= 8 && (roll & 7) === 6 && (region === 'crown-peaks' || region === 'broken-ridges')) recipe = dragonspineRidge;
     if (colossusTerritory) recipe = sleepingColossus;
+    if (worldscarTerritory) recipe = worldscar;
     const variant = recipe?.variants[(probe + (roll >>> 13)) % variantsPerSite];
     if (!variant) continue;
     const discovery = recipe.survey(world, { x, z, ...variant });
     if (!discovery) continue;
     const cells = [...discovery.cells, ...(discovery.cuts ?? []), ...(discovery.sill ?? []),
-      ...(discovery.footings ?? []), ...(discovery.roof ?? [])];
+      ...(discovery.footings ?? []), ...(discovery.roof ?? []), ...(discovery.rim ?? [])];
     if (!cells.every(([x, , z]) => inside(x, z)) ||
       !(discovery.route ?? []).every(point => Array.isArray(point) ? inside(point[0], point[2]) : inside(point.x, point.z)) ||
       !(discovery.shores ?? []).every(([x, z]) => inside(x, z))) continue;
