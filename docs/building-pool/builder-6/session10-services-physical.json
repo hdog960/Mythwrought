@@ -1,0 +1,92 @@
+{
+  "parent": "805496ed7ac02c9739e6e510262d3e3a38f0575c",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session09-services.mjs": "6bded8d0a313d32af3313769544753b9fbfffbff",
+    "src/building-pool/builder-6/session09-aldersteam-history-successor.mjs": "2a47babd7f2ad8380ddeae51243bd70000e68dc3",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9"
+  },
+  "pack2Evidence": "f722c35caa1b908bb355e554f5b6e1ce7c508627",
+  "pack3Evidence": "e45281251fb3a7174fcf8e7a01da3673c815f325",
+  "priorPredicate": "de5c68bb28aef6c1005cfd67ea771785e5743a30",
+  "execution": "Actual transformed V8 exact Pack4 producer and actual pinned Pack2/3 physical box evidence; S09 predicate extended for slate",
+  "scope": "Static new-version fixture/solid and walking/portal clearance, grounded roof backing connectivity; no load, weather, native or runtime acceptance.",
+  "results": [
+    {
+      "id": "r1:bathhouse:temperate:small:003",
+      "placements": 4425,
+      "fixtures": 33,
+      "mounts": 33,
+      "orientationReview": 0,
+      "oakCells": 2260,
+      "roofCells": 1063,
+      "groundedColumns": 213,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 6,
+      "counts": {
+        "stone": 235180,
+        "oak": 497200,
+        "roof": 2104740,
+        "fixture": 23134,
+        "walk": 178420,
+        "portal": 1100,
+        "roofBacking": 9567,
+        "roofContacts": 1063,
+        "backingEdges": 4050
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:bathhouse:mountain:small:003",
+      "placements": 4400,
+      "fixtures": 27,
+      "mounts": 27,
+      "orientationReview": 0,
+      "oakCells": 2211,
+      "roofCells": 1078,
+      "groundedColumns": 205,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 7,
+      "counts": {
+        "stone": 214632,
+        "oak": 437778,
+        "roof": 1494108,
+        "fixture": 18435,
+        "walk": 166320,
+        "portal": 990,
+        "roofBacking": 7546,
+        "roofContacts": 1078,
+        "backingEdges": 4128
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:greenhouse:desert:small:002",
+      "placements": 4345,
+      "fixtures": 56,
+      "mounts": 56,
+      "orientationReview": 0,
+      "oakCells": 2073,
+      "roofCells": 1099,
+      "groundedColumns": 150,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 8,
+      "counts": {
+        "stone": 388716,
+        "oak": 721404,
+        "roof": 3442068,
+        "fixture": 58902,
+        "walk": 304500,
+        "portal": 1392,
+        "roofBacking": 9891,
+        "roofContacts": 1099,
+        "backingEdges": 4238
+      },
+      "failures": []
+    }
+  ]
+}
