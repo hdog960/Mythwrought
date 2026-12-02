@@ -336,6 +336,16 @@ def make_ledger():
                 if row[3] != "source-reported" or manifest_blobs.get(witness["path"]) != witness["blob"]:
                     raise ValueError(f"Regional-service binding requires a frozen source claim at {row[0]}")
                 row[5] = [path, blob, record["sourceRef"]]
+    service_successor_path = DOCS / "unified/bound-roadmap-1b-successors.json"
+    if service_successor_path.exists():
+        lineage = read(service_successor_path)
+        if not service_path.exists() or lineage.get("schema") != "mythwrought.unified-roadmap-1b-successors.v1":
+            raise ValueError("Unknown regional-service lineage schema")
+        held = {record["slot"]: record["canonicalId"] for record in services["unbound"]}
+        if len(lineage["rows"]) != len(held) or {r["slot"]: r["canonicalId"] for r in lineage["rows"]} != held:
+            raise ValueError("Incomplete or overlapping regional-service lineage")
+        for record in lineage["rows"]:
+            attach_witnessed_source(output[record["slot"]], record, manifest_blobs, "regional-service lineage")
     commerce_path = DOCS / "unified/bound-roadmap-2a.json"
     if commerce_path.exists():
         commerce = read(commerce_path)

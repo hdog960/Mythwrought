@@ -77,13 +77,21 @@ test('the unified catalog replays Frostwillow and keeps the inherited frozen hea
 test('regional services and civic trade replay pinned sources and their authenticated repairs', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const service = await readJson('bound-roadmap-1b.json');
+  const lineages = await readJson('bound-roadmap-1b-successors.json');
   const trade = await readJson('bound-roadmap-2b.json');
   assert.equal(service.rows.length, 379);
   assert.equal(trade.rows.length, 309);
+  assert.equal(lineages.rows.length, 29);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 414);
   const bath = 'r1:bathhouse:desert:medium:001';
   const bathBlueprint = await catalog.inspectBlueprint(bath);
   assert.equal(validateService(bathBlueprint), true);
   assert.equal(sha256(JSON.stringify(bathBlueprint)), catalog.get(bath).sourceVersion);
+  const saffronrein = 'r1:stable:desert:small:005';
+  const repairedStable = await catalog.inspectBlueprint(saffronrein);
+  assert.equal(validateService(repairedStable), true);
+  assert.equal(repairedStable.placements.length, 3937);
+  assert.equal(sha256(JSON.stringify(repairedStable)), catalog.get(saffronrein).sourceVersion);
   for (const [id, count] of [['r2:market-square:temperate:small:01', 1393],
     ['r2:market-square:enchanted-forest:large:04', 10671], ['r2:bookshop:temperate:large:03', 10768],
     ['r2:market-square:mountain:medium:04', 6609], ['r2:jeweler:enchanted-forest:medium:01', 5774]]) {

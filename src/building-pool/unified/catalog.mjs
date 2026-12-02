@@ -9,6 +9,7 @@ const CATALOG_DATA = new URL('../../../docs/building-pool/unified/', import.meta
 const SOURCE_RECORDS = [
   'bound-roadmap-1a.json',
   'bound-roadmap-1b.json',
+  'bound-roadmap-1b-successors.json',
   'bound-roadmap-2a.json',
   'bound-roadmap-2a-successors.json',
   'bound-roadmap-2b.json',

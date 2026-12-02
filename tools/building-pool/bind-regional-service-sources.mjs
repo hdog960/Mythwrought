@@ -10,6 +10,11 @@ const [manifest, ledger, recovered, freeze] = await Promise.all([
   read(docs+'unified/inherited-source-manifest.json'), read(docs+'unified/ownership-ledger.json'),
   read(docs+'unified/recovered-regional-services.json'), read(freezePath),
 ]);
+const laterLineage = await read(docs + 'unified/bound-roadmap-1b-successors.json').catch(error => {
+  if (error.code === 'ENOENT') return { rows: [] };
+  throw error;
+});
+const subsequentlyBound = new Map(laterLineage.rows.map(row => [row.canonicalId, row]));
 const pins = new Map(manifest.files.map(([path, blob, ref]) => [path, {blob, ref: manifest.references[ref].head}]));
 const frozen = new Map();
 const gitBlob = body => createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex');
@@ -34,12 +39,15 @@ const errors = [];
 const unchanged = [];
 const skip = new Set(recovered.rows.map(row => row.canonicalId));
 const lane = /^src\/building-pool\/(?:roadmap-1b\/|roadmap-b\/(?:builder-b-essentials|wave\d+-community)|builder-(?:[1-8b]|b-hearths|d-enlightenment)\/session\d+-[^/]*(?:bathhouse|farm-barn|husbandry|service|stable|harbor|lighthouse|greenhouse|origina|bearing)|builder-d-enlightenment\/en\d+-[^/]*(?:bathhouse|farm-barn|service))/i;
-for (const [slot, id, , disposition, , pointer] of ledger.rows) {
+for (const [slot, id, , disposition, , currentPointer] of ledger.rows) {
   if (!slot.startsWith('roadmap-1b/')) continue;
   if (skip.has(id) || !['source-reported', 'provisional'].includes(disposition)) {
     unchanged.push({ slot, canonicalId: id, disposition, reason: skip.has(id) ? 'existing-binding' : 'open-slot' });
     continue;
   }
+  // Reproduce the source audit before the separate companion lineage was applied.
+  const later = subsequentlyBound.get(id);
+  const pointer = later ? (later.evidencePath ? [later.evidencePath, later.evidenceBlob ?? null] : null) : currentPointer;
   const historical = frozen.get(id);
   const path = pointer?.[0] ?? historical?.path;
   targets.set(id, { slot, id, disposition, pointer, path, historical });
