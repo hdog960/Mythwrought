@@ -64,7 +64,11 @@ export function createBuildingCatalog(ledger, {
         !source.dimensions.every(value => Number.isSafeInteger(value) && value > 0)) {
       throw new TypeError(`Invalid geometry metadata for ${source.canonicalId}`);
     }
-    return Object.freeze({ ...source, dimensions: Object.freeze([...source.dimensions]) });
+    return Object.freeze({
+      ...source,
+      dimensions: Object.freeze([...source.dimensions]),
+      ...(source.sourceArguments ? { sourceArguments: Object.freeze([...source.sourceArguments]) } : {}),
+    });
   }), 'source');
   const admissionById = indexById(admissions, 'admission');
   const entries = new Map();

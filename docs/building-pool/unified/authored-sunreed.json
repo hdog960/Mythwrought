@@ -1,0 +1,40 @@
+{
+  "schema": "mythwrought.unified-original-authoring.v1",
+  "reservation": 7347071748,
+  "vacancy": {
+    "target": "r1:house:desert:small:020",
+    "refCount": 80,
+    "sourceBlobs": 105,
+    "targetSourceMatches": [],
+    "historicalCommentMatches": []
+  },
+  "rows": [
+    {
+      "slot": "roadmap-1a/house/desert/small/20",
+      "canonicalId": "r1:house:desert:small:020",
+      "sourcePath": "src/building-pool/unified/sunreed-windbreak-house.mjs",
+      "sourceRef": "d61858d9ee979f29a1a9cc73a697630bfd464051",
+      "sourceBlob": "911f7d31cc5987b3ec655b36900604edec4e86bc",
+      "sourceExport": "buildSunreedWindbreakHouse",
+      "title": "Sunreed Three-Recess Windbreak House",
+      "dimensions": [
+        34,
+        12,
+        28
+      ],
+      "version": "592f26d07c664a554a9f52e7ade4178343488d7c73f0182415a03dd777874b56",
+      "placements": 3621,
+      "navigation": 477,
+      "rooms": 7,
+      "portals": 8,
+      "windowCells": 13,
+      "immediateRoofContacts": 724,
+      "pairedDoorOverlay": {
+        "sourceExport": "buildSunreedWindbreakDoorOverlay",
+        "version": "743ae632caa2186c20e8a8509174d644c99e7af067afd4802135254ec1e14362",
+        "doorCount": 8
+      },
+      "qualification": "provisional"
+    }
+  ]
+}

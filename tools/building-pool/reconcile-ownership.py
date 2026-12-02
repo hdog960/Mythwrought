@@ -1,6 +1,7 @@
 """Build the unified ownership ledger from the pinned predecessor evidence."""
 import argparse
 import collections
+import hashlib
 import json
 from pathlib import Path
 
@@ -221,7 +222,9 @@ def make_ledger():
         for index, record in enumerate(recovery["rows"]):
             key = record["slot"]
             row = output[key]
-            if row[1] != record["canonicalId"] or row[3] != "unresolved":
+            resolved_conflict = (row[3] == "contested" and row[4][1] == "ambiguous"
+                                 and record.get("supersedesConflict") and recovery.get("lineage"))
+            if row[1] != record["canonicalId"] or (row[3] != "unresolved" and not resolved_conflict):
                 raise ValueError(f"Conflicting source recovery for {key}")
             if not record["placements"] or manifest_blobs.get(record["sourcePath"]) != record["sourceBlob"]:
                 raise ValueError(f"Missing recovered geometry source for {key}")
@@ -235,6 +238,26 @@ def make_ledger():
                 raise ValueError(f"Conflicting source recovery evidence for {key}")
             row[3] = "contested"
             row[4] = evidence(path, "ambiguous", index)
+    for path in sorted((DOCS / "unified").glob("authored-*.json")):
+        document = read(path)
+        if document.get("schema") != "mythwrought.unified-original-authoring.v1":
+            raise ValueError(f"Unknown authoring schema in {path}")
+        for index, record in enumerate(document["rows"]):
+            key = record["slot"]
+            row = output[key]
+            if row[1] != record["canonicalId"] or row[3] != "unresolved":
+                raise ValueError(f"Authoring claim overlaps a protected slot {key}")
+            relative_source = record["sourcePath"]
+            if not relative_source.startswith("src/building-pool/unified/"):
+                raise ValueError(f"Original authoring outside the unified branch scope: {relative_source}")
+            body = (ROOT / relative_source).read_bytes()
+            blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
+            if not record["placements"] or blob != record["sourceBlob"]:
+                raise ValueError(f"Original source blob differs at {key}")
+            row[3] = "provisional"
+            row[4] = evidence(path, "rows", index)
+            row[5] = [relative_source, blob, record["sourceRef"]]
+            row[7] = document["reservation"]
     return {
         "schema": "mythwrought.unified-building-ownership.v1",
         "owner": "Business Codex",

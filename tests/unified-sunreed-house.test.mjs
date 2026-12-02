@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { createBuildingCatalog } from '../src/building-pool/unified/catalog.mjs';
+import { loadInheritedBuilding } from '../src/building-pool/unified/source-loader.mjs';
 import { validateBlueprint } from '../src/building-pool/roadmap-1a/legacy-schema.mjs';
 import { resolveManualFivePackAsset } from '../src/builder-assets/manual-five-pack.mjs';
 import {
@@ -59,4 +63,21 @@ test('Sunreed authored roofs have immediate Pack3 contact and paired door states
     assert.equal(closed.panels.length, 2);
     assert.equal(transitionHearthsDoor(door, false).open, true);
   }
+});
+
+
+test('the original house is registered for versioned development retrieval', async () => {
+  const docs = new URL('../docs/building-pool/unified/', import.meta.url);
+  const readJson = async name => JSON.parse(await readFile(new URL(name, docs)));
+  const ledger = await readJson('ownership-ledger.json');
+  const authoring = await readJson('authored-sunreed.json');
+  const [descriptor] = authoring.rows;
+  const catalog = createBuildingCatalog(ledger, {
+    sources: authoring.rows, loadSource: loadInheritedBuilding,
+  });
+  const building = await catalog.inspectBlueprint(descriptor.canonicalId, descriptor.version);
+  const version = createHash('sha256').update(JSON.stringify(building)).digest('hex');
+  assert.equal(version, descriptor.version);
+  assert.equal(catalog.get(building.id).disposition, 'provisional');
+  assert.equal(await catalog.loadBlueprint(building.id, { settlement: 'village' }), null);
 });

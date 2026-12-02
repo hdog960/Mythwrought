@@ -1,0 +1,52 @@
+{
+  "schema": "mythwrought.unified-source-recovery.v1",
+  "scope": "Authenticated original Sunquill geometry and two explicitly authorized same-ID repairs.",
+  "lineage": [
+    {
+      "kind": "original",
+      "applicationCheckpoint": 7264215561,
+      "sourcePath": "src/building-pool/builder-a/session02-commerce.mjs",
+      "sourceBlob": "146d45c039174b92820b5bb356d37b4a3acc12ff",
+      "placements": 1829
+    },
+    {
+      "kind": "architectural-repair",
+      "reservation": 7264715635,
+      "applicationCheckpoint": 7264760607,
+      "sourcePath": "src/building-pool/builder-a/session06-commerce.mjs",
+      "sourceBlob": "30ec44277d3740e760c20b621b19fcd563f7e5b0",
+      "placements": 1879,
+      "quotaDelta": 0
+    },
+    {
+      "kind": "roof-contact-repair",
+      "applicationCheckpoint": 7265390590,
+      "sourcePath": "src/building-pool/builder-a/session10-roof-repairs.mjs",
+      "sourceBlob": "7b89329ac85ca2545d1feaee3db2849c6aaf7be6",
+      "sourceRef": "4366fb83f63474f6b164a4c19b492e23004717a6",
+      "placements": 2256,
+      "quotaDelta": 0
+    }
+  ],
+  "rows": [
+    {
+      "slot": "roadmap-2b/bookshop/desert/small/4",
+      "canonicalId": "r2:bookshop:desert:small:04",
+      "sourcePath": "src/building-pool/builder-a/session10-roof-repairs.mjs",
+      "sourceRef": "4366fb83f63474f6b164a4c19b492e23004717a6",
+      "sourceBlob": "7b89329ac85ca2545d1feaee3db2849c6aaf7be6",
+      "sourceExport": "getBuilderASession10RoofRepairs",
+      "sourceSelection": "cohort",
+      "title": "Sunquill Forked Archive — Twin Lantern Galleries",
+      "dimensions": [
+        43,
+        10,
+        26
+      ],
+      "placements": 2256,
+      "rooms": 4,
+      "version": "5bb2d22f7f044a92fb0ef4408aa6e846487def8c25aa7d41962c413929b5d4ce",
+      "supersedesConflict": true
+    }
+  ]
+}

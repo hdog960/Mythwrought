@@ -1,0 +1,142 @@
+{
+  "schema": "mythwrought.catalog-candidate-webgl2-evidence.v1",
+  "canonicalId": "r1:house:desert:small:020",
+  "sourceBlob": "911f7d31cc5987b3ec655b36900604edec4e86bc",
+  "engine": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "totalImages": 12,
+  "columns": [
+    "filename",
+    "sha256",
+    "viewport",
+    "view"
+  ],
+  "scope": "Six authored-cell cubes and six candidate Pack visible-AABB captures. Original authoring was rendered with the diagnostic renderer. Explicit initial brick variant matches renderer fallback, with identical Float32 vertices in both render modes and both views.",
+  "renderInputEquivalence": {
+    "cubeExteriorTriangles": 9068,
+    "cubeCutawayTriangles": 5584,
+    "aabbExteriorTriangles": 432960,
+    "aabbCutawayTriangles": 278040
+  },
+  "originalHarnessSha256": {
+    "tests/building-pool/roadmap-1a/m2-preview-camera.mjs": "d24d1332ce7a49a8c73696cfcd0d3e120a4e838b557d858908d605b55840dc59",
+    "tests/building-pool/roadmap-1a/m2-preview-mesh.mjs": "04751a2d46b85f4a214db15f1ec6ec4a34931f845a7203bd6e6bf0a0b3653096",
+    "tests/building-pool/roadmap-1a/m2-source-aabb-mesh.mjs": "cedec3b4b42ace349d6837a9a3c7d8b118d5401d38deb4172745f7b5a796d6ab",
+    "tests/building-pool/roadmap-1a/builder-b-homes-wave7-webgl2.test.mjs": "d9b331c95f1a6cb7050d65ee37e5185f2f68b4c6517429826fb890b3bc6db338",
+    "tests/building-pool/roadmap-1a/builder-b-homes-wave7-preview.mjs": "230fba254f74b57729ceb209060a8ae994aa260f820a2db716e07d0f0d25439f",
+    "tests/building-pool/roadmap-1a/builder-b-homes-wave7-preview.html": "99181830ff9af47bccefce5a2d7d7642c812b5ba3b8768fa0096322a024bfe5f"
+  },
+  "galleries": {
+    "chromium-producer-aabb": [
+      [
+        "r1-house-desert-small-020-exterior-667x375.png",
+        "7a463a6ab45e14e901a3a2dea85f1976c665a69825211bb4158accec14a5c8ea",
+        [
+          667,
+          375
+        ],
+        "exterior"
+      ],
+      [
+        "r1-house-desert-small-020-cutaway-667x375.png",
+        "71e014ed91ee420817b6deb4b9d76a26122149d20e86b1a19a905f6a673d71d5",
+        [
+          667,
+          375
+        ],
+        "cutaway"
+      ],
+      [
+        "r1-house-desert-small-020-exterior-844x390.png",
+        "d1d6d52a9dbe0adf6ed99934ef622344fd0ebbd9eefcdd311ad99ce2a4d4f70e",
+        [
+          844,
+          390
+        ],
+        "exterior"
+      ],
+      [
+        "r1-house-desert-small-020-cutaway-844x390.png",
+        "ebce6e7de180b2276a14df08e18c08d2e3e47002669eb7c1e38df813d8296299",
+        [
+          844,
+          390
+        ],
+        "cutaway"
+      ],
+      [
+        "r1-house-desert-small-020-exterior-932x430.png",
+        "e533e61918598c3b5e1bb68c61a63426d5e3e7abbe794ea87d886359417ba49c",
+        [
+          932,
+          430
+        ],
+        "exterior"
+      ],
+      [
+        "r1-house-desert-small-020-cutaway-932x430.png",
+        "a6170d241a662d09ec2e62c167d52749952a847fad4220e4389174c492bce7e4",
+        [
+          932,
+          430
+        ],
+        "cutaway"
+      ]
+    ],
+    "chromium-source-cube": [
+      [
+        "r1-house-desert-small-020-exterior-667x375.png",
+        "b0fa7efbd11dfa7411ac44418b837ad88b11c33f711934b29f0b437dc7d2e737",
+        [
+          667,
+          375
+        ],
+        "exterior"
+      ],
+      [
+        "r1-house-desert-small-020-cutaway-667x375.png",
+        "fbd04b7145da4ed756b4fc1849cbc1461fd65f50fecfb035b7c13b975757c313",
+        [
+          667,
+          375
+        ],
+        "cutaway"
+      ],
+      [
+        "r1-house-desert-small-020-exterior-844x390.png",
+        "2eccf5fe7a2b6f173d798972cd79469134e12c6f7c62190232805895a41a3d34",
+        [
+          844,
+          390
+        ],
+        "exterior"
+      ],
+      [
+        "r1-house-desert-small-020-cutaway-844x390.png",
+        "d4306131d4b73de4f83ba5449cae051d4abae9a0f2d889662b548037c9fbde5b",
+        [
+          844,
+          390
+        ],
+        "cutaway"
+      ],
+      [
+        "r1-house-desert-small-020-exterior-932x430.png",
+        "5f17a311d4758375dd39c3f72a5960a44acc931995e629842db4430cb3a45241",
+        [
+          932,
+          430
+        ],
+        "exterior"
+      ],
+      [
+        "r1-house-desert-small-020-cutaway-932x430.png",
+        "0a8f58c97974d26235e1c21ab72ab61eb7f779d0061488734dfce640506a0d9f",
+        [
+          932,
+          430
+        ],
+        "cutaway"
+      ]
+    ]
+  }
+}

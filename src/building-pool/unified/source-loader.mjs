@@ -20,6 +20,11 @@ export async function loadInheritedBuilding(source) {
         return Array.isArray(result) ? result.find(item => item.id === source.canonicalId) : result;
       }
       break;
+    case 'args':
+      if (typeof producer === 'function' && Array.isArray(source.sourceArguments)) {
+        return producer(...source.sourceArguments);
+      }
+      break;
     case 'id':
       if (typeof producer === 'function') return producer(source.canonicalId);
       break;

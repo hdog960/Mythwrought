@@ -17,6 +17,8 @@ const ledger = await readJson('ownership-ledger.json');
 const recovery = await readJson('recovered-state-knowledge.json');
 const moreSources = await readJson('recovered-published-sources.json');
 const services = await readJson('recovered-regional-services.json');
+const tradeLineage = await readJson('recovered-sunquill-lineage.json');
+const civicSources = await readJson('bound-roadmap-4a.json');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
 test('the complete catalog filters by canonical metadata and withholds unqualified designs', async () => {
@@ -157,9 +159,13 @@ test('regional source recoveries retain precise blob identities and lazy geometr
     assert.equal(version, source.version);
   }
 
-  const competing = moreSources.ambiguous[0].id;
-  assert.equal(catalog.get(competing).disposition, 'contested');
-  assert.equal(await catalog.inspectBlueprint(competing), null);
+  const [sunquill] = tradeLineage.rows;
+  const updated = createBuildingCatalog(ledger, { sources: tradeLineage.rows, loadSource: loadInheritedBuilding });
+  assert.equal(updated.get(sunquill.canonicalId).disposition, 'provisional');
+  const effective = await updated.inspectBlueprint(sunquill.canonicalId, sunquill.version);
+  assert.equal(validateTrade(effective).voxels, 2256);
+  assert.equal(sha256(JSON.stringify(effective)), sunquill.version);
+  assert.deepEqual(tradeLineage.lineage.map(version => version.placements), [1829, 1879, 2256]);
 });
 
 test('isolated placement fixtures select real blueprint versions across five biomes and three settlements', async () => {
@@ -227,4 +233,21 @@ test('isolated placement fixtures select real blueprint versions across five bio
       { ok: false, reason: 'clearance' });
   }
   assert.equal(reservations.length, 15);
+});
+
+
+test('all 315 historical 4A slots are bound to the original versioned source producers', async () => {
+  const catalog = createBuildingCatalog(ledger, {
+    sources: civicSources.rows, loadSource: loadInheritedBuilding,
+  });
+  const entries = catalog.query().filter(entry => entry.allocation === 'roadmap-4a');
+  assert.equal(entries.length, 315);
+  assert.ok(entries.every(entry => entry.sourceVersion && entry.dimensions));
+  for (const selected of [civicSources.rows.find(row => row.sourceSelection === 'args'),
+    civicSources.rows.find(row => !row.sourceSelection)]) {
+    const blueprint = await catalog.inspectBlueprint(selected.canonicalId, selected.version);
+    assert.equal(blueprint.id, selected.canonicalId);
+    assert.equal(blueprint.cells.length, selected.placements);
+    assert.equal(sha256(JSON.stringify(blueprint)), selected.version);
+  }
 });
