@@ -1,0 +1,253 @@
+{
+  "parent": "445da37ed5ee450f1961d23b9e2b039fe694c7f9",
+  "scope": "new S08–10 same-category pairs against five additional staged B waves; original strict predicates, no previously credited S09 wave4/6/8/13 comparisons",
+  "auth": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "440a3e300baf1d95b864c0a3108038635cb25e38",
+    "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+    "f3bea3c2044101c56859fee1d9a8614ebe026566",
+    "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+    "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+    "b85c334989043f6f6cc9f81259773eee525c2e07"
+  ],
+  "candidateBlobs": [
+    "16d49059d1de741de8a9b14c04d62edadd16196d",
+    "0677ee8a45fdef3b45ccff042338159f80301857",
+    "386d1492a3a69b91b2126970df60756cb07d641a"
+  ],
+  "sources": [
+    {
+      "id": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "records": [
+        "r1:farm-barn:desert:large:004",
+        "r1:greenhouse:snow:medium:004",
+        "r1:harbor-office:enchanted-forest:large:004"
+      ]
+    },
+    {
+      "id": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "records": [
+        "r1:lighthouse:desert:large:004",
+        "r1:fishing-lodge:snow:large:004",
+        "r1:bathhouse:enchanted-forest:large:004"
+      ]
+    },
+    {
+      "id": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "records": [
+        "r1:greenhouse:mountain:large:004",
+        "r1:harbor-office:snow:medium:004",
+        "r1:farm-barn:enchanted-forest:medium:004",
+        "r1:lighthouse:temperate:large:004"
+      ]
+    },
+    {
+      "id": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "records": [
+        "r1:bathhouse:desert:medium:004",
+        "r1:greenhouse:snow:small:004",
+        "r1:fishing-lodge:mountain:large:004",
+        "r1:harbor-office:temperate:large:004"
+      ]
+    },
+    {
+      "id": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "records": [
+        "r1:farm-barn:snow:large:004",
+        "r1:stable:enchanted-forest:large:005",
+        "r1:harbor-office:mountain:small:004",
+        "r1:lighthouse:enchanted-forest:small:004"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "candidate": "r1:farm-barn:enchanted-forest:large:003",
+      "other": "r1:farm-barn:desert:large:004",
+      "floorScore": 0.29074626865671643,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:farm-barn:enchanted-forest:large:003",
+      "other": "r1:farm-barn:enchanted-forest:medium:004",
+      "floorScore": 0.34638196915776986,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:farm-barn:enchanted-forest:large:003",
+      "other": "r1:farm-barn:snow:large:004",
+      "floorScore": 0.5393734123624048,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:greenhouse:enchanted-forest:large:003",
+      "other": "r1:greenhouse:snow:medium:004",
+      "floorScore": 0.25749199883619434,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:greenhouse:enchanted-forest:large:003",
+      "other": "r1:greenhouse:mountain:large:004",
+      "floorScore": 0.3597509198981036,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:greenhouse:enchanted-forest:large:003",
+      "other": "r1:greenhouse:snow:small:004",
+      "floorScore": 0.2780763790664781,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:desert:medium:002",
+      "other": "r1:harbor-office:enchanted-forest:large:004",
+      "floorScore": 0.5507109004739337,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:desert:medium:002",
+      "other": "r1:harbor-office:snow:medium:004",
+      "floorScore": 0.5585284280936454,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:desert:medium:002",
+      "other": "r1:harbor-office:temperate:large:004",
+      "floorScore": 0.6836961350510884,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:desert:medium:002",
+      "other": "r1:harbor-office:mountain:small:004",
+      "floorScore": 0.6165616561656165,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:stable:mountain:medium:003",
+      "other": "r1:stable:enchanted-forest:large:005",
+      "floorScore": 0.7108771929824561,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:large:004",
+      "other": "r1:harbor-office:enchanted-forest:large:004",
+      "floorScore": 0.29730538922155686,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:large:004",
+      "other": "r1:harbor-office:snow:medium:004",
+      "floorScore": 0.2824087807772174,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:large:004",
+      "other": "r1:harbor-office:temperate:large:004",
+      "floorScore": 0.402834008097166,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:large:004",
+      "other": "r1:harbor-office:mountain:small:004",
+      "floorScore": 0.30044717719396313,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "group": "staged-additional"
+    },
+    {
+      "candidate": "r1:stable:snow:medium:001",
+      "other": "r1:stable:enchanted-forest:large:005",
+      "floorScore": 0.7526881720430108,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "group": "staged-additional"
+    }
+  ],
+  "summary": {
+    "pairs": 16,
+    "floorPass": 16,
+    "roleExecuted": 0,
+    "roleSkipped": 128,
+    "floorFailures": [],
+    "roleFailures": [],
+    "maxFloor": 0.7526881720430108,
+    "maxRole": 0
+  }
+}
