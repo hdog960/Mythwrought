@@ -1,0 +1,67 @@
+{
+  "parent": "057b3b3c94e653a2e04f2c96e2fa84f1381d0251",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session10-services.mjs": "f1024d7d509c8eb4b986b1a84028eb084c71466d",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9"
+  },
+  "pack2Evidence": "f722c35caa1b908bb355e554f5b6e1ce7c508627",
+  "pack3Evidence": "e45281251fb3a7174fcf8e7a01da3673c815f325",
+  "priorPredicate": "265f9e550b84f0bde88467ad8cf0363d3fb72d5f",
+  "execution": "Exact Pack4 producer transformed V8; pinned actual Pack2/3 boxes reused on new source coordinates",
+  "scope": "Static fixture/solid, walking and portal probes, grounded backing connectivity only; no load/weather/native qualification.",
+  "results": [
+    {
+      "id": "r1:fishing-lodge:mountain:small:003",
+      "placements": 4308,
+      "fixtures": 29,
+      "mounts": 29,
+      "orientationReview": 0,
+      "oakCells": 2211,
+      "roofCells": 1034,
+      "groundedColumns": 213,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 6,
+      "counts": {
+        "stone": 247126,
+        "oak": 528429,
+        "roof": 1729882,
+        "fixture": 26949,
+        "walk": 189288,
+        "portal": 1195,
+        "roofBacking": 7238,
+        "roofContacts": 1034,
+        "backingEdges": 3934
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:harbor-office:mountain:small:003",
+      "placements": 5284,
+      "fixtures": 36,
+      "mounts": 36,
+      "orientationReview": 0,
+      "oakCells": 2666,
+      "roofCells": 1291,
+      "groundedColumns": 247,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 7,
+      "counts": {
+        "stone": 362771,
+        "oak": 749146,
+        "roof": 2539397,
+        "fixture": 37722,
+        "walk": 283248,
+        "portal": 1686,
+        "roofBacking": 9037,
+        "roofContacts": 1291,
+        "backingEdges": 4936
+      },
+      "failures": []
+    }
+  ]
+}
