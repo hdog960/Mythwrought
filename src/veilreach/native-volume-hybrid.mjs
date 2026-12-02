@@ -145,7 +145,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   const priority=veilreachPriorityOwners(priorityOwners),prioritySet=new Set(priority),outcomes=new Map(priority.map(k=>[k,{key:k,reason:'absent',attempts:0}]));
   const note=(key,reason,extra={})=>{if(prioritySet.has(key))outcomes.set(key,{...outcomes.get(key),reason,...extra});};
   // Original rows are immutable fallback. All changes remain private.
-  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0,retainedInterior:0,retainedRects:0,meshOnlyAccepted:0};
+  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0,retainedInterior:0,retainedRects:0,meshOnlyAccepted:0,meshPromoted:0,meshPromotionVertices:0};
   for(const r of rows){const k=tileKey(r);if(!bundles.has(k))bundles.set(k,[]);bundles.get(k).push(r);}
   let count=vertices(rows),payload=0;
   if(count>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(count)>VEILREACH_VOLUME_ATLAS_BYTES)throw Error('over-budget fallback');
@@ -182,13 +182,16 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   // sooner, while allowing a bounded reserve of ordinary candidates to
   // release atlas capacity. All unattempted owners retain their baseline.
   const underside=focus.underside===true&&priority.length>0;
-  let ordinaryAttempts=0;
+  let ordinaryAttempts=0,visibleAttempts=0;
   for(let i=0;i<ordered.length;i++){
     const candidate=ordered[i],{r}=candidate;
     if(stats.attempts>=64||selected.length>=maxVolumes)break;
     if(!prioritySet.has(r.key)){
-      if(underside&&ordinaryAttempts>=12)continue;
+      if(underside&&ordinaryAttempts>=4)continue;
       ordinaryAttempts++;
+    }else{
+      if(underside&&visibleAttempts>=8)continue;
+      visibleAttempts++;
     }
     // Refused candidates must also yield during flight preparation.
     yield;
@@ -233,7 +236,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   const tileGroups=new Map();for(const k of proposed){const r=byOriginal.get(k),t=tileKey(r);if(!tileGroups.has(t))tileGroups.set(t,[]);tileGroups.get(t).push(k);}
   // Prefer strict same-tile pairs before crossing a historical protected tile edge.
   // If both pairs qualify, no redundant cross-tile construction is needed.
-  const trials=[...tileGroups.values(),proposed,...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,9);
+  const trials=[...tileGroups.values(),proposed,...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,underside?4:9);
   for(const keys of trials){
     if(keys.some(k=>meshRepaired.has(k)||selected.some(v=>v.key===k))||keys.length>maxVolumes)continue;
     const old=keys.map(k=>witnesses.get(tileKey(byOriginal.get(k))).find(r=>r.key===k));
@@ -305,9 +308,33 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     }
     stats.cliffGain+=cliffGain;count=nextCount;payload=nextPayload;record.reason='admitted';record.cliffGain=cliffGain;record.meshOnly=meshAdds;yield;
   }
+  // A qualified full shell is also a valid representation of every
+  // delegated face. Spend only genuine remaining atlas capacity to avoid
+  // expensive ray marching for the most visible owners. No reconstructed
+  // quads, no extra texture allocation and no change to source witnesses.
+  if(allowMeshOnly&&priority.length){
+    const candidates=selected.filter(v=>prioritySet.has(v.key)).sort((a,b)=>priority.indexOf(a.key)-priority.indexOf(b.key));
+    for(const v of candidates){
+      if(stats.meshPromoted>=8)break;
+      const key=tileKey(v),current=bundles.get(key),row=current.find(r=>r.key===v.key),shell=witnesses.get(key).find(r=>r.key===v.key);
+      if(!row||!shell||!row.nativeVolume||shell.nativeVolume)throw Error('invalid mesh promotion witness');
+      const delta=shell.values.length/9-row.values.length/9;
+      if(delta<0)continue;
+      const nextCount=count+delta,nextPayload=payload-VEILREACH_HYBRID_OWNER_BYTES,n=selected.length-1;
+      if(nextCount+36*n>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(nextCount)+nextPayload>VEILREACH_VOLUME_ATLAS_BYTES)continue;
+      // Keep one dense native owner in a mixed bank where available.
+      // A repair-only bank remains valid independently.
+      if(n===0)break;
+      bundles.set(key,current.map(r=>r.key===v.key?{...shell,nativeRepair:true}:r));
+      selected.splice(selected.indexOf(v),1);count=nextCount;payload=nextPayload;
+      stats.meshPromoted++;stats.meshPromotionVertices+=delta;
+      note(v.key,outcomes.get(v.key).reason,{meshPromoted:true,meshPromotionVertices:delta});
+      yield;
+    }
+  }
   if(priority.length)for(const k of priority)note(k,outcomes.get(k).reason,{connectedTrials:groupReports.filter(r=>r.keys.includes(k))});
   if(priority.length)stats.reclaimedVertices=reclaimedVertices;
-  stats.underside=underside;stats.ordinaryAttempts=ordinaryAttempts;
+  stats.underside=underside;stats.ordinaryAttempts=ordinaryAttempts;stats.visibleAttempts=visibleAttempts;
   const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
   const witnessByKey=retainWitnesses?new Map([...witnesses.values()].flat().map(r=>[r.key,r])):null;
   return {rows:rows.map(r=>byKey.get(r.key)),...(witnessByKey?{witnesses:rows.map(r=>witnessByKey.get(r.key))}:{}),volumes:selected,
