@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateBlueprint } from '../src/building-pool/roadmap-1a/legacy-schema.mjs';
+import { resolveManualFivePackAsset } from '../src/builder-assets/manual-five-pack.mjs';
+import {
+  hearthsDoorCrossing, transitionHearthsDoor,
+} from '../src/building-pool/builder-b-hearths/session08-door-successors.mjs';
+import {
+  buildSunreedWindbreakHouse, buildSunreedWindbreakDoorOverlay,
+} from '../src/building-pool/unified/sunreed-windbreak-house.mjs';
+
+test('Sunreed is an original desert house with seven connected rooms and genuine exterior voids', () => {
+  const building = buildSunreedWindbreakHouse();
+  validateBlueprint(building);
+  assert.equal(building.id, 'r1:house:desert:small:020');
+  assert.equal(building.placements.length, 3621);
+  assert.equal(building.walkable.length, 477);
+  assert.equal(building.rooms.length, 7);
+  assert.equal(building.portals.length, 8);
+  const { exteriorNotches, outdoorCourtyard } = building.architecturalIdentity;
+  assert.equal(exteriorNotches.length, 3);
+  const isIn = ([x, , z], [minX, minZ, maxX, maxZ]) =>
+    x >= minX && x <= maxX && z >= minZ && z <= maxZ;
+  assert.ok(building.placements.every(cell => !exteriorNotches.some(notch => isIn(cell.at, notch))));
+  const court = building.placements.filter(cell => isIn(cell.at, outdoorCourtyard));
+  assert.equal(court.filter(cell => cell.role === 'foundation').length, 30);
+  assert.ok(court.every(cell => cell.role !== 'roof' && cell.role !== 'support'));
+});
+
+test('Sunreed authored roofs have immediate Pack3 contact and paired door states use actual Pack2 geometry', () => {
+  const overlay = buildSunreedWindbreakDoorOverlay();
+  const cells = new Map(overlay.original.placements.map(cell => [cell.at.join(','), cell]));
+  const roofAsset = resolveManualFivePackAsset('pack3:024', { orientation: 'north' });
+  assert.ok(roofAsset.collisionBoxes.some(box => box[1] === 0 && box[3] > box[0] && box[5] > box[2]));
+  const wallAsset = resolveManualFivePackAsset('pack5:080', {
+    orientation: 'north', variant: 'hearth-running-bond',
+  });
+  assert.deepEqual(wallAsset.collisionBoxes, [[0, 0, 0, 1, 1, 1]]);
+  let roofContacts = 0;
+  for (const cell of overlay.original.placements) {
+    if (cell.role === 'roof') {
+      const [x, y, z] = cell.at;
+      const backing = cells.get([x, y - 1, z].join(','));
+      assert.ok(backing.role === 'support' && backing.asset === 'live:wood' ||
+        backing.role === 'wall' && backing.asset === wallAsset.symbol && backing.variant === wallAsset.variant);
+      roofContacts++;
+    }
+    if (cell.asset.startsWith('pack5:')) assert.ok(cell.variant);
+  }
+  assert.equal(roofContacts, 724);
+  assert.equal(overlay.doors.length, 8);
+  assert.equal(overlay.restoredJambs.length, 8);
+  for (const door of overlay.doors) {
+    const body = hearthsDoorCrossing(door);
+    assert.equal(transitionHearthsDoor(door, true, [body]).reason, 'occupied-destination');
+    const closed = transitionHearthsDoor(door, true);
+    assert.equal(closed.ok, true);
+    assert.equal(closed.open, false);
+    assert.equal(closed.panels.length, 2);
+    assert.equal(transitionHearthsDoor(door, false).open, true);
+  }
+});
