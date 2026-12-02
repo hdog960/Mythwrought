@@ -6105,10 +6105,21 @@
       "biome": "temperate",
       "size": "large",
       "variant": 1,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:arcane-academy:temperate:large:01",
+      "title": "Oakspire River Atlas Grand Academy",
+      "status": "protected-historical",
+      "openWork": "S15 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs",
+        "blob": "7d3af45a5cb201d9d4d3106390fd520417e184d9"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs",
+        "blob": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6138,10 +6149,21 @@
       "biome": "snow",
       "size": "large",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:arcane-academy:snow:large:03",
+      "title": "Icecrown Bellspire Rune University",
+      "status": "protected-historical",
+      "openWork": "S15 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+        "blob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs",
+        "blob": "ec822a529ff96ffb38da5d942559e5336c134470",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6724,10 +6746,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "38bb5cd191120477a9941181183f781cf8dc4faa",
+  "lastReconciled": "08bd3c11ceb039fd38dcace9b3e2ac6a2800894a",
   "statusCounts": {
-    "protected-historical": 249,
-    "unreconciled": 38,
+    "protected-historical": 251,
+    "unreconciled": 36,
     "provisional": 90,
     "protected-reservation": 7
   }
