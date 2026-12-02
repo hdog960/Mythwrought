@@ -1,0 +1,458 @@
+{
+  "base": "bcd5445a17453c547c872f98269725a6abaf618d",
+  "start": "13f9759887bbbc786f83d4e8cb434beacba9fe40",
+  "scope": "Exact owner join reconstructed from all prior deltas including independent service deltas. New source classifications only; Miraj isolated same-ID candidate not Master modification or final approval.",
+  "counts": {
+    "priorClassified": 321,
+    "newlyClassified": 24,
+    "classified": 345,
+    "unreconciled": 34,
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 56
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 53
+    },
+    "roadmap2a": {
+      "total": 53,
+      "sourcePresent": 53
+    },
+    "roadmap2b": {
+      "total": 52,
+      "sourcePresent": 24
+    },
+    "roadmap3a": {
+      "total": 44,
+      "sourcePresent": 44
+    },
+    "roadmap3b": {
+      "total": 45,
+      "sourcePresent": 42
+    },
+    "roadmap4a": {
+      "total": 39,
+      "sourcePresent": 39
+    },
+    "roadmap4b": {
+      "total": 35,
+      "sourcePresent": 34
+    }
+  },
+  "rows": [
+    {
+      "id": "r1:fishing-lodge:snow:large:002",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "export": "getM2PRegional1BPlans",
+      "cells": 5819,
+      "walk": 1341,
+      "evidenceBlob": "111930352a950eec6ef4509a6d3341d0905faa50"
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:small:003",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "export": "getM2RRegional1BPlans",
+      "cells": 5548,
+      "walk": 931,
+      "evidenceBlob": "111930352a950eec6ef4509a6d3341d0905faa50"
+    },
+    {
+      "id": "r1:stable:temperate:medium:005",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/m2s-regional-stables.mjs",
+      "sourceBlob": "47c8f4d22a6fff29001c326e7af56937dfb2dbbf",
+      "export": "getM2SRegionalStable1BPlans",
+      "cells": 4223,
+      "walk": 904,
+      "evidenceBlob": "111930352a950eec6ef4509a6d3341d0905faa50"
+    },
+    {
+      "id": "r1:stable:desert:small:001",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "sourceBlob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+      "export": "getInheritedStables",
+      "cells": 663,
+      "walk": 66,
+      "evidenceBlob": "111930352a950eec6ef4509a6d3341d0905faa50"
+    },
+    {
+      "id": "r1:stable:enchanted-forest:medium:002",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "sourceBlob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+      "export": "getInheritedStables",
+      "cells": 1211,
+      "walk": 164,
+      "evidenceBlob": "111930352a950eec6ef4509a6d3341d0905faa50"
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:large:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "sourceBlob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "export": "getRoadmapBWave10B1",
+      "cells": 7975,
+      "walk": 2275,
+      "evidenceBlob": "bb8731980d7017d651a93fcc8b1aff152c6b84f7"
+    },
+    {
+      "id": "r1:fishing-lodge:snow:small:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "sourceBlob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "export": "getRoadmapBWave11B1",
+      "cells": 6655,
+      "walk": 1796,
+      "evidenceBlob": "bb8731980d7017d651a93fcc8b1aff152c6b84f7"
+    },
+    {
+      "id": "r1:bathhouse:mountain:large:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "sourceBlob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "export": "getRoadmapBWave14B1",
+      "cells": 13736,
+      "walk": 4473,
+      "evidenceBlob": "bb8731980d7017d651a93fcc8b1aff152c6b84f7"
+    },
+    {
+      "id": "r2:market-square:mountain:large:04",
+      "lane": "roadmap-2b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave3-trades-b2.mjs",
+      "sourceBlob": "f007fb70d66a3a93ae81fc1370ca023e09b69c5f",
+      "export": "getRoadmapBWave3B2",
+      "cells": 7052,
+      "evidenceBlob": "005e4f0b177c15c43e602ab23a46b47ad6ee905b"
+    },
+    {
+      "id": "r1:bathhouse:desert:medium:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "export": "getRoadmapBWave5B1",
+      "cells": 4909,
+      "evidenceBlob": "005e4f0b177c15c43e602ab23a46b47ad6ee905b"
+    },
+    {
+      "id": "r1:fishing-lodge:mountain:large:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "export": "getRoadmapBWave5B1",
+      "cells": 5323,
+      "evidenceBlob": "005e4f0b177c15c43e602ab23a46b47ad6ee905b"
+    },
+    {
+      "id": "r1:harbor-office:temperate:large:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "export": "getRoadmapBWave5B1",
+      "cells": 5612,
+      "evidenceBlob": "005e4f0b177c15c43e602ab23a46b47ad6ee905b"
+    },
+    {
+      "id": "r1:bathhouse:temperate:large:004",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "export": "getRoadmapBWave6B1",
+      "cells": 6129,
+      "evidenceBlob": "005e4f0b177c15c43e602ab23a46b47ad6ee905b"
+    },
+    {
+      "id": "r1:stable:enchanted-forest:large:005",
+      "lane": "roadmap-1b",
+      "status": "protected-staged-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "export": "getRoadmapBWave7B1",
+      "cells": 7222,
+      "evidenceBlob": "005e4f0b177c15c43e602ab23a46b47ad6ee905b"
+    },
+    {
+      "id": "r1:inn:enchanted-forest:large:005",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-inn-wave21-roadmap-c.mjs",
+      "sourceBlob": "778afd55d176f69a308f5ef3c940bbc0e63c85fd",
+      "export": "getRoadmapC1AInnWave21",
+      "cells": 18969,
+      "evidenceBlob": "4cdde823c8fe2b17b435c2508efd85ba4cb83a36"
+    },
+    {
+      "id": "r1:inn:snow:large:002",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-inn-wave31-roadmap-c.mjs",
+      "sourceBlob": "e87df86aa02af6b78be77247513db9f620dbf5b1",
+      "export": "getRoadmapC1AInnWave31",
+      "cells": 33011,
+      "evidenceBlob": "4cdde823c8fe2b17b435c2508efd85ba4cb83a36"
+    },
+    {
+      "id": "r1:inn:mountain:large:004",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-inn-wave33-roadmap-c.mjs",
+      "sourceBlob": "9c66df10436d73a69424f2b59d921f915a7ec7cf",
+      "export": "getRoadmapC1AInnWave33",
+      "cells": 26769,
+      "evidenceBlob": "4cdde823c8fe2b17b435c2508efd85ba4cb83a36"
+    },
+    {
+      "id": "r2:temple:desert:small:01",
+      "lane": "roadmap-2b",
+      "status": "protected-legacy-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+      "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+      "cells": 1179,
+      "export": "LEGACY_TEMPLES",
+      "scope": "source presence only; sacred content unchanged",
+      "evidenceBlob": "d1e2a8a2c075719fa8753c1ace25d231dd373f1e"
+    },
+    {
+      "id": "r2:temple:mountain:medium:01",
+      "lane": "roadmap-2b",
+      "status": "protected-legacy-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+      "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+      "cells": 1962,
+      "export": "LEGACY_TEMPLES",
+      "scope": "source presence only; sacred content unchanged",
+      "evidenceBlob": "d1e2a8a2c075719fa8753c1ace25d231dd373f1e"
+    },
+    {
+      "id": "r1:house:desert:small:001",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "export": "getM1Blueprints",
+      "cells": 503,
+      "evidenceBlob": "cca0ad53d349afe32639cfae5e247b45ebebe358"
+    },
+    {
+      "id": "r1:house:desert:large:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "export": "getM1Blueprints",
+      "cells": 1735,
+      "evidenceBlob": "cca0ad53d349afe32639cfae5e247b45ebebe358"
+    },
+    {
+      "id": "r1:tavern:desert:large:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "export": "getM1Blueprints",
+      "cells": 1866,
+      "evidenceBlob": "cca0ad53d349afe32639cfae5e247b45ebebe358"
+    },
+    {
+      "id": "r3:barracks:temperate:medium:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "0ffa00f6e68d58d3cbcd66f9ecd681f03e4d1532",
+      "path": "src/building-pool/roadmap-3b/m3-barracks-medium-roadmap-c.mjs",
+      "sourceBlob": "17de387c4dceba8d38c702274ed41d6880d93dde",
+      "export": "createRoadmapC3BMediumBarracksPool",
+      "cells": 10179,
+      "evidenceBlob": "f72a19fae74fed12af67c6a2a41a7f9373acbf7d"
+    },
+    {
+      "id": "r4:arcane-academy:desert:large:03",
+      "lane": "roadmap-4b",
+      "status": "isolated-source-lineage-restored",
+      "sourceHead": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "path": "src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs",
+      "sourceBlob": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "effectiveHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "effectivePath": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs",
+      "effectiveBlob": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+      "cells": 34974,
+      "restoredCells": 34974,
+      "windowChanges": 74,
+      "unrelatedChanges": 0,
+      "evidenceBlob": "a008dfbe2e6ea6810add6ad02cea936349f93dbb",
+      "candidateBlob": "d34785b3694c215d26c04e4dead65e490d056012"
+    }
+  ],
+  "laneMetrics": {
+    "roadmap-1a": {
+      "newCount": 6,
+      "cells": 82853
+    },
+    "roadmap-1b": {
+      "newCount": 13,
+      "cells": 75025
+    },
+    "roadmap-2a": {
+      "newCount": 0,
+      "cells": 0
+    },
+    "roadmap-2b": {
+      "newCount": 3,
+      "cells": 10193
+    },
+    "roadmap-3a": {
+      "newCount": 0,
+      "cells": 0
+    },
+    "roadmap-3b": {
+      "newCount": 1,
+      "cells": 10179
+    },
+    "roadmap-4a": {
+      "newCount": 0,
+      "cells": 0
+    },
+    "roadmap-4b": {
+      "newCount": 1,
+      "cells": 34974
+    }
+  },
+  "remaining": [
+    "roadmap-1b:fishing-lodge:temperate:small:2",
+    "roadmap-1b:stable:temperate:small:2",
+    "roadmap-2b:bookshop:desert:large:3",
+    "roadmap-2b:bookshop:snow:medium:3",
+    "roadmap-2b:bookshop:enchanted-forest:small:3",
+    "roadmap-2b:butcher:temperate:small:2",
+    "roadmap-2b:butcher:enchanted-forest:medium:2",
+    "roadmap-2b:butcher:mountain:small:2",
+    "roadmap-2b:butcher:mountain:large:4",
+    "roadmap-2b:jeweler:temperate:medium:1",
+    "roadmap-2b:jeweler:desert:large:3",
+    "roadmap-2b:jeweler:snow:medium:3",
+    "roadmap-2b:jeweler:enchanted-forest:small:3",
+    "roadmap-2b:market-square:temperate:large:4",
+    "roadmap-2b:market-square:desert:medium:4",
+    "roadmap-2b:market-square:snow:small:4",
+    "roadmap-2b:market-square:snow:large:2",
+    "roadmap-2b:tailor:desert:large:3",
+    "roadmap-2b:tailor:snow:medium:3",
+    "roadmap-2b:tailor:enchanted-forest:small:3",
+    "roadmap-2b:tailor:enchanted-forest:large:1",
+    "roadmap-2b:tailor:mountain:medium:1",
+    "roadmap-2b:temple:desert:medium:4",
+    "roadmap-2b:temple:snow:small:4",
+    "roadmap-2b:temple:snow:large:2",
+    "roadmap-2b:temple:enchanted-forest:large:5",
+    "roadmap-2b:temple:mountain:large:4",
+    "roadmap-2b:theater:desert:large:3",
+    "roadmap-2b:theater:enchanted-forest:medium:2",
+    "roadmap-2b:theater:mountain:small:2",
+    "roadmap-3b:barracks:mountain:medium:1",
+    "roadmap-3b:city-wall:snow:medium:3",
+    "roadmap-3b:city-wall:enchanted-forest:large:1",
+    "roadmap-4b:magical-research-institute:enchanted-forest:large:1"
+  ],
+  "sourceBlobs": {
+    "1B_CANONICAL_FINAL": "111930352a950eec6ef4509a6d3341d0905faa50",
+    "1B_STAGED_LATER": "bb8731980d7017d651a93fcc8b1aff152c6b84f7",
+    "1B_2B_STAGED_EARLY": "005e4f0b177c15c43e602ab23a46b47ad6ee905b",
+    "1A_LATE_INNS": "4cdde823c8fe2b17b435c2508efd85ba4cb83a36",
+    "2B_LEGACY_TEMPLES": "d1e2a8a2c075719fa8753c1ace25d231dd373f1e",
+    "1A_LEGACY_FINAL": "cca0ad53d349afe32639cfae5e247b45ebebe358",
+    "3B_PROTECTED_BARRACKS": "f72a19fae74fed12af67c6a2a41a7f9373acbf7d",
+    "MIRAJ_DIFFERENTIAL": "8a38f1ab1f164786fbc6d83fd02e5dc5f430d4c3",
+    "MIRAJ_RESTORATION": "a008dfbe2e6ea6810add6ad02cea936349f93dbb",
+    "priorLedger": "c7a12ae4bace622fab7a52b39c1175a3e1513253"
+  },
+  "miraj": {
+    "base": "c506fcae4e9875deee4f78378b86647a91b65022",
+    "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "id": "r4:arcane-academy:desert:large:03",
+    "scope": "Actual pinned original/effective source execution; isolated same-ID geometric crown restoration, exact occupied-coordinate/direct-backing checks, validator; no native/load/live acceptance.",
+    "originalCells": 34974,
+    "effectiveCells": 34649,
+    "restoredCells": 34974,
+    "restored325": 325,
+    "directBackingChecks": 325,
+    "windowChanges": 74,
+    "unrelatedChanges": 0,
+    "openings": 108,
+    "sourceBlob": "d34785b3694c215d26c04e4dead65e490d056012",
+    "sourceBlobs": {
+      "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+      "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/master-builder/session6-institutions.mjs": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+      "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+      "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+      "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+      "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+      "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b"
+    },
+    "originalHead": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+    "originalPath": "src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs",
+    "effectivePath": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs"
+  },
+  "pairWideArithmeticResidual": 1838,
+  "notOwnerTotal": true,
+  "independentServiceRepairCredit": 0,
+  "originals": 19,
+  "historicalPasses": 8280,
+  "remainingPreliminary": [],
+  "pendingAcceptance": {
+    "native": true,
+    "browser": true,
+    "load": true,
+    "visual": true,
+    "live": true,
+    "creator": true
+  },
+  "limitations": [
+    "Protected 2B author ledger 131 originals no additional exact matches; further retained/effective census open",
+    "Combined source reads hit tool-call cap; targeted successful batches retained without repeated credit",
+    "Two city-wall slots remain unproven and S58 reserved scope untouched",
+    "No new independently attributable service residual established"
+  ]
+}
