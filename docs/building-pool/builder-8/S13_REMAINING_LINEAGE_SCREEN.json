@@ -1,0 +1,74 @@
+{
+  "parent": "9dad53c8d6af771929953bcab64c3155f3b9aed3",
+  "scope": "Bounded source tuple screens; no negative occupancy/vacancy inference and no classification credit",
+  "housingWave5": {
+    "ref": "628134928a171d6db46d0e9d2aa68a4bf877a08e",
+    "blob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+    "ids": [
+      "r1:house:temperate:small:006",
+      "r1:house:temperate:medium:007",
+      "r1:house:temperate:large:007",
+      "r1:house:desert:small:007",
+      "r1:house:desert:medium:007",
+      "r1:house:desert:large:007",
+      "r1:house:snow:small:006",
+      "r1:house:snow:medium:008",
+      "r1:house:snow:large:007",
+      "r1:house:enchanted-forest:small:006",
+      "r1:house:enchanted-forest:medium:007",
+      "r1:house:enchanted-forest:large:007",
+      "r1:house:mountain:small:006",
+      "r1:house:mountain:medium:007",
+      "r1:house:mountain:large:008"
+    ],
+    "matches": [],
+    "priorError": "S13 housing batch expected SPECS; actual source uses DESIGNS with P tuples"
+  },
+  "wallSources": {
+    "retainedCRef": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+    "screens": [
+      {
+        "file": "session1-city-wall.mjs",
+        "blob": "8ad1e2d99bf77b66ba0753c8e70e4dbf7b212213",
+        "seen": "enchanted-forest large V2"
+      },
+      {
+        "file": "session2-city-walls.mjs",
+        "blob": "44de095f690b0977db6c625c3347bedbe09727e9",
+        "seen": "temperate large V1 and second plan, exact target qualification not completed"
+      },
+      {
+        "file": "session3-city-wall.mjs",
+        "blob": "755d44c2ffcc81d3f8a89dbd574908fd938bc62a",
+        "seen": "mountain large V1"
+      }
+    ],
+    "unresolved": [
+      527,
+      533
+    ],
+    "masterFence": 7263637774
+  },
+  "schoolhouse": {
+    "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+    "screenedOriginalWaves": 14,
+    "matched": false,
+    "rank": 743,
+    "blobs": [
+      "3efe4f3897e400afc6c74337ea5fa141fd4cccdf",
+      "25ce3eb34b2399654200d8937155fad9bb166730",
+      "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "8c2f1bcd2c18486a7609a5a17ba54168a26c5dc2",
+      "e656150c20d42715fc092d8af123f1f1124185a1",
+      "e9147808fa5c1ece8859f4cbd309ef9cd8f4edd4",
+      "d219de91f4c18560c4963e725a1ee1e06bd0b1f4",
+      "caa5c8ffaab52db3ca41be10e47d08908a618ca3",
+      "ba94b3943c83b510bfd3218370dc5787704292e8",
+      "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "7d3af45a5cb201d9d4d3106390fd520417e184d9"
+    ]
+  }
+}
