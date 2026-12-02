@@ -27,7 +27,7 @@ function mount(host) {
 
 export function replayTradeFixture(blueprint, turns, {
   base = new VoxelWorld(179), origin = [210, 26, 210], restore = VoxelWorld.restore,
-  approaches = [],
+  approaches = [], inspectWorld,
 } = {}) {
   const world = new Pack2LiveWorld(base);
   mount(world);
@@ -62,7 +62,7 @@ export function replayTradeFixture(blueprint, turns, {
       at, asset: material, numericId: shape.numericId, orientation: shape.orientation, variant: shape.variant,
     });
   }
-  for (const row of grouped.get(2)) assert.ok(world.placePack2(...row.at, row.numericId, { rotation: row.orientation }));
+  for (const row of grouped.get(2) ?? []) assert.ok(world.placePack2(...row.at, row.numericId, { rotation: row.orientation }));
   const furnishings = grouped.get(4);
   assert.equal(world.manual14Layer.placeMany(furnishings), furnishings.length);
   for (const row of grouped.get(5) ?? []) {
@@ -112,9 +112,10 @@ export function replayTradeFixture(blueprint, turns, {
   for (const at of doorCells) assert.ok(next.updatePack2State(...at, { ...next.getPack2State(...at), open: true }));
   assert.deepEqual(next.pack2Snapshot(), pack2);
 
+  const rendering = inspectWorld?.({ before: world, after: next, origin, orient });
   return { turns, nativeFootingCells: nativeFloor.size, pack2Cells: pack2.cells.length, manual14Cells: manual.entries.length,
     pack5Instances: pack5.entries.length, openPositionChecks, navigation, preservedDoorPairs: openings.length,
-    snapshotDigest: digest({ baseline, pack2, manual, pack5 }) };
+    snapshotDigest: digest({ baseline, pack2, manual, pack5 }), ...(inspectWorld ? { rendering } : {}) };
 }
 
 const approachVectors = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
@@ -173,7 +174,7 @@ export function planTradeTerrain(world, blueprint, { origin, turns }) {
   };
 }
 
-export function replayTradeOnNaturalTerrain(world, profile, blueprint, site, expectedWalk) {
+export function replayTradeOnNaturalTerrain(world, profile, blueprint, site, expectedWalk, inspectWorld) {
   const baseline = world.save();
   assert.equal(baseline.edits.length, 0);
   const { plan, approach, contactColumns } = planTradeTerrain(world, blueprint, site);
@@ -191,7 +192,7 @@ export function replayTradeOnNaturalTerrain(world, profile, blueprint, site, exp
   assert.equal(staged.save().edits.length, plan.foundationCells + approachFill);
   const result = replayTradeFixture(blueprint, site.turns, {
     base: staged, origin: site.origin, restore: snapshot => restoreFourRegionWorld(snapshot, profile),
-    approaches: approach,
+    approaches: approach, inspectWorld,
   });
   assert.equal(result.openPositionChecks, expectedWalk);
   assert.equal(result.preservedDoorPairs, plan.entrances.length);

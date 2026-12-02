@@ -190,9 +190,15 @@ test('Rimebank enters its reserved canonical slot with a supported seven-room so
 for (const [name, cells, positions] of [['sunshale', 3634, 542], ['frostbloom', 3831, 546]]) {
   test(`${name} registers exact temple geometry and its generated-site evidence`, async () => {
     const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
-    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const [originalRecord] = (await readJson(`authored-${name}.json`)).rows;
+    const record = (await readJson('physical-source-repairs.json')).rows
+      .find(row => row.canonicalId === originalRecord.canonicalId);
     const { canonicalId, version } = record;
     const blueprint = await catalog.inspectBlueprint(canonicalId, version);
+    const original = await loadInheritedBuilding(originalRecord);
+    assert.equal(sha256(JSON.stringify(original)), originalRecord.version);
+    assert.equal(record.predecessor.version, originalRecord.version);
+    assert.deepEqual(blueprint.voxels, original.voxels);
     assert.equal(sha256(JSON.stringify(blueprint)), version);
     assert.equal(validateTrade(blueprint).voxels, cells);
     assert.equal(blueprint.rooms.length, 5);
@@ -207,10 +213,12 @@ for (const [name, cells, positions] of [['sunshale', 3634, 542], ['frostbloom', 
     assert.equal(replay.version, version);
     assert.equal(replay.replay.navigation.reachedPositions, positions);
     assert.deepEqual(replay.rotations.map(row => row.turns), [0, 1, 2, 3]);
+    assert.ok(replay.predecessorUpperRejections.refusedSections.length > 0);
+    assert.ok(replay.rotations.every(row => row.rendering.maximumUpperBytes <= native.upperSectionBudgetBytes));
     assert.equal(visual.version, version);
     assert.equal(visual.totalImages, 12);
     const comparisons = history.rows.find(row => row.canonicalId === canonicalId);
-    assert.equal(comparisons.version, version);
+    assert.equal(comparisons.version, originalRecord.version);
     assert.equal(comparisons.comparisonCount, 337);
     assert.deepEqual(comparisons.violations, []);
     assert.equal(catalog.get(canonicalId).disposition, 'provisional');

@@ -233,6 +233,62 @@
       "nativeEvidence": "qualification/large-city-wall-panel-native.json",
       "visualEvidence": "qualification/alderroot-panel-visuals/manifest.json",
       "historicalComparison": "qualification/large-city-wall-history.json"
+    },
+    {
+      "slot": "roadmap-2b/temple/desert/small/3",
+      "canonicalId": "r2:temple:desert:small:03",
+      "title": "Sunshale Court of the Five Lamps",
+      "dimensions": [
+        36,
+        13,
+        36
+      ],
+      "placements": 3634,
+      "rooms": 5,
+      "navigation": 542,
+      "sourcePath": "src/building-pool/unified/temple-native-timber.mjs",
+      "sourceExport": "buildSunshaleNativeTimber",
+      "sourceRef": "d6cdffc1394a90d7d8f070ad53d4854261eb11fb",
+      "sourceBlob": "d373181032f9e5203dfe85a4d7056a81e24a7886",
+      "version": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+      "qualification": "provisional",
+      "predecessor": {
+        "sourcePath": "src/building-pool/unified/temple-sanctuary-originals.mjs",
+        "sourceRef": "3a59949afd8e10d82f05e238967a80349b67769c",
+        "sourceBlob": "b44a478829c343d9c6d302caf2b5fab15be6235b",
+        "version": "df1703ac31095b5fabe04f3617aecc9f4abcbcdbb39c10f8dd235026ef724b5c"
+      },
+      "nativeEvidence": "qualification/temple-native-timber.json",
+      "visualEvidence": "qualification/sunshale-native-visuals/manifest.json",
+      "historicalComparison": "qualification/temple-sanctuary-history.json"
+    },
+    {
+      "slot": "roadmap-2b/temple/snow/small/3",
+      "canonicalId": "r2:temple:snow:small:03",
+      "title": "Frostbloom Three-Lantern Sanctuary",
+      "dimensions": [
+        34,
+        13,
+        36
+      ],
+      "placements": 3831,
+      "rooms": 5,
+      "navigation": 546,
+      "sourcePath": "src/building-pool/unified/temple-native-timber.mjs",
+      "sourceExport": "buildFrostbloomNativeTimber",
+      "sourceRef": "d6cdffc1394a90d7d8f070ad53d4854261eb11fb",
+      "sourceBlob": "d373181032f9e5203dfe85a4d7056a81e24a7886",
+      "version": "ad537f55370b499a05939c7f667ed8849d2a21f74d2f0758e5fbe337b6d28d1b",
+      "qualification": "provisional",
+      "predecessor": {
+        "sourcePath": "src/building-pool/unified/temple-sanctuary-originals.mjs",
+        "sourceRef": "3a59949afd8e10d82f05e238967a80349b67769c",
+        "sourceBlob": "b44a478829c343d9c6d302caf2b5fab15be6235b",
+        "version": "fa9797b0bfff14db468a080cc67c3c9affeb532c7ca2e2a528d9a139769a8c99"
+      },
+      "nativeEvidence": "qualification/temple-native-timber.json",
+      "visualEvidence": "qualification/frostbloom-native-visuals/manifest.json",
+      "historicalComparison": "qualification/temple-sanctuary-history.json"
     }
   ]
 }
