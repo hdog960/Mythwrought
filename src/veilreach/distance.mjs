@@ -1305,7 +1305,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
     let candidates=nearCandidates;
     if(middle){
       candidates=[];
-      if(!Number.isFinite(feet)||count>=vertexLimit-6){refuse('initial-capacity');continue;}
+      if(!Number.isFinite(feet)||!upward&&count>=vertexLimit-6){refuse('initial-capacity');continue;}
       for(const [key,cfg] of configs){
         if(cfg.step<=2||!bundles.has(key)||edits.has(key))continue;
         const {cx,cz}=cfg;
@@ -1329,7 +1329,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       candidates.sort((a,b)=>Number(b.seen)-Number(a.seen)||b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
     }
     for(const {key,target} of candidates){
-      if(attempts>=attemptLimit||middle&&count>=vertexLimit-6)break;
+      if(attempts>=attemptLimit||middle&&!upward&&count>=vertexLimit-6)break;
       const cfg=configs.get(key);
       if(!cfg||target>=cfg.step)continue;
     const affected=cardinal.map(([dx,dz])=>tileKey(cfg.cx+dx,cfg.cz+dz));
@@ -1354,26 +1354,33 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
           stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache});
         yield;
         const keys=new Set(next.map(row=>row.key));
-        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key))||upward&&keys.size!==previous.length){refuse('owner-set');continue;}
-        if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz))){refuse('edge');continue;}
-        if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next))){refuse('root');continue;}
+        let rejection=null;
+        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key))||upward&&keys.size!==previous.length)rejection='owner-set';
+        else if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))rejection='edge';
+        else if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))rejection='root';
         let total=count-oldCount+meshVertexCount(next);
-        if(total>vertexLimit||middle&&!upward&&total<=count){refuse('capacity');continue;}
+        if(!rejection&&(total>vertexLimit||middle&&!upward&&total<=count))rejection='capacity';
+        if(rejection&&!upward){refuse(rejection);continue;}
         if(middle){
           const measure=upward?veilreachTileBottomFidelity:veilreachTileTopFidelity;
           const before=measure(terrain,cfg.cx,cfg.cz,previous);
-          let after=measure(terrain,cfg.cx,cfg.cz,next),shellGain=0,shellCount=0;
+          let after=rejection?before:measure(terrain,cfg.cx,cfg.cz,next),shellGain=0,shellCount=0;
           if(upward){
-            const t0=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous),t1=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
-            if(!noFidelityRegression(t0,t1)||t1.error>t0.error||after.error>before.error){refuse('top-or-bottom');continue;}
-            let safe=true;
-            for(const row of previous){
-              const a=veilreachCliffFidelity(terrain,row),b=veilreachCliffFidelity(terrain,next.find(r=>r.key===row.key));
-              if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate||b.error>a.error){safe=false;break;}
-              yield;
+            const t0=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
+            if(!rejection){
+              const t1=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
+              if(!noFidelityRegression(t0,t1)||t1.error>t0.error||after.error>before.error)rejection='top-or-bottom';
             }
-            if(!safe){
-              refuse('cliff');
+            if(!rejection){
+              for(const row of previous){
+                const a=veilreachCliffFidelity(terrain,row),b=veilreachCliffFidelity(terrain,next.find(r=>r.key===row.key));
+                if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate||b.error>a.error){rejection='cliff';break;}
+                yield;
+              }
+            }
+            if(!rejection&&(after.score>=before.score||after.missing>before.missing||after.phantom>before.phantom||after.severe>before.severe))rejection='bottom-score';
+            if(rejection){
+              refuse(rejection);
               if(shellTried.has(key))continue;
               shellTried.add(key);
               // Recover using the existing exact interior shell producer,
@@ -1404,7 +1411,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
               const rt=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,repaired),rb=measure(terrain,cfg.cx,cfg.cz,repaired);
               if(!noFidelityRegression(t0,rt)||rt.error>t0.error||rb.error>before.error||rb.score>=before.score)continue;
               next=repaired;after=rb;total=count-oldCount+meshVertexCount(next);
-              // Count only after all final bottom/owner/capacity guards pass.
+              // Every rejected proxy may try a bounded exact-source repair.
             }
           }
           // Do not trade away coverage or introduce more large deviations.
