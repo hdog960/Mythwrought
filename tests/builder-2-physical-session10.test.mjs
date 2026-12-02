@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilder2Session10Originals} from '../src/building-pool/builder-2/session10-originals.mjs';
+import {auditSession10Physical} from '../src/building-pool/builder-2/physical-session10.mjs';
+const expected=[{"id":"r1:bathhouse:mountain:large:003","sourceCells":9004,"oakCells":4440,"roofCells":2249,"roofBoxes":15743,"roofBackings":2249,"foundationCells":2249,"fixtureCount":54,"fixtureBoxes":387,"visibleBoxes":417,"windowFrames":45,"fixtureMounts":54,"fixtureSolidComparisons":3368,"fixtureFixtureComparisons":0,"bodyComparisons":0,"bodyPositions":1788,"bodySweeps":3261,"footSupport":1788,"conflicts":[],"loadQualified":false,"livePlaced":false},{"id":"r1:fishing-lodge:mountain:large:003","sourceCells":13524,"oakCells":6327,"roofCells":3563,"roofBoxes":24941,"roofBackings":3563,"foundationCells":3563,"fixtureCount":71,"fixtureBoxes":513,"visibleBoxes":558,"windowFrames":61,"fixtureMounts":71,"fixtureSolidComparisons":4648,"fixtureFixtureComparisons":0,"bodyComparisons":0,"bodyPositions":2996,"bodySweeps":5610,"footSupport":2996,"conflicts":[],"loadQualified":false,"livePlaced":false}];
+test('B2 S11 actual mountain physical producer regression',()=>assert.deepEqual(getBuilder2Session10Originals().map(auditSession10Physical),expected));
