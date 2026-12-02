@@ -1,0 +1,52 @@
+{
+  "parent": "54f99ece08d36fadd47501091282a67874958cc3",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session12-counter-yaw.mjs": "c1a5bfbc515132f7d9e8b9bb0b89b8706cdc7fa5",
+    "src/building-pool/builder-6/session11-bakery-bearing.mjs": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
+    "src/building-pool/builder-6/session10-bakery-bearing-corrected.mjs": "c1965898214d695a94f99d776ede975e696ad268",
+    "src/building-pool/builder-6/session04-bakeries.mjs": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d"
+  },
+  "priorLedger": "c5e60f1f5a8e40dbe23eb5d700f7b2d145a2d6a1",
+  "yawEvidence": "2ee9c42eece7b15094e1125faf62582f9723f2b2",
+  "historyEvidence": "414fe55d37946e63bb1c32da26c15c2c9da6f506",
+  "results": [
+    {
+      "id": "r2:bakery:temperate:large:05",
+      "schema": {
+        "valid": true,
+        "voxels": 20509,
+        "uniqueCells": 20509,
+        "rooms": 5
+      },
+      "changed": [
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "oldYaw": 0,
+          "newYaw": 2
+        }
+      ],
+      "unchangedSpatialOccupiedCells": 20509,
+      "occupiedD4InputUnchanged": true
+    },
+    {
+      "id": "r2:bakery:snow:large:03",
+      "schema": {
+        "valid": true,
+        "voxels": 25140,
+        "uniqueCells": 25140,
+        "rooms": 4
+      },
+      "changed": [],
+      "unchangedSpatialOccupiedCells": 25140,
+      "occupiedD4InputUnchanged": true
+    }
+  ],
+  "scope": "Exact changed source schema and coordinate/material/role invariance; occupied D4 predicate unchanged by yaw, no repeat historical comparisons or live acceptance."
+}

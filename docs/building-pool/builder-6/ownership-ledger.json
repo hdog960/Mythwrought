@@ -991,7 +991,7 @@
       "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
       "title": "Ferncrown Zigzag Harvest Barn",
       "status": "provisional",
-      "openWork": "S11 original schema/allocation, S12 static physical pass; protected/staged histories and acceptance pending",
+      "openWork": "S11 source schema/allocation, S12 actual static physical and frozen history pass; staged histories and final acceptance pending",
       "originalSource": {
         "ref": "f8662295a5d51478c22316575fa226d615af872b",
         "path": "src/building-pool/builder-6/session11-husbandry.mjs",
@@ -1001,6 +1001,11 @@
         "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
         "path": "docs/building-pool/builder-6/session12-husbandry-physical.json",
         "blob": "3cc79874097464b0b098774640d0a1c35ff0bd34"
+      },
+      "historyEvidence": {
+        "ref": "54f99ece08d36fadd47501091282a67874958cc3",
+        "path": "docs/building-pool/builder-6/session12-frozen-husbandry-history.json",
+        "blob": "414fe55d37946e63bb1c32da26c15c2c9da6f506"
       }
     },
     {
@@ -1575,7 +1580,7 @@
       "canonicalId": "r1:stable:desert:small:002",
       "title": "Dunebridle Bent Shelter Stable",
       "status": "provisional",
-      "openWork": "S11 original schema/allocation, S12 static physical pass; protected/staged histories and acceptance pending",
+      "openWork": "S11 source schema/allocation, S12 actual static physical and frozen history pass; staged histories and final acceptance pending",
       "originalSource": {
         "ref": "f8662295a5d51478c22316575fa226d615af872b",
         "path": "src/building-pool/builder-6/session11-husbandry.mjs",
@@ -1585,6 +1590,11 @@
         "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
         "path": "docs/building-pool/builder-6/session12-husbandry-physical.json",
         "blob": "3cc79874097464b0b098774640d0a1c35ff0bd34"
+      },
+      "historyEvidence": {
+        "ref": "54f99ece08d36fadd47501091282a67874958cc3",
+        "path": "docs/building-pool/builder-6/session12-frozen-husbandry-history.json",
+        "blob": "414fe55d37946e63bb1c32da26c15c2c9da6f506"
       }
     },
     {
@@ -1736,7 +1746,7 @@
       "canonicalId": "r2:bakery:temperate:large:05",
       "title": "Oakcrust Three-Spoke Bread Exchange",
       "status": "provisional",
-      "openWork": "S11 same-ID bearing candidate reaches zero proxy residual, exact schema and six version-specific histories; broader history, alternate-yaw semantics and final acceptance pending",
+      "openWork": "S11 zero bearing proxy residual and protected schema; S12 independent histories and counter facing candidate, broader histories, shelf polarity and final acceptance pending",
       "originalSource": {
         "path": "src/building-pool/builder-6/session04-bakeries.mjs",
         "blob": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
@@ -1766,6 +1776,14 @@
           "version": "S11 repaired bearing",
           "cells": 20509,
           "pairs": 6
+        },
+        "yawCandidate": {
+          "ref": "54f99ece08d36fadd47501091282a67874958cc3",
+          "path": "src/building-pool/builder-6/session12-counter-yaw.mjs",
+          "blob": "c1a5bfbc515132f7d9e8b9bb0b89b8706cdc7fa5",
+          "evidence": "2ee9c42eece7b15094e1125faf62582f9723f2b2",
+          "changed": 1,
+          "status": "source-facing-checked-not-promoted"
         }
       },
       "additionalHistory": {
@@ -1844,7 +1862,7 @@
       "canonicalId": "r2:bakery:snow:large:03",
       "title": "Frostgrain Lantern-Spine Bakery",
       "status": "provisional",
-      "openWork": "S11 same-ID bearing candidate reaches zero proxy residual, exact schema and six version-specific histories; broader history, alternate-yaw semantics and final acceptance pending",
+      "openWork": "S11 zero bearing proxy residual and protected schema; S12 independent histories and counter facing candidate, broader histories, shelf polarity and final acceptance pending",
       "originalSource": {
         "path": "src/building-pool/builder-6/session04-bakeries.mjs",
         "blob": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
@@ -1874,6 +1892,14 @@
           "version": "S11 repaired bearing",
           "cells": 25140,
           "pairs": 6
+        },
+        "yawCandidate": {
+          "ref": "54f99ece08d36fadd47501091282a67874958cc3",
+          "path": "src/building-pool/builder-6/session12-counter-yaw.mjs",
+          "blob": "c1a5bfbc515132f7d9e8b9bb0b89b8706cdc7fa5",
+          "evidence": "2ee9c42eece7b15094e1125faf62582f9723f2b2",
+          "changed": 0,
+          "status": "source-facing-checked-not-promoted"
         }
       },
       "additionalHistory": {
@@ -6514,7 +6540,7 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "dd192da07e1813467840d1d690ea9e445d61ab01",
+  "lastReconciled": "54f99ece08d36fadd47501091282a67874958cc3",
   "statusCounts": {
     "protected-historical": 223,
     "unreconciled": 66,
