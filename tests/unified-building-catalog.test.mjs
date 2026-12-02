@@ -222,25 +222,37 @@ for (const [name, expectedCells, expectedRooms, expectedStairs] of [
   ['redwash', 2849, 4, 0],
   ['cragwick', 5559, 5, 4],
 ]) {
-  test(`${name} binds its original trade architecture and clearance result`, async () => {
+  test(`${name} keeps the original layout and binds the tested native material repair`, async () => {
     const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
-    const [record] = (await readJson(`authored-${name}.json`)).rows;
-    const { canonicalId, version } = record;
+    const [original] = (await readJson(`authored-${name}.json`)).rows;
+    const { canonicalId } = original;
+    const record = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === canonicalId);
+    const { version } = record;
     const blueprint = await catalog.inspectBlueprint(canonicalId, version);
     assert.equal(validateTrade(blueprint).voxels, expectedCells);
     assert.equal(blueprint.rooms.length, expectedRooms);
     assert.equal(sha256(JSON.stringify(blueprint)), version);
     assert.equal(catalog.get(canonicalId).disposition, 'provisional');
     assert.equal(catalog.get(canonicalId).sourceVersion, version);
-    const [physical, historical, visual] = await Promise.all([
-      readJson(record.physicalEvidence), readJson(record.historicalComparison), readJson(record.visualEvidence),
+    assert.equal(record.predecessor.version, original.version);
+    const archived = await loadInheritedBuilding(original);
+    assert.equal(sha256(JSON.stringify(archived)), original.version);
+    const coordinates = row => row.voxels.map(cell => [cell.x, cell.y, cell.z, cell.kind]);
+    assert.deepEqual(coordinates(blueprint), coordinates(archived));
+    const [physical, historical, native, visual] = await Promise.all([
+      readJson(original.physicalEvidence), readJson(original.historicalComparison),
+      readJson(record.nativeEvidence), readJson(record.visualEvidence),
     ]);
     const clearance = physical.rows.find(row => row.canonicalId === canonicalId);
     const originality = historical.rows.find(row => row.canonicalId === canonicalId);
-    assert.equal(clearance.version, version);
+    assert.equal(clearance.version, original.version);
     assert.equal(clearance.reachedPositions, record.navigation);
     assert.equal(clearance.verifiedStairs, expectedStairs);
-    assert.equal(originality.version, version);
+    assert.equal(originality.version, original.version);
+    const replay = native.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(replay.version, version);
+    assert.deepEqual(replay.replay.rotations.map(row => row.turns), [0, 1, 2, 3]);
+    assert.ok(replay.replay.rotations.every(row => row.openPositionChecks === record.navigation));
     assert.equal(originality.comparisonCount, 335);
     assert.deepEqual(originality.violations, []);
     assert.equal(visual.version, version);
