@@ -1,0 +1,200 @@
+{
+  "scope": "Exact frozen 4B strict floor predicate, selected M1, M3 first five, D wave13 and D wave14 sibling cohorts. Original floor identical; not full 253-object historical closure or role-volume qualification.",
+  "base": "a4493560bf4d851dc37e89662a56535f85951abd",
+  "pins": {
+    "schema": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "compiler": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "masterCompiler": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "original": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+    "master": "8ef514b0384210c8e550e345c09be5f895990afa",
+    "repair": "fe668de5b7ce656fd77ff8f622ef8363cbf3e901",
+    "predicate": "3d9a1371ed73bdc7fcfd0cdddeceaf8b5327e373",
+    "wave13": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+    "m1": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "school": "ea652d538a7f22e4ba23d4b5563c260e093018c5"
+  },
+  "target": "r4:arcane-academy:enchanted-forest:large:03",
+  "targetFloor": 10264,
+  "comparisons": [
+    {
+      "id": "r4:arcane-academy:temperate:small:02",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 2613,
+      "maxIoU": 0.23912625096227869,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:temperate:large:01",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 8144,
+      "maxIoU": 0.7149245388485187,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:desert:small:02",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 2653,
+      "maxIoU": 0.23773476427750095,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:desert:large:03",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 10159,
+      "maxIoU": 0.7766855154414963,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:snow:small:02",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 3004,
+      "maxIoU": 0.260497814934448,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:enchanted-forest:small:02",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 3299,
+      "maxIoU": 0.30163147792706335,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:mountain:medium:03",
+      "source": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "floor": 5942,
+      "maxIoU": 0.5381548974943052,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:temperate:large:04",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 10888,
+      "maxIoU": 0.8032395566922421,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:desert:medium:04",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 8117,
+      "maxIoU": 0.7221961960086198,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:snow:small:04",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 4155,
+      "maxIoU": 0.36841605770143304,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:temperate:medium:03",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 8453,
+      "maxIoU": 0.7255462339817461,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:desert:large:03",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 12161,
+      "maxIoU": 0.7888481174218251,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:small:03",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 4633,
+      "maxIoU": 0.4036558937152549,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:snow:large:03",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 12241,
+      "maxIoU": 0.7745623718656364,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:enchanted-forest:medium:02",
+      "source": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "floor": 8505,
+      "maxIoU": 0.7266789328426863,
+      "pass": true
+    },
+    {
+      "id": "r4:healers-house:temperate:small:01",
+      "source": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "floor": 232,
+      "maxIoU": 0.02260327357755261,
+      "pass": true
+    },
+    {
+      "id": "r4:library:snow:medium:01",
+      "source": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "floor": 288,
+      "maxIoU": 0.028059236165237724,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:desert:small:01",
+      "source": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "floor": 324,
+      "maxIoU": 0.03156664068589244,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:medium:01",
+      "source": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "floor": 306,
+      "maxIoU": 0.02981293842556508,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:mountain:large:01",
+      "source": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "floor": 504,
+      "maxIoU": 0.049103663289166016,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:temperate:medium:01",
+      "source": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+      "floor": 789,
+      "maxIoU": 0.07540377505351235,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:desert:large:01",
+      "source": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+      "floor": 1858,
+      "maxIoU": 0.1670357177240782,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:snow:small:01",
+      "source": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+      "floor": 568,
+      "maxIoU": 0.05533904910366329,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:enchanted-forest:large:01",
+      "source": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+      "floor": 1623,
+      "maxIoU": 0.1398024738709368,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:mountain:medium:01",
+      "source": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+      "floor": 878,
+      "maxIoU": 0.08111779545895595,
+      "pass": true
+    }
+  ],
+  "passes": 25,
+  "failures": [],
+  "transformations": 200,
+  "maxIoU": 0.8032395566922421,
+  "fullHistoricalClosure": false
+}
