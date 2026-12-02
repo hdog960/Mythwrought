@@ -1,0 +1,264 @@
+{
+  "parent": "6118ad127c40f19169611a7e6da5d81b19f4518e",
+  "priorLedger": "931d5d6a42ccaf59abdb7d069b5b6c9fe27bc10d",
+  "sourceRef": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+  "sourceBlobs": {
+    "src/building-pool/roadmap-4a/schema.mjs": "475a1b07edb2381eb98dd89b5229c0ca9bba5afc",
+    "src/building-pool/roadmap-4a/m1-blueprints.mjs": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+    "src/building-pool/roadmap-4a/m2-blueprints.mjs": "bb3a641ea75beaa1a01bb19def41eceda7b6b3e1",
+    "src/building-pool/roadmap-4a/m2-tranche.mjs": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+    "src/building-pool/roadmap-4a/a2-original-state-knowledge.mjs": "9f0e648b648d586ecf2c49c1cf04dd73802676a8",
+    "src/building-pool/roadmap-4a/a2-wave2-state-knowledge.mjs": "36032f13b5581e8b9de3408e6aaf5307366b8b4f",
+    "src/building-pool/roadmap-4a/a2-wave3-state-knowledge.mjs": "b2b3c508b75177d4bf56e10129fa197084799bb2",
+    "src/building-pool/roadmap-4a/a2-wave4-state-knowledge.mjs": "446f95df9b72a58405c45fa05c6cda56fd7051b7",
+    "src/building-pool/roadmap-4a/a2-wave5-state-knowledge.mjs": "d3d155cd02ef0f596b93b6e8be5f75082fad18f1",
+    "src/building-pool/roadmap-4a/a2-wave6-state-knowledge.mjs": "9eefa91affdec8cdf8bf497809281b44e14282b5",
+    "src/building-pool/roadmap-4a/a2-wave7-state-knowledge.mjs": "de704022df8662b399b500f55f80a556c947cb67"
+  },
+  "scans": [
+    {
+      "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+      "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+      "hits": [
+        "r4:castle-palace:temperate:large:01",
+        "r4:castle-palace:desert:medium:01",
+        "r4:civic-hall:temperate:large:01",
+        "r4:civic-hall:snow:small:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-blueprints.mjs",
+      "blob": "bb3a641ea75beaa1a01bb19def41eceda7b6b3e1",
+      "hits": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+      "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+      "hits": [
+        "r4:civic-hall:desert:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-original-state-knowledge.mjs",
+      "blob": "9f0e648b648d586ecf2c49c1cf04dd73802676a8",
+      "hits": [
+        "r4:embassy:mountain:small:03",
+        "r4:observatory:snow:large:03"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-wave2-state-knowledge.mjs",
+      "blob": "36032f13b5581e8b9de3408e6aaf5307366b8b4f",
+      "hits": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-wave3-state-knowledge.mjs",
+      "blob": "b2b3c508b75177d4bf56e10129fa197084799bb2",
+      "hits": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-wave4-state-knowledge.mjs",
+      "blob": "446f95df9b72a58405c45fa05c6cda56fd7051b7",
+      "hits": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-wave5-state-knowledge.mjs",
+      "blob": "d3d155cd02ef0f596b93b6e8be5f75082fad18f1",
+      "hits": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-wave6-state-knowledge.mjs",
+      "blob": "9eefa91affdec8cdf8bf497809281b44e14282b5",
+      "hits": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/a2-wave7-state-knowledge.mjs",
+      "blob": "de704022df8662b399b500f55f80a556c947cb67",
+      "hits": []
+    }
+  ],
+  "updates": [
+    {
+      "id": "r4:castle-palace:temperate:large:01",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
+      "cells": 9288,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "dependencies",
+        "cells",
+        "openings",
+        "navigation",
+        "spaces",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:castle-palace:desert:medium:01",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
+      "cells": 3761,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "dependencies",
+        "cells",
+        "openings",
+        "navigation",
+        "spaces",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:temperate:large:01",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
+      "cells": 4692,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "dependencies",
+        "cells",
+        "openings",
+        "navigation",
+        "spaces",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:snow:small:01",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+        "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+      },
+      "cells": 447,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "dependencies",
+        "cells",
+        "openings",
+        "navigation",
+        "spaces",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:civic-hall:desert:small:02",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+        "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658"
+      },
+      "cells": 1314,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:embassy:mountain:small:03",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/a2-original-state-knowledge.mjs",
+        "blob": "9f0e648b648d586ecf2c49c1cf04dd73802676a8"
+      },
+      "cells": 7992,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    },
+    {
+      "id": "r4:observatory:snow:large:03",
+      "title": null,
+      "source": {
+        "ref": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+        "path": "src/building-pool/roadmap-4a/a2-original-state-knowledge.mjs",
+        "blob": "9f0e648b648d586ecf2c49c1cf04dd73802676a8"
+      },
+      "cells": 17769,
+      "fields": [
+        "schema",
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "bounds",
+        "cells",
+        "navigation",
+        "spaces",
+        "openings",
+        "dependencies",
+        "architecturalNotes"
+      ]
+    }
+  ],
+  "counts": {
+    "protected-historical": 240,
+    "unreconciled": 49,
+    "provisional": 88,
+    "protected-reservation": 7
+  },
+  "scope": "Actual protected 4A source constructors and schema; no effective promotion"
+}
