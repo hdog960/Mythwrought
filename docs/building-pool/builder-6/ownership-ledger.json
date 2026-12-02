@@ -6370,11 +6370,17 @@
       "canonicalId": "r4:magical-research-institute:temperate:large:01",
       "title": "Cedarfall Argent Orrery Research Keep",
       "status": "protected-historical",
-      "openWork": "S13 exact original institutional source declaration; separate effective aperture lineage not credited",
+      "openWork": "S14 exact original/Master aperture lineage; final physical acceptance pending",
       "originalSource": {
         "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
         "path": "src/building-pool/roadmap-d/d1-original-institutions-wave4.mjs",
         "blob": "0cd275b7700813bbf8d2f676d9d55b850899f2f5"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session18-wave4-aperture-repairs.mjs",
+        "blob": "13f248455a6f3605f8f2987721eea914567625b3",
+        "scope": "exact Master aperture repair candidate; no final promotion"
       }
     },
     {
@@ -6427,10 +6433,21 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r4:magical-research-institute:mountain:medium:02",
+      "title": "Basaltreach Aether Cartography Station",
+      "status": "protected-historical",
+      "openWork": "S14 exact original/Master aperture lineage; final physical acceptance pending",
+      "originalSource": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-d/d1-original-institutions-wave6.mjs",
+        "blob": "b30b72fcf3dcf7457246acee087a661defab60c7"
+      },
+      "effectiveSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session22-wave6-aperture-repairs.mjs",
+        "blob": "94f4ee47debc1a95f65b63e281068cde178b91be",
+        "scope": "exact Master aperture repair candidate; no final promotion"
+      }
     },
     {
       "lane": "roadmap-4b",
@@ -6565,10 +6582,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "2d18b574a234ffe7f36c002374534c6ae9b78a05",
+  "lastReconciled": "4b470661f003f125cf2763de0225f47ba1355f3a",
   "statusCounts": {
-    "protected-historical": 228,
-    "unreconciled": 61,
+    "protected-historical": 229,
+    "unreconciled": 60,
     "provisional": 88,
     "protected-reservation": 7
   }
