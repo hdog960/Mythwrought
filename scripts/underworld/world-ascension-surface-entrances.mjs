@@ -8,6 +8,7 @@ import { compileGalleryConstructionFootprint } from '../../src/living-underworld
 import { actualGallerySectionCosts } from '../../src/living-underworld/gallery-streaming-working-set.mjs';
 import { auditProposedSurfaceConnection } from '../../src/living-underworld/physical-connectivity-audit.mjs';
 import { GALLERY_CONSTRUCTION_LIMITS as limits } from '../../src/living-underworld/physical-gallery-construction.mjs';
+import { entranceRoute, surveyUnderworldEntrance } from '../../src/living-underworld/ordinary-surface-entrance.mjs';
 import { auditProtectedEntranceEnvelope, isCandidateGeologyMaterial } from '../../src/living-underworld/protected-entrance-envelope.mjs';
 import { auditProtectedSubsurfaceStairs } from '../../src/living-underworld/protected-subsurface-stairs.mjs';
 import { planUnderworldSurfaceEntrance } from '../../src/living-underworld/surface-entrance-proposal.mjs';
@@ -39,9 +40,11 @@ const biomeAt = (x, z, seed) => v6BiomeAt(x, z, seed)?.name ?? 'plains';
 const coordinates = key => key.split(',').map(Number);
 const output = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-surface-entrances');
 const rows = [];
+const discover = process.argv.includes('--discover');
+const surveySites = discover ? [...sites, { biome: 'snow', seed: 10301, region: [0, 0], unfiltered: true }] : sites;
 
-for (const site of sites) {
-  const { biome, seed, region, choices: [searchStart, radialVariant, lateralVariant] } = site;
+for (const site of surveySites) {
+  const { biome, seed, region } = site;
   const original = new P.FourRegionWorld(seed, P.fourRegionProfile(seed, VEILREACH_GENERATOR)), legacy = new V.VoxelWorld(seed);
   const before = JSON.stringify(original.save());
   const naturalAt = (...point) => original.get(...point);
@@ -51,6 +54,46 @@ for (const site of sites) {
     editedAt: (...point) => original.edits.has(point.join(',')),
     protectedAt: (x, y, z) => legacy.naturalAndLandmarkBlock(x, y, z) !== V.baseBlock(x, y, z, seed)
   };
+  if (discover) {
+    const options = { source, sourceId: release, requiredBiome: site.unfiltered ? null : biome, biomeAt,
+      controller: { collides: V.collides, stepPlayer },
+      getPack2State: (...point) => original.environmentWaterState(...point) };
+    function scan(limit) {
+      let cursor = null, result, probes = 0;
+      do {
+        result = surveyUnderworldEntrance(seed, ...region, { ...options, cursor, limit });
+        assert.ok(result.probes <= limit);
+        probes += result.probes;
+        cursor = result.cursor;
+      } while (cursor);
+      return { ...result, probes };
+    }
+    const first = scan(8), second = scan(3);
+    assert.deepEqual(second, first);
+    assert.equal(first.state, 'admitted', biome);
+    assert.equal(first.plan.proposal.biome, biome);
+    assert.ok(first.plan.forward.ok && first.plan.reverse.ok && first.plan.openings.size > 0);
+    if (site.unfiltered) {
+      const { cursor } = surveyUnderworldEntrance(seed, ...region, { ...options, limit: 1 });
+      assert.ok(cursor);
+      assert.throws(() => surveyUnderworldEntrance(seed, ...region, { ...options, cursor, sourceId: release + '-changed' }),
+        /Stale Underworld entrance cursor/);
+    }
+    assert.equal(JSON.stringify(original.save()), before);
+    const byOwner = new Map(first.plan.costs.map(row => [row.key, row.faces]));
+    const windows = first.plan.route.map(({ x, feet, z }) => {
+      const player = { x: x + .5, feet, z: z + .5 };
+      const owners = projection.owners(player, entranceOpeningNearby(first.plan.openings, player.x, player.z));
+      assert.ok(owners.length <= projection.limit && projection.bodyAndFloor(player).every(key => owners.includes(key)));
+      return { owners: owners.length, faces: owners.reduce((sum, key) => sum + (byOwner.get(key) ?? 0), 0) };
+    });
+    rows.push({ biome, seed, region, proposals: first.probes, mouth: first.plan.proposal.mouth,
+      stations: first.plan.route.length, cuts: first.plan.cuts.size, openings: first.plan.openings.size,
+      maximumOwners: Math.max(...windows.map(row => row.owners)), maxFaces: Math.max(...windows.map(row => row.faces)),
+      originalSaveByteExact: true });
+    continue;
+  }
+  const [searchStart, radialVariant, lateralVariant] = site.choices;
   const proposal = planUnderworldSurfaceEntrance(seed, ...region, {
     surfaceHeightAt(x, z) {
       for (let y = 19; y >= -3; y--) {
@@ -125,17 +168,3 @@ await mkdir(output, { recursive: true });
 const report = { release, depthPlannerSha256, rows };
 await writeFile(resolve(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));
-
-function entranceRoute(proposal) {
-  const route = [];
-  for (const { a, b } of proposal.segments) {
-    const distance = Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z));
-    for (let index = 0; index <= distance; index++) {
-      const t = index / distance;
-      const x = Math.round(a.x + (b.x - a.x) * t), z = Math.round(a.z + (b.z - a.z) * t);
-      if (route.at(-1)?.x === x && route.at(-1)?.z === z) continue;
-      route.push({ x, z, feet: Math.round(a.y + (b.y - a.y) * t) });
-    }
-  }
-  return route;
-}
