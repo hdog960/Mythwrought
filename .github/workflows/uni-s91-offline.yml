@@ -1,0 +1,37 @@
+name: UNI S91 offline branch and return local scene recovery
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s91-offline.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '8540637a96455919916bc54a32531982a2790ffb'
+          path: aw-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          test "$(git -C aw-source rev-parse HEAD)" = "8540637a96455919916bc54a32531982a2790ffb"
+          npm install --no-save --no-audit --no-fund es-module-lexer@1.7.0 playwright@1.58.2
+          npx playwright install chromium
+          node --check tests/uni-s91-isolated-worker.js
+          node scripts/ci/uni-s91-offline-package.mjs
+      - run: |
+          python3 -m http.server 4173 >/tmp/uni-s91-offline.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/uni-s91-isolated/index.html >/dev/null && break; sleep 1; done
+          node tests/age-of-unification-s91-offline-runner.mjs
