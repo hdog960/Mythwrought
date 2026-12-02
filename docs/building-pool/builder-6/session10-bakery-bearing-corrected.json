@@ -1,0 +1,479 @@
+{
+  "parent": "a870974ccd7b80a3d400a401da5b8488260ab2d0",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session04-bakeries.mjs": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2"
+  },
+  "doorEvidence": "9c948a9050c8ca7aa615971fcc918f90eed73799",
+  "previousAttempt": "063048269895c0bc3707109c3520757734e39f53",
+  "execution": "Actual Pack4/5 transformed V8 new pier comparisons only; corrected two-high source walk predicate excludes overhead lintels, four-high pier clearance; 24 max new piers each.",
+  "results": [
+    {
+      "id": "r2:bakery:temperate:large:05",
+      "before": {
+        "positions": 4377,
+        "reachable": 4377,
+        "over5": 655,
+        "max": 10
+      },
+      "after": {
+        "positions": 4377,
+        "reachable": 4377,
+        "over5": 58,
+        "max": 6
+      },
+      "piers": [
+        {
+          "x": 45,
+          "z": 20,
+          "previousDistance": 10,
+          "residualBefore": 655,
+          "residualAfter": 597
+        },
+        {
+          "x": 49,
+          "z": 56,
+          "previousDistance": 10,
+          "residualBefore": 597,
+          "residualAfter": 541
+        },
+        {
+          "x": 49,
+          "z": 15,
+          "previousDistance": 9,
+          "residualBefore": 541,
+          "residualAfter": 502
+        },
+        {
+          "x": 55,
+          "z": 53,
+          "previousDistance": 9,
+          "residualBefore": 502,
+          "residualAfter": 459
+        },
+        {
+          "x": 56,
+          "z": 17,
+          "previousDistance": 9,
+          "residualBefore": 459,
+          "residualAfter": 421
+        },
+        {
+          "x": 33,
+          "z": 53,
+          "previousDistance": 8,
+          "residualBefore": 421,
+          "residualAfter": 385
+        },
+        {
+          "x": 42,
+          "z": 91,
+          "previousDistance": 8,
+          "residualBefore": 385,
+          "residualAfter": 356
+        },
+        {
+          "x": 47,
+          "z": 26,
+          "previousDistance": 8,
+          "residualBefore": 356,
+          "residualAfter": 322
+        },
+        {
+          "x": 63,
+          "z": 91,
+          "previousDistance": 8,
+          "residualBefore": 322,
+          "residualAfter": 291
+        },
+        {
+          "x": 67,
+          "z": 52,
+          "previousDistance": 8,
+          "residualBefore": 291,
+          "residualAfter": 264
+        },
+        {
+          "x": 94,
+          "z": 46,
+          "previousDistance": 8,
+          "residualBefore": 264,
+          "residualAfter": 235
+        },
+        {
+          "x": 94,
+          "z": 67,
+          "previousDistance": 8,
+          "residualBefore": 235,
+          "residualAfter": 210
+        },
+        {
+          "x": 32,
+          "z": 91,
+          "previousDistance": 7,
+          "residualBefore": 210,
+          "residualAfter": 192
+        },
+        {
+          "x": 35,
+          "z": 58,
+          "previousDistance": 7,
+          "residualBefore": 192,
+          "residualAfter": 174
+        },
+        {
+          "x": 44,
+          "z": 58,
+          "previousDistance": 7,
+          "residualBefore": 174,
+          "residualAfter": 164
+        },
+        {
+          "x": 45,
+          "z": 51,
+          "previousDistance": 7,
+          "residualBefore": 164,
+          "residualAfter": 147
+        },
+        {
+          "x": 49,
+          "z": 76,
+          "previousDistance": 7,
+          "residualBefore": 147,
+          "residualAfter": 128
+        },
+        {
+          "x": 55,
+          "z": 91,
+          "previousDistance": 7,
+          "residualBefore": 128,
+          "residualAfter": 113
+        },
+        {
+          "x": 56,
+          "z": 27,
+          "previousDistance": 7,
+          "residualBefore": 113,
+          "residualAfter": 96
+        },
+        {
+          "x": 57,
+          "z": 58,
+          "previousDistance": 7,
+          "residualBefore": 96,
+          "residualAfter": 80
+        },
+        {
+          "x": 66,
+          "z": 58,
+          "previousDistance": 7,
+          "residualBefore": 80,
+          "residualAfter": 68
+        },
+        {
+          "x": 18,
+          "z": 54,
+          "previousDistance": 6,
+          "residualBefore": 68,
+          "residualAfter": 67
+        },
+        {
+          "x": 36,
+          "z": 50,
+          "previousDistance": 6,
+          "residualBefore": 67,
+          "residualAfter": 60
+        },
+        {
+          "x": 37,
+          "z": 90,
+          "previousDistance": 6,
+          "residualBefore": 60,
+          "residualAfter": 58
+        }
+      ],
+      "addedCells": 96,
+      "checks": 22584,
+      "sourceWalkBefore": 3659,
+      "sourceWalkAfter": 3635,
+      "baseTargets": [
+        {
+          "name": "North bread exchange",
+          "at": [
+            51,
+            21
+          ],
+          "reachable": true
+        },
+        {
+          "name": "Crosswise dough hall",
+          "at": [
+            51,
+            56
+          ],
+          "reachable": true
+        },
+        {
+          "name": "Narrow west oven gallery",
+          "at": [
+            8,
+            52
+          ],
+          "reachable": true
+        },
+        {
+          "name": "East hearth gallery",
+          "at": [
+            94,
+            60
+          ],
+          "reachable": true
+        },
+        {
+          "name": "Southern flour depot",
+          "at": [
+            50,
+            90
+          ],
+          "reachable": true
+        }
+      ],
+      "allTargetsPreserved": true
+    },
+    {
+      "id": "r2:bakery:snow:large:03",
+      "before": {
+        "positions": 5521,
+        "reachable": 5521,
+        "over5": 1692,
+        "max": 13
+      },
+      "after": {
+        "positions": 5521,
+        "reachable": 5521,
+        "over5": 579,
+        "max": 8
+      },
+      "piers": [
+        {
+          "x": 61,
+          "z": 63,
+          "previousDistance": 13,
+          "residualBefore": 1692,
+          "residualAfter": 1631
+        },
+        {
+          "x": 83,
+          "z": 63,
+          "previousDistance": 13,
+          "residualBefore": 1631,
+          "residualAfter": 1570
+        },
+        {
+          "x": 23,
+          "z": 20,
+          "previousDistance": 12,
+          "residualBefore": 1570,
+          "residualAfter": 1509
+        },
+        {
+          "x": 77,
+          "z": 27,
+          "previousDistance": 12,
+          "residualBefore": 1509,
+          "residualAfter": 1448
+        },
+        {
+          "x": 22,
+          "z": 44,
+          "previousDistance": 11,
+          "residualBefore": 1448,
+          "residualAfter": 1387
+        },
+        {
+          "x": 64,
+          "z": 27,
+          "previousDistance": 11,
+          "residualBefore": 1387,
+          "residualAfter": 1326
+        },
+        {
+          "x": 65,
+          "z": 56,
+          "previousDistance": 11,
+          "residualBefore": 1326,
+          "residualAfter": 1265
+        },
+        {
+          "x": 79,
+          "z": 18,
+          "previousDistance": 11,
+          "residualBefore": 1265,
+          "residualAfter": 1204
+        },
+        {
+          "x": 63,
+          "z": 16,
+          "previousDistance": 10,
+          "residualBefore": 1204,
+          "residualAfter": 1147
+        },
+        {
+          "x": 68,
+          "z": 66,
+          "previousDistance": 10,
+          "residualBefore": 1147,
+          "residualAfter": 1091
+        },
+        {
+          "x": 78,
+          "z": 55,
+          "previousDistance": 10,
+          "residualBefore": 1091,
+          "residualAfter": 1037
+        },
+        {
+          "x": 21,
+          "z": 27,
+          "previousDistance": 9,
+          "residualBefore": 1037,
+          "residualAfter": 992
+        },
+        {
+          "x": 57,
+          "z": 54,
+          "previousDistance": 9,
+          "residualBefore": 992,
+          "residualAfter": 948
+        },
+        {
+          "x": 71,
+          "z": 30,
+          "previousDistance": 9,
+          "residualBefore": 948,
+          "residualAfter": 907
+        },
+        {
+          "x": 76,
+          "z": 67,
+          "previousDistance": 9,
+          "residualBefore": 907,
+          "residualAfter": 858
+        },
+        {
+          "x": 86,
+          "z": 54,
+          "previousDistance": 9,
+          "residualBefore": 858,
+          "residualAfter": 806
+        },
+        {
+          "x": 19,
+          "z": 58,
+          "previousDistance": 8,
+          "residualBefore": 806,
+          "residualAfter": 781
+        },
+        {
+          "x": 24,
+          "z": 61,
+          "previousDistance": 8,
+          "residualBefore": 781,
+          "residualAfter": 753
+        },
+        {
+          "x": 26,
+          "z": 39,
+          "previousDistance": 8,
+          "residualBefore": 753,
+          "residualAfter": 720
+        },
+        {
+          "x": 26,
+          "z": 48,
+          "previousDistance": 8,
+          "residualBefore": 720,
+          "residualAfter": 688
+        },
+        {
+          "x": 27,
+          "z": 16,
+          "previousDistance": 8,
+          "residualBefore": 688,
+          "residualAfter": 665
+        },
+        {
+          "x": 27,
+          "z": 24,
+          "previousDistance": 8,
+          "residualBefore": 665,
+          "residualAfter": 633
+        },
+        {
+          "x": 57,
+          "z": 67,
+          "previousDistance": 8,
+          "residualBefore": 633,
+          "residualAfter": 605
+        },
+        {
+          "x": 60,
+          "z": 23,
+          "previousDistance": 8,
+          "residualBefore": 605,
+          "residualAfter": 579
+        }
+      ],
+      "addedCells": 96,
+      "checks": 22200,
+      "sourceWalkBefore": 4824,
+      "sourceWalkAfter": 4800,
+      "baseTargets": [
+        {
+          "name": "Long western lantern arcade",
+          "at": [
+            24,
+            26
+          ],
+          "reachable": true
+        },
+        {
+          "name": "North dough workshop",
+          "at": [
+            72,
+            27
+          ],
+          "reachable": true
+        },
+        {
+          "name": "East enclosed twin hearths",
+          "at": [
+            73,
+            65
+          ],
+          "reachable": true
+        },
+        {
+          "name": "South winter grain reserve",
+          "at": [
+            32,
+            92
+          ],
+          "reachable": true
+        }
+      ],
+      "allTargetsPreserved": true
+    }
+  ],
+  "scope": "Bounded candidate only, original default yaw; physical fixture, door endpoints/sweep collision clearance and all source target reach preserved; no load, weather, native or final acceptance."
+}
