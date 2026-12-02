@@ -12,7 +12,7 @@ const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/jav
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export async function walkReleasedInterlayer({ root, planner, output, seed, cuts, route, costs, limits, ownerLimit,
-  viewNames = ['lower-approach', 'upper-stair', 'lower-return'] }) {
+  viewNames = ['lower-approach', 'upper-stair', 'lower-return'], entranceOpenings = null }) {
   root = resolve(root);
   const original = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
   const entry = '  function loadWorld(seed){', observation = '      m5ObservedPose(){';
@@ -20,7 +20,11 @@ export async function walkReleasedInterlayer({ root, planner, output, seed, cuts
   const desired = '      const desired=planHeightStream(world,player,legacy);';
   for (const hook of [entry, observation, center, stream, desired]) assert.equal(original.split(hook).length, 2, hook);
   const bytes = JSON.stringify([...cuts]);
-  const code = `import { fourRegionProfile as interlayerProfile } from './manual-biomes/profile-world.mjs';
+  const openingSource = entranceOpenings ? await readFile(new URL('./surface-entrance-residency.mjs', import.meta.url), 'utf8') : null;
+  const openingHook = 'const nearShaft=player.feet<3&&surfaceOpeningNearby(world,player.x,player.z);';
+  if (entranceOpenings) assert.equal(original.split(openingHook).length, 2, openingHook);
+  const openingData = entranceOpenings ? JSON.stringify([...entranceOpenings]) : null;
+  let code = `import { fourRegionProfile as interlayerProfile } from './manual-biomes/profile-world.mjs';
 import { limitCompositionDepthWindow } from '/__interlayer/depth.mjs';
 const interlayerCuts = new Set(await (await fetch('/__interlayer/cuts.json')).json());
 const interlayerFixture = new URLSearchParams(location.search).has('interlayer-walk');
@@ -50,6 +54,12 @@ const interlayerFixture = new URLSearchParams(location.search).has('interlayer-w
         return {active:[...chunks.keys()],wanted:[...wanted],required:[floor,...body],pending:pending.size};
       },
 ` + observation);
+  if (entranceOpenings) {
+    code = `import { entranceOpeningNearby } from '/__interlayer/entrance-residency.mjs';
+const interlayerOpenings = new Set(${openingData});
+` + code.replace(openingHook, `const nearShaft=player.feet<3&&(surfaceOpeningNearby(world,player.x,player.z)||
+      developerWorldFixtures&&interlayerFixture&&entranceOpeningNearby(interlayerOpenings,player.x,player.z));`);
+  }
 
   const server = createServer(async (req, res) => {
     try {
@@ -57,7 +67,8 @@ const interlayerFixture = new URLSearchParams(location.search).has('interlayer-w
       const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
       assert.ok(file.startsWith(root + sep));
       const body = path === '/src/main.mjs' ? code : path === '/__interlayer/depth.mjs' ? planner :
-        path === '/__interlayer/cuts.json' ? bytes : await readFile(file);
+        path === '/__interlayer/cuts.json' ? bytes : path === '/__interlayer/entrance-residency.mjs' && openingSource ?
+          openingSource : await readFile(file);
       res.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
       res.end(body);
     } catch { res.writeHead(404); res.end(); }
@@ -149,6 +160,7 @@ const interlayerFixture = new URLSearchParams(location.search).has('interlayer-w
     await capture(viewNames[2], first, route[2]);
     assert.deepEqual(errors, []);
     return { seed, stations: route.length, first, last, ascent, descent, views, diagnostics: [...diagnostics],
+      ...(openingSource ? { openingSourceSha256: sha(openingSource), approvedOpeningsSha256: sha(openingData) } : {}),
       originalSha256: sha(original), projectedCutsSha256: sha(bytes), chromium: browser.version() };
   } finally {
     await browser?.close();
