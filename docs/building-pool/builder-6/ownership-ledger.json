@@ -1383,10 +1383,16 @@
       "biome": "temperate",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:harbor-office:temperate:small:003",
+      "title": "Alderwake Offset Quay Office",
+      "status": "provisional",
+      "openWork": "S16 newly authored source; physical, historical, native/browser, structural, terrain, weather and creator acceptance pending",
+      "originalSource": {
+        "ref": "6856a6593f6d9ae968dca3c184291a2103e7beef",
+        "path": "src/building-pool/builder-6/session16-harbor-offices.mjs",
+        "blob": "89d14d58383e4223e7316e2630a80802053d1f1f"
+      },
+      "reservation": 7334289267
     },
     {
       "lane": "roadmap-1b",
@@ -1448,10 +1454,16 @@
       "biome": "snow",
       "size": "large",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:harbor-office:snow:large:003",
+      "title": "Frostquay Seven-Hall Dispatch House",
+      "status": "provisional",
+      "openWork": "S16 newly authored source; physical, historical, native/browser, structural, terrain, weather and creator acceptance pending",
+      "originalSource": {
+        "ref": "6856a6593f6d9ae968dca3c184291a2103e7beef",
+        "path": "src/building-pool/builder-6/session16-harbor-offices.mjs",
+        "blob": "89d14d58383e4223e7316e2630a80802053d1f1f"
+      },
+      "reservation": 7334289267
     },
     {
       "lane": "roadmap-1b",
@@ -6798,11 +6810,11 @@
       }
     }
   ],
-  "lastReconciled": "10d6e2008e8a9c07ee30cbe10da83a2c67dde15d",
+  "lastReconciled": "6856a6593f6d9ae968dca3c184291a2103e7beef",
   "statusCounts": {
     "protected-historical": 259,
-    "unreconciled": 26,
-    "provisional": 92,
+    "unreconciled": 24,
+    "provisional": 94,
     "protected-reservation": 7
   }
 }
