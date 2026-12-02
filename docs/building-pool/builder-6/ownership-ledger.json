@@ -881,10 +881,16 @@
       "biome": "snow",
       "size": "large",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:bathhouse:snow:large:003",
+      "title": "Rimevault Seven-Chamber Bathhouse",
+      "status": "provisional",
+      "openWork": "S14 newly authored source; physical, historical, native/browser, structural, terrain, weather and creator acceptance pending",
+      "originalSource": {
+        "ref": "dd358f5eb10d5e4923049a36372b6e8395377776",
+        "path": "src/building-pool/builder-6/session14-bathhouses.mjs",
+        "blob": "90c4ce06885e225534098ea5fbce199ecdbdb300"
+      },
+      "reservation": 7333368773
     },
     {
       "lane": "roadmap-1b",
@@ -892,10 +898,16 @@
       "biome": "enchanted-forest",
       "size": "medium",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:bathhouse:enchanted-forest:medium:003",
+      "title": "Moonwillow Bent-Court Bathhouse",
+      "status": "provisional",
+      "openWork": "S14 newly authored source; physical, historical, native/browser, structural, terrain, weather and creator acceptance pending",
+      "originalSource": {
+        "ref": "dd358f5eb10d5e4923049a36372b6e8395377776",
+        "path": "src/building-pool/builder-6/session14-bathhouses.mjs",
+        "blob": "90c4ce06885e225534098ea5fbce199ecdbdb300"
+      },
+      "reservation": 7333368773
     },
     {
       "lane": "roadmap-1b",
@@ -6679,11 +6691,11 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "159292578641db07b774fe3d3e4645f88704f14e",
+  "lastReconciled": "dd358f5eb10d5e4923049a36372b6e8395377776",
   "statusCounts": {
     "protected-historical": 246,
-    "unreconciled": 43,
-    "provisional": 88,
+    "unreconciled": 41,
+    "provisional": 90,
     "protected-reservation": 7
   }
 }
