@@ -11,6 +11,7 @@ let assertions=0,attempts=0,sourceReads=0,authoredReads=0,volumeReads=0,routeChe
 const eq=(a,b)=>{assertions++;assert.deepEqual(a,b);},key=(x,y,z)=>[x,y,z].join(','),sha=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex'),known=new Set(SYMBOLS),solid=new Set(CANDIDATE_MATERIALS.filter(v=>v.solid).map(v=>v.id)),catalog=new Map(catalog21().map(r=>[r.id,r])),found=new Map(),air='aw:air';
 const seed=9901,w=createComposedWorld(createAetherwildsProvider({worldSeed:seed,isolatedCandidate:true}),{expandedMorphology:true});
 const read=(x,y,z)=>{sourceReads++;return w.cell(x,y,z);},mix=v=>{v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return(v^(v>>>16))>>>0;};
+const ar=w.arrival();
 const remaining=[[0,'dungeon-entry'],[0,'crypt'],[1,'crypt'],[2,'crypt'],[3,'dungeon-entry'],[3,'crypt'],[4,'crypt']];
 const centers=BIOMES.map(()=>[]),screen={anchor:0,roofFloor:0,protected:0,route:0,planner:0},cohorts=[];
 for(let j=-72;j<=72;j++)for(let i=-72;i<=72;i++){const x=i*64+32,z=j*64+32,b=BIOMES.indexOf(w.surface(x,z).biome);if(b>=0)centers[b].push({i,j,x,z,rank:mix(seed^Math.imul(i,0x5bd1e995)^Math.imul(j,0x27d4eb2d))});}
@@ -30,9 +31,10 @@ for(const [b,kind] of remaining){
     let safe=true;
     for(let zz=F;zz<=B&&safe;zz++)for(let xx=L;xx<=R;xx++){const s=w.surface(xx,zz);if(s.biome!==BIOMES[b]||s.height<top+7||!solid.has(read(xx,top,zz))||!solid.has(read(xx,base,zz))){safe=false;break;}}
     if(!safe){screen.roofFloor++;continue;}screened++;
-    const ar=w.arrival();if(Math.floor(ar.x)+8>=L&&Math.floor(ar.x)-8<=R&&Math.floor(ar.z)+8>=F&&Math.floor(ar.z)-8<=B){screen.protected++;continue;}
+    if(Math.floor(ar.x)+8>=L&&Math.floor(ar.x)-8<=R&&Math.floor(ar.z)+8>=F&&Math.floor(ar.z)-8<=B){screen.protected++;continue;}
     if(localAttempts>=128)break search;localAttempts++;attempts++;
     const p=planUnderground24(w,x,y,z,{experimental:true,kind});if(!p){screen.planner++;continue;}
+    {
    const o=undergroundOverlay24(w,p,{experimental:true}),a=kind==='crypt'?catalog.get(p.building):roomCatalog19(b).find(v=>v.id===p.building);eq(!!a,true);
    eq(p.biome,BIOMES[b]);eq(p.kind,kind);eq(o.changes.length,p.changes);eq(p.changes,p.carved+p.lined);eq(p.volume<=24000,true);
    const {L,R,F,B,minY,maxY}=p.bounds,{x:xx,y:cy,z:cz}=p.center,mat=allocation17()[b].ids.at(-1),map=new Map(o.changes.map(v=>[key(v.x,v.y,v.z),v]));eq(map.size,p.changes);
@@ -48,6 +50,7 @@ for(const [b,kind] of remaining){
    for(const [x,y,z] of [[L-1,minY,F],[R+1,maxY,B],[L,minY-1,F],[R,maxY+1,B],[L,minY,F-1],[R,maxY,B+1]]){eq(o.cell(x,y,z),read(x,y,z));exteriorChecks++;}
    assert.throws(()=>undergroundOverlay24(w,{...p},{experimental:true}));assertions++;eq(planUnderground24(o,x,y,z,{experimental:true,kind}),null);
    carved+=p.carved;lined+=p.lined;found.set(k,{biome:p.biome,kind,building:a.id,authored:a.cells.length,sourceHash:sha(a.cells.map(v=>[v.x,v.y,v.z,v.material]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])),x,y,z,volume:p.volume,carved:p.carved,lined:p.lined,localAttempts});break search;
+    }
    }
   }
  }

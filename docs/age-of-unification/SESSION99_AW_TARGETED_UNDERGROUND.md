@@ -1,2 +1,3 @@
 # S99 remaining underground pairs
 Intake be0addd1cfd78f35da02f11ccfa5a2dbbeba8f49, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Only seven unqualified pairs. Fresh seed9901, original mounted cave center hash and south-facing rim, bounded96 ranked centers per biome/type and128 original planner attempts. Exact natural floor/roof preflight, unchanged original admission, complete original authored and bounded volume audit, no source edits. Pending execution.
+Initial candidate969fee335242481f161efb427457f403cfd5976d run46806942557/job143207214829 failed before execution: duplicate L/R/F/B and cy declarations in combined preflight/audit lexical scope. Correct audit block scope and reuse exact arrival, no predicate change or qualification from failed run.
