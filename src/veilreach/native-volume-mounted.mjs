@@ -79,6 +79,19 @@ export function createVeilreachMountedRenderer(gl,{
       if(task===current)scheduleBaseline(current);
     });
   }
+  function scheduleHybrid(){
+    if(!schedule||backgroundTimer!==null||task||hidden()||!bridge?.advanceBackground)return;
+    const owner=bridge,revision=readRevision();
+    backgroundTimer=schedule(()=>{
+      backgroundTimer=null;
+      if(task||bridge!==owner||hidden()||gl.isContextLost()||readRevision()!==revision)return;
+      const start=clock();
+      const result=owner.advanceBackground({maxSteps:16,maxMs:4});
+      backgroundMs+=clock()-start;
+      if(result?.reason&&!['no-volume','stale','protected'].includes(result.reason))lastError=lastFailure=result.error??result.reason;
+      if(result?.pending&&!result.ready)scheduleHybrid();
+    });
+  }
   function invalidate(lost=false){
     cancel();legacy?.invalidate(lost);bridge?.dispose();legacy=bridge=productionDraw=null;
     chunks=new Map();
@@ -147,6 +160,7 @@ export function createVeilreachMountedRenderer(gl,{
         if(result.reason&&!['gpu-fence','no-volume','protected','stale'].includes(result.reason))lastError=lastFailure=result.error??result.reason;
         else if(result.accepted)lastError=null;
       }
+      if(!task&&bridge.pendingVisuals())scheduleHybrid();
     }
     prepareMs=clock()-begin;
   }
