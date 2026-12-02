@@ -1,0 +1,61 @@
+{
+  "parent": "675482e2eecac3ed1f8e32fd9ee4b8ec1cd8c60f",
+  "retained": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+  "priorLedger": "285aca0482b367d0513f2d30a4a63bf0475b97bc",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session1-city-wall.mjs": "8ad1e2d99bf77b66ba0753c8e70e4dbf7b212213",
+    "src/building-pool/builder-c-bastions/session2-city-walls.mjs": "44de095f690b0977db6c625c3347bedbe09727e9",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "updates": [
+    {
+      "id": "r3:city-wall:enchanted-forest:large:2",
+      "title": "Elderbough Three-Hall Crown Bastion",
+      "source": {
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+        "path": "src/building-pool/builder-c-bastions/session1-city-wall.mjs",
+        "blob": "8ad1e2d99bf77b66ba0753c8e70e4dbf7b212213"
+      },
+      "placements": 500631,
+      "modules": 22,
+      "fingerprintLength": 5826740,
+      "fingerprintFNV32": "bfbdea20"
+    },
+    {
+      "id": "r3:city-wall:temperate:large:1",
+      "title": "Riverhorn Provision Crown",
+      "source": {
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+        "path": "src/building-pool/builder-c-bastions/session2-city-walls.mjs",
+        "blob": "44de095f690b0977db6c625c3347bedbe09727e9"
+      },
+      "placements": 505105,
+      "modules": 22,
+      "fingerprintLength": 5884936,
+      "fingerprintFNV32": "b5f2dc88"
+    },
+    {
+      "id": "r3:city-wall:snow:large:3",
+      "title": "Frostgarde Tri-Hall Refuge Citadel",
+      "source": {
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+        "path": "src/building-pool/builder-c-bastions/session2-city-walls.mjs",
+        "blob": "44de095f690b0977db6c625c3347bedbe09727e9"
+      },
+      "placements": 539852,
+      "modules": 22,
+      "fingerprintLength": 6309521,
+      "fingerprintFNV32": "31e19625"
+    }
+  ],
+  "remaining": [],
+  "counts": {
+    "protected-historical": 176,
+    "unreconciled": 117,
+    "provisional": 84,
+    "protected-reservation": 7
+  },
+  "scope": "Actual protected contract original retained C geometry; no effective overlay or physical acceptance."
+}
