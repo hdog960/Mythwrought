@@ -1,0 +1,2 @@
+# S94 Creative identity adoption boundary
+Exact predecessor 6ef2c0b06ed731e09b2187acacf9249043e0b001. Actual original Creative spawn in controlled legacy session, denied permission/player overlap/entity overlap, retire writer before existing canonical adoption, exact roster identity and Creative protection preserved through canonical bond and reopen. No direct Creative GI2 transaction or external live authority grant; no duplicate active writers. Pending execution.
