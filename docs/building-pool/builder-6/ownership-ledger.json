@@ -712,7 +712,7 @@
       "canonicalId": "r1:bathhouse:temperate:small:003",
       "title": "Aldersteam Three-Court Bath House",
       "status": "provisional",
-      "openWork": "S06 original frozen history 4 footprint failures; S09 revised candidate passes same 13 peers, pending actual new-version physical, wider history and acceptance",
+      "openWork": "Original S06 four frozen footprint failures; S09 candidate passes 13 peers and S10 static physical; broader histories and acceptance pending",
       "originalSource": {
         "ref": "34cc8c14906fd0e5dd8605bd000f67e3676b5cf8",
         "path": "src/building-pool/builder-6/session06-services.mjs",
@@ -722,7 +722,13 @@
         "ref": "11c5f752972082445276b9c1a3442c1162a4f6c4",
         "path": "src/building-pool/builder-6/session09-aldersteam-history-successor.mjs",
         "blob": "2a47babd7f2ad8380ddeae51243bd70000e68dc3",
-        "status": "history-repair-candidate-not-promoted"
+        "status": "static-physical-and-scoped-history-pass-not-promoted",
+        "physical": {
+          "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
+          "path": "docs/building-pool/builder-6/session10-services-physical.json",
+          "blob": "f2849102ae465f07e85b15a4b79f92a2e644555f",
+          "scope": "static producer, mounts, collision and backing; not load/weather/native approval"
+        }
       }
     },
     {
@@ -810,11 +816,17 @@
       "canonicalId": "r1:bathhouse:mountain:small:003",
       "title": "Cragsteam Terraced Stone Bathhouse",
       "status": "provisional",
-      "openWork": "S09 reserved provisional source; actual source geometry and frozen schema/allocation passed; physical and historical qualification pending",
+      "openWork": "S09 original schema/allocation and S10 static physical pass; broader history and acceptance pending",
       "originalSource": {
         "ref": "48f022754ea941d40dc5967e146b235e520b24b4",
         "path": "src/building-pool/builder-6/session09-services.mjs",
         "blob": "6bded8d0a313d32af3313769544753b9fbfffbff"
+      },
+      "physicalEvidence": {
+        "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
+        "path": "docs/building-pool/builder-6/session10-services-physical.json",
+        "blob": "f2849102ae465f07e85b15a4b79f92a2e644555f",
+        "scope": "static producer, mounts, collision and backing; not load/weather/native approval"
       }
     },
     {
@@ -1057,10 +1069,15 @@
       "biome": "mountain",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:fishing-lodge:mountain:small:003",
+      "title": "Cragfin Split-Quay Net Lodge",
+      "status": "provisional",
+      "openWork": "S10 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "originalSource": {
+        "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
+        "path": "src/building-pool/builder-6/session10-services.mjs",
+        "blob": "f1024d7d509c8eb4b986b1a84028eb084c71466d"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1107,11 +1124,17 @@
       "canonicalId": "r1:greenhouse:desert:small:002",
       "title": "Sunlattice Twin-Court Nursery",
       "status": "provisional",
-      "openWork": "S09 reserved provisional source; actual source geometry and frozen schema/allocation passed; physical and historical qualification pending",
+      "openWork": "S09 original schema/allocation and S10 static physical pass; broader history and acceptance pending",
       "originalSource": {
         "ref": "48f022754ea941d40dc5967e146b235e520b24b4",
         "path": "src/building-pool/builder-6/session09-services.mjs",
         "blob": "6bded8d0a313d32af3313769544753b9fbfffbff"
+      },
+      "physicalEvidence": {
+        "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
+        "path": "docs/building-pool/builder-6/session10-services-physical.json",
+        "blob": "f2849102ae465f07e85b15a4b79f92a2e644555f",
+        "scope": "static producer, mounts, collision and backing; not load/weather/native approval"
       }
     },
     {
@@ -1283,10 +1306,15 @@
       "biome": "mountain",
       "size": "small",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:harbor-office:mountain:small:003",
+      "title": "Highcairn Forked Ledger House",
+      "status": "provisional",
+      "openWork": "S10 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "originalSource": {
+        "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
+        "path": "src/building-pool/builder-6/session10-services.mjs",
+        "blob": "f1024d7d509c8eb4b986b1a84028eb084c71466d"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -6062,11 +6090,11 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "e21232820485e5737f10fb4854ac543abeb6b5a0",
+  "lastReconciled": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
   "statusCounts": {
     "protected-historical": 176,
-    "unreconciled": 122,
-    "provisional": 79,
+    "unreconciled": 120,
+    "provisional": 81,
     "protected-reservation": 7
   }
 }
