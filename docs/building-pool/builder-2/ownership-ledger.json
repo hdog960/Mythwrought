@@ -3241,10 +3241,21 @@
     },
     {
       "logicalKey": "roadmap-3b/city-wall/desert/medium/3",
-      "canonicalId": null,
+      "canonicalId": "r3:city-wall:desert:medium:3",
       "status": "unreconciled",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "Master S58 exact authored source or explicit creator-authorized release of conditional reservation"
+      ],
+      "reservationFence": {
+        "owner": "Personal Master",
+        "session": 58,
+        "head": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "comment": 7263637774,
+        "conditionalVacancy": true,
+        "authoredSourceVerified": false,
+        "newAuthoringAllowed": false
+      }
     },
     {
       "logicalKey": "roadmap-3b/city-wall/snow/small/3",
