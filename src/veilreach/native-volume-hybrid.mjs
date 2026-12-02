@@ -159,7 +159,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     if(distance<=48){candidates.push({r,distance});note(r.key,'unattempted',{distance});}
     else note(r.key,'outside-radius',{distance});
   }
-  const ordered=orderVeilreachCandidates(candidates,priority),retry=new Map();
+  const ordered=orderVeilreachCandidates(candidates,priority),retry=new Map(),meshRepaired=new Set();
   // Evaluate against full exact shell witnesses, but publish only compact
   // collar rows. Separate full witnesses avoid measuring a missing mesh
   // interior as a terrain hole.
@@ -199,7 +199,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     if(prioritySet.has(r.key))note(r.key,'attempted',{attempts:outcomes.get(r.key).attempts+1});
     const key=tileKey(r),before=witnesses.get(key),old=before.find(q=>q.key===r.key);
     const volume=yield* prepareVeilreachVolume(terrain,r.cx,r.cz,r.section,true);
-    if(!volume){stats.refused++;note(r.key,'no-volume');continue;}
+    if(!volume&&!(allowMeshOnly&&prioritySet.has(r.key))){stats.refused++;note(r.key,'no-volume');continue;}
     let shell=old.nativeSectionShell?old:yield* veilreachSectionShell(terrain,r.cx,r.cz,before,r.section,36864);
     // Refused priority owners are handled as one connected transaction below.
     if(!shell){stats.refused++;note(r.key,'shell-refused');continue;}
@@ -207,9 +207,23 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     yield;const a=veilreachCliffFidelity(terrain,old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
     const unsafe=yield* safeTile(terrain,before,next);
     if(unsafe||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;note(r.key,unsafe??'cliff-fidelity');continue;}
-    const split=yield* prepareSplitShell(shell,volume);
-    if(!split){stats.refused++;note(r.key,'partition-refused');continue;}
+    const split=volume?yield* prepareSplitShell(shell,volume):null;
     const current=bundles.get(key),prior=current.find(q=>q.key===r.key);
+    if(!split){
+      // A direct singleton shell has already passed exact tile and cliff
+      // guards. Keep the entire certified mesh when volume partitioning
+      // refuses, but only for a strictly better visible source repair.
+      const n=count-prior.values.length/9+shell.values.length/9;
+      const total=n+36*selected.length,used=veilreachAtlasStorageBytes(n)+payload;
+      const reserveOk=!underside||total<=Math.max(count+36*selected.length,VEILREACH_VOLUME_TRIANGLE_VERTICES-384);
+      if(allowMeshOnly&&prioritySet.has(r.key)&&a.error>b.error&&reserveOk&&total<=VEILREACH_VOLUME_TRIANGLE_VERTICES&&used<=VEILREACH_VOLUME_ATLAS_BYTES){
+        bundles.set(key,current.map(q=>q.key===r.key?{...shell,nativeRepair:true}:q));witnesses.set(key,next);
+        count=n;stats.meshOnlyAccepted++;stats.cliffGain+=a.error-b.error;meshRepaired.add(r.key);
+        note(r.key,'direct-mesh-admitted',{cliffGain:a.error-b.error,volumeRefusal:volume?'partition-refused':'no-volume'});
+        yield;continue;
+      }
+      stats.refused++;note(r.key,volume?'partition-refused':'no-volume');continue;
+    }
     const newCount=count-prior.values.length/9+split.row.values.length/9,newPayload=payload+VEILREACH_HYBRID_OWNER_BYTES;
     const proposedVertices=newCount+36*(selected.length+1),proposedBytes=veilreachAtlasStorageBytes(newCount)+newPayload;
     if(proposedVertices>VEILREACH_VOLUME_TRIANGLE_VERTICES||proposedBytes>VEILREACH_VOLUME_ATLAS_BYTES){
@@ -239,8 +253,8 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   // Try the full connected rectangle first, then disjoint vertical pairs,
   // then individual globally closed patches. All stages private. The old
   // complete bank is retained if a transaction fails any strict guard.
-  const eligibleKeys=new Set(candidates.map(x=>x.r.key)),groupReports=[],meshRepaired=new Set();
-  const proposed=priority.filter(k=>eligibleKeys.has(k)&&!selected.some(v=>v.key===k));
+  const eligibleKeys=new Set(candidates.map(x=>x.r.key)),groupReports=[];
+  const proposed=priority.filter(k=>eligibleKeys.has(k)&&!meshRepaired.has(k)&&!selected.some(v=>v.key===k));
   const byOriginal=new Map(rows.map(r=>[r.key,r]));
   const tileGroups=new Map();for(const k of proposed){const r=byOriginal.get(k),t=tileKey(r);if(!tileGroups.has(t))tileGroups.set(t,[]);tileGroups.get(t).push(k);}
   // Prefer strict same-tile pairs before crossing a historical protected tile edge.
