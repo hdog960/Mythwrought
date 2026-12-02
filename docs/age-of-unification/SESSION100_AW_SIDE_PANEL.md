@@ -1,0 +1,2 @@
+# S100 residual side-panel review
+Exact predecessor 5a5faa45118a1dc9ea06beee3bd00e7fdb199fe4, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Exact 15 S99 refused guard targets; detached thin side-plane panels require full-cube side-face attachment, positive natural/authoring descriptor nonintersection, protected/height constraints and continuous swept AABB original walking clearance. Direct lateral and diagonal corner crossing collision tests. Overlap among proposed panels reported separately, no registration or structural load certification. Pending execution.
