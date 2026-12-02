@@ -1,0 +1,68 @@
+{
+  "parent": "f178ef58584db354ffaa50c8621b3b0a4f24379d",
+  "sourceBlobs": {
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-6/session16-harbor-offices.mjs": "89d14d58383e4223e7316e2630a80802053d1f1f",
+    "tests/builder-6-session16-service-physical.test.mjs": "65f3e7c8d6bf57e8a77fb1ef64d8dbe479819cc2",
+    "docs/building-pool/builder-6/session07-services-pack2.json": "f722c35caa1b908bb355e554f5b6e1ce7c508627",
+    "docs/building-pool/builder-6/session10-roof-producers.json": "e45281251fb3a7174fcf8e7a01da3673c815f325"
+  },
+  "execution": "Actual transformed V8 Pack4 with pinned actual Pack2/3 boxes; new geometry only",
+  "scope": "Static physical; native/browser/load/weather gates open",
+  "results": [
+    {
+      "id": "r1:harbor-office:temperate:small:003",
+      "placements": 3645,
+      "fixtures": 22,
+      "mounts": 22,
+      "orientationReview": 0,
+      "oakCells": 1883,
+      "roofCells": 870,
+      "groundedColumns": 185,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 7,
+      "counts": {
+        "stone": 153990,
+        "oak": 333291,
+        "roof": 1385910,
+        "fixture": 14556,
+        "walk": 117351,
+        "portal": 885,
+        "roofBacking": 7830,
+        "roofContacts": 870,
+        "backingEdges": 3312
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:harbor-office:snow:large:003",
+      "placements": 13271,
+      "fixtures": 58,
+      "mounts": 58,
+      "orientationReview": 0,
+      "oakCells": 6059,
+      "roofCells": 3577,
+      "groundedColumns": 450,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 11,
+      "counts": {
+        "stone": 1427223,
+        "oak": 2417541,
+        "roof": 9990561,
+        "fixture": 77391,
+        "walk": 1224531,
+        "portal": 2793,
+        "roofBacking": 25039,
+        "roofContacts": 3577,
+        "backingEdges": 13912
+      },
+      "failures": []
+    }
+  ],
+  "totalComparisons": 17178892
+}
