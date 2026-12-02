@@ -175,7 +175,7 @@ export function packVeilreachVolumeBank(entries){
       // Palette slot zero is never shaded (air). Reuse its unused bytes
       // for exact prefix length and a direction presence bitset.
       colors[i*paletteWidth*4]=rects.length;
-      colors[i*paletteWidth*4+1]=rects.reduce((bits,r)=>bits|(1<<(r[0]-1)),0);
+      colors[i*paletteWidth*4+1]=128|rects.reduce((bits,r)=>bits|(1<<(r[0]-1)),0);
       // Air palette's remaining bytes encode exact retained-plane presence.
       const planeMask=rects.reduce((bits,r)=>bits|(1<<r[1]),0);
       colors[i*paletteWidth*4+2]=planeMask&255;
@@ -297,9 +297,9 @@ bool retainedFace(ivec3 c,int axis,bool positive){
   ivec4 header=vRetainedHeader;
   if(header.x==0||(header.y&(1<<(direction-1)))==0)return false;
   // Reject a plane absent from every retained rectangle before binary search.
-  // A zero mask falls back to the original scan for legacy packed banks.
+  // Only version-marked headers opt in; older uploaded banks remain valid.
   int planeMask=header.z|(header.w<<8);
-  if(planeMask!=0&&(planeMask&(1<<plane))==0)return false;
+  if((header.y&128)!=0&&(planeMask&(1<<plane))==0)return false;
   int first=0,end=header.x;
   // Small prefixes are cheaper to scan. Large prefixes use lower_bound
   // over the sorted direction/plane pair, then scan only matching records.
