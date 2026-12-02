@@ -679,10 +679,15 @@
       "biome": "mountain",
       "size": "large",
       "variant": 5,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:inn:mountain:large:005",
+      "title": "Stormcrown Horseshoe Lantern Inn",
+      "status": "protected-historical",
+      "openWork": "S18 later protected original source declaration authenticated; effective geometry, physical and final acceptance pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m3-inn-wave34-roadmap-c.mjs",
+        "blob": "a2f7e83cb4daa47c55affaddca53e2b96e39b7d0"
+      }
     },
     {
       "lane": "roadmap-1a",
@@ -808,10 +813,15 @@
       "biome": "mountain",
       "size": "large",
       "variant": 1,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:tavern:mountain:large:001",
+      "title": "Stormglass Split-Ridge Tavern",
+      "status": "protected-historical",
+      "openWork": "S18 later protected original source declaration authenticated; effective geometry, physical and final acceptance pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m3-tavern-wave22-roadmap-c.mjs",
+        "blob": "3985dabe9743b535027f95a297dca717e73bc35c"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -6810,10 +6820,10 @@
       }
     }
   ],
-  "lastReconciled": "6856a6593f6d9ae968dca3c184291a2103e7beef",
+  "lastReconciled": "Session 18: two exact protected later hospitality source identities",
   "statusCounts": {
-    "protected-historical": 259,
-    "unreconciled": 24,
+    "protected-historical": 261,
+    "unreconciled": 22,
     "provisional": 94,
     "protected-reservation": 7
   }
