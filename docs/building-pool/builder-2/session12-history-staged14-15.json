@@ -1,0 +1,71 @@
+{
+  "session": 12,
+  "base": "a8cfbec70024c54ebe5f4c08dac976865779af6e",
+  "scope": "Exact staged waves 14–15, original producers and validators adapted V8, same-category S10 targets only.",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "775da59d1c0905eb410a79a18367c02131d674a4",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3"
+  },
+  "sources": [
+    {
+      "blob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "factory": "getRoadmapBWave14B1",
+      "count": 4,
+      "wave": 14
+    },
+    {
+      "blob": "60da76f1f2cfb2b389370dccc709d2cac537efaf",
+      "factory": "getRoadmapBWave15B1",
+      "count": 4,
+      "wave": 15
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:large:004",
+      "sourceBlob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "wave": 14,
+      "mode": "floor",
+      "iou": 0.40247917877203176,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:large:004",
+      "sourceBlob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "wave": 14,
+      "mode": "volume",
+      "iou": 0.13490043419673603,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:medium:004",
+      "sourceBlob": "60da76f1f2cfb2b389370dccc709d2cac537efaf",
+      "wave": 15,
+      "mode": "floor",
+      "iou": 0.2817718652703085,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:medium:004",
+      "sourceBlob": "60da76f1f2cfb2b389370dccc709d2cac537efaf",
+      "wave": 15,
+      "mode": "volume",
+      "iou": 0.09536541889483066,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 4,
+    "pairs": 2,
+    "transforms": 32,
+    "max": 0.40247917877203176,
+    "failed": []
+  }
+}
