@@ -1,0 +1,2 @@
+# S96 actual symbolic structure material incidence census
+Exact predecessor 6910cc75e7474449c8f0cd33dcd062c4e055937a, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Original 354 structure catalog21, exact coordinate/material tuples with independent count and SHA256 inventory, region/material incidence and station roles, deterministic reorder witness, invalid coordinate/material denials. No new geometry quota, no registration, settlement generation, placement or activation. Pending execution.
