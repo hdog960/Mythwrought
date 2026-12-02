@@ -1,0 +1,789 @@
+{
+  "parent": "a0417a69332526cea3e122778d09b2056d917819",
+  "sourceBlob": "90c4ce06885e225534098ea5fbce199ecdbdb300",
+  "scope": "Exact three-high two-cell apertures; paired room-side walk witnesses on both lanes; exterior clearance; source geometry only, no live door controller",
+  "results": [
+    {
+      "id": "r1:bathhouse:snow:large:003",
+      "portals": [
+        {
+          "from": "outside",
+          "to": "arrival",
+          "at": [
+            40,
+            1,
+            3
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  40,
+                  1,
+                  3
+                ],
+                [
+                  41,
+                  1,
+                  3
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    40,
+                    1,
+                    2
+                  ],
+                  "to": [
+                    40,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "from": [
+                    41,
+                    1,
+                    2
+                  ],
+                  "to": [
+                    41,
+                    1,
+                    4
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "arrival",
+          "to": "west-changing",
+          "at": [
+            34,
+            1,
+            17
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  34,
+                  1,
+                  17
+                ],
+                [
+                  34,
+                  1,
+                  18
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    35,
+                    1,
+                    17
+                  ],
+                  "to": [
+                    33,
+                    1,
+                    17
+                  ]
+                },
+                {
+                  "from": [
+                    35,
+                    1,
+                    18
+                  ],
+                  "to": [
+                    33,
+                    1,
+                    18
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "arrival",
+          "to": "east-changing",
+          "at": [
+            49,
+            1,
+            22
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  49,
+                  1,
+                  22
+                ],
+                [
+                  49,
+                  1,
+                  23
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    48,
+                    1,
+                    22
+                  ],
+                  "to": [
+                    50,
+                    1,
+                    22
+                  ]
+                },
+                {
+                  "from": [
+                    48,
+                    1,
+                    23
+                  ],
+                  "to": [
+                    50,
+                    1,
+                    23
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "arrival",
+          "to": "promenade",
+          "at": [
+            41,
+            1,
+            34
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  41,
+                  1,
+                  34
+                ],
+                [
+                  42,
+                  1,
+                  34
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    41,
+                    1,
+                    33
+                  ],
+                  "to": [
+                    41,
+                    1,
+                    35
+                  ]
+                },
+                {
+                  "from": [
+                    42,
+                    1,
+                    33
+                  ],
+                  "to": [
+                    42,
+                    1,
+                    35
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "promenade",
+          "to": "west-dry-bath",
+          "at": [
+            34,
+            1,
+            46
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  34,
+                  1,
+                  46
+                ],
+                [
+                  34,
+                  1,
+                  47
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    35,
+                    1,
+                    46
+                  ],
+                  "to": [
+                    33,
+                    1,
+                    46
+                  ]
+                },
+                {
+                  "from": [
+                    35,
+                    1,
+                    47
+                  ],
+                  "to": [
+                    33,
+                    1,
+                    47
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "promenade",
+          "to": "east-dry-bath",
+          "at": [
+            49,
+            1,
+            53
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  49,
+                  1,
+                  53
+                ],
+                [
+                  49,
+                  1,
+                  54
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    48,
+                    1,
+                    53
+                  ],
+                  "to": [
+                    50,
+                    1,
+                    53
+                  ]
+                },
+                {
+                  "from": [
+                    48,
+                    1,
+                    54
+                  ],
+                  "to": [
+                    50,
+                    1,
+                    54
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "promenade",
+          "to": "rear-recovery",
+          "at": [
+            40,
+            1,
+            66
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  40,
+                  1,
+                  66
+                ],
+                [
+                  41,
+                  1,
+                  66
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    40,
+                    1,
+                    65
+                  ],
+                  "to": [
+                    40,
+                    1,
+                    67
+                  ]
+                },
+                {
+                  "from": [
+                    41,
+                    1,
+                    65
+                  ],
+                  "to": [
+                    41,
+                    1,
+                    67
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "pass": 7
+    },
+    {
+      "id": "r1:bathhouse:enchanted-forest:medium:003",
+      "portals": [
+        {
+          "from": "outside",
+          "to": "arrival",
+          "at": [
+            17,
+            1,
+            4
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  17,
+                  1,
+                  4
+                ],
+                [
+                  18,
+                  1,
+                  4
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    17,
+                    1,
+                    3
+                  ],
+                  "to": [
+                    17,
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "from": [
+                    18,
+                    1,
+                    3
+                  ],
+                  "to": [
+                    18,
+                    1,
+                    5
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "arrival",
+          "to": "bent-gallery",
+          "at": [
+            23,
+            1,
+            22
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  23,
+                  1,
+                  22
+                ],
+                [
+                  24,
+                  1,
+                  22
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    23,
+                    1,
+                    21
+                  ],
+                  "to": [
+                    23,
+                    1,
+                    23
+                  ]
+                },
+                {
+                  "from": [
+                    24,
+                    1,
+                    21
+                  ],
+                  "to": [
+                    24,
+                    1,
+                    23
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "bent-gallery",
+          "to": "east-dry-bath",
+          "at": [
+            34,
+            1,
+            31
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  34,
+                  1,
+                  31
+                ],
+                [
+                  34,
+                  1,
+                  32
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    33,
+                    1,
+                    31
+                  ],
+                  "to": [
+                    35,
+                    1,
+                    31
+                  ]
+                },
+                {
+                  "from": [
+                    33,
+                    1,
+                    32
+                  ],
+                  "to": [
+                    35,
+                    1,
+                    32
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "bent-gallery",
+          "to": "west-rest",
+          "at": [
+            25,
+            1,
+            38
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  25,
+                  1,
+                  38
+                ],
+                [
+                  26,
+                  1,
+                  38
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    25,
+                    1,
+                    37
+                  ],
+                  "to": [
+                    25,
+                    1,
+                    39
+                  ]
+                },
+                {
+                  "from": [
+                    26,
+                    1,
+                    37
+                  ],
+                  "to": [
+                    26,
+                    1,
+                    39
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "west-rest",
+          "to": "west-dry-bath",
+          "at": [
+            19,
+            1,
+            47
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  19,
+                  1,
+                  47
+                ],
+                [
+                  19,
+                  1,
+                  48
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    20,
+                    1,
+                    47
+                  ],
+                  "to": [
+                    18,
+                    1,
+                    47
+                  ]
+                },
+                {
+                  "from": [
+                    20,
+                    1,
+                    48
+                  ],
+                  "to": [
+                    18,
+                    1,
+                    48
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "west-rest",
+          "to": "rear-recovery",
+          "at": [
+            34,
+            1,
+            49
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  34,
+                  1,
+                  49
+                ],
+                [
+                  34,
+                  1,
+                  50
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    33,
+                    1,
+                    49
+                  ],
+                  "to": [
+                    35,
+                    1,
+                    49
+                  ]
+                },
+                {
+                  "from": [
+                    33,
+                    1,
+                    50
+                  ],
+                  "to": [
+                    35,
+                    1,
+                    50
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "east-dry-bath",
+          "to": "rear-recovery",
+          "at": [
+            44,
+            1,
+            43
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  44,
+                  1,
+                  43
+                ],
+                [
+                  45,
+                  1,
+                  43
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    44,
+                    1,
+                    42
+                  ],
+                  "to": [
+                    44,
+                    1,
+                    44
+                  ]
+                },
+                {
+                  "from": [
+                    45,
+                    1,
+                    42
+                  ],
+                  "to": [
+                    45,
+                    1,
+                    44
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "pass": 7
+    }
+  ]
+}
