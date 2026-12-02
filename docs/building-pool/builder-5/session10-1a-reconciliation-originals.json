@@ -1,0 +1,282 @@
+{
+  "session": 10,
+  "base": "c808e3028359514477ed3842fff7791e35b21531",
+  "priorLedger": "a2819171eee9ce9aec280c4bb86be34ef4eec537",
+  "reservation": 7330463451,
+  "scope": "Incremental exact branch delta reconciliation of previous 52 shared 1A inventory; seven other successor original source modules checked; no visible claim among 707 comments at scan; retained B/C, main, Master and PR384 unchanged. Provisional source-only reservations; unpublished work unverified.",
+  "snapshotHeads": {
+    "builder1": "493987ed35bd60aa3b571bf7dd8a0081812c6586",
+    "builder2": "44d02dcdb028f493b276e3e296f0f92e6d96fffe",
+    "builder3": "6db89e3862743148bbf887d21d7813f4f9ab6606",
+    "builder4": "90a6c3bf8d9896b6749ccce27aa6e085bd14f999",
+    "builder6": "2337f8ff7a2e8e183e197fd736ce29ae3cf90acb",
+    "builder7": "78dbddde7228665d070cc4cb674018a50ef74dbc",
+    "builder8": "ec3b2173bf04c82e1ef03fa8d7b18d01335b5c2e",
+    "retainedB": "ca3ced0e535413627f3d3e3cfbe543f5b73d8b43",
+    "retainedC": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+    "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "PR384": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+    "main": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+  },
+  "otherOwnerNewSourceBlobs": [
+    "c372f26051cb5d1152e0f2edd6300c19cf75d8d0",
+    "3113bebf215b80dc804f311fa9b3b912f4b46d77",
+    "775da59d1c0905eb410a79a18367c02131d674a4",
+    "359649eaf555e144a91976dff6a020929253030c",
+    "f7a1908b54a3620e85875f09272f5d968cce3e01",
+    "f1024d7d509c8eb4b986b1a84028eb084c71466d",
+    "0677ee8a45fdef3b45ccff042338159f80301857"
+  ],
+  "updates": [
+    {
+      "canonicalId": "r1:house:mountain:small:011",
+      "rank": 62,
+      "classification": "provisional-new-original",
+      "title": "Slatefern Stepped Ridge House",
+      "source": {
+        "path": "src/building-pool/builder-5/session10-new-houses.mjs",
+        "blob": "8ad20753508a8de2339d1fe49c63e37e6a276884",
+        "ref": "9edc46382f09d843344ab210c09b9b228e304fc1"
+      },
+      "reservation": 7330463451
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:001",
+      "rank": 20,
+      "classification": "provisional-new-original",
+      "title": "Sandwillow Lantern-Court Residence",
+      "source": {
+        "path": "src/building-pool/builder-5/session10-new-houses.mjs",
+        "blob": "8ad20753508a8de2339d1fe49c63e37e6a276884",
+        "ref": "9edc46382f09d843344ab210c09b9b228e304fc1"
+      },
+      "reservation": 7330463451
+    }
+  ],
+  "unresolved": [
+    {
+      "canonicalId": "r1:house:temperate:large:001",
+      "rank": 10,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:temperate:large:017",
+      "rank": 14,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:017",
+      "rank": 24,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:016",
+      "rank": 28,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:medium:016",
+      "rank": 38,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:011",
+      "rank": 42,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:019",
+      "rank": 44,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:019",
+      "rank": 54,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:large:014",
+      "rank": 58,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:mountain:medium:014",
+      "rank": 68,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:mountain:large:001",
+      "rank": 70,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:inn:snow:large:003",
+      "rank": 86,
+      "classification": "unreconciled—not certified vacant"
+    }
+  ],
+  "counts": {
+    "unreconciled": 186,
+    "protected-catalog-authored-identity": 22,
+    "provisional-new-original": 14,
+    "staged-historical-source": 12,
+    "retained-C-original-source": 14,
+    "provisional-same-ID-bearing-successor": 1,
+    "master-published-original": 16,
+    "protected-2b-historical-source": 27,
+    "retained-C-2b-original-source": 21,
+    "protected-historical-temple-reservation": 4,
+    "protected-3b-authored-source": 28,
+    "protected-master-S58-reservation": 1,
+    "retained-C-3b-original-source": 1,
+    "historical-1a-authored-source-record": 30,
+    "occupied-published-1a-source": 7
+  },
+  "classified": 198,
+  "lane": {
+    "total": 57,
+    "classified": 45,
+    "unresolved": 12
+  },
+  "originals": [
+    {
+      "id": "r1:house:mountain:small:011",
+      "title": "Slatefern Stepped Ridge House",
+      "placements": 5626,
+      "walk": 750,
+      "rooms": 7,
+      "portals": 9,
+      "roof": 1077,
+      "voidColumns": 358,
+      "schema": true
+    },
+    {
+      "id": "r1:house:desert:medium:001",
+      "title": "Sandwillow Lantern-Court Residence",
+      "placements": 7474,
+      "walk": 1057,
+      "rooms": 8,
+      "portals": 11,
+      "roof": 1458,
+      "voidColumns": 726,
+      "schema": true
+    }
+  ],
+  "cumulativeOriginals": 14,
+  "cumulativePlacements": 106750,
+  "sourceBlob": "8ad20753508a8de2339d1fe49c63e37e6a276884",
+  "compilerBlob": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+  "schemaBlob": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+  "execution": "Exact protected compiler/schema and original strict 1A predicate in transformed V8",
+  "siblingQualification": {
+    "thresholds": {
+      "partition": 0.88,
+      "silhouette": 0.975
+    },
+    "predicateTestBlob": "567d41ba31fd006477a1bd1838e6834204467f0f",
+    "pairs": [
+      {
+        "a": "r1:house:mountain:small:011",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.52,
+        "silhouette": 0.8681818181818182,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:small:011",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.07936507936507936,
+        "silhouette": 0.5643153526970954,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:small:011",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.09090909090909091,
+        "silhouette": 0.8379629629629629,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:small:011",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.1111111111111111,
+        "silhouette": 0.72,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:small:011",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.288135593220339,
+        "silhouette": 0.7104072398190046,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:small:011",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.5833333333333334,
+        "silhouette": 0.9489795918367347,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.4576271186440678,
+        "silhouette": 0.759090909090909,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.0684931506849315,
+        "silhouette": 0.5281385281385281,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.10810810810810811,
+        "silhouette": 0.7594339622641509,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.0975609756097561,
+        "silhouette": 0.65,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.2647058823529412,
+        "silhouette": 0.6018099547511312,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.4576271186440678,
+        "silhouette": 0.8743455497382199,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:001",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.4666666666666667,
+        "silhouette": 0.8743455497382199,
+        "exactD4Duplicate": false
+      }
+    ],
+    "failures": [],
+    "rejectedDraft": {
+      "silhouette": 0.9790575916230366,
+      "threshold": 0.975,
+      "committed": false
+    }
+  },
+  "limitations": [
+    "12 unresolved 1A remain not certified vacant",
+    "Source-only; full producer physical, historical 260 and later cohorts for both new candidates still pending",
+    "No native/live/structural load/settlement acceptance"
+  ]
+}
