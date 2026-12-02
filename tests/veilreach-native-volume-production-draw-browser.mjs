@@ -71,7 +71,7 @@ try{
     gl.deleteShader(vs);gl.deleteShader(fs);
     const attributes=Object.fromEntries([['atPos','aPos'],['atColor','aColor'],['atUv','aUv'],['atMat','aMat']].map(([k,name])=>[k,gl.getAttribLocation(program,name)]));
     const U=Object.fromEntries(['uEye','uForward','uRight','uUp','uAspect','uTan','uVeilreachWorld','uSkyLight','uFog','uCaveHaze','uArtQuality'].map(k=>[k,gl.getUniformLocation(program,k)]));
-    gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
+    gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
     let exchange=null,allocations=0;
     const makeHost=()=>H.createVeilreachVolumeHost(gl,{makeExchange:()=>{
       if(exchange&&exchange.stats().allocatedBytes!==0)throw Error('duplicate resident atlas');
