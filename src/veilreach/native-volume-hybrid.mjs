@@ -182,6 +182,9 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   // sooner, while allowing a bounded reserve of ordinary candidates to
   // release atlas capacity. All unattempted owners retain their baseline.
   const underside=focus.underside===true&&priority.length>0;
+  // R49's exact 112/112 pair missed the original cap by 288 vertices.
+  // Hold additional optional singleton expansion, not baseline geometry.
+  const connectedReserve=underside?768:384;
   let ordinaryAttempts=0,visibleAttempts=0;
   for(let i=0;i<ordered.length;i++){
     const candidate=ordered[i],{r}=candidate;
@@ -215,7 +218,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
       // refuses, but only for a strictly better visible source repair.
       const n=count-prior.values.length/9+shell.values.length/9;
       const total=n+36*selected.length,used=veilreachAtlasStorageBytes(n)+payload;
-      const reserveOk=!underside||total<=Math.max(count+36*selected.length,VEILREACH_VOLUME_TRIANGLE_VERTICES-384);
+      const reserveOk=!underside||total<=Math.max(count+36*selected.length,VEILREACH_VOLUME_TRIANGLE_VERTICES-connectedReserve);
       if(allowMeshOnly&&prioritySet.has(r.key)&&a.error>b.error&&reserveOk&&total<=VEILREACH_VOLUME_TRIANGLE_VERTICES&&used<=VEILREACH_VOLUME_ATLAS_BYTES){
         bundles.set(key,current.map(q=>q.key===r.key?{...shell,nativeRepair:true}:q));witnesses.set(key,next);
         count=n;stats.meshOnlyAccepted++;stats.cliffGain+=a.error-b.error;meshRepaired.add(r.key);
@@ -237,7 +240,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     // consume the last 384 available vertices before connected repairs.
     // This preserves the exact fallback and existing hard cap.
     const residentVertices=count+36*selected.length;
-    if(underside&&proposedVertices>Math.max(residentVertices,VEILREACH_VOLUME_TRIANGLE_VERTICES-384)){
+    if(underside&&proposedVertices>Math.max(residentVertices,VEILREACH_VOLUME_TRIANGLE_VERTICES-connectedReserve)){
       stats.refused++;stats.connectedReserveRefusals++;
       note(r.key,'connected-reserve',{proposedVertices,proposedBytes});
       continue;
@@ -287,8 +290,15 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
       const volume=yield* prepareVeilreachVolume(terrain,row.cx,row.cz,row.section,true);
       // Exact same-material rectangles can be compacted before partition;
       // preserve every unit face and style, including multiplicity.
-      const compact=veilreachCompactRow(shell);
-      let split=volume?yield* prepareSplitShell(compact,volume):null;
+      const compact=underside?veilreachCompactRow(shell):shell;
+      let split=volume?yield* prepareSplitShell(shell,volume):null;
+      // Compaction can cross a delegation boundary. Compare the alternative
+      // only when geometry was genuinely reduced and never discard a valid
+      // original partition in favor of a larger or invalid one.
+      if(volume&&compact!==shell){
+        const alternative=yield* prepareSplitShell(compact,volume);
+        if(alternative&&(!split||alternative.row.values.length<split.row.values.length))split=alternative;
+      }
       if(!split){
         if(!allowMeshOnly){refusal=volume?'partition-refused':'no-volume';break;}
         // The connected shell already passed the exact global seam and
