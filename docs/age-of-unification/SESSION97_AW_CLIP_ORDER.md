@@ -1,0 +1,2 @@
+# S97 original fragment slope under clipping-order/fan variants
+Exact predecessor 2380d374eec80be5a5acbd7524a528f1ad081b7e. Six fixed geometry-stage models: historical full clipping, near/far only, side-first, depth-first, alternate full polygon anchor and reversed full fan. Direct GPU fragment z/dFdx/dFdy and D24 for original eight triangles. No fitted parameters, rounding sweep or production shader changes. Pending execution.
