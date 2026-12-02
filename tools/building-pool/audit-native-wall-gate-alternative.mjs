@@ -3,12 +3,76 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { buildDuneclaspFreightCircuit, buildAlderrootGreenwall } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
+import { buildDuneclaspPanelGateWall, buildAlderrootPanelGateWall } from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
+import { planWallGateTransition } from '../../src/building-pool/unified/wall-gate-transition.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
 import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const profiles = [buildDuneclaspFreightCircuit, buildAlderrootGreenwall];
+const groupPlan = process.argv.includes('--group-plan');
+const profiles = groupPlan ? [buildDuneclaspPanelGateWall, buildAlderrootPanelGateWall] :
+  [buildDuneclaspFreightCircuit, buildAlderrootGreenwall];
 const rows = [];
+
+function stageTransition(world, plan, restore) {
+  const snapshot = world.pack2Snapshot();
+  const indexed = new Map(snapshot.cells.map(row => [row.slice(0, 3).join(','), row]));
+  for (const { at, before } of plan.changes) {
+    assert.deepEqual(indexed.get(at.join(','))?.[4], before, 'The saved panel changed after the plan was prepared');
+  }
+  for (const { at, after } of plan.changes) indexed.get(at.join(','))[4] = after;
+  return restore(snapshot);
+}
+
+function checkGroupedPlan(blueprint, gateX, turns, rotate, open, restore, positions) {
+  const gate = blueprint.openings.find(row => row.x === gateX);
+  const { width, depth } = blueprint.envelope;
+  const offsets = [[0, 0], [depth - 1, 0], [width - 1, depth - 1], [0, width - 1]];
+  const zero = rotate([0, 0, 0], 1);
+  const origin = [zero[0] - offsets[turns][0], zero[1], zero[2] - offsets[turns][1]];
+  const snapshot = open.pack2Snapshot();
+  const read = (...at) => open.getPack2State(...at);
+  const last = positions.at(-1).join(',');
+  const request = { origin, turns, open: false };
+  const denyMissing = planWallGateTransition(blueprint, gate.id, request, (...at) =>
+    at.join(',') === last ? null : read(...at));
+  const denyMixed = planWallGateTransition(blueprint, gate.id, request, (...at) =>
+    at.join(',') === last ? { ...read(...at), open: false } : read(...at));
+  const denyWrongRotation = planWallGateTransition(blueprint, gate.id, request, (...at) =>
+    at.join(',') === last ? { ...read(...at), rotation: (turns + 1) % 4 } : read(...at));
+  const [x, feet, z] = rotate([gateX + .6, 1, 6.5]);
+  const denyOccupied = planWallGateTransition(blueprint, gate.id, { ...request, occupants: [{ x, feet, z }] }, read);
+  const refusals = [denyMissing, denyMixed, denyWrongRotation, denyOccupied];
+  assert.ok(refusals.every(result => result.ok === false && !result.changes));
+  assert.deepEqual(refusals.map(result => result.reason), ['missing-panel', 'mixed-panel-state', 'unexpected-panel', 'occupied']);
+  assert.deepEqual(planWallGateTransition(blueprint, gate.id, { ...request, open: true }, read).changes, []);
+  assert.deepEqual(open.pack2Snapshot(), snapshot);
+
+  const close = planWallGateTransition(blueprint, gate.id, request, read);
+  assert.equal(close.ok, true);
+  assert.deepEqual(close.changes.map(change => change.at), positions);
+  const stale = restore(snapshot);
+  const [first] = close.changes;
+  assert.ok(stale.updatePack2State(...first.at, first.after));
+  const staleSnapshot = stale.pack2Snapshot();
+  assert.throws(() => stageTransition(stale, close, restore), /changed after the plan/);
+  assert.deepEqual(stale.pack2Snapshot(), staleSnapshot);
+
+  const closed = stageTransition(open, close, restore);
+  assert.deepEqual(open.pack2Snapshot(), snapshot);
+  const closedSnapshot = closed.pack2Snapshot();
+  assert.ok(collides(closed, x, feet, z));
+  const reopen = planWallGateTransition(blueprint, gate.id, { ...request, open: true },
+    (...at) => closed.getPack2State(...at));
+  assert.equal(reopen.ok, true);
+  assert.equal(reopen.changes.length, 6);
+  const reopened = stageTransition(closed, reopen, restore);
+  assert.deepEqual(closed.pack2Snapshot(), closedSnapshot);
+  assert.deepEqual(reopened.pack2Snapshot(), snapshot);
+  assert.equal(collides(reopened, x, feet, z), false);
+  return { closed, grouped: { openingId: gate.id, stagedClosePanels: 6, stagedOpenPanels: 6,
+    refusalReasons: refusals.map(result => result.reason), staleCandidateRefused: true } };
+}
 
 function auditGate(blueprint, gateX, sector, turns) {
   const base = new VoxelWorld(179);
@@ -46,10 +110,11 @@ function auditGate(blueprint, gateX, sector, turns) {
     }
   }
 
-  for (const at of positions) {
+  const staged = groupPlan ? checkGroupedPlan(blueprint, gateX, turns, rotate, open, restore, positions) : null;
+  if (!staged) for (const at of positions) {
     assert.ok(open.updatePack2State(...at, { ...open.getPack2State(...at), open: false }));
   }
-  const closedSnapshot = open.pack2Snapshot();
+  const closedSnapshot = (staged?.closed ?? open).pack2Snapshot();
   const closed = restore(closedSnapshot);
   let closedPositionChecks = 0;
   for (let height = 0; height <= 1; height += .25) {
@@ -67,6 +132,7 @@ function auditGate(blueprint, gateX, sector, turns) {
     canonicalId: blueprint.id, version: digest(blueprint), opening: [gateX, 1, 6], turns,
     sourceSectorVoxels: sector.length, panelCells: positions.length, openPositionChecks, closedPositionChecks,
     openSnapshot: digest(openSnapshot), closedSnapshot: digest(closedSnapshot),
+    ...(staged ? { grouped: staged.grouped } : {}),
   };
 }
 for (const build of profiles) {
@@ -77,10 +143,13 @@ for (const build of profiles) {
     for (let turns = 0; turns < 4; turns++) rows.push(auditGate(blueprint, gateX, sector, turns));
   }
 }
-const output = new URL('../../docs/building-pool/unified/qualification/large-city-wall-native-gate-alternative.json', import.meta.url);
+const filename = groupPlan ? 'large-city-wall-gate-group-plan' : 'large-city-wall-native-gate-alternative';
+const output = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const contents = JSON.stringify({
-  scope: 'Isolated native Pack2 candidate over an exact authored gate sector at a synthetic elevation. Six door panels per opening. Tests open and closed snapshots in all four rotations.',
-  remaining: ['Runtime grouped transition', 'Full wall terrain and streaming replay', 'Heavy Pack5 portcullis qualification'],
+  scope: groupPlan ? 'Read-only six-panel plans on exact active wall gates. Isolated native snapshot staging verifies open, closed, refusal and stale-state behavior in all four rotations.'
+    : 'Isolated native Pack2 candidate over an exact authored gate sector at a synthetic elevation. Six door panels per opening. Tests open and closed snapshots in all four rotations.',
+  remaining: groupPlan ? ['Live grouped input and publication', 'Device acceptance'] :
+    ['Runtime grouped transition', 'Full wall terrain and streaming replay', 'Heavy Pack5 portcullis qualification'],
   rows,
 }, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(output, 'utf8'));
