@@ -1,0 +1,2 @@
+# S105 bounded GPU authority lifetime
+Read-only wrapper around existing S101 section reader/S102 mesh/S103 GPU. Exact source identity, controlled verifier pre/post async GPU draw, single in-flight batch, fail-closed disposal of reader and actual GPU resources, no pixel publication after mid-flight revocation. Controlled exact original sites only; no live owner grant, persistent store, placement, settlement or production runtime claim. Pending execution.
