@@ -1,0 +1,1148 @@
+{
+  "parent": "5f2007f8d8974fbccf49561dfa86f065e2a9164b",
+  "source": "386d1492a3a69b91b2126970df60756cb07d641a",
+  "inspector": "78f97397623675a083dbab0af80911e53f33a52c",
+  "producerBlobs": [
+    "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "a19d5103bd19c58d311288147f8f27536194df55",
+    "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  ],
+  "results": [
+    {
+      "id": "r1:harbor-office:snow:large:004",
+      "counts": {
+        "solid": 19565260,
+        "inter": 158805,
+        "portal": 556432,
+        "roofContacts": 3000,
+        "directed": 79230,
+        "mounts": 58,
+        "states": 58,
+        "visible": 658,
+        "roofBoxes": 21000,
+        "fixtureBoxes": 572
+      },
+      "grounded": 13205,
+      "fullCells": 13205,
+      "apertures": [
+        {
+          "from": "outside",
+          "to": "vestibule",
+          "axis": "z",
+          "pair": [
+            [
+              39,
+              1,
+              3
+            ],
+            [
+              40,
+              1,
+              3
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                39,
+                1,
+                2
+              ],
+              [
+                39,
+                1,
+                4
+              ]
+            ],
+            [
+              [
+                40,
+                1,
+                2
+              ],
+              [
+                40,
+                1,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "vestibule",
+          "to": "tally",
+          "axis": "z",
+          "pair": [
+            [
+              39,
+              1,
+              17
+            ],
+            [
+              40,
+              1,
+              17
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                39,
+                1,
+                16
+              ],
+              [
+                39,
+                1,
+                18
+              ]
+            ],
+            [
+              [
+                40,
+                1,
+                16
+              ],
+              [
+                40,
+                1,
+                18
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "weighing",
+          "to": "tally",
+          "axis": "x",
+          "pair": [
+            [
+              30,
+              1,
+              26
+            ],
+            [
+              30,
+              1,
+              27
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                29,
+                1,
+                26
+              ],
+              [
+                31,
+                1,
+                26
+              ]
+            ],
+            [
+              [
+                29,
+                1,
+                27
+              ],
+              [
+                31,
+                1,
+                27
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "tally",
+          "to": "charts",
+          "axis": "x",
+          "pair": [
+            [
+              50,
+              1,
+              28
+            ],
+            [
+              50,
+              1,
+              29
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                49,
+                1,
+                28
+              ],
+              [
+                51,
+                1,
+                28
+              ]
+            ],
+            [
+              [
+                49,
+                1,
+                29
+              ],
+              [
+                51,
+                1,
+                29
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "west-annex",
+          "to": "weighing",
+          "axis": "x",
+          "pair": [
+            [
+              12,
+              1,
+              29
+            ],
+            [
+              12,
+              1,
+              30
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                11,
+                1,
+                29
+              ],
+              [
+                13,
+                1,
+                29
+              ]
+            ],
+            [
+              [
+                11,
+                1,
+                30
+              ],
+              [
+                13,
+                1,
+                30
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "charts",
+          "to": "east-annex",
+          "axis": "x",
+          "pair": [
+            [
+              70,
+              1,
+              25
+            ],
+            [
+              70,
+              1,
+              26
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                69,
+                1,
+                25
+              ],
+              [
+                71,
+                1,
+                25
+              ]
+            ],
+            [
+              [
+                69,
+                1,
+                26
+              ],
+              [
+                71,
+                1,
+                26
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "weighing",
+          "to": "bonded-hall",
+          "axis": "z",
+          "pair": [
+            [
+              21,
+              1,
+              37
+            ],
+            [
+              22,
+              1,
+              37
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                21,
+                1,
+                36
+              ],
+              [
+                21,
+                1,
+                38
+              ]
+            ],
+            [
+              [
+                22,
+                1,
+                36
+              ],
+              [
+                22,
+                1,
+                38
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "charts",
+          "to": "dispatch",
+          "axis": "z",
+          "pair": [
+            [
+              59,
+              1,
+              37
+            ],
+            [
+              60,
+              1,
+              37
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                59,
+                1,
+                36
+              ],
+              [
+                59,
+                1,
+                38
+              ]
+            ],
+            [
+              [
+                60,
+                1,
+                36
+              ],
+              [
+                60,
+                1,
+                38
+              ]
+            ]
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "vestibule",
+          "matches": [
+            {
+              "label": "vestibule-bench",
+              "at": [
+                [
+                  32,
+                  1,
+                  5
+                ]
+              ]
+            },
+            {
+              "label": "vestibule-storage",
+              "at": [
+                [
+                  48,
+                  1,
+                  15
+                ]
+              ]
+            }
+          ],
+          "walking": 243
+        },
+        {
+          "id": "tally",
+          "matches": [
+            {
+              "label": "tally-table",
+              "at": [
+                [
+                  32,
+                  1,
+                  34
+                ]
+              ]
+            },
+            {
+              "label": "tally-storage",
+              "at": [
+                [
+                  48,
+                  1,
+                  19
+                ]
+              ]
+            }
+          ],
+          "walking": 357
+        },
+        {
+          "id": "weighing",
+          "matches": [
+            {
+              "label": "weighing-table",
+              "at": [
+                [
+                  14,
+                  1,
+                  35
+                ]
+              ]
+            },
+            {
+              "label": "weighing-storage",
+              "at": [
+                [
+                  28,
+                  1,
+                  19
+                ]
+              ]
+            }
+          ],
+          "walking": 319
+        },
+        {
+          "id": "charts",
+          "matches": [
+            {
+              "label": "chart-table",
+              "at": [
+                [
+                  52,
+                  1,
+                  35
+                ]
+              ]
+            },
+            {
+              "label": "chart-storage",
+              "at": [
+                [
+                  68,
+                  1,
+                  19
+                ]
+              ]
+            }
+          ],
+          "walking": 357
+        },
+        {
+          "id": "west-annex",
+          "matches": [
+            {
+              "label": "west-cargo",
+              "at": [
+                [
+                  5,
+                  1,
+                  25
+                ],
+                [
+                  10,
+                  1,
+                  32
+                ]
+              ]
+            }
+          ],
+          "walking": 77
+        },
+        {
+          "id": "east-annex",
+          "matches": [
+            {
+              "label": "survey-table",
+              "at": [
+                [
+                  72,
+                  1,
+                  21
+                ]
+              ]
+            },
+            {
+              "label": "survey-storage",
+              "at": [
+                [
+                  78,
+                  1,
+                  30
+                ]
+              ]
+            }
+          ],
+          "walking": 105
+        },
+        {
+          "id": "bonded-hall",
+          "matches": [
+            {
+              "label": "bonded-crate",
+              "at": [
+                [
+                  14,
+                  1,
+                  64
+                ],
+                [
+                  32,
+                  1,
+                  39
+                ]
+              ]
+            }
+          ],
+          "walking": 582
+        },
+        {
+          "id": "dispatch",
+          "matches": [
+            {
+              "label": "dispatch-table",
+              "at": [
+                [
+                  49,
+                  1,
+                  57
+                ]
+              ]
+            },
+            {
+              "label": "dispatch-storage",
+              "at": [
+                [
+                  68,
+                  1,
+                  39
+                ]
+              ]
+            }
+          ],
+          "walking": 458
+        }
+      ],
+      "issues": [],
+      "scope": "exact frozen candidate boxes and source-coordinate programs; no structural load, native, live or weather claim"
+    },
+    {
+      "id": "r1:stable:snow:medium:001",
+      "counts": {
+        "solid": 12288150,
+        "inter": 133599,
+        "portal": 382896,
+        "roofContacts": 2091,
+        "directed": 52614,
+        "mounts": 55,
+        "states": 55,
+        "visible": 604,
+        "roofBoxes": 14637,
+        "fixtureBoxes": 525
+      },
+      "grounded": 8769,
+      "fullCells": 8769,
+      "apertures": [
+        {
+          "from": "outside",
+          "to": "arrival",
+          "axis": "z",
+          "pair": [
+            [
+              14,
+              1,
+              3
+            ],
+            [
+              15,
+              1,
+              3
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                14,
+                1,
+                2
+              ],
+              [
+                14,
+                1,
+                4
+              ]
+            ],
+            [
+              [
+                15,
+                1,
+                2
+              ],
+              [
+                15,
+                1,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "west-hall",
+          "axis": "z",
+          "pair": [
+            [
+              14,
+              1,
+              16
+            ],
+            [
+              15,
+              1,
+              16
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                14,
+                1,
+                15
+              ],
+              [
+                14,
+                1,
+                17
+              ]
+            ],
+            [
+              [
+                15,
+                1,
+                15
+              ],
+              [
+                15,
+                1,
+                17
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "feed-room",
+          "to": "east-hall",
+          "axis": "z",
+          "pair": [
+            [
+              44,
+              1,
+              16
+            ],
+            [
+              45,
+              1,
+              16
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                44,
+                1,
+                15
+              ],
+              [
+                44,
+                1,
+                17
+              ]
+            ],
+            [
+              [
+                45,
+                1,
+                15
+              ],
+              [
+                45,
+                1,
+                17
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "west-hall",
+          "to": "grooming",
+          "axis": "x",
+          "pair": [
+            [
+              21,
+              1,
+              24
+            ],
+            [
+              21,
+              1,
+              25
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                20,
+                1,
+                24
+              ],
+              [
+                22,
+                1,
+                24
+              ]
+            ],
+            [
+              [
+                20,
+                1,
+                25
+              ],
+              [
+                22,
+                1,
+                25
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "grooming",
+          "to": "east-hall",
+          "axis": "x",
+          "pair": [
+            [
+              37,
+              1,
+              24
+            ],
+            [
+              37,
+              1,
+              25
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                36,
+                1,
+                24
+              ],
+              [
+                38,
+                1,
+                24
+              ]
+            ],
+            [
+              [
+                36,
+                1,
+                25
+              ],
+              [
+                38,
+                1,
+                25
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "west-hall",
+          "to": "west-stall",
+          "axis": "z",
+          "pair": [
+            [
+              13,
+              1,
+              32
+            ],
+            [
+              14,
+              1,
+              32
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                13,
+                1,
+                31
+              ],
+              [
+                13,
+                1,
+                33
+              ]
+            ],
+            [
+              [
+                14,
+                1,
+                31
+              ],
+              [
+                14,
+                1,
+                33
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "grooming",
+          "to": "middle-stall",
+          "axis": "z",
+          "pair": [
+            [
+              30,
+              1,
+              32
+            ],
+            [
+              31,
+              1,
+              32
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                30,
+                1,
+                31
+              ],
+              [
+                30,
+                1,
+                33
+              ]
+            ],
+            [
+              [
+                31,
+                1,
+                31
+              ],
+              [
+                31,
+                1,
+                33
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "east-hall",
+          "to": "east-stall",
+          "axis": "z",
+          "pair": [
+            [
+              46,
+              1,
+              32
+            ],
+            [
+              47,
+              1,
+              32
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                46,
+                1,
+                31
+              ],
+              [
+                46,
+                1,
+                33
+              ]
+            ],
+            [
+              [
+                47,
+                1,
+                31
+              ],
+              [
+                47,
+                1,
+                33
+              ]
+            ]
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "arrival",
+          "matches": [
+            {
+              "label": "arrival-bench",
+              "at": [
+                [
+                  9,
+                  1,
+                  5
+                ]
+              ]
+            },
+            {
+              "label": "arrival-storage",
+              "at": [
+                [
+                  22,
+                  1,
+                  14
+                ]
+              ]
+            }
+          ],
+          "walking": 188
+        },
+        {
+          "id": "feed-room",
+          "matches": [
+            {
+              "label": "feed-crate",
+              "at": [
+                [
+                  40,
+                  1,
+                  7
+                ],
+                [
+                  50,
+                  1,
+                  14
+                ]
+              ]
+            }
+          ],
+          "walking": 126
+        },
+        {
+          "id": "west-hall",
+          "matches": [
+            {
+              "label": "west-bench",
+              "at": [
+                [
+                  9,
+                  1,
+                  30
+                ]
+              ]
+            },
+            {
+              "label": "west-storage",
+              "at": [
+                [
+                  19,
+                  1,
+                  18
+                ]
+              ]
+            }
+          ],
+          "walking": 191
+        },
+        {
+          "id": "grooming",
+          "matches": [
+            {
+              "label": "grooming-table",
+              "at": [
+                [
+                  23,
+                  1,
+                  30
+                ]
+              ]
+            },
+            {
+              "label": "grooming-storage",
+              "at": [
+                [
+                  35,
+                  1,
+                  18
+                ]
+              ]
+            }
+          ],
+          "walking": 221
+        },
+        {
+          "id": "east-hall",
+          "matches": [
+            {
+              "label": "tack-table",
+              "at": [
+                [
+                  39,
+                  1,
+                  30
+                ]
+              ]
+            },
+            {
+              "label": "tack-storage",
+              "at": [
+                [
+                  50,
+                  1,
+                  18
+                ]
+              ]
+            }
+          ],
+          "walking": 206
+        },
+        {
+          "id": "west-stall",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  6,
+                  1,
+                  34
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  18,
+                  1,
+                  49
+                ]
+              ]
+            }
+          ],
+          "walking": 266
+        },
+        {
+          "id": "middle-stall",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  26,
+                  1,
+                  34
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  37,
+                  1,
+                  53
+                ]
+              ]
+            }
+          ],
+          "walking": 304
+        },
+        {
+          "id": "east-stall",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  44,
+                  1,
+                  34
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  50,
+                  1,
+                  46
+                ]
+              ]
+            }
+          ],
+          "walking": 131
+        }
+      ],
+      "issues": [],
+      "scope": "exact frozen candidate boxes and source-coordinate programs; no structural load, native, live or weather claim"
+    }
+  ]
+}
