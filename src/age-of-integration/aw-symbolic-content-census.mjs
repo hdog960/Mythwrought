@@ -4,8 +4,10 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function censusAWContent(rows,symbols,biomes){
  if(!Array.isArray(rows)||rows.length>1024||!Array.isArray(symbols)||new Set(symbols).size!==symbols.length||!Array.isArray(biomes))throw Error('invalid census inputs');
  const known=new Set(symbols),ids=new Set(),materials=new Map(),regions=new Map(biomes.map(b=>[b,{buildings:0,cells:0,stations:0,aerial:0,materials:new Set()}])),plans=[],roles=new Map();
- for(const r of rows){
-  if(!r||typeof r.id!=='string'||ids.has(r.id)||!regions.has(r.biome)||!Array.isArray(r.cells)||!r.cells.length||r.cells.length>50000)throw Error('invalid plan');
+ for(const raw of rows){
+  const special=/^aw:(?:skull|raider-camp):[0-2]$/.test(raw?.id??'');
+  const r=special?{...raw,biome:'golden-savannah'}:raw;
+  if(!r||typeof r.id!=='string'||ids.has(r.id)||!regions.has(r.biome)||!Array.isArray(r.cells)||!r.cells.length||r.cells.length>50000)throw Error('invalid plan '+r?.id);
   ids.add(r.id);const cells=new Set(),local=new Map(),region=regions.get(r.biome),tuples=[];
   for(const c of r.cells){
    if(![c.x,c.y,c.z].every(Number.isSafeInteger)||!known.has(c.material)||c.material==='aw:air')throw Error('invalid material or coordinate '+r.id+' '+c.material);
