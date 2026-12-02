@@ -26,7 +26,7 @@ export function createVeilreachVolumeHost(gl,{
   const sameSet=(a,b)=>a.size===b.size&&[...a].every(k=>b.has(k));
   const compatible=(a,b)=>Boolean(a&&b&&a.identity===b.identity&&a.terrain===b.terrain&&
     a.rows===b.rows&&a.revision===b.revision&&sameSet(a.protectedOwners,b.protectedOwners)&&sameSet(a.editedTiles,b.editedTiles));
-  const sameFocus=(a,b)=>a.focus.x===b.focus.x&&a.focus.z===b.focus.z&&a.focus.feet===b.focus.feet;
+  const sameFocus=(a,b)=>a.focus.x===b.focus.x&&a.focus.z===b.focus.z&&a.focus.feet===b.focus.feet&&Boolean(a.focus.underside)===Boolean(b.focus.underside);
   const sameIntent=(a,b)=>sameFocus(a,b)&&a.priorityOwners.length===b.priorityOwners.length&&a.priorityOwners.every((k,i)=>k===b.priorityOwners[i]);
   const active=()=>{const s=runtime?.stats();return Boolean(s?.pending||s?.ready);};
   function clearFence(lost=false){
