@@ -351,8 +351,8 @@ void main(){
           vec2 footprint=abs(planeUV(dx,axis,p[axis],positive,tag,uv)-uv)+abs(planeUV(dy,axis,p[axis],positive,tag,uv)-uv);
           bool repeatArt=tag<20;
           float nearby=repeatArt?1.-smoothstep(24.,50.,distanceToEye):0.;
-          float filter=1.-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y));
-          float detail=(1.-smoothstep(25.,105.,distanceToEye))*filter;
+          float artFilter=1.-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y));
+          float detail=(1.-smoothstep(25.,105.,distanceToEye))*artFilter;
           if(detail>0.)color=veilreachMaterialArt(color,repeatArt?fract(uv):uv,tag,detail);
         }
         color=mix(color*uSkyLight,uFog,.88*smoothstep(55.,460.,distanceToEye));
