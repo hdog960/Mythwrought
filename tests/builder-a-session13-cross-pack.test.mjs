@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {getBuilderASession12} from '../src/building-pool/builder-a/session12-commerce.mjs';
+import {compareCommercialFixtures} from '../src/building-pool/builder-a/session13-cross-pack.mjs';
+import * as p4 from '../src/block-packs/pack-4/builder-handoff.mjs';
+import * as f from '../src/block-packs/pack-5/fixture.mjs';
+import * as shop from '../src/block-packs/pack-5/shop-workshop.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../docs/building-pool/builder-a/'+p,import.meta.url),'utf8'));
+test('S13 cross-pack actual commercial geometry',()=>{const l4=read('session13-pack4.json'),l5=read('session13-pack1-2-5.json');for(const b of getBuilderASession12()){const r=compareCommercialFixtures(b,l4.results.find(v=>v.id===b.id).choices,l5.results.find(v=>v.deck.id===b.id).fixture.choices,p4,f,shop);assert.deepEqual(r.overlaps,[]);assert.deepEqual(r.structuralOverlaps,[]);}});

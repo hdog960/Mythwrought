@@ -1,0 +1,48 @@
+{
+  "parent": "f30269c26637a561636e006db95e6b77616c7bda",
+  "scope": "S43 originals individual actual Pack4 support and Pack5 placement/collider/snapshot default preview orientation",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session43-commerce.mjs": "0eb43197d3c10a72bacca4ea3f352e1814c03135",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "tests/builder-c-bastions-session43-s42-pack45.test.mjs": "4541ae94b69c6ff1c329e700922a433ef815f37c"
+  },
+  "assertions": 267,
+  "results": [
+    {
+      "id": "r2:general-store:mountain:small:03",
+      "pack4": {
+        "mounts": 27,
+        "boxes": 202,
+        "orientationReview": 5
+      },
+      "pack5": {
+        "fixtures": 4,
+        "colliderProbes": 104,
+        "snapshots": 1
+      }
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:small:04",
+      "pack4": {
+        "mounts": 38,
+        "boxes": 281,
+        "orientationReview": 7
+      },
+      "pack5": {
+        "fixtures": 5,
+        "colliderProbes": 130,
+        "snapshots": 1
+      }
+    }
+  ]
+}

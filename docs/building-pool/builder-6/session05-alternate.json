@@ -1,0 +1,74 @@
+{
+  "parent": "9de937a1d32c3e54ac27cca8192ada43c0b82735",
+  "execution": "actual transformed V8 on changed fixture collision geometry; no repetition of unchanged fixture-pair comparisons",
+  "sourceBlobs": {
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-c-bastions/session47-commerce.mjs": "96f766d8658423afc2009050da6324206ab30765",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "docs/building-pool/builder-6/session03-s47-door-shapes.json": "8436e5bb230da551f1e89dbcdd36df5d07c235cd"
+  },
+  "results": [
+    {
+      "id": "r2:pet-shop:enchanted-forest:large:02",
+      "choices": {
+        "14,2,17": 1,
+        "28,2,19": 1,
+        "18,2,25": 1,
+        "18,2,48": 1,
+        "60,2,53": 1,
+        "29,2,54": 1,
+        "73,2,54": 1,
+        "89,2,54": 1,
+        "32,2,61": 1,
+        "68,2,66": 1,
+        "57,2,88": 1,
+        "81,2,89": 1
+      },
+      "counts": {
+        "solid": 3635280,
+        "door": 52224,
+        "sweep": 2176,
+        "other": 170992
+      },
+      "rejections": [],
+      "changedAnchors": 12,
+      "allMountsSupported": true
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:01",
+      "choices": {
+        "53,2,15": 1,
+        "70,2,15": 1,
+        "17,2,19": 1,
+        "24,2,28": 1,
+        "61,2,28": 1,
+        "17,2,42": 1,
+        "66,2,53": 1,
+        "93,2,57": 1,
+        "84,2,61": 1,
+        "24,2,67": 1,
+        "35,2,73": 1,
+        "16,2,93": 1,
+        "43,2,93": 1
+      },
+      "counts": {
+        "solid": 5064300,
+        "door": 73440,
+        "sweep": 3060,
+        "other": 227016
+      },
+      "rejections": [],
+      "changedAnchors": 13,
+      "allMountsSupported": true
+    }
+  ],
+  "scope": "accepted changed yaw only after collision and support checks; unchanged default clearance inherited; not final acceptance"
+}

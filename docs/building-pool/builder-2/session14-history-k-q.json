@@ -1,0 +1,171 @@
+{
+  "session": 14,
+  "base": "bfa79707e004e9d50b884c923e4c8aa6b96fee20",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "43cb4d3d9ea12f1f44be0b59a8698f2f6b9ea200",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "asymmetric": "a84b1694f0492bc09988935e5074948d59232ac7"
+  },
+  "sources": [
+    {
+      "blob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "factory": "getM2KRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "factory": "getM2LRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "factory": "getM2MRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "factory": "getM2NRegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "factory": "getM2ORegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "factory": "getM2PRegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "42066128d45dce3a5c78ecb9df96c988e403d68e",
+      "factory": "getM2QRegional1BPlans",
+      "count": 4
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:temperate:medium:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "floor",
+      "iou": 0.15708200212992546,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:temperate:medium:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "volume",
+      "iou": 0.05883101999235961,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:small:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "floor",
+      "iou": 0.09220430107526882,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:small:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "volume",
+      "iou": 0.04558803898010946,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:temperate:small:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "floor",
+      "iou": 0.09118127381600435,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:temperate:small:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "volume",
+      "iou": 0.047625409124306996,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:medium:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "floor",
+      "iou": 0.17350993377483442,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:medium:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "volume",
+      "iou": 0.06999749561733033,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:snow:large:002",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "mode": "floor",
+      "iou": 0.2451678535096643,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:snow:large:002",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "mode": "volume",
+      "iou": 0.09663590354272104,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:002",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "mode": "floor",
+      "iou": 0.2729598362752622,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:002",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "mode": "volume",
+      "iou": 0.10890228352845717,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:002",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "mode": "floor",
+      "iou": 0.1502905441098785,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:002",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "mode": "volume",
+      "iou": 0.06583406552027112,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 14,
+    "pairs": 7,
+    "transforms": 112,
+    "max": 0.2729598362752622,
+    "failed": []
+  },
+  "scope": "Exact protected K–Q source factories and same-category S13 targets, adapted V8."
+}

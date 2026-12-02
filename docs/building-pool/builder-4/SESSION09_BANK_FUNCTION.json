@@ -1,0 +1,59 @@
+{
+  "base": "f7af9492d6b0d448a646fb3169c1924c6027048d",
+  "rows": [
+    {
+      "roomWalk": [
+        [
+          "public-hall",
+          594
+        ],
+        [
+          "administrative-office",
+          395
+        ],
+        [
+          "vault",
+          749
+        ]
+      ],
+      "witnesses": 8
+    },
+    {
+      "roomWalk": [
+        [
+          "public-hall",
+          585
+        ],
+        [
+          "administrative-office",
+          390
+        ],
+        [
+          "vault",
+          740
+        ]
+      ],
+      "witnesses": 8
+    }
+  ],
+  "assertions": 121,
+  "scope": "Original/effective actual role fixture geometry and two-sided room portal witnesses; exact transformed test; no live commerce or vault security.",
+  "blobs": [
+    {
+      "path": "src/building-pool/builder-4/session08-commerce.mjs",
+      "sha": "9d93dc8dddfa31429a7429bcd79a30c207492bc9"
+    },
+    {
+      "path": "src/building-pool/builder-4/session09-commerce-bearing.mjs",
+      "sha": "05e55ef1033d81aca37f8eee90b28c8ad05ce453"
+    },
+    {
+      "path": "src/building-pool/builder-b-hearths/session45-commerce.mjs",
+      "sha": "6d0dbceda902d82038955bd38d160cba23c30c43"
+    },
+    {
+      "path": "tests/builder-4-session08-bank.test.mjs",
+      "sha": "c0d3da4c20f09b6ec60c79654710b645881bb39a"
+    }
+  ]
+}

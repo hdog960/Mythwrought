@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession10EffectiveWalls} from '../src/building-pool/builder-c-bastions/session10-lower-columns.mjs';
+import {resolveBiome130BuilderAsset} from '../src/builder-assets/biome130.mjs';
+import {resolvePack3BuilderAsset} from '../src/builder-assets/pack3.mjs';
+import {CORE_MASONRY} from '../src/block-packs/pack-1/core-masonry.mjs';
+test('registered inset families and S10 lower column bearing',()=>{for(const ref of ['biome130:094','biome130:096','biome130:101'])for(let yaw=0;yaw<4;yaw++){const q=resolveBiome130BuilderAsset(ref,yaw);assert.ok(q.shape.boxes.every(b=>b[1]>0&&b[4]<1));}const full=CORE_MASONRY.find(x=>x.roster===2).shape.boxes,castle=resolvePack3BuilderAsset('pack3:069',0).shape.boxes;let n=0,changed=0;for(const b of getBuilderCSession10EffectiveWalls()){changed+=b.lowerColumnSuccessor.changedMaterials;const m=new Map(b.modules.flatMap(m=>m.cells.map(c=>[c.slice(0,3).join(','),c[3]])));for(const {at:[x,y,z]} of b.footingSuccessor.columns)for(let yy=1;yy<y;yy++){const lo=m.get([x,yy,z].join(',')),hi=m.get([x,yy+1,z].join(','));assert.ok(['pack1:002','pack3:069'].includes(lo)&&['pack1:002','pack3:069'].includes(hi));assert.ok((lo==='pack1:002'?full:castle).some(a=>(hi==='pack1:002'?full:castle).some(b=>a[4]===1&&b[1]===0&&Math.min(a[3],b[3])>Math.max(a[0],b[0])&&Math.min(a[5],b[5])>Math.max(a[2],b[2]))));n++;}}assert.equal(changed,672);assert.equal(n,864);});

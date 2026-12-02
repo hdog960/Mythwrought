@@ -1,0 +1,68 @@
+{
+  "parent": "75295f81ed137e6c5ae5f64ed33ee2d41b3dbf38",
+  "sourceBlobs": {
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-6/session12-husbandry.mjs": "89dd2b70481c3269a8a865bd7a8db94c43cfe452",
+    "tests/builder-6-session12-husbandry-physical.test.mjs": "33ff88ea5ca883608908a6707ff513b46a0e27cb",
+    "docs/building-pool/builder-6/session07-services-pack2.json": "f722c35caa1b908bb355e554f5b6e1ce7c508627",
+    "docs/building-pool/builder-6/session10-roof-producers.json": "e45281251fb3a7174fcf8e7a01da3673c815f325"
+  },
+  "execution": "Actual transformed V8 Pack4 producer and S12 source compiler; existing S12 physical predicate reused only for previously unqualified S12 originals; pinned Pack2/3 actual boxes",
+  "scope": "Static source-only, not native/browser/load/weather acceptance",
+  "results": [
+    {
+      "id": "r1:greenhouse:mountain:medium:002",
+      "placements": 8401,
+      "fixtures": 167,
+      "mounts": 167,
+      "orientationReview": 0,
+      "oakCells": 3902,
+      "roofCells": 2154,
+      "groundedColumns": 216,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 11,
+      "counts": {
+        "stone": 2010294,
+        "oak": 3601546,
+        "roof": 13916994,
+        "fixture": 422718,
+        "walk": 1612481,
+        "portal": 5538,
+        "roofBacking": 15078,
+        "roofContacts": 2154,
+        "backingEdges": 8278
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:stable:enchanted-forest:large:002",
+      "placements": 12281,
+      "fixtures": 68,
+      "mounts": 68,
+      "orientationReview": 0,
+      "oakCells": 5859,
+      "roofCells": 3177,
+      "groundedColumns": 482,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 8,
+      "counts": {
+        "stone": 1544022,
+        "oak": 2847474,
+        "roof": 13896198,
+        "fixture": 115086,
+        "walk": 1276722,
+        "portal": 3888,
+        "roofBacking": 28593,
+        "roofContacts": 3177,
+        "backingEdges": 12244
+      },
+      "failures": []
+    }
+  ],
+  "totalComparisons": 41322485
+}

@@ -1,0 +1,326 @@
+{
+  "source": "505ff24a9187307b805f557a7055f32bbf6e2ee5",
+  "execution": "isolated transformed V8; separate scoped source-preservation, actual fixture collision and affected door executions",
+  "blobs": {
+    "src/building-pool/builder-a/session12-paired-entrance.mjs": "017cab3989e63c8c93c338488c19ba4033d51f63",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "tests/builder-a-session20-support-successors.test.mjs": "bb1d5411c3d07e3adf6fe1696313300c787ce248",
+    "src/building-pool/builder-a/session20-commerce.mjs": "914ef3e8f34ab2628cf36307ffb3badf584982bc",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session11-commerce.mjs": "379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204",
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "docs/building-pool/builder-a/session21-pack4.json": "0208f03fac870e6323095de1164ccbe043aedb5e",
+    "docs/building-pool/builder-a/session21-pack1-2-5.json": "5990f3ad95fb345dac55e8c7d3f7cd3a5bb32489",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+  },
+  "results": [
+    {
+      "id": "r2:tailor:mountain:large:03",
+      "posts": [
+        {
+          "x": 42,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 70,
+          "z": 42,
+          "roofElevation": 6
+        },
+        {
+          "x": 40,
+          "z": 45,
+          "roofElevation": 6
+        },
+        {
+          "x": 36,
+          "z": 48,
+          "roofElevation": 6
+        },
+        {
+          "x": 47,
+          "z": 16,
+          "roofElevation": 6
+        },
+        {
+          "x": 43,
+          "z": 21,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 10,
+      "afterMax": 7,
+      "beforeBeyondTarget": 137,
+      "afterBeyondTarget": 13,
+      "door": {
+        "id": "r2:tailor:mountain:large:03",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          -1,
+          0
+        ],
+        "center": [
+          5.5,
+          2,
+          11
+        ],
+        "sweep": [
+          3.7199999999999998,
+          2,
+          10.72,
+          7.28,
+          3.7800000000000002,
+          11.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              5,
+              2,
+              10
+            ],
+            "symbol": "pack2:020",
+            "rotation": 1
+          },
+          {
+            "at": [
+              5,
+              3,
+              10
+            ],
+            "symbol": "pack2:020",
+            "rotation": 1
+          },
+          {
+            "at": [
+              5,
+              2,
+              11
+            ],
+            "symbol": "pack2:020",
+            "rotation": 3
+          },
+          {
+            "at": [
+              5,
+              3,
+              11
+            ],
+            "symbol": "pack2:020",
+            "rotation": 3
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.120000000000001,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.120000000000001,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      },
+      "assertions": 24836,
+      "metrics": {
+        "cells": 8858,
+        "walkable": 1407,
+        "piers": 22
+      },
+      "collision": {
+        "posts": 6,
+        "addedCells": 24,
+        "fixtures": 73,
+        "boxPairs": 13896,
+        "overlaps": []
+      }
+    },
+    {
+      "id": "r2:butcher:temperate:large:03",
+      "posts": [
+        {
+          "x": 32,
+          "z": 14,
+          "roofElevation": 6
+        },
+        {
+          "x": 63,
+          "z": 21,
+          "roofElevation": 6
+        },
+        {
+          "x": 32,
+          "z": 44,
+          "roofElevation": 6
+        },
+        {
+          "x": 41,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 38,
+          "z": 43,
+          "roofElevation": 6
+        },
+        {
+          "x": 36,
+          "z": 12,
+          "roofElevation": 6
+        },
+        {
+          "x": 47,
+          "z": 12,
+          "roofElevation": 6
+        },
+        {
+          "x": 35,
+          "z": 17,
+          "roofElevation": 6
+        },
+        {
+          "x": 68,
+          "z": 22,
+          "roofElevation": 6
+        },
+        {
+          "x": 11,
+          "z": 24,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 8,
+      "afterMax": 6,
+      "beforeBeyondTarget": 198,
+      "afterBeyondTarget": 1,
+      "door": {
+        "id": "r2:butcher:temperate:large:03",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          0,
+          -1
+        ],
+        "center": [
+          38,
+          2,
+          6.5
+        ],
+        "sweep": [
+          37.72,
+          2,
+          4.72,
+          38.28,
+          3.7800000000000002,
+          8.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              37,
+              2,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              37,
+              3,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              38,
+              2,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          },
+          {
+            "at": [
+              38,
+              3,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.12000000000000455,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.12000000000000455,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      },
+      "assertions": 29521,
+      "metrics": {
+        "cells": 10525,
+        "walkable": 1682,
+        "piers": 27
+      },
+      "collision": {
+        "posts": 10,
+        "addedCells": 40,
+        "fixtures": 86,
+        "boxPairs": 26840,
+        "overlaps": []
+      }
+    }
+  ],
+  "limitations": "Geometric bearing distance, not physical load qualification; unchanged previous full oak producer evidence retained in exact scope. Native and live runtime not run."
+}

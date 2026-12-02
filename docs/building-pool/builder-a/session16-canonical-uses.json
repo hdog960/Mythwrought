@@ -1,0 +1,65 @@
+{
+  "source": "7d1df54e0895a5100bbbefb58e1c8b730272a26c",
+  "originalValidator": {
+    "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+    "catalogBlob": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "schemaBlob": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf"
+  },
+  "assertions": 50,
+  "results": [
+    {
+      "id": "r2:market-square:snow:small:03",
+      "validation": {
+        "valid": true,
+        "voxels": 3026,
+        "uniqueCells": 3026,
+        "rooms": 3
+      },
+      "metadataChanged": true,
+      "addedUses": [
+        "square",
+        "vendor-stalls"
+      ]
+    },
+    {
+      "id": "r2:tailor:temperate:medium:04",
+      "validation": {
+        "valid": true,
+        "voxels": 5478,
+        "uniqueCells": 5478,
+        "rooms": 5
+      },
+      "metadataChanged": false,
+      "addedUses": []
+    },
+    {
+      "id": "r2:market-square:mountain:medium:04",
+      "validation": {
+        "valid": true,
+        "voxels": 6593,
+        "uniqueCells": 6593,
+        "rooms": 4
+      },
+      "metadataChanged": true,
+      "addedUses": [
+        "square",
+        "vendor-stalls"
+      ]
+    },
+    {
+      "id": "r2:jeweler:enchanted-forest:medium:01",
+      "validation": {
+        "valid": true,
+        "voxels": 5762,
+        "uniqueCells": 5762,
+        "rooms": 5
+      },
+      "metadataChanged": true,
+      "addedUses": [
+        "jewelry-display",
+        "secure-workroom"
+      ]
+    }
+  ],
+  "limitations": "Original validator executed as transformed V8, schema only; labels describe intended physical room use and not certified vendor or security behavior. Native test authored, not executed."
+}

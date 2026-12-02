@@ -1,0 +1,87 @@
+{
+  "parent": "c980cb9a05e27dee6226dd45e9367ae5b9950417",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "four frozen S40 bearing versions, exact predecessor cells, independent protected schema and final audit",
+  "execution": "actual transformed V8",
+  "sourceBlobs": {
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:docs/building-pool/builder-c-bastions/session40-roof-support.json": "f2efaa2223bedcc49c7b993d62e7af4a0af3b9a5",
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:src/building-pool/builder-c-bastions/session40-orientation-successor.mjs": "cb069c6709c3f75cb16aeff539f51dc4d99f19bb",
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:src/building-pool/builder-c-bastions/session36-semantic-successor.mjs": "982cabd18ad2ae4f31930d584faa08319e9e8fb2",
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:src/building-pool/builder-c-bastions/session36-commerce.mjs": "51544f7a4234c237fa54004a46472cc0d92bdf75",
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:src/building-pool/builder-c-bastions/session37-commerce.mjs": "00add6a66d44b09c3c7b1ee9369df363049622a5",
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "c980cb9a05e27dee6226dd45e9367ae5b9950417:src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b"
+  },
+  "results": [
+    {
+      "id": "r2:pet-shop:desert:large:04",
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 13080,
+        "uniqueCells": 13080,
+        "rooms": 6
+      },
+      "added": 64,
+      "after": {
+        "positions": 2740,
+        "over5": 0,
+        "max": 5,
+        "anchors": 464
+      },
+      "predecessorPreserved": true
+    },
+    {
+      "id": "r2:potion-shop:snow:small:05",
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 5136,
+        "uniqueCells": 5136,
+        "rooms": 4
+      },
+      "added": 12,
+      "after": {
+        "positions": 1021,
+        "over5": 0,
+        "max": 5,
+        "anchors": 231
+      },
+      "predecessorPreserved": true
+    },
+    {
+      "id": "r2:magic-shop:temperate:medium:02",
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 9242,
+        "uniqueCells": 9242,
+        "rooms": 5
+      },
+      "added": 32,
+      "after": {
+        "positions": 1900,
+        "over5": 0,
+        "max": 5,
+        "anchors": 356
+      },
+      "predecessorPreserved": true
+    },
+    {
+      "id": "r2:potion-shop:desert:small:02",
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 5578,
+        "uniqueCells": 5578,
+        "rooms": 5
+      },
+      "added": 8,
+      "after": {
+        "positions": 1122,
+        "over5": 0,
+        "max": 5,
+        "anchors": 237
+      },
+      "predecessorPreserved": true
+    }
+  ]
+}

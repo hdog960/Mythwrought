@@ -1,0 +1,124 @@
+{
+  "base": "686eca7bd22ae2d2b3502cbe7c88a5685aa94f4a",
+  "scope": "Source-only reconciliation, actual bounded physical producer evidence, historical reservation screen. No new final acceptance or vacancy credit.",
+  "counts": {
+    "priorClassified": 345,
+    "newlyClassified": 2,
+    "classified": 347,
+    "unreconciled": 32,
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 56
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 53
+    },
+    "roadmap2a": {
+      "total": 53,
+      "sourcePresent": 53
+    },
+    "roadmap2b": {
+      "total": 52,
+      "sourcePresent": 24
+    },
+    "roadmap3a": {
+      "total": 44,
+      "sourcePresent": 44
+    },
+    "roadmap3b": {
+      "total": 45,
+      "sourcePresent": 43
+    },
+    "roadmap4a": {
+      "total": 39,
+      "sourcePresent": 39
+    },
+    "roadmap4b": {
+      "total": 35,
+      "sourcePresent": 35
+    }
+  },
+  "rows": [
+    {
+      "id": "r3:barracks:mountain:medium:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "893b230b0b617a7f69d7d15c5315268cec737cb5",
+      "path": "src/building-pool/roadmap-3b/m3-cragpass-medium-barracks-roadmap-c.mjs",
+      "sourceBlob": "5b46fb0cc68b658845f7601651d8a3db56fcc3ca",
+      "export": "createRoadmapC3BCragpassMediumBarracksPool",
+      "cells": 20035,
+      "evidenceBlob": "af9cc88e46fa7771acbb55dc8097cbc6fe04c8a6"
+    },
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:large:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "6c9307603685a21404ca3850e0ec9a7b6f6287e9",
+      "path": "src/building-pool/roadmap-4b/m3-research-wave9-roadmap-c-starroot.mjs",
+      "sourceBlob": "d1a370e37f81836cd69a52ba17064a61ee4394b3",
+      "export": "ROADMAP_C_4B_WAVE9_RESEARCH",
+      "cells": 11265,
+      "evidenceBlob": "9a6c03ad1d1f7b477e016b1ec2169c48ea440340"
+    }
+  ],
+  "remaining": [
+    "roadmap-1b:fishing-lodge:temperate:small:2",
+    "roadmap-1b:stable:temperate:small:2",
+    "roadmap-2b:bookshop:desert:large:3",
+    "roadmap-2b:bookshop:snow:medium:3",
+    "roadmap-2b:bookshop:enchanted-forest:small:3",
+    "roadmap-2b:butcher:temperate:small:2",
+    "roadmap-2b:butcher:enchanted-forest:medium:2",
+    "roadmap-2b:butcher:mountain:small:2",
+    "roadmap-2b:butcher:mountain:large:4",
+    "roadmap-2b:jeweler:temperate:medium:1",
+    "roadmap-2b:jeweler:desert:large:3",
+    "roadmap-2b:jeweler:snow:medium:3",
+    "roadmap-2b:jeweler:enchanted-forest:small:3",
+    "roadmap-2b:market-square:temperate:large:4",
+    "roadmap-2b:market-square:desert:medium:4",
+    "roadmap-2b:market-square:snow:small:4",
+    "roadmap-2b:market-square:snow:large:2",
+    "roadmap-2b:tailor:desert:large:3",
+    "roadmap-2b:tailor:snow:medium:3",
+    "roadmap-2b:tailor:enchanted-forest:small:3",
+    "roadmap-2b:tailor:enchanted-forest:large:1",
+    "roadmap-2b:tailor:mountain:medium:1",
+    "roadmap-2b:temple:desert:medium:4",
+    "roadmap-2b:temple:snow:small:4",
+    "roadmap-2b:temple:snow:large:2",
+    "roadmap-2b:temple:enchanted-forest:large:5",
+    "roadmap-2b:temple:mountain:large:4",
+    "roadmap-2b:theater:desert:large:3",
+    "roadmap-2b:theater:enchanted-forest:medium:2",
+    "roadmap-2b:theater:mountain:small:2",
+    "roadmap-3b:city-wall:snow:medium:3",
+    "roadmap-3b:city-wall:enchanted-forest:large:1"
+  ],
+  "newSourceCells": 31300,
+  "priorLedger": "6c227a0226e2c4c6af6ee5aba6f76458da0a61a6",
+  "sourceBlobs": {
+    "1B_RETAINED_FINAL_SCREEN": "0f77ee9a888235bf3c9ff4888532439b3321edb9",
+    "3B_CRAGPASS_SOURCE": "af9cc88e46fa7771acbb55dc8097cbc6fe04c8a6",
+    "4B_STARROOT_SOURCE": "9a6c03ad1d1f7b477e016b1ec2169c48ea440340",
+    "MIRAJ_PHYSICAL_PRODUCERS": "879210c3168cdcbcb0469fb00bcd4f3ae69f8ea6",
+    "2B_RETAINED_C_EARLY": "d5b547655ecb9fd9f3a8e04a83b25d3b5937fba9",
+    "2B_RETAINED_C_MID": "cf63e20d0bdbaf86f00186acb2f14f65208fa149",
+    "2B_RETAINED_D_EARLY": "f8fdd2507f1e26570d1ec57b2335c025aae831af",
+    "2B_RETAINED_D_MID": "022d94b95a553647a333c05be831b23ccaec2e10",
+    "2B_FROZEN_FENCE": "76c6b171878d7720749a05c7e9d9b3481106962d"
+  },
+  "originals": 19,
+  "historicalPasses": 8280,
+  "pairWideArithmeticResidual": 1838,
+  "independentServiceRepairCredit": 0,
+  "preliminaryVacancies": [],
+  "limitations": [
+    "28 unresolved 2B historical C19/D9 reservations are not current vacant slots; bounded retained source screening no new exact hits",
+    "Two wall identities unresolved, snow medium3 S58 reservation protected",
+    "Two final 1B sources unresolved; no independently attributable residual repair",
+    "Miraj physical check uses actual Pack4 window producer and legacy full-cube descriptor; no native/browser/runtime/load/weather/final acceptance"
+  ]
+}

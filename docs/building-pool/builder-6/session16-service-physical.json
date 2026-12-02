@@ -1,0 +1,69 @@
+{
+  "parent": "de25700e8628800085f1386f58b5e2bf7ca448e3",
+  "sourceBlobs": {
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-6/session15-services.mjs": "d2134289a525cd0239c0eda63f3f60ea6153598f",
+    "tests/builder-6-session15-bathhouse-physical.test.mjs": "999d4c08652d573f1e5b01515148e063462accfd",
+    "docs/building-pool/builder-6/session07-services-pack2.json": "f722c35caa1b908bb355e554f5b6e1ce7c508627",
+    "docs/building-pool/builder-6/session10-roof-producers.json": "e45281251fb3a7174fcf8e7a01da3673c815f325",
+    "tests/builder-6-session15-bathhouse-apertures.test.mjs": "e581e349aebdcc5a2838befe72ef79429cda35f2"
+  },
+  "execution": "Actual transformed V8 Pack4 producer, exact S15 service compiler, pinned actual Pack2/3 boxes; existing static predicate on previously unqualified geometry",
+  "scope": "Static physical qualification; no native/browser/load/weather approval",
+  "results": [
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:medium:003",
+      "placements": 7418,
+      "fixtures": 40,
+      "mounts": 40,
+      "orientationReview": 0,
+      "oakCells": 3516,
+      "roofCells": 1931,
+      "groundedColumns": 285,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 10,
+      "counts": {
+        "stone": 544542,
+        "oak": 991512,
+        "roof": 4900878,
+        "fixture": 38193,
+        "walk": 452892,
+        "portal": 1692,
+        "roofBacking": 17379,
+        "roofContacts": 1931,
+        "backingEdges": 7480
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:large:002",
+      "placements": 15146,
+      "fixtures": 190,
+      "mounts": 190,
+      "orientationReview": 0,
+      "oakCells": 6660,
+      "roofCells": 4095,
+      "groundedColumns": 361,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 13,
+      "counts": {
+        "stone": 4331231,
+        "oak": 6866460,
+        "roof": 37997505,
+        "fixture": 528153,
+        "walk": 3544578,
+        "portal": 7217,
+        "roofBacking": 36855,
+        "roofContacts": 4095,
+        "backingEdges": 15946
+      },
+      "failures": []
+    }
+  ],
+  "totalComparisons": 60288539
+}

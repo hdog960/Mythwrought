@@ -1,0 +1,57 @@
+{
+  "reservation": 7267980692,
+  "sourceBase": "5fcfdad8c1526ac1588e393f691a4c654c9408aa",
+  "metrics": [
+    {
+      "id": "r2:bookshop:snow:small:03",
+      "cells": 2739,
+      "walkable": 379,
+      "rooms": 3,
+      "windows": 18,
+      "doors": 10,
+      "foundation": 534,
+      "piers": 6
+    },
+    {
+      "id": "r2:bookshop:desert:large:02",
+      "cells": 11787,
+      "walkable": 1890,
+      "rooms": 6,
+      "windows": 39,
+      "doors": 20,
+      "foundation": 2423,
+      "piers": 20
+    }
+  ],
+  "isolatedAssertions": 26056,
+  "originalSchema": 2,
+  "comparisons": [
+    {
+      "a": "r2:bookshop:snow:small:03",
+      "b": "r2:butcher:desert:medium:03",
+      "max": 0.2324739281575898
+    },
+    {
+      "a": "r2:bookshop:snow:small:03",
+      "b": "r2:bookshop:snow:large:01",
+      "max": 0.1713888888888889
+    },
+    {
+      "a": "r2:bookshop:desert:large:02",
+      "b": "r2:butcher:desert:medium:03",
+      "max": 0.2524611214153232
+    },
+    {
+      "a": "r2:bookshop:desert:large:02",
+      "b": "r2:bookshop:snow:large:01",
+      "max": 0.42578356002365464
+    },
+    {
+      "a": "r2:bookshop:desert:large:02",
+      "b": "r2:bookshop:snow:small:03",
+      "max": 0.14675929580800506
+    }
+  ],
+  "rejectedInitialWindows": [],
+  "limitations": "Transformed V8 source checks only. Native, actual producer and historical remainder pending."
+}

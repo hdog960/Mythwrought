@@ -1,0 +1,374 @@
+{
+  "session": 34,
+  "source": "5d37b341c474dbfc744bcb2a3b54bd46403d06ac",
+  "execution": "Actual transformed V8 pinned source and unchanged S33 harness functions; unused S08 dependency stripped; native ESM not run",
+  "blobs": {
+    "src/building-pool/builder-a/session33-commerce.mjs": "bc964895b23808337fe40cb605d0b0021af565d3",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/building-pool/builder-a/session12-paired-entrance.mjs": "017cab3989e63c8c93c338488c19ba4033d51f63",
+    "tests/builder-a-session33-pack1-2-5.test.mjs": "f69ea68af55647d57666fb8c43d7c6b8a30abee8",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "assertions": 21018,
+  "rows": [
+    {
+      "deck": {
+        "id": "r2:general-store:enchanted-forest:large:04",
+        "oakCells": 6338,
+        "actualBoxes": 6338,
+        "floorContacts": 2299,
+        "wallContacts": 1652,
+        "deckWallContacts": 466,
+        "deckSpanCells": 1833,
+        "windowOrDoorLintelSpan": 88
+      },
+      "fixtures": {
+        "id": "r2:general-store:enchanted-forest:large:04",
+        "pack2Cells": 4039,
+        "pack2Boxes": 4039,
+        "floors": 2299,
+        "walls": 1740,
+        "pack5Requested": 4,
+        "pack5Placed": 4,
+        "choices": [
+          {
+            "at": [
+              23,
+              2,
+              10
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                23,
+                2,
+                10
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              16
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                16
+              ]
+            ]
+          },
+          {
+            "at": [
+              54,
+              2,
+              18
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                54,
+                2,
+                18
+              ]
+            ]
+          },
+          {
+            "at": [
+              63,
+              2,
+              47
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                63,
+                2,
+                47
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "entrance": {
+        "id": "r2:general-store:enchanted-forest:large:04",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          0,
+          -1
+        ],
+        "center": [
+          16,
+          2,
+          6.5
+        ],
+        "sweep": [
+          15.72,
+          2,
+          4.72,
+          16.28,
+          3.7800000000000002,
+          8.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              15,
+              2,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              15,
+              3,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              16,
+              2,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          },
+          {
+            "at": [
+              16,
+              3,
+              6
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.11999999999999922,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.11999999999999922,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      }
+    },
+    {
+      "deck": {
+        "id": "r2:potion-shop:desert:medium:03",
+        "oakCells": 3745,
+        "actualBoxes": 3745,
+        "floorContacts": 1298,
+        "wallContacts": 1086,
+        "deckWallContacts": 311,
+        "deckSpanCells": 987,
+        "windowOrDoorLintelSpan": 63
+      },
+      "fixtures": {
+        "id": "r2:potion-shop:desert:medium:03",
+        "pack2Cells": 2447,
+        "pack2Boxes": 2447,
+        "floors": 1298,
+        "walls": 1149,
+        "pack5Requested": 3,
+        "pack5Placed": 3,
+        "choices": [
+          {
+            "at": [
+              22,
+              2,
+              9
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                22,
+                2,
+                9
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              15
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                15
+              ]
+            ]
+          },
+          {
+            "at": [
+              44,
+              2,
+              15
+            ],
+            "ref": "pack5:089",
+            "variant": "alchemists-spiral-stand",
+            "rotation": 0,
+            "orientationStatus": "clear adjacent approach, static only",
+            "cells": [
+              [
+                44,
+                2,
+                15
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "entrance": {
+        "id": "r2:potion-shop:desert:medium:03",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          0,
+          -1
+        ],
+        "center": [
+          16,
+          2,
+          5.5
+        ],
+        "sweep": [
+          15.72,
+          2,
+          3.7199999999999998,
+          16.28,
+          3.7800000000000002,
+          7.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              15,
+              2,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              15,
+              3,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 0
+          },
+          {
+            "at": [
+              16,
+              2,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          },
+          {
+            "at": [
+              16,
+              3,
+              5
+            ],
+            "symbol": "pack2:020",
+            "rotation": 2
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.11999999999999922,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.11999999999999922,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      }
+    }
+  ],
+  "limitations": "Static individual Pack1/2/5 producers and door sweeps only."
+}

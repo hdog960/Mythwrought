@@ -1,0 +1,52 @@
+{
+  "parent": "aeb2d672c685b497d27ec2bc4ef992f5bd114680",
+  "result": [
+    {
+      "id": "r2:market-square:enchanted-forest:small:04",
+      "foundations": 796,
+      "oak": 2436,
+      "deckWall": 227,
+      "wallOak": 808,
+      "spans": 569,
+      "other": 36,
+      "exterior": 1,
+      "interior": 6,
+      "panels": 28,
+      "atomic": 6,
+      "rejections": 6,
+      "maxGap": 0.120000000000001
+    },
+    {
+      "id": "r2:theater:mountain:small:03",
+      "foundations": 763,
+      "oak": 2292,
+      "deckWall": 205,
+      "wallOak": 732,
+      "spans": 558,
+      "other": 34,
+      "exterior": 1,
+      "interior": 4,
+      "panels": 20,
+      "atomic": 4,
+      "rejections": 4,
+      "maxGap": 0.12000000000000455
+    }
+  ],
+  "assertions": 1605,
+  "blobs": {
+    "src/building-pool/builder-c-bastions/session27-commerce.mjs": "d8bee817501f690b3e5a442846f539bf7f00fd9a",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54"
+  },
+  "execution": "Actual producer modules transformed V8, native not executed",
+  "scope": "Foundation/deck and static paired door previews, not load or live runtime"
+}

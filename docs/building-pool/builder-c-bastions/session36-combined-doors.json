@@ -1,0 +1,51 @@
+{
+  "parent": "c5729f9bc6f1839cc44030a28da30f1cbc6515ca",
+  "scope": "S34 actual Pack4/5 vs authenticated static door states and traversal sweeps; default preview yaw only",
+  "execution": "actual V8 transformed source",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session34-commerce.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "docs/building-pool/builder-c-bastions/session36-door-shapes.json",
+    "tests/builder-c-bastions-session34-combined-doors.test.mjs"
+  ],
+  "total": 270200,
+  "results": [
+    {
+      "id": "r2:general-store:enchanted-forest:large:02",
+      "version": "S34 original",
+      "pairs": 8,
+      "doorBoxes": 192,
+      "sweeps": 8,
+      "counts": {
+        "pack4Door": 119616,
+        "pack4Sweep": 4984,
+        "pack5Door": 19968,
+        "pack5Sweep": 832
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:desert:large:04",
+      "version": "S34 original",
+      "pairs": 8,
+      "doorBoxes": 192,
+      "sweeps": 8,
+      "counts": {
+        "pack4Door": 99840,
+        "pack4Sweep": 4160,
+        "pack5Door": 19968,
+        "pack5Sweep": 832
+      },
+      "conflicts": []
+    }
+  ]
+}

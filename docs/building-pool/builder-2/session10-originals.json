@@ -1,0 +1,533 @@
+{
+  "session": 10,
+  "base": "ea7feaa7edc70461eb61b93519dc5781c2d8739e",
+  "reservation": 7330340247,
+  "scope": "Scoped published vacancy, independently authored fixed programs, adapted V8 frozen schema/allocation and strict differentiation against all sixteen previous effective originals plus mutual.",
+  "schemas": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96"
+  ],
+  "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+  "previousSourceBlobs": [
+    "3113bebf215b80dc804f311fa9b3b912f4b46d77",
+    "b62a5da4271b217fe172896246b5389f0de0d287",
+    "2d05ca35b8772d31a1716e9ff547b75c1b0040b2",
+    "c6252e1c8407d116278c72382250837c61267441",
+    "4b826b940ab922fef0ef679f151dd8c5e75b4c9a",
+    "e6a38589c1470e1bc58a2e242494881a893f23a1",
+    "e9fa362d7cc40c47f72647ec696a4465ed00bd8e",
+    "68cc79f51a07c4c704091b0614832919c497773f"
+  ],
+  "rows": [
+    {
+      "id": "r1:bathhouse:mountain:large:003",
+      "title": "Frostvein Switchback Bath Court",
+      "placements": 9004,
+      "walk": 1788,
+      "rooms": 9,
+      "portals": 9,
+      "windows": 45,
+      "foundations": 2249,
+      "posts": 90
+    },
+    {
+      "id": "r1:fishing-lodge:mountain:large:003",
+      "title": "Ridgehook Twin-Fan Net Exchange",
+      "placements": 13524,
+      "walk": 2996,
+      "rooms": 10,
+      "portals": 10,
+      "windows": 61,
+      "foundations": 3563,
+      "posts": 95
+    }
+  ],
+  "pool": {
+    "authored": 2,
+    "target": 885,
+    "remaining": 883,
+    "buckets": {
+      "bathhouse/mountain/large": 1,
+      "fishing-lodge/mountain/large": 1
+    }
+  },
+  "alloc": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "bathhouse/mountain/large": 1,
+      "fishing-lodge/mountain/large": 1
+    }
+  },
+  "metrics": [
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:greenhouse:mountain:medium:004",
+      "mode": "floor",
+      "iou": 0.3983339644074214,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:greenhouse:mountain:medium:004",
+      "mode": "volume",
+      "iou": 0.3023460927853237,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:stable:enchanted-forest:medium:001",
+      "mode": "floor",
+      "iou": 0.39528335093277017,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:stable:enchanted-forest:medium:001",
+      "mode": "volume",
+      "iou": 0.2938649809546965,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:farm-barn:desert:large:002",
+      "mode": "floor",
+      "iou": 0.3777367449221841,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:farm-barn:desert:large:002",
+      "mode": "volume",
+      "iou": 0.2901362466252276,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:harbor-office:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.43380040034315126,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:harbor-office:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.3288793392869133,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:bathhouse:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.3481871021311929,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:bathhouse:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.27640974307640975,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:fishing-lodge:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.3977018831790616,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:fishing-lodge:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.307088380439659,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "mode": "floor",
+      "iou": 0.32255354892902144,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "mode": "volume",
+      "iou": 0.26677174662594816,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:bathhouse:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.3694029850746269,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:bathhouse:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.28029104713698194,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "mode": "floor",
+      "iou": 0.298494623655914,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "mode": "volume",
+      "iou": 0.22673434856175972,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:fishing-lodge:snow:small:003",
+      "mode": "floor",
+      "iou": 0.2936440677966102,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:fishing-lodge:snow:small:003",
+      "mode": "volume",
+      "iou": 0.21845611285266459,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:harbor-office:snow:small:003",
+      "mode": "floor",
+      "iou": 0.3170103092783505,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:harbor-office:snow:small:003",
+      "mode": "volume",
+      "iou": 0.2446150777822098,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:greenhouse:enchanted-forest:small:002",
+      "mode": "floor",
+      "iou": 0.3695079086115993,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:greenhouse:enchanted-forest:small:002",
+      "mode": "volume",
+      "iou": 0.2894871010502702,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:farm-barn:temperate:medium:004",
+      "mode": "floor",
+      "iou": 0.3951697584879244,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:farm-barn:temperate:medium:004",
+      "mode": "volume",
+      "iou": 0.2948038176033934,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:fishing-lodge:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.3993541442411195,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:fishing-lodge:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.3066934740722124,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "floor",
+      "iou": 0.356632494563529,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "volume",
+      "iou": 0.2743136682242991,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.38333333333333336,
+      "passed": true
+    },
+    {
+      "a": "r1:bathhouse:mountain:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.28604436229205177,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:greenhouse:mountain:medium:004",
+      "mode": "floor",
+      "iou": 0.25175,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:greenhouse:mountain:medium:004",
+      "mode": "volume",
+      "iou": 0.19922895162293247,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:stable:enchanted-forest:medium:001",
+      "mode": "floor",
+      "iou": 0.29808165272995574,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:stable:enchanted-forest:medium:001",
+      "mode": "volume",
+      "iou": 0.2356737845337194,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:farm-barn:desert:large:002",
+      "mode": "floor",
+      "iou": 0.47829036635006783,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:farm-barn:desert:large:002",
+      "mode": "volume",
+      "iou": 0.35847829621199806,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:harbor-office:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.5422861320984645,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:harbor-office:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.4004032258064516,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.4056818181818182,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.31474480151228734,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:fishing-lodge:temperate:large:003",
+      "mode": "floor",
+      "iou": 0.37114643545279385,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:fishing-lodge:temperate:large:003",
+      "mode": "volume",
+      "iou": 0.3095833333333333,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "mode": "floor",
+      "iou": 0.13073220167215607,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "mode": "volume",
+      "iou": 0.1070837049305644,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.310555963752143,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.2371848488469351,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "mode": "floor",
+      "iou": 0.1438753959873284,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "mode": "volume",
+      "iou": 0.1166721909181306,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:fishing-lodge:snow:small:003",
+      "mode": "floor",
+      "iou": 0.1673349371825715,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:fishing-lodge:snow:small:003",
+      "mode": "volume",
+      "iou": 0.13583389149363698,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:harbor-office:snow:small:003",
+      "mode": "floor",
+      "iou": 0.1596505162827641,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:harbor-office:snow:small:003",
+      "mode": "volume",
+      "iou": 0.13158945686900958,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:greenhouse:enchanted-forest:small:002",
+      "mode": "floor",
+      "iou": 0.1584313725490196,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:greenhouse:enchanted-forest:small:002",
+      "mode": "volume",
+      "iou": 0.1278580814717477,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:farm-barn:temperate:medium:004",
+      "mode": "floor",
+      "iou": 0.31123206333498266,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:farm-barn:temperate:medium:004",
+      "mode": "volume",
+      "iou": 0.24491789268054454,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:fishing-lodge:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.3015476784822766,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:fishing-lodge:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.234687615073033,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "floor",
+      "iou": 0.3442972077614766,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:greenhouse:snow:medium:002",
+      "mode": "volume",
+      "iou": 0.2668204093398674,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "floor",
+      "iou": 0.36122699386503065,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:harbor-office:desert:medium:003",
+      "mode": "volume",
+      "iou": 0.29496490692706745,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:mountain:large:003",
+      "mode": "floor",
+      "iou": 0.35446282917734795,
+      "passed": true
+    },
+    {
+      "a": "r1:fishing-lodge:mountain:large:003",
+      "b": "r1:bathhouse:mountain:large:003",
+      "mode": "volume",
+      "iou": 0.28430534177070865,
+      "passed": true
+    }
+  ],
+  "counts": {
+    "unreconciled": 223,
+    "occupied-protected-source": 135,
+    "new-provisional": 18,
+    "provisional-inherited": 3
+  }
+}

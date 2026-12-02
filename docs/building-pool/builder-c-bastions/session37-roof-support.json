@@ -1,0 +1,139 @@
+{
+  "parent": "4ac0e583ae4c4ade7cae98b846b26d79dfc6f881",
+  "scope": "S37 bounded S32/S33 orientation-version reinforcement; adjacent candidate support option; frozen exact reconstruction of S36 and admitted S37 bearing versions; S36 replay only for parity and not counted",
+  "execution": "actual transformed V8 source",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session32-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session33-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session36-orientation-successor.mjs",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs",
+    "src/building-pool/builder-c-bastions/session36-roof-support.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "docs/building-pool/builder-c-bastions/session35-door-shapes.json",
+    "docs/building-pool/builder-c-bastions/session36-roof-support.json"
+  ],
+  "priorVersionParity": true,
+  "frozenVersionParity": true,
+  "results": [
+    {
+      "id": "r2:general-store:snow:medium:04",
+      "predecessor": "S36 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 31,
+          "z": 16,
+          "previousDistance": 9,
+          "residualBefore": 84,
+          "residualAfter": 33
+        },
+        {
+          "x": 50,
+          "z": 17,
+          "previousDistance": 7,
+          "residualBefore": 33,
+          "residualAfter": 20
+        },
+        {
+          "x": 21,
+          "z": 46,
+          "previousDistance": 6,
+          "residualBefore": 20,
+          "residualAfter": 18
+        },
+        {
+          "x": 29,
+          "z": 12,
+          "previousDistance": 6,
+          "residualBefore": 18,
+          "residualAfter": 13
+        },
+        {
+          "x": 29,
+          "z": 46,
+          "previousDistance": 6,
+          "residualBefore": 13,
+          "residualAfter": 6
+        },
+        {
+          "x": 32,
+          "z": 21,
+          "previousDistance": 6,
+          "residualBefore": 6,
+          "residualAfter": 1
+        },
+        {
+          "x": 34,
+          "z": 13,
+          "previousDistance": 6,
+          "residualBefore": 1,
+          "residualAfter": 0
+        }
+      ],
+      "addedCells": 28,
+      "priorReachable": 1305,
+      "remainingReachable": 1298,
+      "before": {
+        "positions": 1665,
+        "over5": 84,
+        "max": 9,
+        "anchors": 308
+      },
+      "after": {
+        "positions": 1665,
+        "over5": 0,
+        "max": 5,
+        "anchors": 315
+      },
+      "counts": {
+        "fixture": 3423,
+        "door": 1176,
+        "sweep": 49
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:pet-shop:desert:small:02",
+      "before": {
+        "positions": 859,
+        "over5": 0,
+        "max": 5,
+        "anchors": 200
+      },
+      "after": {
+        "positions": 859,
+        "over5": 0,
+        "max": 5,
+        "anchors": 200
+      },
+      "piers": [],
+      "addedCells": 0,
+      "counts": {
+        "fixture": 0,
+        "door": 0,
+        "sweep": 0
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "notAdmitted": true
+    }
+  ]
+}

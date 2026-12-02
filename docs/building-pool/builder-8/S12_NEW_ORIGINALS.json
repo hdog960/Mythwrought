@@ -1,0 +1,68 @@
+{
+  "parent": "e75d653039d354e6839ea2b7b4b4f7e7d07d3652",
+  "reservation": 7332965898,
+  "compiler": "9a4d8320281fcecb76262a919290c17fbe81834e",
+  "sourceCommit": "67897cac3b05b3cc62d07d23bb2ab04501511caf",
+  "protectedSchemaBlobs": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96"
+  ],
+  "metrics": [
+    {
+      "id": "r1:bathhouse:mountain:large:002",
+      "title": "Cairnwater Seven-Court Thermal Retreat",
+      "placements": 18347,
+      "walk": 2701,
+      "rooms": 7,
+      "portals": 7,
+      "windows": 56,
+      "roof": 3240,
+      "foundation": 3240,
+      "posts": 80
+    },
+    {
+      "id": "r1:stable:temperate:large:002",
+      "title": "Willowbridle Cross-Aisle Orchard Livery",
+      "placements": 19595,
+      "walk": 2905,
+      "rooms": 8,
+      "portals": 9,
+      "windows": 57,
+      "roof": 3449,
+      "foundation": 3449,
+      "posts": 80
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "bathhouse/mountain/large": 1,
+      "stable/temperate/large": 1
+    }
+  },
+  "vacancyScope": {
+    "priorLedger": "9578750edda2ee5a88c206258dd7e172457e7de7",
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "priorVacancyCensus": "bd6fe469892f74e4c43a631a706730a34bd86477",
+    "frozenAccepted": 228,
+    "currentB": 47,
+    "oldB": 8,
+    "visibleClaims": 738,
+    "lastVisibleClaim": 7332947978,
+    "siblingHeads": [
+      "e8a2f5dacf8eaf7f3881e3295ec60bd8044f4b01",
+      "1ea2139d113e59e54e739c561a90b694ce9f0877",
+      "5234109b2097a0e3492bf61c0ed81bceacf5d7d9",
+      "d326e13a1544fede830723a4e99c230d499aa531",
+      "b06e18d22e59da0ef22aad84c5309665a09da0e1",
+      "dd192da07e1813467840d1d690ea9e445d61ab01",
+      "a5033317f60b98fcd60c3f1dfdc8b701584936b6"
+    ],
+    "relevantServiceModules": 36,
+    "changedSourceModules": 4,
+    "unpublishedOccupancyNotProven": true
+  },
+  "scope": "Exact candidate geometry and both protected validators; actual physical producer/native/structural-load/live/creator and strict changed historical gates pending."
+}

@@ -1,0 +1,183 @@
+{
+  "parent": "bf46c3fdc3c5934e075306494cb25c73cf93e502",
+  "execution": "Actual V8 transformed source, first failed blanket test not counted; independent diagnostic qualification preserves individual successful pairs and unresolved source obstacles",
+  "assertions": 4468,
+  "results": [
+    {
+      "id": "r2:general-store:mountain:medium:02",
+      "foundations": 1578,
+      "oak": 4452,
+      "deckWall": 343,
+      "wallOak": 1244,
+      "spans": 1235,
+      "other": 52,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "25,2,18|26,2,18",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "25,2,31|26,2,31",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "38,2,38|38,2,39",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "49,2,38|49,2,39",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "17,2,46|18,2,46",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:magic-shop:desert:small:02",
+      "foundations": 991,
+      "oak": 2941,
+      "deckWall": 259,
+      "wallOak": 914,
+      "spans": 732,
+      "other": 45,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "18,2,12|18,2,13",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "29,2,12|29,2,13",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "34,2,21|35,2,21",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "34,2,29|35,2,29",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "11,2,18|12,2,18",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "16,2,30|16,2,31",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "15,2,30|15,2,31",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "foundations": 1840,
+      "oak": 5134,
+      "deckWall": 385,
+      "wallOak": 1400,
+      "spans": 1455,
+      "other": 54,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.12000000000000455
+      },
+      "pairs": [
+        {
+          "id": "33,2,18|34,2,18",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "9,2,38|9,2,39",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "57,2,38|57,2,39",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "25,2,47|26,2,47",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "44,2,47|45,2,47",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "33,2,39|33,2,40",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        }
+      ],
+      "unresolved": [
+        {
+          "id": "33,2,31|34,2,31",
+          "reason": "source obstacle",
+          "obstacles": [
+            {
+              "x": 33,
+              "y": 2,
+              "z": 32,
+              "kind": "wall",
+              "material": "pack2:013",
+              "role": "interior partition"
+            },
+            {
+              "x": 33,
+              "y": 3,
+              "z": 32,
+              "kind": "wall",
+              "material": "pack2:013",
+              "role": "interior partition"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session29-commerce.mjs",
+    "src/block-packs/pack-1/core-masonry.mjs",
+    "src/builder-assets/pack2.mjs",
+    "src/pack2-integration.mjs",
+    "src/block-packs/pack-2/definitions.mjs",
+    "src/block-packs/pack-2/joinery.mjs",
+    "src/block-packs/pack-2/ground.mjs",
+    "src/block-packs/pack-2/infrastructure.mjs",
+    "src/block-packs/pack-2/water.mjs",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs"
+  ],
+  "scope": "No final load or live gate; unresolved pair not admitted"
+}

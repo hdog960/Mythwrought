@@ -1,0 +1,290 @@
+{
+  "session": 11,
+  "base": "57827d2634c4cd0537d799af669f28c5070f86cb",
+  "priorLedger": "34df8b9be123c5f71dbfc57293f4d9ea408e1c69",
+  "reservation": 7330685755,
+  "scope": "Incremental exact branch delta reconciliation from S10 shared source inventory. Seven successor compares no shared 1A edits; two new other-owner original modules non-domestic; 718 visible issue comments no matching claim; retained B/C, main, Master and staged inn branch unchanged. Provisional source-only; unpublished work unverified.",
+  "snapshotHeads": {
+    "builder1": "ffb53609eaba7877d34439d6de428c42a90d5ab9",
+    "builder2": "05a9f80565e646575b475aa659091a1a577f09e6",
+    "builder3": "ce03ca6103f61a4a120963977ef49805b60b73a1",
+    "builder4": "d11693543abe5a0d91dd8910ea366c401e9f2d9a",
+    "builder6": "a0aa59bb97be23dea59be0dd95e873b60fe43293",
+    "builder7": "0803861e4fa4cf5272e4fa13dc845a5be8bb9546",
+    "builder8": "932024300a93e33da44e1e633333d8eede790a7b",
+    "retainedB": "ca3ced0e535413627f3d3e3cfbe543f5b73d8b43",
+    "retainedC": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+    "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "PR384": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+    "main": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+  },
+  "otherOwnerNewSourceBlobs": [
+    "cc11ed9cc160ac44d781c4fcfb8f49d1f3b3dea9",
+    "386d1492a3a69b91b2126970df60756cb07d641a"
+  ],
+  "updates": [
+    {
+      "canonicalId": "r1:house:snow:medium:016",
+      "rank": 38,
+      "classification": "provisional-new-original",
+      "title": "Frostlarch Bent Winter Hall",
+      "source": {
+        "path": "src/building-pool/builder-5/session11-new-houses.mjs",
+        "blob": "cc8e2eab999c9811f4b22523cf7f6d00911e1857",
+        "ref": "3c79b0a8a27f297250736adb1ca03925825bfecb"
+      },
+      "reservation": 7330685755
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:019",
+      "rank": 54,
+      "classification": "provisional-new-original",
+      "title": "Wispwillow Twin-Gallery House",
+      "source": {
+        "path": "src/building-pool/builder-5/session11-new-houses.mjs",
+        "blob": "cc8e2eab999c9811f4b22523cf7f6d00911e1857",
+        "ref": "3c79b0a8a27f297250736adb1ca03925825bfecb"
+      },
+      "reservation": 7330685755
+    }
+  ],
+  "unresolved": [
+    {
+      "canonicalId": "r1:house:temperate:large:001",
+      "rank": 10,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:temperate:large:017",
+      "rank": 14,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:017",
+      "rank": 24,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:016",
+      "rank": 28,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:011",
+      "rank": 42,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:019",
+      "rank": 44,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:large:014",
+      "rank": 58,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:mountain:medium:014",
+      "rank": 68,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:mountain:large:001",
+      "rank": 70,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:inn:snow:large:003",
+      "rank": 86,
+      "classification": "unreconciled—not certified vacant"
+    }
+  ],
+  "counts": {
+    "unreconciled": 184,
+    "protected-catalog-authored-identity": 22,
+    "provisional-new-original": 16,
+    "staged-historical-source": 12,
+    "retained-C-original-source": 14,
+    "provisional-same-ID-bearing-successor": 1,
+    "master-published-original": 16,
+    "protected-2b-historical-source": 27,
+    "retained-C-2b-original-source": 21,
+    "protected-historical-temple-reservation": 4,
+    "protected-3b-authored-source": 28,
+    "protected-master-S58-reservation": 1,
+    "retained-C-3b-original-source": 1,
+    "historical-1a-authored-source-record": 30,
+    "occupied-published-1a-source": 7
+  },
+  "classified": 200,
+  "lane": {
+    "total": 57,
+    "classified": 47,
+    "unresolved": 10
+  },
+  "originals": [
+    {
+      "id": "r1:house:snow:medium:016",
+      "title": "Frostlarch Bent Winter Hall",
+      "placements": 8155,
+      "walk": 1218,
+      "rooms": 7,
+      "portals": 9,
+      "roof": 1610,
+      "voidColumns": 766,
+      "schema": true
+    },
+    {
+      "id": "r1:house:enchanted-forest:medium:019",
+      "title": "Wispwillow Twin-Gallery House",
+      "placements": 10255,
+      "walk": 1401,
+      "rooms": 8,
+      "portals": 11,
+      "roof": 1906,
+      "voidColumns": 615,
+      "schema": true
+    }
+  ],
+  "cumulativeOriginals": 16,
+  "cumulativePlacements": 125160,
+  "sourceBlob": "cc8e2eab999c9811f4b22523cf7f6d00911e1857",
+  "compilerBlob": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+  "schemaBlob": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+  "execution": "Exact protected compiler/schema and original strict 1A predicate in transformed V8",
+  "siblingQualification": {
+    "thresholds": {
+      "partition": 0.88,
+      "silhouette": 0.975
+    },
+    "predicateTestBlob": "567d41ba31fd006477a1bd1838e6834204467f0f",
+    "pairs": [
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.13636363636363635,
+        "silhouette": 0.6291666666666667,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.13559322033898305,
+        "silhouette": 0.7330097087378641,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.22413793103448276,
+        "silhouette": 0.597457627118644,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.0821917808219178,
+        "silhouette": 0.6681818181818182,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.36363636363636365,
+        "silhouette": 0.8743455497382199,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.20967741935483872,
+        "silhouette": 0.6759259259259259,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.2222222222222222,
+        "silhouette": 0.6380090497737556,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.17567567567567569,
+        "silhouette": 0.6407766990291263,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.05128205128205128,
+        "silhouette": 0.61328125,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.21311475409836064,
+        "silhouette": 0.7227272727272727,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.05405405405405406,
+        "silhouette": 0.55859375,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.2835820895522388,
+        "silhouette": 0.6767241379310345,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.1388888888888889,
+        "silhouette": 0.6033755274261603,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.1388888888888889,
+        "silhouette": 0.6,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.05,
+        "silhouette": 0.5737704918032787,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.08045977011494253,
+        "silhouette": 0.5517241379310345,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:medium:019",
+        "b": "r1:house:snow:medium:016",
+        "partition": 0.12162162162162163,
+        "silhouette": 0.5895196506550219,
+        "exactD4Duplicate": false
+      }
+    ],
+    "failures": []
+  },
+  "limitations": [
+    "10 unresolved 1A remain not certified vacant",
+    "New source-only candidates, full physical producer and historical qualification pending",
+    "No native, live or settlement acceptance"
+  ]
+}

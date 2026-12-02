@@ -1,0 +1,187 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "cohortBlob": "8f55d14b93b001cf2af28430cecbbb5ab7faa22b",
+  "scope": "Later staged same-category 1B tranche 16–23; exact protected predicates",
+  "sourceBlobs": {
+    "bc36d649fc329baa65def004d990bcc3b7d82647|src/building-pool/builder-5/session16-mountain-services.mjs": "a4b0e358469d788debfd9b0660e40fc9fb5075b0",
+    "fce67c8d05a78f53adfdcc85f1a0bc118a1d45dc|src/building-pool/builder-8/session03-original-history.mjs": "440a3e300baf1d95b864c0a3108038635cb25e38",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave48.mjs": "7e1f9c55b3951015d3b83beb95377630655cf1e2",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave49.mjs": "2a8f606ec67d0c880f273e7f7ef9ecba1ee2c0a8",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave54.mjs": "b52be1de8e69227ed820dc920583391cfbe69c0c",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave57.mjs": "f4d6c47e7969816e256350fb4af646218eccc424",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave60.mjs": "d0572ec616fa0ff5b92412fbb41627753fc31d74",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave61.mjs": "2aa01c1cc8e0099c5fa0561c6e804da5d241799b",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave62.mjs": "62d527440c4dde178715aa8252d4ff5c51fbbd93",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave63.mjs": "1ca79e88ffbb6b4cdc3936528c8acc0153bb9aed"
+  },
+  "counts": {
+    "expected": 8,
+    "pairs": 8,
+    "floorPass": 8,
+    "roleExecuted": 16,
+    "roleSkipped": 48,
+    "roleFailed": 0,
+    "maxFloor": 0.6992337164750958
+  },
+  "results": [
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:large:004",
+      "floorScore": 0.26925778506204634,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:temperate:medium:003",
+      "floorScore": 0.2659860290166577,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:desert:large:003",
+      "floorScore": 0.18276804372287414,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:enchanted-forest:small:004",
+      "floorScore": 0.25694264209706724,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:temperate:large:004",
+      "floorScore": 0.1529100529100529,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:temperate:small:003",
+      "floorScore": 0.5283742331288344,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:medium:003",
+      "floorScore": 0.6586894586894587,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.1419810229113631
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.13202569396650607
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.15670417252695734
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.13021071919377003
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.1462253193960511
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.13059915225111696
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.13803044280442806
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.13202569396650607
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:desert:medium:003",
+      "floorScore": 0.6992337164750958,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.13334964521654025
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.1339045287637699
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.128517480813741
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1354332638803775
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.14173034261769782
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.137524557956778
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.13058335367341958
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.13459889773423148
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,129 @@
+{
+  "session": 5,
+  "previous": "a9466b06adce1a0751ba225bfcebc55ea62e5aa3",
+  "sourceRecords": {
+    "session04-ownership": "a9466b06adce1a0751ba225bfcebc55ea62e5aa3",
+    "session04-mosswake-alderrein-history": "f3ccb237ff6e558292012d926f6ef7829b374edb",
+    "session05-originals": "76ca8f731f86d64a299cee1aadbc3f00c8e6b69c",
+    "session05-physical": "c2c8ed24d01147d8d3132d8f99f0cd407136c2e4",
+    "session05-history-a": "141dacae12f22dc80445951bf0472976ac055b66",
+    "session05-history-b": "ce666d3dcd366c80a85d1f4e1c733f9e51e5bc72",
+    "session05-history-c": "1b688f66b457994c06f6cbd99275fc948dfc9b33",
+    "session05-history-d": "c01494fcc09d497d385fb6d8e1bec04b538d727d",
+    "session05-history-e": "20e533a990a1f916776289a28bfc85091e8b63eb",
+    "session05-honeybough-d4": "894b503cb7615088bc01ebd9bd51497858741bf9",
+    "session05-paired-door-contract": "6f038c0d13630ee5b04e3ac67420e4a7b19c7155",
+    "session05-legacy-3a-4a": "ab7e893df84f07510cc7faf7a6f20d19cf5f3862",
+    "session05-master-readback": "4bb358209260963de530dc8720aac9d2457864ae"
+  },
+  "history": [
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:small:002",
+      "expected": 30,
+      "actual": 30,
+      "metrics": 60,
+      "missing": [],
+      "extra": [],
+      "duplicates": 0,
+      "max": 0.6829268292682927,
+      "failed": []
+    },
+    {
+      "id": "r1:stable:temperate:small:005",
+      "expected": 39,
+      "actual": 39,
+      "metrics": 78,
+      "missing": [],
+      "extra": [],
+      "duplicates": 0,
+      "max": 0.6313465783664459,
+      "failed": []
+    },
+    {
+      "id": "r1:stable:enchanted-forest:small:002",
+      "expected": 39,
+      "actual": 39,
+      "metrics": 78,
+      "missing": [],
+      "extra": [],
+      "duplicates": 0,
+      "max": 0.5654338549075392,
+      "failed": []
+    },
+    {
+      "id": "r1:stable:snow:small:003",
+      "expected": 39,
+      "actual": 39,
+      "metrics": 78,
+      "missing": [],
+      "extra": [],
+      "duplicates": 0,
+      "max": 0.5953757225433526,
+      "failed": []
+    }
+  ],
+  "old": {
+    "occupied-published-source-record": 79,
+    "unreconciled": 189,
+    "occupied-protected-source": 85,
+    "new-provisional": 6,
+    "preliminary-vacancy": 18,
+    "inherited-provisional": 3
+  },
+  "summary": {
+    "occupied-published-source-record": 79,
+    "unreconciled": 182,
+    "occupied-protected-source": 92,
+    "new-provisional": 8,
+    "preliminary-vacancy": 16,
+    "inherited-provisional": 3
+  },
+  "deltas": [
+    {
+      "id": "r1:harbor-office:snow:medium:002",
+      "before": "preliminary-vacancy",
+      "after": "new-provisional"
+    },
+    {
+      "id": "r1:lighthouse:snow:small:003",
+      "before": "preliminary-vacancy",
+      "after": "new-provisional"
+    },
+    {
+      "id": "r3:blacksmith:temperate:small:1",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:medium:1",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r4:castle-palace:temperate:small:01",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r4:castle-palace:snow:large:01",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r4:castle-palace:enchanted-forest:medium:01",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r4:civic-hall:snow:large:01",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r4:civic-hall:mountain:small:01",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    }
+  ],
+  "limitations": "Native/browser not executed; historical scoped frozen identity coverage distinct from post-freeze; 3A/4A later sources and further Master fortifications remain."
+}

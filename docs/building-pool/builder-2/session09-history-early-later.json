@@ -1,0 +1,499 @@
+{
+  "session": 9,
+  "base": "1c808308bb001b390a52e44bf23f2ad5243f58f5",
+  "scope": "S08 originals only, exact frozen early/later 12 protected producers, original strict D4 adapted V8; no repeated prior target credit.",
+  "targetBlob": "b62a5da4271b217fe172896246b5389f0de0d287",
+  "predicateBlob": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+  "threshold": 0.85,
+  "sources": [
+    {
+      "blob": "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "count": 1
+    },
+    {
+      "blob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "count": 5
+    },
+    {
+      "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "count": 7
+    },
+    {
+      "blob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "count": 9
+    },
+    {
+      "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "count": 9
+    },
+    {
+      "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "count": 9
+    },
+    {
+      "blob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "count": 9
+    },
+    {
+      "blob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "count": 9
+    },
+    {
+      "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "count": 9
+    },
+    {
+      "blob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "count": 9
+    },
+    {
+      "blob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "count": 9
+    },
+    {
+      "blob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "count": 9
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "floor",
+      "iou": 0.06012861736334405,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "volume",
+      "iou": 0.030387877789673064,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "floor",
+      "iou": 0.07157894736842105,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "volume",
+      "iou": 0.03103448275862069,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:mountain:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "floor",
+      "iou": 0.11097099621689786,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:mountain:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "volume",
+      "iou": 0.054079923426657094,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "floor",
+      "iou": 0.15304347826086956,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "volume",
+      "iou": 0.057596064127576556,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:large:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "floor",
+      "iou": 0.14687592537755403,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:large:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "volume",
+      "iou": 0.061368587095320365,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:small:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "floor",
+      "iou": 0.07106109324758843,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:small:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "volume",
+      "iou": 0.02974550170205868,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:medium:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "floor",
+      "iou": 0.11814744801512288,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:medium:001",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "mode": "volume",
+      "iou": 0.05537536587295309,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:temperate:medium:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "floor",
+      "iou": 0.12695924764890282,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:temperate:medium:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "volume",
+      "iou": 0.04515024132025533,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:mountain:small:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "floor",
+      "iou": 0.09117082533589252,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:mountain:small:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "volume",
+      "iou": 0.032040605916408914,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:large:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "floor",
+      "iou": 0.16225646990404188,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:large:001",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "mode": "volume",
+      "iou": 0.06195462478184991,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:temperate:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "floor",
+      "iou": 0.18028496656004653,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:temperate:large:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "volume",
+      "iou": 0.05522880504949075,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:medium:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "floor",
+      "iou": 0.14343122102009273,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:medium:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "volume",
+      "iou": 0.05870992661259174,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:medium:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "floor",
+      "iou": 0.14343122102009273,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:medium:001",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "mode": "volume",
+      "iou": 0.057984283207446405,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:small:001",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "mode": "floor",
+      "iou": 0.09117082533589252,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:small:001",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "mode": "volume",
+      "iou": 0.03698619074537673,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:large:001",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "mode": "floor",
+      "iou": 0.18028496656004653,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:large:001",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "mode": "volume",
+      "iou": 0.05477707006369427,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:small:001",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "mode": "floor",
+      "iou": 0.09666136724960255,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:small:001",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "mode": "volume",
+      "iou": 0.05393185854997578,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:desert:small:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.12357142857142857,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:desert:small:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.05186919941018302,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.21627906976744185,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.08436135162056548,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:temperate:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.2273615635179153,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:temperate:large:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.09174102036147334,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:mountain:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.17340425531914894,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:mountain:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.06518828451882845,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:desert:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.2970195272353546,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:desert:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.10677063228595692,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.2850130890052356,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.10196195005945304,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:mountain:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.30489836721092967,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:mountain:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.10795627087761919,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:small:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.14250614250614252,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:small:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.05689351346815474,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.2529169526424159,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.1003968253968254,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.1277410372432997,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.05737296579209565,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:desert:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.21199586349534644,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:desert:medium:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.09201967317150563,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 54,
+    "pairs": 27,
+    "transforms": 432,
+    "max": 0.30489836721092967,
+    "failed": []
+  }
+}

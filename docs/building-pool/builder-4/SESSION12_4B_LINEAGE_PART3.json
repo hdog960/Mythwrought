@@ -1,0 +1,84 @@
+{
+  "base": "b4ebf0f1ed9e42d25ecfa2e9821d262683d978c4",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Actual pinned original/effective institutional geometry, exact plan equality, window-only cell changes, exclusive unresolved owner tuples.",
+  "rows": [
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:small:03",
+      "lane": "roadmap-4b",
+      "status": "master-original-effective-lineage",
+      "sourceHead": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "path": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+      "sourceBlob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "effectiveHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "effectivePath": "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs",
+      "effectiveBlob": "ec822a529ff96ffb38da5d942559e5336c134470",
+      "cells": 16360,
+      "effectiveCells": 16360,
+      "windowChanges": 46,
+      "originalWindows": 61,
+      "effectiveWindows": 61,
+      "originalPlanEqual": true,
+      "unrelatedChanges": 0
+    },
+    {
+      "id": "r4:arcane-academy:enchanted-forest:medium:02",
+      "lane": "roadmap-4b",
+      "status": "master-original-effective-lineage",
+      "sourceHead": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "path": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+      "sourceBlob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "effectiveHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "effectivePath": "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs",
+      "effectiveBlob": "ec822a529ff96ffb38da5d942559e5336c134470",
+      "cells": 28631,
+      "effectiveCells": 28631,
+      "windowChanges": 58,
+      "originalWindows": 77,
+      "effectiveWindows": 74,
+      "originalPlanEqual": true,
+      "unrelatedChanges": 0
+    }
+  ],
+  "screen": [
+    {
+      "p": "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs",
+      "ids": [
+        "r4:magical-research-institute:desert:large:03",
+        "r4:magical-research-institute:enchanted-forest:small:03",
+        "r4:arcane-academy:snow:large:03",
+        "r4:arcane-academy:enchanted-forest:medium:02"
+      ]
+    },
+    {
+      "p": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs",
+      "ids": [
+        "r4:arcane-academy:temperate:small:02",
+        "r4:arcane-academy:temperate:large:01",
+        "r4:arcane-academy:desert:small:02",
+        "r4:arcane-academy:desert:large:03"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "p": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs",
+      "error": "Error: coordinate mismatch r4:arcane-academy:desert:large:03"
+    }
+  ],
+  "sourceBlobs": {
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs": "ec822a529ff96ffb38da5d942559e5336c134470",
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/master-builder/session6-institutions.mjs": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+    "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "094537ed1ee05b8915605582dcc2da0a4006be0a:src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+    "a3ed511def857f612393b3bd2a7d32e91280ed44:src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs": "7d3af45a5cb201d9d4d3106390fd520417e184d9"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "parent": "66862cf41e7505edf4d851ba7abad465723b775f",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session46-s45-door-shapes.json": "76107cad6015457ef1ca003b6a3b25228a25d56c",
+    "tests/builder-c-bastions-session46-s44-combined.test.mjs": "69cd777a6d7a8084c0c90f4964a8f1aaa7d47bf6",
+    "tests/builder-c-bastions-session46-s45-pack45.test.mjs": "1a218667d2518c66adcba3199bda6d4b08174c01"
+  },
+  "scope": "S46 actual individual Pack4/5 default producer placements, support, snapshot",
+  "assertions": 296,
+  "results": [
+    {
+      "id": "r2:magic-shop:mountain:medium:02",
+      "pack4": {
+        "mounts": 51,
+        "boxes": 359,
+        "orientationReview": 8
+      },
+      "pack5": {
+        "fixtures": 5,
+        "colliderProbes": 130,
+        "snapshots": 1
+      }
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:04",
+      "pack4": {
+        "mounts": 61,
+        "boxes": 409,
+        "orientationReview": 8
+      },
+      "pack5": {
+        "fixtures": 5,
+        "colliderProbes": 130,
+        "snapshots": 1
+      }
+    }
+  ]
+}

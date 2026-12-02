@@ -1,0 +1,233 @@
+{
+  "parent": "5a1f1e281d16afc7dcd3467b46bbdbf53aa43a4c",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "scope": "Frozen Granitewind changed version; next34 of exact 205 historical 2B cohort, no bearing rerun",
+  "execution": "authenticated transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs": "c8b8aeee7eb3b11bb189f8fec2b3f9266f2bf081",
+    "src/building-pool/builder-c-bastions/session47-early-orientation-successor.mjs": "8ccf074744c4151cb7dcdeee592b2a1005b599e2",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-5/session02-granitewind-frozen.mjs": "48504c6c4969fde16ec70d7edc04db0904f6a58e",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+    "src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs": "9797e29905072171b5408f8a80940e4c98a4c99d",
+    "src/building-pool/roadmap-2b/m1-concave-courts.mjs": "9d0346b21a5609a724aaa63af68aec4b4e0db1b6",
+    "src/building-pool/roadmap-2b/m1-sculpted-regional.mjs": "d589b0ffc718e8c4e79c025946090e2edce746f4",
+    "src/building-pool/roadmap-2b/m1-five-courts.mjs": "1f7d30214b25de37c7d2a04ae628dcd6b74f5f9c",
+    "src/building-pool/roadmap-2b/m1-bespoke-courts.mjs": "052da00cc31280dc9a1473c7758a68d9dbdc12d7",
+    "src/building-pool/roadmap-2b/m1-ritual-trades.mjs": "7ef954919fffaa997663686149d8e69f07a73f60",
+    "src/building-pool/roadmap-2b/m1-shadowstage.mjs": "1eec2baff0deee3875ac2cf286784700dab4e515",
+    "src/building-pool/roadmap-2b/m1-northern-arcades.mjs": "550cf8c704226e49db1b97728785010742f3143b"
+  },
+  "threshold": 0.85,
+  "comparisons": 34,
+  "max": 0.2533488938502131,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:market-square:mountain:small:02",
+      "module": "m1-cliff-and-festival",
+      "score": 0.07376262768779276
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:tailor:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.0928379046886165
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:butcher:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.08734079929732104
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:jeweler:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.09435205005763214
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bookshop:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.10506535947712418
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.10607046070460704
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:market-square:enchanted-forest:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.12063264631323707
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:snow:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.15824094212508621
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:tailor:temperate:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.14413170472650028
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:butcher:desert:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.14911293348341106
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:jeweler:mountain:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.17858072577706044
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bookshop:snow:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.15619228536752677
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:enchanted-forest:large:01",
+      "module": "m1-concave-courts",
+      "score": 0.2533488938502131
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:tailor:snow:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.2231149258945057
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:butcher:enchanted-forest:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.20783707141015725
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:jeweler:desert:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.23148590539894887
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bookshop:temperate:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.19015178079446976
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:mountain:medium:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.15777101031148155
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:temple:snow:small:02",
+      "module": "m1-sculpted-regional",
+      "score": 0.09358523725834798
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:market-square:desert:large:02",
+      "module": "m1-five-courts",
+      "score": 0.1819471178198764
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:tailor:mountain:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.13736350688400065
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:butcher:snow:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.14869752083442528
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bookshop:desert:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.1678293398038621
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:temperate:large:02",
+      "module": "m1-five-courts",
+      "score": 0.1995805841133446
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:jeweler:temperate:medium:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.1553793175414797
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:jeweler:enchanted-forest:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.23796430535419688
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:butcher:mountain:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.23359836105555826
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:tailor:desert:medium:02",
+      "module": "m1-ritual-trades",
+      "score": 0.1510119356512714
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:temple:enchanted-forest:large:02",
+      "module": "m1-ritual-trades",
+      "score": 0.19238256876154344
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:desert:small:02",
+      "module": "m1-shadowstage",
+      "score": 0.10719913067101332
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:market-square:snow:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.13012707924372352
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:market-square:enchanted-forest:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.09706594885598924
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bookshop:mountain:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.13419618528610355
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:bookshop:snow:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.10602910602910603
+    }
+  ]
+}

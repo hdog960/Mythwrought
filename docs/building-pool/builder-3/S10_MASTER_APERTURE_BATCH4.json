@@ -1,0 +1,211 @@
+{
+  "scope": "Master S35–38 actual aperture source reconciliation with exact protected plan equality and producer schema qualification",
+  "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "startingRef": "28700e769129786f4e0ed18e208034db00f06ce0",
+  "priorClassified": 125,
+  "newClassified": 5,
+  "classified": 130,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session35-wave13-aperture-repairs.mjs",
+      "blob": "1099d9e576a4fded9567d698d7c9ee20274ec850",
+      "plans": 4,
+      "owned": [
+        {
+          "id": "r4:schoolhouse:temperate:large:04",
+          "cells": 36063,
+          "openings": 85
+        },
+        {
+          "id": "r4:schoolhouse:desert:medium:04",
+          "cells": 27227,
+          "openings": 70
+        },
+        {
+          "id": "r4:schoolhouse:snow:small:04",
+          "cells": 14566,
+          "openings": 50
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs",
+      "blob": "ec822a529ff96ffb38da5d942559e5336c134470",
+      "plans": 4,
+      "owned": [
+        {
+          "id": "r4:magical-research-institute:desert:large:03",
+          "cells": 40016,
+          "openings": 94
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs",
+      "blob": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+      "plans": 4,
+      "owned": [
+        {
+          "id": "r4:arcane-academy:temperate:small:02",
+          "cells": 10118,
+          "openings": 56
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session38-wave14-aperture-repairs.mjs",
+      "blob": "8ef514b0384210c8e550e345c09be5f895990afa",
+      "plans": 4,
+      "owned": []
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-4b",
+      "category": "schoolhouse",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 746,
+      "owner": 3,
+      "canonicalId": "r4:schoolhouse:temperate:large:04",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Windmere Nine-Bridge Survey Collegium",
+      "source": "src/building-pool/master-builder/session35-wave13-aperture-repairs.mjs",
+      "sourceBlob": "1099d9e576a4fded9567d698d7c9ee20274ec850",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+      "protectedBlob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 36063,
+      "openings": 85,
+      "walk": 10337,
+      "originalPlanExact": true
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "schoolhouse",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 748,
+      "owner": 3,
+      "canonicalId": "r4:schoolhouse:desert:medium:04",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Emberwadi Caravan Star-Chart School",
+      "source": "src/building-pool/master-builder/session35-wave13-aperture-repairs.mjs",
+      "sourceBlob": "1099d9e576a4fded9567d698d7c9ee20274ec850",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+      "protectedBlob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 27227,
+      "openings": 70,
+      "walk": 7654,
+      "originalPlanExact": true
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "schoolhouse",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 750,
+      "owner": 3,
+      "canonicalId": "r4:schoolhouse:snow:small:04",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Frostling Pineglass Reading Lodge",
+      "source": "src/building-pool/master-builder/session35-wave13-aperture-repairs.mjs",
+      "sourceBlob": "1099d9e576a4fded9567d698d7c9ee20274ec850",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+      "protectedBlob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 14566,
+      "openings": 50,
+      "walk": 3824,
+      "originalPlanExact": true
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "magical-research-institute",
+      "biome": "desert",
+      "size": "large",
+      "variant": 3,
+      "residue": 1,
+      "rank": 736,
+      "owner": 3,
+      "canonicalId": "r4:magical-research-institute:desert:large:03",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Sunscar Basalt Lens Observatory",
+      "source": "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs",
+      "sourceBlob": "ec822a529ff96ffb38da5d942559e5336c134470",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave13.mjs",
+      "protectedBlob": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 40016,
+      "openings": 94,
+      "walk": 11545,
+      "originalPlanExact": true
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "arcane-academy",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 688,
+      "owner": 3,
+      "canonicalId": "r4:arcane-academy:temperate:small:02",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Mossbrook Lanternbridge Novice Academy",
+      "source": "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs",
+      "sourceBlob": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs",
+      "protectedBlob": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 10118,
+      "openings": 56,
+      "walk": 2250,
+      "originalPlanExact": true
+    }
+  ],
+  "errors": [],
+  "dependencyBlobs": {
+    "src/building-pool/master-builder/session35-wave13-aperture-repairs.mjs": "1099d9e576a4fded9567d698d7c9ee20274ec850",
+    "src/building-pool/master-builder/session6-institutions.mjs": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "src/building-pool/master-builder/session36-wave13-aperture-repairs.mjs": "ec822a529ff96ffb38da5d942559e5336c134470",
+    "src/building-pool/master-builder/session37-wave14-aperture-repairs.mjs": "b3127bf3f112cda4a6f3554712c864e36febcb3f",
+    "src/building-pool/master-builder/session38-wave14-aperture-repairs.mjs": "8ef514b0384210c8e550e345c09be5f895990afa"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "parent": "2fe361518f5bcd75d58dc891c6f72b7aa4f7f971",
+  "scope": "S40 original individual Pack4/5 scopes, default preview yaw only; combined clearance pending",
+  "execution": "actual transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session40-commerce.mjs": "8e69effb60aff54208c0141209f3b9845be9ac54",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "results": [
+    {
+      "pack": 4,
+      "assertions": 2,
+      "result": [
+        {
+          "id": "r2:potion-shop:temperate:small:03",
+          "mounts": 36,
+          "boxes": 260,
+          "orientationReview": 6
+        },
+        {
+          "id": "r2:pet-shop:enchanted-forest:small:04",
+          "mounts": 30,
+          "boxes": 243,
+          "orientationReview": 7
+        }
+      ]
+    },
+    {
+      "pack": 5,
+      "assertions": 207,
+      "result": [
+        {
+          "id": "r2:potion-shop:temperate:small:03",
+          "fixtures": 4,
+          "colliderProbes": 104,
+          "snapshots": 1
+        },
+        {
+          "id": "r2:pet-shop:enchanted-forest:small:04",
+          "fixtures": 3,
+          "colliderProbes": 78,
+          "snapshots": 1
+        }
+      ]
+    }
+  ]
+}

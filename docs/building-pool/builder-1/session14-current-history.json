@@ -1,0 +1,197 @@
+{
+  "session": 14,
+  "base": "df559b3ce5a4dff776ea12d1b1389ef85fc97903",
+  "pins": {
+    "src/building-pool/builder-1/session10-services.mjs": "cc11ed9cc160ac44d781c4fcfb8f49d1f3b3dea9",
+    "src/building-pool/builder-1/session11-sunspire-upper.mjs": "73d2d81019a7a0847afbc913ad43cd5bc83a0e9e",
+    "src/building-pool/builder-1/session12-sunspire-guards.mjs": "44b4bf76c2d41cc20f244736bcc5ab8bdf4819c2",
+    "src/building-pool/builder-1/session12-sunspire-bearing.mjs": "a077f9542bf8f382791b934cced36387b010a9c3",
+    "src/building-pool/builder-1/session13-sunspire-low-guards.mjs": "bd7a31ed5776e200295c3e681b24646aada16833",
+    "src/building-pool/builder-1/session13-services.mjs": "daccb693610cb71e6d14190b16143bccb023887a",
+    "src/building-pool/builder-1/session14-galleries.mjs": "371d1d97c0677f5a2250faabb9679ca9ae916f5a",
+    "src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46"
+  },
+  "peerB8Blob": "e2485bb209080fa61bbc33aeebe36e5b632a8a11",
+  "metadataCorrection": {
+    "oldBlob": "5c526d3cd73594ce91945ad5f31e05d2e005b746",
+    "newBlob": "371d1d97c0677f5a2250faabb9679ca9ae916f5a",
+    "parity": [
+      {
+        "id": "r1:lighthouse:temperate:large:003",
+        "corrected": 379,
+        "identicalAfterMetadataCorrection": true
+      },
+      {
+        "id": "r1:lighthouse:mountain:large:003",
+        "corrected": 379,
+        "identicalAfterMetadataCorrection": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:desert:medium:003",
+      "peerVersion": "B1-S13-effective",
+      "peerCells": 5572,
+      "floor": 0.40404040404040403,
+      "volume": 0.29951448183492385,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:temperate:medium:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 5169,
+      "floor": 0.24981046247156938,
+      "volume": 0.14362426259264863,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:desert:small:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 2447,
+      "floor": 0.08062130177514792,
+      "volume": 0.05514424304314527,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:mountain:large:003",
+      "peerVersion": "S13-original",
+      "peerCells": 9061,
+      "floor": 0.5883121123081946,
+      "volume": 0.4378734024049005,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:mountain:large:003",
+      "peerVersion": "S14-gallery",
+      "peerCells": 9158,
+      "floor": 0.5883121123081946,
+      "volume": 0.42793095718448776,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:desert:medium:003",
+      "peerVersion": "B1-S13-effective",
+      "peerCells": 5572,
+      "floor": 0.40404040404040403,
+      "volume": 0.29473684210526313,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:temperate:medium:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 5169,
+      "floor": 0.24981046247156938,
+      "volume": 0.14240672622175513,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:desert:small:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 2447,
+      "floor": 0.08062130177514792,
+      "volume": 0.054692775151924375,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:mountain:large:003",
+      "peerVersion": "S13-original",
+      "peerCells": 9061,
+      "floor": 0.5883121123081946,
+      "volume": 0.42665173572228443,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:mountain:large:003",
+      "peerVersion": "S14-gallery",
+      "peerCells": 9158,
+      "floor": 0.5883121123081946,
+      "volume": 0.4216876387860844,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:desert:medium:003",
+      "peerVersion": "B1-S13-effective",
+      "peerCells": 5572,
+      "floor": 0.48019599836668025,
+      "volume": 0.34729767056440475,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:temperate:medium:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 5169,
+      "floor": 0.26831310171619926,
+      "volume": 0.14795095191997418,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S13-original",
+      "historical": "r1:lighthouse:desert:small:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 2447,
+      "floor": 0.13123135918193438,
+      "volume": 0.08422837761447145,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:desert:medium:003",
+      "peerVersion": "B1-S13-effective",
+      "peerCells": 5572,
+      "floor": 0.48019599836668025,
+      "volume": 0.3428753760598049,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:temperate:medium:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 5169,
+      "floor": 0.26831310171619926,
+      "volume": 0.14762896507529638,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S14-gallery",
+      "historical": "r1:lighthouse:desert:small:003",
+      "peerVersion": "B8-S13-original",
+      "peerCells": 2447,
+      "floor": 0.13123135918193438,
+      "volume": 0.08346559611614228,
+      "passed": true
+    }
+  ],
+  "threshold": 0.85,
+  "schema": true,
+  "allocation": true,
+  "scope": "Exact current selected original and effective gallery lineage, including actual reconstructed Sunspire successor; geometry parity retained after correcting missing sixth bound coordinate; not exhaustive."
+}

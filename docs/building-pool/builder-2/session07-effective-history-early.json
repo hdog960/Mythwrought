@@ -1,0 +1,106 @@
+{
+  "session": 7,
+  "base": "ef08f42d515aed57201a7c2e34dda9928266732b",
+  "scope": "Changed effective S06 versions only, exact frozen protected early six producers and original normalized D4 predicate; adapted V8 execution, no unchanged pair credit.",
+  "predicateBlob": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+  "threshold": 0.85,
+  "sourceCounts": [
+    {
+      "blob": "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "count": 1
+    },
+    {
+      "blob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "count": 5
+    },
+    {
+      "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "count": 7
+    },
+    {
+      "blob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "count": 9
+    },
+    {
+      "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "count": 9
+    },
+    {
+      "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "count": 9
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:enchanted-forest:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "floor",
+      "iou": 0.13456090651558072,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:enchanted-forest:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "volume",
+      "iou": 0.05328334469438764,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "floor",
+      "iou": 0.03884826325411334,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:temperate:small:001",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "mode": "volume",
+      "iou": 0.019029495718363463,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:mountain:large:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "floor",
+      "iou": 0.3357174787662047,
+      "passed": true
+    },
+    {
+      "target": "r1:greenhouse:snow:medium:002",
+      "historical": "r1:greenhouse:mountain:large:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "volume",
+      "iou": 0.11456368509877891,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "floor",
+      "iou": 0.13327370304114491,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:medium:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:001",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "mode": "volume",
+      "iou": 0.0646150352032705,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 8,
+    "pairs": 4,
+    "transforms": 64,
+    "max": 0.3357174787662047,
+    "failed": []
+  }
+}

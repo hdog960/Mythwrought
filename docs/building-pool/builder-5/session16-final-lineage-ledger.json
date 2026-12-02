@@ -1,0 +1,689 @@
+{
+  "session": 16,
+  "base": "e84a1871b2b33a4b115369215b7653041b73369d",
+  "scope": "All 13 formerly unresolved retained source lineage identities; final acceptance remains separate",
+  "sums": {
+    "newRepairs": 8,
+    "originalsWithNoChange": 2,
+    "totalSourceVersions": 13,
+    "newResidualsClosed": 1684,
+    "newPiers": 101,
+    "newCells": 404,
+    "incrementalComparisons": 219677,
+    "allDoorBoxes": 2208,
+    "allSweeps": 92,
+    "schemaPass": 13,
+    "strictHistoryComplete": 3,
+    "finalAccepted": 0
+  },
+  "rows": [
+    {
+      "id": "r2:tailor:desert:small:02",
+      "title": "Suncord Bent-Shuttle Clothiers",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+        "blob": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "unchanged-original-zero-residual",
+        "bearing": {
+          "positions": 925,
+          "over5": 0,
+          "max": 5,
+          "anchors": 224
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:tailor:desert:small:02",
+        "boxes": 168,
+        "sweeps": 7,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-early-door-binding.json",
+        "evidenceBlob": "9385579c19b641eeda7c1520aa969be253b75900"
+      },
+      "protectedSchema": {
+        "id": "r2:tailor:desert:small:02",
+        "title": "Suncord Bent-Shuttle Clothiers",
+        "changed": false,
+        "added": 0,
+        "valid": true,
+        "voxels": 4742,
+        "uniqueCells": 4742,
+        "rooms": 6
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:market-square:mountain:small:03",
+      "title": "Cragbell Split-Spur Trading Court",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session6-commerce.mjs",
+        "blob": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "unchanged-original-zero-residual",
+        "bearing": {
+          "positions": 952,
+          "over5": 0,
+          "max": 5,
+          "anchors": 227
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:market-square:mountain:small:03",
+        "boxes": 144,
+        "sweeps": 6,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-early-door-binding.json",
+        "evidenceBlob": "9385579c19b641eeda7c1520aa969be253b75900"
+      },
+      "protectedSchema": {
+        "id": "r2:market-square:mountain:small:03",
+        "title": "Cragbell Split-Spur Trading Court",
+        "changed": false,
+        "added": 0,
+        "valid": true,
+        "voxels": 4862,
+        "uniqueCells": 4862,
+        "rooms": 6
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:butcher:mountain:large:01",
+      "title": "Granitehook Switchback Provision Citadel",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session6-commerce.mjs",
+        "blob": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session15-granitehook-bearing.json",
+        "evidenceBlob": "50ec31aa1fb09586fc1b0493deb19e91afdddeb8",
+        "addedCells": 128,
+        "piers": 32,
+        "after": {
+          "positions": 3563,
+          "over5": 0,
+          "max": 5,
+          "anchors": 571
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:butcher:mountain:large:01",
+        "boxes": 240,
+        "sweeps": 10,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session15-granitehook-door-binding.json",
+        "evidenceBlob": "924ecd6f7c92a66b29019411b69111320d776b8f"
+      },
+      "protectedSchema": {
+        "id": "r2:butcher:mountain:large:01",
+        "valid": true,
+        "voxels": 16865,
+        "uniqueCells": 16865,
+        "rooms": 6,
+        "added": 128
+      },
+      "strictFrozenHistory": {
+        "passed": 205,
+        "total": 205,
+        "scope": "S16 actual version-specific occupied D4"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:jeweler:desert:small:02",
+      "title": "Sunfacet Bent-Gallery Assay House",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session7-commerce.mjs",
+        "blob": "3d19aa7355e9e53c00dd858f62216f560abceb6f",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session14-inherited-s7-bearing.json",
+        "evidenceBlob": "2630643fa7e106ff924dcd329e755e84ea9e5c63",
+        "addedCells": 4,
+        "piers": 1,
+        "after": {
+          "positions": 817,
+          "over5": 0,
+          "max": 5,
+          "anchors": 194
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:jeweler:desert:small:02",
+        "boxes": 120,
+        "sweeps": 5,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session14-s7-exact-door-binding.json",
+        "evidenceBlob": "9677e70c7a78518fdb082dbd0ad7fdb0705d767e"
+      },
+      "protectedSchema": {
+        "id": "r2:jeweler:desert:small:02",
+        "valid": true,
+        "voxels": 4156,
+        "uniqueCells": 4156,
+        "rooms": 4,
+        "added": 4
+      },
+      "strictFrozenHistory": {
+        "passed": 205,
+        "total": 205,
+        "scope": "S16 actual version-specific occupied D4"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:tailor:temperate:medium:02",
+      "title": "Willowweft Twin-Return Loom House",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session7-commerce.mjs",
+        "blob": "3d19aa7355e9e53c00dd858f62216f560abceb6f",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session14-inherited-s7-bearing.json",
+        "evidenceBlob": "2630643fa7e106ff924dcd329e755e84ea9e5c63",
+        "addedCells": 20,
+        "piers": 5,
+        "after": {
+          "positions": 1595,
+          "over5": 0,
+          "max": 5,
+          "anchors": 313
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:tailor:temperate:medium:02",
+        "boxes": 192,
+        "sweeps": 8,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session14-s7-exact-door-binding.json",
+        "evidenceBlob": "9677e70c7a78518fdb082dbd0ad7fdb0705d767e"
+      },
+      "protectedSchema": {
+        "id": "r2:tailor:temperate:medium:02",
+        "valid": true,
+        "voxels": 7810,
+        "uniqueCells": 7810,
+        "rooms": 6,
+        "added": 20
+      },
+      "strictFrozenHistory": {
+        "passed": 205,
+        "total": 205,
+        "scope": "S16 actual version-specific occupied D4"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:butcher:snow:large:03",
+      "title": "Frostmarrow Long-Court Provision Hall",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session8-commerce.mjs",
+        "blob": "9ab0ddbef118e469b47a3c3f9c2d8a421bfe4754",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-early-bearing.json",
+        "evidenceBlob": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+        "addedCells": 148,
+        "piers": 37,
+        "after": {
+          "positions": 3672,
+          "over5": 0,
+          "max": 5,
+          "anchors": 560
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:butcher:snow:large:03",
+        "boxes": 216,
+        "sweeps": 9,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-early-door-binding.json",
+        "evidenceBlob": "9385579c19b641eeda7c1520aa969be253b75900"
+      },
+      "protectedSchema": {
+        "id": "r2:butcher:snow:large:03",
+        "title": "Frostmarrow Long-Court Provision Hall",
+        "changed": true,
+        "added": 148,
+        "valid": true,
+        "voxels": 17254,
+        "uniqueCells": 17254,
+        "rooms": 5
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:jeweler:mountain:medium:02",
+      "title": "Slateprism Alternating Gallery Assay Exchange",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session9-commerce.mjs",
+        "blob": "049ff38e64101159842075d4a27d3d8c86854d99",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-early-bearing.json",
+        "evidenceBlob": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+        "addedCells": 32,
+        "piers": 8,
+        "after": {
+          "positions": 1928,
+          "over5": 0,
+          "max": 5,
+          "anchors": 360
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:jeweler:mountain:medium:02",
+        "boxes": 168,
+        "sweeps": 7,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-early-door-binding.json",
+        "evidenceBlob": "9385579c19b641eeda7c1520aa969be253b75900"
+      },
+      "protectedSchema": {
+        "id": "r2:jeweler:mountain:medium:02",
+        "title": "Slateprism Alternating Gallery Assay Exchange",
+        "changed": true,
+        "added": 32,
+        "valid": true,
+        "voxels": 9358,
+        "uniqueCells": 9358,
+        "rooms": 6
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:market-square:temperate:small:03",
+      "title": "Thornbrook Zigzag Exchange",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session12-commerce.mjs",
+        "blob": "ee47b146a9105f3bbed04cf6b4d301e43046328d",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-early-bearing.json",
+        "evidenceBlob": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+        "addedCells": 8,
+        "piers": 2,
+        "after": {
+          "positions": 761,
+          "over5": 0,
+          "max": 5,
+          "anchors": 176
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:market-square:temperate:small:03",
+        "boxes": 120,
+        "sweeps": 5,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-early-door-binding.json",
+        "evidenceBlob": "9385579c19b641eeda7c1520aa969be253b75900"
+      },
+      "protectedSchema": {
+        "id": "r2:market-square:temperate:small:03",
+        "title": "Thornbrook Zigzag Exchange",
+        "changed": true,
+        "added": 8,
+        "valid": true,
+        "voxels": 3864,
+        "uniqueCells": 3864,
+        "rooms": 4
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:butcher:mountain:small:03",
+      "title": "Cragbrook Stepped Provision House",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session18-commerce.mjs",
+        "blob": "eae3e705dd51663e2497eb9e6578f0df9899d425",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-late-bearing.json",
+        "evidenceBlob": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+        "addedCells": 4,
+        "piers": 1,
+        "after": {
+          "positions": 948,
+          "over5": 0,
+          "max": 5,
+          "anchors": 200
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:butcher:mountain:small:03",
+        "boxes": 120,
+        "sweeps": 5,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-late-door-binding.json",
+        "evidenceBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5"
+      },
+      "protectedSchema": {
+        "id": "r2:butcher:mountain:small:03",
+        "title": "Cragbrook Stepped Provision House",
+        "changed": true,
+        "added": 4,
+        "valid": true,
+        "voxels": 4705,
+        "uniqueCells": 4705,
+        "rooms": 3
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:jeweler:enchanted-forest:small:04",
+      "title": "Willowfacet Twin-Court Gem House",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session22-commerce.mjs",
+        "blob": "c4fb20476db8e7d91c878cf273957fbf5cbf5777",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-late-bearing.json",
+        "evidenceBlob": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+        "addedCells": 20,
+        "piers": 5,
+        "after": {
+          "positions": 1199,
+          "over5": 0,
+          "max": 5,
+          "anchors": 275
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:jeweler:enchanted-forest:small:04",
+        "boxes": 168,
+        "sweeps": 7,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-late-door-binding.json",
+        "evidenceBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5"
+      },
+      "protectedSchema": {
+        "id": "r2:jeweler:enchanted-forest:small:04",
+        "title": "Willowfacet Twin-Court Gem House",
+        "changed": true,
+        "added": 20,
+        "valid": true,
+        "voxels": 6044,
+        "uniqueCells": 6044,
+        "rooms": 4
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:butcher:temperate:large:01",
+      "title": "Oakharrow Stepped Provision Works",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session23-commerce.mjs",
+        "blob": "4334dfeb10dd24531a05535238b79aee6c645cab",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-late-bearing.json",
+        "evidenceBlob": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+        "addedCells": 108,
+        "piers": 27,
+        "after": {
+          "positions": 3591,
+          "over5": 0,
+          "max": 5,
+          "anchors": 553
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:butcher:temperate:large:01",
+        "boxes": 216,
+        "sweeps": 9,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-late-door-binding.json",
+        "evidenceBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5"
+      },
+      "protectedSchema": {
+        "id": "r2:butcher:temperate:large:01",
+        "title": "Oakharrow Stepped Provision Works",
+        "changed": true,
+        "added": 108,
+        "valid": true,
+        "voxels": 16900,
+        "uniqueCells": 16900,
+        "rooms": 5
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:tailor:enchanted-forest:large:02",
+      "title": "Moonweft Three-Bough Clothiers",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session26-commerce.mjs",
+        "blob": "ec4a8ee247029ee03eeabddfad7088a954fc97fd",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-late-bearing.json",
+        "evidenceBlob": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+        "addedCells": 72,
+        "piers": 18,
+        "after": {
+          "positions": 3001,
+          "over5": 0,
+          "max": 5,
+          "anchors": 572
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:tailor:enchanted-forest:large:02",
+        "boxes": 216,
+        "sweeps": 9,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-late-door-binding.json",
+        "evidenceBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5"
+      },
+      "protectedSchema": {
+        "id": "r2:tailor:enchanted-forest:large:02",
+        "title": "Moonweft Three-Bough Clothiers",
+        "changed": true,
+        "added": 72,
+        "valid": true,
+        "voxels": 14593,
+        "uniqueCells": 14593,
+        "rooms": 5
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    },
+    {
+      "id": "r2:theater:mountain:small:03",
+      "title": "Stoneecho Switchback Playhouse",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session27-commerce.mjs",
+        "blob": "d8bee817501f690b3e5a442846f539bf7f00fd9a",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "sourceVersion": {
+        "kind": "additive-bearing-successor",
+        "evidenceFile": "session16-inherited-late-bearing.json",
+        "evidenceBlob": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+        "addedCells": 12,
+        "piers": 3,
+        "after": {
+          "positions": 763,
+          "over5": 0,
+          "max": 5,
+          "anchors": 174
+        }
+      },
+      "staticDoorBinding": {
+        "id": "r2:theater:mountain:small:03",
+        "boxes": 120,
+        "sweeps": 5,
+        "unresolved": 0,
+        "exteriorClear": true,
+        "evidenceFile": "session16-inherited-late-door-binding.json",
+        "evidenceBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5"
+      },
+      "protectedSchema": {
+        "id": "r2:theater:mountain:small:03",
+        "title": "Stoneecho Switchback Playhouse",
+        "changed": true,
+        "added": 12,
+        "valid": true,
+        "voxels": 3865,
+        "uniqueCells": 3865,
+        "rooms": 3
+      },
+      "strictFrozenHistory": {
+        "status": "pending exact version-specific historical qualification"
+      },
+      "runtimeOverlayMounted": false,
+      "continuousHingeQualified": false,
+      "visualQualified": false,
+      "nativeQualified": false,
+      "structuralLoadQualified": false,
+      "terrainQualified": false,
+      "finalAccepted": false,
+      "quotaDelta": 0
+    }
+  ]
+}

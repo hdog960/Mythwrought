@@ -1,0 +1,32 @@
+{
+  "parent": "cae4d2d7c82961ea2887cf2df712add9ed1768b1",
+  "scope": "S30 actual Pack3 cover support contacts and physical box producer; no final load or live gate",
+  "execution": "Actual GitHub source transformed V8; native ESM not run",
+  "assertions": 4217,
+  "results": [
+    {
+      "id": "r2:general-store:temperate:small:03",
+      "contacts": 1006,
+      "boxes": 9054
+    },
+    {
+      "id": "r2:pet-shop:snow:small:01",
+      "contacts": 1102,
+      "boxes": 9918
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session30-commerce.mjs",
+    "src/builder-assets/pack3.mjs",
+    "src/voxel-shape-interactions.mjs",
+    "src/block-packs/pack-3/catalog.mjs",
+    "src/block-packs/pack-3/manifest.mjs",
+    "src/block-packs/pack-3/roofing-materials.mjs",
+    "src/block-packs/pack-3/roof-geometry.mjs",
+    "src/block-packs/pack-3/fortified-pieces.mjs",
+    "src/block-packs/pack-3/ornamental-pieces.mjs",
+    "src/block-packs/pack-3/monumental-pieces.mjs",
+    "tests/builder-c-bastions-session31-pack3.test.mjs"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "parent": "342ed81ac92d87dca7ad80a213f51be730abe1af",
+  "execution": "three independent authenticated transformed V8 batches using inherited S46 qualification functions on S47 originals; no native ESM execution",
+  "sourceBlobs": {
+    "session47-commerce": "96f766d8658423afc2009050da6324206ab30765",
+    "session4-commerce": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "core-masonry": "d790c7189b139383deb4c218740895c17080d683",
+    "pack2": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "session6-exterior-doors": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "session7-interior-doors": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "pack2-integration": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "pack2/definitions": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "pack2/joinery": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "pack2/ground": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "pack2/infrastructure": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "pack2/water": "180510e7b603e5daf104963b115895819fd23d39",
+    "pack3": "96503575da3700476bb65ee89dc05101b60a3bcc",
+    "pack3/manifest": "2d43f7e6519e2ca5a1d142b3a2dee93a6e0935f9",
+    "voxel-shape-interactions": "01be82e6c308e47a35fa6588cc6ed1ebeafca307",
+    "pack3/catalog": "dd6a99314db96cca86f0a2c1625e32d3538ca567",
+    "pack3/fortified-pieces": "523f820edbcaeb414c67edc698ebe610c6c9af10",
+    "pack3/roofing-materials": "a19d5103bd19c58d311288147f8f27536194df55",
+    "pack3/roof-geometry": "d0b3bcce758e7a145fb7534e60725888ddb49227",
+    "pack3/monumental-pieces": "df5ec0d8e37940591619e051f44204417d7a2f31",
+    "pack3/ornamental-pieces": "2e1f575b5a778d1903c45d1171fa63fffb30078d",
+    "pack4/builder-handoff": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "pack4/fixture": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "pack4/windows": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "pack4/lighting": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "pack4/hearth-civic": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "pack4/furnishings": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "pack5/fixture": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "pack5/shop-workshop": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "pack5/residential-furnishings": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "tests/builder-c-bastions-session47-s46-pack12-doors.test.mjs": "44fb7d5d1e5b0f6a38965634f01cd27ef8f47464",
+    "tests/builder-c-bastions-session47-s46-pack3.test.mjs": "60f42ed8553a965e14b6e40fdf1946955aad5845",
+    "tests/builder-c-bastions-session47-s46-pack45.test.mjs": "4ca64a2986a89933b9b2974711d9c081bc9141d2"
+  },
+  "assertions": {
+    "pack12": 8407,
+    "pack3": 16675,
+    "pack45": 354,
+    "total": 25436
+  },
+  "results": [
+    {
+      "id": "r2:pet-shop:enchanted-forest:large:02",
+      "foundations": 3715,
+      "oak": 9650,
+      "deckWall": 582,
+      "wallOak": 2144,
+      "spans": 3133,
+      "other": 76,
+      "exteriorGap": 0.11999999999999744,
+      "interiorPairs": 7,
+      "roofContacts": 3715,
+      "roofBoxes": 33435,
+      "pack4": {
+        "mounts": 72,
+        "boxes": 522,
+        "orientationReview": 12
+      },
+      "pack5": {
+        "fixtures": 5,
+        "colliderProbes": 130,
+        "snapshots": 1
+      }
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:01",
+      "foundations": 4622,
+      "oak": 11928,
+      "deckWall": 705,
+      "wallOak": 2588,
+      "spans": 3917,
+      "other": 96,
+      "exteriorGap": 0.11999999999999744,
+      "interiorPairs": 9,
+      "roofContacts": 4622,
+      "roofBoxes": 41598,
+      "pack4": {
+        "mounts": 87,
+        "boxes": 584,
+        "orientationReview": 11
+      },
+      "pack5": {
+        "fixtures": 7,
+        "colliderProbes": 182,
+        "snapshots": 1
+      }
+    }
+  ],
+  "limits": "23 Pack4 orientation reviews; individual placement/roof/deck/door gates only, combined cross-pack and history still pending; no structural load, terrain, native, browser or visual acceptance."
+}

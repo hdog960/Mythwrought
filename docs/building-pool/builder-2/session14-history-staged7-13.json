@@ -1,0 +1,202 @@
+{
+  "session": 14,
+  "base": "4ac6545e90c472b3cfadbe3bec3c4080a496553c",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "43cb4d3d9ea12f1f44be0b59a8698f2f6b9ea200",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3"
+  },
+  "sources": [
+    {
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "factory": "getRoadmapBWave7B1",
+      "count": 4
+    },
+    {
+      "blob": "7789686160ed18e187f16831fb77469361d0869c",
+      "factory": "getRoadmapBWave8B1",
+      "count": 4
+    },
+    {
+      "blob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "factory": "getRoadmapBWave9B1",
+      "count": 4
+    },
+    {
+      "blob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "factory": "getRoadmapBWave10B1",
+      "count": 4
+    },
+    {
+      "blob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "factory": "getRoadmapBWave11B1",
+      "count": 4
+    },
+    {
+      "blob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "factory": "getRoadmapBWave12B1",
+      "count": 4
+    },
+    {
+      "blob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "factory": "getRoadmapBWave13B1",
+      "count": 4
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "floor",
+      "iou": 0.3519108280254777,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "volume",
+      "iou": 0.12957484111330264,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:small:004",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "floor",
+      "iou": 0.26750493096646943,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:small:004",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "volume",
+      "iou": 0.08765695332859512,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "mode": "floor",
+      "iou": 0.358974358974359,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "mode": "volume",
+      "iou": 0.1134677151401041,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:desert:medium:005",
+      "sourceBlob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "mode": "floor",
+      "iou": 0.2702312138728324,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:desert:medium:005",
+      "sourceBlob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "mode": "volume",
+      "iou": 0.10809065288868012,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:mountain:small:005",
+      "sourceBlob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "mode": "floor",
+      "iou": 0.28702143029135563,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:mountain:small:005",
+      "sourceBlob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "mode": "volume",
+      "iou": 0.11283058089848712,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:desert:small:004",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "mode": "floor",
+      "iou": 0.4025395411004678,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:desert:small:004",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "mode": "volume",
+      "iou": 0.12817510817001782,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:mountain:large:005",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "mode": "floor",
+      "iou": 0.3948615160349854,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:mountain:large:005",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "mode": "volume",
+      "iou": 0.13232913669064747,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:medium:004",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "mode": "floor",
+      "iou": 0.5460966542750929,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:mountain:medium:004",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "mode": "volume",
+      "iou": 0.15843847912609027,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:enchanted-forest:medium:003",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "mode": "floor",
+      "iou": 0.3698953763077962,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:enchanted-forest:medium:003",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "mode": "volume",
+      "iou": 0.13004674883127923,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 18,
+    "pairs": 9,
+    "transforms": 144,
+    "max": 0.5460966542750929,
+    "failed": []
+  },
+  "scope": "Exact staged waves 7–13 source factories, same-category S13 targets, adapted V8."
+}

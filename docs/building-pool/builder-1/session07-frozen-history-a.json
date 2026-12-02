@@ -1,0 +1,423 @@
+{
+  "session": 7,
+  "base": "822539ec3609d48df1137276f938b227536bbf9c",
+  "frozenSource": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "scope": "Initial M1 through M2J protected source only, not complete frozen cohort. Rimewatch changed-volume only: unchanged exact floor evidence retained from S06, no duplicate credit.",
+  "strictThreshold": 0.85,
+  "pins": {
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs": "a84b1694f0492bc09988935e5074948d59232ac7",
+    "src/building-pool/roadmap-1b/m1-regional-services.mjs": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+    "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+    "src/building-pool/roadmap-1b/m2-beacon-regions.mjs": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+    "src/building-pool/roadmap-1b/m2-grove-harbor.mjs": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+    "src/building-pool/roadmap-1b/m2i-regional-source.mjs": "159bec275114ba4f5333e7df06338afca0f6130a",
+    "src/building-pool/roadmap-1b/m2j-regional-source.mjs": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+    "src/building-pool/builder-1/session06-services.mjs": "22e5bbf2fd6125c11f2162fada9a412b227d9ee8",
+    "src/building-pool/builder-1/session05-services.mjs": "0a5c3136d840dd8eb2d1f3746895f658f0a90ea3",
+    "src/building-pool/builder-1/session06-rimewatch-upper.mjs": "5aca92336b17411416fce22511fb7d8b87596f48",
+    "src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46"
+  },
+  "summary": [
+    {
+      "id": "r1:farm-barn:desert:medium:003",
+      "cells": 7113,
+      "pairs": 5,
+      "metrics": 10,
+      "passed": 10,
+      "max": 0.3072491598655785
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003",
+      "cells": 6243,
+      "pairs": 15,
+      "metrics": 30,
+      "passed": 30,
+      "max": 0.3727905731119443
+    },
+    {
+      "id": "r1:lighthouse:snow:small:003",
+      "cells": 3260,
+      "pairs": 13,
+      "metrics": 13,
+      "passed": 13,
+      "max": 0.18338629142078983
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:desert:large:001",
+      "mode": "floor",
+      "score": 0.3072491598655785,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:desert:large:001",
+      "mode": "volume",
+      "score": 0.1146994598322032,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:snow:small:001",
+      "mode": "floor",
+      "score": 0.04704752760441671,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:snow:small:001",
+      "mode": "volume",
+      "score": 0.020851326341764342,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:enchanted-forest:medium:001",
+      "mode": "floor",
+      "score": 0.15170427268362938,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:enchanted-forest:medium:001",
+      "mode": "volume",
+      "score": 0.056688804554079694,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:temperate:small:001",
+      "mode": "floor",
+      "score": 0.030724915986557848,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:temperate:small:001",
+      "mode": "volume",
+      "score": 0.021618204804045513,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:mountain:medium:001",
+      "mode": "floor",
+      "score": 0.13970235237638023,
+      "pass": true
+    },
+    {
+      "target": "r1:farm-barn:desert:medium:003",
+      "historical": "r1:farm-barn:mountain:medium:001",
+      "mode": "volume",
+      "score": 0.0617671944880938,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:temperate:medium:001",
+      "mode": "floor",
+      "score": 0.2435265104808878,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:temperate:medium:001",
+      "mode": "volume",
+      "score": 0.11850672840399364,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:desert:large:001",
+      "mode": "floor",
+      "score": 0.30071077091306725,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:desert:large:001",
+      "mode": "volume",
+      "score": 0.12214963638604709,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:snow:small:001",
+      "mode": "floor",
+      "score": 0.18254950495049505,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:snow:small:001",
+      "mode": "volume",
+      "score": 0.07396105783202557,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:enchanted-forest:small:001",
+      "mode": "floor",
+      "score": 0.13489208633093525,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:enchanted-forest:small:001",
+      "mode": "volume",
+      "score": 0.06001500375093773,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:mountain:large:001",
+      "mode": "floor",
+      "score": 0.36906077348066296,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:mountain:large:001",
+      "mode": "volume",
+      "score": 0.11604602251639243,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:mountain:medium:001",
+      "mode": "floor",
+      "score": 0.255688622754491,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:mountain:medium:001",
+      "mode": "volume",
+      "score": 0.08843258042436687,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:enchanted-forest:large:001",
+      "mode": "floor",
+      "score": 0.3001596593932943,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:enchanted-forest:large:001",
+      "mode": "volume",
+      "score": 0.1169278252611586,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:snow:large:001",
+      "mode": "floor",
+      "score": 0.3333333333333333,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:snow:large:001",
+      "mode": "volume",
+      "score": 0.12152133580705009,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:temperate:large:001",
+      "mode": "floor",
+      "score": 0.3727905731119443,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:temperate:large:001",
+      "mode": "volume",
+      "score": 0.1437908496732026,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:desert:medium:001",
+      "mode": "floor",
+      "score": 0.2812687013764213,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:desert:medium:001",
+      "mode": "volume",
+      "score": 0.10315533980582524,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:mountain:small:001",
+      "mode": "floor",
+      "score": 0.22943722943722944,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:mountain:small:001",
+      "mode": "volume",
+      "score": 0.09787112444634948,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:snow:medium:001",
+      "mode": "floor",
+      "score": 0.3153153153153153,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:snow:medium:001",
+      "mode": "volume",
+      "score": 0.13091849935316946,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:enchanted-forest:medium:001",
+      "mode": "floor",
+      "score": 0.29120267260579064,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:enchanted-forest:medium:001",
+      "mode": "volume",
+      "score": 0.10750378979282466,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:desert:small:001",
+      "mode": "floor",
+      "score": 0.23205445544554457,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:desert:small:001",
+      "mode": "volume",
+      "score": 0.09967203764437474,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:temperate:small:001",
+      "mode": "floor",
+      "score": 0.25347012673506336,
+      "pass": true
+    },
+    {
+      "target": "r1:greenhouse:desert:medium:003",
+      "historical": "r1:greenhouse:temperate:small:001",
+      "mode": "volume",
+      "score": 0.1039751216873986,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:temperate:medium:001",
+      "mode": "volume",
+      "score": 0.1598173515981735,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:enchanted-forest:large:001",
+      "mode": "volume",
+      "score": 0.1584428888509476,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:small:001",
+      "mode": "volume",
+      "score": 0.010357815442561206,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:snow:medium:001",
+      "mode": "volume",
+      "score": 0.07120377655389457,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:desert:large:001",
+      "mode": "volume",
+      "score": 0.16498206716661232,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:snow:large:001",
+      "mode": "volume",
+      "score": 0.13257754684301684,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:temperate:small:001",
+      "mode": "volume",
+      "score": 0.18338629142078983,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:large:001",
+      "mode": "volume",
+      "score": 0.10491164602754974,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:desert:medium:001",
+      "mode": "volume",
+      "score": 0.12455846811675032,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:enchanted-forest:medium:001",
+      "mode": "volume",
+      "score": 0.16821044831419044,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:snow:small:001",
+      "mode": "volume",
+      "score": 0.12869790541999568,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:medium:001",
+      "mode": "volume",
+      "score": 0.1346253677106766,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:temperate:large:001",
+      "mode": "volume",
+      "score": 0.14179617659194058,
+      "pass": true
+    }
+  ],
+  "limitations": "Actual pinned source instantiated using adapted V8 module evaluation, no native/browser/live qualification. Remaining M2K-R and staged source cohorts not executed here."
+}

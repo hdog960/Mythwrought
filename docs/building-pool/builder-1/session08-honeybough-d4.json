@@ -1,0 +1,94 @@
+{
+  "session": 8,
+  "base": "24a4e3c8b85763587ee122f891cdf4ec58fe1aa5",
+  "retiredHead": "455012d3c46910e7bb0fbfcb6595bae2274b7926",
+  "scope": "Exact S48 Honeybough support successor versus S27/S28 original sources overlaid by S29/S30 direct support successors; additional distinct cohort, not exhaustive latest effective closure.",
+  "pins": {
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session46-commerce.mjs": "f47b5765e4a74eff16ff2c4ad2db222b0ed8c876",
+    "src/building-pool/builder-a/session48-support-successors.mjs": "16237e29361fd0b26b8a81471b081c5a22709ece",
+    "src/building-pool/builder-a/session27-commerce.mjs": "5032af18f19aec84caedd00bef64e9b07c5c5bb3",
+    "src/building-pool/builder-a/session28-commerce.mjs": "4c5ac8f39e7c0d0cf0904e77e27c1eb5b7570b85",
+    "src/building-pool/builder-a/session29-support-successors.mjs": "6cbd9866132c39eb92b7b168964a9277eaad7634",
+    "src/building-pool/builder-a/session30-support-successors.mjs": "5d54c67b46198ada517aac4d5f109ba7a4b85d54"
+  },
+  "pairs": [
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "scores": [
+        0.16623536120005264,
+        0.210571844837006,
+        0.16490690032858707,
+        0.22603402960298796,
+        0.1843652561247216,
+        0.2196788990825688,
+        0.14489321391663795,
+        0.21616429584229063
+      ],
+      "max": 0.22603402960298796,
+      "overlay": true
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "scores": [
+        0.13283208020050125,
+        0.11368452175627064,
+        0.11291672822179544,
+        0.11997621289459338,
+        0.10822340999362526,
+        0.10909358590567797,
+        0.12236789829161701,
+        0.1369925038989787
+      ],
+      "max": 0.1369925038989787,
+      "overlay": true
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "scores": [
+        0.1718008953503834,
+        0.21248394789946798,
+        0.14753884885840785,
+        0.23232181979210367,
+        0.1694165523952758,
+        0.2214470523008686,
+        0.1398697882981934,
+        0.22957071764103995
+      ],
+      "max": 0.23232181979210367,
+      "overlay": true
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "scores": [
+        0.12219758561221976,
+        0.12424721097837892,
+        0.11823047085972406,
+        0.13291548525095756,
+        0.12435821484992102,
+        0.11999016474059504,
+        0.1236925202289323,
+        0.12435821484992102
+      ],
+      "max": 0.13291548525095756,
+      "overlay": true
+    }
+  ],
+  "max": 0.23232181979210367,
+  "threshold": 0.85,
+  "limitations": "No physical or current later descendants claimed; actual V8 adapted modules. No prior pair rerun."
+}

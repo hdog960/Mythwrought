@@ -1,0 +1,127 @@
+{
+  "base": "58ee7359ef0c9a61744daecacbfd33b026fb88bb",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Actual Master gatehouse getters, exact unresolved owner tuples; no final acceptance.",
+  "rows": [
+    {
+      "id": "r3:gatehouse:mountain:medium:1",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session37-gatehouses.mjs",
+      "sourceBlob": "860eb6de9600c2a0f082fb70247e68ce763946b9",
+      "export": "getMasterSession37Gatehouses",
+      "cells": 40830
+    },
+    {
+      "id": "r3:gatehouse:snow:medium:3",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session40-gatehouses.mjs",
+      "sourceBlob": "a7b0cb277ba9684e5ce3b0341d89ff899dcf6491",
+      "export": "getMasterSession40Gatehouses",
+      "cells": 57151
+    },
+    {
+      "id": "r3:gatehouse:enchanted-forest:large:1",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session43-gatehouses.mjs",
+      "sourceBlob": "3c2e3d7401988e99d8b07840055a1332a2b1c086",
+      "export": "getMasterSession43Gatehouses",
+      "cells": 140265
+    },
+    {
+      "id": "r3:gatehouse:desert:large:3",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session46-gatehouses.mjs",
+      "sourceBlob": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+      "export": "getMasterSession46Gatehouses",
+      "cells": 246214
+    }
+  ],
+  "screen": [
+    {
+      "p": "session37-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:enchanted-forest:medium:1",
+        "r3:gatehouse:mountain:medium:1",
+        "r3:gatehouse:temperate:medium:2"
+      ]
+    },
+    {
+      "p": "session39-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:mountain:medium:2",
+        "r3:gatehouse:temperate:medium:3",
+        "r3:gatehouse:desert:medium:3"
+      ]
+    },
+    {
+      "p": "session40-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:snow:medium:3",
+        "r3:gatehouse:enchanted-forest:medium:3",
+        "r3:gatehouse:mountain:medium:3"
+      ]
+    },
+    {
+      "p": "session42-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:enchanted-forest:medium:4",
+        "r3:gatehouse:mountain:medium:4",
+        "r3:gatehouse:temperate:large:1"
+      ]
+    },
+    {
+      "p": "session43-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:desert:large:1",
+        "r3:gatehouse:snow:large:1",
+        "r3:gatehouse:enchanted-forest:large:1"
+      ]
+    },
+    {
+      "p": "session44-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:mountain:large:1",
+        "r3:gatehouse:temperate:large:2",
+        "r3:gatehouse:desert:large:2"
+      ]
+    },
+    {
+      "p": "session46-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:temperate:large:3",
+        "r3:gatehouse:desert:large:3",
+        "r3:gatehouse:snow:large:3"
+      ]
+    },
+    {
+      "p": "session47-gatehouses.mjs",
+      "ids": [
+        "r3:gatehouse:enchanted-forest:large:3",
+        "r3:gatehouse:mountain:large:3",
+        "r3:gatehouse:temperate:large:4"
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceBlobs": {
+    "src/building-pool/master-builder/session37-gatehouses.mjs": "860eb6de9600c2a0f082fb70247e68ce763946b9",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/master-builder/session39-gatehouses.mjs": "61e8a2a26e58df5e4be1046577a1ea01358ad80a",
+    "src/building-pool/master-builder/session40-gatehouses.mjs": "a7b0cb277ba9684e5ce3b0341d89ff899dcf6491",
+    "src/building-pool/master-builder/session42-gatehouses.mjs": "4c8d3697be2641bf1f1de220baf530ba6f6bf2a8",
+    "src/building-pool/master-builder/session43-gatehouses.mjs": "3c2e3d7401988e99d8b07840055a1332a2b1c086",
+    "src/building-pool/master-builder/session44-gatehouses.mjs": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75",
+    "src/building-pool/master-builder/session46-gatehouses.mjs": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+    "src/building-pool/master-builder/session47-gatehouses.mjs": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754"
+  }
+}

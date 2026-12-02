@@ -1,0 +1,73 @@
+{
+  "parent": "fce67c8d05a78f53adfdcc85f1a0bc118a1d45dc",
+  "repairCommit": "fe6ef3ccb5d47caa2ab747a1a11593b3d0e86dd3",
+  "totals": {
+    "affectedHeights": 12,
+    "squareChecks": 3300,
+    "tileChecks": 1816,
+    "possible": 0
+  },
+  "results": [
+    {
+      "id": "r1:lighthouse:temperate:medium:003",
+      "counts": {
+        "affectedHeights": 3,
+        "squareChecks": 795,
+        "tileChecks": 440,
+        "possible": 0
+      },
+      "findings": [],
+      "heights": [
+        9.4,
+        16.4,
+        23.4
+      ]
+    },
+    {
+      "id": "r1:lighthouse:desert:small:003",
+      "counts": {
+        "affectedHeights": 2,
+        "squareChecks": 570,
+        "tileChecks": 312,
+        "possible": 0
+      },
+      "findings": [],
+      "heights": [
+        9.4,
+        16.4
+      ]
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:large:003",
+      "counts": {
+        "affectedHeights": 4,
+        "squareChecks": 1140,
+        "tileChecks": 624,
+        "possible": 0
+      },
+      "findings": [],
+      "heights": [
+        9.4,
+        16.4,
+        23.4,
+        30.4
+      ]
+    },
+    {
+      "id": "r1:lighthouse:mountain:medium:003",
+      "counts": {
+        "affectedHeights": 3,
+        "squareChecks": 795,
+        "tileChecks": 440,
+        "possible": 0
+      },
+      "findings": [],
+      "heights": [
+        9.4,
+        16.4,
+        23.4
+      ]
+    }
+  ],
+  "scope": "At each new panel top y+1.4 the source compiler has only integer full-cell tops: partial source assets occur only at levels 6/7, terminal cap+5/+6, or window levels y>7 with y%7=3, none at the affected floor(y+1.4). All existing guard rectangles at affected heights included. No unchanged heights, world terrain, accessibility, diagonal or native physics qualification."
+}

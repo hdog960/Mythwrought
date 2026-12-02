@@ -1,0 +1,125 @@
+{
+  "parent": "fa0294e54c385ef139e3d8d0ad5ec8a357afbf2d",
+  "reservation": 7326942783,
+  "newOriginals": [
+    {
+      "id": "r1:fishing-lodge:snow:small:002",
+      "title": "Rimewake Hooked-Net Lodge",
+      "placements": 4290,
+      "walk": 646,
+      "rooms": 5,
+      "portals": 5,
+      "windows": 24,
+      "roofHeights": [
+        7,
+        8,
+        9
+      ],
+      "roofProfiles": [
+        "arrival-cap",
+        "main-spine",
+        "raised-chart-roof",
+        "catch-wing"
+      ]
+    },
+    {
+      "id": "r1:harbor-office:temperate:small:004",
+      "title": "Alderquay Offset Ledger House",
+      "placements": 4601,
+      "walk": 691,
+      "rooms": 6,
+      "portals": 8,
+      "windows": 23,
+      "roofHeights": [
+        7,
+        8,
+        9
+      ],
+      "roofProfiles": [
+        "intake-roof",
+        "main-spine",
+        "inspection-spur",
+        "archive-roof"
+      ]
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "fishing-lodge/snow/small": 1,
+      "harbor-office/temperate/small": 1
+    }
+  },
+  "pool": {
+    "authored": 2,
+    "target": 885,
+    "remaining": 883,
+    "buckets": {
+      "fishing-lodge/snow/small": 1,
+      "harbor-office/temperate/small": 1
+    }
+  },
+  "semanticCorrections": [
+    {
+      "id": "r1:farm-barn:desert:small:003",
+      "quotaDelta": 0,
+      "count": 6,
+      "sourceOnly": true
+    },
+    {
+      "id": "r1:greenhouse:desert:small:003",
+      "quotaDelta": 0,
+      "count": 8,
+      "sourceOnly": true
+    }
+  ],
+  "physical": [
+    {
+      "id": "r1:farm-barn:desert:small:003",
+      "counts": {
+        "oak": 1816,
+        "roof": 836,
+        "roofBoxes": 7524,
+        "live": 842,
+        "mounts": 28,
+        "fixtureBoxes": 264,
+        "visibleBoxes": 300,
+        "solidChecks": 2688048,
+        "interChecks": 32778,
+        "portalChecks": 52230,
+        "staticPairs": 5,
+        "stateRoundtrips": 28
+      },
+      "issues": []
+    },
+    {
+      "id": "r1:greenhouse:desert:small:003",
+      "counts": {
+        "oak": 1958,
+        "roof": 924,
+        "roofBoxes": 8316,
+        "live": 932,
+        "mounts": 28,
+        "fixtureBoxes": 256,
+        "visibleBoxes": 285,
+        "solidChecks": 2868736,
+        "interChecks": 30874,
+        "portalChecks": 68772,
+        "staticPairs": 6,
+        "stateRoundtrips": 28
+      },
+      "issues": []
+    }
+  ],
+  "producerSources": {
+    "audit": "e81e7c883046a623cb13ae481c2685ef1edc376d",
+    "pack2": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "pack3": "a19d5103bd19c58d311288147f8f27536194df55",
+    "windows": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "furnishing": "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  },
+  "scope": "actual producer function bodies in adapted V8; no native/browser/load or dynamic claim",
+  "priorS02": "7326678888"
+}

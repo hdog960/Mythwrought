@@ -1,0 +1,14 @@
+// B2 S10 compact original-coordinate storage: fixed chunks of 4096 packed uint32 cells.
+// Ordered role streams are repeatable until disposal. No retained per-cell JS arrays or map keys.
+export class PackedWallCells{
+ constructor(w,d,h){if(![w,d,h].every(n=>Number.isSafeInteger(n)&&n>0)||w*d*h>0x1000000)throw Error('packed envelope');this.w=w;this.d=d;this.h=h;this.roles=new Map();this.refs=[];this.refCodes=new Map();this.occupancy=new Map();this.occupancyPeak=0;this.payloadBytes=0;this.count=0;this.closed=false;this.sealed=false;}
+ position(x,y,z){return (y*this.d+z)*this.w+x;}
+ section(x,y,z){return [x>>>4,y>>>4,z>>>4].join(',');}
+ offset(x,y,z){return (x&15)+16*(z&15)+256*(y&15);}
+ has(x,y,z){const a=this.occupancy.get(this.section(x,y,z));if(!a)return false;const i=this.offset(x,y,z);return !!(a[i>>>5]&(1<<(i&31)));}
+ put(role,x,y,z,ref){if(this.closed||this.sealed)throw Error('closed packed source');if(![x,y,z].every(Number.isSafeInteger)||x<0||x>=this.w||y<0||y>=this.h||z<0||z>=this.d)throw Error('packed coordinate');const key=this.section(x,y,z),i=this.offset(x,y,z);let a=this.occupancy.get(key);if(!a){a=new Uint32Array(128);this.occupancy.set(key,a);this.occupancyPeak=Math.max(this.occupancyPeak,this.occupancy.size*512);}if(a[i>>>5]&(1<<(i&31)))throw Error('duplicate source');a[i>>>5]|=1<<(i&31);let code=this.refCodes.get(ref);if(code===undefined){code=this.refs.length;if(code>=256)throw Error('packed palette');this.refs.push(ref);this.refCodes.set(ref,code);}let r=this.roles.get(role);if(!r){r={chunks:[],length:0};this.roles.set(role,r);}if(r.length%4096===0){r.chunks.push(new Uint32Array(4096));this.payloadBytes+=16384;}r.chunks[r.length>>>12][r.length&4095]=(code*0x1000000+this.position(x,y,z))>>>0;r.length++;this.count++;}
+ seal(){if(this.closed||this.sealed)throw Error('already sealed');this.occupancy.clear();this.sealed=true;return [...this.roles].map(([role,r])=>({id:role+'-01',role,cells:this.iterable(r)}));}
+ iterable(r){const self=this;return {length:r.length,*[Symbol.iterator](){if(self.closed)throw Error('disposed packed source');for(let i=0;i<r.length;i++){if(self.closed)throw Error('disposed packed source');const v=r.chunks[i>>>12][i&4095],pos=v&0xffffff,x=pos%self.w,t=Math.floor(pos/self.w),z=t%self.d,y=Math.floor(t/self.d);yield [x,y,z,self.refs[v>>>24]];}}};}
+ stats(){return {sourceCells:this.count,roleCount:this.roles.size,chunkCapacityBytes:this.payloadBytes,constructionOccupancyPeakBytes:this.occupancyPeak,remainingConstructionOccupancyBytes:this.occupancy.size*512,packedCellBytes:4,maxChunkBytes:16384,remainingSourcePayloadBytes:this.closed?0:this.payloadBytes};}
+ dispose(){for(const r of this.roles.values()){r.chunks.length=0;r.length=0;}this.roles.clear();this.refs.length=0;this.refCodes.clear();this.occupancy.clear();this.payloadBytes=0;this.closed=true;return this.stats();}
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Actual Master S44–46 gatehouse pools instantiated and validated; no inferred vacancy.",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 167,
+  "newClassified": 1,
+  "classified": 168,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session44-gatehouses.mjs",
+      "blob": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75",
+      "export": "getMasterSession44Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session45-gatehouses.mjs",
+      "blob": "7f78b1dc9a557bf5485a0eae85715e844937701d",
+      "export": "getMasterSession45Gatehouses",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:gatehouse:snow:large:2",
+          "cells": 159286
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session46-gatehouses.mjs",
+      "blob": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+      "export": "getMasterSession46Gatehouses",
+      "count": 3,
+      "owned": []
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "snow",
+      "size": "large",
+      "variant": 2,
+      "residue": 1,
+      "rank": 554,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:snow:large:2",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session45-gatehouses.mjs",
+      "sourceBlob": "7f78b1dc9a557bf5485a0eae85715e844937701d",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 159286,
+      "spaces": 17,
+      "modules": 20
+    }
+  ],
+  "errors": [],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/master-builder/session44-gatehouses.mjs": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75",
+    "src/building-pool/master-builder/session45-gatehouses.mjs": "7f78b1dc9a557bf5485a0eae85715e844937701d",
+    "src/building-pool/master-builder/session46-gatehouses.mjs": "8f38719ed7f704587509d7882afa4cd23d6234dc"
+  }
+}

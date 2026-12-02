@@ -1,0 +1,112 @@
+{
+  "session": 46,
+  "source": "84f8376299fb563971a53a554f7294fe2d8b51be",
+  "priorLedger": "f9884318020f53072a66a101b83d6af4f6f99135",
+  "scope": "Targeted refresh and bounded next-cohort design brief; no reservation or construction",
+  "masterHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "masterS58Reserved": [
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:snow:medium:3",
+    "r3:city-wall:enchanted-forest:medium:3"
+  ],
+  "heads": {
+    "B": "939980915346b8c6d009306acc94a8015eda479d",
+    "C": "43a24f8b6ad0130b0a1c08fdf28ecc1d37c5700f",
+    "D": "56d495213977b8a1732882f87e31664a46495b9f"
+  },
+  "sourceChecks": [
+    {
+      "sha": "64c5f9a5981dbfd6fed79f54e0405da9f28a4991",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "fbaf40965484490a40fd394973b914c7e28d151e",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "8b57cd2e06e2c321a00cb8b878af69abb79ea2d7",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "31693f2e40019ace38503331395957fa30940d87",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "0eb43197d3c10a72bacca4ea3f352e1814c03135",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "7d5ee14320d4ac338bbbce341a6191ca24a8e112",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "006e1bbd7b99dccbc661c3adfc53272f44b2a83c",
+      "wallReference": false,
+      "candidateLiteral": []
+    },
+    {
+      "sha": "a13b13ebdf107f9b427504c6ab05cfd4c5ff5864",
+      "wallReference": false,
+      "candidateLiteral": []
+    }
+  ],
+  "visibleComments": 534,
+  "newClaims": [],
+  "candidates": [
+    {
+      "id": "r3:city-wall:temperate:large:3",
+      "disposition": "clear in refreshed published scope; revalidate immediately before any reservation"
+    },
+    {
+      "id": "r3:city-wall:desert:large:2",
+      "disposition": "clear in refreshed published scope; revalidate immediately before any reservation"
+    },
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "disposition": "clear in refreshed published scope; revalidate immediately before any reservation"
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "disposition": "clear in refreshed published scope; revalidate immediately before any reservation"
+    }
+  ],
+  "nextCohort": [
+    {
+      "id": "r3:city-wall:temperate:large:3",
+      "workingTitle": "Oakwater Stepped Trade Circuit",
+      "designBrief": "Temperate irregular multi-bay orthogonal perimeter, north trade access with independent twin supported ascents, covered exchange/repair/command facilities, distinct riverward recesses and southern stepped return; use protected large-wall contract, verify actual alternate traversal with primary ascent removed.",
+      "acceptance": [
+        "canonical slot and extents",
+        "closed nonintersecting perimeter",
+        "actual coordinate source and protected schema",
+        "supported deck and two independent ascents",
+        "all original protected wall geometry comparisons",
+        "no live settlement mounting"
+      ]
+    },
+    {
+      "id": "r3:city-wall:desert:large:2",
+      "workingTitle": "Duneglass Caravan Bastion",
+      "designBrief": "Desert long east-west perimeter with staggered shade courts and offset southern supply recesses; distinct covered waterless caravan stock/repair bays and supported ascent, retain regional assets and independent original geometry.",
+      "acceptance": [
+        "canonical slot and extents",
+        "closed nonintersecting perimeter",
+        "actual coordinate source and protected schema",
+        "supported stairs and perimeter circulation",
+        "protected historical and sibling geometry differentiation",
+        "no live settlement mounting"
+      ]
+    }
+  ],
+  "remainingAfterProposedCohort": [
+    "r3:city-wall:snow:large:1",
+    "r3:city-wall:mountain:large:3"
+  ],
+  "limitations": "Briefs only, no authored wall voxels or reservation; unpublished claims unobservable. No previous geometry checks rerun."
+}

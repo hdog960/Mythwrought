@@ -1,0 +1,200 @@
+{
+  "session": 9,
+  "base": "d23a1fbf19a0a162ae286fcbc2241e0550a76574",
+  "scope": "Recovery of uncommitted staged waves1–8 evidence, exact frozen producers and S08 targets only; no double credit.",
+  "sourcePins": [
+    "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+    "f3bea3c2044101c56859fee1d9a8614ebe026566",
+    "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+    "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+    "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+    "b85c334989043f6f6cc9f81259773eee525c2e07",
+    "7789686160ed18e187f16831fb77469361d0869c",
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "b62a5da4271b217fe172896246b5389f0de0d287",
+    "7a134b0a945b5e5d1ae000c8b917686cbd05fd46"
+  ],
+  "sources": [
+    {
+      "wave": 1,
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "count": 3
+    },
+    {
+      "wave": 2,
+      "blob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "count": 3
+    },
+    {
+      "wave": 3,
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "count": 4
+    },
+    {
+      "wave": 4,
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "count": 4
+    },
+    {
+      "wave": 5,
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "count": 4
+    },
+    {
+      "wave": 6,
+      "blob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "count": 4
+    },
+    {
+      "wave": 7,
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "count": 4
+    },
+    {
+      "wave": 8,
+      "blob": "7789686160ed18e187f16831fb77469361d0869c",
+      "count": 4
+    }
+  ],
+  "threshold": 0.85,
+  "rows": [
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:large:004",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "mode": "floor",
+      "iou": 0.1963276836158192,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:desert:large:004",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "mode": "volume",
+      "iou": 0.07090633190784935,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:004",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "mode": "floor",
+      "iou": 0.3560555923229649,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:004",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "mode": "volume",
+      "iou": 0.122204117908458,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:medium:004",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "mode": "floor",
+      "iou": 0.2481772293886708,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:enchanted-forest:medium:004",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "mode": "volume",
+      "iou": 0.08801972281449894,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:medium:004",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "mode": "floor",
+      "iou": 0.3531943065210195,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:snow:medium:004",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "mode": "volume",
+      "iou": 0.12710706150341686,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:temperate:large:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "mode": "floor",
+      "iou": 0.38286399041342123,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:temperate:large:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "mode": "volume",
+      "iou": 0.12615025408597721,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:large:004",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "floor",
+      "iou": 0.42383227176220806,
+      "passed": true
+    },
+    {
+      "target": "r1:farm-barn:desert:large:002",
+      "historical": "r1:farm-barn:snow:large:004",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "volume",
+      "iou": 0.13453528131799813,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:mountain:small:004",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "floor",
+      "iou": 0.36147919876733436,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:mountain:small:004",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "mode": "volume",
+      "iou": 0.11606566778980572,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "mode": "floor",
+      "iou": 0.39942196531791907,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:medium:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "mode": "volume",
+      "iou": 0.12922374429223743,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "pairs": 8,
+    "metrics": 16,
+    "transforms": 128,
+    "max": 0.42383227176220806,
+    "failed": []
+  }
+}

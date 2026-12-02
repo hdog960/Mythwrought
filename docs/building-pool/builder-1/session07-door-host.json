@@ -1,0 +1,59 @@
+{
+  "session": 7,
+  "base": "91b5b09f833d02b5f7dc5a39bfd309c8d815bfc9",
+  "execution": "actual pinned S06 store and Pack2 joinery producer with new candidate host and test body in adapted V8, 11 frozen S06 endpoint assemblies only",
+  "pins": {
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/building-pool/builder-1/session06-door-store.mjs": "1eecebd511377180dc8faf714a8a11dbdab9fef8",
+    "docs/building-pool/builder-1/session06-physical.json": "2978dc4d46c0f9a5d23fbdd855c0c6bd58bfc6c9"
+  },
+  "assertions": 297,
+  "assemblies": 11,
+  "results": [
+    {
+      "id": "r1:farm-barn:desert:medium:003:0",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:farm-barn:desert:medium:003:1",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:farm-barn:desert:medium:003:2",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:farm-barn:desert:medium:003:3",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:farm-barn:desert:medium:003:4",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:farm-barn:desert:medium:003:5",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003:0",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003:1",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003:2",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003:3",
+      "authorityCalls": 12
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003:4",
+      "authorityCalls": 12
+    }
+  ],
+  "limitations": "Candidate host with injected trusted authority; future real host must serialize actor updates and interactions. No native Node/browser, continuous hinge, live save/controller, world registration or final acceptance."
+}

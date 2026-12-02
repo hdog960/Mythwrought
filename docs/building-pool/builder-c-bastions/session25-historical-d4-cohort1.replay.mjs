@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession24Commerce} from '../../../src/building-pool/builder-c-bastions/session24-commerce.mjs';
+import {occupiedD4} from '../../../src/building-pool/builder-c-bastions/session12-d4.mjs';
+import * as m0 from '../../../src/building-pool/roadmap-2b/market-square-temperate-small.mjs';
+import * as m1 from '../../../src/building-pool/roadmap-2b/m1-trades-culture-exemplars.mjs';
+import * as m2 from '../../../src/building-pool/roadmap-2b/m1-regional-exemplars.mjs';
+import * as m3 from '../../../src/building-pool/roadmap-2b/m1-public-monuments.mjs';
+import * as m4 from '../../../src/building-pool/roadmap-2b/m1-new-region-architectures.mjs';
+import * as m5 from '../../../src/building-pool/roadmap-2b/m1-specialty-courts.mjs';
+import * as m6 from '../../../src/building-pool/roadmap-2b/m1-grand-complexes.mjs';
+import * as m7 from '../../../src/building-pool/roadmap-2b/m1-regional-galleries.mjs';
+const groups=[[m0,1,"market-square-temperate-small"],[m1,5,"m1-trades-culture-exemplars"],[m2,12,"m1-regional-exemplars"],[m3,6,"m1-public-monuments"],[m4,8,"m1-new-region-architectures"],[m5,8,"m1-specialty-courts"],[m6,8,"m1-grand-complexes"],[m7,8,"m1-regional-galleries"]];
+test('S24 protected historical D4 cohort 1',()=>{for(const [m,count,name] of groups){const rows=[...new Map(Object.values(m).flatMap(x=>Array.isArray(x)?x:[x]).filter(x=>x?.id&&Array.isArray(x.voxels)).map(x=>[x.id,x])).values()];assert.equal(rows.length,count,name);for(const a of getBuilderCSession24Commerce())for(const b of rows)assert.ok(occupiedD4(a,b)<.85,a.id+' '+b.id);}});

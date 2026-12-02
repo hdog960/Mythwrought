@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession24Commerce} from '../../../src/building-pool/builder-c-bastions/session24-commerce.mjs';
+import {occupiedD4} from '../../../src/building-pool/builder-c-bastions/session12-d4.mjs';
+import * as m0 from '../../../src/building-pool/roadmap-2b/m1-crescent-merchants.mjs';
+import * as m1 from '../../../src/building-pool/roadmap-2b/m1-crossbar-switchback.mjs';
+import * as m2 from '../../../src/building-pool/roadmap-2b/m1-diadem-folios.mjs';
+import * as m3 from '../../../src/building-pool/roadmap-2b/m1-echo-six.mjs';
+import * as m4 from '../../../src/building-pool/roadmap-2b/m1-highland-grove-six.mjs';
+import * as m5 from '../../../src/building-pool/roadmap-2b/m1-regional-forms.mjs';
+import * as m6 from '../../../src/building-pool/roadmap-2b/m1-regional-guildwings.mjs';
+const groups=[[m0,3,"m1-crescent-merchants"],[m1,2,"m1-crossbar-switchback"],[m2,3,"m1-diadem-folios"],[m3,6,"m1-echo-six"],[m4,6,"m1-highland-grove-six"],[m5,3,"m1-regional-forms"],[m6,3,"m1-regional-guildwings"]];
+test('S24 protected historical D4 cohort 3',()=>{for(const [m,count,name] of groups){const rows=[...new Map(Object.values(m).flatMap(x=>Array.isArray(x)?x:[x]).filter(x=>x?.id&&Array.isArray(x.voxels)).map(x=>[x.id,x])).values()];assert.equal(rows.length,count,name);for(const a of getBuilderCSession24Commerce())for(const b of rows)assert.ok(occupiedD4(a,b)<.85,a.id+' '+b.id);}});

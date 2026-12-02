@@ -1,0 +1,107 @@
+{
+  "scope": "Master S47–50 gatehouses; all plan tuples screened, only owned plans instantiated using unchanged source build function and schema",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 168,
+  "classified": 170,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session47-gatehouses.mjs",
+      "blob": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754",
+      "plans": [
+        "r3:gatehouse:enchanted-forest:large:3",
+        "r3:gatehouse:mountain:large:3",
+        "r3:gatehouse:temperate:large:4"
+      ],
+      "owned": [
+        {
+          "id": "r3:gatehouse:temperate:large:4",
+          "cells": 338049
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session48-gatehouses.mjs",
+      "blob": "944f7793bcc324ee1e1fff8e7637df1888881366",
+      "plans": [
+        "r3:gatehouse:desert:large:4",
+        "r3:gatehouse:snow:large:4",
+        "r3:gatehouse:enchanted-forest:large:4"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session49-gatehouses.mjs",
+      "blob": "05ce29eb06552d5d9f69ab1ae0a05b848df6e9ce",
+      "plans": [
+        "r3:gatehouse:mountain:large:4"
+      ],
+      "owned": [
+        {
+          "id": "r3:gatehouse:mountain:large:4",
+          "cells": 270812
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session50-gatehouse-correction.mjs",
+      "blob": "5161d36efdf2a23b902f3768dcd14037f9febb1d",
+      "plans": [
+        "r3:gatehouse:enchanted-forest:large:3"
+      ],
+      "owned": []
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 548,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:temperate:large:4",
+      "status": "master-source-occupied",
+      "remaining": [
+        "physical acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session47-gatehouses.mjs",
+      "sourceBlob": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 338049,
+      "spaces": 19,
+      "modules": 25
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 560,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:mountain:large:4",
+      "status": "master-source-occupied",
+      "remaining": [
+        "physical acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session49-gatehouses.mjs",
+      "sourceBlob": "05ce29eb06552d5d9f69ab1ae0a05b848df6e9ce",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 270812,
+      "spaces": 19,
+      "modules": 25
+    }
+  ],
+  "blobs": {
+    "src/building-pool/master-builder/session47-gatehouses.mjs": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/master-builder/session48-gatehouses.mjs": "944f7793bcc324ee1e1fff8e7637df1888881366",
+    "src/building-pool/master-builder/session49-gatehouses.mjs": "05ce29eb06552d5d9f69ab1ae0a05b848df6e9ce",
+    "src/building-pool/master-builder/session50-gatehouse-correction.mjs": "5161d36efdf2a23b902f3768dcd14037f9febb1d"
+  }
+}

@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilder2Session07Originals} from '../src/building-pool/builder-2/session07-originals.mjs';
+import {auditSession07Physical} from '../src/building-pool/builder-2/physical-session07.mjs';
+const rows=[{"id":"r1:bathhouse:temperate:large:003","sourceCells":10123,"oakCells":4806,"roofCells":2622,"roofBoxes":23598,"roofBackings":2622,"foundationCells":2622,"fixtureCount":57,"fixtureBoxes":402,"visibleBoxes":432,"windowFrames":48,"fixtureMounts":57,"fixtureSolidComparisons":3558,"fixtureFixtureComparisons":0,"bodyComparisons":0,"bodyPositions":2157,"bodySweeps":3995,"footSupport":2157,"conflicts":[],"loadQualified":false,"livePlaced":false},{"id":"r1:fishing-lodge:temperate:large:003","sourceCells":8477,"oakCells":4164,"roofCells":2130,"roofBoxes":19170,"roofBackings":2130,"foundationCells":2130,"fixtureCount":53,"fixtureBoxes":430,"visibleBoxes":476,"windowFrames":42,"fixtureMounts":53,"fixtureSolidComparisons":4089,"fixtureFixtureComparisons":0,"bodyComparisons":0,"bodyPositions":1711,"bodySweeps":3125,"footSupport":1711,"conflicts":[],"loadQualified":false,"livePlaced":false}];
+test('S07 original producer geometry',()=>assert.deepEqual(getBuilder2Session07Originals().map(auditSession07Physical),rows));

@@ -1,0 +1,1256 @@
+{
+  "parent": "d0b0e95e24ebe13c676db5eb8d7788d96aadb0ba",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "S30 and S31 originals independently compared to first56 protected records",
+  "execution": "actual source transformed V8, original occupied D4 cached/direct parity; native ESM not run",
+  "sourcePaths": [
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/catalog.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/schema.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/temperate-store.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-general-stores.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-additional-shops.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-regional-shops.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-biome-expansion.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-category-arcades.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-market-fronts.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/m1-courtyard-shops.mjs"
+    },
+    {
+      "ref": "d0b0e95e24ebe13c676db5eb8d7788d96aadb0ba",
+      "path": "src/building-pool/builder-c-bastions/session4-commerce.mjs"
+    },
+    {
+      "ref": "d0b0e95e24ebe13c676db5eb8d7788d96aadb0ba",
+      "path": "src/building-pool/builder-c-bastions/session30-commerce.mjs"
+    },
+    {
+      "ref": "d0b0e95e24ebe13c676db5eb8d7788d96aadb0ba",
+      "path": "src/building-pool/builder-c-bastions/session31-commerce.mjs"
+    },
+    {
+      "ref": "d0b0e95e24ebe13c676db5eb8d7788d96aadb0ba",
+      "path": "src/building-pool/builder-c-bastions/session12-d4.mjs"
+    },
+    {
+      "ref": "d0b0e95e24ebe13c676db5eb8d7788d96aadb0ba",
+      "path": "docs/building-pool/builder-c-bastions/session33-frostden-protected-first56.json"
+    }
+  ],
+  "protectedCohort": [
+    "r2:general-store:temperate:small:01",
+    "r2:general-store:temperate:medium:01",
+    "r2:general-store:temperate:large:01",
+    "r2:general-store:desert:small:01",
+    "r2:general-store:desert:medium:01",
+    "r2:general-store:desert:large:01",
+    "r2:general-store:snow:small:01",
+    "r2:general-store:snow:medium:01",
+    "r2:general-store:snow:large:01",
+    "r2:general-store:enchanted-forest:small:01",
+    "r2:general-store:enchanted-forest:medium:01",
+    "r2:general-store:enchanted-forest:large:01",
+    "r2:general-store:mountain:small:01",
+    "r2:general-store:mountain:medium:01",
+    "r2:general-store:mountain:large:01",
+    "r2:pet-shop:temperate:small:01",
+    "r2:magic-shop:enchanted-forest:medium:01",
+    "r2:potion-shop:snow:medium:01",
+    "r2:bakery:desert:small:01",
+    "r2:bank:mountain:large:01",
+    "r2:general-store:desert:medium:02",
+    "r2:pet-shop:mountain:medium:01",
+    "r2:magic-shop:snow:large:01",
+    "r2:potion-shop:desert:small:01",
+    "r2:bakery:temperate:large:01",
+    "r2:bank:enchanted-forest:medium:01",
+    "r2:general-store:temperate:medium:02",
+    "r2:pet-shop:desert:medium:01",
+    "r2:magic-shop:mountain:medium:01",
+    "r2:potion-shop:enchanted-forest:large:01",
+    "r2:bakery:snow:medium:01",
+    "r2:bank:desert:large:01",
+    "r2:general-store:mountain:large:02",
+    "r2:pet-shop:enchanted-forest:large:01",
+    "r2:magic-shop:temperate:large:01",
+    "r2:potion-shop:snow:small:01",
+    "r2:bakery:enchanted-forest:medium:01",
+    "r2:bank:snow:medium:01",
+    "r2:general-store:desert:large:02",
+    "r2:pet-shop:mountain:small:01",
+    "r2:magic-shop:desert:medium:01",
+    "r2:potion-shop:mountain:large:01",
+    "r2:bakery:snow:large:01",
+    "r2:bank:temperate:medium:01",
+    "r2:general-store:snow:medium:02",
+    "r2:pet-shop:temperate:medium:01",
+    "r2:magic-shop:enchanted-forest:small:01",
+    "r2:potion-shop:desert:large:01",
+    "r2:bakery:mountain:medium:01",
+    "r2:bank:enchanted-forest:large:01",
+    "r2:general-store:enchanted-forest:small:02",
+    "r2:pet-shop:snow:large:01",
+    "r2:magic-shop:snow:medium:01",
+    "r2:potion-shop:temperate:medium:01",
+    "r2:bakery:desert:medium:01",
+    "r2:bank:mountain:small:01"
+  ],
+  "comparisons": 224,
+  "maximum": 0.17431792190818493,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.10292397660818714
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.07265774378585087
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.06930369401765282
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:temperate:small:01",
+      "score": 0.09516380655226209
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.136
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.09675881792183032
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.09630746043707611
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:temperate:medium:01",
+      "score": 0.13195435092724678
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.1382783882783883
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.12362559909782915
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.11553891414816796
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:temperate:large:01",
+      "score": 0.15352309846010265
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.11459143968871595
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.08916419473041354
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.08534383719021828
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:desert:small:01",
+      "score": 0.12413520458588653
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.13649477100613056
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.09846897663174858
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.09608052463016624
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:desert:medium:01",
+      "score": 0.13014440433212995
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.16631714792708502
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.14456762749445676
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.13784882905623336
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:desert:large:01",
+      "score": 0.17431792190818493
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.09859154929577464
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.07307495304763531
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.06940874035989718
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:snow:small:01",
+      "score": 0.1072463768115942
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.1342706502636204
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.09406407035175879
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.09440715883668904
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:snow:medium:01",
+      "score": 0.12688927943760983
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.13533273649656818
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.1201213625706799
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.11208589760377112
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:snow:large:01",
+      "score": 0.14947592283153577
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.10293012772351616
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.08348888511793653
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.07906085289889794
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:enchanted-forest:small:01",
+      "score": 0.11132291269538697
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.13951067152524727
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.10160261397230434
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.1009160756501182
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:enchanted-forest:medium:01",
+      "score": 0.1431324456902593
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.15218040621266427
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.13427074717397297
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.12655574479234902
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:enchanted-forest:large:01",
+      "score": 0.16292816004849955
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.09370790840869732
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.07363132363132363
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.06953264940563426
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:mountain:small:01",
+      "score": 0.10130782744485653
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.1351985559566787
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.09833683190699176
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.09678899082568808
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:mountain:medium:01",
+      "score": 0.1268037518037518
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.14301344170053143
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.1260431654676259
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.11645328248433669
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:mountain:large:01",
+      "score": 0.15321173671689137
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.16256439610761306
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.11550151975683891
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.1125817254026471
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:temperate:small:01",
+      "score": 0.15038022813688212
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.1467400653707208
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.11805014795203239
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.10122520420070012
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:enchanted-forest:medium:01",
+      "score": 0.1438438957002245
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.14464868579281911
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.11567164179104478
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.10175182481751825
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:snow:medium:01",
+      "score": 0.14332585045760662
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.16811813706929193
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.1226272467663363
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.11631587276467796
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:desert:small:01",
+      "score": 0.15666289165722913
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.15628332063975628
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.16186379928315411
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.1480628555946898
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:mountain:large:01",
+      "score": 0.16317411402157164
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.13442565186751232
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.0989566866898514
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.09363799283154121
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:desert:medium:02",
+      "score": 0.13906695156695156
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.15413469735720375
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.11979086575426726
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.10544561606240069
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:mountain:medium:01",
+      "score": 0.14912880081995217
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.1653530895334174
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.15365533343061433
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.13851444291609352
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:snow:large:01",
+      "score": 0.16331698053489477
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.1730552423900789
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.12562479173608798
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.12147915027537372
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:desert:small:01",
+      "score": 0.1706626392297527
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.16053978594695206
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.15903160336329372
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.13683924446256285
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:temperate:large:01",
+      "score": 0.16559611467961774
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.16047066848567532
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.12170447578172901
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.10840420931238287
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:enchanted-forest:medium:01",
+      "score": 0.1491928632115548
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.14552367784306947
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.11980555119962365
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.10178938105016133
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:temperate:medium:02",
+      "score": 0.14063041219258746
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.14623618784530387
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.11819887429643527
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.10081943225051214
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:desert:medium:01",
+      "score": 0.1419421845248399
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.14018390062913372
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.1204552172627845
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.10598052851182198
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:mountain:medium:01",
+      "score": 0.14841451454723767
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.16137287370164083
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.16461429582448692
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.14090486931139712
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:enchanted-forest:large:01",
+      "score": 0.1664639708117969
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.14208389715832206
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.11752038147977234
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.09933774834437085
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:snow:medium:01",
+      "score": 0.13748092897101202
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.15349954941423852
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.15654997176736307
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.1343046357615894
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:desert:large:01",
+      "score": 0.1590288315629742
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.15439629785443837
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.16475759190197123
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.14926878466969237
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:mountain:large:02",
+      "score": 0.1628567371858583
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.1522903033908388
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.15248325892857142
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.13325456216358147
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:enchanted-forest:large:01",
+      "score": 0.15792637114951164
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.1517699115044248
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.14865424430641822
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.13752944255430516
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:temperate:large:01",
+      "score": 0.15015548645046645
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.1274327297343036
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.09592179624255384
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.08904603838937798
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:snow:small:01",
+      "score": 0.13085070037581142
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.14783458156952134
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.11466470154753132
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.10717276025676807
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:enchanted-forest:medium:01",
+      "score": 0.1387715307117322
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.14792708501371188
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.1237295625276182
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.10972395616590373
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:snow:medium:01",
+      "score": 0.15024390243902438
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.15958066394874781
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.16394342990525881
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.14433523021210554
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:desert:large:02",
+      "score": 0.16671575846833578
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.12764099877771956
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.09572461490097453
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.08915591158581813
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:mountain:small:01",
+      "score": 0.12917986624428018
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.1537198226309739
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.11377068557919622
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.10476323508869954
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:desert:medium:01",
+      "score": 0.14082666231008006
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.15341680494795595
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.15386791118653656
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.13400691305503856
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:mountain:large:01",
+      "score": 0.16003051106025934
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.1502804842043106
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.15075516142441459
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.13263707571801567
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:snow:large:01",
+      "score": 0.15533691115086465
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.14800126903553298
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.13072658301721624
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.1118565169769989
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:temperate:medium:01",
+      "score": 0.16067107597999677
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.13748588026464417
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.12062833432128038
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.10564459930313588
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:snow:medium:02",
+      "score": 0.14887686505984588
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.1500981033355134
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.11873702935072636
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.10741258741258741
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:temperate:medium:01",
+      "score": 0.13969030154849227
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.13097497842968076
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.09684929380723266
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.09093575828688764
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:enchanted-forest:small:01",
+      "score": 0.1333101287852419
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.15130714181393312
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.16659719327497569
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.1449653911453572
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:desert:large:01",
+      "score": 0.1628355331454842
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.14917127071823205
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.12470344009489917
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.11179429849077697
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:mountain:medium:01",
+      "score": 0.1507611720412506
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.15200113539596935
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.17303248606769064
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.15530740598126042
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:enchanted-forest:large:01",
+      "score": 0.16741361862078935
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.1325066430469442
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.09810780728255684
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.09116809116809117
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:general-store:enchanted-forest:small:02",
+      "score": 0.13148049171566006
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.15690376569037656
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.15989883377827738
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.14055269073119134
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:pet-shop:snow:large:01",
+      "score": 0.15876598946576373
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.15375626043405677
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.11337732453509299
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.10614445863488009
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:snow:medium:01",
+      "score": 0.14445184938353883
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.15447698744769875
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.11561041698027999
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.1058689782577803
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:temperate:medium:01",
+      "score": 0.14381047714381048
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.14932940791625776
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.11952487008166296
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.11312790206838329
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bakery:desert:medium:01",
+      "score": 0.15245009074410162
+    },
+    {
+      "a": "r2:general-store:temperate:small:03",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.141517624587602
+    },
+    {
+      "a": "r2:pet-shop:snow:small:01",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.10149207336027355
+    },
+    {
+      "a": "r2:general-store:desert:small:02",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.0974102413184226
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:bank:mountain:small:01",
+      "score": 0.12971290210999653
+    }
+  ]
+}

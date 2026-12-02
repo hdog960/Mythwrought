@@ -1,0 +1,112 @@
+{
+  "scope": "Master S6–13 original institution source actual instantiation, exact owner tuple and schema. Later aperture successors not yet reconciled. No master edits.",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session6-institutions.mjs",
+      "blob": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+      "plans": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session7-schools.mjs",
+      "blob": "52e95f8abfdb9743a98e4818cdd71c469704ab6b",
+      "plans": 3,
+      "owned": [
+        {
+          "id": "r4:schoolhouse:mountain:large:04",
+          "cells": 16202,
+          "openings": 96
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session8-schools.mjs",
+      "blob": "49fa9b7c6244e9d8cf11f1b979d2ebd658c64761",
+      "plans": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session9-research.mjs",
+      "blob": "5b96c9e0d836fcf6c511d05aa5f2e851bb31968d",
+      "plans": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session10-research.mjs",
+      "blob": "92d981ef8d9f0bd39953f90fc11b574770079741",
+      "plans": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session11-arcane.mjs",
+      "blob": "b167cff1a5392518cac4fc5ad58048f511497731",
+      "plans": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session12-arcane.mjs",
+      "blob": "35f764f45cc8e1a21df237afab3bf77c8d53cd2e",
+      "plans": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session13-arcane.mjs",
+      "blob": "d127d44a466f3dc387e4a574d4dd16f73e62ce53",
+      "plans": 3,
+      "owned": [
+        {
+          "id": "r4:arcane-academy:enchanted-forest:small:03",
+          "cells": 5341,
+          "openings": 32
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-4b",
+      "category": "schoolhouse",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 758,
+      "owner": 3,
+      "canonicalId": "r4:schoolhouse:mountain:large:04",
+      "status": "master-source-occupied",
+      "remaining": [
+        "Master aperture successor lineage reconciliation",
+        "no final acceptance implied"
+      ],
+      "name": "Granitebell High Traverse Engineering College",
+      "source": "src/building-pool/master-builder/session7-schools.mjs",
+      "sourceBlob": "52e95f8abfdb9743a98e4818cdd71c469704ab6b",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 16202,
+      "openings": 96
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "arcane-academy",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 3,
+      "residue": 1,
+      "rank": 694,
+      "owner": 3,
+      "canonicalId": "r4:arcane-academy:enchanted-forest:small:03",
+      "status": "master-source-occupied",
+      "remaining": [
+        "Master aperture successor lineage reconciliation",
+        "no final acceptance implied"
+      ],
+      "name": "Foxglove Spiral Script Conservatory",
+      "source": "src/building-pool/master-builder/session13-arcane.mjs",
+      "sourceBlob": "d127d44a466f3dc387e4a574d4dd16f73e62ce53",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 5341,
+      "openings": 32
+    }
+  ]
+}

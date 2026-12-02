@@ -1,0 +1,94 @@
+{
+  "parent": "912dda99b025ba3877f1049f4acab056dcb0476e",
+  "scope": "S30 actual Pack1/2 and individual static paired doors; unresolved not admitted; no load or live claims",
+  "execution": "actual V8 transformed source",
+  "assertions": 2144,
+  "results": [
+    {
+      "id": "r2:general-store:temperate:small:03",
+      "foundations": 1006,
+      "oak": 2926,
+      "deckWall": 242,
+      "wallOak": 880,
+      "spans": 764,
+      "other": 34,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "16,2,15|16,2,16",
+          "gap": 0.11999999999999922,
+          "panels": 4
+        },
+        {
+          "id": "26,2,15|26,2,16",
+          "gap": 0.11999999999999922,
+          "panels": 4
+        },
+        {
+          "id": "33,2,25|34,2,25",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "33,2,33|34,2,33",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:pet-shop:snow:small:01",
+      "foundations": 1102,
+      "oak": 3240,
+      "deckWall": 274,
+      "wallOak": 996,
+      "spans": 828,
+      "other": 40,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "12,2,14|13,2,14",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "12,2,23|13,2,23",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "28,2,14|29,2,14",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "28,2,29|29,2,29",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session30-commerce.mjs",
+    "src/block-packs/pack-1/core-masonry.mjs",
+    "src/builder-assets/pack2.mjs",
+    "src/pack2-integration.mjs",
+    "src/block-packs/pack-2/definitions.mjs",
+    "src/block-packs/pack-2/joinery.mjs",
+    "src/block-packs/pack-2/ground.mjs",
+    "src/block-packs/pack-2/infrastructure.mjs",
+    "src/block-packs/pack-2/water.mjs",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs"
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "parent": "40044b929b39bcbe80e542dfe2c8ffd15da8fd24",
+  "source": "16d49059d1de741de8a9b14c04d62edadd16196d",
+  "inspector": "ed9ff722ca21f8c4d70fe44cecec149d8e0c6483",
+  "producerBlobs": [
+    "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "a19d5103bd19c58d311288147f8f27536194df55",
+    "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  ],
+  "results": [
+    {
+      "id": "r1:farm-barn:enchanted-forest:large:003",
+      "counts": {
+        "solid": 22746702,
+        "inter": 201120,
+        "portal": 577168,
+        "roofContacts": 3063,
+        "directed": 83940,
+        "mounts": 72,
+        "states": 72,
+        "visible": 728,
+        "roofBoxes": 21441,
+        "fixtureBoxes": 642
+      },
+      "grounded": 13990,
+      "fullCells": 13990,
+      "apertures": [
+        {
+          "from": "outside",
+          "to": "cart-arrival",
+          "axis": "z",
+          "pair": [
+            [
+              20,
+              1,
+              7
+            ],
+            [
+              21,
+              1,
+              7
+            ]
+          ]
+        },
+        {
+          "from": "cart-arrival",
+          "to": "sorting",
+          "axis": "z",
+          "pair": [
+            [
+              20,
+              1,
+              30
+            ],
+            [
+              21,
+              1,
+              30
+            ]
+          ]
+        },
+        {
+          "from": "seed-vault",
+          "to": "loading",
+          "axis": "z",
+          "pair": [
+            [
+              58,
+              1,
+              30
+            ],
+            [
+              59,
+              1,
+              30
+            ]
+          ]
+        },
+        {
+          "from": "sorting",
+          "to": "grain-hall",
+          "axis": "x",
+          "pair": [
+            [
+              34,
+              1,
+              36
+            ],
+            [
+              34,
+              1,
+              37
+            ]
+          ]
+        },
+        {
+          "from": "grain-hall",
+          "to": "loading",
+          "axis": "x",
+          "pair": [
+            [
+              52,
+              1,
+              36
+            ],
+            [
+              52,
+              1,
+              37
+            ]
+          ]
+        },
+        {
+          "from": "sorting",
+          "to": "stock-vault",
+          "axis": "z",
+          "pair": [
+            [
+              19,
+              1,
+              44
+            ],
+            [
+              20,
+              1,
+              44
+            ]
+          ]
+        },
+        {
+          "from": "grain-hall",
+          "to": "threshing",
+          "axis": "z",
+          "pair": [
+            [
+              42,
+              1,
+              44
+            ],
+            [
+              43,
+              1,
+              44
+            ]
+          ]
+        },
+        {
+          "from": "loading",
+          "to": "milling",
+          "axis": "z",
+          "pair": [
+            [
+              61,
+              1,
+              44
+            ],
+            [
+              62,
+              1,
+              44
+            ]
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "cart-arrival",
+          "matches": [
+            {
+              "label": "cart-bench",
+              "at": [
+                [
+                  14,
+                  1,
+                  9
+                ]
+              ]
+            },
+            {
+              "label": "cart-storage",
+              "at": [
+                [
+                  29,
+                  1,
+                  27
+                ]
+              ]
+            }
+          ],
+          "walking": 392
+        },
+        {
+          "id": "seed-vault",
+          "matches": [
+            {
+              "label": "seed-crate",
+              "at": [
+                [
+                  49,
+                  1,
+                  14
+                ],
+                [
+                  66,
+                  1,
+                  28
+                ]
+              ]
+            }
+          ],
+          "walking": 336
+        },
+        {
+          "id": "sorting",
+          "matches": [
+            {
+              "label": "sorting-table",
+              "at": [
+                [
+                  12,
+                  1,
+                  42
+                ]
+              ]
+            },
+            {
+              "label": "sorting-storage",
+              "at": [
+                [
+                  32,
+                  1,
+                  32
+                ]
+              ]
+            }
+          ],
+          "walking": 295
+        },
+        {
+          "id": "grain-hall",
+          "matches": [
+            {
+              "label": "grain-table",
+              "at": [
+                [
+                  36,
+                  1,
+                  42
+                ]
+              ]
+            },
+            {
+              "label": "grain-storage",
+              "at": [
+                [
+                  50,
+                  1,
+                  32
+                ]
+              ]
+            }
+          ],
+          "walking": 217
+        },
+        {
+          "id": "loading",
+          "matches": [
+            {
+              "label": "loading-table",
+              "at": [
+                [
+                  54,
+                  1,
+                  42
+                ]
+              ]
+            },
+            {
+              "label": "loading-storage",
+              "at": [
+                [
+                  67,
+                  1,
+                  32
+                ]
+              ]
+            }
+          ],
+          "walking": 204
+        },
+        {
+          "id": "stock-vault",
+          "matches": [
+            {
+              "label": "stock-crate",
+              "at": [
+                [
+                  12,
+                  1,
+                  69
+                ],
+                [
+                  25,
+                  1,
+                  46
+                ]
+              ]
+            }
+          ],
+          "walking": 428
+        },
+        {
+          "id": "threshing",
+          "matches": [
+            {
+              "label": "threshing-table",
+              "at": [
+                [
+                  36,
+                  1,
+                  61
+                ]
+              ]
+            },
+            {
+              "label": "threshing-storage",
+              "at": [
+                [
+                  48,
+                  1,
+                  46
+                ]
+              ]
+            }
+          ],
+          "walking": 266
+        },
+        {
+          "id": "milling",
+          "matches": [
+            {
+              "label": "milling-workbench",
+              "at": [
+                [
+                  57,
+                  1,
+                  74
+                ]
+              ]
+            },
+            {
+              "label": "milling-storage",
+              "at": [
+                [
+                  67,
+                  1,
+                  46
+                ]
+              ]
+            }
+          ],
+          "walking": 397
+        }
+      ],
+      "issues": [],
+      "scope": "exact frozen candidate boxes and source-coordinate programs; no structural load, native, live or weather claim"
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:large:003",
+      "counts": {
+        "solid": 23313582,
+        "inter": 188223,
+        "portal": 610608,
+        "roofContacts": 3227,
+        "directed": 89718,
+        "mounts": 71,
+        "states": 71,
+        "visible": 693,
+        "roofBoxes": 22589,
+        "fixtureBoxes": 621
+      },
+      "grounded": 14953,
+      "fullCells": 14953,
+      "apertures": [
+        {
+          "from": "outside",
+          "to": "arrival",
+          "axis": "z",
+          "pair": [
+            [
+              39,
+              1,
+              10
+            ],
+            [
+              40,
+              1,
+              10
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "west-nursery",
+          "axis": "x",
+          "pair": [
+            [
+              34,
+              1,
+              18
+            ],
+            [
+              34,
+              1,
+              19
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "east-growing",
+          "axis": "x",
+          "pair": [
+            [
+              48,
+              1,
+              23
+            ],
+            [
+              48,
+              1,
+              24
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "seed-spine",
+          "axis": "z",
+          "pair": [
+            [
+              39,
+              1,
+              30
+            ],
+            [
+              40,
+              1,
+              30
+            ]
+          ]
+        },
+        {
+          "from": "seed-spine",
+          "to": "west-potting",
+          "axis": "x",
+          "pair": [
+            [
+              34,
+              1,
+              40
+            ],
+            [
+              34,
+              1,
+              41
+            ]
+          ]
+        },
+        {
+          "from": "seed-spine",
+          "to": "service-spine",
+          "axis": "z",
+          "pair": [
+            [
+              39,
+              1,
+              52
+            ],
+            [
+              40,
+              1,
+              52
+            ]
+          ]
+        },
+        {
+          "from": "service-spine",
+          "to": "west-propagation",
+          "axis": "x",
+          "pair": [
+            [
+              34,
+              1,
+              65
+            ],
+            [
+              34,
+              1,
+              66
+            ]
+          ]
+        },
+        {
+          "from": "service-spine",
+          "to": "east-orchard",
+          "axis": "x",
+          "pair": [
+            [
+              48,
+              1,
+              60
+            ],
+            [
+              48,
+              1,
+              61
+            ]
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "arrival",
+          "matches": [
+            {
+              "label": "arrival-bench",
+              "at": [
+                [
+                  36,
+                  1,
+                  12
+                ]
+              ]
+            },
+            {
+              "label": "arrival-storage",
+              "at": [
+                [
+                  46,
+                  1,
+                  28
+                ]
+              ]
+            }
+          ],
+          "walking": 243
+        },
+        {
+          "id": "seed-spine",
+          "matches": [
+            {
+              "label": "seed-table",
+              "at": [
+                [
+                  36,
+                  1,
+                  50
+                ]
+              ]
+            },
+            {
+              "label": "seed-storage",
+              "at": [
+                [
+                  46,
+                  1,
+                  32
+                ]
+              ]
+            }
+          ],
+          "walking": 269
+        },
+        {
+          "id": "service-spine",
+          "matches": [
+            {
+              "label": "service-table",
+              "at": [
+                [
+                  36,
+                  1,
+                  73
+                ]
+              ]
+            },
+            {
+              "label": "service-storage",
+              "at": [
+                [
+                  46,
+                  1,
+                  54
+                ]
+              ]
+            }
+          ],
+          "walking": 282
+        },
+        {
+          "id": "west-nursery",
+          "matches": [
+            {
+              "label": "nursery-table",
+              "at": [
+                [
+                  10,
+                  1,
+                  12
+                ]
+              ]
+            },
+            {
+              "label": "nursery-storage",
+              "at": [
+                [
+                  32,
+                  1,
+                  24
+                ]
+              ]
+            }
+          ],
+          "walking": 371
+        },
+        {
+          "id": "west-potting",
+          "matches": [
+            {
+              "label": "potting-table",
+              "at": [
+                [
+                  13,
+                  1,
+                  46
+                ]
+              ]
+            },
+            {
+              "label": "potting-storage",
+              "at": [
+                [
+                  32,
+                  1,
+                  36
+                ]
+              ]
+            }
+          ],
+          "walking": 282
+        },
+        {
+          "id": "west-propagation",
+          "matches": [
+            {
+              "label": "propagation-table",
+              "at": [
+                [
+                  7,
+                  1,
+                  73
+                ]
+              ]
+            },
+            {
+              "label": "propagation-storage",
+              "at": [
+                [
+                  32,
+                  1,
+                  60
+                ]
+              ]
+            }
+          ],
+          "walking": 443
+        },
+        {
+          "id": "east-growing",
+          "matches": [
+            {
+              "label": "growing-table",
+              "at": [
+                [
+                  50,
+                  1,
+                  34
+                ]
+              ]
+            },
+            {
+              "label": "growing-storage",
+              "at": [
+                [
+                  72,
+                  1,
+                  22
+                ]
+              ]
+            }
+          ],
+          "walking": 371
+        },
+        {
+          "id": "east-orchard",
+          "matches": [
+            {
+              "label": "orchard-table",
+              "at": [
+                [
+                  50,
+                  1,
+                  65
+                ]
+              ]
+            },
+            {
+              "label": "orchard-storage",
+              "at": [
+                [
+                  73,
+                  1,
+                  52
+                ]
+              ]
+            }
+          ],
+          "walking": 411
+        }
+      ],
+      "issues": [],
+      "scope": "exact frozen candidate boxes and source-coordinate programs; no structural load, native, live or weather claim"
+    }
+  ]
+}

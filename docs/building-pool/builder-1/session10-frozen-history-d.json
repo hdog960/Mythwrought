@@ -1,0 +1,72 @@
+{
+  "session": 10,
+  "base": "e2441b682675e35d8dc291dca59b5c389c6f80ad",
+  "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "pins": {
+    "src/building-pool/builder-1/session09-services.mjs": "c372f26051cb5d1152e0f2edd6300c19cf75d8d0",
+    "src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "src/building-pool/roadmap-b/wave9-community-b1.mjs": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+    "src/building-pool/roadmap-b/wave10-community-b1.mjs": "e9757fbb44c063089c70782a5d01687d5442e489",
+    "src/building-pool/roadmap-b/wave11-community-b1.mjs": "7fd3168479e8231422343c1107c31bb217b82a50",
+    "src/building-pool/roadmap-b/wave12-community-b1.mjs": "fd20a303880296e6ac4c1489a92a415fd031290c",
+    "src/building-pool/roadmap-b/wave13-community-b1.mjs": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+    "src/building-pool/roadmap-b/wave14-community-b1.mjs": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+    "src/building-pool/roadmap-b/wave15-community-b1.mjs": "60da76f1f2cfb2b389370dccc709d2cac537efaf"
+  },
+  "rows": [
+    {
+      "target": "r1:stable:desert:medium:003",
+      "historical": "r1:stable:desert:medium:005",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "floor": 0.6303204208512674,
+      "volume": 0.19240146281999188,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:desert:medium:003",
+      "historical": "r1:stable:mountain:small:005",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "floor": 0.7253346554288548,
+      "volume": 0.21272981614708233,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:004",
+      "historical": "r1:harbor-office:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "floor": 0.43471387922858046,
+      "volume": 0.14964191481341876,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:desert:medium:003",
+      "historical": "r1:stable:mountain:large:005",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "floor": 0.32950631458094143,
+      "volume": 0.12176020883833676,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:004",
+      "historical": "r1:harbor-office:mountain:medium:004",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "floor": 0.3141025641025641,
+      "volume": 0.10920039058261907,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:desert:medium:003",
+      "historical": "r1:stable:enchanted-forest:medium:003",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "floor": 0.29865005192107996,
+      "volume": 0.1115872471717518,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "threshold": 0.85,
+  "recovery": "First execution passed but write disconnected and exact branch readback confirmed missing file; targeted replay only."
+}

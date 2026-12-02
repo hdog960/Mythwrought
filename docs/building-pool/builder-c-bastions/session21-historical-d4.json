@@ -1,0 +1,183 @@
+{
+  "sourceParent": "dc8eb426005b23a1afbd0d9ece6bddfb302f4fdf",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "originalComparator": "tests/building-pool/roadmap-2b/m1-weave-diadem-folios.test.mjs orient/closest; equivalent cached orientation and streaming minimum",
+  "threshold": 0.85,
+  "candidateOrder": [
+    {
+      "id": "r2:jeweler:temperate:small:03",
+      "version": "S20 original"
+    },
+    {
+      "id": "r2:tailor:desert:medium:01",
+      "version": "S20 original"
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:medium:03",
+      "version": "S20 15 supplemental piers"
+    },
+    {
+      "id": "r2:jeweler:snow:medium:04",
+      "version": "S20 10 supplemental piers"
+    }
+  ],
+  "cohorts": [
+    {
+      "scope": "original A",
+      "modules": [
+        "market-square-temperate-small",
+        "m1-trades-culture-exemplars",
+        "m1-regional-exemplars",
+        "m1-public-monuments",
+        "m1-new-region-architectures",
+        "m1-specialty-courts",
+        "m1-grand-complexes",
+        "m1-regional-galleries"
+      ],
+      "count": 56,
+      "max": [
+        0.4036661966414562,
+        0.31372856135954263,
+        0.2653350332908344,
+        0.3156259472567445
+      ],
+      "near": [
+        "r2:temple:desert:large:02",
+        "r2:theater:temperate:large:01",
+        "r2:temple:temperate:large:02",
+        "r2:temple:temperate:large:02"
+      ]
+    },
+    {
+      "scope": "original B",
+      "modules": [
+        "m1-cliff-and-festival",
+        "m1-concave-courts",
+        "m1-sculpted-regional",
+        "m1-five-courts",
+        "m1-bespoke-courts",
+        "m1-ritual-trades",
+        "m1-shadowstage",
+        "m1-northern-arcades"
+      ],
+      "count": 34,
+      "max": [
+        0.39032216660249003,
+        0.3280035531867644,
+        0.31477382763867756,
+        0.3757062146892655
+      ],
+      "near": [
+        "r2:bookshop:desert:medium:02",
+        "r2:jeweler:enchanted-forest:large:02",
+        "r2:jeweler:desert:large:01",
+        "r2:jeweler:desert:large:01"
+      ]
+    },
+    {
+      "scope": "original C",
+      "modules": [
+        "m1-crescent-merchants",
+        "m1-crossbar-switchback",
+        "m1-diadem-folios",
+        "m1-echo-six",
+        "m1-highland-grove-six",
+        "m1-regional-forms",
+        "m1-regional-guildwings"
+      ],
+      "count": 26,
+      "max": [
+        0.3829787234042553,
+        0.3113881156964783,
+        0.35260733124123655,
+        0.380117367612128
+      ],
+      "near": [
+        "r2:market-square:enchanted-forest:medium:02",
+        "r2:bookshop:snow:large:02",
+        "r2:theater:mountain:large:02",
+        "r2:theater:mountain:large:02"
+      ]
+    },
+    {
+      "scope": "original D",
+      "modules": [
+        "m1-rime-and-river",
+        "m1-river-sundial",
+        "m1-terraces-sanctuaries",
+        "m1-weave-gem-triptych",
+        "m1-windfold-guilds",
+        "legacy-temples"
+      ],
+      "count": 30,
+      "max": [
+        0.3846250629089079,
+        0.35153432923688277,
+        0.2991435423090099,
+        0.3884459154505792
+      ],
+      "near": [
+        "r2:market-square:temperate:small:02",
+        "r2:bookshop:enchanted-forest:large:02",
+        "r2:jeweler:temperate:large:02",
+        "r2:jeweler:temperate:large:02"
+      ]
+    },
+    {
+      "scope": "staged A",
+      "modules": [
+        "wave1-trades-b2",
+        "wave2-trades-b2",
+        "wave3-trades-b2",
+        "wave4-trades-b2",
+        "wave5-trades-b2",
+        "wave6-trades-b2",
+        "wave7-trades-b2",
+        "wave8-trades-b2"
+      ],
+      "count": 30,
+      "max": [
+        0.2698884758364312,
+        0.24326905856366784,
+        0.27849883678217213,
+        0.27900996464159433
+      ],
+      "near": [
+        "r2:butcher:mountain:small:04",
+        "r2:theater:snow:large:03",
+        "r2:theater:snow:large:03",
+        "r2:butcher:temperate:large:04"
+      ]
+    },
+    {
+      "scope": "staged B",
+      "modules": [
+        "wave9-trades-b2",
+        "wave10-trades-b2",
+        "wave11-trades-b2",
+        "wave12-trades-b2",
+        "wave13-trades-b2",
+        "wave14-trades-b2",
+        "wave15-trades-b2",
+        "b2-ironpass-market"
+      ],
+      "count": 29,
+      "max": [
+        0.29043031470777136,
+        0.26610211398195077,
+        0.27741935483870966,
+        0.2864847512038523
+      ],
+      "near": [
+        "r2:market-square:mountain:medium:03",
+        "r2:temple:desert:large:05",
+        "r2:market-square:mountain:small:04",
+        "r2:temple:desert:large:05"
+      ]
+    }
+  ],
+  "perCandidate": 205,
+  "totalNewD4": 820,
+  "cumulativeD4": 9658,
+  "execution": "isolated transformed V8 actual source modules, six distinct cohorts; original and staged records, no old-old comparisons"
+}

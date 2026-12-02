@@ -1,0 +1,222 @@
+{
+  "parent": "2cef51d50414c1512e6d9ad42452d5d56b43ad5a",
+  "execution": "actual transformed V8 only residual bearing repair, no repeat of previous accepted columns",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session05-bearing.mjs": "1cb54c53f5f858a18a411abfa874289d8070c70d",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/building-pool/builder-6/session05-alternate.mjs": "35cbb3241f7948b5dacc4b96a8eefde6e043d80e",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/building-pool/builder-c-bastions/session47-commerce.mjs": "96f766d8658423afc2009050da6324206ab30765",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "tests/builder-6-session05-bearing.test.mjs": "76a1b4807436e66332dd11c13b075a57f33173c9",
+    "docs/building-pool/builder-6/session03-s47-door-shapes.json": "8436e5bb230da551f1e89dbcdd36df5d07c235cd"
+  },
+  "results": [
+    {
+      "id": "r2:pet-shop:enchanted-forest:large:02",
+      "predecessor": "B6 S05 bounded bearing successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 81,
+          "z": 87,
+          "previousDistance": 5,
+          "residualBefore": 2,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 87,
+          "z": 55,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 8,
+      "priorReachable": 3100,
+      "remainingReachable": 3098,
+      "before": {
+        "positions": 3715,
+        "over5": 2,
+        "max": 6,
+        "anchors": 538
+      },
+      "after": {
+        "positions": 3715,
+        "over5": 0,
+        "max": 5,
+        "anchors": 540
+      },
+      "counts": {
+        "fixture": 1304,
+        "door": 384,
+        "sweep": 16
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:01",
+      "predecessor": "B6 S05 bounded bearing successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 24,
+          "z": 72,
+          "previousDistance": 6,
+          "residualBefore": 36,
+          "residualAfter": 34,
+          "alternate": false
+        },
+        {
+          "x": 29,
+          "z": 63,
+          "previousDistance": 6,
+          "residualBefore": 34,
+          "residualAfter": 33,
+          "alternate": false
+        },
+        {
+          "x": 50,
+          "z": 25,
+          "previousDistance": 6,
+          "residualBefore": 33,
+          "residualAfter": 30,
+          "alternate": false
+        },
+        {
+          "x": 56,
+          "z": 27,
+          "previousDistance": 6,
+          "residualBefore": 30,
+          "residualAfter": 29,
+          "alternate": false
+        },
+        {
+          "x": 57,
+          "z": 11,
+          "previousDistance": 6,
+          "residualBefore": 29,
+          "residualAfter": 26,
+          "alternate": false
+        },
+        {
+          "x": 64,
+          "z": 27,
+          "previousDistance": 6,
+          "residualBefore": 26,
+          "residualAfter": 25,
+          "alternate": false
+        },
+        {
+          "x": 68,
+          "z": 12,
+          "previousDistance": 6,
+          "residualBefore": 25,
+          "residualAfter": 21,
+          "alternate": false
+        },
+        {
+          "x": 69,
+          "z": 28,
+          "previousDistance": 6,
+          "residualBefore": 21,
+          "residualAfter": 17,
+          "alternate": false
+        },
+        {
+          "x": 72,
+          "z": 50,
+          "previousDistance": 6,
+          "residualBefore": 17,
+          "residualAfter": 13,
+          "alternate": false
+        },
+        {
+          "x": 73,
+          "z": 14,
+          "previousDistance": 6,
+          "residualBefore": 13,
+          "residualAfter": 12,
+          "alternate": false
+        },
+        {
+          "x": 82,
+          "z": 49,
+          "previousDistance": 6,
+          "residualBefore": 12,
+          "residualAfter": 10,
+          "alternate": false
+        },
+        {
+          "x": 92,
+          "z": 60,
+          "previousDistance": 6,
+          "residualBefore": 10,
+          "residualAfter": 4,
+          "alternate": false
+        },
+        {
+          "x": 95,
+          "z": 57,
+          "previousDistance": 6,
+          "residualBefore": 4,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 84,
+          "z": 59,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 56,
+      "priorReachable": 3887,
+      "remainingReachable": 3873,
+      "before": {
+        "positions": 4622,
+        "over5": 36,
+        "max": 6,
+        "anchors": 641
+      },
+      "after": {
+        "positions": 4622,
+        "over5": 0,
+        "max": 5,
+        "anchors": 655
+      },
+      "counts": {
+        "fixture": 10724,
+        "door": 3360,
+        "sweep": 140
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ],
+  "scope": "actual fixture/door/sweep clearance, preserved walk and fixture access, roof distance proxy only"
+}

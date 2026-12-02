@@ -1,0 +1,356 @@
+{
+  "parent": "dca04e12c84f4a1745a4ae13f1614b1e9ad098fb",
+  "scope": "two exclusive S46 alternate versions, safe bounded source-space bearing; independent actual protected 2A validation and original coordinate/material retention; no load/terrain/visual acceptance",
+  "execution": "authenticated transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "src/building-pool/builder-5/session03-cragspire-snowglass-alternates.mjs": "63a2a3b350747cfc064c6ffa0f924b4bfe6e6f1e",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/building-pool/builder-5/session01-granitewind-bearing.mjs": "6df7638ed0784462fe86825beea2525e74c54ead",
+    "docs/building-pool/builder-c-bastions/session47-s46-door-shapes.json": "b6cba1e195141ea1f47598a7fdf9790d60b0535e",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab"
+  },
+  "protectedSchema": {
+    "catalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "schema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "alternate": [
+      {
+        "valid": true,
+        "voxels": 8875,
+        "uniqueCells": 8875,
+        "rooms": 4
+      },
+      {
+        "valid": true,
+        "voxels": 11863,
+        "uniqueCells": 11863,
+        "rooms": 4
+      }
+    ],
+    "bearing": [
+      {
+        "valid": true,
+        "voxels": 8903,
+        "uniqueCells": 8903,
+        "rooms": 4
+      },
+      {
+        "valid": true,
+        "voxels": 11951,
+        "uniqueCells": 11951,
+        "rooms": 4
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "r2:magic-shop:mountain:medium:02",
+      "predecessor": "B5 S03 alternate orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 21,
+          "z": 14,
+          "previousDistance": 8,
+          "residualBefore": 112,
+          "residualAfter": 73,
+          "alternate": false
+        },
+        {
+          "x": 27,
+          "z": 13,
+          "previousDistance": 7,
+          "residualBefore": 73,
+          "residualAfter": 49,
+          "alternate": false
+        },
+        {
+          "x": 27,
+          "z": 37,
+          "previousDistance": 7,
+          "residualBefore": 49,
+          "residualAfter": 37,
+          "alternate": false
+        },
+        {
+          "x": 36,
+          "z": 37,
+          "previousDistance": 7,
+          "residualBefore": 37,
+          "residualAfter": 20,
+          "alternate": false
+        },
+        {
+          "x": 15,
+          "z": 14,
+          "previousDistance": 6,
+          "residualBefore": 20,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 61,
+          "z": 42,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 3,
+          "alternate": false
+        },
+        {
+          "x": 62,
+          "z": 28,
+          "previousDistance": 5,
+          "residualBefore": 3,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 28,
+      "priorReachable": 1437,
+      "remainingReachable": 1430,
+      "before": {
+        "positions": 1831,
+        "over5": 112,
+        "max": 8,
+        "anchors": 338
+      },
+      "after": {
+        "positions": 1831,
+        "over5": 0,
+        "max": 5,
+        "anchors": 345
+      },
+      "counts": {
+        "fixture": 3423,
+        "door": 1176,
+        "sweep": 49
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:04",
+      "predecessor": "B5 S03 alternate orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 37,
+          "z": 15,
+          "previousDistance": 9,
+          "residualBefore": 294,
+          "residualAfter": 244,
+          "alternate": false
+        },
+        {
+          "x": 13,
+          "z": 20,
+          "previousDistance": 8,
+          "residualBefore": 244,
+          "residualAfter": 216,
+          "alternate": false
+        },
+        {
+          "x": 25,
+          "z": 55,
+          "previousDistance": 8,
+          "residualBefore": 216,
+          "residualAfter": 185,
+          "alternate": false
+        },
+        {
+          "x": 40,
+          "z": 56,
+          "previousDistance": 8,
+          "residualBefore": 185,
+          "residualAfter": 156,
+          "alternate": false
+        },
+        {
+          "x": 51,
+          "z": 54,
+          "previousDistance": 8,
+          "residualBefore": 156,
+          "residualAfter": 123,
+          "alternate": false
+        },
+        {
+          "x": 64,
+          "z": 20,
+          "previousDistance": 8,
+          "residualBefore": 123,
+          "residualAfter": 101,
+          "alternate": false
+        },
+        {
+          "x": 30,
+          "z": 57,
+          "previousDistance": 7,
+          "residualBefore": 101,
+          "residualAfter": 89,
+          "alternate": false
+        },
+        {
+          "x": 34,
+          "z": 20,
+          "previousDistance": 7,
+          "residualBefore": 89,
+          "residualAfter": 78,
+          "alternate": false
+        },
+        {
+          "x": 34,
+          "z": 28,
+          "previousDistance": 7,
+          "residualBefore": 78,
+          "residualAfter": 63,
+          "alternate": false
+        },
+        {
+          "x": 38,
+          "z": 31,
+          "previousDistance": 7,
+          "residualBefore": 63,
+          "residualAfter": 49,
+          "alternate": false
+        },
+        {
+          "x": 40,
+          "z": 19,
+          "previousDistance": 7,
+          "residualBefore": 49,
+          "residualAfter": 33,
+          "alternate": false
+        },
+        {
+          "x": 44,
+          "z": 53,
+          "previousDistance": 7,
+          "residualBefore": 33,
+          "residualAfter": 28,
+          "alternate": false
+        },
+        {
+          "x": 10,
+          "z": 23,
+          "previousDistance": 6,
+          "residualBefore": 28,
+          "residualAfter": 27,
+          "alternate": false
+        },
+        {
+          "x": 13,
+          "z": 33,
+          "previousDistance": 6,
+          "residualBefore": 27,
+          "residualAfter": 25,
+          "alternate": false
+        },
+        {
+          "x": 36,
+          "z": 58,
+          "previousDistance": 6,
+          "residualBefore": 25,
+          "residualAfter": 24,
+          "alternate": false
+        },
+        {
+          "x": 38,
+          "z": 52,
+          "previousDistance": 6,
+          "residualBefore": 24,
+          "residualAfter": 23,
+          "alternate": false
+        },
+        {
+          "x": 40,
+          "z": 12,
+          "previousDistance": 6,
+          "residualBefore": 23,
+          "residualAfter": 20,
+          "alternate": false
+        },
+        {
+          "x": 42,
+          "z": 26,
+          "previousDistance": 6,
+          "residualBefore": 20,
+          "residualAfter": 13,
+          "alternate": false
+        },
+        {
+          "x": 43,
+          "z": 15,
+          "previousDistance": 6,
+          "residualBefore": 13,
+          "residualAfter": 11,
+          "alternate": false
+        },
+        {
+          "x": 53,
+          "z": 58,
+          "previousDistance": 6,
+          "residualBefore": 11,
+          "residualAfter": 5,
+          "alternate": false
+        },
+        {
+          "x": 56,
+          "z": 55,
+          "previousDistance": 6,
+          "residualBefore": 5,
+          "residualAfter": 4,
+          "alternate": false
+        },
+        {
+          "x": 64,
+          "z": 14,
+          "previousDistance": 6,
+          "residualBefore": 4,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 88,
+      "priorReachable": 2070,
+      "remainingReachable": 2048,
+      "before": {
+        "positions": 2521,
+        "over5": 294,
+        "max": 9,
+        "anchors": 385
+      },
+      "after": {
+        "positions": 2521,
+        "over5": 0,
+        "max": 5,
+        "anchors": 407
+      },
+      "counts": {
+        "fixture": 11858,
+        "door": 3696,
+        "sweep": 154
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ]
+}

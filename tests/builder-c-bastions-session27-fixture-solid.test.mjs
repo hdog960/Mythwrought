@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession25Commerce} from '../src/building-pool/builder-c-bastions/session25-commerce.mjs';
+import {resolvePack4BuilderBlueprint} from '../src/block-packs/pack-4/builder-handoff.mjs';
+import {getResidentialFurniture} from '../src/block-packs/pack-5/residential-furnishings.mjs';
+import {getShopFixture} from '../src/block-packs/pack-5/shop-workshop.mjs';
+import {orientedParts} from '../src/block-packs/pack-5/fixture.mjs';
+const overlap=(a,b)=>[0,1,2].every(i=>a[i+3]>b[i]+1e-7&&a[i]<b[i+3]-1e-7),shift=(b,at)=>b.map((v,i)=>v+at[i%3]);
+export function checkS25FixtureSolid(assert){return getBuilderCSession25Commerce().map(bp=>{const placements=bp.voxels.map(v=>({at:[v.x,v.y,v.z],asset:v.material,orientation:v.orientation??0,orientationProvenance:v.orientation===undefined?'default-preview-only':'authored'})),fixedSupportCells=bp.voxels.filter(v=>['pack2:013','pack1:002'].includes(v.material)).map(v=>[v.x,v.y,v.z]);const q=resolvePack4BuilderBlueprint({id:bp.id,placements},{fixedSupportCells,requireSupport:true});assert.ok(q.allMountsSupported);
+const a=q.placements.map(v=>({at:v.at,boxes:v.physical.collision.map(b=>shift(b,v.at))})),b=bp.voxels.filter(v=>v.material.startsWith('pack5:')).map(v=>({at:[v.x,v.y,v.z],boxes:orientedParts(v.material==='pack5:084'?getResidentialFurniture(v.material,'scholar-oak-stack'):getShopFixture(v.material,v.material==='pack5:086'?'ledger-service':'curio-arcade'),0).flatMap(part=>part.collisionBoxes.map(b=>shift(b,part.cell.map((n,i)=>n+[v.x,v.y,v.z][i]))))}));
+const solids=bp.voxels.filter(v=>['pack1:002','pack2:013'].includes(v.material)).map(v=>({at:[v.x,v.y,v.z],box:[v.x,v.y,v.z,v.x+1,v.y+1,v.z+1]})),counts=[0,0],conflicts=[];for(const [i,group] of [a,b].entries())for(const f of group)for(const x of f.boxes)for(const s of solids){counts[i]++;if(overlap(x,s.box))conflicts.push({pack:i+4,fixture:f.at,solid:s.at,box:x});}return {id:bp.id,solids:solids.length,pack4Comparisons:counts[0],pack5Comparisons:counts[1],conflicts};});}
+test('S25 actual fixture versus full cube solid clearance',()=>{const rows=checkS25FixtureSolid(assert);assert.deepEqual(rows,[{"id":"r2:tailor:temperate:large:01","solids":11479,"pack4Comparisons":6784089,"pack5Comparisons":895362,"conflicts":[]},{"id":"r2:bookshop:snow:large:03","solids":12068,"pack4Comparisons":6927032,"pack5Comparisons":2160172,"conflicts":[]}]);for(const row of rows)assert.equal(row.conflicts.length,0);});

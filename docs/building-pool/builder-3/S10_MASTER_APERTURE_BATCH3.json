@@ -1,0 +1,161 @@
+{
+  "scope": "Master S29–34 actual aperture source reconciliation with exact protected plan equality and producer schema qualification",
+  "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "startingRef": "42d7ec58682d3ed134a78f072c13b6d4748a66ae",
+  "priorClassified": 122,
+  "newClassified": 3,
+  "classified": 125,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session29-wave10-aperture-repairs.mjs",
+      "blob": "d8ec590b29874b7af5da89886b62e27d07aee182",
+      "plans": 4,
+      "owned": [
+        {
+          "id": "r4:schoolhouse:temperate:small:02",
+          "cells": 12079,
+          "openings": 47
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session30-wave10-aperture-repairs.mjs",
+      "blob": "cdfef9bebecce91da42a7d6b7a5e471729e44520",
+      "plans": 4,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session31-wave11-aperture-repairs.mjs",
+      "blob": "ad8e2494b4f2580514e10ed06abf64bd2d197544",
+      "plans": 4,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session32-wave11-aperture-repairs.mjs",
+      "blob": "98b314e3583dbaeaa6a5359896cbb704cffcfa11",
+      "plans": 4,
+      "owned": [
+        {
+          "id": "r4:arcane-academy:snow:medium:03",
+          "cells": 22458,
+          "openings": 64
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session33-wave12-aperture-repairs.mjs",
+      "blob": "6c813d5f7ab59981c067875f658e3f216deb74c3",
+      "plans": 4,
+      "owned": [
+        {
+          "id": "r4:magical-research-institute:mountain:small:02",
+          "cells": 15311,
+          "openings": 58
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session34-wave12-aperture-repairs.mjs",
+      "blob": "52670d7068b6f256416399fd0b90c7d7727f393e",
+      "plans": 4,
+      "owned": []
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-4b",
+      "category": "schoolhouse",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 744,
+      "owner": 3,
+      "canonicalId": "r4:schoolhouse:temperate:small:02",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Oakford Riverbend Apprenticeship Lodge",
+      "source": "src/building-pool/master-builder/session29-wave10-aperture-repairs.mjs",
+      "sourceBlob": "d8ec590b29874b7af5da89886b62e27d07aee182",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave10.mjs",
+      "protectedBlob": "d219de91f4c18560c4963e725a1ee1e06bd0b1f4",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 12079,
+      "openings": 47,
+      "walk": 3029,
+      "originalPlanExact": true
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "arcane-academy",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 3,
+      "residue": 1,
+      "rank": 692,
+      "owner": 3,
+      "canonicalId": "r4:arcane-academy:snow:medium:03",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Rimesong Frostmoon Canticle College",
+      "source": "src/building-pool/master-builder/session32-wave11-aperture-repairs.mjs",
+      "sourceBlob": "98b314e3583dbaeaa6a5359896cbb704cffcfa11",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave11.mjs",
+      "protectedBlob": "caa5c8ffaab52db3ca41be10e47d08908a618ca3",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 22458,
+      "openings": 64,
+      "walk": 6159,
+      "originalPlanExact": true
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "magical-research-institute",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 742,
+      "owner": 3,
+      "canonicalId": "r4:magical-research-institute:mountain:small:02",
+      "status": "master-source-occupied",
+      "remaining": [
+        "independent effective physical/visual/live acceptance",
+        "no new-original credit"
+      ],
+      "name": "Ironvein Ridge Resonance Well",
+      "source": "src/building-pool/master-builder/session33-wave12-aperture-repairs.mjs",
+      "sourceBlob": "6c813d5f7ab59981c067875f658e3f216deb74c3",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "protectedSource": "src/building-pool/roadmap-d/d1-original-institutions-wave12.mjs",
+      "protectedBlob": "ba94b3943c83b510bfd3218370dc5787704292e8",
+      "protectedRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "cells": 15311,
+      "openings": 58,
+      "walk": 3917,
+      "originalPlanExact": true
+    }
+  ],
+  "errors": [],
+  "dependencyBlobs": {
+    "src/building-pool/master-builder/session29-wave10-aperture-repairs.mjs": "d8ec590b29874b7af5da89886b62e27d07aee182",
+    "src/building-pool/master-builder/session6-institutions.mjs": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "src/building-pool/master-builder/session30-wave10-aperture-repairs.mjs": "cdfef9bebecce91da42a7d6b7a5e471729e44520",
+    "src/building-pool/master-builder/session31-wave11-aperture-repairs.mjs": "ad8e2494b4f2580514e10ed06abf64bd2d197544",
+    "src/building-pool/master-builder/session32-wave11-aperture-repairs.mjs": "98b314e3583dbaeaa6a5359896cbb704cffcfa11",
+    "src/building-pool/master-builder/session33-wave12-aperture-repairs.mjs": "6c813d5f7ab59981c067875f658e3f216deb74c3",
+    "src/building-pool/master-builder/session34-wave12-aperture-repairs.mjs": "52670d7068b6f256416399fd0b90c7d7727f393e"
+  }
+}

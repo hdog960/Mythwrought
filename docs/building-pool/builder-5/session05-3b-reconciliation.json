@@ -1,0 +1,793 @@
+{
+  "parent": "20b90ef219c08e7c5f5438a460a002aa2f76c397",
+  "creatorTransfer": 7326311619,
+  "priorCheckpoint": 7327680428,
+  "priorLedgerBlob": "d79231ba4ec61c640e812d9c50e75f7c93c4a0cb",
+  "scope": "39 previously unclassified exclusive 3B ranks; exact literal plan declarations and fixed assertSlot arguments or legacy pool enumeration, source identity only, no geometry instantiation or acceptance credit",
+  "refs": [
+    {
+      "branch": "dev/builder-5-successor",
+      "sha": "20b90ef219c08e7c5f5438a460a002aa2f76c397"
+    },
+    {
+      "branch": "dev/master-building-catalog-20261128",
+      "sha": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+    },
+    {
+      "branch": "dev/builder-c-bastions",
+      "sha": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+    }
+  ],
+  "protectedBarracksRef": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb",
+  "masterS58": {
+    "receipt": 7263637774,
+    "allReserved": [
+      "r3:city-wall:desert:medium:3",
+      "r3:city-wall:snow:medium:3",
+      "r3:city-wall:enchanted-forest:medium:3"
+    ]
+  },
+  "preserveTempleFence": {
+    "ref": "85bae503819bd8b14e681dbf0bd609884f11c147",
+    "blob": "a6a93bd10126206e1cadba1c3f11bb321ba0bea7",
+    "religionReceipt": 7262792638
+  },
+  "updates": [
+    {
+      "category": "barracks",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "rank": 522,
+      "canonicalId": "r3:barracks:temperate:small:3",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session16-barracks.mjs",
+        "blob": "cdabddd26a73cd88ef47321f06f1166eb99bb288",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "rank": 524,
+      "canonicalId": "r3:barracks:temperate:large:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m3-boughgate-large-barracks-roadmap-c.mjs",
+        "blob": "ed174b7b0130905bba04a9080e92229b1c30c0d4",
+        "ref": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "rank": 526,
+      "canonicalId": "r3:barracks:desert:medium:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m3-sandglass-medium-barracks-roadmap-c.mjs",
+        "blob": "1d4442c862e74709f7c171381dc5b23c948cff4b",
+        "ref": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "rank": 528,
+      "canonicalId": "r3:barracks:snow:small:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+        "blob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+        "ref": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "rank": 530,
+      "canonicalId": "r3:barracks:snow:large:3",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session26-barracks.mjs",
+        "blob": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "rank": 532,
+      "canonicalId": "r3:barracks:enchanted-forest:medium:3",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session20-barracks.mjs",
+        "blob": "a212eafae3a075be67efdc22b6afdf531157db39",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "rank": 534,
+      "canonicalId": "r3:barracks:mountain:small:3",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session17-barracks.mjs",
+        "blob": "1d61776e273163884a15ddded8527337f28b3d6c",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "barracks",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "rank": 536,
+      "canonicalId": "r3:barracks:mountain:large:1",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session23-barracks.mjs",
+        "blob": "41bc94f91e045bfee6fc4559482ac56f8360f8ff",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "city-wall",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "rank": 538,
+      "canonicalId": "r3:city-wall:temperate:medium:2",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session56-city-walls.mjs",
+        "blob": "5e10de1b126ddf68cc238c9401d0304b00266f88",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "city-wall",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "rank": 540,
+      "canonicalId": "r3:city-wall:desert:small:2",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session51-city-walls.mjs",
+        "blob": "f3c577b89903fc3712faa6861e9628860d5c9d22",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "city-wall",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "rank": 542,
+      "canonicalId": "r3:city-wall:snow:small:1",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session50-city-walls.mjs",
+        "blob": "a261f88b7ad00586755ee867fae4af66bd0c47a6",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "city-wall",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "rank": 544,
+      "canonicalId": "r3:city-wall:enchanted-forest:medium:3",
+      "classification": "protected-master-S58-reservation",
+      "reservation": 7263637774,
+      "remaining": [
+        "Creator-coordinated reservation resolution; no construction"
+      ]
+    },
+    {
+      "category": "city-wall",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "rank": 546,
+      "canonicalId": "r3:city-wall:mountain:small:3",
+      "classification": "master-published-original",
+      "original": {
+        "path": "src/building-pool/master-builder/session54-city-walls.mjs",
+        "blob": "0dd636a6f8af370efa5645c345659c09a303d71e",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "city-wall",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "rank": 548,
+      "canonicalId": "r3:city-wall:mountain:large:1",
+      "classification": "retained-C-3b-original-source",
+      "original": {
+        "path": "src/building-pool/builder-c-bastions/session3-city-wall.mjs",
+        "blob": "755d44c2ffcc81d3f8a89dbd574908fd938bc62a",
+        "ref": "857f9c8cf39ac6159da79af26e0cbdfc158042d8"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "rank": 564,
+      "canonicalId": "r3:lumberyard:temperate:small:3",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+        "blob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "rank": 566,
+      "canonicalId": "r3:lumberyard:temperate:large:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+        "blob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "rank": 568,
+      "canonicalId": "r3:lumberyard:desert:medium:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+        "blob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "rank": 570,
+      "canonicalId": "r3:lumberyard:snow:small:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+        "blob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "rank": 572,
+      "canonicalId": "r3:lumberyard:snow:large:3",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+        "blob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "rank": 574,
+      "canonicalId": "r3:lumberyard:enchanted-forest:medium:3",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+        "blob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "rank": 576,
+      "canonicalId": "r3:lumberyard:mountain:small:3",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+        "blob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "lumberyard",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "rank": 578,
+      "canonicalId": "r3:lumberyard:mountain:large:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+        "blob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "rank": 580,
+      "canonicalId": "r3:mill:temperate:medium:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+        "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "rank": 582,
+      "canonicalId": "r3:mill:desert:small:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+        "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "desert",
+      "size": "large",
+      "variant": 4,
+      "rank": 584,
+      "canonicalId": "r3:mill:desert:large:4",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+        "blob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 4,
+      "rank": 586,
+      "canonicalId": "r3:mill:snow:medium:4",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+        "blob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "rank": 588,
+      "canonicalId": "r3:mill:enchanted-forest:small:4",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+        "blob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "rank": 590,
+      "canonicalId": "r3:mill:enchanted-forest:large:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+        "blob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "mill",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "rank": 592,
+      "canonicalId": "r3:mill:mountain:medium:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+        "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "rank": 594,
+      "canonicalId": "r3:watchtower:temperate:small:3",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs",
+        "blob": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "rank": 596,
+      "canonicalId": "r3:watchtower:temperate:large:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+        "blob": "2d4e1c7161072717009023cda132208bc9ea2234",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "rank": 598,
+      "canonicalId": "r3:watchtower:desert:small:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+        "blob": "7007760e21a76443101602823af0285564419ffa",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 5,
+      "rank": 600,
+      "canonicalId": "r3:watchtower:desert:medium:5",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+        "blob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "rank": 602,
+      "canonicalId": "r3:watchtower:snow:small:1",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+        "blob": "2d4e1c7161072717009023cda132208bc9ea2234",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 4,
+      "rank": 604,
+      "canonicalId": "r3:watchtower:snow:medium:4",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+        "blob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "rank": 606,
+      "canonicalId": "r3:watchtower:enchanted-forest:small:4",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+        "blob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "rank": 608,
+      "canonicalId": "r3:watchtower:enchanted-forest:large:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+        "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "rank": 610,
+      "canonicalId": "r3:watchtower:mountain:medium:2",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+        "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    },
+    {
+      "category": "watchtower",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 5,
+      "rank": 612,
+      "canonicalId": "r3:watchtower:mountain:large:5",
+      "classification": "protected-3b-authored-source",
+      "original": {
+        "path": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+        "blob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective successor lineage",
+        "standalone original acceptance"
+      ]
+    }
+  ],
+  "counts": {
+    "unreconciled": 231,
+    "protected-catalog-authored-identity": 22,
+    "provisional-new-original": 6,
+    "staged-historical-source": 12,
+    "retained-C-original-source": 14,
+    "provisional-same-ID-bearing-successor": 1,
+    "master-published-original": 16,
+    "protected-2b-historical-source": 27,
+    "retained-C-2b-original-source": 21,
+    "protected-historical-temple-reservation": 4,
+    "protected-3b-authored-source": 28,
+    "protected-master-S58-reservation": 1,
+    "retained-C-3b-original-source": 1
+  },
+  "classified": 153,
+  "unreconciled": 231,
+  "newConstruction": 0,
+  "newPhysicalComparisons": 0,
+  "newD4": 0,
+  "remaining": "No vacancy among these 39; 35 retained commerce original lineages and physical acceptance still open. Other lanes require exact independent source inventory and reservation checks. No effective successor assumed."
+}

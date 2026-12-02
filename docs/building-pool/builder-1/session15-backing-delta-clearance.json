@@ -1,0 +1,32 @@
+{
+  "session": 15,
+  "base": "9ae96186283e7a11becaf2e2428e7271a6271884",
+  "backingCommit": "e8c134e034f16f0f7ca5201d09434ac84651aecd",
+  "rows": [
+    {
+      "id": "r1:lighthouse:temperate:large:003",
+      "added": 95,
+      "counts": {
+        "retainedUpperRoute": 6650,
+        "retainedPortalSweep": 570,
+        "retainedDoorBody": 570,
+        "doorStateConservativeEnvelope": 4560,
+        "fixtureConservativeEnvelope": 4750
+      },
+      "issues": []
+    },
+    {
+      "id": "r1:lighthouse:mountain:large:003",
+      "added": 80,
+      "counts": {
+        "retainedUpperRoute": 5600,
+        "retainedPortalSweep": 480,
+        "retainedDoorBody": 480,
+        "doorStateConservativeEnvelope": 3840,
+        "fixtureConservativeEnvelope": 3680
+      },
+      "issues": []
+    }
+  ],
+  "scope": "Added full-cell pier AABB versus exact retained analytic route and portal/door body envelopes; expanded unit-cell fixture and door-state conservative envelopes only, not regenerated shape meshes. No historical requalification."
+}

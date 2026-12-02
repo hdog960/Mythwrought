@@ -1,0 +1,70 @@
+{
+  "scope": "Exact D EN02 owned wall constructor and original validator, Master S58 reservation comment 7263637774 excluded",
+  "base": "c48fb948108ad50f8fe930d2ad5f78a6fddfd80a",
+  "pins": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "source": "0cca4b12366da62271da508e2016753876e415f8"
+  },
+  "reserved": [
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:snow:medium:3",
+    "r3:city-wall:enchanted-forest:medium:3"
+  ],
+  "plans": [
+    {
+      "id": "r3:city-wall:mountain:medium:3",
+      "title": "Cairnforge Split-Ridge Refuge Circuit"
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:large:3",
+      "title": "Elderlantern Three-Grove Sanctuary Rampart"
+    }
+  ],
+  "delta": [
+    {
+      "id": "r3:city-wall:mountain:medium:3",
+      "title": "Cairnforge Split-Ridge Refuge Circuit",
+      "cells": 425561,
+      "spaces": 37,
+      "modules": 22,
+      "blob": "0cca4b12366da62271da508e2016753876e415f8",
+      "path": "src/building-pool/builder-d-enlightenment/en02-city-walls.mjs"
+    }
+  ],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 50
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 38
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 44
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}

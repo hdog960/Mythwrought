@@ -1,0 +1,89 @@
+{
+  "session": 40,
+  "source": "0e1961e132f85d4c6a3c820a6edf304f94563ecb",
+  "scope": "Exact protected version coverage and effective pair uniqueness metadata audit, no geometry rerun",
+  "evidence": [
+    [
+      "historical-cohort1",
+      "c09eb9a230b11307f7d45f473e74075e8c2d1f27"
+    ],
+    [
+      "historical-cohort2",
+      "9604b2477d396b11bcc5ecbd509bf02fd2e0bcce"
+    ],
+    [
+      "historical-cohort3",
+      "839496c5651c91fe1bc5a9f0d1ec94ad962afc04"
+    ],
+    [
+      "staged-waves01-07-pr239",
+      "4c6491246cc411434275c7646e2d9c545e510dcf"
+    ]
+  ],
+  "effectiveEvidence": [
+    [
+      "mutual-27-34",
+      "4d78eb0d7d4c4f069c2849e30f1e9b813345dae7"
+    ],
+    [
+      "frontier",
+      "ca4923bee0b0078540efdec573d89f526606c492"
+    ],
+    [
+      "early",
+      "36c1e701a78d876a5811ef010e0bf8072adfecc3"
+    ],
+    [
+      "middle",
+      "8902d6c8daa2adeb09a883e60bc699053b573f0f"
+    ],
+    [
+      "recent",
+      "815adecd5f1e2b8f5e8d0b770342c93d93c45a9d"
+    ]
+  ],
+  "totalComparisons": 657,
+  "targets": [
+    {
+      "id": "r2:bakery:mountain:medium:04",
+      "cells": [
+        6941
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.24669563642947673
+    },
+    {
+      "id": "r2:potion-shop:snow:large:01",
+      "cells": [
+        15308
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.19687927183009368
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:medium:05",
+      "cells": [
+        6477
+      ],
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "comparisons": 219,
+      "uniqueIdentities": 215,
+      "uniqueVersions": 219,
+      "max": 0.20807989105764865
+    }
+  ],
+  "effectiveComparisons": 290,
+  "uniqueEffectivePairs": 290
+}

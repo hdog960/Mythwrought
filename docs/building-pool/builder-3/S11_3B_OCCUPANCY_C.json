@@ -1,0 +1,373 @@
+{
+  "scope": "Actual 3B frozen watchtower and barracks pools instantiated and validated; no inferred vacancy.",
+  "ref": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+  "priorClassified": 145,
+  "newClassified": 11,
+  "classified": 156,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+      "blob": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "export": "createLegacyWatchtowerPool",
+      "count": 15,
+      "owned": [
+        {
+          "id": "r3:watchtower:temperate:medium:1",
+          "cells": 2381
+        },
+        {
+          "id": "r3:watchtower:enchanted-forest:large:1",
+          "cells": 3850
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+      "blob": "7007760e21a76443101602823af0285564419ffa",
+      "export": "createWatchtowerVariant2FirstPool",
+      "count": 5,
+      "owned": [
+        {
+          "id": "r3:watchtower:mountain:small:2",
+          "cells": 3736
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "blob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "export": "createWatchtowerVariant2MediumLargePool",
+      "count": 10,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs",
+      "blob": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+      "export": "createWatchtowerVariant3FirstPool",
+      "count": 15,
+      "owned": [
+        {
+          "id": "r3:watchtower:enchanted-forest:small:3",
+          "cells": 4680
+        },
+        {
+          "id": "r3:watchtower:snow:medium:3",
+          "cells": 8342
+        },
+        {
+          "id": "r3:watchtower:desert:large:3",
+          "cells": 11015
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+      "blob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "export": "createWatchtowerVariant4FirstPool",
+      "count": 15,
+      "owned": [
+        {
+          "id": "r3:watchtower:temperate:large:4",
+          "cells": 17945
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+      "blob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "export": "createWatchtowerVariant5FinalPool",
+      "count": 15,
+      "owned": [
+        {
+          "id": "r3:watchtower:desert:small:5",
+          "cells": 5949
+        },
+        {
+          "id": "r3:watchtower:mountain:medium:5",
+          "cells": 10892
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+      "blob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+      "export": "createM3BarracksSmallFirstPool",
+      "count": 5,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "export": "createM3BarracksSmallSecondPool",
+      "count": 5,
+      "owned": [
+        {
+          "id": "r3:barracks:temperate:small:2",
+          "cells": 6292
+        },
+        {
+          "id": "r3:barracks:mountain:small:2",
+          "cells": 9603
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 1,
+      "residue": 1,
+      "rank": 592,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:temperate:medium:1",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+      "sourceBlob": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 2381,
+      "spaces": 2,
+      "modules": 10
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 1,
+      "residue": 1,
+      "rank": 604,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:enchanted-forest:large:1",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+      "sourceBlob": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 3850,
+      "spaces": 2,
+      "modules": 11
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 606,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:mountain:small:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+      "sourceBlob": "7007760e21a76443101602823af0285564419ffa",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 3736,
+      "spaces": 3,
+      "modules": 12
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 3,
+      "residue": 1,
+      "rank": 602,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:enchanted-forest:small:3",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs",
+      "sourceBlob": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 4680,
+      "spaces": 3,
+      "modules": 18
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 3,
+      "residue": 1,
+      "rank": 600,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:snow:medium:3",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs",
+      "sourceBlob": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 8342,
+      "spaces": 3,
+      "modules": 18
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "desert",
+      "size": "large",
+      "variant": 3,
+      "residue": 1,
+      "rank": 598,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:desert:large:3",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs",
+      "sourceBlob": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 11015,
+      "spaces": 3,
+      "modules": 18
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 594,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:temperate:large:4",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+      "sourceBlob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 17945,
+      "spaces": 3,
+      "modules": 20
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "desert",
+      "size": "small",
+      "variant": 5,
+      "residue": 1,
+      "rank": 596,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:desert:small:5",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+      "sourceBlob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 5949,
+      "spaces": 3,
+      "modules": 24
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "watchtower",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 5,
+      "residue": 1,
+      "rank": 608,
+      "owner": 3,
+      "canonicalId": "r3:watchtower:mountain:medium:5",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+      "sourceBlob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 10892,
+      "spaces": 3,
+      "modules": 24
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "barracks",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 520,
+      "owner": 3,
+      "canonicalId": "r3:barracks:temperate:small:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "sourceBlob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 6292,
+      "spaces": 5,
+      "modules": 9
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "barracks",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 532,
+      "owner": 3,
+      "canonicalId": "r3:barracks:mountain:small:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "sourceBlob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 9603,
+      "spaces": 5,
+      "modules": 9
+    }
+  ],
+  "errors": [],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/legacy-watchtowers.mjs": "2d4e1c7161072717009023cda132208bc9ea2234",
+    "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs": "7007760e21a76443101602823af0285564419ffa",
+    "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+    "src/building-pool/roadmap-3b/m2-watchtower-variant3-first.mjs": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+    "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+    "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+    "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+    "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs": "d75c778f5c5e2bf562f17a64229df4d373a4f686"
+  }
+}

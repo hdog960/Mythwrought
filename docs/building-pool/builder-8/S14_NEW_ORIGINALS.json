@@ -1,0 +1,62 @@
+{
+  "parent": "23a26397d7ece386d65cd55cf722dfe6717f5f2b",
+  "sourceCommit": "16ef8843e673afdd9292cc6e0ae6f34bef60ffe0",
+  "reservation": 7333522296,
+  "compiler": "e2485bb209080fa61bbc33aeebe36e5b632a8a11",
+  "schema": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+  "allocationSchema": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+  "metrics": [
+    {
+      "id": "r1:lighthouse:enchanted-forest:large:003",
+      "title": "Elderlantern Four-Gallery Canopy Observatory",
+      "placements": 9043,
+      "walk": 2993,
+      "rooms": 5,
+      "portals": 5,
+      "flights": 4,
+      "transitionOnly": 28,
+      "supported": 2965,
+      "roof": 1234,
+      "windows": 88
+    },
+    {
+      "id": "r1:lighthouse:mountain:medium:003",
+      "title": "Cragwatch Three-Landing Ridge Beacon",
+      "placements": 5477,
+      "walk": 1501,
+      "rooms": 4,
+      "portals": 4,
+      "flights": 3,
+      "transitionOnly": 21,
+      "supported": 1480,
+      "roof": 789,
+      "windows": 48
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "lighthouse/enchanted-forest/large": 1,
+      "lighthouse/mountain/medium": 1
+    }
+  },
+  "vacancy": {
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "priorCensus": "bd6fe469892f74e4c43a631a706730a34bd86477",
+    "visibleComments": 759,
+    "lastClaim": 7333460595,
+    "siblingHeads": [
+      "a41d2d294caa2174e4e7754315542269519bc06b",
+      "6f936a45bfb64316dd16e0676e856583ced0e007",
+      "30b39e5a4a54c0a7a6a9b21a639f8eb4438104c5",
+      "c506fcae4e9875deee4f78378b86647a91b65022",
+      "eec2ebd12cb8bdb092874f9fe6cb76fb1fe2df79",
+      "6e11be37b8abb95ec500cff9b7c67e0e4ce80c",
+      "059c2fea3a6f195075972e8b7d86729db3c69351"
+    ],
+    "unpublishedOccupancyNotProven": true
+  },
+  "scope": "Source-only candidates, protected validators executed, physical and native upper stair collision/guards, bearing, historical comparisons, weather/load, creator approval remain pending."
+}

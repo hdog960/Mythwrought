@@ -1,0 +1,1307 @@
+{
+  "parent": "3ee756e875b7ae6350bbaa4b2562265de21527d0",
+  "source": "9a4d8320281fcecb76262a919290c17fbe81834e",
+  "priorInspector": "93d0f6ddffa771a5d9e99ba961a191375957afdc",
+  "inspectorCommit": "b2128cbb9b2a3af961e4cfe079c77c8d04ecb580",
+  "producerBlobs": [
+    "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "a19d5103bd19c58d311288147f8f27536194df55",
+    "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "76d612906f618b1f2aed8911f60320031dfdfdf6"
+  ],
+  "results": [
+    {
+      "id": "r1:harbor-office:mountain:large:002",
+      "counts": {
+        "solid": 25843068,
+        "inter": 201120,
+        "portal": 654336,
+        "roofContacts": 3413,
+        "directed": 98178,
+        "mounts": 72,
+        "states": 72,
+        "visible": 728,
+        "roofBoxes": 23891,
+        "fixtureBoxes": 642,
+        "approach": 1308672
+      },
+      "grounded": 16363,
+      "fullCells": 16363,
+      "apertures": [
+        {
+          "from": "outside",
+          "to": "receiving",
+          "axis": "z",
+          "pair": [
+            [
+              36,
+              1,
+              3
+            ],
+            [
+              37,
+              1,
+              3
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                36,
+                1,
+                2
+              ],
+              [
+                36,
+                1,
+                4
+              ]
+            ],
+            [
+              [
+                37,
+                1,
+                2
+              ],
+              [
+                37,
+                1,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "receiving",
+          "to": "west-cargo",
+          "axis": "x",
+          "pair": [
+            [
+              28,
+              1,
+              20
+            ],
+            [
+              28,
+              1,
+              21
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                27,
+                1,
+                20
+              ],
+              [
+                29,
+                1,
+                20
+              ]
+            ],
+            [
+              [
+                27,
+                1,
+                21
+              ],
+              [
+                29,
+                1,
+                21
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "receiving",
+          "to": "east-charts",
+          "axis": "x",
+          "pair": [
+            [
+              46,
+              1,
+              17
+            ],
+            [
+              46,
+              1,
+              18
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                45,
+                1,
+                17
+              ],
+              [
+                47,
+                1,
+                17
+              ]
+            ],
+            [
+              [
+                45,
+                1,
+                18
+              ],
+              [
+                47,
+                1,
+                18
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "receiving",
+          "to": "central-ledger",
+          "axis": "z",
+          "pair": [
+            [
+              36,
+              1,
+              31
+            ],
+            [
+              37,
+              1,
+              31
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                36,
+                1,
+                30
+              ],
+              [
+                36,
+                1,
+                32
+              ]
+            ],
+            [
+              [
+                37,
+                1,
+                30
+              ],
+              [
+                37,
+                1,
+                32
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "central-ledger",
+          "to": "bonded-hall",
+          "axis": "x",
+          "pair": [
+            [
+              28,
+              1,
+              47
+            ],
+            [
+              28,
+              1,
+              48
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                27,
+                1,
+                47
+              ],
+              [
+                29,
+                1,
+                47
+              ]
+            ],
+            [
+              [
+                27,
+                1,
+                48
+              ],
+              [
+                29,
+                1,
+                48
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "central-ledger",
+          "to": "survey-gallery",
+          "axis": "x",
+          "pair": [
+            [
+              46,
+              1,
+              41
+            ],
+            [
+              46,
+              1,
+              42
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                45,
+                1,
+                41
+              ],
+              [
+                47,
+                1,
+                41
+              ]
+            ],
+            [
+              [
+                45,
+                1,
+                42
+              ],
+              [
+                47,
+                1,
+                42
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "central-ledger",
+          "to": "rear-dispatch",
+          "axis": "z",
+          "pair": [
+            [
+              36,
+              1,
+              57
+            ],
+            [
+              37,
+              1,
+              57
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                36,
+                1,
+                56
+              ],
+              [
+                36,
+                1,
+                58
+              ]
+            ],
+            [
+              [
+                37,
+                1,
+                56
+              ],
+              [
+                37,
+                1,
+                58
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "rear-dispatch",
+          "to": "dispatch-annex",
+          "axis": "x",
+          "pair": [
+            [
+              46,
+              1,
+              63
+            ],
+            [
+              46,
+              1,
+              64
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                45,
+                1,
+                63
+              ],
+              [
+                47,
+                1,
+                63
+              ]
+            ],
+            [
+              [
+                45,
+                1,
+                64
+              ],
+              [
+                47,
+                1,
+                64
+              ]
+            ]
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "receiving",
+          "matches": [
+            {
+              "label": "receiving-bench",
+              "at": [
+                [
+                  30,
+                  1,
+                  5
+                ]
+              ]
+            },
+            {
+              "label": "receiving-storage",
+              "at": [
+                [
+                  44,
+                  1,
+                  28
+                ]
+              ]
+            }
+          ],
+          "walking": 455
+        },
+        {
+          "id": "central-ledger",
+          "matches": [
+            {
+              "label": "ledger-table",
+              "at": [
+                [
+                  30,
+                  1,
+                  55
+                ]
+              ]
+            },
+            {
+              "label": "ledger-storage",
+              "at": [
+                [
+                  44,
+                  1,
+                  33
+                ]
+              ]
+            }
+          ],
+          "walking": 421
+        },
+        {
+          "id": "rear-dispatch",
+          "matches": [
+            {
+              "label": "dispatch-table",
+              "at": [
+                [
+                  30,
+                  1,
+                  66
+                ]
+              ]
+            },
+            {
+              "label": "dispatch-storage",
+              "at": [
+                [
+                  44,
+                  1,
+                  59
+                ]
+              ]
+            }
+          ],
+          "walking": 166
+        },
+        {
+          "id": "west-cargo",
+          "matches": [
+            {
+              "label": "cargo-crate",
+              "at": [
+                [
+                  10,
+                  1,
+                  14
+                ],
+                [
+                  26,
+                  1,
+                  28
+                ]
+              ]
+            }
+          ],
+          "walking": 319
+        },
+        {
+          "id": "east-charts",
+          "matches": [
+            {
+              "label": "chart-table",
+              "at": [
+                [
+                  48,
+                  1,
+                  23
+                ]
+              ]
+            },
+            {
+              "label": "chart-storage",
+              "at": [
+                [
+                  69,
+                  1,
+                  11
+                ]
+              ]
+            }
+          ],
+          "walking": 356
+        },
+        {
+          "id": "bonded-hall",
+          "matches": [
+            {
+              "label": "bonded-crate",
+              "at": [
+                [
+                  7,
+                  1,
+                  56
+                ],
+                [
+                  26,
+                  1,
+                  40
+                ]
+              ]
+            }
+          ],
+          "walking": 414
+        },
+        {
+          "id": "survey-gallery",
+          "matches": [
+            {
+              "label": "survey-table",
+              "at": [
+                [
+                  48,
+                  1,
+                  51
+                ]
+              ]
+            },
+            {
+              "label": "survey-storage",
+              "at": [
+                [
+                  75,
+                  1,
+                  34
+                ]
+              ]
+            }
+          ],
+          "walking": 596
+        },
+        {
+          "id": "dispatch-annex",
+          "matches": [
+            {
+              "label": "annex-table",
+              "at": [
+                [
+                  48,
+                  1,
+                  68
+                ]
+              ]
+            },
+            {
+              "label": "annex-storage",
+              "at": [
+                [
+                  61,
+                  1,
+                  62
+                ]
+              ]
+            }
+          ],
+          "walking": 140
+        }
+      ],
+      "issues": [],
+      "scope": "exact frozen candidate boxes and source-coordinate programs; no structural load, native, live or weather claim"
+    },
+    {
+      "id": "r1:stable:desert:large:005",
+      "counts": {
+        "solid": 23657823,
+        "inter": 153861,
+        "portal": 936848,
+        "roofContacts": 3862,
+        "directed": 89922,
+        "mounts": 57,
+        "states": 57,
+        "visible": 651,
+        "roofBoxes": 27034,
+        "fixtureBoxes": 563,
+        "approach": 1873696
+      },
+      "grounded": 14987,
+      "fullCells": 14987,
+      "apertures": [
+        {
+          "from": "outside",
+          "to": "arrival",
+          "axis": "z",
+          "pair": [
+            [
+              42,
+              1,
+              4
+            ],
+            [
+              43,
+              1,
+              4
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                42,
+                1,
+                3
+              ],
+              [
+                42,
+                1,
+                5
+              ]
+            ],
+            [
+              [
+                43,
+                1,
+                3
+              ],
+              [
+                43,
+                1,
+                5
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "west-stall-north",
+          "axis": "x",
+          "pair": [
+            [
+              34,
+              1,
+              19
+            ],
+            [
+              34,
+              1,
+              20
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                33,
+                1,
+                19
+              ],
+              [
+                35,
+                1,
+                19
+              ]
+            ],
+            [
+              [
+                33,
+                1,
+                20
+              ],
+              [
+                35,
+                1,
+                20
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "east-stall-north",
+          "axis": "x",
+          "pair": [
+            [
+              52,
+              1,
+              24
+            ],
+            [
+              52,
+              1,
+              25
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                51,
+                1,
+                24
+              ],
+              [
+                53,
+                1,
+                24
+              ]
+            ],
+            [
+              [
+                51,
+                1,
+                25
+              ],
+              [
+                53,
+                1,
+                25
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "arrival",
+          "to": "grooming",
+          "axis": "z",
+          "pair": [
+            [
+              42,
+              1,
+              35
+            ],
+            [
+              43,
+              1,
+              35
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                42,
+                1,
+                34
+              ],
+              [
+                42,
+                1,
+                36
+              ]
+            ],
+            [
+              [
+                43,
+                1,
+                34
+              ],
+              [
+                43,
+                1,
+                36
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "grooming",
+          "to": "west-stall-south",
+          "axis": "x",
+          "pair": [
+            [
+              34,
+              1,
+              50
+            ],
+            [
+              34,
+              1,
+              51
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                33,
+                1,
+                50
+              ],
+              [
+                35,
+                1,
+                50
+              ]
+            ],
+            [
+              [
+                33,
+                1,
+                51
+              ],
+              [
+                35,
+                1,
+                51
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "grooming",
+          "to": "east-stall-south",
+          "axis": "x",
+          "pair": [
+            [
+              52,
+              1,
+              55
+            ],
+            [
+              52,
+              1,
+              56
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                51,
+                1,
+                55
+              ],
+              [
+                53,
+                1,
+                55
+              ]
+            ],
+            [
+              [
+                51,
+                1,
+                56
+              ],
+              [
+                53,
+                1,
+                56
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "grooming",
+          "to": "rear-aisle",
+          "axis": "z",
+          "pair": [
+            [
+              42,
+              1,
+              58
+            ],
+            [
+              43,
+              1,
+              58
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                42,
+                1,
+                57
+              ],
+              [
+                42,
+                1,
+                59
+              ]
+            ],
+            [
+              [
+                43,
+                1,
+                57
+              ],
+              [
+                43,
+                1,
+                59
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "west-stall-north",
+          "to": "feed-room",
+          "axis": "z",
+          "pair": [
+            [
+              25,
+              1,
+              28
+            ],
+            [
+              26,
+              1,
+              28
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                25,
+                1,
+                27
+              ],
+              [
+                25,
+                1,
+                29
+              ]
+            ],
+            [
+              [
+                26,
+                1,
+                27
+              ],
+              [
+                26,
+                1,
+                29
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "feed-room",
+          "to": "west-stall-south",
+          "axis": "z",
+          "pair": [
+            [
+              25,
+              1,
+              40
+            ],
+            [
+              26,
+              1,
+              40
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                25,
+                1,
+                39
+              ],
+              [
+                25,
+                1,
+                41
+              ]
+            ],
+            [
+              [
+                26,
+                1,
+                39
+              ],
+              [
+                26,
+                1,
+                41
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "east-stall-north",
+          "to": "tack-room",
+          "axis": "z",
+          "pair": [
+            [
+              60,
+              1,
+              33
+            ],
+            [
+              61,
+              1,
+              33
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                60,
+                1,
+                32
+              ],
+              [
+                60,
+                1,
+                34
+              ]
+            ],
+            [
+              [
+                61,
+                1,
+                32
+              ],
+              [
+                61,
+                1,
+                34
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "tack-room",
+          "to": "east-stall-south",
+          "axis": "z",
+          "pair": [
+            [
+              60,
+              1,
+              45
+            ],
+            [
+              61,
+              1,
+              45
+            ]
+          ],
+          "approaches": [
+            [
+              [
+                60,
+                1,
+                44
+              ],
+              [
+                60,
+                1,
+                46
+              ]
+            ],
+            [
+              [
+                61,
+                1,
+                44
+              ],
+              [
+                61,
+                1,
+                46
+              ]
+            ]
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "id": "arrival",
+          "matches": [
+            {
+              "label": "arrival-bench",
+              "at": [
+                [
+                  36,
+                  1,
+                  6
+                ]
+              ]
+            },
+            {
+              "label": "arrival-storage",
+              "at": [
+                [
+                  50,
+                  1,
+                  33
+                ]
+              ]
+            }
+          ],
+          "walking": 506
+        },
+        {
+          "id": "grooming",
+          "matches": [
+            {
+              "label": "grooming-table",
+              "at": [
+                [
+                  36,
+                  1,
+                  56
+                ]
+              ]
+            },
+            {
+              "label": "grooming-storage",
+              "at": [
+                [
+                  50,
+                  1,
+                  37
+                ]
+              ]
+            }
+          ],
+          "walking": 370
+        },
+        {
+          "id": "rear-aisle",
+          "matches": [
+            {
+              "label": "rear-bench",
+              "at": [
+                [
+                  36,
+                  1,
+                  66
+                ]
+              ]
+            },
+            {
+              "label": "rear-storage",
+              "at": [
+                [
+                  50,
+                  1,
+                  60
+                ]
+              ]
+            }
+          ],
+          "walking": 149
+        },
+        {
+          "id": "west-stall-north",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  9,
+                  1,
+                  12
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  32,
+                  1,
+                  26
+                ]
+              ]
+            }
+          ],
+          "walking": 438
+        },
+        {
+          "id": "east-stall-north",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  54,
+                  1,
+                  17
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  77,
+                  1,
+                  31
+                ]
+              ]
+            }
+          ],
+          "walking": 438
+        },
+        {
+          "id": "west-stall-south",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  7,
+                  1,
+                  42
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  32,
+                  1,
+                  59
+                ]
+              ]
+            }
+          ],
+          "walking": 556
+        },
+        {
+          "id": "east-stall-south",
+          "matches": [
+            {
+              "label": "stall-dry-feed-crate",
+              "at": [
+                [
+                  54,
+                  1,
+                  47
+                ]
+              ]
+            },
+            {
+              "label": "stall-bench",
+              "at": [
+                [
+                  80,
+                  1,
+                  62
+                ]
+              ]
+            }
+          ],
+          "walking": 518
+        },
+        {
+          "id": "feed-room",
+          "matches": [
+            {
+              "label": "feed-crate",
+              "at": [
+                [
+                  20,
+                  1,
+                  30
+                ],
+                [
+                  31,
+                  1,
+                  38
+                ]
+              ]
+            }
+          ],
+          "walking": 150
+        },
+        {
+          "id": "tack-room",
+          "matches": [
+            {
+              "label": "tack-table",
+              "at": [
+                [
+                  55,
+                  1,
+                  35
+                ]
+              ]
+            },
+            {
+              "label": "tack-storage",
+              "at": [
+                [
+                  67,
+                  1,
+                  43
+                ]
+              ]
+            }
+          ],
+          "walking": 161
+        }
+      ],
+      "issues": [],
+      "scope": "exact frozen candidate boxes and source-coordinate programs; no structural load, native, live or weather claim"
+    }
+  ],
+  "scope": "Actual candidate producers and paired aperture approach collision/floor checks; no exterior terrain, structural load, native, live or weather certification."
+}

@@ -1,0 +1,217 @@
+{
+  "base": "f3e79453595fa017b4c167f87e5879885a0cf36f",
+  "checkpoint": 7326792798,
+  "scope": "Actual transformed V8 producer and optimized discovery; fixed source and test authored, exact committed readback pending. No native/browser/visual/load acceptance.",
+  "producerRows": [
+    [
+      "r2:pet-shop:snow:medium:03",
+      1973,
+      13811,
+      22,
+      2,
+      5,
+      3119636,
+      90144,
+      450000,
+      20,
+      180
+    ],
+    [
+      "r2:magic-shop:desert:medium:04",
+      1730,
+      15570,
+      22,
+      2,
+      5,
+      2543343,
+      76774,
+      399360,
+      20,
+      180
+    ]
+  ],
+  "producerDiscoveryAssertions": 6700501,
+  "producerColumns": [
+    "id",
+    "roof",
+    "roofBoxes",
+    "pack4",
+    "pack5",
+    "mounts",
+    "fixtureSolid",
+    "interfixture",
+    "lowerDoor",
+    "doorStates",
+    "pairedStatic"
+  ],
+  "bearing": [
+    {
+      "id": "r2:pet-shop:snow:medium:03",
+      "before": 317,
+      "after": 0,
+      "plans": [
+        [
+          35,
+          34
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          23,
+          34
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          37,
+          28
+        ],
+        [
+          41,
+          15
+        ],
+        [
+          43,
+          49
+        ],
+        [
+          42,
+          36
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          51,
+          48
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          35,
+          12
+        ],
+        [
+          46,
+          24
+        ],
+        [
+          46,
+          11
+        ],
+        [
+          38,
+          45
+        ]
+      ],
+      "cells": 64,
+      "upperDoor": 900000,
+      "pairUpper": 1440,
+      "persistence": 6,
+      "selectedClearance": 39808,
+      "walk": 1665
+    },
+    {
+      "id": "r2:magic-shop:desert:medium:04",
+      "before": 269,
+      "after": 0,
+      "plans": [
+        [
+          39,
+          31
+        ],
+        [
+          31,
+          12
+        ],
+        [
+          56,
+          38
+        ],
+        [
+          33,
+          26
+        ],
+        [
+          37,
+          35
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          36,
+          11
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          43,
+          30
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          42,
+          32
+        ],
+        [
+          55,
+          40
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          40,
+          22
+        ],
+        [
+          26,
+          21
+        ]
+      ],
+      "cells": 64,
+      "upperDoor": 798720,
+      "pairUpper": 1440,
+      "persistence": 6,
+      "selectedClearance": 37568,
+      "walk": 1442
+    }
+  ],
+  "inputs": {
+    "producerTemplate": "3f436041634f03f78601ade44617e3e56bf5ff7c",
+    "bearingTemplate": "d6a138c968905950e1b7665c163a73bf5128df30",
+    "original": "11f180a99b791b3e63c5c920ac2d7d7ebb112865",
+    "compiler": "6d0dbceda902d82038955bd38d160cba23c30c43",
+    "pack1": "d790c7189b139383deb4c218740895c17080d683",
+    "pack2": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "joinery": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "roof": "a19d5103bd19c58d311288147f8f27536194df55",
+    "pack4": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "pack4Fixture": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "pack5": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "shop": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45"
+  }
+}

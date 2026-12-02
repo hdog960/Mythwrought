@@ -1,0 +1,902 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "freezeBlob": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+  "priorLedgerBlob": "b650f8029ba6853868b671e89a06b36408b5ea8e",
+  "sourceRecords": 38,
+  "uniqueFrozen": 228,
+  "eligible": 66,
+  "rows": [
+    {
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "ids": [
+        "r1:farm-barn:temperate:small:001",
+        "r1:greenhouse:enchanted-forest:small:001",
+        "r1:fishing-lodge:temperate:small:001",
+        "r1:harbor-office:temperate:small:001",
+        "r1:lighthouse:mountain:small:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "a5feda4d80603a25cb73802819689ebd63564902",
+      "eligible": [
+        "r1:farm-barn:temperate:small:001",
+        "r1:greenhouse:enchanted-forest:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "ids": [
+        "r1:bathhouse:desert:medium:001",
+        "r1:stable:snow:medium:004",
+        "r1:farm-barn:mountain:medium:001",
+        "r1:greenhouse:mountain:large:001",
+        "r1:fishing-lodge:desert:medium:001",
+        "r1:harbor-office:enchanted-forest:medium:001",
+        "r1:lighthouse:snow:medium:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "a5feda4d80603a25cb73802819689ebd63564902",
+      "eligible": [
+        "r1:farm-barn:mountain:medium:001",
+        "r1:greenhouse:mountain:large:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "ids": [
+        "r1:bathhouse:snow:small:001",
+        "r1:bathhouse:enchanted-forest:medium:001",
+        "r1:bathhouse:mountain:large:001",
+        "r1:stable:desert:small:004",
+        "r1:stable:mountain:large:004",
+        "r1:stable:enchanted-forest:small:004",
+        "r1:farm-barn:desert:large:001",
+        "r1:farm-barn:snow:small:001",
+        "r1:farm-barn:enchanted-forest:medium:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "a5feda4d80603a25cb73802819689ebd63564902",
+      "eligible": [
+        "r1:farm-barn:desert:large:001",
+        "r1:farm-barn:snow:small:001",
+        "r1:farm-barn:enchanted-forest:medium:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-community-expansion.mjs",
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "ids": [
+        "r1:bathhouse:temperate:medium:001",
+        "r1:bathhouse:desert:small:001",
+        "r1:bathhouse:snow:medium:001",
+        "r1:stable:temperate:large:004",
+        "r1:stable:desert:large:004",
+        "r1:stable:snow:small:004",
+        "r1:farm-barn:temperate:medium:001",
+        "r1:farm-barn:mountain:small:001",
+        "r1:farm-barn:enchanted-forest:large:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "a5feda4d80603a25cb73802819689ebd63564902",
+      "eligible": [
+        "r1:farm-barn:temperate:medium:001",
+        "r1:farm-barn:mountain:small:001",
+        "r1:farm-barn:enchanted-forest:large:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-diverse-regions.mjs",
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "ids": [
+        "r1:bathhouse:temperate:large:001",
+        "r1:bathhouse:desert:large:001",
+        "r1:bathhouse:snow:large:001",
+        "r1:stable:temperate:medium:004",
+        "r1:stable:snow:large:004",
+        "r1:stable:enchanted-forest:medium:004",
+        "r1:farm-barn:temperate:large:001",
+        "r1:farm-barn:desert:medium:001",
+        "r1:farm-barn:snow:medium:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "a5feda4d80603a25cb73802819689ebd63564902",
+      "eligible": [
+        "r1:farm-barn:temperate:large:001",
+        "r1:farm-barn:desert:medium:001",
+        "r1:farm-barn:snow:medium:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
+      "sourceBlob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "ids": [
+        "r1:bathhouse:enchanted-forest:small:001",
+        "r1:bathhouse:enchanted-forest:large:001",
+        "r1:bathhouse:mountain:small:001",
+        "r1:stable:temperate:small:004",
+        "r1:stable:desert:medium:004",
+        "r1:stable:mountain:small:004",
+        "r1:farm-barn:desert:small:001",
+        "r1:farm-barn:snow:large:001",
+        "r1:farm-barn:enchanted-forest:small:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "a5feda4d80603a25cb73802819689ebd63564902",
+      "eligible": [
+        "r1:farm-barn:desert:small:001",
+        "r1:farm-barn:snow:large:001",
+        "r1:farm-barn:enchanted-forest:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "ids": [
+        "r1:greenhouse:temperate:medium:001",
+        "r1:greenhouse:desert:large:001",
+        "r1:greenhouse:snow:small:001",
+        "r1:fishing-lodge:temperate:large:001",
+        "r1:fishing-lodge:mountain:medium:001",
+        "r1:harbor-office:desert:small:001",
+        "r1:harbor-office:snow:large:001",
+        "r1:lighthouse:temperate:medium:001",
+        "r1:lighthouse:enchanted-forest:large:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "76b086bfead434101a54adb57a752f37847e69f2",
+      "eligible": [
+        "r1:greenhouse:temperate:medium:001",
+        "r1:greenhouse:desert:large:001",
+        "r1:greenhouse:snow:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-beacon-regions.mjs",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "ids": [
+        "r1:greenhouse:mountain:medium:001",
+        "r1:greenhouse:enchanted-forest:large:001",
+        "r1:greenhouse:snow:large:001",
+        "r1:fishing-lodge:snow:medium:001",
+        "r1:fishing-lodge:enchanted-forest:medium:001",
+        "r1:harbor-office:temperate:large:001",
+        "r1:harbor-office:mountain:medium:001",
+        "r1:lighthouse:desert:large:001",
+        "r1:lighthouse:snow:large:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "76b086bfead434101a54adb57a752f37847e69f2",
+      "eligible": [
+        "r1:greenhouse:mountain:medium:001",
+        "r1:greenhouse:enchanted-forest:large:001",
+        "r1:greenhouse:snow:large:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2-grove-harbor.mjs",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "ids": [
+        "r1:greenhouse:temperate:large:001",
+        "r1:greenhouse:desert:medium:001",
+        "r1:greenhouse:mountain:small:001",
+        "r1:fishing-lodge:desert:large:001",
+        "r1:fishing-lodge:mountain:small:001",
+        "r1:harbor-office:desert:large:001",
+        "r1:harbor-office:enchanted-forest:large:001",
+        "r1:lighthouse:temperate:small:001",
+        "r1:lighthouse:mountain:large:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "76b086bfead434101a54adb57a752f37847e69f2",
+      "eligible": [
+        "r1:greenhouse:temperate:large:001",
+        "r1:greenhouse:desert:medium:001",
+        "r1:greenhouse:mountain:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2i-regional-source.mjs",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "ids": [
+        "r1:greenhouse:snow:medium:001",
+        "r1:greenhouse:enchanted-forest:medium:001",
+        "r1:greenhouse:desert:small:001",
+        "r1:fishing-lodge:snow:large:001",
+        "r1:fishing-lodge:enchanted-forest:large:001",
+        "r1:harbor-office:mountain:large:001",
+        "r1:harbor-office:snow:small:001",
+        "r1:lighthouse:desert:medium:001",
+        "r1:lighthouse:enchanted-forest:medium:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "76b086bfead434101a54adb57a752f37847e69f2",
+      "eligible": [
+        "r1:greenhouse:snow:medium:001",
+        "r1:greenhouse:enchanted-forest:medium:001",
+        "r1:greenhouse:desert:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2j-regional-source.mjs",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "ids": [
+        "r1:greenhouse:temperate:small:001",
+        "r1:fishing-lodge:desert:small:001",
+        "r1:fishing-lodge:mountain:large:001",
+        "r1:harbor-office:snow:medium:001",
+        "r1:harbor-office:enchanted-forest:small:001",
+        "r1:harbor-office:desert:medium:001",
+        "r1:lighthouse:snow:small:001",
+        "r1:lighthouse:mountain:medium:001",
+        "r1:lighthouse:temperate:large:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "76b086bfead434101a54adb57a752f37847e69f2",
+      "eligible": [
+        "r1:greenhouse:temperate:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2k-regional-source.mjs",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "ids": [
+        "r1:bathhouse:mountain:medium:001",
+        "r1:farm-barn:mountain:large:001",
+        "r1:fishing-lodge:temperate:medium:001",
+        "r1:fishing-lodge:snow:small:001",
+        "r1:fishing-lodge:enchanted-forest:small:001",
+        "r1:harbor-office:temperate:medium:001",
+        "r1:harbor-office:mountain:small:001",
+        "r1:lighthouse:desert:small:001",
+        "r1:lighthouse:enchanted-forest:small:001"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "76b086bfead434101a54adb57a752f37847e69f2",
+      "eligible": [
+        "r1:farm-barn:mountain:large:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2l-regional-source.mjs",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "ids": [
+        "r1:bathhouse:temperate:small:002",
+        "r1:bathhouse:snow:large:002",
+        "r1:farm-barn:desert:medium:002",
+        "r1:farm-barn:enchanted-forest:large:002",
+        "r1:greenhouse:mountain:small:002",
+        "r1:greenhouse:snow:large:002",
+        "r1:fishing-lodge:desert:large:002",
+        "r1:harbor-office:temperate:small:002",
+        "r1:lighthouse:mountain:large:002"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:desert:medium:002",
+        "r1:farm-barn:enchanted-forest:large:002",
+        "r1:greenhouse:mountain:small:002",
+        "r1:greenhouse:snow:large:002"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2m-regional-source.mjs",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "ids": [
+        "r1:bathhouse:desert:large:002",
+        "r1:bathhouse:mountain:small:002",
+        "r1:farm-barn:snow:medium:002",
+        "r1:greenhouse:desert:large:002",
+        "r1:greenhouse:temperate:large:002",
+        "r1:fishing-lodge:snow:medium:002",
+        "r1:harbor-office:mountain:medium:002",
+        "r1:lighthouse:enchanted-forest:large:002",
+        "r1:fishing-lodge:enchanted-forest:medium:002"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:snow:medium:002",
+        "r1:greenhouse:desert:large:002",
+        "r1:greenhouse:temperate:large:002"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2n-regional-source.mjs",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "ids": [
+        "r1:bathhouse:enchanted-forest:medium:002",
+        "r1:farm-barn:temperate:large:002",
+        "r1:greenhouse:enchanted-forest:medium:002",
+        "r1:fishing-lodge:mountain:large:002",
+        "r1:harbor-office:snow:large:002",
+        "r1:lighthouse:desert:medium:002"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:temperate:large:002",
+        "r1:greenhouse:enchanted-forest:medium:002"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2o-regional-source.mjs",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "ids": [
+        "r1:bathhouse:snow:medium:002",
+        "r1:farm-barn:desert:small:002",
+        "r1:greenhouse:mountain:large:002",
+        "r1:fishing-lodge:temperate:large:002",
+        "r1:harbor-office:enchanted-forest:large:002",
+        "r1:lighthouse:snow:large:002"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:desert:small:002",
+        "r1:greenhouse:mountain:large:002"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "ids": [
+        "r1:bathhouse:temperate:large:002",
+        "r1:farm-barn:mountain:medium:002",
+        "r1:greenhouse:desert:medium:002",
+        "r1:fishing-lodge:snow:large:002",
+        "r1:harbor-office:enchanted-forest:small:002",
+        "r1:lighthouse:temperate:large:002"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:mountain:medium:002",
+        "r1:greenhouse:desert:medium:002"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2q-regional-source.mjs",
+      "sourceBlob": "42066128d45dce3a5c78ecb9df96c988e403d68e",
+      "ids": [
+        "r1:bathhouse:desert:small:002",
+        "r1:farm-barn:snow:small:002",
+        "r1:greenhouse:temperate:medium:002",
+        "r1:lighthouse:enchanted-forest:small:002"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:snow:small:002",
+        "r1:greenhouse:temperate:medium:002"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "ids": [
+        "r1:bathhouse:desert:small:003",
+        "r1:farm-barn:snow:small:003",
+        "r1:greenhouse:temperate:medium:003",
+        "r1:fishing-lodge:snow:large:003",
+        "r1:harbor-office:enchanted-forest:small:003",
+        "r1:lighthouse:enchanted-forest:small:003"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "7bb491cfc8e68fc3052b723db505ebd669e7a190",
+      "eligible": [
+        "r1:farm-barn:snow:small:003",
+        "r1:greenhouse:temperate:medium:003"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave1-community-b1.mjs",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "ids": [
+        "r1:farm-barn:desert:large:004",
+        "r1:greenhouse:snow:medium:004",
+        "r1:harbor-office:enchanted-forest:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:farm-barn:desert:large:004",
+        "r1:greenhouse:snow:medium:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "ids": [
+        "r1:greenhouse:mountain:large:004",
+        "r1:harbor-office:snow:medium:004",
+        "r1:farm-barn:enchanted-forest:medium:004",
+        "r1:lighthouse:temperate:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:greenhouse:mountain:large:004",
+        "r1:farm-barn:enchanted-forest:medium:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "sourceBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "ids": [
+        "r1:bathhouse:mountain:small:004",
+        "r1:greenhouse:temperate:medium:004",
+        "r1:fishing-lodge:desert:small:004",
+        "r1:lighthouse:snow:medium:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:greenhouse:temperate:medium:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "ids": [
+        "r1:bathhouse:desert:medium:004",
+        "r1:greenhouse:snow:small:004",
+        "r1:fishing-lodge:mountain:large:004",
+        "r1:harbor-office:temperate:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:greenhouse:snow:small:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "ids": [
+        "r1:stable:snow:large:005",
+        "r1:greenhouse:desert:medium:004",
+        "r1:bathhouse:temperate:large:004",
+        "r1:fishing-lodge:enchanted-forest:medium:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:greenhouse:desert:medium:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "sourceBlob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "ids": [
+        "r1:farm-barn:snow:large:004",
+        "r1:stable:enchanted-forest:large:005",
+        "r1:harbor-office:mountain:small:004",
+        "r1:lighthouse:enchanted-forest:small:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:farm-barn:snow:large:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "ids": [
+        "r1:greenhouse:desert:large:004",
+        "r1:bathhouse:snow:large:004",
+        "r1:fishing-lodge:mountain:medium:004",
+        "r1:harbor-office:enchanted-forest:medium:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "805d5a9fcc6ca0f3c242af47694a237dcfd8c17d",
+      "eligible": [
+        "r1:greenhouse:desert:large:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "sourceBlob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "ids": [
+        "r1:farm-barn:mountain:medium:004",
+        "r1:stable:desert:medium:005",
+        "r1:lighthouse:mountain:small:004",
+        "r1:bathhouse:enchanted-forest:small:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "d43cb62f9b473f484ddbdc6248c8f63c51f39b75",
+      "eligible": [
+        "r1:farm-barn:mountain:medium:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "sourceBlob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "ids": [
+        "r1:farm-barn:snow:medium:004",
+        "r1:stable:mountain:small:005",
+        "r1:greenhouse:enchanted-forest:small:004",
+        "r1:fishing-lodge:temperate:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "d43cb62f9b473f484ddbdc6248c8f63c51f39b75",
+      "eligible": [
+        "r1:farm-barn:snow:medium:004",
+        "r1:greenhouse:enchanted-forest:small:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "sourceBlob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "ids": [
+        "r1:lighthouse:mountain:medium:004",
+        "r1:farm-barn:desert:small:004",
+        "r1:fishing-lodge:snow:small:004",
+        "r1:greenhouse:enchanted-forest:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "d43cb62f9b473f484ddbdc6248c8f63c51f39b75",
+      "eligible": [
+        "r1:farm-barn:desert:small:004",
+        "r1:greenhouse:enchanted-forest:large:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "ids": [
+        "r1:harbor-office:desert:small:004",
+        "r1:bathhouse:temperate:medium:004",
+        "r1:stable:mountain:large:005",
+        "r1:greenhouse:mountain:small:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "d43cb62f9b473f484ddbdc6248c8f63c51f39b75",
+      "eligible": [
+        "r1:greenhouse:mountain:small:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "sourceBlob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "ids": [
+        "r1:greenhouse:enchanted-forest:medium:004",
+        "r1:farm-barn:mountain:small:004",
+        "r1:lighthouse:desert:medium:004",
+        "r1:bathhouse:mountain:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "d43cb62f9b473f484ddbdc6248c8f63c51f39b75",
+      "eligible": [
+        "r1:greenhouse:enchanted-forest:medium:004",
+        "r1:farm-barn:mountain:small:004"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "sourceBlob": "60da76f1f2cfb2b389370dccc709d2cac537efaf",
+      "ids": [
+        "r1:greenhouse:desert:small:004",
+        "r1:bathhouse:snow:medium:004",
+        "r1:lighthouse:temperate:medium:004",
+        "r1:farm-barn:enchanted-forest:large:004"
+      ],
+      "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "provenanceBlob": "d43cb62f9b473f484ddbdc6248c8f63c51f39b75",
+      "eligible": [
+        "r1:greenhouse:desert:small:004",
+        "r1:farm-barn:enchanted-forest:large:004"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "owner": 5,
+      "rank": 124,
+      "canonicalId": "r1:bathhouse:enchanted-forest:large:002",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 126,
+      "canonicalId": "r1:bathhouse:mountain:medium:002",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "farm-barn",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 128,
+      "canonicalId": "r1:farm-barn:temperate:small:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "B"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "farm-barn",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 138,
+      "canonicalId": "r1:farm-barn:enchanted-forest:medium:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 4,
+      "owner": 5,
+      "rank": 150,
+      "canonicalId": "r1:fishing-lodge:snow:medium:004",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "owner": 5,
+      "rank": 152,
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:small:004",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "owner": 5,
+      "rank": 154,
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:large:002",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 156,
+      "canonicalId": "r1:fishing-lodge:mountain:medium:002",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "harbor-office",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "owner": 5,
+      "rank": 182,
+      "canonicalId": "r1:harbor-office:enchanted-forest:small:004",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 188,
+      "canonicalId": "r1:lighthouse:temperate:small:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "B"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 196,
+      "canonicalId": "r1:lighthouse:snow:large:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 198,
+      "canonicalId": "r1:lighthouse:enchanted-forest:medium:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 200,
+      "canonicalId": "r1:lighthouse:mountain:small:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 208,
+      "canonicalId": "r1:stable:desert:medium:001",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "B"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 218,
+      "canonicalId": "r1:stable:mountain:small:003",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 220,
+      "canonicalId": "r1:stable:mountain:large:001",
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "priorAccepted": false,
+      "formerOwner": "D"
+    }
+  ]
+}

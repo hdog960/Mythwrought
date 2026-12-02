@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dunewellDoorSidecar} from '../src/building-pool/builder-8/session03-dunewell-doors.mjs';
+import {makeDunewellPairController} from '../src/building-pool/builder-8/session04-dunewell-controller.mjs';
+import * as producer from '../src/block-packs/pack-2/joinery.mjs';
+test('all seven pairs toggle atomically, reject occupied closure and stale revisions, restore exact candidate states',()=>{const side=dunewellDoorSidecar(),c=makeDunewellPairController(producer,side);for(const p of side.pairs){const id=p.at.join(','),opening=c.transition(id,0);assert.equal(opening.ok,true);assert.equal(opening.panels.length,4);assert.ok(opening.panels.every(x=>x.open));const snap=JSON.stringify(c.snapshot());assert.equal(c.transition(id,0).ok,false);assert.equal(JSON.stringify(c.snapshot()),snap);assert.equal(c.transition(id,1,[c.boxes(id,false)[0]]).reason,'occupied-target');assert.equal(JSON.stringify(c.snapshot()),snap);assert.equal(c.transition(id,1,[[0,0,0,0,1,1]]).reason,'invalid-occupant');assert.equal(JSON.stringify(c.snapshot()),snap);const closing=c.transition(id,1);assert.equal(closing.ok,true);assert.ok(closing.panels.every(x=>!x.open));assert.equal(closing.revision,2);}const restored=makeDunewellPairController(producer,side,JSON.parse(JSON.stringify(c.snapshot())));assert.deepEqual(restored.snapshot(),c.snapshot());assert.equal(restored.transition(side.pairs[0].at.join(','),2).ok,true);assert.equal(c.snapshot().pairs[0].revision,2);});
+

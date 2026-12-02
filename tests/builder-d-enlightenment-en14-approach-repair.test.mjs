@@ -1,0 +1,6 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {getEn12ReinforcedBuildings} from '../src/building-pool/builder-d-enlightenment/en12-physical-overlays.mjs';
+import {getEn14Sundial,getEn14AffectedDoorAudit,getEn14AffectedLintels} from '../src/building-pool/builder-d-enlightenment/en14-approach-repair.mjs';
+import {resolvePack2BuilderAsset} from '../src/builder-assets/pack2.mjs';
+test('EN14 bounded enclosed Sundial approach and actual paired doors',()=>{const a=getEn12ReinforcedBuildings()[0],b=getEn14Sundial(),m=new Map(b.voxels.map(v=>[[v.x,v.y,v.z].join(','),v])),removed=new Set(b.approachRepair.removed.map(v=>[v.x,v.y,v.z].join(',')));assert.equal(b.approachRepair.added.length,24);assert.equal(removed.size,6);assert.equal(b.approachRepair.quotaDelta,0);for(const v of a.voxels){const k=[v.x,v.y,v.z].join(',');assert.deepEqual(m.get(k),removed.has(k)?undefined:v);}for(const k of ['id','rooms','openings','routeTargets','circulation'])assert.deepEqual(a[k],b[k]);const doors=getEn14AffectedDoorAudit({resolvePack2BuilderAsset});assert.equal(doors.length,9);for(const d of doors){assert.equal(d.qualified,true);assert.equal(d.leaves.length,4);assert.ok(d.largestClosedProjectedGap<.56);}assert.equal(getEn14AffectedLintels({resolvePack2BuilderAsset}).length,2);});

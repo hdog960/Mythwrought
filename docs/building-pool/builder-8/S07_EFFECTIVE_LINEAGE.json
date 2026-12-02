@@ -1,0 +1,280 @@
+{
+  "scope": "exact effective retained four owned source instances, new habitat sibling comparisons, Master published plan provenance only",
+  "delta": [
+    {
+      "id": "r2:magic-shop:desert:small:03",
+      "title": "Sunshard Twin-Spur Arcana",
+      "cells": 5022,
+      "blob": "8ad411b11b36777e063e36ddd3ba071c2f3c9864",
+      "path": "src/building-pool/builder-d-enlightenment/en35-sunshard-successor.mjs",
+      "metadata": {
+        "originalId": "r2:magic-shop:desert:small:03",
+        "originalBlob": "29638221d768f4ef96d44fcd22d44f8e908b5d7f",
+        "quotaDelta": 0,
+        "sourceOnly": true,
+        "finalAcceptance": false
+      }
+    },
+    {
+      "id": "r2:pet-shop:enchanted-forest:small:01",
+      "title": "Fernmantle Staggered Companion Arcade",
+      "cells": 3268,
+      "blob": "160fb9de12caf7363d62eca75a39b55cbc5f3584",
+      "path": "src/building-pool/builder-d-enlightenment/en36-fernmantle-relocation.mjs",
+      "metadata": {
+        "originalId": "r2:pet-shop:enchanted-forest:small:01",
+        "from": [
+          32,
+          2,
+          20
+        ],
+        "to": [
+          37,
+          2,
+          20
+        ],
+        "sourceOnly": true,
+        "quotaDelta": 0
+      }
+    },
+    {
+      "id": "r2:bakery:mountain:medium:03",
+      "title": "Frostmill Three-Ledge Bakehouse",
+      "cells": 8507,
+      "blob": "0aa5aabf7375303f884b8db8cbb2d8562a3a60a2",
+      "path": "src/building-pool/builder-d-enlightenment/en39-frostmill-relocation.mjs",
+      "metadata": {
+        "originalId": "r2:bakery:mountain:medium:03",
+        "from": [
+          34,
+          2,
+          45
+        ],
+        "to": [
+          27,
+          2,
+          45
+        ],
+        "sourceOnly": true,
+        "quotaDelta": 0
+      }
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:03",
+      "title": "Alderflask Crosswater Apothecary",
+      "cells": 9459,
+      "blob": "02b6c55d1e7371525aa913a555ee25e4ba003013",
+      "path": "src/building-pool/builder-d-enlightenment/en40-alderflask-relocation.mjs",
+      "metadata": {
+        "originalId": "r2:potion-shop:temperate:medium:03",
+        "from": [
+          42,
+          2,
+          45
+        ],
+        "to": [
+          47,
+          2,
+          45
+        ],
+        "sourceOnly": true,
+        "quotaDelta": 0
+      }
+    }
+  ],
+  "master": [
+    {
+      "lane": "roadmap-3b",
+      "category": "city-wall",
+      "biome": "desert",
+      "size": "small",
+      "variant": 3,
+      "title": "Sunvault Twin-Ascent Caravan Ring",
+      "source": "src/building-pool/master-builder/session53-city-walls.mjs",
+      "blob": "5efbebbf84a3255c4a41d2e160119b71842801b4"
+    }
+  ],
+  "siblings": [
+    {
+      "target": "r2:pet-shop:desert:large:01",
+      "other": "r2:magic-shop:desert:small:03",
+      "max": 0.17056934034728363,
+      "values": [
+        0.13629174386551585,
+        0.17056934034728363,
+        0.14519287698683792,
+        0.14467155278372104,
+        0.1452971988157595,
+        0.15106431677729457,
+        0.14696893673311134,
+        0.13608638684317534
+      ]
+    },
+    {
+      "target": "r2:pet-shop:desert:large:01",
+      "other": "r2:pet-shop:enchanted-forest:small:01",
+      "max": 0.1222472772633498,
+      "values": [
+        0.10689948892674617,
+        0.12197812739831158,
+        0.09966621221381224,
+        0.1222472772633498,
+        0.0992527844353588,
+        0.08066528066528067,
+        0.10111566162971332,
+        0.08977823332090942
+      ]
+    },
+    {
+      "target": "r2:pet-shop:desert:large:01",
+      "other": "r2:bakery:mountain:medium:03",
+      "max": 0.23108015135878912,
+      "values": [
+        0.2165377751338489,
+        0.18535999668778205,
+        0.2208955223880597,
+        0.1812518050913892,
+        0.23108015135878912,
+        0.1884599418845994,
+        0.1939115929941618,
+        0.16690442225392296
+      ]
+    },
+    {
+      "target": "r2:pet-shop:desert:large:01",
+      "other": "r2:potion-shop:temperate:medium:03",
+      "max": 0.23789597020546513,
+      "values": [
+        0.21446752606946384,
+        0.1894173937517591,
+        0.2001298227108605,
+        0.21396913985554827,
+        0.1672651225190388,
+        0.18247591637686372,
+        0.23789597020546513,
+        0.17655013323787933
+      ]
+    },
+    {
+      "target": "r2:pet-shop:mountain:large:02",
+      "other": "r2:magic-shop:desert:small:03",
+      "max": 0.08637745706821978,
+      "values": [
+        0.06934198878725288,
+        0.05722025421962909,
+        0.08637745706821978,
+        0.07500635647088737,
+        0.07884664455218168,
+        0.07286952844153098,
+        0.06400469759248385,
+        0.06306834848929305
+      ]
+    },
+    {
+      "target": "r2:pet-shop:mountain:large:02",
+      "other": "r2:pet-shop:enchanted-forest:small:01",
+      "max": 0.06364578172154407,
+      "values": [
+        0.04150310942530763,
+        0.06364578172154407,
+        0.04862560504462898,
+        0.05367899692115479,
+        0.04191669608189199,
+        0.06082659478885894,
+        0.053961169381834415,
+        0.053256021409455845
+      ]
+    },
+    {
+      "target": "r2:pet-shop:mountain:large:02",
+      "other": "r2:bakery:mountain:medium:03",
+      "max": 0.17748122755468496,
+      "values": [
+        0.14906411788132218,
+        0.17671288743882546,
+        0.15324353491346576,
+        0.16309912524690612,
+        0.1631929046563193,
+        0.15541406375140157,
+        0.17748122755468496,
+        0.13522977651872836
+      ]
+    },
+    {
+      "target": "r2:pet-shop:mountain:large:02",
+      "other": "r2:potion-shop:temperate:medium:03",
+      "max": 0.227098686648277,
+      "values": [
+        0.1574757281553398,
+        0.2240246406570842,
+        0.20157226365652087,
+        0.21479519054412063,
+        0.227098686648277,
+        0.21257119609438568,
+        0.22021616310488823,
+        0.1731019010508915
+      ]
+    }
+  ],
+  "counts": {
+    "published-source-provenance": 121,
+    "unreconciled": 146,
+    "new-provisional": 14,
+    "inherited-provisional": 76,
+    "preliminary-vacancy": 15
+  },
+  "lanes": {
+    "roadmap-1a": {
+      "total": 55,
+      "classified": 28
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 51,
+      "classified": 41
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 47
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 2
+    },
+    "roadmap-3b": {
+      "total": 44,
+      "classified": 31
+    },
+    "roadmap-4a": {
+      "total": 39,
+      "classified": 4
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 19
+    }
+  },
+  "auth": [
+    "29557b0f556c8b2aa5c2ca1e766ed11ea99a1367",
+    "8ad411b11b36777e063e36ddd3ba071c2f3c9864",
+    "160fb9de12caf7363d62eca75a39b55cbc5f3584",
+    "0aa5aabf7375303f884b8db8cbb2d8562a3a60a2",
+    "02b6c55d1e7371525aa913a555ee25e4ba003013",
+    "006370d674ffc9b6ed09055b3a5dec9f1880f4ee",
+    "58dfdb0229a1e52506dddde40e06d9b7b5dc2902",
+    "eefc969e08344de072bd9ee54c207243666f3cb2",
+    "5efbebbf84a3255c4a41d2e160119b71842801b4",
+    "5b96c9e0d836fcf6c511d05aa5f2e851bb31968d",
+    "92d981ef8d9f0bd39953f90fc11b574770079741",
+    "b167cff1a5392518cac4fc5ad58048f511497731",
+    "35f764f45cc8e1a21df237afab3bf77c8d53cd2e",
+    "d127d44a466f3dc387e4a574d4dd16f73e62ce53",
+    "bdd7e7103b787524848502e7a6a08eb5ed358fb0",
+    "85ab07cbf49f118fb5e68656e8048dea76bde808",
+    "4c8fa51ba2108dd0097ad2855e7508709c28b84f",
+    "a13b13ebdf107f9b427504c6ab05cfd4c5ff5864"
+  ]
+}

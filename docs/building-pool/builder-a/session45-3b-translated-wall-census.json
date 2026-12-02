@@ -1,0 +1,77 @@
+{
+  "session": 45,
+  "source": "25e3eb5460636e5a4a45ce251a92c8f7425b489e",
+  "scope": "Actual protected translated C/D wall source execution, independently resolving six earlier text-only plan identities",
+  "blobs": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "D-en02": "0cca4b12366da62271da508e2016753876e415f8",
+    "C-s01": "8ad1e2d99bf77b66ba0753c8e70e4dbf7b212213",
+    "C-s02": "44de095f690b0977db6c625c3347bedbe09727e9",
+    "C-s03": "755d44c2ffcc81d3f8a89dbd574908fd938bc62a"
+  },
+  "rows": [
+    {
+      "source": "D-en02",
+      "producer": "getEn02Walls",
+      "id": "r3:city-wall:mountain:medium:3",
+      "cells": 425561
+    },
+    {
+      "source": "D-en02",
+      "producer": "getEn02Walls",
+      "id": "r3:city-wall:enchanted-forest:large:3",
+      "cells": 584657
+    },
+    {
+      "source": "C-s01",
+      "producer": "getBuilderCSession1CityWalls",
+      "id": "r3:city-wall:enchanted-forest:large:2",
+      "cells": 500631
+    },
+    {
+      "source": "C-s02",
+      "producer": "getBuilderCSession2CityWalls",
+      "id": "r3:city-wall:temperate:large:1",
+      "cells": 505105
+    },
+    {
+      "source": "C-s02",
+      "producer": "getBuilderCSession2CityWalls",
+      "id": "r3:city-wall:snow:large:3",
+      "cells": 539852
+    },
+    {
+      "source": "C-s03",
+      "producer": "getBuilderCSession3CityWalls",
+      "id": "r3:city-wall:mountain:large:1",
+      "cells": 572083
+    }
+  ],
+  "uniqueIDs": 6,
+  "candidates": [
+    {
+      "id": "r3:city-wall:temperate:large:3",
+      "translatedConflict": false
+    },
+    {
+      "id": "r3:city-wall:desert:large:2",
+      "translatedConflict": false
+    },
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "translatedConflict": false
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "translatedConflict": false
+    }
+  ],
+  "masterS58Reserved": [
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:snow:medium:3",
+    "r3:city-wall:enchanted-forest:medium:3"
+  ],
+  "limitations": "Source-level schema and ID census only; no physical admission or reservation. Latest explicit claims and Master source census checked separately."
+}

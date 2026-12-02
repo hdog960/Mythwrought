@@ -1,0 +1,33 @@
+{
+  "parent": "7697037c196cbddf457b3cdaee942ff5b1495a00",
+  "scope": "S36 corrected semantic versions actual Pack3 cover support contacts and physical box producer; no final load or live gate",
+  "execution": "Actual GitHub source transformed V8; native ESM not run",
+  "assertions": 7523,
+  "results": [
+    {
+      "id": "r2:pet-shop:desert:large:04",
+      "contacts": 2740,
+      "boxes": 24660
+    },
+    {
+      "id": "r2:potion-shop:snow:small:05",
+      "contacts": 1021,
+      "boxes": 9189
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session36-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session36-semantic-successor.mjs",
+    "src/builder-assets/pack3.mjs",
+    "src/voxel-shape-interactions.mjs",
+    "src/block-packs/pack-3/catalog.mjs",
+    "src/block-packs/pack-3/manifest.mjs",
+    "src/block-packs/pack-3/roofing-materials.mjs",
+    "src/block-packs/pack-3/roof-geometry.mjs",
+    "src/block-packs/pack-3/fortified-pieces.mjs",
+    "src/block-packs/pack-3/ornamental-pieces.mjs",
+    "src/block-packs/pack-3/monumental-pieces.mjs",
+    "tests/builder-c-bastions-session36-pack3.test.mjs"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "scope": "Actual Master S23–29 barracks pools instantiated and validated; exact owner tuple, no inferred vacancy.",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 159,
+  "newClassified": 3,
+  "classified": 162,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session23-barracks.mjs",
+      "blob": "41bc94f91e045bfee6fc4559482ac56f8360f8ff",
+      "export": "getMasterSession23Barracks",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session24-barracks.mjs",
+      "blob": "e707407d459c5c8932522130fe4e41a80c10c428",
+      "export": "getMasterSession24Barracks",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session25-barracks.mjs",
+      "blob": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+      "export": "getMasterSession25Barracks",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:barracks:snow:large:2",
+          "cells": 62479
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session26-barracks.mjs",
+      "blob": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+      "export": "getMasterSession26Barracks",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session27-barracks.mjs",
+      "blob": "cfeb4d44a3b08733a666c886d800ecfb6d94b225",
+      "export": "getMasterSession27Barracks",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:barracks:temperate:large:4",
+          "cells": 98607
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session28-barracks.mjs",
+      "blob": "34dc8d79e3a779d77d9fe5d9835e01aa20a1ee27",
+      "export": "getMasterSession28Barracks",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session29-barracks.mjs",
+      "blob": "47cd6d364627cdc7bf20003d118551522c63a1c0",
+      "export": "getMasterSession29Barracks",
+      "count": 1,
+      "owned": [
+        {
+          "id": "r3:barracks:mountain:large:4",
+          "cells": 115791
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "barracks",
+      "biome": "snow",
+      "size": "large",
+      "variant": 2,
+      "residue": 1,
+      "rank": 528,
+      "owner": 3,
+      "canonicalId": "r3:barracks:snow:large:2",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session25-barracks.mjs",
+      "sourceBlob": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 62479,
+      "spaces": 9,
+      "modules": 9
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "barracks",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 522,
+      "owner": 3,
+      "canonicalId": "r3:barracks:temperate:large:4",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session27-barracks.mjs",
+      "sourceBlob": "cfeb4d44a3b08733a666c886d800ecfb6d94b225",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 98607,
+      "spaces": 9,
+      "modules": 9
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "barracks",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 534,
+      "owner": 3,
+      "canonicalId": "r3:barracks:mountain:large:4",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session29-barracks.mjs",
+      "sourceBlob": "47cd6d364627cdc7bf20003d118551522c63a1c0",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 115791,
+      "spaces": 9,
+      "modules": 9
+    }
+  ],
+  "errors": [],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/master-builder/session23-barracks.mjs": "41bc94f91e045bfee6fc4559482ac56f8360f8ff",
+    "src/building-pool/master-builder/session24-barracks.mjs": "e707407d459c5c8932522130fe4e41a80c10c428",
+    "src/building-pool/master-builder/session25-barracks.mjs": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+    "src/building-pool/master-builder/session26-barracks.mjs": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+    "src/building-pool/master-builder/session27-barracks.mjs": "cfeb4d44a3b08733a666c886d800ecfb6d94b225",
+    "src/building-pool/master-builder/session28-barracks.mjs": "34dc8d79e3a779d77d9fe5d9835e01aa20a1ee27",
+    "src/building-pool/master-builder/session29-barracks.mjs": "47cd6d364627cdc7bf20003d118551522c63a1c0"
+  }
+}

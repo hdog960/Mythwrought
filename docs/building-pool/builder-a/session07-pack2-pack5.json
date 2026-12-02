@@ -1,0 +1,229 @@
+{
+  "candidateHead": "f8552dc6405ae4dbd53e90ff6fe2b121d6276cb6",
+  "sourceBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ],
+    [
+      "src/block-packs/pack-5/fixture.mjs",
+      "b5f2b49285a010bee98c720462c4a324bf0f5057"
+    ],
+    [
+      "src/block-packs/pack-5/shop-workshop.mjs",
+      "0aa60a46fe1efbeee5dba8e95710a9e559b10f45"
+    ]
+  ],
+  "count": 248,
+  "results": [
+    {
+      "id": "r2:jeweler:temperate:large:03",
+      "pack2Cells": 4492,
+      "pack2Boxes": 8456,
+      "floors": 2510,
+      "walls": 1982,
+      "pack5Requested": 4,
+      "pack5Placed": 4,
+      "choices": [
+        {
+          "at": [
+            16,
+            2,
+            9
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              16,
+              2,
+              9
+            ]
+          ]
+        },
+        {
+          "at": [
+            45,
+            2,
+            13
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              45,
+              2,
+              13
+            ]
+          ]
+        },
+        {
+          "at": [
+            8,
+            2,
+            15
+          ],
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              8,
+              2,
+              15
+            ]
+          ]
+        },
+        {
+          "at": [
+            78,
+            2,
+            29
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              78,
+              2,
+              29
+            ]
+          ]
+        }
+      ],
+      "unresolved": [],
+      "pack2Assets": [
+        "pack2:013",
+        "pack2:015"
+      ]
+    },
+    {
+      "id": "r2:bookshop:mountain:medium:04",
+      "pack2Cells": 2233,
+      "pack2Boxes": 4535,
+      "floors": 1082,
+      "walls": 1151,
+      "pack5Requested": 4,
+      "pack5Placed": 4,
+      "choices": [
+        {
+          "at": [
+            13,
+            2,
+            8
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              13,
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "at": [
+            7,
+            2,
+            10
+          ],
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              7,
+              2,
+              10
+            ]
+          ]
+        },
+        {
+          "at": [
+            14,
+            2,
+            29
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              14,
+              2,
+              29
+            ]
+          ]
+        },
+        {
+          "at": [
+            29,
+            2,
+            48
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              29,
+              2,
+              48
+            ]
+          ]
+        }
+      ],
+      "unresolved": [],
+      "pack2Assets": [
+        "pack2:013",
+        "pack2:015"
+      ]
+    }
+  ],
+  "historicalD4": {
+    "newPairs": 429,
+    "passed": 429,
+    "max": 0.5399467376830892,
+    "earlierPairs": 242,
+    "earlierPassed": 242,
+    "earlierMax": 0.7812734082397004
+  },
+  "limitations": "Actual isolated Pack2 shape plan and Pack5 fixture support based on full physical floor top face. North orientation provisional; no full five-pack runtime, cross-material route/structural support, browser or live save."
+}

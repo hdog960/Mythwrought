@@ -1,0 +1,263 @@
+{
+  "parent": "ce6bcb5455a1dab65baa8f4b7d1615f2277d123a",
+  "previousLedgerBlob": "4cacb04406fbb6dbffaef0494485544a12719570",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Exact source declaration and assertSlot identity only; no effective overlay, geometry, physical or acceptance credit. No vacancy inferred.",
+  "scanned": [
+    {
+      "path": "src/building-pool/master-builder/session14-barracks.mjs",
+      "blob": "0afe7374def1990a4f5cad34b7777b7995043153",
+      "assertSlot": "assertSlot('barracks',p.biome,'medium',2)",
+      "identities": [
+        {
+          "id": "r3:barracks:temperate:medium:2",
+          "title": "Oakriver Staggered Six-Wing Garrison"
+        },
+        {
+          "id": "r3:barracks:mountain:medium:2",
+          "title": "Highpass Granite Switchback Garrison"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session19-small-barracks.mjs",
+      "blob": "f3aed1a6236cee2aa55fe17ca4bf23ba2fcc9ff5",
+      "assertSlot": "assertSlot('barracks',p.biome,'small',4)",
+      "identities": [
+        {
+          "id": "r3:barracks:enchanted-forest:small:4",
+          "title": "Silverleaf Four-Court Canopy Garrison"
+        },
+        {
+          "id": "r3:barracks:mountain:small:4",
+          "title": "Slatewatch Five-Court Windbreak Barracks"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session22-barracks.mjs",
+      "blob": "7e70a864b63e284be477ecf15d6c1c793d963cb6",
+      "assertSlot": "assertSlot('barracks',p.biome,'medium',p.variant)",
+      "identities": [
+        {
+          "id": "r3:barracks:snow:medium:4",
+          "title": "Icehaven Six-Court Hearthguard Garrison"
+        },
+        {
+          "id": "r3:barracks:enchanted-forest:medium:4",
+          "title": "Starwillow Six-Court Lantern Bastion"
+        },
+        {
+          "id": "r3:barracks:mountain:medium:4",
+          "title": "Stonecrown Six-Court Ridge Garrison"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session25-barracks.mjs",
+      "blob": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+      "assertSlot": "assertSlot('barracks',p.biome,'large',p.variant)",
+      "identities": [
+        {
+          "id": "r3:barracks:snow:large:2",
+          "title": "Frostspire Eight-Wing Hearthwall Citadel"
+        },
+        {
+          "id": "r3:barracks:enchanted-forest:large:2",
+          "title": "Lumenroot Eight-Wing Moonlit Bastion"
+        },
+        {
+          "id": "r3:barracks:mountain:large:2",
+          "title": "Granitecrown Eight-Wing Skyward Stronghold"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session28-barracks.mjs",
+      "blob": "34dc8d79e3a779d77d9fe5d9835e01aa20a1ee27",
+      "assertSlot": "assertSlot('barracks',p.biome,'large',p.variant)",
+      "identities": [
+        {
+          "id": "r3:barracks:desert:large:4",
+          "title": "Amberwatch Eight-Wing Sunward Citadel"
+        },
+        {
+          "id": "r3:barracks:snow:large:4",
+          "title": "Wintercrown Eight-Wing Frostwall Fortress"
+        },
+        {
+          "id": "r3:barracks:enchanted-forest:large:4",
+          "title": "Starhaven Eight-Wing Elderwood Stronghold"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session29-gatehouses.mjs",
+      "blob": "06dad98a9e6123716b5ed4d3d5e0fe9255f628e4",
+      "assertSlot": "assertSlot('gatehouse',p.biome,'small',1)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:temperate:small:1",
+          "title": "Willowbridge Twin-Tower Gatehouse"
+        },
+        {
+          "id": "r3:gatehouse:desert:small:1",
+          "title": "Saffronstep Offset Caravan Gatehouse"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session30-gatehouses.mjs",
+      "blob": "06c2ed79d2771134acd33799569de71da7030e71",
+      "assertSlot": "assertSlot('gatehouse',p.biome,'small',1)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:snow:small:1",
+          "title": "Rimecross Windbreak Gatehouse"
+        },
+        {
+          "id": "r3:gatehouse:enchanted-forest:small:1",
+          "title": "Moonbough Branchcourt Gatehouse"
+        },
+        {
+          "id": "r3:gatehouse:mountain:small:1",
+          "title": "Cragspine Long Ridge Gatehouse"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session49-city-walls.mjs",
+      "blob": "4766e621f43b422a25871c530a411555f92f1c92",
+      "assertSlot": "assertSlot('city-wall',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:city-wall:temperate:small:1",
+          "title": "Oakbend Gate Ring"
+        },
+        {
+          "id": "r3:city-wall:desert:small:1",
+          "title": "Ochre Crescent Caravan Ring"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session51-city-walls.mjs",
+      "blob": "f3c577b89903fc3712faa6861e9628860d5c9d22",
+      "assertSlot": "assertSlot('city-wall',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:city-wall:temperate:small:2",
+          "title": "Bramblecourt Twin Watch Rampart"
+        },
+        {
+          "id": "r3:city-wall:desert:small:2",
+          "title": "Sunspire Twin Watch Caravan Wall"
+        },
+        {
+          "id": "r3:city-wall:snow:small:2",
+          "title": "Rimewatch Double Shelter Bastion"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session52-city-walls.mjs",
+      "blob": "7cc3f66f3408912273becb47fd65f0b8ef25061d",
+      "assertSlot": "assertSlot('city-wall',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:city-wall:enchanted-forest:small:2",
+          "title": "Starbough Twin Lantern Rampart"
+        },
+        {
+          "id": "r3:city-wall:mountain:small:2",
+          "title": "Granitehook Twin Watch Ring"
+        },
+        {
+          "id": "r3:city-wall:temperate:small:3",
+          "title": "Ashenbrook Twin-Ascent Citadel Ring"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "updates": [
+    {
+      "id": "r3:barracks:temperate:medium:2",
+      "title": "Oakriver Staggered Six-Wing Garrison",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session14-barracks.mjs",
+        "blob": "0afe7374def1990a4f5cad34b7777b7995043153"
+      }
+    },
+    {
+      "id": "r3:barracks:desert:large:4",
+      "title": "Amberwatch Eight-Wing Sunward Citadel",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session28-barracks.mjs",
+        "blob": "34dc8d79e3a779d77d9fe5d9835e01aa20a1ee27"
+      }
+    },
+    {
+      "id": "r3:barracks:snow:medium:4",
+      "title": "Icehaven Six-Court Hearthguard Garrison",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session22-barracks.mjs",
+        "blob": "7e70a864b63e284be477ecf15d6c1c793d963cb6"
+      }
+    },
+    {
+      "id": "r3:barracks:enchanted-forest:small:4",
+      "title": "Silverleaf Four-Court Canopy Garrison",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session19-small-barracks.mjs",
+        "blob": "f3aed1a6236cee2aa55fe17ca4bf23ba2fcc9ff5"
+      }
+    },
+    {
+      "id": "r3:barracks:enchanted-forest:large:2",
+      "title": "Lumenroot Eight-Wing Moonlit Bastion",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session25-barracks.mjs",
+        "blob": "bb8f3d5891267935c47c635617bbb77f8f4176b3"
+      }
+    },
+    {
+      "id": "r3:barracks:mountain:medium:2",
+      "title": "Highpass Granite Switchback Garrison",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session14-barracks.mjs",
+        "blob": "0afe7374def1990a4f5cad34b7777b7995043153"
+      }
+    },
+    {
+      "id": "r3:city-wall:temperate:small:3",
+      "title": "Ashenbrook Twin-Ascent Citadel Ring",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session52-city-walls.mjs",
+        "blob": "7cc3f66f3408912273becb47fd65f0b8ef25061d"
+      }
+    },
+    {
+      "id": "r3:gatehouse:snow:small:1",
+      "title": "Rimecross Windbreak Gatehouse",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session30-gatehouses.mjs",
+        "blob": "06c2ed79d2771134acd33799569de71da7030e71"
+      }
+    }
+  ],
+  "counts": {
+    "unreconciled": 218,
+    "provisional": 66,
+    "protected-historical": 93,
+    "protected-reservation": 7
+  }
+}

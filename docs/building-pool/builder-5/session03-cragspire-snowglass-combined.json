@@ -1,0 +1,257 @@
+{
+  "parent": "ca5003c4cfdfe438209a25d9a5585197ac182ff7",
+  "scope": "S46 owned original default plus genuinely changed alternate collision shape at fixture anchors; unchanged door shape evidence reused, no duplicate credit",
+  "execution": "authenticated transformed V8",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "tests/builder-c-bastions-session47-s45-combined.test.mjs": "1135d69602dd2fc3fa1e9ca5e82921b6ae7c724f",
+    "docs/building-pool/builder-c-bastions/session47-s46-door-shapes.json": "b6cba1e195141ea1f47598a7fdf9790d60b0535e",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab"
+  },
+  "original": [
+    {
+      "id": "r2:magic-shop:mountain:medium:02",
+      "solids": 6988,
+      "pack4Anchors": 51,
+      "pack5Anchors": 5,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 2508692,
+        "pack5Solid": 908440,
+        "pack4Pair": 62567,
+        "pack5Pair": 6760,
+        "crossPack": 46670,
+        "pack4Door": 60312,
+        "pack5Door": 21840,
+        "pack4Sweep": 2513,
+        "pack5Sweep": 910
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:04",
+      "solids": 9276,
+      "pack4Anchors": 61,
+      "pack5Anchors": 5,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 3793884,
+        "pack5Solid": 1205880,
+        "pack4Pair": 81642,
+        "pack5Pair": 6760,
+        "crossPack": 53170,
+        "pack4Door": 68712,
+        "pack5Door": 21840,
+        "pack4Sweep": 2863,
+        "pack5Sweep": 910
+      },
+      "conflicts": []
+    }
+  ],
+  "rotated": [
+    {
+      "id": "r2:magic-shop:mountain:medium:02",
+      "solids": 6988,
+      "pack4Anchors": 51,
+      "pack5Anchors": 5,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 2508692,
+        "pack5Solid": 908440,
+        "pack4Pair": 62567,
+        "pack5Pair": 6760,
+        "crossPack": 46670,
+        "pack4Door": 60312,
+        "pack5Door": 21840,
+        "pack4Sweep": 2513,
+        "pack5Sweep": 910
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:04",
+      "solids": 9276,
+      "pack4Anchors": 61,
+      "pack5Anchors": 5,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 3793884,
+        "pack5Solid": 1205880,
+        "pack4Pair": 81642,
+        "pack5Pair": 6760,
+        "crossPack": 53170,
+        "pack4Door": 68712,
+        "pack5Door": 21840,
+        "pack4Sweep": 2863,
+        "pack5Sweep": 910
+      },
+      "conflicts": []
+    }
+  ],
+  "changed": [
+    {
+      "id": "r2:magic-shop:mountain:medium:02",
+      "anchors": [
+        {
+          "at": [
+            16,
+            2,
+            12
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            29,
+            2,
+            12
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            19,
+            2,
+            17
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            62,
+            2,
+            30
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            27,
+            2,
+            35
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            39,
+            2,
+            37
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            6,
+            2,
+            40
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            63,
+            2,
+            43
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            8,
+            2,
+            50
+          ],
+          "yaw": 1
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:04",
+      "anchors": [
+        {
+          "at": [
+            36,
+            2,
+            13
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            63,
+            2,
+            16
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            43,
+            2,
+            18
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            10,
+            2,
+            19
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            66,
+            2,
+            21
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            35,
+            2,
+            30
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            15,
+            2,
+            31
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            27,
+            2,
+            55
+          ],
+          "yaw": 1
+        },
+        {
+          "at": [
+            53,
+            2,
+            56
+          ],
+          "yaw": 1
+        }
+      ]
+    }
+  ],
+  "comparisonTotal": 17708730
+}

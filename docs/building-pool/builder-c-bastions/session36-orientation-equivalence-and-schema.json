@@ -1,0 +1,147 @@
+{
+  "parent": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "S36 semantic corrections preserve exact source voxels/openings/routes, protected schema2/2; S32/S33 orientation-successor exact coordinate/material/yaw proof and protected schema4/4; prior coordinate-only D4 invariant, no extra D4 counted",
+  "execution": "actual transformed V8 source; native ESM not run",
+  "sourcePaths": [
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/catalog.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/schema.mjs"
+    },
+    {
+      "ref": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+      "path": "src/building-pool/builder-c-bastions/session4-commerce.mjs"
+    },
+    {
+      "ref": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+      "path": "src/building-pool/builder-c-bastions/session32-commerce.mjs"
+    },
+    {
+      "ref": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+      "path": "src/building-pool/builder-c-bastions/session33-commerce.mjs"
+    },
+    {
+      "ref": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+      "path": "src/building-pool/builder-c-bastions/session36-commerce.mjs"
+    },
+    {
+      "ref": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+      "path": "src/building-pool/builder-c-bastions/session36-orientation-successor.mjs"
+    },
+    {
+      "ref": "c2fc69432bedb6c974423fa55165d5cad73ce4cc",
+      "path": "src/building-pool/builder-c-bastions/session12-d4.mjs"
+    }
+  ],
+  "schema": [
+    {
+      "id": "r2:pet-shop:desert:large:04",
+      "initialError": "missing functional space: empty-animal-display",
+      "geometryIdentical": true,
+      "result": {
+        "valid": true,
+        "voxels": 13016,
+        "uniqueCells": 13016,
+        "rooms": 6
+      }
+    },
+    {
+      "id": "r2:potion-shop:snow:small:05",
+      "initialError": "missing functional space: alchemy-workspace",
+      "geometryIdentical": true,
+      "result": {
+        "valid": true,
+        "voxels": 5124,
+        "uniqueCells": 5124,
+        "rooms": 4
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "id": "r2:general-store:snow:medium:04",
+      "cells": 8069,
+      "changed": [
+        "27,2,13",
+        "53,2,16",
+        "10,2,17",
+        "36,2,17",
+        "43,2,43",
+        "19,2,47",
+        "24,2,57",
+        "42,2,57"
+      ],
+      "orientationOnly": true,
+      "identicalAllEightOccupiedSets": true,
+      "schema": {
+        "valid": true,
+        "voxels": 8069,
+        "uniqueCells": 8069,
+        "rooms": 6
+      }
+    },
+    {
+      "id": "r2:magic-shop:temperate:small:03",
+      "cells": 4720,
+      "changed": [
+        "10,2,9",
+        "22,2,10",
+        "41,2,28",
+        "12,2,36",
+        "22,2,38"
+      ],
+      "orientationOnly": true,
+      "identicalAllEightOccupiedSets": true,
+      "schema": {
+        "valid": true,
+        "voxels": 4720,
+        "uniqueCells": 4720,
+        "rooms": 3
+      }
+    },
+    {
+      "id": "r2:general-store:enchanted-forest:small:04",
+      "cells": 4559,
+      "changed": [
+        "10,2,10",
+        "19,2,11",
+        "38,2,26",
+        "10,2,29",
+        "13,2,38",
+        "26,2,38"
+      ],
+      "orientationOnly": true,
+      "identicalAllEightOccupiedSets": true,
+      "schema": {
+        "valid": true,
+        "voxels": 4559,
+        "uniqueCells": 4559,
+        "rooms": 5
+      }
+    },
+    {
+      "id": "r2:pet-shop:desert:small:02",
+      "cells": 4357,
+      "changed": [
+        "12,2,9",
+        "30,2,10",
+        "9,2,22",
+        "24,2,28",
+        "38,2,35",
+        "21,2,37"
+      ],
+      "orientationOnly": true,
+      "identicalAllEightOccupiedSets": true,
+      "schema": {
+        "valid": true,
+        "voxels": 4357,
+        "uniqueCells": 4357,
+        "rooms": 5
+      }
+    }
+  ]
+}

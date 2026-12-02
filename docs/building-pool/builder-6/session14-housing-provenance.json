@@ -1,0 +1,107 @@
+{
+  "parent": "a3dfd2796d73a53ffccc109bc38db6979f06f28d",
+  "priorLedger": "d748fc45c38c32a3d7ac8e9f7f904f1e37364453",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "sourceBlobs": {
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/m2-housing-tranche.mjs": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+    "src/building-pool/master-builder/session3-regional-houses.mjs": "a4d337f311487973852dec9ea068b150688a9894",
+    "src/building-pool/master-builder/session4-regional-houses.mjs": "59ca3cc892f2f540543ee2409bc72dcc29351e94",
+    "src/building-pool/master-builder/session5-regional-taverns.mjs": "481d5e38cf94c8c47a5f29e55c41b87d2bd9b7ed",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave8.mjs": "b726431561b00b72211a8d84fd59c27fbe6bda04",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs": "ccf0a3e9820599155723caf179c13aa25169aeda",
+    "src/building-pool/roadmap-1a/m2-housing-wave10-roadmap-c.mjs": "763ed5ac4bbf39a6fe5df9d77c7eda8cd513344f",
+    "src/building-pool/roadmap-1a/m2-housing-wave12-roadmap-c.mjs": "277bd5cf3593fe6958618c824bf6cebd49956ddb",
+    "src/building-pool/roadmap-1a/m2-housing-wave13-roadmap-c.mjs": "d2a47f9b5a2511c25a95806507a94768a04b282f"
+  },
+  "scans": [
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "entries": 15,
+      "matched": 1
+    },
+    {
+      "path": "src/building-pool/master-builder/session3-regional-houses.mjs",
+      "blob": "a4d337f311487973852dec9ea068b150688a9894",
+      "entries": 2,
+      "matched": 1
+    },
+    {
+      "path": "src/building-pool/master-builder/session4-regional-houses.mjs",
+      "blob": "59ca3cc892f2f540543ee2409bc72dcc29351e94",
+      "entries": 2,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/master-builder/session5-regional-taverns.mjs",
+      "blob": "481d5e38cf94c8c47a5f29e55c41b87d2bd9b7ed",
+      "entries": 2,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave8.mjs",
+      "blob": "b726431561b00b72211a8d84fd59c27fbe6bda04",
+      "entries": 5,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs",
+      "blob": "ccf0a3e9820599155723caf179c13aa25169aeda",
+      "entries": 5,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave10-roadmap-c.mjs",
+      "blob": "763ed5ac4bbf39a6fe5df9d77c7eda8cd513344f",
+      "entries": 1,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave12-roadmap-c.mjs",
+      "blob": "277bd5cf3593fe6958618c824bf6cebd49956ddb",
+      "entries": 1,
+      "matched": 0
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave13-roadmap-c.mjs",
+      "blob": "d2a47f9b5a2511c25a95806507a94768a04b282f",
+      "entries": 1,
+      "matched": 0
+    }
+  ],
+  "updates": [
+    {
+      "id": "r1:house:enchanted-forest:large:002",
+      "title": "Elderbloom Split-Gallery House",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      },
+      "cells": 3354,
+      "walk": 400,
+      "portals": 6
+    },
+    {
+      "id": "r1:house:desert:small:018",
+      "title": "Saffronstep Three-Court Artisan House",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session3-regional-houses.mjs",
+        "blob": "a4d337f311487973852dec9ea068b150688a9894"
+      },
+      "cells": 4379,
+      "walk": 586,
+      "portals": 8
+    }
+  ],
+  "counts": {
+    "protected-historical": 233,
+    "unreconciled": 56,
+    "provisional": 88,
+    "protected-reservation": 7
+  },
+  "scope": "Exact source tuple, original constructor and schema executed; no effective or physical promotion"
+}

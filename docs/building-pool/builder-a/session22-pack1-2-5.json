@@ -1,0 +1,315 @@
+{
+  "source": "8105f97d6290d7943ccf551f587b6acef7b1ec58",
+  "execution": "isolated transformed V8",
+  "blobs": {
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/building-pool/builder-a/session21-commerce.mjs": "b288ca0aa62c1edd8747a445decb1b7a83242c6d",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "tests/builder-a-session21-pack1-2-5.test.mjs": "0170d165df3aee528c094cd96f1e5d7b611c260b",
+    "src/building-pool/builder-a/session12-paired-entrance.mjs": "017cab3989e63c8c93c338488c19ba4033d51f63",
+    "tests/builder-a-session21-entrances.test.mjs": "e5e53d02efebab28612e38de9c0ce5953756bf8b",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "results": [
+    {
+      "deck": {
+        "id": "r2:market-square:enchanted-forest:large:04",
+        "oakCells": 6162,
+        "actualBoxes": 6162,
+        "floorContacts": 2196,
+        "wallContacts": 1688,
+        "deckWallContacts": 471,
+        "deckSpanCells": 1725,
+        "windowOrDoorLintelSpan": 82
+      },
+      "fixture": {
+        "id": "r2:market-square:enchanted-forest:large:04",
+        "pack2Cells": 3966,
+        "pack2Boxes": 3966,
+        "floors": 2196,
+        "walls": 1770,
+        "pack5Requested": 7,
+        "pack5Placed": 7,
+        "choices": [
+          {
+            "at": [
+              13,
+              2,
+              15
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                13,
+                2,
+                15
+              ]
+            ]
+          },
+          {
+            "at": [
+              73,
+              2,
+              15
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                73,
+                2,
+                15
+              ]
+            ]
+          },
+          {
+            "at": [
+              73,
+              2,
+              23
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                73,
+                2,
+                23
+              ]
+            ]
+          },
+          {
+            "at": [
+              39,
+              2,
+              29
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                39,
+                2,
+                29
+              ]
+            ]
+          },
+          {
+            "at": [
+              46,
+              2,
+              36
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                46,
+                2,
+                36
+              ]
+            ]
+          },
+          {
+            "at": [
+              73,
+              2,
+              44
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                73,
+                2,
+                44
+              ]
+            ]
+          },
+          {
+            "at": [
+              21,
+              2,
+              51
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                21,
+                2,
+                51
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "assertions": 12927
+    },
+    {
+      "deck": {
+        "id": "r2:bookshop:temperate:large:03",
+        "oakCells": 6219,
+        "actualBoxes": 6219,
+        "floorContacts": 2223,
+        "wallContacts": 1690,
+        "deckWallContacts": 474,
+        "deckSpanCells": 1749,
+        "windowOrDoorLintelSpan": 83
+      },
+      "fixture": {
+        "id": "r2:bookshop:temperate:large:03",
+        "pack2Cells": 3996,
+        "pack2Boxes": 3996,
+        "floors": 2223,
+        "walls": 1773,
+        "pack5Requested": 6,
+        "pack5Placed": 6,
+        "choices": [
+          {
+            "at": [
+              43,
+              2,
+              14
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                43,
+                2,
+                14
+              ]
+            ]
+          },
+          {
+            "at": [
+              11,
+              2,
+              15
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                11,
+                2,
+                15
+              ]
+            ]
+          },
+          {
+            "at": [
+              19,
+              2,
+              19
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                19,
+                2,
+                19
+              ]
+            ]
+          },
+          {
+            "at": [
+              55,
+              2,
+              27
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                55,
+                2,
+                27
+              ]
+            ]
+          },
+          {
+            "at": [
+              82,
+              2,
+              33
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                82,
+                2,
+                33
+              ]
+            ]
+          },
+          {
+            "at": [
+              56,
+              2,
+              47
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                56,
+                2,
+                47
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "assertions": 13013
+    }
+  ],
+  "limitations": "Static producer and support checks; spans and lintels unresolved; not native ESM or live host."
+}

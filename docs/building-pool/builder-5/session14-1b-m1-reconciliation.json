@@ -1,0 +1,801 @@
+{
+  "session": 14,
+  "base": "231489466bf19b203c2f2c4d49d81670c334d4ac",
+  "priorEvidenceBlob": "84f0fb72ab3d70bbc3b5ff7558238982d7cbb70b",
+  "scope": "Actual source producer compilation where successful, source occupancy only",
+  "sourceBlobs": {
+    "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/legacy-stable-designs.mjs": "66ee8938d9a21080c70697229723ec9a5823f241",
+    "src/building-pool/roadmap-1b/legacy-stable-footprints.mjs": "0a0401d88a491b8b1fba4edf7d3a23f5673633f7",
+    "src/building-pool/roadmap-1b/m1-bathhouse-temperate-small.mjs": "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+    "src/building-pool/roadmap-1b/m1-regional-services.mjs": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+    "src/building-pool/roadmap-1b/m2i-regional-source.mjs": "159bec275114ba4f5333e7df06338afca0f6130a",
+    "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs": "a84b1694f0492bc09988935e5074948d59232ac7",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3"
+  },
+  "records": [
+    {
+      "path": "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs",
+      "count": 15,
+      "ids": [
+        "r1:stable:temperate:small:001",
+        "r1:stable:temperate:medium:002",
+        "r1:stable:temperate:large:003",
+        "r1:stable:desert:small:001",
+        "r1:stable:desert:medium:002",
+        "r1:stable:desert:large:003",
+        "r1:stable:snow:small:001",
+        "r1:stable:snow:medium:002",
+        "r1:stable:snow:large:003",
+        "r1:stable:enchanted-forest:small:001",
+        "r1:stable:enchanted-forest:medium:002",
+        "r1:stable:enchanted-forest:large:003",
+        "r1:stable:mountain:small:001",
+        "r1:stable:mountain:medium:002",
+        "r1:stable:mountain:large:003"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m1-bathhouse-temperate-small.mjs",
+      "count": 1,
+      "ids": [
+        "r1:bathhouse:temperate:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+      "count": 7,
+      "ids": [
+        "r1:bathhouse:desert:medium:001",
+        "r1:stable:snow:medium:004",
+        "r1:farm-barn:mountain:medium:001",
+        "r1:greenhouse:mountain:large:001",
+        "r1:fishing-lodge:desert:medium:001",
+        "r1:harbor-office:enchanted-forest:medium:001",
+        "r1:lighthouse:snow:medium:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m1-regional-services.mjs",
+      "count": 5,
+      "ids": [
+        "r1:farm-barn:temperate:small:001",
+        "r1:greenhouse:enchanted-forest:small:001",
+        "r1:fishing-lodge:temperate:small:001",
+        "r1:harbor-office:temperate:small:001",
+        "r1:lighthouse:mountain:small:001"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1b/m2i-regional-source.mjs",
+      "count": 9,
+      "ids": [
+        "r1:greenhouse:snow:medium:001",
+        "r1:greenhouse:enchanted-forest:medium:001",
+        "r1:greenhouse:desert:small:001",
+        "r1:fishing-lodge:snow:large:001",
+        "r1:fishing-lodge:enchanted-forest:large:001",
+        "r1:harbor-office:mountain:large:001",
+        "r1:harbor-office:snow:small:001",
+        "r1:lighthouse:desert:medium:001",
+        "r1:lighthouse:enchanted-forest:medium:001"
+      ]
+    }
+  ],
+  "failures": [],
+  "updates": [
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 204,
+      "canonicalId": "r1:stable:temperate:medium:002",
+      "classification": "protected-1b-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs",
+        "blob": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+        "ref": "a2039cdf4c7288aa1a21618a294e136302e0f09b"
+      },
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "title": "Coachroad Carriage Barn",
+      "placements": 1097
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 214,
+      "canonicalId": "r1:stable:snow:large:003",
+      "classification": "protected-1b-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs",
+        "blob": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+        "ref": "a2039cdf4c7288aa1a21618a294e136302e0f09b"
+      },
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "title": "Whitepine Winter Stable",
+      "placements": 2085
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 172,
+      "canonicalId": "r1:greenhouse:mountain:large:001",
+      "classification": "protected-1b-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+        "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+        "ref": "a2039cdf4c7288aa1a21618a294e136302e0f09b"
+      },
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "title": "Spirespan Alpine Glasshouse",
+      "placements": 2778
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 192,
+      "canonicalId": "r1:lighthouse:desert:medium:001",
+      "classification": "protected-1b-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2i-regional-source.mjs",
+        "blob": "159bec275114ba4f5333e7df06338afca0f6130a",
+        "ref": "a2039cdf4c7288aa1a21618a294e136302e0f09b"
+      },
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ],
+      "title": "Sunscar Quarterturn Signal Cairn",
+      "placements": 2789
+    }
+  ],
+  "counts": {
+    "classified1B": 18,
+    "unresolved1B": 36
+  },
+  "unresolved": [
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 114,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "desert",
+      "size": "large",
+      "variant": 4,
+      "owner": 5,
+      "rank": 118,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 4,
+      "owner": 5,
+      "rank": 120,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "owner": 5,
+      "rank": 122,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "owner": 5,
+      "rank": 124,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "bathhouse",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 126,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "farm-barn",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 128,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "farm-barn",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 136,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "farm-barn",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 138,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "farm-barn",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 140,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 144,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "owner": 5,
+      "rank": 146,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "desert",
+      "size": "large",
+      "variant": 4,
+      "owner": 5,
+      "rank": 148,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 4,
+      "owner": 5,
+      "rank": 150,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "owner": 5,
+      "rank": 152,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "owner": 5,
+      "rank": 154,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "fishing-lodge",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 156,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 158,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 166,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 168,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 170,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "harbor-office",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 174,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "harbor-office",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "owner": 5,
+      "rank": 176,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "harbor-office",
+      "biome": "desert",
+      "size": "large",
+      "variant": 4,
+      "owner": 5,
+      "rank": 178,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "harbor-office",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 4,
+      "owner": 5,
+      "rank": 180,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "harbor-office",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 4,
+      "owner": 5,
+      "rank": 182,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 188,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 196,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 198,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 200,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 5,
+      "owner": 5,
+      "rank": 206,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 208,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "snow",
+      "size": "small",
+      "variant": 5,
+      "owner": 5,
+      "rank": 212,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 216,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 218,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 220,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    }
+  ]
+}

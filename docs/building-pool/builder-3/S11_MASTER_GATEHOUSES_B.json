@@ -1,0 +1,84 @@
+{
+  "scope": "Actual Master S39–43 gatehouse pools instantiated and validated; no inferred vacancy.",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 166,
+  "newClassified": 1,
+  "classified": 167,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session39-gatehouses.mjs",
+      "blob": "61e8a2a26e58df5e4be1046577a1ea01358ad80a",
+      "export": "getMasterSession39Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session40-gatehouses.mjs",
+      "blob": "a7b0cb277ba9684e5ce3b0341d89ff899dcf6491",
+      "export": "getMasterSession40Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session41-gatehouses.mjs",
+      "blob": "54e206f9f80db8c95d99192861701f8584a6b1c0",
+      "export": "getMasterSession41Gatehouses",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:gatehouse:desert:medium:4",
+          "cells": 77200
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session42-gatehouses.mjs",
+      "blob": "4c8d3697be2641bf1f1de220baf530ba6f6bf2a8",
+      "export": "getMasterSession42Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session43-gatehouses.mjs",
+      "blob": "3c2e3d7401988e99d8b07840055a1332a2b1c086",
+      "export": "getMasterSession43Gatehouses",
+      "count": 3,
+      "owned": []
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 550,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:desert:medium:4",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session41-gatehouses.mjs",
+      "sourceBlob": "54e206f9f80db8c95d99192861701f8584a6b1c0",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 77200,
+      "spaces": 14,
+      "modules": 15
+    }
+  ],
+  "errors": [],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/master-builder/session39-gatehouses.mjs": "61e8a2a26e58df5e4be1046577a1ea01358ad80a",
+    "src/building-pool/master-builder/session40-gatehouses.mjs": "a7b0cb277ba9684e5ce3b0341d89ff899dcf6491",
+    "src/building-pool/master-builder/session41-gatehouses.mjs": "54e206f9f80db8c95d99192861701f8584a6b1c0",
+    "src/building-pool/master-builder/session42-gatehouses.mjs": "4c8d3697be2641bf1f1de220baf530ba6f6bf2a8",
+    "src/building-pool/master-builder/session43-gatehouses.mjs": "3c2e3d7401988e99d8b07840055a1332a2b1c086"
+  }
+}

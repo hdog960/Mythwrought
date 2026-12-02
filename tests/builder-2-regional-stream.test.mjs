@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {encodeRegionalSection,decodeRegionalSection,createRegionalDecodeCache} from '../src/building-pool/builder-2/regional-stream-index.mjs';
+test('exact sparse and dense section roundtrip, bounded LRU and disposal',()=>{const sparse=new Uint8Array(4096);sparse.fill(4,15,100);const dense=Uint8Array.from({length:4096},(_,i)=>1+(i%2));for(const a of [sparse,dense])assert.deepEqual(decodeRegionalSection(encodeRegionalSection(a)),a);const c=createRegionalDecodeCache(new Map([['a',encodeRegionalSection(sparse)],['b',encodeRegionalSection(dense)]]),1);assert.deepEqual(c.get('a'),sparse);assert.deepEqual(c.get('b'),dense);assert.equal(c.stats.evictions,1);assert.equal(c.stats.peakDecodedBytes,4096);c.dispose();assert.equal(c.residentBytes(),0);});

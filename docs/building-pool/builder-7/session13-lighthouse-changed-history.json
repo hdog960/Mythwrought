@@ -1,0 +1,78 @@
+{
+  "scope": "Exact frozen M2P D4 role-volume predicate; only changed Frostcairn S12 volume tested against prior frozen cohort and effective sibling; unchanged Moonbranch historical results reused, fractional guard sidecars excluded.",
+  "base": "a5033317f60b98fcd60c3f1dfdc8b701584936b6",
+  "pins": {
+    "original": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+    "reinforcement": "8752a47ea52dc6924aa822071d792d2be05ce319",
+    "bearing": "92587d755cea1fc70544a28bb7d4acf85e2b18fb",
+    "prior": "e11296c0d08faa0180a3da9e4f4ded8ae612f440",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "schema": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "predicate": "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  },
+  "comparisons": [
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:mountain:large:002",
+      "source": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "scores": [
+        0.06672884517551297,
+        0.05439155212872947,
+        0.06790595025889143,
+        0.05342041363141589,
+        0.06972196241816173,
+        0.05421484833249539,
+        0.057493485752710766,
+        0.05696043014366126
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:desert:medium:002",
+      "source": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:temperate:large:002",
+      "source": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "scores": [
+        0.04428955202207217,
+        0.04908825674690007,
+        0.04558011049723757,
+        0.049317866783395344,
+        0.04307781565015592,
+        0.055090962441314555,
+        0.045276162790697676,
+        0.04573215064708448
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:snow:medium:004",
+      "source": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:enchanted-forest:medium:004",
+      "source": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    }
+  ],
+  "changedSupportCells": 10,
+  "eligible": 16,
+  "excluded": 24,
+  "fullHistoricalClosure": false
+}

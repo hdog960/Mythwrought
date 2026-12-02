@@ -1,0 +1,52 @@
+{
+  "parent": "c8176e95a3d3fbde0388fa1f5f039023db5a215c",
+  "scope": "S35 originals actual Pack4/5 vs full-cube solids and distinct fixture anchors, default preview orientation only",
+  "execution": "actual V8 transformed source, direct all-pairs overlap",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session35-commerce.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "tests/builder-c-bastions-session36-combined.test.mjs"
+  ],
+  "total": 14618049,
+  "results": [
+    {
+      "id": "r2:pet-shop:temperate:large:01",
+      "version": "S35 original",
+      "solids": 10304,
+      "pack4Anchors": 79,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 6141184,
+        "pack5Solid": 803712,
+        "pack4Pair": 174156,
+        "pack5Pair": 2028,
+        "crossPack": 46488
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:05",
+      "version": "S35 original",
+      "solids": 10707,
+      "pack4Anchors": 76,
+      "pack5Anchors": 4,
+      "counts": {
+        "pack4Solid": 6113697,
+        "pack5Solid": 1113528,
+        "pack4Pair": 159816,
+        "pack5Pair": 4056,
+        "crossPack": 59384
+      },
+      "conflicts": []
+    }
+  ]
+}

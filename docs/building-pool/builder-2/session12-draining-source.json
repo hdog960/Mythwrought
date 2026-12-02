@@ -1,0 +1,49 @@
+{
+  "session": 12,
+  "base": "1ea2139d113e59e54e739c561a90b694ce9f0877",
+  "sourcePins": [
+    {
+      "sha": "f997d9c8707443bd65406b1d9b667d5a3e7fc708"
+    },
+    {
+      "sha": "cbdaea89c5e0abed9e86121e54c8fe91d24b3fef"
+    },
+    {
+      "sha": "9cfee36ceced19b92dbec9f25a9457453aad2398"
+    },
+    {
+      "sha": "6c8b5a832a7090b1b32afe216c2ecce1171eac47"
+    },
+    {
+      "sha": "3c510de4056d17d4953b301e181bc2ef7c98f7e8"
+    },
+    {
+      "sha": "a491855506672b416cc4e5acd95aef1e6c2ac6ee"
+    }
+  ],
+  "results": [
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "firstPassRows": 668396,
+      "secondPassRows": 668396,
+      "initialPayloadBytes": 2981888,
+      "releaseTransitions": 182,
+      "remainingPayloadBytes": 0,
+      "retainedFootprintBytes": 0,
+      "thirdPassRejected": true
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "firstPassRows": 751360,
+      "secondPassRows": 751360,
+      "initialPayloadBytes": 3309568,
+      "releaseTransitions": 202,
+      "remainingPayloadBytes": 0,
+      "retainedFootprintBytes": 0,
+      "thirdPassRejected": true
+    }
+  ],
+  "earlyDrainCancellationReleasedAll": true,
+  "execution": "Actual pinned source compilers and new implementation executed in V8 with import adaptation. Direct-index runtime integration not executed.",
+  "scope": "Exact original rows/metadata preserved; source storage only; no shared edits."
+}

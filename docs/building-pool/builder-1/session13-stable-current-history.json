@@ -1,0 +1,127 @@
+{
+  "session": 13,
+  "base": "0de392f83daf13a509b97269b0f24c626127c38e",
+  "pins": {
+    "src/building-pool/builder-1/session12-services.mjs": "0118f827cdf4781d0bd63c75343fc93cbf2426c4",
+    "src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "75295f81ed137e6c5ae5f64ed33ee2d41b3dbf38:src/building-pool/builder-6/session12-husbandry.mjs": "89dd2b70481c3269a8a865bd7a8db94c43cfe452",
+    "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366:src/building-pool/builder-6/session11-husbandry.mjs": "7a56c925fb22133d4b54e970780fbead173f0bc9",
+    "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24:src/building-pool/builder-8/session11-services.mjs": "9a4d8320281fcecb76262a919290c17fbe81834e",
+    "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24:src/building-pool/builder-8/session10-services.mjs": "386d1492a3a69b91b2126970df60756cb07d641a"
+  },
+  "rows": [
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:enchanted-forest:large:002",
+      "ref": "75295f81ed137e6c5ae5f64ed33ee2d41b3dbf38",
+      "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+      "version": "raw",
+      "cells": 12281,
+      "floor": 0.5348320843741327,
+      "volume": 0.39939584975045966,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:enchanted-forest:large:002",
+      "ref": "75295f81ed137e6c5ae5f64ed33ee2d41b3dbf38",
+      "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+      "version": "raw",
+      "cells": 12281,
+      "floor": 0.2609072522392372,
+      "volume": 0.20287303711006266,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:desert:small:002",
+      "ref": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+      "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+      "version": "raw",
+      "cells": 4274,
+      "floor": 0.36076707950459447,
+      "volume": 0.27692455365713187,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:desert:small:002",
+      "ref": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+      "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+      "version": "raw",
+      "cells": 4274,
+      "floor": 0.49632598530394123,
+      "volume": 0.3632266786840919,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:desert:large:005",
+      "ref": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "path": "src/building-pool/builder-8/session11-services.mjs",
+      "version": "raw",
+      "cells": 18906,
+      "floor": 0.5798169801728521,
+      "volume": 0.3439334167227942,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:desert:large:005",
+      "ref": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "path": "src/building-pool/builder-8/session11-services.mjs",
+      "version": "raw",
+      "cells": 18906,
+      "floor": 0.2475908080059303,
+      "volume": 0.15751184024217568,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:snow:medium:001",
+      "ref": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "path": "src/building-pool/builder-8/session10-services.mjs",
+      "version": "raw",
+      "cells": 10915,
+      "floor": 0.6404577334809893,
+      "volume": 0.39166841113669665,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:snow:medium:001",
+      "ref": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "path": "src/building-pool/builder-8/session10-services.mjs",
+      "version": "raw",
+      "cells": 10915,
+      "floor": 0.47924187725631767,
+      "volume": 0.29637878412934093,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:snow:medium:001",
+      "version": "B8-S12-bearing-repair",
+      "patchBlob": "785c0d6c5779af4788819d026b08bef271d54d04",
+      "rawCells": 10915,
+      "cells": 10970,
+      "floor": 0.6404577334809893,
+      "volume": 0.39210636224418766,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:snow:medium:001",
+      "version": "B8-S12-bearing-repair",
+      "patchBlob": "785c0d6c5779af4788819d026b08bef271d54d04",
+      "rawCells": 10915,
+      "cells": 10970,
+      "floor": 0.47924187725631767,
+      "volume": 0.29557216791259344,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "threshold": 0.85,
+  "scope": "Selected actual retained successor stable originals and B8 reconstructed bearing overlay; not exhaustive current cohort."
+}

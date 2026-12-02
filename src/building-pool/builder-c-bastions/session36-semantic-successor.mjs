@@ -1,0 +1,3 @@
+// Same-ID functional-use metadata correction; original geometry retained byte-for-byte.
+import {getBuilderCSession36Commerce} from './session36-commerce.mjs';
+export function getBuilderCSession36SemanticSuccessors(){return getBuilderCSession36Commerce().map(b=>{const oldUse=b.category==='pet-shop'?'empty-habitat':'preparation',newUse=b.category==='pet-shop'?'empty-animal-display':'alchemy-workspace';const use=v=>v===oldUse?newUse:v;return {...b,rooms:b.rooms.map(r=>({...r,uses:r.uses.map(use)})),features:b.features.map(use),circulation:b.circulation.map(e=>({...e,from:use(e.from),to:use(e.to)}))};});}

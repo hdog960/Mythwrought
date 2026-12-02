@@ -1,0 +1,68 @@
+{
+  "session": 6,
+  "sourceRef": "e72357833c69cdc331ec9db82f434ab9787d589b",
+  "execution": "actual transformed V8 committed source readback and exact retained occupied XYZ D4 comparator",
+  "readback": {
+    "prior": 4931,
+    "after": 4935,
+    "unique": 4935,
+    "originalPreserved": true
+  },
+  "sourceBlobs": {
+    "session06-cragwing-bearing.mjs": "99e936fb5b7b5ab51964b8c982eb3f0b48c9e07c",
+    "session34-orientation-successor.mjs": "cc52602baf9acd7878e405791c8cf072ba99b793",
+    "session31-commerce.mjs": "fff7c1d26b87ddb84a0329588f528e0a6335caec",
+    "session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "session12-roof-support.mjs": "765be52d8e4690bbd12873b848b21250f1fc00e6",
+    "session10-commerce.mjs": "19f63de967f5d32723489f29859f2cf02a0dd7c8",
+    "session22-moonvine.mjs": "3af7f87a7c54f4dc5bc5dce764d9c1ced171168d",
+    "session13-roof-support.mjs": "490518f887b9c53313ced550603ddcb82b207f95",
+    "session43-bearing-versions.mjs": "a9720671de53cadc5e1254d6d1ceb7f269878f2f",
+    "session43-orientation-successor.mjs": "7d5ee14320d4ac338bbbce341a6191ca24a8e112",
+    "session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774",
+    "session03-bearing-frozen.mjs": "e79731be47ea4f27d237cad9e632634b8958fc90",
+    "session03-cragspire-snowglass-alternates.mjs": "63a2a3b350747c64c6ffa0f924b4bfe6e6f1e",
+    "session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187"
+  },
+  "pairs": [
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:snow:medium:04",
+      "aCells": 4935,
+      "bCells": 7566,
+      "score": 0.3934901348790547
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:enchanted-forest:small:04",
+      "aCells": 4935,
+      "bCells": 4920,
+      "score": 0.41371395782527615
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:magic-shop:mountain:medium:02",
+      "aCells": 4935,
+      "bCells": 8903,
+      "score": 0.2865377463741168
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:potion-shop:snow:medium:04",
+      "aCells": 4935,
+      "bCells": 11951,
+      "score": 0.2583650048438781
+    },
+    {
+      "a": "r2:pet-shop:mountain:small:03",
+      "b": "r2:market-square:enchanted-forest:medium:03",
+      "aCells": 4935,
+      "bCells": 8807,
+      "score": 0.22205424633170298
+    }
+  ],
+  "threshold": 0.85,
+  "newD4": 5,
+  "scope": "changed Cragwing frozen geometry only; five previously uncovered exact pairs; no historical cohort-wide or native acceptance claim"
+}

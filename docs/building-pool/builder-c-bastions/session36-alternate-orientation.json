@@ -1,0 +1,576 @@
+{
+  "parent": "42dce07703068d38b4c550148d7b6c2b5c263e60",
+  "scope": "S32/S33 actual alternate yaw source-only overlays, nonidentical collision geometry, supported anchors and sequential changed-anchor vs all solids/current fixtures/static doors/sweeps; original sources preserved",
+  "execution": "actual transformed V8 source, native ESM not run",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session32-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session33-commerce.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "docs/building-pool/builder-c-bastions/session35-door-shapes.json",
+    "tests/builder-c-bastions-session34-alternate.test.mjs"
+  ],
+  "total": 3007068,
+  "results": [
+    {
+      "id": "r2:general-store:snow:medium:04",
+      "choices": [
+        {
+          "at": [
+            27,
+            2,
+            13
+          ],
+          "material": "pack5:086",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            53,
+            2,
+            16
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            10,
+            2,
+            17
+          ],
+          "material": "pack4:059",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 18
+        },
+        {
+          "at": [
+            36,
+            2,
+            17
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            43,
+            2,
+            43
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            19,
+            2,
+            47
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            24,
+            2,
+            57
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            42,
+            2,
+            57
+          ],
+          "material": "pack4:059",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 18
+        }
+      ],
+      "attempts": [
+        {
+          "at": [
+            27,
+            2,
+            13
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            53,
+            2,
+            16
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            10,
+            2,
+            17
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            36,
+            2,
+            17
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            43,
+            2,
+            43
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            47
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            24,
+            2,
+            57
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            42,
+            2,
+            57
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        }
+      ],
+      "counts": {
+        "solid": 1219584,
+        "fixture": 89184,
+        "door": 32256,
+        "sweep": 1344
+      }
+    },
+    {
+      "id": "r2:magic-shop:temperate:small:03",
+      "choices": [
+        {
+          "at": [
+            10,
+            2,
+            9
+          ],
+          "material": "pack5:086",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            22,
+            2,
+            10
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            41,
+            2,
+            28
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            12,
+            2,
+            36
+          ],
+          "material": "pack4:059",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 18
+        },
+        {
+          "at": [
+            22,
+            2,
+            38
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        }
+      ],
+      "attempts": [
+        {
+          "at": [
+            10,
+            2,
+            9
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            22,
+            2,
+            10
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            41,
+            2,
+            28
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            12,
+            2,
+            36
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            22,
+            2,
+            38
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        }
+      ],
+      "counts": {
+        "solid": 457256,
+        "fixture": 39306,
+        "door": 14640,
+        "sweep": 610
+      }
+    },
+    {
+      "id": "r2:general-store:enchanted-forest:small:04",
+      "choices": [
+        {
+          "at": [
+            10,
+            2,
+            10
+          ],
+          "material": "pack5:086",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            19,
+            2,
+            11
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            38,
+            2,
+            26
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            10,
+            2,
+            29
+          ],
+          "material": "pack4:059",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 18
+        },
+        {
+          "at": [
+            13,
+            2,
+            38
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            26,
+            2,
+            38
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        }
+      ],
+      "attempts": [
+        {
+          "at": [
+            10,
+            2,
+            10
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            19,
+            2,
+            11
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            38,
+            2,
+            26
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            10,
+            2,
+            29
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            13,
+            2,
+            38
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            26,
+            2,
+            38
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        }
+      ],
+      "counts": {
+        "solid": 536500,
+        "fixture": 47060,
+        "door": 21312,
+        "sweep": 888
+      }
+    },
+    {
+      "id": "r2:pet-shop:desert:small:02",
+      "choices": [
+        {
+          "at": [
+            12,
+            2,
+            9
+          ],
+          "material": "pack5:086",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            30,
+            2,
+            10
+          ],
+          "material": "pack5:087",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            9,
+            2,
+            22
+          ],
+          "material": "pack4:059",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 18
+        },
+        {
+          "at": [
+            24,
+            2,
+            28
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            38,
+            2,
+            35
+          ],
+          "material": "pack4:057",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 26
+        },
+        {
+          "at": [
+            21,
+            2,
+            37
+          ],
+          "material": "pack4:059",
+          "orientation": 1,
+          "priorOrientation": 0,
+          "boxes": 18
+        }
+      ],
+      "attempts": [
+        {
+          "at": [
+            12,
+            2,
+            9
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            30,
+            2,
+            10
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            9,
+            2,
+            22
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            24,
+            2,
+            28
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            38,
+            2,
+            35
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        },
+        {
+          "at": [
+            21,
+            2,
+            37
+          ],
+          "yaw": 1,
+          "conflicts": 0
+        }
+      ],
+      "counts": {
+        "solid": 484680,
+        "fixture": 44948,
+        "door": 16800,
+        "sweep": 700
+      }
+    }
+  ]
+}

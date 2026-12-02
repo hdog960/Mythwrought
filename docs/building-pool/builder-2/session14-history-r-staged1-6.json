@@ -1,0 +1,139 @@
+{
+  "session": 14,
+  "base": "1f0e33aad8021f9a83f5888bc0169507ab71f091",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "43cb4d3d9ea12f1f44be0b59a8698f2f6b9ea200",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "asymmetric": "a84b1694f0492bc09988935e5074948d59232ac7"
+  },
+  "sources": [
+    {
+      "blob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "factory": "getM2RRegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "factory": "getRoadmapBWave1B1",
+      "count": 3
+    },
+    {
+      "blob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "factory": "getRoadmapBWave2B1",
+      "count": 3
+    },
+    {
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "factory": "getRoadmapBWave3B1",
+      "count": 4
+    },
+    {
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "factory": "getRoadmapBWave4B1",
+      "count": 4
+    },
+    {
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "factory": "getRoadmapBWave5B1",
+      "count": 4
+    },
+    {
+      "blob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "factory": "getRoadmapBWave6B1",
+      "count": 4
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:003",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "mode": "floor",
+      "iou": 0.23547400611620795,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:small:003",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "mode": "volume",
+      "iou": 0.09296753324547742,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:004",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "mode": "floor",
+      "iou": 0.26635145784081954,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:enchanted-forest:large:004",
+      "sourceBlob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "mode": "volume",
+      "iou": 0.0911964980544747,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:snow:medium:004",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "mode": "floor",
+      "iou": 0.2412280701754386,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:snow:medium:004",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "mode": "volume",
+      "iou": 0.08902333621434745,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:temperate:large:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "mode": "floor",
+      "iou": 0.3523302938196555,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:mountain:large:003",
+      "historical": "r1:harbor-office:temperate:large:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "mode": "volume",
+      "iou": 0.11288265306122448,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:snow:large:005",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "mode": "floor",
+      "iou": 0.30869565217391304,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:enchanted-forest:large:004",
+      "historical": "r1:stable:snow:large:005",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "mode": "volume",
+      "iou": 0.1153247651432194,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 10,
+    "pairs": 5,
+    "transforms": 80,
+    "max": 0.3523302938196555,
+    "failed": []
+  },
+  "scope": "Exact protected R and staged waves 1–6 source factories, same-category S13 targets, adapted V8."
+}

@@ -1,0 +1,152 @@
+{
+  "base": "77b40110c0c999aac35627d446eb5c8db55d5522",
+  "priorLedger": "cc8bd14b283033926a4400b4aeb60047dac582fb",
+  "reservation": 7334874766,
+  "counts": {
+    "priorClassified": 349,
+    "newlyClassified": 2,
+    "classified": 351,
+    "unreconciled": 28,
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 56
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 53
+    },
+    "roadmap2a": {
+      "total": 53,
+      "sourcePresent": 53
+    },
+    "roadmap2b": {
+      "total": 52,
+      "sourcePresent": 28
+    },
+    "roadmap3a": {
+      "total": 44,
+      "sourcePresent": 44
+    },
+    "roadmap3b": {
+      "total": 45,
+      "sourcePresent": 43
+    },
+    "roadmap4a": {
+      "total": 39,
+      "sourcePresent": 39
+    },
+    "roadmap4b": {
+      "total": 35,
+      "sourcePresent": 35
+    }
+  },
+  "originals": 23,
+  "newOriginalCells": 5660,
+  "newWalk": 857,
+  "rows": [
+    {
+      "schema": {
+        "valid": true,
+        "voxels": 2746,
+        "uniqueCells": 2746,
+        "rooms": 3
+      },
+      "id": "r2:butcher:mountain:small:02",
+      "cells": 2746,
+      "rooms": 3,
+      "windows": 16,
+      "entrances": 2,
+      "internal": 4,
+      "walk": 435,
+      "routeChecks": 1740,
+      "deckCells": 563,
+      "groundedColumns": 104,
+      "nonverticalColumns": 459,
+      "missingVerticalCells": 1782,
+      "verticalChecks": 3378,
+      "roofContacts": 563,
+      "roofBoxes": 5067,
+      "contactArea": 563,
+      "edgeChecks": 2252,
+      "maxLateralDeckDistance": 6,
+      "disconnectedDeckCells": 0,
+      "physicalSpanQualified": false,
+      "status": "provisional-new-original",
+      "source": "src/building-pool/builder-4/session16-trade.mjs",
+      "finalAcceptance": false
+    },
+    {
+      "schema": {
+        "valid": true,
+        "voxels": 2914,
+        "uniqueCells": 2914,
+        "rooms": 4
+      },
+      "id": "r2:jeweler:enchanted-forest:small:03",
+      "cells": 2914,
+      "rooms": 4,
+      "windows": 16,
+      "entrances": 2,
+      "internal": 6,
+      "walk": 422,
+      "routeChecks": 1688,
+      "deckCells": 578,
+      "groundedColumns": 130,
+      "nonverticalColumns": 448,
+      "missingVerticalCells": 1736,
+      "verticalChecks": 3468,
+      "roofContacts": 578,
+      "roofBoxes": 5202,
+      "contactArea": 578,
+      "edgeChecks": 2312,
+      "maxLateralDeckDistance": 5,
+      "disconnectedDeckCells": 0,
+      "physicalSpanQualified": false,
+      "status": "provisional-new-original",
+      "source": "src/building-pool/builder-4/session16-trade.mjs",
+      "finalAcceptance": false
+    }
+  ],
+  "remaining": [
+    "roadmap-1b:fishing-lodge:temperate:small:2",
+    "roadmap-1b:stable:temperate:small:2",
+    "roadmap-2b:bookshop:desert:large:3",
+    "roadmap-2b:bookshop:snow:medium:3",
+    "roadmap-2b:butcher:enchanted-forest:medium:2",
+    "roadmap-2b:butcher:mountain:large:4",
+    "roadmap-2b:jeweler:temperate:medium:1",
+    "roadmap-2b:jeweler:desert:large:3",
+    "roadmap-2b:jeweler:snow:medium:3",
+    "roadmap-2b:market-square:temperate:large:4",
+    "roadmap-2b:market-square:desert:medium:4",
+    "roadmap-2b:market-square:snow:small:4",
+    "roadmap-2b:market-square:snow:large:2",
+    "roadmap-2b:tailor:desert:large:3",
+    "roadmap-2b:tailor:snow:medium:3",
+    "roadmap-2b:tailor:enchanted-forest:small:3",
+    "roadmap-2b:tailor:enchanted-forest:large:1",
+    "roadmap-2b:tailor:mountain:medium:1",
+    "roadmap-2b:temple:desert:medium:4",
+    "roadmap-2b:temple:snow:small:4",
+    "roadmap-2b:temple:snow:large:2",
+    "roadmap-2b:temple:enchanted-forest:large:5",
+    "roadmap-2b:temple:mountain:large:4",
+    "roadmap-2b:theater:desert:large:3",
+    "roadmap-2b:theater:enchanted-forest:medium:2",
+    "roadmap-2b:theater:mountain:small:2",
+    "roadmap-3b:city-wall:snow:medium:3",
+    "roadmap-3b:city-wall:enchanted-forest:large:1"
+  ],
+  "priorHistoricalPasses": 8280,
+  "priorCanonicalS15": 14,
+  "newCanonicalAdditionalPairs": 21,
+  "newCanonicalD4": 168,
+  "pairWideArithmeticResidual": 1838,
+  "independentServiceRepairCredit": 0,
+  "limitations": [
+    "Five sacred and protected S58 snow medium3 remain untouched.",
+    "Two 1B service identities and two 3B walls unresolved.",
+    "Native runner not executed; new fixture/door physical producer acceptance, staged/retained strict history and physical load/span acceptance still open.",
+    "Provisional published-scope reservations, later conflicts quarantined."
+  ]
+}

@@ -1,0 +1,75 @@
+// S08 measured same-ID Saffrongrain reinforcement; Sunvial remains independently pending.
+import {getBuilder3Session05Commerce} from './session05-commerce.mjs';
+export const S08_SUPPORTS={
+  "r2:bakery:desert:medium:04": [
+    [
+      16,
+      17
+    ],
+    [
+      41,
+      32
+    ],
+    [
+      22,
+      37
+    ],
+    [
+      20,
+      44
+    ],
+    [
+      23,
+      17
+    ],
+    [
+      39,
+      13
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      56,
+      33
+    ],
+    [
+      22,
+      34
+    ],
+    [
+      38,
+      32
+    ],
+    [
+      19,
+      18
+    ],
+    [
+      23,
+      45
+    ],
+    [
+      43,
+      32
+    ],
+    [
+      22,
+      39
+    ],
+    [
+      19,
+      46
+    ],
+    [
+      25,
+      16
+    ],
+    [
+      40,
+      23
+    ]
+  ]
+};
+export function getBuilder3S08BearingSuccessors(){return getBuilder3Session05Commerce().filter(b=>Object.hasOwn(S08_SUPPORTS,b.id)).map(b=>{const seen=new Set(b.voxels.map(v=>[v.x,v.y,v.z].join(','))),add=S08_SUPPORTS[b.id].flatMap(([x,z])=>[2,3,4,5].map(y=>({x,y,z,kind:'wall',material:'pack2:013',architecturalRole:'grounded-commercial-bearing-pier'})));for(const v of add){const k=[v.x,v.y,v.z].join(',');if(seen.has(k))throw Error('occupied pier '+k);seen.add(k);}return {...b,voxels:[...b.voxels,...add].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x)};});}

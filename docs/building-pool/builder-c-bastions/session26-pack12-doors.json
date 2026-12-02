@@ -1,0 +1,52 @@
+{
+  "parent": "1fa126686295033dba90093fe94ecdbfa7112c1e",
+  "execution": "Actual producer modules transformed V8, native not executed",
+  "result": [
+    {
+      "id": "r2:tailor:temperate:large:01",
+      "foundations": 3174,
+      "oak": 8305,
+      "deckWall": 516,
+      "wallOak": 1878,
+      "spans": 2658,
+      "other": 79,
+      "exterior": 1,
+      "interior": 6,
+      "panels": 28,
+      "atomic": 6,
+      "rejections": 6,
+      "maxGap": 0.12000000000000455
+    },
+    {
+      "id": "r2:bookshop:snow:large:03",
+      "foundations": 3340,
+      "oak": 8728,
+      "deckWall": 541,
+      "wallOak": 1968,
+      "spans": 2799,
+      "other": 80,
+      "exterior": 1,
+      "interior": 8,
+      "panels": 36,
+      "atomic": 8,
+      "rejections": 8,
+      "maxGap": 0.12000000000000455
+    }
+  ],
+  "assertions": 6576,
+  "blobs": {
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/building-pool/builder-c-bastions/session25-commerce.mjs": "16fa4fc0eb5c8ed5f5ec75fbd508f702aa552e60",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "scope": "Full cube foundation/deck and static paired door previews, not load or live runtime"
+}

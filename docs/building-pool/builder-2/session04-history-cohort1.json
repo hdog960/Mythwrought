@@ -1,0 +1,3715 @@
+{
+  "session": 4,
+  "base": "f91176e576ab983a8f190b76810f03873f84a234",
+  "scope": "Six exact frozen early protected source blobs executed in adapted V8. Same-category targets S02/S03, plus all six owned originals mutual. Exact occupied-volume D4 no clones, not complete historical cohort or original strict near-clone threshold.",
+  "sources": [
+    [
+      "a3188b8cc3bfcd2c5243119e5e224de7df939165",
+      "createTemperateSmallBathhouse"
+    ],
+    [
+      "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "getM1ServiceExemplars"
+    ],
+    [
+      "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "getCrossBiome1BPlans"
+    ],
+    [
+      "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "getM2Community1BPlans"
+    ],
+    [
+      "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "getM2Expansion1BPlans"
+    ],
+    [
+      "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "getM2Diverse1BPlans"
+    ]
+  ],
+  "summary": {
+    "historical": 35,
+    "mutual": 15,
+    "transforms": 400,
+    "maxIoU": 0.6309980806142035,
+    "historicalIds": [
+      "r1:bathhouse:temperate:small:001",
+      "r1:farm-barn:temperate:small:001",
+      "r1:fishing-lodge:temperate:small:001",
+      "r1:bathhouse:desert:medium:001",
+      "r1:farm-barn:mountain:medium:001",
+      "r1:fishing-lodge:desert:medium:001",
+      "r1:bathhouse:snow:small:001",
+      "r1:bathhouse:enchanted-forest:medium:001",
+      "r1:bathhouse:mountain:large:001",
+      "r1:farm-barn:desert:large:001",
+      "r1:farm-barn:snow:small:001",
+      "r1:farm-barn:enchanted-forest:medium:001",
+      "r1:bathhouse:temperate:medium:001",
+      "r1:bathhouse:desert:small:001",
+      "r1:bathhouse:snow:medium:001",
+      "r1:farm-barn:temperate:medium:001",
+      "r1:farm-barn:mountain:small:001",
+      "r1:farm-barn:enchanted-forest:large:001",
+      "r1:bathhouse:temperate:large:001",
+      "r1:bathhouse:desert:large:001",
+      "r1:bathhouse:snow:large:001",
+      "r1:farm-barn:temperate:large:001",
+      "r1:farm-barn:desert:medium:001",
+      "r1:farm-barn:snow:medium:001"
+    ]
+  },
+  "rows": [
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:temperate:small:001",
+      "maxIoU": 0.08021266759130836,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 330,
+          "union": 4343,
+          "iou": 0.07598434262030854,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 310,
+          "union": 4363,
+          "iou": 0.07105202842081138,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 347,
+          "union": 4326,
+          "iou": 0.08021266759130836,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 314,
+          "union": 4359,
+          "iou": 0.07203487038311539,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 330,
+          "union": 4343,
+          "iou": 0.07598434262030854,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 308,
+          "union": 4365,
+          "iou": 0.07056128293241695,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 344,
+          "union": 4329,
+          "iou": 0.07946407946407946,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 314,
+          "union": 4359,
+          "iou": 0.07203487038311539,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "a3188b8cc3bfcd2c5243119e5e224de7df939165"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:desert:medium:001",
+      "maxIoU": 0.1424706943192065,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 623,
+          "union": 4445,
+          "iou": 0.14015748031496064,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 629,
+          "union": 4439,
+          "iou": 0.14169858076143277,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 617,
+          "union": 4451,
+          "iou": 0.13862053471130084,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 600,
+          "union": 4468,
+          "iou": 0.13428827215756492,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 621,
+          "union": 4447,
+          "iou": 0.13964470429503037,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 632,
+          "union": 4436,
+          "iou": 0.1424706943192065,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 615,
+          "union": 4453,
+          "iou": 0.13810913990568155,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 594,
+          "union": 4474,
+          "iou": 0.13276709879302637,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:snow:small:001",
+      "maxIoU": 0.1027746947835738,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 456,
+          "union": 4512,
+          "iou": 0.10106382978723404,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 463,
+          "union": 4505,
+          "iou": 0.1027746947835738,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 451,
+          "union": 4517,
+          "iou": 0.0998450298870932,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 463,
+          "union": 4505,
+          "iou": 0.1027746947835738,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 454,
+          "union": 4514,
+          "iou": 0.10057598582188747,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 463,
+          "union": 4505,
+          "iou": 0.1027746947835738,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 450,
+          "union": 4518,
+          "iou": 0.099601593625498,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 463,
+          "union": 4505,
+          "iou": 0.1027746947835738,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:enchanted-forest:medium:001",
+      "maxIoU": 0.16107240869748787,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 763,
+          "union": 4737,
+          "iou": 0.16107240869748787,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 716,
+          "union": 4784,
+          "iou": 0.1496655518394649,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 722,
+          "union": 4778,
+          "iou": 0.15110925073252407,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 748,
+          "union": 4752,
+          "iou": 0.1574074074074074,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 761,
+          "union": 4739,
+          "iou": 0.1605824013504959,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 717,
+          "union": 4783,
+          "iou": 0.1499059167886264,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 723,
+          "union": 4777,
+          "iou": 0.15135021980322377,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 748,
+          "union": 4752,
+          "iou": 0.1574074074074074,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:mountain:large:001",
+      "maxIoU": 0.20490991882795487,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1035,
+          "union": 5051,
+          "iou": 0.20490991882795487,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1029,
+          "union": 5057,
+          "iou": 0.2034803243029464,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 996,
+          "union": 5090,
+          "iou": 0.19567779960707268,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1000,
+          "union": 5086,
+          "iou": 0.19661816751867872,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1035,
+          "union": 5051,
+          "iou": 0.20490991882795487,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 997,
+          "union": 5089,
+          "iou": 0.19591275299665947,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 994,
+          "union": 5092,
+          "iou": 0.19520816967792615,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1033,
+          "union": 5053,
+          "iou": 0.20443301009301404,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:temperate:medium:001",
+      "maxIoU": 0.18281417830290012,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 777,
+          "union": 4729,
+          "iou": 0.16430534996828083,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 824,
+          "union": 4682,
+          "iou": 0.17599316531396839,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 773,
+          "union": 4733,
+          "iou": 0.16332136065920136,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 851,
+          "union": 4655,
+          "iou": 0.18281417830290012,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 777,
+          "union": 4729,
+          "iou": 0.16430534996828083,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 824,
+          "union": 4682,
+          "iou": 0.17599316531396839,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 773,
+          "union": 4733,
+          "iou": 0.16332136065920136,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 851,
+          "union": 4655,
+          "iou": 0.18281417830290012,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:desert:small:001",
+      "maxIoU": 0.10154784240150094,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 384,
+          "union": 4313,
+          "iou": 0.08903315557616508,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 433,
+          "union": 4264,
+          "iou": 0.10154784240150094,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 389,
+          "union": 4308,
+          "iou": 0.09029712163416899,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 408,
+          "union": 4289,
+          "iou": 0.0951270692469107,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 384,
+          "union": 4313,
+          "iou": 0.08903315557616508,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 431,
+          "union": 4266,
+          "iou": 0.10103141115799344,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 388,
+          "union": 4309,
+          "iou": 0.09004409375725227,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 409,
+          "union": 4288,
+          "iou": 0.09538246268656717,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:snow:medium:001",
+      "maxIoU": 0.1566265060240964,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 676,
+          "union": 5276,
+          "iou": 0.1281273692191054,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 806,
+          "union": 5146,
+          "iou": 0.1566265060240964,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 674,
+          "union": 5278,
+          "iou": 0.12769988632057597,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 747,
+          "union": 5205,
+          "iou": 0.1435158501440922,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 678,
+          "union": 5274,
+          "iou": 0.1285551763367463,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 780,
+          "union": 5172,
+          "iou": 0.15081206496519722,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 684,
+          "union": 5268,
+          "iou": 0.12984054669703873,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 776,
+          "union": 5176,
+          "iou": 0.14992272024729522,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:temperate:large:001",
+      "maxIoU": 0.20065505947250475,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1138,
+          "union": 5827,
+          "iou": 0.19529775184486015,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1066,
+          "union": 5899,
+          "iou": 0.1807085946770639,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1134,
+          "union": 5831,
+          "iou": 0.19447779111644659,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1164,
+          "union": 5801,
+          "iou": 0.20065505947250475,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1138,
+          "union": 5827,
+          "iou": 0.19529775184486015,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1066,
+          "union": 5899,
+          "iou": 0.1807085946770639,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1134,
+          "union": 5831,
+          "iou": 0.19447779111644659,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1164,
+          "union": 5801,
+          "iou": 0.20065505947250475,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:desert:large:001",
+      "maxIoU": 0.19807202619134232,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 871,
+          "union": 5716,
+          "iou": 0.15237928621413577,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1089,
+          "union": 5498,
+          "iou": 0.19807202619134232,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 803,
+          "union": 5784,
+          "iou": 0.13883125864453666,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1045,
+          "union": 5542,
+          "iou": 0.18856008661133164,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 871,
+          "union": 5716,
+          "iou": 0.15237928621413577,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1089,
+          "union": 5498,
+          "iou": 0.19807202619134232,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 803,
+          "union": 5784,
+          "iou": 0.13883125864453666,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1045,
+          "union": 5542,
+          "iou": 0.18856008661133164,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:bathhouse:snow:small:003",
+      "b": "r1:bathhouse:snow:large:001",
+      "maxIoU": 0.18834376028975963,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1074,
+          "union": 6144,
+          "iou": 0.1748046875,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1099,
+          "union": 6119,
+          "iou": 0.17960451054093807,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1144,
+          "union": 6074,
+          "iou": 0.18834376028975963,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1108,
+          "union": 6110,
+          "iou": 0.181342062193126,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1073,
+          "union": 6145,
+          "iou": 0.174613506916192,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1099,
+          "union": 6119,
+          "iou": 0.17960451054093807,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1144,
+          "union": 6074,
+          "iou": 0.18834376028975963,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1108,
+          "union": 6110,
+          "iou": 0.181342062193126,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:temperate:small:001",
+      "maxIoU": 0.013552881570614312,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 107,
+          "union": 7895,
+          "iou": 0.013552881570614312,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 77,
+          "union": 7925,
+          "iou": 0.00971608832807571,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 102,
+          "union": 7900,
+          "iou": 0.012911392405063291,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 77,
+          "union": 7925,
+          "iou": 0.00971608832807571,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 107,
+          "union": 7895,
+          "iou": 0.013552881570614312,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 77,
+          "union": 7925,
+          "iou": 0.00971608832807571,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 102,
+          "union": 7900,
+          "iou": 0.012911392405063291,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 77,
+          "union": 7925,
+          "iou": 0.00971608832807571,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "a3188b8cc3bfcd2c5243119e5e224de7df939165"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:desert:medium:001",
+      "maxIoU": 0.0586232980332829,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 289,
+          "union": 8108,
+          "iou": 0.03564380858411446,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 463,
+          "union": 7934,
+          "iou": 0.05835644063524074,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 388,
+          "union": 8009,
+          "iou": 0.048445498813834434,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 346,
+          "union": 8051,
+          "iou": 0.04297602782263073,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 288,
+          "union": 8109,
+          "iou": 0.03551609322974473,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 465,
+          "union": 7932,
+          "iou": 0.0586232980332829,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 388,
+          "union": 8009,
+          "iou": 0.048445498813834434,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 343,
+          "union": 8054,
+          "iou": 0.04258753414452446,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:snow:small:001",
+      "maxIoU": 0.02863873047359286,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 231,
+          "union": 8066,
+          "iou": 0.02863873047359286,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 223,
+          "union": 8074,
+          "iou": 0.027619519445132523,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 228,
+          "union": 8069,
+          "iou": 0.02825628950303631,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 225,
+          "union": 8072,
+          "iou": 0.027874132804757184,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 231,
+          "union": 8066,
+          "iou": 0.02863873047359286,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 225,
+          "union": 8072,
+          "iou": 0.027874132804757184,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 229,
+          "union": 8068,
+          "iou": 0.028383738225086764,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 223,
+          "union": 8074,
+          "iou": 0.027619519445132523,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:enchanted-forest:medium:001",
+      "maxIoU": 0.07881231671554252,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 598,
+          "union": 8231,
+          "iou": 0.07265216863078605,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 635,
+          "union": 8194,
+          "iou": 0.07749572858188919,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 645,
+          "union": 8184,
+          "iou": 0.07881231671554252,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 634,
+          "union": 8195,
+          "iou": 0.07736424649176327,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 600,
+          "union": 8229,
+          "iou": 0.07291286912139992,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 636,
+          "union": 8193,
+          "iou": 0.07762724276821677,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 643,
+          "union": 8186,
+          "iou": 0.07854874175421452,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 633,
+          "union": 8196,
+          "iou": 0.07723279648609077,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:mountain:large:001",
+      "maxIoU": 0.12176814011676397,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 955,
+          "union": 8460,
+          "iou": 0.11288416075650118,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 987,
+          "union": 8428,
+          "iou": 0.11710963455149502,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1022,
+          "union": 8393,
+          "iou": 0.12176814011676397,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 930,
+          "union": 8485,
+          "iou": 0.10960518562168532,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 959,
+          "union": 8456,
+          "iou": 0.11341059602649006,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 991,
+          "union": 8424,
+          "iou": 0.11764007597340931,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1019,
+          "union": 8396,
+          "iou": 0.12136731777036684,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 926,
+          "union": 8489,
+          "iou": 0.10908234185416421,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:temperate:medium:001",
+      "maxIoU": 0.07691370063383715,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 607,
+          "union": 8228,
+          "iou": 0.07377248420029169,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 631,
+          "union": 8204,
+          "iou": 0.07691370063383715,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 623,
+          "union": 8212,
+          "iou": 0.07586458840720896,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 623,
+          "union": 8212,
+          "iou": 0.07586458840720896,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 607,
+          "union": 8228,
+          "iou": 0.07377248420029169,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 631,
+          "union": 8204,
+          "iou": 0.07691370063383715,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 623,
+          "union": 8212,
+          "iou": 0.07586458840720896,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 623,
+          "union": 8212,
+          "iou": 0.07586458840720896,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:desert:small:001",
+      "maxIoU": 0.023593929345746716,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 185,
+          "union": 7841,
+          "iou": 0.023593929345746716,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 155,
+          "union": 7871,
+          "iou": 0.01969254224367933,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 168,
+          "union": 7858,
+          "iou": 0.021379485874268262,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 156,
+          "union": 7870,
+          "iou": 0.019822109275730623,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 185,
+          "union": 7841,
+          "iou": 0.023593929345746716,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 156,
+          "union": 7870,
+          "iou": 0.019822109275730623,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 168,
+          "union": 7858,
+          "iou": 0.021379485874268262,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 155,
+          "union": 7871,
+          "iou": 0.01969254224367933,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:snow:medium:001",
+      "maxIoU": 0.08056816858772849,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 621,
+          "union": 8660,
+          "iou": 0.07170900692840647,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 594,
+          "union": 8687,
+          "iou": 0.06837803614596523,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 625,
+          "union": 8656,
+          "iou": 0.07220425138632162,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 692,
+          "union": 8589,
+          "iou": 0.08056816858772849,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 622,
+          "union": 8659,
+          "iou": 0.07183277514724563,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 594,
+          "union": 8687,
+          "iou": 0.06837803614596523,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 624,
+          "union": 8657,
+          "iou": 0.07208039736629317,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 687,
+          "union": 8594,
+          "iou": 0.07993949266930417,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:temperate:large:001",
+      "maxIoU": 0.10225934254202805,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 885,
+          "union": 9409,
+          "iou": 0.09405887979594006,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 950,
+          "union": 9344,
+          "iou": 0.1016695205479452,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 885,
+          "union": 9409,
+          "iou": 0.09405887979594006,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 955,
+          "union": 9339,
+          "iou": 0.10225934254202805,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 885,
+          "union": 9409,
+          "iou": 0.09405887979594006,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 951,
+          "union": 9343,
+          "iou": 0.10178743444289842,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 885,
+          "union": 9409,
+          "iou": 0.09405887979594006,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 955,
+          "union": 9339,
+          "iou": 0.10225934254202805,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:desert:large:001",
+      "maxIoU": 0.10435460518988751,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 707,
+          "union": 9209,
+          "iou": 0.07677272233684439,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 937,
+          "union": 8979,
+          "iou": 0.10435460518988751,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 719,
+          "union": 9197,
+          "iou": 0.07817766663042297,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 896,
+          "union": 9020,
+          "iou": 0.09933481152993348,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 707,
+          "union": 9209,
+          "iou": 0.07677272233684439,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 936,
+          "union": 8980,
+          "iou": 0.10423162583518931,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 719,
+          "union": 9197,
+          "iou": 0.07817766663042297,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 897,
+          "union": 9019,
+          "iou": 0.09945670251690875,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:snow:large:001",
+      "maxIoU": 0.10185959047221062,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 975,
+          "union": 9572,
+          "iou": 0.10185959047221062,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 949,
+          "union": 9598,
+          "iou": 0.0988747655761617,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 968,
+          "union": 9579,
+          "iou": 0.10105438981104499,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 960,
+          "union": 9587,
+          "iou": 0.10013560029206217,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 975,
+          "union": 9572,
+          "iou": 0.10185959047221062,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 948,
+          "union": 9599,
+          "iou": 0.09876028752995103,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 967,
+          "union": 9580,
+          "iou": 0.10093945720250522,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 961,
+          "union": 9586,
+          "iou": 0.10025036511579387,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:temperate:small:001",
+      "maxIoU": 0.1146049896049896,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 441,
+          "union": 3848,
+          "iou": 0.1146049896049896,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 427,
+          "union": 3862,
+          "iou": 0.11056447436561367,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 435,
+          "union": 3854,
+          "iou": 0.11286974571873379,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 429,
+          "union": 3860,
+          "iou": 0.11113989637305699,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 440,
+          "union": 3849,
+          "iou": 0.11431540659911665,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 432,
+          "union": 3857,
+          "iou": 0.11200414830178895,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 434,
+          "union": 3855,
+          "iou": 0.1125810635538262,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 427,
+          "union": 3862,
+          "iou": 0.11056447436561367,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:mountain:medium:001",
+      "maxIoU": 0.20783934188240988,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 698,
+          "union": 4294,
+          "iou": 0.1625523986958547,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 859,
+          "union": 4133,
+          "iou": 0.20783934188240988,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 744,
+          "union": 4248,
+          "iou": 0.1751412429378531,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 687,
+          "union": 4305,
+          "iou": 0.15958188153310104,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 698,
+          "union": 4294,
+          "iou": 0.1625523986958547,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 857,
+          "union": 4135,
+          "iou": 0.20725513905683193,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 744,
+          "union": 4248,
+          "iou": 0.1751412429378531,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 688,
+          "union": 4304,
+          "iou": 0.15985130111524162,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:desert:large:001",
+      "maxIoU": 0.23784576697401508,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1095,
+          "union": 4812,
+          "iou": 0.2275561097256858,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 990,
+          "union": 4917,
+          "iou": 0.20134228187919462,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1135,
+          "union": 4772,
+          "iou": 0.23784576697401508,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1067,
+          "union": 4840,
+          "iou": 0.22045454545454546,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1095,
+          "union": 4812,
+          "iou": 0.2275561097256858,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 990,
+          "union": 4917,
+          "iou": 0.20134228187919462,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1134,
+          "union": 4773,
+          "iou": 0.23758642363293525,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1067,
+          "union": 4840,
+          "iou": 0.22045454545454546,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:snow:small:001",
+      "maxIoU": 0.1238716148445336,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 449,
+          "union": 4033,
+          "iou": 0.11133151500123978,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 398,
+          "union": 4084,
+          "iou": 0.09745347698334966,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 493,
+          "union": 3989,
+          "iou": 0.12358987214840812,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 398,
+          "union": 4084,
+          "iou": 0.09745347698334966,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 448,
+          "union": 4034,
+          "iou": 0.11105602379771938,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 399,
+          "union": 4083,
+          "iou": 0.09772226304188097,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 494,
+          "union": 3988,
+          "iou": 0.1238716148445336,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 397,
+          "union": 4085,
+          "iou": 0.09718482252141983,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:enchanted-forest:medium:001",
+      "maxIoU": 0.16054421768707483,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 651,
+          "union": 4467,
+          "iou": 0.14573539288112827,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 693,
+          "union": 4425,
+          "iou": 0.15661016949152542,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 648,
+          "union": 4470,
+          "iou": 0.14496644295302014,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 708,
+          "union": 4410,
+          "iou": 0.16054421768707483,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 651,
+          "union": 4467,
+          "iou": 0.14573539288112827,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 693,
+          "union": 4425,
+          "iou": 0.15661016949152542,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 648,
+          "union": 4470,
+          "iou": 0.14496644295302014,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 708,
+          "union": 4410,
+          "iou": 0.16054421768707483,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:temperate:medium:001",
+      "maxIoU": 0.16973920863309352,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 749,
+          "union": 4454,
+          "iou": 0.16816344858554108,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 738,
+          "union": 4465,
+          "iou": 0.1652855543113102,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 742,
+          "union": 4461,
+          "iou": 0.16633041918852276,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 755,
+          "union": 4448,
+          "iou": 0.16973920863309352,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 749,
+          "union": 4454,
+          "iou": 0.16816344858554108,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 738,
+          "union": 4465,
+          "iou": 0.1652855543113102,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 741,
+          "union": 4462,
+          "iou": 0.1660690273419991,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 752,
+          "union": 4451,
+          "iou": 0.16895079757357898,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:mountain:small:001",
+      "maxIoU": 0.1281205840791333,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 544,
+          "union": 4246,
+          "iou": 0.1281205840791333,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 541,
+          "union": 4249,
+          "iou": 0.12732407625323605,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 542,
+          "union": 4248,
+          "iou": 0.1275894538606403,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 484,
+          "union": 4306,
+          "iou": 0.112401300510915,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 544,
+          "union": 4246,
+          "iou": 0.1281205840791333,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 541,
+          "union": 4249,
+          "iou": 0.12732407625323605,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 542,
+          "union": 4248,
+          "iou": 0.1275894538606403,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 484,
+          "union": 4306,
+          "iou": 0.112401300510915,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:enchanted-forest:large:001",
+      "maxIoU": 0.20669440242057488,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 927,
+          "union": 5454,
+          "iou": 0.16996699669966997,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1093,
+          "union": 5288,
+          "iou": 0.20669440242057488,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 908,
+          "union": 5473,
+          "iou": 0.16590535355380961,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1050,
+          "union": 5331,
+          "iou": 0.19696117051209905,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 927,
+          "union": 5454,
+          "iou": 0.16996699669966997,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1093,
+          "union": 5288,
+          "iou": 0.20669440242057488,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 908,
+          "union": 5473,
+          "iou": 0.16590535355380961,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1050,
+          "union": 5331,
+          "iou": 0.19696117051209905,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "1f18ecec08d88ce76080f0d70ad113a17044f31d"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:temperate:large:001",
+      "maxIoU": 0.2163074039362699,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 908,
+          "union": 5581,
+          "iou": 0.16269485755240995,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1134,
+          "union": 5355,
+          "iou": 0.21176470588235294,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 911,
+          "union": 5578,
+          "iou": 0.1633201864467551,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1114,
+          "union": 5375,
+          "iou": 0.20725581395348838,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 906,
+          "union": 5583,
+          "iou": 0.16227834497581944,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1093,
+          "union": 5396,
+          "iou": 0.2025574499629355,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 911,
+          "union": 5578,
+          "iou": 0.1633201864467551,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1154,
+          "union": 5335,
+          "iou": 0.2163074039362699,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:desert:medium:001",
+      "maxIoU": 0.1718683197947841,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 797,
+          "union": 4685,
+          "iou": 0.17011739594450373,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 741,
+          "union": 4741,
+          "iou": 0.15629614005484074,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 804,
+          "union": 4678,
+          "iou": 0.1718683197947841,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 766,
+          "union": 4716,
+          "iou": 0.16242578456318915,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 798,
+          "union": 4684,
+          "iou": 0.1703672075149445,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 741,
+          "union": 4741,
+          "iou": 0.15629614005484074,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 803,
+          "union": 4679,
+          "iou": 0.1716178670656123,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 767,
+          "union": 4715,
+          "iou": 0.16267232237539767,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:farm-barn:snow:medium:001",
+      "maxIoU": 0.17071147064924289,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 823,
+          "union": 4821,
+          "iou": 0.17071147064924289,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 758,
+          "union": 4886,
+          "iou": 0.15513712648383135,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 800,
+          "union": 4844,
+          "iou": 0.16515276630883569,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 760,
+          "union": 4884,
+          "iou": 0.15561015561015562,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 823,
+          "union": 4821,
+          "iou": 0.17071147064924289,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 758,
+          "union": 4886,
+          "iou": 0.15513712648383135,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 800,
+          "union": 4844,
+          "iou": 0.16515276630883569,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 760,
+          "union": 4884,
+          "iou": 0.15561015561015562,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+    },
+    {
+      "a": "r1:fishing-lodge:snow:small:003",
+      "b": "r1:fishing-lodge:temperate:small:001",
+      "maxIoU": 0.11998952056588945,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 458,
+          "union": 3817,
+          "iou": 0.11998952056588945,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 304,
+          "union": 3971,
+          "iou": 0.07655502392344497,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 447,
+          "union": 3828,
+          "iou": 0.11677115987460815,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 401,
+          "union": 3874,
+          "iou": 0.10351058337635519,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 458,
+          "union": 3817,
+          "iou": 0.11998952056588945,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 304,
+          "union": 3971,
+          "iou": 0.07655502392344497,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 447,
+          "union": 3828,
+          "iou": 0.11677115987460815,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 401,
+          "union": 3874,
+          "iou": 0.10351058337635519,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "d3b2609caf83522b4bcdda39e2785b7e427320ae"
+    },
+    {
+      "a": "r1:fishing-lodge:snow:small:003",
+      "b": "r1:fishing-lodge:desert:medium:001",
+      "maxIoU": 0.18515037593984962,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 718,
+          "union": 4326,
+          "iou": 0.1659731853906611,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 600,
+          "union": 4444,
+          "iou": 0.135013501350135,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 693,
+          "union": 4351,
+          "iou": 0.1592737301769708,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 788,
+          "union": 4256,
+          "iou": 0.18515037593984962,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 716,
+          "union": 4328,
+          "iou": 0.16543438077634012,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 598,
+          "union": 4446,
+          "iou": 0.13450292397660818,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 693,
+          "union": 4351,
+          "iou": 0.1592737301769708,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 788,
+          "union": 4256,
+          "iou": 0.18515037593984962,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+    },
+    {
+      "a": "r1:bathhouse:desert:medium:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "maxIoU": 0.2508781869688385,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2064,
+          "union": 8975,
+          "iou": 0.22997214484679665,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1621,
+          "union": 9418,
+          "iou": 0.1721172223401996,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2214,
+          "union": 8825,
+          "iou": 0.2508781869688385,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1721,
+          "union": 9318,
+          "iou": 0.18469628675681476,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2061,
+          "union": 8978,
+          "iou": 0.2295611494764981,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1621,
+          "union": 9418,
+          "iou": 0.1721172223401996,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2213,
+          "union": 8826,
+          "iou": 0.2507364604577385,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1732,
+          "union": 9307,
+          "iou": 0.18609648651552596,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:bathhouse:snow:small:003",
+      "maxIoU": 0.4221165279429251,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2061,
+          "union": 5115,
+          "iou": 0.4029325513196481,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1791,
+          "union": 5385,
+          "iou": 0.3325905292479109,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2121,
+          "union": 5055,
+          "iou": 0.4195845697329377,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1842,
+          "union": 5334,
+          "iou": 0.34533183352080987,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2044,
+          "union": 5132,
+          "iou": 0.39828526890101323,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1803,
+          "union": 5373,
+          "iou": 0.33556672250139585,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2130,
+          "union": 5046,
+          "iou": 0.4221165279429251,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1840,
+          "union": 5336,
+          "iou": 0.3448275862068966,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:farm-barn:enchanted-forest:small:002",
+      "b": "r1:bathhouse:desert:medium:003",
+      "maxIoU": 0.25597800095648016,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1858,
+          "union": 8647,
+          "iou": 0.21487221001503412,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1924,
+          "union": 8581,
+          "iou": 0.22421629180748165,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2141,
+          "union": 8364,
+          "iou": 0.25597800095648016,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1569,
+          "union": 8936,
+          "iou": 0.17558191584601612,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1588,
+          "union": 8917,
+          "iou": 0.1780868004934395,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 2087,
+          "union": 8418,
+          "iou": 0.24792112140650985,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1718,
+          "union": 8787,
+          "iou": 0.1955161033344714,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1543,
+          "union": 8962,
+          "iou": 0.17217139031466192,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:fishing-lodge:snow:small:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "maxIoU": 0.37088583787850293,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1900,
+          "union": 5389,
+          "iou": 0.3525700501020598,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1517,
+          "union": 5772,
+          "iou": 0.26282051282051283,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1966,
+          "union": 5323,
+          "iou": 0.369340597407477,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1602,
+          "union": 5687,
+          "iou": 0.28169509407420434,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1887,
+          "union": 5402,
+          "iou": 0.3493150684931507,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1513,
+          "union": 5776,
+          "iou": 0.26194598337950137,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1972,
+          "union": 5317,
+          "iou": 0.37088583787850293,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1601,
+          "union": 5688,
+          "iou": 0.28146976090014064,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:fishing-lodge:snow:small:003",
+      "b": "r1:bathhouse:desert:medium:003",
+      "maxIoU": 0.24361677207776997,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2034,
+          "union": 8584,
+          "iou": 0.2369524697110904,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1925,
+          "union": 8693,
+          "iou": 0.2214425399746923,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2080,
+          "union": 8538,
+          "iou": 0.24361677207776997,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1598,
+          "union": 9020,
+          "iou": 0.17716186252771618,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1615,
+          "union": 9003,
+          "iou": 0.17938464956125735,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 2062,
+          "union": 8556,
+          "iou": 0.24100046750818138,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1675,
+          "union": 8943,
+          "iou": 0.18729732751872974,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1662,
+          "union": 8956,
+          "iou": 0.18557391692719966,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:fishing-lodge:snow:small:003",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "maxIoU": 0.4865757042253521,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2211,
+          "union": 4544,
+          "iou": 0.4865757042253521,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1537,
+          "union": 5218,
+          "iou": 0.29455730164814103,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1991,
+          "union": 4764,
+          "iou": 0.4179261125104954,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1347,
+          "union": 5408,
+          "iou": 0.24907544378698224,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1638,
+          "union": 5117,
+          "iou": 0.320109439124487,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1943,
+          "union": 4812,
+          "iou": 0.4037822111388196,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1679,
+          "union": 5076,
+          "iou": 0.33077226162332546,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1814,
+          "union": 4941,
+          "iou": 0.36713215948188627,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:harbor-office:snow:small:003",
+      "b": "r1:bathhouse:snow:small:003",
+      "maxIoU": 0.42065491183879095,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2139,
+          "union": 5193,
+          "iou": 0.4119006354708261,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1714,
+          "union": 5618,
+          "iou": 0.30509077963688147,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2052,
+          "union": 5280,
+          "iou": 0.3886363636363636,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1786,
+          "union": 5546,
+          "iou": 0.3220338983050847,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2171,
+          "union": 5161,
+          "iou": 0.42065491183879095,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1728,
+          "union": 5604,
+          "iou": 0.3083511777301927,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2047,
+          "union": 5285,
+          "iou": 0.3873226111636708,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1795,
+          "union": 5537,
+          "iou": 0.32418277045331406,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:harbor-office:snow:small:003",
+      "b": "r1:bathhouse:desert:medium:003",
+      "maxIoU": 0.30745646308560215,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2376,
+          "union": 8285,
+          "iou": 0.2867833433916717,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 2280,
+          "union": 8381,
+          "iou": 0.27204390884142704,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2507,
+          "union": 8154,
+          "iou": 0.30745646308560215,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 2231,
+          "union": 8430,
+          "iou": 0.26465005931198105,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2356,
+          "union": 8305,
+          "iou": 0.28368452739313665,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 2337,
+          "union": 8324,
+          "iou": 0.28075444497837576,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2156,
+          "union": 8505,
+          "iou": 0.25349794238683127,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1897,
+          "union": 8764,
+          "iou": 0.21645367412140576,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:harbor-office:snow:small:003",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "maxIoU": 0.6309980806142035,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2110,
+          "union": 4688,
+          "iou": 0.4500853242320819,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1680,
+          "union": 5118,
+          "iou": 0.32825322391559203,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1849,
+          "union": 4949,
+          "iou": 0.3736108304708022,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1806,
+          "union": 4992,
+          "iou": 0.36177884615384615,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2630,
+          "union": 4168,
+          "iou": 0.6309980806142035,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1383,
+          "union": 5415,
+          "iou": 0.2554016620498615,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2072,
+          "union": 4726,
+          "iou": 0.4384257300042319,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1437,
+          "union": 5361,
+          "iou": 0.268047006155568,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:harbor-office:snow:small:003",
+      "b": "r1:fishing-lodge:snow:small:003",
+      "maxIoU": 0.5179002855260268,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 1541,
+          "union": 5370,
+          "iou": 0.28696461824953445,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1899,
+          "union": 5012,
+          "iou": 0.37889066241021546,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 1486,
+          "union": 5425,
+          "iou": 0.2739170506912442,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1666,
+          "union": 5245,
+          "iou": 0.3176358436606292,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1974,
+          "union": 4937,
+          "iou": 0.3998379582742556,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1134,
+          "union": 5777,
+          "iou": 0.19629565518435174,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2358,
+          "union": 4553,
+          "iou": 0.5179002855260268,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1260,
+          "union": 5651,
+          "iou": 0.22296938594938948,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:greenhouse:enchanted-forest:small:002",
+      "b": "r1:bathhouse:snow:small:003",
+      "maxIoU": 0.5096657269432139,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2381,
+          "union": 5116,
+          "iou": 0.4654026583268178,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1834,
+          "union": 5663,
+          "iou": 0.3238566131025958,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2531,
+          "union": 4966,
+          "iou": 0.5096657269432139,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1882,
+          "union": 5615,
+          "iou": 0.33517364203027605,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2381,
+          "union": 5116,
+          "iou": 0.4654026583268178,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1835,
+          "union": 5662,
+          "iou": 0.3240904274108089,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2521,
+          "union": 4976,
+          "iou": 0.5066318327974276,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1888,
+          "union": 5609,
+          "iou": 0.3366018898199323,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:greenhouse:enchanted-forest:small:002",
+      "b": "r1:bathhouse:desert:medium:003",
+      "maxIoU": 0.28544288767513654,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2066,
+          "union": 8760,
+          "iou": 0.2358447488584475,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 2328,
+          "union": 8498,
+          "iou": 0.2739468110143563,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2404,
+          "union": 8422,
+          "iou": 0.28544288767513654,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1883,
+          "union": 8943,
+          "iou": 0.21055574192105558,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1930,
+          "union": 8896,
+          "iou": 0.21695143884892087,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 2235,
+          "union": 8591,
+          "iou": 0.2601559771854266,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 1924,
+          "union": 8902,
+          "iou": 0.21613120647045608,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1971,
+          "union": 8855,
+          "iou": 0.22258610954263128,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:greenhouse:enchanted-forest:small:002",
+      "b": "r1:farm-barn:enchanted-forest:small:002",
+      "maxIoU": 0.5703653585926928,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2529,
+          "union": 4434,
+          "iou": 0.5703653585926928,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1842,
+          "union": 5121,
+          "iou": 0.3596953719976567,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2112,
+          "union": 4851,
+          "iou": 0.43537414965986393,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1694,
+          "union": 5269,
+          "iou": 0.32150313152400833,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2054,
+          "union": 4909,
+          "iou": 0.4184151558362192,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 2115,
+          "union": 4848,
+          "iou": 0.43626237623762376,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2166,
+          "union": 4797,
+          "iou": 0.4515322076297686,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1691,
+          "union": 5272,
+          "iou": 0.32075113808801214,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:greenhouse:enchanted-forest:small:002",
+      "b": "r1:fishing-lodge:snow:small:003",
+      "maxIoU": 0.46410097248086074,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2243,
+          "union": 4833,
+          "iou": 0.46410097248086074,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1530,
+          "union": 5546,
+          "iou": 0.27587450414713305,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2053,
+          "union": 5023,
+          "iou": 0.4087198885128409,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1440,
+          "union": 5636,
+          "iou": 0.255500354861604,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 1735,
+          "union": 5341,
+          "iou": 0.3248455345440929,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1715,
+          "union": 5361,
+          "iou": 0.3199030031710502,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2020,
+          "union": 5056,
+          "iou": 0.3995253164556962,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1806,
+          "union": 5270,
+          "iou": 0.3426944971537002,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    },
+    {
+      "a": "r1:greenhouse:enchanted-forest:small:002",
+      "b": "r1:harbor-office:snow:small:003",
+      "maxIoU": 0.5260450160771705,
+      "exactClone": false,
+      "transforms": [
+        {
+          "mirror": false,
+          "turn": 0,
+          "common": 2124,
+          "union": 4995,
+          "iou": 0.4252252252252252,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 1,
+          "common": 1953,
+          "union": 5166,
+          "iou": 0.3780487804878049,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 2,
+          "common": 2287,
+          "union": 4832,
+          "iou": 0.4733029801324503,
+          "exact": false
+        },
+        {
+          "mirror": false,
+          "turn": 3,
+          "common": 1826,
+          "union": 5293,
+          "iou": 0.34498394105422253,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 0,
+          "common": 2454,
+          "union": 4665,
+          "iou": 0.5260450160771705,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 1,
+          "common": 1803,
+          "union": 5316,
+          "iou": 0.3391647855530474,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 2,
+          "common": 2344,
+          "union": 4775,
+          "iou": 0.49089005235602096,
+          "exact": false
+        },
+        {
+          "mirror": true,
+          "turn": 3,
+          "common": 1596,
+          "union": 5523,
+          "iou": 0.2889733840304182,
+          "exact": false
+        }
+      ],
+      "sourceBlob": "owned session sources"
+    }
+  ]
+}

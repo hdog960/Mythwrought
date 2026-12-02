@@ -1,0 +1,79 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "controllerCommit": "f64594d02f2b81e7f4e641a7d128db69e31a7adf",
+  "ledgerBlob": "2762eb195afe00abbddc4e7b36ada2455851eb21",
+  "bindingBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5",
+  "repairBlob": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+  "sourceBlobs": {
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/building-pool/builder-c-bastions/session18-commerce.mjs": "eae3e705dd51663e2497eb9e6578f0df9899d425",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session22-commerce.mjs": "c4fb20476db8e7d91c878cf273957fbf5cbf5777",
+    "src/building-pool/builder-c-bastions/session23-commerce.mjs": "4334dfeb10dd24531a05535238b79aee6c645cab",
+    "src/building-pool/builder-c-bastions/session26-commerce.mjs": "ec4a8ee247029ee03eeabddfad7088a954fc97fd",
+    "src/building-pool/builder-c-bastions/session27-commerce.mjs": "d8bee817501f690b3e5a442846f539bf7f00fd9a",
+    "src/building-pool/builder-5/session17-lineage-door-controller.mjs": "826f865c08a5274ba54b19f054c4ab12e84b2567"
+  },
+  "scope": "Actual isolated static endpoint controller, exact effective geometry, new transition/persistence tests; no continuous hinge/live mount. Execution completed in preceding connector call; evidence committed separately due to per-call ceiling.",
+  "results": [
+    {
+      "id": "r2:butcher:mountain:small:03",
+      "version": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+      "cells": 4705,
+      "pairs": 5,
+      "boxes": 120,
+      "staticBindingParity": true,
+      "assertions": 51,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:jeweler:enchanted-forest:small:04",
+      "version": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+      "cells": 6044,
+      "pairs": 7,
+      "boxes": 168,
+      "staticBindingParity": true,
+      "assertions": 67,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:butcher:temperate:large:01",
+      "version": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+      "cells": 16900,
+      "pairs": 9,
+      "boxes": 216,
+      "staticBindingParity": true,
+      "assertions": 83,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:tailor:enchanted-forest:large:02",
+      "version": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+      "cells": 14593,
+      "pairs": 9,
+      "boxes": 216,
+      "staticBindingParity": true,
+      "assertions": 83,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:theater:mountain:small:03",
+      "version": "0ec477ad077dec27c64ce07e0e389afe3ab7013f",
+      "cells": 3865,
+      "pairs": 5,
+      "boxes": 120,
+      "staticBindingParity": true,
+      "assertions": 51,
+      "allAccepted": true
+    }
+  ]
+}

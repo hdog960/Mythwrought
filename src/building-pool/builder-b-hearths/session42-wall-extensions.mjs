@@ -1,0 +1,18 @@
+// HB6 S42 fixed, audited alternate wall extensions; no floor or original cell changes.
+import {getHearthsSession42BearingSuccessors} from './session42-bearing.mjs';
+import {auditHearthsServiceBearing} from './session24-bearing.mjs';
+import {pack4BuilderPlacement} from '../../block-packs/pack-4/builder-handoff.mjs';
+const plans={"r1:lighthouse:snow:medium:003":[[25,31,6,10],[46,31,6,10],[50,20,6,10],[51,20,6,10],[3,23,6,24]],"r1:stable:mountain:medium:001":[[25,4,6,11],[37,8,6,11],[37,40,6,11],[38,23,6,14]],"r1:harbor-office:snow:medium:003":[[29,45,6,9],[5,21,6,10],[42,31,6,10],[32,8,6,13],[43,10,6,15],[49,10,6,15],[43,32,6,7],[29,34,6,9]],"r1:stable:mountain:medium:005":[[36,23,6,8],[37,34,6,10],[37,48,6,10],[45,48,6,10],[5,24,6,11],[24,24,6,11],[31,33,6,11],[39,24,6,11]],"r1:lighthouse:enchanted-forest:medium:002":[[11,20,6,8],[11,34,6,8],[19,34,6,8],[25,5,6,9],[25,12,6,9],[30,50,6,10],[34,18,5,9],[37,51,6,10]],"r1:farm-barn:snow:large:002":[[56,34,6,11],[11,20,6,11],[20,11,5,10],[26,11,5,10],[29,34,6,11],[33,20,6,11],[33,34,6,11],[34,34,6,11]],"r1:lighthouse:desert:large:003":[[11,19,6,7],[22,39,6,7],[41,44,6,8],[9,34,5,8],[24,10,6,11],[24,44,6,11],[40,10,6,11],[40,44,6,11]],"r1:farm-barn:mountain:large:004":[[22,57,6,8],[22,63,6,8],[25,66,6,8],[29,57,6,8],[31,66,6,8],[37,66,6,8],[43,66,6,8],[48,57,6,8]],"r1:stable:enchanted-forest:large:001":[[30,3,6,7],[37,3,6,7],[5,28,6,8],[5,35,6,8],[5,41,6,8],[6,46,6,8],[11,28,6,8],[12,46,6,8]]};
+const key=p=>p.join(','),solid=p=>p?.occupancy?.kind==='full-cell'&&['foundation','wall','partition','support'].includes(p.role),score=a=>a.unreachable.length+a.beyond5.length,shift=(a,p)=>a.map((v,i)=>v+p[i%3]),overlap=(a,b)=>[0,1,2].every(i=>Math.min(a[i+3],b[i+3])-Math.max(a[i],b[i])>1e-7);
+export function getHearthsSession42WallSuccessors(){return getHearthsSession42BearingSuccessors().map(s=>{
+ const b=s.effective,map=new Map(b.placements.map(p=>[key(p.at),p])),walk=new Set(b.walkable.map(key)),protectedPortal=new Set(b.portals.flatMap(p=>{const [x,y,z]=p.at;return [p.at,[x-1,y,z],[x+1,y,z],[x,y,z-1],[x,y,z+1]]}).map(key)),added=[],extensions=[];
+ const fixtures=b.placements.filter(p=>p.asset.startsWith('pack4:')).flatMap(p=>{const q=pack4BuilderPlacement(p);return [...q.physical.collision,...q.physical.visible.map(x=>x.bounds)].map(bb=>shift(bb,p.at));});
+ let effective=b,after=s.after;
+ for(const [x,z,start,top] of plans[b.id]){
+  if(walk.has(key([x,1,z]))||protectedPortal.has(key([x,1,z]))||map.get(key([x,0,z]))?.role!=='foundation'||!map.get(key([x,top+1,z]))?.roofBacking)throw Error('Unsafe alternate site');
+  for(let y=1;y<start;y++)if(!solid(map.get(key([x,y,z]))))throw Error('Ungrounded alternate site');
+  const cells=[];for(let y=start;y<=top;y++){const at=[x,y,z],bb=[...at,...at.map(v=>v+1)];if(map.has(key(at))||!solid(map.get(key([x,y-1,z])))||fixtures.some(f=>overlap(bb,f)))throw Error('Unsafe alternate cell');const p={at,role:'support',asset:'live:wood',orientation:'none',occupancy:{kind:'full-cell',bounds:[0,0,0,1,1,1]},groundedPost:true,bearingSuccessor:'HB6-S42-wall-extension'};map.set(key(at),p);cells.push(p);added.push(p);}
+  effective={...effective,placements:[...effective.placements,...cells]};const result=auditHearthsServiceBearing(effective);if(score(result)>=score(after)||result.unreachable.length>after.unreachable.length||result.groundedPosts!==result.postCells)throw Error('Non-improving alternate');after=result;extensions.push({at:[x,top+1,z],cells:cells.length});
+ }
+ return {id:b.id,original:s.original,standard:b,effective,before:s.before,standardAudit:s.after,after,piers:s.piers,extensions,quotaDelta:0};
+});}

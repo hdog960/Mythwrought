@@ -1,0 +1,32 @@
+{
+  "parent": "6790910b95f90df7e3b3a904c3a7a73f37b2cd20",
+  "scope": "S33 actual Pack3 cover support contacts and physical box producer; no final load or live gate",
+  "execution": "Actual GitHub source transformed V8; native ESM not run",
+  "assertions": 3519,
+  "results": [
+    {
+      "id": "r2:general-store:enchanted-forest:small:04",
+      "contacts": 900,
+      "boxes": 8100
+    },
+    {
+      "id": "r2:pet-shop:desert:small:02",
+      "contacts": 859,
+      "boxes": 7731
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session33-commerce.mjs",
+    "src/builder-assets/pack3.mjs",
+    "src/voxel-shape-interactions.mjs",
+    "src/block-packs/pack-3/catalog.mjs",
+    "src/block-packs/pack-3/manifest.mjs",
+    "src/block-packs/pack-3/roofing-materials.mjs",
+    "src/block-packs/pack-3/roof-geometry.mjs",
+    "src/block-packs/pack-3/fortified-pieces.mjs",
+    "src/block-packs/pack-3/ornamental-pieces.mjs",
+    "src/block-packs/pack-3/monumental-pieces.mjs",
+    "tests/builder-c-bastions-session34-pack3.test.mjs"
+  ]
+}

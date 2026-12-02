@@ -1,0 +1,90 @@
+{
+  "session": 3,
+  "head": "1141263f4cc39bf75240b02fd7722bed90a19ef8",
+  "scope": "Honeybough exact S48 effective volume vs S21/S22 originals overlaid with exact S23/S24 direct support successors; original/effective identity counts independently matched S49 earlier-cohort record (which compared S42/S43, not Honeybough).",
+  "pins": {
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session46-commerce.mjs": "f47b5765e4a74eff16ff2c4ad2db222b0ed8c876",
+    "src/building-pool/builder-a/session48-support-successors.mjs": "16237e29361fd0b26b8a81471b081c5a22709ece",
+    "src/building-pool/builder-a/session21-commerce.mjs": "b288ca0aa62c1edd8747a445decb1b7a83242c6d",
+    "src/building-pool/builder-a/session22-commerce.mjs": "8f468a5e6497b20429d60eb7696aa1d492627d60",
+    "src/building-pool/builder-a/session23-support-successors.mjs": "270b9d6b7bb64f0e73c56a144d407ac26bd68f71",
+    "src/building-pool/builder-a/session24-support-successors.mjs": "8142d2c92352081631fbd8906d8bb989d346db90"
+  },
+  "earlierCohort": "e35cb37492ca0079f069d8f8654071c48fed681a",
+  "execution": "actual frozen functions adapted to V8, unrelated unused predecessor exports omitted",
+  "pairs": [
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:market-square:enchanted-forest:large:04",
+      "bCells": 10671,
+      "scores": [
+        0.3115708677047951,
+        0.2113754889178618,
+        0.28676534233532414,
+        0.20523734241355548,
+        0.30603997364375135,
+        0.21157294213528932,
+        0.29370811939778957,
+        0.22002462043496102
+      ],
+      "max": 0.3115708677047951
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bookshop:temperate:large:03",
+      "bCells": 10768,
+      "scores": [
+        0.24158168574401664,
+        0.1873183935039605,
+        0.22340251004839637,
+        0.1774295413278598,
+        0.2466148445336008,
+        0.27955559368565547,
+        0.1958866214970132,
+        0.25511234536733146
+      ],
+      "max": 0.27955559368565547
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:butcher:mountain:large:03",
+      "bCells": 10330,
+      "scores": [
+        0.27637121639814133,
+        0.20169269768582876,
+        0.28665236615155626,
+        0.14625014625014626,
+        0.3015233371711983,
+        0.26255423342927103,
+        0.2602263956779007,
+        0.27576178487715947
+      ],
+      "max": 0.3015233371711983
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:general-store:temperate:large:03",
+      "bCells": 10070,
+      "scores": [
+        0.28336050046257544,
+        0.23814178850731044,
+        0.21759665621734586,
+        0.17109547738693467,
+        0.2671712558179999,
+        0.24795441888360537,
+        0.21520941097947605,
+        0.21353884607373463
+      ],
+      "max": 0.28336050046257544
+    }
+  ],
+  "max": 0.3115708677047951,
+  "threshold": 0.85
+}

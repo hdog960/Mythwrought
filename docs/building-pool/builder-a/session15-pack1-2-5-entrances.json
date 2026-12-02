@@ -1,0 +1,392 @@
+{
+  "source": "eec1c8851ade6d3bbdad0d957afed5e23ff97378",
+  "modules": 11,
+  "assertions": 23757,
+  "results": [
+    {
+      "deck": {
+        "id": "r2:tailor:enchanted-forest:large:04",
+        "oakCells": 7346,
+        "actualBoxes": 7346,
+        "floorContacts": 2662,
+        "wallContacts": 1964,
+        "deckWallContacts": 531,
+        "deckSpanCells": 2131,
+        "windowOrDoorLintelSpan": 58
+      },
+      "fixture": {
+        "id": "r2:tailor:enchanted-forest:large:04",
+        "pack2Cells": 4684,
+        "pack2Boxes": 4684,
+        "floors": 2662,
+        "walls": 2022,
+        "pack5Requested": 5,
+        "pack5Placed": 5,
+        "choices": [
+          {
+            "at": [
+              18,
+              2,
+              11
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                18,
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "at": [
+              36,
+              2,
+              12
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                36,
+                2,
+                12
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              16
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                16
+              ]
+            ]
+          },
+          {
+            "at": [
+              72,
+              2,
+              24
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                72,
+                2,
+                24
+              ]
+            ]
+          },
+          {
+            "at": [
+              17,
+              2,
+              35
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                17,
+                2,
+                35
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "door": {
+        "id": "r2:tailor:enchanted-forest:large:04",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          -1,
+          0
+        ],
+        "center": [
+          5.5,
+          2,
+          16
+        ],
+        "sweep": [
+          3.7199999999999998,
+          2,
+          15.72,
+          7.28,
+          3.7800000000000002,
+          16.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              5,
+              2,
+              15
+            ],
+            "symbol": "pack2:020",
+            "rotation": 1
+          },
+          {
+            "at": [
+              5,
+              3,
+              15
+            ],
+            "symbol": "pack2:020",
+            "rotation": 1
+          },
+          {
+            "at": [
+              5,
+              2,
+              16
+            ],
+            "symbol": "pack2:020",
+            "rotation": 3
+          },
+          {
+            "at": [
+              5,
+              3,
+              16
+            ],
+            "symbol": "pack2:020",
+            "rotation": 3
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.11999999999999922,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.11999999999999922,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      }
+    },
+    {
+      "deck": {
+        "id": "r2:bookshop:desert:medium:03",
+        "oakCells": 4001,
+        "actualBoxes": 4001,
+        "floorContacts": 1342,
+        "wallContacts": 1278,
+        "deckWallContacts": 347,
+        "deckSpanCells": 995,
+        "windowOrDoorLintelSpan": 39
+      },
+      "fixture": {
+        "id": "r2:bookshop:desert:medium:03",
+        "pack2Cells": 2659,
+        "pack2Boxes": 2659,
+        "floors": 1342,
+        "walls": 1317,
+        "pack5Requested": 4,
+        "pack5Placed": 4,
+        "choices": [
+          {
+            "at": [
+              16,
+              2,
+              9
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                16,
+                2,
+                9
+              ]
+            ]
+          },
+          {
+            "at": [
+              41,
+              2,
+              12
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                41,
+                2,
+                12
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              13
+            ],
+            "ref": "pack5:086",
+            "variant": "ledger-service",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                13
+              ]
+            ]
+          },
+          {
+            "at": [
+              10,
+              2,
+              21
+            ],
+            "ref": "pack5:087",
+            "variant": "curio-arcade",
+            "rotation": 0,
+            "orientationStatus": "provisional north",
+            "cells": [
+              [
+                10,
+                2,
+                21
+              ]
+            ]
+          }
+        ],
+        "unresolved": [],
+        "pack2Assets": [
+          "pack2:013"
+        ]
+      },
+      "door": {
+        "id": "r2:bookshop:desert:medium:03",
+        "body": {
+          "radius": 0.28,
+          "height": 1.78
+        },
+        "normal": [
+          -1,
+          0
+        ],
+        "center": [
+          5.5,
+          2,
+          14
+        ],
+        "sweep": [
+          3.7199999999999998,
+          2,
+          13.72,
+          7.28,
+          3.7800000000000002,
+          14.28
+        ],
+        "leaves": [
+          {
+            "at": [
+              5,
+              2,
+              13
+            ],
+            "symbol": "pack2:020",
+            "rotation": 1
+          },
+          {
+            "at": [
+              5,
+              3,
+              13
+            ],
+            "symbol": "pack2:020",
+            "rotation": 1
+          },
+          {
+            "at": [
+              5,
+              2,
+              14
+            ],
+            "symbol": "pack2:020",
+            "rotation": 3
+          },
+          {
+            "at": [
+              5,
+              3,
+              14
+            ],
+            "symbol": "pack2:020",
+            "rotation": 3
+          }
+        ],
+        "openClear": true,
+        "closedBlocks": true,
+        "largestClosedProjectedGap": 0.120000000000001,
+        "closedBoxes": 12,
+        "openBoxes": 12,
+        "allVariants": [
+          {
+            "openClear": false,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.14000000000000057,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          },
+          {
+            "openClear": true,
+            "closedBlocks": true,
+            "largestClosedProjectedGap": 0.120000000000001,
+            "closedBoxes": 12,
+            "openBoxes": 12
+          }
+        ],
+        "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+      }
+    }
+  ],
+  "limitations": "Transformed V8 actual producer closure; static separate assemblies, not native ESM or runtime synchronized doors; structural capacity and visual acceptance pending."
+}

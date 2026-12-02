@@ -1,0 +1,139 @@
+{
+  "base": "2624d319b877c44a39c86dc62c4f522f5c39ca15",
+  "delta": {
+    "base": "2624d319b877c44a39c86dc62c4f522f5c39ca15",
+    "refs": [
+      "d2b2ea5c14a15e0563f31ff91d8f9edc93facb0d",
+      "4866aa5d696a70058a1a09d1b6ac8e1e90b0cbae",
+      "e1ab3b82c726d3d327f664178f20da81a0d45b75",
+      "2624d319b877c44a39c86dc62c4f522f5c39ca15",
+      "e84a1871b2b33a4b115369215b7653041b73369d",
+      "f178ef58584db354ffaa50c8621b3b0a4f24379d",
+      "35bf12a9d779b00577cbcc7a9977014dc894655c",
+      "bfc18548986cd7d9399514cd5ff62e1eedaf1ed4"
+    ],
+    "delta": [
+      {
+        "i": 1,
+        "head": "d2b2ea5c14a15e0563f31ff91d8f9edc93facb0d",
+        "files": [
+          {
+            "name": "session16-backing-physical.mjs",
+            "sha": "1ee5166b5ea59929827d6436e488bea47babcade"
+          }
+        ]
+      },
+      {
+        "i": 2,
+        "head": "4866aa5d696a70058a1a09d1b6ac8e1e90b0cbae",
+        "files": []
+      },
+      {
+        "i": 3,
+        "head": "e1ab3b82c726d3d327f664178f20da81a0d45b75",
+        "files": []
+      },
+      {
+        "i": 5,
+        "head": "e84a1871b2b33a4b115369215b7653041b73369d",
+        "files": [
+          {
+            "name": "session15-granitehook-bearing.mjs",
+            "sha": "ca76840f6b22b92a32beee4dd4e9b4252ff4d6cf"
+          }
+        ]
+      },
+      {
+        "i": 6,
+        "head": "f178ef58584db354ffaa50c8621b3b0a4f24379d",
+        "files": [
+          {
+            "name": "session16-harbor-offices.mjs",
+            "sha": "89d14d58383e4223e7316e2630a80802053d1f1f"
+          }
+        ]
+      },
+      {
+        "i": 7,
+        "head": "35bf12a9d779b00577cbcc7a9977014dc894655c",
+        "files": [
+          {
+            "name": "session17-stargrove-producer.mjs",
+            "sha": "3c224b191ff6be0e3863e066c44106a7749c1397"
+          }
+        ]
+      },
+      {
+        "i": 8,
+        "head": "bfc18548986cd7d9399514cd5ff62e1eedaf1ed4",
+        "files": [
+          {
+            "name": "session16-edge-panels.mjs",
+            "sha": "78a45e5b61b8c34124ec12c0165e1ad64cfb3b82"
+          },
+          {
+            "name": "session16-institution-effective-overlay.mjs",
+            "sha": "54ef8c094258fcd9347b5614147b8fd75ece057d"
+          }
+        ]
+      }
+    ]
+  },
+  "screen": [
+    {
+      "p": "src/building-pool/builder-1/session16-backing-physical.mjs",
+      "blob": "1ee5166b5ea59929827d6436e488bea47babcade",
+      "tuples": [],
+      "ids": [],
+      "header": "// S16 incremental actual producer qualification for the S15 same-ID candidates.\n// Reuse actual producer boxes, not expanded placeholder envelopes.\nimport {joineryShape} from '../../block-packs/pack-2/joinery.mjs';\nimport {pack2Shape} from '../../block-packs/pack-2/definitions.mjs';\nimport {pack3RoofById} from '../../block-packs/pack-3/roofing-mat"
+    },
+    {
+      "p": "src/building-pool/builder-5/session15-granitehook-bearing.mjs",
+      "blob": "ca76840f6b22b92a32beee4dd4e9b4252ff4d6cf",
+      "tuples": [],
+      "ids": [
+        "r2:butcher:mountain:large:01"
+      ],
+      "header": "// Builder5 S15 isolated inherited repair, adapted from retained C S45 source 433cc8f0884cf50e11372e832bf1cd23e61c8525.\nimport {getBuilderCSession06Commerce} from '../builder-c-bastions/session6-commerce.mjs';\nimport {auditS16RoofPaths} from '../builder-c-bastions/session17-roof-support.mjs';\nimport {pack4BuilderPlacement} from '../../block-packs/p"
+    },
+    {
+      "p": "src/building-pool/builder-6/session16-harbor-offices.mjs",
+      "blob": "89d14d58383e4223e7316e2630a80802053d1f1f",
+      "tuples": [
+        "harbor-office:temperate:small:3",
+        "harbor-office:snow:large:3"
+      ],
+      "ids": [],
+      "header": "// Builder 6 S16 independently coordinate-authored provisional harbor offices, reservation7334289267. S15 source compiler preserved; no runtime.\nconst SPECS=[\n  {\n    \"category\": \"harbor-office\",\n    \"biome\": \"temperate\",\n    \"size\": \"small\",\n    \"index\": 3,\n    \"title\": \"Alderwake Offset Quay Office\",\n    \"width\": 47,\n    \"height\": 12,\n    \"depth\""
+    },
+    {
+      "p": "src/building-pool/builder-7/session17-stargrove-producer.mjs",
+      "blob": "3c224b191ff6be0e3863e066c44106a7749c1397",
+      "tuples": [],
+      "ids": [
+        "r4:arcane-academy:enchanted-forest:large:03"
+      ],
+      "header": "// Builder 7 isolated seating producer. Never registers blocks or installs runtime attachments.\nconst ID=\"r4:arcane-academy:enchanted-forest:large:03\",SCHEMA=\"builder7.stargrove-seating.v1\",key=a=>a.join(\",\"),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),turn={north:0,east:1,south:2,west:3};\nconst faces=[[0,1,[1,0,0],[1,2]],[0,0,[-1,0,0],[2,1]],["
+    },
+    {
+      "p": "src/building-pool/builder-8/session16-edge-panels.mjs",
+      "blob": "78a45e5b61b8c34124ec12c0165e1ad64cfb3b82",
+      "tuples": [],
+      "ids": [],
+      "header": "// S16 isolated edge-plane panel prototype, not an existing Pack asset or native registration.\nconst key=p=>p.join(','),over=(a,b)=>[0,1,2].every(i=>Math.min(a[i+3],b[i+3])-Math.max(a[i],b[i])>1e-8);\nconst cube=([x,y,z])=>[x,y,z,x+1,y+1,z+1];\nfunction mesh(b){const [x,y,z,X,Y,Z]=b;return {vertices:[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[x,y,Z],[X,y,Z],[X"
+    },
+    {
+      "p": "src/building-pool/builder-8/session16-institution-effective-overlay.mjs",
+      "blob": "54ef8c094258fcd9347b5614147b8fd75ece057d",
+      "tuples": [],
+      "ids": [],
+      "header": "// B8 S16 isolated complete source-coordinate window overlay composition (not native asset registration).\nconst key=p=>p.join(','),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),shift=(b,p)=>b.map((v,i)=>v+p[i%3]);\nexport function composeS16Institution(bp,base,cor,p,validate){if(bp.id!==base.id||cor&&cor.id!==bp.id)throw Error('identity mismatch')"
+    }
+  ],
+  "targets": [
+    "butcher:temperate:small:2",
+    "bookshop:enchanted-forest:small:3"
+  ],
+  "canonicalLedger": "ddd05c49f74401a36aee80899befe16910426636",
+  "canonicalHits": []
+}

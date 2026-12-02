@@ -1,0 +1,644 @@
+{
+  "session": 16,
+  "base": "e84a1871b2b33a4b115369215b7653041b73369d",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "scope": "Exact changed occupied-volume versions, strict protected D4 cohort",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-c-bastions/session6-commerce.mjs": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session7-commerce.mjs": "3d19aa7355e9e53c00dd858f62216f560abceb6f",
+    "src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs": "9797e29905072171b5408f8a80940e4c98a4c99d",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/m1-concave-courts.mjs": "9d0346b21a5609a724aaa63af68aec4b4e0db1b6",
+    "src/building-pool/roadmap-2b/m1-sculpted-regional.mjs": "d589b0ffc718e8c4e79c025946090e2edce746f4",
+    "src/building-pool/roadmap-2b/m1-five-courts.mjs": "1f7d30214b25de37c7d2a04ae628dcd6b74f5f9c",
+    "src/building-pool/roadmap-2b/m1-bespoke-courts.mjs": "052da00cc31280dc9a1473c7758a68d9dbdc12d7",
+    "src/building-pool/roadmap-2b/m1-ritual-trades.mjs": "7ef954919fffaa997663686149d8e69f07a73f60",
+    "src/building-pool/roadmap-2b/m1-shadowstage.mjs": "1eec2baff0deee3875ac2cf286784700dab4e515",
+    "src/building-pool/roadmap-2b/m1-northern-arcades.mjs": "550cf8c704226e49db1b97728785010742f3143b"
+  },
+  "repairEvidenceBlobs": [
+    "2630643fa7e106ff924dcd329e755e84ea9e5c63",
+    "50ec31aa1fb09586fc1b0493deb19e91afdddeb8"
+  ],
+  "cohortEvidenceBlob": "e75f83c95ed58ea32ef72acbb00494b1b66d48fd",
+  "threshold": 0.85,
+  "pairs": [
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:market-square:mountain:small:02",
+      "module": "m1-cliff-and-festival",
+      "score": 0.18266376410053434
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.23054755043227665
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.21180057388809181
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.2408575031525851
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.24659893232305838
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.29365218920344643
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:market-square:enchanted-forest:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.33254069873788183
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:snow:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.4122186495176849
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:temperate:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.4137816245006658
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:desert:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.42476222826086957
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:mountain:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.3818103199769386
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:snow:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.42368251928020567
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:enchanted-forest:large:01",
+      "module": "m1-concave-courts",
+      "score": 0.2526610041930975
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:snow:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.28836424957841483
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:enchanted-forest:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.3231318541188472
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:desert:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.2100608596424496
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:temperate:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.3273425880019831
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:mountain:medium:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.37348629700446145
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:snow:small:02",
+      "module": "m1-sculpted-regional",
+      "score": 0.20491659350307287
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:market-square:desert:large:02",
+      "module": "m1-five-courts",
+      "score": 0.2585974788887529
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:mountain:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.31688070555469594
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:snow:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.4004106776180698
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:desert:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.3443894610137756
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:temperate:large:02",
+      "module": "m1-five-courts",
+      "score": 0.30690954773869344
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:temperate:medium:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.40948543087414757
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:enchanted-forest:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.275648006970159
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:mountain:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.24150522365351457
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:desert:medium:02",
+      "module": "m1-ritual-trades",
+      "score": 0.3324576765907764
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:enchanted-forest:large:02",
+      "module": "m1-ritual-trades",
+      "score": 0.2919647114926085
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:desert:small:02",
+      "module": "m1-shadowstage",
+      "score": 0.2811188811188811
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:market-square:snow:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.381377151799687
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:market-square:enchanted-forest:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.2502985838594097
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:mountain:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.25492772667542707
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:snow:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.2942165433759247
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:market-square:mountain:small:02",
+      "module": "m1-cliff-and-festival",
+      "score": 0.13200893381920772
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.13227513227513227
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.13138448163442729
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.1502454991816694
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.16739899260529417
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.19880239520958085
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:market-square:enchanted-forest:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.1868286861234675
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:snow:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.2414412616029544
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:temperate:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.20075121083325095
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:desert:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.24759142235574433
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:mountain:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.23562896603210154
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:snow:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.28083103060075737
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:enchanted-forest:large:01",
+      "module": "m1-concave-courts",
+      "score": 0.3355148342059337
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:snow:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.33823268992385336
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:enchanted-forest:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.3060882517222119
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:desert:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.33848165400016345
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:temperate:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.34108309990662933
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:mountain:medium:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.2341880341880342
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:snow:small:02",
+      "module": "m1-sculpted-regional",
+      "score": 0.14678298800436204
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:market-square:desert:large:02",
+      "module": "m1-five-courts",
+      "score": 0.26882111970869366
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:mountain:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.24322943280531426
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:snow:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.2321621887609487
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:desert:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.2276961662486564
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:temperate:large:02",
+      "module": "m1-five-courts",
+      "score": 0.3508552758024217
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:temperate:medium:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.2210727969348659
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:enchanted-forest:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.3870385413846015
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:mountain:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.3280414438502674
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:desert:medium:02",
+      "module": "m1-ritual-trades",
+      "score": 0.24273354719548945
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:enchanted-forest:large:02",
+      "module": "m1-ritual-trades",
+      "score": 0.3960500963391137
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:desert:small:02",
+      "module": "m1-shadowstage",
+      "score": 0.17216351798484364
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:market-square:snow:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.17390895410082768
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:market-square:enchanted-forest:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.1717883055911225
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:mountain:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.22233310048897315
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:snow:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.19193616127677446
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:market-square:mountain:small:02",
+      "module": "m1-cliff-and-festival",
+      "score": 0.07366545997816469
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.11053648556490112
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.10145419566570475
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.10855300373345401
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.11416443252904379
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:mountain:small:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.10240632897483792
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:market-square:enchanted-forest:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.07587171760654327
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:snow:medium:01",
+      "module": "m1-cliff-and-festival",
+      "score": 0.11224384185468847
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:temperate:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.10351826792963464
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:desert:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.1100121008049666
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:mountain:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.11569255404323459
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:snow:medium:01",
+      "module": "m1-concave-courts",
+      "score": 0.11622852411509005
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:enchanted-forest:large:01",
+      "module": "m1-concave-courts",
+      "score": 0.18436406067677946
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:snow:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.16074344443377198
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:enchanted-forest:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.13747228381374724
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:desert:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.1808347648451646
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:temperate:large:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.13070349089855632
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:mountain:medium:01",
+      "module": "m1-sculpted-regional",
+      "score": 0.10255880072370122
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:snow:small:02",
+      "module": "m1-sculpted-regional",
+      "score": 0.09225359973211296
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:market-square:desert:large:02",
+      "module": "m1-five-courts",
+      "score": 0.13333004731861198
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:mountain:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.10734227417418984
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:snow:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.10476726918941062
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:desert:medium:02",
+      "module": "m1-five-courts",
+      "score": 0.10921052631578948
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:temperate:large:02",
+      "module": "m1-five-courts",
+      "score": 0.13105608299892335
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:temperate:medium:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.10703224168570703
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:enchanted-forest:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.1611277516283935
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:mountain:large:02",
+      "module": "m1-bespoke-courts",
+      "score": 0.16361177183900005
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:desert:medium:02",
+      "module": "m1-ritual-trades",
+      "score": 0.11190876228297948
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:enchanted-forest:large:02",
+      "module": "m1-ritual-trades",
+      "score": 0.13875320404313973
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:desert:small:02",
+      "module": "m1-shadowstage",
+      "score": 0.09707621550591328
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:market-square:snow:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.08346329929063742
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:market-square:enchanted-forest:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.09217268069333914
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:mountain:medium:02",
+      "module": "m1-northern-arcades",
+      "score": 0.09582840388868885
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:snow:small:02",
+      "module": "m1-northern-arcades",
+      "score": 0.09679673223691282
+    }
+  ],
+  "failures": [],
+  "max": 0.42476222826086957
+}

@@ -1,0 +1,111 @@
+{
+  "candidateHead": "fb2d05bf45d67c445db09bf9bbcd933b45ca9aaa",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ],
+    [
+      "src/block-packs/pack-1/core-masonry.mjs",
+      "d790c7189b139383deb4c218740895c17080d683"
+    ]
+  ],
+  "count": 54559,
+  "results": [
+    {
+      "id": "r2:tailor:desert:medium:03",
+      "oakCells": 3220,
+      "actualBoxes": 3220,
+      "floorContacts": 1164,
+      "wallContacts": 864,
+      "deckWallContacts": 236,
+      "deckSpanCells": 928,
+      "windowOrDoorLintelSpan": 28
+    },
+    {
+      "id": "r2:jeweler:snow:small:03",
+      "oakCells": 1830,
+      "actualBoxes": 1830,
+      "floorContacts": 591,
+      "wallContacts": 624,
+      "deckWallContacts": 173,
+      "deckSpanCells": 418,
+      "windowOrDoorLintelSpan": 24
+    },
+    {
+      "id": "r2:bookshop:desert:small:04",
+      "oakCells": 1417,
+      "actualBoxes": 1417,
+      "floorContacts": 409,
+      "wallContacts": 574,
+      "deckWallContacts": 162,
+      "deckSpanCells": 247,
+      "windowOrDoorLintelSpan": 25
+    },
+    {
+      "id": "r2:butcher:temperate:medium:04",
+      "oakCells": 3562,
+      "actualBoxes": 3562,
+      "floorContacts": 1205,
+      "wallContacts": 1120,
+      "deckWallContacts": 304,
+      "deckSpanCells": 901,
+      "windowOrDoorLintelSpan": 32
+    },
+    {
+      "id": "r2:jeweler:temperate:large:03",
+      "oakCells": 7002,
+      "actualBoxes": 7002,
+      "floorContacts": 2510,
+      "wallContacts": 1932,
+      "deckWallContacts": 519,
+      "deckSpanCells": 1991,
+      "windowOrDoorLintelSpan": 50
+    },
+    {
+      "id": "r2:bookshop:mountain:medium:04",
+      "oakCells": 3315,
+      "actualBoxes": 3315,
+      "floorContacts": 1082,
+      "wallContacts": 1114,
+      "deckWallContacts": 305,
+      "deckSpanCells": 777,
+      "windowOrDoorLintelSpan": 37
+    },
+    {
+      "id": "r2:butcher:desert:large:02",
+      "oakCells": 5956,
+      "actualBoxes": 5956,
+      "floorContacts": 2021,
+      "wallContacts": 1864,
+      "deckWallContacts": 502,
+      "deckSpanCells": 1519,
+      "windowOrDoorLintelSpan": 50
+    }
+  ],
+  "limitations": "Direct physical box face contact only, no interior deck span, lintel load, doors, cross-pack runtime or native acceptance."
+}

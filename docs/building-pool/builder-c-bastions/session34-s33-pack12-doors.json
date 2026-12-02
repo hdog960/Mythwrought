@@ -1,0 +1,100 @@
+{
+  "parent": "8b57d5eda33b246a77872ebfede0cabd0da2e848",
+  "scope": "S33 actual Pack1/2 and individual static paired doors; unresolved not admitted; no load or live claims",
+  "execution": "actual V8 transformed source",
+  "assertions": 1799,
+  "results": [
+    {
+      "id": "r2:general-store:enchanted-forest:small:04",
+      "foundations": 900,
+      "oak": 2725,
+      "deckWall": 246,
+      "wallOak": 890,
+      "spans": 654,
+      "other": 35,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "17,2,15|18,2,15",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "17,2,24|18,2,24",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "30,2,26|30,2,27",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "14,2,33|15,2,33",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "26,2,33|27,2,33",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:pet-shop:desert:small:02",
+      "foundations": 859,
+      "oak": 2603,
+      "deckWall": 235,
+      "wallOak": 850,
+      "spans": 624,
+      "other": 35,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "11,2,13|12,2,13",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "16,2,24|16,2,25",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "33,2,28|33,2,29",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "21,2,32|22,2,32",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session33-commerce.mjs",
+    "src/block-packs/pack-1/core-masonry.mjs",
+    "src/builder-assets/pack2.mjs",
+    "src/pack2-integration.mjs",
+    "src/block-packs/pack-2/definitions.mjs",
+    "src/block-packs/pack-2/joinery.mjs",
+    "src/block-packs/pack-2/ground.mjs",
+    "src/block-packs/pack-2/infrastructure.mjs",
+    "src/block-packs/pack-2/water.mjs",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs",
+    "tests/builder-c-bastions-session34-pack12-doors.test.mjs"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "parent": "f98211a9d5568fd1afd77c28390653798fc013d8",
+  "scope": "S41 original Cragflask/Alderwhisk combined actual fixture-solid/interfixture/door/sweep, existing door shapes reused without new pair credit",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session41-commerce.mjs": "5277c310927957770812da65a7e7eacfa8e4e9f8",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session42-s41-door-shapes.json": "dd84ace92bac5275428dd63e8c1c0ff31f44c890"
+  },
+  "total": 3243249,
+  "results": [
+    {
+      "id": "r2:potion-shop:mountain:small:03",
+      "solids": 3643,
+      "pack4Anchors": 34,
+      "pack5Anchors": 4,
+      "doorPairs": 5,
+      "counts": {
+        "pack4Solid": 910750,
+        "pack5Solid": 378872,
+        "pack4Pair": 29854,
+        "pack5Pair": 4056,
+        "crossPack": 26000,
+        "pack4Door": 30000,
+        "pack5Door": 12480,
+        "pack4Sweep": 1250,
+        "pack5Sweep": 520
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:pet-shop:temperate:small:03",
+      "solids": 4926,
+      "pack4Anchors": 36,
+      "pack5Anchors": 3,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 1344798,
+        "pack5Solid": 384228,
+        "pack4Pair": 35694,
+        "pack5Pair": 2028,
+        "crossPack": 21294,
+        "pack4Door": 45864,
+        "pack5Door": 13104,
+        "pack4Sweep": 1911,
+        "pack5Sweep": 546
+      },
+      "conflicts": []
+    }
+  ]
+}

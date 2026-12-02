@@ -1,0 +1,176 @@
+{
+  "candidateHead": "0249c0ddd5f52da805b0377cabcb9089ba0f528f",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ],
+    [
+      "src/block-packs/pack-1/core-masonry.mjs",
+      "d790c7189b139383deb4c218740895c17080d683"
+    ]
+  ],
+  "checks": 48035,
+  "results": [
+    {
+      "id": "r2:market-square:mountain:large:03",
+      "posts": [
+        {
+          "x": 15,
+          "z": 14,
+          "roofElevation": 6
+        },
+        {
+          "x": 12,
+          "z": 19,
+          "roofElevation": 6
+        },
+        {
+          "x": 18,
+          "z": 17,
+          "roofElevation": 6
+        },
+        {
+          "x": 16,
+          "z": 21,
+          "roofElevation": 6
+        },
+        {
+          "x": 48,
+          "z": 23,
+          "roofElevation": 6
+        },
+        {
+          "x": 81,
+          "z": 40,
+          "roofElevation": 6
+        },
+        {
+          "x": 78,
+          "z": 43,
+          "roofElevation": 6
+        },
+        {
+          "x": 56,
+          "z": 47,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 10,
+      "afterMax": 6,
+      "beforeBeyondTarget": 131,
+      "afterBeyondTarget": 11,
+      "added": 32,
+      "metrics": {
+        "id": "r2:market-square:mountain:large:03",
+        "cells": 12745,
+        "walkable": 2063,
+        "rooms": 8,
+        "windows": 29,
+        "doors": 24,
+        "foundation": 2628,
+        "piers": 24
+      }
+    },
+    {
+      "id": "r2:tailor:temperate:large:03",
+      "posts": [
+        {
+          "x": 14,
+          "z": 30,
+          "roofElevation": 6
+        },
+        {
+          "x": 43,
+          "z": 35,
+          "roofElevation": 6
+        },
+        {
+          "x": 12,
+          "z": 36,
+          "roofElevation": 6
+        },
+        {
+          "x": 17,
+          "z": 34,
+          "roofElevation": 6
+        },
+        {
+          "x": 74,
+          "z": 10,
+          "roofElevation": 6
+        },
+        {
+          "x": 42,
+          "z": 13,
+          "roofElevation": 6
+        },
+        {
+          "x": 74,
+          "z": 22,
+          "roofElevation": 6
+        },
+        {
+          "x": 17,
+          "z": 26,
+          "roofElevation": 6
+        },
+        {
+          "x": 46,
+          "z": 27,
+          "roofElevation": 6
+        },
+        {
+          "x": 46,
+          "z": 38,
+          "roofElevation": 6
+        },
+        {
+          "x": 75,
+          "z": 41,
+          "roofElevation": 6
+        }
+      ],
+      "beforeMax": 10,
+      "afterMax": 7,
+      "beforeBeyondTarget": 181,
+      "afterBeyondTarget": 10,
+      "added": 44,
+      "metrics": {
+        "id": "r2:tailor:temperate:large:03",
+        "cells": 13765,
+        "walkable": 2245,
+        "rooms": 8,
+        "windows": 31,
+        "doors": 24,
+        "foundation": 2848,
+        "piers": 28
+      }
+    }
+  ],
+  "limitations": "Target 5 is an explicit geometric design heuristic, not an owner-approved span/load limit. Full face chains verified for new piers only, no physical lintel strength or runtime acceptance. Original retained; floor D4 unchanged."
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "isolated source producers, not native/browser acceptance",
+  "head": "c0885bb8a7c5d6971f8febbdc098f044b2b3f778",
+  "protected": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "body": {
+    "radius": 0.28,
+    "height": 1.78,
+    "source": "e237994d21538461584ce29cffd3ba770f8c71a4"
+  },
+  "door": {
+    "count": 6,
+    "panelCells": 24,
+    "staticOpenClear": 6,
+    "closedCenteredBlocked": 6,
+    "maximumProjectedGap": 0.120000000000005,
+    "reverseHingeFails": 6,
+    "source": "Builder A S12 read-only 017cab3989e63c8c93c338488c19ba4033d51f63"
+  },
+  "materials": {
+    "pack1": {
+      "candidateId": 10,
+      "ref": "pack1:002",
+      "foundationFloorContacts": 12764
+    },
+    "pack2": {
+      "id": 59,
+      "additionalOakCells": 27610,
+      "additionalDeckWallContacts": 2032,
+      "additionalWallOakContacts": 7388,
+      "unqualifiedDeckSpan": 7928,
+      "otherWallLowerContact": 302
+    },
+    "pack3": {
+      "id": 109,
+      "additionalCoverContacts": 9960,
+      "additionalBoxes": 89640
+    }
+  },
+  "limitations": [
+    "Static door states, no hinge sweep or runtime actuation",
+    "Deck spans and non-oak lower wall contacts unqualified",
+    "Session 6 historical geometry comparisons outstanding"
+  ]
+}

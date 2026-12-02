@@ -1,0 +1,67 @@
+{
+  "parent": "c2d18d794d42e187c3f882b7699931ecf2236fd4",
+  "result": [
+    {
+      "id": "r2:market-square:enchanted-forest:large:02",
+      "foundations": 4069,
+      "oak": 10483,
+      "deckWall": 616,
+      "wallOak": 2262,
+      "spans": 3453,
+      "other": 83,
+      "exterior": 1,
+      "interior": 8,
+      "panels": 36,
+      "atomic": 8,
+      "rejections": 8,
+      "maxGap": 0.12000000000000455
+    },
+    {
+      "id": "r2:market-square:mountain:large:01",
+      "foundations": 3762,
+      "oak": 9421,
+      "deckWall": 499,
+      "wallOak": 1822,
+      "spans": 3263,
+      "other": 75,
+      "exterior": 1,
+      "interior": 5,
+      "panels": 24,
+      "atomic": 5,
+      "rejections": 5,
+      "maxGap": 0.12000000000000455
+    },
+    {
+      "id": "r2:theater:enchanted-forest:large:02",
+      "foundations": 3695,
+      "oak": 9518,
+      "deckWall": 559,
+      "wallOak": 2056,
+      "spans": 3136,
+      "other": 72,
+      "exterior": 1,
+      "interior": 8,
+      "panels": 36,
+      "atomic": 8,
+      "rejections": 8,
+      "maxGap": 0.12000000000000455
+    }
+  ],
+  "assertions": 11618,
+  "blobs": {
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs": "c8b8aeee7eb3b11bb189f8fec2b3f9266f2bf081",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "execution": "Actual producer modules transformed V8, native not executed",
+  "scope": "Foundation/deck and static paired door previews, not load or live runtime"
+}

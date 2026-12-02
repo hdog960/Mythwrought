@@ -1,0 +1,151 @@
+{
+  "scope": "Additional exact 2B modules not previously executed; original validator, non-temple ownership only",
+  "base": "53e2fd9a3744d4816a1a6d8833036cf5536eede3",
+  "schemaSha": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+  "catSha": "c109f5349cc5aa32fac39e029109da837912cb08",
+  "screened": [
+    {
+      "path": "src/building-pool/roadmap-2b/m1-regional-guildwings.mjs",
+      "blob": "ea8aae7508e686dda5d3fb30c8118fe511d1f789",
+      "validated": 3,
+      "ids": [
+        "r2:butcher:desert:small:02",
+        "r2:tailor:temperate:large:02",
+        "r2:jeweler:snow:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-rime-and-river.mjs",
+      "blob": "4926c7e3954e823b06aa760276ac8ac80dccf70a",
+      "validated": 3,
+      "ids": [
+        "r2:butcher:snow:large:02",
+        "r2:jeweler:enchanted-forest:small:02",
+        "r2:theater:temperate:medium:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-ritual-trades.mjs",
+      "blob": "7ef954919fffaa997663686149d8e69f07a73f60",
+      "validated": 1,
+      "ids": [
+        "r2:tailor:desert:medium:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-river-sundial.mjs",
+      "blob": "a27cc145320e84e248d29015aad0eb7231cecfbe",
+      "validated": 2,
+      "ids": [
+        "r2:market-square:temperate:small:02",
+        "r2:theater:desert:small:03"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-sculpted-regional.mjs",
+      "blob": "d589b0ffc718e8c4e79c025946090e2edce746f4",
+      "validated": 5,
+      "ids": [
+        "r2:tailor:snow:large:01",
+        "r2:butcher:enchanted-forest:large:01",
+        "r2:jeweler:desert:large:01",
+        "r2:bookshop:temperate:large:01",
+        "r2:theater:mountain:medium:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-shadowstage.mjs",
+      "blob": "1eec2baff0deee3875ac2cf286784700dab4e515",
+      "validated": 1,
+      "ids": [
+        "r2:theater:desert:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-terraces-sanctuaries.mjs",
+      "blob": "913e73262981f0b92d164ffeb3d5ab70a8eded4f",
+      "validated": 3,
+      "ids": [
+        "r2:theater:mountain:medium:02",
+        "r2:theater:snow:large:02",
+        "r2:bookshop:enchanted-forest:large:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-trades-culture-exemplars.mjs",
+      "blob": "ca0d765656aad4e62e42406cf12a58d07c673e0c",
+      "validated": 5,
+      "ids": [
+        "r2:tailor:temperate:small:01",
+        "r2:butcher:temperate:small:01",
+        "r2:jeweler:temperate:small:01",
+        "r2:bookshop:temperate:small:01",
+        "r2:theater:temperate:small:01"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r2:tailor:temperate:large:02",
+      "title": "Brindleford Seven-Gable Cloth Guild",
+      "path": "src/building-pool/roadmap-2b/m1-regional-guildwings.mjs",
+      "blob": "ea8aae7508e686dda5d3fb30c8118fe511d1f789",
+      "cells": 6864,
+      "rooms": 6,
+      "openings": 56
+    },
+    {
+      "id": "r2:jeweler:snow:small:02",
+      "title": "Frostsilver Split-Vault Jeweler",
+      "path": "src/building-pool/roadmap-2b/m1-regional-guildwings.mjs",
+      "blob": "ea8aae7508e686dda5d3fb30c8118fe511d1f789",
+      "cells": 2779,
+      "rooms": 4,
+      "openings": 32
+    },
+    {
+      "id": "r2:tailor:desert:medium:02",
+      "title": "Sirocco Six-Room Loom Exchange",
+      "path": "src/building-pool/roadmap-2b/m1-ritual-trades.mjs",
+      "blob": "7ef954919fffaa997663686149d8e69f07a73f60",
+      "cells": 4974,
+      "rooms": 6,
+      "openings": 38
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 50
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 35
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 31
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}

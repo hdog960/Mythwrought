@@ -1,0 +1,86 @@
+{
+  "session": 6,
+  "previous": "c1c4e6c6b7275df6dc8e29f6f65d33bd14adf3b7",
+  "sourceRecords": {
+    "session05-ownership": "c1c4e6c6b7275df6dc8e29f6f65d33bd14adf3b7",
+    "session06-originals": "d599be9072f51da9e6112e79d2a52e2e11bc9d4d",
+    "session06-physical": "2978dc4d46c0f9a5d23fbdd855c0c6bd58bfc6c9",
+    "session06-history-a": "b9b2f347ebfbb2c474d792102a3977add4ffceea",
+    "session06-history-b": "828bb0c0274c72e96d8386045e40bbce231b1f42",
+    "session06-history-c": "e958ef1f11906579f6c873929ff0fd3f3d0c9fbf",
+    "session06-history-d": "93c1efe2751630b1e7d9b06761960184a22012c9",
+    "session06-rimewatch-upper": "f47c9a44ffcdb786335e9ba4fc91a753885eba28",
+    "session06-door-store": "7ee29713315efde643d82c429d1f91c2f4df5bf9",
+    "session06-master-wall-census": "92458800a04d891e98a5a4de02a342d534fa8ede",
+    "session06-master-wall-readback": "6223856463b355b62f5aa227ae30d57a6641e170",
+    "session06-honeybough-d4": "c10f2f2ece74407d7986234c9a6c57d88e2d34b7"
+  },
+  "history": [
+    {
+      "id": "r1:lighthouse:snow:small:003",
+      "expected": 30,
+      "actual": 30,
+      "metrics": 60,
+      "missing": [],
+      "extra": [],
+      "duplicates": 0,
+      "max": 0.5675368898978433,
+      "failed": []
+    },
+    {
+      "id": "r1:harbor-office:snow:medium:002",
+      "expected": 28,
+      "actual": 28,
+      "metrics": 56,
+      "missing": [],
+      "extra": [],
+      "duplicates": 0,
+      "max": 0.6188524590163934,
+      "failed": []
+    }
+  ],
+  "old": {
+    "occupied-published-source-record": 79,
+    "unreconciled": 182,
+    "occupied-protected-source": 92,
+    "new-provisional": 8,
+    "preliminary-vacancy": 16,
+    "inherited-provisional": 3
+  },
+  "summary": {
+    "occupied-published-source-record": 79,
+    "unreconciled": 179,
+    "occupied-protected-source": 95,
+    "new-provisional": 10,
+    "preliminary-vacancy": 14,
+    "inherited-provisional": 3
+  },
+  "deltas": [
+    {
+      "id": "r1:farm-barn:desert:medium:003",
+      "before": "preliminary-vacancy",
+      "after": "new-provisional"
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:003",
+      "before": "preliminary-vacancy",
+      "after": "new-provisional"
+    },
+    {
+      "id": "r3:city-wall:snow:medium:2",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r3:city-wall:enchanted-forest:small:2",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    },
+    {
+      "id": "r3:city-wall:mountain:small:1",
+      "before": "unreconciled",
+      "after": "occupied-protected-source"
+    }
+  ],
+  "limitations": "Native/browser not executed; actual live door/controller, terrain/load and visual gates intact. Further current 3A/4A and Master barracks/gatehouse work remains."
+}

@@ -1,0 +1,53 @@
+{
+  "parent": "5647916b7200937bfe8d4888cdb26baa01b91725",
+  "execution": "actual transformed V8 producer qualification",
+  "sourceBlobs": {
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/building-pool/builder-6/session03-commerce.mjs": "6b96de14d878f02dbeaed595151783343da30dc0",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "tests/builder-6-session03-bakery-pack45.test.mjs": "66474a44fe8f27e93344a6be2dc301e34f866095",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/building-pool/builder-6/session02-bakeries.mjs": "e2a0a793da63a2e4c8d4f1bb7675cc3b4d37fe76",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+  },
+  "results": [
+    {
+      "id": "r2:bakery:desert:large:04",
+      "pack4": {
+        "mounts": 79,
+        "boxes": 532,
+        "orientationReview": 11
+      },
+      "pack5": {
+        "fixtures": 5,
+        "colliderProbes": 114,
+        "ovenCount": 2,
+        "ovenCells": 2,
+        "snapshots": 1
+      }
+    },
+    {
+      "id": "r2:potion-shop:temperate:large:05",
+      "pack4": {
+        "mounts": 90,
+        "boxes": 645,
+        "orientationReview": 15
+      },
+      "pack5": {
+        "fixtures": 5,
+        "colliderProbes": 130,
+        "ovenCount": 0,
+        "ovenCells": 0,
+        "snapshots": 1
+      }
+    }
+  ],
+  "assertions": 280,
+  "scope": "Pack4 mounts and Pack5 occupancy/support/collision probes and snapshots, including ashstone-bake-oven"
+}

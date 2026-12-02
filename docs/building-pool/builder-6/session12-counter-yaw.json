@@ -1,0 +1,412 @@
+{
+  "parent": "2b04774e070e1cd695b69860e8bb68f749424fa8",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session11-bakery-bearing.mjs": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
+    "src/building-pool/builder-6/session10-bakery-bearing-corrected.mjs": "c1965898214d695a94f99d776ede975e696ad268",
+    "src/building-pool/builder-6/session04-bakeries.mjs": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057"
+  },
+  "priorAlternate": "063048269895c0bc3707109c3520757734e39f53",
+  "priorBearing": [
+    "6a6040e1423a6e8b261e14c367d38ea822040f96",
+    "c0709208c53358961de0bc0e09178656a4c95bec"
+  ],
+  "execution": "Actual Pack5 counter descriptor has explicit +Z shopfront/-Z vendor polarity. Reused S10 exact static yaw option evidence, tested added S10/11 pier cells, evaluated source two-sided access graph and actual counter body probes.",
+  "scope": "Static source functional-facing candidate only; no gameplay shop/controller or full dynamic navigation qualification. Shelves deferred because front polarity not specified. No effective promotion.",
+  "results": [
+    {
+      "id": "r2:bakery:temperate:large:05",
+      "newPierCells": 168,
+      "sourceRoutePositions": 3617,
+      "choices": [
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "yaw": 0,
+          "support": true,
+          "hits": 0,
+          "checks": 4368,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                44,
+                2,
+                18
+              ],
+              "distance": 15,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                44,
+                2,
+                16
+              ],
+              "distance": 13,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": false
+        },
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "yaw": 1,
+          "support": true,
+          "hits": 0,
+          "checks": 4368,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                43,
+                2,
+                17
+              ],
+              "distance": 15,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                45,
+                2,
+                17
+              ],
+              "distance": 13,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": false
+        },
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "yaw": 2,
+          "support": true,
+          "hits": 0,
+          "checks": 4368,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                44,
+                2,
+                16
+              ],
+              "distance": 13,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                44,
+                2,
+                18
+              ],
+              "distance": 15,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": true
+        },
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "yaw": 3,
+          "support": true,
+          "hits": 0,
+          "checks": 4368,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                45,
+                2,
+                17
+              ],
+              "distance": 13,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                43,
+                2,
+                17
+              ],
+              "distance": 15,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": true
+        }
+      ],
+      "selected": [
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "yaw": 2,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                44,
+                2,
+                16
+              ],
+              "distance": 13,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                44,
+                2,
+                18
+              ],
+              "distance": 15,
+              "counterProbeHits": 0
+            }
+          ]
+        }
+      ],
+      "deferred": [
+        {
+          "at": [
+            58,
+            2,
+            25
+          ],
+          "role": "bread-display",
+          "reason": "Curio arcade does not explicitly declare a customer-facing axis; no fabricated polarity."
+        },
+        {
+          "at": [
+            64,
+            2,
+            91
+          ],
+          "role": "reserve-shelf",
+          "reason": "Curio arcade does not explicitly declare a customer-facing axis; no fabricated polarity."
+        }
+      ],
+      "comparisons": 17472
+    },
+    {
+      "id": "r2:bakery:snow:large:03",
+      "newPierCells": 308,
+      "sourceRoutePositions": 4747,
+      "choices": [
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "yaw": 0,
+          "support": true,
+          "hits": 0,
+          "checks": 8008,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                18,
+                2,
+                19
+              ],
+              "distance": 7,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                18,
+                2,
+                17
+              ],
+              "distance": 9,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": true
+        },
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "yaw": 1,
+          "support": true,
+          "hits": 0,
+          "checks": 8008,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                17,
+                2,
+                18
+              ],
+              "distance": 7,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                19,
+                2,
+                18
+              ],
+              "distance": 9,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": true
+        },
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "yaw": 2,
+          "support": true,
+          "hits": 0,
+          "checks": 8008,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                18,
+                2,
+                17
+              ],
+              "distance": 9,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                18,
+                2,
+                19
+              ],
+              "distance": 7,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": false
+        },
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "yaw": 3,
+          "support": true,
+          "hits": 0,
+          "checks": 8008,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                19,
+                2,
+                18
+              ],
+              "distance": 9,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                17,
+                2,
+                18
+              ],
+              "distance": 7,
+              "counterProbeHits": 0
+            }
+          ],
+          "eligible": false
+        }
+      ],
+      "selected": [
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "yaw": 0,
+          "faces": [
+            {
+              "role": "customer",
+              "at": [
+                18,
+                2,
+                19
+              ],
+              "distance": 7,
+              "counterProbeHits": 0
+            },
+            {
+              "role": "vendor",
+              "at": [
+                18,
+                2,
+                17
+              ],
+              "distance": 9,
+              "counterProbeHits": 0
+            }
+          ]
+        }
+      ],
+      "deferred": [
+        {
+          "at": [
+            29,
+            2,
+            30
+          ],
+          "role": "bread-display",
+          "reason": "Curio arcade does not explicitly declare a customer-facing axis; no fabricated polarity."
+        },
+        {
+          "at": [
+            45,
+            2,
+            94
+          ],
+          "role": "reserve-shelf",
+          "reason": "Curio arcade does not explicitly declare a customer-facing axis; no fabricated polarity."
+        }
+      ],
+      "comparisons": 32032
+    }
+  ]
+}

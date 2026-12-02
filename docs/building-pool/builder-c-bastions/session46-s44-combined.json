@@ -1,0 +1,63 @@
+{
+  "parent": "30f1708a284522d94cdd0d106c2f3a40190fafd0",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session44-commerce.mjs": "07ccab40abe86db9059078118a42b7a73696ef8d",
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session45-s44-door-shapes.json": "5509266d9d0fb1cb578a806e25c79d44b59cb9ff",
+    "tests/builder-c-bastions-session45-s43-combined.test.mjs": "efb78c34d1052d58142cc1beece9ff4be625d0a9",
+    "tests/builder-c-bastions-session45-s44-pack45.test.mjs": "8ba6ef18fa4058e3b73ab165b7625e116c2d9baf"
+  },
+  "scope": "S44 original default fixture combined clearance; prior door shapes reused",
+  "total": 8313297,
+  "results": [
+    {
+      "id": "r2:pet-shop:mountain:medium:02",
+      "solids": 6895,
+      "pack4Anchors": 55,
+      "pack5Anchors": 3,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 2923480,
+        "pack5Solid": 537810,
+        "pack4Pair": 87374,
+        "pack5Pair": 2028,
+        "crossPack": 33072,
+        "pack4Door": 71232,
+        "pack5Door": 13104,
+        "pack4Sweep": 2968,
+        "pack5Sweep": 546
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:medium:03",
+      "solids": 8174,
+      "pack4Anchors": 61,
+      "pack5Anchors": 5,
+      "doorPairs": 7,
+      "counts": {
+        "pack4Solid": 3343166,
+        "pack5Solid": 1062620,
+        "pack4Pair": 81642,
+        "pack5Pair": 6760,
+        "crossPack": 53170,
+        "pack4Door": 68712,
+        "pack5Door": 21840,
+        "pack4Sweep": 2863,
+        "pack5Sweep": 910
+      },
+      "conflicts": []
+    }
+  ]
+}

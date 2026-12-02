@@ -1,0 +1,14 @@
+import {getBuilderASession11} from './session11-commerce.mjs';
+export function reinforceDeck(bp,{targetDistance=5}={}){
+ const k=(x,y,z)=>[x,y,z].join(','),g=(x,z)=>x+','+z,dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+ const fixed=new Map(bp.voxels.map(v=>[k(v.x,v.y,v.z),v])),deck=bp.voxels.filter(v=>v.y===6&&v.material==='pack2:013'),available=new Set(deck.map(v=>g(v.x,v.z)));
+ const clear=(x,z)=>fixed.get(k(x,1,z))?.kind==='floor'&&[2,3,4].every(y=>!fixed.has(k(x,y,z)));
+ const entry=bp.openings.find(o=>o.type==='entrance');
+ const protectedPoints=[...bp.openings,...bp.routeTargets,...bp.voxels.filter(v=>v.kind==='fixture'||v.kind==='decor'||v.kind==='window')];
+ function connected(){const q=[[entry.x,entry.z]],seen=new Set([g(...q[0])]);for(let i=0;i<q.length;i++)for(const [dx,dz] of dirs){const [x,z]=q[i],n=[x+dx,z+dz];if(clear(...n)&&!seen.has(g(...n))){seen.add(g(...n));q.push(n);}}return bp.voxels.filter(v=>v.kind==='floor'&&clear(v.x,v.z)).every(v=>seen.has(g(v.x,v.z)))&&bp.routeTargets.every(t=>seen.has(g(t.x,t.z)));}
+ function distance(){const q=[],d=new Map();for(const v of deck)if(fixed.get(k(v.x,5,v.z))?.material==='pack2:013'){q.push([v.x,v.z]);d.set(g(v.x,v.z),0);}for(let i=0;i<q.length;i++)for(const [dx,dz] of dirs){const [x,z]=q[i],n=[x+dx,z+dz],id=g(...n);if(available.has(id)&&!d.has(id)){d.set(id,d.get(g(x,z))+1);q.push(n);}}if(d.size!==deck.length)throw Error('disconnected deck');return d;}
+ const before=distance(),posts=[],rejected=new Set();
+ for(let iter=0;iter<40;iter++){const d=distance();if(Math.max(...d.values())<=targetDistance)break;const candidates=deck.filter(v=>d.get(g(v.x,v.z))>targetDistance&&!rejected.has(g(v.x,v.z))&&[2,3,4,5].every(y=>!fixed.has(k(v.x,y,v.z)))&&fixed.get(k(v.x,1,v.z))?.kind==='floor'&&protectedPoints.every(p=>Math.abs(p.x-v.x)+Math.abs(p.z-v.z)>=3)&&dirs.every(([dx,dz])=>clear(v.x+dx,v.z+dz))).sort((a,b)=>d.get(g(b.x,b.z))-d.get(g(a.x,a.z))||a.z-b.z||a.x-b.x);if(!candidates.length)break;const v=candidates[0],added=[2,3,4,5].map(y=>({x:v.x,y,z:v.z,kind:'wall',material:'pack2:013',role:'supplemental full-height bearing pier'}));for(const c of added)fixed.set(k(c.x,c.y,c.z),c);if(!connected()){for(const c of added)fixed.delete(k(c.x,c.y,c.z));rejected.add(g(v.x,v.z));continue;}posts.push({x:v.x,z:v.z,roofElevation:6});}
+ const after=distance();return {blueprint:{...bp,voxels:[...fixed.values()].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x),sourceSupportAudits:[...bp.sourceSupportAudits,...posts],structuralSupportSuccessor:{sameId:bp.id,quotaDelta:0,designTargetDistance:targetDistance,physicalLoadCapacityQualified:false}},posts,beforeMax:Math.max(...before.values()),afterMax:Math.max(...after.values()),beforeBeyondTarget:[...before.values()].filter(v=>v>targetDistance).length,afterBeyondTarget:[...after.values()].filter(v=>v>targetDistance).length};
+}
+export function getBuilderASession12SupportSuccessors(){return getBuilderASession11().map(bp=>reinforceDeck(bp).blueprint);}

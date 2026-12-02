@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession04Commerce} from '../src/building-pool/builder-c-bastions/session4-commerce.mjs';
+import {getBuilderCSession05Commerce} from '../src/building-pool/builder-c-bastions/session5-commerce.mjs';
+import {getBuilderCSession06Commerce} from '../src/building-pool/builder-c-bastions/session6-commerce.mjs';
+import {getBuilderCSession07Commerce} from '../src/building-pool/builder-c-bastions/session7-commerce.mjs';
+import {getBuilderCSession08Commerce} from '../src/building-pool/builder-c-bastions/session8-commerce.mjs';
+import {getBuilderCSession09Commerce} from '../src/building-pool/builder-c-bastions/session9-commerce.mjs';
+import {getBuilderCSession10Commerce} from '../src/building-pool/builder-c-bastions/session10-commerce.mjs';
+import {getBuilderCSession12Commerce} from '../src/building-pool/builder-c-bastions/session12-commerce.mjs';
+import {occupiedD4} from '../src/building-pool/builder-c-bastions/session12-d4.mjs';
+const earlier=[...getBuilderCSession04Commerce(),...getBuilderCSession05Commerce(),...getBuilderCSession06Commerce(),...getBuilderCSession07Commerce(),...getBuilderCSession08Commerce(),...getBuilderCSession09Commerce()];
+test('new S10 and S12 original pairs only; do not repeat older cohorts',()=>{const a=getBuilderCSession10Commerce(),b=getBuilderCSession12Commerce();for(const [group,prior,expected] of [[a,earlier,25],[b,[...earlier,...a],29]]){let n=0;for(let i=0;i<group.length;i++)for(const h of [...prior,...group.slice(0,i)]){assert.ok(occupiedD4(group[i],h)<.85);n++}assert.equal(n,expected)}});

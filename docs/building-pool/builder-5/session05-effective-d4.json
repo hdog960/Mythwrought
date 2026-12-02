@@ -1,0 +1,48 @@
+{
+  "session": 5,
+  "execution": "actual transformed V8 execution of exact repository source; not native/browser physical acceptance",
+  "sourceRef": "da46cdaff83f36c38da7b5e709a81bb02b792d0d",
+  "blobs": {
+    "builder-5/session03-bearing-frozen.mjs": "e79731be47ea4f27d237cad9e632634b8958fc90",
+    "builder-5/session03-cragspire-snowglass-alternates.mjs": "63a2a3b350747cfc064c6ffa0f924b4bfe6e6f1e",
+    "builder-c-bastions/session46-commerce.mjs": "42a1bd104af3f0899799e5b0b3715a2f7bc837dc",
+    "builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "builder-c-bastions/session43-bearing-versions.mjs": "a9720671de53cadc5e1254d6d1ceb7f269878f2f",
+    "builder-c-bastions/session43-orientation-successor.mjs": "7d5ee14320d4ac338bbbce341a6191ca24a8e112",
+    "builder-c-bastions/session42-commerce.mjs": "a0b1680c75ec94a05571f2f525a0050fa94d4774",
+    "builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187"
+  },
+  "pairs": [
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:magic-shop:snow:medium:04",
+      "aCells": 8903,
+      "bCells": 7566,
+      "score": 0.3336302534618188
+    },
+    {
+      "a": "r2:magic-shop:mountain:medium:02",
+      "b": "r2:potion-shop:enchanted-forest:small:04",
+      "aCells": 8903,
+      "bCells": 4920,
+      "score": 0.35785854616895874
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:magic-shop:snow:medium:04",
+      "aCells": 11951,
+      "bCells": 7566,
+      "score": 0.3422048002200674
+    },
+    {
+      "a": "r2:potion-shop:snow:medium:04",
+      "b": "r2:potion-shop:enchanted-forest:small:04",
+      "aCells": 11951,
+      "bCells": 4920,
+      "score": 0.2580909768829232
+    }
+  ],
+  "newExecutedD4": 4,
+  "priorSession04D4": 903,
+  "scope": "four previously uncovered cross-version pairs; not new originals or new physical/bearing repairs"
+}

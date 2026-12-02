@@ -1,0 +1,56 @@
+{
+  "session": 8,
+  "base": "ee0c8944fedc24511f49b4ee890b079986690a65",
+  "pins": {
+    "src/building-pool/builder-1/session07-services.mjs": "3210344259faa86ee628e128bebb22d66d43d8eb",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "docs/building-pool/builder-1/session08-original-physical.json": "a0d8d1d28e35a5cad37b79ee0ff9f0859cd4ce9a",
+    "docs/building-pool/builder-1/session08-ownership.json": "70a95069de8c782c6aca22c7330ea93f0cf9bb29"
+  },
+  "id": "r1:greenhouse:mountain:large:003",
+  "producer": {
+    "id": 170,
+    "name": "Ironbound supply crate"
+  },
+  "deltas": [
+    {
+      "before": {
+        "at": [
+          12,
+          1,
+          27
+        ],
+        "role": "furnishing",
+        "asset": "pack4:057",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "Exact physical producer integration and load approval pending"
+        },
+        "label": "seed-cabinet"
+      },
+      "after": {
+        "at": [
+          12,
+          1,
+          27
+        ],
+        "role": "furnishing",
+        "asset": "pack4:057",
+        "orientation": "north",
+        "occupancy": {
+          "kind": "unresolved",
+          "bounds": null,
+          "reason": "Exact physical producer integration and load approval pending"
+        },
+        "label": "seed-storage-crate"
+      }
+    }
+  ],
+  "geometryUnchanged": true,
+  "priorIssues": 1,
+  "remainingSemanticFindings": 0,
+  "execution": "Exact original and metadata-only successor compared in V8; original producer name and original semantic predicate inspected; no redundant physical rerun.",
+  "limitations": "Original physical geometry evidence retained only because placements and all nonlabel fields are byte-equivalent in JSON. No final effective promotion or native/browser acceptance."
+}

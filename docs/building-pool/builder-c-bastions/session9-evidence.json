@@ -1,0 +1,95 @@
+{
+  "scope": "S09 isolated transformed V8 producer checks, no native/runtime/visual certification",
+  "sourceHead": "a813dc6b6f59a6650ef52ebf0c6c121c1f6652d7",
+  "newOriginals": [
+    {
+      "id": "r2:bookshop:temperate:small:03",
+      "cells": 5273,
+      "foundations": 1051,
+      "walk": 777,
+      "rooms": 5,
+      "windows": 28,
+      "doorCells": 12
+    },
+    {
+      "id": "r2:jeweler:mountain:medium:02",
+      "cells": 9326,
+      "foundations": 1928,
+      "walk": 1516,
+      "rooms": 6,
+      "windows": 44,
+      "doorCells": 14
+    }
+  ],
+  "sourceAssertions": 9092,
+  "inherited": {
+    "protectedHead": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb",
+    "repairs": [
+      {
+        "id": "r3:barracks:snow:small:1",
+        "contacts": 910,
+        "coverContacts": 506,
+        "backingContacts": 404
+      },
+      {
+        "id": "r3:barracks:desert:small:2",
+        "contacts": 1911,
+        "coverContacts": 762,
+        "backingContacts": 1149
+      }
+    ],
+    "assertions": 8484,
+    "geometryFingerprintsPreserved": true,
+    "lowerRoofSupportQualified": false
+  },
+  "session8Materials": {
+    "foundationContacts": 5323,
+    "oakCells": 14579,
+    "deckWallContacts": 1041,
+    "wallOakContacts": 3774,
+    "unqualifiedSpans": 4282,
+    "otherLowerWallContacts": 159,
+    "roofContacts": 5323,
+    "roofBoxes": 47907,
+    "pack4Mounts": 148,
+    "pack4Boxes": 1093,
+    "pack5Fixtures": 5,
+    "pack5ColliderChecks": 130,
+    "pack5SnapshotRoundtrips": 2
+  },
+  "session8Doors": {
+    "exterior": 2,
+    "interior": 16,
+    "atomicSequences": 16,
+    "occupiedCloseRejections": 16,
+    "panels": 72,
+    "scope": "isolated static body sweep and state guard"
+  },
+  "lowerFortificationShapes": [
+    {
+      "ref": "biome130:094",
+      "minY": 0.02,
+      "maxY": 0.98,
+      "topFace": false
+    },
+    {
+      "ref": "biome130:096",
+      "minY": 0.03,
+      "maxY": 0.99,
+      "topFace": false
+    },
+    {
+      "ref": "biome130:101",
+      "minY": 0.02,
+      "maxY": 0.99,
+      "topFace": false
+    },
+    {
+      "ref": "pack3:069",
+      "minY": 0,
+      "maxY": 1,
+      "topFace": true
+    }
+  ],
+  "lowerScope": "Original producer north orientation only, biome registration adapter and all column interfaces remain unqualified; no lower-wall changes."
+}

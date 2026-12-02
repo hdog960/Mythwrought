@@ -1,0 +1,156 @@
+{
+  "scope": "Exact remaining owned Master gatehouse sources, original 3B validator, no shared modifications or physical/native approval.",
+  "base": "4f241e6cca47ad6c2ea548ec44739bda242477a3",
+  "pins": {
+    "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "screened": [
+    {
+      "path": "src/building-pool/master-builder/session35-gatehouses.mjs",
+      "blob": "2bb0954c9d4c35240acfc5e80502ab95c915b61e",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:snow:small:4",
+        "r3:gatehouse:enchanted-forest:small:4",
+        "r3:gatehouse:mountain:small:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session36-gatehouses.mjs",
+      "blob": "025b8f04b2e5ead489b587911d59c3717ff4e32e",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:temperate:medium:1",
+        "r3:gatehouse:desert:medium:1",
+        "r3:gatehouse:snow:medium:1"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session37-gatehouses.mjs",
+      "blob": "860eb6de9600c2a0f082fb70247e68ce763946b9",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:enchanted-forest:medium:1",
+        "r3:gatehouse:mountain:medium:1",
+        "r3:gatehouse:temperate:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session38-gatehouses.mjs",
+      "blob": "aefcef46bb42acb042927b560682ccd1094e453a",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:desert:medium:2",
+        "r3:gatehouse:snow:medium:2",
+        "r3:gatehouse:enchanted-forest:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session39-gatehouses.mjs",
+      "blob": "61e8a2a26e58df5e4be1046577a1ea01358ad80a",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:mountain:medium:2",
+        "r3:gatehouse:temperate:medium:3",
+        "r3:gatehouse:desert:medium:3"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session40-gatehouses.mjs",
+      "blob": "a7b0cb277ba9684e5ce3b0341d89ff899dcf6491",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:snow:medium:3",
+        "r3:gatehouse:enchanted-forest:medium:3",
+        "r3:gatehouse:mountain:medium:3"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session41-gatehouses.mjs",
+      "blob": "54e206f9f80db8c95d99192861701f8584a6b1c0",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:temperate:medium:4",
+        "r3:gatehouse:desert:medium:4",
+        "r3:gatehouse:snow:medium:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session42-gatehouses.mjs",
+      "blob": "4c8d3697be2641bf1f1de220baf530ba6f6bf2a8",
+      "declared": 3,
+      "ids": [
+        "r3:gatehouse:enchanted-forest:medium:4",
+        "r3:gatehouse:mountain:medium:4",
+        "r3:gatehouse:temperate:large:1"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r3:gatehouse:mountain:small:4",
+      "title": "Ironcrag Four-Summit Gatehouse",
+      "path": "src/building-pool/master-builder/session35-gatehouses.mjs",
+      "blob": "2bb0954c9d4c35240acfc5e80502ab95c915b61e",
+      "cells": 20889,
+      "modules": 10,
+      "spaces": 6
+    },
+    {
+      "id": "r3:gatehouse:desert:medium:2",
+      "title": "Dunecrown Sun-Court Command Bastion",
+      "path": "src/building-pool/master-builder/session38-gatehouses.mjs",
+      "blob": "aefcef46bb42acb042927b560682ccd1094e453a",
+      "cells": 42565,
+      "modules": 11,
+      "spaces": 10
+    },
+    {
+      "id": "r3:gatehouse:enchanted-forest:medium:4",
+      "title": "Moonroot Twin-Canopy Command Citadel",
+      "path": "src/building-pool/master-builder/session42-gatehouses.mjs",
+      "blob": "4c8d3697be2641bf1f1de220baf530ba6f6bf2a8",
+      "cells": 80400,
+      "modules": 15,
+      "spaces": 14
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 50
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 35
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 43
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "parent": "01bfca57a21c8b3806b5a6b91d57d525bfaf2c0a",
+  "sourceCommit": "984d67600018549d1a0a42d760ac5599554cf841",
+  "reservation": 7333262567,
+  "compiler": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+  "schema": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+  "allocationSchema": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+  "metrics": [
+    {
+      "id": "r1:lighthouse:temperate:medium:003",
+      "title": "Alderquay Three-Terrace River Signal House",
+      "placements": 5169,
+      "walk": 1415,
+      "rooms": 4,
+      "portals": 4,
+      "flights": 3,
+      "transitionOnly": 21,
+      "supported": 1394,
+      "roof": 731,
+      "windows": 48
+    },
+    {
+      "id": "r1:lighthouse:desert:small:003",
+      "title": "Duneglass Two-Rise Caravan Beacon",
+      "placements": 2447,
+      "walk": 509,
+      "rooms": 3,
+      "portals": 3,
+      "flights": 2,
+      "transitionOnly": 14,
+      "supported": 495,
+      "roof": 356,
+      "windows": 24
+    }
+  ],
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "lighthouse/temperate/medium": 1,
+      "lighthouse/desert/small": 1
+    }
+  },
+  "vacancy": {
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "priorCensus": "bd6fe469892f74e4c43a631a706730a34bd86477",
+    "visibleComments": 748,
+    "lastClaim": 7333212872,
+    "siblingHeads": [
+      "0f4ef2e832de0f4376279320004105437ff49d21",
+      "878347492b5fb2c4ddce9d263209c51d33c6d51e",
+      "a88637d85b07c2068764af0436077aee6eeed359",
+      "b4ebf0f1ed9e42d25ecfa2e9821d262683d978c4",
+      "479861cb879d778c64777ecbe145d11eb9239d8f",
+      "6118ad127c40f19169611a7e6da5d81b19f4518e",
+      "4f241e6cca47ad6c2ea548ec44739bda242477a3"
+    ],
+    "unpublishedOccupancyNotProven": true
+  },
+  "scope": "Two source-only candidates, protected validators executed. Native stair collision/guards, bearing, actual producers, history, weather/load, creator approval pending."
+}

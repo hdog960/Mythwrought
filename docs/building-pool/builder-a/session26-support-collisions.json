@@ -1,0 +1,39 @@
+{
+  "session": 26,
+  "source": "54528aa3f534f3a16ed62d12f9c215573101d507",
+  "execution": "isolated transformed V8 actual new pier versus existing Pack4 and Pack5 including workshop fixture boxes using S25/S26 qualified placement records and exact S26 support posts",
+  "blobs": {
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "docs/building-pool/builder-a/session26-cross-pack.json": "6e78991656f804eef92ffad19b847b10224d4975",
+    "docs/building-pool/builder-a/session25-pack4.json": "669a46ad3ce6bc1194e8fa59e561f59fd064bd01",
+    "docs/building-pool/builder-a/session26-support-source.json": "726e2c9772c170d0e512db905a43742f535931ef",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "results": [
+    {
+      "id": "r2:bakery:mountain:small:01",
+      "posts": 1,
+      "addedCells": 4,
+      "fixtures": 32,
+      "boxPairs": 1188,
+      "overlaps": []
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:02",
+      "posts": 9,
+      "addedCells": 36,
+      "fixtures": 72,
+      "boxPairs": 20304,
+      "overlaps": []
+    }
+  ],
+  "limitations": "Static fixture collision only; no physical load or live host"
+}

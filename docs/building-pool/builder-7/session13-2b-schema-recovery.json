@@ -1,0 +1,212 @@
+{
+  "scope": "Original 2B source schema/catalog recovered from retained building-roadmap-2b-m0-20261115. Actual constructor execution and original validator; no physical/native/final approval; no temple or contested ledger changes.",
+  "base": "9d15eaf2c2786ac9b297b5ddcb2d0b79b22fbd09",
+  "schemaSha": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+  "catSha": "c109f5349cc5aa32fac39e029109da837912cb08",
+  "screened": [
+    {
+      "path": "src/building-pool/roadmap-2b/m1-regional-galleries.mjs",
+      "blob": "1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2",
+      "validated": 7,
+      "ids": [
+        "r2:market-square:mountain:medium:01",
+        "r2:market-square:snow:medium:01",
+        "r2:tailor:enchanted-forest:medium:02",
+        "r2:butcher:temperate:medium:01",
+        "r2:jeweler:snow:medium:01",
+        "r2:bookshop:enchanted-forest:medium:01",
+        "r2:theater:desert:large:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-new-region-architectures.mjs",
+      "blob": "1975133b2aeecc0223491cc6e8d6da641c2a9de5",
+      "validated": 7,
+      "ids": [
+        "r2:market-square:snow:small:01",
+        "r2:tailor:desert:small:01",
+        "r2:butcher:snow:small:01",
+        "r2:jeweler:enchanted-forest:small:01",
+        "r2:bookshop:desert:small:01",
+        "r2:theater:temperate:medium:01",
+        "r2:theater:enchanted-forest:small:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-grand-complexes.mjs",
+      "blob": "a1e06ffa4e2a61bc000e733bb969c569c0169d4f",
+      "validated": 7,
+      "ids": [
+        "r2:market-square:temperate:large:01",
+        "r2:market-square:desert:large:01",
+        "r2:tailor:desert:large:01",
+        "r2:butcher:snow:large:01",
+        "r2:jeweler:enchanted-forest:large:01",
+        "r2:bookshop:mountain:large:01",
+        "r2:theater:temperate:large:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-specialty-courts.mjs",
+      "blob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8",
+      "validated": 7,
+      "ids": [
+        "r2:market-square:temperate:medium:01",
+        "r2:tailor:snow:medium:01",
+        "r2:butcher:enchanted-forest:small:01",
+        "r2:jeweler:desert:small:01",
+        "r2:bookshop:snow:small:01",
+        "r2:theater:snow:small:01",
+        "r2:bookshop:temperate:medium:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-diadem-folios.mjs",
+      "blob": "b22d4cee013217ba49d7c18b02464b03df9c6ee8",
+      "validated": 3,
+      "ids": [
+        "r2:jeweler:desert:medium:02",
+        "r2:bookshop:snow:large:02",
+        "r2:bookshop:enchanted-forest:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-echo-six.mjs",
+      "blob": "4217442c793c0a6febcaa08a031415a3f5b824bc",
+      "validated": 5,
+      "ids": [
+        "r2:butcher:snow:small:02",
+        "r2:theater:mountain:large:02",
+        "r2:bookshop:temperate:large:02",
+        "r2:tailor:temperate:small:02",
+        "r2:market-square:snow:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-highland-grove-six.mjs",
+      "blob": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+      "validated": 5,
+      "ids": [
+        "r2:market-square:mountain:large:02",
+        "r2:butcher:temperate:large:02",
+        "r2:jeweler:snow:medium:02",
+        "r2:bookshop:mountain:small:02",
+        "r2:theater:enchanted-forest:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-windfold-guilds.mjs",
+      "blob": "de5a7a1c89ac5fe32a84b4a2bd1ddacb2b59c8ad",
+      "validated": 3,
+      "ids": [
+        "r2:tailor:snow:medium:02",
+        "r2:butcher:enchanted-forest:large:02",
+        "r2:jeweler:desert:large:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-weave-gem-triptych.mjs",
+      "blob": "b6ba4971c9a7fd97db29eeea57cb9cfb79bdd46b",
+      "validated": 3,
+      "ids": [
+        "r2:tailor:desert:large:02",
+        "r2:tailor:snow:small:02",
+        "r2:jeweler:temperate:large:02"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r2:jeweler:desert:medium:02",
+      "title": "Sunmiter Bent-Star Diadem Atelier",
+      "path": "src/building-pool/roadmap-2b/m1-diadem-folios.mjs",
+      "blob": "b22d4cee013217ba49d7c18b02464b03df9c6ee8",
+      "cells": 5495,
+      "rooms": 5,
+      "openings": 51
+    },
+    {
+      "id": "r2:tailor:snow:small:02",
+      "title": "Froststep S-Bend Cloth & Fur Atelier",
+      "path": "src/building-pool/roadmap-2b/m1-weave-gem-triptych.mjs",
+      "blob": "b6ba4971c9a7fd97db29eeea57cb9cfb79bdd46b",
+      "cells": 4316,
+      "rooms": 5,
+      "openings": 42
+    },
+    {
+      "id": "r2:jeweler:temperate:large:02",
+      "title": "Glassmarsh Staggered Gem Conservatory",
+      "path": "src/building-pool/roadmap-2b/m1-weave-gem-triptych.mjs",
+      "blob": "b6ba4971c9a7fd97db29eeea57cb9cfb79bdd46b",
+      "cells": 8521,
+      "rooms": 5,
+      "openings": 65
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "r2:market-square:snow:medium:01",
+      "cells": 2933,
+      "rooms": 3,
+      "openings": 17,
+      "blob": "1c6c44ae340dd57d04ffd27df6ab71aac1a0eec2"
+    },
+    {
+      "id": "r2:theater:enchanted-forest:small:01",
+      "cells": 2345,
+      "rooms": 3,
+      "openings": 11,
+      "blob": "1975133b2aeecc0223491cc6e8d6da641c2a9de5"
+    },
+    {
+      "id": "r2:market-square:desert:large:01",
+      "cells": 3579,
+      "rooms": 3,
+      "openings": 25,
+      "blob": "a1e06ffa4e2a61bc000e733bb969c569c0169d4f"
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:small:01",
+      "cells": 2341,
+      "rooms": 3,
+      "openings": 12,
+      "blob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8"
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 36
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 25
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 23
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 28
+    }
+  }
+}

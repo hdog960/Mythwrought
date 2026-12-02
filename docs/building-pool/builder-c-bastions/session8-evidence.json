@@ -1,0 +1,80 @@
+{
+  "scope": "S08 isolated source qualification; native/browser/strength not certified",
+  "newSourceHead": "d81ec615d478d92c55e66850b2eb87d9f1fa6c2e",
+  "footingHead": "45409e24f3716750d638fe54439eda3f51246da4",
+  "protectedCommerce": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "geometry": {
+    "historicalCohorts": [
+      71,
+      37,
+      38,
+      26,
+      33
+    ],
+    "candidateCount": 4,
+    "historicalPairs": 820,
+    "siblingPairs": 30,
+    "maximum": 0.6409522885958107,
+    "threshold": 0.85,
+    "priorComparisonsReused": 1245
+  },
+  "session7Materials": {
+    "pack1FoundationContacts": 2412,
+    "pack2OakCells": 7034,
+    "deckWallContacts": 587,
+    "wallOakContacts": 2124,
+    "unqualifiedSpans": 1825,
+    "unqualifiedOtherWallContacts": 86,
+    "pack3RoofContacts": 2412,
+    "pack3Boxes": 21708,
+    "pack4MountProposals": 79,
+    "pack4Boxes": 648,
+    "pack5Fixtures": 5,
+    "pack5ColliderChecks": 130,
+    "pack5Snapshots": 2
+  },
+  "session7Exterior": {
+    "pairs": 2,
+    "panels": 8,
+    "openClear": 2,
+    "closedCenteredBlocked": 2,
+    "maxProjectedGap": 0.12
+  },
+  "footings": {
+    "corrected": 32,
+    "physicalBaseContacts": 32,
+    "coordinateColumnsToY0": 32,
+    "lowerOccupiedDepths": [
+      27,
+      26,
+      29,
+      30
+    ],
+    "assertions": 221,
+    "lowerMaterialsContactQualified": false
+  },
+  "inherited": {
+    "protectedPR": 378,
+    "head": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb",
+    "originalPR": 181,
+    "originalHead": "af1ba6f1259d094c4d3ed34f5ed8183fb3948424",
+    "manifest": "docs/building-pool/roadmap-c-staging/H2_SOURCE_PROVENANCE.json",
+    "records": [
+      {
+        "id": "r3:barracks:snow:small:1",
+        "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+        "sha": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+        "stackedContacts": 910,
+        "failed": 910
+      },
+      {
+        "id": "r3:barracks:desert:small:2",
+        "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+        "sha": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+        "stackedContacts": 1911,
+        "failed": 1911
+      }
+    ],
+    "scope": "Actual north-oriented Pack3 stacked direct contact; no repair applied; protected source immutable"
+  }
+}

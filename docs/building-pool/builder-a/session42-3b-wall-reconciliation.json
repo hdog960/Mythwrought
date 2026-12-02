@@ -1,0 +1,199 @@
+{
+  "session": 42,
+  "source": "347a2ba41259b7b03151adf9a96d74286484280a",
+  "scope": "Bounded 3B protected-source reconciliation; no reservation or admission",
+  "priorIntake": "session41-3b-wall-vacancy-intake.json",
+  "protectedHeads": {
+    "PR181": "af1ba6f1259d094c4d3ed34f5ed8183fb3948424",
+    "PR234": "2ce39d23656f55642fdfacc637de0dc988728141",
+    "PR378": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb",
+    "Master": "094537ed1ee05b8915605582dcc2da0a4006be0a"
+  },
+  "historicalIndustryBlobChecks": [
+    {
+      "sha": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "6cd3f2538ea95cb1fe2c1bd141aab983c4104301",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "cityWallReferences": 0
+    },
+    {
+      "sha": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "cityWallReferences": 0
+    }
+  ],
+  "otherProtectedBlobChecks": [
+    {
+      "sha": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "cityWallReferences": 0,
+      "header": "// SOURCE-PRESERVING 3B-ONLY IMPORT from PR #122 head e35b8eca644f6de06e76ab946103ce64a6b7fb91, m1.mjs blob 189ac4deb11042534743045b5087a7a7525e3bf1.\n// Only watchtower implementation and its shared, geometry-critical helpers were extracted.\n// No blacksmith generation or other roadmap-3 category source is included.\n// Theoretical construction coor"
+    },
+    {
+      "sha": "7007760e21a76443101602823af0285564419ffa",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B independent watchtower variant 2 — five original integer voxel plans.\n// This file never places or registers a structure in-game; PR #122's originals unchanged.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contract.mjs';\nconst B=(x,y,z,width,height,depth)=>({x,"
+    },
+    {
+      "sha": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B independent watchtower variant 2 — ten independently source-authored medium/large voxel plans.\n// This file never places or registers a structure in-game; PR #122's originals unchanged.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contract.mjs';\nconst B=(x,y,z,"
+    },
+    {
+      "sha": "affa871fb066a06c88c992c0c5bd5ed7f42d48ac",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B independent watchtower variant 2 — fifteen source-authored variant-3 voxel plans with twin independently supported high turrets.\n// This file never places or registers a structure in-game; PR #122's originals unchanged.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from"
+    },
+    {
+      "sha": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B independent watchtower variant 2 — fifteen independent notched upper-keep variant-4 source architects.\n// This file never places or registers a structure in-game; PR #122's originals unchanged.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contract.mjs';\nconst B"
+    },
+    {
+      "sha": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B independent watchtower variant 2 — fifteen independently authored fifth-variation segmented central keeps and differently elevated source roofs.\n// This file never places or registers a structure in-game; PR #122's originals unchanged.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validat"
+    },
+    {
+      "sha": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B M3 first independently authored small barracks: 5 genuine coordinate-source multiroom compounds.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contract.mjs';\nconst"
+    },
+    {
+      "sha": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "cityWallReferences": 0,
+      "header": "// Builder 3B M3 second-wave independently authored courtyard small barracks: 5 genuine coordinate-source multiroom compounds.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './cont"
+    },
+    {
+      "sha": "17de387c4dceba8d38c702274ed41d6880d93dde",
+      "cityWallReferences": 0,
+      "header": "// Roadmap C 3B original temperate MEDIUM barracks; six functional rooms, two open courtyards, new regional source geometry.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contra"
+    },
+    {
+      "sha": "ed174b7b0130905bba04a9080e92229b1c30c0d4",
+      "cityWallReferences": 0,
+      "header": "// Roadmap C 3B original temperate Boughgate large barracks, eight defended rooms, two true courtyard slots, and asymmetrically extended perimeter wings.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {vali"
+    },
+    {
+      "sha": "5b46fb0cc68b658845f7601651d8a3db56fcc3ca",
+      "cityWallReferences": 0,
+      "header": "// Roadmap C 3B original enchanted forest Cragpass medium canopy bridge barracks, six root guard rooms, two canopy courtyards.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './cont"
+    },
+    {
+      "sha": "6e6977d6ac4d6d4086781fdf6b4385d8a67dd43c",
+      "cityWallReferences": 0,
+      "header": "// Roadmap C 3B original enchanted forest Glimmerroot medium canopy bridge barracks, six root guard rooms, two canopy courtyards.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './c"
+    },
+    {
+      "sha": "f51c3155781f97063078dfb2f8ffad3bfe1f2bbe",
+      "cityWallReferences": 0,
+      "header": "// MYTHWROUGHT Roadmap C 3B: original six-room Morainewatch snow barracks variant 2.\n// Distinct exact-coordinate split-helix central spine, eight footprint lobes and two physical open courtyards.\n// Source only: no world placement, save changes, production registration or final physical family certification.\nimport {assertSlot} from './roster.mjs'"
+    },
+    {
+      "sha": "1d4442c862e74709f7c171381dc5b23c948cff4b",
+      "cityWallReferences": 0,
+      "header": "// Roadmap C 3B original desert Sandglass medium barracks, six oasis duty rooms and two sunlit courts.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contract.mjs';\nconst B=(x,y,"
+    },
+    {
+      "sha": "40a4b675d07f9c3c10a54904e2a15f88bcc9a8ed",
+      "cityWallReferences": 0,
+      "header": "// Roadmap C 3B original snowy Whitegale medium barracks, six winter duty rooms and two open courts.\n// No world registration, gameplay, save migration, or changes outside this isolated builder lane.\nimport {assertSlot} from './roster.mjs';\nimport {ASSET_CATALOG} from './assets.mjs';\nimport {validateBlueprint} from './contract.mjs';\nconst B=(x,y,z,"
+    }
+  ],
+  "explicitSuccessorPlanSources": [
+    {
+      "sha": "0cca4b12366da62271da508e2016753876e415f8",
+      "ids": [
+        "r3:city-wall:mountain:medium:3",
+        "r3:city-wall:enchanted-forest:large:3"
+      ]
+    },
+    {
+      "sha": "8ad1e2d99bf77b66ba0753c8e70e4dbf7b212213",
+      "ids": [
+        "r3:city-wall:enchanted-forest:large:2"
+      ]
+    },
+    {
+      "sha": "44de095f690b0977db6c625c3347bedbe09727e9",
+      "ids": [
+        "r3:city-wall:temperate:large:1",
+        "r3:city-wall:snow:large:3"
+      ]
+    },
+    {
+      "sha": "755d44c2ffcc81d3f8a89dbd574908fd938bc62a",
+      "ids": [
+        "r3:city-wall:mountain:large:1"
+      ]
+    }
+  ],
+  "masterS58Reserved": [
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:snow:medium:3",
+    "r3:city-wall:enchanted-forest:medium:3"
+  ],
+  "candidates": [
+    {
+      "id": "r3:city-wall:temperate:large:3",
+      "explicitPlanConflict": false,
+      "disposition": "preliminary; no reservation"
+    },
+    {
+      "id": "r3:city-wall:desert:large:2",
+      "explicitPlanConflict": false,
+      "disposition": "preliminary; no reservation"
+    },
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "explicitPlanConflict": false,
+      "disposition": "preliminary; no reservation"
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "explicitPlanConflict": false,
+      "disposition": "preliminary; no reservation"
+    }
+  ],
+  "limitations": "28 historical design-module text checks and six translated explicit city-wall plan identities; no full executable protected catalog census or all-branch unpublished activity guarantee. Retain candidate status pending residual exact reconciliation."
+}

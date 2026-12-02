@@ -1,0 +1,134 @@
+{
+  "base": "4d66b4882045de6cbf2393507b6cf4641da0e0e4",
+  "scope": "Only newly authenticated exclusive Master source classifications; bearing repairs are same-ID, no original or final acceptance quota; no duplicate prior credit.",
+  "counts": {
+    "priorClassified": 250,
+    "newlyClassified": 6,
+    "classified": 256,
+    "unreconciled": 123,
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 38
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 18
+    },
+    "roadmap2a": {
+      "total": 53,
+      "occupied": 53,
+      "preliminary": 0
+    },
+    "roadmap2b": {
+      "total": 52,
+      "sourcePresent": 17
+    },
+    "roadmap3a": {
+      "total": 44,
+      "sourcePresent": 44
+    },
+    "roadmap3b": {
+      "total": 45,
+      "sourcePresent": 26
+    },
+    "roadmap4a": {
+      "total": 39,
+      "sourcePresent": 39
+    },
+    "roadmap4b": {
+      "total": 35,
+      "sourcePresent": 21
+    }
+  },
+  "rows": [
+    {
+      "id": "r1:tavern:snow:medium:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "export": "getHospitalityWave1",
+      "cells": 5520
+    },
+    {
+      "id": "r1:inn:temperate:small:002",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "export": "getHospitalityWave1",
+      "cells": 4259
+    },
+    {
+      "id": "r1:tavern:enchanted-forest:small:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "export": "getHospitalityWave2",
+      "cells": 5337
+    },
+    {
+      "id": "r1:inn:desert:small:001",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "export": "getHospitalityWave2",
+      "cells": 5319
+    },
+    {
+      "id": "r1:tavern:temperate:large:004",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs",
+      "sourceBlob": "39e676386e93833a23d588a9516dbfd895d89d39",
+      "export": "getHospitalityWave3",
+      "cells": 16330
+    },
+    {
+      "id": "r1:inn:enchanted-forest:medium:002",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs",
+      "sourceBlob": "39e676386e93833a23d588a9516dbfd895d89d39",
+      "export": "getHospitalityWave3",
+      "cells": 9430
+    }
+  ],
+  "remainingPreliminary": [],
+  "pairWideArithmeticResidual": 1838,
+  "notOwnerTotal": true,
+  "sourceBlobs": {
+    "previousLedger": "e23853838e6d0ce997fdfe5e7ec3d304299cf506",
+    "hospitality": "98def805d258a01897bba1ceadda79318fa04187",
+    "producer": "07384b7ed8fdc91e617ec867d27e87eb5410e65b",
+    "bearing": "5958d206f8f04c4a126bc6ae622c6179efabadf1",
+    "bakery": "2e97b25a5e59cd3b62c0c2b08d3dbaf1c0eb85af",
+    "protected24": "994668a0e582d98f8ca0816adfedad7e0ddac6c1",
+    "protected48": "848d9644bb77240db4cf246ecf7f7bcc771e65e6",
+    "protected56": "d861737eddb887c34df3117e73526a0d9ba2cfa5",
+    "staged79": "6d7bb15ef96b1999fb444a5280851cbd964b47bc"
+  },
+  "pending": {
+    "remaining1A": 18,
+    "remaining1B": 37,
+    "remaining2B": 35,
+    "remaining3B": 19,
+    "remaining4B": 14,
+    "independentServiceRepairCredit": 0,
+    "nativeBrowserLoadVisualLiveFinalAcceptance": false
+  },
+  "historicalPasses": {
+    "previous": 7038,
+    "new": 1242,
+    "cumulative": 8280
+  },
+  "originals": 19
+}

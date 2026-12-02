@@ -1,0 +1,570 @@
+{
+  "session": 16,
+  "base": "e84a1871b2b33a4b115369215b7653041b73369d",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "scope": "Exact changed occupied-volume versions, strict protected D4 cohort",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-c-bastions/session6-commerce.mjs": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session7-commerce.mjs": "3d19aa7355e9e53c00dd858f62216f560abceb6f",
+    "src/building-pool/roadmap-2b/m1-rime-and-river.mjs": "4926c7e3954e823b06aa760276ac8ac80dccf70a",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/m1-river-sundial.mjs": "a27cc145320e84e248d29015aad0eb7231cecfbe",
+    "src/building-pool/roadmap-2b/m1-terraces-sanctuaries.mjs": "913e73262981f0b92d164ffeb3d5ab70a8eded4f",
+    "src/building-pool/roadmap-2b/m1-weave-gem-triptych.mjs": "b6ba4971c9a7fd97db29eeea57cb9cfb79bdd46b",
+    "src/building-pool/roadmap-2b/m1-windfold-guilds.mjs": "de5a7a1c89ac5fe32a84b4a2bd1ddacb2b59c8ad",
+    "src/building-pool/roadmap-2b/legacy-temples.mjs": "a041465355bc18ed61856715bba4b2861426aef1"
+  },
+  "repairEvidenceBlobs": [
+    "2630643fa7e106ff924dcd329e755e84ea9e5c63",
+    "50ec31aa1fb09586fc1b0493deb19e91afdddeb8"
+  ],
+  "cohortEvidenceBlob": "52864d4847799238f5f094a9058c48eb55f7e001",
+  "threshold": 0.85,
+  "pairs": [
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:snow:large:02",
+      "module": "m1-rime-and-river",
+      "score": 0.2752283233735483
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:enchanted-forest:small:02",
+      "module": "m1-rime-and-river",
+      "score": 0.2868152119282962
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:temperate:medium:02",
+      "module": "m1-rime-and-river",
+      "score": 0.28307905686546464
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:market-square:temperate:small:02",
+      "module": "m1-river-sundial",
+      "score": 0.29758883248730966
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:desert:small:03",
+      "module": "m1-river-sundial",
+      "score": 0.24929178470254956
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:mountain:medium:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.2933163048105577
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:theater:snow:large:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.2629685157421289
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:desert:small:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.2635018919848641
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:bookshop:enchanted-forest:large:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.27684863784579783
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:desert:large:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.2352156514006225
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:snow:small:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.31084635618133993
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:temperate:large:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.16570114942528735
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:tailor:snow:medium:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.31317303437085114
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:butcher:enchanted-forest:large:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.27266811279826464
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:jeweler:desert:large:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.28864335345711356
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:temperate:small:01",
+      "module": "legacy-temples",
+      "score": 0.1439122177674615
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:temperate:medium:01",
+      "module": "legacy-temples",
+      "score": 0.14138438880706922
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:temperate:large:01",
+      "module": "legacy-temples",
+      "score": 0.13347362092289192
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:desert:small:01",
+      "module": "legacy-temples",
+      "score": 0.1630695443645084
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:desert:medium:01",
+      "module": "legacy-temples",
+      "score": 0.1534178187403994
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:desert:large:01",
+      "module": "legacy-temples",
+      "score": 0.14425388684083987
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:snow:small:01",
+      "module": "legacy-temples",
+      "score": 0.13958810068649885
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:snow:medium:01",
+      "module": "legacy-temples",
+      "score": 0.13816738816738816
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:snow:large:01",
+      "module": "legacy-temples",
+      "score": 0.12804171494785632
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:enchanted-forest:small:01",
+      "module": "legacy-temples",
+      "score": 0.1489623998356277
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:enchanted-forest:medium:01",
+      "module": "legacy-temples",
+      "score": 0.13645980253878703
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:enchanted-forest:large:01",
+      "module": "legacy-temples",
+      "score": 0.1345707656612529
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:mountain:small:01",
+      "module": "legacy-temples",
+      "score": 0.14100932994062765
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:mountain:medium:01",
+      "module": "legacy-temples",
+      "score": 0.14569288389513108
+    },
+    {
+      "a": "r2:jeweler:desert:small:02",
+      "b": "r2:temple:mountain:large:01",
+      "module": "legacy-temples",
+      "score": 0.13741517581739668
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:snow:large:02",
+      "module": "m1-rime-and-river",
+      "score": 0.3426648721399731
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:enchanted-forest:small:02",
+      "module": "m1-rime-and-river",
+      "score": 0.20559455435013826
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:temperate:medium:02",
+      "module": "m1-rime-and-river",
+      "score": 0.2721805993690852
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:market-square:temperate:small:02",
+      "module": "m1-river-sundial",
+      "score": 0.22411360028223673
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:desert:small:03",
+      "module": "m1-river-sundial",
+      "score": 0.27573405332433343
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:mountain:medium:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.26253337288638384
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:theater:snow:large:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.3825002121700755
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:desert:small:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.1788661451077055
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:bookshop:enchanted-forest:large:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.36806999306999305
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:desert:large:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.3307498197548666
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:snow:small:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.19574006508233902
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:temperate:large:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.3465534300791557
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:tailor:snow:medium:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.2369224706925426
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:butcher:enchanted-forest:large:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.3541006687785991
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:jeweler:desert:large:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.34704347043470435
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:temperate:small:01",
+      "module": "legacy-temples",
+      "score": 0
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:temperate:medium:01",
+      "module": "legacy-temples",
+      "score": 0.03497531771872702
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:temperate:large:01",
+      "module": "legacy-temples",
+      "score": 0.07851637764932562
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:desert:small:01",
+      "module": "legacy-temples",
+      "score": 0.01261687507040667
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:desert:medium:01",
+      "module": "legacy-temples",
+      "score": 0.03825900053734551
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:desert:large:01",
+      "module": "legacy-temples",
+      "score": 0.09196681505463375
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:snow:small:01",
+      "module": "legacy-temples",
+      "score": 0
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:snow:medium:01",
+      "module": "legacy-temples",
+      "score": 0.03328839572747071
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:snow:large:01",
+      "module": "legacy-temples",
+      "score": 0.07578036855960887
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:enchanted-forest:small:01",
+      "module": "legacy-temples",
+      "score": 0.011376066506234959
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:enchanted-forest:medium:01",
+      "module": "legacy-temples",
+      "score": 0.04231166150670795
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:enchanted-forest:large:01",
+      "module": "legacy-temples",
+      "score": 0.08354573775134523
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:mountain:small:01",
+      "module": "legacy-temples",
+      "score": 0
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:mountain:medium:01",
+      "module": "legacy-temples",
+      "score": 0.034402455806076
+    },
+    {
+      "a": "r2:tailor:temperate:medium:02",
+      "b": "r2:temple:mountain:large:01",
+      "module": "legacy-temples",
+      "score": 0.07905293024165932
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:snow:large:02",
+      "module": "m1-rime-and-river",
+      "score": 0.14791626839992353
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:enchanted-forest:small:02",
+      "module": "m1-rime-and-river",
+      "score": 0.10341468694193409
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:temperate:medium:02",
+      "module": "m1-rime-and-river",
+      "score": 0.11932310515316785
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:market-square:temperate:small:02",
+      "module": "m1-river-sundial",
+      "score": 0.10042704284823185
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:desert:small:03",
+      "module": "m1-river-sundial",
+      "score": 0.11472310600820768
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:mountain:medium:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.11438492570086299
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:theater:snow:large:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.1478713768115942
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:desert:small:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.10991200398472523
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:bookshop:enchanted-forest:large:02",
+      "module": "m1-terraces-sanctuaries",
+      "score": 0.15005091178376376
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:desert:large:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.1457912457912458
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:snow:small:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.09877055558437516
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:temperate:large:02",
+      "module": "m1-weave-gem-triptych",
+      "score": 0.17942761568481694
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:tailor:snow:medium:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.11002105911962608
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:butcher:enchanted-forest:large:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.1396931971837553
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:jeweler:desert:large:02",
+      "module": "m1-windfold-guilds",
+      "score": 0.13837550943038573
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:temperate:small:01",
+      "module": "legacy-temples",
+      "score": 0.0406382734473654
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:temperate:medium:01",
+      "module": "legacy-temples",
+      "score": 0.056959195081050865
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:temperate:large:01",
+      "module": "legacy-temples",
+      "score": 0.07330259182699952
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:desert:small:01",
+      "module": "legacy-temples",
+      "score": 0.04138050441507474
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:desert:medium:01",
+      "module": "legacy-temples",
+      "score": 0.06467944706752375
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:desert:large:01",
+      "module": "legacy-temples",
+      "score": 0.07992817889983132
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:snow:small:01",
+      "module": "legacy-temples",
+      "score": 0.03925714285714286
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:snow:medium:01",
+      "module": "legacy-temples",
+      "score": 0.05567273534635879
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:snow:large:01",
+      "module": "legacy-temples",
+      "score": 0.07190670431963184
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:enchanted-forest:small:01",
+      "module": "legacy-temples",
+      "score": 0.04297030831481165
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:enchanted-forest:medium:01",
+      "module": "legacy-temples",
+      "score": 0.0595751742449386
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:enchanted-forest:large:01",
+      "module": "legacy-temples",
+      "score": 0.07350865268991479
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:mountain:small:01",
+      "module": "legacy-temples",
+      "score": 0.03828272972507605
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:mountain:medium:01",
+      "module": "legacy-temples",
+      "score": 0.05514767696015244
+    },
+    {
+      "a": "r2:butcher:mountain:large:01",
+      "b": "r2:temple:mountain:large:01",
+      "module": "legacy-temples",
+      "score": 0.07326457542884626
+    }
+  ],
+  "failures": [],
+  "max": 0.3825002121700755
+}

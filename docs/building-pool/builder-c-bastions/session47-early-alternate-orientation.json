@@ -1,0 +1,157 @@
+{
+  "parent": "c40fe30432c9125911e84848870b8dac8a4f111b",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "scope": "S28 original three alternate fixture orientation versions with exact original door shapes; actual nonidentical collision geometry, combined clearance and independent original protected 2B schema",
+  "execution": "authenticated source transformed V8; native ESM not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs": "c8b8aeee7eb3b11bb189f8fec2b3f9266f2bf081",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session32-door-shapes.json": "a3e8df729442687af2db7a2470ca943c7fbc5d6a",
+    "tests/builder-c-bastions-session43-s41-combined.test.mjs": "a25fd7ac05786bdddae5df0b8c15012d3b58ceb0",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf"
+  },
+  "choices": {
+    "r2:market-square:enchanted-forest:large:02": {
+      "10,2,17": 1,
+      "23,2,17": 1,
+      "55,2,17": 1,
+      "74,2,18": 1,
+      "56,2,63": 1,
+      "75,2,64": 1,
+      "13,2,66": 1,
+      "24,2,68": 1
+    },
+    "r2:market-square:mountain:large:01": {
+      "13,2,14": 1,
+      "40,2,15": 1,
+      "56,2,45": 1,
+      "80,2,48": 1,
+      "10,2,49": 1,
+      "28,2,53": 1,
+      "59,2,58": 1,
+      "73,2,76": 1
+    },
+    "r2:theater:enchanted-forest:large:02": {
+      "35,2,12": 1,
+      "57,2,12": 1,
+      "21,2,43": 1,
+      "57,2,43": 1,
+      "36,2,46": 1,
+      "72,2,46": 1,
+      "31,2,62": 1,
+      "61,2,71": 1
+    }
+  },
+  "results": [
+    {
+      "id": "r2:market-square:enchanted-forest:large:02",
+      "solids": 14552,
+      "pack4Anchors": 82,
+      "pack5Anchors": 3,
+      "doorPairs": 9,
+      "counts": {
+        "pack4Solid": 9065896,
+        "pack5Solid": 1135056,
+        "pack4Pair": 190554,
+        "pack5Pair": 2028,
+        "crossPack": 48594,
+        "pack4Door": 134568,
+        "pack5Door": 16848,
+        "pack4Sweep": 5607,
+        "pack5Sweep": 702
+      },
+      "conflicts": [],
+      "attempts": [
+        {
+          "rotated": 8,
+          "conflicts": 0,
+          "comparisons": 10599853
+        }
+      ],
+      "changedAnchors": 8,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 18706,
+        "uniqueCells": 18706,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:market-square:mountain:large:01",
+      "solids": 13183,
+      "pack4Anchors": 78,
+      "pack5Anchors": 3,
+      "doorPairs": 6,
+      "counts": {
+        "pack4Solid": 7764787,
+        "pack5Solid": 1028274,
+        "pack4Pair": 170055,
+        "pack5Pair": 2028,
+        "crossPack": 45942,
+        "pack4Door": 84816,
+        "pack5Door": 11232,
+        "pack4Sweep": 3534,
+        "pack5Sweep": 468
+      },
+      "conflicts": [],
+      "attempts": [
+        {
+          "rotated": 8,
+          "conflicts": 0,
+          "comparisons": 9111136
+        }
+      ],
+      "changedAnchors": 8,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 17026,
+        "uniqueCells": 17026,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:theater:enchanted-forest:large:02",
+      "solids": 13213,
+      "pack4Anchors": 72,
+      "pack5Anchors": 2,
+      "doorPairs": 9,
+      "counts": {
+        "pack4Solid": 7848522,
+        "pack5Solid": 687076,
+        "pack4Pair": 172707,
+        "pack5Pair": 676,
+        "crossPack": 30888,
+        "pack4Door": 128304,
+        "pack5Door": 11232,
+        "pack4Sweep": 5346,
+        "pack5Sweep": 468
+      },
+      "conflicts": [],
+      "attempts": [
+        {
+          "rotated": 8,
+          "conflicts": 0,
+          "comparisons": 8885219
+        }
+      ],
+      "changedAnchors": 8,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 16982,
+        "uniqueCells": 16982,
+        "rooms": 5
+      }
+    }
+  ],
+  "total": 28596208
+}

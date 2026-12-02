@@ -1,0 +1,30 @@
+// Source-candidate physical audit: no live registration or load certification.
+export function qualifyBuilder5S09House(bp,{m,post,j,roof,p4,r,surf,p5}){
+ const key=a=>a.join(','),shift=(b,a)=>b.map((v,i)=>v+a[i%3]),overlap=(a,b)=>[0,1,2].every(i=>Math.min(a[i+3],b[i+3])-Math.max(a[i],b[i])>1e-7),yaw={north:0,east:1,south:2,west:3,none:0},cube=[0,0,0,1,1,1];
+ const occ=new Map(bp.placements.map(p=>[key(p.at),p])),physical=[],fixtures=[],supports=[],errors=[],counts={live:0,pack1:0,pack2:0,pack3:0,pack4:0,pack5:0,collisionBoxes:0,visibleBoxes:0,fixtureSolid:0,interfixture:0,bodyFixture:0,roofContact:0,postGroundContacts:0,doorSweep:0,doorClosed:0,doorStates:0},cache=new Map();
+ const res=new Set(bp.footprintReservations.flatMap(x=>x.extraCells.map(key)));
+ function geometry(p){const k=[p.asset,p.orientation,p.variant,p.role].join('/');if(cache.has(k))return cache.get(k);let rows=[],visible=0,mount=null;const y=yaw[p.orientation]??0;
+ if(p.asset.startsWith('live:')){rows=[{offset:[0,0,0],boxes:[cube]}];visible=1}
+ else if(p.asset.startsWith('pack1:')){const a=m.find(q=>q.roster===Number(p.asset.slice(6)));if(!a)throw Error(p.asset);rows=[{offset:[0,0,0],boxes:a.collision.boxes}];visible=a.shape.boxes.length}
+ else if(['pack2:013','pack2:022'].includes(p.asset)){const a=post(p.asset==='pack2:013'?59:62,y);rows=[{offset:[0,0,0],boxes:a.boxes}];visible=a.boxes.length}
+ else if(p.asset==='pack2:020'){const a=j.joineryShape(67,{rotation:y,variant:'standard',open:true});rows=[{offset:[0,0,0],boxes:a.boxes}];visible=a.boxes.length}
+ else if(p.asset.startsWith('pack3:')){const a=roof.find(q=>q.roster===Number(p.asset.slice(6)));if(!a)throw Error(p.asset);rows=[{offset:[0,0,0],boxes:a.collision.boxes}];visible=a.boxes.length}
+ else if(p.asset.startsWith('pack4:')){const a=p4({at:[0,0,0],asset:p.asset,orientation:p.orientation});rows=[{offset:[0,0,0],boxes:a.physical.collision}];visible=a.physical.visible.length;mount=a.supportAt;}
+ else if(p.asset.startsWith('pack5:')){const a=surf.PACK5_SURFACE_VARIANTS[p.asset]?surf.getPack5Surface(p.asset,p.variant??surf.PACK5_SURFACE_VARIANTS[p.asset][0]):r.getResidentialFurniture(p.asset,p.variant??r.RESIDENTIAL_VARIANTS[p.asset][0]),parts=p5(a,y);rows=parts.map(v=>({offset:v.cell,boxes:v.collisionBoxes}));visible=parts.reduce((n,v)=>n+v.boxes.length,0);mount=a.attachment==='floor'?[0,-1,0]:null;}
+ else throw Error(p.asset);const q={rows,visible,mount};cache.set(k,q);return q;}
+ for(const p of bp.placements){const g=geometry(p),kind=p.asset.split(':')[0];counts[kind]++;counts.visibleBoxes+=g.visible;const items=[];for(const row of g.rows){const at=p.at.map((v,i)=>v+row.offset[i]);if(key(at)!==key(p.at)&&(!res.has(key(at))||occ.has(key(at))))errors.push({kind:'multi-cell-reservation',at});for(const b of row.boxes){items.push(shift(b,at));counts.collisionBoxes++;}}
+ const entry={p,boxes:items};physical.push(entry);if(p.role==='furnishing'||p.role==='window')fixtures.push(entry);
+ if(g.mount){const at=p.at.map((v,i)=>v+g.mount[i]),support=occ.get(key(at));const solid=!!support&&geometry(support).rows.some(row=>row.boxes.some(b=>b.every((n,i)=>n===cube[i])));supports.push({at:p.at,asset:p.asset,support:at,solid});if(!solid)errors.push({kind:'mount',asset:p.asset,at:p.at,support:at});}
+ if(p.asset.startsWith('pack5:')&&p.role==='furnishing')for(const row of g.rows){const at=p.at.map((v,i)=>v+row.offset[i]);const below=occ.get(key([at[0],at[1]-1,at[2]]));if(!below||below.role!=='foundation')errors.push({kind:'fixture footing',at});}}
+ const solid=physical.filter(v=>!['furnishing','window','door'].includes(v.p.role)),solidBoxes=solid.flatMap(v=>v.boxes),fixtureBoxes=fixtures.flatMap(v=>v.boxes);
+ for(const f of fixtures)for(const box of f.boxes)for(const other of solidBoxes){counts.fixtureSolid++;if(overlap(box,other))errors.push({kind:'fixture-solid',asset:f.p.asset,at:f.p.at,box,other});}
+ for(let i=0;i<fixtures.length;i++)for(let k=0;k<i;k++)for(const a of fixtures[i].boxes)for(const b of fixtures[k].boxes){counts.interfixture++;if(overlap(a,b))errors.push({kind:'interfixture',a:fixtures[i].p.at,b:fixtures[k].p.at});}
+ const byCell=new Map(physical.map(v=>[key(v.p.at),v]));const contact=(a,b)=>!!b&&a.boxes.some(q=>b.boxes.some(c=>Math.abs(q[1]-c[4])<1e-7&&Math.min(q[3],c[3])>Math.max(q[0],c[0])&&Math.min(q[5],c[5])>Math.max(q[2],c[2])));
+ for(const a of physical.filter(v=>v.p.role==='roof')){const [x,y,z]=a.p.at;counts.roofContact++;if(!contact(a,byCell.get(key([x,y-1,z]))))errors.push({kind:'roof-contact',at:a.p.at});}
+ for(const a of physical.filter(v=>v.p.asset==='pack2:022'&&v.p.at[1]===1)){const [x,y,z]=a.p.at;counts.postGroundContacts++;if(!contact(a,byCell.get(key([x,y-1,z]))))errors.push({kind:'post-base',at:a.p.at});}
+ const blockedWalk=[];for(const [x,y,z] of bp.walkable){const body=[x+.22,y,z+.22,x+.78,y+1.78,z+.78];let hit=false;for(const b of fixtureBoxes){counts.bodyFixture++;if(overlap(body,b))hit=true;}if(hit)blockedWalk.push([x,y,z]);}
+ const allOpen=physical.flatMap(v=>v.boxes),portals=[];
+ for(const portal of bp.portals){const [x,y,z]=portal.at,stow=physical.find(v=>v.p.role==='door'&&v.p.mount?.join(',')===[x,z].join(','));if(!stow)throw Error('stow missing '+portal.at);const alongX=stow.p.at[0]!==x,rotation=alongX?0:1,closed=[0,1].flatMap(dy=>j.joineryShape(67,{rotation,variant:'standard',open:false}).boxes.map(b=>shift(b,[x,y+dy,z]))),sweep=alongX?[x+.22,y,z-.28,x+.78,y+1.78,z+1.28]:[x-.28,y,z+.22,x+1.28,y+1.78,z+.78];let openHits=0,closedHits=0;
+ for(const b of allOpen){counts.doorSweep++;if(overlap(sweep,b))openHits++}for(const b of closed){counts.doorClosed++;if(overlap(sweep,b))closedHits++}counts.doorStates+=2;portals.push({at:portal.at,stow:stow.p.at,rotation,openHits,closedHits,pass:openHits===0&&closedHits>0});}
+ return {id:bp.id,counts,descriptorCount:cache.size,supports,errors,blockedWalk,portals,allStaticPortalEndpoints:portals.every(p=>p.pass),scope:'actual per-pack source boxes; static stowed open and two-high closed previews; no continuous hinge or live controller',roofLoadCertified:false,terrainCertified:false};
+}

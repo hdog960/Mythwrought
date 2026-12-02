@@ -1,0 +1,36 @@
+{
+  "parent": "85dd579b4882072d43ff9774ffcfc1ee7df54434",
+  "execution": "Actual Pack4 producer in transformed V8; exact previously authenticated Pack2 and Pack3 boxes translated to committed coordinates, no repeated old collision pairs",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session06-services.mjs": "560f19e5b407e3016ca8f428c73a7d7340df71dd",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9"
+  },
+  "pack2Evidence": "f722c35caa1b908bb355e554f5b6e1ce7c508627",
+  "pack3Evidence": "6436e115605f0bc454e0dc4f8532984e8ec56474",
+  "scope": "New Pack4 versus Pack2 and Pack3 static collision boxes; not active doors, load, weather or runtime acceptance.",
+  "results": [
+    {
+      "id": "r1:bathhouse:temperate:small:003",
+      "fixtures": 21,
+      "counts": {
+        "pack2": 332514,
+        "pack3": 1493964
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r1:fishing-lodge:temperate:small:003",
+      "fixtures": 24,
+      "counts": {
+        "pack2": 438275,
+        "pack3": 1833705
+      },
+      "conflicts": []
+    }
+  ]
+}

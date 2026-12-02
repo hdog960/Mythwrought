@@ -1,0 +1,110 @@
+{
+  "base": "999d474f3b66a72eee98460572e7f27d7b9d0c9d",
+  "sourceHead": "86c11322464e64111ba82af7441dc31f7d799a58",
+  "scope": "Actual original producer and built-in validator, generator export loader corrected, two previously classified identities; zero additional identity credit.",
+  "rows": [
+    {
+      "id": "r3:blacksmith:temperate:medium:1",
+      "cells": 1604,
+      "modules": 11,
+      "openings": 1,
+      "architecture": {
+        "style": "gabled",
+        "roofStyle": "gabled",
+        "workshopZones": [
+          "forge",
+          "anvil",
+          "stock",
+          "ventilation"
+        ],
+        "chimney": "symbolic hollow candidate above hearth; geometry/airflow not yet certified",
+        "flueVoid": [
+          2,
+          14
+        ],
+        "roofShellThickness": 1,
+        "roofCrossSection": [
+          8,
+          8,
+          8,
+          9,
+          9,
+          9,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          9,
+          9,
+          9,
+          8,
+          8,
+          8
+        ],
+        "interiorPartition": "temperate",
+        "physicalCellSlots": 1604
+      },
+      "scope": "theoretical source geometry; no final acceptance"
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:large:1",
+      "cells": 2718,
+      "modules": 12,
+      "openings": 1,
+      "architecture": {
+        "style": "asymmetric-canopy",
+        "roofStyle": "asymmetric-canopy",
+        "workshopZones": [
+          "forge",
+          "anvil",
+          "stock",
+          "ventilation"
+        ],
+        "chimney": "symbolic hollow candidate above hearth; geometry/airflow not yet certified",
+        "flueVoid": [
+          2,
+          19
+        ],
+        "roofShellThickness": 1,
+        "roofCrossSection": [
+          8,
+          9,
+          9,
+          9,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11,
+          12,
+          12,
+          12,
+          11,
+          11,
+          11,
+          10,
+          10,
+          10,
+          9,
+          9,
+          9,
+          8,
+          8,
+          8
+        ],
+        "interiorPartition": "enchanted-forest",
+        "physicalCellSlots": 2718
+      },
+      "scope": "theoretical source geometry; no final acceptance"
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-3a/legacy-blacksmiths.mjs": "e250a790ca87fbb6f231445069fd839a471858bf",
+    "src/building-pool/roadmap-3a/legacy-assets.mjs": "a61597a9c5209edd1c78fe10567711107f9a0b5a",
+    "src/building-pool/roadmap-3a/legacy-validation.mjs": "d87c47896f53e6ae7e7efd0b7503236607669caf",
+    "src/building-pool/roadmap-3a/roster.mjs": "22c36b683b140af2438e422674379c0c4317a99c"
+  }
+}

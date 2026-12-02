@@ -1,0 +1,182 @@
+{
+  "session": 4,
+  "base": "014695813e5e32bb118454299a74ae191d8e074e",
+  "scope": "staged waves1–8 matching category, first persistence retry after tool cap",
+  "pins": {
+    "014695813e5e32bb118454299a74ae191d8e074e:src/building-pool/builder-1/session02-services.mjs": "3ed369695b3ef35de74dd2478dca71e1c9a699a0",
+    "014695813e5e32bb118454299a74ae191d8e074e:src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave1-community-b1.mjs": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave2-community-b1.mjs": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave3-community-b1.mjs": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave4-community-b1.mjs": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave5-community-b1.mjs": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave6-community-b1.mjs": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave8-community-b1.mjs": "7789686160ed18e187f16831fb77469361d0869c"
+  },
+  "rows": [
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:snow:medium:004",
+      "source": "src/building-pool/roadmap-b/wave1-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.6133440514469454
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:snow:medium:004",
+      "source": "src/building-pool/roadmap-b/wave1-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.19150008399126492
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:enchanted-forest:large:004",
+      "source": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.45607701564380265
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:enchanted-forest:large:004",
+      "source": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1554203539823009
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:mountain:large:004",
+      "source": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.41985168282943525
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:mountain:large:004",
+      "source": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.15119467293380337
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:mountain:small:004",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.7372793354101765
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:mountain:small:004",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.22202694786174576
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:temperate:medium:004",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.5881073241479333
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:temperate:medium:004",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.20315427857589008
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:desert:medium:004",
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.46546546546546547
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:desert:medium:004",
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1539494895217625
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:snow:small:004",
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.6391369047619048
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:snow:small:004",
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1880287310454908
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:desert:medium:004",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.49559193954659947
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:desert:medium:004",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.16377622377622378
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:temperate:large:004",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.3565995525727069
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:temperate:large:004",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.13963754646840149
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:desert:large:004",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.37351517817861857
+    },
+    {
+      "target": "r1:greenhouse:snow:small:003",
+      "historical": "r1:greenhouse:desert:large:004",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1348412353197042
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:snow:large:004",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.3219493476592479
+    },
+    {
+      "target": "r1:bathhouse:enchanted-forest:small:002",
+      "historical": "r1:bathhouse:snow:large:004",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.12067955477445812
+    }
+  ],
+  "summary": {
+    "ids": 11,
+    "metrics": 22,
+    "max": 0.7372793354101765,
+    "failed": []
+  },
+  "threshold": 0.85
+}

@@ -1,0 +1,45 @@
+{
+  "session": 11,
+  "base": "39c77a8191886e91fc07cb2250be941ef7061306",
+  "scope": "Changed-path exact ordered packed cell parity and all nonmodule metadata against qualified S10 packed source. Footprint/ring typed membership and insertion-order storage disposed before source return. No route rerun, whole heap estimate, live placement or native execution.",
+  "pins": {
+    "src/building-pool/builder-2/packed-s48-wall-source.mjs": "7b488639916ebd91997a375070c23e4bdf8dfe08",
+    "src/building-pool/builder-2/packed-wall-cells.mjs": "f997d9c8707443bd65406b1d9b667d5a3e7fc708",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8"
+  },
+  "rows": [
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "orderedRows": 668396,
+      "footprint": {
+        "foot": {
+          "cells": 21243,
+          "typedBytes": 126744
+        },
+        "ring": {
+          "cells": 16200,
+          "typedBytes": 93976
+        }
+      },
+      "retainedFootprintBytes": 0,
+      "sourceAfterDisposal": 0
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "orderedRows": 751360,
+      "footprint": {
+        "foot": {
+          "cells": 21834,
+          "typedBytes": 126856
+        },
+        "ring": {
+          "cells": 16560,
+          "typedBytes": 110472
+        }
+      },
+      "retainedFootprintBytes": 0,
+      "sourceAfterDisposal": 0
+    }
+  ]
+}

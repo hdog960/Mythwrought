@@ -1,0 +1,96 @@
+{
+  "scope": "Selected Master S58 fortification source plans, exact instantiated owned IDs only; not blanket effective descendant or acceptance certification.",
+  "auth": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "masterHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "mods": [
+    {
+      "path": "src/building-pool/master-builder/session44-gatehouses.mjs",
+      "sha": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75",
+      "count": 3,
+      "matched": 1,
+      "ids": [
+        "r3:gatehouse:temperate:large:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session45-gatehouses.mjs",
+      "sha": "7f78b1dc9a557bf5485a0eae85715e844937701d",
+      "count": 3,
+      "matched": 1,
+      "ids": [
+        "r3:gatehouse:mountain:large:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session46-gatehouses.mjs",
+      "sha": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+      "count": 3,
+      "matched": 0,
+      "ids": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session47-gatehouses.mjs",
+      "sha": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754",
+      "count": 3,
+      "matched": 0,
+      "ids": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session48-gatehouses.mjs",
+      "sha": "944f7793bcc324ee1e1fff8e7637df1888881366",
+      "count": 3,
+      "matched": 1,
+      "ids": [
+        "r3:gatehouse:snow:large:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session54-city-walls.mjs",
+      "sha": "0dd636a6f8af370efa5645c345659c09a303d71e",
+      "count": 3,
+      "matched": 0,
+      "ids": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session55-city-walls.mjs",
+      "sha": "7820f376831d99312ab527c924017b58b6b01a3f",
+      "count": 3,
+      "matched": 0,
+      "ids": []
+    }
+  ],
+  "entries": [
+    {
+      "id": "r3:gatehouse:temperate:large:2",
+      "source": "src/building-pool/master-builder/session44-gatehouses.mjs",
+      "blob": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75",
+      "cells": 157774
+    },
+    {
+      "id": "r3:gatehouse:mountain:large:2",
+      "source": "src/building-pool/master-builder/session45-gatehouses.mjs",
+      "blob": "7f78b1dc9a557bf5485a0eae85715e844937701d",
+      "cells": 195981
+    },
+    {
+      "id": "r3:gatehouse:snow:large:4",
+      "source": "src/building-pool/master-builder/session48-gatehouses.mjs",
+      "blob": "944f7793bcc324ee1e1fff8e7637df1888881366",
+      "cells": 370530
+    }
+  ],
+  "stats": {
+    "unreconciled": 275,
+    "provisional-new-source-producer-pass": 10,
+    "occupied-protected-source": 64,
+    "provisional-new-source-schema-pass": 4,
+    "occupied-inherited-published-source": 3,
+    "provisional-source-physical-scope": 3,
+    "scoped-published-vacancy-candidate": 4,
+    "occupied-master-source": 9
+  }
+}

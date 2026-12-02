@@ -1,0 +1,108 @@
+{
+  "sourceHead": "df4b6950004c972746e5cae5ab702dfe39873248",
+  "execution": "isolated transformed V8 source and protected schema",
+  "checks": 20402,
+  "results": [
+    {
+      "id": "r2:market-square:snow:large:03",
+      "cells": 15769,
+      "originalId": "r2:market-square:snow:large:03",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 63,
+          "z": 46,
+          "previousDistance": 9
+        },
+        {
+          "x": 14,
+          "z": 47,
+          "previousDistance": 8
+        },
+        {
+          "x": 41,
+          "z": 71,
+          "previousDistance": 8
+        },
+        {
+          "x": 26,
+          "z": 44,
+          "previousDistance": 7
+        },
+        {
+          "x": 31,
+          "z": 11,
+          "previousDistance": 7
+        },
+        {
+          "x": 42,
+          "z": 11,
+          "previousDistance": 7
+        },
+        {
+          "x": 46,
+          "z": 69,
+          "previousDistance": 7
+        },
+        {
+          "x": 54,
+          "z": 11,
+          "previousDistance": 7
+        }
+      ],
+      "addedCells": 32,
+      "priorReachable": 2798,
+      "remainingReachable": 2790,
+      "before": {
+        "positions": 3369,
+        "over5": 239,
+        "max": 9
+      },
+      "after": {
+        "positions": 3369,
+        "over5": 48,
+        "max": 7
+      },
+      "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:tailor:mountain:small:03",
+      "cells": 4673,
+      "originalId": "r2:tailor:mountain:small:03",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 32,
+          "z": 15,
+          "previousDistance": 7
+        },
+        {
+          "x": 10,
+          "z": 12,
+          "previousDistance": 6
+        }
+      ],
+      "addedCells": 8,
+      "priorReachable": 675,
+      "remainingReachable": 673,
+      "before": {
+        "positions": 924,
+        "over5": 15,
+        "max": 7
+      },
+      "after": {
+        "positions": 924,
+        "over5": 0,
+        "max": 5
+      },
+      "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ],
+  "limitations": "Actual producer fixture/door clearance and changed-version D4 pending; no load or visual acceptance"
+}

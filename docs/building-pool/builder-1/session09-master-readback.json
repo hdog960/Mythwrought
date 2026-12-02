@@ -1,0 +1,75 @@
+{
+  "session": 9,
+  "base": "ae6e0a925438ecbda05c189df0a736aed7956753",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "pins": {
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/master-builder/session26-barracks.mjs": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+    "src/building-pool/master-builder/session27-barracks.mjs": "cfeb4d44a3b08733a666c886d800ecfb6d94b225",
+    "src/building-pool/master-builder/session43-gatehouses.mjs": "3c2e3d7401988e99d8b07840055a1332a2b1c086",
+    "src/building-pool/master-builder/session46-gatehouses.mjs": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+    "src/building-pool/master-builder/session47-gatehouses.mjs": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754"
+  },
+  "results": [
+    {
+      "id": "r3:barracks:temperate:large:3",
+      "source": "src/building-pool/master-builder/session26-barracks.mjs",
+      "blob": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+      "cells": 78178,
+      "openings": 1,
+      "spaces": 9,
+      "navNodes": 18,
+      "navEdges": 17,
+      "modules": 9
+    },
+    {
+      "id": "r3:barracks:mountain:large:3",
+      "source": "src/building-pool/master-builder/session27-barracks.mjs",
+      "blob": "cfeb4d44a3b08733a666c886d800ecfb6d94b225",
+      "cells": 89043,
+      "openings": 1,
+      "spaces": 9,
+      "navNodes": 18,
+      "navEdges": 17,
+      "modules": 9
+    },
+    {
+      "id": "r3:gatehouse:snow:large:1",
+      "source": "src/building-pool/master-builder/session43-gatehouses.mjs",
+      "blob": "3c2e3d7401988e99d8b07840055a1332a2b1c086",
+      "cells": 134184,
+      "openings": 2,
+      "spaces": 16,
+      "navNodes": 98,
+      "navEdges": 98,
+      "modules": 17
+    },
+    {
+      "id": "r3:gatehouse:temperate:large:3",
+      "source": "src/building-pool/master-builder/session46-gatehouses.mjs",
+      "blob": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+      "cells": 227060,
+      "openings": 2,
+      "spaces": 18,
+      "navNodes": 104,
+      "navEdges": 106,
+      "modules": 22
+    },
+    {
+      "id": "r3:gatehouse:mountain:large:3",
+      "source": "src/building-pool/master-builder/session47-gatehouses.mjs",
+      "blob": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754",
+      "cells": 238722,
+      "openings": 2,
+      "spaces": 18,
+      "navNodes": 106,
+      "navEdges": 108,
+      "modules": 22
+    }
+  ],
+  "errors": [],
+  "scope": "Only remaining five S07 source-only owned IDs; actual original private producer and exact original validation executed in V8; no prior geometries repeated.",
+  "limitations": "Source/validator only, no physical load, terrain, live or creator approval."
+}

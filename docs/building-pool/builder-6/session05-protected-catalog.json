@@ -1,0 +1,751 @@
+{
+  "parent": "c2547f28afec0184e5dce760930b3459b96377b7",
+  "previousLedgerBlob": "19192ce0e15457218a1cc6680b363c7ab36e6d65",
+  "protected2aRecords": [
+    "8abc8c619f3ab08658353c232192f9b6e54969f7",
+    "763b6cd3ed6848a7e6fa2e61a5f978080efc06ef",
+    "8e238533e38b4f4ac02290468fc806eef2d54723",
+    "456d9a1560c58b6203f978afd1e510df281958e7",
+    "edb11dec65cdf3ec18befce7c1778475128c0c4b",
+    "58e09cd79379b19cd500cee663c12b8c742ec7d8",
+    "006f522f6130fc1f616fe4243b5fd3b159aa71dd",
+    "6f05362ec82d051147375a17b0cbfc7da144352a"
+  ],
+  "protected2bRecords": [
+    "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+    "e75f83c95ed58ea32ef72acbb00494b1b66d48fd",
+    "9ab77de39deba4826ffa696758e47d3e246103ed",
+    "52864d4847799238f5f094a9058c48eb55f7e001",
+    "efc938566a6172fd0fd126443a58c7b6bc5b208d",
+    "f37d580aeaf32bf275f3efa812dc1c41bae7449b"
+  ],
+  "updates": [
+    {
+      "id": "r2:bakery:desert:medium:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "763b6cd3ed6848a7e6fa2e61a5f978080efc06ef",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-regional-shops.mjs": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+            "src/building-pool/roadmap-2a/m1-category-arcades.mjs": "48c4c8932a8cba7356ce259a3c9b64781b9c3025",
+            "src/building-pool/roadmap-2a/m1-courtyard-shops.mjs": "067f655defee1fb41d3bc5835719e9571e297b0f",
+            "src/building-pool/roadmap-2a/m1-market-fronts.mjs": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bakery:enchanted-forest:medium:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "edb11dec65cdf3ec18befce7c1778475128c0c4b",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-profiled-arcade-shops.mjs": "afae91844d3c4932b05269ca1e2348ebe2acb8b7",
+            "src/building-pool/roadmap-2a/m1-signature-skyline.mjs": "1c35173361f5cac4df4862768e9cdabaeb7169c0",
+            "src/building-pool/roadmap-2a/m1-tower-court-shops.mjs": "26030035e25d0766486f2bf51b164ac9c3795b4a",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-profiled-arcade-specs.mjs": "6371faa728dc53145e69be27c4cca05f73088beb",
+            "src/building-pool/roadmap-2a/m1-tower-court-specs.mjs": "bc36b848f255ed73ac383db9c3a1b74e8b83806d",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bakery:mountain:small:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "456d9a1560c58b6203f978afd1e510df281958e7",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae",
+            "src/building-pool/roadmap-2a/m1-arcaded-front-shops.mjs": "27664d46983d6b5e6a52bbdcacce6a9195a16db6",
+            "src/building-pool/roadmap-2a/m1-sculpted-markets.mjs": "05d60e9aa7e0a3417ab28291c9dbfd5ad1c24d70",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-arcaded-front-specs.mjs": "97650c7a0ac5f5a3e5dd1b4909b471c17687a0fd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bakery:mountain:large:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "8e238533e38b4f4ac02290468fc806eef2d54723",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-stepped-court-shops.mjs": "7492c2bdb563a7b0efb7f8c57e2e6ccb0a0b521f",
+            "src/building-pool/roadmap-2a/m1-u-court-shops.mjs": "7c4471c4d3f9bf3a3eb95ba3480816e41f152cb8",
+            "src/building-pool/roadmap-2a/m1-lateral-markets.mjs": "8ad0b2e9353d71d1445c6575f9e5b8ec092363d7",
+            "src/building-pool/roadmap-2a/m1-twin-side-terraces.mjs": "b0106136bddec7988a1f592e0cdfd0f5dc87c4b1",
+            "src/building-pool/roadmap-2a/m1-five-court-shops.mjs": "faf17a9b60328355500f972ef7d5ae2e16d89b2d",
+            "src/building-pool/roadmap-2a/m1-distinct-wing-shops.mjs": "c0139029294d79a9a9635a5dd16a9024918c9c98",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bank:temperate:small:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "58e09cd79379b19cd500cee663c12b8c742ec7d8",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave01.mjs": "64dcbad575e7dea9f46cf8099bf94a5624ae36be",
+            "src/building-pool/roadmap-2a/roadmap-a-wave02.mjs": "ba38b784854775d2d21904cdf4a56b132c185077",
+            "src/building-pool/roadmap-2a/roadmap-a-wave03.mjs": "e63555c2af6c5a450b8289558c68f8d4c273aeb5",
+            "src/building-pool/roadmap-2a/roadmap-a-wave04.mjs": "ab9627daac004222152abdf1e659972cf4f51aca",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bank:snow:large:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "58e09cd79379b19cd500cee663c12b8c742ec7d8",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave01.mjs": "64dcbad575e7dea9f46cf8099bf94a5624ae36be",
+            "src/building-pool/roadmap-2a/roadmap-a-wave02.mjs": "ba38b784854775d2d21904cdf4a56b132c185077",
+            "src/building-pool/roadmap-2a/roadmap-a-wave03.mjs": "e63555c2af6c5a450b8289558c68f8d4c273aeb5",
+            "src/building-pool/roadmap-2a/roadmap-a-wave04.mjs": "ab9627daac004222152abdf1e659972cf4f51aca",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bank:mountain:medium:02",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "edb11dec65cdf3ec18befce7c1778475128c0c4b",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-profiled-arcade-shops.mjs": "afae91844d3c4932b05269ca1e2348ebe2acb8b7",
+            "src/building-pool/roadmap-2a/m1-signature-skyline.mjs": "1c35173361f5cac4df4862768e9cdabaeb7169c0",
+            "src/building-pool/roadmap-2a/m1-tower-court-shops.mjs": "26030035e25d0766486f2bf51b164ac9c3795b4a",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-profiled-arcade-specs.mjs": "6371faa728dc53145e69be27c4cca05f73088beb",
+            "src/building-pool/roadmap-2a/m1-tower-court-specs.mjs": "bc36b848f255ed73ac383db9c3a1b74e8b83806d",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:general-store:temperate:large:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "8abc8c619f3ab08658353c232192f9b6e54969f7",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-general-stores.mjs": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+            "src/building-pool/roadmap-2a/m1-additional-shops.mjs": "92521fe9949a5e6cd030cbf2a149a970f388b8f2",
+            "src/building-pool/roadmap-2a/m1-biome-expansion.mjs": "1e5ed3fae5ff88eb88dcd9bf1e58c59dc56768c6",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/temperate-store.mjs": "7211223b2cc51290b89f5f886c1cbb59cc495747"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:general-store:desert:medium:05",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "58e09cd79379b19cd500cee663c12b8c742ec7d8",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave01.mjs": "64dcbad575e7dea9f46cf8099bf94a5624ae36be",
+            "src/building-pool/roadmap-2a/roadmap-a-wave02.mjs": "ba38b784854775d2d21904cdf4a56b132c185077",
+            "src/building-pool/roadmap-2a/roadmap-a-wave03.mjs": "e63555c2af6c5a450b8289558c68f8d4c273aeb5",
+            "src/building-pool/roadmap-2a/roadmap-a-wave04.mjs": "ab9627daac004222152abdf1e659972cf4f51aca",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:general-store:snow:small:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "8abc8c619f3ab08658353c232192f9b6e54969f7",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-general-stores.mjs": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+            "src/building-pool/roadmap-2a/m1-additional-shops.mjs": "92521fe9949a5e6cd030cbf2a149a970f388b8f2",
+            "src/building-pool/roadmap-2a/m1-biome-expansion.mjs": "1e5ed3fae5ff88eb88dcd9bf1e58c59dc56768c6",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/temperate-store.mjs": "7211223b2cc51290b89f5f886c1cbb59cc495747"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:general-store:mountain:large:05",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "58e09cd79379b19cd500cee663c12b8c742ec7d8",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave01.mjs": "64dcbad575e7dea9f46cf8099bf94a5624ae36be",
+            "src/building-pool/roadmap-2a/roadmap-a-wave02.mjs": "ba38b784854775d2d21904cdf4a56b132c185077",
+            "src/building-pool/roadmap-2a/roadmap-a-wave03.mjs": "e63555c2af6c5a450b8289558c68f8d4c273aeb5",
+            "src/building-pool/roadmap-2a/roadmap-a-wave04.mjs": "ab9627daac004222152abdf1e659972cf4f51aca",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:magic-shop:temperate:large:05",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "58e09cd79379b19cd500cee663c12b8c742ec7d8",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave01.mjs": "64dcbad575e7dea9f46cf8099bf94a5624ae36be",
+            "src/building-pool/roadmap-2a/roadmap-a-wave02.mjs": "ba38b784854775d2d21904cdf4a56b132c185077",
+            "src/building-pool/roadmap-2a/roadmap-a-wave03.mjs": "e63555c2af6c5a450b8289558c68f8d4c273aeb5",
+            "src/building-pool/roadmap-2a/roadmap-a-wave04.mjs": "ab9627daac004222152abdf1e659972cf4f51aca",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:magic-shop:desert:medium:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "763b6cd3ed6848a7e6fa2e61a5f978080efc06ef",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-regional-shops.mjs": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+            "src/building-pool/roadmap-2a/m1-category-arcades.mjs": "48c4c8932a8cba7356ce259a3c9b64781b9c3025",
+            "src/building-pool/roadmap-2a/m1-courtyard-shops.mjs": "067f655defee1fb41d3bc5835719e9571e297b0f",
+            "src/building-pool/roadmap-2a/m1-market-fronts.mjs": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:magic-shop:snow:small:05",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "006f522f6130fc1f616fe4243b5fd3b159aa71dd",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave05.mjs": "541a0d0a9e8287b26761a497d68b6f86d1ae8497",
+            "src/building-pool/roadmap-2a/roadmap-a-wave06.mjs": "81cae4e1fe7b6b58c2c72425617325cfc938cdc4",
+            "src/building-pool/roadmap-2a/roadmap-a-wave07.mjs": "6d1112dcae509cb14498420a1d679f001d0e6f97",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:magic-shop:mountain:small:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "edb11dec65cdf3ec18befce7c1778475128c0c4b",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-profiled-arcade-shops.mjs": "afae91844d3c4932b05269ca1e2348ebe2acb8b7",
+            "src/building-pool/roadmap-2a/m1-signature-skyline.mjs": "1c35173361f5cac4df4862768e9cdabaeb7169c0",
+            "src/building-pool/roadmap-2a/m1-tower-court-shops.mjs": "26030035e25d0766486f2bf51b164ac9c3795b4a",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-profiled-arcade-specs.mjs": "6371faa728dc53145e69be27c4cca05f73088beb",
+            "src/building-pool/roadmap-2a/m1-tower-court-specs.mjs": "bc36b848f255ed73ac383db9c3a1b74e8b83806d",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:pet-shop:desert:medium:05",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "006f522f6130fc1f616fe4243b5fd3b159aa71dd",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave05.mjs": "541a0d0a9e8287b26761a497d68b6f86d1ae8497",
+            "src/building-pool/roadmap-2a/roadmap-a-wave06.mjs": "81cae4e1fe7b6b58c2c72425617325cfc938cdc4",
+            "src/building-pool/roadmap-2a/roadmap-a-wave07.mjs": "6d1112dcae509cb14498420a1d679f001d0e6f97",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:pet-shop:mountain:large:05",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "006f522f6130fc1f616fe4243b5fd3b159aa71dd",
+          "ref": "cc619e068317342f54221ffc70737520e822b414",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/roadmap-a-wave05.mjs": "541a0d0a9e8287b26761a497d68b6f86d1ae8497",
+            "src/building-pool/roadmap-2a/roadmap-a-wave06.mjs": "81cae4e1fe7b6b58c2c72425617325cfc938cdc4",
+            "src/building-pool/roadmap-2a/roadmap-a-wave07.mjs": "6d1112dcae509cb14498420a1d679f001d0e6f97",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:desert:medium:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "8e238533e38b4f4ac02290468fc806eef2d54723",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-stepped-court-shops.mjs": "7492c2bdb563a7b0efb7f8c57e2e6ccb0a0b521f",
+            "src/building-pool/roadmap-2a/m1-u-court-shops.mjs": "7c4471c4d3f9bf3a3eb95ba3480816e41f152cb8",
+            "src/building-pool/roadmap-2a/m1-lateral-markets.mjs": "8ad0b2e9353d71d1445c6575f9e5b8ec092363d7",
+            "src/building-pool/roadmap-2a/m1-twin-side-terraces.mjs": "b0106136bddec7988a1f592e0cdfd0f5dc87c4b1",
+            "src/building-pool/roadmap-2a/m1-five-court-shops.mjs": "faf17a9b60328355500f972ef7d5ae2e16d89b2d",
+            "src/building-pool/roadmap-2a/m1-distinct-wing-shops.mjs": "c0139029294d79a9a9635a5dd16a9024918c9c98",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:desert:large:04",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "6f05362ec82d051147375a17b0cbfc7da144352a",
+          "ref": "8ae3dc24bee7dfa265f681185d33fd3c99c19f66",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/a1-first-twelve-shops.mjs": "7d3d3523642e8372aebca7eecef6506d86b52b0d",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+            "src/building-pool/roadmap-2a/m1-u-court-shops.mjs": "7c4471c4d3f9bf3a3eb95ba3480816e41f152cb8",
+            "src/building-pool/roadmap-2a/m1-stepped-court-shops.mjs": "7492c2bdb563a7b0efb7f8c57e2e6ccb0a0b521f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:snow:large:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "456d9a1560c58b6203f978afd1e510df281958e7",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae",
+            "src/building-pool/roadmap-2a/m1-arcaded-front-shops.mjs": "27664d46983d6b5e6a52bbdcacce6a9195a16db6",
+            "src/building-pool/roadmap-2a/m1-sculpted-markets.mjs": "05d60e9aa7e0a3417ab28291c9dbfd5ad1c24d70",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-arcaded-front-specs.mjs": "97650c7a0ac5f5a3e5dd1b4909b471c17687a0fd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:medium:03",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "456d9a1560c58b6203f978afd1e510df281958e7",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-landmark-shops.mjs": "d543163e2d7b003f2a20138cd39e55806f300eae",
+            "src/building-pool/roadmap-2a/m1-arcaded-front-shops.mjs": "27664d46983d6b5e6a52bbdcacce6a9195a16db6",
+            "src/building-pool/roadmap-2a/m1-sculpted-markets.mjs": "05d60e9aa7e0a3417ab28291c9dbfd5ad1c24d70",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-arcaded-front-specs.mjs": "97650c7a0ac5f5a3e5dd1b4909b471c17687a0fd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:mountain:large:01",
+      "lane": "roadmap-2a",
+      "sources": [
+        {
+          "record": "763b6cd3ed6848a7e6fa2e61a5f978080efc06ef",
+          "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2a/m1-regional-shops.mjs": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+            "src/building-pool/roadmap-2a/m1-category-arcades.mjs": "48c4c8932a8cba7356ce259a3c9b64781b9c3025",
+            "src/building-pool/roadmap-2a/m1-courtyard-shops.mjs": "067f655defee1fb41d3bc5835719e9571e297b0f",
+            "src/building-pool/roadmap-2a/m1-market-fronts.mjs": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19",
+            "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+            "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+            "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bookshop:temperate:large:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "e75f83c95ed58ea32ef72acbb00494b1b66d48fd",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-sculpted-regional",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-sculpted-regional.mjs": "d589b0ffc718e8c4e79c025946090e2edce746f4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bookshop:snow:small:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-specialty-courts",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-specialty-courts.mjs": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:bookshop:mountain:large:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-grand-complexes",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-grand-complexes.mjs": "a1e06ffa4e2a61bc000e733bb969c569c0169d4f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:butcher:desert:small:02",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "9ab77de39deba4826ffa696758e47d3e246103ed",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-regional-guildwings",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-regional-guildwings.mjs": "ea8aae7508e686dda5d3fb30c8118fe511d1f789"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:butcher:desert:large:04",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "f37d580aeaf32bf275f3efa812dc1c41bae7449b",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "wave9-trades-b2",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-b/wave9-trades-b2.mjs": "067fdd68b2e9bba6c60176352b1dbfba1ba45c60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:butcher:snow:medium:04",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "efc938566a6172fd0fd126443a58c7b6bc5b208d",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "wave4-trades-b2",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-b/wave4-trades-b2.mjs": "7a5a0409940d41f79d6c0ec24e4fbc81a4b7c671"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:large:02",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "52864d4847799238f5f094a9058c48eb55f7e001",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-windfold-guilds",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-windfold-guilds.mjs": "de5a7a1c89ac5fe32a84b4a2bd1ddacb2b59c8ad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:butcher:mountain:medium:02",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "9ab77de39deba4826ffa696758e47d3e246103ed",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-crossbar-switchback",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-crossbar-switchback.mjs": "eb59a46d92cb0b88f61492d788e1c71c2a3122e4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:jeweler:desert:medium:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-regional-exemplars",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs": "0a43995558754a71aeda62624a70c65f07e94f75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:jeweler:mountain:large:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-regional-exemplars",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs": "0a43995558754a71aeda62624a70c65f07e94f75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:market-square:desert:small:02",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "9ab77de39deba4826ffa696758e47d3e246103ed",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-crescent-merchants",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-crescent-merchants.mjs": "b4b228ef9cf430f2c14b748169e9a6386166647f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:market-square:desert:large:04",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "efc938566a6172fd0fd126443a58c7b6bc5b208d",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "wave2-trades-b2",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-b/wave2-trades-b2.mjs": "a4c3ce58c1a14c71fdc67a870b8529eac2c25383"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:market-square:snow:medium:04",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "efc938566a6172fd0fd126443a58c7b6bc5b208d",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "wave6-trades-b2",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-b/wave6-trades-b2.mjs": "855e79f35a7ac7db0267d06526139002ebd58e30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:tailor:mountain:large:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-regional-exemplars",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs": "0a43995558754a71aeda62624a70c65f07e94f75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:temple:desert:medium:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "52864d4847799238f5f094a9058c48eb55f7e001",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "legacy-temples",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/legacy-temples.mjs": "a041465355bc18ed61856715bba4b2861426aef1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:temple:mountain:large:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "52864d4847799238f5f094a9058c48eb55f7e001",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "legacy-temples",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/legacy-temples.mjs": "a041465355bc18ed61856715bba4b2861426aef1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:theater:temperate:small:03",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "f37d580aeaf32bf275f3efa812dc1c41bae7449b",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "wave10-trades-b2",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-b/wave10-trades-b2.mjs": "61d76d15b137711cb936e2cf73772c51231a9fe2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:theater:temperate:large:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-grand-complexes",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-grand-complexes.mjs": "a1e06ffa4e2a61bc000e733bb969c569c0169d4f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:theater:desert:medium:01",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "d0ecdb7989d9a48a20ceda85d78c4a8f9b954625",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-public-monuments",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-public-monuments.mjs": "e5f75fd786be8ee386c6e17b473a5cdf52575af4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:theater:snow:large:03",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "f37d580aeaf32bf275f3efa812dc1c41bae7449b",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "wave8-trades-b2",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-b/wave8-trades-b2.mjs": "ae8d0711e36166b7c8609edafc1ab27c8d07c08c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2:theater:mountain:medium:02",
+      "lane": "roadmap-2b",
+      "sources": [
+        {
+          "record": "52864d4847799238f5f094a9058c48eb55f7e001",
+          "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+          "module": "m1-terraces-sanctuaries",
+          "sourceBlobs": {
+            "src/building-pool/roadmap-2b/m1-terraces-sanctuaries.mjs": "913e73262981f0b92d164ffeb3d5ab70a8eded4f"
+          }
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "unreconciled": 285,
+    "provisional": 56,
+    "protected-historical": 43
+  },
+  "remaining2b": [
+    "r2:temple:temperate:medium:02",
+    "r2:temple:temperate:large:05",
+    "r2:temple:desert:large:04",
+    "r2:temple:snow:small:05",
+    "r2:temple:snow:large:03",
+    "r2:temple:enchanted-forest:medium:03",
+    "r2:temple:mountain:small:03"
+  ],
+  "limitations": "Historical source identity only. No current effective version or standalone qualification inferred. Unmatched rows are not vacancies, especially temples."
+}

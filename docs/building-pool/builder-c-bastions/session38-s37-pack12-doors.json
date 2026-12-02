@@ -1,0 +1,119 @@
+{
+  "parent": "65e881129af81ac7eb082f03a1e26de56370ceed",
+  "scope": "S37 originals actual Pack1/2 supports and paired static door transitions",
+  "execution": "actual authenticated source transformed V8; native not executed",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session37-commerce.mjs": "00add6a66d44b09c3c7b1ee9369df363049622a5",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+  },
+  "assertions": 3078,
+  "results": [
+    {
+      "id": "r2:magic-shop:temperate:medium:02",
+      "foundations": 1900,
+      "oak": 5347,
+      "deckWall": 409,
+      "wallOak": 1486,
+      "spans": 1491,
+      "other": 61,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.120000000000001
+      },
+      "pairs": [
+        {
+          "id": "22,2,20|22,2,21",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "38,2,20|38,2,21",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "31,2,24|32,2,24",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "31,2,40|32,2,40",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "36,2,46|36,2,47",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "14,2,49|15,2,49",
+          "gap": 0.120000000000001,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:potion-shop:desert:small:02",
+      "foundations": 1122,
+      "oak": 3284,
+      "deckWall": 279,
+      "wallOak": 996,
+      "spans": 843,
+      "other": 44,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "12,2,13|13,2,13",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "17,2,23|17,2,24",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "31,2,23|31,2,24",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "12,2,28|13,2,28",
+          "gap": 0.120000000000001,
+          "panels": 4
+        },
+        {
+          "id": "23,2,36|23,2,37",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "31,2,36|31,2,37",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "15,2,40|16,2,40",
+          "gap": 0.11999999999999922,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ]
+}

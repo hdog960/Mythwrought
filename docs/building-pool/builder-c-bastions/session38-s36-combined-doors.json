@@ -1,0 +1,39 @@
+{
+  "parent": "cc75fb115fe778fd844bd7c76c8f8db256307ee5",
+  "scope": "S36 corrected semantic actual fixture vs S37 static paired door states and continuous sweep geometry, default fixture orientation",
+  "execution": "actual authenticated source transformed V8; native ESM regression authored not executed",
+  "shapeBlob": "a6956e5790a5d040b7b316f661ae4e4bed906d91",
+  "physicalSourceRecord": "docs/building-pool/builder-c-bastions/session38-s36-combined-physical.json",
+  "regressionTemplateBlob": "cf3527aa7744568036b61e93718c35aa378c7d12",
+  "total": 169450,
+  "results": [
+    {
+      "id": "r2:pet-shop:desert:large:04",
+      "version": "S36 corrected semantic",
+      "pairs": 7,
+      "doorBoxes": 168,
+      "sweeps": 7,
+      "counts": {
+        "pack4Door": 95424,
+        "pack4Sweep": 3976,
+        "pack5Door": 13104,
+        "pack5Sweep": 546
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:potion-shop:snow:small:05",
+      "version": "S36 corrected semantic",
+      "pairs": 6,
+      "doorBoxes": 144,
+      "sweeps": 6,
+      "counts": {
+        "pack4Door": 42912,
+        "pack4Sweep": 1788,
+        "pack5Door": 11232,
+        "pack5Sweep": 468
+      },
+      "conflicts": []
+    }
+  ]
+}

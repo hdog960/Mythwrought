@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilder2Session08Originals} from '../src/building-pool/builder-2/session08-originals.mjs';
+import {auditSession08Physical} from '../src/building-pool/builder-2/physical-session08.mjs';
+const rows=[{"id":"r1:farm-barn:desert:large:002","sourceCells":11544,"oakCells":5530,"roofCells":2974,"roofBoxes":26766,"roofBackings":2974,"foundationCells":2974,"fixtureCount":66,"fixtureBoxes":530,"visibleBoxes":591,"windowFrames":54,"fixtureMounts":66,"fixtureSolidComparisons":4870,"fixtureFixtureComparisons":0,"bodyComparisons":0,"bodyPositions":2448,"bodySweeps":4530,"footSupport":2448,"conflicts":[],"loadQualified":false,"livePlaced":false},{"id":"r1:harbor-office:temperate:large:003","sourceCells":10787,"oakCells":5195,"roofCells":2765,"roofBoxes":24885,"roofBackings":2765,"foundationCells":2765,"fixtureCount":62,"fixtureBoxes":488,"visibleBoxes":535,"windowFrames":50,"fixtureMounts":62,"fixtureSolidComparisons":4339,"fixtureFixtureComparisons":0,"bodyComparisons":0,"bodyPositions":2265,"bodySweeps":4174,"footSupport":2265,"conflicts":[],"loadQualified":false,"livePlaced":false}];
+test('S08 exact producer geometry',()=>assert.deepEqual(getBuilder2Session08Originals().map(auditSession08Physical),rows));

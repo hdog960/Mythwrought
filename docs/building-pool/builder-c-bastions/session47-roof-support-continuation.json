@@ -1,0 +1,143 @@
+{
+  "parent": "9947cbc6841f9f77aa40cb474f94126f5dbce629",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "Frostlantern continuation from exact first-stage 32 admitted piers; no rerun of first pass",
+  "execution": "authenticated transformed V8; native ESM not run",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session47-orientation-successor.mjs": "b529c4167b07be99080113ecb184dde422956434",
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session46-roof-support.mjs": "5047605a7a22e29274bbd7ae0aa6d3c4b8bc25a2",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session46-s45-door-shapes.json": "76107cad6015457ef1ca003b6a3b25228a25d56c",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "docs/building-pool/builder-c-bastions/session47-roof-support.json": "aa1edd6439f748330bbe484f9442402654668554"
+  },
+  "results": [
+    {
+      "id": "r2:magic-shop:snow:large:03",
+      "predecessor": "S47 first bearing successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 40,
+          "z": 68,
+          "previousDistance": 6,
+          "residualBefore": 42,
+          "residualAfter": 29,
+          "alternate": false
+        },
+        {
+          "x": 61,
+          "z": 28,
+          "previousDistance": 6,
+          "residualBefore": 29,
+          "residualAfter": 22,
+          "alternate": false
+        },
+        {
+          "x": 67,
+          "z": 15,
+          "previousDistance": 6,
+          "residualBefore": 22,
+          "residualAfter": 19,
+          "alternate": false
+        },
+        {
+          "x": 69,
+          "z": 21,
+          "previousDistance": 6,
+          "residualBefore": 19,
+          "residualAfter": 17,
+          "alternate": false
+        },
+        {
+          "x": 77,
+          "z": 28,
+          "previousDistance": 6,
+          "residualBefore": 17,
+          "residualAfter": 11,
+          "alternate": false
+        },
+        {
+          "x": 77,
+          "z": 62,
+          "previousDistance": 6,
+          "residualBefore": 11,
+          "residualAfter": 9,
+          "alternate": false
+        },
+        {
+          "x": 80,
+          "z": 25,
+          "previousDistance": 6,
+          "residualBefore": 9,
+          "residualAfter": 2,
+          "alternate": false
+        },
+        {
+          "x": 30,
+          "z": 18,
+          "previousDistance": 5,
+          "residualBefore": 2,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 84,
+          "z": 66,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 36,
+      "priorReachable": 3386,
+      "remainingReachable": 3377,
+      "before": {
+        "positions": 4012,
+        "over5": 42,
+        "max": 7,
+        "anchors": 544
+      },
+      "after": {
+        "positions": 4012,
+        "over5": 0,
+        "max": 5,
+        "anchors": 553
+      },
+      "counts": {
+        "fixture": 6264,
+        "door": 1728,
+        "sweep": 72
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 18550,
+        "uniqueCells": 18550,
+        "rooms": 5
+      },
+      "predecessorPreserved": true
+    }
+  ],
+  "total": 8064
+}

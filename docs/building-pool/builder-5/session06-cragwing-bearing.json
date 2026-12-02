@@ -1,0 +1,68 @@
+{
+  "session": 6,
+  "base": "9ed1c4aa6e4e894103607bfbb180a01583c16ca5",
+  "sourceCommit": "989ba7bf0e38fff0810b2ba2f65509fe1acc4906",
+  "execution": "actual transformed V8 on exact S34 geometry and candidate producer collision shapes; selected added-column test, not full physical acceptance",
+  "result": {
+    "id": "r2:pet-shop:mountain:small:03",
+    "before": {
+      "positions": 980,
+      "over5": 2,
+      "max": 6
+    },
+    "after": {
+      "positions": 980,
+      "over5": 0,
+      "max": 5
+    },
+    "piers": [
+      {
+        "x": 13,
+        "z": 9,
+        "residualBefore": 2,
+        "residualAfter": 0
+      }
+    ],
+    "addedCells": 4,
+    "priorReachable": 722,
+    "remainingReachable": 721,
+    "counts": {
+      "fixture": 345,
+      "door": 144,
+      "sweep": 6
+    },
+    "rejections": {
+      "physical": 0,
+      "access": 0
+    },
+    "fixtureBoxes": 345,
+    "doorBoxes": 144,
+    "sweeps": 6,
+    "priorCells": 4931,
+    "structuralStrengthQualified": false,
+    "terrainContactQualified": false,
+    "visualQualified": false
+  },
+  "sourceBlobs": {
+    "session34-orientation-successor.mjs": "cc52602baf9acd7878e405791c8cf072ba99b793",
+    "session31-commerce.mjs": "fff7c1d26b87ddb84a0329588f528e0a6335caec",
+    "session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "pack4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "pack4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "pack4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "pack4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "pack4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "pack4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "pack5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "pack5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "pack2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54"
+  },
+  "remaining": [
+    "exact committed readback",
+    "protected schema",
+    "effective historical D4",
+    "native load terrain visual controller PWA"
+  ]
+}

@@ -1,0 +1,770 @@
+{
+  "scope": "Exact six frozen staged author modules compared against S02/S03/S04 same-category originals, no duplicate prior strict predicate credit, partial cohort only.",
+  "auth": {
+    "wave1-community-b1": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+    "wave3-community-b1": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+    "wave5-community-b1": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+    "wave6-community-b1": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+    "wave7-community-b1": "b85c334989043f6f6cc9f81259773eee525c2e07",
+    "wave8-community-b1": "7789686160ed18e187f16831fb77469361d0869c"
+  },
+  "targets": [
+    "801d8d996124bdb262ccd7f9e95c84a03e25211c",
+    "c5a3e152bb2ccf2bc17ec0209c7ab839f3d755a9",
+    "c48b47136f656fedea7d7a0fa527b25ed6660642"
+  ],
+  "sourcePlan": "64b93c02e262b7fe4049408c2458faa985a710a3",
+  "ids": [
+    "r1:farm-barn:desert:large:004",
+    "r1:greenhouse:snow:medium:004",
+    "r1:harbor-office:enchanted-forest:large:004",
+    "r1:greenhouse:mountain:large:004",
+    "r1:harbor-office:snow:medium:004",
+    "r1:farm-barn:enchanted-forest:medium:004",
+    "r1:lighthouse:temperate:large:004",
+    "r1:bathhouse:desert:medium:004",
+    "r1:greenhouse:snow:small:004",
+    "r1:fishing-lodge:mountain:large:004",
+    "r1:harbor-office:temperate:large:004",
+    "r1:stable:snow:large:005",
+    "r1:greenhouse:desert:medium:004",
+    "r1:bathhouse:temperate:large:004",
+    "r1:fishing-lodge:enchanted-forest:medium:004",
+    "r1:farm-barn:snow:large:004",
+    "r1:stable:enchanted-forest:large:005",
+    "r1:harbor-office:mountain:small:004",
+    "r1:lighthouse:enchanted-forest:small:004",
+    "r1:greenhouse:desert:large:004",
+    "r1:bathhouse:snow:large:004",
+    "r1:fishing-lodge:mountain:medium:004",
+    "r1:harbor-office:enchanted-forest:medium:004"
+  ],
+  "predicates": {
+    "floor": "732b72c118a89142ccf9c2812161cb563d41eaf5",
+    "role": "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  },
+  "counts": {
+    "pairs": 20,
+    "floorPass": 20,
+    "roleExecuted": 104,
+    "roleSkipped": 56,
+    "roleFailed": 0,
+    "maxFloor": 0.6718913270637409,
+    "maxRole": 0.14172123479887747
+  },
+  "results": [
+    {
+      "target": "r1:harbor-office:desert:small:003",
+      "prior": "r1:harbor-office:enchanted-forest:large:004",
+      "floorScore": 0.4160535117056856,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.09133656312339698
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.08330975954738332
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.10217297452870917
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1135504507124164
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.08669125993189557
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.0873083475298126
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.10312545009361947
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.11290322580645161
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:003",
+      "prior": "r1:harbor-office:enchanted-forest:large:004",
+      "floorScore": 0.5707395498392283,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:harbor-office:desert:small:003",
+      "prior": "r1:harbor-office:snow:medium:004",
+      "floorScore": 0.48484848484848486,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.12624482917113528
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.10607884441769486
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.11243946731234866
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1398666459916266
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.10891537185095791
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.10176858513189449
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.11193465436393889
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.12143401983218917
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:003",
+      "prior": "r1:harbor-office:snow:medium:004",
+      "floorScore": 0.5814834867352463,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:bathhouse:temperate:medium:003",
+      "prior": "r1:bathhouse:desert:medium:004",
+      "floorScore": 0.6718913270637409,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11904761904761904
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.11179819395367098
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.11190733287523313
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.11201649322599647
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.11016367734979908
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.10464209089135947
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.111361852433281
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.11651059635288319
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:medium:003",
+      "prior": "r1:fishing-lodge:mountain:large:004",
+      "floorScore": 0.6094674556213018,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11323954903721441
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.12684306200767523
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.11926973618216472
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1096966683242168
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.12174524982406756
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.12050612572805784
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.12276111893741196
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.11680512461215094
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:harbor-office:desert:small:003",
+      "prior": "r1:harbor-office:temperate:large:004",
+      "floorScore": 0.3168415792103948,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:003",
+      "prior": "r1:harbor-office:temperate:large:004",
+      "floorScore": 0.637701804368471,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11812206572769952
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.11435523114355231
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.13226205191594562
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1261585019860034
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.12679788039364118
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.12583908480665595
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.12509448223733938
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.12191445260976069
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:snow:large:005",
+      "floorScore": 0.35002407318247475,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:snow:large:005",
+      "floorScore": 0.6047448522829006,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.13725307491613864
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.13810145468108914
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.1369352585002329
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.13093031875463307
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.12467747880575009
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.1377831639787452
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.13439910772376615
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.14172123479887747
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:medium:003",
+      "prior": "r1:bathhouse:temperate:large:004",
+      "floorScore": 0.6515679442508711,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.12478709099058719
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.12964796974880705
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.12771885673197914
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.13660657668267054
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.1242831541218638
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.13199206062793215
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.12771885673197914
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.13960036330608538
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:medium:003",
+      "prior": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "floorScore": 0.6047966631908238,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.10654827968923418
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.10755402948899212
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.10099387611685574
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.10587879399011797
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.10055193176116407
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.10957102387697289
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.1002207062600321
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.10476478291528156
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:stable:desert:small:003",
+      "prior": "r1:stable:enchanted-forest:large:005",
+      "floorScore": 0.31685126582278483,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:snow:medium:005",
+      "prior": "r1:stable:enchanted-forest:large:005",
+      "floorScore": 0.6123970184386034,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.12672521957340024
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.1348892071783638
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.13393383281420995
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1250313204710599
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.12766848053578903
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.13498483316481294
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.13517613349064553
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.13240857503152584
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:harbor-office:desert:small:003",
+      "prior": "r1:harbor-office:mountain:small:004",
+      "floorScore": 0.47073023536511766,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:003",
+      "prior": "r1:harbor-office:mountain:small:004",
+      "floorScore": 0.5905088062622309,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.1088088088088088
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.11025358324145534
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.10969745541975556
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.10548902195608782
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.10792158431686337
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.10869782804524071
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.1152839307289569
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.1078107810781078
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:bathhouse:temperate:medium:003",
+      "prior": "r1:bathhouse:snow:large:004",
+      "floorScore": 0.5591397849462365,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.12978858687013192
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.12203015234035836
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.12451546554861166
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.12531665611146295
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.12540574776343916
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.12647594896584516
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.12247315224257739
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.12504946576968737
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:medium:003",
+      "prior": "r1:fishing-lodge:mountain:medium:004",
+      "floorScore": 0.5770020533880903,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11373648378053665
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.10675554671176997
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.09380530973451327
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.10051444400474871
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.10193164933135215
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.12420414350682163
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.10631526603679761
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.09423568758607122
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:harbor-office:desert:small:003",
+      "prior": "r1:harbor-office:enchanted-forest:medium:004",
+      "floorScore": 0.33941947565543074,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:003",
+      "prior": "r1:harbor-office:enchanted-forest:medium:004",
+      "floorScore": 0.6076115485564304,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11294383192985502
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.11478260869565217
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.11750348675034868
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.11760090663412083
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.11682202282428783
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.10880470506832728
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.12053142207848964
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.12624088553105509
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "parent": "c4b25232704e87c7bb65638347204e6e6c288a59",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session10-bakery-bearing-corrected.mjs": "c1965898214d695a94f99d776ede975e696ad268",
+    "src/building-pool/builder-6/session04-bakeries.mjs": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2"
+  },
+  "doorEvidence": "9c948a9050c8ca7aa615971fcc918f90eed73799",
+  "priorEvidence": "c0709208c53358961de0bc0e09178656a4c95bec",
+  "execution": "Actual Pack4/5 transformed V8; only incremental pier comparisons, exact S10 residual and reach readback before search.",
+  "results": [
+    {
+      "id": "r2:bakery:temperate:large:05",
+      "before": {
+        "positions": 4377,
+        "reachable": 4377,
+        "over5": 58,
+        "max": 6
+      },
+      "after": {
+        "positions": 4377,
+        "reachable": 4377,
+        "over5": 0,
+        "max": 5
+      },
+      "piers": [
+        {
+          "x": 40,
+          "z": 60,
+          "previousDistance": 6,
+          "residualBefore": 58,
+          "residualAfter": 57
+        },
+        {
+          "x": 42,
+          "z": 16,
+          "previousDistance": 6,
+          "residualBefore": 57,
+          "residualAfter": 52
+        },
+        {
+          "x": 42,
+          "z": 23,
+          "previousDistance": 6,
+          "residualBefore": 52,
+          "residualAfter": 48
+        },
+        {
+          "x": 47,
+          "z": 90,
+          "previousDistance": 6,
+          "residualBefore": 48,
+          "residualAfter": 47
+        },
+        {
+          "x": 49,
+          "z": 49,
+          "previousDistance": 6,
+          "residualBefore": 47,
+          "residualAfter": 41
+        },
+        {
+          "x": 49,
+          "z": 70,
+          "previousDistance": 6,
+          "residualBefore": 41,
+          "residualAfter": 38
+        },
+        {
+          "x": 50,
+          "z": 29,
+          "previousDistance": 6,
+          "residualBefore": 38,
+          "residualAfter": 36
+        },
+        {
+          "x": 50,
+          "z": 39,
+          "previousDistance": 6,
+          "residualBefore": 36,
+          "residualAfter": 35
+        },
+        {
+          "x": 51,
+          "z": 19,
+          "previousDistance": 6,
+          "residualBefore": 35,
+          "residualAfter": 34
+        },
+        {
+          "x": 52,
+          "z": 59,
+          "previousDistance": 6,
+          "residualBefore": 34,
+          "residualAfter": 33
+        },
+        {
+          "x": 58,
+          "z": 21,
+          "previousDistance": 6,
+          "residualBefore": 33,
+          "residualAfter": 25
+        },
+        {
+          "x": 58,
+          "z": 50,
+          "previousDistance": 6,
+          "residualBefore": 25,
+          "residualAfter": 17
+        },
+        {
+          "x": 61,
+          "z": 60,
+          "previousDistance": 6,
+          "residualBefore": 17,
+          "residualAfter": 16
+        },
+        {
+          "x": 68,
+          "z": 90,
+          "previousDistance": 6,
+          "residualBefore": 16,
+          "residualAfter": 13
+        },
+        {
+          "x": 70,
+          "z": 55,
+          "previousDistance": 6,
+          "residualBefore": 13,
+          "residualAfter": 12
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "previousDistance": 6,
+          "residualBefore": 12,
+          "residualAfter": 11
+        },
+        {
+          "x": 93,
+          "z": 41,
+          "previousDistance": 6,
+          "residualBefore": 11,
+          "residualAfter": 8
+        },
+        {
+          "x": 93,
+          "z": 60,
+          "previousDistance": 6,
+          "residualBefore": 8,
+          "residualAfter": 0
+        }
+      ],
+      "addedCells": 72,
+      "checks": 16938,
+      "sourceWalkBefore": 3635,
+      "sourceWalkAfter": 3617,
+      "targets": 5,
+      "allTargetsPreserved": true
+    },
+    {
+      "id": "r2:bakery:snow:large:03",
+      "before": {
+        "positions": 5521,
+        "reachable": 5521,
+        "over5": 579,
+        "max": 8
+      },
+      "after": {
+        "positions": 5521,
+        "reachable": 5521,
+        "over5": 0,
+        "max": 5
+      },
+      "piers": [
+        {
+          "x": 70,
+          "z": 14,
+          "previousDistance": 8,
+          "residualBefore": 579,
+          "residualAfter": 544
+        },
+        {
+          "x": 70,
+          "z": 53,
+          "previousDistance": 8,
+          "residualBefore": 544,
+          "residualAfter": 512
+        },
+        {
+          "x": 80,
+          "z": 32,
+          "previousDistance": 8,
+          "residualBefore": 512,
+          "residualAfter": 484
+        },
+        {
+          "x": 82,
+          "z": 23,
+          "previousDistance": 8,
+          "residualBefore": 484,
+          "residualAfter": 455
+        },
+        {
+          "x": 85,
+          "z": 69,
+          "previousDistance": 8,
+          "residualBefore": 455,
+          "residualAfter": 422
+        },
+        {
+          "x": 88,
+          "z": 60,
+          "previousDistance": 8,
+          "residualBefore": 422,
+          "residualAfter": 394
+        },
+        {
+          "x": 18,
+          "z": 23,
+          "previousDistance": 7,
+          "residualBefore": 394,
+          "residualAfter": 383
+        },
+        {
+          "x": 18,
+          "z": 37,
+          "previousDistance": 7,
+          "residualBefore": 383,
+          "residualAfter": 361
+        },
+        {
+          "x": 18,
+          "z": 51,
+          "previousDistance": 7,
+          "residualBefore": 361,
+          "residualAfter": 340
+        },
+        {
+          "x": 19,
+          "z": 16,
+          "previousDistance": 7,
+          "residualBefore": 340,
+          "residualAfter": 325
+        },
+        {
+          "x": 22,
+          "z": 91,
+          "previousDistance": 7,
+          "residualBefore": 325,
+          "residualAfter": 302
+        },
+        {
+          "x": 26,
+          "z": 30,
+          "previousDistance": 7,
+          "residualBefore": 302,
+          "residualAfter": 284
+        },
+        {
+          "x": 27,
+          "z": 57,
+          "previousDistance": 7,
+          "residualBefore": 284,
+          "residualAfter": 266
+        },
+        {
+          "x": 29,
+          "z": 35,
+          "previousDistance": 7,
+          "residualBefore": 266,
+          "residualAfter": 260
+        },
+        {
+          "x": 41,
+          "z": 55,
+          "previousDistance": 7,
+          "residualBefore": 260,
+          "residualAfter": 245
+        },
+        {
+          "x": 42,
+          "z": 90,
+          "previousDistance": 7,
+          "residualBefore": 245,
+          "residualAfter": 224
+        },
+        {
+          "x": 56,
+          "z": 60,
+          "previousDistance": 7,
+          "residualBefore": 224,
+          "residualAfter": 207
+        },
+        {
+          "x": 60,
+          "z": 30,
+          "previousDistance": 7,
+          "residualBefore": 207,
+          "residualAfter": 191
+        },
+        {
+          "x": 62,
+          "z": 52,
+          "previousDistance": 7,
+          "residualBefore": 191,
+          "residualAfter": 180
+        },
+        {
+          "x": 62,
+          "z": 69,
+          "previousDistance": 7,
+          "residualBefore": 180,
+          "residualAfter": 163
+        },
+        {
+          "x": 66,
+          "z": 32,
+          "previousDistance": 7,
+          "residualBefore": 163,
+          "residualAfter": 152
+        },
+        {
+          "x": 71,
+          "z": 70,
+          "previousDistance": 7,
+          "residualBefore": 152,
+          "residualAfter": 145
+        },
+        {
+          "x": 77,
+          "z": 13,
+          "previousDistance": 7,
+          "residualBefore": 145,
+          "residualAfter": 131
+        },
+        {
+          "x": 81,
+          "z": 51,
+          "previousDistance": 7,
+          "residualBefore": 131,
+          "residualAfter": 123
+        },
+        {
+          "x": 83,
+          "z": 15,
+          "previousDistance": 7,
+          "residualBefore": 123,
+          "residualAfter": 114
+        },
+        {
+          "x": 84,
+          "z": 29,
+          "previousDistance": 7,
+          "residualBefore": 114,
+          "residualAfter": 107
+        },
+        {
+          "x": 89,
+          "z": 66,
+          "previousDistance": 7,
+          "residualBefore": 107,
+          "residualAfter": 96
+        },
+        {
+          "x": 15,
+          "z": 90,
+          "previousDistance": 6,
+          "residualBefore": 96,
+          "residualAfter": 91
+        },
+        {
+          "x": 17,
+          "z": 30,
+          "previousDistance": 6,
+          "residualBefore": 91,
+          "residualAfter": 86
+        },
+        {
+          "x": 23,
+          "z": 14,
+          "previousDistance": 6,
+          "residualBefore": 86,
+          "residualAfter": 85
+        },
+        {
+          "x": 28,
+          "z": 43,
+          "previousDistance": 6,
+          "residualBefore": 85,
+          "residualAfter": 78
+        },
+        {
+          "x": 28,
+          "z": 52,
+          "previousDistance": 6,
+          "residualBefore": 78,
+          "residualAfter": 73
+        },
+        {
+          "x": 29,
+          "z": 20,
+          "previousDistance": 6,
+          "residualBefore": 73,
+          "residualAfter": 72
+        },
+        {
+          "x": 36,
+          "z": 92,
+          "previousDistance": 6,
+          "residualBefore": 72,
+          "residualAfter": 70
+        },
+        {
+          "x": 40,
+          "z": 23,
+          "previousDistance": 6,
+          "residualBefore": 70,
+          "residualAfter": 63
+        },
+        {
+          "x": 46,
+          "z": 22,
+          "previousDistance": 6,
+          "residualBefore": 63,
+          "residualAfter": 58
+        },
+        {
+          "x": 47,
+          "z": 91,
+          "previousDistance": 6,
+          "residualBefore": 58,
+          "residualAfter": 57
+        },
+        {
+          "x": 59,
+          "z": 18,
+          "previousDistance": 6,
+          "residualBefore": 57,
+          "residualAfter": 56
+        },
+        {
+          "x": 60,
+          "z": 57,
+          "previousDistance": 6,
+          "residualBefore": 56,
+          "residualAfter": 54
+        },
+        {
+          "x": 64,
+          "z": 21,
+          "previousDistance": 6,
+          "residualBefore": 54,
+          "residualAfter": 48
+        },
+        {
+          "x": 66,
+          "z": 61,
+          "previousDistance": 6,
+          "residualBefore": 48,
+          "residualAfter": 43
+        },
+        {
+          "x": 67,
+          "z": 18,
+          "previousDistance": 6,
+          "residualBefore": 43,
+          "residualAfter": 40
+        },
+        {
+          "x": 67,
+          "z": 50,
+          "previousDistance": 6,
+          "residualBefore": 40,
+          "residualAfter": 39
+        },
+        {
+          "x": 69,
+          "z": 58,
+          "previousDistance": 6,
+          "residualBefore": 39,
+          "residualAfter": 38
+        },
+        {
+          "x": 73,
+          "z": 17,
+          "previousDistance": 6,
+          "residualBefore": 38,
+          "residualAfter": 30
+        },
+        {
+          "x": 73,
+          "z": 25,
+          "previousDistance": 6,
+          "residualBefore": 30,
+          "residualAfter": 27
+        },
+        {
+          "x": 73,
+          "z": 34,
+          "previousDistance": 6,
+          "residualBefore": 27,
+          "residualAfter": 24
+        },
+        {
+          "x": 74,
+          "z": 50,
+          "previousDistance": 6,
+          "residualBefore": 24,
+          "residualAfter": 20
+        },
+        {
+          "x": 75,
+          "z": 21,
+          "previousDistance": 6,
+          "residualBefore": 20,
+          "residualAfter": 17
+        },
+        {
+          "x": 77,
+          "z": 62,
+          "previousDistance": 6,
+          "residualBefore": 17,
+          "residualAfter": 11
+        },
+        {
+          "x": 78,
+          "z": 71,
+          "previousDistance": 6,
+          "residualBefore": 11,
+          "residualAfter": 8
+        },
+        {
+          "x": 80,
+          "z": 59,
+          "previousDistance": 6,
+          "residualBefore": 8,
+          "residualAfter": 1
+        },
+        {
+          "x": 90,
+          "z": 56,
+          "previousDistance": 6,
+          "residualBefore": 1,
+          "residualAfter": 0
+        }
+      ],
+      "addedCells": 212,
+      "checks": 49025,
+      "sourceWalkBefore": 4800,
+      "sourceWalkAfter": 4747,
+      "targets": 4,
+      "allTargetsPreserved": true
+    }
+  ],
+  "scope": "Candidate default yaw, static fixture/door clearance and source route preservation; no structural load, weather, native or final qualification."
+}

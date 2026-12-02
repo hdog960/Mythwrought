@@ -1,0 +1,584 @@
+{
+  "base": "1764b1e5ffea343555d9f75bb54306aabe0854b8",
+  "baseLedger": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+  "scope": "Additive exact source-presence and occupancy classification, not effective acceptance or exhaustive conflict clearance. Seven preliminary vacancies remain non-final. 1A source-table inventory reused from authenticated partner, not independently re-executed. No duplicate prior physical or historical credit.",
+  "counts": {
+    "classified": 79,
+    "unreconciled": 300,
+    "newlyClassified": 55,
+    "roadmap2a": {
+      "total": 53,
+      "occupied": 46,
+      "preliminary": 7
+    },
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 15
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 18
+    }
+  },
+  "remainingPreliminary": [
+    "r2:bakery:temperate:medium:01",
+    "r2:bakery:snow:medium:03",
+    "r2:bakery:enchanted-forest:small:03",
+    "r2:bakery:enchanted-forest:large:01",
+    "r2:bakery:mountain:small:02",
+    "r2:bank:mountain:medium:01",
+    "r2:potion-shop:mountain:large:04"
+  ],
+  "rows": [
+    {
+      "id": "r2:bank:temperate:small:02",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 24,
+      "evidenceBlob": "856e0c462e8c791b19a541bc88d462cc71f42807",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:magic-shop:temperate:small:02",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 24,
+      "evidenceBlob": "856e0c462e8c791b19a541bc88d462cc71f42807",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:potion-shop:snow:large:02",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 48,
+      "evidenceBlob": "c123d8bf201ce3a155431c333a14d86d2d3db23a",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bakery:desert:large:03",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 48,
+      "evidenceBlob": "c123d8bf201ce3a155431c333a14d86d2d3db23a",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:general-store:desert:large:03",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 48,
+      "evidenceBlob": "c123d8bf201ce3a155431c333a14d86d2d3db23a",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:pet-shop:desert:large:03",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 48,
+      "evidenceBlob": "c123d8bf201ce3a155431c333a14d86d2d3db23a",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:pet-shop:enchanted-forest:small:03",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 48,
+      "evidenceBlob": "c123d8bf201ce3a155431c333a14d86d2d3db23a",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:general-store:temperate:medium:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:general-store:enchanted-forest:large:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:potion-shop:desert:small:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:magic-shop:mountain:medium:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:pet-shop:enchanted-forest:large:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:pet-shop:temperate:medium:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bank:enchanted-forest:large:01",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 56,
+      "evidenceBlob": "0d3995488cd101aec701b83aca431381431fa9a3",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:general-store:mountain:medium:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bakery:mountain:medium:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:pet-shop:desert:small:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:potion-shop:enchanted-forest:large:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bank:enchanted-forest:small:03",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:general-store:desert:small:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:magic-shop:temperate:medium:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:large:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bakery:desert:small:05",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bank:snow:medium:03",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 79,
+      "evidenceBlob": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:magic-shop:snow:small:04",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 12,
+      "evidenceBlob": "a40867b0e672e165ec1041d40a42bd4ecec45474",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:bakery:temperate:large:04",
+      "lane": "roadmap-2a",
+      "status": "protected-occupied",
+      "cohort": 12,
+      "evidenceBlob": "a40867b0e672e165ec1041d40a42bd4ecec45474",
+      "scope": "actual historical cohort identity; preserve source, no acceptance"
+    },
+    {
+      "id": "r2:general-store:mountain:small:02",
+      "title": "Cragberry East-Gate Mercantile",
+      "lane": "roadmap-2a",
+      "status": "inherited-provisional",
+      "session": 46,
+      "sourceBlob": "086f7907c4fdced028f79d538e5a917a6ee94fe0",
+      "scope": "retained coordinate specs inspected; effective descendants and acceptance unresolved"
+    },
+    {
+      "id": "r2:general-store:enchanted-forest:small:03",
+      "title": "Fernlace Forked Canopy Mercantile",
+      "lane": "roadmap-2a",
+      "status": "inherited-provisional",
+      "session": 47,
+      "sourceBlob": "eedf4acb701fc1c79bddf999ec46d3a2361165d6",
+      "scope": "retained coordinate specs inspected; effective descendants and acceptance unresolved"
+    },
+    {
+      "id": "r2:pet-shop:mountain:small:02",
+      "title": "Stonepaws Switchback Habitat Store",
+      "lane": "roadmap-2a",
+      "status": "inherited-provisional",
+      "session": 47,
+      "sourceBlob": "eedf4acb701fc1c79bddf999ec46d3a2361165d6",
+      "scope": "retained coordinate specs inspected; effective descendants and acceptance unresolved"
+    },
+    {
+      "id": "r2:magic-shop:desert:small:01",
+      "title": "Sunveil Staggered Relic Court",
+      "lane": "roadmap-2a",
+      "status": "inherited-provisional",
+      "session": 48,
+      "sourceBlob": "64c5f9a5981dbfd6fed79f54e0405da9f28a4991",
+      "scope": "retained coordinate specs inspected; effective descendants and acceptance unresolved"
+    },
+    {
+      "id": "r2:potion-shop:temperate:small:02",
+      "title": "Briarbrook Offset Apothecary",
+      "lane": "roadmap-2a",
+      "status": "inherited-provisional",
+      "session": 48,
+      "sourceBlob": "64c5f9a5981dbfd6fed79f54e0405da9f28a4991",
+      "scope": "retained coordinate specs inspected; effective descendants and acceptance unresolved"
+    },
+    {
+      "id": "r2:potion-shop:snow:small:04",
+      "title": "Frostvial Split-Hearth Apothecary",
+      "lane": "roadmap-2a",
+      "status": "inherited-provisional",
+      "session": 49,
+      "sourceBlob": "63f21c68db8f1b6cfd0cfd2433042cc918140e4c",
+      "scope": "retained coordinate specs inspected; effective descendants and acceptance unresolved"
+    },
+    {
+      "id": "r2:potion-shop:mountain:medium:01",
+      "title": "Granitevial Stepped Remedy Court",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "reservation": 7328572946,
+      "evidenceBlob": "e7ae6c10f691015898edb9a5b69b32a6135896ba"
+    },
+    {
+      "id": "r2:bank:desert:small:01",
+      "title": "Duneledger Offset Treasury",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "reservation": 7328572946,
+      "evidenceBlob": "e7ae6c10f691015898edb9a5b69b32a6135896ba"
+    },
+    {
+      "id": "r1:house:desert:small:017",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session02-houses",
+      "sourceBlob": "4f4ad14d32cb0aabb2da2c142065379a43098142",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:snow:small:016",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session02-houses",
+      "sourceBlob": "4f4ad14d32cb0aabb2da2c142065379a43098142",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:temperate:medium:017",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session04-houses",
+      "sourceBlob": "cd857348857d595ab2fe079fb8bd8254326f69c7",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:mountain:medium:017",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session07-houses",
+      "sourceBlob": "eedc315e7d40529f155630435b503d4b27329623",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:snow:medium:019",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session07-houses",
+      "sourceBlob": "eedc315e7d40529f155630435b503d4b27329623",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:temperate:large:016",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session10-houses",
+      "sourceBlob": "4c24f9d406b50291f73c991453e01048eb476ad8",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:enchanted-forest:large:001",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session11-houses",
+      "sourceBlob": "477fd590cca9802ed8c81d64fe5bb9af5365d64d",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:snow:large:014",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session12-houses",
+      "sourceBlob": "5fac7724bf8e6923313ab227f678d70aa2491c9d",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:enchanted-forest:medium:014",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session13-houses",
+      "sourceBlob": "71b4ed539a5eb1633bb4773b8b35149df4afdedc",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:mountain:medium:001",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session14-houses",
+      "sourceBlob": "04ce307f7895b8d5b0ca22499fff814693bbbbdb",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:temperate:medium:001",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session14-houses",
+      "sourceBlob": "04ce307f7895b8d5b0ca22499fff814693bbbbdb",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:011",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session16-houses",
+      "sourceBlob": "b0198d8535c47655bb62fcd160f6f21176f71f42",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:019",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session16-houses",
+      "sourceBlob": "b0198d8535c47655bb62fcd160f6f21176f71f42",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:house:mountain:small:014",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session17-houses",
+      "sourceBlob": "e5c832d2de7ab49d00e9ee5277c672dd0a843ae3",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:tavern:enchanted-forest:large:001",
+      "lane": "roadmap-1a",
+      "status": "inherited-source-present",
+      "source": "session19-taverns",
+      "sourceBlob": "7dff939b32a8b74aa5defc205bef30745869e3fc",
+      "inventoryEvidence": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+      "scope": "reused exact retained source-table inventory; no effective geometry, conflict clearance or final acceptance claimed"
+    },
+    {
+      "id": "r1:harbor-office:mountain:small:002",
+      "title": "Stonequill Cliff Ledger House",
+      "originalSession": 39,
+      "originalBlob": "2f238ff34205ac864d08c5e005bdd28219e87c88",
+      "priorCheckpoint": 7298216240,
+      "priorClosure": "2→0",
+      "lane": "roadmap-1b",
+      "status": "inherited-provisional",
+      "newCredit": 0,
+      "scope": "actual original source ID and prior closure evidence; not newly executed effective geometry"
+    },
+    {
+      "id": "r1:lighthouse:snow:medium:003",
+      "title": "Frostlantern Twin-Tower Watch House",
+      "originalSession": 39,
+      "originalBlob": "2f238ff34205ac864d08c5e005bdd28219e87c88",
+      "priorCheckpoint": 7298657983,
+      "priorClosure": "8→0",
+      "lane": "roadmap-1b",
+      "status": "inherited-provisional",
+      "newCredit": 0,
+      "scope": "actual original source ID and prior closure evidence; not newly executed effective geometry"
+    },
+    {
+      "id": "r1:stable:mountain:medium:001",
+      "title": "Granitebridle Terraced Packhouse",
+      "originalSession": 40,
+      "originalBlob": "88fdb45bc6ace2680d76c04396dd1d9b7ccb1837",
+      "priorCheckpoint": 7301975673,
+      "evidenceBlob": "3cffcd16e4acf9fcf49d358c161ac9b9e42544c7",
+      "priorClosure": "1→0",
+      "lane": "roadmap-1b",
+      "status": "inherited-provisional",
+      "newCredit": 0,
+      "scope": "actual original source ID and prior closure evidence; not newly executed effective geometry"
+    },
+    {
+      "id": "r1:stable:snow:large:002",
+      "title": "Frostmane Double-Fan Stable",
+      "originalSession": 43,
+      "originalBlob": "0f425e0a95989c90c37f823c611c9ea14ea927e4",
+      "evidenceBlob": "4ea5b7fe6e36c6c6bc42d54eb27f9c4b97da0c1b",
+      "priorClosure": "12→0",
+      "stages": [
+        [
+          43,
+          1102,
+          47
+        ],
+        [
+          44,
+          707,
+          67
+        ],
+        [
+          45,
+          435,
+          87
+        ],
+        [
+          48,
+          106,
+          111
+        ],
+        [
+          49,
+          12,
+          135
+        ],
+        [
+          51,
+          0,
+          145
+        ]
+      ],
+      "lane": "roadmap-1b",
+      "status": "inherited-provisional",
+      "newCredit": 0,
+      "scope": "actual original source ID and prior closure evidence; not newly executed effective geometry"
+    },
+    {
+      "id": "r1:harbor-office:mountain:large:004",
+      "title": "Cragquay Stepped Customs Court",
+      "originalSession": 43,
+      "originalBlob": "0f425e0a95989c90c37f823c611c9ea14ea927e4",
+      "evidenceBlob": "10eac80468287d246abb0d36785841e3b20587b5",
+      "priorClosure": "41→0",
+      "stages": [
+        [
+          44,
+          598,
+          67
+        ],
+        [
+          45,
+          321,
+          87
+        ],
+        [
+          48,
+          41,
+          111
+        ],
+        [
+          49,
+          0,
+          130
+        ]
+      ],
+      "lane": "roadmap-1b",
+      "status": "inherited-provisional",
+      "newCredit": 0,
+      "scope": "actual original source ID and prior closure evidence; not newly executed effective geometry"
+    }
+  ],
+  "priorClassified": 24,
+  "pairWideArithmeticResidual": 1838,
+  "notOwnerTotal": true,
+  "sourceBlobs": {
+    "ledger": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+    "PROTECTED24_HISTORY": "856e0c462e8c791b19a541bc88d462cc71f42807",
+    "PROTECTED48_HISTORY": "c123d8bf201ce3a155431c333a14d86d2d3db23a",
+    "PROTECTED56_HISTORY": "0d3995488cd101aec701b83aca431381431fa9a3",
+    "STAGED79_HISTORY": "fc2db0d34df285e226362fb9558f3ad8361a0444",
+    "COMMERCE": "e7ae6c10f691015898edb9a5b69b32a6135896ba",
+    "additional": "a40867b0e672e165ec1041d40a42bd4ecec45474",
+    "1A": "b433532f65467c199a5683a8bcf5a4a63a286c04",
+    "screen": "64e1b310d19b853958fdb72d15ce04eaac5ef872"
+  }
+}

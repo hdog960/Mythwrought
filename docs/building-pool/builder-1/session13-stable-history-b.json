@@ -1,0 +1,405 @@
+{
+  "session": 13,
+  "base": "0de392f83daf13a509b97269b0f24c626127c38e",
+  "frozen": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "pins": {
+    "0de392f83daf13a509b97269b0f24c626127c38e:src/building-pool/builder-1/session12-services.mjs": "0118f827cdf4781d0bd63c75343fc93cbf2426c4",
+    "0de392f83daf13a509b97269b0f24c626127c38e:src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-import.mjs": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-buildings.mjs": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-designs.mjs": "66ee8938d9a21080c70697229723ec9a5823f241",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-footprints.mjs": "0a0401d88a491b8b1fba4edf7d3a23f5673633f7",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave6-community-b1.mjs": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave7-community-b1.mjs": "b85c334989043f6f6cc9f81259773eee525c2e07",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave9-community-b1.mjs": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave10-community-b1.mjs": "e9757fbb44c063089c70782a5d01687d5442e489",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave12-community-b1.mjs": "fd20a303880296e6ac4c1489a92a415fd031290c",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave13-community-b1.mjs": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5"
+  },
+  "rows": [
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:temperate:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.031746031746031744,
+      "volume": 0.016684155299055613,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:temperate:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.15332771693344566,
+      "volume": 0.06680992381324477,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:temperate:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.06830052229811169,
+      "volume": 0.03963039014373717,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:temperate:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.2577927548441449,
+      "volume": 0.12901990811638592,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:temperate:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.14370782056371575,
+      "volume": 0.07944064266587325,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:temperate:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.3931762794476036,
+      "volume": 0.18772305496074232,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:desert:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.031746031746031744,
+      "volume": 0.014975390093203476,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:desert:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.15332771693344566,
+      "volume": 0.05441914318795832,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:desert:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.07513057452792286,
+      "volume": 0.04066296067531398,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:desert:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.2721145745577085,
+      "volume": 0.14017060876308646,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:desert:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.15244144501786422,
+      "volume": 0.10298869143780291,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:desert:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.4064777327935223,
+      "volume": 0.23610854716632823,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:snow:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.03407707910750507,
+      "volume": 0.018991964937910884,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:snow:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.16512215669755687,
+      "volume": 0.0776566757493188,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:snow:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.07929515418502203,
+      "volume": 0.03858651502843217,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:snow:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.2881213142375737,
+      "volume": 0.1342155009451796,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:snow:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.16098334655035687,
+      "volume": 0.06598887396892385,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:snow:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.41412520064205455,
+      "volume": 0.15789473684210525,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:enchanted-forest:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.037037037037037035,
+      "volume": 0.01837736243082385,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:enchanted-forest:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.16427969671440606,
+      "volume": 0.06990704879938033,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:enchanted-forest:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.07929515418502203,
+      "volume": 0.0394883768145366,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:enchanted-forest:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.2881213142375737,
+      "volume": 0.13498206531999246,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:enchanted-forest:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.143879173290938,
+      "volume": 0.06434237586916071,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:enchanted-forest:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.39869281045751637,
+      "volume": 0.15942028985507245,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:mountain:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.03975659229208925,
+      "volume": 0.02242246437552389,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:mountain:small:001",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.17691659646166807,
+      "volume": 0.07797270955165692,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:mountain:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.08343313373253493,
+      "volume": 0.04621635347892331,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:mountain:medium:002",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.2921535893155259,
+      "volume": 0.15966386554621848,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:mountain:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.15566969577242196,
+      "volume": 0.07804593226936551,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:mountain:large:003",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "getter": "getInheritedStables",
+      "floor": 0.41969330104923325,
+      "volume": 0.1474036850921273,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:snow:large:005",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "getter": "getRoadmapBWave6B1",
+      "floor": 0.5588981515041682,
+      "volume": 0.1750960558300008,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:snow:large:005",
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "getter": "getRoadmapBWave6B1",
+      "floor": 0.5072115384615384,
+      "volume": 0.15976714100905562,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "path": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "getter": "getRoadmapBWave7B1",
+      "floor": 0.6635642881764908,
+      "volume": 0.18672411275010953,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "path": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "getter": "getRoadmapBWave7B1",
+      "floor": 0.4347314778518228,
+      "volume": 0.15417106652587118,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:desert:medium:005",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "getter": "getRoadmapBWave9B1",
+      "floor": 0.5121862495452892,
+      "volume": 0.153087989825928,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:desert:medium:005",
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "getter": "getRoadmapBWave9B1",
+      "floor": 0.47996041563582387,
+      "volume": 0.14733787253041633,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:mountain:small:005",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "getter": "getRoadmapBWave10B1",
+      "floor": 0.5723317218296765,
+      "volume": 0.16955668889760692,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:mountain:small:005",
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "getter": "getRoadmapBWave10B1",
+      "floor": 0.5386934673366834,
+      "volume": 0.18302681143363617,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:mountain:large:005",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "getter": "getRoadmapBWave12B1",
+      "floor": 0.4541814946619217,
+      "volume": 0.15740020015567663,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:mountain:large:005",
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "getter": "getRoadmapBWave12B1",
+      "floor": 0.23721787194841087,
+      "volume": 0.09052064159873784,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:snow:large:001",
+      "historical": "r1:stable:enchanted-forest:medium:003",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "getter": "getRoadmapBWave13B1",
+      "floor": 0.43111201962387574,
+      "volume": 0.1479931814659848,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:mountain:medium:004",
+      "historical": "r1:stable:enchanted-forest:medium:003",
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "getter": "getRoadmapBWave13B1",
+      "floor": 0.22584033613445378,
+      "volume": 0.08605914302957152,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "threshold": 0.85,
+  "scope": "Exact frozen legacy and staged stable source geometry; two target originals separately."
+}

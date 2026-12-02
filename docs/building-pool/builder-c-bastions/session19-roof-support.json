@@ -1,0 +1,177 @@
+{
+  "sourceParent": "fd7d71b9456b15f1aee01b0d6755833f794d74e4",
+  "priorCheckpoint": 7281292027,
+  "execution": "isolated transformed V8 actual authored S19 source and focused test; native test not executed",
+  "assertions": 36487,
+  "retainedVoxelIdentities": 36460,
+  "results": [
+    {
+      "id": "r2:jeweler:desert:large:04",
+      "cells": 16195,
+      "piers": 19,
+      "increment": {
+        "piers": [
+          {
+            "x": 64,
+            "z": 50,
+            "previousDistance": 6
+          },
+          {
+            "x": 73,
+            "z": 49,
+            "previousDistance": 6
+          },
+          {
+            "x": 81,
+            "z": 43,
+            "previousDistance": 6
+          }
+        ],
+        "addedCells": 12,
+        "before": {
+          "positions": 3437,
+          "over5": 8,
+          "max": 6,
+          "anchors": 535
+        },
+        "after": {
+          "positions": 3437,
+          "over5": 1,
+          "max": 6,
+          "anchors": 538
+        }
+      },
+      "remainingReachable": 2819
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:medium:03",
+      "cells": 10412,
+      "piers": 8,
+      "increment": {
+        "piers": [
+          {
+            "x": 12,
+            "z": 14,
+            "previousDistance": 9
+          },
+          {
+            "x": 37,
+            "z": 50,
+            "previousDistance": 9
+          },
+          {
+            "x": 52,
+            "z": 16,
+            "previousDistance": 9
+          },
+          {
+            "x": 14,
+            "z": 19,
+            "previousDistance": 7
+          },
+          {
+            "x": 16,
+            "z": 11,
+            "previousDistance": 7
+          },
+          {
+            "x": 46,
+            "z": 18,
+            "previousDistance": 7
+          },
+          {
+            "x": 49,
+            "z": 52,
+            "previousDistance": 7
+          },
+          {
+            "x": 11,
+            "z": 49,
+            "previousDistance": 6
+          }
+        ],
+        "addedCells": 32,
+        "before": {
+          "positions": 2184,
+          "over5": 235,
+          "max": 10,
+          "anchors": 356
+        },
+        "after": {
+          "positions": 2184,
+          "over5": 36,
+          "max": 7,
+          "anchors": 364
+        }
+      },
+      "remainingReachable": 1758
+    },
+    {
+      "id": "r2:jeweler:snow:medium:04",
+      "cells": 9929,
+      "piers": 8,
+      "increment": {
+        "piers": [
+          {
+            "x": 48,
+            "z": 43,
+            "previousDistance": 11
+          },
+          {
+            "x": 12,
+            "z": 40,
+            "previousDistance": 9
+          },
+          {
+            "x": 50,
+            "z": 37,
+            "previousDistance": 8
+          },
+          {
+            "x": 16,
+            "z": 37,
+            "previousDistance": 7
+          },
+          {
+            "x": 45,
+            "z": 39,
+            "previousDistance": 7
+          },
+          {
+            "x": 45,
+            "z": 47,
+            "previousDistance": 7
+          },
+          {
+            "x": 31,
+            "z": 7,
+            "previousDistance": 6
+          },
+          {
+            "x": 34,
+            "z": 10,
+            "previousDistance": 6
+          }
+        ],
+        "addedCells": 32,
+        "before": {
+          "positions": 2084,
+          "over5": 191,
+          "max": 11,
+          "anchors": 341
+        },
+        "after": {
+          "positions": 2084,
+          "over5": 14,
+          "max": 6,
+          "anchors": 349
+        }
+      },
+      "remainingReachable": 1679
+    }
+  ],
+  "limits": [
+    "source-space bearing path only",
+    "physical incremental fixture/door clearance, changed D4, native, load, terrain, visual, PWA pending"
+  ]
+}

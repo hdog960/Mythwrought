@@ -1,0 +1,159 @@
+{
+  "session": 41,
+  "base": "eca30e5110cb8e0da94f380777a83523037b8b72",
+  "execution": "Actual transformed V8 pinned producer sources, native ESM not run",
+  "blobs": {
+    "src/building-pool/builder-a/session39-commerce.mjs": "618ae651d82f2d206793635b0b453e5c8a3f36b0",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "docs/building-pool/builder-a/session40-pack4.json": "66876fd31e8297f72292a35f564c695014e6681e",
+    "docs/building-pool/builder-a/session40-pack1-2-5.json": "329d152d1f6170533d6f7cceb15254776149e31b",
+    "tests/builder-a-session40-cross-pack.test.mjs": "e367696399f34ad35844054c4e58d5421b506136"
+  },
+  "assertions": 12756,
+  "rows": [
+    {
+      "id": "r2:magic-shop:snow:medium:02",
+      "originalCells": 6853,
+      "effectiveCells": 6889,
+      "cross": {
+        "id": "r2:magic-shop:snow:medium:02",
+        "comparisons": 24640,
+        "overlaps": []
+      },
+      "primaryPosts": [
+        {
+          "x": 32,
+          "z": 16,
+          "roofElevation": 6
+        },
+        {
+          "x": 36,
+          "z": 31,
+          "roofElevation": 6
+        },
+        {
+          "x": 32,
+          "z": 35,
+          "roofElevation": 6
+        },
+        {
+          "x": 50,
+          "z": 41,
+          "roofElevation": 6
+        },
+        {
+          "x": 34,
+          "z": 12,
+          "roofElevation": 6
+        },
+        {
+          "x": 37,
+          "z": 15,
+          "roofElevation": 6
+        },
+        {
+          "x": 17,
+          "z": 24,
+          "roofElevation": 6
+        },
+        {
+          "x": 52,
+          "z": 36,
+          "roofElevation": 6
+        }
+      ],
+      "primaryCollision": {
+        "posts": 8,
+        "addedCells": 32,
+        "fixtures": 47,
+        "boxPairs": 12704,
+        "overlaps": []
+      },
+      "primaryClear": true,
+      "beforeMax": 9,
+      "primaryMax": 6,
+      "beforeResidual": 88,
+      "primaryResidual": 1,
+      "alternatePosts": [
+        {
+          "x": 14,
+          "z": 22,
+          "roofElevation": 6
+        }
+      ],
+      "attempts": [
+        {
+          "p": {
+            "x": 14,
+            "z": 22,
+            "roofElevation": 6
+          },
+          "covered": 1,
+          "boxPairs": 1588,
+          "overlaps": [],
+          "sweep": false
+        }
+      ],
+      "remaining": 0,
+      "admissible": true
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:04",
+      "originalCells": 5897,
+      "effectiveCells": 5901,
+      "cross": {
+        "id": "r2:potion-shop:temperate:medium:04",
+        "comparisons": 25560,
+        "overlaps": []
+      },
+      "primaryPosts": [],
+      "primaryCollision": {
+        "posts": 0,
+        "addedCells": 0,
+        "fixtures": 55,
+        "boxPairs": 0,
+        "overlaps": []
+      },
+      "primaryClear": true,
+      "beforeMax": 6,
+      "primaryMax": 6,
+      "beforeResidual": 4,
+      "primaryResidual": 4,
+      "alternatePosts": [
+        {
+          "x": 13,
+          "z": 25,
+          "roofElevation": 6
+        }
+      ],
+      "attempts": [
+        {
+          "p": {
+            "x": 13,
+            "z": 25,
+            "roofElevation": 6
+          },
+          "covered": 4,
+          "boxPairs": 1724,
+          "overlaps": [],
+          "sweep": false
+        }
+      ],
+      "remaining": 0,
+      "admissible": true
+    }
+  ],
+  "limitations": "Static cross-box and full-cell pier comparisons, exact preservation and graph bearing proxy. No load or live runtime."
+}

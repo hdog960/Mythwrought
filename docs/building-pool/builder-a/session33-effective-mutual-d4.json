@@ -1,0 +1,591 @@
+{
+  "session": 33,
+  "source": "258fae73e900c95f775152b16b381d0cdefeedb9",
+  "scope": "Prior six-target mutual closure after ledger dedup, new four exact versions versus prior thirteen and mutual distinct identities",
+  "execution": "Actual transformed V8; unused dependency exports stripped",
+  "blobs": {
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session29-commerce.mjs": "277f6a8ff613d983d07ac2cbf634b82e04cef1dc",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session27-commerce.mjs": "5032af18f19aec84caedd00bef64e9b07c5c5bb3",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session31-commerce.mjs": "965c0b14d0bcec4298f83ecbae113fd65de17569",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session32-commerce.mjs": "2303a1966ff176a96513f710c9fc4b2b99c26253",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session28-commerce.mjs": "4c5ac8f39e7c0d0cf0904e77e27c1eb5b7570b85",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session31-facade-successors.mjs": "f54e4668fb65a7b29923133c923103d0643aabdf",
+    "258fae73e900c95f775152b16b381d0cdefeedb9:src/building-pool/builder-a/session33-support-successors.mjs": "1c026182face9f57513d0341dd4e54568d7e4024",
+    "53695f3b146f745514e29d08c21567744793f59d:docs/building-pool/builder-a/session29-effective-support-siblings.json": "49273b23e22703ca8cc39b3c6ae53d21fb1591d9",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "53695f3b146f745514e29d08c21567744793f59d:docs/building-pool/builder-a/session29-effective-recent-d4.json": "1dee5076a87159575a47633e254740e59a0ba2c4",
+    "53695f3b146f745514e29d08c21567744793f59d:docs/building-pool/builder-a/session32-effective-recent-mutual-d4.json": "a0304c7451d552c71d6664686971a6becccb2e5b",
+    "53695f3b146f745514e29d08c21567744793f59d:docs/building-pool/builder-a/session29-commerce.json": "7837f8780732b1b483784fb9426ff027f11f777f",
+    "53695f3b146f745514e29d08c21567744793f59d:docs/building-pool/builder-a/session32-commerce.json": "d5e507e95931aad3cfcf4ddf7d288ac65a4ac8f4",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "53695f3b146f745514e29d08c21567744793f59d:src/building-pool/builder-a/session30-commerce.mjs": "7d5a56256876c843b14fdcdfa229b407280e8cf7"
+  },
+  "rows": [
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:magic-shop:desert:small:04",
+      "aCells": 3714,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.24831157136425033
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:general-store:desert:medium:03",
+      "aCells": 7528,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.4983412084045441
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:general-store:desert:medium:03",
+      "aCells": 7528,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.17434451060273687
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:pet-shop:snow:small:03",
+      "aCells": 3539,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.28608459997643454
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:pet-shop:snow:small:03",
+      "aCells": 3539,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.5425350914504466
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:bakery:snow:medium:02",
+      "aCells": 6860,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.6055035524980263
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:bakery:snow:medium:02",
+      "aCells": 6860,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.2154022988505747
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:bakery:snow:medium:02",
+      "aCells": 6860,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "max": 0.5045487817630451
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:bakery:snow:medium:02",
+      "aCells": 6860,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "max": 0.20988947062245492
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:pet-shop:desert:small:04",
+      "aCells": 3485,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.24925235794801012
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:pet-shop:desert:small:04",
+      "aCells": 3485,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.4646998982706002
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:pet-shop:desert:small:04",
+      "aCells": 3485,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "max": 0.22721194562068198
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "a": "r2:pet-shop:desert:small:04",
+      "aCells": 3485,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "max": 0.4824820599409033
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.24757169287696576
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.5074027072758037
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "max": 0.2538391015356406
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "max": 0.6059136059136059
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6860,
+      "max": 0.27567366198932075
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3485,
+      "max": 0.5137151634847488
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6880,
+      "max": 0.27499070977331846
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3489,
+      "max": 0.5132646349484762
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2989,
+      "max": 0.4629798903107861
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:potion-shop:temperate:small:01",
+      "bCells": 2874,
+      "max": 0.4573481687528975
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2993,
+      "max": 0.4625570776255708
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:general-store:mountain:medium:04",
+      "bCells": 5969,
+      "max": 0.3315356230485382
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:pet-shop:enchanted-forest:small:02",
+      "aCells": 3413,
+      "b": "r2:bank:snow:large:01",
+      "bCells": 12940,
+      "max": 0.15316268246244977
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.2780629323811649
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.615257048092869
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "max": 0.24648265492428312
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "max": 0.5409670240744487
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6860,
+      "max": 0.3079038622503886
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3485,
+      "max": 0.48294117647058826
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6880,
+      "max": 0.3077932927556988
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3489,
+      "max": 0.4825626959247649
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2989,
+      "max": 0.37329965021375827
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:potion-shop:temperate:small:01",
+      "bCells": 2874,
+      "max": 0.40643334007687637
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2993,
+      "max": 0.3730097087378641
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:general-store:mountain:medium:04",
+      "bCells": 5969,
+      "max": 0.34606109324758844
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bakery:desert:small:04",
+      "aCells": 4078,
+      "b": "r2:bank:snow:large:01",
+      "bCells": 12940,
+      "max": 0.1813133416631959
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.5326834862385321
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.2257453259221829
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "max": 0.41806546370121694
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "max": 0.23451671417465664
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6860,
+      "max": 0.603719420868697
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3485,
+      "max": 0.228634418363377
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6880,
+      "max": 0.6022161354581673
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3489,
+      "max": 0.22851587815942967
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2989,
+      "max": 0.24538770980718547
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:potion-shop:temperate:small:01",
+      "bCells": 2874,
+      "max": 0.24620359955005625
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2993,
+      "max": 0.2452516290031887
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:bank:snow:large:01",
+      "bCells": 12940,
+      "max": 0.30643936779625924
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:bank:snow:medium:02",
+      "bCells": 7376,
+      "max": 0.36454223232796096
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:magic-shop:desert:small:04",
+      "bCells": 3714,
+      "max": 0.15334802976026454
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:general-store:desert:medium:03",
+      "bCells": 7528,
+      "max": 0.362046117148158
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:pet-shop:snow:small:03",
+      "bCells": 3539,
+      "max": 0.16627947905667018
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6860,
+      "max": 0.36781292984869324
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3485,
+      "max": 0.1746336605491535
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:bakery:snow:medium:02",
+      "bCells": 6880,
+      "max": 0.36730769230769234
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:pet-shop:desert:small:04",
+      "bCells": 3489,
+      "max": 0.17458398520836296
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2989,
+      "max": 0.14784291242654435
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:potion-shop:temperate:small:01",
+      "bCells": 2874,
+      "max": 0.13189550857712293
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:magic-shop:snow:small:03",
+      "bCells": 2993,
+      "max": 0.1478005444906147
+    },
+    {
+      "cohort": "new-versus-prior",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:general-store:mountain:medium:04",
+      "bCells": 5969,
+      "max": 0.3443493029509589
+    },
+    {
+      "cohort": "new-mutual",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:pet-shop:enchanted-forest:small:02",
+      "bCells": 3413,
+      "max": 0.23759378702119258
+    },
+    {
+      "cohort": "new-mutual",
+      "a": "r2:general-store:mountain:medium:04",
+      "aCells": 5989,
+      "b": "r2:bakery:desert:small:04",
+      "bCells": 4078,
+      "max": 0.22246508803885853
+    },
+    {
+      "cohort": "new-mutual",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:pet-shop:enchanted-forest:small:02",
+      "bCells": 3413,
+      "max": 0.16379981595526297
+    },
+    {
+      "cohort": "new-mutual",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:bakery:desert:small:04",
+      "bCells": 4078,
+      "max": 0.176074252320385
+    },
+    {
+      "cohort": "new-mutual",
+      "a": "r2:bank:snow:large:01",
+      "aCells": 13028,
+      "b": "r2:general-store:mountain:medium:04",
+      "bCells": 5989,
+      "max": 0.3438626245495018
+    }
+  ],
+  "retained": [
+    {
+      "cohort": "prior-six-mutual",
+      "key": "r2:general-store:desert:medium:03:7528|r2:pet-shop:snow:small:03:3539",
+      "ledger": 0,
+      "max": 0.18693693693693694
+    },
+    {
+      "cohort": "prior-six-mutual",
+      "key": "r2:bakery:snow:medium:02:6860|r2:pet-shop:desert:small:04:3485",
+      "ledger": 3,
+      "max": 0.21892305879580534
+    },
+    {
+      "cohort": "new-mutual",
+      "key": "r2:bakery:desert:small:04:4078|r2:pet-shop:enchanted-forest:small:02:3413",
+      "ledger": 4,
+      "max": 0.4714201532115498
+    }
+  ],
+  "max": 0.615257048092869,
+  "limitations": "Same-ID versions excluded; early/middle/recent cohorts still separate."
+}

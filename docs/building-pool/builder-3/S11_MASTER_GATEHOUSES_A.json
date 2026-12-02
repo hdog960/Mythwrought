@@ -1,0 +1,205 @@
+{
+  "scope": "Actual Master S29–38 gatehouse pools instantiated and validated; no inferred vacancy.",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 162,
+  "newClassified": 4,
+  "classified": 166,
+  "screen": [
+    {
+      "path": "src/building-pool/master-builder/session29-gatehouses.mjs",
+      "blob": "06dad98a9e6123716b5ed4d3d5e0fe9255f628e4",
+      "export": "getMasterSession29Gatehouses",
+      "count": 2,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session30-gatehouses.mjs",
+      "blob": "06c2ed79d2771134acd33799569de71da7030e71",
+      "export": "getMasterSession30Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session31-gatehouses.mjs",
+      "blob": "f1e066b24b273bae4d94124e7edf6088b079616a",
+      "export": "getMasterSession31Gatehouses",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:gatehouse:temperate:small:2",
+          "cells": 6889
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session32-gatehouses.mjs",
+      "blob": "021b819b727867651d0945a3b4c678714b4dcd64",
+      "export": "getMasterSession32Gatehouses",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:gatehouse:mountain:small:2",
+          "cells": 11470
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session33-gatehouses.mjs",
+      "blob": "f27fd87e7d6cf1454c7970222751abd1fb0da408",
+      "export": "getMasterSession33Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session34-gatehouses.mjs",
+      "blob": "ed7fa9b187bff47eae3d6f1cd16f46a5bacb3ea0",
+      "export": "getMasterSession34Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session35-gatehouses.mjs",
+      "blob": "2bb0954c9d4c35240acfc5e80502ab95c915b61e",
+      "export": "getMasterSession35Gatehouses",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:gatehouse:snow:small:4",
+          "cells": 16588
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session36-gatehouses.mjs",
+      "blob": "025b8f04b2e5ead489b587911d59c3717ff4e32e",
+      "export": "getMasterSession36Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session37-gatehouses.mjs",
+      "blob": "860eb6de9600c2a0f082fb70247e68ce763946b9",
+      "export": "getMasterSession37Gatehouses",
+      "count": 3,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/master-builder/session38-gatehouses.mjs",
+      "blob": "aefcef46bb42acb042927b560682ccd1094e453a",
+      "export": "getMasterSession38Gatehouses",
+      "count": 3,
+      "owned": [
+        {
+          "id": "r3:gatehouse:enchanted-forest:medium:2",
+          "cells": 41866
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 546,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:temperate:small:2",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session31-gatehouses.mjs",
+      "sourceBlob": "f1e066b24b273bae4d94124e7edf6088b079616a",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 6889,
+      "spaces": 4,
+      "modules": 10
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 558,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:mountain:small:2",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session32-gatehouses.mjs",
+      "sourceBlob": "021b819b727867651d0945a3b4c678714b4dcd64",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 11470,
+      "spaces": 4,
+      "modules": 10
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 552,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:snow:small:4",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session35-gatehouses.mjs",
+      "sourceBlob": "2bb0954c9d4c35240acfc5e80502ab95c915b61e",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 16588,
+      "spaces": 6,
+      "modules": 10
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "gatehouse",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 2,
+      "residue": 1,
+      "rank": 556,
+      "owner": 3,
+      "canonicalId": "r3:gatehouse:enchanted-forest:medium:2",
+      "status": "master-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/master-builder/session38-gatehouses.mjs",
+      "sourceBlob": "aefcef46bb42acb042927b560682ccd1094e453a",
+      "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 41866,
+      "spaces": 10,
+      "modules": 11
+    }
+  ],
+  "errors": [],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/master-builder/session29-gatehouses.mjs": "06dad98a9e6123716b5ed4d3d5e0fe9255f628e4",
+    "src/building-pool/master-builder/session30-gatehouses.mjs": "06c2ed79d2771134acd33799569de71da7030e71",
+    "src/building-pool/master-builder/session31-gatehouses.mjs": "f1e066b24b273bae4d94124e7edf6088b079616a",
+    "src/building-pool/master-builder/session32-gatehouses.mjs": "021b819b727867651d0945a3b4c678714b4dcd64",
+    "src/building-pool/master-builder/session33-gatehouses.mjs": "f27fd87e7d6cf1454c7970222751abd1fb0da408",
+    "src/building-pool/master-builder/session34-gatehouses.mjs": "ed7fa9b187bff47eae3d6f1cd16f46a5bacb3ea0",
+    "src/building-pool/master-builder/session35-gatehouses.mjs": "2bb0954c9d4c35240acfc5e80502ab95c915b61e",
+    "src/building-pool/master-builder/session36-gatehouses.mjs": "025b8f04b2e5ead489b587911d59c3717ff4e32e",
+    "src/building-pool/master-builder/session37-gatehouses.mjs": "860eb6de9600c2a0f082fb70247e68ce763946b9",
+    "src/building-pool/master-builder/session38-gatehouses.mjs": "aefcef46bb42acb042927b560682ccd1094e453a"
+  }
+}

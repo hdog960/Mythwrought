@@ -1,0 +1,236 @@
+{
+  "scope": "Transformed exact V8 source producers, static corridor/contact and endpoint state only; not native, browser, structural or live acceptance.",
+  "auth": {
+    "src/building-pool/builder-7/session08-originals.mjs": "af786d8d07dc9ea8762bbc9098da09a8825cc15a",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/building-pool/builder-7/session08-door-sidecars.mjs": "bd7f641a1eea1b23cc5f34c945e13fdd5d9784c7"
+  },
+  "physical": [
+    {
+      "id": "r1:bathhouse:enchanted-forest:large:003",
+      "counts": {
+        "oak": 6534,
+        "roofBoxes": 33039,
+        "fixtureBoxes": 427,
+        "visibleBoxes": 457,
+        "mounts": 62,
+        "roundTrips": 62,
+        "meshes": 62,
+        "fixtureSolidChecks": 18471593,
+        "interFixtureChecks": 88876,
+        "apertureChecks": 393174,
+        "clearApertures": 9,
+        "roofContacts": 3671,
+        "roofDirectedChecks": 33039,
+        "groundedPostColumns": 19,
+        "backingChecks": 229
+      },
+      "issues": []
+    },
+    {
+      "id": "r1:greenhouse:snow:large:004",
+      "counts": {
+        "oak": 6726,
+        "roofBoxes": 34695,
+        "fixtureBoxes": 466,
+        "visibleBoxes": 489,
+        "mounts": 69,
+        "roundTrips": 69,
+        "meshes": 69,
+        "fixtureSolidChecks": 21098616,
+        "interFixtureChecks": 106198,
+        "apertureChecks": 411678,
+        "clearApertures": 9,
+        "roofContacts": 3855,
+        "roofDirectedChecks": 34695,
+        "groundedPostColumns": 18,
+        "backingChecks": 237
+      },
+      "issues": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "r1:bathhouse:enchanted-forest:large:003",
+      "pairs": [
+        {
+          "at": [
+            20,
+            1,
+            4
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            20,
+            1,
+            20
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            34,
+            1,
+            28
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            52,
+            1,
+            20
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            18,
+            1,
+            36
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            63,
+            1,
+            36
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            56,
+            1,
+            61
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            72,
+            1,
+            55
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            63,
+            1,
+            72
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        }
+      ],
+      "comparisons": 216,
+      "states": 72,
+      "meshes": 72
+    },
+    {
+      "id": "r1:greenhouse:snow:large:004",
+      "pairs": [
+        {
+          "at": [
+            44,
+            1,
+            4
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            36,
+            1,
+            20
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            44,
+            1,
+            30
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            54,
+            1,
+            33
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            36,
+            1,
+            47
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            44,
+            1,
+            59
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            54,
+            1,
+            54
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            36,
+            1,
+            71
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        },
+        {
+          "at": [
+            45,
+            1,
+            78
+          ],
+          "closedHits": 8,
+          "openHits": 0
+        }
+      ],
+      "comparisons": 216,
+      "states": 72,
+      "meshes": 72
+    }
+  ]
+}

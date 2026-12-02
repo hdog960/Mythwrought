@@ -1,0 +1,105 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "cohortBlob": "8f55d14b93b001cf2af28430cecbbb5ab7faa22b",
+  "scope": "Later staged same-category 1B tranche 8–15; exact protected predicates",
+  "sourceBlobs": {
+    "bc36d649fc329baa65def004d990bcc3b7d82647|src/building-pool/builder-5/session16-mountain-services.mjs": "a4b0e358469d788debfd9b0660e40fc9fb5075b0",
+    "fce67c8d05a78f53adfdcc85f1a0bc118a1d45dc|src/building-pool/builder-8/session03-original-history.mjs": "440a3e300baf1d95b864c0a3108038635cb25e38",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave23.mjs": "f8aa2cf5426680708d2ba03c1ac345e91a7b409f",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave29.mjs": "82631877cb8987e0442e114072b72c023ecf5209",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave31.mjs": "b082816b369c0aadd8f950855096d1e6717b16d8",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave34.mjs": "addc0e13bbb84f1104f166d8dcae17cdcf105554",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave37.mjs": "db614f5c6ff5f936a398948c544dc2cdda594df6",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave38.mjs": "67d80f7509d6ab99718c0e792af8f58c382f07b5",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave40.mjs": "de3284ecd152d9dcef93436f4d0a9564a79e1ff3",
+    "093a1498665fde753b7840f24f9e55b920e06b6b|src/building-pool/roadmap-b/builder-b-essentials-wave42.mjs": "634ae454ddc981c4096451e4082cbf1951a39c91"
+  },
+  "counts": {
+    "expected": 8,
+    "pairs": 8,
+    "floorPass": 8,
+    "roleExecuted": 0,
+    "roleSkipped": 64,
+    "roleFailed": 0,
+    "maxFloor": 0.45547675334909377
+  },
+  "results": [
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:medium:002",
+      "floorScore": 0.3894878706199461,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:enchanted-forest:medium:003",
+      "floorScore": 0.3688576898532227,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:temperate:large:003",
+      "floorScore": 0.2755004766444233,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:desert:medium:003",
+      "floorScore": 0.23504273504273504,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:large:003",
+      "floorScore": 0.22331047992164543,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:snow:large:003",
+      "floorScore": 0.17610970768675568,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:enchanted-forest:small:003",
+      "floorScore": 0.45547675334909377,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:temperate:medium:004",
+      "floorScore": 0.27997737556561086,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    }
+  ],
+  "errors": []
+}

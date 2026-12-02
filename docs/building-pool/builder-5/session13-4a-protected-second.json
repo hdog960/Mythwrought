@@ -1,0 +1,648 @@
+{
+  "session": 13,
+  "base": "eeb798098fa7bda75df0a3d8f58b14aa438a7386",
+  "priorEvidenceBlob": "2fed41cac6690e572da548b80742adff0e029b35",
+  "scope": "Additional exact protected 4A literal source IDs, owner5 tuples only; no geometry or native credit",
+  "pins": [
+    {
+      "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+      "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 8
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+      "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 8
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-public-works.mjs",
+      "blob": "ab9852cf9b6a908ce83c794257bee7af0f468cbb",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 8
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+      "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 8
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-regional.mjs",
+      "blob": "0906c749c481533950c037e6da9792362fa73ba8",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 4
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-silhouettes.mjs",
+      "blob": "ee4886e188b0139704dde1ee339ad9c4f61c9a7b",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 8
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+      "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 8
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+      "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "declaredIds": 14
+    }
+  ],
+  "updates": [
+    {
+      "lane": "roadmap-4a",
+      "category": "guildhall",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "owner": 5,
+      "rank": 674,
+      "canonicalId": "r4:guildhall:snow:small:01",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m2-next.mjs",
+        "blob": "1ee1790c4b4ec0bd56ceebd4f49e248c69284fca",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "civic-hall",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 640,
+      "canonicalId": "r4:civic-hall:mountain:small:03",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m2-profile-architecture.mjs",
+        "blob": "cf0126cedecdd5f9bd116a52962a3a54d8543740",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "civic-hall",
+      "biome": "desert",
+      "size": "large",
+      "variant": 4,
+      "owner": 5,
+      "rank": 632,
+      "canonicalId": "r4:civic-hall:desert:large:04",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m2-regional-courts.mjs",
+        "blob": "a3964e449f7b9c51a85c7706146a2cfb9e5a9a3d",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "guildhall",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 670,
+      "canonicalId": "r4:guildhall:temperate:large:01",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+        "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "guildhall",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 672,
+      "canonicalId": "r4:guildhall:desert:medium:01",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+        "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "guildhall",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 682,
+      "canonicalId": "r4:guildhall:mountain:large:01",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m2-tranche.mjs",
+        "blob": "3fb675eef7ed022c986739ae6e97bed0f9d60658",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "castle-palace",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 614,
+      "canonicalId": "r4:castle-palace:temperate:medium:02",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+        "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "embassy",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 648,
+      "canonicalId": "r4:embassy:desert:medium:01",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+        "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "observatory",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "owner": 5,
+      "rank": 688,
+      "canonicalId": "r4:observatory:snow:small:01",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+        "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "castle-palace",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "owner": 5,
+      "rank": 616,
+      "canonicalId": "r4:castle-palace:desert:small:02",
+      "classification": "protected-4a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-4a/m3-state-knowledge.mjs",
+        "blob": "a5fbccd0d5edf88d2b0eb074dd1f43a11b5f354f",
+        "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05"
+      },
+      "effective": null,
+      "remaining": [
+        "effective geometry lineage",
+        "standalone acceptance"
+      ]
+    }
+  ],
+  "counts": {
+    "classified4A": 19,
+    "unresolved4A": 22
+  },
+  "unresolved": [
+    {
+      "lane": "roadmap-4a",
+      "category": "castle-palace",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "owner": 5,
+      "rank": 618,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "castle-palace",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 620,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "castle-palace",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 622,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "castle-palace",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 624,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "civic-hall",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 630,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "civic-hall",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 642,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "embassy",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 644,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "embassy",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 646,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "embassy",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 650,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "embassy",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "owner": 5,
+      "rank": 652,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "embassy",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 654,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "grand-archive",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 656,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "grand-archive",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 658,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "grand-archive",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 660,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "grand-archive",
+      "biome": "snow",
+      "size": "large",
+      "variant": 3,
+      "owner": 5,
+      "rank": 662,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "grand-archive",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 2,
+      "owner": 5,
+      "rank": 664,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "grand-archive",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 666,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "observatory",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 2,
+      "owner": 5,
+      "rank": 684,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "observatory",
+      "biome": "desert",
+      "size": "small",
+      "variant": 2,
+      "owner": 5,
+      "rank": 686,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "observatory",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 3,
+      "owner": 5,
+      "rank": 690,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "observatory",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 3,
+      "owner": 5,
+      "rank": 692,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "category": "observatory",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 694,
+      "canonicalId": null,
+      "classification": "unreconciled",
+      "source": null,
+      "effective": null,
+      "remaining": [
+        "identity/source reconciliation",
+        "standalone qualification"
+      ]
+    }
+  ]
+}

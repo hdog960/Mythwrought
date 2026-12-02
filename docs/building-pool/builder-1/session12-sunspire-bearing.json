@@ -1,0 +1,124 @@
+{
+  "session": 12,
+  "base": "7ecda2b3323355281e83148a5b68b3511d6bc661",
+  "sourceCommit": "c65d66b04e6f2181fe8c784128e0eeb9336b45e2",
+  "pins": {
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/building-pool/builder-1/session10-services.mjs": "cc11ed9cc160ac44d781c4fcfb8f49d1f3b3dea9",
+    "src/building-pool/builder-1/session11-sunspire-upper.mjs": "73d2d81019a7a0847afbc913ad43cd5bc83a0e9e",
+    "src/building-pool/builder-1/session12-sunspire-guards.mjs": "44b4bf76c2d41cc20f244736bcc5ab8bdf4819c2",
+    "docs/building-pool/builder-1/session11-sunspire-upper.json": "2f84d3f358849a491b313a987dc8013043e3e0f3",
+    "docs/building-pool/builder-1/session12-sunspire-guards.json": "39f6878e8a20f9cbaf50f71f0ea3a267c4d08f6c"
+  },
+  "result": {
+    "before": 83,
+    "after": 0,
+    "columns": [
+      [
+        19,
+        14
+      ],
+      [
+        15,
+        38
+      ],
+      [
+        25,
+        13
+      ],
+      [
+        27,
+        31
+      ],
+      [
+        10,
+        15
+      ]
+    ],
+    "records": [
+      {
+        "at": [
+          19,
+          14
+        ],
+        "before": 83,
+        "after": 50
+      },
+      {
+        "at": [
+          15,
+          38
+        ],
+        "before": 50,
+        "after": 23
+      },
+      {
+        "at": [
+          25,
+          13
+        ],
+        "before": 23,
+        "after": 5
+      },
+      {
+        "at": [
+          27,
+          31
+        ],
+        "before": 5,
+        "after": 2
+      },
+      {
+        "at": [
+          10,
+          15
+        ],
+        "before": 2,
+        "after": 0
+      }
+    ],
+    "addedCells": 25,
+    "removedWalk": [
+      [
+        19,
+        1,
+        14
+      ],
+      [
+        15,
+        1,
+        38
+      ],
+      [
+        25,
+        1,
+        13
+      ],
+      [
+        27,
+        1,
+        31
+      ],
+      [
+        10,
+        1,
+        15
+      ]
+    ],
+    "remainingWalk": 1044,
+    "roofTargets": 1304,
+    "maxDistance": 5,
+    "counts": {
+      "protected": 193672,
+      "solid": 404150,
+      "walk": 26100,
+      "connectivity": 6
+    },
+    "issues": []
+  },
+  "scope": "Incremental actual source collision checks, retained portal/upper/fixture approaches and geometric backing distance; no structural-load or native acceptance."
+}

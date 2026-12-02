@@ -1,0 +1,347 @@
+{
+  "session": 12,
+  "base": "2fb56cf4d6a419749d9b49a0fb05a60f2fcb52bb",
+  "scope": "Exact K–Q protected cohorts, original producers and validators adapted V8, same-category S10 targets only.",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "775da59d1c0905eb410a79a18367c02131d674a4",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "asymmetric": "a84b1694f0492bc09988935e5074948d59232ac7"
+  },
+  "sources": [
+    {
+      "blob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "factory": "getM2KRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "factory": "getM2LRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "factory": "getM2MRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "factory": "getM2NRegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "factory": "getM2ORegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "factory": "getM2PRegional1BPlans",
+      "count": 6
+    },
+    {
+      "blob": "42066128d45dce3a5c78ecb9df96c988e403d68e",
+      "factory": "getM2QRegional1BPlans",
+      "count": 4
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:medium:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "floor",
+      "iou": 0.33263246425567705,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:medium:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "volume",
+      "iou": 0.11437488525794015,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:medium:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "floor",
+      "iou": 0.128099173553719,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:medium:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "volume",
+      "iou": 0.05524790727623954,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:small:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "floor",
+      "iou": 0.07431168136861802,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:small:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "volume",
+      "iou": 0.03361969830210377,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:small:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "floor",
+      "iou": 0.08851422550052687,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:small:001",
+      "sourceBlob": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6",
+      "mode": "volume",
+      "iou": 0.03899279624611724,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:small:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "floor",
+      "iou": 0.2025206431986093,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:small:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "volume",
+      "iou": 0.08763647093537917,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:large:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "floor",
+      "iou": 0.37870993272655323,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:large:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "volume",
+      "iou": 0.15347432024169183,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:large:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "floor",
+      "iou": 0.177745312880448,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:large:002",
+      "sourceBlob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "mode": "volume",
+      "iou": 0.07159241820596403,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:large:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "floor",
+      "iou": 0.3526148969889065,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:large:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "volume",
+      "iou": 0.12781954887218044,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:small:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "floor",
+      "iou": 0.2046936114732725,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:small:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "volume",
+      "iou": 0.08357886466313101,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:medium:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "floor",
+      "iou": 0.1324896694214876,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:medium:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "volume",
+      "iou": 0.05741444866920152,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "floor",
+      "iou": 0.11939143888602373,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:002",
+      "sourceBlob": "653cdb3529cb40f769e65f06a939200aa86cc77b",
+      "mode": "volume",
+      "iou": 0.058771205286231656,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:medium:002",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "mode": "floor",
+      "iou": 0.32075471698113206,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:medium:002",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "mode": "volume",
+      "iou": 0.11113189897100094,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:large:002",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "mode": "floor",
+      "iou": 0.19482458322965912,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:large:002",
+      "sourceBlob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "mode": "volume",
+      "iou": 0.07213761637585547,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:medium:002",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "mode": "floor",
+      "iou": 0.3577133249264397,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:medium:002",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "mode": "volume",
+      "iou": 0.12308394160583942,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:large:002",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "mode": "floor",
+      "iou": 0.23964714530752268,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:large:002",
+      "sourceBlob": "773358d81cddbcc7ed5318c4f10c2009349c8f7a",
+      "mode": "volume",
+      "iou": 0.09755102040816327,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:large:002",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "mode": "floor",
+      "iou": 0.2786525082387404,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:large:002",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "mode": "volume",
+      "iou": 0.11932367149758454,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:002",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "mode": "floor",
+      "iou": 0.3086512091747694,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:002",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "mode": "volume",
+      "iou": 0.11345843886714253,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:small:002",
+      "sourceBlob": "42066128d45dce3a5c78ecb9df96c988e403d68e",
+      "mode": "floor",
+      "iou": 0.21462570315880572,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:small:002",
+      "sourceBlob": "42066128d45dce3a5c78ecb9df96c988e403d68e",
+      "mode": "volume",
+      "iou": 0.09284890426758939,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 36,
+    "pairs": 18,
+    "transforms": 288,
+    "max": 0.37870993272655323,
+    "failed": []
+  }
+}

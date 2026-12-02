@@ -1,0 +1,145 @@
+{
+  "session": 27,
+  "source": "19f33464531bbd9950269b04b2b3755baca7db70",
+  "reservation": 7287179641,
+  "scope": "Actual physical fixture clearance for minimal alternate residual piers, selected from prior bounded candidate search with unchanged protection and spacing",
+  "execution": "isolated transformed V8",
+  "blobs": {
+    "src/building-pool/builder-a/session14-pier-collisions.mjs": "5374caf8cf45d5d0aa14e9ec2f426fa3c16a17ca",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "docs/building-pool/builder-a/session27-residual-alternatives.json": "62607a05bdcf0135a9f743a1432a8ad18223fb96",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "docs/building-pool/builder-a/session23-pack4.json": "f938722c815f96ae027ad39ec29eb48f605e64a2",
+    "docs/building-pool/builder-a/session23-pack1-2-5.json": "57773d56a2cb2fda2fffc79709062dab45240732",
+    "docs/building-pool/builder-a/session24-pack4.json": "c0dbc7695bacd26fe995b260a1cc5ed2b3a49349",
+    "docs/building-pool/builder-a/session24-pack1-2-5.json": "06e84f4804f6ae1f087f0e4102aafa2e73d2de33",
+    "docs/building-pool/builder-a/session26-cross-pack.json": "6e78991656f804eef92ffad19b847b10224d4975",
+    "docs/building-pool/builder-a/session25-pack4.json": "669a46ad3ce6bc1194e8fa59e561f59fd064bd01",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332"
+  },
+  "rows": [
+    {
+      "id": "r2:general-store:temperate:large:03",
+      "selected": [
+        {
+          "x": 39,
+          "z": 31,
+          "roofElevation": 6,
+          "covered": [
+            [
+              38,
+              32
+            ],
+            [
+              37,
+              33
+            ],
+            [
+              38,
+              33
+            ],
+            [
+              37,
+              34
+            ]
+          ],
+          "oldDistance": 5
+        },
+        {
+          "x": 50,
+          "z": 30,
+          "roofElevation": 6,
+          "covered": [
+            [
+              50,
+              34
+            ]
+          ],
+          "oldDistance": 2
+        }
+      ],
+      "comparisons": 4616,
+      "rejected": [],
+      "uncovered": []
+    },
+    {
+      "id": "r2:pet-shop:temperate:medium:04",
+      "selected": [
+        {
+          "x": 43,
+          "z": 12,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 5
+        }
+      ],
+      "comparisons": 2016,
+      "rejected": [],
+      "uncovered": []
+    },
+    {
+      "id": "r2:potion-shop:snow:medium:02",
+      "selected": [
+        {
+          "x": 13,
+          "z": 37,
+          "roofElevation": 6,
+          "covered": [
+            [
+              11,
+              39
+            ],
+            [
+              12,
+              39
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              14,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          "oldDistance": 4
+        },
+        {
+          "x": 42,
+          "z": 13,
+          "roofElevation": 6,
+          "covered": [
+            [
+              43,
+              17
+            ]
+          ],
+          "oldDistance": 3
+        }
+      ],
+      "comparisons": 4512,
+      "rejected": [],
+      "uncovered": []
+    }
+  ],
+  "limitations": "Actual static fixture boxes only; combined routes and doors still to qualify before effective source promotion."
+}

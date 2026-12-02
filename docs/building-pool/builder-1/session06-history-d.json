@@ -1,0 +1,111 @@
+{
+  "session": 6,
+  "base": "8fb867926a627ba46773bd4c8bf00e40c7eb5605",
+  "scope": "frozen staged waves9–15 harbor/lighthouse cohort",
+  "pins": {
+    "8fb867926a627ba46773bd4c8bf00e40c7eb5605:src/building-pool/builder-1/session05-services.mjs": "0a5c3136d840dd8eb2d1f3746895f658f0a90ea3",
+    "8fb867926a627ba46773bd4c8bf00e40c7eb5605:src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave9-community-b1.mjs": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave11-community-b1.mjs": "7fd3168479e8231422343c1107c31bb217b82a50",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave12-community-b1.mjs": "fd20a303880296e6ac4c1489a92a415fd031290c",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave13-community-b1.mjs": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave14-community-b1.mjs": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave15-community-b1.mjs": "60da76f1f2cfb2b389370dccc709d2cac537efaf"
+  },
+  "rows": [
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:small:004",
+      "source": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.42101784534038333
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:small:004",
+      "source": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.14119949671466517
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:medium:004",
+      "source": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.24843260188087773
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:mountain:medium:004",
+      "source": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.10222764723832774
+    },
+    {
+      "target": "r1:harbor-office:snow:medium:002",
+      "historical": "r1:harbor-office:desert:small:004",
+      "source": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.49218999043672296
+    },
+    {
+      "target": "r1:harbor-office:snow:medium:002",
+      "historical": "r1:harbor-office:desert:small:004",
+      "source": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.15204252530401224
+    },
+    {
+      "target": "r1:harbor-office:snow:medium:002",
+      "historical": "r1:harbor-office:mountain:medium:004",
+      "source": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.3435558228101824
+    },
+    {
+      "target": "r1:harbor-office:snow:medium:002",
+      "historical": "r1:harbor-office:mountain:medium:004",
+      "source": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.11554588397643437
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:desert:medium:004",
+      "source": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.11417248537459898
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:desert:medium:004",
+      "source": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.049725022914757104
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:temperate:medium:004",
+      "source": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.0708554499444513
+    },
+    {
+      "target": "r1:lighthouse:snow:small:003",
+      "historical": "r1:lighthouse:temperate:medium:004",
+      "source": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.03383520847121112
+    }
+  ],
+  "summary": {
+    "ids": 6,
+    "metrics": 12,
+    "max": 0.49218999043672296,
+    "failed": []
+  },
+  "threshold": 0.85
+}

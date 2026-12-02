@@ -1,0 +1,86 @@
+{
+  "session": 15,
+  "base": "4be387f17a233847194954e53482a067a80e5be0",
+  "reservation": 7333590374,
+  "pins": {
+    "schema": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "joinery": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "oak": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "roof": "a19d5103bd19c58d311288147f8f27536194df55"
+  },
+  "scope": "Draft sources with original schema and actual upper path analytic clearance, mutual differentiation; ledger admission withheld until predecessor histories pass.",
+  "rows": [
+    {
+      "id": "r1:lighthouse:desert:small:004",
+      "title": "Amberstar Forked Dune Beacon",
+      "cells": 3026,
+      "walk": 461,
+      "rooms": 5,
+      "portals": 5,
+      "stairs": 16,
+      "upperPoints": 20
+    },
+    {
+      "id": "r1:lighthouse:snow:medium:002",
+      "title": "Frostquill Bent-Ridge Beacon",
+      "cells": 6474,
+      "walk": 1225,
+      "rooms": 7,
+      "portals": 7,
+      "stairs": 20,
+      "upperPoints": 24
+    }
+  ],
+  "upper": [
+    {
+      "id": "r1:lighthouse:desert:small:004",
+      "points": 20,
+      "sweeps": 35,
+      "comparisons": 32,
+      "supportChecks": 52,
+      "failures": [],
+      "passed": true,
+      "scope": "Actual stair/oak/roof shapes; conservative window full-cell occupancy; analytic lift-horizontal body clearance, not runtime controller/load."
+    },
+    {
+      "id": "r1:lighthouse:snow:medium:002",
+      "points": 24,
+      "sweeps": 43,
+      "comparisons": 40,
+      "supportChecks": 64,
+      "failures": [],
+      "passed": true,
+      "scope": "Actual stair/oak/roof shapes; conservative window full-cell occupancy; analytic lift-horizontal body clearance, not runtime controller/load."
+    }
+  ],
+  "pool": {
+    "authored": 2,
+    "target": 885,
+    "remaining": 883,
+    "buckets": {
+      "lighthouse/desert/small": 1,
+      "lighthouse/snow/medium": 1
+    }
+  },
+  "alloc": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "lighthouse/desert/small": 1,
+      "lighthouse/snow/medium": 1
+    }
+  },
+  "mutual": [
+    {
+      "mode": "floor",
+      "iou": 0.3523017902813299
+    },
+    {
+      "mode": "volume",
+      "iou": 0.236174365647365
+    }
+  ]
+}

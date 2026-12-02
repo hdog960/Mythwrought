@@ -1,0 +1,23 @@
+// HB1 S04: two independently authored medium dwellings, source-only.
+import {compileM2ArchitecturalSpec} from '../roadmap-1a/m2-originals.mjs';
+const R=(id,x0,z0,x1,z1)=>({id,min:[x0,1,z0],max:[x1+1,4,z1+1]});
+const D=(x,z,from,to)=>({at:[x,1,z],from,to});
+const F=(x,z,room,asset,variant)=>({x,z,room,asset,...(variant?{variant}:{})});
+const W=(name,rect,style,raise)=>({name,rect,style,raise});
+const specs=[
+{category:'house',biome:'temperate',size:'medium',index:17,title:'Willowmere Orchard Gallery Residence',w:60,d:39,plan:'paired arrival rooms leading to a long orchard gallery, dining and study with two linked rear sleeping chambers',roof:'hip',skin:'pack2:013',roofAsset:'pack3:023',exteriorNotches:[[41,0,59,10],[0,13,8,21],[0,28,15,38]],
+segments:[[25,2,25,12],[9,13,40,13],[30,14,30,26],[45,14,45,26],[2,27,57,27],[35,28,35,36]],
+entry:[18,1,'arrival'],doors:[D(25,7,'arrival','kitchen'),D(18,13,'arrival','gallery'),D(34,13,'kitchen','dining'),D(30,19,'gallery','dining'),D(45,19,'dining','study'),D(21,27,'gallery','bedroom'),D(40,27,'dining','guest'),D(35,33,'bedroom','guest')],
+rooms:[R('arrival',2,2,24,12),R('kitchen',26,2,39,12),R('gallery',10,14,29,26),R('dining',31,14,44,26),R('study',46,14,57,26),R('bedroom',17,28,34,36),R('guest',36,28,57,36)],
+windows:[[4,1,'north'],[22,1,'north'],[31,1,'north'],[38,1,'north'],[40,5,'east'],[1,6,'west'],[4,12,'south'],[9,17,'west'],[1,24,'west'],[58,18,'east'],[50,11,'north'],[5,27,'south'],[16,33,'west'],[25,37,'south'],[50,37,'south'],[58,33,'east']],
+fixtures:[F(8,6,'arrival','pack4:059'),F(30,5,'kitchen','pack4:057'),F(37,12,'kitchen','pack4:064'),F(22,17,'gallery','pack4:059'),F(26,24,'gallery','pack5:084','scholar-oak-stack'),F(38,20,'dining','pack4:058'),F(51,20,'study','pack5:084','starbound-scrollcase'),F(26,31,'bedroom','pack5:082','wanderer-quilt'),F(43,31,'guest','pack5:082','moonwatch-canopy'),F(52,34,'guest','pack4:057')],
+courtyard:[12,18,17,22],roofWings:[W('arrival hip',[0,0,25,13],'double-hill',1),W('kitchen ridge',[26,0,40,13],'long-gable',1),W('orchard gallery',[0,14,30,27],'edge-rise',0),W('dining ridge',[31,14,45,27],'step-front',1),W('study pavilion',[46,11,59,27],'double-hill',2),W('west sleeping',[16,28,35,38],'long-gable',1),W('east sleeping',[36,28,59,38],'edge-rise',0)],posts:[8,33],detail:'True three-sided recesses, roof-open orchard garden and separate hipped gallery and sleeping masses.'},
+{category:'house',biome:'enchanted-forest',size:'medium',index:18,title:'Moonfern Lanternroot Residence',w:43,d:57,plan:'projecting entry, eastern cooking bay, two main halls, three rear craft and reading rooms, and paired secluded sleeping chambers',roof:'butterfly',skin:'pack2:013',roofAsset:'pack3:023',exteriorNotches:[[0,0,12,14],[30,0,42,7],[25,41,42,56]],
+segments:[[29,9,29,14],[13,15,40,15],[20,16,20,25],[2,26,40,26],[12,27,12,39],[28,27,28,39],[2,40,40,40],[12,41,12,54]],
+entry:[21,1,'arrival'],doors:[D(29,11,'arrival','kitchen'),D(17,15,'arrival','hall'),D(35,15,'kitchen','studio'),D(20,20,'hall','studio'),D(7,26,'hall','reading'),D(17,26,'hall','gallery'),D(24,26,'studio','gallery'),D(34,26,'studio','craft'),D(7,40,'reading','bedroom'),D(19,40,'gallery','guest'),D(12,48,'bedroom','guest')],
+rooms:[R('arrival',14,2,28,14),R('kitchen',30,9,40,14),R('hall',2,16,19,25),R('studio',21,16,40,25),R('reading',2,27,11,39),R('gallery',13,27,27,39),R('craft',29,27,40,39),R('bedroom',2,41,11,54),R('guest',13,41,23,54)],
+windows:[[16,1,'north'],[26,1,'north'],[13,7,'west'],[29,5,'east'],[35,8,'north'],[41,11,'east'],[5,15,'north'],[1,20,'west'],[41,20,'east'],[1,31,'west'],[41,33,'east'],[34,40,'south'],[1,47,'west'],[24,48,'east'],[7,55,'south'],[20,55,'south']],
+fixtures:[F(19,6,'arrival','pack4:059'),F(34,11,'kitchen','pack4:057'),F(38,14,'kitchen','pack4:064'),F(7,20,'hall','pack4:059'),F(30,19,'studio','pack4:058'),F(6,32,'reading','pack5:084','scholar-oak-stack'),F(20,31,'gallery','pack4:059'),F(32,33,'craft','pack4:057'),F(5,46,'bedroom','pack5:082','moonwatch-canopy'),F(18,46,'guest','pack5:082','wanderer-quilt'),F(21,51,'guest','pack5:084','starbound-scrollcase')],
+courtyard:[14,29,17,34],roofWings:[W('projecting entry',[13,0,29,15],'long-gable',2),W('east kitchen',[30,8,42,15],'edge-rise',0),W('west hall',[0,16,20,26],'step-front',1),W('east studio',[21,16,42,26],'double-hill',2),W('reading wing',[0,27,12,40],'long-gable',0),W('lantern gallery',[13,27,28,40],'edge-rise',1),W('craft wing',[29,27,42,40],'step-front',2),W('private root wing',[0,41,24,56],'double-hill',1)],posts:[17,25],detail:'A projecting lantern entry, offset cooking pavilion, open fern court and deeply sheltered private rear wing.'}
+];
+export function getHearthsSession04Houses(){return specs.map(compileM2ArchitecturalSpec);}

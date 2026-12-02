@@ -1,0 +1,55 @@
+{
+  "parent": "ec3b2173bf04c82e1ef03fa8d7b18d01335b5c2e",
+  "reservation": 7330396042,
+  "compiler": "0677ee8a45fdef3b45ccff042338159f80301857",
+  "protectedSchemaBlobs": [
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96"
+  ],
+  "metrics": [
+    {
+      "id": "r1:harbor-office:snow:large:004",
+      "title": "Rimeledger Crosswind Customs Hall",
+      "placements": 16263,
+      "walk": 2531,
+      "rooms": 8,
+      "portals": 8,
+      "windows": 42,
+      "roof": 3000,
+      "foundation": 3000,
+      "posts": 80
+    },
+    {
+      "id": "r1:stable:snow:medium:001",
+      "title": "Frosthalter Three-Lodge Winter Stable",
+      "placements": 10915,
+      "walk": 1683,
+      "rooms": 8,
+      "portals": 8,
+      "windows": 39,
+      "roof": 2091,
+      "foundation": 2091,
+      "posts": 80
+    }
+  ],
+  "checks": 21965,
+  "allocation": {
+    "authored": 2,
+    "target": 435,
+    "remaining": 433,
+    "buckets": {
+      "harbor-office/snow/large": 1,
+      "stable/snow/medium": 1
+    }
+  },
+  "vacancyScope": {
+    "frozenAccepted": 228,
+    "retainedB": 47,
+    "oldB": 8,
+    "visibleClaims": 707,
+    "successorHeads": 7,
+    "changedSourceModules": 13,
+    "unpublishedOccupancyNotProven": true
+  },
+  "scope": "actual adapted source/schema, no physical/native/historical or live acceptance"
+}

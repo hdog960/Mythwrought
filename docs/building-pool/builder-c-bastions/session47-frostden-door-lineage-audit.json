@@ -1,0 +1,38 @@
+{
+  "parent": "01a0b8b8334cea01c5178c4eb014f6413ef00290",
+  "scope": "Inherited Frostden same-ID door-version scope audit. Preserve existing historical files and exact prior geometry calculations, but do not interpret physical checks against S31 corrected door shapes as qualification of the original S29 doorway geometry.",
+  "id": "r2:pet-shop:snow:medium:04",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session29-commerce.mjs": "fcb72203c111f98c68c782d413c571bdf630dca7",
+    "src/building-pool/builder-c-bastions/session31-frostden-door.mjs": "c9ed774e193194d7e01a7415ba1ee8a61f4274c8",
+    "src/building-pool/builder-c-bastions/session45-early-orientation-successor.mjs": "af17a8a79f477c5cf5aafc50a18ed654035849fb",
+    "src/building-pool/builder-c-bastions/session46-early-bearing-versions.mjs": "122d4cf318d3e15e314b0b1b6db3525c80bb39ae",
+    "docs/building-pool/builder-c-bastions/session32-door-shapes.json": "a3e8df729442687af2db7a2470ca943c7fbc5d6a",
+    "docs/building-pool/builder-c-bastions/session45-early-alternate-orientation.json": "4d8e7cdeba731f27d7f211294dae8d4975b41d43",
+    "docs/building-pool/builder-c-bastions/session46-early-roof-support.json": "daa09951891e950290ea82b6d89801853e945201"
+  },
+  "originalDoor": [
+    "z",
+    31,
+    28,
+    38,
+    [
+      33,
+      34
+    ]
+  ],
+  "correctedDoor": [
+    "z",
+    31,
+    28,
+    38,
+    [
+      35,
+      36
+    ]
+  ],
+  "doorEvidenceVersion": "S31 doorway successor",
+  "orientationSource": "session45-early-orientation-successor.mjs imports original S29 commerce",
+  "bearingSource": "session46-early-bearing-versions.mjs inherits that orientation source",
+  "decision": "S47 historical D4 comparisons use actual frozen source and remain valid for that geometry. Earlier S45/S46 physical evidence must remain scoped to the checked shapes rather than claiming corrected-door integration. Next session compose exact S31 corrected source with independently validated alternate fixtures and safe bearing coordinates, requalify actual combined physical and schema/route scope, and qualify historical changes without credit transfer. No existing files changed; no false dependency hold."
+}

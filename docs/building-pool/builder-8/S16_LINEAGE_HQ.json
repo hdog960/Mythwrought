@@ -1,0 +1,129 @@
+{
+  "parent": "0876fa7f236540fe21e1eb2021019e20b797a89c",
+  "scope": "Read-only branch and sibling evidence reconciliation; no additional physical or classification credit. No absence-based vacancy inference.",
+  "oneA": {
+    "unresolvedIds": [
+      "r1:house:temperate:small:016",
+      "r1:house:temperate:medium:011",
+      "r1:house:temperate:medium:019",
+      "r1:house:temperate:large:014",
+      "r1:house:desert:small:011",
+      "r1:house:desert:medium:014",
+      "r1:house:desert:large:001",
+      "r1:house:desert:large:017",
+      "r1:house:snow:small:014",
+      "r1:house:snow:medium:001",
+      "r1:house:snow:medium:017",
+      "r1:house:snow:large:016",
+      "r1:house:enchanted-forest:small:009",
+      "r1:house:enchanted-forest:small:017",
+      "r1:house:enchanted-forest:medium:016",
+      "r1:house:enchanted-forest:large:011",
+      "r1:house:mountain:small:016",
+      "r1:house:mountain:medium:011",
+      "r1:house:mountain:medium:019",
+      "r1:house:mountain:large:014",
+      "r1:inn:enchanted-forest:small:005",
+      "r1:inn:mountain:medium:003",
+      "r1:tavern:temperate:large:002",
+      "r1:tavern:snow:medium:001"
+    ],
+    "authorBranchScreens": [
+      {
+        "blob": "763ed5ac4bbf39a6fe5df9d77c7eda8cd513344f",
+        "id": "r1:house:temperate:small:015",
+        "match": false
+      },
+      {
+        "blob": "0ebbcd3952f4c8e8a84dabbacb56a67808a3513a",
+        "id": "r1:inn:temperate:small:005",
+        "match": false
+      },
+      {
+        "blob": "277bd5cf3593fe6958618c824bf6cebd49956ddb",
+        "id": "r1:house:mountain:large:015",
+        "match": false
+      },
+      {
+        "blob": "d2a47f9b5a2511c25a95806507a94768a04b282f",
+        "id": "r1:house:desert:medium:016",
+        "match": false
+      },
+      {
+        "blob": "fa7a84ca2071d7cedc4618ff095f3e132eaa1fb3",
+        "id": "r1:house:mountain:large:016",
+        "match": false
+      },
+      {
+        "blob": "5470199ad982727e3bed0173afdbd117a5d483d7",
+        "id": "r1:house:enchanted-forest:large:017",
+        "match": false
+      }
+    ],
+    "siblingEvidence": [
+      "c0718beb48dc3f92e62fab01705379e62f357482",
+      "28c5f43ede8df9d348e567a28e35fb77262eac3",
+      "ae2aa30569c27391d19534f1c68480ab84ba6a97",
+      "44e0cfc9ced52258f0f50791d982601fc307de27"
+    ],
+    "matches": []
+  },
+  "walls": {
+    "ranks": [
+      527,
+      533
+    ],
+    "targets": [
+      "desert:large:01",
+      "mountain:large:02"
+    ],
+    "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "masterEarlySources": [
+      {
+        "blob": "4766e621f43b422a25871c530a411555f92f1c92",
+        "session": 49,
+        "scope": "small wall plans only"
+      },
+      {
+        "blob": "a261f88b7ad00586755ee867fae4af66bd0c47a6",
+        "session": 50,
+        "scope": "small wall plans only"
+      },
+      {
+        "blob": "f3c577b89903fc3712faa6861e9628860d5c9d22",
+        "session": 51,
+        "scope": "small wall plans only"
+      },
+      {
+        "blob": "7cc3f66f3408912273becb47fd65f0b8ef25061d",
+        "session": 52,
+        "scope": "small wall plans only"
+      },
+      {
+        "blob": "5efbebbf84a3255c4a41d2e160119b71842801b4",
+        "session": 53,
+        "scope": "small wall plans only"
+      }
+    ],
+    "masterS58Reservation": 7263637774,
+    "masterS58Scope": "desert/snow/enchanted-forest medium V3, no large target",
+    "matches": []
+  },
+  "schoolhouse": {
+    "rank": 743,
+    "sourceDirectory": "src/building-pool/roadmap-4b",
+    "masterRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "catalog": "ed76331611e13b05bd9daea5ac9bf147770ce6a4",
+    "knownSources": [
+      "52e95f8abfdb9743a98e4818cdd71c469704ab6b",
+      "49fa9b7c6244e9d8cf11f1b979d2ebd658c64761",
+      "ea652d538a7f22e4ba23d4b5563c260e093018c5"
+    ],
+    "decision": "No additional exact geometry source authenticated; prior screens not rerun."
+  },
+  "hq": {
+    "rank173": 7334303343,
+    "prior": 7334236493,
+    "decision": "Quarantine retained until explicit resolution."
+  }
+}

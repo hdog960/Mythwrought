@@ -1,0 +1,131 @@
+{
+  "session": 28,
+  "source": "69370eb4f06943064d83e75dc6a38aeb36a9dd6a",
+  "reservation": 7287650196,
+  "scope": "Saffronwell alternative support combined source preservation, route, residual and actual static paired entrance sweep checks",
+  "execution": "isolated transformed V8",
+  "blobs": {
+    "docs/building-pool/builder-a/session28-saffronwell-alternatives.json": "7cda10d4efda03cea4b43d46058497520ff4ceb2",
+    "tests/builder-a-session27-residual-successors.test.mjs": "d7869feb9e987de51ab50ab5ef1a1ebeb0b491e0",
+    "src/building-pool/builder-a/session26-commerce.mjs": "a2854459641461bd31f08f6eacca4d94879ef890",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session12-paired-entrance.mjs": "017cab3989e63c8c93c338488c19ba4033d51f63",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39"
+  },
+  "result": {
+    "id": "r2:potion-shop:desert:small:04",
+    "priorCells": 2827,
+    "posts": [
+      {
+        "x": 11,
+        "z": 7,
+        "roofElevation": 6
+      }
+    ],
+    "metrics": {
+      "id": "r2:potion-shop:desert:small:04",
+      "cells": 2831,
+      "walkable": 364,
+      "rooms": 3,
+      "windows": 29,
+      "doors": 10,
+      "foundation": 538,
+      "piers": 7
+    },
+    "residual": 0,
+    "door": {
+      "id": "r2:potion-shop:desert:small:04",
+      "body": {
+        "radius": 0.28,
+        "height": 1.78
+      },
+      "normal": [
+        0,
+        -1
+      ],
+      "center": [
+        12,
+        2,
+        4.5
+      ],
+      "sweep": [
+        11.72,
+        2,
+        2.7199999999999998,
+        12.28,
+        3.7800000000000002,
+        6.28
+      ],
+      "leaves": [
+        {
+          "at": [
+            11,
+            2,
+            4
+          ],
+          "symbol": "pack2:020",
+          "rotation": 0
+        },
+        {
+          "at": [
+            11,
+            3,
+            4
+          ],
+          "symbol": "pack2:020",
+          "rotation": 0
+        },
+        {
+          "at": [
+            12,
+            2,
+            4
+          ],
+          "symbol": "pack2:020",
+          "rotation": 2
+        },
+        {
+          "at": [
+            12,
+            3,
+            4
+          ],
+          "symbol": "pack2:020",
+          "rotation": 2
+        }
+      ],
+      "openClear": true,
+      "closedBlocks": true,
+      "largestClosedProjectedGap": 0.120000000000001,
+      "closedBoxes": 12,
+      "openBoxes": 12,
+      "allVariants": [
+        {
+          "openClear": true,
+          "closedBlocks": true,
+          "largestClosedProjectedGap": 0.120000000000001,
+          "closedBoxes": 12,
+          "openBoxes": 12
+        },
+        {
+          "openClear": false,
+          "closedBlocks": true,
+          "largestClosedProjectedGap": 0.14000000000000057,
+          "closedBoxes": 12,
+          "openBoxes": 12
+        }
+      ],
+      "scope": "static paired leaf states and continuous straight body envelope; no synchronized runtime or hinge animation"
+    },
+    "assertions": 7775
+  },
+  "limitations": "No native ESM, load or integrated runtime; new historical comparisons pending"
+}

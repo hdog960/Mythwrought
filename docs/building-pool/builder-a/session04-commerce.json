@@ -1,0 +1,37 @@
+{
+  "reservation": 7264367750,
+  "protectedSource": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "originalCatalogBlob": "c109f5349cc5aa32fac39e029109da837912cb08",
+  "originalSchemaBlob": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+  "metrics": [
+    {
+      "id": "r2:market-square:desert:medium:03",
+      "cells": 5741,
+      "walkable": 1166,
+      "rooms": 6,
+      "windows": 14,
+      "doors": 14,
+      "foundation": 1476,
+      "piers": 12
+    },
+    {
+      "id": "r2:butcher:enchanted-forest:medium:01",
+      "cells": 3918,
+      "walkable": 692,
+      "rooms": 6,
+      "windows": 14,
+      "doors": 12,
+      "foundation": 949,
+      "piers": 10
+    }
+  ],
+  "scopedAssertions": 16842,
+  "originalD4": {
+    "testBlob": "fc2b6314469cfd417b55a1f012f1bcf94defb882",
+    "threshold": 0.85,
+    "comparisonCount": 9,
+    "max": 0.5729227193492156,
+    "scope": "S02/S03 and S04 sibling"
+  },
+  "qualification": "Isolated V8 source geometry only; native and actual full physical/PWA pending; not accepted."
+}

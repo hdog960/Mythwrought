@@ -1,0 +1,269 @@
+{
+  "base": "a1bc1ce2b39024bdc3b2fc65735a7f8ac40630d1",
+  "checkpoint": 7327174090,
+  "producerRows": [
+    [
+      "r2:pet-shop:mountain:medium:05",
+      1733,
+      15597,
+      22,
+      2,
+      5,
+      2776644,
+      90144,
+      403440,
+      20,
+      180
+    ],
+    [
+      "r2:general-store:temperate:large:04",
+      3010,
+      30100,
+      23,
+      3,
+      5,
+      4742938,
+      95868,
+      654060,
+      20,
+      180
+    ]
+  ],
+  "producerDiscoveryAssertions": 8789844,
+  "bearing": [
+    {
+      "id": "r2:pet-shop:mountain:medium:05",
+      "before": 281,
+      "after": 0,
+      "cells": 52,
+      "upperDoor": 806880,
+      "pairUpper": 1440,
+      "persistence": 6,
+      "selectedClearance": 32344,
+      "walk": 1442
+    },
+    {
+      "id": "r2:general-store:temperate:large:04",
+      "before": 854,
+      "after": 0,
+      "cells": 148,
+      "upperDoor": 1308120,
+      "pairUpper": 1440,
+      "persistence": 8,
+      "selectedClearance": 93832,
+      "walk": 2611
+    }
+  ],
+  "plans": {
+    "r2:pet-shop:mountain:medium:05": [
+      [
+        33,
+        13
+      ],
+      [
+        33,
+        29
+      ],
+      [
+        52,
+        41
+      ],
+      [
+        53,
+        47
+      ],
+      [
+        39,
+        12
+      ],
+      [
+        37,
+        34
+      ],
+      [
+        15,
+        23
+      ],
+      [
+        28,
+        11
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        52,
+        36
+      ],
+      [
+        38,
+        23
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        35,
+        33
+      ]
+    ],
+    "r2:general-store:temperate:large:04": [
+      [
+        41,
+        15
+      ],
+      [
+        18,
+        36
+      ],
+      [
+        49,
+        37
+      ],
+      [
+        55,
+        61
+      ],
+      [
+        65,
+        62
+      ],
+      [
+        48,
+        17
+      ],
+      [
+        46,
+        44
+      ],
+      [
+        17,
+        27
+      ],
+      [
+        36,
+        17
+      ],
+      [
+        60,
+        35
+      ],
+      [
+        53,
+        44
+      ],
+      [
+        36,
+        44
+      ],
+      [
+        38,
+        34
+      ],
+      [
+        62,
+        43
+      ],
+      [
+        51,
+        62
+      ],
+      [
+        48,
+        11
+      ],
+      [
+        60,
+        61
+      ],
+      [
+        42,
+        20
+      ],
+      [
+        18,
+        39
+      ],
+      [
+        54,
+        33
+      ],
+      [
+        69,
+        61
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        43,
+        32
+      ],
+      [
+        35,
+        10
+      ],
+      [
+        34,
+        35
+      ],
+      [
+        64,
+        34
+      ],
+      [
+        22,
+        28
+      ],
+      [
+        50,
+        17
+      ],
+      [
+        41,
+        42
+      ],
+      [
+        57,
+        43
+      ],
+      [
+        22,
+        36
+      ],
+      [
+        59,
+        63
+      ],
+      [
+        15,
+        37
+      ],
+      [
+        43,
+        6
+      ],
+      [
+        34,
+        16
+      ],
+      [
+        49,
+        53
+      ],
+      [
+        63,
+        53
+      ]
+    ]
+  },
+  "templates": [
+    "faa7605649f0ccfd4f61b4d481c703701fc0d73b",
+    "471fb45ab388f388cf691f08040f4639f1eb5547",
+    "391be54746b2fa2f6e82ab2b6fb3611e0c4eff0e"
+  ],
+  "scope": "Actual transformed V8 discovery; exact committed replay pending. No native/live/load/dynamic sweep acceptance."
+}

@@ -1,0 +1,1379 @@
+{
+  "session": 12,
+  "base": "dd841e9cbb5dc251aeae0ab145bf9f3627dbb499",
+  "scope": "Effective Frostlarch and Wispwillow vs exact legacy, M1 inn and hospitality waves1–4",
+  "execution": "Transformed V8 original predicate and exact D4 signature",
+  "predicateTestBlob": "567d41ba31fd006477a1bd1838e6834204467f0f",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session12-frostlarch-hearth.mjs": "8b8518851fe26d38c25e56450522d119a18a8a26",
+    "src/building-pool/builder-5/session11-new-houses.mjs": "cc8e2eab999c9811f4b22523cf7f6d00911e1857",
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/legacy-uniqueness.mjs": "85898289b9d820d18a3600c1f5043e07e07b4ce5",
+    "src/building-pool/roadmap-1a/legacy-buildings.mjs": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+    "src/building-pool/roadmap-1a/legacy-designs.mjs": "05cfa61d8f848b736afd8a1113c07cb3b830d07d",
+    "src/building-pool/roadmap-1a/legacy-candidate-footprints.mjs": "2fdbb4e6d6b04e9f2ce4aa4685ae840bcaa7798e",
+    "src/building-pool/roadmap-1a/m1-inn-exemplars.mjs": "833a4ddd7f79578a6dc12710316735136172c080",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs": "55bc68021d879fba6f5926ef5f4513005f83037d",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs": "83deadcb51a87e0e9394286c765c3c9167558593",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs": "39e676386e93833a23d588a9516dbfd895d89d39",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave4.mjs": "6a6db68d4fe470368b5498204963bd31540dc878"
+  },
+  "thresholds": {
+    "partition": 0.88,
+    "silhouette": 0.975
+  },
+  "counts": {
+    "historicalObjects": 84,
+    "comparisons": 168
+  },
+  "pairs": [
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:temperate:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.023809523809523808,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:temperate:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.02040816326530612,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:temperate:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.02127659574468085,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:temperate:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.018518518518518517,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:temperate:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.16,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:temperate:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.14035087719298245,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:desert:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.023809523809523808,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:desert:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.1111111111111111,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:desert:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.041666666666666664,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:desert:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.09615384615384616,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:desert:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.07272727272727272,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:desert:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.2692307692307692,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:snow:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:snow:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.0851063829787234,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:snow:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.041666666666666664,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:snow:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.11764705882352941,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:snow:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.13725490196078433,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:snow:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.04838709677419355,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:enchanted-forest:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.07142857142857142,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:enchanted-forest:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.04,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:enchanted-forest:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.02040816326530612,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:enchanted-forest:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.017857142857142856,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:enchanted-forest:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.05454545454545454,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:enchanted-forest:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.14035087719298245,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:mountain:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:mountain:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.02,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:mountain:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.11904761904761904,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:mountain:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.038461538461538464,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:house:mountain:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.14814814814814814,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:house:mountain:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.09523809523809523,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:small:001",
+      "source": "legacy-buildings",
+      "partition": 0,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.13043478260869565,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.02040816326530612,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.017857142857142856,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.13725490196078433,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.04838709677419355,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.022727272727272728,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:small:001",
+      "source": "legacy-buildings",
+      "partition": 0,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.04081632653061224,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.03571428571428571,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.1568627450980392,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.02,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.041666666666666664,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.2127659574468085,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.07272727272727272,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.24528301886792453,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.1,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.02,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.04081632653061224,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.017543859649122806,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.1568627450980392,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.13793103448275862,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.022727272727272728,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:small:001",
+      "source": "legacy-buildings",
+      "partition": 0.08333333333333333,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.061224489795918366,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:medium:002",
+      "source": "legacy-buildings",
+      "partition": 0.1346153846153846,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.14814814814814814,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:large:003",
+      "source": "legacy-buildings",
+      "partition": 0.09523809523809523,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:small:001",
+      "source": "m1-inn-exemplars",
+      "partition": 0.06666666666666667,
+      "silhouette": 0.66796875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:small:001",
+      "source": "m1-inn-exemplars",
+      "partition": 0.14516129032258066,
+      "silhouette": 0.75390625,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:small:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.03773584905660377,
+      "silhouette": 0.5284552845528455,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:small:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.08771929824561403,
+      "silhouette": 0.6378600823045267,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:medium:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06349206349206349,
+      "silhouette": 0.6244343891402715,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:medium:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.2542372881355932,
+      "silhouette": 0.7318181818181818,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.05970149253731343,
+      "silhouette": 0.5697211155378487,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.08333333333333333,
+      "silhouette": 0.6774193548387096,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:large:004",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06896551724137931,
+      "silhouette": 0.44144144144144143,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:large:004",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.13114754098360656,
+      "silhouette": 0.6847290640394089,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:medium:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.10714285714285714,
+      "silhouette": 0.4909090909090909,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:medium:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06153846153846154,
+      "silhouette": 0.7412935323383084,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:large:004",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.18333333333333332,
+      "silhouette": 0.468,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:large:004",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.04,
+      "silhouette": 0.6141078838174274,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.045454545454545456,
+      "silhouette": 0.6592920353982301,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.08571428571428572,
+      "silhouette": 0.7723214285714286,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:medium:005",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.05263157894736842,
+      "silhouette": 0.5082644628099173,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:medium:005",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.08064516129032258,
+      "silhouette": 0.5604838709677419,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:medium:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.045454545454545456,
+      "silhouette": 0.4426229508196721,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:medium:003",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.26666666666666666,
+      "silhouette": 0.5914893617021276,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:large:004",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.1111111111111111,
+      "silhouette": 0.4700460829493088,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:large:004",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06349206349206349,
+      "silhouette": 0.6715686274509803,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.03508771929824561,
+      "silhouette": 0.45021645021645024,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.1,
+      "silhouette": 0.7330097087378641,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:large:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06779661016949153,
+      "silhouette": 0.47107438016528924,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:large:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.1864406779661017,
+      "silhouette": 0.5241935483870968,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:medium:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.03508771929824561,
+      "silhouette": 0.45,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:medium:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.17857142857142858,
+      "silhouette": 0.6394230769230769,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:large:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.109375,
+      "silhouette": 0.6063348416289592,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:large:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.2,
+      "silhouette": 0.7453703703703703,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:snow:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.6153846153846154,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:snow:small:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.23728813559322035,
+      "silhouette": 0.7227272727272728,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:snow:medium:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06557377049180328,
+      "silhouette": 0.5708333333333333,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:snow:medium:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.09090909090909091,
+      "silhouette": 0.6219512195121951,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:medium:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.05714285714285714,
+      "silhouette": 0.524,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:medium:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.15714285714285714,
+      "silhouette": 0.6516393442622951,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:large:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.04918032786885246,
+      "silhouette": 0.5409090909090909,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:large:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.14516129032258066,
+      "silhouette": 0.719047619047619,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:mountain:small:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.16363636363636364,
+      "silhouette": 0.5454545454545454,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:mountain:small:001",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.3148148148148148,
+      "silhouette": 0.6720647773279352,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:mountain:large:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.06666666666666667,
+      "silhouette": 0.4933920704845815,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:mountain:large:002",
+      "source": "m3-hospitality-wave1",
+      "partition": 0.14516129032258066,
+      "silhouette": 0.6869158878504673,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:medium:004",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.07407407407407407,
+      "silhouette": 0.40358744394618834,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:medium:004",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.1206896551724138,
+      "silhouette": 0.6666666666666666,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:medium:003",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.07142857142857142,
+      "silhouette": 0.670995670995671,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:medium:003",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.07894736842105263,
+      "silhouette": 0.7894736842105263,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:small:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.04411764705882353,
+      "silhouette": 0.516,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:small:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.0684931506849315,
+      "silhouette": 0.6234817813765182,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:medium:004",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.03389830508474576,
+      "silhouette": 0.40444444444444444,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:medium:004",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.11475409836065574,
+      "silhouette": 0.6487804878048781,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:small:003",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.06779661016949153,
+      "silhouette": 0.563265306122449,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:small:003",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.04477611940298507,
+      "silhouette": 0.6396761133603239,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:large:004",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.057971014492753624,
+      "silhouette": 0.6371681415929203,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:large:004",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.14285714285714285,
+      "silhouette": 0.7818181818181819,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:large:005",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.07042253521126761,
+      "silhouette": 0.5357142857142857,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:large:005",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.1527777777777778,
+      "silhouette": 0.6831275720164609,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:medium:001",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.028169014084507043,
+      "silhouette": 0.4979757085020243,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:medium:001",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.3114754098360656,
+      "silhouette": 0.6265560165975104,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:small:001",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.03508771929824561,
+      "silhouette": 0.49193548387096775,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:small:001",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.568,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:medium:003",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.034482758620689655,
+      "silhouette": 0.4700460829493088,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:medium:003",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.09836065573770492,
+      "silhouette": 0.6394230769230769,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:snow:medium:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.06153846153846154,
+      "silhouette": 0.6515837104072398,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:snow:medium:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.13432835820895522,
+      "silhouette": 0.759090909090909,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:small:001",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.2033898305084746,
+      "silhouette": 0.5101214574898786,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:small:001",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.21875,
+      "silhouette": 0.6596638655462185,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:large:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.5227272727272727,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:large:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.15873015873015872,
+      "silhouette": 0.7163461538461539,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:mountain:small:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.6244343891402715,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:mountain:small:002",
+      "source": "m3-hospitality-wave2",
+      "partition": 0.25862068965517243,
+      "silhouette": 0.7318181818181818,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:large:004",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.07142857142857142,
+      "silhouette": 0.6623376623376623,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:large:004",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.15492957746478872,
+      "silhouette": 0.8125,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:desert:small:003",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.034482758620689655,
+      "silhouette": 0.5473251028806584,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:desert:small:003",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.03076923076923077,
+      "silhouette": 0.6378600823045267,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:large:005",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.12280701754385964,
+      "silhouette": 0.49099099099099097,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:large:005",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.05970149253731343,
+      "silhouette": 0.7219512195121951,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:mountain:medium:004",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.06896551724137931,
+      "silhouette": 0.47085201793721976,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:mountain:medium:004",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.13114754098360656,
+      "silhouette": 0.7412935323383084,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:large:002",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.07042253521126761,
+      "silhouette": 0.54296875,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:large:002",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.1527777777777778,
+      "silhouette": 0.668,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:large:002",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.043478260869565216,
+      "silhouette": 0.6238938053097345,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:large:002",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.12857142857142856,
+      "silhouette": 0.8009259259259259,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:snow:small:003",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.05714285714285714,
+      "silhouette": 0.5198412698412699,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:snow:small:003",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.14084507042253522,
+      "silhouette": 0.6463414634146342,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:medium:002",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.047619047619047616,
+      "silhouette": 0.5315315315315315,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:medium:002",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.15873015873015872,
+      "silhouette": 0.7320574162679426,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:large:003",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.12307692307692308,
+      "silhouette": 0.6277056277056277,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:large:003",
+      "source": "m3-hospitality-wave3",
+      "partition": 0.05263157894736842,
+      "silhouette": 0.8090909090909091,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:small:004",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.05714285714285714,
+      "silhouette": 0.5604838709677419,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:small:004",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.32786885245901637,
+      "silhouette": 0.6900826446280992,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:temperate:large:005",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.06666666666666667,
+      "silhouette": 0.4792626728110599,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:temperate:large:005",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.14516129032258066,
+      "silhouette": 0.6731707317073171,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:snow:small:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.03333333333333333,
+      "silhouette": 0.5321100917431193,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:snow:small:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.078125,
+      "silhouette": 0.6792452830188679,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:tavern:enchanted-forest:small:004",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.07407407407407407,
+      "silhouette": 0.5122950819672131,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:tavern:enchanted-forest:small:004",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.06557377049180328,
+      "silhouette": 0.5766129032258065,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:small:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.09836065573770492,
+      "silhouette": 0.6108597285067874,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:small:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.04225352112676056,
+      "silhouette": 0.75,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:temperate:large:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.10526315789473684,
+      "silhouette": 0.49382716049382713,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:temperate:large:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.014492753623188406,
+      "silhouette": 0.5277777777777778,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:desert:large:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.04918032786885246,
+      "silhouette": 0.5,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:desert:large:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.14516129032258066,
+      "silhouette": 0.6731707317073171,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:snow:small:004",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.017543859649122806,
+      "silhouette": 0.5330578512396694,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:snow:small:004",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.031746031746031744,
+      "silhouette": 0.5846774193548387,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:enchanted-forest:small:002",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.1111111111111111,
+      "silhouette": 0.6190476190476191,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:enchanted-forest:small:002",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.0547945205479452,
+      "silhouette": 0.8,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:snow:medium:016",
+      "b": "r1:inn:mountain:small:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.07042253521126761,
+      "silhouette": 0.556,
+      "exactD4Duplicate": false
+    },
+    {
+      "a": "r1:house:enchanted-forest:medium:019",
+      "b": "r1:inn:mountain:small:003",
+      "source": "m3-hospitality-wave4",
+      "partition": 0.1527777777777778,
+      "silhouette": 0.6844262295081968,
+      "exactD4Duplicate": false
+    }
+  ],
+  "failures": [],
+  "maxPartition": 0.32786885245901637,
+  "maxSilhouette": 0.8125
+}

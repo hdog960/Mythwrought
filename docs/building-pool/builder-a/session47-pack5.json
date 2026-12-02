@@ -1,0 +1,161 @@
+{
+  "session": 47,
+  "source": "21a3eac57a0d2e8ed2a57a9129ad7fdafee30234",
+  "scope": "actual S46 original Pack5 fixture producer, transformed authenticated ESM source; omitted unrelated S08 export; reused Pack2 support as necessary input, no duplicated Pack1/2 credit; native test not executed",
+  "blobs": {
+    "src/building-pool/builder-a/session46-commerce.mjs": "f47b5765e4a74eff16ff2c4ad2db222b0ed8c876",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2"
+  },
+  "predecessorTest": "e47f5572647281682ebb2641f8892b4fc191b919",
+  "assertions": 184,
+  "rows": [
+    {
+      "id": "r2:potion-shop:enchanted-forest:large:04",
+      "pack2Cells": 5470,
+      "pack2Boxes": 5470,
+      "floors": 3372,
+      "walls": 2098,
+      "pack5Requested": 3,
+      "pack5Placed": 3,
+      "choices": [
+        {
+          "at": [
+            20,
+            2,
+            17
+          ],
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              20,
+              2,
+              17
+            ]
+          ]
+        },
+        {
+          "at": [
+            69,
+            2,
+            20
+          ],
+          "ref": "pack5:089",
+          "variant": "alchemists-spiral-stand",
+          "rotation": 0,
+          "orientationStatus": "clear adjacent approach, static only",
+          "cells": [
+            [
+              69,
+              2,
+              20
+            ]
+          ]
+        },
+        {
+          "at": [
+            45,
+            2,
+            25
+          ],
+          "ref": "pack5:087",
+          "variant": "curio-arcade",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              45,
+              2,
+              25
+            ]
+          ]
+        }
+      ],
+      "unresolved": [],
+      "pack2Assets": [
+        "pack2:013"
+      ]
+    },
+    {
+      "id": "r2:bakery:enchanted-forest:large:04",
+      "pack2Cells": 6540,
+      "pack2Boxes": 6540,
+      "floors": 4103,
+      "walls": 2437,
+      "pack5Requested": 3,
+      "pack5Placed": 3,
+      "choices": [
+        {
+          "at": [
+            20,
+            2,
+            18
+          ],
+          "ref": "pack5:086",
+          "variant": "ledger-service",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              20,
+              2,
+              18
+            ]
+          ]
+        },
+        {
+          "at": [
+            73,
+            2,
+            19
+          ],
+          "ref": "pack5:090",
+          "variant": "ashstone-bake-oven",
+          "rotation": 0,
+          "orientationStatus": "clear adjacent approach, static only",
+          "cells": [
+            [
+              73,
+              2,
+              19
+            ]
+          ]
+        },
+        {
+          "at": [
+            48,
+            2,
+            24
+          ],
+          "ref": "pack5:087",
+          "variant": "stepped-market-tray",
+          "rotation": 0,
+          "orientationStatus": "provisional north",
+          "cells": [
+            [
+              48,
+              2,
+              24
+            ]
+          ]
+        }
+      ],
+      "unresolved": [],
+      "pack2Assets": [
+        "pack2:013"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "hearths-broader-house-reconciliation-v2",
+  "intake": "28a818d26c8beb2112f11e88d47d90f1a7a7c724",
+  "canonicalContract": "src/building-pool/roadmap-1a/m0-contract.mjs",
+  "authority": 7264143959,
+  "arithmeticOwned": 75,
+  "legacyOccupied": 3,
+  "sourceTableOwnedHistorical": 41,
+  "priorBHouseSources": 29,
+  "uniqueScreenedOccupied": 75,
+  "sourceScope": {
+    "legacy": "m0-contract legacy ordinal mapping",
+    "historical": [
+      "m2-originals.mjs",
+      "m2-housing-tranche.mjs",
+      "m2-housing-wave2.mjs",
+      "m2-housing-wave3.mjs",
+      "m2-housing-wave4.mjs",
+      "m2-housing-wave5.mjs",
+      "m2-housing-wave6.mjs",
+      "m2-housing-wave7.mjs",
+      "m2-housing-wave8.mjs",
+      "m2-housing-wave9.mjs",
+      "m2-housing-wave10-roadmap-c.mjs",
+      "m2-housing-wave12-roadmap-c.mjs",
+      "m2-housing-wave13-roadmap-c.mjs",
+      "m2-housing-wave14-roadmap-c.mjs",
+      "m2-housing-wave15-roadmap-c.mjs",
+      "m2-housing-wave16-roadmap-c.mjs",
+      "m2-housing-wave17-roadmap-c.mjs",
+      "m2-housing-wave18-roadmap-c.mjs",
+      "m2-housing-wave23-roadmap-c.mjs",
+      "m2-housing-wave25-roadmap-c.mjs",
+      "m2-housing-wave26-roadmap-c.mjs",
+      "m2-housing-wave27-roadmap-c.mjs",
+      "m2-housing-wave28-roadmap-c.mjs",
+      "m2-housing-wave29-roadmap-c.mjs"
+    ],
+    "priorB": [
+      "session02-houses.mjs",
+      "session03-houses.mjs",
+      "session04-houses.mjs",
+      "session05-houses.mjs",
+      "session06-buildings.mjs",
+      "session07-houses.mjs",
+      "session09-houses.mjs",
+      "session10-houses.mjs",
+      "session11-houses.mjs",
+      "session12-houses.mjs",
+      "session13-houses.mjs",
+      "session14-houses.mjs",
+      "session16-houses.mjs",
+      "session17-houses.mjs",
+      "session18-houses.mjs",
+      "session19-taverns.mjs"
+    ]
+  },
+  "visibleComments": 490,
+  "observedOtherHeads": {
+    "A": "872f41fe50cc7afb8f81bb8666ca1626e64631aa",
+    "C": "f9912aa631d5cadfb1fb92a5352c34ca31a17362",
+    "D": "498d426c27f4977d5928fe14316f77ff06121cd9"
+  },
+  "candidates": [
+    {
+      "id": "r1:house:desert:medium:020",
+      "arithmeticResidue": 1,
+      "literalSourceTableHit": false,
+      "visibleClaimHit": false,
+      "reserved": false,
+      "vacancyCertified": false,
+      "protectedActualOccupied": true,
+      "status": "REJECTED_OCCUPIED",
+      "actualOriginal": {
+        "title": "Ambercross Two-Court Saltwind Residence",
+        "cells": 4518,
+        "walk": 566,
+        "rooms": 4,
+        "portals": 5
+      }
+    },
+    {
+      "id": "r1:house:snow:small:020",
+      "arithmeticResidue": 1,
+      "literalSourceTableHit": false,
+      "visibleClaimHit": false,
+      "reserved": false,
+      "vacancyCertified": false,
+      "protectedActualOccupied": true,
+      "status": "REJECTED_OCCUPIED",
+      "actualOriginal": {
+        "title": "Winterbrook Staggered Six-Room Hearthhouse",
+        "cells": 3501,
+        "walk": 357,
+        "rooms": 6,
+        "portals": 7
+      }
+    }
+  ],
+  "limits": "Both previously preliminary identities instantiated from exact protected PR384 source; occupied, no reservation or admission. 75/75 house slots accounted for in combined scoped census, not full final acceptance. Historical tables and unpublished current work remain separate from qualification.",
+  "protectedHead": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+  "protectedSource": "src/building-pool/roadmap-1a/builder-b-homes-wave1.mjs"
+}

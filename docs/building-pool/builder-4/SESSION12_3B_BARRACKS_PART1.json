@@ -1,0 +1,101 @@
+{
+  "base": "58ee7359ef0c9a61744daecacbfd33b026fb88bb",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Actual Master barracks getters and validator outputs; exact unresolved owner tuples; no final acceptance.",
+  "rows": [
+    {
+      "id": "r3:barracks:enchanted-forest:small:3",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session17-barracks.mjs",
+      "sourceBlob": "1d61776e273163884a15ddded8527337f28b3d6c",
+      "export": "getMasterSession17Barracks",
+      "cells": 10007,
+      "keys": [
+        "id",
+        "type",
+        "biome",
+        "size",
+        "variant",
+        "status",
+        "activated",
+        "envelope",
+        "modules",
+        "clearances",
+        "openings",
+        "spaces",
+        "navigation",
+        "features",
+        "architecture",
+        "dependencies",
+        "implementation"
+      ]
+    }
+  ],
+  "screen": [
+    {
+      "p": "session14-barracks.mjs",
+      "ids": [
+        "r3:barracks:temperate:medium:2",
+        "r3:barracks:mountain:medium:2"
+      ]
+    },
+    {
+      "p": "session15-barracks.mjs",
+      "ids": [
+        "r3:barracks:desert:medium:2",
+        "r3:barracks:enchanted-forest:medium:2"
+      ]
+    },
+    {
+      "p": "session16-barracks.mjs",
+      "ids": [
+        "r3:barracks:temperate:small:3",
+        "r3:barracks:desert:small:3",
+        "r3:barracks:snow:small:3"
+      ]
+    },
+    {
+      "p": "session17-barracks.mjs",
+      "ids": [
+        "r3:barracks:enchanted-forest:small:3",
+        "r3:barracks:mountain:small:3"
+      ]
+    },
+    {
+      "p": "session18-barracks.mjs",
+      "ids": [
+        "r3:barracks:temperate:small:4",
+        "r3:barracks:desert:small:4",
+        "r3:barracks:snow:small:4"
+      ]
+    },
+    {
+      "p": "session19-medium-barracks.mjs",
+      "ids": [
+        "r3:barracks:temperate:medium:3"
+      ]
+    },
+    {
+      "p": "session19-small-barracks.mjs",
+      "ids": [
+        "r3:barracks:enchanted-forest:small:4",
+        "r3:barracks:mountain:small:4"
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceBlobs": {
+    "src/building-pool/master-builder/session14-barracks.mjs": "0afe7374def1990a4f5cad34b7777b7995043153",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/master-builder/session15-barracks.mjs": "c61794492cebe0987233e483f7771aa19bd60271",
+    "src/building-pool/master-builder/session16-barracks.mjs": "cdabddd26a73cd88ef47321f06f1166eb99bb288",
+    "src/building-pool/master-builder/session17-barracks.mjs": "1d61776e273163884a15ddded8527337f28b3d6c",
+    "src/building-pool/master-builder/session18-barracks.mjs": "97d0ee9b4a1e5ce666364a9c05788471eabb4d65",
+    "src/building-pool/master-builder/session19-medium-barracks.mjs": "2d71f6562c1875a4819850cbdf9765f01a6f72fd",
+    "src/building-pool/master-builder/session19-small-barracks.mjs": "f3aed1a6236cee2aa55fe17ca4bf23ba2fcc9ff5"
+  }
+}

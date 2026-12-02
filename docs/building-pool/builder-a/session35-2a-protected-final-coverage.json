@@ -1,0 +1,60 @@
+{
+  "session": 35,
+  "source": "8cabafb0a513851b9d89c4bf0e49effc49126080",
+  "scope": "Final exact-version coverage dedup, four target versions",
+  "blobs": {
+    "historical-cohort1": "2f6ef8364eccf3bcf8d5951a088e0417b3a5485d",
+    "historical-cohort2a": "d0a690071c6a1b820f1d01573219481064e99749",
+    "historical-cohort2b": "3c51c6562ed9de0a21de7c84ec804404e22d9b42",
+    "historical-cohort3a": "0cad9f0169884d216134ae742a5e7c4cfb5cc712",
+    "staged-waves02-03": "25f80577a0a7fa78d6cbcca5bff51f6e1df2e376",
+    "historical-cohort3b": "f8bba992a41897568d06f0eb428312cdbc4cf613",
+    "staged-waves04-05": "272ec511c087048d1cb16a3784afcd67a0e789de",
+    "staged-waves06-07": "eb4a82cbd27c6cc453a305d1fe7cdb993113b5ad",
+    "wave01-pr239": "66508a7d3de3c9c5410268319339ac5c05ce3e5f"
+  },
+  "summary": [
+    {
+      "target": "r2:pet-shop:desert:medium:03:6607",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.25135034457068356
+    },
+    {
+      "target": "r2:bakery:temperate:medium:04:6749",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.21436236809157574
+    },
+    {
+      "target": "r2:general-store:enchanted-forest:large:04:11054",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.1969887569777498
+    },
+    {
+      "target": "r2:potion-shop:desert:medium:03:6417",
+      "versions": 219,
+      "uniqueVersions": 219,
+      "uniqueIdentities": 215,
+      "historical": 128,
+      "staged": 79,
+      "pr239": 12,
+      "max": 0.2532231079618148
+    }
+  ],
+  "newPairs": 876,
+  "limitations": "Occupied geometry D4 only; no transfer to changed versions or release qualification."
+}

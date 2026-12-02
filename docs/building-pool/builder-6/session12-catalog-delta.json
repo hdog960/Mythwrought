@@ -1,0 +1,71 @@
+{
+  "parent": "05f12c89180a64aecdf74454133d1805fcb984b8",
+  "priorLedger": "2f4e2a5098d686eaac42e94a09eee86b7319527a",
+  "reservation": 7332783398,
+  "sourceEvidence": {
+    "docs/building-pool/builder-6/session12-originals.json": "35b7e6b8b60bebe7108c78598a5cbae233c1bcae",
+    "src/building-pool/builder-6/session12-husbandry.mjs": "89dd2b70481c3269a8a865bd7a8db94c43cfe452",
+    "docs/building-pool/builder-6/session12-husbandry-physical.json": "3cc79874097464b0b098774640d0a1c35ff0bd34",
+    "docs/building-pool/builder-6/session12-commercial-five-court.json": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+    "docs/building-pool/builder-6/session12-frozen-frostden-skyline.json": "d2c667ab2a4458ffea279abc1145dfde3b51569b"
+  },
+  "updates": [
+    {
+      "id": "r1:greenhouse:mountain:medium:002",
+      "source": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+        "blob": "89dd2b70481c3269a8a865bd7a8db94c43cfe452"
+      }
+    },
+    {
+      "id": "r1:stable:enchanted-forest:large:002",
+      "source": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+        "blob": "89dd2b70481c3269a8a865bd7a8db94c43cfe452"
+      }
+    }
+  ],
+  "counts": {
+    "protected-historical": 217,
+    "unreconciled": 72,
+    "provisional": 88,
+    "protected-reservation": 7
+  },
+  "lanes": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 28
+    },
+    "roadmap-1b": {
+      "total": 55,
+      "classified": 44
+    },
+    "roadmap-2a": {
+      "total": 53,
+      "classified": 53
+    },
+    "roadmap-2b": {
+      "total": 53,
+      "classified": 53
+    },
+    "roadmap-3a": {
+      "total": 44,
+      "classified": 44
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 45
+    },
+    "roadmap-4a": {
+      "total": 41,
+      "classified": 28
+    },
+    "roadmap-4b": {
+      "total": 37,
+      "classified": 17
+    }
+  },
+  "scope": "No effective promotion; candidate and original evidence separate."
+}

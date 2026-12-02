@@ -1,0 +1,218 @@
+{
+  "session": 11,
+  "retiredHead": "455012d3c46910e7bb0fbfcb6595bae2274b7926",
+  "pins": {
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session11-commerce.mjs": "379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session33-commerce.mjs": "bc964895b23808337fe40cb605d0b0021af565d3",
+    "src/building-pool/builder-a/session34-commerce.mjs": "da4da70b38b05f83a6372c38de82d3b2aadcbe49",
+    "src/building-pool/builder-a/session35-commerce.mjs": "c2faa07af411f65208266d78c612ded61307b9c5",
+    "src/building-pool/builder-a/session36-commerce.mjs": "549594402e7896abb29fafdc922247486d41f2de",
+    "src/building-pool/builder-a/session35-support-successors.mjs": "57168cfe6504535b1df2c9f7cb703bbfa6cac075",
+    "src/building-pool/builder-a/session36-support-successors.mjs": "324efe2a3024b80b2e369e6ea7c1742746e7aeed",
+    "src/building-pool/builder-a/session37-support-successors.mjs": "2bbefc3f8b7dea770b7dd05ab63f1449e53af482",
+    "src/building-pool/builder-a/session46-commerce.mjs": "f47b5765e4a74eff16ff2c4ad2db222b0ed8c876",
+    "src/building-pool/builder-a/session48-support-successors.mjs": "16237e29361fd0b26b8a81471b081c5a22709ece"
+  },
+  "pairs": [
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:general-store:enchanted-forest:large:04",
+      "bCells": 11054,
+      "scores": [
+        0.36830387568721884,
+        0.29604923394732313,
+        0.33187386670204766,
+        0.2803996598639456,
+        0.35861228909140125,
+        0.2928221859706362,
+        0.3409475465313029,
+        0.28850761595071023
+      ],
+      "max": 0.36830387568721884,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session35-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:potion-shop:desert:medium:03",
+      "bCells": 6417,
+      "scores": [
+        0.16705602125417984,
+        0.19766840596060734,
+        0.14652146521465215,
+        0.19609408009013662,
+        0.14739923440666516,
+        0.19100598354525056,
+        0.15709160270675326,
+        0.19761210867725862
+      ],
+      "max": 0.19766840596060734,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session35-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:pet-shop:desert:medium:03",
+      "bCells": 6615,
+      "scores": [
+        0.15309651053127948,
+        0.20686251468860165,
+        0.14303521346213774,
+        0.19897268269904272,
+        0.15361459316170192,
+        0.19578986587183309,
+        0.14435976289165217,
+        0.20868050651979475
+      ],
+      "max": 0.20868050651979475,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session36-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bakery:temperate:medium:04",
+      "bCells": 6753,
+      "scores": [
+        0.1441361581420087,
+        0.21540562173360328,
+        0.15643759519756295,
+        0.21615000471120324,
+        0.15452390536249386,
+        0.21340603553633544,
+        0.1443390371486834,
+        0.20925657000983744
+      ],
+      "max": 0.21615000471120324,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session36-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:magic-shop:temperate:medium:04",
+      "bCells": 5794,
+      "scores": [
+        0.15960623308761782,
+        0.15658445788738948,
+        0.13789314654580415,
+        0.1694819554886369,
+        0.16150287396607318,
+        0.1569074660212251,
+        0.13560561063645085,
+        0.16937191249117856
+      ],
+      "max": 0.1694819554886369,
+      "overlay": false,
+      "source": "src/building-pool/builder-a/session35-commerce.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:pet-shop:enchanted-forest:medium:01",
+      "bCells": 6687,
+      "scores": [
+        0.16107503607503607,
+        0.21889793599697027,
+        0.14537366548042704,
+        0.19724727982888496,
+        0.15116019135333303,
+        0.20121296944250058,
+        0.14966958385425969,
+        0.20205415499533147
+      ],
+      "max": 0.21889793599697027,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session37-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:potion-shop:snow:small:03",
+      "bCells": 3210,
+      "scores": [
+        0.08872702385608135,
+        0.08522561153883637,
+        0.08612533528407705,
+        0.12270000504108484,
+        0.11561388568852377,
+        0.08893995697242324,
+        0.09166217342287143,
+        0.09337719082920123
+      ],
+      "max": 0.12270000504108484,
+      "overlay": false,
+      "source": "src/building-pool/builder-a/session36-commerce.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bakery:enchanted-forest:small:02",
+      "bCells": 4355,
+      "scores": [
+        0.11637663885578069,
+        0.12674429795014916,
+        0.12924382716049382,
+        0.12274645186037592,
+        0.12593162475357023,
+        0.12696120897102706,
+        0.11430474921480918,
+        0.13708541737483612
+      ],
+      "max": 0.13708541737483612,
+      "overlay": false,
+      "source": "src/building-pool/builder-a/session36-commerce.mjs"
+    }
+  ],
+  "matches": [
+    {
+      "id": "r2:general-store:enchanted-forest:large:04",
+      "title": "Moonwillow Three-Court Emporium",
+      "source": "src/building-pool/builder-a/session35-support-successors.mjs",
+      "blob": "57168cfe6504535b1df2c9f7cb703bbfa6cac075",
+      "overlay": true,
+      "cells": 11054
+    },
+    {
+      "id": "r2:potion-shop:desert:medium:03",
+      "title": "Dunebloom Amberstill Apothecary",
+      "source": "src/building-pool/builder-a/session35-support-successors.mjs",
+      "blob": "57168cfe6504535b1df2c9f7cb703bbfa6cac075",
+      "overlay": true,
+      "cells": 6417
+    },
+    {
+      "id": "r2:bakery:temperate:medium:04",
+      "title": "Bramblehearth Orchard Bakehouse",
+      "source": "src/building-pool/builder-a/session36-support-successors.mjs",
+      "blob": "324efe2a3024b80b2e369e6ea7c1742746e7aeed",
+      "overlay": true,
+      "cells": 6753
+    },
+    {
+      "id": "r2:pet-shop:enchanted-forest:medium:01",
+      "title": "Fernhaven Twin-Glade Menagerie",
+      "source": "src/building-pool/builder-a/session37-support-successors.mjs",
+      "blob": "2bbefc3f8b7dea770b7dd05ab63f1449e53af482",
+      "overlay": true,
+      "cells": 6687
+    },
+    {
+      "id": "r2:potion-shop:snow:small:03",
+      "title": "Frostvial Lantern Apothecary",
+      "source": "src/building-pool/builder-a/session36-commerce.mjs",
+      "blob": "549594402e7896abb29fafdc922247486d41f2de",
+      "overlay": false,
+      "cells": 3210
+    }
+  ],
+  "threshold": 0.85,
+  "scope": "S33–36 original cohort, S35–37 exact overlays where present; later overlays not yet checked."
+}

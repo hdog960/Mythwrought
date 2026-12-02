@@ -1,0 +1,114 @@
+{
+  "session": 12,
+  "base": "7ecda2b3323355281e83148a5b68b3511d6bc661",
+  "frozen": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "pins": {
+    "7ecda2b3323355281e83148a5b68b3511d6bc661:src/building-pool/builder-1/session11-services.mjs": "7267ec8e2f2ac587e49a69647e789465d6a4c1d5",
+    "7ecda2b3323355281e83148a5b68b3511d6bc661:src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2p-regional-source.mjs": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2r-regional-source.mjs": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave1-community-b1.mjs": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave2-community-b1.mjs": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave3-community-b1.mjs": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave4-community-b1.mjs": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave5-community-b1.mjs": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f"
+  },
+  "rows": [
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:snow:large:002",
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "getter": "getM2PRegional1BPlans",
+      "floor": 0.4188062687562521,
+      "volume": 0.14370598591549297,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:enchanted-forest:small:002",
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "getter": "getM2PRegional1BPlans",
+      "floor": 0.1815633758953597,
+      "volume": 0.08877046060144651,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:snow:large:003",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "getter": "getM2RRegional1BPlans",
+      "floor": 0.357950974230044,
+      "volume": 0.13284427658338174,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:enchanted-forest:small:003",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "getter": "getM2RRegional1BPlans",
+      "floor": 0.2770330652368186,
+      "volume": 0.10109656880084895,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:enchanted-forest:large:004",
+      "path": "src/building-pool/roadmap-b/wave1-community-b1.mjs",
+      "getter": "getRoadmapBWave1B1",
+      "floor": 0.31076923076923074,
+      "volume": 0.09732604945370903,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:snow:large:004",
+      "path": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "getter": "getRoadmapBWave2B1",
+      "floor": 0.38269846920612316,
+      "volume": 0.12656702025072325,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:snow:medium:004",
+      "path": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "getter": "getRoadmapBWave3B1",
+      "floor": 0.29336579427875836,
+      "volume": 0.0992063492063492,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:desert:small:004",
+      "path": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "getter": "getRoadmapBWave4B1",
+      "floor": 0.24911284599006386,
+      "volume": 0.09790931773208295,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:mountain:large:004",
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "getter": "getRoadmapBWave5B1",
+      "floor": 0.40549273021001614,
+      "volume": 0.13308812490617025,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:temperate:large:004",
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "getter": "getRoadmapBWave5B1",
+      "floor": 0.44045824540247214,
+      "volume": 0.13710232750309875,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "threshold": 0.85,
+  "scope": "Actual frozen source geometry, normalized D4 floor and occupied volume; only these exact IDs."
+}

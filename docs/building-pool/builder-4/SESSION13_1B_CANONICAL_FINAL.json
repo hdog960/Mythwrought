@@ -1,0 +1,138 @@
+{
+  "base": "13f9759887bbbc786f83d4e8cb434beacba9fe40",
+  "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "rows": [
+    {
+      "id": "r1:fishing-lodge:snow:large:002",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "sourceBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "export": "getM2PRegional1BPlans",
+      "cells": 5819,
+      "walk": 1341
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:small:003",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "export": "getM2RRegional1BPlans",
+      "cells": 5548,
+      "walk": 931
+    },
+    {
+      "id": "r1:stable:temperate:medium:005",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/m2s-regional-stables.mjs",
+      "sourceBlob": "47c8f4d22a6fff29001c326e7af56937dfb2dbbf",
+      "export": "getM2SRegionalStable1BPlans",
+      "cells": 4223,
+      "walk": 904
+    },
+    {
+      "id": "r1:stable:desert:small:001",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "sourceBlob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+      "export": "getInheritedStables",
+      "cells": 663,
+      "walk": 66
+    },
+    {
+      "id": "r1:stable:enchanted-forest:medium:002",
+      "lane": "roadmap-1b",
+      "status": "protected-source-present",
+      "sourceHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "sourceBlob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+      "export": "getInheritedStables",
+      "cells": 1211,
+      "walk": 164
+    }
+  ],
+  "screen": [
+    {
+      "p": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "ids": [
+        "r1:bathhouse:temperate:large:002",
+        "r1:farm-barn:mountain:medium:002",
+        "r1:greenhouse:desert:medium:002",
+        "r1:fishing-lodge:snow:large:002",
+        "r1:harbor-office:enchanted-forest:small:002",
+        "r1:lighthouse:temperate:large:002"
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-1b/m2q-regional-source.mjs",
+      "ids": [
+        "r1:bathhouse:desert:small:002",
+        "r1:farm-barn:snow:small:002",
+        "r1:greenhouse:temperate:medium:002",
+        "r1:lighthouse:enchanted-forest:small:002"
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "ids": [
+        "r1:bathhouse:desert:small:003",
+        "r1:farm-barn:snow:small:003",
+        "r1:greenhouse:temperate:medium:003",
+        "r1:fishing-lodge:snow:large:003",
+        "r1:harbor-office:enchanted-forest:small:003",
+        "r1:lighthouse:enchanted-forest:small:003"
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-1b/m2s-regional-stables.mjs",
+      "ids": [
+        "r1:stable:temperate:medium:005",
+        "r1:stable:desert:large:002",
+        "r1:stable:snow:small:002",
+        "r1:stable:enchanted-forest:medium:005",
+        "r1:stable:mountain:large:002"
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-1b/legacy-import.mjs",
+      "ids": [
+        "r1:stable:temperate:small:001",
+        "r1:stable:temperate:medium:002",
+        "r1:stable:temperate:large:003",
+        "r1:stable:desert:small:001",
+        "r1:stable:desert:medium:002",
+        "r1:stable:desert:large:003",
+        "r1:stable:snow:small:001",
+        "r1:stable:snow:medium:002",
+        "r1:stable:snow:large:003",
+        "r1:stable:enchanted-forest:small:001",
+        "r1:stable:enchanted-forest:medium:002",
+        "r1:stable:enchanted-forest:large:003",
+        "r1:stable:mountain:small:001",
+        "r1:stable:mountain:medium:002",
+        "r1:stable:mountain:large:003"
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceBlobs": {
+    "src/building-pool/roadmap-1b/m2p-regional-source.mjs": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-1b/m2q-regional-source.mjs": "42066128d45dce3a5c78ecb9df96c988e403d68e",
+    "src/building-pool/roadmap-1b/m2r-regional-source.mjs": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+    "src/building-pool/roadmap-1b/m2s-regional-stables.mjs": "47c8f4d22a6fff29001c326e7af56937dfb2dbbf",
+    "src/building-pool/roadmap-1b/legacy-import.mjs": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+    "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+    "src/building-pool/roadmap-1b/legacy-stable-designs.mjs": "66ee8938d9a21080c70697229723ec9a5823f241",
+    "src/building-pool/roadmap-1b/legacy-stable-footprints.mjs": "0a0401d88a491b8b1fba4edf7d3a23f5673633f7"
+  }
+}

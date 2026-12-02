@@ -1,0 +1,598 @@
+{
+  "scope": "Frozen 1A domestic plan sources, owned-plan compile with unchanged audited constructor, individual schema validation; prior ranks excluded",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 190,
+  "classified": 209,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r1:house:temperate:small:002",
+          "cells": 1242
+        },
+        {
+          "id": "r1:house:snow:large:002",
+          "cells": 3376
+        },
+        {
+          "id": "r1:house:mountain:small:002",
+          "cells": 1798
+        },
+        {
+          "id": "r1:house:mountain:large:004",
+          "cells": 3885
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+      "blob": "30a965695a9749bbe822bd52830fc51dd85bd6ec",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r1:house:temperate:large:004",
+          "cells": 3074
+        },
+        {
+          "id": "r1:house:desert:medium:004",
+          "cells": 1715
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "blob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r1:house:temperate:medium:005",
+          "cells": 2888
+        },
+        {
+          "id": "r1:house:desert:small:005",
+          "cells": 1279
+        },
+        {
+          "id": "r1:house:snow:small:004",
+          "cells": 1836
+        },
+        {
+          "id": "r1:house:enchanted-forest:large:005",
+          "cells": 4172
+        },
+        {
+          "id": "r1:house:mountain:medium:005",
+          "cells": 2668
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave4.mjs",
+      "blob": "a457d53bc7f7d912fdf90f7ca3c15e2a9f22de59",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r1:house:snow:medium:007",
+          "cells": 3698
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+      "blob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r1:house:desert:large:007",
+          "cells": 5624
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+      "blob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r1:house:enchanted-forest:small:007",
+          "cells": 2009
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "blob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "plans": 15,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave8.mjs",
+      "blob": "9935d395d4b20ef35a99832daef0594f73328bfa",
+      "plans": 5,
+      "owned": [
+        {
+          "id": "r1:house:desert:medium:012",
+          "cells": 3305
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "blob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "plans": 22,
+      "owned": [
+        {
+          "id": "r1:house:enchanted-forest:medium:010",
+          "cells": 5451
+        },
+        {
+          "id": "r1:house:mountain:medium:013",
+          "cells": 4461
+        },
+        {
+          "id": "r1:house:mountain:small:010",
+          "cells": 2945
+        },
+        {
+          "id": "r1:house:mountain:large:012",
+          "cells": 8476
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 0,
+      "owner": 3,
+      "canonicalId": "r1:house:temperate:small:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "sourceBlob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Ashgrove Twin-Hearth Cottage",
+      "cells": 1242,
+      "portals": 3,
+      "walk": 149
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "snow",
+      "size": "large",
+      "variant": 2,
+      "residue": 1,
+      "rank": 40,
+      "owner": 3,
+      "canonicalId": "r1:house:snow:large:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "sourceBlob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Rimeglass Wintercourt Manor",
+      "cells": 3376,
+      "portals": 6,
+      "walk": 400
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 60,
+      "owner": 3,
+      "canonicalId": "r1:house:mountain:small:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "sourceBlob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Cragledge Split-Stone Hearth",
+      "cells": 1798,
+      "portals": 3,
+      "walk": 186
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 70,
+      "owner": 3,
+      "canonicalId": "r1:house:mountain:large:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "sourceBlob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Skycrest Atrium Ridgehouse",
+      "cells": 3885,
+      "portals": 4,
+      "walk": 476
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 10,
+      "owner": 3,
+      "canonicalId": "r1:house:temperate:large:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+      "sourceBlob": "30a965695a9749bbe822bd52830fc51dd85bd6ec",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Wrenwood Six-Room Orchard Court",
+      "cells": 3074,
+      "portals": 6,
+      "walk": 459
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 20,
+      "owner": 3,
+      "canonicalId": "r1:house:desert:medium:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+      "sourceBlob": "30a965695a9749bbe822bd52830fc51dd85bd6ec",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Dunewell Four-Bay Wind House",
+      "cells": 1715,
+      "portals": 4,
+      "walk": 267
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 5,
+      "residue": 1,
+      "rank": 6,
+      "owner": 3,
+      "canonicalId": "r1:house:temperate:medium:005",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "sourceBlob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Rivermead Three-Wing House",
+      "cells": 2888,
+      "portals": 4,
+      "walk": 334
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "desert",
+      "size": "small",
+      "variant": 5,
+      "residue": 1,
+      "rank": 16,
+      "owner": 3,
+      "canonicalId": "r1:house:desert:small:005",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "sourceBlob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Mirage Saltcourt Adobe Home",
+      "cells": 1279,
+      "portals": 3,
+      "walk": 188
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 30,
+      "owner": 3,
+      "canonicalId": "r1:house:snow:small:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "sourceBlob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Snowmelt Triple-Screen Cabin",
+      "cells": 1836,
+      "portals": 3,
+      "walk": 239
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 5,
+      "residue": 1,
+      "rank": 56,
+      "owner": 3,
+      "canonicalId": "r1:house:enchanted-forest:large:005",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "sourceBlob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Starmoss Family Cloister",
+      "cells": 4172,
+      "portals": 6,
+      "walk": 552
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 5,
+      "residue": 1,
+      "rank": 66,
+      "owner": 3,
+      "canonicalId": "r1:house:mountain:medium:005",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave3.mjs",
+      "sourceBlob": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Stonewake Four-Quarter Residence",
+      "cells": 2668,
+      "portals": 4,
+      "walk": 378
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 7,
+      "residue": 1,
+      "rank": 36,
+      "owner": 3,
+      "canonicalId": "r1:house:snow:medium:007",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave4.mjs",
+      "sourceBlob": "a457d53bc7f7d912fdf90f7ca3c15e2a9f22de59",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Silverpine Long-Spine Lodge",
+      "cells": 3698,
+      "portals": 6,
+      "walk": 421
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "desert",
+      "size": "large",
+      "variant": 7,
+      "residue": 1,
+      "rank": 26,
+      "owner": 3,
+      "canonicalId": "r1:house:desert:large:007",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+      "sourceBlob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Saffron River U-Ksar",
+      "cells": 5624,
+      "portals": 6,
+      "walk": 679
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 7,
+      "residue": 1,
+      "rank": 46,
+      "owner": 3,
+      "canonicalId": "r1:house:enchanted-forest:small:007",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+      "sourceBlob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Glowmoss Twin-Void Bower",
+      "cells": 2009,
+      "portals": 4,
+      "walk": 241
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 12,
+      "residue": 1,
+      "rank": 22,
+      "owner": 3,
+      "canonicalId": "r1:house:desert:medium:012",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave8.mjs",
+      "sourceBlob": "9935d395d4b20ef35a99832daef0594f73328bfa",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Kharim Saffron Steps House",
+      "cells": 3305,
+      "portals": 4,
+      "walk": 460
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 10,
+      "residue": 1,
+      "rank": 52,
+      "owner": 3,
+      "canonicalId": "r1:house:enchanted-forest:medium:010",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Mirthroot Woodland Study Home",
+      "cells": 5451,
+      "portals": 4,
+      "walk": 663
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 13,
+      "residue": 1,
+      "rank": 68,
+      "owner": 3,
+      "canonicalId": "r1:house:mountain:medium:013",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Ironroost Lower Terrace Villa",
+      "cells": 4461,
+      "portals": 4,
+      "walk": 638
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 10,
+      "residue": 1,
+      "rank": 62,
+      "owner": 3,
+      "canonicalId": "r1:house:mountain:small:010",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Redstone Splitridge Refuge",
+      "cells": 2945,
+      "portals": 4,
+      "walk": 354
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 12,
+      "residue": 1,
+      "rank": 72,
+      "owner": 3,
+      "canonicalId": "r1:house:mountain:large:012",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Thornpeak Hanging Court Manor",
+      "cells": 8476,
+      "portals": 4,
+      "walk": 1064
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/m2-housing-tranche.mjs": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+    "src/building-pool/roadmap-1a/m2-housing-wave2.mjs": "30a965695a9749bbe822bd52830fc51dd85bd6ec",
+    "src/building-pool/roadmap-1a/m2-housing-wave3.mjs": "3dd1c207f1c543e7f5139df0e99424a1a03687b3",
+    "src/building-pool/roadmap-1a/m2-housing-wave4.mjs": "a457d53bc7f7d912fdf90f7ca3c15e2a9f22de59",
+    "src/building-pool/roadmap-1a/m2-housing-wave5.mjs": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+    "src/building-pool/roadmap-1a/m2-housing-wave6.mjs": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1",
+    "src/building-pool/roadmap-1a/m2-housing-wave7.mjs": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+    "src/building-pool/roadmap-1a/m2-housing-wave8.mjs": "9935d395d4b20ef35a99832daef0594f73328bfa",
+    "src/building-pool/roadmap-1a/m2-housing-wave9.mjs": "8fc11b1ea780f90354d6826f1b2d728a522689f8"
+  }
+}

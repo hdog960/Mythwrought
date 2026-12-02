@@ -1,0 +1,90 @@
+{
+  "session": 43,
+  "source": "f35923212d82377c824cb10c79bfe71a452ce683",
+  "scope": "New original PR122 executable legacy census and canonical 3B allocation; reuse S42 exact wall plan and 28 protected source checks",
+  "execution": "Actual transformed V8 legacy createM1Pool and validatePool, canonical roster slots/assertSlot and allocation checks; no native ESM",
+  "blobs": [
+    "9fd3e885cf4194f55ffacffa0121956483312c5a",
+    "a61597a9c5209edd1c78fe10567711107f9a0b5a",
+    "d87c47896f53e6ae7e7efd0b7503236607669caf",
+    "189ac4deb11042534743045b5087a7a7525e3bf1",
+    "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "c0d833eeffd3e8be70a4d6a15a35ad1768c61a06"
+  ],
+  "legacyHead": "e35b8eca644f6de06e76ab946103ce64a6b7fb91",
+  "legacyCount": 30,
+  "legacyUniqueIDs": 30,
+  "canonical3BSlots": 360,
+  "canonicalWallSlots": 45,
+  "allocationA": [
+    "r3:city-wall:temperate:small:1",
+    "r3:city-wall:temperate:large:3",
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:desert:large:2",
+    "r3:city-wall:snow:small:3",
+    "r3:city-wall:snow:medium:2",
+    "r3:city-wall:snow:large:1",
+    "r3:city-wall:enchanted-forest:small:2",
+    "r3:city-wall:enchanted-forest:medium:1",
+    "r3:city-wall:mountain:small:1",
+    "r3:city-wall:mountain:large:3"
+  ],
+  "masterHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "masterBranch": "dev/master-building-catalog-20261128",
+  "masterS58Reserved": [
+    "r3:city-wall:desert:medium:3",
+    "r3:city-wall:snow:medium:3",
+    "r3:city-wall:enchanted-forest:medium:3"
+  ],
+  "currentSiblingHeads": {
+    "B": "e4ab5080a9baf586a05af26aca0aac996835854c",
+    "C": "9f6eed99400732e7a1851af44f2651e6d85b1f84",
+    "D": "158c4073a42e247efa9f7cf201bdc50cf90f76c7"
+  },
+  "unchangedExplicitWallSources": [
+    "0cca4b12366da62271da508e2016753876e415f8",
+    "8ad1e2d99bf77b66ba0753c8e70e4dbf7b212213",
+    "44de095f690b0977db6c625c3347bedbe09727e9",
+    "755d44c2ffcc81d3f8a89dbd574908fd938bc62a"
+  ],
+  "protectedHeads": {
+    "PR181": "af1ba6f1259d094c4d3ed34f5ed8183fb3948424",
+    "PR234": "2ce39d23656f55642fdfacc637de0dc988728141",
+    "PR378": "25e1173b72f45b0720cdcd59f59e7bf94dd112bb"
+  },
+  "candidates": [
+    {
+      "id": "r3:city-wall:temperate:large:3",
+      "canonical": true,
+      "owned": true,
+      "legacyConflict": false,
+      "masterS58Conflict": false,
+      "disposition": "preliminary; no reservation"
+    },
+    {
+      "id": "r3:city-wall:desert:large:2",
+      "canonical": true,
+      "owned": true,
+      "legacyConflict": false,
+      "masterS58Conflict": false,
+      "disposition": "preliminary; no reservation"
+    },
+    {
+      "id": "r3:city-wall:snow:large:1",
+      "canonical": true,
+      "owned": true,
+      "legacyConflict": false,
+      "masterS58Conflict": false,
+      "disposition": "preliminary; no reservation"
+    },
+    {
+      "id": "r3:city-wall:mountain:large:3",
+      "canonical": true,
+      "owned": true,
+      "legacyConflict": false,
+      "masterS58Conflict": false,
+      "disposition": "preliminary; no reservation"
+    }
+  ],
+  "limitations": "Legacy actual source execution only; protected M2/M3 executable census remains pending. Current sibling explicit wall source paths and exact blobs unchanged; not exhaustive unpublished or translated source discovery. First tree creation rejected due mistyped base tree; this corrected publication reuses actual completed checks without rerun."
+}

@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {repairAmberwakeBearing} from '../src/building-pool/builder-2/inherited-amberwake-bearing.mjs';
+test('Amberwake candidate owner fence and supported level floor',()=>{const bp={id:'r3:barracks:desert:small:4',status:'theoretical',activated:false,modules:[{role:'foundation',cells:[[0,0,0,'builtin:stone']]},{role:'floor',cells:[[0,1,0,'pack1:007']]}],clearances:[{x:0,y:2,z:0,width:1,height:3,depth:1}],architecture:{},dependencies:[]};const r=repairAmberwakeBearing(bp);assert.equal(bp.modules[1].cells[0][3],'pack1:007');assert.equal(r.successor.modules[1].cells[0][3],'pack1:002');assert.equal(r.stats.afterFullRoute,1);assert.equal(r.stats.loadQualified,false);assert.throws(()=>repairAmberwakeBearing({...bp,id:'foreign'}),/ownership fence/);});

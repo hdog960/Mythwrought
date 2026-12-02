@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession10Commerce} from '../src/building-pool/builder-c-bastions/session10-commerce.mjs';
+import {getBuilderCSession12RoofSuccessors,auditS10RoofPaths} from '../src/building-pool/builder-c-bastions/session12-roof-support.mjs';
+import {resolvePack2BuilderAsset} from '../src/builder-assets/pack2.mjs';
+test('S12 bounded Moonvine roof support successor preserves source routes; Rimeweft already within bound',()=>{const [a,r]=getBuilderCSession10Commerce(),[b,rr]=getBuilderCSession12RoofSuccessors(),d=b.roofBearingSuccessor,m=new Map(b.voxels.map(v=>[[v.x,v.y,v.z].join(','),v]));assert.ok(resolvePack2BuilderAsset('pack2:013',0).shape.boxes.some(b=>b.join(',')==='0,0,0,1,1,1'));for(const v of a.voxels)assert.deepEqual(m.get([v.x,v.y,v.z].join(',')),v);assert.equal(a.id,b.id);assert.equal(d.quotaDelta,0);assert.equal(b.voxels.length,a.voxels.length+d.addedCells);for(const {x,z} of d.piers)for(let y=1;y<=6;y++)assert.equal(m.get([x,y,z].join(','))?.material,'pack2:013');assert.equal(d.remainingReachable,d.priorReachable-d.piers.length);assert.ok(d.after.over5<d.before.over5);assert.equal(d.structuralStrengthQualified,false);assert.equal(auditS10RoofPaths(r).over5,0);assert.deepEqual(r,rr);});

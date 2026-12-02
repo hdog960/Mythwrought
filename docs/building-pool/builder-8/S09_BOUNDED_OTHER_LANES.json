@@ -1,0 +1,134 @@
+{
+  "parent": "9c77bc3ab51715dc94f58a0905695ae2b0281592",
+  "scope": "actual Master S4 and protected 4A/4B selected source readback; no absence-based vacancy or final acceptance",
+  "sources": [
+    {
+      "path": "src/building-pool/roadmap-1a/legacy-schema.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552"
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m2-originals.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "d54ac32eed40971bf7b18e7c4433c2207fb397be"
+    },
+    {
+      "path": "src/building-pool/master-builder/session4-regional-houses.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "59ca3cc892f2f540543ee2409bc72dcc29351e94"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/schema.mjs",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "blob": "475a1b07edb2381eb98dd89b5229c0ca9bba5afc"
+    },
+    {
+      "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+      "ref": "cfbe984a0c8ba69eb4dc2b247dd5a26866e77f05",
+      "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45"
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/schema.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "458c4f4bd580311fd844c6f5aeeccb7212db863a"
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m1-exemplars.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "d6b64c19f2a76099fbeb80954e644d57d09d076b"
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-distinctive.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "4a3bddd06d4d8d91f65279649c7545661c81729d"
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "ea652d538a7f22e4ba23d4b5563c260e093018c5"
+    }
+  ],
+  "records": [
+    {
+      "rank": 19,
+      "id": "r1:house:desert:small:019",
+      "path": "src/building-pool/master-builder/session4-regional-houses.mjs",
+      "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "blob": "59ca3cc892f2f540543ee2409bc72dcc29351e94",
+      "cells": 3833
+    }
+  ],
+  "checks": [
+    {
+      "lane": "roadmap-1a",
+      "path": "src/building-pool/master-builder/session4-regional-houses.mjs",
+      "blob": "59ca3cc892f2f540543ee2409bc72dcc29351e94",
+      "ids": [
+        "r1:house:desert:small:019",
+        "r1:house:snow:small:019"
+      ]
+    },
+    {
+      "lane": "roadmap-4a",
+      "path": "src/building-pool/roadmap-4a/m1-blueprints.mjs",
+      "blob": "14ecb6fcfbe5cfeea97976670d14afb93bc6fe45",
+      "ids": [
+        "r4:civic-hall:temperate:small:01",
+        "r4:civic-hall:temperate:medium:01",
+        "r4:civic-hall:temperate:large:01",
+        "r4:civic-hall:desert:small:01",
+        "r4:civic-hall:desert:medium:01",
+        "r4:civic-hall:desert:large:01",
+        "r4:civic-hall:snow:small:01",
+        "r4:civic-hall:snow:medium:01",
+        "r4:civic-hall:snow:large:01",
+        "r4:civic-hall:enchanted-forest:small:01",
+        "r4:civic-hall:enchanted-forest:medium:01",
+        "r4:civic-hall:enchanted-forest:large:01",
+        "r4:civic-hall:mountain:small:01",
+        "r4:civic-hall:mountain:medium:01",
+        "r4:civic-hall:mountain:large:01",
+        "r4:castle-palace:temperate:small:01",
+        "r4:castle-palace:temperate:medium:01",
+        "r4:castle-palace:temperate:large:01",
+        "r4:castle-palace:desert:small:01",
+        "r4:castle-palace:desert:medium:01",
+        "r4:castle-palace:desert:large:01",
+        "r4:castle-palace:snow:small:01",
+        "r4:castle-palace:snow:medium:01",
+        "r4:castle-palace:snow:large:01",
+        "r4:castle-palace:enchanted-forest:small:01",
+        "r4:castle-palace:enchanted-forest:medium:01",
+        "r4:castle-palace:enchanted-forest:large:01",
+        "r4:castle-palace:mountain:small:01",
+        "r4:castle-palace:mountain:medium:01",
+        "r4:castle-palace:mountain:large:01"
+      ]
+    },
+    {
+      "lane": "roadmap-4b",
+      "path": "src/building-pool/roadmap-4b/m1-exemplars.mjs",
+      "blob": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+      "ids": [
+        "r4:healers-house:temperate:small:01",
+        "r4:library:snow:medium:01",
+        "r4:schoolhouse:desert:small:01",
+        "r4:magical-research-institute:enchanted-forest:medium:01",
+        "r4:arcane-academy:mountain:large:01"
+      ]
+    },
+    {
+      "lane": "roadmap-4b",
+      "path": "src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs",
+      "blob": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+      "ids": [
+        "r4:schoolhouse:temperate:medium:01",
+        "r4:schoolhouse:desert:large:01",
+        "r4:schoolhouse:snow:small:01",
+        "r4:schoolhouse:enchanted-forest:large:01",
+        "r4:schoolhouse:mountain:medium:01"
+      ]
+    }
+  ],
+  "errors": []
+}

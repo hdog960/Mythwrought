@@ -1,0 +1,135 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "sourceBlobs": {
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/builder-assets/pack3.mjs": "96503575da3700476bb65ee89dc05101b60a3bcc",
+    "src/block-packs/pack-3/manifest.mjs": "2d43f7e6519e2ca5a1d142b3a2dee93a6e0935f9",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-3/roof-geometry.mjs": "d0b3bcce758e7a145fb7534e60725888ddb49227",
+    "src/block-packs/pack-3/fortified-pieces.mjs": "523f820edbcaeb414c67edc698ebe610c6c9af10",
+    "src/block-packs/pack-3/ornamental-pieces.mjs": "2e1f575b5a778d1903c45d1171fa63fffb30078d",
+    "src/block-packs/pack-3/monumental-pieces.mjs": "df5ec0d8e37940591619e051f44204417d7a2f31",
+    "src/block-packs/pack-3/catalog.mjs": "dd6a99314db96cca86f0a2c1625e32d3538ca567",
+    "src/voxel-shape-interactions.mjs": "01be82e6c308e47a35fa6588cc6ed1ebeafca307",
+    "src/building-pool/builder-5/session16-mountain-services.mjs": "a4b0e358469d788debfd9b0660e40fc9fb5075b0"
+  },
+  "scope": "Actual Pack2 and Pack3 authored producer resolution; Pack1/5 not present in original source, live:stone full cell used",
+  "oak": {
+    "symbol": "pack2:013",
+    "id": 59,
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "triangles": 66
+  },
+  "roof": {
+    "symbol": "pack3:025",
+    "id": 111,
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0.125,
+        1
+      ],
+      [
+        0.015625,
+        0.125,
+        0.015625,
+        0.3125,
+        0.1875,
+        0.484375
+      ],
+      [
+        0.3489583333333333,
+        0.125,
+        0.015625,
+        0.6458333333333333,
+        0.1875,
+        0.484375
+      ],
+      [
+        0.6822916666666666,
+        0.125,
+        0.015625,
+        0.9791666666666666,
+        0.1875,
+        0.484375
+      ],
+      [
+        0.015625,
+        0.125,
+        0.515625,
+        0.3125,
+        0.21875,
+        0.984375
+      ],
+      [
+        0.3489583333333333,
+        0.125,
+        0.515625,
+        0.6458333333333333,
+        0.21875,
+        0.984375
+      ],
+      [
+        0.6822916666666666,
+        0.125,
+        0.515625,
+        0.9791666666666666,
+        0.21875,
+        0.984375
+      ]
+    ]
+  },
+  "results": [
+    {
+      "id": "r1:farm-barn:mountain:small:003",
+      "pack2Cells": 2120,
+      "pack2Boxes": 2120,
+      "pack3Cells": 990,
+      "pack3Boxes": 6930,
+      "dependencies": [
+        "live:stone",
+        "pack2:013",
+        "pack3:025",
+        "pack4:030",
+        "pack4:059",
+        "pack4:058",
+        "pack4:057"
+      ]
+    },
+    {
+      "id": "r1:greenhouse:mountain:small:003",
+      "pack2Cells": 2409,
+      "pack2Boxes": 2409,
+      "pack3Cells": 1156,
+      "pack3Boxes": 8092,
+      "dependencies": [
+        "live:stone",
+        "pack2:013",
+        "pack3:025",
+        "pack4:030",
+        "pack4:059",
+        "pack4:058",
+        "pack4:057"
+      ]
+    }
+  ]
+}

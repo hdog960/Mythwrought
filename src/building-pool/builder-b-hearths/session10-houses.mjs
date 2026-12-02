@@ -1,0 +1,25 @@
+// HB1 S10: two original large residences with conditional paired portal overlays.
+import {compileM2ArchitecturalSpec} from '../roadmap-1a/m2-originals.mjs';
+import {buildHearthsDoorSuccessor} from './session08-door-successors.mjs';
+const R=(id,x0,z0,x1,z1)=>({id,min:[x0,1,z0],max:[x1+1,4,z1+1]});
+const D=(x,z,from,to)=>({at:[x,1,z],from,to});
+const F=(x,z,room,asset,variant)=>({x,z,room,asset,...(variant?{variant}:{})});
+const W=(name,rect,style,raise)=>({name,rect,style,raise});
+const specs=[
+{category:'house',biome:'temperate',size:'large',index:16,title:'Hazelcross Twin-Garden Hall',w:62,d:67,plan:'deep reception leading to longitudinal gallery, two staggered service wings and separated rear sleeping wings around a garden recess',roof:'hip',skin:'pack2:013',roofAsset:'pack3:023',exteriorNotches:[[0,0,12,15],[48,0,61,23],[24,47,37,66]],
+segments:[[14,16,46,16],[21,17,21,45],[40,17,40,45],[2,31,20,31],[41,34,59,34],[2,46,23,46],[38,46,59,46]],
+entry:[29,1,'arrival'],doors:[D(29,16,'arrival','gallery'),D(21,24,'gallery','kitchen'),D(40,28,'gallery','study'),D(12,31,'kitchen','dining'),D(21,39,'gallery','dining'),D(50,34,'study','workroom'),D(40,40,'gallery','workroom'),D(14,46,'dining','bedroom'),D(49,46,'workroom','guest')],
+rooms:[R('arrival',14,2,46,15),R('gallery',22,17,39,45),R('kitchen',2,17,20,30),R('dining',2,32,20,45),R('study',41,25,59,33),R('workroom',41,35,59,45),R('bedroom',2,47,22,64),R('guest',39,47,59,64)],
+windows:[[17,1,'north'],[26,1,'north'],[36,1,'north'],[43,1,'north'],[13,8,'west'],[47,10,'east'],[5,16,'north'],[1,22,'west'],[1,29,'west'],[1,39,'west'],[54,24,'north'],[60,29,'east'],[60,40,'east'],[1,54,'west'],[23,55,'east'],[38,56,'west'],[60,58,'east'],[10,65,'south'],[19,65,'south'],[45,65,'south'],[55,65,'south']],
+fixtures:[F(25,7,'arrival','pack4:059'),F(35,12,'arrival','pack4:058'),F(8,24,'kitchen','pack4:057'),F(15,30,'kitchen','pack4:064'),F(8,39,'dining','pack4:059'),F(30,23,'gallery','pack5:084','scholar-oak-stack'),F(33,39,'gallery','pack4:058'),F(50,28,'study','pack5:084','starbound-scrollcase'),F(53,40,'workroom','pack4:057'),F(8,53,'bedroom','pack5:082','wanderer-quilt'),F(18,59,'bedroom','pack4:059'),F(48,53,'guest','pack5:082','moonwatch-canopy')],
+courtyard:[26,29,32,33],roofWings:[W('arrival ridge',[13,0,47,16],'long-gable',2),W('kitchen',[0,16,21,31],'double-hill',0),W('dining',[0,32,21,46],'edge-rise',1),W('gallery',[22,17,40,46],'step-front',2),W('study',[41,24,61,34],'edge-rise',0),W('workroom',[41,35,61,46],'double-hill',1),W('west private',[0,47,23,66],'long-gable',2),W('east private',[38,47,61,66],'double-hill',1)],posts:[19,42],detail:'Twin rear garden arms and a central roof-open gallery with staggered side service rooms.'},
+{category:'house',biome:'enchanted-forest',size:'large',index:13,title:'Starbough Lantern-Crescent Residence',w:83,d:44,plan:'two separate north pavilions around a deep arrival crescent, transverse library and living halls, paired rear sleeping suites',roof:'butterfly',skin:'pack2:013',roofAsset:'pack3:023',exteriorNotches:[[31,0,49,11],[70,26,82,43],[0,31,13,43]],
+segments:[[2,12,30,12],[50,12,80,12],[25,13,25,25],[55,13,55,25],[2,26,69,26],[40,27,40,41]],
+entry:[20,1,'arrival'],doors:[D(20,12,'arrival','library'),D(25,19,'library','living'),D(55,19,'living','studio'),D(65,12,'studio','kitchen'),D(32,26,'living','bedroom'),D(60,26,'studio','guest'),D(40,35,'bedroom','guest')],
+rooms:[R('arrival',2,2,29,11),R('kitchen',51,2,80,11),R('library',2,13,24,25),R('living',26,13,54,25),R('studio',56,13,80,25),R('bedroom',15,27,39,41),R('guest',41,27,68,41)],
+windows:[[6,1,'north'],[15,1,'north'],[27,1,'north'],[30,6,'east'],[1,6,'west'],[50,6,'west'],[56,1,'north'],[66,1,'north'],[77,1,'north'],[81,6,'east'],[1,17,'west'],[1,23,'west'],[38,12,'north'],[45,12,'north'],[81,18,'east'],[76,25,'south'],[14,35,'west'],[22,42,'south'],[34,42,'south'],[49,42,'south'],[62,42,'south'],[69,34,'east']],
+fixtures:[F(10,7,'arrival','pack4:059'),F(22,8,'arrival','pack4:058'),F(63,7,'kitchen','pack4:057'),F(67,11,'kitchen','pack4:064'),F(9,18,'library','pack5:084','starbound-scrollcase'),F(17,21,'library','pack4:059'),F(32,19,'living','pack4:058'),F(51,23,'living','pack4:059'),F(65,18,'studio','pack4:057'),F(23,33,'bedroom','pack5:082','moonwatch-canopy'),F(34,38,'bedroom','pack5:084','scholar-oak-stack'),F(55,33,'guest','pack5:082','wanderer-quilt'),F(63,38,'guest','pack4:059')],
+courtyard:[40,17,46,21],roofWings:[W('west lantern',[0,0,30,12],'double-hill',2),W('east lantern',[50,0,82,12],'long-gable',1),W('library',[0,13,25,26],'edge-rise',1),W('living crescent',[26,12,55,26],'step-front',0),W('studio',[56,13,82,25],'long-gable',2),W('private west',[14,27,40,43],'double-hill',1),W('private east',[41,27,69,43],'edge-rise',2)],posts:[12,72],detail:'Twin lantern pavilions framing a north crescent, broad woodland library and deeply recessed rear wings.'}
+];
+export function getHearthsSession10Houses(){return specs.map(compileM2ArchitecturalSpec);}
+export function getHearthsSession10DoorSuccessors(){return getHearthsSession10Houses().map(buildHearthsDoorSuccessor);}

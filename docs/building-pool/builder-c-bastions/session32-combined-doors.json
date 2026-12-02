@@ -1,0 +1,108 @@
+{
+  "parent": "771f044080f59998b566f55870b614cea4744932",
+  "scope": "S28 original/S29 effective actual Pack4/5 against authenticated static open/closed door shapes and continuous body sweeps; default preview orientations not final admission",
+  "execution": "actual V8 transformed source",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session28-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session29-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session31-frostden-door.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "docs/building-pool/builder-c-bastions/session32-door-shapes.json"
+  ],
+  "total": 648725,
+  "results": [
+    {
+      "id": "r2:market-square:enchanted-forest:large:02",
+      "version": "original",
+      "pairs": 9,
+      "doorBoxes": 216,
+      "sweeps": 9,
+      "counts": {
+        "pack4Door": 134568,
+        "pack4Sweep": 5607,
+        "pack5Door": 16848,
+        "pack5Sweep": 702
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:market-square:mountain:large:01",
+      "version": "original",
+      "pairs": 6,
+      "doorBoxes": 144,
+      "sweeps": 6,
+      "counts": {
+        "pack4Door": 84816,
+        "pack4Sweep": 3534,
+        "pack5Door": 11232,
+        "pack5Sweep": 468
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:theater:enchanted-forest:large:02",
+      "version": "original",
+      "pairs": 9,
+      "doorBoxes": 216,
+      "sweeps": 9,
+      "counts": {
+        "pack4Door": 128304,
+        "pack4Sweep": 5346,
+        "pack5Door": 11232,
+        "pack5Sweep": 468
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:general-store:mountain:medium:02",
+      "version": "original",
+      "pairs": 6,
+      "doorBoxes": 144,
+      "sweeps": 6,
+      "counts": {
+        "pack4Door": 57312,
+        "pack4Sweep": 2388,
+        "pack5Door": 11232,
+        "pack5Sweep": 468
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:desert:small:02",
+      "version": "original",
+      "pairs": 8,
+      "doorBoxes": 192,
+      "sweeps": 8,
+      "counts": {
+        "pack4Door": 54720,
+        "pack4Sweep": 2280,
+        "pack5Door": 9984,
+        "pack5Sweep": 416
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "version": "S31 doorway successor",
+      "pairs": 8,
+      "doorBoxes": 192,
+      "sweeps": 8,
+      "counts": {
+        "pack4Door": 92544,
+        "pack4Sweep": 3856,
+        "pack5Door": 9984,
+        "pack5Sweep": 416
+      },
+      "conflicts": []
+    }
+  ]
+}

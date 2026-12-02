@@ -1,0 +1,124 @@
+{
+  "parent": "6c9f233465821f242e622a14260313e3909d7af9",
+  "original": "r2:pet-shop:snow:medium:04",
+  "scope": "same-ID targeted doorway successor, no quota delta; original failure retained; unaffected pair geometry excluded from rerun; full source reachability checked",
+  "execution": "actual V8 source transform; native ESM not executed",
+  "assertions": 5623,
+  "stats": {
+    "id": "r2:pet-shop:snow:medium:04",
+    "cells": 8870,
+    "foundations": 1840,
+    "walk": 1453,
+    "rooms": 5,
+    "windows": 38,
+    "doors": 16
+  },
+  "removed": [
+    {
+      "x": 35,
+      "y": 2,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 36,
+      "y": 2,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 35,
+      "y": 3,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 36,
+      "y": 3,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 35,
+      "y": 4,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 36,
+      "y": 4,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    }
+  ],
+  "added": [
+    {
+      "x": 33,
+      "y": 2,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 34,
+      "y": 2,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 33,
+      "y": 3,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 34,
+      "y": 3,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 33,
+      "y": 4,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    },
+    {
+      "x": 34,
+      "y": 4,
+      "z": 31,
+      "kind": "wall",
+      "material": "pack2:013",
+      "role": "interior partition"
+    }
+  ],
+  "changed": [],
+  "affectedPair": {
+    "id": "35,2,31|36,2,31",
+    "gap": 0.12000000000000455,
+    "panels": 4
+  },
+  "priorUnaffectedInteriorPairs": 6,
+  "combinedPhysicalSweepPending": true
+}

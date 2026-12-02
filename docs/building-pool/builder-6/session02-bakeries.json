@@ -1,0 +1,79 @@
+{
+  "parent": "bba714ec3ec6bfa88c798ca51eabbd0178393977",
+  "reservation": 7326675433,
+  "execution": "actual authenticated transformed V8; source geometry, protected schema and five focused original D4 pairs; no native ESM",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "tests/builder-c-bastions-session47-commerce.test.mjs": "b112169a6e40891adc93be326a6b1d6f8a98782a",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/builder-c-bastions/session47-commerce.mjs": "96f766d8658423afc2009050da6324206ab30765",
+    "protectedSchema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "protectedCatalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "vacancyShortlist": "433930fe20dffcdb327a748eb8492aae622d8ff6"
+  },
+  "results": [
+    {
+      "id": "r2:bakery:temperate:medium:02",
+      "cells": 7389,
+      "foundations": 1538,
+      "walk": 1222,
+      "rooms": 4,
+      "windows": 37,
+      "doors": 12,
+      "schema": {
+        "valid": true,
+        "voxels": 7389,
+        "uniqueCells": 7389,
+        "rooms": 4
+      },
+      "assertions": 4684,
+      "slot": "reserved-not-authored"
+    },
+    {
+      "id": "r2:bakery:snow:small:05",
+      "cells": 4271,
+      "foundations": 850,
+      "walk": 625,
+      "rooms": 4,
+      "windows": 24,
+      "doors": 10,
+      "schema": {
+        "valid": true,
+        "voxels": 4271,
+        "uniqueCells": 4271,
+        "rooms": 4
+      },
+      "assertions": 2614,
+      "slot": "reserved-not-authored"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:bakery:temperate:medium:02",
+      "b": "r2:bakery:snow:small:05",
+      "score": 0.35078776645041704
+    },
+    {
+      "a": "r2:bakery:temperate:medium:02",
+      "b": "r2:pet-shop:enchanted-forest:large:02",
+      "score": 0.253690178252209
+    },
+    {
+      "a": "r2:bakery:temperate:medium:02",
+      "b": "r2:magic-shop:mountain:large:01",
+      "score": 0.18875751918689068
+    },
+    {
+      "a": "r2:bakery:snow:small:05",
+      "b": "r2:pet-shop:enchanted-forest:large:02",
+      "score": 0.1314219335762184
+    },
+    {
+      "a": "r2:bakery:snow:small:05",
+      "b": "r2:magic-shop:mountain:large:01",
+      "score": 0.14177769829205045
+    }
+  ],
+  "count": 7303,
+  "pending": "actual five packs including pack5:090 oven, paired doors, combined fixture/solid, bearing, full protected and staged D4, terrain, native, visual, browser and PWA"
+}

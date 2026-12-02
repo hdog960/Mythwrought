@@ -1,0 +1,246 @@
+{
+  "scope": "Correct classifier false positive: 'stable-seat' contains substring 'table'; suffix-token classification confirms carved bench. No geometry changed or repeated physical checks. Exploratory translated D4 Jaccard comparisons versus four retained original EN50/51 blueprints plus mutual; not protected historical predicate or full cohort acceptance.",
+  "auth": {
+    "originals": "801d8d996124bdb262ccd7f9e95c84a03e25211c",
+    "en50": "89f44943e09d01fb89569d8c3ef1ec33262d5d5f",
+    "en51": "a9fc448af970ff16a118bc58e8604e7837d17c16",
+    "furnishings": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "physical": "886684af242b47a2e5e9fff870ff566df4c0f23a"
+  },
+  "semantic": [
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        16,
+        1,
+        5
+      ],
+      "label": "arrival-bench",
+      "actual": "carved-bench",
+      "expected": "carved-bench"
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        8,
+        1,
+        10
+      ],
+      "label": "record-store",
+      "actual": "ironbound-crate",
+      "expected": null
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        11,
+        1,
+        21
+      ],
+      "label": "chart-table",
+      "actual": "traveler-table",
+      "expected": "traveler-table"
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        29,
+        1,
+        15
+      ],
+      "label": "dispatch-desk",
+      "actual": "traveler-table",
+      "expected": "traveler-table"
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        33,
+        1,
+        23
+      ],
+      "label": "dispatch-crate",
+      "actual": "ironbound-crate",
+      "expected": null
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        13,
+        1,
+        30
+      ],
+      "label": "rescue-gear",
+      "actual": "ironbound-crate",
+      "expected": null
+    },
+    {
+      "id": "r1:harbor-office:desert:small:003",
+      "at": [
+        25,
+        1,
+        34
+      ],
+      "label": "cargo-log-table",
+      "actual": "traveler-table",
+      "expected": "traveler-table"
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        23,
+        1,
+        6
+      ],
+      "label": "arrival-bench",
+      "actual": "carved-bench",
+      "expected": "carved-bench"
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        17,
+        1,
+        15
+      ],
+      "label": "grooming-gear",
+      "actual": "ironbound-crate",
+      "expected": null
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        6,
+        1,
+        18
+      ],
+      "label": "west-feed-store",
+      "actual": "ironbound-crate",
+      "expected": null
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        13,
+        1,
+        10
+      ],
+      "label": "west-prep-table",
+      "actual": "traveler-table",
+      "expected": "traveler-table"
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        24,
+        1,
+        33
+      ],
+      "label": "grooming-table",
+      "actual": "traveler-table",
+      "expected": "traveler-table"
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        36,
+        1,
+        26
+      ],
+      "label": "east-feed-store",
+      "actual": "ironbound-crate",
+      "expected": null
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        32,
+        1,
+        33
+      ],
+      "label": "stable-seat",
+      "actual": "carved-bench",
+      "expected": "carved-bench"
+    },
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        9,
+        1,
+        37
+      ],
+      "label": "tack-store",
+      "actual": "ironbound-crate",
+      "expected": null
+    }
+  ],
+  "physicalIssueResolution": [
+    {
+      "id": "r1:stable:desert:small:003",
+      "at": [
+        32,
+        1,
+        33
+      ],
+      "label": "stable-seat",
+      "originalIssue": "table 32,1,33",
+      "result": "false-positive substring match; actual carved-bench; no product defect"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r1:harbor-office:desert:small:003",
+      "b": "r1:bathhouse:desert:medium:002",
+      "floor": 0.34461152882205515,
+      "volume": 0.31998488855307894
+    },
+    {
+      "a": "r1:harbor-office:desert:small:003",
+      "b": "r1:harbor-office:mountain:medium:003",
+      "floor": 0.2745969983324069,
+      "volume": 0.26128733503125723
+    },
+    {
+      "a": "r1:harbor-office:desert:small:003",
+      "b": "r1:greenhouse:temperate:small:004",
+      "floor": 0.5213270142180095,
+      "volume": 0.46529873264936633
+    },
+    {
+      "a": "r1:harbor-office:desert:small:003",
+      "b": "r1:fishing-lodge:desert:small:003",
+      "floor": 0.6129837702871411,
+      "volume": 0.5600624024960998
+    },
+    {
+      "a": "r1:harbor-office:desert:small:003",
+      "b": "r1:stable:desert:small:003",
+      "floor": 0.5486284289276808,
+      "volume": 0.4526670883407126
+    },
+    {
+      "a": "r1:stable:desert:small:003",
+      "b": "r1:bathhouse:desert:medium:002",
+      "floor": 0.3563501849568434,
+      "volume": 0.3451415741549208
+    },
+    {
+      "a": "r1:stable:desert:small:003",
+      "b": "r1:harbor-office:mountain:medium:003",
+      "floor": 0.31779898933183603,
+      "volume": 0.3125073262220138
+    },
+    {
+      "a": "r1:stable:desert:small:003",
+      "b": "r1:greenhouse:temperate:small:004",
+      "floor": 0.5558139534883721,
+      "volume": 0.4435775451950523
+    },
+    {
+      "a": "r1:stable:desert:small:003",
+      "b": "r1:fishing-lodge:desert:small:003",
+      "floor": 0.5705950991831972,
+      "volume": 0.47993514389947306
+    }
+  ]
+}

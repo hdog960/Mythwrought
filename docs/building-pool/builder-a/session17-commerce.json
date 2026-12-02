@@ -1,0 +1,68 @@
+{
+  "reservation": 7267725635,
+  "sourceBase": "8d3f5574897ba32a4acf6370efb5e588af6f3bd4",
+  "metrics": [
+    {
+      "id": "r2:butcher:desert:medium:03",
+      "cells": 5770,
+      "walkable": 834,
+      "rooms": 5,
+      "windows": 27,
+      "doors": 14,
+      "foundation": 1141,
+      "piers": 12
+    },
+    {
+      "id": "r2:bookshop:snow:large:01",
+      "cells": 9912,
+      "walkable": 1595,
+      "rooms": 6,
+      "windows": 36,
+      "doors": 20,
+      "foundation": 2040,
+      "piers": 14
+    }
+  ],
+  "isolatedAssertions": 28066,
+  "originalSchema": 2,
+  "comparisons": [
+    {
+      "a": "r2:butcher:desert:medium:03",
+      "b": "r2:market-square:mountain:medium:04",
+      "max": 0.3784145389675549
+    },
+    {
+      "a": "r2:butcher:desert:medium:03",
+      "b": "r2:jeweler:enchanted-forest:medium:01",
+      "max": 0.3610291514221645
+    },
+    {
+      "a": "r2:bookshop:snow:large:01",
+      "b": "r2:market-square:mountain:medium:04",
+      "max": 0.2907640572456401
+    },
+    {
+      "a": "r2:bookshop:snow:large:01",
+      "b": "r2:jeweler:enchanted-forest:medium:01",
+      "max": 0.2684308489115481
+    },
+    {
+      "a": "r2:bookshop:snow:large:01",
+      "b": "r2:butcher:desert:medium:03",
+      "max": 0.29154999176412455
+    }
+  ],
+  "rejectedInitialWindows": [
+    {
+      "title": "Frostleaf Crescent Scriptorium",
+      "x": 36,
+      "z": 49
+    },
+    {
+      "title": "Frostleaf Crescent Scriptorium",
+      "x": 48,
+      "z": 9
+    }
+  ],
+  "limitations": "Transformed V8 source checks only. Native, physical and historical remainder pending."
+}

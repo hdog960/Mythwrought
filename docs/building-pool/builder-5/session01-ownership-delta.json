@@ -1,0 +1,44 @@
+{
+  "parent": "5ce6cded7de72fff8d0794648cfe1a1a84286bae",
+  "baseLedgerBlob": "a222fd485024cb12142cc3f3eb321dd0d8c6fbb6",
+  "updates": [
+    {
+      "lane": "roadmap-2b",
+      "category": "market-square",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "canonicalId": "r2:market-square:mountain:large:01",
+      "classification": "provisional-same-ID-bearing-successor",
+      "source": {
+        "path": "src/building-pool/builder-c-bastions/session28-commerce.mjs",
+        "blob": "c8b8aeee7eb3b11bb189f8fec2b3f9266f2bf081"
+      },
+      "previousEffective": {
+        "path": "src/building-pool/builder-c-bastions/session47-early-orientation-successor.mjs",
+        "blob": "8ccf074744c4151cb7dcdeee592b2a1005b599e2"
+      },
+      "effective": {
+        "path": "src/building-pool/builder-5/session01-granitewind-bearing.mjs",
+        "commit": "5ce6cded7de72fff8d0794648cfe1a1a84286bae"
+      },
+      "evidence": {
+        "path": "docs/building-pool/builder-5/session01-granitewind-bearing.json",
+        "blob": "96373fe585826e4494b451821d307dddf22ae389"
+      },
+      "remaining": [
+        "independent exact historical/effective sibling D4",
+        "native producer and body traversal",
+        "load, terrain, visual, PWA"
+      ]
+    }
+  ],
+  "counts": {
+    "unreconciled": 348,
+    "protected-catalog-authored-identity": 22,
+    "provisional-new-original": 2,
+    "preliminary-vacancy": 4,
+    "master-published-original": 7,
+    "provisional-same-ID-bearing-successor": 1
+  }
+}

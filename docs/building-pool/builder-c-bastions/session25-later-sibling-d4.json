@@ -1,0 +1,49 @@
+{
+  "sourceParent": "69ec2a52598fcbfb235e51de1e8a334b473b2b19",
+  "execution": "Actual fetched source modules transformed in isolated V8; native Node test authored, not run.",
+  "threshold": 0.85,
+  "scope": "S24 only; 16 S23 recomparisons excluded because S23 checkpoint already reported later sibling evidence. No credit for redundant comparisons.",
+  "blobs": {
+    "session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "session18-commerce.mjs": "eae3e705dd51663e2497eb9e6578f0df9899d425",
+    "session20-commerce.mjs": "7cff6702457c785ba2c27d4ec99059d082d026c8",
+    "session21-commerce.mjs": "b1cfedc8c8a70072e61da3fbf1dbbea41e75f099",
+    "session22-commerce.mjs": "c4fb20476db8e7d91c878cf273957fbf5cbf5777",
+    "session24-commerce.mjs": "015e166a4256df218df0a495559bed241b547a7c",
+    "session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187"
+  },
+  "siblings": [
+    "r2:butcher:mountain:small:03",
+    "r2:jeweler:enchanted-forest:medium:03",
+    "r2:jeweler:temperate:small:03",
+    "r2:tailor:desert:medium:01",
+    "r2:jeweler:mountain:small:03",
+    "r2:butcher:enchanted-forest:small:04",
+    "r2:jeweler:enchanted-forest:small:04",
+    "r2:tailor:snow:large:03"
+  ],
+  "scoresRounded6": {
+    "r2:jeweler:snow:large:03": [
+      0.141716,
+      0.337621,
+      0.141116,
+      0.238513,
+      0.156588,
+      0.161466,
+      0.17628,
+      0.361839
+    ],
+    "r2:bookshop:mountain:small:03": [
+      0.558335,
+      0.299423,
+      0.417533,
+      0.343606,
+      0.424761,
+      0.47561,
+      0.530471,
+      0.185653
+    ]
+  },
+  "maximum": 0.5583345813988319,
+  "passes": 16
+}

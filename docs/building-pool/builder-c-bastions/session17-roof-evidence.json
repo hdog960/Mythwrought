@@ -1,0 +1,146 @@
+{
+  "sourceHead": "8c380416549516d0eab3a1f6be7789ebba3d627e",
+  "execution": "isolated transformed V8 source and protected schema",
+  "checks": 21301,
+  "results": [
+    {
+      "id": "r2:jeweler:desert:large:04",
+      "cells": 16151,
+      "originalId": "r2:jeweler:desert:large:04",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 11,
+          "z": 52,
+          "previousDistance": 8
+        },
+        {
+          "x": 15,
+          "z": 48,
+          "previousDistance": 8
+        },
+        {
+          "x": 38,
+          "z": 11,
+          "previousDistance": 8
+        },
+        {
+          "x": 69,
+          "z": 47,
+          "previousDistance": 8
+        },
+        {
+          "x": 18,
+          "z": 44,
+          "previousDistance": 7
+        },
+        {
+          "x": 22,
+          "z": 11,
+          "previousDistance": 7
+        },
+        {
+          "x": 48,
+          "z": 11,
+          "previousDistance": 7
+        },
+        {
+          "x": 19,
+          "z": 32,
+          "previousDistance": 6
+        }
+      ],
+      "addedCells": 32,
+      "priorReachable": 2838,
+      "remainingReachable": 2830,
+      "before": {
+        "positions": 3437,
+        "over5": 192,
+        "max": 8
+      },
+      "after": {
+        "positions": 3437,
+        "over5": 28,
+        "max": 6
+      },
+      "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    },
+    {
+      "id": "r2:tailor:enchanted-forest:small:04",
+      "cells": 5186,
+      "originalId": "r2:tailor:enchanted-forest:small:04",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 35,
+          "z": 35,
+          "previousDistance": 6
+        }
+      ],
+      "addedCells": 4,
+      "priorReachable": 779,
+      "remainingReachable": 778,
+      "before": {
+        "positions": 1040,
+        "over5": 2,
+        "max": 6
+      },
+      "after": {
+        "positions": 1040,
+        "over5": 0,
+        "max": 5
+      },
+      "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false
+    }
+  ],
+  "winterTrial": {
+    "originalId": "r2:market-square:snow:large:03",
+    "quotaDelta": 0,
+    "piers": [
+      {
+        "x": 59,
+        "z": 13,
+        "previousDistance": 6
+      },
+      {
+        "x": 59,
+        "z": 48,
+        "previousDistance": 6
+      },
+      {
+        "x": 67,
+        "z": 48,
+        "previousDistance": 6
+      },
+      {
+        "x": 77,
+        "z": 43,
+        "previousDistance": 6
+      }
+    ],
+    "addedCells": 16,
+    "priorReachable": 2782,
+    "remainingReachable": 2778,
+    "before": {
+      "positions": 3369,
+      "over5": 12,
+      "max": 6
+    },
+    "after": {
+      "positions": 3369,
+      "over5": 0,
+      "max": 5
+    },
+    "materialEvidence": "actual full-cube oak59 and masonry10; source-space direct face contacts",
+    "structuralStrengthQualified": false,
+    "terrainContactQualified": false,
+    "visualQualified": false
+  },
+  "limitations": "Wintergate trial not yet applied; actual producer fixture/door clearance and changed-version D4 pending on new successors; no load or visual acceptance"
+}

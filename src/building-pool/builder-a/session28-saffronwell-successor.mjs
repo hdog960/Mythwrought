@@ -1,0 +1,4 @@
+import {getBuilderASession26} from './session26-commerce.mjs';
+const POSTS=[{"x":11,"z":7,"roofElevation":6}];
+export function getSaffronwellOriginal(){return getBuilderASession26().find(v=>v.category==='potion-shop');}
+export function getSaffronwellSuccessor(){const bp=getSaffronwellOriginal(),fixed=new Map(bp.voxels.map(v=>[[v.x,v.y,v.z].join(','),v]));for(const p of POSTS)for(let y=2;y<=5;y++){const k=[p.x,y,p.z].join(',');if(fixed.has(k))throw Error('occupied alternate pier');fixed.set(k,{x:p.x,y,z:p.z,kind:'wall',material:'pack2:013',role:'supplemental full-height bearing pier'});}return {...bp,voxels:[...fixed.values()].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x),sourceSupportAudits:[...bp.sourceSupportAudits,...POSTS],structuralSupportSuccessor:{sameId:bp.id,quotaDelta:0,designTargetDistance:5,physicalLoadCapacityQualified:false,priorEffectiveCells:bp.voxels.length,alternatePosts:POSTS}};}

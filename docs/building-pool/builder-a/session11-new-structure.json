@@ -1,0 +1,199 @@
+{
+  "candidateHead": "83b125676a17b43346c1c552076112d0a730ec5a",
+  "producerBlobs": [
+    [
+      "src/block-packs/pack-2/definitions.mjs",
+      "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    ],
+    [
+      "src/block-packs/pack-2/joinery.mjs",
+      "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958"
+    ],
+    [
+      "src/block-packs/pack-2/ground.mjs",
+      "6736c73b795e35add7ba66d2283c916b552d6b84"
+    ],
+    [
+      "src/block-packs/pack-2/infrastructure.mjs",
+      "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+    ],
+    [
+      "src/block-packs/pack-2/water.mjs",
+      "180510e7b603e5daf104963b115895819fd23d39"
+    ],
+    [
+      "src/pack2-integration.mjs",
+      "cb8858688917a409dc1d52acf3730cf63567d48b"
+    ],
+    [
+      "src/builder-assets/pack2.mjs",
+      "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7"
+    ],
+    [
+      "src/block-packs/pack-1/core-masonry.mjs",
+      "d790c7189b139383deb4c218740895c17080d683"
+    ]
+  ],
+  "count": 31819,
+  "diagnostics": 28,
+  "results": [
+    {
+      "deck": {
+        "id": "r2:market-square:mountain:large:03",
+        "oakCells": 7411,
+        "actualBoxes": 7411,
+        "floorContacts": 2628,
+        "wallContacts": 2102,
+        "deckWallContacts": 564,
+        "deckSpanCells": 2064,
+        "windowOrDoorLintelSpan": 53
+      },
+      "span": {
+        "id": "r2:market-square:mountain:large:03",
+        "deckConnected": 2628,
+        "verticalContactCount": 564,
+        "maxCardinalDistance": 10,
+        "histogram": {
+          "0": 564,
+          "1": 620,
+          "2": 571,
+          "3": 383,
+          "4": 226,
+          "5": 133,
+          "6": 68,
+          "7": 29,
+          "8": 19,
+          "9": 12,
+          "10": 3
+        },
+        "doors": [
+          {
+            "at": [
+              4,
+              2,
+              16
+            ],
+            "yaw": 3,
+            "closedBlocksProbe": true,
+            "openClearsProbe": false,
+            "probe": [
+              0,
+              0,
+              0.25,
+              1,
+              1.8,
+              0.75
+            ],
+            "closedBoxes": 6,
+            "openBoxes": 6,
+            "proposedTwoPanelOnly": true
+          },
+          {
+            "at": [
+              4,
+              2,
+              17
+            ],
+            "yaw": 3,
+            "closedBlocksProbe": true,
+            "openClearsProbe": false,
+            "probe": [
+              0,
+              0,
+              0.25,
+              1,
+              1.8,
+              0.75
+            ],
+            "closedBoxes": 6,
+            "openBoxes": 6,
+            "proposedTwoPanelOnly": true
+          }
+        ],
+        "openProbeFailures": 2
+      }
+    },
+    {
+      "deck": {
+        "id": "r2:tailor:temperate:large:03",
+        "oakCells": 7973,
+        "actualBoxes": 7973,
+        "floorContacts": 2848,
+        "wallContacts": 2222,
+        "deckWallContacts": 595,
+        "deckSpanCells": 2253,
+        "windowOrDoorLintelSpan": 55
+      },
+      "span": {
+        "id": "r2:tailor:temperate:large:03",
+        "deckConnected": 2848,
+        "verticalContactCount": 595,
+        "maxCardinalDistance": 10,
+        "histogram": {
+          "0": 595,
+          "1": 658,
+          "2": 606,
+          "3": 404,
+          "4": 248,
+          "5": 156,
+          "6": 88,
+          "7": 46,
+          "8": 27,
+          "9": 15,
+          "10": 5
+        },
+        "doors": [
+          {
+            "at": [
+              4,
+              2,
+              31
+            ],
+            "yaw": 3,
+            "closedBlocksProbe": true,
+            "openClearsProbe": false,
+            "probe": [
+              0,
+              0,
+              0.25,
+              1,
+              1.8,
+              0.75
+            ],
+            "closedBoxes": 6,
+            "openBoxes": 6,
+            "proposedTwoPanelOnly": true
+          },
+          {
+            "at": [
+              4,
+              2,
+              32
+            ],
+            "yaw": 3,
+            "closedBlocksProbe": true,
+            "openClearsProbe": false,
+            "probe": [
+              0,
+              0,
+              0.25,
+              1,
+              1.8,
+              0.75
+            ],
+            "closedBoxes": 6,
+            "openBoxes": 6,
+            "proposedTwoPanelOnly": true
+          }
+        ],
+        "openProbeFailures": 2
+      }
+    }
+  ],
+  "limitations": "Distances to nearest direct bearing cell are geometric diagnostics, not structural span load limits. Door probe is hypothetical two-panel static central clearance, not actual player dimensions, swept opening, synchronized state or live installation. No full integrated assembly.",
+  "historicalD4": {
+    "pairs": 439,
+    "passed": 439,
+    "max": 0.5200673589671625
+  }
+}

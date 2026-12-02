@@ -1,0 +1,155 @@
+{
+  "scope": "Actual exact frozen strict M2P role predicate on changed support-cell volumes only; S09 unchanged foundation results reused, fractional guard sidecars excluded from voxel predicate, full historical cohort remains incomplete.",
+  "target": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+  "reinforcement": "8752a47ea52dc6924aa822071d792d2be05ce319",
+  "auth": [
+    "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+    "6ebc092017614ad9b9b4e374db1584362394988d",
+    "c90a41ad5d5deb5b0954b073963290da7d018c07",
+    "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  ],
+  "sources": [
+    {
+      "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "getter": "getM2LRegional1BPlans",
+      "ids": [
+        "r1:lighthouse:mountain:large:002"
+      ]
+    },
+    {
+      "blob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "getter": "getM2NRegional1BPlans",
+      "ids": [
+        "r1:lighthouse:desert:medium:002"
+      ]
+    },
+    {
+      "blob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "getter": "getM2PRegional1BPlans",
+      "ids": [
+        "r1:lighthouse:temperate:large:002"
+      ]
+    },
+    {
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "getter": "getRoadmapBWave4B1",
+      "ids": [
+        "r1:lighthouse:snow:medium:004"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:mountain:large:002",
+      "scores": [
+        0.06678547182620502,
+        0.05443717497064251,
+        0.0679636394528927,
+        0.05346518059163664,
+        0.06932630146308268,
+        0.05426031533042603,
+        0.05754185244384622,
+        0.05700832422433364
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:desert:medium:002",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:temperate:large:002",
+      "scores": [
+        0.04432173218048391,
+        0.04912408759124087,
+        0.045613269314709735,
+        0.0493538731109002,
+        0.04310907903331156,
+        0.05513140508001762,
+        0.04530909090909091,
+        0.04576542491268917
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:snow:medium:004",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:mountain:large:002",
+      "scores": [
+        0.05516033709094889,
+        0.05701129262142309,
+        0.04407623998267273,
+        0.04622897449810092,
+        0.049189248013929696,
+        0.05056118557262722,
+        0.04622897449810092,
+        0.04850462207721588
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:desert:medium:002",
+      "scores": [
+        0.05413533834586466,
+        0.06002093753634989,
+        0.06063780260707635,
+        0.051338255652976464,
+        0.05316075349589738,
+        0.050732157269687536,
+        0.05462330748755931,
+        0.05682477096138235
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:temperate:large:002",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    },
+    {
+      "target": "r1:lighthouse:enchanted-forest:medium:004",
+      "prior": "r1:lighthouse:snow:medium:004",
+      "scores": [
+        0.06289964765757536,
+        0.06651826633494828,
+        0.06289964765757536,
+        0.06401045068582625,
+        0.062345115429763925,
+        0.06568101530812508,
+        0.061514401146878665,
+        0.062345115429763925
+      ],
+      "exclusions": 0,
+      "pass": true
+    },
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:enchanted-forest:medium:004",
+      "scores": [],
+      "exclusions": 8,
+      "pass": null
+    }
+  ]
+}

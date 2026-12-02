@@ -1,0 +1,167 @@
+{
+  "parent": "7c42cc3360b4268b89981da7afd4cdb602249e63",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "S44 two rotated S43 originals actual bounded bearing reinforcement with fixture/door/sweep clearance and route access; independent protected schema and frozen parity",
+  "execution": "authenticated source transformed V8; native ESM not executed; successful computed result persisted after per-call limit interrupted commit",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session44-orientation-successor.mjs": "5ce88bb75ddf8a4328eda758520de2cc1a14a621",
+    "src/building-pool/builder-c-bastions/session43-commerce.mjs": "0eb43197d3c10a72bacca4ea3f352e1814c03135",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session43-roof-support.mjs": "006e1bbd7b99dccbc661c3adfc53272f44b2a83c",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "docs/building-pool/builder-c-bastions/session44-s43-door-shapes.json": "9081cfc36e16935bbc1639d788c186e5c30eb1c7",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d"
+  },
+  "results": [
+    {
+      "id": "r2:general-store:mountain:small:03",
+      "predecessor": "S44 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 15,
+          "z": 12,
+          "previousDistance": 7,
+          "residualBefore": 18,
+          "residualAfter": 7,
+          "alternate": false
+        },
+        {
+          "x": 36,
+          "z": 13,
+          "previousDistance": 6,
+          "residualBefore": 7,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 37,
+          "z": 18,
+          "previousDistance": 6,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 12,
+      "priorReachable": 602,
+      "remainingReachable": 599,
+      "before": {
+        "positions": 822,
+        "over5": 18,
+        "max": 7,
+        "anchors": 189
+      },
+      "after": {
+        "positions": 822,
+        "over5": 0,
+        "max": 5,
+        "anchors": 192
+      },
+      "counts": {
+        "fixture": 918,
+        "door": 360,
+        "sweep": 15
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 4163,
+        "uniqueCells": 4163,
+        "rooms": 3
+      },
+      "predecessorPreserved": true
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:small:04",
+      "predecessor": "S44 orientation successor",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 23,
+          "z": 21,
+          "previousDistance": 6,
+          "residualBefore": 16,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 42,
+          "z": 27,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 2,
+          "alternate": false
+        },
+        {
+          "x": 43,
+          "z": 22,
+          "previousDistance": 6,
+          "residualBefore": 2,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 24,
+          "z": 14,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 16,
+      "priorReachable": 886,
+      "remainingReachable": 882,
+      "before": {
+        "positions": 1192,
+        "over5": 16,
+        "max": 6,
+        "anchors": 263
+      },
+      "after": {
+        "positions": 1192,
+        "over5": 0,
+        "max": 5,
+        "anchors": 267
+      },
+      "counts": {
+        "fixture": 1644,
+        "door": 576,
+        "sweep": 24
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "protectedSchema": {
+        "valid": true,
+        "voxels": 5984,
+        "uniqueCells": 5984,
+        "rooms": 4
+      },
+      "predecessorPreserved": true
+    }
+  ],
+  "total": 3537
+}

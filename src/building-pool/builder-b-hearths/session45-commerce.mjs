@@ -1,0 +1,675 @@
+// HB3 S45 original isolated coordinate architecture. No shared catalog or registry changes.
+export const SPECS=[
+  {
+    "category": "general-store",
+    "biome": "temperate",
+    "size": "small",
+    "variation": 2,
+    "title": "Willowstep Orchard Mercantile",
+    "w": 44,
+    "d": 43,
+    "wall": "pack1:005",
+    "roof": "pack3:026",
+    "rooms": [
+      [
+        "sales-floor",
+        15,
+        3,
+        29,
+        18
+      ],
+      [
+        "service-counter",
+        3,
+        10,
+        15,
+        23
+      ],
+      [
+        "display-shelves",
+        29,
+        14,
+        40,
+        29
+      ],
+      [
+        "storage",
+        17,
+        18,
+        29,
+        37
+      ]
+    ],
+    "doors": [
+      [
+        "exterior",
+        "sales-floor",
+        21,
+        3,
+        22,
+        3,
+        "north"
+      ],
+      [
+        "sales-floor",
+        "service-counter",
+        15,
+        14,
+        15,
+        15,
+        "west"
+      ],
+      [
+        "sales-floor",
+        "display-shelves",
+        29,
+        16,
+        29,
+        17,
+        "east"
+      ],
+      [
+        "sales-floor",
+        "storage",
+        23,
+        18,
+        24,
+        18,
+        "south"
+      ]
+    ],
+    "windows": [
+      [
+        17,
+        3,
+        "north"
+      ],
+      [
+        27,
+        3,
+        "north"
+      ],
+      [
+        3,
+        14,
+        "west"
+      ],
+      [
+        3,
+        19,
+        "west"
+      ],
+      [
+        40,
+        19,
+        "east"
+      ],
+      [
+        40,
+        24,
+        "east"
+      ],
+      [
+        19,
+        37,
+        "south"
+      ],
+      [
+        26,
+        37,
+        "south"
+      ]
+    ],
+    "fixtures": [
+      [
+        22,
+        10,
+        "pack5:086",
+        "ledger-service",
+        "service-counter"
+      ],
+      [
+        9,
+        16,
+        "pack4:057",
+        null,
+        "stock"
+      ],
+      [
+        35,
+        22,
+        "pack5:087",
+        "curio-arcade",
+        "display-shelves"
+      ],
+      [
+        23,
+        30,
+        "pack4:057",
+        null,
+        "storage"
+      ]
+    ],
+    "decor": [
+      25,
+      12
+    ],
+    "posts": [
+      [
+        18,
+        7
+      ],
+      [
+        26,
+        7
+      ],
+      [
+        18,
+        16
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        32,
+        18
+      ],
+      [
+        37,
+        25
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        26,
+        27
+      ],
+      [
+        20,
+        34
+      ],
+      [
+        26,
+        34
+      ]
+    ]
+  },
+  {
+    "category": "general-store",
+    "biome": "snow",
+    "size": "small",
+    "variation": 4,
+    "title": "Frostwick Bent-Gallery Provisioner",
+    "w": 46,
+    "d": 44,
+    "wall": "pack1:004",
+    "roof": "pack3:025",
+    "rooms": [
+      [
+        "sales-floor",
+        5,
+        4,
+        23,
+        16
+      ],
+      [
+        "service-counter",
+        23,
+        8,
+        37,
+        21
+      ],
+      [
+        "display-shelves",
+        12,
+        16,
+        23,
+        34
+      ],
+      [
+        "storage",
+        23,
+        24,
+        42,
+        36
+      ]
+    ],
+    "doors": [
+      [
+        "exterior",
+        "sales-floor",
+        12,
+        4,
+        13,
+        4,
+        "north"
+      ],
+      [
+        "sales-floor",
+        "service-counter",
+        23,
+        11,
+        23,
+        12,
+        "east"
+      ],
+      [
+        "sales-floor",
+        "display-shelves",
+        17,
+        16,
+        18,
+        16,
+        "south"
+      ],
+      [
+        "display-shelves",
+        "storage",
+        23,
+        28,
+        23,
+        29,
+        "east"
+      ]
+    ],
+    "windows": [
+      [
+        7,
+        4,
+        "north"
+      ],
+      [
+        19,
+        4,
+        "north"
+      ],
+      [
+        5,
+        9,
+        "west"
+      ],
+      [
+        37,
+        13,
+        "east"
+      ],
+      [
+        37,
+        18,
+        "east"
+      ],
+      [
+        12,
+        22,
+        "west"
+      ],
+      [
+        15,
+        34,
+        "south"
+      ],
+      [
+        42,
+        28,
+        "east"
+      ],
+      [
+        32,
+        36,
+        "south"
+      ]
+    ],
+    "fixtures": [
+      [
+        12,
+        10,
+        "pack5:087",
+        "stepped-market-tray",
+        "sales-floor"
+      ],
+      [
+        30,
+        14,
+        "pack5:086",
+        "ledger-service",
+        "service-counter"
+      ],
+      [
+        18,
+        25,
+        "pack5:087",
+        "curio-arcade",
+        "display-shelves"
+      ],
+      [
+        33,
+        31,
+        "pack4:057",
+        null,
+        "storage"
+      ]
+    ],
+    "decor": [
+      19,
+      11
+    ],
+    "posts": [
+      [
+        8,
+        7
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        26,
+        11
+      ],
+      [
+        34,
+        18
+      ],
+      [
+        15,
+        20
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        26,
+        27
+      ],
+      [
+        39,
+        27
+      ],
+      [
+        29,
+        33
+      ],
+      [
+        39,
+        33
+      ]
+    ]
+  },
+  {
+    "category": "pet-shop",
+    "biome": "temperate",
+    "size": "small",
+    "variation": 2,
+    "title": "Mossfin Three-Pen Supply Court",
+    "w": 48,
+    "d": 45,
+    "wall": "pack1:003",
+    "roof": "pack3:023",
+    "rooms": [
+      [
+        "sales-floor",
+        17,
+        3,
+        31,
+        15
+      ],
+      [
+        "service-counter",
+        7,
+        15,
+        24,
+        25
+      ],
+      [
+        "empty-animal-display",
+        24,
+        15,
+        42,
+        31
+      ],
+      [
+        "storage",
+        9,
+        25,
+        24,
+        40
+      ]
+    ],
+    "doors": [
+      [
+        "exterior",
+        "sales-floor",
+        23,
+        3,
+        24,
+        3,
+        "north"
+      ],
+      [
+        "sales-floor",
+        "service-counter",
+        19,
+        15,
+        20,
+        15,
+        "south"
+      ],
+      [
+        "sales-floor",
+        "empty-animal-display",
+        27,
+        15,
+        28,
+        15,
+        "south"
+      ],
+      [
+        "service-counter",
+        "empty-animal-display",
+        24,
+        20,
+        24,
+        21,
+        "east"
+      ],
+      [
+        "service-counter",
+        "storage",
+        16,
+        25,
+        17,
+        25,
+        "south"
+      ]
+    ],
+    "windows": [
+      [
+        19,
+        3,
+        "north"
+      ],
+      [
+        29,
+        3,
+        "north"
+      ],
+      [
+        17,
+        7,
+        "west"
+      ],
+      [
+        31,
+        9,
+        "east"
+      ],
+      [
+        7,
+        19,
+        "west"
+      ],
+      [
+        42,
+        19,
+        "east"
+      ],
+      [
+        42,
+        27,
+        "east"
+      ],
+      [
+        30,
+        31,
+        "south"
+      ],
+      [
+        9,
+        30,
+        "west"
+      ],
+      [
+        14,
+        40,
+        "south"
+      ],
+      [
+        22,
+        40,
+        "south"
+      ]
+    ],
+    "fixtures": [
+      [
+        23,
+        9,
+        "pack5:087",
+        "stepped-market-tray",
+        "sales-floor"
+      ],
+      [
+        14,
+        20,
+        "pack5:086",
+        "festival-fascia",
+        "service-counter"
+      ],
+      [
+        32,
+        23,
+        "pack4:057",
+        null,
+        "empty-feed-display"
+      ],
+      [
+        18,
+        34,
+        "pack4:057",
+        null,
+        "storage"
+      ]
+    ],
+    "decor": [
+      28,
+      10
+    ],
+    "posts": [
+      [
+        20,
+        6
+      ],
+      [
+        28,
+        6
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        28,
+        12
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        28,
+        18
+      ],
+      [
+        38,
+        18
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        38,
+        28
+      ],
+      [
+        12,
+        28
+      ],
+      [
+        21,
+        29
+      ],
+      [
+        12,
+        37
+      ],
+      [
+        21,
+        37
+      ]
+    ]
+  }
+];
+const key=(x,y,z)=>[x,y,z].join(',');
+const inside=(r,x,z)=>x>=r[1]&&x<=r[3]&&z>=r[2]&&z<=r[4];
+export function buildHearthsCommercial(s){
+ const V=new Map(),openings=[],floor=new Set(),roles=new Set(s.rooms.map(r=>r[0]));
+ const add=(x,y,z,kind,material,extra={})=>{const k=key(x,y,z);if(V.has(k))throw Error('overlap '+k);V.set(k,{x,y,z,kind,material,...extra});};
+ const has=(x,z)=>floor.has(x+','+z);
+ for(const r of s.rooms)for(let x=r[1];x<=r[3];x++)for(let z=r[2];z<=r[4];z++)floor.add(x+','+z);
+ for(const p of floor){const [x,z]=p.split(',').map(Number);add(x,0,z,'foundation',s.wall);add(x,1,z,'floor','pack2:013');const border=s.rooms.some(r=>inside(r,x,z)&&(x===r[1]||x===r[3]||z===r[2]||z===r[4]));if(border)for(let y=2;y<=5;y++)add(x,y,z,'wall',s.wall,{architecturalRole:'continuous-room-boundary'});add(x,6,z,'roof','pack2:013',{architecturalRole:'full-cell-roof-backing'});add(x,7,z,'roof',s.roof,{orientation:'north',architecturalRole:'weather-roof'});}
+ for(const [from,to,x,z,X,Z,facing] of s.doors){for(const [a,b] of [[x,z],[X,Z]]){for(let y=2;y<=4;y++){if(V.get(key(a,y,b))?.kind!=='wall')throw Error('door not cut from actual wall');V.delete(key(a,y,b));}openings.push({type:from==='exterior'?'entrance':'internal-doorway',x:a,y:2,z:b,clearHeightCells:3,doorSymbol:'pack2:020',intendedFacing:facing,doorOpenState:'symbolic-unverified'});}}
+ for(const [x,z,facing] of s.windows){const [dx,dz]={north:[0,-1],south:[0,1],west:[-1,0],east:[1,0]}[facing];if(has(x+dx,z+dz))throw Error('not exterior window '+x+','+z);if(V.get(key(x,3,z))?.kind!=='wall')throw Error('window wall absent');V.set(key(x,3,z),{x,y:3,z,kind:'window',material:'pack4:030',orientation:facing});openings.push({type:'window',x,y:3,z,material:'pack4:030'});}
+ for(const [x,z] of s.posts)for(let y=2;y<=5;y++)add(x,y,z,'wall',s.wall,{architecturalRole:'grounded-pier'});
+ for(const [x,z,material,physicalVariant,role] of s.fixtures)add(x,2,z,'fixture',material,{physicalVariant,role,orientation:'north',supportIntent:'real-floor'});
+ const [dx,dz]=s.decor;add(dx,2,dz,'decor','pack4:035',{orientation:'north',supportIntent:'real-floor'});
+ const voxels=[...V.values()].sort((a,b)=>a.y-b.y||a.z-b.z||a.x-b.x);
+ const rooms=s.rooms.map(([role,x0,z0,x1,z1])=>({name:s.title+' '+role,uses:[role],bounds:{x0,x1,z0,z1}}));
+ const circulation=s.doors.map(([from,to,x,z])=>({from,to,via:'paired physical three-high opening '+x+','+z}));
+ const id='r2:'+s.category+':'+s.biome+':'+s.size+':'+String(s.variation).padStart(2,'0');
+ return {schema:'mythwrought.building-pool.roadmap-2.v1',id,category:s.category,biome:s.biome,size:s.size,variation:s.variation,title:s.title,status:'authored-candidate',isolated:true,worldPlaced:false,numericIdsAssigned:false,extents:{x:s.w,y:8,z:s.d},voxels,rooms,openings,circulation,features:[],unresolvedDependencies:[...new Set([...voxels.map(v=>v.material),...openings.filter(o=>o.doorSymbol).map(o=>o.doorSymbol)])].map(ref=>({ref,issue:'Producer, orientation, mounting, roof span, persistence and live acceptance remain scoped and unapproved'}))};
+}
+export function getHearthsSession45Commerce(){return SPECS.map(buildHearthsCommercial);}

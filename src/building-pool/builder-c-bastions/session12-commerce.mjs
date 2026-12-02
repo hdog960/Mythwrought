@@ -1,0 +1,613 @@
+import {buildCommerce} from './session4-commerce.mjs';
+// S12 original source-only C plans.
+export const SPECS=[
+  {
+    "category": "market-square",
+    "biome": "temperate",
+    "size": "small",
+    "variation": 3,
+    "title": "Thornbrook Zigzag Exchange",
+    "extents": {
+      "x": 40,
+      "y": 10,
+      "z": 48
+    },
+    "parts": [
+      [
+        3,
+        3,
+        27,
+        11
+      ],
+      [
+        20,
+        12,
+        27,
+        23
+      ],
+      [
+        8,
+        24,
+        34,
+        35
+      ],
+      [
+        8,
+        36,
+        17,
+        43
+      ],
+      [
+        29,
+        36,
+        34,
+        41
+      ]
+    ],
+    "entry": [
+      [
+        12,
+        3
+      ],
+      [
+        13,
+        3
+      ]
+    ],
+    "partitions": [
+      [
+        "z",
+        11,
+        20,
+        27,
+        [
+          23,
+          24
+        ]
+      ],
+      [
+        "z",
+        24,
+        20,
+        27,
+        [
+          23,
+          24
+        ]
+      ],
+      [
+        "z",
+        35,
+        8,
+        17,
+        [
+          12,
+          13
+        ]
+      ],
+      [
+        "z",
+        35,
+        29,
+        34,
+        [
+          31,
+          32
+        ]
+      ]
+    ],
+    "posts": [
+      [
+        6,
+        6
+      ],
+      [
+        24,
+        7
+      ],
+      [
+        23,
+        17
+      ],
+      [
+        11,
+        27
+      ],
+      [
+        30,
+        28
+      ],
+      [
+        14,
+        39
+      ]
+    ],
+    "fixtures": [
+      [
+        8,
+        8,
+        "service-counter",
+        "pack5:086"
+      ],
+      [
+        19,
+        7,
+        "vendor-display",
+        "pack5:087"
+      ],
+      [
+        14,
+        31,
+        "vendor-table",
+        "pack4:059"
+      ],
+      [
+        30,
+        32,
+        "vendor-display",
+        "pack5:087"
+      ],
+      [
+        10,
+        40,
+        "stock-crate",
+        "pack4:057"
+      ],
+      [
+        31,
+        39,
+        "dispatch-crate",
+        "pack4:057"
+      ]
+    ],
+    "decor": [
+      [
+        16,
+        7
+      ],
+      [
+        25,
+        19
+      ],
+      [
+        21,
+        30
+      ],
+      [
+        15,
+        41
+      ]
+    ],
+    "rooms": [
+      [
+        "North admission arcade",
+        [
+          "public-circulation",
+          "service-counter"
+        ],
+        [
+          4,
+          4,
+          26,
+          10
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      [
+        "Transverse covered market",
+        [
+          "square",
+          "vendor-stalls"
+        ],
+        [
+          9,
+          25,
+          33,
+          34
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      [
+        "West stock room",
+        [
+          "stock"
+        ],
+        [
+          9,
+          37,
+          16,
+          42
+        ],
+        [
+          13,
+          38
+        ]
+      ],
+      [
+        "East dispatch return",
+        [
+          "dispatch"
+        ],
+        [
+          30,
+          37,
+          33,
+          40
+        ],
+        [
+          32,
+          38
+        ]
+      ]
+    ],
+    "links": [
+      [
+        "exterior",
+        "public-circulation",
+        "north entrance"
+      ],
+      [
+        "public-circulation",
+        "square",
+        "offset covered spine"
+      ],
+      [
+        "square",
+        "stock",
+        "west paired opening"
+      ],
+      [
+        "square",
+        "dispatch",
+        "east paired opening"
+      ]
+    ],
+    "signature": "Offset north admissions, narrow descending spine, transverse trading hall and unequal twin stock returns."
+  },
+  {
+    "category": "jeweler",
+    "biome": "snow",
+    "size": "small",
+    "variation": 1,
+    "title": "Frostvein Split-Vault Goldsmith",
+    "extents": {
+      "x": 42,
+      "y": 10,
+      "z": 40
+    },
+    "parts": [
+      [
+        12,
+        3,
+        23,
+        20
+      ],
+      [
+        3,
+        14,
+        11,
+        20
+      ],
+      [
+        3,
+        21,
+        11,
+        35
+      ],
+      [
+        24,
+        5,
+        37,
+        15
+      ],
+      [
+        25,
+        16,
+        37,
+        25
+      ],
+      [
+        17,
+        21,
+        23,
+        34
+      ]
+    ],
+    "entry": [
+      [
+        17,
+        3
+      ],
+      [
+        18,
+        3
+      ]
+    ],
+    "partitions": [
+      [
+        "x",
+        12,
+        14,
+        20,
+        [
+          16,
+          17
+        ]
+      ],
+      [
+        "z",
+        20,
+        3,
+        11,
+        [
+          6,
+          7
+        ]
+      ],
+      [
+        "x",
+        23,
+        5,
+        15,
+        [
+          10,
+          11
+        ]
+      ],
+      [
+        "z",
+        15,
+        25,
+        37,
+        [
+          30,
+          31
+        ]
+      ],
+      [
+        "z",
+        20,
+        17,
+        23,
+        [
+          19,
+          20
+        ]
+      ]
+    ],
+    "posts": [
+      [
+        15,
+        7
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        6,
+        26
+      ],
+      [
+        28,
+        8
+      ],
+      [
+        34,
+        12
+      ],
+      [
+        29,
+        21
+      ],
+      [
+        20,
+        29
+      ]
+    ],
+    "fixtures": [
+      [
+        16,
+        10,
+        "service-counter",
+        "pack5:086"
+      ],
+      [
+        20,
+        6,
+        "jewelry-display",
+        "pack5:087"
+      ],
+      [
+        7,
+        29,
+        "secure-stock",
+        "pack4:057"
+      ],
+      [
+        29,
+        12,
+        "jewelry-display",
+        "pack5:087"
+      ],
+      [
+        32,
+        21,
+        "assay-table",
+        "pack4:059"
+      ],
+      [
+        20,
+        31,
+        "cutting-table",
+        "pack4:059"
+      ]
+    ],
+    "decor": [
+      [
+        18,
+        13
+      ],
+      [
+        8,
+        32
+      ],
+      [
+        33,
+        9
+      ],
+      [
+        35,
+        22
+      ],
+      [
+        18,
+        27
+      ]
+    ],
+    "rooms": [
+      [
+        "Long public reception",
+        [
+          "sales-floor",
+          "service-counter"
+        ],
+        [
+          13,
+          4,
+          22,
+          19
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      [
+        "West approach",
+        [
+          "public-circulation"
+        ],
+        [
+          4,
+          15,
+          10,
+          19
+        ],
+        [
+          8,
+          17
+        ]
+      ],
+      [
+        "West sealed gem vault",
+        [
+          "secure-workroom",
+          "stock"
+        ],
+        [
+          4,
+          22,
+          10,
+          34
+        ],
+        [
+          8,
+          27
+        ]
+      ],
+      [
+        "East lighted gallery",
+        [
+          "jewelry-display"
+        ],
+        [
+          25,
+          6,
+          36,
+          14
+        ],
+        [
+          31,
+          10
+        ]
+      ],
+      [
+        "East assay annex",
+        [
+          "assay"
+        ],
+        [
+          26,
+          17,
+          36,
+          24
+        ],
+        [
+          30,
+          20
+        ]
+      ],
+      [
+        "South cutting spine",
+        [
+          "cutting"
+        ],
+        [
+          18,
+          22,
+          22,
+          33
+        ],
+        [
+          19,
+          28
+        ]
+      ]
+    ],
+    "links": [
+      [
+        "exterior",
+        "sales-floor",
+        "north entrance"
+      ],
+      [
+        "sales-floor",
+        "public-circulation",
+        "west portal"
+      ],
+      [
+        "public-circulation",
+        "secure-workroom",
+        "vault doorway"
+      ],
+      [
+        "sales-floor",
+        "jewelry-display",
+        "east paired doorway"
+      ],
+      [
+        "jewelry-display",
+        "assay",
+        "south assay opening"
+      ],
+      [
+        "sales-floor",
+        "cutting",
+        "south paired opening"
+      ]
+    ],
+    "signature": "Tall narrow reception plan with independent hooked west vault, eastern display and assay wing, and narrow south cutting spine."
+  }
+];
+export function getBuilderCSession12Commerce(){return SPECS.map(buildCommerce);}

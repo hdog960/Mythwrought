@@ -1,0 +1,131 @@
+{
+  "parent": "26aa21e2a743b108d9304c7042ca6ec1389763a1",
+  "execution": "actual transformed V8 producer sources",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session03-commerce.mjs": "6b96de14d878f02dbeaed595151783343da30dc0",
+    "src/block-packs/pack-1/core-masonry.mjs": "d790c7189b139383deb4c218740895c17080d683",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "tests/builder-6-session03-bakery-pack12.test.mjs": "3feea34e2acb05e61c3b9d1c76a992176db899c5",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-6/session02-bakeries.mjs": "e2a0a793da63a2e4c8d4f1bb7675cc3b4d37fe76",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72"
+  },
+  "results": [
+    {
+      "id": "r2:bakery:desert:large:04",
+      "foundations": 3833,
+      "oak": 9852,
+      "deckWall": 574,
+      "wallOak": 2104,
+      "spans": 3259,
+      "other": 82,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "34,2,31|35,2,31",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "34,2,45|35,2,45",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "58,2,55|58,2,56",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "73,2,55|73,2,56",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "30,2,67|31,2,67",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "30,2,81|31,2,81",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "r2:potion-shop:temperate:large:05",
+      "foundations": 4972,
+      "oak": 12633,
+      "deckWall": 706,
+      "wallOak": 2594,
+      "spans": 4266,
+      "other": 95,
+      "exterior": {
+        "panels": 4,
+        "gap": 0.11999999999999744
+      },
+      "pairs": [
+        {
+          "id": "32,2,19|32,2,20",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "48,2,19|48,2,20",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "68,2,36|69,2,36",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "68,2,49|69,2,49",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "55,2,59|55,2,60",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "32,2,59|32,2,60",
+          "gap": 0.12000000000000455,
+          "panels": 4
+        },
+        {
+          "id": "20,2,50|21,2,50",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "22,2,76|23,2,76",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        },
+        {
+          "id": "22,2,85|23,2,85",
+          "gap": 0.11999999999999744,
+          "panels": 4
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "assertions": 8871,
+  "scope": "static paired doors and source supports only"
+}

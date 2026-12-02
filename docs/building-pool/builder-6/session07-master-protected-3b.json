@@ -1,0 +1,186 @@
+{
+  "parent": "359c59e037c0866e455cb4e3e169cb4374a2f1d4",
+  "previousLedgerBlob": "11b323410576f70589af283409c26c9c254a655f",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Exact source declaration and assertSlot identity only; no effective overlay, geometry, physical or acceptance credit. No vacancy inferred.",
+  "scanned": [
+    {
+      "path": "src/building-pool/master-builder/session43-gatehouses.mjs",
+      "blob": "3c2e3d7401988e99d8b07840055a1332a2b1c086",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:desert:large:1",
+          "title": "Sunglass Twin-Ascent Caravan Citadel"
+        },
+        {
+          "id": "r3:gatehouse:snow:large:1",
+          "title": "Wintercrown Twin-Ascent Shelterhold"
+        },
+        {
+          "id": "r3:gatehouse:enchanted-forest:large:1",
+          "title": "Elderbough Twin-Ascent Canopy Gatehouse"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session44-gatehouses.mjs",
+      "blob": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:mountain:large:1",
+          "title": "Granite Crown Switchback Bastion"
+        },
+        {
+          "id": "r3:gatehouse:temperate:large:2",
+          "title": "Oakward Cloister Ring Citadel"
+        },
+        {
+          "id": "r3:gatehouse:desert:large:2",
+          "title": "Sunvault Shaded Circuit Gate"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session45-gatehouses.mjs",
+      "blob": "7f78b1dc9a557bf5485a0eae85715e844937701d",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:snow:large:2",
+          "title": "Frostmantle Windbreak Cloister"
+        },
+        {
+          "id": "r3:gatehouse:enchanted-forest:large:2",
+          "title": "Starwillow Lantern Circuit Gatehouse"
+        },
+        {
+          "id": "r3:gatehouse:mountain:large:2",
+          "title": "Slatevein Longridge Covered Circuit"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session46-gatehouses.mjs",
+      "blob": "8f38719ed7f704587509d7882afa4cd23d6234dc",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:temperate:large:3",
+          "title": "Greenward Twin-Portal Supply Citadel"
+        },
+        {
+          "id": "r3:gatehouse:desert:large:3",
+          "title": "Ambervault Caravan Transfer Gatehouse"
+        },
+        {
+          "id": "r3:gatehouse:snow:large:3",
+          "title": "Rimeward Double-Portal Provision Bastion"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session47-gatehouses.mjs",
+      "blob": "a466b1f8fa3e6f5ea9d945383fac84ed3b424754",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:enchanted-forest:large:3",
+          "title": "Moonbough Twin-Portal Canopy Exchange"
+        },
+        {
+          "id": "r3:gatehouse:mountain:large:3",
+          "title": "Ironcrest Crosswind Supply Fortress"
+        },
+        {
+          "id": "r3:gatehouse:temperate:large:4",
+          "title": "Kingsward Crown Command Citadel"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session48-gatehouses.mjs",
+      "blob": "944f7793bcc324ee1e1fff8e7637df1888881366",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:desert:large:4",
+          "title": "Suncrown Shaded Command Exchange"
+        },
+        {
+          "id": "r3:gatehouse:snow:large:4",
+          "title": "Glacierward Hearth Command Citadel"
+        },
+        {
+          "id": "r3:gatehouse:enchanted-forest:large:4",
+          "title": "Elderstar Crown Canopy Citadel"
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session49-gatehouses.mjs",
+      "blob": "05ce29eb06552d5d9f69ab1ae0a05b848df6e9ce",
+      "assertSlot": "assertSlot('gatehouse',p.biome,p.size,p.variant)",
+      "identities": [
+        {
+          "id": "r3:gatehouse:mountain:large:4",
+          "title": "Stonecrown Highpass Command Exchange"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+      "blob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+      "reason": "unparsed plan or assertSlot"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "reason": "unparsed plan or assertSlot"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+      "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "reason": "unparsed plan or assertSlot"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "blob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "reason": "unparsed plan or assertSlot"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+      "blob": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "reason": "unparsed plan or assertSlot"
+    }
+  ],
+  "updates": [
+    {
+      "id": "r3:gatehouse:snow:large:3",
+      "title": "Rimeward Double-Portal Provision Bastion",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session46-gatehouses.mjs",
+        "blob": "8f38719ed7f704587509d7882afa4cd23d6234dc"
+      }
+    },
+    {
+      "id": "r3:gatehouse:mountain:large:1",
+      "title": "Granite Crown Switchback Bastion",
+      "source": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session44-gatehouses.mjs",
+        "blob": "f7a0cbbc615a77803dfd94b3daaa7a1bfeb1fc75"
+      }
+    }
+  ],
+  "counts": {
+    "unreconciled": 211,
+    "provisional": 73,
+    "protected-historical": 93,
+    "protected-reservation": 7
+  }
+}

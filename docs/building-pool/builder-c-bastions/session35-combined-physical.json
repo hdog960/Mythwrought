@@ -1,0 +1,83 @@
+{
+  "parent": "228132ffd418f20464d0b10f6bb97691347cec8e",
+  "scope": "S32/S33 originals actual Pack4/5 vs full-cube solids and distinct fixture anchors, default preview orientation only",
+  "execution": "actual V8 transformed source, direct all-pairs overlap",
+  "sourcePaths": [
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session32-commerce.mjs",
+    "src/building-pool/builder-c-bastions/session33-commerce.mjs",
+    "src/block-packs/pack-4/windows.mjs",
+    "src/block-packs/pack-4/lighting.mjs",
+    "src/block-packs/pack-4/furnishings.mjs",
+    "src/block-packs/pack-4/hearth-civic.mjs",
+    "src/block-packs/pack-4/fixture.mjs",
+    "src/block-packs/pack-4/builder-handoff.mjs",
+    "src/block-packs/pack-5/fixture.mjs",
+    "src/block-packs/pack-5/shop-workshop.mjs",
+    "src/block-packs/pack-5/residential-furnishings.mjs",
+    "tests/builder-c-bastions-session34-combined.test.mjs"
+  ],
+  "total": 7130916,
+  "results": [
+    {
+      "id": "r2:general-store:snow:medium:04",
+      "version": "S32 original",
+      "solids": 6352,
+      "pack4Anchors": 49,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 2610672,
+        "pack5Solid": 495456,
+        "pack4Pair": 81764,
+        "pack5Pair": 2028,
+        "crossPack": 32058
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:magic-shop:temperate:small:03",
+      "version": "S32 original",
+      "solids": 3748,
+      "pack4Anchors": 36,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 1008212,
+        "pack5Solid": 292344,
+        "pack4Pair": 34678,
+        "pack5Pair": 2028,
+        "crossPack": 20982
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:general-store:enchanted-forest:small:04",
+      "version": "S33 original",
+      "solids": 3625,
+      "pack4Anchors": 31,
+      "pack5Anchors": 3,
+      "counts": {
+        "pack4Solid": 960625,
+        "pack5Solid": 282750,
+        "pack4Pair": 33347,
+        "pack5Pair": 2028,
+        "crossPack": 20670
+      },
+      "conflicts": []
+    },
+    {
+      "id": "r2:pet-shop:desert:small:02",
+      "version": "S33 original",
+      "solids": 3462,
+      "pack4Anchors": 34,
+      "pack5Anchors": 2,
+      "counts": {
+        "pack4Solid": 1014366,
+        "pack5Solid": 180024,
+        "pack4Pair": 40972,
+        "pack5Pair": 676,
+        "crossPack": 15236
+      },
+      "conflicts": []
+    }
+  ]
+}

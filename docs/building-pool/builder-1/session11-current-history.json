@@ -1,0 +1,159 @@
+{
+  "session": 11,
+  "base": "ef490f80eb12ea9ae36c5063a821cff9abc3a4d9",
+  "upperRef": "ce93fb5e7127eced43ffed92d6dc32d88a0b5870",
+  "pins": {
+    "src/building-pool/builder-1/session10-services.mjs": {
+      "head": "ef490f80eb12ea9ae36c5063a821cff9abc3a4d9",
+      "blob": "cc11ed9cc160ac44d781c4fcfb8f49d1f3b3dea9"
+    },
+    "src/building-pool/builder-1/session09-services.mjs": {
+      "head": "ef490f80eb12ea9ae36c5063a821cff9abc3a4d9",
+      "blob": "c372f26051cb5d1152e0f2edd6300c19cf75d8d0"
+    },
+    "src/building-pool/builder-1/session11-sunspire-upper.mjs": {
+      "head": "ce93fb5e7127eced43ffed92d6dc32d88a0b5870",
+      "blob": "73d2d81019a7a0847afbc913ad43cd5bc83a0e9e"
+    },
+    "src/building-pool/builder-1/session03-d4.mjs": {
+      "head": "ef490f80eb12ea9ae36c5063a821cff9abc3a4d9",
+      "blob": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46"
+    },
+    "src/building-pool/builder-2/session10-originals.mjs": {
+      "head": "66e431fe4ff451c033231a58cb589132f09ef625",
+      "blob": "775da59d1c0905eb410a79a18367c02131d674a4"
+    },
+    "src/building-pool/builder-6/session10-services.mjs": {
+      "head": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+      "blob": "f1024d7d509c8eb4b986b1a84028eb084c71466d"
+    },
+    "src/building-pool/builder-6/session11-husbandry.mjs": {
+      "head": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+      "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+    },
+    "src/building-pool/builder-7/session09-originals.mjs": {
+      "head": "ba4ab0ccf6815a0e06f1aba2a363d611c76c0320",
+      "blob": "3b66866617ac7e2d936b71015fda0c3358edbb21"
+    },
+    "src/building-pool/builder-8/session10-services.mjs": {
+      "head": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "blob": "386d1492a3a69b91b2126970df60756cb07d641a"
+    },
+    "src/building-pool/builder-8/session11-services.mjs": {
+      "head": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "blob": "9a4d8320281fcecb76262a919290c17fbe81834e"
+    }
+  },
+  "rows": [
+    {
+      "target": "r1:fishing-lodge:temperate:medium:004",
+      "version": "S10-original",
+      "historical": "r1:fishing-lodge:mountain:large:003",
+      "path": "src/building-pool/builder-2/session10-originals.mjs",
+      "floor": 0.3055260361317747,
+      "volume": 0.24764807208162185,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:temperate:medium:004",
+      "version": "S10-original",
+      "historical": "r1:fishing-lodge:mountain:small:003",
+      "path": "src/building-pool/builder-6/session10-services.mjs",
+      "floor": 0.48413192283758555,
+      "volume": 0.36049801924165253,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:004",
+      "version": "S09-original",
+      "historical": "r1:harbor-office:mountain:small:003",
+      "path": "src/building-pool/builder-6/session10-services.mjs",
+      "floor": 0.5358413828164718,
+      "volume": 0.4009140982069612,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:desert:medium:003",
+      "version": "S09-original",
+      "historical": "r1:stable:desert:small:002",
+      "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+      "floor": 0.5076574021554169,
+      "volume": 0.3944929838496161,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "version": "S10-original",
+      "historical": "r1:lighthouse:snow:large:004",
+      "path": "src/building-pool/builder-7/session09-originals.mjs",
+      "floor": 0.4224965706447188,
+      "volume": 0.17262364760432766,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "version": "S11-upper",
+      "historical": "r1:lighthouse:snow:large:004",
+      "path": "src/building-pool/builder-7/session09-originals.mjs",
+      "floor": 0.4224965706447188,
+      "volume": 0.16746641074856047,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "version": "S10-original",
+      "historical": "r1:lighthouse:enchanted-forest:medium:004",
+      "path": "src/building-pool/builder-7/session09-originals.mjs",
+      "floor": 0.28398576512455515,
+      "volume": 0.14002403846153846,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "version": "S11-upper",
+      "historical": "r1:lighthouse:enchanted-forest:medium:004",
+      "path": "src/building-pool/builder-7/session09-originals.mjs",
+      "floor": 0.28398576512455515,
+      "volume": 0.13958782650371435,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:004",
+      "version": "S09-original",
+      "historical": "r1:harbor-office:snow:large:004",
+      "path": "src/building-pool/builder-8/session10-services.mjs",
+      "floor": 0.41025641025641024,
+      "volume": 0.2316988022987271,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:desert:medium:003",
+      "version": "S09-original",
+      "historical": "r1:stable:snow:medium:001",
+      "path": "src/building-pool/builder-8/session10-services.mjs",
+      "floor": 0.6118621892716964,
+      "volume": 0.38162657871450406,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:temperate:medium:004",
+      "version": "S09-original",
+      "historical": "r1:harbor-office:mountain:large:002",
+      "path": "src/building-pool/builder-8/session11-services.mjs",
+      "floor": 0.39414475467606397,
+      "volume": 0.2021942152507027,
+      "passed": true
+    },
+    {
+      "target": "r1:stable:desert:medium:003",
+      "version": "S09-original",
+      "historical": "r1:stable:desert:large:005",
+      "path": "src/building-pool/builder-8/session11-services.mjs",
+      "floor": 0.3205314009661836,
+      "volume": 0.20244636628601462,
+      "passed": true
+    }
+  ],
+  "threshold": 0.85,
+  "scope": "Selected recent same-category raw originals on seven current owner snapshots; not exhaustive postfreeze or effective overlay closure. B7 later reinforcement/guard lineages not credited here."
+}

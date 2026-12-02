@@ -1,0 +1,270 @@
+{
+  "parent": "c7c5fbc8b1ab532c9ff0fae672596e603fec4378",
+  "sourceBlobs": {
+    "src/building-pool/builder-6/session04-bakeries.mjs": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "src/block-packs/pack-5/workshop-fixtures.mjs": "cf12f159814ccf9a29f8db0659e394740e1be9d2"
+  },
+  "doorEvidence": "9c948a9050c8ca7aa615971fcc918f90eed73799",
+  "execution": "Actual Pack4/5 transformed V8; exact static door boxes and sweeps reused; changed yaw options and incremental piers only, unchanged pairs not recounted.",
+  "results": [
+    {
+      "id": "r2:bakery:temperate:large:05",
+      "alternateChoices": [
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "material": "pack5:086",
+          "yaw": 1,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "material": "pack5:086",
+          "yaw": 2,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            44,
+            2,
+            17
+          ],
+          "material": "pack5:086",
+          "yaw": 3,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            58,
+            2,
+            25
+          ],
+          "material": "pack5:087",
+          "yaw": 1,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            58,
+            2,
+            25
+          ],
+          "material": "pack5:087",
+          "yaw": 2,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            58,
+            2,
+            25
+          ],
+          "material": "pack5:087",
+          "yaw": 3,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            64,
+            2,
+            91
+          ],
+          "material": "pack5:087",
+          "yaw": 1,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            64,
+            2,
+            91
+          ],
+          "material": "pack5:087",
+          "yaw": 2,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            64,
+            2,
+            91
+          ],
+          "material": "pack5:087",
+          "yaw": 3,
+          "support": true,
+          "hits": 0
+        }
+      ],
+      "alternateComparisons": 3928392,
+      "alternateSafe": 9,
+      "bearingBefore": {
+        "positions": 4377,
+        "reachable": 4377,
+        "over5": 655,
+        "max": 10
+      },
+      "bearingAfter": {
+        "positions": 4377,
+        "reachable": 4377,
+        "over5": 655,
+        "max": 10
+      },
+      "piers": [],
+      "addedCells": 0,
+      "bearingChecks": 608827,
+      "sourceWalkBefore": 692,
+      "sourceWalkAfter": 692,
+      "scope": "Alternate yaw static options only, not installed or semantic qualification; bounded bearing candidate applies piers at original default yaw."
+    },
+    {
+      "id": "r2:bakery:snow:large:03",
+      "alternateChoices": [
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "material": "pack5:086",
+          "yaw": 1,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "material": "pack5:086",
+          "yaw": 2,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            18,
+            2,
+            18
+          ],
+          "material": "pack5:086",
+          "yaw": 3,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            29,
+            2,
+            30
+          ],
+          "material": "pack5:087",
+          "yaw": 1,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            29,
+            2,
+            30
+          ],
+          "material": "pack5:087",
+          "yaw": 2,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            29,
+            2,
+            30
+          ],
+          "material": "pack5:087",
+          "yaw": 3,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            45,
+            2,
+            94
+          ],
+          "material": "pack5:087",
+          "yaw": 1,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            45,
+            2,
+            94
+          ],
+          "material": "pack5:087",
+          "yaw": 2,
+          "support": true,
+          "hits": 0
+        },
+        {
+          "at": [
+            45,
+            2,
+            94
+          ],
+          "material": "pack5:087",
+          "yaw": 3,
+          "support": true,
+          "hits": 0
+        }
+      ],
+      "alternateComparisons": 4705740,
+      "alternateSafe": 9,
+      "bearingBefore": {
+        "positions": 5521,
+        "reachable": 5521,
+        "over5": 1692,
+        "max": 13
+      },
+      "bearingAfter": {
+        "positions": 5521,
+        "reachable": 5521,
+        "over5": 1692,
+        "max": 13
+      },
+      "piers": [],
+      "addedCells": 0,
+      "bearingChecks": 1551225,
+      "sourceWalkBefore": 1288,
+      "sourceWalkAfter": 1288,
+      "scope": "Alternate yaw static options only, not installed or semantic qualification; bounded bearing candidate applies piers at original default yaw."
+    }
+  ],
+  "scope": "Candidate static physical and source walk preservation, not load, terrain, weather, native or final acceptance."
+}

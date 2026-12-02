@@ -1,0 +1,1687 @@
+{
+  "intake": "ed83f4f55af961660a53e4345e036676b1910e67",
+  "protectedRef": "abbd43a896406c83521963a0438ae2860c196e77",
+  "blobs": {
+    "ed83f4f55af961660a53e4345e036676b1910e67:src/building-pool/builder-b-hearths/session45-commerce.mjs": "6d0dbceda902d82038955bd38d160cba23c30c43",
+    "ed83f4f55af961660a53e4345e036676b1910e67:src/building-pool/builder-b-hearths/session49-commerce.mjs": "63f21c68db8f1b6cfd0cfd2433042cc918140e4c",
+    "ed83f4f55af961660a53e4345e036676b1910e67:src/building-pool/builder-b-hearths/session48-history-metrics.mjs": "8b57cd2e06e2c321a00cb8b878af69abb79ea2d7",
+    "ed83f4f55af961660a53e4345e036676b1910e67:src/building-pool/builder-b-hearths/session52-commercial-bearing.mjs": "01121d1eb1745051f62d895c9616acc66a4302c6",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-additional-shops.mjs": "92521fe9949a5e6cd030cbf2a149a970f388b8f2",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-general-stores.mjs": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-regional-shops.mjs": "af85fec7084a92f893ce48ade32ceddb5223bc7f",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-biome-expansion.mjs": "1e5ed3fae5ff88eb88dcd9bf1e58c59dc56768c6",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-category-arcades.mjs": "48c4c8932a8cba7356ce259a3c9b64781b9c3025",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/temperate-store.mjs": "7211223b2cc51290b89f5f886c1cbb59cc495747",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-courtyard-shops.mjs": "067f655defee1fb41d3bc5835719e9571e297b0f",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/m1-market-fronts.mjs": "65cfeecc9e2f4632f180b4fd3f5436e2caa40d19",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "abbd43a896406c83521963a0438ae2860c196e77:src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1"
+  },
+  "cohort": [
+    [
+      "m1-general-stores",
+      "M1_GENERAL_STORES"
+    ],
+    [
+      "m1-specialist-exemplars",
+      "M1_SPECIALIST_EXEMPLARS"
+    ],
+    [
+      "m1-additional-shops",
+      "M1_NEW_MERCHANTS"
+    ],
+    [
+      "m1-regional-shops",
+      "M1_REGIONAL_SHOPS"
+    ],
+    [
+      "m1-biome-expansion",
+      "M1_BIOME_EXPANSION"
+    ],
+    [
+      "m1-category-arcades",
+      "M1_CATEGORY_ARCADES"
+    ],
+    [
+      "m1-market-fronts",
+      "M1_MARKET_FRONTS"
+    ],
+    [
+      "m1-courtyard-shops",
+      "M1_COURTYARD_SHOPS"
+    ]
+  ],
+  "thresholds": [
+    0.89,
+    0.975,
+    0.88
+  ],
+  "rows": [
+    {
+      "id": "r2:magic-shop:mountain:small:02",
+      "version": "original",
+      "max": [
+        0.3459167950693374,
+        0.7178423236514523,
+        0.30714285714285716
+      ],
+      "comparisons": 56,
+      "pass": 56,
+      "refusals": [],
+      "records": [
+        {
+          "id": "r2:general-store:temperate:small:01",
+          "d4": 0.12733748886910062,
+          "silhouette": 0.6953125,
+          "wall": 0.13333333333333333,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:01",
+          "d4": 0.22707034728406056,
+          "silhouette": 0.6980392156862745,
+          "wall": 0.2777777777777778,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:large:01",
+          "d4": 0.279050736497545,
+          "silhouette": 0.6980392156862745,
+          "wall": 0.2826086956521739,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:small:01",
+          "d4": 0.1433659839715049,
+          "silhouette": 0.7,
+          "wall": 0.125,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:01",
+          "d4": 0.23700440528634362,
+          "silhouette": 0.701195219123506,
+          "wall": 0.2638888888888889,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:01",
+          "d4": 0.29159935379644586,
+          "silhouette": 0.6984126984126984,
+          "wall": 0.2773722627737226,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:small:01",
+          "d4": 0.12555654496883348,
+          "silhouette": 0.6862745098039216,
+          "wall": 0.15151515151515152,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:01",
+          "d4": 0.2252894033837934,
+          "silhouette": 0.6901960784313725,
+          "wall": 0.2708333333333333,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:large:01",
+          "d4": 0.276369582992641,
+          "silhouette": 0.6901960784313725,
+          "wall": 0.2714285714285714,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:01",
+          "d4": 0.13980409617097062,
+          "silhouette": 0.6923076923076923,
+          "wall": 0.16296296296296298,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:medium:01",
+          "d4": 0.2466607301869991,
+          "silhouette": 0.6987951807228916,
+          "wall": 0.2534246575342466,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:large:01",
+          "d4": 0.2925445705024311,
+          "silhouette": 0.6984126984126984,
+          "wall": 0.2571428571428571,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:small:01",
+          "d4": 0.11754229741763135,
+          "silhouette": 0.7178423236514523,
+          "wall": 0.16535433070866143,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:medium:01",
+          "d4": 0.21727515583259127,
+          "silhouette": 0.708502024291498,
+          "wall": 0.2765957446808511,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:01",
+          "d4": 0.26901062959934585,
+          "silhouette": 0.701195219123506,
+          "wall": 0.27007299270072993,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:small:01",
+          "d4": 0.21371326803205698,
+          "silhouette": 0.6953125,
+          "wall": 0.21428571428571427,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:medium:01",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2887323943661972,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:medium:01",
+          "d4": 0.25859106529209624,
+          "silhouette": 0.6953125,
+          "wall": 0.3055555555555556,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:small:01",
+          "d4": 0.22796081923419412,
+          "silhouette": 0.6953125,
+          "wall": 0.25874125874125875,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:large:01",
+          "d4": 0.3045171339563863,
+          "silhouette": 0.6953125,
+          "wall": 0.2916666666666667,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:02",
+          "d4": 0.2535087719298246,
+          "silhouette": 0.6953125,
+          "wall": 0.27972027972027974,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:medium:01",
+          "d4": 0.2704987320371936,
+          "silhouette": 0.6953125,
+          "wall": 0.27941176470588236,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:large:01",
+          "d4": 0.29594272076372313,
+          "silhouette": 0.6953125,
+          "wall": 0.2746478873239437,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:small:01",
+          "d4": 0.24220837043633126,
+          "silhouette": 0.6953125,
+          "wall": 0.27972027972027974,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:temperate:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.30714285714285716,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:medium:01",
+          "d4": 0.2704987320371936,
+          "silhouette": 0.6953125,
+          "wall": 0.30714285714285716,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:02",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2727272727272727,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:desert:medium:01",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2391304347826087,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:mountain:medium:01",
+          "d4": 0.2865595942519019,
+          "silhouette": 0.6953125,
+          "wall": 0.28368794326241137,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:enchanted-forest:large:01",
+          "d4": 0.3162863886703383,
+          "silhouette": 0.6953125,
+          "wall": 0.2777777777777778,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:medium:01",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2638888888888889,
+          "within": true
+        },
+        {
+          "id": "r2:bank:desert:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.2620689655172414,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:02",
+          "d4": 0.3258859784283513,
+          "silhouette": 0.6953125,
+          "wall": 0.28187919463087246,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:enchanted-forest:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.25675675675675674,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:temperate:large:01",
+          "d4": 0.2936570086139389,
+          "silhouette": 0.6953125,
+          "wall": 0.2887323943661972,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:small:01",
+          "d4": 0.2535087719298246,
+          "silhouette": 0.6953125,
+          "wall": 0.23809523809523808,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:enchanted-forest:medium:01",
+          "d4": 0.2660016625103907,
+          "silhouette": 0.6953125,
+          "wall": 0.2638888888888889,
+          "within": true
+        },
+        {
+          "id": "r2:bank:snow:medium:01",
+          "d4": 0.2826267664172901,
+          "silhouette": 0.6953125,
+          "wall": 0.2857142857142857,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:02",
+          "d4": 0.32629107981220656,
+          "silhouette": 0.6953125,
+          "wall": 0.2638888888888889,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:small:01",
+          "d4": 0.23859649122807017,
+          "silhouette": 0.6953125,
+          "wall": 0.2535211267605634,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:desert:medium:01",
+          "d4": 0.2704987320371936,
+          "silhouette": 0.6953125,
+          "wall": 0.2907801418439716,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:mountain:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.2689655172413793,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:bank:temperate:medium:01",
+          "d4": 0.29173553719008266,
+          "silhouette": 0.6953125,
+          "wall": 0.2638888888888889,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:02",
+          "d4": 0.2865595942519019,
+          "silhouette": 0.6953125,
+          "wall": 0.24475524475524477,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:medium:01",
+          "d4": 0.2660016625103907,
+          "silhouette": 0.6953125,
+          "wall": 0.2413793103448276,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:small:01",
+          "d4": 0.2535087719298246,
+          "silhouette": 0.6953125,
+          "wall": 0.2857142857142857,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:large:01",
+          "d4": 0.3152594887683966,
+          "silhouette": 0.6953125,
+          "wall": 0.2847222222222222,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:mountain:medium:01",
+          "d4": 0.2826267664172901,
+          "silhouette": 0.6953125,
+          "wall": 0.24305555555555555,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:large:01",
+          "d4": 0.3459167950693374,
+          "silhouette": 0.6953125,
+          "wall": 0.2777777777777778,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:02",
+          "d4": 0.226431718061674,
+          "silhouette": 0.6967213114754098,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:snow:large:01",
+          "d4": 0.32275971451229185,
+          "silhouette": 0.6484375,
+          "wall": 0.23809523809523808,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:medium:01",
+          "d4": 0.2664389410760034,
+          "silhouette": 0.708502024291498,
+          "wall": 0.2535211267605634,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:temperate:medium:01",
+          "d4": 0.2664389410760034,
+          "silhouette": 0.6484375,
+          "wall": 0.22916666666666666,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:medium:01",
+          "d4": 0.2830665543386689,
+          "silhouette": 0.708502024291498,
+          "wall": 0.24647887323943662,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:small:01",
+          "d4": 0.23979148566463945,
+          "silhouette": 0.6328125,
+          "wall": 0.2152777777777778,
+          "within": true
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:snow:small:04",
+      "version": "original",
+      "max": [
+        0.412711182622687,
+        0.7196652719665272,
+        0.2517482517482518
+      ],
+      "comparisons": 56,
+      "pass": 56,
+      "refusals": [],
+      "records": [
+        {
+          "id": "r2:general-store:temperate:small:01",
+          "d4": 0.12632508833922262,
+          "silhouette": 0.68359375,
+          "wall": 0.11940298507462686,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:01",
+          "d4": 0.2252650176678445,
+          "silhouette": 0.6862745098039216,
+          "wall": 0.22297297297297297,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:large:01",
+          "d4": 0.32323232323232326,
+          "silhouette": 0.6862745098039216,
+          "wall": 0.22535211267605634,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:small:01",
+          "d4": 0.142226148409894,
+          "silhouette": 0.688,
+          "wall": 0.11940298507462686,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:01",
+          "d4": 0.24823321554770317,
+          "silhouette": 0.6892430278884463,
+          "wall": 0.2517482517482518,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:01",
+          "d4": 0.35126050420168065,
+          "silhouette": 0.6865079365079365,
+          "wall": 0.2112676056338028,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:small:01",
+          "d4": 0.12455830388692579,
+          "silhouette": 0.6877470355731226,
+          "wall": 0.12030075187969924,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:01",
+          "d4": 0.2234982332155477,
+          "silhouette": 0.6850393700787402,
+          "wall": 0.21621621621621623,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:large:01",
+          "d4": 0.3226621735467565,
+          "silhouette": 0.6850393700787402,
+          "wall": 0.24113475177304963,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:01",
+          "d4": 0.13869257950530034,
+          "silhouette": 0.6468253968253969,
+          "wall": 0.11594202898550725,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:medium:01",
+          "d4": 0.24469964664310953,
+          "silhouette": 0.6600790513833992,
+          "wall": 0.18421052631578946,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:large:01",
+          "d4": 0.34563758389261745,
+          "silhouette": 0.6732283464566929,
+          "wall": 0.16891891891891891,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:small:01",
+          "d4": 0.1166077738515901,
+          "silhouette": 0.60546875,
+          "wall": 0.08208955223880597,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:medium:01",
+          "d4": 0.21554770318021202,
+          "silhouette": 0.63671875,
+          "wall": 0.1568627450980392,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:01",
+          "d4": 0.3128679562657696,
+          "silhouette": 0.65625,
+          "wall": 0.1958041958041958,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:small:01",
+          "d4": 0.21201413427561838,
+          "silhouette": 0.68359375,
+          "wall": 0.1597222222222222,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:medium:01",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.2,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:medium:01",
+          "d4": 0.2817391304347826,
+          "silhouette": 0.68359375,
+          "wall": 0.2251655629139073,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:small:01",
+          "d4": 0.22614840989399293,
+          "silhouette": 0.68359375,
+          "wall": 0.21232876712328766,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:large:01",
+          "d4": 0.38146021328958163,
+          "silhouette": 0.68359375,
+          "wall": 0.24489795918367346,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:02",
+          "d4": 0.2703180212014134,
+          "silhouette": 0.68359375,
+          "wall": 0.22448979591836735,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:medium:01",
+          "d4": 0.31364031277150306,
+          "silhouette": 0.68359375,
+          "wall": 0.20422535211267606,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:large:01",
+          "d4": 0.36159600997506236,
+          "silhouette": 0.68359375,
+          "wall": 0.2191780821917808,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:small:01",
+          "d4": 0.24028268551236748,
+          "silhouette": 0.68359375,
+          "wall": 0.22448979591836735,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:temperate:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.2,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:medium:01",
+          "d4": 0.31364031277150306,
+          "silhouette": 0.68359375,
+          "wall": 0.21621621621621623,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:02",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.20945945945945946,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:desert:medium:01",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.2,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:mountain:medium:01",
+          "d4": 0.3255411255411255,
+          "silhouette": 0.68359375,
+          "wall": 0.20270270270270271,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:enchanted-forest:large:01",
+          "d4": 0.37981952420016407,
+          "silhouette": 0.68359375,
+          "wall": 0.20666666666666667,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:medium:01",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.20134228187919462,
+          "within": true
+        },
+        {
+          "id": "r2:bank:desert:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.2080536912751678,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:02",
+          "d4": 0.4008097165991903,
+          "silhouette": 0.68359375,
+          "wall": 0.19745222929936307,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:enchanted-forest:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.20394736842105263,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:temperate:large:01",
+          "d4": 0.37159372419488024,
+          "silhouette": 0.68359375,
+          "wall": 0.2,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:small:01",
+          "d4": 0.2703180212014134,
+          "silhouette": 0.68359375,
+          "wall": 0.22602739726027396,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:enchanted-forest:medium:01",
+          "d4": 0.3094017094017094,
+          "silhouette": 0.68359375,
+          "wall": 0.22602739726027396,
+          "within": true
+        },
+        {
+          "id": "r2:bank:snow:medium:01",
+          "d4": 0.3219761499148211,
+          "silhouette": 0.68359375,
+          "wall": 0.18791946308724833,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:02",
+          "d4": 0.38875305623471884,
+          "silhouette": 0.68359375,
+          "wall": 0.24305555555555555,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:small:01",
+          "d4": 0.25530035335689044,
+          "silhouette": 0.68359375,
+          "wall": 0.19047619047619047,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:desert:medium:01",
+          "d4": 0.31364031277150306,
+          "silhouette": 0.68359375,
+          "wall": 0.21768707482993196,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:mountain:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.22297297297297297,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.22916666666666666,
+          "within": true
+        },
+        {
+          "id": "r2:bank:temperate:medium:01",
+          "d4": 0.33446519524617996,
+          "silhouette": 0.68359375,
+          "wall": 0.18543046357615894,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:02",
+          "d4": 0.3255411255411255,
+          "silhouette": 0.68359375,
+          "wall": 0.19047619047619047,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:medium:01",
+          "d4": 0.3094017094017094,
+          "silhouette": 0.68359375,
+          "wall": 0.21232876712328766,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:small:01",
+          "d4": 0.2703180212014134,
+          "silhouette": 0.68359375,
+          "wall": 0.18,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:large:01",
+          "d4": 0.39119804400978,
+          "silhouette": 0.68359375,
+          "wall": 0.19736842105263158,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:mountain:medium:01",
+          "d4": 0.3219761499148211,
+          "silhouette": 0.68359375,
+          "wall": 0.21379310344827587,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:large:01",
+          "d4": 0.412711182622687,
+          "silhouette": 0.68359375,
+          "wall": 0.22297297297297297,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:02",
+          "d4": 0.23763250883392226,
+          "silhouette": 0.7196652719665272,
+          "wall": 0.2198581560283688,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:snow:large:01",
+          "d4": 0.3757178014766202,
+          "silhouette": 0.63671875,
+          "wall": 0.17763157894736842,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:medium:01",
+          "d4": 0.3007846556233653,
+          "silhouette": 0.7172131147540983,
+          "wall": 0.24113475177304963,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:temperate:medium:01",
+          "d4": 0.29965156794425085,
+          "silhouette": 0.63671875,
+          "wall": 0.16,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:medium:01",
+          "d4": 0.3195521102497847,
+          "silhouette": 0.7172131147540983,
+          "wall": 0.23404255319148937,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:small:01",
+          "d4": 0.26855123674911663,
+          "silhouette": 0.62109375,
+          "wall": 0.16216216216216217,
+          "within": true
+        }
+      ]
+    },
+    {
+      "id": "r2:magic-shop:mountain:small:02",
+      "version": "bearing",
+      "max": [
+        0.3459167950693374,
+        0.7178423236514523,
+        0.3055555555555556
+      ],
+      "comparisons": 56,
+      "pass": 56,
+      "refusals": [],
+      "records": [
+        {
+          "id": "r2:general-store:temperate:small:01",
+          "d4": 0.12733748886910062,
+          "silhouette": 0.6953125,
+          "wall": 0.12857142857142856,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:01",
+          "d4": 0.22707034728406056,
+          "silhouette": 0.6980392156862745,
+          "wall": 0.2684563758389262,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:large:01",
+          "d4": 0.279050736497545,
+          "silhouette": 0.6980392156862745,
+          "wall": 0.2727272727272727,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:small:01",
+          "d4": 0.1433659839715049,
+          "silhouette": 0.7,
+          "wall": 0.12056737588652482,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:01",
+          "d4": 0.23700440528634362,
+          "silhouette": 0.701195219123506,
+          "wall": 0.2635135135135135,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:01",
+          "d4": 0.29159935379644586,
+          "silhouette": 0.6984126984126984,
+          "wall": 0.2676056338028169,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:small:01",
+          "d4": 0.12555654496883348,
+          "silhouette": 0.6862745098039216,
+          "wall": 0.15441176470588236,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:01",
+          "d4": 0.2252894033837934,
+          "silhouette": 0.6901960784313725,
+          "wall": 0.26174496644295303,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:large:01",
+          "d4": 0.276369582992641,
+          "silhouette": 0.6901960784313725,
+          "wall": 0.2620689655172414,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:01",
+          "d4": 0.13980409617097062,
+          "silhouette": 0.6923076923076923,
+          "wall": 0.16546762589928057,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:medium:01",
+          "d4": 0.2466607301869991,
+          "silhouette": 0.6987951807228916,
+          "wall": 0.24503311258278146,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:large:01",
+          "d4": 0.2925445705024311,
+          "silhouette": 0.6984126984126984,
+          "wall": 0.2482758620689655,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:small:01",
+          "d4": 0.11754229741763135,
+          "silhouette": 0.7178423236514523,
+          "wall": 0.16793893129770993,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:medium:01",
+          "d4": 0.21727515583259127,
+          "silhouette": 0.708502024291498,
+          "wall": 0.2671232876712329,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:01",
+          "d4": 0.26901062959934585,
+          "silhouette": 0.701195219123506,
+          "wall": 0.2605633802816901,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:small:01",
+          "d4": 0.21371326803205698,
+          "silhouette": 0.6953125,
+          "wall": 0.20689655172413793,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:medium:01",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2789115646258503,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:medium:01",
+          "d4": 0.25859106529209624,
+          "silhouette": 0.6953125,
+          "wall": 0.2953020134228188,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:small:01",
+          "d4": 0.22796081923419412,
+          "silhouette": 0.6953125,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:large:01",
+          "d4": 0.3045171339563863,
+          "silhouette": 0.6953125,
+          "wall": 0.28187919463087246,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:02",
+          "d4": 0.2535087719298246,
+          "silhouette": 0.6953125,
+          "wall": 0.2789115646258503,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:medium:01",
+          "d4": 0.2704987320371936,
+          "silhouette": 0.6953125,
+          "wall": 0.2695035460992908,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:large:01",
+          "d4": 0.29594272076372313,
+          "silhouette": 0.6953125,
+          "wall": 0.2653061224489796,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:small:01",
+          "d4": 0.24220837043633126,
+          "silhouette": 0.6953125,
+          "wall": 0.2702702702702703,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:temperate:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.3055555555555556,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:medium:01",
+          "d4": 0.2704987320371936,
+          "silhouette": 0.6953125,
+          "wall": 0.296551724137931,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:02",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2635135135135135,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:desert:medium:01",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.23076923076923078,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:mountain:medium:01",
+          "d4": 0.2865595942519019,
+          "silhouette": 0.6953125,
+          "wall": 0.2827586206896552,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:enchanted-forest:large:01",
+          "d4": 0.3162863886703383,
+          "silhouette": 0.6953125,
+          "wall": 0.27702702702702703,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:medium:01",
+          "d4": 0.26184323858742464,
+          "silhouette": 0.6953125,
+          "wall": 0.2550335570469799,
+          "within": true
+        },
+        {
+          "id": "r2:bank:desert:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.25333333333333335,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:02",
+          "d4": 0.3258859784283513,
+          "silhouette": 0.6953125,
+          "wall": 0.28104575163398693,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:enchanted-forest:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.24836601307189543,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:temperate:large:01",
+          "d4": 0.2936570086139389,
+          "silhouette": 0.6953125,
+          "wall": 0.2876712328767123,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:small:01",
+          "d4": 0.2535087719298246,
+          "silhouette": 0.6953125,
+          "wall": 0.23026315789473684,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:enchanted-forest:medium:01",
+          "d4": 0.2660016625103907,
+          "silhouette": 0.6953125,
+          "wall": 0.2635135135135135,
+          "within": true
+        },
+        {
+          "id": "r2:bank:snow:medium:01",
+          "d4": 0.2826267664172901,
+          "silhouette": 0.6953125,
+          "wall": 0.2847222222222222,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:02",
+          "d4": 0.32629107981220656,
+          "silhouette": 0.6953125,
+          "wall": 0.2550335570469799,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:small:01",
+          "d4": 0.23859649122807017,
+          "silhouette": 0.6953125,
+          "wall": 0.2534246575342466,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:desert:medium:01",
+          "d4": 0.2704987320371936,
+          "silhouette": 0.6953125,
+          "wall": 0.2896551724137931,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:mountain:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.2684563758389262,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:large:01",
+          "d4": 0.3061708860759494,
+          "silhouette": 0.6953125,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:bank:temperate:medium:01",
+          "d4": 0.29173553719008266,
+          "silhouette": 0.6953125,
+          "wall": 0.2635135135135135,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:02",
+          "d4": 0.2865595942519019,
+          "silhouette": 0.6953125,
+          "wall": 0.24489795918367346,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:medium:01",
+          "d4": 0.2660016625103907,
+          "silhouette": 0.6953125,
+          "wall": 0.23333333333333334,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:small:01",
+          "d4": 0.2535087719298246,
+          "silhouette": 0.6953125,
+          "wall": 0.2847222222222222,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:large:01",
+          "d4": 0.3152594887683966,
+          "silhouette": 0.6953125,
+          "wall": 0.28378378378378377,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:mountain:medium:01",
+          "d4": 0.2826267664172901,
+          "silhouette": 0.6953125,
+          "wall": 0.24324324324324326,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:large:01",
+          "d4": 0.3459167950693374,
+          "silhouette": 0.6953125,
+          "wall": 0.2684563758389262,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:02",
+          "d4": 0.226431718061674,
+          "silhouette": 0.6967213114754098,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:snow:large:01",
+          "d4": 0.32275971451229185,
+          "silhouette": 0.6484375,
+          "wall": 0.23026315789473684,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:medium:01",
+          "d4": 0.2664389410760034,
+          "silhouette": 0.708502024291498,
+          "wall": 0.2534246575342466,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:temperate:medium:01",
+          "d4": 0.2664389410760034,
+          "silhouette": 0.6484375,
+          "wall": 0.22972972972972974,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:medium:01",
+          "d4": 0.2830665543386689,
+          "silhouette": 0.708502024291498,
+          "wall": 0.2465753424657534,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:small:01",
+          "d4": 0.23979148566463945,
+          "silhouette": 0.6328125,
+          "wall": 0.2328767123287671,
+          "within": true
+        }
+      ]
+    },
+    {
+      "id": "r2:potion-shop:snow:small:04",
+      "version": "bearing",
+      "max": [
+        0.412711182622687,
+        0.7196652719665272,
+        0.2585034013605442
+      ],
+      "comparisons": 56,
+      "pass": 56,
+      "refusals": [],
+      "records": [
+        {
+          "id": "r2:general-store:temperate:small:01",
+          "d4": 0.12632508833922262,
+          "silhouette": 0.68359375,
+          "wall": 0.11428571428571428,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:01",
+          "d4": 0.2252650176678445,
+          "silhouette": 0.6862745098039216,
+          "wall": 0.23026315789473684,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:large:01",
+          "d4": 0.32323232323232326,
+          "silhouette": 0.6862745098039216,
+          "wall": 0.22448979591836735,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:small:01",
+          "d4": 0.142226148409894,
+          "silhouette": 0.688,
+          "wall": 0.1223021582733813,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:01",
+          "d4": 0.24823321554770317,
+          "silhouette": 0.6892430278884463,
+          "wall": 0.2585034013605442,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:01",
+          "d4": 0.35126050420168065,
+          "silhouette": 0.6865079365079365,
+          "wall": 0.22758620689655173,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:small:01",
+          "d4": 0.12455830388692579,
+          "silhouette": 0.6877470355731226,
+          "wall": 0.11510791366906475,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:01",
+          "d4": 0.2234982332155477,
+          "silhouette": 0.6850393700787402,
+          "wall": 0.2236842105263158,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:large:01",
+          "d4": 0.3226621735467565,
+          "silhouette": 0.6850393700787402,
+          "wall": 0.23972602739726026,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:01",
+          "d4": 0.13869257950530034,
+          "silhouette": 0.6468253968253969,
+          "wall": 0.1111111111111111,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:medium:01",
+          "d4": 0.24469964664310953,
+          "silhouette": 0.6600790513833992,
+          "wall": 0.2,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:large:01",
+          "d4": 0.34563758389261745,
+          "silhouette": 0.6732283464566929,
+          "wall": 0.16993464052287582,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:small:01",
+          "d4": 0.1166077738515901,
+          "silhouette": 0.60546875,
+          "wall": 0.07857142857142857,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:medium:01",
+          "d4": 0.21554770318021202,
+          "silhouette": 0.63671875,
+          "wall": 0.16560509554140126,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:01",
+          "d4": 0.3128679562657696,
+          "silhouette": 0.65625,
+          "wall": 0.19594594594594594,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:small:01",
+          "d4": 0.21201413427561838,
+          "silhouette": 0.68359375,
+          "wall": 0.1610738255033557,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:medium:01",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.2077922077922078,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:medium:01",
+          "d4": 0.2817391304347826,
+          "silhouette": 0.68359375,
+          "wall": 0.22435897435897437,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:small:01",
+          "d4": 0.22614840989399293,
+          "silhouette": 0.68359375,
+          "wall": 0.2119205298013245,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:large:01",
+          "d4": 0.38146021328958163,
+          "silhouette": 0.68359375,
+          "wall": 0.25165562913907286,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:medium:02",
+          "d4": 0.2703180212014134,
+          "silhouette": 0.68359375,
+          "wall": 0.2236842105263158,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:medium:01",
+          "d4": 0.31364031277150306,
+          "silhouette": 0.68359375,
+          "wall": 0.20408163265306123,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:large:01",
+          "d4": 0.36159600997506236,
+          "silhouette": 0.68359375,
+          "wall": 0.22666666666666666,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:small:01",
+          "d4": 0.24028268551236748,
+          "silhouette": 0.68359375,
+          "wall": 0.24,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:temperate:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.2077922077922078,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:medium:01",
+          "d4": 0.31364031277150306,
+          "silhouette": 0.68359375,
+          "wall": 0.2236842105263158,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:temperate:medium:02",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.21710526315789475,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:desert:medium:01",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.2,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:mountain:medium:01",
+          "d4": 0.3255411255411255,
+          "silhouette": 0.68359375,
+          "wall": 0.2185430463576159,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:enchanted-forest:large:01",
+          "d4": 0.37981952420016407,
+          "silhouette": 0.68359375,
+          "wall": 0.21428571428571427,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:medium:01",
+          "d4": 0.30212014134275617,
+          "silhouette": 0.68359375,
+          "wall": 0.20915032679738563,
+          "within": true
+        },
+        {
+          "id": "r2:bank:desert:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.2236842105263158,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:mountain:large:02",
+          "d4": 0.4008097165991903,
+          "silhouette": 0.68359375,
+          "wall": 0.22784810126582278,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:enchanted-forest:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.21153846153846154,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:temperate:large:01",
+          "d4": 0.37159372419488024,
+          "silhouette": 0.68359375,
+          "wall": 0.23178807947019867,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:snow:small:01",
+          "d4": 0.2703180212014134,
+          "silhouette": 0.68359375,
+          "wall": 0.2251655629139073,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:enchanted-forest:medium:01",
+          "d4": 0.3094017094017094,
+          "silhouette": 0.68359375,
+          "wall": 0.23333333333333334,
+          "within": true
+        },
+        {
+          "id": "r2:bank:snow:medium:01",
+          "d4": 0.3219761499148211,
+          "silhouette": 0.68359375,
+          "wall": 0.22,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:desert:large:02",
+          "d4": 0.38875305623471884,
+          "silhouette": 0.68359375,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:mountain:small:01",
+          "d4": 0.25530035335689044,
+          "silhouette": 0.68359375,
+          "wall": 0.19078947368421054,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:desert:medium:01",
+          "d4": 0.31364031277150306,
+          "silhouette": 0.68359375,
+          "wall": 0.2251655629139073,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:mountain:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.2222222222222222,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:snow:large:01",
+          "d4": 0.3707679603633361,
+          "silhouette": 0.68359375,
+          "wall": 0.22818791946308725,
+          "within": true
+        },
+        {
+          "id": "r2:bank:temperate:medium:01",
+          "d4": 0.33446519524617996,
+          "silhouette": 0.68359375,
+          "wall": 0.1935483870967742,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:snow:medium:02",
+          "d4": 0.3255411255411255,
+          "silhouette": 0.68359375,
+          "wall": 0.19078947368421054,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:temperate:medium:01",
+          "d4": 0.3094017094017094,
+          "silhouette": 0.68359375,
+          "wall": 0.23648648648648649,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:enchanted-forest:small:01",
+          "d4": 0.2703180212014134,
+          "silhouette": 0.68359375,
+          "wall": 0.18831168831168832,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:desert:large:01",
+          "d4": 0.39119804400978,
+          "silhouette": 0.68359375,
+          "wall": 0.22077922077922077,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:mountain:medium:01",
+          "d4": 0.3219761499148211,
+          "silhouette": 0.68359375,
+          "wall": 0.22972972972972974,
+          "within": true
+        },
+        {
+          "id": "r2:bank:enchanted-forest:large:01",
+          "d4": 0.412711182622687,
+          "silhouette": 0.68359375,
+          "wall": 0.2550335570469799,
+          "within": true
+        },
+        {
+          "id": "r2:general-store:enchanted-forest:small:02",
+          "d4": 0.23763250883392226,
+          "silhouette": 0.7196652719665272,
+          "wall": 0.2191780821917808,
+          "within": true
+        },
+        {
+          "id": "r2:pet-shop:snow:large:01",
+          "d4": 0.3757178014766202,
+          "silhouette": 0.63671875,
+          "wall": 0.2012987012987013,
+          "within": true
+        },
+        {
+          "id": "r2:magic-shop:snow:medium:01",
+          "d4": 0.3007846556233653,
+          "silhouette": 0.7172131147540983,
+          "wall": 0.23972602739726026,
+          "within": true
+        },
+        {
+          "id": "r2:potion-shop:temperate:medium:01",
+          "d4": 0.29965156794425085,
+          "silhouette": 0.63671875,
+          "wall": 0.16883116883116883,
+          "within": true
+        },
+        {
+          "id": "r2:bakery:desert:medium:01",
+          "d4": 0.3195521102497847,
+          "silhouette": 0.7172131147540983,
+          "wall": 0.25,
+          "within": true
+        },
+        {
+          "id": "r2:bank:mountain:small:01",
+          "d4": 0.26855123674911663,
+          "silhouette": 0.62109375,
+          "wall": 0.17105263157894737,
+          "within": true
+        }
+      ]
+    }
+  ],
+  "scope": "Actual protected56 instantiated source, original and S52 fixed successors independently measured."
+}

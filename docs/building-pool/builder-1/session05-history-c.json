@@ -1,0 +1,182 @@
+{
+  "session": 5,
+  "base": "87e256ede64d4985070c289079ba592e0a463b54",
+  "scope": "frozen staged waves2–8 fishing/stable cohort",
+  "pins": {
+    "87e256ede64d4985070c289079ba592e0a463b54:src/building-pool/builder-1/session03-services.mjs": "e63159ad0043b2613fd40a4c2f8a743c1c4e8f93",
+    "87e256ede64d4985070c289079ba592e0a463b54:src/building-pool/builder-1/session04-services.mjs": "1f0adfc302b7ac59f8bdf50498dedb7dc1825f8e",
+    "87e256ede64d4985070c289079ba592e0a463b54:src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave2-community-b1.mjs": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave4-community-b1.mjs": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave5-community-b1.mjs": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave6-community-b1.mjs": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave7-community-b1.mjs": "b85c334989043f6f6cc9f81259773eee525c2e07",
+    "6ab800a9cc16f31fdc5655f119979390992effcf:src/building-pool/roadmap-b/wave8-community-b1.mjs": "7789686160ed18e187f16831fb77469361d0869c"
+  },
+  "rows": [
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:snow:large:004",
+      "source": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.5727401129943502
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:snow:large:004",
+      "source": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.18156465580507852
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:desert:small:004",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.6829268292682927
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:desert:small:004",
+      "source": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.19851773425092642
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:mountain:large:004",
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.40260416666666665
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:mountain:large:004",
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.14003747657713927
+    },
+    {
+      "target": "r1:stable:temperate:small:005",
+      "historical": "r1:stable:snow:large:005",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.4059216809933142
+    },
+    {
+      "target": "r1:stable:temperate:small:005",
+      "historical": "r1:stable:snow:large:005",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.13880411438905843
+    },
+    {
+      "target": "r1:stable:enchanted-forest:small:002",
+      "historical": "r1:stable:snow:large:005",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.42343218279047157
+    },
+    {
+      "target": "r1:stable:enchanted-forest:small:002",
+      "historical": "r1:stable:snow:large:005",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1371927042030135
+    },
+    {
+      "target": "r1:stable:snow:small:003",
+      "historical": "r1:stable:snow:large:005",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.38443396226415094
+    },
+    {
+      "target": "r1:stable:snow:small:003",
+      "historical": "r1:stable:snow:large:005",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.13680045223289994
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.45925494761350405
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1511208451430044
+    },
+    {
+      "target": "r1:stable:temperate:small:005",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.3668242710795902
+    },
+    {
+      "target": "r1:stable:temperate:small:005",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.12044264400750913
+    },
+    {
+      "target": "r1:stable:enchanted-forest:small:002",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.37187127532777114
+    },
+    {
+      "target": "r1:stable:enchanted-forest:small:002",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.1231120826709062
+    },
+    {
+      "target": "r1:stable:snow:small:003",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.3632781717888101
+    },
+    {
+      "target": "r1:stable:snow:small:003",
+      "historical": "r1:stable:enchanted-forest:large:005",
+      "source": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.12805181863477827
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:mountain:medium:004",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "mode": "floor",
+      "iou": 0.44232987312572086
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:small:002",
+      "historical": "r1:fishing-lodge:mountain:medium:004",
+      "source": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "mode": "volume",
+      "iou": 0.14206757944981785
+    }
+  ],
+  "summary": {
+    "pairs": 11,
+    "metrics": 22,
+    "max": 0.6829268292682927,
+    "failed": []
+  },
+  "threshold": 0.85
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "5d58d42f861f527a8b7e1ca1dd76833017944d7c",
+  "result": [
+    {
+      "id": "r2:tailor:enchanted-forest:large:02",
+      "fixtures": 3,
+      "colliderProbes": 78,
+      "snapshots": 1
+    },
+    {
+      "id": "r2:market-square:mountain:medium:02",
+      "fixtures": 2,
+      "colliderProbes": 52,
+      "snapshots": 1
+    }
+  ],
+  "assertions": 149,
+  "blobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session26-commerce.mjs": "ec4a8ee247029ee03eeabddfad7088a954fc97fd",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/residential-furnishings.mjs": "7e7ffa78176f9f8a806c7274b93df6f4963a23ab",
+    "tests/builder-c-bastions-session26-pack5.test.mjs": "c94f031c6359786d1deb250195a7884ce7ea5e06"
+  },
+  "execution": "Actual producer modules transformed V8, native not executed",
+  "scope": "Individual fixture placement and own collision probes; preview yaw only"
+}

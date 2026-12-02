@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getHearthsSession02Houses} from '../src/building-pool/builder-b-hearths/session02-houses.mjs';
+import {getHearthsSession03Houses} from '../src/building-pool/builder-b-hearths/session03-houses.mjs';
+import {getHearthsSession04Houses} from '../src/building-pool/builder-b-hearths/session04-houses.mjs';
+import {getHearthsSession05Houses} from '../src/building-pool/builder-b-hearths/session05-houses.mjs';
+import {getHearthsSession06Buildings} from '../src/building-pool/builder-b-hearths/session06-buildings.mjs';
+import {getHearthsSession07Houses} from '../src/building-pool/builder-b-hearths/session07-houses.mjs';
+import {resolvePack3BuilderAsset} from '../src/builder-assets/pack3.mjs';
+import {CORE_MASONRY} from '../src/block-packs/pack-1/core-masonry.mjs';
+import {PACK_2_ASSETS} from '../src/block-packs/pack-2/definitions.mjs';
+import {PACK5_SURFACES} from '../src/block-packs/pack-5/architectural-surfaces.mjs';
+import {resolvePack2BuilderAsset} from '../src/builder-assets/pack2.mjs';
+const buildings=[getHearthsSession02Houses(),getHearthsSession03Houses(),getHearthsSession04Houses(),getHearthsSession05Houses(),getHearthsSession06Buildings(),getHearthsSession07Houses()].flat();
+const full=boxes=>boxes.some(b=>b.join(',')==='0,0,0,1,1,1');
+test('Hearths S07 all twelve source roof direct bearing contacts, not span acceptance',()=>{assert.ok(full(CORE_MASONRY.find(a=>a.roster===6).collision.boxes));assert.ok(full(PACK_2_ASSETS.find(a=>a.roster===13).boxes));const bricks=PACK5_SURFACES.filter(x=>x.symbolicId==='pack5:080');assert.equal(bricks.length,2);assert.ok(bricks.every(d=>d.parts.length===1&&d.parts[0].cell.join(',')==='0,0,0'&&full(d.parts[0].collisionBoxes)));let counts=[0,0,0,0,0,0];const cache=new Map();for(const b of buildings){const cells=new Map(b.placements.map(p=>[p.at.join(','),p]));for(const p of b.placements.filter(x=>x.role==='roof')){const k=p.asset+'/'+p.orientation;if(!cache.has(k))cache.set(k,resolvePack3BuilderAsset(p.asset,p.orientation));const d=cache.get(k);assert.ok(d.shape.boxes.some(a=>a[1]===0&&a[3]>a[0]&&a[5]>a[2]));const [x,y,z]=p.at,q=cells.get([x,y-1,z].join(','));assert.ok(q);const i=['live:wood','pack1:006','pack2:013','pack5:080'].indexOf(q.asset);assert.ok(i>=0);if(i===0)assert.equal(q.occupancy.kind,'full-cell');counts[0]++;counts[1]+=d.shape.boxes.length;counts[i+2]++;}}assert.deepEqual(counts,[20378,156116,20020,103,168,87]);});
+test('Hearths S07 door source diagnostic: stowed leaves do not close portals',()=>{let n=0;const overlap=(a,c)=>[0,1,2].every(i=>Math.min(a[i+3],c[i+3])>Math.max(a[i],c[i]));for(const b of buildings)for(const p of b.placements.filter(p=>p.role==='door')){const portal=b.portals.find(q=>q.at[0]===p.mount[0]&&q.at[2]===p.mount[1]);assert.ok(portal);const [x,y,z]=portal.at,throat=[x,y,z,x+1,y+2,z+1];const o=resolvePack2BuilderAsset(p.asset,p.orientation,{open:true}),c=resolvePack2BuilderAsset(p.asset,p.orientation,{open:false});assert.notDeepEqual(o.shape.boxes,c.shape.boxes);for(const d of [o,c])assert.ok(!d.shape.boxes.map(a=>a.map((v,i)=>v+p.at[i%3])).some(a=>overlap(a,throat)));assert.equal(p.sweptClearanceCertified,false);n++;}assert.equal(n,111);});

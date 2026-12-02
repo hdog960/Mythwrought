@@ -1,0 +1,209 @@
+{
+  "session": 12,
+  "base": "e36895b10c3c274f4e5278b30114f50d7ef07f75",
+  "scope": "Exact staged waves 7–13, original producers and validators adapted V8, same-category S10 targets only.",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "775da59d1c0905eb410a79a18367c02131d674a4",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3"
+  },
+  "sources": [
+    {
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "factory": "getRoadmapBWave7B1",
+      "count": 4,
+      "wave": 7
+    },
+    {
+      "blob": "7789686160ed18e187f16831fb77469361d0869c",
+      "factory": "getRoadmapBWave8B1",
+      "count": 4,
+      "wave": 8
+    },
+    {
+      "blob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "factory": "getRoadmapBWave9B1",
+      "count": 4,
+      "wave": 9
+    },
+    {
+      "blob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "factory": "getRoadmapBWave10B1",
+      "count": 4,
+      "wave": 10
+    },
+    {
+      "blob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "factory": "getRoadmapBWave11B1",
+      "count": 4,
+      "wave": 11
+    },
+    {
+      "blob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "factory": "getRoadmapBWave12B1",
+      "count": 4,
+      "wave": 12
+    },
+    {
+      "blob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "factory": "getRoadmapBWave13B1",
+      "count": 4,
+      "wave": 13
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:large:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "wave": 8,
+      "mode": "floor",
+      "iou": 0.4265444871415903,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:snow:large:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "wave": 8,
+      "mode": "volume",
+      "iou": 0.14028776978417265,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:medium:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "wave": 8,
+      "mode": "floor",
+      "iou": 0.25170068027210885,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:medium:004",
+      "sourceBlob": "7789686160ed18e187f16831fb77469361d0869c",
+      "wave": 8,
+      "mode": "volume",
+      "iou": 0.09003997914131757,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:small:004",
+      "sourceBlob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "wave": 9,
+      "mode": "floor",
+      "iou": 0.4290922347794386,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:small:004",
+      "sourceBlob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "wave": 9,
+      "mode": "volume",
+      "iou": 0.1255601855491784,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:large:004",
+      "sourceBlob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "wave": 10,
+      "mode": "floor",
+      "iou": 0.4273897058823529,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:large:004",
+      "sourceBlob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "wave": 10,
+      "mode": "volume",
+      "iou": 0.13709208229756176,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:small:004",
+      "sourceBlob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "wave": 11,
+      "mode": "floor",
+      "iou": 0.3249534450651769,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:small:004",
+      "sourceBlob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "wave": 11,
+      "mode": "volume",
+      "iou": 0.11455399061032864,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:medium:004",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "wave": 12,
+      "mode": "floor",
+      "iou": 0.30856021584498405,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:medium:004",
+      "sourceBlob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "wave": 12,
+      "mode": "volume",
+      "iou": 0.10833782246962351,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:large:004",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "wave": 13,
+      "mode": "floor",
+      "iou": 0.3020385262764167,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:large:004",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "wave": 13,
+      "mode": "volume",
+      "iou": 0.10707689316613202,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:small:004",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "wave": 13,
+      "mode": "floor",
+      "iou": 0.3948248940441669,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:small:004",
+      "sourceBlob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "wave": 13,
+      "mode": "volume",
+      "iou": 0.13380831036455354,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 16,
+    "pairs": 8,
+    "transforms": 128,
+    "max": 0.4290922347794386,
+    "failed": []
+  }
+}

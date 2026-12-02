@@ -1,0 +1,322 @@
+{
+  "parent": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "scope": "S34/S35 originals vs S26–28 original cohort and actual S31 Frostden successor; S31 alternate orientation successor independent coordinate/material/yaw exactness and schema. No new comparison for identical occupied inputs.",
+  "execution": "actual transformed V8 source and original D4 function",
+  "sourcePaths": [
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/catalog.mjs"
+    },
+    {
+      "ref": "abbd43a896406c83521963a0438ae2860c196e77",
+      "path": "src/building-pool/roadmap-2a/schema.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session4-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session26-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session27-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session28-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session29-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session31-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session34-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session35-commerce.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session31-frostden-door.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session34-orientation-successor.mjs"
+    },
+    {
+      "ref": "d8a1e11e42b537efd4f721c60ecba3d08a2c2c31",
+      "path": "src/building-pool/builder-c-bastions/session12-d4.mjs"
+    }
+  ],
+  "schema": [
+    {
+      "id": "r2:pet-shop:temperate:large:01",
+      "result": {
+        "valid": true,
+        "voxels": 13138,
+        "uniqueCells": 13138,
+        "rooms": 5
+      }
+    },
+    {
+      "id": "r2:magic-shop:mountain:large:05",
+      "result": {
+        "valid": true,
+        "voxels": 13611,
+        "uniqueCells": 13611,
+        "rooms": 6
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "id": "r2:general-store:desert:small:02",
+      "cells": 5857,
+      "changed": [
+        "35,2,12",
+        "43,2,14",
+        "8,2,17",
+        "8,2,25",
+        "37,2,33",
+        "26,2,36"
+      ],
+      "orientationOnly": true,
+      "identicalAllEightOccupiedSets": true,
+      "schema": {
+        "valid": true,
+        "voxels": 5857,
+        "uniqueCells": 5857,
+        "rooms": 3
+      },
+      "priorHistoricalScope": "S34 protected128 + staged91 original records mathematically identical for occupied-coordinate-only metric; no new D4 counted, no physical score transfer beyond tested changed-anchor evidence"
+    },
+    {
+      "id": "r2:pet-shop:mountain:small:03",
+      "cells": 4931,
+      "changed": [
+        "9,2,11",
+        "20,2,12",
+        "9,2,31",
+        "24,2,31",
+        "14,2,39",
+        "41,2,40"
+      ],
+      "orientationOnly": true,
+      "identicalAllEightOccupiedSets": true,
+      "schema": {
+        "valid": true,
+        "voxels": 4931,
+        "uniqueCells": 4931,
+        "rooms": 4
+      },
+      "priorHistoricalScope": "S34 protected128 + staged91 original records mathematically identical for occupied-coordinate-only metric; no new D4 counted, no physical score transfer beyond tested changed-anchor evidence"
+    }
+  ],
+  "comparisons": 32,
+  "maximum": 0.4040451754197621,
+  "threshold": 0.85,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:tailor:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.33217307014451886
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:market-square:mountain:medium:02",
+      "bVersion": "original",
+      "score": 0.2779192223122324
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "bVersion": "original",
+      "score": 0.15736189138576778
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:theater:mountain:small:03",
+      "bVersion": "original",
+      "score": 0.14675027838012072
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.38555671846067147
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:market-square:mountain:large:01",
+      "bVersion": "original",
+      "score": 0.3487682293812309
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.4040451754197621
+    },
+    {
+      "a": "r2:general-store:enchanted-forest:large:02",
+      "b": "r2:pet-shop:snow:medium:04",
+      "bVersion": "S31 doorway successor",
+      "score": 0.3014293276866067
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:tailor:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.2727994025949781
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:market-square:mountain:medium:02",
+      "bVersion": "original",
+      "score": 0.253507276779861
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "bVersion": "original",
+      "score": 0.12469061475683993
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:theater:mountain:small:03",
+      "bVersion": "original",
+      "score": 0.11963045384044776
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.33787002381762504
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:market-square:mountain:large:01",
+      "bVersion": "original",
+      "score": 0.38101201242985017
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.3082236986843842
+    },
+    {
+      "a": "r2:magic-shop:desert:large:04",
+      "b": "r2:pet-shop:snow:medium:04",
+      "bVersion": "S31 doorway successor",
+      "score": 0.29074626865671643
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:tailor:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.2685287103283801
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:market-square:mountain:medium:02",
+      "bVersion": "original",
+      "score": 0.2621466002458433
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "bVersion": "original",
+      "score": 0.13425651170458291
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:theater:mountain:small:03",
+      "bVersion": "original",
+      "score": 0.14773034315049988
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.3419865986767247
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:market-square:mountain:large:01",
+      "bVersion": "original",
+      "score": 0.3950605864397373
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.34819390358533636
+    },
+    {
+      "a": "r2:pet-shop:temperate:large:01",
+      "b": "r2:pet-shop:snow:medium:04",
+      "bVersion": "S31 doorway successor",
+      "score": 0.27990694969467866
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:tailor:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.249700146594998
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:market-square:mountain:medium:02",
+      "bVersion": "original",
+      "score": 0.281965740681337
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "bVersion": "original",
+      "score": 0.15072595872127093
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:theater:mountain:small:03",
+      "bVersion": "original",
+      "score": 0.15456829300542113
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:market-square:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.35319487480110545
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:market-square:mountain:large:01",
+      "bVersion": "original",
+      "score": 0.3195365664570592
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "bVersion": "original",
+      "score": 0.33030395268948126
+    },
+    {
+      "a": "r2:magic-shop:mountain:large:05",
+      "b": "r2:pet-shop:snow:medium:04",
+      "bVersion": "S31 doorway successor",
+      "score": 0.2923085766842952
+    }
+  ]
+}

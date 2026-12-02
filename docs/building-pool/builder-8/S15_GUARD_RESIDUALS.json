@@ -1,0 +1,364 @@
+{
+  "parent": "9c515e6969049fbdc69baeca5863d6abd2fefb72",
+  "prior": "ec1809fcd4baf0213163c6d70c8be2c1927232f8",
+  "producer": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+  "results": [
+    {
+      "id": "r1:lighthouse:temperate:medium:003",
+      "admitted": [],
+      "rejected": [
+        {
+          "edge": {
+            "from": [
+              19,
+              8,
+              13
+            ],
+            "to": [
+              19,
+              8,
+              14
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              8,
+              15
+            ],
+            "to": [
+              19,
+              8,
+              14
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              16,
+              15,
+              23
+            ],
+            "to": [
+              16,
+              15,
+              24
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              16,
+              15,
+              25
+            ],
+            "to": [
+              16,
+              15,
+              24
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              22,
+              16
+            ],
+            "to": [
+              19,
+              22,
+              17
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              22,
+              18
+            ],
+            "to": [
+              19,
+              22,
+              17
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              6,
+              14
+            ],
+            "to": [
+              19,
+              6,
+              15
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              6,
+              14
+            ],
+            "to": [
+              19,
+              6,
+              13
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              16,
+              13,
+              24
+            ],
+            "to": [
+              16,
+              13,
+              25
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              16,
+              13,
+              24
+            ],
+            "to": [
+              16,
+              13,
+              23
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              20,
+              17
+            ],
+            "to": [
+              19,
+              20,
+              18
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              20,
+              17
+            ],
+            "to": [
+              19,
+              20,
+              16
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        }
+      ],
+      "counts": {
+        "attempts": 360,
+        "body": 676674,
+        "sweep": 13158,
+        "solid": 1672,
+        "guard": 43326,
+        "top": 0,
+        "cross": 1728
+      },
+      "sourceOnly": true,
+      "nativeApproval": false,
+      "loadApproval": false
+    },
+    {
+      "id": "r1:lighthouse:desert:small:003",
+      "admitted": [],
+      "rejected": [
+        {
+          "edge": {
+            "from": [
+              17,
+              8,
+              12
+            ],
+            "to": [
+              17,
+              8,
+              13
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              8,
+              14
+            ],
+            "to": [
+              17,
+              8,
+              13
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              14,
+              15,
+              18
+            ],
+            "to": [
+              14,
+              15,
+              19
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              14,
+              15,
+              20
+            ],
+            "to": [
+              14,
+              15,
+              19
+            ],
+            "drop": 2
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              6,
+              13
+            ],
+            "to": [
+              17,
+              6,
+              14
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              6,
+              13
+            ],
+            "to": [
+              17,
+              6,
+              12
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              14,
+              13,
+              19
+            ],
+            "to": [
+              14,
+              13,
+              20
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        },
+        {
+          "edge": {
+            "from": [
+              14,
+              13,
+              19
+            ],
+            "to": [
+              14,
+              13,
+              18
+            ],
+            "drop": 5
+          },
+          "reason": "anchor or crossing"
+        }
+      ],
+      "counts": {
+        "attempts": 240,
+        "body": 161950,
+        "sweep": 5916,
+        "solid": 1104,
+        "guard": 19308,
+        "top": 0,
+        "cross": 768
+      },
+      "sourceOnly": true,
+      "nativeApproval": false,
+      "loadApproval": false
+    }
+  ],
+  "scope": "Only residual edges tested; source sidecar crossing observations, not native fall safety. Union top envelope is conservative candidate check."
+}

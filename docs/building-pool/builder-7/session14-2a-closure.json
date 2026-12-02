@@ -1,0 +1,117 @@
+{
+  "scope": "Remaining exact 2A original source modules, actual original schema, no physical/final approval",
+  "base": "cc0d0a1dd343a4f0aff4261ec3b169f32487a162",
+  "ref": "building-roadmap-2a-m0-20261115",
+  "schema": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+  "catalog": "aa554c834af70816199e8361266202a7d7cfcf3d",
+  "screened": [
+    {
+      "path": "src/building-pool/roadmap-2a/m1-distinct-wing-shops.mjs",
+      "blob": "c0139029294d79a9a9635a5dd16a9024918c9c98",
+      "validated": 6,
+      "ids": [
+        "r2:general-store:temperate:medium:04",
+        "r2:pet-shop:snow:large:03",
+        "r2:magic-shop:desert:large:03",
+        "r2:potion-shop:enchanted-forest:large:03",
+        "r2:bakery:temperate:medium:03",
+        "r2:bank:mountain:large:03"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2a/m1-general-stores.mjs",
+      "blob": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1",
+      "validated": 15,
+      "ids": [
+        "r2:general-store:temperate:small:01",
+        "r2:general-store:temperate:medium:01",
+        "r2:general-store:temperate:large:01",
+        "r2:general-store:desert:small:01",
+        "r2:general-store:desert:medium:01",
+        "r2:general-store:desert:large:01",
+        "r2:general-store:snow:small:01",
+        "r2:general-store:snow:medium:01",
+        "r2:general-store:snow:large:01",
+        "r2:general-store:enchanted-forest:small:01",
+        "r2:general-store:enchanted-forest:medium:01",
+        "r2:general-store:enchanted-forest:large:01",
+        "r2:general-store:mountain:small:01",
+        "r2:general-store:mountain:medium:01",
+        "r2:general-store:mountain:large:01"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r2:potion-shop:enchanted-forest:large:03",
+      "title": "Duskbrook Herbal Spiral",
+      "path": "src/building-pool/roadmap-2a/m1-distinct-wing-shops.mjs",
+      "blob": "c0139029294d79a9a9635a5dd16a9024918c9c98",
+      "cells": 6164,
+      "rooms": 4,
+      "openings": 10
+    },
+    {
+      "id": "r2:bakery:temperate:medium:03",
+      "title": "Emberfield Twin-Oven Galleria",
+      "path": "src/building-pool/roadmap-2a/m1-distinct-wing-shops.mjs",
+      "blob": "c0139029294d79a9a9635a5dd16a9024918c9c98",
+      "cells": 6752,
+      "rooms": 4,
+      "openings": 10
+    },
+    {
+      "id": "r2:general-store:snow:medium:01",
+      "title": "Frostward Exchange — medium",
+      "path": "src/building-pool/roadmap-2a/m1-general-stores.mjs",
+      "blob": "b4f54484ea0ec088d262c7bb46f23aaa30b793e1",
+      "cells": 1481,
+      "rooms": 3,
+      "openings": 15
+    }
+  ],
+  "errors": [
+    {
+      "name": "m1-arcaded-front-shops.mjs",
+      "error": "SyntaxError: Unexpected token 'export'"
+    },
+    {
+      "name": "m1-profiled-arcade-shops.mjs",
+      "error": "SyntaxError: Unexpected token 'export'"
+    }
+  ],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 47
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 25
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 23
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}

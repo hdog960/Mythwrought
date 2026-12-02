@@ -1,0 +1,31 @@
+{
+  "session": 27,
+  "source": "bd8b79fb337ed81d1b6c22dd20a0ba8a0155eda8",
+  "execution": "isolated transformed V8 using prior exact Pack4/5 choices, new actual physical pair calculations only",
+  "blobs": {
+    "tests/builder-a-session26-cross-pack.test.mjs": "f542ebc83f86aa0c640c562cc9d03e7c4fbcfe93",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "docs/building-pool/builder-a/session26-pack1-2-5-entrances.json": "ab8167a60ae6fc156f8ea105eb3366d4bcaddb6e",
+    "docs/building-pool/builder-a/session26-pack4.json": "19188de54d6d1a04475e5b290567fa9aad0682a9",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "results": [
+    {
+      "id": "r2:bank:temperate:small:01",
+      "comparisons": 11128,
+      "overlaps": []
+    },
+    {
+      "id": "r2:magic-shop:enchanted-forest:small:02",
+      "comparisons": 37180,
+      "overlaps": []
+    }
+  ],
+  "limitations": "Static actual Pack4/5 cross-instance boxes; not integrated host or live collisions"
+}

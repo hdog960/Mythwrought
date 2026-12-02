@@ -1,0 +1,195 @@
+{
+  "parent": "10d6e2008e8a9c07ee30cbe10da83a2c67dde15d",
+  "priorLedger": "28cb81ac8850fd44b8d2188997c762696b98214c",
+  "sourceBlobs": {
+    "src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs": "ea652d538a7f22e4ba23d4b5563c260e093018c5",
+    "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs": "f2819fbc00be2055efa4e866e8c8e95d28671b2a",
+    "src/building-pool/roadmap-4b/m3-schoolhouses-wave3-roadmap-c.mjs": "0645b0a234e2f1113e93508cf7592051b3aad1ac",
+    "src/building-pool/roadmap-4b/m3-schoolhouses-wave4-roadmap-c.mjs": "67099a2e7982ee14f3a15f5d1531cc19de884703",
+    "src/building-pool/roadmap-4b/m3-schoolhouses-wave5-roadmap-c.mjs": "08fd283ad6db6e5598d006af5b9ba6e9dee918ce",
+    "src/building-pool/roadmap-4b/m3-schoolhouses-wave6-roadmap-c.mjs": "7380c5a6417c751aaf562fcff747f92662810168"
+  },
+  "scans": [
+    {
+      "p": "src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs",
+      "count": 5,
+      "ids": [
+        [
+          "schoolhouse",
+          "temperate",
+          "medium",
+          1
+        ],
+        [
+          "schoolhouse",
+          "desert",
+          "large",
+          1
+        ],
+        [
+          "schoolhouse",
+          "snow",
+          "small",
+          1
+        ],
+        [
+          "schoolhouse",
+          "enchanted-forest",
+          "large",
+          1
+        ],
+        [
+          "schoolhouse",
+          "mountain",
+          "medium",
+          1
+        ]
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
+      "count": 5,
+      "ids": [
+        [
+          "schoolhouse",
+          "temperate",
+          "small",
+          1
+        ],
+        [
+          "schoolhouse",
+          "desert",
+          "medium",
+          1
+        ],
+        [
+          "schoolhouse",
+          "snow",
+          "medium",
+          1
+        ],
+        [
+          "schoolhouse",
+          "enchanted-forest",
+          "medium",
+          1
+        ],
+        [
+          "schoolhouse",
+          "mountain",
+          "large",
+          1
+        ]
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-4b/m3-schoolhouses-wave3-roadmap-c.mjs",
+      "count": 1,
+      "ids": [
+        [
+          "schoolhouse",
+          "temperate",
+          "large",
+          1
+        ]
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-4b/m3-schoolhouses-wave4-roadmap-c.mjs",
+      "count": 1,
+      "ids": [
+        [
+          "schoolhouse",
+          "snow",
+          "large",
+          1
+        ]
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-4b/m3-schoolhouses-wave5-roadmap-c.mjs",
+      "count": 1,
+      "ids": [
+        [
+          "schoolhouse",
+          "enchanted-forest",
+          "large",
+          2
+        ]
+      ]
+    },
+    {
+      "p": "src/building-pool/roadmap-4b/m3-schoolhouses-wave6-roadmap-c.mjs",
+      "count": 1,
+      "ids": [
+        [
+          "schoolhouse",
+          "mountain",
+          "large",
+          2
+        ]
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "id": "r4:schoolhouse:snow:small:01",
+      "title": "Snowbell Hearth-and-Study House",
+      "source": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-first5.mjs",
+        "blob": "ea652d538a7f22e4ba23d4b5563c260e093018c5"
+      },
+      "cells": 2606,
+      "walk": 432,
+      "openings": 22
+    },
+    {
+      "id": "r4:schoolhouse:desert:medium:01",
+      "title": "Saffrongate Caravan Astronomy School",
+      "source": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
+        "blob": "f2819fbc00be2055efa4e866e8c8e95d28671b2a"
+      },
+      "cells": 5304,
+      "walk": 1008,
+      "openings": 40
+    },
+    {
+      "id": "r4:schoolhouse:mountain:large:01",
+      "title": "Stonehaven Surveyors Six-Hall College",
+      "source": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-second5.mjs",
+        "blob": "f2819fbc00be2055efa4e866e8c8e95d28671b2a"
+      },
+      "cells": 9057,
+      "walk": 1928,
+      "openings": 59
+    },
+    {
+      "id": "r4:schoolhouse:temperate:large:01",
+      "title": "Alderbridge Roundcourt Collegium",
+      "source": {
+        "ref": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+        "path": "src/building-pool/roadmap-4b/m3-schoolhouses-wave3-roadmap-c.mjs",
+        "blob": "0645b0a234e2f1113e93508cf7592051b3aad1ac"
+      },
+      "cells": 11167,
+      "walk": 2624,
+      "openings": 56
+    }
+  ],
+  "counts": {
+    "protected-historical": 259,
+    "unreconciled": 26,
+    "provisional": 92,
+    "protected-reservation": 7
+  },
+  "scope": "Exact protected authored plans and actual compiler/schema; aggregate predecessor arrays intentionally not rebuilt; no effective promotion"
+}

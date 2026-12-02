@@ -1,0 +1,49 @@
+{
+  "scope": "Exact original Wave2 foundation D4 and M2P role predicates, two new lighthouses versus scoped previously authenticated protected/staged modules and mutual pair; exclusions are not passes.",
+  "target": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+  "predicates": [
+    "732b72c118a89142ccf9c2812161cb563d41eaf5",
+    "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  ],
+  "sources": [
+    {
+      "blob": "e8094e02ed588b0ce57503e98bdc7dfca9a8c2ad",
+      "g": [
+        "getM2LRegional1BPlans"
+      ],
+      "error": "SyntaxError: Cannot use import statement outside a module"
+    },
+    {
+      "blob": "6ebc092017614ad9b9b4e374db1584362394988d",
+      "g": [
+        "getM2NRegional1BPlans"
+      ],
+      "error": "SyntaxError: Cannot use import statement outside a module"
+    },
+    {
+      "blob": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "g": [
+        "getM2PRegional1BPlans"
+      ],
+      "error": "SyntaxError: Cannot use import statement outside a module"
+    },
+    {
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "g": [
+        "getRoadmapBWave4B1"
+      ],
+      "error": "SyntaxError: Cannot use import statement outside a module"
+    }
+  ],
+  "results": [
+    {
+      "target": "r1:lighthouse:snow:large:004",
+      "prior": "r1:lighthouse:enchanted-forest:medium:004",
+      "floorScore": 0.5778635778635779,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    }
+  ]
+}

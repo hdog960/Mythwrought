@@ -1,0 +1,55 @@
+{
+  "reservation": 7266618310,
+  "sourceBase": "e3825ad13cfa1a1ca7d30b97c00e1b798070d473",
+  "metrics": [
+    {
+      "id": "r2:market-square:snow:small:03",
+      "cells": 3026,
+      "walkable": 398,
+      "rooms": 3,
+      "windows": 16,
+      "doors": 10,
+      "foundation": 579,
+      "piers": 5
+    },
+    {
+      "id": "r2:tailor:temperate:medium:04",
+      "cells": 5478,
+      "walkable": 848,
+      "rooms": 5,
+      "windows": 30,
+      "doors": 10,
+      "foundation": 1112,
+      "piers": 10
+    }
+  ],
+  "isolatedAssertions": 15083,
+  "comparisons": [
+    {
+      "a": "r2:market-square:snow:small:03",
+      "b": "r2:tailor:enchanted-forest:large:04",
+      "max": 0.16464586721868993
+    },
+    {
+      "a": "r2:market-square:snow:small:03",
+      "b": "r2:bookshop:desert:medium:03",
+      "max": 0.2419416486176583
+    },
+    {
+      "a": "r2:tailor:temperate:medium:04",
+      "b": "r2:tailor:enchanted-forest:large:04",
+      "max": 0.26449954851705215
+    },
+    {
+      "a": "r2:tailor:temperate:medium:04",
+      "b": "r2:bookshop:desert:medium:03",
+      "max": 0.29732028923862186
+    },
+    {
+      "a": "r2:tailor:temperate:medium:04",
+      "b": "r2:market-square:snow:small:03",
+      "max": 0.3445059288537549
+    }
+  ],
+  "limitations": "Executed transformed V8 source geometry only, not native ESM; original schema, protected205 comparisons, five-pack physical assembly, paired entrances and acceptance remain pending."
+}

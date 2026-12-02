@@ -1,0 +1,135 @@
+{
+  "sourceHead": "8c380416549516d0eab3a1f6be7789ebba3d627e",
+  "finalWintergateSource": "8943ae966ff40fcea382fa76e3564178e7921819",
+  "protectedHistory": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "execution": "isolated transformed V8 actual producer and D4 cohorts; native tests authored not executed",
+  "historyCandidates": [
+    "Sunspire original",
+    "Fernweave original",
+    "Wintergate effective S16"
+  ],
+  "historicalCohorts": [
+    {
+      "scope": "original modules 1–12",
+      "perCandidate": 80,
+      "maxima": [
+        0.18573939241777554,
+        0.4988668983230095,
+        0.17906670715659478
+      ]
+    },
+    {
+      "scope": "original modules 13–23",
+      "perCandidate": 31,
+      "maxima": [
+        0.1784381066149022,
+        0.4187185025197984,
+        0.1740638351344559
+      ]
+    },
+    {
+      "scope": "original modules 24–28+legacy",
+      "perCandidate": 35,
+      "maxima": [
+        0.18219461697722567,
+        0.4272151898734177,
+        0.2029841467205471
+      ]
+    },
+    {
+      "scope": "staged waves1–8",
+      "perCandidate": 30,
+      "maxima": [
+        0.15491977912083135,
+        0.3016621185809973,
+        0.1766499282639885
+      ]
+    },
+    {
+      "scope": "staged waves9–15+Ironpass",
+      "perCandidate": 29,
+      "maxima": [
+        0.23302570863546473,
+        0.31292256665390994,
+        0.24602107150863034
+      ]
+    }
+  ],
+  "newSibling": {
+    "pairs": 49,
+    "max": 0.7047324192835028
+  },
+  "effectiveWintergateSibling": {
+    "pairs": 28,
+    "max": 0.5166056920226161
+  },
+  "totalNewD4": 692,
+  "s16Materials": [
+    {
+      "id": "r2:jeweler:desert:large:04",
+      "foundation": 3437,
+      "oak": 9165,
+      "deckWall": 604,
+      "wallOak": 2206,
+      "spans": 2833,
+      "other": 85,
+      "roof": 3437,
+      "roofBoxes": 30933,
+      "pack4": 76,
+      "pack4Boxes": 525,
+      "pack4Review": 11,
+      "pack5": 4,
+      "pack5Checks": 104,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 9,
+      "panels": 40,
+      "atomic": 9
+    },
+    {
+      "id": "r2:tailor:enchanted-forest:small:04",
+      "foundation": 1040,
+      "oak": 3063,
+      "deckWall": 263,
+      "wallOak": 942,
+      "spans": 777,
+      "other": 41,
+      "roof": 1040,
+      "roofBoxes": 9360,
+      "pack4": 36,
+      "pack4Boxes": 303,
+      "pack4Review": 9,
+      "pack5": 3,
+      "pack5Checks": 78,
+      "snapshot": 1,
+      "exterior": 1,
+      "interior": 6,
+      "panels": 28,
+      "atomic": 6
+    }
+  ],
+  "incrementalPierClearance": [
+    {
+      "id": "Wintergate S16 8 piers",
+      "pack4": 16640,
+      "pack5": 3328,
+      "doorBoxes": 8448,
+      "sweeps": 352
+    },
+    {
+      "id": "Wintergate S17 4 piers",
+      "pack4": 8320,
+      "pack5": 1664,
+      "doorBoxes": 4224,
+      "sweeps": 176
+    }
+  ],
+  "totalPierComparisons": 43152,
+  "overlaps": 0,
+  "limitations": [
+    "S17 originals protected history and producers pending",
+    "S17 final Wintergate 20-pier version requires affected D4; geometric bearing bound closed",
+    "S17 effective Sunspire and Fernweave require affected D4 and physical pier clearance",
+    "No complete cross-pack, final orientation, load, native, browser or live certification; original translated 3B outstanding"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "base": "71f1dcd82031928fc56386ba276cf955392b7048",
+  "scope": "Actual pinned Master hospitality getter execution; exclusive source tuple only; no effective or final acceptance.",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "rows": [
+    {
+      "id": "r1:tavern:snow:medium:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "export": "getHospitalityWave1",
+      "cells": 5520
+    },
+    {
+      "id": "r1:inn:temperate:small:002",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "export": "getHospitalityWave1",
+      "cells": 4259
+    },
+    {
+      "id": "r1:tavern:enchanted-forest:small:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "export": "getHospitalityWave2",
+      "cells": 5337
+    },
+    {
+      "id": "r1:inn:desert:small:001",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "export": "getHospitalityWave2",
+      "cells": 5319
+    },
+    {
+      "id": "r1:tavern:temperate:large:004",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs",
+      "sourceBlob": "39e676386e93833a23d588a9516dbfd895d89d39",
+      "export": "getHospitalityWave3",
+      "cells": 16330
+    },
+    {
+      "id": "r1:inn:enchanted-forest:medium:002",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs",
+      "sourceBlob": "39e676386e93833a23d588a9516dbfd895d89d39",
+      "export": "getHospitalityWave3",
+      "cells": 9430
+    }
+  ],
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "fn": "getHospitalityWave1",
+      "total": 20
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "fn": "getHospitalityWave2",
+      "total": 14
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs",
+      "fn": "getHospitalityWave3",
+      "total": 9
+    }
+  ],
+  "sourceBlobs": {
+    "docs/building-pool/builder-4/OWNERSHIP_LEDGER.json": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+    "docs/building-pool/builder-4/SESSION07_LEDGER_DELTA.json": "5cee637971180d7b8caea9472919a16192da52f9",
+    "docs/building-pool/builder-4/SESSION08_LEDGER_DELTA.json": "c631a540105f15707a4d7ba33bb133d1f7cfdaaf",
+    "docs/building-pool/builder-4/SESSION09_LEDGER_DELTA.json": "58ed0d87e67b0f103498fb26f67ffb17ac07563c",
+    "docs/building-pool/builder-4/SESSION10_LEDGER_DELTA.json": "e23853838e6d0ce997fdfe5e7ec3d304299cf506",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs": "55bc68021d879fba6f5926ef5f4513005f83037d",
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs": "83deadcb51a87e0e9394286c765c3c9167558593",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs": "39e676386e93833a23d588a9516dbfd895d89d39"
+  }
+}

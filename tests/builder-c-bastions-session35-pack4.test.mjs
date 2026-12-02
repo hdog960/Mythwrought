@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getBuilderCSession34Commerce} from '../src/building-pool/builder-c-bastions/session34-commerce.mjs';
+import {resolvePack4BuilderBlueprint} from '../src/block-packs/pack-4/builder-handoff.mjs';
+export function checkS34Pack4(assert){return getBuilderCSession34Commerce().map(bp=>{const placements=bp.voxels.map(v=>({at:[v.x,v.y,v.z],asset:v.material,orientation:v.orientation??0,orientationProvenance:v.orientation===undefined?'default-preview-only':'authored'})),fixedSupportCells=bp.voxels.filter(v=>['pack2:013','pack1:002'].includes(v.material)).map(v=>[v.x,v.y,v.z]);const q=resolvePack4BuilderBlueprint({id:bp.id,placements},{fixedSupportCells,requireSupport:true});assert.ok(q.allMountsSupported);return {id:bp.id,mounts:q.resolvedCount,boxes:q.placements.reduce((n,v)=>n+v.physical.collision.length,0),orientationReview:q.orientationReviewCount};});}
+test('S34 actual Pack4 qualification',()=>assert.deepEqual(checkS34Pack4(assert),[{"id":"r2:general-store:enchanted-forest:large:02","mounts":85,"boxes":623,"orientationReview":14},{"id":"r2:magic-shop:desert:large:04","mounts":66,"boxes":520,"orientationReview":14}]));

@@ -1,0 +1,113 @@
+{
+  "parent": "d02365e12aad41ae8be497304b4ef217c33a43c7",
+  "protectedHead": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "reservation": 7290620984,
+  "execution": "Actual exact source transformed V8; native ESM not executed.",
+  "summaries": [
+    {
+      "id": "r2:market-square:enchanted-forest:large:02",
+      "cells": 18706,
+      "foundations": 4069,
+      "walk": 3451,
+      "rooms": 4,
+      "windows": 65,
+      "doors": 18,
+      "assertions": 12309,
+      "schema": {
+        "valid": true,
+        "voxels": 18706,
+        "uniqueCells": 18706,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:market-square:mountain:large:01",
+      "cells": 17026,
+      "foundations": 3762,
+      "walk": 3257,
+      "rooms": 4,
+      "windows": 63,
+      "doors": 12,
+      "assertions": 11366,
+      "schema": {
+        "valid": true,
+        "voxels": 17026,
+        "uniqueCells": 17026,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:theater:enchanted-forest:large:02",
+      "cells": 16982,
+      "foundations": 3695,
+      "walk": 3134,
+      "rooms": 5,
+      "windows": 54,
+      "doors": 18,
+      "assertions": 11188,
+      "schema": {
+        "valid": true,
+        "voxels": 16982,
+        "uniqueCells": 16982,
+        "rooms": 5
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "r2:market-square:enchanted-forest:large:02",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "score": 0.12879877051212135
+    },
+    {
+      "a": "r2:market-square:enchanted-forest:large:02",
+      "b": "r2:theater:mountain:small:03",
+      "score": 0.11722464342313788
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "score": 0.14415147569444445
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:mountain:small:03",
+      "score": 0.14978798391981937
+    },
+    {
+      "a": "r2:theater:enchanted-forest:large:02",
+      "b": "r2:market-square:enchanted-forest:small:04",
+      "score": 0.052671068427370946
+    },
+    {
+      "a": "r2:theater:enchanted-forest:large:02",
+      "b": "r2:theater:mountain:small:03",
+      "score": 0.06643804064083533
+    },
+    {
+      "a": "r2:market-square:enchanted-forest:large:02",
+      "b": "r2:market-square:mountain:large:01",
+      "score": 0.3824963243828832
+    },
+    {
+      "a": "r2:market-square:enchanted-forest:large:02",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "score": 0.30352838045145736
+    },
+    {
+      "a": "r2:market-square:mountain:large:01",
+      "b": "r2:theater:enchanted-forest:large:02",
+      "score": 0.410769103127852
+    }
+  ],
+  "assertions": 34863,
+  "originals": 3,
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session27-commerce.mjs": "d8bee817501f690b3e5a442846f539bf7f00fd9a",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "tests/builder-c-bastions-session27-commerce.test.mjs": "c0c34e3e5837556213ee9ee57f717d931bba2ec3",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf"
+  }
+}

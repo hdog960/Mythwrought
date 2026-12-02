@@ -1,0 +1,55 @@
+{
+  "scope": "Actual original inherited stable producer, exact PR121 lineage through protected 1B import; no final acceptance.",
+  "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "priorClassified": 254,
+  "classified": 255,
+  "rows": [
+    {
+      "lane": "roadmap-1b",
+      "category": "stable",
+      "biome": "desert",
+      "size": "large",
+      "variant": 3,
+      "residue": 1,
+      "rank": 210,
+      "owner": 3,
+      "canonicalId": "r1:stable:desert:large:003",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs",
+      "sourceBlob": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "cells": 1895,
+      "portals": 6,
+      "walk": 314
+    }
+  ],
+  "screen": [
+    "r1:stable:temperate:small:001",
+    "r1:stable:temperate:medium:002",
+    "r1:stable:temperate:large:003",
+    "r1:stable:desert:small:001",
+    "r1:stable:desert:medium:002",
+    "r1:stable:desert:large:003",
+    "r1:stable:snow:small:001",
+    "r1:stable:snow:medium:002",
+    "r1:stable:snow:large:003",
+    "r1:stable:enchanted-forest:small:001",
+    "r1:stable:enchanted-forest:medium:002",
+    "r1:stable:enchanted-forest:large:003",
+    "r1:stable:mountain:small:001",
+    "r1:stable:mountain:medium:002",
+    "r1:stable:mountain:large:003"
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-1b/legacy-import.mjs": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8",
+    "src/building-pool/roadmap-1b/legacy-stable-buildings.mjs": "f6d89ac502f5ff44adde62783576c7191679ffc2",
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/legacy-stable-designs.mjs": "66ee8938d9a21080c70697229723ec9a5823f241",
+    "src/building-pool/roadmap-1b/legacy-stable-footprints.mjs": "0a0401d88a491b8b1fba4edf7d3a23f5673633f7",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96"
+  }
+}

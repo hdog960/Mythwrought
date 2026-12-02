@@ -1,0 +1,84 @@
+{
+  "session": 30,
+  "source": "f56ccce496fa8b59b02f800cc0b8b559817f54ba",
+  "reservation": 7289020172,
+  "execution": "Actual transformed V8 execution of new source and pinned repairRoof; not native ESM",
+  "blobs": {
+    "session29": "277f6a8ff613d983d07ac2cbf634b82e04cef1dc",
+    "roofRepair": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "session28": "4c5ac8f39e7c0d0cf0904e77e27c1eb5b7570b85"
+  },
+  "rows": [
+    {
+      "id": "r2:magic-shop:snow:small:03",
+      "title": "Starfrost Cross-Lantern Arcanery",
+      "cells": 2989,
+      "reachable": 450,
+      "rooms": 4,
+      "windows": 20,
+      "doorCells": 8,
+      "foundations": 601,
+      "piers": 7
+    },
+    {
+      "id": "r2:potion-shop:temperate:small:01",
+      "title": "Meadowstill Crooked Copper Apothecary",
+      "cells": 2874,
+      "reachable": 404,
+      "rooms": 4,
+      "windows": 23,
+      "doorCells": 8,
+      "foundations": 564,
+      "piers": 6
+    }
+  ],
+  "assertions": 9114,
+  "d4": [
+    {
+      "a": "r2:magic-shop:snow:small:03",
+      "b": "r2:bakery:snow:medium:02",
+      "max": 0.2575331971399387
+    },
+    {
+      "a": "r2:magic-shop:snow:small:03",
+      "b": "r2:pet-shop:desert:small:04",
+      "max": 0.3730646871686108
+    },
+    {
+      "a": "r2:magic-shop:snow:small:03",
+      "b": "r2:bank:snow:medium:02",
+      "max": 0.21939436785672203
+    },
+    {
+      "a": "r2:magic-shop:snow:small:03",
+      "b": "r2:magic-shop:desert:small:04",
+      "max": 0.38666942661974746
+    },
+    {
+      "a": "r2:potion-shop:temperate:small:01",
+      "b": "r2:bakery:snow:medium:02",
+      "max": 0.20739270652443562
+    },
+    {
+      "a": "r2:potion-shop:temperate:small:01",
+      "b": "r2:pet-shop:desert:small:04",
+      "max": 0.440317100792752
+    },
+    {
+      "a": "r2:potion-shop:temperate:small:01",
+      "b": "r2:bank:snow:medium:02",
+      "max": 0.1912466534745664
+    },
+    {
+      "a": "r2:potion-shop:temperate:small:01",
+      "b": "r2:magic-shop:desert:small:04",
+      "max": 0.4053361792956243
+    },
+    {
+      "a": "r2:potion-shop:temperate:small:01",
+      "b": "r2:magic-shop:snow:small:03",
+      "max": 0.40599520383693044
+    }
+  ],
+  "limitations": "Provisional source; no actual pack producer, protected historical D4, native, visual, physical or load qualification claimed. D4 metric normalized occupied-cell Jaccard with eight planar symmetries."
+}

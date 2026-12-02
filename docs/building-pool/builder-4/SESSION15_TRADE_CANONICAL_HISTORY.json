@@ -1,0 +1,283 @@
+{
+  "base": "2624d319b877c44a39c86dc62c4f522f5c39ca15",
+  "ref": "f54995fd818e805c2c17a7fcf6467f1e862f827b",
+  "sourceBlob": "56b49d2e75ee8804a7922a6764e712663723b432",
+  "scope": "Corrected explicit fixture variant source protected schema and same-category small canonical source cohort normalized occupied D4 IoU; staged/retained complete history still open.",
+  "checks": [
+    {
+      "id": "r2:butcher:temperate:small:02",
+      "valid": {
+        "valid": true,
+        "voxels": 2834,
+        "uniqueCells": 2834,
+        "rooms": 4
+      }
+    },
+    {
+      "id": "r2:bookshop:enchanted-forest:small:03",
+      "valid": {
+        "valid": true,
+        "voxels": 3417,
+        "uniqueCells": 3417,
+        "rooms": 5
+      }
+    }
+  ],
+  "rows": [
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:temperate:small:01",
+      "metrics": [
+        0.3418652544866137,
+        0.3514074074074074,
+        0.34147058823529414,
+        0.3530109759715218,
+        0.3418652544866137,
+        0.3518079430942502,
+        0.34147058823529414,
+        0.3522087162763119
+      ],
+      "max": 0.3530109759715218,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:snow:small:01",
+      "metrics": [
+        0.37772803581421377,
+        0.32508073196986004,
+        0.39174674957603167,
+        0.3240118311374025,
+        0.3769574944071588,
+        0.3243679397525551,
+        0.39174674957603167,
+        0.3240118311374025
+      ],
+      "max": 0.39174674957603167,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:enchanted-forest:small:01",
+      "metrics": [
+        0.3657957244655582,
+        0.3462539021852237,
+        0.3948787061994609,
+        0.33859286083807555,
+        0.3657957244655582,
+        0.3462539021852237,
+        0.3948787061994609,
+        0.3379007238883144
+      ],
+      "max": 0.3948787061994609,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:mountain:small:01",
+      "metrics": [
+        0.3533366533864542,
+        0.36523486561165536,
+        0.3679838912660458,
+        0.3570536828963795,
+        0.3526630164260826,
+        0.36523486561165536,
+        0.366607995976867,
+        0.3570536828963795
+      ],
+      "max": 0.3679838912660458,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:desert:small:02",
+      "metrics": [
+        0.28133360773821775,
+        0.3429680759275237,
+        0.3455802896044953,
+        0.3000626435581541,
+        0.26905829596412556,
+        0.3238358494577929,
+        0.3449989198531,
+        0.3182299385983485
+      ],
+      "max": 0.3455802896044953,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:enchanted-forest:small:02",
+      "metrics": [
+        0.23183072677092917,
+        0.24373026193572359,
+        0.30455962587685115,
+        0.17394353848851482,
+        0.18537535410764872,
+        0.2479030754892824,
+        0.30659640905542546,
+        0.21815866084425037
+      ],
+      "max": 0.30659640905542546,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:snow:small:02",
+      "metrics": [
+        0.26997635933806147,
+        0.2504655493482309,
+        0.1966141966141966,
+        0.20791485534402637,
+        0.2608355499921765,
+        0.18674521354933726,
+        0.23343027705495178,
+        0.22816643804298126
+      ],
+      "max": 0.26997635933806147,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:temperate:small:01",
+      "metrics": [
+        0.2989144155516284,
+        0.2972768532526475,
+        0.30154313179863396,
+        0.2962962962962963,
+        0.2982588947766843,
+        0.29858657243816256,
+        0.29694983614822285,
+        0.29531722054380666
+      ],
+      "max": 0.30154313179863396,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:desert:small:01",
+      "metrics": [
+        0.34489593657086226,
+        0.34157192288680177,
+        0.350920856147337,
+        0.33892451899358655,
+        0.34689826302729526,
+        0.3419035846724351,
+        0.3445627941540748,
+        0.34223541048466866
+      ],
+      "max": 0.350920856147337,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:snow:small:01",
+      "metrics": [
+        0.39073942830144104,
+        0.39008264462809916,
+        0.397673314339981,
+        0.3716216216216216,
+        0.3897544853635505,
+        0.3904109589041096,
+        0.4,
+        0.367479674796748
+      ],
+      "max": 0.4,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:mountain:small:01",
+      "metrics": [
+        0.3853367433930094,
+        0.3915649753800043,
+        0.3838620395997445,
+        0.3933547695605573,
+        0.3829787234042553,
+        0.39186295503211993,
+        0.38977977335899083,
+        0.3882956001708672
+      ],
+      "max": 0.3933547695605573,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:snow:small:02",
+      "metrics": [
+        0.3075911311537016,
+        0.31899166034874904,
+        0.3031835205992509,
+        0.3110399397136398,
+        0.3046494188226472,
+        0.30955965374482497,
+        0.32024283817112503,
+        0.31824209130517145
+      ],
+      "max": 0.32024283817112503,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:mountain:small:02",
+      "metrics": [
+        0.30068217596641594,
+        0.2825112107623318,
+        0.27832215918858516,
+        0.2825112107623318,
+        0.28339661719019676,
+        0.291196388261851,
+        0.26570212765957446,
+        0.3288062902072909
+      ],
+      "max": 0.3288062902072909,
+      "pass": true,
+      "exactDistinct": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:enchanted-forest:small:02",
+      "metrics": [
+        0.2606962122373869,
+        0.2622447412866575,
+        0.25110333282605385,
+        0.26847708686931027,
+        0.25818794000612183,
+        0.2597303095311063,
+        0.2671085080147966,
+        0.262826420890937
+      ],
+      "max": 0.26847708686931027,
+      "pass": true,
+      "exactDistinct": true
+    }
+  ],
+  "errors": [],
+  "sourceBlobs": {
+    "src/building-pool/roadmap-2b/schema.mjs": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+    "src/building-pool/roadmap-2b/catalog.mjs": "c109f5349cc5aa32fac39e029109da837912cb08",
+    "src/building-pool/roadmap-2b/m1-trades-culture-exemplars.mjs": "ca0d765656aad4e62e42406cf12a58d07c673e0c",
+    "src/building-pool/roadmap-2b/m1-new-region-architectures.mjs": "1975133b2aeecc0223491cc6e8d6da641c2a9de5",
+    "src/building-pool/roadmap-2b/m1-specialty-courts.mjs": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8",
+    "src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs": "9797e29905072171b5408f8a80940e4c98a4c99d",
+    "src/building-pool/roadmap-2b/m1-northern-arcades.mjs": "550cf8c704226e49db1b97728785010742f3143b",
+    "src/building-pool/roadmap-2b/m1-regional-guildwings.mjs": "ea8aae7508e686dda5d3fb30c8118fe511d1f789",
+    "src/building-pool/roadmap-2b/m1-regional-forms.mjs": "30c3b39a702685ce1d2b7c119a3cb1b306725747",
+    "src/building-pool/roadmap-2b/m1-highland-grove-six.mjs": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+    "src/building-pool/roadmap-2b/m1-diadem-folios.mjs": "b22d4cee013217ba49d7c18b02464b03df9c6ee8",
+    "src/building-pool/roadmap-2b/m1-echo-six.mjs": "4217442c793c0a6febcaa08a031415a3f5b824bc"
+  },
+  "expectedPeers": 14,
+  "observedPeers": 14
+}

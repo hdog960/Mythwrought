@@ -1,0 +1,397 @@
+{
+  "session": 12,
+  "base": "00fe91c880213702eeb0d0aa7cd4526bc96c90f4",
+  "priorLedger": "66233d6dfe7a23a21b1cbb55ca48194acb7f0ae5",
+  "reservation": 7332862318,
+  "scope": "Incremental exact branch delta reconciliation; seven other successor compares no shared 1A edits; five new other-owner original modules non-domestic; 732 visible issue comments no matching claim; retained B/C, main, Master and staged inn branch unchanged. Provisional source-only; unpublished work unverified.",
+  "snapshotHeads": {
+    "builder1": "7ecda2b3323355281e83148a5b68b3511d6bc661",
+    "builder2": "dd747d8e6e176524847880ecc05ef77042a1acf5",
+    "builder3": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+    "builder4": "1833a14eb3213394183b463b9d5d1a1ac61fcfcc",
+    "builder6": "05ba5f9c8fbd9eb7c164b873133967232ab424c7",
+    "builder7": "9e1be267c9076fcfa89585ffd8d814170b40751b",
+    "builder8": "d0bfb16ba4209896a845b7bea3827a8d3d7a1d27",
+    "retainedB": "ca3ced0e535413627f3d3e3cfbe543f5b73d8b43",
+    "retainedC": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+    "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "PR384": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+    "main": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+  },
+  "otherOwnerNewSourceBlobs": [
+    "7267ec8e2f2ac587e49a69647e789465d6a4c1d5",
+    "a3ffcbd6fe46af175236fe01c14a0f929996c6a5",
+    "7a56c925fb22133d4b54e970780fbead173f0bc9",
+    "89dd2b70481c3269a8a865bd7a8db94c43cfe452",
+    "9a4d8320281fcecb76262a919290c17fbe81834e"
+  ],
+  "updates": [
+    {
+      "canonicalId": "r1:house:desert:medium:017",
+      "rank": 24,
+      "classification": "provisional-new-original",
+      "title": "Dunefinch Offset Windcourt House",
+      "source": {
+        "path": "src/building-pool/builder-5/session12-new-houses.mjs",
+        "blob": "a5097c38815401504c0de53dcc0a331ee01644d6",
+        "ref": "34ae5296ea6c89ef2848eccf83355c6ff5e1513c"
+      },
+      "reservation": 7332862318
+    },
+    {
+      "canonicalId": "r1:house:mountain:medium:014",
+      "rank": 68,
+      "classification": "provisional-new-original",
+      "title": "Cairnwillow Split-Ridge Lodge",
+      "source": {
+        "path": "src/building-pool/builder-5/session12-new-houses.mjs",
+        "blob": "a5097c38815401504c0de53dcc0a331ee01644d6",
+        "ref": "34ae5296ea6c89ef2848eccf83355c6ff5e1513c"
+      },
+      "reservation": 7332862318
+    }
+  ],
+  "unresolved": [
+    {
+      "canonicalId": "r1:house:temperate:large:001",
+      "rank": 10,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:temperate:large:017",
+      "rank": 14,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:016",
+      "rank": 28,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:011",
+      "rank": 42,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:019",
+      "rank": 44,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:large:014",
+      "rank": 58,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:mountain:large:001",
+      "rank": 70,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:inn:snow:large:003",
+      "rank": 86,
+      "classification": "unreconciled—not certified vacant"
+    }
+  ],
+  "counts": {
+    "unreconciled": 160,
+    "protected-catalog-authored-identity": 22,
+    "provisional-new-original": 18,
+    "staged-historical-source": 12,
+    "retained-C-original-source": 14,
+    "provisional-same-ID-bearing-successor": 1,
+    "master-published-original": 20,
+    "protected-2b-historical-source": 27,
+    "retained-C-2b-original-source": 21,
+    "protected-historical-temple-reservation": 4,
+    "protected-3b-authored-source": 28,
+    "protected-master-S58-reservation": 1,
+    "retained-C-3b-original-source": 1,
+    "historical-1a-authored-source-record": 30,
+    "occupied-published-1a-source": 7,
+    "protected-4b-historical-source": 18
+  },
+  "classified": 224,
+  "lane": {
+    "total": 57,
+    "classified": 49,
+    "unresolved": 8
+  },
+  "additionalLane": {
+    "lane": "4B",
+    "classified": 22,
+    "total": 36,
+    "protected": 18,
+    "master": 4,
+    "records": [
+      "session12-4b-protected-reconciliation.json",
+      "session12-4b-master-reconciliation.json"
+    ]
+  },
+  "originals": [
+    {
+      "id": "r1:house:desert:medium:017",
+      "title": "Dunefinch Offset Windcourt House",
+      "placements": 10628,
+      "walk": 1527,
+      "rooms": 7,
+      "portals": 9,
+      "roof": 1997,
+      "voidColumns": 586,
+      "schema": true
+    },
+    {
+      "id": "r1:house:mountain:medium:014",
+      "title": "Cairnwillow Split-Ridge Lodge",
+      "placements": 9663,
+      "walk": 1398,
+      "rooms": 7,
+      "portals": 8,
+      "roof": 1851,
+      "voidColumns": 541,
+      "schema": true
+    }
+  ],
+  "cumulativeOriginals": 18,
+  "cumulativePlacements": 145451,
+  "sourceBlob": "a5097c38815401504c0de53dcc0a331ee01644d6",
+  "compilerBlob": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+  "schemaBlob": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+  "execution": "Exact protected compiler/schema and original strict 1A predicate in transformed V8",
+  "siblingQualification": {
+    "thresholds": {
+      "partition": 0.88,
+      "silhouette": 0.975
+    },
+    "predicateTestBlob": "567d41ba31fd006477a1bd1838e6834204467f0f",
+    "pairs": [
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.28125,
+        "silhouette": 0.7584745762711864,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.05714285714285714,
+        "silhouette": 0.5614754098360656,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.13043478260869565,
+        "silhouette": 0.7587719298245614,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.19444444444444445,
+        "silhouette": 0.6024590163934426,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.10810810810810811,
+        "silhouette": 0.7053571428571429,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.20588235294117646,
+        "silhouette": 0.7953488372093023,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.2727272727272727,
+        "silhouette": 0.7953488372093023,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.42424242424242425,
+        "silhouette": 0.7156398104265402,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:snow:medium:016",
+        "partition": 0.12162162162162163,
+        "silhouette": 0.6339285714285714,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:desert:medium:017",
+        "b": "r1:house:enchanted-forest:medium:019",
+        "partition": 0.25,
+        "silhouette": 0.6724137931034483,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.06756756756756757,
+        "silhouette": 0.7012448132780082,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.3148148148148148,
+        "silhouette": 0.6491228070175439,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.171875,
+        "silhouette": 0.6638655462184874,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.25757575757575757,
+        "silhouette": 0.7870370370370371,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.19696969696969696,
+        "silhouette": 0.5643153526970954,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.1791044776119403,
+        "silhouette": 0.7239819004524887,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.14084507042253522,
+        "silhouette": 0.6858407079646017,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.19736842105263158,
+        "silhouette": 0.676056338028169,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:snow:medium:016",
+        "partition": 0.1111111111111111,
+        "silhouette": 0.5296610169491526,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:enchanted-forest:medium:019",
+        "partition": 0.1917808219178082,
+        "silhouette": 0.6508620689655172,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:mountain:medium:014",
+        "b": "r1:house:desert:medium:017",
+        "partition": 0.12987012987012986,
+        "silhouette": 0.6176470588235294,
+        "exactD4Duplicate": false
+      }
+    ],
+    "failures": []
+  },
+  "changedVersionQualification": {
+    "sourceBlob": "8b8518851fe26d38c25e56450522d119a18a8a26",
+    "pairs": [
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.13636363636363635,
+        "silhouette": 0.6291666666666667,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.13559322033898305,
+        "silhouette": 0.7330097087378641,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.22413793103448276,
+        "silhouette": 0.597457627118644,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.0821917808219178,
+        "silhouette": 0.6681818181818182,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.36363636363636365,
+        "silhouette": 0.8743455497382199,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.20967741935483872,
+        "silhouette": 0.6759259259259259,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.2222222222222222,
+        "silhouette": 0.6380090497737556,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.17567567567567569,
+        "silhouette": 0.6407766990291263,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:medium:016",
+        "b": "r1:house:enchanted-forest:medium:019",
+        "partition": 0.12162162162162163,
+        "silhouette": 0.5895196506550219,
+        "exactD4Duplicate": false
+      }
+    ],
+    "failures": [],
+    "quotaDelta": 0
+  },
+  "rejectedDraft": {
+    "reason": "partition entered exterior notch",
+    "committed": false
+  },
+  "limitations": [
+    "8 unresolved 1A remain not certified vacant",
+    "New candidates source-only, full physical and historical acceptance pending",
+    "4B source occupancy only, effective geometry not qualified"
+  ]
+}

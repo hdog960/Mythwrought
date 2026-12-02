@@ -1,0 +1,29 @@
+{
+  "head": "70c6feb40aa5c6c91d4142d47fdefe3393688d8c",
+  "auth": {
+    "tests/builder-d-enlightenment-en51.test.mjs": "b9e90c4dc543188a583755c4e2a486d63ede56c2",
+    "src/building-pool/builder-d-enlightenment/en51-services.mjs": "a9fc448af970ff16a118bc58e8604e7837d17c16",
+    "src/building-pool/builder-d-enlightenment/en50-services.mjs": "89f44943e09d01fb89569d8c3ef1ec33262d5d5f",
+    "src/building-pool/builder-d-enlightenment/en51-service-furniture.mjs": "b6c44b66dc5e11b15692ab865d80a9a78e7497f6",
+    "src/building-pool/builder-d-enlightenment/en50-bearing-successors.mjs": "fc1d4b57d25e800290000426dbf12ec5c72fecdd",
+    "src/building-pool/builder-d-enlightenment/en50-fixture-successor.mjs": "aef30d50fb33674cbb039ef9475a599a4bd7cf5a",
+    "src/building-pool/builder-d-enlightenment/en49-buildings.mjs": "9e9fd9ee88a527ca06111633f8514ac711e5cefa",
+    "src/building-pool/builder-d-enlightenment/en51-bearing-successors.mjs": "925593b2d449b0d558cd4c01d80d731beb474c3c"
+  },
+  "checks": 49580,
+  "tests": [
+    {
+      "name": "EN51 original service identities and source-only route/roof contracts",
+      "assertions": 4631
+    },
+    {
+      "name": "EN51 semantic successors retain exact occupied positions and routes, matching fixture roles",
+      "assertions": 39
+    },
+    {
+      "name": "EN51 complete remaining bearing exceptions on exact EN50 successors",
+      "assertions": 44910
+    }
+  ],
+  "scope": "exact committed test bodies executed using isolated V8 import adaptation and equal/ok/JSON deep equality assertion adapter; not native Node test runner, not browser; overlaps previous source checks and not additive geometry credit"
+}

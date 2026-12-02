@@ -1,0 +1,157 @@
+{
+  "session": 12,
+  "base": "67bde74829f7218128d022c8d1737e4bc610a1a4",
+  "scope": "Frozen Master S58 retained industry source V3–V4, actual original validator, exact owned unresolved identities only; full geometry fingerprint reproducible from pinned producer, compact counts retained.",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "pins": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "sources": [
+    {
+      "file": "m2-variant3-final",
+      "blob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "factory": "createVariant3FinalPool",
+      "count": 10
+    },
+    {
+      "file": "m2-variant3-first",
+      "blob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "factory": "createVariant3FirstPool",
+      "count": 10
+    },
+    {
+      "file": "m2-variant3-second",
+      "blob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "factory": "createVariant3SecondPool",
+      "count": 10
+    },
+    {
+      "file": "m2-variant4-completion",
+      "blob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "factory": "createVariant4CompletionPool",
+      "count": 20
+    },
+    {
+      "file": "m2-variant4-first",
+      "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "factory": "createVariant4FirstPool",
+      "count": 10
+    }
+  ],
+  "rows": [
+    {
+      "id": "r3:lumberyard:temperate:large:3",
+      "logicalKey": "roadmap-3b/lumberyard/temperate/large/3",
+      "sourceBlob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "cells": 10294,
+      "validation": {
+        "id": "r3:lumberyard:temperate:large:3",
+        "cellCount": 10294,
+        "moduleCount": 17,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:lumberyard:desert:medium:3",
+      "logicalKey": "roadmap-3b/lumberyard/desert/medium/3",
+      "sourceBlob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "cells": 5279,
+      "validation": {
+        "id": "r3:lumberyard:desert:medium:3",
+        "cellCount": 5279,
+        "moduleCount": 16,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:lumberyard:snow:small:3",
+      "logicalKey": "roadmap-3b/lumberyard/snow/small/3",
+      "sourceBlob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "cells": 3253,
+      "validation": {
+        "id": "r3:lumberyard:snow:small:3",
+        "cellCount": 3253,
+        "moduleCount": 16,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:lumberyard:mountain:large:3",
+      "logicalKey": "roadmap-3b/lumberyard/mountain/large/3",
+      "sourceBlob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "cells": 10872,
+      "validation": {
+        "id": "r3:lumberyard:mountain:large:3",
+        "cellCount": 10872,
+        "moduleCount": 17,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:mill:enchanted-forest:large:4",
+      "logicalKey": "roadmap-3b/mill/enchanted-forest/large/4",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "cells": 12614,
+      "validation": {
+        "id": "r3:mill:enchanted-forest:large:4",
+        "cellCount": 12614,
+        "moduleCount": 15,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:mill:mountain:medium:4",
+      "logicalKey": "roadmap-3b/mill/mountain/medium/4",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "cells": 6569,
+      "validation": {
+        "id": "r3:mill:mountain:medium:4",
+        "cellCount": 6569,
+        "moduleCount": 15,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:mill:temperate:medium:4",
+      "logicalKey": "roadmap-3b/mill/temperate/medium/4",
+      "sourceBlob": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+      "cells": 7180,
+      "validation": {
+        "id": "r3:mill:temperate:medium:4",
+        "cellCount": 7180,
+        "moduleCount": 16,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    },
+    {
+      "id": "r3:mill:desert:small:4",
+      "logicalKey": "roadmap-3b/mill/desert/small/4",
+      "sourceBlob": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "sourcePath": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+      "cells": 3660,
+      "validation": {
+        "id": "r3:mill:desert:small:4",
+        "cellCount": 3660,
+        "moduleCount": 15,
+        "spaceCount": 3,
+        "notIntegrated": true
+      }
+    }
+  ]
+}

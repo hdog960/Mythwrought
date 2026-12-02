@@ -1,0 +1,151 @@
+{
+  "session": 14,
+  "base": "231489466bf19b203c2f2c4d49d81670c334d4ac",
+  "sourceCommit": "0df62cb420d8359674fb3790d3d5e8785ecb7b90",
+  "adaptedTemplateBlob": "433cc8f0884cf50e11372e832bf1cd23e61c8525",
+  "overlayEvidenceBlob": "9677e70c7a78518fdb082dbd0ad7fdb0705d767e",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session7-commerce.mjs": "3d19aa7355e9e53c00dd858f62216f560abceb6f",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057"
+  },
+  "scope": "Actual transformed V8 source repair of original S7 owned pair, exact open/closed overlays, all unresolved fixture variants and yaw guarded; retained originals unmodified; no quota or historical acceptance credit",
+  "results": [
+    {
+      "id": "r2:jeweler:desert:small:02",
+      "predecessor": "retained C S07 exact original and S08/S07 overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 9,
+          "z": 11,
+          "previousDistance": 6,
+          "residualBefore": 7,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 4,
+      "priorReachable": 591,
+      "remainingReachable": 590,
+      "before": {
+        "positions": 817,
+        "over5": 7,
+        "max": 7,
+        "anchors": 193
+      },
+      "after": {
+        "positions": 817,
+        "over5": 0,
+        "max": 5,
+        "anchors": 194
+      },
+      "counts": {
+        "fixture": 1239,
+        "door": 120,
+        "sweep": 5
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 4152,
+      "effectiveCells": 4156,
+      "originalCellsPreserved": true,
+      "openingsRoomsAndTargetsPreserved": true
+    },
+    {
+      "id": "r2:tailor:temperate:medium:02",
+      "predecessor": "retained C S07 exact original and S08/S07 overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 30,
+          "z": 12,
+          "previousDistance": 8,
+          "residualBefore": 32,
+          "residualAfter": 7,
+          "alternate": false
+        },
+        {
+          "x": 31,
+          "z": 7,
+          "previousDistance": 6,
+          "residualBefore": 7,
+          "residualAfter": 4,
+          "alternate": false
+        },
+        {
+          "x": 49,
+          "z": 44,
+          "previousDistance": 6,
+          "residualBefore": 4,
+          "residualAfter": 2,
+          "alternate": false
+        },
+        {
+          "x": 13,
+          "z": 42,
+          "previousDistance": 5,
+          "residualBefore": 2,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 33,
+          "z": 10,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 20,
+      "priorReachable": 1236,
+      "remainingReachable": 1231,
+      "before": {
+        "positions": 1595,
+        "over5": 32,
+        "max": 8,
+        "anchors": 308
+      },
+      "after": {
+        "positions": 1595,
+        "over5": 0,
+        "max": 5,
+        "anchors": 313
+      },
+      "counts": {
+        "fixture": 7485,
+        "door": 960,
+        "sweep": 40
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 7790,
+      "effectiveCells": 7810,
+      "originalCellsPreserved": true,
+      "openingsRoomsAndTargetsPreserved": true
+    }
+  ],
+  "limitations": [
+    "No full protected schema, strict historical changed-version, continuous hinge, native, structural strength, terrain or visual qualification claimed"
+  ]
+}
