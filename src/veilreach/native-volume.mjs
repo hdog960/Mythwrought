@@ -176,6 +176,10 @@ export function packVeilreachVolumeBank(entries){
       // for exact prefix length and a direction presence bitset.
       colors[i*paletteWidth*4]=rects.length;
       colors[i*paletteWidth*4+1]=rects.reduce((bits,r)=>bits|(1<<(r[0]-1)),0);
+      // Air palette's remaining bytes encode exact retained-plane presence.
+      const planeMask=rects.reduce((bits,r)=>bits|(1<<r[1]),0);
+      colors[i*paletteWidth*4+2]=planeMask&255;
+      colors[i*paletteWidth*4+3]=(planeMask>>>8)&255;
       for(let j=0;j<rects.length;j++)colors.set(rects[j],i*paletteWidth*4+64+j*4);
     }
     origins.set([...e.origin,veilreachVolumeBoundsWord(e)],i*4);
@@ -196,7 +200,7 @@ flat out int vLayer;
 flat out ivec3 vOrigin;
 flat out int vPatchTop;
 flat out int vBoundsWord;
-flat out ivec2 vRetainedHeader;
+flat out ivec4 vRetainedHeader;
 void main(){
   // Conservative screen-space section coverage. A projected back-face
   // sliver may be lost to hardware subpixel rasterization even when the
@@ -207,7 +211,7 @@ void main(){
   vOrigin=origin.xyz;vPatchTop=origin.w&31;vBoundsWord=origin.w;
   // One immutable header per owner, identical for all six vertices.
   // Move repeated fragment texture header reads to the vertex stage.
-  vRetainedHeader=textureSize(uColors,0).x==16?ivec2(0):ivec2(floor(texelFetch(uColors,ivec3(0,0,vLayer),0).rg*255.+.5));
+  vRetainedHeader=textureSize(uColors,0).x==16?ivec4(0):ivec4(floor(texelFetch(uColors,ivec3(0,0,vLayer),0)*255.+.5));
   vec3 lower=vec3(0.),upper=vec3(16.);
   if(uTightBounds==1){
     for(int a=0;a<3;a++){lower[a]=float((origin.w>>(5+a*4))&15);upper[a]=1.+float((origin.w>>(17+a*4))&15);}
@@ -264,7 +268,7 @@ flat in int vLayer;
 flat in ivec3 vOrigin;
 flat in int vPatchTop;
 flat in int vBoundsWord;
-flat in ivec2 vRetainedHeader;
+flat in ivec4 vRetainedHeader;
 out vec4 outColor;
 ${veilreachMaterialArtSource()}
 vec2 faceUV(vec3 p,int axis,bool positive,int tag){
@@ -290,8 +294,12 @@ ivec4 retainedRecord(int i){
 bool retainedFace(ivec3 c,int axis,bool positive){
   int u=axis==0?1:0,w=axis==2?1:2;
   int plane=c[axis]+int(positive),direction=1+axis*2+int(positive);
-  ivec2 header=vRetainedHeader;
+  ivec4 header=vRetainedHeader;
   if(header.x==0||(header.y&(1<<(direction-1)))==0)return false;
+  // Reject a plane absent from every retained rectangle before binary search.
+  // A zero mask falls back to the original scan for legacy packed banks.
+  int planeMask=header.z|(header.w<<8);
+  if(planeMask!=0&&(planeMask&(1<<plane))==0)return false;
   int first=0,end=header.x;
   // Small prefixes are cheaper to scan. Large prefixes use lower_bound
   // over the sorted direction/plane pair, then scan only matching records.
