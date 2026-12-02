@@ -88,7 +88,7 @@ test('regional services and civic trade replay pinned sources and their authenti
   assert.equal(service.rows.length, 379);
   assert.equal(trade.rows.length, 309);
   assert.equal(lineages.rows.length, 29);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 415);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 417);
   const bath = 'r1:bathhouse:desert:medium:001';
   const bathBlueprint = await catalog.inspectBlueprint(bath);
   assert.equal(validateService(bathBlueprint), true);
@@ -124,6 +124,42 @@ test('Rimebank enters its reserved canonical slot with a supported seven-room so
   assert.equal(catalog.get(record.canonicalId).disposition, 'provisional');
   assert.equal(await catalog.loadBlueprint(record.canonicalId, { settlement: 'village' }), null);
 });
+
+for (const [name, expectedCells, expectedRooms, expectedDoors] of [
+  ['ochreshade', 3320, 8, 8],
+  ['reedglass', 2223, 6, 7],
+]) {
+  test(`${name} resolves to exactly its provisional geometry and native evidence`, async () => {
+    const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const { canonicalId, version } = record;
+    const blueprint = await catalog.inspectBlueprint(canonicalId, version);
+    const entry = catalog.get(canonicalId);
+    assert.equal(validateService(blueprint), true);
+    assert.equal(entry.disposition, 'provisional');
+    assert.equal(sha256(JSON.stringify(blueprint)), version);
+    assert.equal(blueprint.placements.length, expectedCells);
+    assert.equal(blueprint.rooms.length, expectedRooms);
+    assert.equal(blueprint.portals.length, expectedDoors);
+    assert.deepEqual(Object.values(blueprint.footprint), record.dimensions);
+    assert.equal(blueprint.architecturalIdentity.uncovered.length, name === 'ochreshade' ? 2 : 3);
+
+    const producer = await import(new URL(record.sourcePath, root));
+    const overlay = producer[record.pairedDoorOverlay.sourceExport]();
+    assert.equal(sha256(JSON.stringify(overlay.doors)), record.pairedDoorOverlay.version);
+    const native = (await readJson(record.nativeEvidence)).rows.find(row => row.canonicalId === canonicalId);
+    const visual = await readJson(record.visualEvidence);
+    assert.equal(native.version, version);
+    assert.equal(native.replay.reachableFromEntrance, blueprint.walkable.length);
+    assert.equal(native.replay.preservedDoorPairs, expectedDoors);
+    assert.equal(visual.version, version);
+    assert.equal(visual.sourceBlob, record.sourceBlob);
+    assert.equal(visual.totalImages, 12);
+    for (const settlement of ['village', 'town', 'city']) {
+      assert.equal(await catalog.loadBlueprint(canonicalId, { settlement, version }), null);
+    }
+  });
+}
 
 test('the recovered 4A blueprints replay from the pinned original producers and schema', async () => {
   const catalog = createBuildingCatalog(ledger, { sources: recovery.rows, loadSource: loadInheritedBuilding });

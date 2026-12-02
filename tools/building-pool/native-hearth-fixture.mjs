@@ -20,7 +20,7 @@ export function planHearthTerrain(world, blueprint, { sourceVersion, origin, tur
   assert.equal(portals.length, 1);
   assert.equal(portals[0].at[2], 1);
   const { width, height, depth } = blueprint.footprint;
-  const { biome } = blueprint;
+  const biome = blueprint.biome === 'enchanted-forest' ? 'enchanted' : blueprint.biome;
   const contract = createPlacementContract({
     canonicalId: blueprint.id, sourceVersion, dimensions: [width, height, depth],
     foundations: blueprint.placements.filter(cell => cell.role === 'foundation').map(({ at }) => [at[0], at[2]]),
@@ -110,7 +110,7 @@ export function replayHearthFixture(staged, profile, successor, { origin: [x, y,
     world.manual14Collision = box => world.manual14Layer.collision(box);
   }
   mountLayers(native);
-  const authoredLive = new Map([['live:stone', BLOCK.STONE], ['live:wood', BLOCK.WOOD]]);
+  const authoredLive = new Map([['live:stone', BLOCK.STONE], ['live:wood', BLOCK.WOOD], ['live:crystal', BLOCK.CRYSTAL]]);
   for (const { at, asset } of successor.staticPlacements) {
     if (!authoredLive.has(asset)) continue;
     const cell = placeAt(at);

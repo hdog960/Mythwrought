@@ -20,6 +20,8 @@ const SOURCE_RECORDS = [
   'recovered-published-sources.json',
   'recovered-regional-services.json',
   'recovered-sunquill-lineage.json',
+  'authored-ochreshade.json',
+  'authored-reedglass.json',
   'authored-rimebank.json',
   'authored-sunreed.json',
 ];
