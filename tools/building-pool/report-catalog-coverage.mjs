@@ -18,10 +18,14 @@ function coverage(entries) {
   return { canonicalSlots: entries.length, boundGeometry, dispositions };
 }
 
-const total = coverage(catalog.query());
+const entries = catalog.query();
+const total = coverage(entries);
+const byAllocation = Object.groupBy(entries, entry => entry.allocation);
 const report = {
   schema: 'mythwrought.unified-building-coverage.v1',
   total,
+  allocations: Object.fromEntries(Object.entries(byAllocation)
+    .map(([allocation, rows]) => [allocation, coverage(rows)])),
   regions: biomes.map(biome => ({
     biome,
     sizes: sizes.map(size => ({ size, ...coverage(catalog.query({ biome, size })) })),
