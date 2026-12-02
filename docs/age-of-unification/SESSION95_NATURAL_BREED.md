@@ -1,0 +1,2 @@
+# S95 unedited generated terrain breeding
+Exact predecessor 73c051e5e9322b3acf6d7f896830d291ad8f5efa. Fresh bounded original VoxelWorld seed9502 terrain-height search, actual grass and clear headroom and original physical query, detached original horse pair and canonical breeding with lost acknowledgment recovered once. Zero terrain edits, original save bytes unchanged. Controlled habitat and observer/owner callbacks, not a live natural ecology spawn/admission or physical movement claim. Pending execution.
