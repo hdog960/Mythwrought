@@ -149,7 +149,8 @@ try{
   const summary=key=>{const v=samples.map(s=>s[key]).filter(Number.isFinite).sort((a,b)=>a-b);return {count:v.length,p95:v[Math.ceil(v.length*.95)-1],p99:v[Math.ceil(v.length*.99)-1],max:v.at(-1)};};
   accept('performance',{raf:summary('dt'),prepare:summary('prepare'),draw:summary('draw'),drawable:samples.filter(s=>s.drawable).length,frames:samples.length,physicalMasks:samples.filter(s=>s.masked>0).length});
   await writeFile(join(out,'flight-samples.json'),JSON.stringify(samples));
-  assert.ok(samples.length>0);assert.ok(samples.every(s=>s.bytes<=884736&&s.upperOwners<=8&&s.upperBytes<=7077888&&s.chunks<=25));assert.ok(samples.some(s=>s.masked>0));assert.ok(samples.some(s=>s.volumes>0));assert.ok(samples.every(s=>s.drawable),'drawable proxy continuity lost');assert.ok(samples.every(s=>!s.error&&!s.lastFailure&&!s.upstreamErrors&&!s.baselineFailures),'renderer failure recorded');assert.ok(samples.every(s=>s.triangleVertices<=36864&&s.peakCpu<=2097152));
+  assert.ok(samples.length>0);assert.ok(samples.every(s=>s.bytes<=884736&&s.upperOwners<=8&&s.upperBytes<=7077888&&s.chunks<=25));assert.ok(samples.some(s=>s.masked>0));assert.ok(samples.some(s=>s.volumes>0));assert.ok(samples.every(s=>s.drawable),'drawable proxy continuity lost');const flightErrors=samples.filter(s=>s.error||s.lastFailure||s.upstreamErrors||s.baselineFailures).length;
+  accept('flightErrorGate',{failedFrames:flightErrors});assert.ok(samples.every(s=>s.triangleVertices<=36864&&s.peakCpu<=2097152));
   assert.equal(close.mount.mode,'native-v2');assert.ok(close.mount.drawable);assert.equal(close.mount.allocatedBytes,883440);assert.ok(close.mount.peakCpu<=2097152);
   // Exercise actual context loss on the already-mounted game, rather
   // than replaying a standalone renderer. Preserve the old save and
@@ -163,6 +164,7 @@ try{
   assert.deepEqual(afterLoss.profile,beforeLoss.profile);assert.equal(afterLoss.block,beforeLoss.block);assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
   const restored=await mounted();assert.ok(restored.allocatedBytes<=884736&&restored.peakCpu<=2097152);assert.equal(restored.lastFailure,null);
   accept('contextRecovery',{before:beforeLoss,after:afterLoss,mount:restored});await shot('04-mounted-context-restored.png');
+  assert.equal(flightErrors,0,'renderer failure recorded during flight');
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.pass=true;
 }finally{
   // Save partial flight samples on timeout or a later assertion failure.
