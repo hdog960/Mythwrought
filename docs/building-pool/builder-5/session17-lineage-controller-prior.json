@@ -1,0 +1,60 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "controllerCommit": "f64594d02f2b81e7f4e641a7d128db69e31a7adf",
+  "ledgerBlob": "2762eb195afe00abbddc4e7b36ada2455851eb21",
+  "evidenceBlobs": {
+    "session15-granitehook-door-binding.json": "924ecd6f7c92a66b29019411b69111320d776b8f",
+    "session15-granitehook-bearing.json": "50ec31aa1fb09586fc1b0493deb19e91afdddeb8",
+    "session14-s7-exact-door-binding.json": "9677e70c7a78518fdb082dbd0ad7fdb0705d767e",
+    "session14-inherited-s7-bearing.json": "2630643fa7e106ff924dcd329e755e84ea9e5c63"
+  },
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session17-lineage-door-controller.mjs": "826f865c08a5274ba54b19f054c4ab12e84b2567",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/building-pool/builder-c-bastions/session6-commerce.mjs": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session7-commerce.mjs": "3d19aa7355e9e53c00dd858f62216f560abceb6f"
+  },
+  "scope": "Actual isolated static endpoint controller, exact effective geometry, new transition/persistence tests; no continuous hinge/live mount",
+  "results": [
+    {
+      "id": "r2:butcher:mountain:large:01",
+      "version": "50ec31aa1fb09586fc1b0493deb19e91afdddeb8",
+      "cells": 16865,
+      "pairs": 10,
+      "boxes": 240,
+      "staticBindingParity": true,
+      "assertions": 91,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:jeweler:desert:small:02",
+      "version": "2630643fa7e106ff924dcd329e755e84ea9e5c63",
+      "cells": 4156,
+      "pairs": 5,
+      "boxes": 120,
+      "staticBindingParity": true,
+      "assertions": 51,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:tailor:temperate:medium:02",
+      "version": "2630643fa7e106ff924dcd329e755e84ea9e5c63",
+      "cells": 7810,
+      "pairs": 8,
+      "boxes": 192,
+      "staticBindingParity": true,
+      "assertions": 75,
+      "allAccepted": true
+    }
+  ]
+}
