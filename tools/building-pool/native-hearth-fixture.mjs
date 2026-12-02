@@ -4,7 +4,7 @@ import { biome130Block, isBiome130BlockId } from '../../src/biome130-registry.mj
 import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { hearthsDoorCrossing } from '../../src/building-pool/builder-b-hearths/session08-door-successors.mjs';
-import { createPlacementContract, planBuildingPlacement } from '../../src/building-pool/unified/placement.mjs';
+import { planBuildingPlacement } from '../../src/building-pool/unified/placement.mjs';
 import { WORLD_MAX_Y } from '../../src/depth.mjs';
 import { restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
@@ -12,22 +12,14 @@ import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs
 import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { createPack5ConstructionLayer } from '../../src/pack5-integration/construction-layer.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
+import { createHearthFixtureContract } from './fixture-placement-contracts.mjs';
 
 const hash = data => createHash('sha256').update(data).digest('hex');
 const direction = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
 export function planHearthTerrain(world, blueprint, { sourceVersion, origin, turns, maxFoundationCells }) {
-  const portals = blueprint.portals.filter(portal => portal.from === 'outside');
-  assert.equal(portals.length, 1);
-  assert.equal(portals[0].at[2], 1);
-  const { width, height, depth } = blueprint.footprint;
-  const biome = blueprint.biome === 'enchanted-forest' ? 'enchanted' : blueprint.biome;
-  const contract = createPlacementContract({
-    canonicalId: blueprint.id, sourceVersion, dimensions: [width, height, depth],
-    foundations: blueprint.placements.filter(cell => cell.role === 'foundation').map(({ at }) => [at[0], at[2]]),
-    entrances: [{ at: portals[0].at, facing: 'north', road: true }], orientations: [turns], setbacks: 1,
-    surfaceKinds: [biome], maxFoundationDepth: 4, maxFoundationCells, maxSurfaceRise: 4,
-  });
+  const contract = createHearthFixtureContract(blueprint, { sourceVersion, turns, maxFoundationCells });
+  const [biome] = contract.surfaceKinds;
   function surfaceAt(x, z) {
     for (let y = WORLD_MAX_Y; y >= 0; y--) {
       const id = world.get(x, y, z);

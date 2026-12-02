@@ -18,6 +18,8 @@ The source and admission records are trusted, versioned inputs supplied by the c
 
 `planPlacement(id, request, world)` evaluates admitted placement metadata. The request identifies the settlement classification, exact version, voxel origin and clockwise quarter-turns. CIV DEV supplies independent world queries for the natural surface, spatial clearance, entrance accessibility and road connection. Clearance bounds use exclusive maxima. Foundation output is a list of vertical fill ranges between bearing terrain and the blueprint base, within the per-building depth, slope and total fill limits. Commit geometry and fill against the same world revision and reserve the checked clearance through the existing world owner. The catalog exposes a read-only plan and leaves world transactions to CIV DEV.
 
+The [placement candidate export](qualification/fixture-placement-candidates.json) gives CIV DEV seven exact-version contracts for the existing isolated terrain fixtures. It includes local foundation and entrance coordinates, the tested rotation, the generated profile and world origin, and hashes for the matching native evidence. Each `placement` object can be validated with `createPlacementContract` and evaluated with `planBuildingPlacement` against an independent world adapter. These fixtures cover snow, desert, mountain and enchanted forest. Reedglass's contract covers land bearing and the land entrance. All seven remain provisional, with production admission subject to the catalog's independent receipt checks.
+
 ## Qualification evidence
 
 - The [4A recovery](recovered-state-knowledge.json) verifies 17 designs and 378,136 occupied cells, with exact producer blobs, schema checks, room counts and navigation positions.
@@ -80,3 +82,4 @@ Use `--panel-assemblies --natural --check` to verify Duneclasp's generated deser
 
 Reproduce the two natural desert fixtures with `node tools/building-pool/audit-natural-desert-originals.mjs --check`.
 Reproduce the Reedglass quay and temporary water fixture with `node tools/building-pool/audit-reedglass-quay.mjs --check`.
+Verify the placement candidate export with `node tools/building-pool/export-fixture-placement-candidates.mjs --check`.

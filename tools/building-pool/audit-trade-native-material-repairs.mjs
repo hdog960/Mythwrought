@@ -14,13 +14,14 @@ import { biome130Block, isBiome130BlockId } from '../../src/biome130-registry.mj
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR, restoreFourRegionWorld }
   from '../../src/manual-biomes/profile-world.mjs';
 import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
-import { createPlacementContract, planBuildingPlacement } from '../../src/building-pool/unified/placement.mjs';
+import { planBuildingPlacement } from '../../src/building-pool/unified/placement.mjs';
 import { buildCragwickNativeRepair, buildFenwillowNativeRepair, buildRedwashNativeRepair }
   from '../../src/building-pool/unified/trade-native-material-repairs.mjs';
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse }
   from '../../src/building-pool/unified/trade-culture-originals.mjs';
 import { stageHearthFoundation } from './native-hearth-fixture.mjs';
 import { traceTradeNavigation } from './trace-trade-navigation.mjs';
+import { createTradeFixtureContract } from './fixture-placement-contracts.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const key = at => at.join(',');
@@ -125,16 +126,10 @@ function replay(blueprint, turns, {
 const approachVectors = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
 function planTradeTerrain(world, blueprint, { origin, turns }) {
-  const biome = blueprint.biome === 'enchanted-forest' ? 'enchanted' : blueprint.biome;
-  const contract = createPlacementContract({
-    canonicalId: blueprint.id, sourceVersion: digest(blueprint),
-    dimensions: [blueprint.extents.x, blueprint.extents.y, blueprint.extents.z],
-    foundations: blueprint.voxels.filter(cell => cell.kind === 'foundation').map(({ x, z }) => [x, z]),
-    entrances: blueprint.openings.filter(row => row.type === 'entrance')
-      .map(({ x, y, z }) => ({ at: [x, y, z], facing: 'north', road: true })),
-    orientations: [turns], surfaceKinds: [biome], setbacks: 1,
-    maxFoundationDepth: 4, maxFoundationCells: 3_000, maxSurfaceRise: 4,
+  const contract = createTradeFixtureContract(blueprint, {
+    sourceVersion: digest(blueprint), turns, maxFoundationCells: 3_000,
   });
+  const [biome] = contract.surfaceKinds;
   function surfaceAt(x, z) {
     const kind = v6BiomeAt(x, z, world.seed)?.name;
     for (let y = WORLD_MAX_Y; y >= 0; y--) {
