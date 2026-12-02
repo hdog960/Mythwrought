@@ -1,0 +1,195 @@
+{
+  "scope": "Actual 3B frozen source pools instantiated and validated; exact owner tuple, no final acceptance or inferred vacancy.",
+  "ref": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+  "priorClassified": 130,
+  "newClassified": 4,
+  "classified": 134,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-3b/m2-regional.mjs",
+      "blob": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+      "export": "createRegionalIndustryPool",
+      "count": 4,
+      "owned": [
+        {
+          "id": "r3:lumberyard:temperate:medium:1",
+          "cells": 2767
+        },
+        {
+          "id": "r3:lumberyard:desert:small:1",
+          "cells": 1806
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-industry.mjs",
+      "blob": "6cd3f2538ea95cb1fe2c1bd141aab983c4104301",
+      "export": "createM2IndustryPool",
+      "count": 2,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+      "blob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "export": "createHinterlandPool",
+      "count": 8,
+      "owned": [
+        {
+          "id": "r3:lumberyard:mountain:medium:1",
+          "cells": 3971
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+      "blob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+      "export": "createMissingSlotIndustryPool",
+      "count": 10,
+      "owned": [
+        {
+          "id": "r3:lumberyard:enchanted-forest:large:1",
+          "cells": 7121
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "blob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "export": "createVariant3FinalPool",
+      "count": 10,
+      "owned": []
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 1,
+      "residue": 1,
+      "rank": 562,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:temperate:medium:1",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-regional.mjs",
+      "sourceBlob": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 2767,
+      "spaces": 3,
+      "modules": 14
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "desert",
+      "size": "small",
+      "variant": 1,
+      "residue": 1,
+      "rank": 564,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:desert:small:1",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-regional.mjs",
+      "sourceBlob": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 1806,
+      "spaces": 3,
+      "modules": 9
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 1,
+      "residue": 1,
+      "rank": 574,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:mountain:medium:1",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+      "sourceBlob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 3971,
+      "spaces": 3,
+      "modules": 11
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 1,
+      "residue": 1,
+      "rank": 572,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:enchanted-forest:large:1",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+      "sourceBlob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 7121,
+      "spaces": 3,
+      "modules": 13
+    }
+  ],
+  "errors": [
+    {
+      "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+      "error": "Error: unhandled export src/building-pool/roadmap-3b/m2-frontier.mjs"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "error": "Error: unhandled export src/building-pool/roadmap-3b/m2-variant2.mjs"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+      "error": "Error: unhandled export src/building-pool/roadmap-3b/m2-variant2-expansion.mjs"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "error": "Error: unhandled export src/building-pool/roadmap-3b/m2-variant2-completion.mjs"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "error": "Error: unhandled export src/building-pool/roadmap-3b/m2-variant3-first.mjs"
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "error": "Error: unhandled export src/building-pool/roadmap-3b/m2-variant3-second.mjs"
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/m2-regional.mjs": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+    "src/building-pool/roadmap-3b/m2-industry.mjs": "6cd3f2538ea95cb1fe2c1bd141aab983c4104301",
+    "src/building-pool/roadmap-3b/m2-frontier.mjs": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+    "src/building-pool/roadmap-3b/m2-hinterland.mjs": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+    "src/building-pool/roadmap-3b/m2-missing-sizes.mjs": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+    "src/building-pool/roadmap-3b/m2-variant2.mjs": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+    "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+    "src/building-pool/roadmap-3b/m2-variant2-completion.mjs": "51436374defd2f7d8556d46d2164340a6b6d3049",
+    "src/building-pool/roadmap-3b/m2-variant3-first.mjs": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+    "src/building-pool/roadmap-3b/m2-variant3-second.mjs": "daa832caf187f25657a1287fbbf3dd6321a87316",
+    "src/building-pool/roadmap-3b/m2-variant3-final.mjs": "a77d96feb7d07ff0e896840594c002876ef20b75"
+  }
+}
