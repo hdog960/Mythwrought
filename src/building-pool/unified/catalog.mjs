@@ -1,9 +1,19 @@
 import { createPlacementContract, planBuildingPlacement } from './placement.mjs';
+import { loadInheritedBuilding } from './source-loader.mjs';
 
 const OWNERSHIP_SCHEMA = 'mythwrought.unified-building-ownership.v1';
 const SETTLEMENTS = new Set(['village', 'town', 'city']);
 const GIT_BLOB = /^[a-f0-9]{40}$/;
 const GEOMETRY_VERSION = /^[a-f0-9]{64}$/;
+const CATALOG_DATA = new URL('../../../docs/building-pool/unified/', import.meta.url);
+const SOURCE_RECORDS = [
+  'bound-roadmap-3a.json',
+  'bound-roadmap-4a.json',
+  'recovered-published-sources.json',
+  'recovered-regional-services.json',
+  'recovered-sunquill-lineage.json',
+  'authored-sunreed.json',
+];
 const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];
 
 function slotParts(slot) {
@@ -78,9 +88,11 @@ export function createBuildingCatalog(ledger, {
 
   for (const [slot, canonicalId, predecessorBuilder, disposition, evidence, pointer, historicalIds] of ledger.rows) {
     const source = sourceById.get(canonicalId);
+    const evidencePath = source?.evidencePath ?? source?.sourcePath;
+    const evidenceBlob = source?.evidenceBlob ?? source?.sourceBlob;
     if (entries.has(canonicalId) ||
-        (source && (source.slot !== slot || source.sourcePath !== pointer?.[0] ||
-          (pointer[1] && source.sourceBlob !== pointer[1]) ||
+        (source && (source.slot !== slot || evidencePath !== pointer?.[0] ||
+          (pointer[1] && evidenceBlob !== pointer[1]) ||
           !['source-reported', 'provisional'].includes(disposition)))) {
       throw new TypeError(`Catalog identity or source conflict at ${slot}`);
     }
@@ -103,7 +115,9 @@ export function createBuildingCatalog(ledger, {
     }
     Object.assign(entry, qualify(entry, admission));
     entries.set(canonicalId, Object.freeze(entry));
-    for (const historicalId of historicalIds) {
+    const sourceIds = new Set(historicalIds);
+    if (source?.producerId && source.producerId !== canonicalId) sourceIds.add(source.producerId);
+    for (const historicalId of sourceIds) {
       if (aliases.has(historicalId)) throw new TypeError(`Duplicate historical ID ${historicalId}`);
       aliases.set(historicalId, canonicalId);
     }
@@ -142,7 +156,7 @@ export function createBuildingCatalog(ledger, {
     const pending = Promise.resolve()
       .then(() => loadSource(source))
       .then(blueprint => {
-        if (blueprint?.id !== entry.canonicalId) {
+        if (blueprint?.id !== (source.producerId ?? entry.canonicalId)) {
           throw new TypeError(`Producer returned the wrong blueprint for ${entry.canonicalId}`);
         }
         return blueprint;
@@ -168,4 +182,23 @@ export function createBuildingCatalog(ledger, {
   }
 
   return Object.freeze({ get, query, inspectBlueprint, loadBlueprint, planPlacement });
+}
+
+
+async function fetchCatalogJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Catalog metadata ${url.pathname} returned HTTP ${response.status}`);
+  return response.json();
+}
+
+/** Open the repository's unified catalog without loading any geometry. */
+export async function openUnifiedBuildingCatalog({ readJson = fetchCatalogJson, admissions = [] } = {}) {
+  const [ledger, ...records] = await Promise.all(
+    ['ownership-ledger.json', ...SOURCE_RECORDS].map(file => readJson(new URL(file, CATALOG_DATA))),
+  );
+  return createBuildingCatalog(ledger, {
+    sources: records.flatMap(record => record.rows),
+    admissions,
+    loadSource: loadInheritedBuilding,
+  });
 }

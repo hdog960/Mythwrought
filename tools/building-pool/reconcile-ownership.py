@@ -101,7 +101,7 @@ def row_status(row):
     return row.get("status", row.get("classification"))
 
 
-def source_from(row):
+def source_from(row, source_paths):
     for source in (row.get("originalSource"), row.get("original"), row.get("source")):
         if isinstance(source, dict):
             relative_path = source.get("path")
@@ -112,6 +112,9 @@ def source_from(row):
         if isinstance(relative_path, str) and relative_path.startswith("src/building-pool/"):
             return [relative_path, row.get("sourceBlob", row.get("blob")),
                     row.get("sourceRef", row.get("sourceHead", row.get("ref")))]
+    blob = row.get("sourceBlob", row.get("blob"))
+    if blob in source_paths:
+        return [source_paths[blob], blob, row.get("sourceRef", row.get("sourceHead", row.get("ref")))]
     return None
 
 
@@ -136,6 +139,11 @@ def make_ledger():
             raise ValueError(f"Ambiguous source tuple {identity}")
         by_tuple[identity] = key
 
+    paths_by_blob = collections.defaultdict(set)
+    for path, blob, _ in manifest["files"]:
+        if path.startswith("src/building-pool/") and path.endswith(".mjs"):
+            paths_by_blob[blob].add(path)
+    source_paths = {blob: next(iter(paths)) for blob, paths in paths_by_blob.items() if len(paths) == 1}
     output = {}
     for builder, basename in enumerate(BASE_LEDGERS, 1):
         directory = DOCS / f"builder-{builder}"
@@ -178,7 +186,8 @@ def make_ledger():
             # Prefer the current published literal. Stable roster IDs fill slots
             # for which the predecessor ledger has no source literal.
             identifier = alias_for(row) or next(iter(ids), generated_id(key))
-            source = next((source_from(r) for r, _ in reversed(records) if source_from(r)), None)
+            source = next((source_record for r, _ in reversed(records)
+                           if (source_record := source_from(r, source_paths))), None)
             if classified and status not in UNRESOLVED:
                 disposition = "provisional" if "provisional" in status else "source-reported"
             elif classified and builder in OPEN_SET_FILES and status in (None, "unreconciled"):

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { createBuildingCatalog } from '../src/building-pool/unified/catalog.mjs';
+import { createBuildingCatalog, openUnifiedBuildingCatalog } from '../src/building-pool/unified/catalog.mjs';
 import { loadInheritedBuilding } from '../src/building-pool/unified/source-loader.mjs';
 import { validateBlueprint } from '../src/building-pool/roadmap-4a/schema.mjs';
 import { validateBlueprint as validateHousing } from '../src/building-pool/roadmap-1a/legacy-schema.mjs';
@@ -250,4 +250,35 @@ test('all 315 historical 4A slots are bound to the original versioned source pro
     assert.equal(blueprint.cells.length, selected.placements);
     assert.equal(sha256(JSON.stringify(blueprint)), selected.version);
   }
+});
+
+test('all 345 industrial sources load under their preserved canonical and producer IDs', async () => {
+  const industry = await readJson('bound-roadmap-3a.json');
+  const catalog = createBuildingCatalog(ledger, { sources: industry.rows, loadSource: loadInheritedBuilding });
+  assert.equal(industry.rows.length, 345);
+  const legacy = industry.rows.find(row => row.producerId);
+  const linked = industry.rows.find(row => row.evidencePath);
+  for (const record of [legacy, linked]) {
+    const id = record.producerId ?? record.canonicalId;
+    const entry = catalog.get(id);
+    assert.equal(entry.canonicalId, record.canonicalId);
+    assert.strictEqual(entry, catalog.get(record.canonicalId));
+    const blueprint = await catalog.inspectBlueprint(id, record.version);
+    assert.equal(blueprint.id, id);
+    assert.equal(sha256(JSON.stringify(blueprint)), record.version);
+  }
+});
+
+
+test('the repository entry point combines the catalog and source bindings', async () => {
+  const catalog = await openUnifiedBuildingCatalog({
+    readJson: async url => JSON.parse(await readFile(url)),
+  });
+  const entries = catalog.query();
+  assert.equal(entries.length, 3030);
+  assert.equal(entries.filter(entry => entry.sourceVersion).length, 707);
+  const source = catalog.get('r1:house:desert:small:020');
+  assert.equal((await catalog.inspectBlueprint(source.canonicalId, source.sourceVersion)).id,
+    source.canonicalId);
+  assert.deepEqual(catalog.query({ settlement: 'village' }), []);
 });
