@@ -5,7 +5,7 @@ import {prepareVeilreachHybridBank,veilreachPriorityOwners} from './native-volum
 import {VEILREACH_FIXED_VOLUME_CAPACITY} from './native-volume-exchange.mjs';
 
 export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now()}={}){
-  let pending=null,ready=null,source=null,revision=null,last=null,closed=false;
+  let pending=null,ready=null,source=null,revision=null,last=null,lastAttempt=null,closed=false;
   const stats={requests:0,canceled:0,completed:0,refused:0,steps:0,frames:0,maxStepMs:0,maxAdvanceMs:0,commitMs:0};
   const cancel=()=>{
     if(pending){pending.iterator.return();pending=null;stats.canceled++;}
@@ -30,9 +30,11 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     function* prepare(){
       const bank=yield* prepareVeilreachHybridBank(terrain,rows,r.focus,{masked:new Set(readMasked()),
         protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false,priorityOwners:r.priorityOwners,allowMeshOnly:true});
-      if(!bank.volumes.length&&!bank.stats.meshOnlyAccepted)return null;
+      const detail={ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,bytes:bank.bytes,
+        ordinaryAttempts:bank.stats.ordinaryAttempts,attempts:bank.stats.attempts,underside:bank.stats.underside,priorityOutcomes:bank.priorityOutcomes};
+      if(!bank.volumes.length&&!bank.stats.meshOnlyAccepted)return {ticket:null,...detail};
       const ticket=yield* exchange.prepare(bank);
-      return {ticket,ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,bytes:bank.bytes,priorityOutcomes:bank.priorityOutcomes};
+      return {ticket,...detail};
     }
     pending={...r,iterator:prepare()};return {accepted:true};
   }
@@ -49,8 +51,10 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
         const at=clock(),step=r.iterator.next();stats.steps++;stats.maxStepMs=Math.max(stats.maxStepMs,clock()-at);
         if(step.done){
           pending=null;
-          if(r.readRevision()!==r.revision){if(step.value)exchange.discardPrepared(step.value.ticket);stats.canceled++;return {pending:false,reason:'stale'};}
-          if(!step.value){stats.refused++;return {pending:false,reason:'no-volume'};}
+          if(r.readRevision()!==r.revision){if(step.value?.ticket)exchange.discardPrepared(step.value.ticket);stats.canceled++;return {pending:false,reason:'stale'};}
+          const {ticket,...detail}=step.value;
+          lastAttempt={...detail,outcome:ticket?'ready':'no-volume'};
+          if(!ticket){stats.refused++;return {pending:false,reason:'no-volume'};}
           // Never hide the synchronous GPU publication inside the
           // cooperative CPU preparation budget. The host chooses its
           // frame boundary and can cancel a ready-but-unpublished bank.
@@ -70,7 +74,8 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     const t=clock();
     try{
       const result=exchange.commitPrepared(r.ticket,options(r));
-      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
+      if(lastAttempt)lastAttempt={...lastAttempt,outcome:result.accepted?'published':result.reason};
+      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,ordinaryAttempts:r.ordinaryAttempts,attempts:r.attempts,underside:r.underside,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
       else stats.refused++;
       return result;
     }finally{exchange.discardPrepared(r.ticket);stats.commitMs+=clock()-t;}
@@ -79,6 +84,6 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     if(closed)return {drawn:false};
     return exchange.draw(args);
   }
-  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),last: last?{...last,...(last.priorityOutcomes?{priorityOutcomes:last.priorityOutcomes.map(x=>({...x}))}:{})}:null}),
-    dispose(){if(closed)return;cancel();closed=true;source=null;last=null;exchange.dispose();}};
+  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),lastAttempt:lastAttempt?{...lastAttempt}:null,last: last?{...last,...(last.priorityOutcomes?{priorityOutcomes:last.priorityOutcomes.map(x=>({...x}))}:{})}:null}),
+    dispose(){if(closed)return;cancel();closed=true;source=null;last=lastAttempt=null;exchange.dispose();}};
 }
