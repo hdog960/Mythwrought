@@ -1149,11 +1149,13 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
       }
       const weight=weights.get(row.section)??0;
       const cliff=Boolean(delivery&&hasCoarseCliff(row));
-      if(weight>=8||cliff)candidates.push({key,cx,cz,section:row.section,distance,weight,cliff});
+      if(weight>=8||cliff||delivery?.priorityOwners?.includes(row.key))candidates.push({key,cx,cz,section:row.section,distance,weight,cliff});
     }
     yield;
   }
-  candidates.sort((a,b)=>a.distance-b.distance||Number(b.cliff)-Number(a.cliff)||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
+  const ranks=new Map((delivery?.priorityOwners??[]).map((key,i)=>[key,i]));
+  const rank=c=>ranks.get(runtimeMeshKey(c.cx,c.cz,c.section))??16;
+  candidates.sort((a,b)=>rank(a)-rank(b)||a.distance-b.distance||Number(b.cliff)-Number(a.cliff)||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
   let count=meshVertexCount(rows),attempts=0,changed=false;
   const touched=new Set();
   for(const {key,cx,cz,section,cliff} of candidates){
@@ -1164,6 +1166,8 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
     const available=maxVertices-count+old.values.length/9;
     if(available<6)continue;
     attempts++;stats.sectionShellAttempts=(stats.sectionShellAttempts??0)+1;
+    const priority=ranks.has(old.key);
+    if(priority)stats.sectionShellPriorityAttempts=(stats.sectionShellPriorityAttempts??0)+1;
     const cliffBefore=delivery?veilreachCliffFidelity(terrain,old):null;
     const next=yield* veilreachSectionShell(terrain,cx,cz,previous,section,available);
     if(!next){stats.sectionShellBuildRefused=(stats.sectionShellBuildRefused??0)+1;continue;}
@@ -1183,6 +1187,7 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
     if(delivery&&cliffGain>0)next.nativeCliffGain=cliffGain;
     bundles.set(key,proposal);count=total;changed=true;touched.add(key);
     stats.sectionShellAccepted=(stats.sectionShellAccepted??0)+1;
+    if(priority)stats.sectionShellPriorityAccepted=(stats.sectionShellPriorityAccepted??0)+1;
     stats.sectionShellErrorReduction=(stats.sectionShellErrorReduction??0)+heightGain;
     if(delivery){
       stats.sectionShellCliffReduction=(stats.sectionShellCliffReduction??0)+cliffGain;
@@ -1629,6 +1634,14 @@ export function* decodeVeilreachContour(cache){
 function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
   const focus=readDetailFocus?.()??{x,z,feet};
   const delivery=focus.masked instanceof Set?{masked:focus.masked}:null;
+  // Only the mounted visual lane supplies a bounded current-view selector.
+  // It changes attempt order, never the source, radius, or acceptance guards.
+  if(delivery&&typeof focus.selectPriority==='function'){
+    const keys=focus.selectPriority(rows,delivery.masked);
+    if(Array.isArray(keys)&&keys.length<=16&&keys.every(k=>typeof k==='string'))delivery.priorityOwners=[...new Set(keys)];
+    stats.sectionShellPriorityOwners=delivery.priorityOwners??[];
+    yield;
+  }
   const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
   if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
 }
