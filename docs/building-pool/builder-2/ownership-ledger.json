@@ -483,10 +483,14 @@
     },
     {
       "logicalKey": "roadmap-1b/bathhouse/mountain/large/3",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r1:bathhouse:mountain:large:003",
+      "status": "new-provisional",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "actual producers, frozen/staged strict histories, native collision/load/weather, visual/PWA, creator acceptance"
+      ],
+      "sourcePath": "src/building-pool/builder-2/session10-originals.mjs",
+      "reservation": 7330340247
     },
     {
       "logicalKey": "roadmap-1b/farm-barn/temperate/medium/4",
@@ -641,10 +645,14 @@
     },
     {
       "logicalKey": "roadmap-1b/fishing-lodge/mountain/large/3",
-      "canonicalId": null,
-      "status": "unreconciled",
+      "canonicalId": "r1:fishing-lodge:mountain:large:003",
+      "status": "new-provisional",
       "sourceBlob": null,
-      "remaining": null
+      "remaining": [
+        "actual producers, frozen/staged strict histories, native collision/load/weather, visual/PWA, creator acceptance"
+      ],
+      "sourcePath": "src/building-pool/builder-2/session10-originals.mjs",
+      "reservation": 7330340247
     },
     {
       "logicalKey": "roadmap-1b/greenhouse/temperate/medium/4",
@@ -719,12 +727,18 @@
       "status": "new-provisional",
       "sourceBlob": null,
       "remaining": [
-        "strict protected/staged histories",
-        "native collision/load/weather, visual/PWA, creator acceptance"
+        "remaining historical versions outside scoped20 protected modules and15 staged waves; exact census",
+        "native collision/controller, structural load, visual/PWA, creator acceptance"
       ],
       "sourcePath": "src/building-pool/builder-2/session09-originals.mjs",
       "reservation": 7329452084,
-      "physicalEvidence": "docs/building-pool/builder-2/session10-physical.json"
+      "physicalEvidence": "docs/building-pool/builder-2/session10-physical.json",
+      "historyEvidence": [
+        "docs/building-pool/builder-2/session10-history-early-later.json",
+        "docs/building-pool/builder-2/session10-history-k-r.json",
+        "docs/building-pool/builder-2/session10-staged-history-1-8.json",
+        "docs/building-pool/builder-2/session10-staged-history-9-15.json"
+      ]
     },
     {
       "logicalKey": "roadmap-1b/harbor-office/temperate/small/1",
@@ -934,12 +948,18 @@
       "status": "new-provisional",
       "sourceBlob": null,
       "remaining": [
-        "strict protected/staged histories",
-        "native collision/load/weather, visual/PWA, creator acceptance"
+        "remaining historical versions outside scoped20 protected modules and15 staged waves; exact census",
+        "native collision/controller, structural load, visual/PWA, creator acceptance"
       ],
       "sourcePath": "src/building-pool/builder-2/session09-originals.mjs",
       "reservation": 7329452084,
-      "physicalEvidence": "docs/building-pool/builder-2/session10-physical.json"
+      "physicalEvidence": "docs/building-pool/builder-2/session10-physical.json",
+      "historyEvidence": [
+        "docs/building-pool/builder-2/session10-history-early-later.json",
+        "docs/building-pool/builder-2/session10-history-k-r.json",
+        "docs/building-pool/builder-2/session10-staged-history-1-8.json",
+        "docs/building-pool/builder-2/session10-staged-history-9-15.json"
+      ]
     },
     {
       "logicalKey": "roadmap-1b/stable/enchanted-forest/large/4",
