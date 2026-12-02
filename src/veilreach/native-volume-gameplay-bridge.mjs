@@ -17,18 +17,20 @@ export function createVeilreachGameplayBridge(gl,{readRevision,readPhysical,make
     for(let i=0;i<rays.length;i++)for(let j=0;j<3;j++)if(viewCache.coords[3+i*3+j]!==rays[i][j])return false;
     return true;
   };
+  const sameSet=(a,b)=>a.size===b.size&&[...a].every(k=>b.has(k));
+  const samePolicy=(a,b)=>Boolean(a&&b&&a.terrain===b.terrain&&a.focus.x===b.focus.x&&a.focus.z===b.focus.z&&a.focus.feet===b.focus.feet&&sameSet(a.protectedOwners,b.protectedOwners)&&sameSet(a.editedTiles,b.editedTiles));
   function priorities(eye,rays,mask,policy){
     const sourceAware=typeof policy?.terrain?.rock==='function';
-    if(!sourceAware&&sameView(eye,rays,mask)){viewHits++;return viewCache.priority.slice();}
+    if(sameView(eye,rays,mask)&&(!sourceAware&&!viewCache.policy||sourceAware&&samePolicy(viewCache.policy,policy))){viewHits++;return viewCache.priority.slice();}
     viewMisses++;
     const census=sourceAware?index.selectSource(eye,rays,mask,policy):index.select(eye,rays,mask);
     sourceCensus=sourceAware?{samples:census.samples,missing:census.missing,sourceChecks:census.sourceChecks,wrongFaces:census.wrongFaces,excluded:census.excluded,owners:census.owners.slice(0,16)}:null;
     const result=census.priorityOwners;
     viewCache=null;
-    if(!sourceAware&&mask.size<=256){
+    if(mask.size<=256&&(!sourceAware||policy.protectedOwners.size<=256&&policy.editedTiles.size<=256)){
       const coords=new Float64Array(3+3*rays.length);coords.set(eye);
       for(let i=0;i<rays.length;i++)coords.set(rays[i],3+i*3);
-      viewCache={coords,mask:new Set(mask),priority:result.slice()};
+      viewCache={coords,mask:new Set(mask),priority:result.slice(),policy:sourceAware?{terrain:policy.terrain,focus:{...policy.focus},protectedOwners:new Set(policy.protectedOwners),editedTiles:new Set(policy.editedTiles)}:null};
     }
     return result;
   }
