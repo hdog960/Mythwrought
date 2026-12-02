@@ -1,0 +1,78 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "controllerCommit": "f64594d02f2b81e7f4e641a7d128db69e31a7adf",
+  "ledgerBlob": "2762eb195afe00abbddc4e7b36ada2455851eb21",
+  "bindingBlob": "9385579c19b641eeda7c1520aa969be253b75900",
+  "repairBlob": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session17-lineage-door-controller.mjs": "826f865c08a5274ba54b19f054c4ab12e84b2567",
+    "src/building-pool/builder-c-bastions/session6-exterior-doors.mjs": "6b2bac1410079ee938a5eeb1d366d145d928037a",
+    "src/building-pool/builder-c-bastions/session7-interior-doors.mjs": "d95fe0d0ceff4a2fb032b91f6c70589d5b566b54",
+    "src/builder-assets/pack2.mjs": "575506f8cee421cb9f8284e3ffde9d0dccbd6cd7",
+    "src/pack2-integration.mjs": "cb8858688917a409dc1d52acf3730cf63567d48b",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/ground.mjs": "6736c73b795e35add7ba66d2283c916b552d6b84",
+    "src/block-packs/pack-2/infrastructure.mjs": "9448bf712a705472ed5328c0c1f65a2b0fa8de72",
+    "src/block-packs/pack-2/water.mjs": "180510e7b603e5daf104963b115895819fd23d39",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session6-commerce.mjs": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+    "src/building-pool/builder-c-bastions/session8-commerce.mjs": "9ab0ddbef118e469b47a3c3f9c2d8a421bfe4754",
+    "src/building-pool/builder-c-bastions/session9-commerce.mjs": "049ff38e64101159842075d4a27d3d8c86854d99",
+    "src/building-pool/builder-c-bastions/session12-commerce.mjs": "ee47b146a9105f3bbed04cf6b4d301e43046328d"
+  },
+  "scope": "Actual isolated static endpoint controller, exact effective geometry, new transition/persistence tests; no continuous hinge/live mount",
+  "results": [
+    {
+      "id": "r2:tailor:desert:small:02",
+      "version": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+      "cells": 4742,
+      "pairs": 7,
+      "boxes": 168,
+      "staticBindingParity": true,
+      "assertions": 67,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:market-square:mountain:small:03",
+      "version": "9083a57101bbceff0a1646f69c1d03ae04e60e77",
+      "cells": 4862,
+      "pairs": 6,
+      "boxes": 144,
+      "staticBindingParity": true,
+      "assertions": 59,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:butcher:snow:large:03",
+      "version": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+      "cells": 17254,
+      "pairs": 9,
+      "boxes": 216,
+      "staticBindingParity": true,
+      "assertions": 83,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:jeweler:mountain:medium:02",
+      "version": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+      "cells": 9358,
+      "pairs": 7,
+      "boxes": 168,
+      "staticBindingParity": true,
+      "assertions": 67,
+      "allAccepted": true
+    },
+    {
+      "id": "r2:market-square:temperate:small:03",
+      "version": "4eee1cf59d14aff777d583e1af55d36cd7c496b6",
+      "cells": 3864,
+      "pairs": 5,
+      "boxes": 120,
+      "staticBindingParity": true,
+      "assertions": 51,
+      "allAccepted": true
+    }
+  ]
+}
