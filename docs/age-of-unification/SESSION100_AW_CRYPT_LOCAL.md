@@ -1,0 +1,2 @@
+# S100 local crypt topology
+Exact predecessor f281160588cc5226ded11d4bb2a0c3980a741c1f, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Only remaining Verdant and Prismatic crypts, local radius24 and vertical offsets ±6 around previously authenticated natural dungeon-entry anchors (not overlays). Exact protection, roof, floor, rock and route screening; original planner unchanged and full envelope audit if admitted. No write or placement. Pending execution.
