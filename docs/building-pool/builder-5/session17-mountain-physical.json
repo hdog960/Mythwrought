@@ -1,0 +1,741 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "scope": "Actual Pack4 original producer, exact S17 Pack2/3 asset boxes and existing independent static physical and paired aperture predicates. No Pack1/5 authored symbols; no native/load qualification.",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session16-mountain-services.mjs": "a4b0e358469d788debfd9b0660e40fc9fb5075b0",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe"
+  },
+  "physicalPredicateBlob": "65f3e7c8d6bf57e8a77fb1ef64d8dbe479819cc2",
+  "aperturePredicateBlob": "f5443036120b8ba2dbc172d624a5bb82e60a8d7a",
+  "pack23EvidenceBlob": "435ce299b1819cf3a12d53d4ee3e4a013dc286dc",
+  "results": [
+    {
+      "id": "r1:farm-barn:mountain:small:003",
+      "placements": 4129,
+      "fixtures": 29,
+      "mounts": 29,
+      "orientationReview": 0,
+      "oakCells": 2120,
+      "roofCells": 990,
+      "groundedColumns": 202,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 6,
+      "counts": {
+        "stone": 224730,
+        "oak": 481240,
+        "roof": 1573110,
+        "fixture": 24333,
+        "walk": 172293,
+        "portal": 1362,
+        "roofBacking": 6930,
+        "roofContacts": 990,
+        "backingEdges": 3796
+      },
+      "failures": []
+    },
+    {
+      "id": "r1:greenhouse:mountain:small:003",
+      "placements": 4793,
+      "fixtures": 62,
+      "mounts": 62,
+      "orientationReview": 0,
+      "oakCells": 2409,
+      "roofCells": 1156,
+      "groundedColumns": 201,
+      "unreachableRoof": 0,
+      "maxBackingDistance": 7,
+      "counts": {
+        "stone": 464068,
+        "oak": 958782,
+        "roof": 3220616,
+        "fixture": 77268,
+        "walk": 351434,
+        "portal": 2388,
+        "roofBacking": 8092,
+        "roofContacts": 1156,
+        "backingEdges": 4418
+      },
+      "failures": []
+    }
+  ],
+  "apertures": [
+    {
+      "id": "r1:farm-barn:mountain:small:003",
+      "portals": [
+        {
+          "from": "outside",
+          "to": "intake",
+          "at": [
+            21,
+            1,
+            3
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  21,
+                  1,
+                  3
+                ],
+                [
+                  22,
+                  1,
+                  3
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    21,
+                    1,
+                    2
+                  ],
+                  "to": [
+                    21,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "from": [
+                    22,
+                    1,
+                    2
+                  ],
+                  "to": [
+                    22,
+                    1,
+                    4
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "intake",
+          "to": "weighing",
+          "at": [
+            20,
+            1,
+            13
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  20,
+                  1,
+                  13
+                ],
+                [
+                  21,
+                  1,
+                  13
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    20,
+                    1,
+                    12
+                  ],
+                  "to": [
+                    20,
+                    1,
+                    14
+                  ]
+                },
+                {
+                  "from": [
+                    21,
+                    1,
+                    12
+                  ],
+                  "to": [
+                    21,
+                    1,
+                    14
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "weighing",
+          "to": "threshing",
+          "at": [
+            20,
+            1,
+            20
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  20,
+                  1,
+                  20
+                ],
+                [
+                  21,
+                  1,
+                  20
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    20,
+                    1,
+                    19
+                  ],
+                  "to": [
+                    20,
+                    1,
+                    21
+                  ]
+                },
+                {
+                  "from": [
+                    21,
+                    1,
+                    19
+                  ],
+                  "to": [
+                    21,
+                    1,
+                    21
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "threshing",
+          "to": "tool-bay",
+          "at": [
+            12,
+            1,
+            24
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  12,
+                  1,
+                  24
+                ],
+                [
+                  12,
+                  1,
+                  25
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    13,
+                    1,
+                    24
+                  ],
+                  "to": [
+                    11,
+                    1,
+                    24
+                  ]
+                },
+                {
+                  "from": [
+                    13,
+                    1,
+                    25
+                  ],
+                  "to": [
+                    11,
+                    1,
+                    25
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "threshing",
+          "to": "grain-hall",
+          "at": [
+            31,
+            1,
+            26
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  31,
+                  1,
+                  26
+                ],
+                [
+                  31,
+                  1,
+                  27
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    30,
+                    1,
+                    26
+                  ],
+                  "to": [
+                    32,
+                    1,
+                    26
+                  ]
+                },
+                {
+                  "from": [
+                    30,
+                    1,
+                    27
+                  ],
+                  "to": [
+                    32,
+                    1,
+                    27
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "threshing",
+          "to": "feed-spur",
+          "at": [
+            20,
+            1,
+            31
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  20,
+                  1,
+                  31
+                ],
+                [
+                  21,
+                  1,
+                  31
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    20,
+                    1,
+                    30
+                  ],
+                  "to": [
+                    20,
+                    1,
+                    32
+                  ]
+                },
+                {
+                  "from": [
+                    21,
+                    1,
+                    30
+                  ],
+                  "to": [
+                    21,
+                    1,
+                    32
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "pass": 6
+    },
+    {
+      "id": "r1:greenhouse:mountain:small:003",
+      "portals": [
+        {
+          "from": "outside",
+          "to": "seed-vestibule",
+          "at": [
+            10,
+            1,
+            3
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  10,
+                  1,
+                  3
+                ],
+                [
+                  11,
+                  1,
+                  3
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    10,
+                    1,
+                    2
+                  ],
+                  "to": [
+                    10,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "from": [
+                    11,
+                    1,
+                    2
+                  ],
+                  "to": [
+                    11,
+                    1,
+                    4
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "seed-vestibule",
+          "to": "west-gallery",
+          "at": [
+            10,
+            1,
+            13
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  10,
+                  1,
+                  13
+                ],
+                [
+                  11,
+                  1,
+                  13
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    10,
+                    1,
+                    12
+                  ],
+                  "to": [
+                    10,
+                    1,
+                    14
+                  ]
+                },
+                {
+                  "from": [
+                    11,
+                    1,
+                    12
+                  ],
+                  "to": [
+                    11,
+                    1,
+                    14
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "west-gallery",
+          "to": "east-gallery",
+          "at": [
+            20,
+            1,
+            18
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  20,
+                  1,
+                  18
+                ],
+                [
+                  20,
+                  1,
+                  19
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    19,
+                    1,
+                    18
+                  ],
+                  "to": [
+                    21,
+                    1,
+                    18
+                  ]
+                },
+                {
+                  "from": [
+                    19,
+                    1,
+                    19
+                  ],
+                  "to": [
+                    21,
+                    1,
+                    19
+                  ]
+                }
+              ],
+              "axis": "x"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "east-gallery",
+          "to": "viewing-chamber",
+          "at": [
+            31,
+            1,
+            13
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  31,
+                  1,
+                  13
+                ],
+                [
+                  32,
+                  1,
+                  13
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    31,
+                    1,
+                    14
+                  ],
+                  "to": [
+                    31,
+                    1,
+                    12
+                  ]
+                },
+                {
+                  "from": [
+                    32,
+                    1,
+                    14
+                  ],
+                  "to": [
+                    32,
+                    1,
+                    12
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "west-gallery",
+          "to": "fern-nursery",
+          "at": [
+            10,
+            1,
+            24
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  10,
+                  1,
+                  24
+                ],
+                [
+                  11,
+                  1,
+                  24
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    10,
+                    1,
+                    23
+                  ],
+                  "to": [
+                    10,
+                    1,
+                    25
+                  ]
+                },
+                {
+                  "from": [
+                    11,
+                    1,
+                    23
+                  ],
+                  "to": [
+                    11,
+                    1,
+                    25
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "from": "east-gallery",
+          "to": "seed-conservatory",
+          "at": [
+            31,
+            1,
+            24
+          ],
+          "passable": true,
+          "opening": "three-high paired aperture",
+          "candidates": [
+            {
+              "lanes": [
+                [
+                  31,
+                  1,
+                  24
+                ],
+                [
+                  32,
+                  1,
+                  24
+                ]
+              ],
+              "sides": [
+                {
+                  "from": [
+                    31,
+                    1,
+                    23
+                  ],
+                  "to": [
+                    31,
+                    1,
+                    25
+                  ]
+                },
+                {
+                  "from": [
+                    32,
+                    1,
+                    23
+                  ],
+                  "to": [
+                    32,
+                    1,
+                    25
+                  ]
+                }
+              ],
+              "axis": "z"
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "pass": 6
+    }
+  ]
+}
