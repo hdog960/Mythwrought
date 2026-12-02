@@ -1,0 +1,2 @@
+# S106 bounded underground GPU frame
+Actual existing S101 reader/S102 mesh/S103 GPU/S105 lifetime fence composed into at most four distinct section requests, 12 views per section, 12288 maximum returned pixel payload bytes, no additional retained store. Frame identity/revision checks between asynchronous sections and immediately before publication; no partial frame on changed revision, controlled single-flight and irreversible disposal. Exact original site fixtures; no live grant, canonical settlement, production mount or world writes. Pending qualification.
