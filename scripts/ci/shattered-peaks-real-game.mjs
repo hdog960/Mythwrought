@@ -28,7 +28,9 @@ const landmarkCases=[
  {slug:'vault-of-stone', key:'stoneVault', factory:'VaultOfStone', seed:-743,
   site:{x:-391,z:-148,turn:0}, cells:243, cameraIndex:12, roof:[-391,38,-148], ids:[504,500]},
  {slug:'dragonspine-ridge', key:'dragonspineRidge', factory:'DragonspineRidge', seed:-743,
-  site:{x:-672,z:-141,axis:'z'}, cells:134, cameraIndex:1, target:[-669,36,-148], ids:[505,504]}
+  site:{x:-672,z:-141,axis:'z'}, cells:134, cameraIndex:1, target:[-669,36,-148], ids:[505,504]},
+ {slug:'sleeping-colossus', key:'sleepingColossus', factory:'SleepingColossus', seed:-743,
+  site:{x:878,z:-1124,axis:'z',direction:-1}, cells:342, cameraIndex:4, target:[878,53,-1118], ids:[505,504]}
 ];
 const chosenLandmarks=landmarkCases.filter(({slug})=>process.argv.includes('--'+slug));
 const [landmarkCase]=chosenLandmarks;
@@ -45,8 +47,9 @@ const root=process.cwd(),out=study?path.resolve(process.env.RUNNER_TEMP??'artifa
     landmarkCase?'shattered-peaks-'+landmarkCase.slug:'shattered-peaks-sp13-performance'):
  path.resolve('artifacts/shattered-peaks-session6');
 const release=landmarkCase&&process.env.UNIFIED_GAME_SOURCE?path.resolve(process.env.UNIFIED_GAME_SOURCE):root;
-if(release!==root)assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:release,encoding:'utf8'}).trim(),
- 'e237994d21538461584ce29cffd3ba770f8c71a4');
+if(release!==root)assert.ok([
+ 'e237994d21538461584ce29cffd3ba770f8c71a4', '9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f'
+].includes(execFileSync('git',['rev-parse','HEAD'],{cwd:release,encoding:'utf8'}).trim()), 'Expected a pinned Peaks test release');
 const donor=release===root?'./manual-biomes/':'/__peaks/src/manual-biomes/';
 await mkdir(out,{recursive:true});
 const ridge={x:-3082,y:204,z:-3059},crest={x:-3083,y:220,z:-3049};
