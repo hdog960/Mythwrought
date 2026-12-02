@@ -1,0 +1,429 @@
+{
+  "session": 17,
+  "base": "bc36d649fc329baa65def004d990bcc3b7d82647",
+  "cohortBlob": "25e59236fbaa07153b019c4da2d9b65b530dee75",
+  "scope": "Frozen same-category 1B tranche 0–11; exact protected floor and eligible role predicates; exclusions not passes",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session16-mountain-services.mjs": "a4b0e358469d788debfd9b0660e40fc9fb5075b0",
+    "src/building-pool/builder-8/session03-original-history.mjs": "440a3e300baf1d95b864c0a3108038635cb25e38",
+    "src/building-pool/roadmap-1b/m1-regional-services.mjs": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "src/building-pool/roadmap-1b/m2-community-expansion.mjs": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+    "src/building-pool/roadmap-1b/m2-diverse-regions.mjs": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+    "src/building-pool/roadmap-1b/m2-next-regions.mjs": "d318f16bb801398a0d25a740d154ce243d5bd587",
+    "src/building-pool/roadmap-1b/m2-asymmetric-services.mjs": "a84b1694f0492bc09988935e5074948d59232ac7",
+    "src/building-pool/roadmap-1b/m2-beacon-regions.mjs": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+    "src/building-pool/roadmap-1b/m2-grove-harbor.mjs": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+    "src/building-pool/roadmap-1b/m2i-regional-source.mjs": "159bec275114ba4f5333e7df06338afca0f6130a",
+    "src/building-pool/roadmap-1b/m2j-regional-source.mjs": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+    "src/building-pool/roadmap-1b/m2k-regional-source.mjs": "ebc450dded04b52d8aa90d7f5b6c6b7147053bd6"
+  },
+  "counts": {
+    "expected": 30,
+    "pairs": 30,
+    "floorPass": 30,
+    "roleExecuted": 24,
+    "roleSkipped": 216,
+    "roleFailed": 0,
+    "maxFloor": 0.6516679596586501
+  },
+  "results": [
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:temperate:small:001",
+      "floorScore": 0.17547000895255147,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:enchanted-forest:small:001",
+      "floorScore": 0.24653979238754326,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:mountain:medium:001",
+      "floorScore": 0.37869292748433303,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:mountain:large:001",
+      "floorScore": 0.5348484848484848,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:desert:large:001",
+      "floorScore": 0.5940928270042194,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:snow:small:001",
+      "floorScore": 0.20590868397493287,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:enchanted-forest:medium:001",
+      "floorScore": 0.40107430617726053,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:temperate:medium:001",
+      "floorScore": 0.4422560429722471,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:mountain:small:001",
+      "floorScore": 0.2775290957923008,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:enchanted-forest:large:001",
+      "floorScore": 0.6181672025723473,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:temperate:large:001",
+      "floorScore": 0.62109375,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.1104854664434637
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.10879805500683787
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.11082356523062871
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.11540813206970345
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.11082356523062871
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.11523765856640684
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.10964111922141119
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.10930373973852235
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:desert:medium:001",
+      "floorScore": 0.5217391304347826,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:snow:medium:001",
+      "floorScore": 0.5217391304347826,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:desert:small:001",
+      "floorScore": 0.2775290957923008,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:snow:large:001",
+      "floorScore": 0.62109375,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.1083321000443984
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.1057138638712535
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.10685781850428613
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.10653073286052009
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.1083321000443984
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.1057138638712535
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.10685781850428613
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.10653073286052009
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:enchanted-forest:small:001",
+      "floorScore": 0.3115487914055506,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:temperate:medium:001",
+      "floorScore": 0.27339300244100895,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:desert:large:001",
+      "floorScore": 0.4891808346213292,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:small:001",
+      "floorScore": 0.2364406779661017,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:mountain:medium:001",
+      "floorScore": 0.3788767812238055,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:enchanted-forest:large:001",
+      "floorScore": 0.4902694610778443,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:large:001",
+      "floorScore": 0.6439628482972136,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:temperate:large:001",
+      "floorScore": 0.5765496639283048,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:desert:medium:001",
+      "floorScore": 0.4016597510373444,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:mountain:small:001",
+      "floorScore": 0.31732418524871353,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:snow:medium:001",
+      "floorScore": 0.44036697247706424,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:enchanted-forest:medium:001",
+      "floorScore": 0.4439288476411446,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:desert:small:001",
+      "floorScore": 0.271900826446281,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:greenhouse:mountain:small:003",
+      "other": "r1:greenhouse:temperate:small:001",
+      "floorScore": 0.3308763308763309,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null
+    },
+    {
+      "candidate": "r1:farm-barn:mountain:small:003",
+      "other": "r1:farm-barn:mountain:large:001",
+      "floorScore": 0.6516679596586501,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.11106483409690407
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.12496485802642676
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.1251230141993533
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.1147792171611645
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.1241747436437702
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.11648995535714286
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.12654842342342343
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.11602286989262306
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true
+    }
+  ],
+  "errors": []
+}
