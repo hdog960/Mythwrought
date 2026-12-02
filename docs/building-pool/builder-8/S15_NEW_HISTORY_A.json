@@ -1,0 +1,329 @@
+{
+  "parent": "7a2558dfad05338f76a69e9d80141fbaa9f1681f",
+  "candidateBlob": "8d1c178f9e3b5ae3f3590ee69fd4616c4e2424fb",
+  "comparator": "440a3e300baf1d95b864c0a3108038635cb25e38",
+  "summary": {
+    "pairs": 14,
+    "floorPass": 14,
+    "roleExecuted": 24,
+    "roleSkipped": 88,
+    "failures": []
+  },
+  "screens": [
+    {
+      "sha": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "matched": []
+    },
+    {
+      "sha": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "matched": [
+        "r1:lighthouse:temperate:medium:001",
+        "r1:lighthouse:enchanted-forest:large:001"
+      ]
+    },
+    {
+      "sha": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "matched": [
+        "r1:lighthouse:desert:large:001",
+        "r1:lighthouse:snow:large:001"
+      ]
+    },
+    {
+      "sha": "c90a41ad5d5deb5b0954b073963290da7d018c07",
+      "matched": [
+        "r1:lighthouse:temperate:large:002"
+      ]
+    },
+    {
+      "sha": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "matched": [
+        "r1:lighthouse:enchanted-forest:small:003"
+      ]
+    },
+    {
+      "sha": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "matched": [
+        "r1:lighthouse:snow:medium:004"
+      ]
+    },
+    {
+      "sha": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "matched": []
+    },
+    {
+      "sha": "7789686160ed18e187f16831fb77469361d0869c",
+      "matched": []
+    },
+    {
+      "sha": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "matched": []
+    }
+  ],
+  "records": [
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:temperate:medium:001",
+      "floorScore": 0.3575289575289575,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:temperate:medium:001",
+      "floorScore": 0.41639697950377563,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:enchanted-forest:large:001",
+      "floorScore": 0.48413897280966767,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:enchanted-forest:large:001",
+      "floorScore": 0.45038167938931295,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "a84b1694f0492bc09988935e5074948d59232ac7"
+    },
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:desert:large:001",
+      "floorScore": 0.5281065088757396,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:desert:large:001",
+      "floorScore": 0.4447415329768271,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
+    },
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:snow:large:001",
+      "floorScore": 0.46572280178837555,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:snow:large:001",
+      "floorScore": 0.37240757439134353,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809"
+    },
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:temperate:large:002",
+      "floorScore": 0.5158730158730159,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.061801790030704906
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.0676607764566774
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.0677309157797924
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.05937948116282101
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.06709999343444291
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.06374762746253027
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.05655593837352922
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.07351387054161163
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "otherBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:temperate:large:002",
+      "floorScore": 0.35422495803021825,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.05443816489361702
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.05857321652065081
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.04955327597617472
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.0522518039313262
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.04981381878361605
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.06730041221502482
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.052688350481247925
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.05487652781242205
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "otherBlob": "c90a41ad5d5deb5b0954b073963290da7d018c07"
+    },
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:enchanted-forest:small:003",
+      "floorScore": 0.48628884826325414,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:enchanted-forest:small:003",
+      "floorScore": 0.3214049039098741,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.05472113268918014
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.05351170568561873
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.058671019781063954
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.04790419161676647
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.053713084201471854
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.04950023798191337
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.049800038087983244
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.0437375745526839
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "otherBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3"
+    },
+    {
+      "candidate": "r1:lighthouse:enchanted-forest:large:003",
+      "other": "r1:lighthouse:snow:medium:004",
+      "floorScore": 0.7397820163487738,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8"
+    },
+    {
+      "candidate": "r1:lighthouse:mountain:medium:003",
+      "other": "r1:lighthouse:snow:medium:004",
+      "floorScore": 0.5750560119492159,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8"
+    }
+  ],
+  "errors": [],
+  "scope": "New S14 originals only, protected and selected staged cohorts"
+}
