@@ -145,7 +145,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   const priority=veilreachPriorityOwners(priorityOwners),prioritySet=new Set(priority),outcomes=new Map(priority.map(k=>[k,{key:k,reason:'absent',attempts:0}]));
   const note=(key,reason,extra={})=>{if(prioritySet.has(key))outcomes.set(key,{...outcomes.get(key),reason,...extra});};
   // Original rows are immutable fallback. All changes remain private.
-  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0,retainedInterior:0,retainedRects:0,meshOnlyAccepted:0,meshPromoted:0,meshPromotionVertices:0};
+  const bundles=new Map(),candidates=[],selected=[],stats={attempts:0,accepted:0,refused:0,removedFaces:0,cliffGain:0,retainedInterior:0,retainedRects:0,meshOnlyAccepted:0,meshPromoted:0,meshPromotionVertices:0,connectedReserveRefusals:0};
   for(const r of rows){const k=tileKey(r);if(!bundles.has(k))bundles.set(k,[]);bundles.get(k).push(r);}
   let count=vertices(rows),payload=0;
   if(count>VEILREACH_VOLUME_TRIANGLE_VERTICES||veilreachAtlasStorageBytes(count)>VEILREACH_VOLUME_ATLAS_BYTES)throw Error('over-budget fallback');
@@ -217,6 +217,15 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
       // Retry at most once, only after another admission releases enough
       // capacity to satisfy the previously observed budget. No retained shell.
       if(prioritySet.has(r.key)&&outcomes.get(r.key).attempts===1)retry.set(r.key,{candidate,vertexDelta:proposedVertices-(count+36*selected.length),byteDelta:proposedBytes-(veilreachAtlasStorageBytes(count)+payload)});
+      continue;
+    }
+    // Upward single-owner refinements may release capacity, but cannot
+    // consume the last 384 available vertices before connected repairs.
+    // This preserves the exact fallback and existing hard cap.
+    const residentVertices=count+36*selected.length;
+    if(underside&&proposedVertices>Math.max(residentVertices,VEILREACH_VOLUME_TRIANGLE_VERTICES-384)){
+      stats.refused++;stats.connectedReserveRefusals++;
+      note(r.key,'connected-reserve',{proposedVertices,proposedBytes});
       continue;
     }
     bundles.set(key,current.map(q=>q.key===r.key?split.row:q));witnesses.set(key,next);
