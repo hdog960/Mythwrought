@@ -19,6 +19,8 @@ const moreSources = await readJson('recovered-published-sources.json');
 const services = await readJson('recovered-regional-services.json');
 const tradeLineage = await readJson('recovered-sunquill-lineage.json');
 const civicSources = await readJson('bound-roadmap-4a.json');
+const fortificationSources = await readJson('bound-roadmap-3b.json');
+const hearthSources = await readJson('bound-roadmap-1a.json');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
 test('the complete catalog filters by canonical metadata and withholds unqualified designs', async () => {
@@ -35,6 +37,41 @@ test('the complete catalog filters by canonical metadata and withholds unqualifi
     assert.deepEqual(catalog.query({ settlement }), []);
     assert.equal(await catalog.loadBlueprint(recovery.rows[0].canonicalId, { settlement }), null);
   }
+});
+
+test('fortification and industry bindings replay the authenticated producers and preserve open city walls', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  assert.equal(fortificationSources.rows.length, 353);
+  for (const id of ['r3:watchtower:temperate:small:1', 'r3:gatehouse:desert:small:1', 'r3:lumberyard:snow:large:3']) {
+    const source = fortificationSources.rows.find(row => row.canonicalId === id);
+    const blueprint = await catalog.inspectBlueprint(id, source.version);
+    assert.equal(blueprint.id, id);
+    assert.equal(blueprint.modules.reduce((total, module) => total + module.cells.length, 0), source.placements);
+    assert.equal(sha256(JSON.stringify(blueprint)), source.version);
+    assert.equal(await catalog.loadBlueprint(id, { settlement: 'city' }), null);
+  }
+  assert.equal(fortificationSources.open.filter(row => row.disposition === 'reserved').length, 3);
+  assert.equal(fortificationSources.open.filter(row => row.disposition === 'unresolved').length, 4);
+  for (const { canonicalId, disposition } of fortificationSources.open) {
+    assert.equal(catalog.get(canonicalId).disposition, disposition);
+    assert.equal(await catalog.inspectBlueprint(canonicalId), null);
+  }
+});
+
+test('the unified catalog replays Frostwillow and keeps the inherited frozen hearth corpus', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const id = 'r1:house:snow:small:018';
+  const source = hearthSources.rows.find(row => row.canonicalId === id);
+  assert.equal(hearthSources.rows.length, 351);
+  assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 355);
+  assert.equal(catalog.get(id).disposition, 'provisional');
+  assert.equal(catalog.get(id).sourceVersion, source.version);
+  const blueprint = await catalog.inspectBlueprint(id, source.version);
+  assert.equal(validateHousing(blueprint), true);
+  assert.equal(blueprint.placements.length, 4612);
+  assert.equal(sha256(JSON.stringify(blueprint)), source.version);
+  assert.equal(await catalog.loadBlueprint(id, { settlement: 'village' }), null);
 });
 
 test('the recovered 4A blueprints replay from the pinned original producers and schema', async () => {
@@ -276,7 +313,8 @@ test('the repository entry point combines the catalog and source bindings', asyn
   });
   const entries = catalog.query();
   assert.equal(entries.length, 3030);
-  assert.equal(entries.filter(entry => entry.sourceVersion).length, 1222);
+  const coverage = await readJson('catalog-coverage.json');
+  assert.equal(entries.filter(entry => entry.sourceVersion).length, coverage.total.boundGeometry);
   const source = catalog.get('r1:house:desert:small:020');
   assert.equal((await catalog.inspectBlueprint(source.canonicalId, source.sourceVersion)).id,
     source.canonicalId);

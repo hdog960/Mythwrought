@@ -247,6 +247,44 @@ def make_ledger():
                 raise ValueError(f"Conflicting source recovery evidence for {key}")
             row[3] = "contested"
             row[4] = evidence(path, "ambiguous", index)
+    hearth_path = DOCS / "unified/bound-roadmap-1a.json"
+    if hearth_path.exists():
+        hearths = read(hearth_path)
+        if hearths.get("schema") != "mythwrought.unified-roadmap-1a-sources.v1":
+            raise ValueError("Unknown hearth source binding schema")
+        slots = set()
+        for index, record in enumerate(hearths["rows"]):
+            key = record["slot"]
+            row = output[key]
+            path, blob = record["sourcePath"], record["sourceBlob"]
+            if (key in slots or not key.startswith("roadmap-1a/") or row[1] != record["canonicalId"]
+                    or manifest_blobs.get(path) != blob):
+                raise ValueError(f"Incorrect hearth source pin at {key}")
+            slots.add(key)
+            recovery = record.get("historicalRecovery")
+            if recovery:
+                if (row[3] != "unresolved" or row[5] or row[7] or
+                        manifest_blobs.get(recovery["path"]) != recovery["blob"]):
+                    raise ValueError(f"Hearth recovery overlaps a protected slot at {key}")
+                row[3] = "provisional"
+                row[4] = evidence(hearth_path, "rows", index)
+                row[5] = [path, blob, record["sourceRef"]]
+            elif row[3] not in ("source-reported", "provisional"):
+                raise ValueError(f"Hearth binding overlaps an open slot at {key}")
+            elif row[5]:
+                if row[5][0] != path or (row[5][1] and row[5][1] != blob):
+                    raise ValueError(f"Hearth binding would replace the inherited source at {key}")
+            elif row[3] == "source-reported":
+                row[5] = [path, blob, record["sourceRef"]]
+            else:
+                raise ValueError(f"Hearth binding requires a confirmed historical source claim at {key}")
+        for record in hearths["unchanged"]:
+            key = record["slot"]
+            if key in slots or not key.startswith("roadmap-1a/") or output[key][1] != record["canonicalId"]:
+                raise ValueError(f"Hearth binding overlaps the retained slot at {key}")
+            slots.add(key)
+        if slots != {key for key in output if key.startswith("roadmap-1a/")}:
+            raise ValueError("Incomplete hearth source coverage")
     commerce_path = DOCS / "unified/bound-roadmap-2a.json"
     if commerce_path.exists():
         commerce = read(commerce_path)
@@ -270,6 +308,42 @@ def make_ledger():
                 row[5] = [path, blob, record["sourceRef"]]
             else:
                 raise ValueError(f"Commerce binding requires an existing confirmed source claim at {key}")
+    fortification_path = DOCS / "unified/bound-roadmap-3b.json"
+    if fortification_path.exists():
+        fortification = read(fortification_path)
+        if fortification.get("schema") != "mythwrought.unified-roadmap-3b-sources.v1":
+            raise ValueError("Unknown fortification source binding schema")
+        slots = set()
+        for record in fortification["rows"]:
+            key = record["slot"]
+            row = output[key]
+            path, blob = record["sourcePath"], record["sourceBlob"]
+            if (key in slots or not key.startswith("roadmap-3b/") or row[1] != record["canonicalId"]
+                    or row[3] not in ("source-reported", "provisional") or manifest_blobs.get(path) != blob):
+                raise ValueError(f"Incorrect fortification source pin at {key}")
+            slots.add(key)
+            if row[5]:
+                evidence_path = record.get("evidencePath", path)
+                evidence_blob = record.get("evidenceBlob", blob)
+                if row[5][0] != evidence_path or (row[5][1] and row[5][1] != evidence_blob):
+                    raise ValueError(f"Fortification binding would replace the inherited source at {key}")
+                if evidence_path != path:
+                    witness = record["sourceWitness"]
+                    if manifest_blobs.get(witness["path"]) != witness["blob"]:
+                        raise ValueError(f"Missing fortification producer witness at {key}")
+            elif row[3] == "source-reported":
+                row[5] = [path, blob, record["sourceRef"]]
+            else:
+                raise ValueError(f"Fortification binding requires a confirmed historical source claim at {key}")
+        for record in fortification["open"]:
+            key = record["slot"]
+            row = output[key]
+            if (key in slots or not key.startswith("roadmap-3b/") or row[1] != record["canonicalId"]
+                    or row[3] != record["disposition"] or row[3] not in ("reserved", "unresolved")):
+                raise ValueError(f"Fortification binding overlaps an open slot at {key}")
+            slots.add(key)
+        if slots != {key for key in output if key.startswith("roadmap-3b/")}:
+            raise ValueError("Incomplete fortification source coverage")
     institution_path = DOCS / "unified/bound-roadmap-4b.json"
     if institution_path.exists():
         institutions = read(institution_path)
