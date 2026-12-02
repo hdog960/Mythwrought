@@ -114,8 +114,10 @@ try{
   };
   const mounted=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMounted??'null'));
   const waitMount=()=>wait(()=>{const s=JSON.parse(document.querySelector('#scene').dataset.veilreachMounted??'null');return s?.mode==='native-v2'&&s.drawable&&s.publications>0;},undefined,240000);
-  await waitMount();
-  accept('mountedGround',await mounted());
+  // Ground can legitimately have no near volumes. Require the mounted
+  // canonical baseline here; hybrid publication is required at close range.
+  const initialMount=await mounted();assert.equal(initialMount.mode,'native-v2');assert.ok(initialMount.drawable);
+  accept('mountedGround',initialMount);
   await doubleTap();await wait(()=>window.__mythwroughtTest.flightInfo().active);await page.locator('#scene').focus();
   // Actual continuous controls, same accepted underside route. Measure
   // RAF intervals separately from bounded prepare/draw CPU time.
