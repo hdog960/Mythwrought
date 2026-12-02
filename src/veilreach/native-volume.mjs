@@ -447,5 +447,5 @@ export function createVeilreachVolumeGpu(gl,{fixedCapacity=0}={}){
     return {calls,drawn};
   }
   return {upload,draw,clear(){count=bytes=0;keys=[];},allocatedBytes:()=>allocated,
-    stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){if(gl.getParameter(gl.CURRENT_PROGRAM)===program)gl.useProgram(null);destroy(textures);textures=[];count=bytes=allocated=0;keys=[];gl.deleteProgram(program);}};
+    stats:()=>({count,bytes,triangleVertices:count*36}),dispose(){if(!gl.isContextLost()){if(gl.getParameter(gl.CURRENT_PROGRAM)===program)gl.useProgram(null);destroy(textures);gl.deleteProgram(program);}textures=[];count=bytes=allocated=0;keys=[];}};
 }

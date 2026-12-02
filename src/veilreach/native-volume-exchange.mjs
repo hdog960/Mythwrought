@@ -66,7 +66,8 @@ export function createVeilreachHybridExchange(gl){
   let staged=null,packing=false,preparedCount=0;
   const check=(phase)=>{if(gl.isContextLost())throw Error('hybrid context lost: '+phase);const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('hybrid GL '+error+' at '+phase);};
   function cleanup(){
-    if(mesh)gl.deleteBuffer(mesh);if(index)gl.deleteBuffer(index);if(vao)gl.deleteVertexArray(vao);gpu?.dispose();
+    if(!gl.isContextLost()){if(mesh)gl.deleteBuffer(mesh);if(index)gl.deleteBuffer(index);if(vao)gl.deleteVertexArray(vao);}
+    gpu?.dispose();
     mesh=index=vao=gpu=null;
   }
   try{isolated(()=>{
