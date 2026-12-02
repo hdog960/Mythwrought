@@ -259,7 +259,12 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   const tileGroups=new Map();for(const k of proposed){const r=byOriginal.get(k),t=tileKey(r);if(!tileGroups.has(t))tileGroups.set(t,[]);tileGroups.get(t).push(k);}
   // Prefer strict same-tile pairs before crossing a historical protected tile edge.
   // If both pairs qualify, no redundant cross-tile construction is needed.
-  const trials=[...tileGroups.values(),proposed,...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,underside?4:9);
+  // For upward views, give connected vertical pairs precedence over
+  // singletons; a singleton can consume the exact pair's remaining budget.
+  // Rank pairs by the highest existing visible rank, not a hard-coded key.
+  const groups=[...tileGroups.values()];
+  if(underside)groups.sort((a,b)=>Number(b.length>1)-Number(a.length>1)||priority.indexOf(a[0])-priority.indexOf(b[0]));
+  const trials=[...groups,proposed,...proposed.map(k=>[k])].filter((g,i,a)=>g.length&&a.findIndex(x=>x.join('|')===g.join('|'))===i).slice(0,underside?4:9);
   for(const keys of trials){
     if(keys.some(k=>meshRepaired.has(k)||selected.some(v=>v.key===k))||keys.length>maxVolumes)continue;
     const old=keys.map(k=>witnesses.get(tileKey(byOriginal.get(k))).find(r=>r.key===k));
@@ -280,13 +285,16 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
       const b=veilreachCliffFidelity(terrain,shell);yield;
       if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){refusal='cliff-fidelity';break;}
       const volume=yield* prepareVeilreachVolume(terrain,row.cx,row.cz,row.section,true);
-      let split=volume?yield* prepareSplitShell(shell,volume):null;
+      // Exact same-material rectangles can be compacted before partition;
+      // preserve every unit face and style, including multiplicity.
+      const compact=veilreachCompactRow(shell);
+      let split=volume?yield* prepareSplitShell(compact,volume):null;
       if(!split){
         if(!allowMeshOnly){refusal=volume?'partition-refused':'no-volume';break;}
         // The connected shell already passed the exact global seam and
         // tile/cliff guards. Keep it intact rather than delegating an
         // unproven face partition. Mark for commit-time owner guarding.
-        split={row:{...shell,nativeRepair:true},volume:null,removedFaces:0,retainedInterior:0,rectCount:0};
+        split={row:{...compact,nativeRepair:true},volume:null,removedFaces:0,retainedInterior:0,rectCount:0};
       }
       delta+=split.row.values.length/9-row.values.length/9;cliffGain+=a.error-b.error;splits.push(split);
     }
