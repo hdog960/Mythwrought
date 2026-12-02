@@ -29,6 +29,23 @@ try{
     const full=entries.map(v=>N.buildVeilreachVolume(terrain,v.cx,v.cz,v.section)).filter(Boolean);
     if(full.length!==entries.length)throw Error('missing full native witness');
     const banks=[{name:'hybrid',packed:N.packVeilreachVolumeBank(entries)},{name:'full',packed:N.packVeilreachVolumeBank(full)}];
+    // Independently recover plane presence from each retained-record prefix.
+    let planeHeaders=0,planeRecords=0,absentPlaneDirections=0;
+    const p=banks[0].packed;
+    for(let i=0;i<p.count;i++){
+      const at=i*p.paletteWidth*4,count=p.colors[at],directions=p.colors[at+1];
+      const mask=p.colors[at+2]|p.colors[at+3]<<8;
+      let expected=0;
+      for(let j=0;j<count;j++){
+        const direction=p.colors[at+64+j*4],plane=p.colors[at+65+j*4];
+        if(direction<1||direction>6||plane>15)throw Error('invalid retained rectangle');
+        expected|=1<<plane;planeRecords++;
+      }
+      if((directions&128)===0||mask!==expected)throw Error('retained plane header mismatch');
+      for(let direction=1;direction<=6;direction++)if(directions&(1<<(direction-1)))
+        for(let plane=2;plane<15;plane++)if(!(mask&(1<<plane)))absentPlaneDirections++;
+      planeHeaders++;
+    }
     const gl=document.querySelector('#probe').getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
     if(!gl)throw Error('WebGL2 required');
     const compile=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
@@ -83,9 +100,9 @@ try{
       reports.push({name,owners:packed.count,bytes:packed.bytes,cases});
     }
     gl.deleteProgram(plane);
-    return {comparisons,changed,nonempty,occlusionChanged,reports,error:gl.getError()};
+    return {comparisons,changed,nonempty,occlusionChanged,planeHeaders,planeRecords,absentPlaneDirections,reports,error:gl.getError()};
   });
   await writeFile(join(out,'report.json'),JSON.stringify({reference:'9c2c9f020e08bd211e37dadecf77fa919c57e26d',candidate:process.env.VEILREACH_SOURCE,errors,...report},null,2));
   console.log(JSON.stringify(report));
-  assert.equal(report.comparisons,589824);assert.equal(report.changed,0);assert.ok(report.nonempty>0&&report.occlusionChanged>0);assert.equal(report.error,0);assert.deepEqual(errors,[]);
+  assert.equal(report.comparisons,589824);assert.equal(report.changed,0);assert.ok(report.nonempty>0&&report.occlusionChanged>0);assert.ok(report.planeHeaders>0&&report.planeRecords>0&&report.absentPlaneDirections>0);assert.equal(report.error,0);assert.deepEqual(errors,[]);
 }finally{await browser.close();}
