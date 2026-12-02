@@ -2862,10 +2862,17 @@
     },
     {
       "logicalKey": "roadmap-3b/barracks/enchanted-forest/small/2",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r3:barracks:enchanted-forest:small:2",
+      "status": "occupied-protected-source",
+      "sourceBlob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "remaining": [
+        "remaining wall/fixture/portal, native/load/weather/visual/creator acceptance"
+      ],
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "sourcePath": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "sourceQualification": "Actual frozen original source and validator executed; same-coordinate isolated bearing candidate",
+      "effectiveSourcePath": "src/building-pool/builder-2/inherited-variant2-barracks-bearing.mjs",
+      "effectiveEvidence": "docs/building-pool/builder-2/session14-variant2-barracks-bearing.json"
     },
     {
       "logicalKey": "roadmap-3b/barracks/enchanted-forest/large/4",
