@@ -1537,7 +1537,9 @@ function start(nonblockStage=null){
         lastUncovered:null,bodyWaiting:0,flightWaits:0}:null;
     const bufferedSky=Boolean(skySource&&player.feet>=32);
     const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
-    const center=baseCenter+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
+    const caveFocus=visibleSections.length>1&&world.base?.generationProfile?.generator===WORLD_ASCENSION_GENERATOR?
+      '|cave:'+Math.floor(player.x/8)+','+Math.floor(player.z/8)+':'+[...bodyKeys].join(';'):'';
+    const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
       (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
     if(center!==lastStreamingCenter){
       lastStreamingCenter=center;

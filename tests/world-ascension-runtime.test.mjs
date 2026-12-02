@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BLOCK } from '../src/voxel.mjs';
+import { BLOCK, chunkWindow } from '../src/voxel.mjs';
+import { sectionChunkRadius, sectionWindow } from '../src/depth.mjs';
+import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
+import { planHeightStream } from '../src/world-height-stream.mjs';
 import { VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 
@@ -45,5 +48,37 @@ test('historical Veilreach profiles keep their own baseline and source identity'
     assert.deepEqual(reopened.generationProfile, profile);
     assert.deepEqual(reopened.save(), saved);
     assert.equal(reopened.get(22, 12, 11), BLOCK.WOOD);
+  }
+});
+
+test('Frostbound snow drifts are natural terrain in ordinary Ascension saves', () => {
+  const seed = 179, drift = [-260, 9, 308], foundation = [-260, 8, 308];
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  const profile = fourRegionProfile(seed, ascension), world = new FourRegionWorld(seed, profile);
+  assert.equal(historic.get(...foundation), 272);
+  assert.equal(historic.get(...drift), BLOCK.AIR);
+  assert.equal(world.get(...foundation), 278);
+  assert.equal(world.get(...drift), 272);
+  assert.ok(world.set(...drift, BLOCK.AIR));
+  const reopened = restoreFourRegionWorld(world.save(), profile);
+  assert.equal(reopened.get(...drift), BLOCK.AIR);
+  assert.deepEqual(reopened.save().edits, [[...drift, BLOCK.AIR]]);
+});
+
+test('the shared Ascension streamer retains the player and floor within 25 cave owners', () => {
+  const seed = -743, world = new FourRegionWorld(seed, fourRegionProfile(seed, ascension));
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  for (const [feet, shaft] of [[-2.99, true], [-4, false], [-18.1, false], [-179.99, false]]) {
+    const player = { x: -16.08, feet, z: -32.08 };
+    const sections = sectionWindow(feet, shaft);
+    const stock = sections.flatMap(section => chunkWindow(player.x, player.z, sectionChunkRadius(section, sections[0]))
+      .map(chunk => ({ ...chunk, section })));
+    const selected = new Set(planHeightStream({ base: world }, player, stock)
+      .map(({ cx, cz, section }) => runtimeMeshKey(cx, cz, section)));
+    assert.equal(selected.size, 25);
+    for (const { key } of physicalBodyRegions(player)) assert.ok(selected.has(key), key);
+    const floor = physicalRegionAt(Math.floor(player.x), Math.floor(feet - .02), Math.floor(player.z));
+    assert.ok(selected.has(floor.key), floor.key);
+    assert.equal(planHeightStream(historic, player, stock), stock);
   }
 });

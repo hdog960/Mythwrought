@@ -1,9 +1,15 @@
 // Renderer-owned bounded selection. No voxel reads or GPU allocation.
 import {runtimeSectionForY,runtimeMeshKey,runtimeSectionBounds,upperOccupancy,UPPER_SECTION_COUNT,physicalBodyRegions} from './world-height.mjs';
 import {UPPER_GPU_OWNERS} from './world-height-budget.mjs';
-export function planHeightStream(world,{x,feet,z},legacy){
+import {WORLD_ASCENSION_GENERATOR} from './environment-ground.mjs';
+import {limitCompositionDepthWindow} from './world-ascension/depth-residency.mjs';
+export function planHeightStream(world,player,legacy){
+ const {x,feet,z}=player;
  const active=runtimeSectionForY(feet)??0,cx=Math.floor(x/16),cz=Math.floor(z/16);
- if(active<0||feet<3)return legacy;
+ if(active<0||feet<3){
+  const generator=(world.base??world).generationProfile?.generator;
+  return generator===WORLD_ASCENSION_GENERATOR?limitCompositionDepthWindow(player,legacy):legacy;
+ }
  const near=feet>=16,natural=feet>=32,upper=[],ground=legacy.filter(c=>c.section===0);
  const body=new Set((physicalBodyRegions({x,feet,z})??[]).map(r=>r.key));
  const distance=(v,lo,hi)=>Math.max(lo-v,0,v-hi);

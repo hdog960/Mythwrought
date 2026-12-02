@@ -1,7 +1,6 @@
 // World Ascension desert cap selection. The original column reader retains all geometry,
 // cave and landmark vetoes, and oasis water ownership.
 import { M3_DESERT_IDS as material } from '../manual-biomes/desert-m3.mjs';
-import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 
 const saltSpacing = 64;
 const neighbors = [[-1, 0], [1, 0], [0, -1], [0, 1]];
@@ -16,8 +15,8 @@ function saltCenter(x, z, seed) {
   return [cx * saltSpacing + 18 + (hash & 31), cz * saltSpacing + 18 + ((hash >>> 8) & 31)];
 }
 
-function restoreDesertGround(original, {
-  x, z, seed, readNeighbor, legacyHeight, oasis = false, biome = v6BiomeAt(x, z, seed)
+export function restoreDesertGround(original, {
+  x, z, seed, readNeighbor, legacyHeight, oasis = false, biome
 }) {
   if (biome?.name !== 'desert' || oasis || original.size === 0) return original;
   const y = top(original), cap = original.get(y);
@@ -42,22 +41,4 @@ function restoreDesertGround(original, {
     next = material.banded;
   }
   return next === cap ? original : new Map(original).set(y, next);
-}
-
-export function createAscensionDesertColumnReader(world, terrainHeight) {
-  const readOriginal = world._columnPlan.bind(world), restored = new WeakMap();
-  const { seed } = world;
-  return (x, z) => {
-    const original = readOriginal(x, z);
-    if (!original.size) return original;
-    if (restored.has(original)) return restored.get(original);
-    const biome = v6BiomeAt(x, z, seed);
-    const plan = biome?.name === 'desert' ? restoreDesertGround(original, {
-      x, z, seed, biome, legacyHeight: terrainHeight(x, z, seed),
-      oasis: world._oasisNear(x, z, 0, biome)?.columns.has(x + ',' + z),
-      readNeighbor: readOriginal
-    }) : original;
-    restored.set(original, plan);
-    return plan;
-  };
 }

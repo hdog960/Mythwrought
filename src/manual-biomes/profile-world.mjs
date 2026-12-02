@@ -16,7 +16,7 @@ import {EnchantedSiteBiomeCache} from './enchanted-tree-site-biome-cache.mjs';
 import {OASIS_WATER,nearOasisSite,oasisSites,planOasis} from './environment-oasis.mjs';
 import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILREACH_GENERATOR,
   VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
-import {createAscensionDesertColumnReader} from '../world-ascension/desert-ground.mjs';
+import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -149,7 +149,7 @@ export class FourRegionWorld extends VoxelWorld{
       if(this.enchantedTreesEnabled)this._environmentCandidateSiteBiomes=new EnchantedSiteBiomeCache();
       this._environmentOases=new Map();
     }
-    if(ascension)this._columnPlan=createAscensionDesertColumnReader(this,terrainHeight);
+    if(ascension)this._columnPlan=createAscensionColumnReader(this,terrainHeight);
   }
   _columnPlan(x,z){
     const key=x+','+z;
