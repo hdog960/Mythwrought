@@ -42,7 +42,7 @@ export function createVeilreachGameplayBridge(gl,{readRevision,readPhysical,make
     const result=host.offer({sourceIdentity,terrain,rows,focus,revision,readRevision,readPhysical,protectedOwners,editedTiles,priorityOwners});
     return {...result,priorityOwners:priorityOwners.slice()};
   }
-  return Object.freeze({offer,prepare:budget=>host.prepare(budget),draw:args=>host.draw(args),finishFrame:()=>host.finishFrame(),
+  return Object.freeze({offer,prepare:budget=>host.prepare(budget),advanceBackground:budget=>host.advanceBackground(budget),draw:args=>host.draw(args),finishFrame:()=>host.finishFrame(),
     hasVisual:key=>host.hasVisual(key),pendingVisuals:()=>host.pendingVisuals(),
     stats:()=>({...host.stats(),viewBytes:index?.bytes??0,viewCacheBytes:viewCache?.coords.byteLength??0,viewHits,viewMisses}),
     invalidate(lost=false){index=source=viewCache=null;host.invalidate(lost);},
