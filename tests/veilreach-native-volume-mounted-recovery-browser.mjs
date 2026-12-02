@@ -38,7 +38,11 @@ const stats=()=>page.locator('#scene').evaluate(({dataset:d})=>({
   ambient:d.skyAmbient,moons:Number(d.skyMoonCount)
 }));
 const aim=(x,y,z)=>page.evaluate(args=>window.__mythwroughtTest.aimAt(...args),[x,y,z]);
-const shot=name=>page.screenshot({path:join(out,name)});
+const screenshotFailures=[];
+const shot=async name=>{
+  try{await page.screenshot({path:join(out,name),timeout:20000});}
+  catch(error){if(error.name!=='TimeoutError')throw error;screenshotFailures.push(name);console.log('SCREENSHOT TIMEOUT',name);}
+};
 const start=()=>wait(()=>Boolean(window.__mythwroughtTest)&&
   Number(document.querySelector('#scene').dataset.loadedChunks)>15);
 const openMenu=()=>page.locator('#menu').click();
@@ -177,9 +181,11 @@ try{
   const restored=await mounted();assert.ok(restored.allocatedBytes<=884736&&restored.peakCpu<=2097152);assert.equal(restored.lastFailure,null);
   accept('contextRecovery',{before:beforeLoss,after:afterLoss,mount:restored});await shot('04-mounted-context-restored.png');
   assert.equal(flightErrors,0,'renderer failure recorded during flight');
-  assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.pass=true;
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.screenshotFailures=screenshotFailures;
+  assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');report.pass=true;
 }finally{
   // Save partial flight samples on timeout or a later assertion failure.
   try{const samples=await page.evaluate(()=>window.__veilreachFlightSamples??[]);if(samples.length)await writeFile(join(out,'flight-samples.json'),JSON.stringify(samples));}catch{}
+  report.screenshotFailures=screenshotFailures;
   await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();
 }
