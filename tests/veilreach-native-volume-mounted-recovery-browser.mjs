@@ -139,6 +139,17 @@ try{
   await flyTo(42,28,undersideHeight);await aim(crown.x,103,crown.z);
   await wait(()=>Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
   accept('underside',{position:(await flight()).position,...await stats(),mount:await mounted()});await shot('02-mounted-underside.png');
+  // Distinguish the moving arrival from the same-camera bounded detail
+  // settling interval. Keep the original flight route and all strict gates.
+  const undersideStart=await page.evaluate(()=>window.__veilreachFlightSamples.length);
+  let undersideSettled=true;
+  try{await wait(()=>{
+    const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
+    return s?.drawable&&!s.pending&&s.anchor&&Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
+  },undefined,30000);}catch(error){if(error.name!=='TimeoutError')throw error;undersideSettled=false;}
+  const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
+  accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted()});
+  await shot('02b-mounted-underside-detail.png');
   await flyTo(0,0,undersideHeight);
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
   await flyTo(crown.x,crown.z,top);await aim(crown.x+4,top-4,crown.z+3);
@@ -146,7 +157,8 @@ try{
   const close={position:(await flight()).position,...await stats(),mount:await mounted()};
   accept('close',close);await shot('03-mounted-close.png');
   const samples=await page.evaluate(()=>window.__veilreachFlightSamples.slice());
-  const summary=key=>{const v=samples.map(s=>s[key]).filter(Number.isFinite).sort((a,b)=>a-b);return {count:v.length,p95:v[Math.ceil(v.length*.95)-1],p99:v[Math.ceil(v.length*.99)-1],max:v.at(-1)};};
+  const movingSamples=samples.filter((_,i)=>i<undersideStart||i>=undersideEnd);
+  const summary=key=>{const v=movingSamples.map(s=>s[key]).filter(Number.isFinite).sort((a,b)=>a-b);return {count:v.length,p95:v[Math.ceil(v.length*.95)-1],p99:v[Math.ceil(v.length*.99)-1],max:v.at(-1)};};
   accept('performance',{raf:summary('dt'),prepare:summary('prepare'),draw:summary('draw'),drawable:samples.filter(s=>s.drawable).length,frames:samples.length,physicalMasks:samples.filter(s=>s.masked>0).length});
   await writeFile(join(out,'flight-samples.json'),JSON.stringify(samples));
   assert.ok(samples.length>0);assert.ok(samples.every(s=>s.bytes<=884736&&s.upperOwners<=8&&s.upperBytes<=7077888&&s.chunks<=25));assert.ok(samples.some(s=>s.masked>0));assert.ok(samples.some(s=>s.volumes>0));assert.ok(samples.every(s=>s.drawable),'drawable proxy continuity lost');const flightErrors=samples.filter(s=>s.error||s.lastFailure||s.upstreamErrors||s.baselineFailures).length;
