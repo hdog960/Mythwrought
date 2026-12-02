@@ -93,3 +93,34 @@ test('the original house is registered for versioned development retrieval', asy
   assert.equal(catalog.get(building.id).disposition, 'provisional');
   assert.equal(await catalog.loadBlueprint(building.id, { settlement: 'village' }), null);
 });
+
+test('the kitchen successor mounts the Pack4 fixture against a full partition with clear door sweeps', async () => {
+  const { buildSunreedKitchenMount, buildSunreedKitchenDoorOverlay } =
+    await import('../src/building-pool/unified/sunreed-kitchen-mount.mjs');
+  const original = buildSunreedWindbreakHouse();
+  const successor = buildSunreedKitchenMount();
+  assert.equal(successor.id, original.id);
+  assert.equal(successor.placements.length, original.placements.length);
+  assert.equal(successor.walkable.length, original.walkable.length);
+  assert.deepEqual(successor.portals, original.portals);
+  assert.deepEqual(successor.rooms, original.rooms);
+  const fixture = successor.placements.find(cell => cell.asset === 'pack4:064');
+  const previous = original.placements.find(cell => cell.asset === fixture.asset);
+  assert.deepEqual(previous.at, [28, 1, 4]);
+  assert.deepEqual(fixture.at, [25, 1, 8]);
+
+  const shape = resolveManualFivePackAsset(fixture.asset, { orientation: fixture.orientation });
+  assert.equal(shape.supportPolicy, 'wall-face');
+  assert.deepEqual(shape.supportOffsets, [[0, 0, 1]]);
+  const support = fixture.at.map((value, axis) => value + shape.supportOffsets[0][axis]);
+  const partition = successor.placements.find(cell => cell.at.every((value, axis) => value === support[axis]));
+  assert.equal(partition.role, 'partition');
+  assert.deepEqual(resolveManualFivePackAsset(partition.asset, {
+    orientation: partition.orientation, variant: partition.variant,
+  }).collisionBoxes, [[0, 0, 0, 1, 1, 1]]);
+  assert.ok(shape.collisionBoxes.some(([x0, y0, , x1, y1, z1]) => z1 === 1 && x1 > x0 && y1 > y0));
+
+  const overlay = buildSunreedKitchenDoorOverlay();
+  assert.equal(overlay.doors.length, 8);
+  assert.ok(auditHearthsLintels(overlay).every(({ lintel, left, right }) => lintel && left && right));
+});
