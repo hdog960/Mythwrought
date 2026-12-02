@@ -162,7 +162,10 @@ try{
   let undersideSettled=true;
   try{await wait(()=>{
     const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
-    return s?.drawable&&!s.pending&&s.anchor&&Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
+    const attempt=JSON.parse(d.veilreachMountedAttempt??'null');
+    return s?.drawable&&!s.pending&&s.anchor&&attempt?.focus?.underside===true&&attempt.outcome==='published'&&
+      Math.max(Math.abs(attempt.focus.x-p.x),Math.abs(attempt.focus.z-p.z),Math.abs(attempt.focus.feet-p.y))<=8&&
+      Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
   },undefined,60000);}catch(error){if(error.name!=='TimeoutError')throw error;undersideSettled=false;}
   const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
   accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority(),attempt:await attempt()});
