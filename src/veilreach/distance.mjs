@@ -1303,7 +1303,8 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
     const view=middle?readDetailFocus?.():null;
     const upward=Boolean(view?.reserveConnected&&view.masked instanceof Set);
     const focus=upward?view:{x,z,feet};
-    const visible=upward&&typeof view.selectPriority==='function'?new Set(view.selectPriority([...bundles.values()].flat(),view.masked)):new Set();
+    const viewOrder=upward&&typeof view.selectPriority==='function'?view.selectPriority([...bundles.values()].flat(),view.masked,'middle-underside'):[];
+    const visible=new Set(viewOrder),viewRanks=new Map(viewOrder.map((k,i)=>[k,i]));
     const vertexLimit=Math.min(upward?Math.max(count,maxVertices-768):maxVertices,initialCount+(middle?6144:localCoverageVertices));
     if(upward)stats.middleUndersideRequested=(stats.middleUndersideRequested??0)+1;
     const refuse=reason=>{if(upward){const r=stats.middleUndersideRefusals??={};r[reason]=(r[reason]??0)+1;}};
@@ -1328,11 +1329,12 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         if(distance>128)continue;
         const quality=(upward?veilreachTileBottomFidelity:veilreachTileTopFidelity)(terrain,cx,cz,previous);
         const seen=upward&&previous.some(r=>visible.has(r.key));
-        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality,seen});else refuse('no-bottom-error');
+        const viewRank=seen?Math.min(...previous.map(r=>viewRanks.get(r.key)??16)):16;
+        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality,seen,viewRank});else refuse('no-bottom-error');
         yield;
       }
       if(upward)stats.middleUndersideCandidates=candidates.length;
-      candidates.sort((a,b)=>Number(b.seen)-Number(a.seen)||b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
+      candidates.sort((a,b)=>Number(b.seen)-Number(a.seen)||a.viewRank-b.viewRank||b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
     }
     for(const {key,target} of candidates){
       if(attempts>=attemptLimit||middle&&!upward&&count>=vertexLimit-6)break;
