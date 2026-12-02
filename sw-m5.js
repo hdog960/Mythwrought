@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261129-veilreach-corrective-v2';
-const ASSET_RELEASE='20261129-veilreach-corrective-v2';
+const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc1';
+const ASSET_RELEASE='20261202-world-ascension-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -14,6 +14,7 @@ const SOURCE_ASSETS=[
   "./src/mining-trace.mjs",
   "./src/nonblock/staged-habitats.mjs",
   "./src/environment-ground.mjs",
+  "./src/world-ascension/desert-ground.mjs",
   "./src/manual-biomes/environment-v7.mjs",
   "./src/manual-biomes/enchanted-tree-candidates.mjs",
   "./src/manual-biomes/enchanted-tree-footings.mjs",

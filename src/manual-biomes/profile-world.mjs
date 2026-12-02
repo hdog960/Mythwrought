@@ -15,7 +15,8 @@ import {createSnowS17SitePlanner,snowS17ColumnPlan} from './snowy-s17-fresh-sour
 import {EnchantedSiteBiomeCache} from './enchanted-tree-site-biome-cache.mjs';
 import {OASIS_WATER,nearOasisSite,oasisSites,planOasis} from './environment-oasis.mjs';
 import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILREACH_GENERATOR,
-  VEILREACH_V1_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+import {createAscensionDesertColumnReader} from '../world-ascension/desert-ground.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -88,7 +89,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
-  VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
+  WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
   M3_FOUR_REGION_GENERATOR,M2_FOUR_REGION_GENERATOR
 ]);
 const MAX_EDIT_ROWS=300000;
@@ -120,7 +121,8 @@ export class FourRegionWorld extends VoxelWorld{
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
     Object.defineProperty(this,'profile',{value:identity,enumerable:true});
-    if(isVeilreachGenerator(identity.generator))this.#upperSource=createVeilreachSource(seed,identity.generator);
+    const ascension=identity.generator===WORLD_ASCENSION_GENERATOR;
+    if(isVeilreachGenerator(identity.generator))this.#upperSource=createVeilreachSource(seed,ascension?VEILREACH_GENERATOR:identity.generator);
     if(!Number.isInteger(maxCachedColumns)||maxCachedColumns<1||
        maxCachedColumns>4096)throw Error('Invalid biome column budget');
     if(typeof experimentalEnchantedTrees!=='boolean'||
@@ -147,6 +149,7 @@ export class FourRegionWorld extends VoxelWorld{
       if(this.enchantedTreesEnabled)this._environmentCandidateSiteBiomes=new EnchantedSiteBiomeCache();
       this._environmentOases=new Map();
     }
+    if(ascension)this._columnPlan=createAscensionDesertColumnReader(this,terrainHeight);
   }
   _columnPlan(x,z){
     const key=x+','+z;

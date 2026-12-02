@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
-import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_GENERATOR} from '../src/environment-ground.mjs';
+
+const {chromium}=createRequire(import.meta.url)('playwright');
 
 assert.ok(process.env.VEILREACH_PREVIOUS_ROOT,'Exact previous app checkout is required');
 const prior=resolve(process.env.VEILREACH_PREVIOUS_ROOT);
@@ -13,7 +15,8 @@ const candidate=process.cwd();
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
-const priorGenerator=['20261127-veilreach-v1','20261128-veilreach-launch-v2',
+const priorGenerator=priorRelease==='20261129-veilreach-corrective-v2'?VEILREACH_GENERATOR:
+  ['20261127-veilreach-v1','20261128-veilreach-launch-v2',
   '20261128-unified-veilreach-v2','20261128-minimap-flight-v1','20261128-physics-v1'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
@@ -38,7 +41,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
-const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const context=await browser.newContext({viewport:{width:956,height:440},isMobile:true,hasTouch:true});
 const page=await context.newPage(),errors=[];
@@ -172,7 +175,7 @@ try{
     return profile?.generator===generator&&profile.seed===seed&&
       document.querySelector('meta[data-mw-release]')?.getAttribute('data-mw-release')===release&&
       document.querySelector('#notice')?.hidden;
-  },{generator:VEILREACH_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
+  },{generator:WORLD_ASCENSION_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
   await page.waitForFunction(()=>+document.querySelector('#scene')?.dataset.veilreachDistanceVertices>0,
@@ -185,12 +188,12 @@ try{
   assert.deepEqual(await oldSave(),saved);
   await context.setOffline(true);
   await reload();
-  assert.equal((await state()).generator,VEILREACH_GENERATOR);
+  assert.equal((await state()).generator,WORLD_ASCENSION_GENERATOR);
   assert.equal((await state()).seed,180);
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   assert.deepEqual(await oldSave(),saved);
   assert.deepEqual(errors,[]);
-  console.log('PASS Veilreach from normal New World and offline Home Screen reload',visible);
+  console.log('PASS World Ascension from normal New World and offline Home Screen reload',visible);
   const cacheMix=await browser.newContext({viewport:{width:956,height:440},serviceWorkers:'block'});
   const mixedPage=await cacheMix.newPage(),mixedErrors=[];
   mixedPage.on('pageerror',error=>mixedErrors.push(error.message));

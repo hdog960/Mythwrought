@@ -1,4 +1,4 @@
-import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
 import {createVeilreachDistanceRenderer,VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
@@ -135,7 +135,7 @@ async function startLatestProductionWorld(){
       }
       if(seed===null)throw Error('No safe unused world seed available');
       const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:VEILREACH_GENERATOR,storage:raw});
+      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:WORLD_ASCENSION_GENERATOR,storage:raw});
       const stored=saveM2World(scope,loaded.world);
       if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
       setMountainV8Active(raw,true);
@@ -363,7 +363,7 @@ function start(nonblockStage=null){
     }).catch(error=>({supported:false,reason:String(error)}));
   }
   if(nonblockStage?.offline||(world.base instanceof FourRegionWorld&&
-      [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR].includes(
+      [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR].includes(
         world.base.generationProfile.generator)))
     void ensureWorldOfflineCache();
   seedLabel.textContent='WORLD '+world.seed;
@@ -1214,7 +1214,7 @@ function start(nonblockStage=null){
     Number.isInteger(s.id)&&s.id>=0&&s.id<=8;
   const safeCreativeVoxelWorld=()=>caveSession?safeCaveHistoryWorld():(world.base?.constructor===VoxelWorld||
     world.base?.constructor===FourRegionWorld&&!world.base.experimentalEnchantedTrees&&
-    ([M2_FOUR_REGION_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR]
+    ([M2_FOUR_REGION_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR]
       .includes(world.base.generationProfile?.generator)||historicalXericWorld()));
   // The released Veilreach source owns natural upper support footprints.
   // Share the exact physical support query with the normal history checks.
@@ -3272,7 +3272,7 @@ function start(nonblockStage=null){
     reactivateSkyClock(); // S1/S3/S6 must rebind after an explicit profiled M5 world is committed.
     // Register *after* the explicit unused-seed v5 creation is safely saved.
     if(nonblockStage?.offline||(world.base instanceof FourRegionWorld&&
-        [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR].includes(
+        [M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR].includes(
           world.base.generationProfile.generator)))
       void ensureWorldOfflineCache();
     resetManual14ForWorld();resetPack5ForWorld();
@@ -3410,7 +3410,7 @@ function start(nonblockStage=null){
     if(storageReadOnly||!save())throw Error('Save current world before creating a new seed');
     const former=world;
     const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:VEILREACH_GENERATOR,storage:rawStorage});
+    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:WORLD_ASCENSION_GENERATOR,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const stored=saveM2World(mountainV8Storage(rawStorage),loaded.world);
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
