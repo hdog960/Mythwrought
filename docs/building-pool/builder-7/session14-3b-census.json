@@ -1,0 +1,228 @@
+{
+  "scope": "Exact retained 3B roster, assets and original validator; actual source constructors; no physical, native or final approval",
+  "base": "aaca47c3661564db2c1bf010c08735c1791be0ab",
+  "pins": {
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "screened": [
+    {
+      "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+      "blob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+      "validated": 6,
+      "ids": [
+        "r3:lumberyard:snow:small:1",
+        "r3:lumberyard:enchanted-forest:medium:1",
+        "r3:lumberyard:mountain:large:1",
+        "r3:mill:desert:medium:1",
+        "r3:mill:snow:medium:1",
+        "r3:mill:enchanted-forest:large:1"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+      "blob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "validated": 8,
+      "ids": [
+        "r3:lumberyard:desert:large:1",
+        "r3:lumberyard:snow:large:1",
+        "r3:lumberyard:enchanted-forest:small:1",
+        "r3:lumberyard:mountain:medium:1",
+        "r3:mill:desert:large:1",
+        "r3:mill:snow:large:1",
+        "r3:mill:enchanted-forest:small:1",
+        "r3:mill:mountain:medium:1"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+      "blob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+      "validated": 10,
+      "ids": [
+        "r3:lumberyard:temperate:large:1",
+        "r3:lumberyard:desert:medium:1",
+        "r3:lumberyard:snow:medium:1",
+        "r3:lumberyard:enchanted-forest:large:1",
+        "r3:lumberyard:mountain:small:1",
+        "r3:mill:temperate:large:1",
+        "r3:mill:desert:small:1",
+        "r3:mill:snow:small:1",
+        "r3:mill:enchanted-forest:medium:1",
+        "r3:mill:mountain:large:1"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "blob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "validated": 6,
+      "ids": [
+        "r3:lumberyard:temperate:small:2",
+        "r3:lumberyard:snow:large:2",
+        "r3:lumberyard:desert:large:2",
+        "r3:mill:desert:medium:2",
+        "r3:mill:mountain:small:2",
+        "r3:mill:enchanted-forest:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+      "blob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "validated": 8,
+      "ids": [
+        "r3:lumberyard:temperate:medium:2",
+        "r3:lumberyard:desert:small:2",
+        "r3:lumberyard:enchanted-forest:medium:2",
+        "r3:lumberyard:mountain:large:2",
+        "r3:mill:temperate:small:2",
+        "r3:mill:snow:medium:2",
+        "r3:mill:enchanted-forest:large:2",
+        "r3:mill:mountain:large:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "validated": 16,
+      "ids": [
+        "r3:lumberyard:temperate:large:2",
+        "r3:lumberyard:desert:medium:2",
+        "r3:lumberyard:snow:small:2",
+        "r3:lumberyard:snow:medium:2",
+        "r3:lumberyard:enchanted-forest:small:2",
+        "r3:lumberyard:enchanted-forest:large:2",
+        "r3:lumberyard:mountain:small:2",
+        "r3:lumberyard:mountain:medium:2",
+        "r3:mill:temperate:medium:2",
+        "r3:mill:temperate:large:2",
+        "r3:mill:desert:small:2",
+        "r3:mill:desert:large:2",
+        "r3:mill:snow:small:2",
+        "r3:mill:snow:large:2",
+        "r3:mill:enchanted-forest:small:2",
+        "r3:mill:mountain:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "validated": 5,
+      "ids": [
+        "r3:barracks:temperate:small:2",
+        "r3:barracks:desert:small:2",
+        "r3:barracks:snow:small:2",
+        "r3:barracks:enchanted-forest:small:2",
+        "r3:barracks:mountain:small:2"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r3:lumberyard:desert:large:1",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+      "blob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "cells": 5483,
+      "modules": 11,
+      "spaces": 3
+    },
+    {
+      "id": "r3:lumberyard:enchanted-forest:small:1",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+      "blob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "cells": 1818,
+      "modules": 12,
+      "spaces": 3
+    },
+    {
+      "id": "r3:lumberyard:snow:medium:1",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+      "blob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+      "cells": 4464,
+      "modules": 12,
+      "spaces": 3
+    },
+    {
+      "id": "r3:mill:desert:medium:2",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "blob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "cells": 2863,
+      "modules": 12,
+      "spaces": 3
+    },
+    {
+      "id": "r3:mill:mountain:large:2",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+      "blob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "cells": 8735,
+      "modules": 15,
+      "spaces": 3
+    },
+    {
+      "id": "r3:mill:temperate:large:2",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "cells": 9984,
+      "modules": 22,
+      "spaces": 3
+    },
+    {
+      "id": "r3:mill:snow:small:2",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "cells": 3391,
+      "modules": 15,
+      "spaces": 3
+    },
+    {
+      "id": "r3:barracks:snow:small:2",
+      "title": null,
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-second.mjs",
+      "blob": "d75c778f5c5e2bf562f17a64229df4d373a4f686",
+      "cells": 8872,
+      "modules": 9,
+      "spaces": 5
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 50
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 32
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 31
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}
