@@ -187,6 +187,7 @@ export const VEILREACH_VOLUME_VERTEX_SHADER=`#version 300 es
 precision highp float;
 precision highp int;
 uniform highp isampler2D uOrigins;
+uniform highp sampler2DArray uColors;
 uniform mat4 uVP;
 uniform vec4 uViewport;
 uniform int uLayerBase;
@@ -195,6 +196,7 @@ flat out int vLayer;
 flat out ivec3 vOrigin;
 flat out int vPatchTop;
 flat out int vBoundsWord;
+flat out ivec2 vRetainedHeader;
 void main(){
   // Conservative screen-space section coverage. A projected back-face
   // sliver may be lost to hardware subpixel rasterization even when the
@@ -203,6 +205,9 @@ void main(){
   vLayer=gl_InstanceID+uLayerBase;
   ivec4 origin=texelFetch(uOrigins,ivec2(0,vLayer),0);
   vOrigin=origin.xyz;vPatchTop=origin.w&31;vBoundsWord=origin.w;
+  // One immutable header per owner, identical for all six vertices.
+  // Move repeated fragment texture header reads to the vertex stage.
+  vRetainedHeader=textureSize(uColors,0).x==16?ivec2(0):ivec2(floor(texelFetch(uColors,ivec3(0,0,vLayer),0).rg*255.+.5));
   vec3 lower=vec3(0.),upper=vec3(16.);
   if(uTightBounds==1){
     for(int a=0;a<3;a++){lower[a]=float((origin.w>>(5+a*4))&15);upper[a]=1.+float((origin.w>>(17+a*4))&15);}
@@ -259,6 +264,7 @@ flat in int vLayer;
 flat in ivec3 vOrigin;
 flat in int vPatchTop;
 flat in int vBoundsWord;
+flat in ivec2 vRetainedHeader;
 out vec4 outColor;
 ${veilreachMaterialArtSource()}
 vec2 faceUV(vec3 p,int axis,bool positive,int tag){
@@ -282,10 +288,9 @@ ivec4 retainedRecord(int i){
   return ivec4(floor(texelFetch(uColors,ivec3(16+i,0,vLayer),0)*255.+.5));
 }
 bool retainedFace(ivec3 c,int axis,bool positive){
-  if(textureSize(uColors,0).x==16)return false;
   int u=axis==0?1:0,w=axis==2?1:2;
   int plane=c[axis]+int(positive),direction=1+axis*2+int(positive);
-  ivec2 header=ivec2(floor(texelFetch(uColors,ivec3(0,0,vLayer),0).rg*255.+.5));
+  ivec2 header=vRetainedHeader;
   if(header.x==0||(header.y&(1<<(direction-1)))==0)return false;
   int first=0,end=header.x;
   // Small prefixes are cheaper to scan. Large prefixes use lower_bound
