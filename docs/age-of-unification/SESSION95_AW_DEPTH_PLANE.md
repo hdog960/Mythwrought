@@ -1,0 +1,2 @@
+# S95 source homogeneous depth plane
+Exact predecessor 9f7d4999e150f7e027220daf1240b3106593aa85. Fixed full clip coverage from S94, original eight triangles, 1471 covered pixels. Solve source homogeneous z=ax+by+cw independent of raster outputs, compare original explicit homogeneous replay, snapped clipped vertex depth, snapped source-plane preserving GPU replay and source-plane CPU evaluation. No per-pixel fitting, no repeated coverage sweep or production changes. Pending actual execution.
