@@ -32,3 +32,14 @@ test('source-aware ranking prefers an actual false face over more numerous valid
   const far=index.selectSource(eye,rays,new Set(),{terrain,focus:{...focus,feet:240}});
   assert.equal(far.sourceChecks,0);assert.deepEqual(far.priorityOwners,[]);
 });
+
+test('middle visual selector can prioritize existing distant candidates without widening hybrid authority',()=>{
+ const row={...quad('middle',66),cx:4,cz:0,section:4};
+ row.values=row.values.map((n,i)=>i%9===1?n+65:n);
+ const index=createVeilreachViewPriority([row]),eye=[0,67,2],rays=[[1,0,0]],focus={x:0,z:2,feet:67},terrain={rock:()=>0};
+ assert.deepEqual(index.selectSource(eye,rays,new Set(),{terrain,focus}).priorityOwners,[]);
+ const middle=index.selectSource(eye,rays,new Set(),{terrain,focus,middleUnderside:true});
+ assert.deepEqual(middle.priorityOwners,['middle']);assert.equal(middle.wrongFaces,1);assert.equal(middle.sourceChecks,2);
+ assert.deepEqual(index.selectSource(eye,rays,new Set(['middle']),{terrain,focus,middleUnderside:true}).priorityOwners,[]);
+ assert.deepEqual(index.selectSource(eye,rays,new Set(),{terrain,focus,middleUnderside:true,editedTiles:new Set(['4,1'])}).priorityOwners,[]);
+});
