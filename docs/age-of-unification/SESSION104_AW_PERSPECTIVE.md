@@ -1,0 +1,2 @@
+# S104 isolated original shader perspective candidate
+Parent 850a9cf33eeda759f53c1ad517a7e9012a34bd53; AW source 8540637a96455919916bc54a32531982a2790ffb. Original VS/FS rendered in art and economy modes with diagnostic material/color inputs (not registered AW materials), independent original-projection ID/depth fragment and CPU ray-triangle oracle. Six exact guard/source geometry cohorts, 3 oblique perspectives each, explicit boundary classification and all residual counts. Pending execution. No production mount, live grant, source writes or historical depth closure.
