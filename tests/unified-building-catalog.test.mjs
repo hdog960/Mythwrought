@@ -74,6 +74,29 @@ test('the unified catalog replays Frostwillow and keeps the inherited frozen hea
   assert.equal(await catalog.loadBlueprint(id, { settlement: 'village' }), null);
 });
 
+test('regional services and civic trade replay pinned sources and their authenticated repairs', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const service = await readJson('bound-roadmap-1b.json');
+  const trade = await readJson('bound-roadmap-2b.json');
+  assert.equal(service.rows.length, 379);
+  assert.equal(trade.rows.length, 309);
+  const bath = 'r1:bathhouse:desert:medium:001';
+  const bathBlueprint = await catalog.inspectBlueprint(bath);
+  assert.equal(validateService(bathBlueprint), true);
+  assert.equal(sha256(JSON.stringify(bathBlueprint)), catalog.get(bath).sourceVersion);
+  for (const [id, count] of [['r2:market-square:temperate:small:01', 1393],
+    ['r2:market-square:enchanted-forest:large:04', 10671], ['r2:bookshop:temperate:large:03', 10768],
+    ['r2:market-square:mountain:medium:04', 6609], ['r2:jeweler:enchanted-forest:medium:01', 5774]]) {
+    const row = trade.rows.find(source => source.canonicalId === id);
+    const blueprint = await catalog.inspectBlueprint(id);
+    assert.equal(validateTrade(blueprint).voxels, count);
+    assert.equal(sha256(JSON.stringify(blueprint)), row.version);
+  }
+  assert.deepEqual(trade.pending, []);
+  assert.equal(catalog.get('r2:temple:desert:medium:05').disposition, 'reserved');
+  assert.equal(await catalog.inspectBlueprint('r2:temple:desert:medium:05'), null);
+});
+
 test('the recovered 4A blueprints replay from the pinned original producers and schema', async () => {
   const catalog = createBuildingCatalog(ledger, { sources: recovery.rows, loadSource: loadInheritedBuilding });
   assert.equal(recovery.rows.length, 17);
@@ -324,8 +347,11 @@ test('the repository entry point combines the catalog and source bindings', asyn
 
 test('commerce binds only compatible lineage and retains alternate published sources', async () => {
   const commerce = await readJson('bound-roadmap-2a.json');
+  const successors = await readJson('bound-roadmap-2a-successors.json');
   assert.equal(commerce.rows.length, 243);
   assert.equal(commerce.alternateSources.length, 177);
+  assert.equal(successors.rows.length, 177);
+  assert.deepEqual(successors.pending, []);
   assert.equal(new Set([...commerce.rows, ...commerce.alternateSources]
     .map(source => source.canonicalId)).size, 420);
   const catalog = createBuildingCatalog(ledger, { sources: commerce.rows, loadSource: loadInheritedBuilding });
@@ -335,6 +361,18 @@ test('commerce binds only compatible lineage and retains alternate published sou
   assert.equal(sha256(JSON.stringify(blueprint)), source.version);
   const [alternative] = commerce.alternateSources;
   assert.equal(await catalog.inspectBlueprint(alternative.canonicalId), null);
+  const complete = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  assert.equal(complete.query().filter(row => row.allocation === 'roadmap-2a' && row.sourceVersion).length, 420);
+  for (const [id, count] of [['r2:general-store:snow:medium:03', 7895], ['r2:pet-shop:desert:large:04', 13080],
+    ['r2:potion-shop:snow:small:05', 5136]]) {
+    const binding = successors.rows.find(row => row.canonicalId === id);
+    const blueprint = await complete.inspectBlueprint(id, binding.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), binding.version);
+    assert.equal(blueprint.voxels.length, count);
+    const frozen = commerce.alternateSources.find(row => row.canonicalId === id);
+    assert.equal(await complete.inspectBlueprint(id, frozen.version), null);
+    assert.equal(await complete.loadBlueprint(id, { settlement: 'town' }), null);
+  }
 });
 
 

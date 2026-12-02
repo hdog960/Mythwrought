@@ -28,7 +28,8 @@ PUBLISHED_COUNTS = (351, 325, 330, 351, 366, 362, 344, 341)
 # enumerating their unresolved tuples. Earlier files supply row-level evidence.
 OPEN_SET_FILES = {4: "SESSION16_LEDGER_DELTA.json", 5: "session17-ownership-originals.json"}
 UNRESOLVED = {"unreconciled", "preliminary-vacancy", "protected-reservation",
-              "contested-historical-allocation", "protected-master-S58-reservation"}
+              "contested-historical-allocation", "protected-master-S58-reservation",
+              "protected-historical-temple-reservation"}
 
 
 def read(path):
@@ -118,6 +119,24 @@ def source_from(row, source_paths):
     return None
 
 
+def attach_witnessed_source(row, record, manifest_blobs, scope):
+    path, blob = record["sourcePath"], record["sourceBlob"]
+    if row[3] not in ("source-reported", "provisional") or manifest_blobs.get(path) != blob:
+        raise ValueError(f"Incorrect {scope} source pin at {row[0]}")
+    if row[5]:
+        evidence_path = record.get("evidencePath", path)
+        evidence_blob = record.get("evidenceBlob", blob)
+        if row[5][0] != evidence_path or (row[5][1] and row[5][1] != evidence_blob):
+            raise ValueError(f"{scope} binding would replace the inherited source at {row[0]}")
+        if evidence_path == path:
+            return
+    witness = record["sourceWitness"]
+    if manifest_blobs.get(witness["path"]) != witness["blob"]:
+        raise ValueError(f"Missing {scope} source witness at {row[0]}")
+    if not row[5]:
+        row[5] = [path, blob, record["sourceRef"]]
+
+
 def make_ledger():
     roster = read(DOCS / "EIGHT_LANE_ROSTER.json")["lanes"]
     manifest = read(DOCS / "unified/inherited-source-manifest.json")
@@ -197,10 +216,16 @@ def make_ledger():
                 disposition = {
                     "protected-reservation": "reserved",
                     "protected-master-S58-reservation": "reserved",
+                    "protected-historical-temple-reservation": "reserved",
                     "contested-historical-allocation": "contested",
                     "preliminary-vacancy": "quarantined",
                 }.get(status, "unresolved")
             reservation = row.get("reservation")
+            if status == "protected-historical-temple-reservation":
+                fence = row["historicalFence"]
+                if fence["id"] != identifier or fence["state"] != "exclusively-reserved" or fence["file"]:
+                    raise ValueError(f"Invalid historical temple reservation at {key}")
+                reservation = read(DOCS / pointer[0])["fence"]["religionReceipt"]
             if isinstance(reservation, str) and reservation.isdigit():
                 reservation = int(reservation)
             master = manifest["masterBuilderSession58"]
@@ -285,6 +310,32 @@ def make_ledger():
             slots.add(key)
         if slots != {key for key in output if key.startswith("roadmap-1a/")}:
             raise ValueError("Incomplete hearth source coverage")
+    service_path = DOCS / "unified/bound-roadmap-1b.json"
+    if service_path.exists():
+        services = read(service_path)
+        if services.get("schema") != "mythwrought.unified-roadmap-1b-sources.v1":
+            raise ValueError("Unknown regional-service source binding schema")
+        service_slots = {key for key in output if key.startswith("roadmap-1b/")}
+        records = services["rows"] + services["unbound"] + services["unchanged"]
+        if len(records) != len(service_slots) or {record["slot"] for record in records} != service_slots:
+            raise ValueError("Incomplete or overlapping regional-service source coverage")
+        for record in records:
+            row = output[record["slot"]]
+            if row[1] != record["canonicalId"] or row[3] != record.get("disposition", row[3]):
+                raise ValueError(f"Regional-service record differs from the ledger at {row[0]}")
+        for record in services["rows"]:
+            row = output[record["slot"]]
+            path, blob = record["sourcePath"], record["sourceBlob"]
+            if row[3] not in ("source-reported", "provisional") or manifest_blobs.get(path) != blob:
+                raise ValueError(f"Incorrect regional-service source pin at {row[0]}")
+            if row[5]:
+                if row[5][0] != path or (row[5][1] and row[5][1] != blob):
+                    raise ValueError(f"Regional-service binding would replace the inherited source at {row[0]}")
+            else:
+                witness = record["historicalEvidence"]
+                if row[3] != "source-reported" or manifest_blobs.get(witness["path"]) != witness["blob"]:
+                    raise ValueError(f"Regional-service binding requires a frozen source claim at {row[0]}")
+                row[5] = [path, blob, record["sourceRef"]]
     commerce_path = DOCS / "unified/bound-roadmap-2a.json"
     if commerce_path.exists():
         commerce = read(commerce_path)
@@ -308,6 +359,35 @@ def make_ledger():
                 row[5] = [path, blob, record["sourceRef"]]
             else:
                 raise ValueError(f"Commerce binding requires an existing confirmed source claim at {key}")
+    successors_path = DOCS / "unified/bound-roadmap-2a-successors.json"
+    if successors_path.exists():
+        successors = read(successors_path)
+        if not commerce_path.exists() or successors.get("schema") != "mythwrought.unified-roadmap-2a-successors.v1":
+            raise ValueError("Unknown commerce successor binding schema")
+        alternate_slots = {record["slot"] for record in commerce["alternateSources"]}
+        successor_records = successors["rows"] + successors["pending"]
+        if len(successor_records) != len(alternate_slots) or {r["slot"] for r in successor_records} != alternate_slots:
+            raise ValueError("Incomplete or overlapping commerce successor source coverage")
+        for record in successor_records:
+            if output[record["slot"]][1] != record["canonicalId"]:
+                raise ValueError(f"Commerce successor conflicts at {record['slot']}")
+        for record in successors["rows"]:
+            attach_witnessed_source(output[record["slot"]], record, manifest_blobs, "commerce successor")
+    trade_culture_path = DOCS / "unified/bound-roadmap-2b.json"
+    if trade_culture_path.exists():
+        trades = read(trade_culture_path)
+        if trades.get("schema") != "mythwrought.unified-roadmap-2b-sources.v1":
+            raise ValueError("Unknown trade and culture source binding schema")
+        slots = {key for key in output if key.startswith("roadmap-2b/")}
+        records = trades["rows"] + trades["pending"] + trades["retained"]
+        if len(records) != len(slots) or {record["slot"] for record in records} != slots:
+            raise ValueError("Incomplete or overlapping trade and culture source coverage")
+        for record in records:
+            row = output[record["slot"]]
+            if row[1] != record["canonicalId"] or row[3] != record.get("disposition", row[3]):
+                raise ValueError(f"Trade and culture binding conflicts at {row[0]}")
+        for record in trades["rows"]:
+            attach_witnessed_source(output[record["slot"]], record, manifest_blobs, "trade and culture")
     fortification_path = DOCS / "unified/bound-roadmap-3b.json"
     if fortification_path.exists():
         fortification = read(fortification_path)

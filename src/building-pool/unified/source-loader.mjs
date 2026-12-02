@@ -11,6 +11,9 @@ export async function loadInheritedBuilding(source) {
   const module = await import(relativePath);
   const producer = module[source.sourceExport];
   switch (source.sourceSelection ?? 'id') {
+    case 'object':
+      if (producer?.id === source.canonicalId) return producer;
+      break;
     case 'array':
       if (Array.isArray(producer)) return producer.find(item => item.id === source.canonicalId);
       break;

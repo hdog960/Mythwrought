@@ -8,7 +8,10 @@ const GEOMETRY_VERSION = /^[a-f0-9]{64}$/;
 const CATALOG_DATA = new URL('../../../docs/building-pool/unified/', import.meta.url);
 const SOURCE_RECORDS = [
   'bound-roadmap-1a.json',
+  'bound-roadmap-1b.json',
   'bound-roadmap-2a.json',
+  'bound-roadmap-2a-successors.json',
+  'bound-roadmap-2b.json',
   'bound-roadmap-3a.json',
   'bound-roadmap-3b.json',
   'bound-roadmap-4a.json',
@@ -114,7 +117,7 @@ export function createBuildingCatalog(ledger, {
       sourceVersion: source?.version ?? null,
     };
     const admission = admissionById.get(canonicalId);
-    if (admission && source?.sourceSelection === 'array') {
+    if (admission && ['array', 'object'].includes(source?.sourceSelection)) {
       throw new TypeError(`Eager geometry export requires a bounded adapter for ${canonicalId}`);
     }
     Object.assign(entry, qualify(entry, admission));
