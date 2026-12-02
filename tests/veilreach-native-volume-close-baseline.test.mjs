@@ -23,3 +23,12 @@ test('proxy ray diagnostic identifies nearest front face and excludes physical k
   assert.equal(veilreachProxyRayOwner([a,b],[0,2,1],[1,0,0]),null);
   assert.equal(veilreachProxyRayOwner([a,b],[6,1,1],[-1,0,0]),null);
 });
+
+test('current upward capacity reserve is sampled at detail selection, not request creation',()=>{
+  let upward=false,seen=null;
+  const g=prepareVeilreachCloseBaseline({terrain:{},world:{},focus:{x:42,z:28,feet:49},revision:1,readRevision:()=>1,readMasked:()=>new Set(),
+    reserveConnected:()=>upward,makeAtlas:function*(terrain,x,z,world,feet,stats,focus){yield;seen=focus();return [row];}});
+  assert.equal(g.next().done,false);upward=true;
+  const done=g.next();assert.ok(done.done&&done.value.accepted);assert.equal(seen.reserveConnected,true);
+  assert.equal(done.value.vertices,6);
+});
