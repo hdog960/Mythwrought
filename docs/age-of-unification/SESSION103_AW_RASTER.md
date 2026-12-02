@@ -1,0 +1,2 @@
+# S103 isolated rendering candidate
+Parent 7ff69a655ad4f716040a8b3de68809b2f7aef0ef; AW source 8540637a96455919916bc54a32531982a2790ffb. Preserve checkpoint7349108329/HQ7349113447 and all historical gates. Actual WebGL2 section face ID raster, two depth ranges, six views, original overlay column oracle. Full bounded source voxel exterior mesh with halo, independent occupancy-transition depth oracle, no synthetic terrain plane. Pending qualification. Software renderer, not production device or live registry. No source edits, settlement, global IDs or grants.
