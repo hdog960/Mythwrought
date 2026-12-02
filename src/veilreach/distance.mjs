@@ -1130,16 +1130,18 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
     if(Math.hypot(dx,dz)>48)continue;
     // Native top/bottom sources identify useful owner slices. Select the
     // nearest meaningful surface, not an arbitrary whole vertical tile.
-    const weights=new Map();
+    const weights=new Map(),bottomWeights=new Map();
     for(let a=1;a<15;a++)for(let b=1;b<15;b++){
       const span=terrain.rockSpan(cx*16+a,cz*16+b);if(!span)continue;
       for(const y of [span.minY,span.maxY]){
         const section=runtimeSectionForY(y),bounds=runtimeSectionBounds(section);
         if(y<=bounds.minY||y>=bounds.maxY)continue;
         weights.set(section,(weights.get(section)??0)+1);
+        if(y===span.minY)bottomWeights.set(section,(bottomWeights.get(section)??0)+1);
       }
     }
     for(const row of bundle){
+      if(delivery?.underside&&row.nativeSectionShell)continue;
       const {minY,maxY}=runtimeSectionBounds(row.section),dy=Math.max(minY-feet,0,feet-maxY-1),distance=Math.hypot(dx,dy,dz);
       if(distance>48)continue;
       // A physical owner has exclusive draw authority. Preserve its proxy
@@ -1149,13 +1151,13 @@ function* replaceSectionShells(terrain,x,z,feet,rows,edits,maxVertices,stats,del
       }
       const weight=weights.get(row.section)??0;
       const cliff=Boolean(delivery&&hasCoarseCliff(row));
-      if(weight>=8||cliff||delivery?.priorityOwners?.includes(row.key))candidates.push({key,cx,cz,section:row.section,distance,weight,cliff});
+      if(weight>=8||cliff||delivery?.priorityOwners?.includes(row.key))candidates.push({key,cx,cz,section:row.section,distance,weight,cliff,bottom:bottomWeights.get(row.section)??0});
     }
     yield;
   }
   const ranks=new Map((delivery?.priorityOwners??[]).map((key,i)=>[key,i]));
   const rank=c=>ranks.get(runtimeMeshKey(c.cx,c.cz,c.section))??16;
-  candidates.sort((a,b)=>rank(a)-rank(b)||a.distance-b.distance||Number(b.cliff)-Number(a.cliff)||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
+  candidates.sort((a,b)=>rank(a)-rank(b)||(delivery?.underside?Number(b.bottom>0)-Number(a.bottom>0)||b.bottom-a.bottom:0)||a.distance-b.distance||Number(b.cliff)-Number(a.cliff)||b.weight-a.weight||a.key.localeCompare(b.key)||a.section-b.section);
   let count=meshVertexCount(rows),attempts=0,changed=false;
   const touched=new Set();
   for(const {key,cx,cz,section,cliff} of candidates){
@@ -1289,6 +1291,10 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   const bandCandidates=[];
   let middleAttempts=0;
   const shellTried=new Set();
+  // Cache only original-row scalar witnesses within this transaction. The
+  // immutable row identity changes on every replacement; no stale source cache.
+  const cliffWitness=new WeakMap();
+  const oldCliff=row=>{let q=cliffWitness.get(row);if(!q){q=veilreachCliffFidelity(terrain,row);cliffWitness.set(row,q);}return q;};
   for(const middle of [false,true]){
     const attemptLimit=middle?10:12;
     // The existing middle-distance lane has always favored the island top.
@@ -1373,7 +1379,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
             }
             if(!rejection){
               for(const row of previous){
-                const a=veilreachCliffFidelity(terrain,row),b=veilreachCliffFidelity(terrain,next.find(r=>r.key===row.key));
+                const a=oldCliff(row),b=veilreachCliffFidelity(terrain,next.find(r=>r.key===row.key));
                 if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate||b.error>a.error){rejection='cliff';break;}
                 yield;
               }
@@ -1396,7 +1402,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
                 if(span.minY<=bounds.minY||span.minY>=bounds.maxY)continue;
                 bottomWeights.set(section,(bottomWeights.get(section)??0)+1);
               }
-              const ranked=previous.map(row=>({row,q:veilreachCliffFidelity(terrain,row),bottom:bottomWeights.get(row.section)??0}))
+              const ranked=previous.map(row=>({row,q:oldCliff(row),bottom:bottomWeights.get(row.section)??0}))
                 .sort((a,b)=>Number(b.bottom>0)-Number(a.bottom>0)||b.bottom-a.bottom||b.q.error-a.q.error||a.row.key.localeCompare(b.row.key));
               for(const {row,q} of ranked.slice(0,2)){
                 if(!q.error)continue;
@@ -1406,6 +1412,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
                 const c=veilreachCliffFidelity(terrain,shell);
                 if(c.missing>q.missing||c.phantom>q.phantom||c.duplicate>q.duplicate||c.error>=q.error)continue;
                 if(meshVertexCount(proposal)>remaining||!equalFaceMaps(edges,veilreachEdgeFaces(proposal,cfg.cx,cfg.cz))||!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,proposal)))continue;
+                shell.nativeCliffGain=q.error-c.error;
                 repaired=proposal;shellCount++;shellGain+=q.error-c.error;
               }
               const rt=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,repaired),rb=measure(terrain,cfg.cx,cfg.cz,repaired);
@@ -1704,7 +1711,7 @@ export function* decodeVeilreachContour(cache){
 }
 function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
   const focus=readDetailFocus?.()??{x,z,feet};
-  const delivery=focus.masked instanceof Set?{masked:focus.masked}:null;
+  const delivery=focus.masked instanceof Set?{masked:focus.masked,underside:focus.reserveConnected===true}:null;
   // Only the mounted visual lane supplies a bounded current-view selector.
   // It changes attempt order, never the source, radius, or acceptance guards.
   if(delivery&&typeof focus.selectPriority==='function'){
