@@ -172,6 +172,10 @@ export function packVeilreachVolumeBank(entries){
       for(let j=0;j<e.retainedRects.length&&e.retainedRects[j];j+=4)
         rects.push(e.retainedRects.subarray(j,j+4));
       rects.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      // Palette slot zero is never shaded (air). Reuse its unused bytes
+      // for exact prefix length and a direction presence bitset.
+      colors[i*paletteWidth*4]=rects.length;
+      colors[i*paletteWidth*4+1]=rects.reduce((bits,r)=>bits|(1<<(r[0]-1)),0);
       for(let j=0;j<rects.length;j++)colors.set(rects[j],i*paletteWidth*4+64+j*4);
     }
     origins.set([...e.origin,veilreachVolumeBoundsWord(e)],i*4);
@@ -274,16 +278,31 @@ uint cellAt(ivec3 c){
   uint word=texelFetch(uCells,ivec3(packedIndex%16,packedIndex/16,vLayer),0).r;
   return (word>>uint((i%2)*4))&15u;
 }
+ivec4 retainedRecord(int i){
+  return ivec4(floor(texelFetch(uColors,ivec3(16+i,0,vLayer),0)*255.+.5));
+}
 bool retainedFace(ivec3 c,int axis,bool positive){
   if(textureSize(uColors,0).x==16)return false;
   int u=axis==0?1:0,w=axis==2?1:2;
   int plane=c[axis]+int(positive),direction=1+axis*2+int(positive);
+  ivec2 header=ivec2(floor(texelFetch(uColors,ivec3(0,0,vLayer),0).rg*255.+.5));
+  if(header.x==0||(header.y&(1<<(direction-1)))==0)return false;
+  int first=0,end=header.x;
+  // Small prefixes are cheaper to scan. Large prefixes use lower_bound
+  // over the sorted direction/plane pair, then scan only matching records.
+  if(end>8){
+    int low=0,high=end,target=direction*32+plane;
+    for(int j=0;j<7;j++){
+      if(low>=high)break;
+      int mid=(low+high)/2;ivec4 r=retainedRecord(mid);
+      if(r.x*32+r.y<target)low=mid+1;else high=mid;
+    }
+    first=low;
+  }
   for(int i=0;i<64;i++){
-    ivec4 r=ivec4(floor(texelFetch(uColors,ivec3(16+i,0,vLayer),0)*255.+.5));
-    // Packed rectangles are ordered by direction and plane. All later
-    // records are irrelevant after the matching group; preserve exact
-    // coverage and avoid scanning unrelated retained faces per pixel.
-    if(r.x==0||r.x>direction||(r.x==direction&&r.y>plane))break;
+    int k=first+i;if(k>=end)break;
+    ivec4 r=retainedRecord(k);
+    if(r.x>direction||(r.x==direction&&r.y>plane))break;
     if(r.x==direction&&r.y==plane&&c[u]>=(r.z&15)&&c[u]<(r.z>>4)&&c[w]>=(r.w&15)&&c[w]<(r.w>>4))return true;
   }
   return false;
