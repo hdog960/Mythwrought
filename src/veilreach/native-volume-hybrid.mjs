@@ -177,9 +177,19 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
       yield;
     }
   }
+  // Upward views are dominated by the visible underside, not arbitrary
+  // nearby owners behind the camera. Reach connected visible repairs
+  // sooner, while allowing a bounded reserve of ordinary candidates to
+  // release atlas capacity. All unattempted owners retain their baseline.
+  const underside=focus.underside===true&&priority.length>0;
+  let ordinaryAttempts=0;
   for(let i=0;i<ordered.length;i++){
     const candidate=ordered[i],{r}=candidate;
     if(stats.attempts>=64||selected.length>=maxVolumes)break;
+    if(!prioritySet.has(r.key)){
+      if(underside&&ordinaryAttempts>=12)continue;
+      ordinaryAttempts++;
+    }
     // Refused candidates must also yield during flight preparation.
     yield;
     stats.attempts++;
@@ -297,6 +307,7 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   }
   if(priority.length)for(const k of priority)note(k,outcomes.get(k).reason,{connectedTrials:groupReports.filter(r=>r.keys.includes(k))});
   if(priority.length)stats.reclaimedVertices=reclaimedVertices;
+  stats.underside=underside;stats.ordinaryAttempts=ordinaryAttempts;
   const byKey=new Map([...bundles.values()].flat().map(r=>[r.key,r]));
   const witnessByKey=retainWitnesses?new Map([...witnesses.values()].flat().map(r=>[r.key,r])):null;
   return {rows:rows.map(r=>byKey.get(r.key)),...(witnessByKey?{witnesses:rows.map(r=>witnessByKey.get(r.key))}:{}),volumes:selected,
