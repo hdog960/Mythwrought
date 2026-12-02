@@ -48,6 +48,27 @@ function ranges(owners,masked){
   }
   return out;
 }
+// Only the production adapter is allowed to request this narrower state
+// contract: its mesh callback changes program and VAO attributes, but
+// never texture bindings, cull mode/front face, pixel store or depth.
+export function withVeilreachProductionDrawState(gl,hasVolume,fn){
+  const program=gl.getParameter(gl.CURRENT_PROGRAM),vao=gl.getParameter(gl.VERTEX_ARRAY_BINDING),
+    array=gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+  let active=null,cull=false,bindings=[];
+  const targets=[gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D_ARRAY,gl.TEXTURE_2D];
+  if(hasVolume){
+    active=gl.getParameter(gl.ACTIVE_TEXTURE);cull=gl.isEnabled(gl.CULL_FACE);
+    for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);bindings.push(gl.getParameter(i===2?gl.TEXTURE_BINDING_2D:gl.TEXTURE_BINDING_2D_ARRAY));}
+  }
+  try{return fn();}
+  finally{
+    if(hasVolume){
+      for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(targets[i],bindings[i]);}
+      gl.activeTexture(active);if(cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);
+    }
+    gl.useProgram(program);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,array);
+  }
+}
 export function createVeilreachHybridExchange(gl){
   // Preserve the shared caller's state even on upload failure.
   function isolated(fn){
@@ -143,18 +164,21 @@ export function createVeilreachHybridExchange(gl){
     }
     current=next;token=revision;updates++;return {accepted:true};
   }
-  function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null}){
+  function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null,productionState=false}){
     if(closed||failed||!current||revision!==token)return {drawn:false};
     if(typeof drawMesh!=='function')throw Error('mesh draw callback required');
     const upstreamGlError=gl.getError();
-    const result=isolated(()=>{
+    const hasVolume=Boolean(current.volume?.count);
+    const scoped=productionState?fn=>withVeilreachProductionDrawState(gl,hasVolume,fn):isolated;
+    const start=performance.now();let meshMs=0,volumeMs=0;
+    const result=scoped(()=>{
       gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
       const meshRanges=ranges(current.owners,masked);
-      drawMesh({gl,mesh,index,vao,ranges:meshRanges,stride:28});
-      gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);
-      const volume=gpu.draw(vp,eye,debug,masked,true,appearance)??{calls:0,drawn:0};
+      const m=performance.now();drawMesh({gl,mesh,index,vao,ranges:meshRanges,stride:28});meshMs=performance.now()-m;
+      let volume={calls:0,drawn:0};
+      if(hasVolume){const v=performance.now();gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);volume=gpu.draw(vp,eye,debug,masked,true,appearance)??volume;volumeMs=performance.now()-v;}
       return {drawn:true,meshRanges:meshRanges.length,volume};
-    });check('draw state restore');return {...result,upstreamGlError};
+    });check('draw state restore');return {...result,upstreamGlError,meshMs,volumeMs,stateMs:Math.max(0,performance.now()-start-meshMs-volumeMs)};
   }
   return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
     dispose(){if(closed)return;closed=true;current=null;staged=null;token=null;cleanup();}};
