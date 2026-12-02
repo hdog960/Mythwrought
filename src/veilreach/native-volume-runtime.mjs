@@ -29,10 +29,10 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     }
     function* prepare(){
       const bank=yield* prepareVeilreachHybridBank(terrain,rows,r.focus,{masked:new Set(readMasked()),
-        protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false,priorityOwners:r.priorityOwners});
-      if(!bank.volumes.length)return null;
+        protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false,priorityOwners:r.priorityOwners,allowMeshOnly:true});
+      if(!bank.volumes.length&&!bank.stats.meshOnlyAccepted)return null;
       const ticket=yield* exchange.prepare(bank);
-      return {ticket,ownersCount:bank.volumes.length,bytes:bank.bytes,priorityOutcomes:bank.priorityOutcomes};
+      return {ticket,ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,bytes:bank.bytes,priorityOutcomes:bank.priorityOutcomes};
     }
     pending={...r,iterator:prepare()};return {accepted:true};
   }
@@ -70,7 +70,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     const t=clock();
     try{
       const result=exchange.commitPrepared(r.ticket,options(r));
-      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
+      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
       else stats.refused++;
       return result;
     }finally{exchange.discardPrepared(r.ticket);stats.commitMs+=clock()-t;}
