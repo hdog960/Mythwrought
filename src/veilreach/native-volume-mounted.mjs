@@ -149,7 +149,8 @@ export function createVeilreachMountedRenderer(gl,{
       // Camera samples at bounded cadence; retain exact focus while the
       // player remains within an eight-block detail cell. No redundant
       // submissions during a stable active preparation.
-      if(!focus||drift(focus,wanted)>8)focus=wanted;
+      const underside=args.camera.forward[1]>.5;
+      if(!focus||drift(focus,wanted)>8||focus.underside!==underside)focus={...wanted,underside};
       if(!bridge.pendingVisuals()&&frame-lastOffer>=12||lastOffer===-120){
         const offer=bridge.offer({sourceIdentity:source,terrain,rows:baseline.rows,focus,revision,eye:args.camera.eye,rays:veilreachCameraRays(args.camera),editedTiles:baseline.editedTiles});
         lastOffer=frame;if(!offer.accepted)lastError=lastFailure=offer.reason;
