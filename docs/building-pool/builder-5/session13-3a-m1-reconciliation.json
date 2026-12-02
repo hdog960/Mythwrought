@@ -1,0 +1,266 @@
+{
+  "session": 13,
+  "base": "eeb798098fa7bda75df0a3d8f58b14aa438a7386",
+  "priorEvidenceBlob": "3f8a373f82b00ad6219b31e355647b61af1587db",
+  "scope": "Exact legacy enumeration and M1 declarations with producer fixed slot variants; no physical acceptance credit",
+  "pins": [
+    {
+      "path": "src/building-pool/roadmap-3a/roster.mjs",
+      "blob": "22c36b683b140af2438e422674379c0c4317a99c",
+      "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/legacy-blacksmiths.mjs",
+      "blob": "e250a790ca87fbb6f231445069fd839a471858bf",
+      "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+      "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+      "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m1-coverage-workshops.mjs",
+      "blob": "d9213bf8ade9c135d8fe74f98d2f029cddf96713",
+      "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+      "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+      "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+    },
+    {
+      "path": "src/building-pool/roadmap-3a/m1-workshop-exemplars.mjs",
+      "blob": "e762e0f67478fee0827e6ac18a237326b4cc2656",
+      "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+    }
+  ],
+  "declared": 75,
+  "updates": [
+    {
+      "lane": "roadmap-3a",
+      "category": "blacksmith",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 456,
+      "canonicalId": "r3:blacksmith:temperate:large:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/legacy-blacksmiths.mjs",
+        "blob": "e250a790ca87fbb6f231445069fd839a471858bf",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": null
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "blacksmith",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "owner": 5,
+      "rank": 462,
+      "canonicalId": "r3:blacksmith:snow:small:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/legacy-blacksmiths.mjs",
+        "blob": "e250a790ca87fbb6f231445069fd839a471858bf",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": null
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "armorer",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 452,
+      "canonicalId": "r3a:armorer:mountain:large:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": "fortress-armor-gallery"
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "carpenter",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 478,
+      "canonicalId": "r3a:carpenter:desert:medium:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": "oasis-timber-market"
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "mining-workshop",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 494,
+      "canonicalId": "r3a:mining-workshop:temperate:large:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": "ore-cart-transshipment"
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "mining-workshop",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 496,
+      "canonicalId": "r3a:mining-workshop:desert:medium:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": "arid-mineral-sorting"
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "mining-workshop",
+      "biome": "snow",
+      "size": "small",
+      "variant": 1,
+      "owner": 5,
+      "rank": 498,
+      "canonicalId": "r3a:mining-workshop:snow:small:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-coverage-specs.mjs",
+        "blob": "9fc1c599c8bf8e703a00b9cb87f8684148282eb8",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": "snow-ore-measuring-hut"
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "armorer",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 1,
+      "owner": 5,
+      "rank": 440,
+      "canonicalId": "r3a:armorer:desert:medium:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": null
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "carpenter",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 490,
+      "canonicalId": "r3a:carpenter:mountain:large:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": null
+    },
+    {
+      "lane": "roadmap-3a",
+      "category": "mining-workshop",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 1,
+      "owner": 5,
+      "rank": 506,
+      "canonicalId": "r3a:mining-workshop:mountain:large:1",
+      "classification": "protected-3a-historical-source",
+      "source": {
+        "path": "src/building-pool/roadmap-3a/m1-regional-workshops.mjs",
+        "blob": "6d2fa5d39483f6f4340269a7ba9d68e56736b3cc",
+        "ref": "bae0321c1089cc4a31df05634cff41790f484e92"
+      },
+      "effective": null,
+      "remaining": [
+        "exact effective lineage",
+        "standalone acceptance"
+      ],
+      "title": null
+    }
+  ],
+  "counts": {
+    "classified3A": 43,
+    "unresolved3A": 0
+  },
+  "unresolved": []
+}
