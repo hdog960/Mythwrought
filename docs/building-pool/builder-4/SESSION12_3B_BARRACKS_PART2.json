@@ -1,0 +1,117 @@
+{
+  "base": "58ee7359ef0c9a61744daecacbfd33b026fb88bb",
+  "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "scope": "Actual Master barracks getters and validator outputs; exact unresolved owner tuples; no final acceptance.",
+  "rows": [
+    {
+      "id": "r3:barracks:snow:medium:3",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session20-barracks.mjs",
+      "sourceBlob": "a212eafae3a075be67efdc22b6afdf531157db39",
+      "export": "getMasterSession20Barracks",
+      "cells": 30432
+    },
+    {
+      "id": "r3:barracks:enchanted-forest:large:1",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session24-barracks.mjs",
+      "sourceBlob": "e707407d459c5c8932522130fe4e41a80c10c428",
+      "export": "getMasterSession24Barracks",
+      "cells": 60820
+    },
+    {
+      "id": "r3:barracks:desert:large:3",
+      "lane": "roadmap-3b",
+      "status": "master-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/master-builder/session26-barracks.mjs",
+      "sourceBlob": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+      "export": "getMasterSession26Barracks",
+      "cells": 74585
+    }
+  ],
+  "screen": [
+    {
+      "p": "session20-barracks.mjs",
+      "ids": [
+        "r3:barracks:desert:medium:3",
+        "r3:barracks:snow:medium:3",
+        "r3:barracks:enchanted-forest:medium:3"
+      ]
+    },
+    {
+      "p": "session21-barracks.mjs",
+      "ids": [
+        "r3:barracks:mountain:medium:3",
+        "r3:barracks:temperate:medium:4",
+        "r3:barracks:desert:medium:4"
+      ]
+    },
+    {
+      "p": "session22-barracks.mjs",
+      "ids": [
+        "r3:barracks:snow:medium:4",
+        "r3:barracks:enchanted-forest:medium:4",
+        "r3:barracks:mountain:medium:4"
+      ]
+    },
+    {
+      "p": "session23-barracks.mjs",
+      "ids": [
+        "r3:barracks:desert:large:1",
+        "r3:barracks:snow:large:1",
+        "r3:barracks:mountain:large:1"
+      ]
+    },
+    {
+      "p": "session24-barracks.mjs",
+      "ids": [
+        "r3:barracks:enchanted-forest:large:1",
+        "r3:barracks:temperate:large:2",
+        "r3:barracks:desert:large:2"
+      ]
+    },
+    {
+      "p": "session25-barracks.mjs",
+      "ids": [
+        "r3:barracks:snow:large:2",
+        "r3:barracks:enchanted-forest:large:2",
+        "r3:barracks:mountain:large:2"
+      ]
+    },
+    {
+      "p": "session26-barracks.mjs",
+      "ids": [
+        "r3:barracks:temperate:large:3",
+        "r3:barracks:desert:large:3",
+        "r3:barracks:snow:large:3"
+      ]
+    },
+    {
+      "p": "session27-barracks.mjs",
+      "ids": [
+        "r3:barracks:enchanted-forest:large:3",
+        "r3:barracks:mountain:large:3",
+        "r3:barracks:temperate:large:4"
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceBlobs": {
+    "src/building-pool/master-builder/session20-barracks.mjs": "a212eafae3a075be67efdc22b6afdf531157db39",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/master-builder/session21-barracks.mjs": "da3076a809c34fbc70561a66d337e29ae8d531bf",
+    "src/building-pool/master-builder/session22-barracks.mjs": "7e70a864b63e284be477ecf15d6c1c793d963cb6",
+    "src/building-pool/master-builder/session23-barracks.mjs": "41bc94f91e045bfee6fc4559482ac56f8360f8ff",
+    "src/building-pool/master-builder/session24-barracks.mjs": "e707407d459c5c8932522130fe4e41a80c10c428",
+    "src/building-pool/master-builder/session25-barracks.mjs": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+    "src/building-pool/master-builder/session26-barracks.mjs": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+    "src/building-pool/master-builder/session27-barracks.mjs": "cfeb4d44a3b08733a666c886d800ecfb6d94b225"
+  }
+}
