@@ -56,7 +56,7 @@ export function createVeilreachViewPriority(rows){
   // Source-aware ordering for the mounted natural visual lane. Only
   // sample the actual nearest visible proxy face, not hidden owners.
   // Two source cells per ray, no per-face cache, no collision authority.
-  function selectSource(eye,rays,masked,{terrain,focus,protectedOwners=new Set(),editedTiles=new Set()}){
+  function selectSource(eye,rays,masked,{terrain,focus,protectedOwners=new Set(),editedTiles=new Set(),middleUnderside=false}){
     if(typeof terrain?.rock!=='function')return select(eye,rays,masked);
     if(!Array.isArray(rays)||rays.length>192)throw Error('view sample cap');
     const byKey=new Map(rows.map(r=>[r.key,r])),hits=new Map();
@@ -75,7 +75,9 @@ export function createVeilreachViewPriority(rows){
       const {minY,maxY}=runtimeSectionBounds(row.section);
       const ownerDistance=Math.hypot(Math.max(row.cx*16-focus.x,0,focus.x-(row.cx+1)*16),
         Math.max(minY-focus.feet,0,focus.feet-maxY-1),Math.max(row.cz*16-focus.z,0,focus.z-(row.cz+1)*16));
-      if(ownerDistance>48){excluded++;continue;}
+      // The middle contour lane already permits 128-block refinement;
+      // the hybrid near-owner selector retains its original 48-block limit.
+      if(ownerDistance>(middleUnderside===true?128:48)){excluded++;continue;}
       k.eligible=true;k.distance=distance;
       const p=eye.map((n,i)=>n+dir[i]*h.t),cell=p.map(Math.floor),plane=Math.round(p[h.axis]),positive=dir[h.axis]<0;
       // Solid is behind the front face; the other cell must be air.
