@@ -185,8 +185,11 @@ export function createVeilreachHybridExchange(gl){
       for(let i=0;i<count;i++){
         if(masked.has(keys[i]))continue;
         const x=origins[i*4],y=origins[i*4+1],z=origins[i*4+2];
-        // Full section box, more conservative than the packed occupied box.
-        if(veilreachOutsideSideFrustum(planes,[x,y,z,x+16,y+16,z+16])){volumeMask.add(keys[i]);volumeCulled++;}
+        // The immutable packed word encodes the exact occupied voxel AABB.
+        // Expand it by a cell to retain the shader's padded projection and
+        // boundary uncertainty; no physical mask or owner is changed.
+        const word=origins[i*4+3],lo=a=>(word>>>(5+a*4))&15,hi=a=>1+((word>>>(17+a*4))&15);
+        if(veilreachOutsideSideFrustum(planes,[x+lo(0)-1,y+lo(1)-1,z+lo(2)-1,x+hi(0)+1,y+hi(1)+1,z+hi(2)+1])){volumeMask.add(keys[i]);volumeCulled++;}
       }
     }
     const hasVolume=Boolean(current.volume?.keys.some(k=>!volumeMask.has(k)));
