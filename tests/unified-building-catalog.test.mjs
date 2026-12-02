@@ -161,6 +161,39 @@ for (const [name, expectedCells, expectedRooms, expectedDoors] of [
   });
 }
 
+for (const [name, expectedCells, expectedRooms, expectedStairs] of [
+  ['fenwillow', 5066, 5, 0],
+  ['redwash', 2849, 4, 0],
+  ['cragwick', 5559, 5, 4],
+]) {
+  test(`${name} binds its original trade architecture and clearance result`, async () => {
+    const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const { canonicalId, version } = record;
+    const blueprint = await catalog.inspectBlueprint(canonicalId, version);
+    assert.equal(validateTrade(blueprint).voxels, expectedCells);
+    assert.equal(blueprint.rooms.length, expectedRooms);
+    assert.equal(sha256(JSON.stringify(blueprint)), version);
+    assert.equal(catalog.get(canonicalId).disposition, 'provisional');
+    assert.equal(catalog.get(canonicalId).sourceVersion, version);
+    const [physical, historical, visual] = await Promise.all([
+      readJson(record.physicalEvidence), readJson(record.historicalComparison), readJson(record.visualEvidence),
+    ]);
+    const clearance = physical.rows.find(row => row.canonicalId === canonicalId);
+    const originality = historical.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(clearance.version, version);
+    assert.equal(clearance.reachedPositions, record.navigation);
+    assert.equal(clearance.verifiedStairs, expectedStairs);
+    assert.equal(originality.version, version);
+    assert.equal(originality.comparisonCount, 335);
+    assert.deepEqual(originality.violations, []);
+    assert.equal(visual.version, version);
+    assert.equal(visual.sourceBlob, record.sourceBlob);
+    assert.equal(visual.totalImages, 12);
+    assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'town', version }), null);
+  });
+}
+
 test('the recovered 4A blueprints replay from the pinned original producers and schema', async () => {
   const catalog = createBuildingCatalog(ledger, { sources: recovery.rows, loadSource: loadInheritedBuilding });
   assert.equal(recovery.rows.length, 17);

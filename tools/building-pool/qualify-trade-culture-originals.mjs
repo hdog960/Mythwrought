@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { comparePackedWallVolumes, packWallVolume } from '../../src/building-pool/builder-3/session14-wall-volume.mjs';
+import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse } from '../../src/building-pool/unified/trade-culture-originals.mjs';
+import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
+
+const root = new URL('../../', import.meta.url);
+const docs = new URL('docs/building-pool/unified/', root);
+const files = ['bound-roadmap-2b.json', 'recovered-published-sources.json', 'recovered-sunquill-lineage.json'];
+const records = await Promise.all(files.map(async name => JSON.parse(await readFile(new URL(name, docs)))));
+const sources = records.flatMap(record => record.rows).filter(source => source.slot.startsWith('roadmap-2b/'));
+assert.equal(sources.length, 333);
+assert.equal(new Set(sources.map(row => row.canonicalId)).size, sources.length);
+
+const sha = value => createHash('sha256').update(value).digest('hex');
+const digest = blueprint => sha(JSON.stringify(blueprint));
+const pack = ({ id, voxels }) => packWallVolume({ id, modules: [{ cells: voxels.map(({ x, y, z }) => [x, y, z]) }] });
+const originals = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()];
+const work = originals.map(blueprint => ({ id: blueprint.id, blueprint, volume: pack(blueprint), comparisons: [] }));
+const limit = 0.85;
+
+function compare(blueprint, version) {
+  const previous = pack(blueprint);
+  for (const entry of work) {
+    if (entry.id === blueprint.id) continue;
+    const result = comparePackedWallVolumes(entry.volume, previous);
+    entry.comparisons.push({ id: blueprint.id, version, occupiedCells: result.bCells, maxD4: result.max });
+  }
+}
+const jobs = Map.groupBy(sources, row => [row.sourcePath, row.sourceExport, row.sourceSelection].join('|'));
+for (const group of jobs.values()) {
+  const { sourcePath, sourceExport, sourceSelection } = group[0];
+  let output;
+  if (['array', 'cohort', 'effective'].includes(sourceSelection)) {
+    const producer = (await import(new URL(sourcePath, root)))[sourceExport];
+    const built = sourceSelection === 'array' ? producer : producer();
+    const candidates = Array.isArray(built) ? built : [built];
+    output = new Map(candidates.map(row => [row.id, sourceSelection === 'effective' ? row.effective : row]));
+  }
+  for (const source of group) {
+    const blueprint = output ? output.get(source.canonicalId) : await loadInheritedBuilding(source);
+    assert.equal(blueprint.id, source.canonicalId);
+    if (source.versionBasis === 'compiled-cells-and-source') {
+      const body = await readFile(new URL(sourcePath, root));
+      const blob = createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex');
+      assert.equal(blob, source.sourceBlob, source.canonicalId);
+      const signature = digest(blueprint.voxels);
+      assert.equal(signature, source.signature, source.canonicalId);
+      assert.equal(sha(blob + '\n' + signature), source.version, source.canonicalId);
+    } else {
+      assert.equal(digest(blueprint), source.version, source.canonicalId);
+    }
+    compare(blueprint, source.version);
+  }
+}
+for (const blueprint of originals) compare(blueprint, digest(blueprint));
+
+const rows = work.map(({ id, blueprint, volume, comparisons }) => {
+  comparisons.sort((a, b) => a.id.localeCompare(b.id));
+  assert.equal(comparisons.length, 335);
+  const violations = comparisons.filter(row => row.maxD4 >= limit);
+  return {
+    canonicalId: id, version: digest(blueprint), occupiedCells: volume.count, comparisonCount: comparisons.length,
+    maxD4: Math.max(...comparisons.map(row => row.maxD4)), violations, comparisons,
+  };
+});
+const report = {
+  scope: 'Strict translation-normalized occupied-volume D4 across 333 versioned Roadmap 2B producers and this three-building batch.',
+  limit, rows,
+};
+const target = new URL('qualification/trade-culture-originals-history.json', docs);
+const contents = JSON.stringify(report, null, 2) + '\n';
+if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));
+else await writeFile(target, contents);
+for (const row of rows) {
+  assert.deepEqual(row.violations, []);
+  console.log(`${row.canonicalId}: ${row.comparisonCount} occupied-volume comparisons passed`);
+}

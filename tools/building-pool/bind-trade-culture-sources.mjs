@@ -26,8 +26,9 @@ const pending = [];
 const retained = [];
 const records = new Map();
 const verifiedWitnesses = new Set();
-for (const [slot, id, , disposition, evidence, pointer] of ledger.rows) {
+for (const [slot, id, , status, evidence, pointer] of ledger.rows) {
   if (!slot.startsWith('roadmap-2b/')) continue;
+  const disposition = evidence[0].startsWith('unified/authored-') ? 'unresolved' : status;
   if (skip.has(id) || !['source-reported', 'provisional'].includes(disposition)) {
     retained.push({ slot, id, disposition });
     continue;
