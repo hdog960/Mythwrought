@@ -130,6 +130,7 @@ try{
   };
   const mounted=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMounted??'null'));
   const priority=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMountedPriority??'[]'));
+  const attempt=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMountedAttempt??'null'));
   const waitMount=()=>wait(()=>{
     const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
     // Require a current settled bank, not a cumulative publication from
@@ -162,15 +163,15 @@ try{
   try{await wait(()=>{
     const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
     return s?.drawable&&!s.pending&&s.anchor&&Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
-  },undefined,30000);}catch(error){if(error.name!=='TimeoutError')throw error;undersideSettled=false;}
+  },undefined,60000);}catch(error){if(error.name!=='TimeoutError')throw error;undersideSettled=false;}
   const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
-  accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority()});
+  accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority(),attempt:await attempt()});
   await shot('02b-mounted-underside-detail.png');
   await flyTo(0,0,undersideHeight);
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
   await flyTo(crown.x,crown.z,top);await aim(crown.x+4,top-4,crown.z+3);
   await waitMount();
-  const close={position:(await flight()).position,...await stats(),mount:await mounted(),priority:await priority()};
+  const close={position:(await flight()).position,...await stats(),mount:await mounted(),priority:await priority(),attempt:await attempt()};
   accept('close',close);await shot('03-mounted-close.png');
   const samples=await page.evaluate(()=>window.__veilreachFlightSamples.slice());
   const movingSamples=samples.filter((_,i)=>i<undersideStart||i>=undersideEnd);
@@ -196,10 +197,11 @@ try{
   await waitMount();
   const restoredDetail=await mounted();assert.ok(restoredDetail.allocatedBytes<=884736&&restoredDetail.triangleVertices<=36864&&restoredDetail.peakCpu<=2097152);
   assert.equal(restoredDetail.lastFailure,null);assert.equal(restoredDetail.upstreamErrors,0);
-  accept('contextNativeDetail',{mount:restoredDetail,priority:await priority()});await shot('05-mounted-context-native.png');
+  accept('contextNativeDetail',{mount:restoredDetail,priority:await priority(),attempt:await attempt()});await shot('05-mounted-context-native.png');
   assert.equal(flightErrors,0,'renderer failure recorded during flight');
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.screenshotFailures=screenshotFailures;
-  assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');report.pass=true;
+  assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');
+  assert.ok(undersideSettled,'underside detail did not settle within bounded interval');report.pass=true;
 }finally{
   // Save partial flight samples on timeout or a later assertion failure.
   try{const samples=await page.evaluate(()=>window.__veilreachFlightSamples??[]);if(samples.length)await writeFile(join(out,'flight-samples.json'),JSON.stringify(samples));}catch{}
