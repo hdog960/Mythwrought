@@ -1,0 +1,149 @@
+{
+  "scope": "Isolated natural V6 desert terrain, fill-only support and saved native collision. Both fixtures start with zero prior world edits.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "rows": [
+    {
+      "canonicalId": "r1:stable:desert:medium:001",
+      "version": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+      "origin": [
+        613,
+        11,
+        48
+      ],
+      "turns": 1,
+      "footprint": {
+        "width": 44,
+        "height": 10,
+        "depth": 31
+      },
+      "contactColumns": 853,
+      "foundationCells": 1768,
+      "maximumActualDepth": 4,
+      "entrance": {
+        "at": [
+          642,
+          12,
+          69
+        ],
+        "facing": "east",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          644,
+          11,
+          69
+        ],
+        [
+          645,
+          11,
+          69
+        ],
+        [
+          646,
+          11,
+          69
+        ],
+        [
+          647,
+          11,
+          69
+        ],
+        [
+          648,
+          12,
+          69
+        ]
+      ],
+      "replay": {
+        "version": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+        "baseVoxelsWithFill": 5072,
+        "pack2Cells": 16,
+        "pack4Cells": 16,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 8,
+        "openWalkPositionsChecked": 615,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 615,
+        "interpolatedRouteEdgesTested": 614,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 72648,
+        "snapshotSha256": "f80d1d3eee867addad4ca26073b42b4ab857990ffaf4dc04f8a449db0f2e6617"
+      }
+    },
+    {
+      "canonicalId": "r1:inn:desert:small:003",
+      "version": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+      "origin": [
+        341,
+        12,
+        -32
+      ],
+      "turns": 0,
+      "footprint": {
+        "width": 39,
+        "height": 12,
+        "depth": 33
+      },
+      "contactColumns": 1096,
+      "foundationCells": 2350,
+      "maximumActualDepth": 4,
+      "entrance": {
+        "at": [
+          353,
+          13,
+          -31
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          353,
+          12,
+          -33
+        ],
+        [
+          353,
+          11,
+          -34
+        ],
+        [
+          353,
+          11,
+          -35
+        ],
+        [
+          353,
+          11,
+          -36
+        ],
+        [
+          353,
+          11,
+          -37
+        ]
+      ],
+      "replay": {
+        "version": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+        "baseVoxelsWithFill": 6973,
+        "pack2Cells": 27,
+        "pack4Cells": 20,
+        "pack5Instances": 3,
+        "preservedDoorPairs": 9,
+        "openWalkPositionsChecked": 738,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 738,
+        "interpolatedRouteEdgesTested": 737,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 105439,
+        "snapshotSha256": "1d5b21daf3677e434d930f7d077697c568bbee13c9c229702ede5fd2b4fa04d6"
+      }
+    }
+  ]
+}
