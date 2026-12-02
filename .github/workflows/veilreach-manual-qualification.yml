@@ -1,4 +1,4 @@
-name: Veilreach R41 current upward intent and certified mesh promotion
+name: Veilreach R42 connected capacity reserve and exact traversal equivalence
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,8 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ad9a78c7f59fd56a4e2af363607f575b1f1d5b6d
+          ref: 794c934ffd62828d35ce6f52deebd0c4408fa9d6
           persist-credentials: false
+          fetch-depth: 12
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -28,16 +29,16 @@ jobs:
             test "$object" = "$expected"
             test "$work" = "$expected"
           }
-          test "$(git rev-parse HEAD)" = ad9a78c7f59fd56a4e2af363607f575b1f1d5b6d
+          test "$(git rev-parse HEAD)" = 794c934ffd62828d35ce6f52deebd0c4408fa9d6
           {
             pin src/main.mjs 0c28f264b692352ef8f07afe8bf57fdd42036d79
             pin src/storybook-materials.mjs ed1987c34514cda73287ac7bcdfd0fde170da4a4
-            pin src/veilreach/distance.mjs 542290e06390203a0dab53699049c7984858d79f
+            pin src/veilreach/distance.mjs ade761e5a522807667b59622ed9e6bd6e788d902
             pin src/veilreach/generation.mjs ffaea060a9365c7070f65a426826ea90d5778237
-            pin src/veilreach/native-volume.mjs 13b7f9c2e2e86ea98263e4bf73fc79b507cd7b76
-            pin src/veilreach/native-volume-hybrid.mjs 3e756138bbe3f17c966d2f8bd820e999bf6da62d
+            pin src/veilreach/native-volume.mjs fd15c31ec547fa406e60ae1e55cf897885e12d22
+            pin src/veilreach/native-volume-hybrid.mjs 67d97e5c7fea2144cc34cde5e3779e3423b451a8
             pin src/veilreach/native-volume-exchange.mjs 1efea6439416bba6a815d553ad4baf1ac0c91374
-            pin src/veilreach/native-volume-runtime.mjs 6fd9284afd6b73a8a2b24c7365da294f98a6bb48
+            pin src/veilreach/native-volume-runtime.mjs 12519a0ff2ecf4dcee4cf70af570888df2004022
             pin src/veilreach/native-volume-host.mjs 34f1ac7286a1323de28e03d13840d76f76758b0c
             pin tests/veilreach-native-volume-host.test.mjs 3af65e6192bb3c948f706a1fb601460d96095e27
             pin tests/veilreach-native-volume-mounted-recovery-browser.mjs fdf5017cee4ea663f80a072c53ad10ba1c6b6bcf
@@ -47,8 +48,8 @@ jobs:
           node --check tests/veilreach-native-volume-mounted-recovery-browser.mjs
           node --check src/veilreach/native-volume.mjs
           node --check src/veilreach/native-volume-hybrid.mjs
-          pin src/veilreach/native-volume-close-baseline.mjs 1cce0012b167ea5906a8b4fd4fa73bc1472e71a0
-          pin tests/veilreach-native-volume-close-baseline.test.mjs d372c1140467df823a5547505500f6f07ca3f9f5
+          pin src/veilreach/native-volume-close-baseline.mjs 19610e55a9bbb4eba25e88dd1474e4a8586b702a
+          pin tests/veilreach-native-volume-close-baseline.test.mjs 6fb2f3b2bbc40e74dab46745aca749e422265bf3
           node --check src/veilreach/native-volume-close-baseline.mjs
           pin tests/veilreach-native-volume-visible-priority.test.mjs 91e3c3eb1a7bba02c86d9f89fedd57acf19efb0a
           pin src/veilreach/native-volume-witnessed-shell.mjs 1f5ca0b68286e56677e410028561fffe81921027
@@ -65,13 +66,15 @@ jobs:
           pin tests/veilreach-native-volume-material-art.test.mjs dcbef484ff76205187d0c5d5161991cfebe809ea
           pin src/veilreach/native-volume-production-draw.mjs 269132200e16ba9ea4e22b69bc7410e9988d79d8
           pin tests/veilreach-native-volume-production-draw.test.mjs 0b03d346a718c24aa84a577d844a0472702fb9db
-          pin src/veilreach/native-volume-mounted.mjs bdceb70ffdbb559d5b9e17c94b32fe60164a0ed9
+          pin src/veilreach/native-volume-mounted.mjs 274121a07dd1ea04d756aec8c3aec188c6b39ff8
           node --check src/main.mjs
           node --check src/veilreach/native-volume-mounted.mjs
           pin tests/veilreach-native-volume-mounted.test.mjs f7e6684bb7d77339bbf4fc08c02d70ce98826f09
           node --check src/veilreach/distance.mjs
-          node --test tests/veilreach-native-volume-host.test.mjs tests/veilreach-native-volume-gameplay-bridge.test.mjs tests/veilreach-native-volume-mounted.test.mjs tests/veilreach-native-volume-visible-priority.test.mjs | tee artifacts/changed-host.txt
-          echo 'Reuse 46738933614 exact rays and tight/legacy parity; creator amendment 7325784249 and checkpoint 7325821925 independently account for all 14 raw mixed differences. Reuse R18 exact hybrid geometry, R19 refocus, R20 close reanchor and R21 run 46757974754 exact refusal evidence. Reuse R22 run 46759939511 exact strict/local failures. Reuse R23 run 46762501469 exact axis and direct failures. Reuse R24 run 46763254921 exact closure failures. Reuse R25 run 46765300993 exact connected closure, full four-owner edge refusal and strict vertical/singleton capacity refusals. Reuse R26 run 46767066500 successful four-owner admission and 6836 changed pixels. Reuse R27 run 46770675090 flight, exact return and mask. Reuse R28 run 46771305924 exact zero-frame return, native9/9 and mask. Reuse R29 run 46772345484 near/far lighting restoration. Reuse R33 actual production shader, 32/32 exact cached samples, atomic handoff and all prior isolated evidence. Creator authorization7333000742, UNI7333001377 and #503 7333001990. R35 actual46796777203 completed route but failed GL1282 at draw state restore, 670/683 drawable and stale close bank. Targeted changes: bounded background baseline, one stale retarget per bank, lost-context resource cleanup, baseline failure recovery, upstream GL attribution, stricter current-anchor visible hybrid requirement, actual context loss/restoration and durable partial flight samples. Reuse prior isolated evidence; changed mounted route necessary. Offline/device unqualified. R36 actual run46797821054 artifact15564537494: 1173/1173 drawable, 38 visible close volumes, GL1282 upstream, context not reached. R37 source and retained-face equivalence checks passed in authenticated run46799550071; reuse unchanged shader evidence rather than rerun isolated equivalence. R38 current camera visible owner priority before baseline shell selection, unchanged hard guards, bounded underside arrival and settled evidence with dwell excluded from moving RAF metrics. R38 run46800312294 authenticated 1379/1379 drawable,1251 masks,36 native volumes,zero GL warnings, actual baseline context recovery; close screenshot timeout only final gate, underside pending. R39 new shader indexed lookup and CPU-only background preparation tests, actual mounted screenshot and full native context restoration required. R39 actual run46804519144 passed: 13/13 native,172032 indexed equivalence,1317/1317 drawable,1189 masks,40 close and39 restored native volumes,zero GL/page errors,all six screenshots. Reuse unchanged shader evidence. R40 guarded connected mesh-only repairs when exact partition refuses, upward candidate cap, completed-refusal diagnostics, actual underside settlement required within 60s; no cap changes. R40 authenticated run46805914246/job143203768139 16/16 native,1299/1299 drawable,1162 masks,zero GL/page errors, actual mixed pair admitted with278 cliff gain and seam76/76;32 close/38 restored volumes and one mesh-only repair at both. Underside timeout and two screenshot timeouts; performance regression. R41 camera-mode supersession preserves resident bank, upward max8 visible/4 ordinary/4 connected trials, qualified full mesh promotion up to8 within original atlas and triangle caps, exact pending diagnostics and current upward publication required. Reuse unchanged indexed shader and historical geometry evidence.' | tee artifacts/scope.txt
+          pin tests/veilreach-native-volume-traversal-parity-browser.mjs 3f0671eb7e3482d96750c6df792a70526c0883d1
+          node --check tests/veilreach-native-volume-traversal-parity-browser.mjs
+          node --test tests/veilreach-native-volume-close-baseline.test.mjs tests/veilreach-native-volume-mounted.test.mjs tests/veilreach-native-volume-visible-priority.test.mjs | tee artifacts/changed-host.txt
+          echo 'Reuse 46738933614 exact rays and tight/legacy parity; creator amendment 7325784249 and checkpoint 7325821925 independently account for all 14 raw mixed differences. Reuse R18 exact hybrid geometry, R19 refocus, R20 close reanchor and R21 run 46757974754 exact refusal evidence. Reuse R22 run 46759939511 exact strict/local failures. Reuse R23 run 46762501469 exact axis and direct failures. Reuse R24 run 46763254921 exact closure failures. Reuse R25 run 46765300993 exact connected closure, full four-owner edge refusal and strict vertical/singleton capacity refusals. Reuse R26 run 46767066500 successful four-owner admission and 6836 changed pixels. Reuse R27 run 46770675090 flight, exact return and mask. Reuse R28 run 46771305924 exact zero-frame return, native9/9 and mask. Reuse R29 run 46772345484 near/far lighting restoration. Reuse R33 actual production shader, 32/32 exact cached samples, atomic handoff and all prior isolated evidence. Creator authorization7333000742, UNI7333001377 and #503 7333001990. R35 actual46796777203 completed route but failed GL1282 at draw state restore, 670/683 drawable and stale close bank. Targeted changes: bounded background baseline, one stale retarget per bank, lost-context resource cleanup, baseline failure recovery, upstream GL attribution, stricter current-anchor visible hybrid requirement, actual context loss/restoration and durable partial flight samples. Reuse prior isolated evidence; changed mounted route necessary. Offline/device unqualified. R36 actual run46797821054 artifact15564537494: 1173/1173 drawable, 38 visible close volumes, GL1282 upstream, context not reached. R37 source and retained-face equivalence checks passed in authenticated run46799550071; reuse unchanged shader evidence rather than rerun isolated equivalence. R38 current camera visible owner priority before baseline shell selection, unchanged hard guards, bounded underside arrival and settled evidence with dwell excluded from moving RAF metrics. R38 run46800312294 authenticated 1379/1379 drawable,1251 masks,36 native volumes,zero GL warnings, actual baseline context recovery; close screenshot timeout only final gate, underside pending. R39 new shader indexed lookup and CPU-only background preparation tests, actual mounted screenshot and full native context restoration required. R39 actual run46804519144 passed: 13/13 native,172032 indexed equivalence,1317/1317 drawable,1189 masks,40 close and39 restored native volumes,zero GL/page errors,all six screenshots. Reuse unchanged shader evidence. R40 guarded connected mesh-only repairs when exact partition refuses, upward candidate cap, completed-refusal diagnostics, actual underside settlement required within 60s; no cap changes. R40 authenticated run46805914246/job143203768139 16/16 native,1299/1299 drawable,1162 masks,zero GL/page errors, actual mixed pair admitted with278 cliff gain and seam76/76;32 close/38 restored volumes and one mesh-only repair at both. Underside timeout and two screenshot timeouts; performance regression. R41 camera-mode supersession preserves resident bank, upward max8 visible/4 ordinary/4 connected trials, qualified full mesh promotion up to8 within original atlas and triangle caps, exact pending diagnostics and current upward publication required. Reuse unchanged indexed shader and historical geometry evidence. R41 run46807293475/job143208406374 SUCCESS: native17/17,1302/1302 drawable,1163 masks,settled underside7 volumes with721 cliff gain and112/112 seam,39 close/39 restored,one mesh-only repair each,three earlier mesh promotions,all6 PNGs,zero GL/page errors. Remaining sky:3,1,3 qualified88/88 seam refused at37104 vertices. R42 reserves up to768 optional baseline vertices and384 before upward connected trials; no contour drops, no cap change. Shader caches identical packed addresses and terminates only beyond padded occupied exit. New targeted exact historical shader raster/depth comparison and actual mounted route required.' | tee artifacts/scope.txt
       - name: Pinned browser tools
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
@@ -83,9 +86,13 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=ad9a78c7f59fd56a4e2af363607f575b1f1d5b6d VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-mounted-recovery-browser.mjs
+          git show ad9a78c7f59fd56a4e2af363607f575b1f1d5b6d:src/veilreach/native-volume.mjs > src/veilreach/native-volume-r41-reference.mjs
+          test "$(git hash-object --no-filters src/veilreach/native-volume-r41-reference.mjs)" = 13b7f9c2e2e86ea98263e4bf73fc79b507cd7b76
+          VEILREACH_SOURCE=794c934ffd62828d35ce6f52deebd0c4408fa9d6 VEILREACH_EVIDENCE=artifacts/traversal-parity node tests/veilreach-native-volume-traversal-parity-browser.mjs
+          rm src/veilreach/native-volume-r41-reference.mjs
+          VEILREACH_SOURCE=794c934ffd62828d35ce6f52deebd0c4408fa9d6 VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-mounted-recovery-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-r41-mounted-recovery
+          name: veilreach-r42-mounted-recovery
           path: artifacts/
