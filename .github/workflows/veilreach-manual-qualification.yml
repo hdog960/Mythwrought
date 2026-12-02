@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: da76321f0f2ec0c2a5155bc223d1242a48041229
+          ref: bc5dff4b762244ba5fafb05c2fe0633a1d3e849b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -28,7 +28,7 @@ jobs:
             test "$object" = "$expected"
             test "$work" = "$expected"
           }
-          test "$(git rev-parse HEAD)" = da76321f0f2ec0c2a5155bc223d1242a48041229
+          test "$(git rev-parse HEAD)" = bc5dff4b762244ba5fafb05c2fe0633a1d3e849b
           {
             pin src/main.mjs 0c28f264b692352ef8f07afe8bf57fdd42036d79
             pin src/storybook-materials.mjs ed1987c34514cda73287ac7bcdfd0fde170da4a4
@@ -40,7 +40,7 @@ jobs:
             pin src/veilreach/native-volume-runtime.mjs 7b79b2aa91940b39f9718c24112972f90bb7246a
             pin src/veilreach/native-volume-host.mjs a117204bbdf78c1457735634ccf8864ff671b820
             pin tests/veilreach-native-volume-host.test.mjs d6f1d7c3f4581c2588be7e3c97f622ee4834f24c
-            pin tests/veilreach-native-volume-mounted-recovery-browser.mjs 078537657366c7d2ac274d972b37b2f0ad2e13ed
+            pin tests/veilreach-native-volume-mounted-recovery-browser.mjs 5254844f26d21d0b222332009e419e72b85945ae
           } | tee artifacts/source-verification.txt
           node --check src/veilreach/native-volume-host.mjs
           node --check src/veilreach/native-volume-runtime.mjs
@@ -83,7 +83,7 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=da76321f0f2ec0c2a5155bc223d1242a48041229 VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-mounted-recovery-browser.mjs
+          VEILREACH_SOURCE=bc5dff4b762244ba5fafb05c2fe0633a1d3e849b VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-mounted-recovery-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
