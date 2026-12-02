@@ -1,4 +1,4 @@
-name: Veilreach R31 shader repair and canonical physical handoff
+name: Veilreach R32 canonical physical handoff and staged evidence
 on:
   push:
     branches: [probe/veilreach-manual-qualification-20261130]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4b6379c3589647e2ba3e7e25ad7286e954cb3ac0
+          ref: 172806dbe63446f9fae52d78b7c5cbc4d932d86b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -28,7 +28,7 @@ jobs:
             test "$object" = "$expected"
             test "$work" = "$expected"
           }
-          test "$(git rev-parse HEAD)" = 4b6379c3589647e2ba3e7e25ad7286e954cb3ac0
+          test "$(git rev-parse HEAD)" = 172806dbe63446f9fae52d78b7c5cbc4d932d86b
           {
             pin src/main.mjs 1e6b67f22801ee9bf2586467b21bd7058a8cf6cf
             pin src/storybook-materials.mjs ed1987c34514cda73287ac7bcdfd0fde170da4a4
@@ -40,11 +40,11 @@ jobs:
             pin src/veilreach/native-volume-runtime.mjs 7b79b2aa91940b39f9718c24112972f90bb7246a
             pin src/veilreach/native-volume-host.mjs a117204bbdf78c1457735634ccf8864ff671b820
             pin tests/veilreach-native-volume-host.test.mjs d6f1d7c3f4581c2588be7e3c97f622ee4834f24c
-            pin tests/veilreach-native-volume-art-physical-browser.mjs 3a625fb8d97f80de7175031ec4fd5983cdb814ca
+            pin tests/veilreach-native-volume-canonical-handoff-browser.mjs 0e0df2d789e50290da0f52a6162a43e0aa66d470
           } | tee artifacts/source-verification.txt
           node --check src/veilreach/native-volume-host.mjs
           node --check src/veilreach/native-volume-runtime.mjs
-          node --check tests/veilreach-native-volume-art-physical-browser.mjs
+          node --check tests/veilreach-native-volume-canonical-handoff-browser.mjs
           node --check src/veilreach/native-volume.mjs
           node --check src/veilreach/native-volume-hybrid.mjs
           pin src/veilreach/native-volume-close-baseline.mjs e974348fbd9f92d5e3ce5b459a34e81e8db74e80
@@ -64,7 +64,7 @@ jobs:
           pin src/veilreach/native-volume-material-art.mjs bae2c6b2f532a62dc5db46cf4a59254b5894ada7
           pin tests/veilreach-native-volume-material-art.test.mjs dcbef484ff76205187d0c5d5161991cfebe809ea
           echo 'Reuse R30 native 3/3, no new native source formula changes; shader compilation is checked in browser.' | tee artifacts/art-native.txt
-          echo 'Reuse 46738933614 exact rays and tight/legacy parity; creator amendment 7325784249 and checkpoint 7325821925 independently account for all 14 raw mixed differences. Reuse R18 exact hybrid geometry, R19 refocus, R20 close reanchor and R21 run 46757974754 exact refusal evidence. Reuse R22 run 46759939511 exact strict/local failures. Reuse R23 run 46762501469 exact axis and direct failures. Reuse R24 run 46763254921 exact closure failures. Reuse R25 run 46765300993 exact connected closure, full four-owner edge refusal and strict vertical/singleton capacity refusals. Reuse R26 run 46767066500 successful four-owner admission and 6836 changed pixels. Reuse R27 run 46770675090 flight, exact return and mask. Reuse R28 run 46771305924 exact zero-frame return, native9/9 and mask. Reuse R29 run 46772345484 near/far lighting restoration. R30 native3/3 reused, browser failed before publication. Correct suspected reserved GLSL identifier and preflight compile with direct errors; execute previously unreached artwork/reject/timing/depth plus canonical FourRegionWorld meshChunk handoff. No repeat historical flight/geometry suite; initial bank necessary setup. Isolated physical draw, not shared gameplay mount.' | tee artifacts/scope.txt
+          echo 'Reuse 46738933614 exact rays and tight/legacy parity; creator amendment 7325784249 and checkpoint 7325821925 independently account for all 14 raw mixed differences. Reuse R18 exact hybrid geometry, R19 refocus, R20 close reanchor and R21 run 46757974754 exact refusal evidence. Reuse R22 run 46759939511 exact strict/local failures. Reuse R23 run 46762501469 exact axis and direct failures. Reuse R24 run 46763254921 exact closure failures. Reuse R25 run 46765300993 exact connected closure, full four-owner edge refusal and strict vertical/singleton capacity refusals. Reuse R26 run 46767066500 successful four-owner admission and 6836 changed pixels. Reuse R27 run 46770675090 flight, exact return and mask. Reuse R28 run 46771305924 exact zero-frame return, native9/9 and mask. Reuse R29 run 46772345484 near/far lighting restoration. Reuse R30 native3/3 and R31 shader initialization success. Fix actual R31 wrong generator import/default profile and zero-based owner key to one-based runtime section. Check exact canonical profile and all4096 source cells; persist art/timing, physical and depth stages independently. No repeat historical flight/geometry suite; initial bank necessary setup. Isolated physical draw, not shared gameplay mount.' | tee artifacts/scope.txt
       - name: Pinned browser tools
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
@@ -76,9 +76,9 @@ jobs:
           site=$!
           trap 'kill "$site" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:4211/ >/dev/null
-          VEILREACH_SOURCE=4b6379c3589647e2ba3e7e25ad7286e954cb3ac0 VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-art-physical-browser.mjs
+          VEILREACH_SOURCE=172806dbe63446f9fae52d78b7c5cbc4d932d86b VEILREACH_EVIDENCE=artifacts/host node tests/veilreach-native-volume-canonical-handoff-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: veilreach-r31-art-physical
+          name: veilreach-r32-canonical-handoff
           path: artifacts/
