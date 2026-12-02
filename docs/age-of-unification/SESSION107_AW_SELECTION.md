@@ -1,0 +1,2 @@
+# S107 bounded frame selection
+Read-only selection on the qualified frame/reader/mesh/GPU pipeline; exact face ID to original world cell, local ordinal, face sign and depth, revision checks and fail-closed selection on invalidation. Two original site fixtures, independent overlay-column oracle, no global material IDs, live grants, terrain writes or production mount. Pending execution.
