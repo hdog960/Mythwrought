@@ -9,6 +9,7 @@ export const VEILREACH_FIXED_VOLUME_CAPACITY=Math.floor((VEILREACH_VOLUME_ATLAS_
 export const VEILREACH_FIXED_GPU_BYTES=meshBytes+indexBytes+VEILREACH_FIXED_VOLUME_CAPACITY*VEILREACH_HYBRID_OWNER_BYTES;
 const stagingLimit=2097152;
 const corners=[0,1,2,5];
+const repairGuards=bank=>[...bank.volumes,...bank.rows.filter(r=>r.nativeRepair)].map(({key,cx,cz})=>({key,cx,cz}));
 function* pack(rows,volumes,retainedBytes){
   const owners=[],keys=new Set(),volKeys=new Set(volumes.map(v=>v.key));
   if(volKeys.size!==volumes.length||volumes.length>VEILREACH_FIXED_VOLUME_CAPACITY)throw Error('invalid volume owners');
@@ -34,7 +35,7 @@ function* pack(rows,volumes,retainedBytes){
   }
   yield;
   const volume=volumes.length?packVeilreachVolumeBank(volumes):null;
-  return {owners,keys,volKeys,data,volume,guards:volumes.map(({key,cx,cz})=>({key,cx,cz})),triangleVertices:count+volumes.length*36,bytes:data.byteLength+(volume?.bytes??0)};
+  return {owners,keys,volKeys,data,volume,guards:repairGuards({rows,volumes}),triangleVertices:count+volumes.length*36,bytes:data.byteLength+(volume?.bytes??0)};
 }
 function sameSet(a,b){return a.size===b.size&&[...a].every(k=>b.has(k));}
 function ranges(owners,masked){
@@ -117,7 +118,7 @@ export function createVeilreachHybridExchange(gl){
     return commitPacked(next,options);
   }
   function commit(bank,options){
-    const denied=guard(bank.volumes,options);if(denied)return denied;
+    const denied=guard(repairGuards(bank),options);if(denied)return denied;
     if(packing||staged)return {accepted:false,reason:'preparation-busy'};
     const iter=pack(bank.rows,bank.volumes,current?.bytes??0);let result;
     do{result=iter.next();}while(!result.done);
