@@ -2855,10 +2855,16 @@
     },
     {
       "logicalKey": "roadmap-3b/barracks/snow/medium/2",
-      "canonicalId": null,
-      "status": "unreconciled",
-      "sourceBlob": null,
-      "remaining": null
+      "canonicalId": "r3:barracks:snow:medium:2",
+      "status": "occupied-protected-source",
+      "sourceBlob": "f51c3155781f97063078dfb2f8ffad3bfe1f2bbe",
+      "remaining": [
+        "recover original branch/path and effective lineage",
+        "remaining wall/fixture/portal, native/load/weather/visual/creator acceptance"
+      ],
+      "sourceQualification": "Exact historical Morainewatch original blob explicitly cited by frozen Master S14 and S15, instantiated and validated; original branch/path not recovered, same-coordinate bearing candidate executed",
+      "effectiveSourcePath": "src/building-pool/builder-2/inherited-variant2-barracks-bearing.mjs",
+      "effectiveEvidence": "docs/building-pool/builder-2/session14-morainewatch-bearing.json"
     },
     {
       "logicalKey": "roadmap-3b/barracks/enchanted-forest/small/2",
