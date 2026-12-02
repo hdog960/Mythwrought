@@ -82,3 +82,9 @@ export const veilreachV2AtlasCompositionPins = Object.freeze({
   ...atlasV8CompositionPins,
   'release-main': '9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f'
 });
+
+export const atlasV10CompositionPins = Object.freeze({
+  ...veilreachV2AtlasCompositionPins,
+  'shattered-peaks': 'e6ef54b62b1b41aae1a6f443e22633a295ca3019',
+  underworld: '64af010997bd71fa48702890944b24b088483fa7'
+});

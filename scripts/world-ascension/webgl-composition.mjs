@@ -111,6 +111,11 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
 ` + stream)
       .replace(plan, plan.replace(heightPlan, `cappedCave?limitCompositionDepthWindow(player,legacy):${heightPlan}`));
   }
+  if (features?.entranceOpenings?.length) {
+    const shaft = 'surfaceOpeningNearby(world,player.x,player.z)';
+    assert.equal(injected.split(shaft).length, 2, 'Expected one shallow section selection hook');
+    injected = injected.replace(shaft, `(${shaft}||world.base?.surfaceEntranceNearby?.(player.x,player.z))`);
+  }
   if (sceneryTarget) {
     const id = "const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';";
     const layout = 'const layout=streamed?planEnvironmentalScenery(world.base,cx,cz,{occupied:placed,caveSection}):nonblockStage.layout;';

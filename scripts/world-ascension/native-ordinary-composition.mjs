@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { atlasCompositionPins, atlasV6CompositionPins, atlasV8CompositionPins, currentCompositionPins, expandedAtlasCompositionPins, expandedCompositionPins, newLandmarkCompositionPins, physicsCompositionPins, regionalCompositionPins,
-  rosterAtlasCompositionPins, veilreachV2AtlasCompositionPins }
+  atlasV10CompositionPins, rosterAtlasCompositionPins, veilreachV2AtlasCompositionPins }
   from './composition-pins.mjs';
 import { openCompositionReader, openCompositionSurfaces } from './composition-reader.mjs';
 import { findCompositionCamera, qualifyCompositionWebGL } from './webgl-composition.mjs';
@@ -26,7 +26,7 @@ const caveEditReplay = process.argv.includes('--cave-edit-replay');
 const strictCaveResidency = process.argv.includes('--strict-cave-residency');
 const caveTransitReplay = process.argv.includes('--cave-transit-replay');
 const regionalLandmarks = process.argv.includes('--regional-landmarks');
-const atlasVersion = [8, 6].find(version => process.argv.includes('--atlas-v' + version)) ?? 0;
+const atlasVersion = [10, 8, 6].find(version => process.argv.includes('--atlas-v' + version)) ?? 0;
 const veilreachV2 = process.argv.includes('--veilreach-v2');
 const landmarkAtlas = Boolean(atlasVersion) || process.argv.includes('--landmark-atlas-replay');
 const expandedAtlas = Boolean(atlasVersion) || process.argv.includes('--expanded-atlas');
@@ -45,8 +45,10 @@ assert.ok(!landmarkAtlas || physicsRelease && !regionalLandmarks && (!installedC
   'The signed atlas replay uses released Physics and separate landmark fixtures. Use --expanded-atlas for installed replay');
 assert.ok(!frostboundRoster || landmarkAtlas, 'The Frostbound roster replay uses the signed landmark atlas');
 assert.ok(!newLandmarks || expandedAtlas, 'Use --expanded-atlas with the newest landmarks');
-assert.ok(!veilreachV2 || atlasVersion === 8, 'Use --atlas-v8 for the Veilreach V2 comparison');
-const pins = veilreachV2 ? veilreachV2AtlasCompositionPins : atlasVersion === 8 ? atlasV8CompositionPins : atlasVersion === 6 ? atlasV6CompositionPins :
+assert.ok(!veilreachV2 || [8, 10].includes(atlasVersion), 'Use --atlas-v8 or --atlas-v10 for Veilreach V2');
+assert.ok(atlasVersion !== 10 || veilreachV2, 'Atlas v10 requires --veilreach-v2');
+const pins = atlasVersion === 10 ? atlasV10CompositionPins : veilreachV2 ? veilreachV2AtlasCompositionPins :
+  atlasVersion === 8 ? atlasV8CompositionPins : atlasVersion === 6 ? atlasV6CompositionPins :
   newLandmarks ? newLandmarkCompositionPins : expandedAtlas ? expandedAtlasCompositionPins :
   frostboundRoster ? rosterAtlasCompositionPins : landmarkAtlas ? atlasCompositionPins :
   regionalLandmarks ? regionalCompositionPins : physicsRelease ? physicsCompositionPins :
@@ -120,7 +122,8 @@ async function openOrdinaryWorld(seed) {
     legacyCeiling: H.LEGACY_GENERATION_MAX_Y, air: BLOCK.AIR };
   if (latestContent) {
     const content = landmarkAtlas ? await prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
-      { frostboundRoster, expandedAtlas, newLandmarks, atlasVersion }) : await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
+      { frostboundRoster, expandedAtlas, newLandmarks, atlasVersion, sourceId: pins['release-main'] }) :
+      await prepareCurrentFeatures(load, readerOptions, caveSource, originalProtected, V, H, regionalLandmarks);
     if (surfaceApproachVistas) content.features.surfaceApproachVistas = true;
     if (physicsRelease) content.features.physicsRelease = true;
     if (strictCaveResidency) content.features.strictCaveResidency = true;

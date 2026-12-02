@@ -15,6 +15,8 @@ const templeTerritories = new Map([[-743, [13, 9]], [10301, [12, 10]]]);
 const crownTerritory = [-5, -2];
 const sanctuaryTerritory = [-4, -1];
 const dragonspineTerritory = [-6, -2];
+const colossusTerritories = new Map([[-743, [6, -9]], [10301, [4, 5]]]);
+const worldscarTerritory = [8, -10];
 const landformTerritories = new Map([
   [-743, [['Sandstone Arch', 'sandstoneArch', [13, 8]], ['Fallen Stone Giant', 'fallenStoneGiant', [11, 6]]]],
   [10301, [['Sandstone Arch', 'sandstoneArch', [11, 12]], ['Fallen Stone Giant', 'fallenStoneGiant', [19, 14]]]]
@@ -48,7 +50,7 @@ function changedCells(plan, source) {
 }
 
 export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSource, originalProtected, V, H,
-  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false, atlasVersion = 0 } = {}) {
+  { frostboundRoster = false, expandedAtlas = false, newLandmarks = false, atlasVersion = 0, sourceId } = {}) {
   const [desert, frost, forest, peaks, caves] = await Promise.all([
     load('forgotten-sands', 'manual-biomes/forgotten-sands-discovery-distribution.mjs'),
     load('frostbound', 'frostbound/s9-landmark-tiles.mjs'),
@@ -76,7 +78,7 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     const point = key.split(',').map(Number);
     assert.equal(current.get(...point), caveSource.get(...point), key);
   }
-  const { cuts } = portal, { fixture: baseline } = openCompositionReader({ ...readerOptions, cuts });
+  const cuts = new Set(portal.cuts), { fixture: baseline } = openCompositionReader({ ...readerOptions, cuts });
   const { plan: sentinel } = sands, { formation: ice } = winter, { discovery: stair } = mountain;
   const shapes = [sentinel, ice, stair];
   let duneCells;
@@ -147,7 +149,38 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     extraCounts.stoneVault = chamberCells.length;
     extraCounts.dragonspineRidge = ridge.discovery.cells.length;
   }
+  let colossus;
+  if (atlasVersion >= 10) {
+    const tile = colossusTerritories.get(current.seed), source = sources.mountain.candidate;
+    const result = surveyTerritory(source, tile, peaks.surveyShatteredPeaksDiscoveryTile, { version: 9 });
+    assert.equal(result.family, 'The Sleeping Colossus');
+    colossus = result.discovery;
+    shapes.push(colossus);
+    extraPlacements.push({ name: colossus.name, point: colossus.origin, tile, probes: result.probes });
+    extraRoutes.push([colossus.name, groundStations(colossus.route)]);
+    extraCounts.sleepingColossus = colossus.cells.length;
+    if (current.seed === -743) {
+      const rift = surveyTerritory(source, worldscarTerritory, peaks.surveyShatteredPeaksDiscoveryTile, { version: 10 });
+      assert.equal(rift.family, 'The Worldscar');
+      const plan = rift.discovery, cells = changedCells(plan, source);
+      shapes.push({ ...plan, cells, backing: plan.rim });
+      extraPlacements.push({ name: plan.name, point: plan.origin, tile: worldscarTerritory, probes: rift.probes });
+      extraRoutes.push([plan.name, groundStations(plan.route)]);
+      extraCounts.worldscar = cells.length;
+    }
+  }
   const geometry = compositionFeatureCells(shapes, baseline, current, V, H);
+  let entrance;
+  if (atlasVersion >= 10) {
+    entrance = await prepareOrdinaryEntrance(load, readerOptions, originalProtected, V, cuts, geometry, sourceId);
+    const { x, y, z } = entrance.proposal.mouth;
+    const name = 'Natural Underworld entrance';
+    extraCounts.surfaceEntranceCuts = entrance.cuts.size;
+    extraCounts.surfaceEntranceStations = entrance.route.length;
+    extraPlacements.push({ name, point: [x, y, z], region: [entrance.proposal.rx, entrance.proposal.rz],
+      biome: entrance.proposal.biome, probes: entrance.probes });
+    extraRoutes.push([name, entrance.route]);
+  }
   const walk = forest.inspectWildsLandmarkWalk(sources.enchanted.candidate, circle, { centered: true });
   assert.ok(walk);
   const from = [Math.floor(walk.from.x), walk.from.feet, Math.floor(walk.from.z)];
@@ -166,13 +199,15 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
     cuts, targets,
     features: { ordinary: true, current: true, landmarkAtlas: true, strictCaveResidency: true,
       ...(frostboundRoster ? { frostboundRoster: true } : {}), ...(expandedAtlas ? { expandedAtlas: true } : {}),
-      ...(newLandmarks ? { newLandmarks: true } : {}), ...(atlasVersion ? { atlasVersion } : {}), cutCount: cuts.size, ...geometry },
+      ...(newLandmarks ? { newLandmarks: true } : {}), ...(atlasVersion ? { atlasVersion } : {}),
+      ...(entrance ? { entranceOpenings: [...entrance.openings] } : {}), cutCount: cuts.size, ...geometry },
     counts: { twinMaw: sentinel.cells.length, frost: ice.cells.length, runestoneCircle: circle.cells.length,
       [expandedAtlas ? 'echoingHall' : 'brokenStair']: stair.cells.length, chamberSourceCells: sourceCells.size,
       ...(expandedAtlas ? { duneCells } : {}), ...extraCounts },
     routes: [portal.route],
-    surfaceShapes: newLandmarks ? extraGameplayShapes : [sentinel, ice, circle, stair],
-    gameplayCameras: newLandmarks ? extraGameplayCameras : targets.slice(0, 4).map(([, , camera]) => camera),
+    surfaceShapes: colossus ? [sentinel, ice, circle, colossus] : newLandmarks ? extraGameplayShapes : [sentinel, ice, circle, stair],
+    gameplayCameras: colossus ? [...targets.slice(0, 3).map(([, , camera]) => camera), colossus.route[4]] :
+      newLandmarks ? extraGameplayCameras : targets.slice(0, 4).map(([, , camera]) => camera),
     chamber: { name: 'Cross-region gallery', cuts, routes: [portal.route] },
     regionalRoutes: [['Twin-Maw Sentinel first passage', groundStations(sentinel.routes[0])],
       ['Twin-Maw Sentinel second passage', groundStations(sentinel.routes[1])], [ice.name, groundStations(ice.route)],
@@ -186,4 +221,32 @@ export async function prepareLandmarkAtlasFeatures(load, readerOptions, caveSour
       { name: 'Cross-region gallery', point: [x, feet, z], cells: cuts.size }
     ]
   };
+}
+
+async function prepareOrdinaryEntrance(load, readerOptions, originalProtected, V, cuts, geometry, sourceId) {
+  const { surveyUnderworldEntrance } = await load('underworld', 'living-underworld/ordinary-surface-entrance.mjs');
+  const { stepPlayer } = await load('release-main', 'physics.mjs');
+  const { current, v6BiomeAt } = readerOptions;
+  const { fixture } = openCompositionReader({ ...readerOptions, cuts, features: geometry });
+  const authoredLandmarks = new Set(geometry.cells.map(([key]) => key));
+  const source = {
+    naturalAt: (...point) => fixture.get(...point),
+    authoredAt: (...point) => current.environmentCaves.get(...point),
+    editedAt: (...point) => current.edits.has(V.worldKey(...point)),
+    protectedAt: (...point) => originalProtected(...point) || authoredLandmarks.has(V.worldKey(...point))
+  };
+  const options = { source, sourceId, biomeAt: (x, z, seed) => v6BiomeAt(x, z, seed)?.name ?? 'plains',
+    controller: { collides: V.collides, stepPlayer }, getPack2State: (...point) => fixture.environmentWaterState(...point) };
+  let cursor = null, result, probes = 0;
+  do {
+    result = surveyUnderworldEntrance(current.seed, 0, 0, { ...options, cursor, limit: 8 });
+    probes += result.probes;
+    cursor = result.cursor;
+  } while (cursor);
+  assert.equal(result.state, 'admitted', `Signed atlas seed ${current.seed} needs a source-safe entrance`);
+  for (const key of result.plan.cuts) {
+    assert.ok(!cuts.has(key));
+    cuts.add(key);
+  }
+  return { ...result.plan, probes };
 }

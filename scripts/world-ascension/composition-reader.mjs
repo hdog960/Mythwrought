@@ -26,6 +26,7 @@ export function openCompositionReader({
 }) {
   const conflicts = new Set();
   const featureCells = new Map(features?.cells ?? []), featureOwners = new Set(features?.upperOwners ?? []);
+  const entranceOpenings = new Set(features?.entranceOpenings ?? []);
   // The owning biome depends only on this world's seed and column. Keep the
   // lookup bounded independently of world travel, and still read each voxel.
   const columns = new Map(), maxColumns = 4096;
@@ -41,7 +42,8 @@ export function openCompositionReader({
     const value = current.get(x, y, z), key = worldKey(x, y, z);
     if (current.edits.has(key)) return value;
     if (featureCells.has(key)) return featureCells.get(key);
-    if (y < 0) return cuts.has(key) ? air : value;
+    if ((y < 0 || entranceOpenings.size && y <= legacyCeiling) && cuts.has(key)) return air;
+    if (y < 0) return value;
     if (y > legacyCeiling && value !== air) return value;
     if (current.environmentCaves.get(x, y, z) !== undefined) return value;
     const source = surfaceAt(x, z);
@@ -66,6 +68,9 @@ export function openCompositionReader({
       surfaceApproachUpperOccupied: { value: key => featureOwners.has(key) }
     } : {}),
     ...(features?.strictCaveResidency ? { strictCaveResidency: { value: true } } : {}),
+    ...(entranceOpenings.size ? { surfaceEntranceNearby: { value(x, z) {
+      return hasEntranceOpening(entranceOpenings, x, z);
+    } } } : {}),
     upperNaturalRevision: { value: current.upperNaturalRevision },
     upperSourceProfile: { value: current.upperSourceProfile },
     upperSupportedCells: { value: (...point) => current.upperSupportedCells(...point) },
@@ -83,4 +88,12 @@ export function openCompositionReader({
     save: { value() { throw Error('World Ascension source fixture has no durable world profile'); } }
   });
   return { fixture, conflicts };
+}
+
+function hasEntranceOpening(openings, x, z) {
+  const floorX = Math.floor(x), floorZ = Math.floor(z);
+  for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) {
+    if (openings.has(`${floorX + dx},${floorZ + dz}`)) return true;
+  }
+  return false;
 }
