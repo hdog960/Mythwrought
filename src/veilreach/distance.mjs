@@ -1299,11 +1299,12 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
     const visible=upward&&typeof view.selectPriority==='function'?new Set(view.selectPriority([...bundles.values()].flat(),view.masked)):new Set();
     const vertexLimit=Math.min(upward?Math.max(count,maxVertices-768):maxVertices,initialCount+(middle?6144:localCoverageVertices));
     if(upward)stats.middleUndersideRequested=(stats.middleUndersideRequested??0)+1;
+    const refuse=reason=>{if(upward){const r=stats.middleUndersideRefusals??={};r[reason]=(r[reason]??0)+1;}};
     attempts=0;
     let candidates=nearCandidates;
     if(middle){
       candidates=[];
-      if(!Number.isFinite(feet)||count>=vertexLimit-6)continue;
+      if(!Number.isFinite(feet)||count>=vertexLimit-6){refuse('initial-capacity');continue;}
       for(const [key,cfg] of configs){
         if(cfg.step<=2||!bundles.has(key)||edits.has(key))continue;
         const {cx,cz}=cfg;
@@ -1320,9 +1321,10 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         if(distance>128)continue;
         const quality=(upward?veilreachTileBottomFidelity:veilreachTileTopFidelity)(terrain,cx,cz,previous);
         const seen=upward&&previous.some(r=>visible.has(r.key));
-        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality,seen});
+        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality,seen});else refuse('no-bottom-error');
         yield;
       }
+      if(upward)stats.middleUndersideCandidates=candidates.length;
       candidates.sort((a,b)=>Number(b.seen)-Number(a.seen)||b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
     }
     for(const {key,target} of candidates){
@@ -1351,29 +1353,29 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
           stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache});
         yield;
         const keys=new Set(next.map(row=>row.key));
-        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key))||upward&&keys.size!==previous.length)continue;
-        if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
-        if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
+        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key))||upward&&keys.size!==previous.length){refuse('owner-set');continue;}
+        if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz))){refuse('edge');continue;}
+        if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next))){refuse('root');continue;}
         const total=count-oldCount+meshVertexCount(next);
-        if(total>vertexLimit||middle&&!upward&&total<=count)continue;
+        if(total>vertexLimit||middle&&!upward&&total<=count){refuse('capacity');continue;}
         if(middle){
           const measure=upward?veilreachTileBottomFidelity:veilreachTileTopFidelity;
           const before=measure(terrain,cfg.cx,cfg.cz,previous);
           const after=measure(terrain,cfg.cx,cfg.cz,next);
           if(upward){
             const t0=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous),t1=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
-            if(!noFidelityRegression(t0,t1)||t1.error>t0.error||after.error>before.error)continue;
+            if(!noFidelityRegression(t0,t1)||t1.error>t0.error||after.error>before.error){refuse('top-or-bottom');continue;}
             let safe=true;
             for(const row of previous){
               const a=veilreachCliffFidelity(terrain,row),b=veilreachCliffFidelity(terrain,next.find(r=>r.key===row.key));
               if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate||b.error>a.error){safe=false;break;}
               yield;
             }
-            if(!safe)continue;
+            if(!safe){refuse('cliff');continue;}
           }
           // Do not trade away coverage or introduce more large deviations.
           if(after.score>=before.score||after.missing>before.missing||
-            after.phantom>before.phantom||after.severe>before.severe)continue;
+            after.phantom>before.phantom||after.severe>before.severe){refuse('bottom-score');continue;}
           stats.middleErrorReduction=(stats.middleErrorReduction??0)+before.score-after.score;
           stats.middleAccepted=(stats.middleAccepted??0)+1;
           stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
