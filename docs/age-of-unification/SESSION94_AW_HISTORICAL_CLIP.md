@@ -1,0 +1,2 @@
+# S94 historical full clipping and depth separation
+Exact predecessor 8cb52333396caad90615908ba56df13e818e2bf2. Fixed S93 complete homogeneous clipping policy applied to original eight angled residual-producing triangles, all four historical witnesses. Full isolated masks and actual homogeneous replay depth differences measured independently; no numerical acceptance relaxation or production shader edits. Pending execution.
