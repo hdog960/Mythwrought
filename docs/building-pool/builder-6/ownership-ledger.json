@@ -115,10 +115,15 @@
       "biome": "desert",
       "size": "small",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:house:desert:small:002",
+      "title": "Windshade Terrace Dwelling",
+      "status": "protected-historical",
+      "openWork": "S13 exact source declaration; effective geometry and physical qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-originals.mjs",
+        "blob": "d54ac32eed40971bf7b18e7c4433c2207fb397be"
+      }
     },
     {
       "lane": "roadmap-1a",
@@ -255,10 +260,15 @@
       "biome": "snow",
       "size": "medium",
       "variant": 4,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:house:snow:medium:004",
+      "title": "Frostpine Cross-Hall Residence",
+      "status": "protected-historical",
+      "openWork": "S13 exact source declaration; effective geometry and physical qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-originals.mjs",
+        "blob": "d54ac32eed40971bf7b18e7c4433c2207fb397be"
+      }
     },
     {
       "lane": "roadmap-1a",
@@ -579,10 +589,15 @@
       "biome": "snow",
       "size": "small",
       "variant": 1,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:inn:snow:small:001",
+      "title": "Frostgate Hearth Lodge",
+      "status": "protected-historical",
+      "openWork": "S13 exact source declaration; effective geometry and physical qualification pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-originals.mjs",
+        "blob": "d54ac32eed40971bf7b18e7c4433c2207fb397be"
+      }
     },
     {
       "lane": "roadmap-1a",
@@ -6540,10 +6555,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "54f99ece08d36fadd47501091282a67874958cc3",
+  "lastReconciled": "c8ad767d0586a6e5e40e8699439316c8c925bc3b",
   "statusCounts": {
-    "protected-historical": 223,
-    "unreconciled": 66,
+    "protected-historical": 226,
+    "unreconciled": 63,
     "provisional": 88,
     "protected-reservation": 7
   }
