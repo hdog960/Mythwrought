@@ -1,0 +1,60 @@
+{
+  "session": 13,
+  "base": "0de392f83daf13a509b97269b0f24c626127c38e",
+  "pins": {
+    "src/building-pool/builder-1/session10-services.mjs": "cc11ed9cc160ac44d781c4fcfb8f49d1f3b3dea9",
+    "src/building-pool/builder-1/session11-sunspire-upper.mjs": "73d2d81019a7a0847afbc913ad43cd5bc83a0e9e",
+    "src/building-pool/builder-1/session12-sunspire-guards.mjs": "44b4bf76c2d41cc20f244736bcc5ab8bdf4819c2",
+    "src/building-pool/builder-1/session12-sunspire-bearing.mjs": "a077f9542bf8f382791b934cced36387b010a9c3",
+    "src/building-pool/builder-1/session13-sunspire-low-guards.mjs": "bd7a31ed5776e200295c3e681b24646aada16833",
+    "src/building-pool/builder-1/session13-services.mjs": "daccb693610cb71e6d14190b16143bccb023887a",
+    "src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46"
+  },
+  "cells": 5572,
+  "schema": true,
+  "allocation": true,
+  "rows": [
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "historical": "r1:lighthouse:temperate:large:003",
+      "version": "B1-S13-original",
+      "source": "daccb693610cb71e6d14190b16143bccb023887a",
+      "cells": 9952,
+      "floor": 0.3767244428723028,
+      "volume": 0.2863771958899569,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "historical": "r1:lighthouse:mountain:large:003",
+      "version": "B1-S13-original",
+      "source": "daccb693610cb71e6d14190b16143bccb023887a",
+      "cells": 9061,
+      "floor": 0.3942307692307692,
+      "volume": 0.2909572121746802,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "historical": "r1:lighthouse:temperate:medium:003",
+      "version": "B8-S13-original",
+      "source": "e2485bb209080fa61bbc33aeebe36e5b632a8a11",
+      "cells": 5169,
+      "floor": 0.46718972895863053,
+      "volume": 0.21904437634774712,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:desert:medium:003",
+      "historical": "r1:lighthouse:desert:small:003",
+      "version": "B8-S13-original",
+      "source": "e2485bb209080fa61bbc33aeebe36e5b632a8a11",
+      "cells": 2447,
+      "floor": 0.19971469329529243,
+      "volume": 0.1265805001404889,
+      "passed": true
+    }
+  ],
+  "threshold": 0.85,
+  "scope": "Actual S13 guarded candidate vs four latest B1 and B8 raw lighthouse sources; no exhaustive current effective or native acceptance."
+}
