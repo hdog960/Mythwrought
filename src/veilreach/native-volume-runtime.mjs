@@ -30,7 +30,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     function* prepare(){
       const bank=yield* prepareVeilreachHybridBank(terrain,rows,r.focus,{masked:new Set(readMasked()),
         protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false,priorityOwners:r.priorityOwners,allowMeshOnly:true});
-      const detail={ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,meshPromoted:bank.stats.meshPromoted,meshPromotionVertices:bank.stats.meshPromotionVertices,bytes:bank.bytes,
+      const detail={ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,meshPromoted:bank.stats.meshPromoted,meshPromotionVertices:bank.stats.meshPromotionVertices,connectedReserveRefusals:bank.stats.connectedReserveRefusals,bytes:bank.bytes,
         ordinaryAttempts:bank.stats.ordinaryAttempts,visibleAttempts:bank.stats.visibleAttempts,attempts:bank.stats.attempts,underside:bank.stats.underside,priorityOutcomes:bank.priorityOutcomes};
       if(!bank.volumes.length&&!bank.stats.meshOnlyAccepted)return {ticket:null,...detail};
       const ticket=yield* exchange.prepare(bank);
@@ -75,7 +75,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     try{
       const result=exchange.commitPrepared(r.ticket,options(r));
       if(lastAttempt)lastAttempt={...lastAttempt,outcome:result.accepted?'published':result.reason};
-      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,meshPromoted:r.meshPromoted,meshPromotionVertices:r.meshPromotionVertices,ordinaryAttempts:r.ordinaryAttempts,visibleAttempts:r.visibleAttempts,attempts:r.attempts,underside:r.underside,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
+      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,meshPromoted:r.meshPromoted,meshPromotionVertices:r.meshPromotionVertices,connectedReserveRefusals:r.connectedReserveRefusals,ordinaryAttempts:r.ordinaryAttempts,visibleAttempts:r.visibleAttempts,attempts:r.attempts,underside:r.underside,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
       else stats.refused++;
       return result;
     }finally{exchange.discardPrepared(r.ticket);stats.commitMs+=clock()-t;}
