@@ -1,4 +1,4 @@
-// R42 targeted shader equivalence: exact historical R41 module supplied by CI.
+// R48 targeted shader equivalence: exact historical R47 module supplied by CI.
 // One GPU bank at a time, unchanged packed bytes, actual generated terrain.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -14,7 +14,7 @@ try{
   await page.setContent('<canvas id="probe" width="128" height="96"></canvas>');
   const report=await page.evaluate(async()=>{
     const N=await import('/src/veilreach/native-volume.mjs');
-    const R=await import('/src/veilreach/native-volume-r41-reference.mjs');
+    const R=await import('/src/veilreach/native-volume-r47-reference.mjs');
     const G=await import('/src/veilreach/generation.mjs');
     const D=await import('/src/veilreach/distance.mjs');
     const H=await import('/src/veilreach/native-volume-hybrid.mjs');
@@ -85,7 +85,7 @@ try{
     gl.deleteProgram(plane);
     return {comparisons,changed,nonempty,occlusionChanged,reports,error:gl.getError()};
   });
-  await writeFile(join(out,'report.json'),JSON.stringify({reference:'ad9a78c7f59fd56a4e2af363607f575b1f1d5b6d',candidate:process.env.VEILREACH_SOURCE,errors,...report},null,2));
+  await writeFile(join(out,'report.json'),JSON.stringify({reference:'55bf4c60f8b0103bbc89cdcdd1a459580272b9a6',candidate:process.env.VEILREACH_SOURCE,errors,...report},null,2));
   console.log(JSON.stringify(report));
   assert.equal(report.comparisons,589824);assert.equal(report.changed,0);assert.ok(report.nonempty>0&&report.occlusionChanged>0);assert.equal(report.error,0);assert.deepEqual(errors,[]);
 }finally{await browser.close();}
