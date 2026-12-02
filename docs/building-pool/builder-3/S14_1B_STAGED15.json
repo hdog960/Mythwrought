@@ -1,0 +1,328 @@
+{
+  "scope": "All fifteen staged B1 source modules, exact exported ID roster and actual owned spec build only; no inferred vacancies",
+  "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "priorClassified": 249,
+  "classified": 254,
+  "rows": [
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 172,
+      "owner": 3,
+      "canonicalId": "r1:greenhouse:mountain:large:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "cells": 5144,
+      "portals": 6,
+      "walk": 1293
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 190,
+      "owner": 3,
+      "canonicalId": "r1:lighthouse:temperate:large:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "sourceBlob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "cells": 4744,
+      "portals": 6,
+      "walk": 1315
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 164,
+      "owner": 3,
+      "canonicalId": "r1:greenhouse:snow:small:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "cells": 3770,
+      "portals": 5,
+      "walk": 1125
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "greenhouse",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 162,
+      "owner": 3,
+      "canonicalId": "r1:greenhouse:desert:medium:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "cells": 4648,
+      "portals": 6,
+      "walk": 1220
+    },
+    {
+      "lane": "roadmap-1b",
+      "category": "lighthouse",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 192,
+      "owner": 3,
+      "canonicalId": "r1:lighthouse:desert:medium:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "sourceBlob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "cells": 15082,
+      "portals": 11,
+      "walk": 4517
+    }
+  ],
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-b/wave1-community-b1.mjs",
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "ids": [
+        "r1:farm-barn:desert:large:004",
+        "r1:greenhouse:snow:medium:004",
+        "r1:harbor-office:enchanted-forest:large:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave2-community-b1.mjs",
+      "blob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "ids": [
+        "r1:lighthouse:desert:large:004",
+        "r1:fishing-lodge:snow:large:004",
+        "r1:bathhouse:enchanted-forest:large:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave3-community-b1.mjs",
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "ids": [
+        "r1:greenhouse:mountain:large:004",
+        "r1:harbor-office:snow:medium:004",
+        "r1:farm-barn:enchanted-forest:medium:004",
+        "r1:lighthouse:temperate:large:004"
+      ],
+      "owned": [
+        {
+          "id": "r1:greenhouse:mountain:large:004",
+          "cells": 5144
+        },
+        {
+          "id": "r1:lighthouse:temperate:large:004",
+          "cells": 4744
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave4-community-b1.mjs",
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "ids": [
+        "r1:bathhouse:mountain:small:004",
+        "r1:greenhouse:temperate:medium:004",
+        "r1:fishing-lodge:desert:small:004",
+        "r1:lighthouse:snow:medium:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave5-community-b1.mjs",
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "ids": [
+        "r1:bathhouse:desert:medium:004",
+        "r1:greenhouse:snow:small:004",
+        "r1:fishing-lodge:mountain:large:004",
+        "r1:harbor-office:temperate:large:004"
+      ],
+      "owned": [
+        {
+          "id": "r1:greenhouse:snow:small:004",
+          "cells": 3770
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave6-community-b1.mjs",
+      "blob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "ids": [
+        "r1:stable:snow:large:005",
+        "r1:greenhouse:desert:medium:004",
+        "r1:bathhouse:temperate:large:004",
+        "r1:fishing-lodge:enchanted-forest:medium:004"
+      ],
+      "owned": [
+        {
+          "id": "r1:greenhouse:desert:medium:004",
+          "cells": 4648
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave7-community-b1.mjs",
+      "blob": "b85c334989043f6f6cc9f81259773eee525c2e07",
+      "ids": [
+        "r1:farm-barn:snow:large:004",
+        "r1:stable:enchanted-forest:large:005",
+        "r1:harbor-office:mountain:small:004",
+        "r1:lighthouse:enchanted-forest:small:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave8-community-b1.mjs",
+      "blob": "7789686160ed18e187f16831fb77469361d0869c",
+      "ids": [
+        "r1:greenhouse:desert:large:004",
+        "r1:bathhouse:snow:large:004",
+        "r1:fishing-lodge:mountain:medium:004",
+        "r1:harbor-office:enchanted-forest:medium:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave9-community-b1.mjs",
+      "blob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+      "ids": [
+        "r1:farm-barn:mountain:medium:004",
+        "r1:stable:desert:medium:005",
+        "r1:lighthouse:mountain:small:004",
+        "r1:bathhouse:enchanted-forest:small:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave10-community-b1.mjs",
+      "blob": "e9757fbb44c063089c70782a5d01687d5442e489",
+      "ids": [
+        "r1:farm-barn:snow:medium:004",
+        "r1:stable:mountain:small:005",
+        "r1:greenhouse:enchanted-forest:small:004",
+        "r1:fishing-lodge:temperate:large:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave11-community-b1.mjs",
+      "blob": "7fd3168479e8231422343c1107c31bb217b82a50",
+      "ids": [
+        "r1:lighthouse:mountain:medium:004",
+        "r1:farm-barn:desert:small:004",
+        "r1:fishing-lodge:snow:small:004",
+        "r1:greenhouse:enchanted-forest:large:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave12-community-b1.mjs",
+      "blob": "fd20a303880296e6ac4c1489a92a415fd031290c",
+      "ids": [
+        "r1:harbor-office:desert:small:004",
+        "r1:bathhouse:temperate:medium:004",
+        "r1:stable:mountain:large:005",
+        "r1:greenhouse:mountain:small:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave13-community-b1.mjs",
+      "blob": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+      "ids": [
+        "r1:harbor-office:mountain:medium:004",
+        "r1:bathhouse:desert:large:004",
+        "r1:stable:enchanted-forest:medium:003",
+        "r1:fishing-lodge:temperate:small:004"
+      ],
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave14-community-b1.mjs",
+      "blob": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+      "ids": [
+        "r1:greenhouse:enchanted-forest:medium:004",
+        "r1:farm-barn:mountain:small:004",
+        "r1:lighthouse:desert:medium:004",
+        "r1:bathhouse:mountain:large:004"
+      ],
+      "owned": [
+        {
+          "id": "r1:lighthouse:desert:medium:004",
+          "cells": 15082
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-b/wave15-community-b1.mjs",
+      "blob": "60da76f1f2cfb2b389370dccc709d2cac537efaf",
+      "ids": [
+        "r1:greenhouse:desert:small:004",
+        "r1:bathhouse:snow:medium:004",
+        "r1:lighthouse:temperate:medium:004",
+        "r1:farm-barn:enchanted-forest:large:004"
+      ],
+      "owned": []
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-1b/legacy-stable-schema.mjs": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "src/building-pool/roadmap-b/wave1-community-b1.mjs": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+    "src/building-pool/roadmap-1b/m2-community-structures.mjs": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "src/building-pool/roadmap-1b/schema.mjs": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "src/building-pool/roadmap-b/wave2-community-b1.mjs": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+    "src/building-pool/roadmap-b/wave3-community-b1.mjs": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+    "src/building-pool/roadmap-b/wave4-community-b1.mjs": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+    "src/building-pool/roadmap-b/wave5-community-b1.mjs": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+    "src/building-pool/roadmap-b/wave6-community-b1.mjs": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+    "src/building-pool/roadmap-b/wave7-community-b1.mjs": "b85c334989043f6f6cc9f81259773eee525c2e07",
+    "src/building-pool/roadmap-b/wave8-community-b1.mjs": "7789686160ed18e187f16831fb77469361d0869c",
+    "src/building-pool/roadmap-b/wave9-community-b1.mjs": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a",
+    "src/building-pool/roadmap-b/wave10-community-b1.mjs": "e9757fbb44c063089c70782a5d01687d5442e489",
+    "src/building-pool/roadmap-b/wave11-community-b1.mjs": "7fd3168479e8231422343c1107c31bb217b82a50",
+    "src/building-pool/roadmap-b/wave12-community-b1.mjs": "fd20a303880296e6ac4c1489a92a415fd031290c",
+    "src/building-pool/roadmap-b/wave13-community-b1.mjs": "d420b6feeb368f5ad4bfb47d7f70dc7232cd69e5",
+    "src/building-pool/roadmap-b/wave14-community-b1.mjs": "15f93bd867ac26d7c0d7129344f476a44a76ce9d",
+    "src/building-pool/roadmap-b/wave15-community-b1.mjs": "60da76f1f2cfb2b389370dccc709d2cac537efaf"
+  },
+  "errors": []
+}
