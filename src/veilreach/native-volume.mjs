@@ -319,6 +319,7 @@ void main(){
   vec3 d=normalize(forward+right*(ndc.x/dot(right,right))+up*(ndc.y/dot(up,up)));
   // Optional conservative occupied-box rejection. Do not alter the
   // original traversal, entry face, t, or tie logic for surviving rays.
+  float occupiedExit=1e20;
   if(uProduction==1&&uFastReject==1){
     float a=-1e20,b=1e20;
     for(int i=0;i<3;i++){
@@ -327,6 +328,9 @@ void main(){
       float q=(lo-o[i])/d[i],r=(hi-o[i])/d[i];a=max(a,min(q,r));b=min(b,max(q,r));
     }
     if(b<max(0.,a))discard;
+    // Once past the padded occupied box no subsequent cell can be solid.
+    // Do not skip entry cells or modify any DDA crossing/tie decisions.
+    occupiedExit=b;
   }
   float enter=-1e20,leave=1e20;int axis=0;
   for(int i=0;i<3;i++){
@@ -351,9 +355,14 @@ void main(){
     nextT[i]=(float(c[i])+float(d[i]>0.)-o[i])/d[i];
   }
   bool priorSolid=false;
+  int cachedPair=-1;uint cachedWord=0u;
   for(int k=0;k<49;k++){
-    if(any(lessThan(c,ivec3(0)))||any(greaterThanEqual(c,ivec3(16)))||t>=leave)discard;
-    uint slot=cellAt(c);
+    if(any(lessThan(c,ivec3(0)))||any(greaterThanEqual(c,ivec3(16)))||t>=leave||t>occupiedExit)discard;
+    // The two adjacent Y slots share a byte. Reuse only the identical
+    // packed address within this immutable layer; all other cells fetch.
+    int cellIndex=(c.x*16+c.z)*16+c.y,pair=cellIndex/2;
+    if(pair!=cachedPair){cachedWord=texelFetch(uCells,ivec3(pair%16,pair/16,vLayer),0).r;cachedPair=pair;}
+    uint slot=(cachedWord>>uint((cellIndex%2)*4))&15u;
     int plane=c[axis]+int(stepDir[axis]<0),top=axis==1?vPatchTop:15;
     if(slot!=0u&&(vPatchTop==0||(!priorSolid&&t>0.&&plane>1&&plane<top&&!retainedFace(c,axis,stepDir[axis]<0)))){
       vec3 p=uEye+d*t;
