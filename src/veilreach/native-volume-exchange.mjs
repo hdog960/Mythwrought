@@ -4,6 +4,8 @@
 import {createVeilreachVolumeGpu,packVeilreachVolumeBank,VEILREACH_HYBRID_OWNER_BYTES,
   VEILREACH_VOLUME_ATLAS_BYTES,VEILREACH_VOLUME_TRIANGLE_VERTICES} from './native-volume.mjs';
 
+import {veilreachSideFrustum,veilreachOutsideSideFrustum} from './native-volume-frustum.mjs';
+
 const maxFaces=VEILREACH_VOLUME_TRIANGLE_VERTICES/6,meshBytes=maxFaces*4*28,indexBytes=maxFaces*6*2;
 export const VEILREACH_FIXED_VOLUME_CAPACITY=Math.floor((VEILREACH_VOLUME_ATLAS_BYTES-meshBytes-indexBytes)/VEILREACH_HYBRID_OWNER_BYTES);
 export const VEILREACH_FIXED_GPU_BYTES=meshBytes+indexBytes+VEILREACH_FIXED_VOLUME_CAPACITY*VEILREACH_HYBRID_OWNER_BYTES;
@@ -19,34 +21,40 @@ function* pack(rows,volumes,retainedBytes){
     keys.add(r.key);owners.push({key:r.key,first:count,count:r.values.length/9});count+=r.values.length/9;
   }
   if([...volKeys].some(k=>!keys.has(k))||count+volumes.length*36>VEILREACH_VOLUME_TRIANGLE_VERTICES)throw Error('hybrid triangle cap');
-  const payload=count/6*112+volumes.length*VEILREACH_HYBRID_OWNER_BYTES;
+  const bounds=new Float32Array(owners.length*6);
+  const payload=count/6*112+volumes.length*VEILREACH_HYBRID_OWNER_BYTES+bounds.byteLength;
   if(retainedBytes+payload>stagingLimit)throw Error('hybrid staging cap');
   const data=new Uint8Array(count/6*112),floats=new Float32Array(data.buffer),shorts=new Uint16Array(data.buffer);
   let offset=0,quads=0;
-  for(const {values:v} of rows)for(let i=0;i<v.length;i+=54){
+  for(const [rowIndex,{values:v}] of rows.entries()){
+    const b=rowIndex*6;bounds.fill(Infinity,b,b+3);bounds.fill(-Infinity,b+3,b+6);
+    for(let i=0;i<v.length;i+=54){
     if(quads++%128===0)yield;
     for(const c of corners){
     const start=i+c*9,p=offset/4;
     for(let j=0;j<9;j++)if(!Number.isFinite(v[start+j]))throw Error('nonfinite vertex');
     floats[p]=v[start];floats[p+1]=v[start+1];floats[p+2]=v[start+2];floats[p+3]=v[start+6];floats[p+4]=v[start+7];
+    for(let a=0;a<3;a++){bounds[b+a]=Math.min(bounds[b+a],floats[p+a]);bounds[b+3+a]=Math.max(bounds[b+3+a],floats[p+a]);}
     for(let k=0;k<3;k++)data[offset+20+k]=Math.round(Math.max(0,Math.min(1,v[start+3+k]))*255);
     shorts[(offset+24)/2]=v[start+8];offset+=28;
+    }
     }
   }
   yield;
   const volume=volumes.length?packVeilreachVolumeBank(volumes):null;
-  return {owners,keys,volKeys,data,volume,guards:repairGuards({rows,volumes}),triangleVertices:count+volumes.length*36,bytes:data.byteLength+(volume?.bytes??0)};
+  return {owners,keys,volKeys,data,volume,bounds,guards:repairGuards({rows,volumes}),triangleVertices:count+volumes.length*36,bytes:data.byteLength+(volume?.bytes??0)+bounds.byteLength};
 }
 function sameSet(a,b){return a.size===b.size&&[...a].every(k=>b.has(k));}
-function ranges(owners,masked){
-  const out=[];
-  for(const o of owners){
+function ranges(owners,masked,planes=null,bounds=null){
+  const out=[];let culled=0,culledVertices=0;
+  for(const [i,o] of owners.entries()){
     if(masked.has(o.key)||!o.count)continue;
+    if(planes&&veilreachOutsideSideFrustum(planes,bounds,i*6)){culled++;culledVertices+=o.count;continue;}
     const last=out.at(-1);
     if(last&&last.first+last.count===o.first)last.count+=o.count;
     else out.push({first:o.first,count:o.count});
   }
-  return out;
+  return {ranges:out,culled,culledVertices};
 }
 // Only the production adapter is allowed to request this narrower state
 // contract: its mesh callback changes program and VAO attributes, but
@@ -167,18 +175,31 @@ export function createVeilreachHybridExchange(gl){
   function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null,productionState=false}){
     if(closed||failed||!current||revision!==token)return {drawn:false};
     if(typeof drawMesh!=='function')throw Error('mesh draw callback required');
-    const upstreamGlError=gl.getError();
-    const hasVolume=Boolean(current.volume?.count);
+    const start=performance.now(),upstreamGlError=gl.getError(),upstreamMs=performance.now()-start;
+    const planes=productionState?veilreachSideFrustum(vp):null;
+    const meshSelection=ranges(current.owners,masked,planes,current.bounds);
+    let volumeMask=masked,volumeCulled=0;
+    if(planes&&current.volume){
+      const {origins,keys,count}=current.volume;
+      volumeMask=new Set(masked);
+      for(let i=0;i<count;i++){
+        if(masked.has(keys[i]))continue;
+        const x=origins[i*4],y=origins[i*4+1],z=origins[i*4+2];
+        // Full section box, more conservative than the packed occupied box.
+        if(veilreachOutsideSideFrustum(planes,[x,y,z,x+16,y+16,z+16])){volumeMask.add(keys[i]);volumeCulled++;}
+      }
+    }
+    const hasVolume=Boolean(current.volume?.keys.some(k=>!volumeMask.has(k)));
     const scoped=productionState?fn=>withVeilreachProductionDrawState(gl,hasVolume,fn):isolated;
-    const start=performance.now();let meshMs=0,volumeMs=0;
+    const stateStart=performance.now();let meshMs=0,volumeMs=0;
     const result=scoped(()=>{
       gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
-      const meshRanges=ranges(current.owners,masked);
+      const meshRanges=meshSelection.ranges;
       const m=performance.now();drawMesh({gl,mesh,index,vao,ranges:meshRanges,stride:28});meshMs=performance.now()-m;
       let volume={calls:0,drawn:0};
-      if(hasVolume){const v=performance.now();gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);volume=gpu.draw(vp,eye,debug,masked,true,appearance)??volume;volumeMs=performance.now()-v;}
+      if(hasVolume){const v=performance.now();gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);volume=gpu.draw(vp,eye,debug,volumeMask,true,appearance)??volume;volumeMs=performance.now()-v;}
       return {drawn:true,meshRanges:meshRanges.length,volume};
-    });check('draw state restore');return {...result,upstreamGlError,meshMs,volumeMs,stateMs:Math.max(0,performance.now()-start-meshMs-volumeMs)};
+    });check('draw state restore');return {...result,upstreamGlError,upstreamMs,meshMs,volumeMs,stateMs:Math.max(0,performance.now()-stateStart-meshMs-volumeMs),meshCulled:meshSelection.culled,meshCulledVertices:meshSelection.culledVertices,volumeCulled};
   }
   return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
     dispose(){if(closed)return;closed=true;current=null;staged=null;token=null;cleanup();}};
