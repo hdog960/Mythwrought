@@ -25,7 +25,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     if(source!==rows||revision!==nextRevision){
       const t=clock(),result=exchange.commit({rows,volumes:[]},options(r));stats.commitMs+=clock()-t;
       if(!result.accepted){stats.refused++;return result;}
-      source=rows;revision=nextRevision;last={kind:'fallback',owners:0};
+      source=rows;revision=nextRevision;last={kind:'fallback',owners:0};lastAttempt=null;
     }
     function* prepare(){
       const bank=yield* prepareVeilreachHybridBank(terrain,rows,r.focus,{masked:new Set(readMasked()),
@@ -53,7 +53,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
           pending=null;
           if(r.readRevision()!==r.revision){if(step.value?.ticket)exchange.discardPrepared(step.value.ticket);stats.canceled++;return {pending:false,reason:'stale'};}
           const {ticket,...detail}=step.value;
-          lastAttempt={...detail,outcome:ticket?'ready':'no-volume'};
+          lastAttempt={...detail,focus:{...r.focus},request:stats.requests,outcome:ticket?'ready':'no-volume'};
           if(!ticket){stats.refused++;return {pending:false,reason:'no-volume'};}
           // Never hide the synchronous GPU publication inside the
           // cooperative CPU preparation budget. The host chooses its
