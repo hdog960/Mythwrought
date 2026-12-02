@@ -1,0 +1,406 @@
+{
+  "parent": "762eda33e7e4499c04e5171795233a95da8b2977",
+  "sourceBlobs": [
+    "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+    "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+    "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+    "cf4526cec43e1211d0175998c9e9d257857dc63b",
+    "d318f16bb801398a0d25a740d154ce243d5bd587",
+    "a84b1694f0492bc09988935e5074948d59232ac7",
+    "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+    "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "732b72c118a89142ccf9c2812161cb563d41eaf5",
+    "654f9a7b8765f7a0392e9c2136517803c66ba643"
+  ],
+  "targetBlob": "7a56c925fb22133d4b54e970780fbead173f0bc9",
+  "sources": [
+    {
+      "blob": "d3b2609caf83522b4bcdda39e2785b7e427320ae",
+      "getter": "getM1ServiceExemplars",
+      "ids": [
+        "r1:farm-barn:temperate:small:001",
+        "r1:greenhouse:enchanted-forest:small:001",
+        "r1:fishing-lodge:temperate:small:001",
+        "r1:harbor-office:temperate:small:001",
+        "r1:lighthouse:mountain:small:001"
+      ]
+    },
+    {
+      "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7",
+      "getter": "getCrossBiome1BPlans",
+      "ids": [
+        "r1:bathhouse:desert:medium:001",
+        "r1:stable:snow:medium:004",
+        "r1:farm-barn:mountain:medium:001",
+        "r1:greenhouse:mountain:large:001",
+        "r1:fishing-lodge:desert:medium:001",
+        "r1:harbor-office:enchanted-forest:medium:001",
+        "r1:lighthouse:snow:medium:001"
+      ]
+    },
+    {
+      "blob": "64b93c02e262b7fe4049408c2458faa985a710a3",
+      "getter": "getM2Community1BPlans",
+      "ids": [
+        "r1:bathhouse:snow:small:001",
+        "r1:bathhouse:enchanted-forest:medium:001",
+        "r1:bathhouse:mountain:large:001",
+        "r1:stable:desert:small:004",
+        "r1:stable:mountain:large:004",
+        "r1:stable:enchanted-forest:small:004",
+        "r1:farm-barn:desert:large:001",
+        "r1:farm-barn:snow:small:001",
+        "r1:farm-barn:enchanted-forest:medium:001"
+      ]
+    },
+    {
+      "blob": "1f18ecec08d88ce76080f0d70ad113a17044f31d",
+      "getter": "getM2Expansion1BPlans",
+      "ids": [
+        "r1:bathhouse:temperate:medium:001",
+        "r1:bathhouse:desert:small:001",
+        "r1:bathhouse:snow:medium:001",
+        "r1:stable:temperate:large:004",
+        "r1:stable:desert:large:004",
+        "r1:stable:snow:small:004",
+        "r1:farm-barn:temperate:medium:001",
+        "r1:farm-barn:mountain:small:001",
+        "r1:farm-barn:enchanted-forest:large:001"
+      ]
+    },
+    {
+      "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b",
+      "getter": "getM2Diverse1BPlans",
+      "ids": [
+        "r1:bathhouse:temperate:large:001",
+        "r1:bathhouse:desert:large:001",
+        "r1:bathhouse:snow:large:001",
+        "r1:stable:temperate:medium:004",
+        "r1:stable:snow:large:004",
+        "r1:stable:enchanted-forest:medium:004",
+        "r1:farm-barn:temperate:large:001",
+        "r1:farm-barn:desert:medium:001",
+        "r1:farm-barn:snow:medium:001"
+      ]
+    },
+    {
+      "blob": "d318f16bb801398a0d25a740d154ce243d5bd587",
+      "getter": "getM2NextRegion1BPlans",
+      "ids": [
+        "r1:bathhouse:enchanted-forest:small:001",
+        "r1:bathhouse:enchanted-forest:large:001",
+        "r1:bathhouse:mountain:small:001",
+        "r1:stable:temperate:small:004",
+        "r1:stable:desert:medium:004",
+        "r1:stable:mountain:small:004",
+        "r1:farm-barn:desert:small:001",
+        "r1:farm-barn:snow:large:001",
+        "r1:farm-barn:enchanted-forest:small:001"
+      ]
+    },
+    {
+      "blob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "getter": "getM2Asymmetric1BPlans",
+      "ids": [
+        "r1:greenhouse:temperate:medium:001",
+        "r1:greenhouse:desert:large:001",
+        "r1:greenhouse:snow:small:001",
+        "r1:fishing-lodge:temperate:large:001",
+        "r1:fishing-lodge:mountain:medium:001",
+        "r1:harbor-office:desert:small:001",
+        "r1:harbor-office:snow:large:001",
+        "r1:lighthouse:temperate:medium:001",
+        "r1:lighthouse:enchanted-forest:large:001"
+      ]
+    },
+    {
+      "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "getter": "getM2Beacon1BPlans",
+      "ids": [
+        "r1:greenhouse:mountain:medium:001",
+        "r1:greenhouse:enchanted-forest:large:001",
+        "r1:greenhouse:snow:large:001",
+        "r1:fishing-lodge:snow:medium:001",
+        "r1:fishing-lodge:enchanted-forest:medium:001",
+        "r1:harbor-office:temperate:large:001",
+        "r1:harbor-office:mountain:medium:001",
+        "r1:lighthouse:desert:large:001",
+        "r1:lighthouse:snow:large:001"
+      ]
+    }
+  ],
+  "scope": "Exact eight frozen author modules only new S11 target versions; eligible strict floor and role predicates, exclusions not passes.",
+  "counts": {
+    "pairs": 27,
+    "floorPass": 27,
+    "roleExecuted": 16,
+    "roleSkipped": 200,
+    "roleFailed": 0,
+    "maxFloor": 0.5889655172413794
+  },
+  "results": [
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:temperate:small:001",
+      "floorScore": 0.23261390887290168,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:mountain:medium:001",
+      "floorScore": 0.295970695970696,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:desert:large:001",
+      "floorScore": 0.49787835926449786,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:snow:small:001",
+      "floorScore": 0.2380204241948154,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:enchanted-forest:medium:001",
+      "floorScore": 0.30472727272727274,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:temperate:medium:001",
+      "floorScore": 0.31710808876163205,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:mountain:small:001",
+      "floorScore": 0.2689655172413793,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:enchanted-forest:large:001",
+      "floorScore": 0.5811001410437235,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:temperate:large:001",
+      "floorScore": 0.5889655172413794,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:desert:medium:001",
+      "floorScore": 0.3797019162526615,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:snow:medium:001",
+      "floorScore": 0.3797019162526615,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:desert:small:001",
+      "floorScore": 0.2689655172413793,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:snow:large:001",
+      "floorScore": 0.5889655172413794,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:farm-barn:enchanted-forest:small:004",
+      "prior": "r1:farm-barn:enchanted-forest:small:001",
+      "floorScore": 0.2804232804232804,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:snow:medium:004",
+      "floorScore": 0.4444444444444444,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:desert:small:004",
+      "floorScore": 0.2906666666666667,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:mountain:large:004",
+      "floorScore": 0.5355029585798816,
+      "floorPass": true,
+      "roleScores": [
+        0.09328945485763343,
+        0.08552351186248047,
+        0.09094802969731582,
+        0.08598635588402502,
+        0.09328945485763343,
+        0.08552351186248047,
+        0.09094802969731582,
+        0.08598635588402502
+      ],
+      "skipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:enchanted-forest:small:004",
+      "floorScore": 0.22311111111111112,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:temperate:large:004",
+      "floorScore": 0.5355029585798816,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:desert:large:004",
+      "floorScore": 0.5178849144634525,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:snow:small:004",
+      "floorScore": 0.3244444444444444,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:temperate:medium:004",
+      "floorScore": 0.4594594594594595,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:snow:large:004",
+      "floorScore": 0.5575342465753425,
+      "floorPass": true,
+      "roleScores": [
+        0.0991230401275578,
+        0.1,
+        0.09635520212060968,
+        0.10543899505545903,
+        0.0991230401275578,
+        0.1,
+        0.09635520212060968,
+        0.10543899505545903
+      ],
+      "skipped": 0,
+      "rolePass": true
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:enchanted-forest:medium:004",
+      "floorScore": 0.4244482173174873,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:temperate:small:004",
+      "floorScore": 0.3244444444444444,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:desert:medium:004",
+      "floorScore": 0.49411764705882355,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    },
+    {
+      "target": "r1:stable:desert:small:002",
+      "prior": "r1:stable:mountain:small:004",
+      "floorScore": 0.34035087719298246,
+      "floorPass": true,
+      "roleScores": [],
+      "skipped": 8,
+      "rolePass": null
+    }
+  ]
+}
