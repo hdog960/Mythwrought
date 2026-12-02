@@ -1,0 +1,245 @@
+"""Build the unified ownership ledger from the pinned predecessor evidence."""
+import argparse
+import collections
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+DOCS = ROOT / "docs/building-pool"
+OUTPUT = DOCS / "unified/ownership-ledger.json"
+BIOMES = ("temperate", "desert", "snow", "enchanted-forest", "mountain")
+SIZES = ("small", "medium", "large")
+FORMATS = {
+    "roadmap-1a": ("r1", 3), "roadmap-1b": ("r1", 3),
+    "roadmap-2a": ("r2", 2), "roadmap-2b": ("r2", 2),
+    "roadmap-3a": ("r3a", 1), "roadmap-3b": ("r3", 1),
+    "roadmap-4a": ("r4", 2), "roadmap-4b": ("r4", 2),
+}
+BASE_LEDGERS = (
+    "session17-ownership-final.json", "ownership-ledger.json", "OWNERSHIP_LEDGER.json",
+    "OWNERSHIP_LEDGER.json", "session01-ownership.json", "ownership-ledger.json",
+    "session18-ownership-verified.json", "S18_OWNERSHIP_FINAL.json",
+)
+PARTITION_SIZES = (380, 379, 380, 379, 384, 384, 372, 372)
+PUBLISHED_COUNTS = (351, 325, 330, 351, 366, 362, 344, 341)
+# The S16/S17 snapshots for these builders define their current sets by
+# enumerating their unresolved tuples. Earlier files supply row-level evidence.
+OPEN_SET_FILES = {4: "SESSION16_LEDGER_DELTA.json", 5: "session17-ownership-originals.json"}
+UNRESOLVED = {"unreconciled", "preliminary-vacancy", "protected-reservation",
+              "contested-historical-allocation", "protected-master-S58-reservation"}
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def key_for(row):
+    if "logicalKey" in row:
+        return row["logicalKey"]
+    return "/".join(str(row[field]) for field in ("lane", "category", "biome", "size", "variant"))
+
+
+def alias_for(row):
+    return next((row[field] for field in ("canonicalId", "authenticatedCanonicalId", "id")
+                 if row.get(field)), None)
+
+
+def generated_id(key):
+    lane, category, biome, size, variant = key.split("/")
+    prefix, digits = FORMATS[lane]
+    return ":".join((prefix, category, biome, size, variant.zfill(digits)))
+
+
+def rows_in(record):
+    if "slots" in record:
+        return [dict(zip(record["columns"], slot, strict=True)) for slot in record["slots"]]
+    return record["rows"]
+
+
+def update_records(builder, directory, slots, by_tuple):
+    if builder not in (3, 4, 5):
+        return
+    for path in sorted(directory.glob("*.json")):
+        if path.name == BASE_LEDGERS[builder - 1]:
+            continue
+        if builder == 4 and not ("LEDGER_DELTA" in path.name or "OCCUPANCY" in path.name
+                                 or "COMMERCE" in path.name):
+            continue
+        payload = read(path)
+        if not isinstance(payload, dict):
+            continue
+        field = "updates" if builder == 5 else "rows"
+        for index, row in enumerate(payload.get(field, [])):
+            if not isinstance(row, dict) or not (alias := alias_for(row)):
+                continue
+            key = by_tuple.get(tuple_from_id(alias))
+            if key not in slots:
+                continue
+            status = row.get("status", row.get("classification"))
+            if builder == 3 and (row.get("owner") != 3 or not status):
+                continue
+            slots[key].append((row, evidence(path, field, index)))
+
+
+def evidence(path, field, index=None):
+    reference = [path.relative_to(DOCS).as_posix(), field]
+    if index is not None:
+        reference.append(index)
+    return reference
+
+
+def tuple_from_id(identifier):
+    fields = identifier.split(":")
+    if len(fields) != 5 or not fields[4].isdigit():
+        return None
+    return (*fields[1:4], int(fields[4]))
+
+
+def row_status(row):
+    return row.get("status", row.get("classification"))
+
+
+def source_from(row):
+    for source in (row.get("originalSource"), row.get("original"), row.get("source")):
+        if isinstance(source, dict):
+            relative_path = source.get("path")
+            if relative_path and relative_path.startswith("src/building-pool/"):
+                return [relative_path, source.get("blob"), source.get("head", source.get("ref"))]
+    for field in ("sourcePath", "path", "source"):
+        relative_path = row.get(field)
+        if isinstance(relative_path, str) and relative_path.startswith("src/building-pool/"):
+            return [relative_path, row.get("sourceBlob", row.get("blob")),
+                    row.get("sourceRef", row.get("sourceHead", row.get("ref")))]
+    return None
+
+
+def make_ledger():
+    roster = read(DOCS / "EIGHT_LANE_ROSTER.json")["lanes"]
+    manifest = read(DOCS / "unified/inherited-source-manifest.json")
+    expected = set()
+    quotas = {record["lane"]: record["planned"] for record in roster}
+    for record in roster:
+        for category, count in record["categories"].items():
+            variants, remainder = divmod(count, len(BIOMES) * len(SIZES))
+            if remainder:
+                raise ValueError(f"Invalid roster count for {category}")
+            for biome in BIOMES:
+                for size in SIZES:
+                    for variant in range(1, variants + 1):
+                        expected.add(f'{record["lane"]}/{category}/{biome}/{size}/{variant}')
+    by_tuple = {}
+    for key in expected:
+        identity = tuple_from_id(generated_id(key))
+        if identity in by_tuple:
+            raise ValueError(f"Ambiguous source tuple {identity}")
+        by_tuple[identity] = key
+
+    output = {}
+    for builder, basename in enumerate(BASE_LEDGERS, 1):
+        directory = DOCS / f"builder-{builder}"
+        base = directory / basename
+        payload = read(base)
+        slots = {key_for(row): [(row, evidence(base, "slots" if "slots" in payload else "rows", index))]
+                 for index, row in enumerate(rows_in(payload))}
+        if len(slots) != PARTITION_SIZES[builder - 1]:
+            raise ValueError(f"Unexpected partition size for Builder {builder}")
+        update_records(builder, directory, slots, by_tuple)
+
+        open_record = None
+        open_keys = set()
+        if builder in OPEN_SET_FILES:
+            path = directory / OPEN_SET_FILES[builder]
+            current = read(path)
+            if builder == 4:
+                open_keys = {key.replace(":", "/") for key in current["remaining"]}
+                open_record = evidence(path, "remaining")
+            else:
+                open_keys = {by_tuple[tuple_from_id(row["canonicalId"])] for row in current["unresolved1A"]}
+                open_keys.update(key_for(row) for row in current["unresolved1B"])
+                open_record = evidence(path, "unresolved1A/unresolved1B")
+            if not open_keys <= slots.keys():
+                raise ValueError(f"Invalid unresolved set for Builder {builder}: {open_keys - slots.keys()}")
+
+        count = 0
+        for key, records in slots.items():
+            if key not in expected or key in output:
+                raise ValueError(f"Invalid or overlapping allocation {key}")
+            row, pointer = next(((r, p) for r, p in reversed(records) if row_status(r)), records[0])
+            status = row_status(row)
+            classified = status != "unreconciled"
+            if open_record:
+                classified = key not in open_keys
+            ids = dict.fromkeys(alias_for(r) for r, _ in records if alias_for(r))
+            for identifier in ids:
+                if by_tuple.get(tuple_from_id(identifier)) != key:
+                    raise ValueError(f"Mismatched source identifier {identifier} at {key}")
+            # Prefer the current published literal. Stable roster IDs fill slots
+            # for which the predecessor ledger has no source literal.
+            identifier = alias_for(row) or next(iter(ids), generated_id(key))
+            source = next((source_from(r) for r, _ in reversed(records) if source_from(r)), None)
+            if classified and status not in UNRESOLVED:
+                disposition = "provisional" if "provisional" in status else "source-reported"
+            elif classified and builder in OPEN_SET_FILES and status in (None, "unreconciled"):
+                disposition = "source-reported"
+                pointer = open_record
+            else:
+                disposition = {
+                    "protected-reservation": "reserved",
+                    "protected-master-S58-reservation": "reserved",
+                    "contested-historical-allocation": "contested",
+                    "preliminary-vacancy": "quarantined",
+                }.get(status, "unresolved")
+            reservation = row.get("reservation")
+            if isinstance(reservation, str) and reservation.isdigit():
+                reservation = int(reservation)
+            master = manifest["masterBuilderSession58"]
+            if identifier in master["reservedCanonicalIds"]:
+                if disposition not in {"unresolved", "reserved"}:
+                    raise ValueError(f"Master S58 reservation overlaps source claim {key}")
+                disposition = "reserved"
+                reservation = master["reservation"]
+            if disposition in {"unresolved", "reserved", "quarantined", "contested"}:
+                source = None
+            count += classified
+            output[key] = [key, identifier, builder, disposition, pointer, source,
+                           [i for i in ids if i != identifier], reservation, classified]
+        if count != PUBLISHED_COUNTS[builder - 1]:
+            raise ValueError(f"Builder {builder}: {count} classifications, expected {PUBLISHED_COUNTS[builder-1]}")
+
+    if expected != output.keys():
+        raise ValueError(f"Missing allocated slots: {sorted(expected - output.keys())}")
+    assigned = collections.Counter(row[0].split("/")[0] for row in output.values())
+    if assigned != quotas or len({row[1] for row in output.values()}) != len(output):
+        raise ValueError("Allocation quotas or canonical ID uniqueness changed")
+    return {
+        "schema": "mythwrought.unified-building-ownership.v1",
+        "owner": "Business Codex",
+        "transfer": manifest["ownershipTransfer"],
+        "historicalAllocationQuotas": quotas,
+        "predecessorPublishedClassifications": list(PUBLISHED_COUNTS),
+        "dispositions": dict(sorted(collections.Counter(row[3] for row in output.values()).items())),
+        "columns": ["slot", "canonicalId", "predecessorBuilder", "disposition", "evidence",
+                    "sourcePointer", "historicalIds", "reservation", "predecessorClassified"],
+        "rows": [output[key] for key in sorted(output)],
+    }
+
+
+def serialize(ledger):
+    rows = ledger.pop("rows")
+    header = json.dumps(ledger, ensure_ascii=False, indent=2)[:-2]
+    body = ",\n".join("    " + json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
+    return header + ',\n  "rows": [\n' + body + "\n  ]\n}\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify the checked-in ledger")
+    ledger = make_ledger()
+    print(json.dumps(ledger["dispositions"], sort_keys=True))
+    contents = serialize(ledger)
+    if parser.parse_args().check:
+        if contents != OUTPUT.read_text():
+            raise SystemExit("Unified ownership ledger differs from pinned evidence")
+    else:
+        OUTPUT.write_text(contents)
