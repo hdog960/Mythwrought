@@ -26,7 +26,9 @@ const sites = [
 assert.ok(process.env.UNIFIED_GAME_SOURCE && process.env.ASCENSION_SOURCE,
   'Set UNIFIED_GAME_SOURCE and ASCENSION_SOURCE to the Physics and World Ascension checkouts');
 const root = resolve(process.env.UNIFIED_GAME_SOURCE);
-assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), physicsSourceRevision);
+const release = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+const veilreachV2Release = '9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f';
+assert.ok([physicsSourceRevision, veilreachV2Release].includes(release), 'Expected a pinned entrance test release');
 const load = file => import(pathToFileURL(resolve(root, 'src', file)).href);
 const [P, { VEILREACH_GENERATOR }, { v6BiomeAt }, V, { stepPlayer }, { LEGACY_WORLD_MIN_Y }] = await Promise.all([
   'manual-biomes/profile-world.mjs', 'environment-ground.mjs', 'manual-biomes/v6-balanced-biomes.mjs', 'voxel.mjs', 'physics.mjs', 'depth.mjs'
@@ -120,7 +122,7 @@ for (const site of sites) {
 }
 
 await mkdir(output, { recursive: true });
-const report = { release: physicsSourceRevision, depthPlannerSha256, rows };
+const report = { release, depthPlannerSha256, rows };
 await writeFile(resolve(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));
 

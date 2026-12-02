@@ -17,8 +17,12 @@ export async function walkReleasedInterlayer({ root, planner, output, seed, cuts
   const original = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
   const entry = '  function loadWorld(seed){', observation = '      m5ObservedPose(){';
   const center = '    const center=baseCenter+', stream = '    if(center!==lastStreamingCenter){';
-  const desired = '      const desired=planHeightStream(world,player,legacy);';
-  for (const hook of [entry, observation, center, stream, desired]) assert.equal(original.split(hook).length, 2, hook);
+  const heightPlan = 'planHeightStream(world,player,legacy)';
+  const stockPlan = ['desired', 'basePlan'].map(name => `      const ${name}=${heightPlan};`)
+    .find(hook => original.includes(hook));
+  for (const hook of [entry, observation, center, stream, stockPlan]) {
+    assert.ok(hook && original.split(hook).length === 2, `Missing or repeated interlayer hook: ${hook}`);
+  }
   const bytes = JSON.stringify([...cuts]);
   const openingSource = entranceOpenings ? await readFile(new URL('./surface-entrance-residency.mjs', import.meta.url), 'utf8') : null;
   const openingHook = 'const nearShaft=player.feet<3&&surfaceOpeningNearby(world,player.x,player.z);';
@@ -47,7 +51,7 @@ const interlayerFixture = new URLSearchParams(location.search).has('interlayer-w
     .replace(stream, `    const cappedInterlayer=developerWorldFixtures&&interlayerFixture&&player.feet<3;
     const center=cappedInterlayer?heightCenter+'|depth-half:'+Math.floor(player.x/8)+','+Math.floor(player.z/8):heightCenter;
 ` + stream)
-    .replace(desired, '      const desired=cappedInterlayer?limitCompositionDepthWindow(player,legacy):planHeightStream(world,player,legacy);')
+    .replace(stockPlan, stockPlan.replace(heightPlan, `cappedInterlayer?limitCompositionDepthWindow(player,legacy):${heightPlan}`))
     .replace(observation, `      interlayerCoverage(){
         const floor=runtimeMeshKey(Math.floor(player.x/16),Math.floor(player.z/16),runtimeSectionForY(Math.floor(player.feet-.02)));
         const body=(physicalBodyRegions(player)??[]).map(({key})=>key);
