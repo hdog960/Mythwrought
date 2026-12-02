@@ -97,15 +97,19 @@ export async function qualifyCompositionWebGL({ root, pins, seed, witnesses, cut
       storageReadOnly=true;return loadCompositionFixture(${seed});
     }`);
   if (features?.strictCaveResidency) {
-    const center = '    const center=baseCenter+', plan = '      const desired=planHeightStream(world,player,legacy);';
+    const center = '    const center=baseCenter+', heightPlan = 'planHeightStream(world,player,legacy)';
+    const plan = ['desired', 'basePlan'].map(name => `      const ${name}=${heightPlan};`)
+      .find(hook => injected.includes(hook));
     const stream = '    if(center!==lastStreamingCenter){';
-    for (const hook of [center, plan, stream]) assert.equal(injected.split(hook).length, 2);
+    for (const hook of [center, plan, stream]) {
+      assert.ok(hook && injected.split(hook).length === 2, `Missing or repeated World Ascension stream hook: ${hook}`);
+    }
     injected = "import { limitCompositionDepthWindow } from '/__wa/composition-depth-residency.mjs';\n" + injected
       .replace(center, '    const heightCenter=baseCenter+')
       .replace(stream, `    const cappedCave=world.base?.strictCaveResidency===true&&player.feet<3;
     const center=cappedCave?heightCenter+'|depth-half:'+Math.floor(player.x/8)+','+Math.floor(player.z/8):heightCenter;
 ` + stream)
-      .replace(plan, '      const desired=cappedCave?limitCompositionDepthWindow(player,legacy):planHeightStream(world,player,legacy);');
+      .replace(plan, plan.replace(heightPlan, `cappedCave?limitCompositionDepthWindow(player,legacy):${heightPlan}`));
   }
   if (sceneryTarget) {
     const id = "const worldId=caveSession?.profile??world.base?.generationProfile?.generator??'legacy';";
