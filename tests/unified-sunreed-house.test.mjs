@@ -7,6 +7,9 @@ import { loadInheritedBuilding } from '../src/building-pool/unified/source-loade
 import { validateBlueprint } from '../src/building-pool/roadmap-1a/legacy-schema.mjs';
 import { resolveManualFivePackAsset } from '../src/builder-assets/manual-five-pack.mjs';
 import {
+  auditHearthsLintels, hearthsDeckDistances,
+} from '../src/building-pool/builder-b-hearths/session09-support.mjs';
+import {
   hearthsDoorCrossing, transitionHearthsDoor,
 } from '../src/building-pool/builder-b-hearths/session08-door-successors.mjs';
 import {
@@ -54,6 +57,15 @@ test('Sunreed authored roofs have immediate Pack3 contact and paired door states
   assert.equal(roofContacts, 724);
   assert.equal(overlay.doors.length, 8);
   assert.equal(overlay.restoredJambs.length, 8);
+
+  const lintels = auditHearthsLintels(overlay);
+  assert.equal(lintels.length, 21);
+  assert.ok(lintels.every(({ lintel, left, right }) => lintel && left && right));
+  const deck = hearthsDeckDistances(overlay.staticPlacements);
+  assert.equal(deck.deck, 724);
+  assert.equal(deck.max, 4);
+  assert.equal(deck.beyond5, 0);
+
   for (const door of overlay.doors) {
     const body = hearthsDoorCrossing(door);
     assert.equal(transitionHearthsDoor(door, true, [body]).reason, 'occupied-destination');
