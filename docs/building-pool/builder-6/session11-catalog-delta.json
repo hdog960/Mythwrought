@@ -1,0 +1,73 @@
+{
+  "parent": "f8662295a5d51478c22316575fa226d615af872b",
+  "priorLedger": "c08176e35a980d81cdf36290b2d970274354476e",
+  "reservation": 7330671024,
+  "sourceEvidence": {
+    "docs/building-pool/builder-6/session11-originals.json": "c20919fa87b2f24dc199d65e9b6bdc769eaa9489",
+    "src/building-pool/builder-6/session11-husbandry.mjs": "7a56c925fb22133d4b54e970780fbead173f0bc9",
+    "docs/building-pool/builder-6/session11-services-physical.json": "fd3e93002d7e0c5f03062f507b6b9d7d15d91234",
+    "docs/building-pool/builder-6/session11-bakery-bearing.json": "6a6040e1423a6e8b261e14c367d38ea822040f96",
+    "docs/building-pool/builder-6/session11-bakery-changed-schema-history.json": "1f5d1bce3d3e3e7dca0af1cdfb950ec153cd7111",
+    "src/building-pool/builder-6/session11-bakery-bearing.mjs": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
+    "docs/building-pool/builder-6/session11-frozen-service-history.json": "222d60ce59178bc9e2792323e8b8a206bcaddb93"
+  },
+  "updates": [
+    {
+      "id": "r1:farm-barn:enchanted-forest:small:004",
+      "source": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+        "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+      }
+    },
+    {
+      "id": "r1:stable:desert:small:002",
+      "source": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+        "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+      }
+    }
+  ],
+  "counts": {
+    "protected-historical": 197,
+    "unreconciled": 94,
+    "provisional": 86,
+    "protected-reservation": 7
+  },
+  "lanes": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 21
+    },
+    "roadmap-1b": {
+      "total": 55,
+      "classified": 42
+    },
+    "roadmap-2a": {
+      "total": 53,
+      "classified": 53
+    },
+    "roadmap-2b": {
+      "total": 53,
+      "classified": 53
+    },
+    "roadmap-3a": {
+      "total": 44,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 45
+    },
+    "roadmap-4a": {
+      "total": 41,
+      "classified": 19
+    },
+    "roadmap-4b": {
+      "total": 37,
+      "classified": 15
+    }
+  },
+  "scope": "No effective promotion; candidate and original evidence separate."
+}

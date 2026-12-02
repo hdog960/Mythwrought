@@ -953,10 +953,15 @@
       "biome": "enchanted-forest",
       "size": "small",
       "variant": 4,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
+      "title": "Ferncrown Zigzag Harvest Barn",
+      "status": "provisional",
+      "openWork": "S11 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "originalSource": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+        "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1102,11 +1107,21 @@
       "canonicalId": "r1:fishing-lodge:mountain:small:003",
       "title": "Cragfin Split-Quay Net Lodge",
       "status": "provisional",
-      "openWork": "S10 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "openWork": "S10 original schema and allocation, S11 static physical and scoped frozen/staged history; broader history and acceptance pending",
       "originalSource": {
         "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
         "path": "src/building-pool/builder-6/session10-services.mjs",
         "blob": "f1024d7d509c8eb4b986b1a84028eb084c71466d"
+      },
+      "physicalEvidence": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "docs/building-pool/builder-6/session11-services-physical.json",
+        "blob": "fd3e93002d7e0c5f03062f507b6b9d7d15d91234"
+      },
+      "historyEvidence": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "docs/building-pool/builder-6/session11-frozen-service-history.json",
+        "blob": "222d60ce59178bc9e2792323e8b8a206bcaddb93"
       }
     },
     {
@@ -1339,11 +1354,21 @@
       "canonicalId": "r1:harbor-office:mountain:small:003",
       "title": "Highcairn Forked Ledger House",
       "status": "provisional",
-      "openWork": "S10 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "openWork": "S10 original schema and allocation, S11 static physical and scoped frozen/staged history; broader history and acceptance pending",
       "originalSource": {
         "ref": "b7aef19fe56cd0d4176d08cfe5bf69545621b1b8",
         "path": "src/building-pool/builder-6/session10-services.mjs",
         "blob": "f1024d7d509c8eb4b986b1a84028eb084c71466d"
+      },
+      "physicalEvidence": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "docs/building-pool/builder-6/session11-services-physical.json",
+        "blob": "fd3e93002d7e0c5f03062f507b6b9d7d15d91234"
+      },
+      "historyEvidence": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "docs/building-pool/builder-6/session11-frozen-service-history.json",
+        "blob": "222d60ce59178bc9e2792323e8b8a206bcaddb93"
       }
     },
     {
@@ -1502,10 +1527,15 @@
       "biome": "desert",
       "size": "small",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:stable:desert:small:002",
+      "title": "Dunebridle Bent Shelter Stable",
+      "status": "provisional",
+      "openWork": "S11 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "originalSource": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "src/building-pool/builder-6/session11-husbandry.mjs",
+        "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1651,7 +1681,7 @@
       "canonicalId": "r2:bakery:temperate:large:05",
       "title": "Oakcrust Three-Spoke Bread Exchange",
       "status": "provisional",
-      "openWork": "S06 actual combined default static clearance zero conflicts, five-pack prior evidence retained,50/219 historical pairs; alternate orientation/bearing and final gates pending",
+      "openWork": "S11 same-ID bearing candidate reaches zero proxy residual, exact schema and six version-specific histories; broader history, alternate-yaw semantics and final acceptance pending",
       "originalSource": {
         "path": "src/building-pool/builder-6/session04-bakeries.mjs",
         "blob": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
@@ -1666,6 +1696,14 @@
           "docs/building-pool/builder-6/session06-bearing-bakery-protected32.json",
           "docs/building-pool/builder-6/session06-bearing-bakery-protected18.json"
         ]
+      },
+      "candidateSuccessor": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "src/building-pool/builder-6/session11-bakery-bearing.mjs",
+        "blob": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
+        "bearingEvidence": "6a6040e1423a6e8b261e14c367d38ea822040f96",
+        "schemaHistoryEvidence": "1f5d1bce3d3e3e7dca0af1cdfb950ec153cd7111",
+        "status": "static-bearing-zero-residual-protected-schema-scoped-history-pass-not-promoted"
       }
     },
     {
@@ -1735,7 +1773,7 @@
       "canonicalId": "r2:bakery:snow:large:03",
       "title": "Frostgrain Lantern-Spine Bakery",
       "status": "provisional",
-      "openWork": "S06 actual combined default static clearance zero conflicts, five-pack prior evidence retained,50/219 historical pairs; alternate orientation/bearing and final gates pending",
+      "openWork": "S11 same-ID bearing candidate reaches zero proxy residual, exact schema and six version-specific histories; broader history, alternate-yaw semantics and final acceptance pending",
       "originalSource": {
         "path": "src/building-pool/builder-6/session04-bakeries.mjs",
         "blob": "ffaa6566634a775bf5f9d14737e32bc821f5be4c",
@@ -1750,6 +1788,14 @@
           "docs/building-pool/builder-6/session06-bearing-bakery-protected32.json",
           "docs/building-pool/builder-6/session06-bearing-bakery-protected18.json"
         ]
+      },
+      "candidateSuccessor": {
+        "ref": "f8662295a5d51478c22316575fa226d615af872b",
+        "path": "src/building-pool/builder-6/session11-bakery-bearing.mjs",
+        "blob": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
+        "bearingEvidence": "6a6040e1423a6e8b261e14c367d38ea822040f96",
+        "schemaHistoryEvidence": "1f5d1bce3d3e3e7dca0af1cdfb950ec153cd7111",
+        "status": "static-bearing-zero-residual-protected-schema-scoped-history-pass-not-promoted"
       }
     },
     {
@@ -6210,11 +6256,11 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+  "lastReconciled": "f8662295a5d51478c22316575fa226d615af872b",
   "statusCounts": {
     "protected-historical": 197,
-    "unreconciled": 96,
-    "provisional": 84,
+    "unreconciled": 94,
+    "provisional": 86,
     "protected-reservation": 7
   }
 }
