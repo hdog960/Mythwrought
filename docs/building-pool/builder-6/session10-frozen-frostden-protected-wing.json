@@ -1,0 +1,156 @@
+{
+  "parent": "32d6a6abebbbe17bb80e82af187c57d04ff53797",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session47-bearing-versions.mjs": "4dd386e4a2219701b46057d15561b629a7bbd88e",
+    "src/building-pool/builder-c-bastions/session47-first-bearing-versions.mjs": "7394d83000d960e146d701375166b85e14e419e9",
+    "src/building-pool/builder-c-bastions/session47-orientation-successor.mjs": "b529c4167b07be99080113ecb184dde422956434",
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-6/frostden-composed.mjs": "4c6eb3fd4cf069c6024e35b9b9107a635c4909c7",
+    "src/building-pool/builder-c-bastions/session31-frostden-door.mjs": "c9ed774e193194d7e01a7415ba1ee8a61f4274c8",
+    "src/building-pool/builder-c-bastions/session45-early-orientation-successor.mjs": "af17a8a79f477c5cf5aafc50a18ed654035849fb",
+    "src/building-pool/builder-c-bastions/session46-early-bearing-versions.mjs": "122d4cf318d3e15e314b0b1b6db3525c80bb39ae",
+    "src/building-pool/builder-c-bastions/session29-commerce.mjs": "fcb72203c111f98c68c782d413c571bdf630dca7",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187",
+    "src/building-pool/roadmap-2a/m1-distinct-wing-shops.mjs": "c0139029294d79a9a9635a5dd16a9024918c9c98",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1"
+  },
+  "targets": [
+    {
+      "id": "r2:magic-shop:snow:large:03",
+      "cells": 18550
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:02",
+      "cells": 11339
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "cells": 8906
+    }
+  ],
+  "protectedCohort": [
+    "r2:general-store:temperate:medium:04",
+    "r2:pet-shop:snow:large:03",
+    "r2:magic-shop:desert:large:03",
+    "r2:potion-shop:enchanted-forest:large:03",
+    "r2:bakery:temperate:medium:03",
+    "r2:bank:mountain:large:03"
+  ],
+  "comparisons": 18,
+  "maximum": 0.13203044375644996,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "b": "r2:general-store:temperate:medium:04",
+      "score": 0.07343135956197289,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "b": "r2:pet-shop:snow:large:03",
+      "score": 0.07995359835809575,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "b": "r2:magic-shop:desert:large:03",
+      "score": 0.07350521119034559,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "b": "r2:potion-shop:enchanted-forest:large:03",
+      "score": 0.07517619420516837,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "b": "r2:bakery:temperate:medium:03",
+      "score": 0.07787339183777797,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "b": "r2:bank:mountain:large:03",
+      "score": 0.08109719737626714,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "b": "r2:general-store:temperate:medium:04",
+      "score": 0.08703115066751431,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "b": "r2:pet-shop:snow:large:03",
+      "score": 0.0987973619552567,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "b": "r2:magic-shop:desert:large:03",
+      "score": 0.09456619633743621,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "b": "r2:potion-shop:enchanted-forest:large:03",
+      "score": 0.09558087130696044,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "b": "r2:bakery:temperate:medium:03",
+      "score": 0.10411962160512664,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "b": "r2:bank:mountain:large:03",
+      "score": 0.11195192521700423,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:general-store:temperate:medium:04",
+      "score": 0.07822379061902661,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:pet-shop:snow:large:03",
+      "score": 0.08163720101025107,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:magic-shop:desert:large:03",
+      "score": 0.09678539193223634,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:potion-shop:enchanted-forest:large:03",
+      "score": 0.08667435823478511,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:bakery:temperate:medium:03",
+      "score": 0.11563947274670466,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "b": "r2:bank:mountain:large:03",
+      "score": 0.13203044375644996,
+      "pass": true
+    }
+  ],
+  "scope": "Six distinct-wing peers not included in earlier frozen or composed Frostden cohorts; exact occupied D4 actual transformed V8. No repair or acceptance claim."
+}
