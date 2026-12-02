@@ -6,7 +6,10 @@ import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall } from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
-import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
+import { BLOCK, CHUNK_SIZE, VoxelWorld, collides, meshChunk } from '../../src/voxel.mjs';
+import { physicalBodyRegions, runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
+import { admitUpperGpuBatch, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
+import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const baseMaterials = new Map([['builtin:stone', BLOCK.STONE], ['builtin:wood', BLOCK.WOOD]]);
@@ -17,7 +20,7 @@ const mount = world => {
   return world;
 };
 
-function audit(blueprint, turns) {
+function audit(blueprint, turns, auditMeshes) {
   const { depth } = blueprint.envelope;
   const { navigation, fortification } = blueprint;
   const [ox, oy, oz] = origin;
@@ -72,6 +75,15 @@ function audit(blueprint, turns) {
   assert.deepEqual(restored.manual14Layer.snapshot(), snapshot.manual14);
 
   const nodes = new Map(navigation.nodes.map(row => [row.id, row]));
+  if (auditMeshes) {
+    const columns = placements.map(([x, y, z]) => orient([x, y, z], 1));
+    const viewPositions = navigation.nodes.map(({ x, y, z }) => orient([x + .6, y, z + .5]));
+    const gatePositions = assemblies.map(({ openingId, cells }) => {
+      const { x, y, z } = nodes.get(openingId);
+      return { openingId, viewer: orient([x + .6, y, z + .5]), panels: cells.map(cell => orient(cell, 1)) };
+    });
+    return checkMeshAndStreaming(blueprint, world, restored, columns, viewPositions, gatePositions, snapshot.sidecar);
+  }
   let levelBodySamples = 0;
   const levelRoutes = navigation.edges.filter(row => row.kind === 'level');
   for (const { from, to } of levelRoutes) {
@@ -137,20 +149,100 @@ function audit(blueprint, turns) {
   };
 }
 
+function checkMeshAndStreaming(blueprint, world, restored, columns, positions, gates, snapshot) {
+  const owner = ([x, y, z]) => [Math.floor(x / CHUNK_SIZE), Math.floor(z / CHUNK_SIZE), runtimeSectionForY(y)];
+  const owners = new Map(columns.map(at => {
+    const item = owner(at);
+    return [runtimeMeshKey(...item), item];
+  }));
+  const water = new Float32Array();
+  const bytes = new Map();
+  const meshHash = createHash('sha256');
+  for (const [key, item] of owners) {
+    const before = meshChunk(world, ...item);
+    const after = meshChunk(restored, ...item);
+    assert.deepEqual(after, before);
+    bytes.set(key, validateUpperSectionGeometry(after, water));
+    meshHash.update(key).update(Buffer.from(after.buffer, after.byteOffset, after.byteLength));
+  }
+
+  let maxPlannedOwners = 0;
+  let maxNonemptyOwners = 0;
+  let maxResidentBytes = 0;
+  function viewPlan([x, feet, z]) {
+    const viewer = { x, feet, z };
+    const plan = planHeightStream(restored, viewer, []);
+    const keys = new Set(plan.map(({ cx, cz, section }) => runtimeMeshKey(cx, cz, section)));
+    for (const region of physicalBodyRegions(viewer)) assert.ok(keys.has(region.key));
+    return { plan, keys };
+  }
+  for (const position of positions) {
+    const { plan, keys } = viewPlan(position);
+    const nonempty = plan.filter(entry => entry.occupied).length;
+    const residentBytes = Array.from(keys).reduce((total, key) => total + (bytes.get(key) ?? 0), 0);
+    assert.ok(plan.length <= 25 && nonempty <= UPPER_GPU_OWNERS && residentBytes <= UPPER_RESIDENT_BYTES);
+    maxPlannedOwners = Math.max(maxPlannedOwners, plan.length);
+    maxNonemptyOwners = Math.max(maxNonemptyOwners, nonempty);
+    maxResidentBytes = Math.max(maxResidentBytes, residentBytes);
+  }
+
+  const gateReplacements = [];
+  for (const { openingId, viewer, panels } of gates) {
+    const affectedOwners = new Map();
+    for (const at of panels) {
+      const item = owner(at);
+      const key = runtimeMeshKey(...item);
+      if (!affectedOwners.has(key)) affectedOwners.set(key, { item, open: meshChunk(restored, ...item) });
+    }
+    const resident = new Map();
+    for (const { cx, cz, section } of viewPlan(viewer).plan) {
+      const key = runtimeMeshKey(cx, cz, section);
+      resident.set(key, { section, count: (bytes.get(key) ?? 0) / 36, waterCount: 0 });
+    }
+    for (const at of panels) assert.ok(restored.updatePack2State(...at, { ...restored.getPack2State(...at), open: false }));
+    const batch = [];
+    for (const [key, { item, open }] of affectedOwners) {
+      assert.ok(resident.has(key), 'The viewed gate mesh must already be resident');
+      const vertices = meshChunk(restored, ...item);
+      assert.notDeepEqual(vertices, open);
+      batch.push({ key, section: item[2], vertices, water });
+    }
+    const budget = admitUpperGpuBatch(resident, batch);
+    for (const at of panels) assert.ok(restored.updatePack2State(...at, { ...restored.getPack2State(...at), open: true }));
+    for (const { item, open } of affectedOwners.values()) assert.deepEqual(meshChunk(restored, ...item), open);
+    gateReplacements.push({ openingId, replacedOwners: affectedOwners.size, budget });
+  }
+  assert.deepEqual(restored.pack2Snapshot(), snapshot);
+  return {
+    canonicalId: blueprint.id, version: digest(blueprint),
+    checkedMeshOwners: owners.size, maximumSectionBytes: Math.max(...bytes.values()), meshSha256: meshHash.digest('hex'),
+    sampledStreamPositions: positions.length, maxPlannedOwners, maxNonemptyOwners, maxResidentBytes,
+    gateReplacements,
+  };
+}
+
 const panelAssemblies = process.argv.includes('--panel-assemblies');
+const auditMeshes = process.argv.includes('--mesh');
+if (auditMeshes && !panelAssemblies) throw new Error('--mesh requires --panel-assemblies');
 const rows = panelAssemblies
-  ? [audit(buildDuneclaspPanelGateWall(), 0), audit(buildAlderrootPanelGateWall(), 1)]
+  ? [audit(buildDuneclaspPanelGateWall(), 0, auditMeshes), audit(buildAlderrootPanelGateWall(), 1, auditMeshes)]
   : [audit(buildDuneclaspFreightCircuit(), 0), audit(buildAlderrootGreenwall(), 1)];
-const report = {
+const output = auditMeshes ? {
+  scope: 'Native wall and Pack2 section meshes before and after synthetic-elevation save replay, actual stream planning, and the budgeted replacement of affected gate meshes. Manual14 fixtures use separate renderer ownership.',
+  rows,
+} : {
   scope: panelAssemblies
     ? 'Full authored panel-assembly versions in isolated native worlds at a synthetic elevation. Every Pack2 panel and both gate states survive save replay.'
     : 'Full authored geometry in two isolated native worlds at a synthetic elevation. Temporary six-panel Pack2 gates use preserved threshold coordinates. Open and closed state survives replay.',
   remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
   rows: panelAssemblies ? rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })) : rows,
 };
-const filename = panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
+const filename = auditMeshes ? 'large-city-wall-mesh-stream' : panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
-const text = JSON.stringify(report, null, 2) + '\n';
+const text = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(text, await readFile(target, 'utf8'));
 else await writeFile(target, text);
-for (const row of rows) console.log(`${row.canonicalId}: restored all ${row.authoredCells} cells and verified native stair, level and gate collision`);
+for (const row of rows) {
+  console.log(auditMeshes ? `${row.canonicalId}: verified ${row.checkedMeshOwners} native mesh owners`
+    : `${row.canonicalId}: restored all ${row.authoredCells} cells and verified native stair, level and gate collision`);
+}

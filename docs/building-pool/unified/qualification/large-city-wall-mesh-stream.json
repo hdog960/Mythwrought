@@ -1,0 +1,61 @@
+{
+  "scope": "Native wall and Pack2 section meshes before and after synthetic-elevation save replay, actual stream planning, and the budgeted replacement of affected gate meshes. Manual14 fixtures use separate renderer ownership.",
+  "rows": [
+    {
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "version": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "checkedMeshOwners": 317,
+      "maximumSectionBytes": 309312,
+      "meshSha256": "40432a48a459c294258824deae8949b20185084b64677779f62a85c0c2f7e4be",
+      "sampledStreamPositions": 78,
+      "maxPlannedOwners": 25,
+      "maxNonemptyOwners": 8,
+      "maxResidentBytes": 960120,
+      "gateReplacements": [
+        {
+          "openingId": "gate-0",
+          "replacedOwners": 1,
+          "budget": {
+            "bytes": 717120,
+            "owners": 7,
+            "staged": 201312,
+            "peak": 959904
+          }
+        },
+        {
+          "openingId": "gate-1",
+          "replacedOwners": 1,
+          "budget": {
+            "bytes": 699408,
+            "owners": 6,
+            "staged": 201312,
+            "peak": 942192
+          }
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+      "version": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+      "checkedMeshOwners": 350,
+      "maximumSectionBytes": 461592,
+      "meshSha256": "df7ebe465b915e2acd5b61d4a732f9fb4857959d757d747c0fde8a76e1c6ad13",
+      "sampledStreamPositions": 88,
+      "maxPlannedOwners": 25,
+      "maxNonemptyOwners": 8,
+      "maxResidentBytes": 1183896,
+      "gateReplacements": [
+        {
+          "openingId": "gate-0",
+          "replacedOwners": 1,
+          "budget": {
+            "bytes": 812808,
+            "owners": 8,
+            "staged": 224640,
+            "peak": 1055592
+          }
+        }
+      ]
+    }
+  ]
+}
