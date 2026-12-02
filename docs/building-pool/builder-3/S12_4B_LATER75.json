@@ -1,0 +1,340 @@
+{
+  "scope": "Frozen 4B variant03–05 source plans; direct owned-plan compilation using exact unmodified compiler, individual schema validation; not cumulative corpus uniqueness rerun",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 180,
+  "classified": 190,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant03-first10.mjs",
+      "blob": "93322a0f203a5e72473267e85bc7df554844c4a6",
+      "plans": 10,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant03-second10.mjs",
+      "blob": "aa40241e832d349d0b1622891140ceccf87b7b19",
+      "plans": 10,
+      "owned": [
+        {
+          "id": "r4:healers-house:desert:large:03",
+          "cells": 4439
+        },
+        {
+          "id": "r4:healers-house:snow:medium:03",
+          "cells": 2391
+        },
+        {
+          "id": "r4:healers-house:enchanted-forest:small:03",
+          "cells": 1584
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant03-final10.mjs",
+      "blob": "802dcf69f465013456fe58bdaa80bcced4f3984b",
+      "plans": 10,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant04-first10.mjs",
+      "blob": "1529e797e412021ba821deb06d92bef1f9b3d03d",
+      "plans": 10,
+      "owned": [
+        {
+          "id": "r4:library:snow:small:04",
+          "cells": 2094
+        },
+        {
+          "id": "r4:library:mountain:large:04",
+          "cells": 4931
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant04-second10.mjs",
+      "blob": "68368f6c198e38df68ce2b406d149ced133f463e",
+      "plans": 10,
+      "owned": [
+        {
+          "id": "r4:library:desert:medium:04",
+          "cells": 3951
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant04-final10.mjs",
+      "blob": "d2a5e18fac8258f74a2979bdc464b2b5679d2b6f",
+      "plans": 10,
+      "owned": [
+        {
+          "id": "r4:healers-house:temperate:large:04",
+          "cells": 4861
+        },
+        {
+          "id": "r4:library:temperate:large:04",
+          "cells": 5318
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-4b/m2-variant05-final15.mjs",
+      "blob": "dc40ccc938eeed16a7005b6d0cfa9b5862bbffd7",
+      "plans": 15,
+      "owned": [
+        {
+          "id": "r4:healers-house:desert:small:05",
+          "cells": 2257
+        },
+        {
+          "id": "r4:healers-house:mountain:medium:05",
+          "cells": 3962
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-4b",
+      "category": "healers-house",
+      "biome": "desert",
+      "size": "large",
+      "variant": 3,
+      "residue": 1,
+      "rank": 706,
+      "owner": 3,
+      "canonicalId": "r4:healers-house:desert:large:03",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant03-second10.mjs",
+      "sourceBlob": "aa40241e832d349d0b1622891140ceccf87b7b19",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Saffron Separated Ward Courts",
+      "cells": 4439,
+      "openings": 40,
+      "walk": 729
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "healers-house",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 3,
+      "residue": 1,
+      "rank": 708,
+      "owner": 3,
+      "canonicalId": "r4:healers-house:snow:medium:03",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant03-second10.mjs",
+      "sourceBlob": "aa40241e832d349d0b1622891140ceccf87b7b19",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Winterbridge Rehabilitation Annex",
+      "cells": 2391,
+      "openings": 20,
+      "walk": 389
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "healers-house",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 3,
+      "residue": 1,
+      "rank": 710,
+      "owner": 3,
+      "canonicalId": "r4:healers-house:enchanted-forest:small:03",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant03-second10.mjs",
+      "sourceBlob": "aa40241e832d349d0b1622891140ceccf87b7b19",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Mothlight Crescent Apothecary",
+      "cells": 1584,
+      "openings": 14,
+      "walk": 225
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "library",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 724,
+      "owner": 3,
+      "canonicalId": "r4:library:snow:small:04",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant04-first10.mjs",
+      "sourceBlob": "1529e797e412021ba821deb06d92bef1f9b3d03d",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Frostwhistle Split-Stack Reading Hall",
+      "cells": 2094,
+      "openings": 19,
+      "walk": 314
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "library",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 732,
+      "owner": 3,
+      "canonicalId": "r4:library:mountain:large:04",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant04-first10.mjs",
+      "sourceBlob": "1529e797e412021ba821deb06d92bef1f9b3d03d",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Cliffglass Terrace Archive",
+      "cells": 4931,
+      "openings": 39,
+      "walk": 912
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "library",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 722,
+      "owner": 3,
+      "canonicalId": "r4:library:desert:medium:04",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant04-second10.mjs",
+      "sourceBlob": "68368f6c198e38df68ce2b406d149ced133f463e",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Sunstill Open-Sky Mosaic Library",
+      "cells": 3951,
+      "openings": 30,
+      "walk": 719
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "healers-house",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 702,
+      "owner": 3,
+      "canonicalId": "r4:healers-house:temperate:large:04",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant04-final10.mjs",
+      "sourceBlob": "d2a5e18fac8258f74a2979bdc464b2b5679d2b6f",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Marshlight Split-Canal Infirmary",
+      "cells": 4861,
+      "openings": 39,
+      "walk": 893
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "library",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 720,
+      "owner": 3,
+      "canonicalId": "r4:library:temperate:large:04",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant04-final10.mjs",
+      "sourceBlob": "d2a5e18fac8258f74a2979bdc464b2b5679d2b6f",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Briarwick Open-Cloister Archive",
+      "cells": 5318,
+      "openings": 33,
+      "walk": 1084
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "healers-house",
+      "biome": "desert",
+      "size": "small",
+      "variant": 5,
+      "residue": 1,
+      "rank": 704,
+      "owner": 3,
+      "canonicalId": "r4:healers-house:desert:small:05",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant05-final15.mjs",
+      "sourceBlob": "dc40ccc938eeed16a7005b6d0cfa9b5862bbffd7",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Dustwisp Crescent Oasis Medic",
+      "cells": 2257,
+      "openings": 20,
+      "walk": 349
+    },
+    {
+      "lane": "roadmap-4b",
+      "category": "healers-house",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 5,
+      "residue": 1,
+      "rank": 716,
+      "owner": 3,
+      "canonicalId": "r4:healers-house:mountain:medium:05",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-4b/m2-variant05-final15.mjs",
+      "sourceBlob": "dc40ccc938eeed16a7005b6d0cfa9b5862bbffd7",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Cragwater Dual-Shelf Surgical House",
+      "cells": 3962,
+      "openings": 32,
+      "walk": 703
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-4b/m2-distinctive.mjs": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "src/building-pool/roadmap-4b/schema.mjs": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "src/building-pool/roadmap-4b/m2-healing-library.mjs": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+    "src/building-pool/roadmap-4b/m1-exemplars.mjs": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "src/building-pool/roadmap-4b/m2-variant03-first10.mjs": "93322a0f203a5e72473267e85bc7df554844c4a6",
+    "src/building-pool/roadmap-4b/m2-variant03-second10.mjs": "aa40241e832d349d0b1622891140ceccf87b7b19",
+    "src/building-pool/roadmap-4b/m2-variant03-final10.mjs": "802dcf69f465013456fe58bdaa80bcced4f3984b",
+    "src/building-pool/roadmap-4b/m2-variant04-first10.mjs": "1529e797e412021ba821deb06d92bef1f9b3d03d",
+    "src/building-pool/roadmap-4b/m2-variant04-second10.mjs": "68368f6c198e38df68ce2b406d149ced133f463e",
+    "src/building-pool/roadmap-4b/m2-variant04-final10.mjs": "d2a5e18fac8258f74a2979bdc464b2b5679d2b6f",
+    "src/building-pool/roadmap-4b/m2-variant05-final15.mjs": "dc40ccc938eeed16a7005b6d0cfa9b5862bbffd7"
+  }
+}
