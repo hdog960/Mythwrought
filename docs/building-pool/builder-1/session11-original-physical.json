@@ -1,0 +1,2010 @@
+{
+  "session": 11,
+  "base": "ef490f80eb12ea9ae36c5063a821cff9abc3a4d9",
+  "pins": {
+    "src/block-packs/pack-2/joinery.mjs": "c0bfb363d1d5661d7e79e5c24db7e6d7b68da958",
+    "src/block-packs/pack-2/definitions.mjs": "f9583417467c991674e5a1bd8c14b9b2816a58f9",
+    "src/block-packs/pack-3/roofing-materials.mjs": "a19d5103bd19c58d311288147f8f27536194df55",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/building-pool/builder-1/session10-services.mjs": "cc11ed9cc160ac44d781c4fcfb8f49d1f3b3dea9",
+    "src/building-pool/builder-1/session02-service-physical.mjs": "ef6d61cb7ac02ef8fed00865efe3e1d6da6f7aad",
+    "src/building-pool/builder-1/session03-portal-sweep.mjs": "d92e7f1b05c63f4167cd46bfa9aa808ead10fde3",
+    "src/building-pool/builder-1/session05-paired-door-contract.mjs": "d8783f12b83ca3d873db1ca6f6fd67e0cfc7af3f"
+  },
+  "rows": [
+    {
+      "id": "r1:fishing-lodge:temperate:medium:004",
+      "physical": {
+        "stats": {
+          "id": "r1:fishing-lodge:temperate:medium:004",
+          "solidCells": 5277,
+          "oak": 2575,
+          "roof": 1351,
+          "roofBoxes": 12159,
+          "roofContacts": 1351,
+          "fixtures": 31,
+          "fixtureBoxes": 230,
+          "visibleBoxes": 249,
+          "mounts": 31,
+          "semanticMatches": 5,
+          "fixtureSolidComparisons": 3699550,
+          "interfixtureComparisons": 25053,
+          "portalBodyComparisons": 0,
+          "portalCentersClear": 5,
+          "walkBodyComparisons": 0,
+          "walkCentersClear": 1100
+        },
+        "issues": [],
+        "limitations": "Static actual producer shape/mesh presence, mounts, semantics and center body clearance. Not continuous portal sweep, dynamic door, physical load, WebGL2 rendering or runtime acceptance."
+      },
+      "sweep": {
+        "id": "r1:fishing-lodge:temperate:medium:004",
+        "portals": 5,
+        "passed": 5,
+        "comparisons": 168,
+        "groundChecks": 14,
+        "rows": [
+          {
+            "at": [
+              10,
+              1,
+              8
+            ],
+            "from": "outside",
+            "to": "landing",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "fromCenter": [
+              10,
+              1,
+              7
+            ],
+            "toCenter": [
+              10,
+              1,
+              9
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": true,
+            "passed": true
+          },
+          {
+            "at": [
+              30,
+              1,
+              12
+            ],
+            "from": "landing",
+            "to": "sorting",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "fromCenter": [
+              29,
+              1,
+              12
+            ],
+            "toCenter": [
+              31,
+              1,
+              12
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          },
+          {
+            "at": [
+              25,
+              1,
+              19
+            ],
+            "from": "landing",
+            "to": "gear-spine",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "fromCenter": [
+              25,
+              1,
+              18
+            ],
+            "toCenter": [
+              25,
+              1,
+              20
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          },
+          {
+            "at": [
+              19,
+              1,
+              23
+            ],
+            "from": "gear-spine",
+            "to": "net-court",
+            "axis": [
+              -1,
+              0,
+              0
+            ],
+            "fromCenter": [
+              20,
+              1,
+              23
+            ],
+            "toCenter": [
+              18,
+              1,
+              23
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          },
+          {
+            "at": [
+              33,
+              1,
+              34
+            ],
+            "from": "gear-spine",
+            "to": "mending-gallery",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "fromCenter": [
+              32,
+              1,
+              34
+            ],
+            "toCenter": [
+              34,
+              1,
+              34
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          }
+        ],
+        "limitations": "Continuous swept axis-aligned body along exact room-side centers, both directions; no dynamic door leaf, exterior terrain seating, controller, browser or live gameplay claim."
+      },
+      "doors": {
+        "id": "r1:fishing-lodge:temperate:medium:004",
+        "rows": [
+          {
+            "at": [
+              10,
+              1,
+              8
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "pair": [
+              [
+                10,
+                1,
+                8
+              ],
+              [
+                11,
+                1,
+                8
+              ]
+            ],
+            "body": [
+              10.72,
+              1,
+              7.22,
+              11.28,
+              2.7800000000000002,
+              9.78
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  10,
+                  1,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  10,
+                  2,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  11,
+                  1,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  10,
+                  1,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  10,
+                  2,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  11,
+                  1,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  8
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              30,
+              1,
+              12
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "pair": [
+              [
+                30,
+                1,
+                12
+              ],
+              [
+                30,
+                1,
+                13
+              ]
+            ],
+            "body": [
+              29.22,
+              1,
+              12.72,
+              31.78,
+              2.7800000000000002,
+              13.28
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  30,
+                  1,
+                  12
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  12
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  1,
+                  13
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  13
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  1,
+                  12
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  12
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  1,
+                  13
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  13
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              25,
+              1,
+              19
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "pair": [
+              [
+                25,
+                1,
+                19
+              ],
+              [
+                26,
+                1,
+                19
+              ]
+            ],
+            "body": [
+              25.72,
+              1,
+              18.22,
+              26.28,
+              2.7800000000000002,
+              20.78
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  25,
+                  1,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  26,
+                  1,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  26,
+                  2,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  1,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  26,
+                  1,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  26,
+                  2,
+                  19
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              19,
+              1,
+              23
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ],
+            "pair": [
+              [
+                19,
+                1,
+                23
+              ],
+              [
+                19,
+                1,
+                24
+              ]
+            ],
+            "body": [
+              18.22,
+              1,
+              23.72,
+              20.78,
+              2.7800000000000002,
+              24.28
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  19,
+                  1,
+                  23
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  23
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  1,
+                  24
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  24
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  1,
+                  23
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  23
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  1,
+                  24
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  19,
+                  2,
+                  24
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              33,
+              1,
+              34
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "pair": [
+              [
+                33,
+                1,
+                34
+              ],
+              [
+                33,
+                1,
+                35
+              ]
+            ],
+            "body": [
+              32.22,
+              1,
+              34.72,
+              34.78,
+              2.7800000000000002,
+              35.28
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  33,
+                  1,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  2,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  1,
+                  35
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  2,
+                  35
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  1,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  2,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  1,
+                  35
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  33,
+                  2,
+                  35
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "passed": 5,
+        "comparisons": 1614,
+        "stateRoundtrips": 40,
+        "meshes": 40,
+        "limitations": "Proposed isolated sidecar only. Actual discrete Pack2 open/closed states and static preview mesh, analytic seam body passage, not live interaction, continuous hinge animation, native persistence, terrain or controller."
+      }
+    },
+    {
+      "id": "r1:lighthouse:desert:medium:003",
+      "physical": {
+        "stats": {
+          "id": "r1:lighthouse:desert:medium:003",
+          "solidCells": 5456,
+          "oak": 2545,
+          "roof": 1301,
+          "roofBoxes": 11709,
+          "roofContacts": 1301,
+          "fixtures": 31,
+          "fixtureBoxes": 216,
+          "visibleBoxes": 228,
+          "mounts": 31,
+          "semanticMatches": 5,
+          "fixtureSolidComparisons": 3426624,
+          "interfixtureComparisons": 22197,
+          "portalBodyComparisons": 0,
+          "portalCentersClear": 5,
+          "walkBodyComparisons": 0,
+          "walkCentersClear": 1046
+        },
+        "issues": [],
+        "limitations": "Static actual producer shape/mesh presence, mounts, semantics and center body clearance. Not continuous portal sweep, dynamic door, physical load, WebGL2 rendering or runtime acceptance."
+      },
+      "sweep": {
+        "id": "r1:lighthouse:desert:medium:003",
+        "portals": 5,
+        "passed": 5,
+        "comparisons": 168,
+        "groundChecks": 14,
+        "rows": [
+          {
+            "at": [
+              16,
+              1,
+              7
+            ],
+            "from": "outside",
+            "to": "arrival",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "fromCenter": [
+              16,
+              1,
+              6
+            ],
+            "toCenter": [
+              16,
+              1,
+              8
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": true,
+            "passed": true
+          },
+          {
+            "at": [
+              30,
+              1,
+              21
+            ],
+            "from": "arrival",
+            "to": "signal-spine",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "fromCenter": [
+              30,
+              1,
+              20
+            ],
+            "toCenter": [
+              30,
+              1,
+              22
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          },
+          {
+            "at": [
+              25,
+              1,
+              33
+            ],
+            "from": "signal-spine",
+            "to": "shelter",
+            "axis": [
+              -1,
+              0,
+              0
+            ],
+            "fromCenter": [
+              26,
+              1,
+              33
+            ],
+            "toCenter": [
+              24,
+              1,
+              33
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          },
+          {
+            "at": [
+              45,
+              1,
+              30
+            ],
+            "from": "signal-spine",
+            "to": "watch-porch",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "fromCenter": [
+              44,
+              1,
+              30
+            ],
+            "toCenter": [
+              46,
+              1,
+              30
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          },
+          {
+            "at": [
+              29,
+              1,
+              37
+            ],
+            "from": "signal-spine",
+            "to": "records",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "fromCenter": [
+              29,
+              1,
+              36
+            ],
+            "toCenter": [
+              29,
+              1,
+              38
+            ],
+            "sweepHits": 0,
+            "reverseHits": 0,
+            "supported": true,
+            "externalTerrainUnqualified": false,
+            "passed": true
+          }
+        ],
+        "limitations": "Continuous swept axis-aligned body along exact room-side centers, both directions; no dynamic door leaf, exterior terrain seating, controller, browser or live gameplay claim."
+      },
+      "doors": {
+        "id": "r1:lighthouse:desert:medium:003",
+        "rows": [
+          {
+            "at": [
+              16,
+              1,
+              7
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "pair": [
+              [
+                16,
+                1,
+                7
+              ],
+              [
+                17,
+                1,
+                7
+              ]
+            ],
+            "body": [
+              16.72,
+              1,
+              6.22,
+              17.28,
+              2.7800000000000002,
+              8.78
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  16,
+                  1,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  16,
+                  2,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  17,
+                  1,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  16,
+                  1,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  16,
+                  2,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  17,
+                  1,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  7
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              30,
+              1,
+              21
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "pair": [
+              [
+                30,
+                1,
+                21
+              ],
+              [
+                31,
+                1,
+                21
+              ]
+            ],
+            "body": [
+              30.72,
+              1,
+              20.22,
+              31.28,
+              2.7800000000000002,
+              22.78
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  30,
+                  1,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  31,
+                  1,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  31,
+                  2,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  1,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  31,
+                  1,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  31,
+                  2,
+                  21
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              25,
+              1,
+              33
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ],
+            "pair": [
+              [
+                25,
+                1,
+                33
+              ],
+              [
+                25,
+                1,
+                34
+              ]
+            ],
+            "body": [
+              24.22,
+              1,
+              33.72,
+              26.78,
+              2.7800000000000002,
+              34.28
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  25,
+                  1,
+                  33
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  33
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  1,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  1,
+                  33
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  33
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  1,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  25,
+                  2,
+                  34
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              45,
+              1,
+              30
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "pair": [
+              [
+                45,
+                1,
+                30
+              ],
+              [
+                45,
+                1,
+                31
+              ]
+            ],
+            "body": [
+              44.22,
+              1,
+              30.72,
+              46.78,
+              2.7800000000000002,
+              31.28
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  45,
+                  1,
+                  30
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  2,
+                  30
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  1,
+                  31
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  2,
+                  31
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  1,
+                  30
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  2,
+                  30
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 1,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  1,
+                  31
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  45,
+                  2,
+                  31
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 3,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          },
+          {
+            "at": [
+              29,
+              1,
+              37
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "pair": [
+              [
+                29,
+                1,
+                37
+              ],
+              [
+                30,
+                1,
+                37
+              ]
+            ],
+            "body": [
+              29.72,
+              1,
+              36.22,
+              30.28,
+              2.7800000000000002,
+              38.78
+            ],
+            "counts": {
+              "open": 0,
+              "closed": 8,
+              "leafSolid": 0,
+              "interLeaf": 0
+            },
+            "states": [
+              {
+                "at": [
+                  29,
+                  1,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  29,
+                  2,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 204,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  1,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": false
+                },
+                "triangles": 240,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  29,
+                  1,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  29,
+                  2,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 0,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  1,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              },
+              {
+                "at": [
+                  30,
+                  2,
+                  37
+                ],
+                "state": {
+                  "id": 67,
+                  "rotation": 2,
+                  "variant": "standard",
+                  "open": true
+                },
+                "triangles": 268,
+                "boxes": 3
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "passed": 5,
+        "comparisons": 1586,
+        "stateRoundtrips": 40,
+        "meshes": 40,
+        "limitations": "Proposed isolated sidecar only. Actual discrete Pack2 open/closed states and static preview mesh, analytic seam body passage, not live interaction, continuous hinge animation, native persistence, terrain or controller."
+      }
+    }
+  ],
+  "scope": "Exact frozen S10 geometry, imported physical producer functions in isolated ECMAScript; not changed upper geometry, native browser or live acceptance."
+}
