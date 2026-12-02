@@ -1195,10 +1195,16 @@
       "biome": "enchanted-forest",
       "size": "medium",
       "variant": 3,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:fishing-lodge:enchanted-forest:medium:003",
+      "title": "Willownet Forked Quay Lodge",
+      "status": "provisional",
+      "openWork": "S15 newly authored source; physical, historical, native/browser, structural, terrain, weather and creator acceptance pending",
+      "originalSource": {
+        "ref": "18adef8d7231ed6b8047959eda19f80526a3e678",
+        "path": "src/building-pool/builder-6/session15-services.mjs",
+        "blob": "d2134289a525cd0239c0eda63f3f60ea6153598f"
+      },
+      "reservation": 7333599380
     },
     {
       "lane": "roadmap-1b",
@@ -1344,10 +1350,16 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:greenhouse:enchanted-forest:large:002",
+      "title": "Glassfern Three-Fork Conservatory",
+      "status": "provisional",
+      "openWork": "S15 newly authored source; physical, historical, native/browser, structural, terrain, weather and creator acceptance pending",
+      "originalSource": {
+        "ref": "18adef8d7231ed6b8047959eda19f80526a3e678",
+        "path": "src/building-pool/builder-6/session15-services.mjs",
+        "blob": "d2134289a525cd0239c0eda63f3f60ea6153598f"
+      },
+      "reservation": 7333599380
     },
     {
       "lane": "roadmap-1b",
@@ -6766,11 +6778,11 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "32e3629c9425961a6840a31c693864874ab724c5",
+  "lastReconciled": "18adef8d7231ed6b8047959eda19f80526a3e678",
   "statusCounts": {
     "protected-historical": 255,
-    "unreconciled": 32,
-    "provisional": 90,
+    "unreconciled": 30,
+    "provisional": 92,
     "protected-reservation": 7
   }
 }

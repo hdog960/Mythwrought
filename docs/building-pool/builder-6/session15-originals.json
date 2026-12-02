@@ -1,0 +1,65 @@
+{
+  "parent": "18adef8d7231ed6b8047959eda19f80526a3e678",
+  "reservation": 7333599380,
+  "priorLedger": "cee4ef386f3983db655973cb2e86d1f541de854b",
+  "compilerBlob": "d2134289a525cd0239c0eda63f3f60ea6153598f",
+  "predecessorCompiler": "90c4ce06885e225534098ea5fbce199ecdbdb300",
+  "legacyBlob": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+  "allocationBlob": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+  "execution": "Actual transformed V8 source compiler, protected schema and allocation passed before first publication attempt. Recreated same plan and verified committed counts after transient ref-update failure; no duplicate credit.",
+  "results": [
+    {
+      "id": "r1:fishing-lodge:enchanted-forest:medium:003",
+      "title": "Willownet Forked Quay Lodge",
+      "placements": 7418,
+      "walk": 1606,
+      "rooms": 6,
+      "portals": 6,
+      "schema": true
+    },
+    {
+      "id": "r1:greenhouse:enchanted-forest:large:002",
+      "title": "Glassfern Three-Fork Conservatory",
+      "placements": 15146,
+      "walk": 3438,
+      "rooms": 7,
+      "portals": 7,
+      "schema": true
+    }
+  ],
+  "counts": {
+    "protected-historical": 255,
+    "unreconciled": 30,
+    "provisional": 92,
+    "protected-reservation": 7
+  },
+  "screen": {
+    "priorReservation": 7333368773,
+    "freeze": "c45b2cff7997ba88986af3de0746be3f13c669d6",
+    "priorAccepted": 228,
+    "visibleClaims": 763,
+    "selectedHits": 0,
+    "successorHeads": {
+      "1": "ba5e8b411ee815410aea08a98cff2713de40eda4",
+      "2": "4be387f17a233847194954e53482a067a80e5be0",
+      "3": "e6277cb6a0b00884fb6cae9104f7d3350584d00c",
+      "4": "686eca7bd22ae2d2b3502cbe7c88a5685aa94f4a",
+      "5": "646e28a51f2e400c9c21f65262d6f986fcf759e1",
+      "7": "c48fb948108ad50f8fe930d2ad5f78a6fddfd80a",
+      "8": "4281e074ef809e29205f8f2d66002ca2b4560e19"
+    },
+    "sourceBlobs": {
+      "builder-1/session13-services.mjs": "daccb693610cb71e6d14190b16143bccb023887a",
+      "builder-1/session14-galleries.mjs": "5c526d3cd73594ce91945ad5f31e05d2e005b746",
+      "builder-2/inherited-variant2-barracks-bearing.mjs": "8584f8e6efda2a0fe304111830c257427273d769",
+      "builder-4/session13-miraj-crown.mjs": "d34785b3694c215d26c04e4dead65e490d056012",
+      "builder-5/session14-inherited-s7-bearing.mjs": "0be996985f3754a1df7276a3bf8c724a5bd10dc7",
+      "builder-5/session14-new-houses.mjs": "e88719c3b146562a9cc2a83d5b46fec2e6f6f4e3",
+      "builder-7/session15-stargrove-physical.mjs": "f4558f4cf8070349c584495cf15dd9d611976526",
+      "builder-8/session14-barrier-proposals.mjs": "5321b8f00b425d843a8a4e3322f21e3d73138c80",
+      "builder-8/session14-lighthouse-audit.mjs": "b9563e77b17f6733b76742c1ebdf8f1d90a93111",
+      "builder-8/session14-lighthouses.mjs": "8d1c178f9e3b5ae3f3590ee69fd4616c4e2424fb"
+    },
+    "scope": "Prior published census plus 10 changed source blobs, no selected category/literal hits, 763 visible issue comments; retained owners and Master unchanged, unpublished/nonliteral conflicts not excluded"
+  }
+}
