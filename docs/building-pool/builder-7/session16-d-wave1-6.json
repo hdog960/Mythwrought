@@ -1,0 +1,304 @@
+{
+  "scope": "D wave1–6 exact plan compiler, frozen strict floor predicate; seat liners do not change original floor footprint; no native or role-volume acceptance",
+  "base": "a001f87762414a37ddc69f52d1a9f9a5f565e527",
+  "files": [
+    [
+      "1",
+      "3efe4f3897e400afc6c74337ea5fa141fd4cccdf"
+    ],
+    [
+      "2",
+      "25ce3eb34b2399654200d8937155fad9bb166730"
+    ],
+    [
+      "3",
+      "bd91da50bdf3cd0a41b826ba259a5d4579191ced"
+    ],
+    [
+      "4",
+      "0cd275b7700813bbf8d2f676d9d55b850899f2f5"
+    ],
+    [
+      "5",
+      "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9"
+    ],
+    [
+      "6",
+      "b30b72fcf3dcf7457246acee087a661defab60c7"
+    ]
+  ],
+  "pins": {
+    "schema": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "compiler": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "masterCompiler": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "original": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+    "master": "8ef514b0384210c8e550e345c09be5f895990afa",
+    "repair": "fe668de5b7ce656fd77ff8f622ef8363cbf3e901",
+    "predicate": "3d9a1371ed73bdc7fcfd0cdddeceaf8b5327e373",
+    "wave13": "3df290a1118edfbf2163048c4a5fb300cd7d45b0",
+    "m1": "d6b64c19f2a76099fbeb80954e644d57d09d076b",
+    "school": "ea652d538a7f22e4ba23d4b5563c260e093018c5"
+  },
+  "comparisons": [
+    {
+      "id": "r4:schoolhouse:temperate:medium:02",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.2619844990909961,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:desert:large:02",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.5113991107747612,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:enchanted-forest:small:02",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.15030674846625766,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:mountain:small:02",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.20311157774171995,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:snow:medium:01",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.3372059803828207,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:mountain:small:01",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.19482758620689655,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:temperate:small:01",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.14207702625023952,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:desert:large:01",
+      "source": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "wave": "3",
+      "maxIoU": 0.5783052770947608,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:snow:small:02",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.2140327366708146,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:temperate:small:03",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.1783123329515082,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:mountain:medium:02",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.3848418653243423,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:enchanted-forest:medium:02",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.3170313986679353,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:temperate:large:01",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.4714800075800644,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:snow:large:01",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.6038942714702286,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:enchanted-forest:small:01",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.1759869993308479,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:mountain:large:02",
+      "source": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "wave": "4",
+      "maxIoU": 0.6332493232521236,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:snow:large:02",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.5959425190194421,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:desert:medium:02",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.34064885496183206,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:temperate:small:04",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.2010328997704667,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:mountain:medium:01",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.3946570670708602,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:small:01",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.1998659902364315,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:temperate:small:01",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.21362465413605572,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:snow:medium:01",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.38305375524208923,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:desert:small:01",
+      "source": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "wave": "5",
+      "maxIoU": 0.21269689737470168,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:snow:medium:03",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.4045372223810886,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:desert:large:03",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.6552205471803462,
+      "pass": true
+    },
+    {
+      "id": "r4:schoolhouse:mountain:large:03",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.7252757352941176,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:desert:small:01",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.24410501193317422,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:enchanted-forest:large:01",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.6928610957387936,
+      "pass": true
+    },
+    {
+      "id": "r4:magical-research-institute:mountain:medium:02",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.48828420256991684,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:temperate:medium:01",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.37325825539225044,
+      "pass": true
+    },
+    {
+      "id": "r4:arcane-academy:snow:small:01",
+      "source": "b30b72fcf3dcf7457246acee087a661defab60c7",
+      "wave": "6",
+      "maxIoU": 0.2624275259005798,
+      "pass": true
+    }
+  ],
+  "delta": [
+    {
+      "id": "r4:magical-research-institute:snow:medium:01",
+      "title": "Snowglass Thermal Alchemy Institute",
+      "cells": 13595,
+      "path": "src/building-pool/roadmap-d/d1-original-institutions-wave3.mjs",
+      "blob": "bd91da50bdf3cd0a41b826ba259a5d4579191ced"
+    },
+    {
+      "id": "r4:arcane-academy:desert:large:01",
+      "title": "Saffron Dune Ascendant Academy",
+      "cells": 22294,
+      "path": "src/building-pool/roadmap-d/d1-original-institutions-wave3.mjs",
+      "blob": "bd91da50bdf3cd0a41b826ba259a5d4579191ced"
+    },
+    {
+      "id": "r4:arcane-academy:snow:medium:01",
+      "title": "Glacier Hollow Shard Studies Academy",
+      "cells": 15057,
+      "path": "src/building-pool/roadmap-d/d1-original-institutions-wave5.mjs",
+      "blob": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9"
+    }
+  ],
+  "errors": [
+    {
+      "wave": "1",
+      "error": "TypeError: Cannot read properties of null (reading '1')"
+    },
+    {
+      "wave": "2",
+      "error": "TypeError: Cannot read properties of null (reading '1')"
+    }
+  ],
+  "passes": 32,
+  "failures": [],
+  "maxIoU": 0.7252757352941176
+}
