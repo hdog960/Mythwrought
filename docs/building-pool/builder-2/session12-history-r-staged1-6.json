@@ -1,0 +1,246 @@
+{
+  "session": 12,
+  "base": "6293d740a1be3c951fa8bcc854c08cab3f83a65e",
+  "scope": "Exact protected R and staged waves 1–6, original producers and validators adapted V8, same-category S10 targets only.",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "775da59d1c0905eb410a79a18367c02131d674a4",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3",
+    "asymmetric": "a84b1694f0492bc09988935e5074948d59232ac7"
+  },
+  "sources": [
+    {
+      "blob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "factory": "getM2RRegional1BPlans",
+      "count": 6,
+      "cohort": "R"
+    },
+    {
+      "blob": "997f20dbf014a5a4999c2fccbb850b54e36579b0",
+      "factory": "getRoadmapBWave1B1",
+      "count": 3,
+      "cohort": 1
+    },
+    {
+      "blob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "factory": "getRoadmapBWave2B1",
+      "count": 3,
+      "cohort": 2
+    },
+    {
+      "blob": "d4b91013fd97df5e8c4c0f9be20e3fa637843701",
+      "factory": "getRoadmapBWave3B1",
+      "count": 4,
+      "cohort": 3
+    },
+    {
+      "blob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "factory": "getRoadmapBWave4B1",
+      "count": 4,
+      "cohort": 4
+    },
+    {
+      "blob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "factory": "getRoadmapBWave5B1",
+      "count": 4,
+      "cohort": 5
+    },
+    {
+      "blob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "factory": "getRoadmapBWave6B1",
+      "count": 4,
+      "cohort": 6
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:small:003",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "cohort": "R",
+      "mode": "floor",
+      "iou": 0.3440677966101695,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:small:003",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "cohort": "R",
+      "mode": "volume",
+      "iou": 0.12434198584135052,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:003",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "cohort": "R",
+      "mode": "floor",
+      "iou": 0.2559073724007561,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:003",
+      "sourceBlob": "2ce844f10863b97d9209f3bad24c0d4c290ecfe3",
+      "cohort": "R",
+      "mode": "volume",
+      "iou": 0.09223821620095964,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:004",
+      "sourceBlob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "cohort": 2,
+      "mode": "floor",
+      "iou": 0.22072072072072071,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:004",
+      "sourceBlob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "cohort": 2,
+      "mode": "volume",
+      "iou": 0.08010697137300188,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:large:004",
+      "sourceBlob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "cohort": 2,
+      "mode": "floor",
+      "iou": 0.40882134914751667,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:enchanted-forest:large:004",
+      "sourceBlob": "f3bea3c2044101c56859fee1d9a8614ebe026566",
+      "cohort": 2,
+      "mode": "volume",
+      "iou": 0.1302156490126415,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:small:004",
+      "sourceBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "cohort": 4,
+      "mode": "floor",
+      "iou": 0.3096054888507719,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:mountain:small:004",
+      "sourceBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "cohort": 4,
+      "mode": "volume",
+      "iou": 0.11110045092583709,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:small:004",
+      "sourceBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "cohort": 4,
+      "mode": "floor",
+      "iou": 0.1524125606331376,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:small:004",
+      "sourceBlob": "2633e1d8a2fdd476fadf47a47dbfe91c6c80e2b8",
+      "cohort": 4,
+      "mode": "volume",
+      "iou": 0.056020975890516085,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:medium:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "cohort": 5,
+      "mode": "floor",
+      "iou": 0.4209743399033098,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:desert:medium:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "cohort": 5,
+      "mode": "volume",
+      "iou": 0.13261152718984046,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:large:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "cohort": 5,
+      "mode": "floor",
+      "iou": 0.26037735849056604,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:large:004",
+      "sourceBlob": "86d823fa64cbe2f23a47d3e2582bdfb233e80b8f",
+      "cohort": 5,
+      "mode": "volume",
+      "iou": 0.0872851044190608,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:large:004",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "cohort": 6,
+      "mode": "floor",
+      "iou": 0.4112567956507835,
+      "passed": true
+    },
+    {
+      "target": "r1:bathhouse:mountain:large:003",
+      "historical": "r1:bathhouse:temperate:large:004",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "cohort": 6,
+      "mode": "volume",
+      "iou": 0.12412717278264745,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "cohort": 6,
+      "mode": "floor",
+      "iou": 0.23073252207110476,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:004",
+      "sourceBlob": "59d645fd04962ef2d9975b5a800c98cb864ba9ba",
+      "cohort": 6,
+      "mode": "volume",
+      "iou": 0.08156994608383095,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 20,
+    "pairs": 10,
+    "transforms": 160,
+    "max": 0.4209743399033098,
+    "failed": []
+  }
+}
