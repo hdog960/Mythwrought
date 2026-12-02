@@ -85,6 +85,13 @@ export function createVeilreachVolumeHost(gl,{
       }
       if(committed===current){counters.settledOffers++;return {accepted:true,reason:'already-settled'};}
     }
+    // Camera mode switches are explicit intent transitions. Do not force
+    // an obsolete ordinary refinement to finish before the upward request.
+    // Preserve the committed drawable bank; cancel only private work.
+    if(active()&&compatible(current,next)&&valid(current)&&Boolean(current.focus.underside)!==Boolean(next.focus.underside)){
+      runtime.cancelPreparation();queued=next;counters.coalesced++;
+      return {accepted:true,reason:'camera-mode-superseded'};
+    }
     if(active()&&compatible(current,next)&&valid(current)){
       if(sameIntent(current,next)){queued=null;counters.duplicateOffers++;}
       else {queued=next;counters.coalesced++;}
