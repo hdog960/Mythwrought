@@ -1,0 +1,681 @@
+{
+  "base": "f05b38fa7ba185e6706fb609a07b4ebc8164bf0f",
+  "scope": "Exclusive source tuple classifications only; no duplicate or final acceptance credit. Actual legacy blacksmith output r3 prefix retained, r3a roster alias separate; same logical tuples. No absence-based vacancy.",
+  "counts": {
+    "priorClassified": 183,
+    "newlyClassified": 67,
+    "classified": 250,
+    "unreconciled": 129,
+    "roadmap1a": {
+      "total": 56,
+      "sourcePresent": 32
+    },
+    "roadmap1b": {
+      "total": 55,
+      "sourcePresent": 18
+    },
+    "roadmap2a": {
+      "total": 53,
+      "occupied": 53,
+      "preliminary": 0
+    },
+    "roadmap2b": {
+      "total": 52,
+      "sourcePresent": 17
+    },
+    "roadmap3a": {
+      "total": 44,
+      "sourcePresent": 44
+    },
+    "roadmap3b": {
+      "total": 45,
+      "sourcePresent": 26
+    },
+    "roadmap4a": {
+      "total": 39,
+      "sourcePresent": 39
+    },
+    "roadmap4b": {
+      "total": 35,
+      "sourcePresent": 21
+    }
+  },
+  "rows": [
+    {
+      "id": "r2:jeweler:desert:small:01",
+      "lane": "roadmap-2b",
+      "status": "protected-source-present",
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "path": "src/building-pool/roadmap-2b/m1-specialty-courts.mjs",
+      "sourceBlob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8",
+      "evidenceBlob": "27d3e48d95443a12d86bbdd147912c743cfc70d5",
+      "cells": 2177
+    },
+    {
+      "id": "r2:bookshop:temperate:medium:01",
+      "lane": "roadmap-2b",
+      "status": "protected-source-present",
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "path": "src/building-pool/roadmap-2b/m1-specialty-courts.mjs",
+      "sourceBlob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8",
+      "evidenceBlob": "27d3e48d95443a12d86bbdd147912c743cfc70d5",
+      "cells": 3062
+    },
+    {
+      "id": "r2:theater:snow:large:02",
+      "lane": "roadmap-2b",
+      "status": "protected-source-present",
+      "sourceHead": "20755ffa29b520bb8a934270216b17a33dc87367",
+      "path": "src/building-pool/roadmap-2b/m1-terraces-sanctuaries.mjs",
+      "sourceBlob": "913e73262981f0b92d164ffeb3d5ab70a8eded4f",
+      "evidenceBlob": "27d3e48d95443a12d86bbdd147912c743cfc70d5",
+      "cells": 8480
+    },
+    {
+      "id": "r3:mill:enchanted-forest:large:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+      "sourceBlob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+      "cells": 6575
+    },
+    {
+      "id": "r3:mill:mountain:medium:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-hinterland.mjs",
+      "sourceBlob": "2043f2602298c5c5c88a36fbc7fbe7331457bb49",
+      "cells": 6110
+    },
+    {
+      "id": "r3:mill:desert:small:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-missing-sizes.mjs",
+      "sourceBlob": "05b67daa0cf179be9ab4aaa7d22294eda37941d7",
+      "cells": 2993
+    },
+    {
+      "id": "r3:mill:temperate:medium:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-regional.mjs",
+      "sourceBlob": "e803474c0809276201350ed308dd7e3fd5a4f3d3",
+      "cells": 4000
+    },
+    {
+      "id": "r3:lumberyard:temperate:small:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "sourceBlob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "cells": 1760
+    },
+    {
+      "id": "r3:lumberyard:snow:large:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "sourceBlob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "cells": 5217
+    },
+    {
+      "id": "r3:lumberyard:mountain:small:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "sourceBlob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "cells": 3530
+    },
+    {
+      "id": "r3:lumberyard:enchanted-forest:medium:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+      "sourceBlob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "cells": 3885
+    },
+    {
+      "id": "r3:mill:snow:medium:3",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "sourceBlob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "cells": 7864
+    },
+    {
+      "id": "r3:mill:desert:large:3",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "sourceBlob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "cells": 11160
+    },
+    {
+      "id": "r3:mill:enchanted-forest:small:3",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant3-final.mjs",
+      "sourceBlob": "a77d96feb7d07ff0e896840594c002876ef20b75",
+      "cells": 3962
+    },
+    {
+      "id": "r3:lumberyard:mountain:large:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+      "sourceBlob": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "cells": 11613
+    },
+    {
+      "id": "r3:lumberyard:temperate:large:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "cells": 11367
+    },
+    {
+      "id": "r3:lumberyard:desert:medium:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "cells": 6347
+    },
+    {
+      "id": "r3:lumberyard:snow:small:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "cells": 3809
+    },
+    {
+      "id": "r3:watchtower:desert:small:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+      "sourceBlob": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "cells": 1726
+    },
+    {
+      "id": "r3:watchtower:mountain:medium:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/legacy-watchtowers.mjs",
+      "sourceBlob": "2d4e1c7161072717009023cda132208bc9ea2234",
+      "cells": 3091
+    },
+    {
+      "id": "r3:watchtower:temperate:small:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-first.mjs",
+      "sourceBlob": "7007760e21a76443101602823af0285564419ffa",
+      "cells": 2603
+    },
+    {
+      "id": "r3:watchtower:enchanted-forest:medium:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "sourceBlob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "cells": 5842
+    },
+    {
+      "id": "r3:watchtower:snow:large:2",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant2-medium-large.mjs",
+      "sourceBlob": "d8f50ee663bf94eb538eb31a341fbce615bb4174",
+      "cells": 9780
+    },
+    {
+      "id": "r3:watchtower:snow:small:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+      "sourceBlob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "cells": 6453
+    },
+    {
+      "id": "r3:watchtower:desert:medium:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+      "sourceBlob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "cells": 10068
+    },
+    {
+      "id": "r3:watchtower:mountain:large:4",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant4-first.mjs",
+      "sourceBlob": "4aa3115296a3ee24a534dba41dde95d18ccebb1a",
+      "cells": 21044
+    },
+    {
+      "id": "r3:watchtower:temperate:medium:5",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+      "sourceBlob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "cells": 9914
+    },
+    {
+      "id": "r3:watchtower:enchanted-forest:large:5",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m2-watchtower-variant5-final.mjs",
+      "sourceBlob": "98fe89210c43d167be77eaf3597ff73c5523d97d",
+      "cells": 16632
+    },
+    {
+      "id": "r3:barracks:desert:small:1",
+      "lane": "roadmap-3b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-3b/m3-barracks-small-first.mjs",
+      "sourceBlob": "6ab087e3ff9af2362cc9e9970bbe90e34ef2b1de",
+      "cells": 5209
+    },
+    {
+      "id": "r2:bakery:enchanted-forest:small:03",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "title": "Ferncrust Offset Glade Bakery",
+      "reservation": 7330723024,
+      "evidenceBlob": "c1ab817e9d91790022124631de31efc0a0cde264"
+    },
+    {
+      "id": "r2:bakery:mountain:small:02",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "title": "Slatecrust Cross-Ridge Bakery",
+      "reservation": 7330723024,
+      "evidenceBlob": "c1ab817e9d91790022124631de31efc0a0cde264"
+    },
+    {
+      "id": "r2:bakery:enchanted-forest:large:01",
+      "lane": "roadmap-2a",
+      "status": "new-provisional",
+      "title": "Eldergrain Six-Wing Oven Hall",
+      "reservation": 7330723024,
+      "evidenceBlob": "c1ab817e9d91790022124631de31efc0a0cde264"
+    },
+    {
+      "id": "r4:healers-house:mountain:medium:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+      "sourceBlob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "export": "M2_HEALING_LIBRARY",
+      "cells": 1981
+    },
+    {
+      "id": "r4:library:temperate:medium:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+      "sourceBlob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "export": "M2_HEALING_LIBRARY",
+      "cells": 1926
+    },
+    {
+      "id": "r4:library:desert:small:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+      "sourceBlob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "export": "M2_HEALING_LIBRARY",
+      "cells": 1125
+    },
+    {
+      "id": "r4:library:enchanted-forest:large:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+      "sourceBlob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "export": "M2_HEALING_LIBRARY",
+      "cells": 3189
+    },
+    {
+      "id": "r4:library:mountain:medium:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-healing-library.mjs",
+      "sourceBlob": "fe3bd70477c9dc87ba02c5b2b3430cc69112fee1",
+      "export": "M2_HEALING_LIBRARY",
+      "cells": 2469
+    },
+    {
+      "id": "r4:healers-house:desert:small:01",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-distinctive.mjs",
+      "sourceBlob": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+      "export": "M2_DISTINCTIVE",
+      "cells": 1264
+    },
+    {
+      "id": "r4:healers-house:temperate:small:02",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+      "sourceBlob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5",
+      "export": "M2_VARIANT02_EXPANSION",
+      "cells": 1171
+    },
+    {
+      "id": "r4:healers-house:snow:large:02",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+      "sourceBlob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5",
+      "export": "M2_VARIANT02_EXPANSION",
+      "cells": 3318
+    },
+    {
+      "id": "r4:healers-house:enchanted-forest:medium:02",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant02-expansion.mjs",
+      "sourceBlob": "ca346ebb4a5621a678d92a2b92a69a1c4a8fd9d5",
+      "export": "M2_VARIANT02_EXPANSION",
+      "cells": 1782
+    },
+    {
+      "id": "r4:library:desert:large:03",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant03-first10.mjs",
+      "sourceBlob": "93322a0f203a5e72473267e85bc7df554844c4a6",
+      "export": "M2_VARIANT03_FIRST10",
+      "cells": 4450
+    },
+    {
+      "id": "r4:library:snow:medium:03",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant03-first10.mjs",
+      "sourceBlob": "93322a0f203a5e72473267e85bc7df554844c4a6",
+      "export": "M2_VARIANT03_FIRST10",
+      "cells": 2280
+    },
+    {
+      "id": "r4:library:enchanted-forest:small:03",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant03-first10.mjs",
+      "sourceBlob": "93322a0f203a5e72473267e85bc7df554844c4a6",
+      "export": "M2_VARIANT03_FIRST10",
+      "cells": 1746
+    },
+    {
+      "id": "r4:healers-house:mountain:large:04",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant04-first10.mjs",
+      "sourceBlob": "1529e797e412021ba821deb06d92bef1f9b3d03d",
+      "export": "M2_VARIANT04_FIRST10",
+      "cells": 4883
+    },
+    {
+      "id": "r4:healers-house:desert:medium:04",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant04-final10.mjs",
+      "sourceBlob": "d2a5e18fac8258f74a2979bdc464b2b5679d2b6f",
+      "export": "M2_VARIANT04_FINAL10",
+      "cells": 3385
+    },
+    {
+      "id": "r4:healers-house:snow:small:04",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant04-final10.mjs",
+      "sourceBlob": "d2a5e18fac8258f74a2979bdc464b2b5679d2b6f",
+      "export": "M2_VARIANT04_FINAL10",
+      "cells": 2740
+    },
+    {
+      "id": "r4:healers-house:temperate:medium:05",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant05-final15.mjs",
+      "sourceBlob": "dc40ccc938eeed16a7005b6d0cfa9b5862bbffd7",
+      "export": "M2_VARIANT05_FINAL15",
+      "cells": 3848
+    },
+    {
+      "id": "r4:healers-house:enchanted-forest:large:05",
+      "lane": "roadmap-4b",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-4b/m2-variant05-final15.mjs",
+      "sourceBlob": "dc40ccc938eeed16a7005b6d0cfa9b5862bbffd7",
+      "export": "M2_VARIANT05_FINAL15",
+      "cells": 6911
+    },
+    {
+      "id": "r1:house:snow:medium:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+      "sourceBlob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386",
+      "export": "getM2HousingTranche"
+    },
+    {
+      "id": "r1:house:enchanted-forest:small:003",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave2.mjs",
+      "sourceBlob": "30a965695a9749bbe822bd52830fc51dd85bd6ec",
+      "export": "getM2HousingWave2"
+    },
+    {
+      "id": "r1:house:snow:large:006",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave4.mjs",
+      "sourceBlob": "a457d53bc7f7d912fdf90f7ca3c15e2a9f22de59",
+      "export": "getM2HousingWave4"
+    },
+    {
+      "id": "r1:house:enchanted-forest:medium:006",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave4.mjs",
+      "sourceBlob": "a457d53bc7f7d912fdf90f7ca3c15e2a9f22de59",
+      "export": "getM2HousingWave4"
+    },
+    {
+      "id": "r1:house:temperate:small:006",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+      "sourceBlob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+      "export": "getM2HousingWave5"
+    },
+    {
+      "id": "r1:house:mountain:small:006",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+      "sourceBlob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+      "export": "getM2HousingWave5"
+    },
+    {
+      "id": "r1:house:mountain:large:008",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave5.mjs",
+      "sourceBlob": "3dad5db5516b01bbcb37fc5c1f8f7f8b0d5d2e4c",
+      "export": "getM2HousingWave5"
+    },
+    {
+      "id": "r1:house:temperate:large:008",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+      "sourceBlob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1",
+      "export": "getM2HousingWave6"
+    },
+    {
+      "id": "r1:house:desert:medium:008",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave6.mjs",
+      "sourceBlob": "765c901609dfc8a834ec8ac3b9c61ca698d7e6d1",
+      "export": "getM2HousingWave6"
+    },
+    {
+      "id": "r1:house:temperate:medium:009",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "sourceBlob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "export": "getM2HousingWave7"
+    },
+    {
+      "id": "r1:house:desert:small:009",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "sourceBlob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "export": "getM2HousingWave7"
+    },
+    {
+      "id": "r1:house:snow:small:008",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "sourceBlob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "export": "getM2HousingWave7"
+    },
+    {
+      "id": "r1:house:enchanted-forest:large:009",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "sourceBlob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "export": "getM2HousingWave7"
+    },
+    {
+      "id": "r1:house:mountain:medium:009",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave7.mjs",
+      "sourceBlob": "c8a3070e3678dcd245b5f8e531ccc39951086a4f",
+      "export": "getM2HousingWave7"
+    },
+    {
+      "id": "r1:house:snow:medium:011",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "export": "getM2HousingWave9"
+    },
+    {
+      "id": "r1:house:temperate:small:014",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "export": "getM2HousingWave9"
+    },
+    {
+      "id": "r1:house:desert:large:011",
+      "lane": "roadmap-1a",
+      "status": "protected-source-present",
+      "sourceHead": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "path": "src/building-pool/roadmap-1a/m2-housing-wave9.mjs",
+      "sourceBlob": "8fc11b1ea780f90354d6826f1b2d728a522689f8",
+      "export": "getM2HousingWave9"
+    },
+    {
+      "id": "r4:civic-hall:temperate:small:02",
+      "lane": "roadmap-4a",
+      "status": "protected-source-present",
+      "sourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+      "path": "src/building-pool/roadmap-4a/m2-blueprints.mjs",
+      "sourceBlob": "bb3a641ea75beaa1a01bb19def41eceda7b6b3e1",
+      "cells": 963
+    }
+  ],
+  "remainingPreliminary": [],
+  "sourceBlobs": {
+    "OWNERSHIP_LEDGER": "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+    "SESSION09_LEDGER_DELTA": "58ed0d87e67b0f103498fb26f67ffb17ac07563c",
+    "SESSION08_LEDGER_DELTA": "c631a540105f15707a4d7ba33bb133d1f7cfdaaf",
+    "SESSION07_LEDGER_DELTA": "5cee637971180d7b8caea9472919a16192da52f9",
+    "SESSION10_OCCUPANCY_PART1": "eb7f413ce87615bc0878007897057d684f306412",
+    "SESSION10_4B_OCCUPANCY": "16e08aa0aabf451e81ded7c6dcfe720870a24429",
+    "SESSION10_1A_OCCUPANCY": "9bd459e23b67ac8fe8cdf5fa6b4c6194d5428c4a",
+    "SESSION10_4A_FINAL": "937af5ba967eb3e9c54df2309bbc7a151e159ccb",
+    "SESSION10_LEGACY_BLACKSMITH": "c105e9cabd4b3d63ac1247c8f20e8d6591e8d7fd",
+    "SESSION09_SERVICE_ROUTING": "93f6d586887e316f1cca19f2fdbc4a680d0a7548",
+    "SESSION03_SERVICE_ROUTING": "12f9d530ae84c0035034dafec51bcb56dadf2d90"
+  },
+  "pairWideArithmeticResidual": 1838,
+  "notOwnerTotal": true
+}
