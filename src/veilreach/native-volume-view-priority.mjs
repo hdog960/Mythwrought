@@ -15,7 +15,7 @@ export function createVeilreachViewPriority(rows){
     }
   }
   const axes=[[1,2],[0,2],[0,1]];
-  function ray(eye,dir,masked=new Set(),far=128){
+  function ray(eye,dir,masked=new Set(),far=128,material=false){
     let hit=null,best=far;
     for(let j=0;j<rows.length;j++){
       const row=rows[j];if(masked.has(row.key)||!row.values.length)continue;
@@ -38,7 +38,7 @@ export function createVeilreachViewPriority(rows){
         const [u,w]=axes[axis],a=eye[u]+dir[u]*t,b=eye[w]+dir[w]*t;
         if(a<Math.min(v[i+u],v[i+9+u],v[i+18+u])||a>=Math.max(v[i+u],v[i+9+u],v[i+18+u])||
            b<Math.min(v[i+w],v[i+9+w],v[i+18+w])||b>=Math.max(v[i+w],v[i+9+w],v[i+18+w]))continue;
-        best=t;hit={key:row.key,t,axis,area:Math.abs(normal),nativeSectionShell:!!row.nativeSectionShell};
+        best=t;hit={key:row.key,t,axis,area:Math.abs(normal),nativeSectionShell:!!row.nativeSectionShell,...(material?{material:v[i+8]}:{})};
       }
     }
     return hit;
@@ -62,11 +62,11 @@ export function createVeilreachViewPriority(rows){
     const byKey=new Map(rows.map(r=>[r.key,r])),hits=new Map();
     let missing=0,sourceChecks=0,wrongFaces=0,excluded=0;
     for(const dir of rays){
-      const h=ray(eye,dir,masked);if(!h){missing++;continue;}
+      const h=ray(eye,dir,masked,128,true);if(!h){missing++;continue;}
       const row=byKey.get(h.key);
       const k=hits.get(h.key)??{key:h.key,hits:0,largeFaces:0,maxArea:0,nativeSectionShell:h.nativeSectionShell,wrongFaces:0,sourceChecks:0,eligible:false};
       k.hits++;if(h.area>=16)k.largeFaces++;k.maxArea=Math.max(k.maxArea,h.area);hits.set(h.key,k);
-      if(!Number.isInteger(row.cx)||!Number.isInteger(row.cz)||!Number.isInteger(row.section)||
+      if(h.material===516||h.material===530||!Number.isInteger(row.cx)||!Number.isInteger(row.cz)||!Number.isInteger(row.section)||
         protectedOwners.has(row.key)||[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,z])=>editedTiles.has((row.cx+x)+','+(row.cz+z)))){excluded++;continue;}
       const idx=rows.indexOf(row)*6;
       const distance=Math.hypot(...[focus.x,focus.feet,focus.z].map((n,i)=>Math.max(bounds[idx+i]-n,0,n-bounds[idx+3+i])));
