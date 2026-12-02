@@ -10,6 +10,7 @@ import {GAME_RELEASE} from '../src/app-update.mjs';
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 const out=process.env.VEILREACH_EVIDENCE??'artifacts/mounted-gameplay';
 const editReturn=process.env.VEILREACH_EDIT_RETURN==='1';
+const stripDiagnostic=process.env.VEILREACH_STRIP_DIAGNOSTIC==='1';
 const editStance=process.env.VEILREACH_EDIT_STANCE==='1';
 assert.ok(!editStance||editReturn);
 const seed=180;
@@ -76,6 +77,43 @@ try{
       return get(array);
     };
   },{key:oldKey,save:oldSave,seed});
+  if(stripDiagnostic)await page.addInitScript(()=>{
+    // Test-only source instrumentation. No physical or proxy ownership,
+    // draw order, depth, scene state or production shader file changes.
+    const proto=WebGL2RenderingContext.prototype,source=proto.shaderSource,
+      use=proto.useProgram,loc=proto.getUniformLocation,uniform=proto.uniform1i;
+    const locations=new WeakMap(),counts={terrain:0,native:0};
+    window.__veilreachStripDiagnostic={mode:0,counts};
+    proto.shaderSource=function(shader,code){
+      if(code.includes('int farOwner=int(aMat>=')&&code.includes('vVeilreachSky')){
+        code=code.replace('void main(){','out vec3 vDiagnosticWorld; flat out int vDiagnosticFar;\nvoid main(){')
+          .replace('vVeilreachSky=int(','vDiagnosticWorld=aPos; vDiagnosticFar=farOwner; vVeilreachSky=int(');
+      }else if(code.includes('float veilreachArtFilter(')&&code.includes('vVeilreachSky')){
+        code=code.replace('void main(){','in vec3 vDiagnosticWorld; flat in int vDiagnosticFar; uniform int uStripDiagnostic;\nvoid main(){'+
+          'if(vVeilreachSky==1 && uStripDiagnostic!=0 && vMat!=20){'+
+          'if(uStripDiagnostic==1){outColor=vec4(vDiagnosticFar==1?vec3(.12,.85,.20):vec3(.85,.12,.12),1.);return;}'+
+          'if(uStripDiagnostic==2){vec3 n=normalize(cross(dFdx(vDiagnosticWorld),dFdy(vDiagnosticWorld)));outColor=vec4(.20+.65*abs(n),1.);return;}'+
+          'if(uStripDiagnostic==3){outColor=vec4(mix(vColor*uSkyLight,uFog,worldFog(vDistance)),1.);return;}'+
+          '}');
+        counts.terrain++;
+      }else if(code.includes('bool retainedFace(')&&code.includes('gl_FragDepth=depth;')){
+        code=code.replace('out vec4 outColor;','out vec4 outColor; uniform int uStripDiagnostic;')
+          .replace('gl_FragDepth=depth;','gl_FragDepth=depth;'+
+            'if(uStripDiagnostic==1){outColor=vec4(.12,.25,.95,1.);return;}'+
+            'if(uStripDiagnostic==2){vec3 n=vec3(0.);n[axis]=1.;outColor=vec4(.20+.65*n,1.);return;}')
+          .replace('if(uArtQuality==1&&tag>0','if(uStripDiagnostic!=3&&uArtQuality==1&&tag>0');
+        counts.native++;
+      }
+      return source.call(this,shader,code);
+    };
+    proto.useProgram=function(program){
+      use.call(this,program);
+      if(!program)return;
+      if(!locations.has(program))locations.set(program,loc.call(this,program,'uStripDiagnostic'));
+      const l=locations.get(program);
+      if(l!==null)uniform.call(this,l,window.__veilreachStripDiagnostic.mode);
+    };
+  });
   await page.goto(new URL('?production-ui=1',origin).href,{waitUntil:'domcontentloaded'});
   await start();
   await openMenu();
@@ -170,6 +208,27 @@ try{
   const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
   accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority(),attempt:await attempt()});
   await shot('02b-mounted-underside-detail.png');
+  if(stripDiagnostic){
+    assert.ok(undersideSettled,'diagnostic requires settled detail');
+    const initial=await flight(),initialMount=await mounted();
+    const captures=[];
+    for(const [mode,name] of [[1,'strip-01-ownership.png'],[2,'strip-02-orientation.png'],[3,'strip-03-base-color.png'],[0,'strip-04-restored.png']]){
+      const before=await page.evaluate(mode=>{window.__veilreachStripDiagnostic.mode=mode;return JSON.parse(document.querySelector('#scene').dataset.veilreachMounted).drawnFrames;},mode);
+      await wait(n=>JSON.parse(document.querySelector('#scene').dataset.veilreachMounted).drawnFrames>=n+3,before);
+      await shot(name);
+      const now=await flight(),mount=await mounted();
+      assert.deepEqual(now.position,initial.position);
+      assert.equal(mount.publications,initialMount.publications);
+      assert.equal(mount.allocatedBytes,initialMount.allocatedBytes);
+      captures.push({mode,name,position:now.position,publications:mount.publications});
+    }
+    const counts=await page.evaluate(()=>window.__veilreachStripDiagnostic.counts);
+    assert.ok(counts.terrain>0&&counts.native>0);
+    assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);
+    assert.deepEqual(screenshotFailures,[]);
+    accept('stripDiagnostic',{captures,counts,legend:{ownership:{red:'physical',green:'proxy mesh',blue:'native volume'},orientation:{red:'X',green:'Y',blue:'Z'},baseColor:'material art bypassed, source colors and fog retained'}});
+    report.pass=true;
+  }else{
   await flyTo(0,0,undersideHeight);
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
   await flyTo(crown.x,crown.z,top);await aim(crown.x+4,top-4,crown.z+3);
@@ -205,6 +264,7 @@ try{
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.screenshotFailures=screenshotFailures;
   assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');
   assert.ok(undersideSettled,'underside detail did not settle within bounded interval');report.pass=true;
+  }
 }finally{
   // Save partial flight samples on timeout or a later assertion failure.
   try{const samples=await page.evaluate(()=>window.__veilreachFlightSamples??[]);if(samples.length)await writeFile(join(out,'flight-samples.json'),JSON.stringify(samples));}catch{}
