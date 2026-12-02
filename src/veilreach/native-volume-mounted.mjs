@@ -152,8 +152,9 @@ export function createVeilreachMountedRenderer(gl,{
       // player remains within an eight-block detail cell. No redundant
       // submissions during a stable active preparation.
       const underside=args.camera.forward[1]>.5;
-      if(!focus||drift(focus,wanted)>8||focus.underside!==underside)focus={...wanted,underside};
-      if(!bridge.pendingVisuals()&&frame-lastOffer>=12||lastOffer===-120){
+      const modeChanged=focus&&focus.underside!==underside;
+      if(!focus||drift(focus,wanted)>8||modeChanged)focus={...wanted,underside};
+      if(modeChanged||!bridge.pendingVisuals()&&frame-lastOffer>=12||lastOffer===-120){
         const offer=bridge.offer({sourceIdentity:source,terrain,rows:baseline.rows,focus,revision,eye:args.camera.eye,rays:veilreachCameraRays(args.camera),editedTiles:baseline.editedTiles});
         lastOffer=frame;if(!offer.accepted)lastError=lastFailure=offer.reason;
       }
@@ -179,7 +180,7 @@ export function createVeilreachMountedRenderer(gl,{
     // every 12 frames. Never interpret box vertices as physical terrain.
     const st=bridge.stats(),gpu=st.gpu,rt=st.runtime;
     if(gl.canvas?.dataset){
-      gl.canvas.dataset.veilreachMounted=JSON.stringify({mode,drawable:result.drawn,pending:Boolean(task)||bridge.pendingVisuals(),baselineBuilds,baselineSteps,anchor:baseline?.anchor,revision:baseline?.revision,owners:st.owners,volumes:rt?.last?.owners??0,meshOnlyAccepted:rt?.last?.meshOnlyAccepted??0,ordinaryAttempts:rt?.last?.ordinaryAttempts??0,visibleVolumes:result.volume?.drawn??0,maskedCount,publications:st.publications,requests:rt?.requests??0,allocatedBytes:gpu?.allocatedBytes??0,triangleVertices:gpu?.triangleVertices??0,peakCpu:gpu?.peakCpu??0,viewCacheBytes:st.viewCacheBytes,drawnFrames,missingFrames,prepareMs,drawMs,backgroundMs,superseded,upstreamErrors,lastError,lastFailure,baselineFailures,retryAt,baselinePriorityOwners:baseline?.stats?.sectionShellPriorityOwners??[],baselinePriorityAttempts:baseline?.stats?.sectionShellPriorityAttempts??0,baselinePriorityAccepted:baseline?.stats?.sectionShellPriorityAccepted??0});
+      gl.canvas.dataset.veilreachMounted=JSON.stringify({mode,drawable:result.drawn,pending:Boolean(task)||bridge.pendingVisuals(),baselineBuilds,baselineSteps,anchor:baseline?.anchor,revision:baseline?.revision,owners:st.owners,volumes:rt?.last?.owners??0,meshOnlyAccepted:rt?.last?.meshOnlyAccepted??0,meshPromoted:rt?.last?.meshPromoted??0,meshPromotionVertices:rt?.last?.meshPromotionVertices??0,visibleAttempts:rt?.last?.visibleAttempts??0,requestedFocus:st.requestedFocus??null,pendingFocus:rt?.pendingFocus??null,queuedFocus:st.queuedFocus??null,hybridSteps:rt?.steps??0,hybridReady:rt?.ready??false,fenced:st.fenced??false,ordinaryAttempts:rt?.last?.ordinaryAttempts??0,visibleVolumes:result.volume?.drawn??0,maskedCount,publications:st.publications,requests:rt?.requests??0,allocatedBytes:gpu?.allocatedBytes??0,triangleVertices:gpu?.triangleVertices??0,peakCpu:gpu?.peakCpu??0,viewCacheBytes:st.viewCacheBytes,drawnFrames,missingFrames,prepareMs,drawMs,backgroundMs,superseded,upstreamErrors,lastError,lastFailure,baselineFailures,retryAt,baselinePriorityOwners:baseline?.stats?.sectionShellPriorityOwners??[],baselinePriorityAttempts:baseline?.stats?.sectionShellPriorityAttempts??0,baselinePriorityAccepted:baseline?.stats?.sectionShellPriorityAccepted??0});
       const diagnostic=rt?.lastAttempt,diagnosticKey=diagnostic?diagnostic.request+':'+diagnostic.outcome:null,publishedKey=st.publications+':'+(rt?.last?.kind??'none');
       if(lastPublished!==publishedKey||frame%12===0){gl.canvas.dataset.veilreachMountedPriority=JSON.stringify(rt?.last?.priorityOutcomes??[]);lastPublished=publishedKey;}
       if(lastDiagnostic!==diagnosticKey){gl.canvas.dataset.veilreachMountedAttempt=JSON.stringify(diagnostic??null);lastDiagnostic=diagnosticKey;}
