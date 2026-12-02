@@ -1,0 +1,756 @@
+{
+  "scope": "Only S11 rejected observations checked; actual unscaled producer shapes, edge-plane three samples, collision and contact; no native mounting or final fall protection. Existing coverage does not create new guard credit.",
+  "auth": [
+    {
+      "path": "src/building-pool/builder-7/session09-originals.mjs",
+      "blob": "3b66866617ac7e2d936b71015fda0c3358edbb21"
+    },
+    {
+      "path": "src/block-packs/pack-2/definitions.mjs",
+      "blob": "f9583417467c991674e5a1bd8c14b9b2816a58f9"
+    },
+    {
+      "path": "docs/building-pool/builder-7/session11-lighthouse-reinforcement.json",
+      "blob": "8752a47ea52dc6924aa822071d792d2be05ce319"
+    },
+    {
+      "path": "docs/building-pool/builder-7/session11-lighthouse-guard-sidecar.json",
+      "blob": "52f191cf390b879afdffebc44a18a5e65e70006d"
+    },
+    {
+      "path": "docs/building-pool/builder-7/session12-lighthouse-bearing.json",
+      "blob": "92587d755cea1fc70544a28bb7d4acf85e2b18fb"
+    }
+  ],
+  "data": [
+    {
+      "id": "r1:lighthouse:snow:large:004",
+      "covered": [],
+      "added": [],
+      "rejected": [
+        {
+          "edge": {
+            "from": [
+              20,
+              8,
+              14
+            ],
+            "to": [
+              20,
+              8,
+              15
+            ]
+          },
+          "reasons": {
+            "guard": 31,
+            "body": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              20,
+              8,
+              16
+            ],
+            "to": [
+              20,
+              8,
+              15
+            ]
+          },
+          "reasons": {
+            "guard": 27,
+            "body": 4,
+            "solid": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              8,
+              14
+            ],
+            "to": [
+              22,
+              8,
+              15
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              8,
+              16
+            ],
+            "to": [
+              22,
+              8,
+              15
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              15,
+              24
+            ],
+            "to": [
+              19,
+              15,
+              25
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              15,
+              26
+            ],
+            "to": [
+              19,
+              15,
+              25
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              15,
+              25
+            ],
+            "to": [
+              21,
+              15,
+              25
+            ]
+          },
+          "reasons": {
+            "guard": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              20,
+              22,
+              14
+            ],
+            "to": [
+              20,
+              22,
+              15
+            ]
+          },
+          "reasons": {
+            "guard": 31,
+            "body": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              20,
+              22,
+              16
+            ],
+            "to": [
+              20,
+              22,
+              15
+            ]
+          },
+          "reasons": {
+            "guard": 27,
+            "body": 4,
+            "solid": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              22,
+              14
+            ],
+            "to": [
+              22,
+              22,
+              15
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              22,
+              16
+            ],
+            "to": [
+              22,
+              22,
+              15
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              29,
+              24
+            ],
+            "to": [
+              19,
+              29,
+              25
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              29,
+              26
+            ],
+            "to": [
+              19,
+              29,
+              25
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              29,
+              25
+            ],
+            "to": [
+              21,
+              29,
+              25
+            ]
+          },
+          "reasons": {
+            "guard": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              6,
+              15
+            ],
+            "to": [
+              22,
+              6,
+              16
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              6,
+              15
+            ],
+            "to": [
+              22,
+              6,
+              14
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              13,
+              25
+            ],
+            "to": [
+              19,
+              13,
+              26
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              13,
+              25
+            ],
+            "to": [
+              19,
+              13,
+              24
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              20,
+              15
+            ],
+            "to": [
+              22,
+              20,
+              16
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              22,
+              20,
+              15
+            ],
+            "to": [
+              22,
+              20,
+              14
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              27,
+              25
+            ],
+            "to": [
+              19,
+              27,
+              26
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              19,
+              27,
+              25
+            ],
+            "to": [
+              19,
+              27,
+              24
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        }
+      ],
+      "counts": {
+        "attempts": 880,
+        "solid": 696,
+        "body": 2776384,
+        "sweep": 56112,
+        "guard": 152496,
+        "contact": 880,
+        "crossing": 11092
+      },
+      "sourceOnly": true,
+      "nativePlacement": false,
+      "structuralApproval": false
+    },
+    {
+      "id": "r1:lighthouse:enchanted-forest:medium:004",
+      "covered": [],
+      "added": [],
+      "rejected": [
+        {
+          "edge": {
+            "from": [
+              15,
+              8,
+              15
+            ],
+            "to": [
+              15,
+              8,
+              16
+            ]
+          },
+          "reasons": {
+            "guard": 31,
+            "body": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              15,
+              8,
+              17
+            ],
+            "to": [
+              15,
+              8,
+              16
+            ]
+          },
+          "reasons": {
+            "guard": 31,
+            "body": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              8,
+              15
+            ],
+            "to": [
+              17,
+              8,
+              16
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              8,
+              17
+            ],
+            "to": [
+              17,
+              8,
+              16
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              14,
+              15,
+              24
+            ],
+            "to": [
+              14,
+              15,
+              25
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              15,
+              25
+            ],
+            "to": [
+              16,
+              15,
+              25
+            ]
+          },
+          "reasons": {
+            "guard": 26,
+            "body": 4,
+            "solid": 5,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              15,
+              22,
+              15
+            ],
+            "to": [
+              15,
+              22,
+              16
+            ]
+          },
+          "reasons": {
+            "guard": 31,
+            "body": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              15,
+              22,
+              17
+            ],
+            "to": [
+              15,
+              22,
+              16
+            ]
+          },
+          "reasons": {
+            "guard": 31,
+            "body": 4,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              22,
+              15
+            ],
+            "to": [
+              17,
+              22,
+              16
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              22,
+              17
+            ],
+            "to": [
+              17,
+              22,
+              16
+            ]
+          },
+          "reasons": {
+            "body": 35,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              6,
+              16
+            ],
+            "to": [
+              17,
+              6,
+              17
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              6,
+              16
+            ],
+            "to": [
+              17,
+              6,
+              15
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              14,
+              13,
+              25
+            ],
+            "to": [
+              14,
+              13,
+              24
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              20,
+              16
+            ],
+            "to": [
+              17,
+              20,
+              17
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        },
+        {
+          "edge": {
+            "from": [
+              17,
+              20,
+              16
+            ],
+            "to": [
+              17,
+              20,
+              15
+            ]
+          },
+          "reasons": {
+            "body": 10,
+            "solid": 25,
+            "contact": 5
+          }
+        }
+      ],
+      "counts": {
+        "attempts": 600,
+        "solid": 432,
+        "body": 1004924,
+        "sweep": 30240,
+        "guard": 85420,
+        "contact": 600,
+        "crossing": 6988
+      },
+      "sourceOnly": true,
+      "nativePlacement": false,
+      "structuralApproval": false
+    }
+  ]
+}
