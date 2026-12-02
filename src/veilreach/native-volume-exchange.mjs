@@ -145,6 +145,7 @@ export function createVeilreachHybridExchange(gl){
   function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null}){
     if(closed||failed||!current||revision!==token)return {drawn:false};
     if(typeof drawMesh!=='function')throw Error('mesh draw callback required');
+    const upstreamGlError=gl.getError();
     const result=isolated(()=>{
       gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
       const meshRanges=ranges(current.owners,masked);
@@ -152,7 +153,7 @@ export function createVeilreachHybridExchange(gl){
       gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);
       const volume=gpu.draw(vp,eye,debug,masked,true,appearance)??{calls:0,drawn:0};
       return {drawn:true,meshRanges:meshRanges.length,volume};
-    });check('draw state restore');return result;
+    });check('draw state restore');return {...result,upstreamGlError};
   }
   return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
     dispose(){if(closed)return;closed=true;current=null;staged=null;token=null;cleanup();}};

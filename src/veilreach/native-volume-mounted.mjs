@@ -37,21 +37,53 @@ function* editedGuard(world,rows,revision,readRevision){
 export function createVeilreachMountedRenderer(gl,{
   makeLegacy=createVeilreachDistanceRenderer,makeTerrain=createSkylands,makeRevision=createMobSourceRevision,
   makeBridge=createVeilreachGameplayBridge,makeDraw=createVeilreachProductionDraw,makeBaseline=prepareVeilreachCloseBaseline,
-  clock=()=>performance.now()
+  clock=()=>performance.now(),schedule=typeof document==='object'?fn=>setTimeout(fn,0):null,
+  unschedule=id=>clearTimeout(id),hidden=()=>typeof document==='object'&&document.hidden
 }={}){
   let mode=null,world=null,source=null,terrain=null,revisionReader=null,chunks=new Map(),legacy=null,bridge=null,productionDraw=null;
   let task=null,baseline=null,frame=0,lastOffer=-120,focus=null,lastError=null,prepareMs=0,drawMs=0,baselineSteps=0,baselineBuilds=0,drawnFrames=0,missingFrames=0,maskedCount=0;
-  let retryAt=0,baselineFailures=0,lastFailure=null;
+  let retryAt=0,baselineFailures=0,lastFailure=null,backgroundTimer=null,backgroundMs=0,upstreamErrors=0,superseded=0,retargeted=false;
   const readRevision=()=>revisionReader();
   const readPhysical=()=>({world,chunks});
   const readMasked=()=>veilreachHostPhysicalOwners(world,chunks);
-  function cancel(){if(task){task.iterator.return();task=null;}}
+  function stopBackground(){if(backgroundTimer!==null)unschedule(backgroundTimer);backgroundTimer=null;}
+  function cancel(){stopBackground();if(task){task.iterator.return();task=null;}}
+  function stepBaseline(current,start,maxSteps){
+    if(task!==current)return;
+    try{
+      for(let i=0;i<maxSteps&&clock()-start<4;i++){
+        const step=current.iterator.next();baselineSteps++;
+        if(step.done){
+          task=null;stopBackground();
+          if(step.value.accepted){
+            baseline=step.value;baselineBuilds++;focus=null;lastOffer=-120;retargeted=false;
+            retryAt=0;lastError=null;
+          }else if(step.value.reason!=='stale'){
+            lastError=lastFailure=step.value.reason;baselineFailures++;retryAt=clock()+250;
+          }
+          break;
+        }
+      }
+    }catch(error){
+      cancel();lastError=lastFailure=String(error.message??error);baselineFailures++;retryAt=clock()+250;
+    }
+  }
+  function scheduleBaseline(current){
+    if(!schedule||backgroundTimer!==null||task!==current||hidden())return;
+    backgroundTimer=schedule(()=>{
+      backgroundTimer=null;
+      if(task!==current||hidden()||gl.isContextLost())return;
+      if(readRevision()!==current.revision){cancel();return;}
+      const start=clock();stepBaseline(current,start,16);backgroundMs+=clock()-start;
+      if(task===current)scheduleBaseline(current);
+    });
+  }
   function invalidate(lost=false){
     cancel();legacy?.invalidate(lost);bridge?.dispose();legacy=bridge=productionDraw=null;
     chunks=new Map();
     if(gl.canvas?.dataset){delete gl.canvas.dataset.veilreachMounted;delete gl.canvas.dataset.veilreachMountedPriority;}
     mode=world=source=terrain=revisionReader=baseline=focus=null;
-    frame=0;lastOffer=-120;lastError=lastFailure=null;retryAt=baselineFailures=0;prepareMs=drawMs=0;baselineSteps=baselineBuilds=drawnFrames=missingFrames=maskedCount=0;
+    frame=0;lastOffer=-120;lastError=lastFailure=null;retryAt=baselineFailures=0;prepareMs=drawMs=backgroundMs=upstreamErrors=superseded=0;retargeted=false;baselineSteps=baselineBuilds=drawnFrames=missingFrames=maskedCount=0;
   }
   function reset(next){
     invalidate(gl.isContextLost());world=next;source=world?.upperSourceProfile;
@@ -77,38 +109,20 @@ export function createVeilreachMountedRenderer(gl,{
     if(args.world!==world||args.world?.upperSourceProfile!==source||!mode)reset(args.world);
     if(mode!=='native-v2'){legacy.prepare(args);return;}
     chunks=args.chunks;
-    if(args.caveShade>.35||gl.isContextLost())return;
+    if(args.caveShade>.35||gl.isContextLost()){stopBackground();return;}
     frame++;const revision=readRevision(),wanted={x:args.player.x,z:args.player.z,feet:args.player.feet};
-    if(task&&task.revision!==revision)cancel();
-    // Keep the old bank drawable during private reanchor work. Never
-    // expose incomplete rows or draw a stale revision after a real edit.
+    if(task&&task.revision!==revision){cancel();retargeted=false;}
+    // Supersede a badly stale in-flight anchor once per finished bank,
+    // rather than repeatedly canceling during fast movement. The old
+    // committed bank remains drawable for the same revision.
+    if(task&&baseline?.revision===revision&&!retargeted&&drift(task.wanted,wanted)>48){
+      cancel();retargeted=true;superseded++;
+    }
     const nextAnchor=veilreachAtlasAnchor(baseline?.anchor,wanted,Boolean(task),null,true);
     if(!task&&clock()>=retryAt&&(!baseline||baseline.revision!==revision||!same(nextAnchor,baseline.anchor))){
-      task={revision,iterator:build(wanted,revision)};
+      task={revision,wanted:{...wanted},iterator:build(wanted,revision)};
     }
-    if(task){
-      try{
-        for(let i=0;i<8&&clock()-begin<4;i++){
-          const step=task.iterator.next();baselineSteps++;
-          if(step.done){
-            task=null;
-            if(step.value.accepted){
-              baseline=step.value;baselineBuilds++;focus=null;lastOffer=-120;
-              retryAt=0;lastError=null;
-            }else if(step.value.reason!=='stale'){
-              lastError=lastFailure=step.value.reason;baselineFailures++;
-              retryAt=clock()+250;
-            }
-            break;
-          }
-        }
-      }catch(error){
-        // Do not propagate a visual preparation failure into the shared
-        // gameplay frame. The prior bank stays valid only for its revision.
-        cancel();lastError=lastFailure=String(error.message??error);baselineFailures++;
-        retryAt=clock()+250;
-      }
-    }
+    if(task){const current=task;stepBaseline(current,begin,8);if(task===current)scheduleBaseline(current);}
     if(baseline?.revision===revision){
       // Camera samples at bounded cadence; retain exact focus while the
       // player remains within an eight-block detail cell. No redundant
@@ -133,12 +147,13 @@ export function createVeilreachMountedRenderer(gl,{
     chunks=args.chunks;const begin=clock();
     const result=productionDraw({program:args.program,attributes:{atPos:args.atPos,atColor:args.atColor,atUv:args.atUv,atMat:args.atMat},camera:args.camera,appearance:args.appearance});
     drawMs=clock()-begin;
+    if(result.upstreamGlError){upstreamErrors++;lastError=lastFailure='upstream GL '+result.upstreamGlError+' before hybrid draw';}
     if(result.drawn){drawnFrames++;maskedCount=readMasked().size;}else{missingFrames++;if(result.reason)lastError=lastFailure=result.error??result.reason;}
     // Small telemetry sampled each frame, full priority outcomes only
     // every 12 frames. Never interpret box vertices as physical terrain.
     const st=bridge.stats(),gpu=st.gpu,rt=st.runtime;
     if(gl.canvas?.dataset){
-      gl.canvas.dataset.veilreachMounted=JSON.stringify({mode,drawable:result.drawn,pending:Boolean(task)||bridge.pendingVisuals(),baselineBuilds,baselineSteps,anchor:baseline?.anchor,revision:baseline?.revision,owners:st.owners,volumes:rt?.last?.owners??0,visibleVolumes:result.volume?.drawn??0,maskedCount,publications:st.publications,requests:rt?.requests??0,allocatedBytes:gpu?.allocatedBytes??0,triangleVertices:gpu?.triangleVertices??0,peakCpu:gpu?.peakCpu??0,viewCacheBytes:st.viewCacheBytes,drawnFrames,missingFrames,prepareMs,drawMs,lastError,lastFailure,baselineFailures,retryAt});
+      gl.canvas.dataset.veilreachMounted=JSON.stringify({mode,drawable:result.drawn,pending:Boolean(task)||bridge.pendingVisuals(),baselineBuilds,baselineSteps,anchor:baseline?.anchor,revision:baseline?.revision,owners:st.owners,volumes:rt?.last?.owners??0,visibleVolumes:result.volume?.drawn??0,maskedCount,publications:st.publications,requests:rt?.requests??0,allocatedBytes:gpu?.allocatedBytes??0,triangleVertices:gpu?.triangleVertices??0,peakCpu:gpu?.peakCpu??0,viewCacheBytes:st.viewCacheBytes,drawnFrames,missingFrames,prepareMs,drawMs,backgroundMs,superseded,upstreamErrors,lastError,lastFailure,baselineFailures,retryAt});
       if(frame%12===0)gl.canvas.dataset.veilreachMountedPriority=JSON.stringify(rt?.last?.priorityOutcomes??[]);
     }
     return result.drawn?(result.meshIndexCount??0)+36*(result.volume?.drawn??0):0;
