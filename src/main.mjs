@@ -1038,7 +1038,7 @@ function start(nonblockStage=null){
     try{
       if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
-      return {buffer,count:vertices.length/9,waterBuffer,waterCount:water.length/9,visualBounds:section>0?veilreachUploadedBounds(vertices):null};
+      return {buffer,count:vertices.length/9,waterBuffer,waterCount:water.length/9,visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
     }catch(error){
       if(buffer)gl.deleteBuffer(buffer);
       if(waterBuffer)gl.deleteBuffer(waterBuffer);
@@ -1101,7 +1101,7 @@ function start(nonblockStage=null){
       throw error;
     }
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
-      buffer:item.buffer,count:item.count,waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds});
+      buffer:item.buffer,count:item.count,waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
     return ready;
@@ -1896,10 +1896,14 @@ function start(nonblockStage=null){
       // Draw-only rejection of actual uploaded upper geometry. Physical
       // residency, collision, masks, edits and retirement remain untouched.
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
-      let upperCulled=0,upperCulledVertices=0;
+      let upperCulled=0,upperCulledVertices=0,groundCulled=0,groundCulledVertices=0;
       for(const c of chunks.values()){
         if(!c.buffer||!c.count)continue;
-        if(upperPlanes&&c.section>0&&veilreachOutsideSideFrustum(upperPlanes,c.visualBounds)){upperCulled++;upperCulledVertices+=c.count;continue;}
+        if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,c.visualBounds)){
+          if(c.section>0){upperCulled++;upperCulledVertices+=c.count;}
+          else{groundCulled++;groundCulledVertices+=c.count;}
+          continue;
+        }
         gl.bindBuffer(gl.ARRAY_BUFFER,c.buffer);
         gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
         gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
@@ -1909,6 +1913,8 @@ function start(nonblockStage=null){
       }
       canvas.dataset.veilreachPhysicalCulled=String(upperCulled);
       canvas.dataset.veilreachPhysicalCulledVertices=String(upperCulledVertices);
+      canvas.dataset.veilreachGroundCulled=String(groundCulled);
+      canvas.dataset.veilreachGroundCulledVertices=String(groundCulledVertices);
       // Original source-composed far-rock opaque pass: same terrain shader,
       // depth buffer and fog, before the existing transparent-water draw.
       canvas.dataset.veilreachDistanceVertices=String(veilreachDistance.draw({
@@ -1972,6 +1978,7 @@ function start(nonblockStage=null){
       // Genuine transparent-water pass, only for chunks with water candidates.
       const waterChunks=[...chunks.values()].filter(c=>c.waterBuffer);
       canvas.dataset.waterSections=String(waterChunks.length);
+      let waterCulled=0,waterCulledVertices=0;
       if(waterChunks.length){
         gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
@@ -1981,6 +1988,7 @@ function start(nonblockStage=null){
           return distance(b)-distance(a);
         });
         for(const chunk of waterChunks){
+          if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,chunk.waterVisualBounds)){waterCulled++;waterCulledVertices+=chunk.waterCount;continue;}
           gl.bindBuffer(gl.ARRAY_BUFFER,chunk.waterBuffer);
           gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
           gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
@@ -1990,6 +1998,8 @@ function start(nonblockStage=null){
         }
         gl.depthMask(true);gl.disable(gl.BLEND);
       }
+      canvas.dataset.veilreachWaterCulled=String(waterCulled);
+      canvas.dataset.veilreachWaterCulledVertices=String(waterCulledVertices);
       const effects=nonblockStage?.effects??worldEffects;
       const wet=combinedWorld()&&!nonblockStage?.effects?waterChunks:null;
       if(effects||wet?.length)drawStagedEffects(now,effects,wet);
