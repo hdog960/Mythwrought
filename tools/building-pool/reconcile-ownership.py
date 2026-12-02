@@ -212,6 +212,22 @@ def make_ledger():
     assigned = collections.Counter(row[0].split("/")[0] for row in output.values())
     if assigned != quotas or len({row[1] for row in output.values()}) != len(output):
         raise ValueError("Allocation quotas or canonical ID uniqueness changed")
+    recoveries = sorted((DOCS / "unified").glob("recovered-*.json"))
+    manifest_blobs = {path: blob for path, blob, _ in manifest["files"]}
+    for path in recoveries:
+        recovery = read(path)
+        if recovery.get("schema") != "mythwrought.unified-source-recovery.v1":
+            raise ValueError(f"Unknown source recovery schema in {path}")
+        for index, record in enumerate(recovery["rows"]):
+            key = record["slot"]
+            row = output[key]
+            if row[1] != record["canonicalId"] or row[3] != "unresolved":
+                raise ValueError(f"Conflicting source recovery for {key}")
+            if not record["placements"] or manifest_blobs.get(record["sourcePath"]) != record["sourceBlob"]:
+                raise ValueError(f"Missing recovered geometry source for {key}")
+            row[3] = "provisional"
+            row[4] = evidence(path, "rows", index)
+            row[5] = [record["sourcePath"], record["sourceBlob"], record["sourceRef"]]
     return {
         "schema": "mythwrought.unified-building-ownership.v1",
         "owner": "Business Codex",

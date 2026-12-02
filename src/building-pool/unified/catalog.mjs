@@ -1,0 +1,161 @@
+import { createPlacementContract, planBuildingPlacement } from './placement.mjs';
+
+const OWNERSHIP_SCHEMA = 'mythwrought.unified-building-ownership.v1';
+const SETTLEMENTS = new Set(['village', 'town', 'city']);
+const GIT_BLOB = /^[a-f0-9]{40}$/;
+const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];
+
+function slotParts(slot) {
+  const [allocation, category, biome, size, version] = slot.split('/');
+  return { allocation, category, biome, size, variant: Number(version) };
+}
+
+function indexById(records, label) {
+  const index = new Map();
+  for (const row of records) {
+    if (!row.canonicalId || index.has(row.canonicalId)) {
+      throw new TypeError(`Invalid or duplicate ${label} identity ${row.canonicalId}`);
+    }
+    index.set(row.canonicalId, row);
+  }
+  return index;
+}
+
+function qualify(entry, admission) {
+  if (!admission) return { settlements: Object.freeze([]), placement: null };
+  const settlements = new Set(admission.settlements);
+  if (!entry.sourceVersion || admission.sourceVersion !== entry.sourceVersion ||
+      admission.placement?.sourceVersion !== entry.sourceVersion ||
+      admission.placement?.canonicalId !== entry.canonicalId ||
+      !entry.dimensions?.every((size, axis) => size === admission.placement.dimensions?.[axis]) ||
+      !settlements.size || [...settlements].some(kind => !SETTLEMENTS.has(kind)) ||
+      REQUIRED_RECEIPTS.some(gate => typeof admission.receipts?.[gate] !== 'string' ||
+        !admission.receipts[gate].trim())) {
+    throw new TypeError(`Admission evidence is incomplete or stale for ${entry.canonicalId}`);
+  }
+  return {
+    settlements: Object.freeze([...settlements].sort()),
+    placement: createPlacementContract(admission.placement),
+  };
+}
+
+/**
+ * Build a metadata-only catalog from verified, versioned repository data.
+ * Callers load geometry through a source adapter. This module does not write to
+ * a world or reserve placements. Admissions are supplied by the catalog owner.
+ */
+export function createBuildingCatalog(ledger, {
+  sources = [],
+  admissions = [],
+  loadSource,
+  maxConcurrentLoads = 2,
+} = {}) {
+  if (ledger.schema !== OWNERSHIP_SCHEMA || !Array.isArray(ledger.rows) ||
+      !Number.isSafeInteger(maxConcurrentLoads) || maxConcurrentLoads < 1 ||
+      (sources.length && typeof loadSource !== 'function')) {
+    throw new TypeError('Invalid building catalog input');
+  }
+
+  const sourceById = indexById(sources.map(source => {
+    if (!GIT_BLOB.test(source.sourceBlob ?? '') || !Array.isArray(source.dimensions) ||
+        source.dimensions.length !== 3 ||
+        !source.dimensions.every(value => Number.isSafeInteger(value) && value > 0)) {
+      throw new TypeError(`Invalid geometry metadata for ${source.canonicalId}`);
+    }
+    return Object.freeze({ ...source, dimensions: Object.freeze([...source.dimensions]) });
+  }), 'source');
+  const admissionById = indexById(admissions, 'admission');
+  const entries = new Map();
+  const aliases = new Map();
+  const byBiome = new Map();
+  const active = new Map();
+
+  for (const [slot, canonicalId, predecessorBuilder, disposition, evidence, pointer, historicalIds] of ledger.rows) {
+    const source = sourceById.get(canonicalId);
+    if (entries.has(canonicalId) ||
+        (source && (source.slot !== slot || source.sourcePath !== pointer?.[0] ||
+          (pointer[1] && source.sourceBlob !== pointer[1]) ||
+          !['source-reported', 'provisional'].includes(disposition)))) {
+      throw new TypeError(`Catalog identity or source conflict at ${slot}`);
+    }
+
+    const classification = slotParts(slot);
+    const entry = {
+      canonicalId,
+      ...classification,
+      owner: ledger.owner,
+      predecessorBuilder,
+      disposition,
+      evidence: Object.freeze([...evidence]),
+      name: source?.title ?? null,
+      dimensions: source?.dimensions ? Object.freeze([...source.dimensions]) : null,
+      sourceVersion: source?.sourceBlob ?? null,
+    };
+    Object.assign(entry, qualify(entry, admissionById.get(canonicalId)));
+    entries.set(canonicalId, Object.freeze(entry));
+    for (const historicalId of historicalIds) {
+      if (aliases.has(historicalId)) throw new TypeError(`Duplicate historical ID ${historicalId}`);
+      aliases.set(historicalId, canonicalId);
+    }
+    if (!byBiome.has(entry.biome)) byBiome.set(entry.biome, []);
+    byBiome.get(entry.biome).push(entry);
+  }
+
+  for (const id of [...sourceById.keys(), ...admissionById.keys()]) {
+    if (!entries.has(id)) throw new TypeError(`Unknown catalog identity ${id}`);
+  }
+  for (const id of aliases.keys()) {
+    if (entries.has(id)) throw new TypeError(`Historical ID overlaps a canonical identity ${id}`);
+  }
+
+  function get(id) {
+    return entries.get(aliases.get(id) ?? id) ?? null;
+  }
+
+  function query({ biome, category, size, settlement } = {}) {
+    if (settlement !== undefined && !SETTLEMENTS.has(settlement)) {
+      throw new RangeError(`Unknown settlement classification ${settlement}`);
+    }
+    const base = biome === undefined ? entries.values() : byBiome.get(biome) ?? [];
+    return [...base].filter(entry => (category === undefined || entry.category === category) &&
+      (size === undefined || entry.size === size) &&
+      (settlement === undefined || entry.settlements.includes(settlement)));
+  }
+
+  async function inspectBlueprint(id, version) {
+    const entry = get(id);
+    if (!entry?.sourceVersion || (version !== undefined && version !== entry.sourceVersion)) return null;
+    if (active.has(entry.canonicalId)) return active.get(entry.canonicalId);
+    if (active.size >= maxConcurrentLoads) throw new RangeError('Building source load limit reached');
+
+    const source = sourceById.get(entry.canonicalId);
+    const pending = Promise.resolve()
+      .then(() => loadSource(source))
+      .then(blueprint => {
+        if (blueprint?.id !== entry.canonicalId) {
+          throw new TypeError(`Producer returned the wrong blueprint for ${entry.canonicalId}`);
+        }
+        return blueprint;
+      })
+      .finally(() => active.delete(entry.canonicalId));
+    active.set(entry.canonicalId, pending);
+    return pending;
+  }
+
+  function loadBlueprint(id, { settlement, version } = {}) {
+    if (!SETTLEMENTS.has(settlement)) throw new RangeError('A village, town or city classification is required');
+    const entry = get(id);
+    if (!entry?.settlements.includes(settlement)) return Promise.resolve(null);
+    return inspectBlueprint(id, version);
+  }
+
+  function planPlacement(id, { settlement, version, origin, turns }, world) {
+    if (!SETTLEMENTS.has(settlement)) throw new RangeError('A village, town or city classification is required');
+    const entry = get(id);
+    if (!entry?.settlements.includes(settlement) ||
+        (version !== undefined && version !== entry.sourceVersion)) return null;
+    return planBuildingPlacement(entry.placement, { origin, turns }, world);
+  }
+
+  return Object.freeze({ get, query, inspectBlueprint, loadBlueprint, planPlacement });
+}
