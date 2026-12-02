@@ -1,0 +1,436 @@
+{
+  "scope": "Frozen 1A hospitality plans, owned-plan compile with unchanged audited constructor, individual schema validation; prior ranks excluded",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 209,
+  "classified": 222,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "blob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "plans": 20,
+      "owned": [
+        {
+          "id": "r1:tavern:mountain:large:004",
+          "cells": 8222
+        },
+        {
+          "id": "r1:inn:enchanted-forest:large:001",
+          "cells": 9896
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "blob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "plans": 14,
+      "owned": [
+        {
+          "id": "r1:inn:temperate:medium:001",
+          "cells": 8733
+        },
+        {
+          "id": "r1:inn:mountain:small:002",
+          "cells": 5868
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs",
+      "blob": "39e676386e93833a23d588a9516dbfd895d89d39",
+      "plans": 9,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave4.mjs",
+      "blob": "6a6db68d4fe470368b5498204963bd31540dc878",
+      "plans": 10,
+      "owned": [
+        {
+          "id": "r1:inn:desert:large:003",
+          "cells": 13323
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave5.mjs",
+      "blob": "c41ac21c4a06eca33ede73bcd088969ff5db95cc",
+      "plans": 8,
+      "owned": [
+        {
+          "id": "r1:tavern:temperate:medium:005",
+          "cells": 8977
+        },
+        {
+          "id": "r1:tavern:enchanted-forest:large:005",
+          "cells": 13423
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs",
+      "blob": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+      "plans": 13,
+      "owned": [
+        {
+          "id": "r1:tavern:desert:medium:004",
+          "cells": 11940
+        },
+        {
+          "id": "r1:tavern:snow:small:004",
+          "cells": 9589
+        },
+        {
+          "id": "r1:inn:snow:medium:003",
+          "cells": 14757
+        },
+        {
+          "id": "r1:inn:enchanted-forest:small:003",
+          "cells": 10186
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave7.mjs",
+      "blob": "1a2c7a693acf768f39142557865ef4696fd7c513",
+      "plans": 10,
+      "owned": [
+        {
+          "id": "r1:inn:temperate:large:004",
+          "cells": 14188
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave8.mjs",
+      "blob": "b726431561b00b72211a8d84fd59c27fbe6bda04",
+      "plans": 5,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs",
+      "blob": "ccf0a3e9820599155723caf179c13aa25169aeda",
+      "plans": 5,
+      "owned": [
+        {
+          "id": "r1:tavern:mountain:medium:001",
+          "cells": 16290
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 112,
+      "owner": 3,
+      "canonicalId": "r1:tavern:mountain:large:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Ironbell Summit Feast Hall",
+      "cells": 8222,
+      "portals": 5,
+      "walk": 1098
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 1,
+      "residue": 1,
+      "rank": 88,
+      "owner": 3,
+      "canonicalId": "r1:inn:enchanted-forest:large:001",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs",
+      "sourceBlob": "55bc68021d879fba6f5926ef5f4513005f83037d",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Lunawood Starlight Inn",
+      "cells": 9896,
+      "portals": 5,
+      "walk": 1368
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 1,
+      "residue": 1,
+      "rank": 76,
+      "owner": 3,
+      "canonicalId": "r1:inn:temperate:medium:001",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Foxglove Brook Traveler Lodge",
+      "cells": 8733,
+      "portals": 5,
+      "walk": 1191
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 90,
+      "owner": 3,
+      "canonicalId": "r1:inn:mountain:small:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs",
+      "sourceBlob": "83deadcb51a87e0e9394286c765c3c9167558593",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Stonepath Summit Waystation",
+      "cells": 5868,
+      "portals": 5,
+      "walk": 738
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "desert",
+      "size": "large",
+      "variant": 3,
+      "residue": 1,
+      "rank": 82,
+      "owner": 3,
+      "canonicalId": "r1:inn:desert:large:003",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave4.mjs",
+      "sourceBlob": "6a6db68d4fe470368b5498204963bd31540dc878",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Cinnabar Starlight Crossing Inn",
+      "cells": 13323,
+      "portals": 5,
+      "walk": 1896
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "temperate",
+      "size": "medium",
+      "variant": 5,
+      "residue": 1,
+      "rank": 96,
+      "owner": 3,
+      "canonicalId": "r1:tavern:temperate:medium:005",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave5.mjs",
+      "sourceBlob": "c41ac21c4a06eca33ede73bcd088969ff5db95cc",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Willowford Three Bridges Tavern",
+      "cells": 8977,
+      "portals": 5,
+      "walk": 1303
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "enchanted-forest",
+      "size": "large",
+      "variant": 5,
+      "residue": 1,
+      "rank": 108,
+      "owner": 3,
+      "canonicalId": "r1:tavern:enchanted-forest:large:005",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave5.mjs",
+      "sourceBlob": "c41ac21c4a06eca33ede73bcd088969ff5db95cc",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Starshade Nightbloom Dance Tavern",
+      "cells": 13423,
+      "portals": 5,
+      "walk": 1978
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 100,
+      "owner": 3,
+      "canonicalId": "r1:tavern:desert:medium:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs",
+      "sourceBlob": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Golden Wadi Caravan Exchange Pub",
+      "cells": 11940,
+      "portals": 5,
+      "walk": 1706
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 102,
+      "owner": 3,
+      "canonicalId": "r1:tavern:snow:small:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs",
+      "sourceBlob": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Snowfen Orchard Firelight Tavern",
+      "cells": 9589,
+      "portals": 5,
+      "walk": 1323
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 3,
+      "residue": 1,
+      "rank": 84,
+      "owner": 3,
+      "canonicalId": "r1:inn:snow:medium:003",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs",
+      "sourceBlob": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Frostbarrow Alpine Guest Retreat",
+      "cells": 14757,
+      "portals": 5,
+      "walk": 2111
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 3,
+      "residue": 1,
+      "rank": 86,
+      "owner": 3,
+      "canonicalId": "r1:inn:enchanted-forest:small:003",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs",
+      "sourceBlob": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Candlefern Elderwood Night Inn",
+      "cells": 10186,
+      "portals": 5,
+      "walk": 1426
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "inn",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 78,
+      "owner": 3,
+      "canonicalId": "r1:inn:temperate:large:004",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave7.mjs",
+      "sourceBlob": "1a2c7a693acf768f39142557865ef4696fd7c513",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Cloverfield Longbridge Guest Court",
+      "cells": 14188,
+      "portals": 5,
+      "walk": 2076
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "mountain",
+      "size": "medium",
+      "variant": 1,
+      "residue": 1,
+      "rank": 110,
+      "owner": 3,
+      "canonicalId": "r1:tavern:mountain:medium:001",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs",
+      "sourceBlob": "ccf0a3e9820599155723caf179c13aa25169aeda",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "name": "Driftrock Three-Arch Fireside Tavern",
+      "cells": 16290,
+      "portals": 8,
+      "walk": 2334
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs": "55bc68021d879fba6f5926ef5f4513005f83037d",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs": "83deadcb51a87e0e9394286c765c3c9167558593",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs": "39e676386e93833a23d588a9516dbfd895d89d39",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave4.mjs": "6a6db68d4fe470368b5498204963bd31540dc878",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave5.mjs": "c41ac21c4a06eca33ede73bcd088969ff5db95cc",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs": "496dab3c5d68d48542c3a29b7179ee957e4614a1",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave7.mjs": "1a2c7a693acf768f39142557865ef4696fd7c513",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave8.mjs": "b726431561b00b72211a8d84fd59c27fbe6bda04",
+    "src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs": "ccf0a3e9820599155723caf179c13aa25169aeda"
+  },
+  "errors": []
+}
