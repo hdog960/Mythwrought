@@ -1,0 +1,2 @@
+# S92 — direct fixed-point rounding diagnostic
+Exact predecessor c649bf3e6298dc7636bcb27681aa5b869fce3a55. Target only eight residual-producing triangles in the two angled frames, original four localized coverage witnesses. 22 global projection-grid models (4,5,6,7,8,10,12 bits times nearest/floor/ceil, plus raw), actual independent GPU projected fan draws and CPU integer edge masks, compare complete isolated masks and historical four pixel witnesses. No fitting per pixel or changing production geometry. Pending execution.
