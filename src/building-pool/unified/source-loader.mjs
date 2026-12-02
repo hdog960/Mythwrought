@@ -9,9 +9,20 @@ export async function loadInheritedBuilding(source) {
 
   const relativePath = '../' + source.sourcePath.slice('src/building-pool/'.length);
   const module = await import(relativePath);
-  const build = module[source.sourceExport];
-  if (typeof build !== 'function') {
-    throw new TypeError(`Missing building producer ${source.sourceExport}`);
+  const producer = module[source.sourceExport];
+  switch (source.sourceSelection ?? 'id') {
+    case 'array':
+      if (Array.isArray(producer)) return producer.find(item => item.id === source.canonicalId);
+      break;
+    case 'cohort':
+      if (typeof producer === 'function') {
+        const result = producer();
+        return Array.isArray(result) ? result.find(item => item.id === source.canonicalId) : result;
+      }
+      break;
+    case 'id':
+      if (typeof producer === 'function') return producer(source.canonicalId);
+      break;
   }
-  return build(source.canonicalId);
+  throw new TypeError(`Missing or unsupported building producer ${source.sourceExport}`);
 }

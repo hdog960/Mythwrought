@@ -1,0 +1,154 @@
+{
+  "schema": "mythwrought.catalog-candidate-webgl2-evidence.v1",
+  "predecessorSourceHead": "e24d43ac3f5b48eb04dc390dcbd22bbe5696f5d3",
+  "engine": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "node": "v24.22.3",
+  "captureScope": "Source-driven candidate/proxy renderer. Each identity has one exterior and one cutaway at each of the three landscape viewport sizes. Scope excludes live game, physical assets, hardware iPhone and visual acceptance.",
+  "harnessAdaptation": "Selected the recovered identity subset, used Chromium headless with ANGLE SwiftShader, and required a unique PNG for each expected image. Candidate rendering inputs and checks were retained.",
+  "depthCorrection": "Normalized the original depth ordering over each blueprint bounds with a 5% clip margin. The horizontal projection and geometry inputs are unchanged.",
+  "affectedIdentities": [
+    {
+      "canonicalId": "r4:grand-archive:enchanted-forest:medium:02",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave11-state-knowledge.mjs",
+      "affectedSourceCells": 6906
+    },
+    {
+      "canonicalId": "r4:embassy:enchanted-forest:small:03",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave12-state-knowledge.mjs",
+      "affectedSourceCells": 3575
+    },
+    {
+      "canonicalId": "r4:embassy:enchanted-forest:large:01",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave12-state-knowledge.mjs",
+      "affectedSourceCells": 14638
+    },
+    {
+      "canonicalId": "r4:grand-archive:mountain:small:02",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave12-state-knowledge.mjs",
+      "affectedSourceCells": 3624
+    },
+    {
+      "canonicalId": "r4:observatory:snow:large:02",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave12-state-knowledge.mjs",
+      "affectedSourceCells": 15695
+    },
+    {
+      "canonicalId": "r4:grand-archive:snow:large:02",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave4-state-knowledge.mjs",
+      "affectedSourceCells": 126
+    },
+    {
+      "canonicalId": "r4:grand-archive:desert:large:03",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave6-state-knowledge.mjs",
+      "affectedSourceCells": 6921
+    },
+    {
+      "canonicalId": "r4:observatory:enchanted-forest:medium:02",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave6-state-knowledge.mjs",
+      "affectedSourceCells": 1535
+    },
+    {
+      "canonicalId": "r4:observatory:temperate:medium:01",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave8-state-knowledge.mjs",
+      "affectedSourceCells": 1777
+    },
+    {
+      "canonicalId": "r4:castle-palace:enchanted-forest:small:03",
+      "sourcePath": "src/building-pool/roadmap-4a/a2-wave9-state-knowledge.mjs",
+      "affectedSourceCells": 33
+    }
+  ],
+  "screenshots": 60,
+  "identities": {
+    "r4:castle-palace:enchanted-forest:small:03": 6,
+    "r4:embassy:enchanted-forest:large:01": 6,
+    "r4:embassy:enchanted-forest:small:03": 6,
+    "r4:grand-archive:desert:large:03": 6,
+    "r4:grand-archive:enchanted-forest:medium:02": 6,
+    "r4:grand-archive:mountain:small:02": 6,
+    "r4:grand-archive:snow:large:02": 6,
+    "r4:observatory:enchanted-forest:medium:02": 6,
+    "r4:observatory:snow:large:02": 6,
+    "r4:observatory:temperate:medium:01": 6
+  },
+  "galleries": [
+    {
+      "directory": "r4a-a2-wave11-state-knowledge",
+      "count": 6,
+      "harnessSha256": "09eb80774b2f53049896749e99715e7a65e645a4a40ee84fecaf65ade20cc2f5",
+      "correctedRendererSha256": "861687a8feddd477878cd6f877ea752fa1f3e9b99bf14db2d25c5ba6a6cb6576",
+      "originalInputSha256": {
+        "tests/building-pool/roadmap-4a/a2-wave11-state-knowledge-webgl2-cdp-gallery.mjs": "587b3cc5ccb91dfc4ecf16d9b85dcddd8d61acc81066fd4b8563bd51e82fcded",
+        "tests/building-pool/roadmap-4a/a2-wave11-state-knowledge-webgl2-preview.html": "2dfd97edb9377692c2803dd54644ca519b2fd663bfcbe58a38d93da354929624",
+        "tests/building-pool/roadmap-4a/a2-wave11-state-knowledge-webgl2-preview.mjs": "fcc3623b7412cb892cc97d0f48a4f80307b60eda094cfe3991aa0c9dd99a91ec",
+        "src/building-pool/roadmap-4a/schema.mjs": "0830420603c5f42e9afd4a1b3b6511cd17cc8dd2bbe2639b2cbe4bb4b527a8aa",
+        "src/building-pool/roadmap-4a/m1-preview-shapes.mjs": "c6cca054c04d0b5f57a111e4629ecd36427d03751c2f54a0058331e6c0475c75"
+      }
+    },
+    {
+      "directory": "r4a-a2-wave12-state-knowledge",
+      "count": 24,
+      "harnessSha256": "25b807337942a5492c36ab09a4866d9337460e3e93883d5e80733c98096fe1b3",
+      "correctedRendererSha256": "76cc6f06e685de151a0dcbe6f69cf248a1a504c93532e34f4427e7b8f3788d38",
+      "originalInputSha256": {
+        "tests/building-pool/roadmap-4a/a2-wave12-state-knowledge-webgl2-cdp-gallery.mjs": "1ac69c33319df368d8e5f4136a33979bd2940a3ecc0f6c63b325f740842aa47d",
+        "tests/building-pool/roadmap-4a/a2-wave12-state-knowledge-webgl2-preview.html": "437cc02c727adf09e4b4ebfd3bb5243c5ed7655affb4d46255fd6ccc5e434435",
+        "tests/building-pool/roadmap-4a/a2-wave12-state-knowledge-webgl2-preview.mjs": "73cda3922689cc24e8cf62519d506cecfb8a874e55d02e1c4df675eef4913e71",
+        "src/building-pool/roadmap-4a/schema.mjs": "0830420603c5f42e9afd4a1b3b6511cd17cc8dd2bbe2639b2cbe4bb4b527a8aa",
+        "src/building-pool/roadmap-4a/m1-preview-shapes.mjs": "c6cca054c04d0b5f57a111e4629ecd36427d03751c2f54a0058331e6c0475c75"
+      }
+    },
+    {
+      "directory": "r4a-a2-wave4-state-knowledge",
+      "count": 6,
+      "harnessSha256": "5869fbd250c2b794021d0523ba2ea9fb5dd9db6b1958ba86de71b4eb231dff90",
+      "correctedRendererSha256": "4c356f6b0f41804d2c9d8308e940a056e276b74efe009da42f05df8eb1388394",
+      "originalInputSha256": {
+        "tests/building-pool/roadmap-4a/a2-wave4-state-knowledge-webgl2-cdp-gallery.mjs": "e2b6c5a9dd343ef2f4631a0ea31b39c25365c2cdfd328517a92c8d73cf40d403",
+        "tests/building-pool/roadmap-4a/a2-wave4-state-knowledge-webgl2-preview.html": "79107b16ea8b1be4ef10a3ba4b60e8c4a01d35904527f840f12d4bfc6b62d373",
+        "tests/building-pool/roadmap-4a/a2-wave4-state-knowledge-webgl2-preview.mjs": "7ed854be2c703a7134d0342c2ad8d33ac68a5919d2043dc24d782cab989b049f",
+        "src/building-pool/roadmap-4a/schema.mjs": "0830420603c5f42e9afd4a1b3b6511cd17cc8dd2bbe2639b2cbe4bb4b527a8aa",
+        "src/building-pool/roadmap-4a/m1-preview-shapes.mjs": "c6cca054c04d0b5f57a111e4629ecd36427d03751c2f54a0058331e6c0475c75"
+      }
+    },
+    {
+      "directory": "r4a-a2-wave6-state-knowledge",
+      "count": 12,
+      "harnessSha256": "fa4f00c7a45fad61a05bbe2f73d88f6899070d687e549edfa8a823751b4b211a",
+      "correctedRendererSha256": "92bd3827f02f64d05d54942835f002dd5e66de9318e4fdc98499e9a0a0380a1f",
+      "originalInputSha256": {
+        "tests/building-pool/roadmap-4a/a2-wave6-state-knowledge-webgl2-cdp-gallery.mjs": "2c78c63358ea85a63a78929f97b74a9618f40e217a17cc3a2d54233c1cf13b3e",
+        "tests/building-pool/roadmap-4a/a2-wave6-state-knowledge-webgl2-preview.html": "0fda139c7ad3046ffd4a1bb75edab85ad8425d1a17628beb07d4e26b39c1bbb3",
+        "tests/building-pool/roadmap-4a/a2-wave6-state-knowledge-webgl2-preview.mjs": "29e5519c89b3b914921b139ac9ee96849546315cac1084db3182bf85f799f684",
+        "src/building-pool/roadmap-4a/schema.mjs": "0830420603c5f42e9afd4a1b3b6511cd17cc8dd2bbe2639b2cbe4bb4b527a8aa",
+        "src/building-pool/roadmap-4a/m1-preview-shapes.mjs": "c6cca054c04d0b5f57a111e4629ecd36427d03751c2f54a0058331e6c0475c75"
+      }
+    },
+    {
+      "directory": "r4a-a2-wave8-state-knowledge",
+      "count": 6,
+      "harnessSha256": "d57c4a29dcd56b7f2e5c8ef232f075e90f96d6e426e56e79d8e00df7f94c19b0",
+      "correctedRendererSha256": "3bd67eda3ab60d39d66a260c0d1da3b7d4d7804433be086ed63c6481e410c001",
+      "originalInputSha256": {
+        "tests/building-pool/roadmap-4a/a2-wave8-state-knowledge-webgl2-cdp-gallery.mjs": "516e74464aab1f22cd9ef442eeece0d9b52e894d8c26421f16111ed6293468e2",
+        "tests/building-pool/roadmap-4a/a2-wave8-state-knowledge-webgl2-preview.html": "98f6ee861ff68d438c1c6991481fb16fa0be73f46a9e11355e5fcc544f7f5867",
+        "tests/building-pool/roadmap-4a/a2-wave8-state-knowledge-webgl2-preview.mjs": "4050b0e40ffb5967c84ecbcbfafde35603d3cbba58a7b6addf44a2533f27757a",
+        "src/building-pool/roadmap-4a/schema.mjs": "0830420603c5f42e9afd4a1b3b6511cd17cc8dd2bbe2639b2cbe4bb4b527a8aa",
+        "src/building-pool/roadmap-4a/m1-preview-shapes.mjs": "c6cca054c04d0b5f57a111e4629ecd36427d03751c2f54a0058331e6c0475c75"
+      }
+    },
+    {
+      "directory": "r4a-a2-wave9-state-knowledge",
+      "count": 6,
+      "harnessSha256": "82a8b840c44ec7a1d1a4583ad0e15b7b8a493025b4401d47baccb8bed8dc15fc",
+      "correctedRendererSha256": "bb4a1c9312cc19ed708b402a21c31cd91531e167c86c46fecd5bae9fabb53fbb",
+      "originalInputSha256": {
+        "tests/building-pool/roadmap-4a/a2-wave9-state-knowledge-webgl2-cdp-gallery.mjs": "3ca4cb20b8fe2aebdf3e496f6c8502e864e8c14d95dbb77da4fe7fd8532868a2",
+        "tests/building-pool/roadmap-4a/a2-wave9-state-knowledge-webgl2-preview.html": "77b0f3103d6b50d23498b3bfb349e804c90734c4bd234583606bef2d8833eb37",
+        "tests/building-pool/roadmap-4a/a2-wave9-state-knowledge-webgl2-preview.mjs": "20166a7c51d7aed19224f8920be826acf02d0e2eafdb34e7c445a26895c40aa5",
+        "src/building-pool/roadmap-4a/schema.mjs": "0830420603c5f42e9afd4a1b3b6511cd17cc8dd2bbe2639b2cbe4bb4b527a8aa",
+        "src/building-pool/roadmap-4a/m1-preview-shapes.mjs": "c6cca054c04d0b5f57a111e4629ecd36427d03751c2f54a0058331e6c0475c75"
+      }
+    }
+  ]
+}

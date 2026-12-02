@@ -1,0 +1,845 @@
+{
+  "schema": "mythwrought.unified-source-recovery.v1",
+  "scope": "Exact unresolved 1A, 2B and 4B tuples tested against selected inherited producer exports in the source manifest.",
+  "check": "Every included blueprint was instantiated through its original producer and passed its applicable original source schema.",
+  "modules": 289,
+  "rows": [
+    {
+      "slot": "roadmap-1a/inn/desert/small/5",
+      "canonicalId": "r1:inn:desert:small:005",
+      "sourcePath": "src/building-pool/roadmap-1a/builder-b-inns-wave3.mjs",
+      "sourceBlob": "219603edc36de58088e2f4d17f48cee189747863",
+      "sourceRef": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+      "sourceExport": "getBuilderBInnsWave3",
+      "sourceSelection": "cohort",
+      "title": "Dustwillow Star Caravan Court Inn",
+      "dimensions": [
+        42,
+        12,
+        39
+      ],
+      "placements": 6647,
+      "rooms": 7,
+      "navigation": 876,
+      "signature": "bae15d8a728a0a2ee5fcfa8bd14817efdf78a01cfcf1a8ca812c6da34186d490",
+      "version": "3935b0b04a841e589c003f00559540c1fe95d7a0209cb7ed551ea5b572db2646",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-1a/inn/temperate/small/5",
+      "canonicalId": "r1:inn:temperate:small:005",
+      "sourcePath": "src/building-pool/roadmap-1a/m3-inn-wave11-roadmap-c.mjs",
+      "sourceBlob": "0ebbcd3952f4c8e8a84dabbacb56a67808a3513a",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "sourceExport": "getRoadmapC1AInnWave11",
+      "sourceSelection": "cohort",
+      "title": "Fablebend Twin-Court Travelers Inn",
+      "dimensions": [
+        34,
+        12,
+        32
+      ],
+      "placements": 4373,
+      "rooms": 6,
+      "navigation": 603,
+      "signature": "545f0df77a4dffa287bfdbca99c0fa9913c8917207e983b54f2bf21ca6b9f64d",
+      "version": "64a017f73ee5f9a6f04b00185fed1c5971991d4c99b3dc66ea970cee9a821a28",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-1a/tavern/snow/small/5",
+      "canonicalId": "r1:tavern:snow:small:005",
+      "sourcePath": "src/building-pool/roadmap-1a/builder-b-hospitality-wave2.mjs",
+      "sourceBlob": "5bb9e2dac0bbb213b07586582796ee84e369525e",
+      "sourceRef": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+      "sourceExport": "getBuilderBHospitalityWave2",
+      "sourceSelection": "cohort",
+      "title": "Whitecedar Split-Loft Lantern Taproom",
+      "dimensions": [
+        39,
+        12,
+        36
+      ],
+      "placements": 5968,
+      "rooms": 6,
+      "navigation": 737,
+      "signature": "5faea8741ccc6ad1b01c3d84003d33c839769c931ab7e8afe4391f58b19a4a81",
+      "version": "15e1079a3785163cf36df0ac68a3c7f53b645a5a0719696796e8fb9af65f1803",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/bookshop/desert/large/2",
+      "canonicalId": "r2:bookshop:desert:large:02",
+      "sourcePath": "src/building-pool/builder-a/session18-commerce.mjs",
+      "sourceBlob": "0e11b2bf44ac9d567470504b4c93be1dd816574f",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession18",
+      "sourceSelection": "cohort",
+      "title": "Dunereed Twin-Court Archive",
+      "dimensions": [
+        86,
+        10,
+        62
+      ],
+      "placements": 11787,
+      "rooms": 6,
+      "navigation": null,
+      "signature": "44883622a71b85a62e8b310d581cc0fc0a3ff2d30b60d8f03eb6263345b48a8b",
+      "version": "776ea4769dd31f43a4f9d04d3b6dbc00b2a6907894b29944c96e7697dcefc620",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/bookshop/mountain/medium/4",
+      "canonicalId": "r2:bookshop:mountain:medium:04",
+      "sourcePath": "src/building-pool/builder-a/session07-commerce.mjs",
+      "sourceBlob": "b32beefcb562c4196c6917092e0b165ab15c9cc5",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession07",
+      "sourceSelection": "cohort",
+      "title": "Cragquill Zigzag Reading Lodge",
+      "dimensions": [
+        55,
+        10,
+        55
+      ],
+      "placements": 4488,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "61905148054b5ec8fdcc064cdd683f526df1a25775125db1c920e9914f730bf5",
+      "version": "a61a807d967e73a612b3e11f48de5a41c8a2586d605ad9d824cb107735f98a89",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/bookshop/snow/medium/2",
+      "canonicalId": "r2:bookshop:snow:medium:02",
+      "sourcePath": "src/building-pool/builder-a/session03-commerce.mjs",
+      "sourceBlob": "c50d106923eb2ed2f9bc715a0b521780af9ede8b",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession03",
+      "sourceSelection": "cohort",
+      "title": "Rimeleaf Longwinter Scriptorium",
+      "dimensions": [
+        43,
+        10,
+        53
+      ],
+      "placements": 4257,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "efac5ac0671698bfe5ba432b93bd94e163fbf05875497c2db7c1b2edf093cf55",
+      "version": "21d27de90c312de7d67f580157a6c48136a3c0fc23747ac260fa89747e9b4c22",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/bookshop/temperate/small/2",
+      "canonicalId": "r2:bookshop:temperate:small:02",
+      "sourcePath": "src/building-pool/roadmap-c-trades/wave5-wrenfield-bookshop.mjs",
+      "sourceBlob": "3ece0a959c84a780409e37037450f2b43c720e8f",
+      "sourceRef": "0ed0843969f9b59447e3e0b53464ac2f1173a8fc",
+      "sourceExport": "createCWrenfieldBookshop",
+      "sourceSelection": "cohort",
+      "title": "Wrenfield Archive — four-wing readers’ haven with open light well",
+      "dimensions": [
+        38,
+        19,
+        39
+      ],
+      "placements": 3911,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "cf75ccf71cd979dbe2d6c9a28baa562e841a986fa139fc13bfced1cf5ab4db84",
+      "version": "eae25e5ef594d9a93fb87b5f725eb8fec69f7c6371f08cd3fc2e8a6ae6b85439",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/butcher/desert/medium/3",
+      "canonicalId": "r2:butcher:desert:medium:03",
+      "sourcePath": "src/building-pool/builder-a/session17-commerce.mjs",
+      "sourceBlob": "4cf32150c16693346d5a85ce6ba88c9ae0abfb54",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession17",
+      "sourceSelection": "cohort",
+      "title": "Saffronhook Split-Court Provisionery",
+      "dimensions": [
+        61,
+        10,
+        43
+      ],
+      "placements": 5770,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "1c050872bd683e22e9d6d28a984253882df03ec47cfb87a3794de8fcd078f7bb",
+      "version": "1355842eddf18b83e085f36abad44b1a5da459a5680445d9ee70cf89659f2d71",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/butcher/enchanted-forest/medium/1",
+      "canonicalId": "r2:butcher:enchanted-forest:medium:01",
+      "sourcePath": "src/building-pool/builder-a/session04-commerce.mjs",
+      "sourceBlob": "1d465941377302f25f9d8149db0f6da0360bc6eb",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession04",
+      "sourceSelection": "cohort",
+      "title": "Briarshade Crescent Provisioners",
+      "dimensions": [
+        45,
+        10,
+        57
+      ],
+      "placements": 3918,
+      "rooms": 6,
+      "navigation": null,
+      "signature": "6147d3b3f9f263022b9a274730b40c27e0c0f09df04a899923e44ec7360094a3",
+      "version": "b4dca85048e16242027fc86d2caf58eb5b825c4bc6e1120992516165a36d304c",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/butcher/mountain/large/3",
+      "canonicalId": "r2:butcher:mountain:large:03",
+      "sourcePath": "src/building-pool/builder-a/session22-commerce.mjs",
+      "sourceBlob": "8f468a5e6497b20429d60eb7696aa1d492627d60",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession22",
+      "sourceSelection": "cohort",
+      "title": "Stoneglen Highpass Provision Depot",
+      "dimensions": [
+        86,
+        10,
+        65
+      ],
+      "placements": 10286,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "fa53f5dacd514da3b9f9618e48a857bca0121afe99bdf65f2557cdce7bb4cebb",
+      "version": "aa5c71d0de2452cff6ab964a62d274bd753eebfe0aaeec41759899466764a30c",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/butcher/snow/small/3",
+      "canonicalId": "r2:butcher:snow:small:03",
+      "sourcePath": "src/building-pool/builder-a/session13-commerce.mjs",
+      "sourceBlob": "b0288c6a56ab561914cf0661517cd1c35cb3b0b9",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession13",
+      "sourceSelection": "cohort",
+      "title": "Rimecleft Winter Provisioners",
+      "dimensions": [
+        35,
+        10,
+        37
+      ],
+      "placements": 2289,
+      "rooms": 3,
+      "navigation": null,
+      "signature": "94a8c00e138856401f6b513905169adc00daf4744d0f10ed0784939479e2664c",
+      "version": "427ff4440915e7a9c7158bf75f2b22d37654a0b44c2fb5292ce47925ab5d7756",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/butcher/temperate/large/3",
+      "canonicalId": "r2:butcher:temperate:large:03",
+      "sourcePath": "src/building-pool/builder-a/session20-commerce.mjs",
+      "sourceBlob": "914ef3e8f34ab2628cf36307ffb3badf584982bc",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession20",
+      "sourceSelection": "cohort",
+      "title": "Briarbrook Three-Court Provision Hall",
+      "dimensions": [
+        80,
+        10,
+        70
+      ],
+      "placements": 10485,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "f535996476ae09d4df0ac23e812d1e12403e9d09642d340c4f3274ce99eb0870",
+      "version": "969a099852f82e97a1b1be1e31278052927ac4a1f8880301a7712338d0a669e0",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/jeweler/temperate/small/2",
+      "canonicalId": "r2:jeweler:temperate:small:02",
+      "sourcePath": "src/building-pool/roadmap-c-trades/wave4-silverfinch-jeweler.mjs",
+      "sourceBlob": "994eb40ffba16ced252ff30938333a1ae6991e7d",
+      "sourceRef": "0ed0843969f9b59447e3e0b53464ac2f1173a8fc",
+      "sourceExport": "createCSilverfinchJeweler",
+      "sourceSelection": "cohort",
+      "title": "Silverfinch Lapidary — lantern appraisal and secured gem court",
+      "dimensions": [
+        33,
+        18,
+        35
+      ],
+      "placements": 3043,
+      "rooms": 6,
+      "navigation": null,
+      "signature": "75f43ba9fe93a413298621332304a1aa7b69d8b92e8a383a92bc91c713ab9ece",
+      "version": "dd39632cb0a35eb8eaf60f4136dc9217c0923a882767007d74b7829bdf87bf0e",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/market-square/desert/medium/3",
+      "canonicalId": "r2:market-square:desert:medium:03",
+      "sourcePath": "src/building-pool/builder-a/session04-commerce.mjs",
+      "sourceBlob": "1d465941377302f25f9d8149db0f6da0360bc6eb",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession04",
+      "sourceSelection": "cohort",
+      "title": "Saffronwind Twin-Court Bazaar",
+      "dimensions": [
+        61,
+        10,
+        46
+      ],
+      "placements": 5741,
+      "rooms": 6,
+      "navigation": null,
+      "signature": "24315483aede90823c861c0cb5df1d7b9316d28a4d6acdbdc0b9840641ac3b91",
+      "version": "16f2d89d85aa48f41d4f233c306717e4a3102e1a0e49243151221f23f7a3bb03",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/market-square/desert/small/1",
+      "canonicalId": "r2:market-square:desert:small:01",
+      "sourcePath": "src/building-pool/roadmap-c-trades/wave1-desert-market.mjs",
+      "sourceBlob": "d54e7e434f9b835a918e7a5b4235cdd58cc317ad",
+      "sourceRef": "0ed0843969f9b59447e3e0b53464ac2f1173a8fc",
+      "sourceExport": "createCDesertSmallMarket",
+      "sourceSelection": "cohort",
+      "title": null,
+      "dimensions": [
+        46,
+        15,
+        40
+      ],
+      "placements": 3602,
+      "rooms": 3,
+      "navigation": null,
+      "signature": "482cd81779603165f5a8be7a7241b4ea4ecc99684c8a519e193d2a4c382cfbd4",
+      "version": "f05b428e725a3108f12e516a96ef7928638958fea007325636516edc0a6ee45e",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/market-square/mountain/large/3",
+      "canonicalId": "r2:market-square:mountain:large:03",
+      "sourcePath": "src/building-pool/builder-a/session11-commerce.mjs",
+      "sourceBlob": "379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession11",
+      "sourceSelection": "cohort",
+      "title": "Granitewind Switchcourt Exchange",
+      "dimensions": [
+        95,
+        10,
+        76
+      ],
+      "placements": 12713,
+      "rooms": 8,
+      "navigation": null,
+      "signature": "b780cb94b0f2a7c0f83a89406db8e12b922423156a26b099123fd3a4502b4983",
+      "version": "357e2a661550d8bd6013fc6daaaee376756fca0f97cb3ea1443fd1af6d0ebbf9",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/market-square/temperate/large/3",
+      "canonicalId": "r2:market-square:temperate:large:03",
+      "sourcePath": "src/building-pool/builder-a/session19-commerce.mjs",
+      "sourceBlob": "cd32ae37ab4486594c483d6c78f76511205a3b47",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession19",
+      "sourceSelection": "cohort",
+      "title": "Alderwake Four-Way Exchange",
+      "dimensions": [
+        84,
+        10,
+        54
+      ],
+      "placements": 9242,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "c071f24bec4b5fac2a490512a25027eac10219da69fbb0d66c4fc6554b4e2331",
+      "version": "0d687e96286571376dae457cd9b6c1ffa4e3d2873d285509e30faef0e3642520",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/tailor/enchanted-forest/large/4",
+      "canonicalId": "r2:tailor:enchanted-forest:large:04",
+      "sourcePath": "src/building-pool/builder-a/session14-commerce.mjs",
+      "sourceBlob": "c2ac40200261304286e93016911220b7f5209fa1",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession14",
+      "sourceSelection": "cohort",
+      "title": "Moonthread Open-Grove Loom Court",
+      "dimensions": [
+        84,
+        10,
+        72
+      ],
+      "placements": 12727,
+      "rooms": 9,
+      "navigation": null,
+      "signature": "6f412dee38ef45bb45709ba8dd1c1fa3f8b268ffbffaef2ba4caac0d43a0797f",
+      "version": "adf2b7b6664b1e04815a3e930be7cf57cbb5600378169f4727839c0abf6219ed",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/tailor/mountain/medium/4",
+      "canonicalId": "r2:tailor:mountain:medium:04",
+      "sourcePath": "src/building-pool/builder-a/session08-commerce.mjs",
+      "sourceBlob": "747aaca33242ab0c9f1587960149e84e35641204",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession08",
+      "sourceSelection": "cohort",
+      "title": "Stoneweft Stepped Loomhouse",
+      "dimensions": [
+        60,
+        10,
+        50
+      ],
+      "placements": 4795,
+      "rooms": 6,
+      "navigation": null,
+      "signature": "a16e083459d17b1ae391f9387b1ed19d683f37069f2eb597fd36183713b3191b",
+      "version": "30a2871c70127e9607e0fcba5ec93a49fe84d4503a9296d797491cdeeed668a8",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/tailor/temperate/medium/4",
+      "canonicalId": "r2:tailor:temperate:medium:04",
+      "sourcePath": "src/building-pool/builder-a/session15-commerce.mjs",
+      "sourceBlob": "5937bd6ca5087f76801ffa8ad86f1a9c17a3179c",
+      "sourceRef": "12e985fb901ba7fb17e1381b614ad6fc2c05a13c",
+      "sourceExport": "getBuilderASession15",
+      "sourceSelection": "cohort",
+      "title": "Larkspindle Three-Finger Cloth Exchange",
+      "dimensions": [
+        62,
+        10,
+        41
+      ],
+      "placements": 5478,
+      "rooms": 5,
+      "navigation": null,
+      "signature": "9a6ca62a0f09757160e765c4d8576bb9716a86804689f3b0a2338daefe2cfd83",
+      "version": "7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/temple/desert/large/1",
+      "canonicalId": "r2:temple:desert:large:01",
+      "sourcePath": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+      "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "LEGACY_TEMPLES",
+      "sourceSelection": "array",
+      "title": "Sunveil Sanctuary — large",
+      "dimensions": [
+        23,
+        18,
+        26
+      ],
+      "placements": 2983,
+      "rooms": 4,
+      "navigation": null,
+      "signature": "ac9dc3a933f4bece6417cc1361ab61f47aec6dafa154e0597c6a92d6b816cdf6",
+      "version": "048ce1b7fb223e84c28cdabf60daf2961353dc9364733a2dec1eacd08942ddec",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/temple/enchanted-forest/large/1",
+      "canonicalId": "r2:temple:enchanted-forest:large:01",
+      "sourcePath": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+      "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "LEGACY_TEMPLES",
+      "sourceSelection": "array",
+      "title": "Whisperbloom Sanctuary — large",
+      "dimensions": [
+        25,
+        23,
+        24
+      ],
+      "placements": 3668,
+      "rooms": 4,
+      "navigation": null,
+      "signature": "75f9c32810db4a4c56f030836e539e47b4fdf447bc22bd01ba8de6af42442aaf",
+      "version": "0e23a501de9e9aec5e102c2e420b9be1dc08b49758b121f042c9703d5989bd6e",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/temple/enchanted-forest/small/1",
+      "canonicalId": "r2:temple:enchanted-forest:small:01",
+      "sourcePath": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+      "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "LEGACY_TEMPLES",
+      "sourceSelection": "array",
+      "title": "Whisperbloom Sanctuary — small",
+      "dimensions": [
+        16,
+        19,
+        15
+      ],
+      "placements": 1436,
+      "rooms": 2,
+      "navigation": null,
+      "signature": "1c2f0e273d672ea2e5813ce56acb6e90617f1f62b458707a61740e52105212f3",
+      "version": "d017ba5f33845c4d0a79a38025bda8c5753bbba487dd1f7de7c185a76cbd6ca6",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/temple/snow/medium/5",
+      "canonicalId": "r2:temple:snow:medium:05",
+      "sourcePath": "src/building-pool/roadmap-b/wave5-trades-b2.mjs",
+      "sourceBlob": "fbfd5d86537ecea36c76682972b05f7901de6c9e",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "getRoadmapBWave5B2",
+      "sourceSelection": "cohort",
+      "title": "Winterglass Forked Aurora Chapel",
+      "dimensions": [
+        47,
+        32,
+        49
+      ],
+      "placements": 6342,
+      "rooms": 4,
+      "navigation": null,
+      "signature": "bc9e5e6a913abc1a2b747d8e51fd052c0d99a554d4ced4050dc8f6c35f6c357b",
+      "version": "ce6abbf20669575d5a40a531a510da7926568c81681a07b4eb98db66b0a6d19f",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/temple/snow/small/2",
+      "canonicalId": "r2:temple:snow:small:02",
+      "sourcePath": "src/building-pool/roadmap-2b/m1-sculpted-regional.mjs",
+      "sourceBlob": "d589b0ffc718e8c4e79c025946090e2edce746f4",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "M1_SCULPTED_REGIONAL",
+      "sourceSelection": "array",
+      "title": "Frostcross Pilgrim Reliquary",
+      "dimensions": [
+        31,
+        15,
+        33
+      ],
+      "placements": 2706,
+      "rooms": 4,
+      "navigation": null,
+      "signature": "97db9d0f44be0a8d22aa416fe591763902af82d9047203fb0b1dff98e002cb0a",
+      "version": "27ca5e8b085c7d0b09e9b6d12f27d43ec31e18894c93835ef178e784f54f1e61",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-2b/temple/temperate/medium/1",
+      "canonicalId": "r2:temple:temperate:medium:01",
+      "sourcePath": "src/building-pool/roadmap-2b/legacy-temples.mjs",
+      "sourceBlob": "a041465355bc18ed61856715bba4b2861426aef1",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "LEGACY_TEMPLES",
+      "sourceSelection": "array",
+      "title": "Hearth Sanctuary — medium",
+      "dimensions": [
+        18,
+        20,
+        19
+      ],
+      "placements": 2044,
+      "rooms": 3,
+      "navigation": null,
+      "signature": "faf546a44531936f27e8be0a528c0f9213c81ce225647cc1a7702c404ec9db86",
+      "version": "a7c9825e371943a29e6bc1084839098663bd9b58cd3eb7cdae7161a00aeebafb",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/arcane-academy/desert/large/2",
+      "canonicalId": "r4:arcane-academy:desert:large:02",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave9.mjs",
+      "sourceBlob": "e9147808fa5c1ece8859f4cbd309ef9cd8f4edd4",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE9_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        108,
+        24,
+        115
+      ],
+      "placements": 34258,
+      "rooms": 9,
+      "navigation": 9767,
+      "signature": "82355131bba4ad9c205df53bab4036bdeb6fc12d247c54ab974d14e8e236cf1c",
+      "version": "15fcac9cfd2ecaf59e122aa4f08a91096789fde80069a2cd9e55344f2eebe192",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/arcane-academy/enchanted-forest/small/2",
+      "canonicalId": "r4:arcane-academy:enchanted-forest:small:02",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave14.mjs",
+      "sourceBlob": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE14_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        72,
+        20,
+        69
+      ],
+      "placements": 12290,
+      "rooms": 6,
+      "navigation": 2931,
+      "signature": "a37a3e665a670719800feb122e1484f88591d2bb34f6e7493cf416b57ed25a95",
+      "version": "df68d6daf73e943841e6e39fc66e20655d8c4b6eadacc4287783f663185f49fa",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/magical-research-institute/desert/medium/3",
+      "canonicalId": "r4:magical-research-institute:desert:medium:03",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave11.mjs",
+      "sourceBlob": "caa5c8ffaab52db3ca41be10e47d08908a618ca3",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE11_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        97,
+        22,
+        95
+      ],
+      "placements": 25556,
+      "rooms": 8,
+      "navigation": 7071,
+      "signature": "a36807d0813456e636f2696ae3409699255337372cf950f1614a5941e3ae6558",
+      "version": "808857a60effa9a91a76e2b5eec4dba889961ee29fc105e545a9cdf0473aa8e0",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/magical-research-institute/mountain/large/3",
+      "canonicalId": "r4:magical-research-institute:mountain:large:03",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave11.mjs",
+      "sourceBlob": "caa5c8ffaab52db3ca41be10e47d08908a618ca3",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE11_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        114,
+        24,
+        119
+      ],
+      "placements": 38377,
+      "rooms": 9,
+      "navigation": 10890,
+      "signature": "bbcf2f371bd4a951b649688f0002a4ecc70d984ad9a5f2e0cd84844ee82fef82",
+      "version": "18517340edcf85511d66aa5fe81b6bdb06b091e459e029a7f57dadc69c64cb4f",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/magical-research-institute/snow/large/1",
+      "canonicalId": "r4:magical-research-institute:snow:large:01",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave4.mjs",
+      "sourceBlob": "0cd275b7700813bbf8d2f676d9d55b850899f2f5",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE4_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        95,
+        22,
+        91
+      ],
+      "placements": 23394,
+      "rooms": 8,
+      "navigation": 6292,
+      "signature": "7e7d52fa3f7e51c8c36a8294bf6fb46e24c4b84c2468f36068e1192046559ce6",
+      "version": "7f59ecdb19f35b6bfa044da8b479449e5073df71f0e1f66ba528471f55e37657",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/magical-research-institute/temperate/small/1",
+      "canonicalId": "r4:magical-research-institute:temperate:small:01",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave5.mjs",
+      "sourceBlob": "9c28bc5d3cae8a8665c960a1bfc7ed80daf40cb9",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE5_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        59,
+        19,
+        57
+      ],
+      "placements": 9115,
+      "rooms": 6,
+      "navigation": 2197,
+      "signature": "b82ca993ce737f35aebdc9e4059885b1222d0402cd7e759d8481a5e59bb91a1e",
+      "version": "18d99285fb1186a552260531da275614236ab9eeae261e5138702c4fd05af60c",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/desert/large/2",
+      "canonicalId": "r4:schoolhouse:desert:large:02",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave3.mjs",
+      "sourceBlob": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE3_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        89,
+        20,
+        85
+      ],
+      "placements": 20057,
+      "rooms": 8,
+      "navigation": 5245,
+      "signature": "68945b90e318e4f559971976920e495f71217cf569506fb9c0c6ade67a4dcdcd",
+      "version": "750b4d920e67353dde6dc6812eeffa8d753b4ae15ba629fac63fdc8995520313",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/desert/small/4",
+      "canonicalId": "r4:schoolhouse:desert:small:04",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave12.mjs",
+      "sourceBlob": "ba94b3943c83b510bfd3218370dc5787704292e8",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE12_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        74,
+        19,
+        69
+      ],
+      "placements": 14064,
+      "rooms": 6,
+      "navigation": 3649,
+      "signature": "b7512a6e614c5334ae0d9586940af235fe7ced5c0b903e30d96dd624049756eb",
+      "version": "872739533bbd62d745f2e8be5efe9c909a8750925a9fec5ef7fb8faf164f4be9",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/enchanted-forest/small/2",
+      "canonicalId": "r4:schoolhouse:enchanted-forest:small:02",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave3.mjs",
+      "sourceBlob": "bd91da50bdf3cd0a41b826ba259a5d4579191ced",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE3_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        49,
+        17,
+        51
+      ],
+      "placements": 6882,
+      "rooms": 6,
+      "navigation": 1494,
+      "signature": "77874f5c6e5a26259d90e1a3623d1127606ba4ce1243c2c32f9b4012c18802af",
+      "version": "bf5a68b04d66ad6a4e4d1edcce320ca58111b8ec89344642ffa25480c3a6ddc1",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/mountain/large/2",
+      "canonicalId": "r4:schoolhouse:mountain:large:02",
+      "sourcePath": "src/building-pool/roadmap-4b/m3-research-wave7-roadmap-c.mjs",
+      "sourceBlob": "3ebad2097757a7fabe38ee5044180b21e80a15a3",
+      "sourceRef": "6c9307603685a21404ca3850e0ec9a7b6f6287e9",
+      "sourceExport": "ROADMAP_C_4B_153_ALL",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        88,
+        20,
+        83
+      ],
+      "placements": 19538,
+      "rooms": 9,
+      "navigation": 4885,
+      "signature": "3e045b17ac83465c8c0f6171bdffcc45f3387bf1c7629614f1e64f0d474fd96d",
+      "version": "8f792999a9edefe83c9084917510520578ab52b7b4845c520c0ead17b4852d52",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/mountain/medium/4",
+      "canonicalId": "r4:schoolhouse:mountain:medium:04",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave12.mjs",
+      "sourceBlob": "ba94b3943c83b510bfd3218370dc5787704292e8",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE12_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        103,
+        22,
+        101
+      ],
+      "placements": 29147,
+      "rooms": 8,
+      "navigation": 8108,
+      "signature": "adb8ae6edd87860788fcf9bc356374e3b3909955e5cc81dbefcb297a58e6c447",
+      "version": "f2e7828cbead438bc86a9a5a110c4b71a8f6ce624c7f25a9e64a4a19712cbd98",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/snow/medium/2",
+      "canonicalId": "r4:schoolhouse:snow:medium:02",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave1.mjs",
+      "sourceBlob": "3efe4f3897e400afc6c74337ea5fa141fd4cccdf",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE1_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        60,
+        19,
+        59
+      ],
+      "placements": 8943,
+      "rooms": 6,
+      "navigation": 2201,
+      "signature": "84130809767f6a6db3ed6c579c476f2ea01ae7af151a1f2260594f6621446df7",
+      "version": "8bfa61cd1644524ced8190427b3a3a82572143dc0d7db4175fe7f7223507dd21",
+      "versionBasis": "compiled-cells-and-source"
+    },
+    {
+      "slot": "roadmap-4b/schoolhouse/temperate/medium/4",
+      "canonicalId": "r4:schoolhouse:temperate:medium:04",
+      "sourcePath": "src/building-pool/roadmap-d/d1-original-institutions-wave11.mjs",
+      "sourceBlob": "caa5c8ffaab52db3ca41be10e47d08908a618ca3",
+      "sourceRef": "a3ed511def857f612393b3bd2a7d32e91280ed44",
+      "sourceExport": "ROADMAP_D_WAVE11_BUILDINGS",
+      "sourceSelection": "array",
+      "title": null,
+      "dimensions": [
+        91,
+        21,
+        92
+      ],
+      "placements": 23376,
+      "rooms": 7,
+      "navigation": 6359,
+      "signature": "2c6ad6f16d9995a88c4370acc427e171f702cb47cae902d0fbf24acd212f2a96",
+      "version": "8712612774197c8f6e916e2b828b7eefc2e445398642af2a725358c0674cf673",
+      "versionBasis": "compiled-cells-and-source"
+    }
+  ],
+  "ambiguous": [
+    {
+      "id": "r2:bookshop:desert:small:04",
+      "sources": [
+        [
+          "src/building-pool/builder-a/session02-commerce.mjs",
+          "146d45c039174b92820b5bb356d37b4a3acc12ff",
+          "17d0ae31e4c11173a6d6840eca8e6b4f122f6a5c3b4334309e70b8597d2acdd4"
+        ],
+        [
+          "src/building-pool/builder-a/session06-commerce.mjs",
+          "30ec44277d3740e760c20b621b19fcd563f7e5b0",
+          "3595f4c3b8abee9197b15f9665ae76d15532a67a0e95437ffc2a2048d3a9d879"
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

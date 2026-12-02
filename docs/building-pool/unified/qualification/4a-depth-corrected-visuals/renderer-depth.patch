@@ -1,0 +1,144 @@
+--- a/tests/building-pool/roadmap-4a/a2-wave11-state-knowledge-webgl2-preview.mjs
++++ b/tests/building-pool/roadmap-4a/a2-wave11-state-knowledge-webgl2-preview.mjs
+@@ -79,10 +79,10 @@
+ }
+ const VS=`#version 300 es
+ in vec3 a_pos;in vec3 a_rgb;in vec3 a_offset;out vec3 v_col;
+-uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;
++uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;uniform vec2 u_depth;
+ void main(){vec3 q=a_pos+a_offset;
+  float x=(q.x-q.z)*0.70710678;float y=q.y*1.10-(q.x+q.z)*.37;
+- gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,-(q.x+q.z)*.005+q.y*.001,1.0);v_col=a_rgb;}`;
++ gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,(-(q.x+q.z)*.005+q.y*.001-u_depth.x)*u_depth.y,1.0);v_col=a_rgb;}`;
+ const FS=`#version 300 es
+ precision highp float;in vec3 v_col;out vec4 fragColor;void main(){fragColor=vec4(v_col,1.0);}`;
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+@@ -97,6 +97,8 @@
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const aspect=canvas.width/canvas.height,scale=Math.min(1.75/(maxY-minY),1.84*aspect/(maxX-minX));
+ gl.uniform2f(gl.getUniformLocation(prog,'u_center'),(minX+maxX)/2,(minY+maxY)/2);gl.uniform1f(gl.getUniformLocation(prog,'u_scale'),scale);gl.uniform1f(gl.getUniformLocation(prog,'u_aspect'),aspect);
++const minDepth=-(b.bounds[0]+b.bounds[2])*.005,maxDepth=b.bounds[1]*.001;
++gl.uniform2f(gl.getUniformLocation(prog,'u_depth'),(minDepth+maxDepth)/2,1.90/(maxDepth-minDepth));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.08,.12,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const vertexBuffer=gl.createBuffer();const instanceBuffer=gl.createBuffer();let submittedBytes=0,drawCalls=0,renderedTriangles=0;
+ function setVertices(floatArray){
+--- a/tests/building-pool/roadmap-4a/a2-wave12-state-knowledge-webgl2-preview.mjs
++++ b/tests/building-pool/roadmap-4a/a2-wave12-state-knowledge-webgl2-preview.mjs
+@@ -79,10 +79,10 @@
+ }
+ const VS=`#version 300 es
+ in vec3 a_pos;in vec3 a_rgb;in vec3 a_offset;out vec3 v_col;
+-uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;
++uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;uniform vec2 u_depth;
+ void main(){vec3 q=a_pos+a_offset;
+  float x=(q.x-q.z)*0.70710678;float y=q.y*1.10-(q.x+q.z)*.37;
+- gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,-(q.x+q.z)*.005+q.y*.001,1.0);v_col=a_rgb;}`;
++ gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,(-(q.x+q.z)*.005+q.y*.001-u_depth.x)*u_depth.y,1.0);v_col=a_rgb;}`;
+ const FS=`#version 300 es
+ precision highp float;in vec3 v_col;out vec4 fragColor;void main(){fragColor=vec4(v_col,1.0);}`;
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+@@ -97,6 +97,8 @@
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const aspect=canvas.width/canvas.height,scale=Math.min(1.75/(maxY-minY),1.84*aspect/(maxX-minX));
+ gl.uniform2f(gl.getUniformLocation(prog,'u_center'),(minX+maxX)/2,(minY+maxY)/2);gl.uniform1f(gl.getUniformLocation(prog,'u_scale'),scale);gl.uniform1f(gl.getUniformLocation(prog,'u_aspect'),aspect);
++const minDepth=-(b.bounds[0]+b.bounds[2])*.005,maxDepth=b.bounds[1]*.001;
++gl.uniform2f(gl.getUniformLocation(prog,'u_depth'),(minDepth+maxDepth)/2,1.90/(maxDepth-minDepth));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.08,.12,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const vertexBuffer=gl.createBuffer();const instanceBuffer=gl.createBuffer();let submittedBytes=0,drawCalls=0,renderedTriangles=0;
+ function setVertices(floatArray){
+--- a/tests/building-pool/roadmap-4a/a2-wave4-state-knowledge-webgl2-preview.mjs
++++ b/tests/building-pool/roadmap-4a/a2-wave4-state-knowledge-webgl2-preview.mjs
+@@ -79,10 +79,10 @@
+ }
+ const VS=`#version 300 es
+ in vec3 a_pos;in vec3 a_rgb;in vec3 a_offset;out vec3 v_col;
+-uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;
++uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;uniform vec2 u_depth;
+ void main(){vec3 q=a_pos+a_offset;
+  float x=(q.x-q.z)*0.70710678;float y=q.y*1.10-(q.x+q.z)*.37;
+- gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,-(q.x+q.z)*.005+q.y*.001,1.0);v_col=a_rgb;}`;
++ gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,(-(q.x+q.z)*.005+q.y*.001-u_depth.x)*u_depth.y,1.0);v_col=a_rgb;}`;
+ const FS=`#version 300 es
+ precision highp float;in vec3 v_col;out vec4 fragColor;void main(){fragColor=vec4(v_col,1.0);}`;
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+@@ -97,6 +97,8 @@
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const aspect=canvas.width/canvas.height,scale=Math.min(1.75/(maxY-minY),1.84*aspect/(maxX-minX));
+ gl.uniform2f(gl.getUniformLocation(prog,'u_center'),(minX+maxX)/2,(minY+maxY)/2);gl.uniform1f(gl.getUniformLocation(prog,'u_scale'),scale);gl.uniform1f(gl.getUniformLocation(prog,'u_aspect'),aspect);
++const minDepth=-(b.bounds[0]+b.bounds[2])*.005,maxDepth=b.bounds[1]*.001;
++gl.uniform2f(gl.getUniformLocation(prog,'u_depth'),(minDepth+maxDepth)/2,1.90/(maxDepth-minDepth));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.08,.12,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const vertexBuffer=gl.createBuffer();const instanceBuffer=gl.createBuffer();let submittedBytes=0,drawCalls=0,renderedTriangles=0;
+ function setVertices(floatArray){
+--- a/tests/building-pool/roadmap-4a/a2-wave6-state-knowledge-webgl2-preview.mjs
++++ b/tests/building-pool/roadmap-4a/a2-wave6-state-knowledge-webgl2-preview.mjs
+@@ -79,10 +79,10 @@
+ }
+ const VS=`#version 300 es
+ in vec3 a_pos;in vec3 a_rgb;in vec3 a_offset;out vec3 v_col;
+-uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;
++uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;uniform vec2 u_depth;
+ void main(){vec3 q=a_pos+a_offset;
+  float x=(q.x-q.z)*0.70710678;float y=q.y*1.10-(q.x+q.z)*.37;
+- gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,-(q.x+q.z)*.005+q.y*.001,1.0);v_col=a_rgb;}`;
++ gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,(-(q.x+q.z)*.005+q.y*.001-u_depth.x)*u_depth.y,1.0);v_col=a_rgb;}`;
+ const FS=`#version 300 es
+ precision highp float;in vec3 v_col;out vec4 fragColor;void main(){fragColor=vec4(v_col,1.0);}`;
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+@@ -97,6 +97,8 @@
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const aspect=canvas.width/canvas.height,scale=Math.min(1.75/(maxY-minY),1.84*aspect/(maxX-minX));
+ gl.uniform2f(gl.getUniformLocation(prog,'u_center'),(minX+maxX)/2,(minY+maxY)/2);gl.uniform1f(gl.getUniformLocation(prog,'u_scale'),scale);gl.uniform1f(gl.getUniformLocation(prog,'u_aspect'),aspect);
++const minDepth=-(b.bounds[0]+b.bounds[2])*.005,maxDepth=b.bounds[1]*.001;
++gl.uniform2f(gl.getUniformLocation(prog,'u_depth'),(minDepth+maxDepth)/2,1.90/(maxDepth-minDepth));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.08,.12,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const vertexBuffer=gl.createBuffer();const instanceBuffer=gl.createBuffer();let submittedBytes=0,drawCalls=0,renderedTriangles=0;
+ function setVertices(floatArray){
+--- a/tests/building-pool/roadmap-4a/a2-wave8-state-knowledge-webgl2-preview.mjs
++++ b/tests/building-pool/roadmap-4a/a2-wave8-state-knowledge-webgl2-preview.mjs
+@@ -79,10 +79,10 @@
+ }
+ const VS=`#version 300 es
+ in vec3 a_pos;in vec3 a_rgb;in vec3 a_offset;out vec3 v_col;
+-uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;
++uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;uniform vec2 u_depth;
+ void main(){vec3 q=a_pos+a_offset;
+  float x=(q.x-q.z)*0.70710678;float y=q.y*1.10-(q.x+q.z)*.37;
+- gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,-(q.x+q.z)*.005+q.y*.001,1.0);v_col=a_rgb;}`;
++ gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,(-(q.x+q.z)*.005+q.y*.001-u_depth.x)*u_depth.y,1.0);v_col=a_rgb;}`;
+ const FS=`#version 300 es
+ precision highp float;in vec3 v_col;out vec4 fragColor;void main(){fragColor=vec4(v_col,1.0);}`;
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+@@ -97,6 +97,8 @@
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const aspect=canvas.width/canvas.height,scale=Math.min(1.75/(maxY-minY),1.84*aspect/(maxX-minX));
+ gl.uniform2f(gl.getUniformLocation(prog,'u_center'),(minX+maxX)/2,(minY+maxY)/2);gl.uniform1f(gl.getUniformLocation(prog,'u_scale'),scale);gl.uniform1f(gl.getUniformLocation(prog,'u_aspect'),aspect);
++const minDepth=-(b.bounds[0]+b.bounds[2])*.005,maxDepth=b.bounds[1]*.001;
++gl.uniform2f(gl.getUniformLocation(prog,'u_depth'),(minDepth+maxDepth)/2,1.90/(maxDepth-minDepth));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.08,.12,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const vertexBuffer=gl.createBuffer();const instanceBuffer=gl.createBuffer();let submittedBytes=0,drawCalls=0,renderedTriangles=0;
+ function setVertices(floatArray){
+--- a/tests/building-pool/roadmap-4a/a2-wave9-state-knowledge-webgl2-preview.mjs
++++ b/tests/building-pool/roadmap-4a/a2-wave9-state-knowledge-webgl2-preview.mjs
+@@ -79,10 +79,10 @@
+ }
+ const VS=`#version 300 es
+ in vec3 a_pos;in vec3 a_rgb;in vec3 a_offset;out vec3 v_col;
+-uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;
++uniform vec2 u_center;uniform float u_scale;uniform float u_aspect;uniform vec2 u_depth;
+ void main(){vec3 q=a_pos+a_offset;
+  float x=(q.x-q.z)*0.70710678;float y=q.y*1.10-(q.x+q.z)*.37;
+- gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,-(q.x+q.z)*.005+q.y*.001,1.0);v_col=a_rgb;}`;
++ gl_Position=vec4((x-u_center.x)*u_scale/u_aspect,(y-u_center.y)*u_scale,(-(q.x+q.z)*.005+q.y*.001-u_depth.x)*u_depth.y,1.0);v_col=a_rgb;}`;
+ const FS=`#version 300 es
+ precision highp float;in vec3 v_col;out vec4 fragColor;void main(){fragColor=vec4(v_col,1.0);}`;
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+@@ -97,6 +97,8 @@
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const aspect=canvas.width/canvas.height,scale=Math.min(1.75/(maxY-minY),1.84*aspect/(maxX-minX));
+ gl.uniform2f(gl.getUniformLocation(prog,'u_center'),(minX+maxX)/2,(minY+maxY)/2);gl.uniform1f(gl.getUniformLocation(prog,'u_scale'),scale);gl.uniform1f(gl.getUniformLocation(prog,'u_aspect'),aspect);
++const minDepth=-(b.bounds[0]+b.bounds[2])*.005,maxDepth=b.bounds[1]*.001;
++gl.uniform2f(gl.getUniformLocation(prog,'u_depth'),(minDepth+maxDepth)/2,1.90/(maxDepth-minDepth));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.08,.12,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const vertexBuffer=gl.createBuffer();const instanceBuffer=gl.createBuffer();let submittedBytes=0,drawCalls=0,renderedTriangles=0;
+ function setVertices(floatArray){

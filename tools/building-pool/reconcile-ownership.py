@@ -228,6 +228,13 @@ def make_ledger():
             row[3] = "provisional"
             row[4] = evidence(path, "rows", index)
             row[5] = [record["sourcePath"], record["sourceBlob"], record["sourceRef"]]
+        for index, conflict in enumerate(recovery.get("ambiguous", [])):
+            key = by_tuple[tuple_from_id(conflict["id"])]
+            row = output[key]
+            if row[1] != conflict["id"] or row[3] != "unresolved":
+                raise ValueError(f"Conflicting source recovery evidence for {key}")
+            row[3] = "contested"
+            row[4] = evidence(path, "ambiguous", index)
     return {
         "schema": "mythwrought.unified-building-ownership.v1",
         "owner": "Business Codex",

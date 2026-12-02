@@ -3,6 +3,7 @@ import { createPlacementContract, planBuildingPlacement } from './placement.mjs'
 const OWNERSHIP_SCHEMA = 'mythwrought.unified-building-ownership.v1';
 const SETTLEMENTS = new Set(['village', 'town', 'city']);
 const GIT_BLOB = /^[a-f0-9]{40}$/;
+const GEOMETRY_VERSION = /^[a-f0-9]{64}$/;
 const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];
 
 function slotParts(slot) {
@@ -57,7 +58,8 @@ export function createBuildingCatalog(ledger, {
   }
 
   const sourceById = indexById(sources.map(source => {
-    if (!GIT_BLOB.test(source.sourceBlob ?? '') || !Array.isArray(source.dimensions) ||
+    if (!GIT_BLOB.test(source.sourceBlob ?? '') || !GEOMETRY_VERSION.test(source.version ?? '') ||
+        !Array.isArray(source.dimensions) ||
         source.dimensions.length !== 3 ||
         !source.dimensions.every(value => Number.isSafeInteger(value) && value > 0)) {
       throw new TypeError(`Invalid geometry metadata for ${source.canonicalId}`);
@@ -89,9 +91,13 @@ export function createBuildingCatalog(ledger, {
       evidence: Object.freeze([...evidence]),
       name: source?.title ?? null,
       dimensions: source?.dimensions ? Object.freeze([...source.dimensions]) : null,
-      sourceVersion: source?.sourceBlob ?? null,
+      sourceVersion: source?.version ?? null,
     };
-    Object.assign(entry, qualify(entry, admissionById.get(canonicalId)));
+    const admission = admissionById.get(canonicalId);
+    if (admission && source?.sourceSelection === 'array') {
+      throw new TypeError(`Eager geometry export requires a bounded adapter for ${canonicalId}`);
+    }
+    Object.assign(entry, qualify(entry, admission));
     entries.set(canonicalId, Object.freeze(entry));
     for (const historicalId of historicalIds) {
       if (aliases.has(historicalId)) throw new TypeError(`Duplicate historical ID ${historicalId}`);

@@ -5,12 +5,19 @@ import { readFile } from 'node:fs/promises';
 import { createBuildingCatalog } from '../src/building-pool/unified/catalog.mjs';
 import { loadInheritedBuilding } from '../src/building-pool/unified/source-loader.mjs';
 import { validateBlueprint } from '../src/building-pool/roadmap-4a/schema.mjs';
+import { validateBlueprint as validateHousing } from '../src/building-pool/roadmap-1a/legacy-schema.mjs';
+import { validateBlueprint as validateService } from '../src/building-pool/roadmap-1b/legacy-stable-schema.mjs';
+import { validateBlueprint as validateTrade } from '../src/building-pool/roadmap-2b/schema.mjs';
+import { validateBlueprint as validateInstitutions } from '../src/building-pool/roadmap-4b/schema.mjs';
 
 const root = new URL('../', import.meta.url);
 const directory = new URL('docs/building-pool/unified/', root);
 const readJson = async name => JSON.parse(await readFile(new URL(name, directory)));
 const ledger = await readJson('ownership-ledger.json');
 const recovery = await readJson('recovered-state-knowledge.json');
+const moreSources = await readJson('recovered-published-sources.json');
+const services = await readJson('recovered-regional-services.json');
+const sha256 = value => createHash('sha256').update(value).digest('hex');
 
 test('the complete catalog filters by canonical metadata and withholds unqualified designs', async () => {
   const catalog = createBuildingCatalog(ledger, {
@@ -39,12 +46,13 @@ test('the recovered 4A blueprints replay from the pinned original producers and 
       assert.equal(blob, source.sourceBlob);
       validatedPaths.add(source.sourcePath);
     }
-    const blueprint = await catalog.inspectBlueprint(source.canonicalId, source.sourceBlob);
+    const blueprint = await catalog.inspectBlueprint(source.canonicalId, source.version);
     const report = validateBlueprint(blueprint);
     assert.equal(report.occupiedCells, source.placements);
     assert.equal(report.walkableCells, source.navigation);
     assert.equal(report.rooms, source.rooms);
     assert.deepEqual(blueprint.bounds, source.dimensions);
+    assert.equal(sha256(JSON.stringify(blueprint)), source.version);
   }
 });
 
@@ -77,14 +85,14 @@ test('settlement access requires a complete admission for the exact geometry ver
   const source = recovery.rows[0];
   const admission = {
     canonicalId: source.canonicalId,
-    sourceVersion: source.sourceBlob,
+    sourceVersion: source.version,
     settlements: ['city', 'town'],
     receipts: {
       structural: 'fixture/structure', functional: 'fixture/function', visual: 'fixture/visual',
       placement: 'fixture/placement', approval: 'fixture/approval',
     },
     placement: {
-      canonicalId: source.canonicalId, sourceVersion: source.sourceBlob, dimensions: source.dimensions,
+      canonicalId: source.canonicalId, sourceVersion: source.version, dimensions: source.dimensions,
       foundations: [[1, 1]], entrances: [{ at: [1, 1, 0], facing: 'north', road: true }],
       orientations: [0], setbacks: 0, surfaceKinds: ['ground'],
       maxFoundationDepth: 0, maxFoundationCells: 0, maxSurfaceRise: 0,
@@ -115,4 +123,108 @@ test('settlement access requires a complete admission for the exact geometry ver
   };
   assert.equal(catalog.planPlacement(source.canonicalId, request, world).ok, true);
   assert.equal(catalog.planPlacement(source.canonicalId, { ...request, settlement: 'village' }, world), null);
+});
+
+
+test('regional source recoveries retain precise blob identities and lazy geometry adapters', async () => {
+  const sources = [...moreSources.rows, ...services.rows];
+  const catalog = createBuildingCatalog(ledger, { sources, loadSource: loadInheritedBuilding });
+  assert.equal(sources.length, 45);
+  const blobs = new Map();
+  for (const source of sources) {
+    if (!blobs.has(source.sourcePath)) {
+      const bytes = await readFile(new URL(source.sourcePath, root));
+      blobs.set(source.sourcePath, createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'));
+    }
+    assert.equal(blobs.get(source.sourcePath), source.sourceBlob);
+    assert.equal(catalog.get(source.canonicalId).sourceVersion, source.version);
+  }
+
+  const replay = new Map([
+    ['roadmap-1a', validateHousing], ['roadmap-1b', validateService],
+    ['roadmap-2b', validateTrade], ['roadmap-4b', validateInstitutions],
+  ]);
+  for (const [allocation, validate] of replay) {
+    const source = sources.find(source => source.slot.startsWith(allocation + '/'));
+    const blueprint = await catalog.inspectBlueprint(source.canonicalId, source.version);
+    validate(blueprint);
+    const geometry = blueprint.cells ?? blueprint.voxels ?? blueprint.placements;
+    assert.equal(geometry.length, source.placements);
+    const signature = sha256(JSON.stringify(geometry));
+    assert.equal(signature, source.signature);
+    const version = source.versionBasis === 'compiled-cells-and-source' ?
+      sha256(source.sourceBlob + '\n' + signature) : sha256(JSON.stringify(blueprint));
+    assert.equal(version, source.version);
+  }
+
+  const competing = moreSources.ambiguous[0].id;
+  assert.equal(catalog.get(competing).disposition, 'contested');
+  assert.equal(await catalog.inspectBlueprint(competing), null);
+});
+
+test('isolated placement fixtures select real blueprint versions across five biomes and three settlements', async () => {
+  const biomes = ['temperate', 'desert', 'snow', 'enchanted-forest', 'mountain'];
+  const settlements = [['village', 'small'], ['town', 'medium'], ['city', 'large']];
+  const sources = [...recovery.rows, ...moreSources.rows, ...services.rows]
+    .filter(source => source.sourceSelection !== 'array')
+    .sort((left, right) => left.placements - right.placements);
+  const examples = biomes.flatMap(biome => settlements.map(([settlement, size]) => {
+    const source = sources.find(row => {
+      const [, , rowBiome, rowSize] = row.slot.split('/');
+      return rowBiome === biome && rowSize === size;
+    });
+    assert.ok(source, `fixture source missing for ${biome} and ${size}`);
+    return { biome, settlement, size, source };
+  }));
+  const catalog = createBuildingCatalog(ledger, {
+    sources: examples.map(({ source }) => source),
+    loadSource: loadInheritedBuilding,
+    admissions: examples.map(({ settlement, source }) => {
+      const [width, , depth] = source.dimensions;
+      return {
+        canonicalId: source.canonicalId,
+        sourceVersion: source.version,
+        settlements: [settlement],
+        // The terrain and approvals are fixture inputs, not catalog admissions.
+        receipts: {
+          structural: 'fixture/structure', functional: 'fixture/function', visual: 'fixture/visual',
+          placement: 'fixture/placement', approval: 'fixture/approval',
+        },
+        placement: {
+          canonicalId: source.canonicalId, sourceVersion: source.version, dimensions: source.dimensions,
+          foundations: [[0, 0], [width - 1, depth - 1]],
+          entrances: [{ at: [1, 1, 0], facing: 'north', road: true }],
+          orientations: [0, 1, 2, 3], setbacks: 2, surfaceKinds: ['ground'],
+          maxFoundationDepth: 1, maxFoundationCells: 2, maxSurfaceRise: 1,
+        },
+      };
+    }),
+  });
+
+  const reservations = [];
+  const overlaps = (left, right) => left.min.every((min, axis) =>
+    min < right.max[axis] && right.min[axis] < left.max[axis]);
+  const terrain = {
+    surfaceAt: (x, z) => ({ topY: (x + z) % 2 ? 9 : 10, kind: 'ground', bearing: true }),
+    isClear: bounds => reservations.every(reserved => !overlaps(bounds, reserved)),
+    canUseEntrance: anchor => anchor.at[1] === 12,
+    canConnectRoad: anchor => anchor.road && ['north', 'south', 'east', 'west'].includes(anchor.facing),
+  };
+
+  for (const [index, { biome, settlement, size, source }] of examples.entries()) {
+    const [entry, other] = catalog.query({ biome, settlement, size });
+    assert.equal(entry.canonicalId, source.canonicalId);
+    assert.equal(other, undefined);
+    const request = {
+      settlement, origin: [index * 512, 11, 0], turns: index % 4, version: source.version,
+    };
+    const plan = catalog.planPlacement(entry.canonicalId, request, terrain);
+    assert.equal(plan.ok, true);
+    assert.deepEqual(catalog.planPlacement(entry.canonicalId, request, terrain), plan);
+    assert.equal((await catalog.loadBlueprint(entry.canonicalId, request)).id, source.canonicalId);
+    reservations.push(plan.bounds);
+    assert.deepEqual(catalog.planPlacement(entry.canonicalId, request, terrain),
+      { ok: false, reason: 'clearance' });
+  }
+  assert.equal(reservations.length, 15);
 });
