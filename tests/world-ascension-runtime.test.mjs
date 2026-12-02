@@ -4,7 +4,7 @@ import { BLOCK, chunkWindow } from '../src/voxel.mjs';
 import { sectionChunkRadius, sectionWindow } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
-import { VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
+import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 
 const ascension = 'mythwrought-world-ascension-v1';
@@ -63,6 +63,20 @@ test('Frostbound snow drifts are natural terrain in ordinary Ascension saves', (
   const reopened = restoreFourRegionWorld(world.save(), profile);
   assert.equal(reopened.get(...drift), BLOCK.AIR);
   assert.deepEqual(reopened.save().edits, [[...drift, BLOCK.AIR]]);
+});
+
+test('Enchanted Wilds moss uses the canonical terrain and keeps the original loam saveable', () => {
+  const seed = -743, cap = [-264, 8, -632];
+  const { woodlandLoam, woodlandMoss } = ENVIRONMENT_GROUND;
+  const profile = fourRegionProfile(seed, ascension), world = new FourRegionWorld(seed, profile);
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  assert.equal(historic.get(...cap), woodlandLoam);
+  assert.equal(world.get(...cap), woodlandMoss);
+  assert.equal(world.get(cap[0], cap[1] - 1, cap[2]), historic.get(cap[0], cap[1] - 1, cap[2]));
+  assert.ok(world.set(...cap, woodlandLoam));
+  const reopened = restoreFourRegionWorld(world.save(), profile);
+  assert.equal(reopened.get(...cap), woodlandLoam);
+  assert.deepEqual(reopened.save().edits, [[...cap, woodlandLoam]]);
 });
 
 test('the shared Ascension streamer retains the player and floor within 25 cave owners', () => {
