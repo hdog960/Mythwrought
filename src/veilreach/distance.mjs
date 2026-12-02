@@ -1288,6 +1288,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   nearCandidates.sort((a,b)=>a.distance-b.distance||a.key.localeCompare(b.key));
   const bandCandidates=[];
   let middleAttempts=0;
+  const shellTried=new Set();
   for(const middle of [false,true]){
     const attemptLimit=middle?10:12;
     // The existing middle-distance lane has always favored the island top.
@@ -1361,7 +1362,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
         if(middle){
           const measure=upward?veilreachTileBottomFidelity:veilreachTileTopFidelity;
           const before=measure(terrain,cfg.cx,cfg.cz,previous);
-          let after=measure(terrain,cfg.cx,cfg.cz,next);
+          let after=measure(terrain,cfg.cx,cfg.cz,next),shellGain=0,shellCount=0;
           if(upward){
             const t0=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous),t1=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
             if(!noFidelityRegression(t0,t1)||t1.error>t0.error||after.error>before.error){refuse('top-or-bottom');continue;}
@@ -1373,10 +1374,23 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
             }
             if(!safe){
               refuse('cliff');
+              if(shellTried.has(key))continue;
+              shellTried.add(key);
               // Recover using the existing exact interior shell producer,
               // starting from the unchanged bank, never the rejected proxy.
               let repaired=previous.slice(),remaining=vertexLimit-count+oldCount;
-              const ranked=previous.map(row=>({row,q:veilreachCliffFidelity(terrain,row)})).sort((a,b)=>b.q.error-a.q.error);
+              // Spend exact-shell work on sections that actually own native
+              // underside cells, rather than unrelated high cliff sections.
+              const bottomWeights=new Map();
+              for(let x=1;x<15;x++)for(let z=1;z<15;z++){
+                const span=terrain.rockSpan(cfg.cx*16+x,cfg.cz*16+z);
+                if(!span)continue;
+                const section=runtimeSectionForY(span.minY),bounds=runtimeSectionBounds(section);
+                if(span.minY<=bounds.minY||span.minY>=bounds.maxY)continue;
+                bottomWeights.set(section,(bottomWeights.get(section)??0)+1);
+              }
+              const ranked=previous.map(row=>({row,q:veilreachCliffFidelity(terrain,row),bottom:bottomWeights.get(row.section)??0}))
+                .sort((a,b)=>Number(b.bottom>0)-Number(a.bottom>0)||b.bottom-a.bottom||b.q.error-a.q.error||a.row.key.localeCompare(b.row.key));
               for(const {row,q} of ranked.slice(0,2)){
                 if(!q.error)continue;
                 const shell=yield* veilreachSectionShell(terrain,cfg.cx,cfg.cz,repaired,row.section,remaining-meshVertexCount(repaired)+row.values.length/9);
@@ -1385,12 +1399,12 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
                 const c=veilreachCliffFidelity(terrain,shell);
                 if(c.missing>q.missing||c.phantom>q.phantom||c.duplicate>q.duplicate||c.error>=q.error)continue;
                 if(meshVertexCount(proposal)>remaining||!equalFaceMaps(edges,veilreachEdgeFaces(proposal,cfg.cx,cfg.cz))||!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,proposal)))continue;
-                repaired=proposal;
+                repaired=proposal;shellCount++;shellGain+=q.error-c.error;
               }
               const rt=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,repaired),rb=measure(terrain,cfg.cx,cfg.cz,repaired);
               if(!noFidelityRegression(t0,rt)||rt.error>t0.error||rb.error>before.error||rb.score>=before.score)continue;
               next=repaired;after=rb;total=count-oldCount+meshVertexCount(next);
-              stats.middleUndersideShellRecovered=(stats.middleUndersideShellRecovered??0)+1;
+              // Count only after all final bottom/owner/capacity guards pass.
             }
           }
           // Do not trade away coverage or introduce more large deviations.
@@ -1400,6 +1414,7 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
           stats.middleAccepted=(stats.middleAccepted??0)+1;
           stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
           if(upward){
+            if(shellCount){stats.middleUndersideShellRecovered=(stats.middleUndersideShellRecovered??0)+1;stats.middleUndersideShellCount=(stats.middleUndersideShellCount??0)+shellCount;stats.middleUndersideShellCliffGain=(stats.middleUndersideShellCliffGain??0)+shellGain;}
             stats.middleUndersideAccepted=(stats.middleUndersideAccepted??0)+1;
             stats.middleUndersideErrorReduction=(stats.middleUndersideErrorReduction??0)+before.score-after.score;
             (stats.middleUndersideTiles??=[]).push(key);
