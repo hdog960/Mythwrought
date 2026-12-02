@@ -1,0 +1,182 @@
+{
+  "parent": "604d7e2616192e4367f0abda49a07fe15aead6c2",
+  "protectedHead": "abbd43a896406c83521963a0438ae2860c196e77",
+  "sourceBlobs": {
+    "src/building-pool/builder-c-bastions/session47-bearing-versions.mjs": "4dd386e4a2219701b46057d15561b629a7bbd88e",
+    "src/building-pool/builder-c-bastions/session47-first-bearing-versions.mjs": "7394d83000d960e146d701375166b85e14e419e9",
+    "src/building-pool/builder-c-bastions/session47-orientation-successor.mjs": "b529c4167b07be99080113ecb184dde422956434",
+    "src/building-pool/builder-c-bastions/session45-commerce.mjs": "cee5cd21b6927a5aafbaa3abf789e7e51ef36805",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/building-pool/builder-6/frostden-composed.mjs": "4c6eb3fd4cf069c6024e35b9b9107a635c4909c7",
+    "src/building-pool/builder-c-bastions/session31-frostden-door.mjs": "c9ed774e193194d7e01a7415ba1ee8a61f4274c8",
+    "src/building-pool/builder-c-bastions/session29-commerce.mjs": "fcb72203c111f98c68c782d413c571bdf630dca7",
+    "src/building-pool/builder-c-bastions/session45-early-orientation-successor.mjs": "af17a8a79f477c5cf5aafc50a18ed654035849fb",
+    "src/building-pool/builder-c-bastions/session46-early-bearing-versions.mjs": "122d4cf318d3e15e314b0b1b6db3525c80bb39ae",
+    "src/building-pool/roadmap-2a/m1-five-court-shops.mjs": "faf17a9b60328355500f972ef7d5ae2e16d89b2d",
+    "src/building-pool/roadmap-2a/m1-specialist-exemplars.mjs": "882e1b689e2d0b9055b28e0d9246d198c0f16a5f",
+    "src/building-pool/roadmap-2a/schema.mjs": "253ad26a8fb3537a1cb6776d6b86dd89909d69f1",
+    "src/building-pool/roadmap-2a/catalog.mjs": "aa554c834af70816199e8361266202a7d7cfcf3d",
+    "src/building-pool/roadmap-2a/m1-u-court-shops.mjs": "7c4471c4d3f9bf3a3eb95ba3480816e41f152cb8",
+    "src/building-pool/roadmap-2a/m1-lateral-markets.mjs": "8ad0b2e9353d71d1445c6575f9e5b8ec092363d7",
+    "src/building-pool/roadmap-2a/m1-twin-side-terraces.mjs": "b0106136bddec7988a1f592e0cdfd0f5dc87c4b1",
+    "src/building-pool/builder-c-bastions/session12-d4.mjs": "819bfa7be5ff0cfef4510999dca03eb23c0e0187"
+  },
+  "targets": [
+    {
+      "id": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "cells": 18550
+    },
+    {
+      "id": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "cells": 11339
+    },
+    {
+      "id": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "cells": 8906
+    }
+  ],
+  "protectedCohort": [
+    "r2:general-store:snow:large:04",
+    "r2:pet-shop:mountain:large:01",
+    "r2:magic-shop:temperate:small:01",
+    "r2:potion-shop:desert:medium:01",
+    "r2:bakery:mountain:large:01",
+    "r2:bank:snow:small:01"
+  ],
+  "threshold": 0.85,
+  "comparisons": 18,
+  "maximum": 0.1139034164232833,
+  "failures": [],
+  "pairs": [
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "b": "r2:general-store:snow:large:04",
+      "score": 0.08252716519187565,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "b": "r2:pet-shop:mountain:large:01",
+      "score": 0.08149451739542439,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "b": "r2:magic-shop:temperate:small:01",
+      "score": 0.07995699134939642,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "b": "r2:potion-shop:desert:medium:01",
+      "score": 0.07776319490015937,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "b": "r2:bakery:mountain:large:01",
+      "score": 0.07984596826575113,
+      "pass": true
+    },
+    {
+      "a": "r2:magic-shop:snow:large:03",
+      "version": "frozen S47 bearing",
+      "b": "r2:bank:snow:small:01",
+      "score": 0.08172397550635893,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "b": "r2:general-store:snow:large:04",
+      "score": 0.1139034164232833,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "b": "r2:pet-shop:mountain:large:01",
+      "score": 0.11099323697122397,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "b": "r2:magic-shop:temperate:small:01",
+      "score": 0.09046956266940151,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "b": "r2:potion-shop:desert:medium:01",
+      "score": 0.09764918625678119,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "b": "r2:bakery:mountain:large:01",
+      "score": 0.10375154596674453,
+      "pass": true
+    },
+    {
+      "a": "r2:potion-shop:temperate:medium:02",
+      "version": "frozen S47 bearing",
+      "b": "r2:bank:snow:small:01",
+      "score": 0.09768673355629877,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "b": "r2:general-store:snow:large:04",
+      "score": 0.09519328785383831,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "b": "r2:pet-shop:mountain:large:01",
+      "score": 0.10525503511073385,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "b": "r2:magic-shop:temperate:small:01",
+      "score": 0.0654517453798768,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "b": "r2:potion-shop:desert:medium:01",
+      "score": 0.09078280764830855,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "b": "r2:bakery:mountain:large:01",
+      "score": 0.08225486304088925,
+      "pass": true
+    },
+    {
+      "a": "r2:pet-shop:snow:medium:04",
+      "version": "composed Frostden",
+      "b": "r2:bank:snow:small:01",
+      "score": 0.08318425760286226,
+      "pass": true
+    }
+  ],
+  "scope": "New exact pairs against five-court cohort previously qualified only for other six commercial versions; no repeat credit"
+}
