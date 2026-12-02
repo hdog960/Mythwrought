@@ -9,6 +9,7 @@ import { WORLD_MAX_Y } from '../../src/depth.mjs';
 import { restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
+import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { createPack5ConstructionLayer } from '../../src/pack5-integration/construction-layer.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
 
@@ -111,7 +112,7 @@ export function stageHearthFoundation(baseline, profile, plan) {
 }
 
 /** Place one exact source in a disposable native world and replay all saved layers. */
-export function replayHearthFixture(staged, profile, successor, { origin: [x, y, z], turns }) {
+export function replayHearthFixture(staged, profile, successor, { origin: [x, y, z], turns }, waterCells = []) {
   const { width, depth } = successor.original.footprint;
   const entry = successor.original.portals.find(portal => portal.from === 'outside');
   const nativeVersion = hash(JSON.stringify(successor.original));
@@ -167,6 +168,12 @@ export function replayHearthFixture(staged, profile, successor, { origin: [x, y,
       assert.equal(native.placePack2(...placeAt(cell), shape.numericId, { rotation, open: true }), true);
     }
   }
+  const water = waterCell();
+  for (const at of waterCells) {
+    const target = placeAt(at);
+    assert.equal(native.get(...target), BLOCK.AIR);
+    assert.ok(native.placePack2(...target, WATER_CANDIDATE_ID, water));
+  }
   const snapshots = {
     base: native.save(), pack2: native.pack2Snapshot(),
     manual14: native.manual14Layer.snapshot(), pack5: native.pack5Layer.snapshot(),
@@ -181,6 +188,7 @@ export function replayHearthFixture(staged, profile, successor, { origin: [x, y,
   assert.deepEqual(loaded.pack2Snapshot(), snapshots.pack2);
   assert.deepEqual(loaded.pack5Layer.snapshot(), snapshots.pack5);
   assert.deepEqual(loaded.manual14Layer.snapshot(), snapshots.manual14);
+  for (const at of waterCells) assert.deepEqual(loaded.getPack2State(...placeAt(at)), water);
 
   const doorByCell = new Map(successor.doors.map(door => [door.portalAt.join(','), door]));
   function bodyCenter(cell) {
