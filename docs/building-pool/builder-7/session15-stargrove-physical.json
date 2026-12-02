@@ -1,0 +1,141 @@
+{
+  "base": "fc407ff47212e3d306bafea9667946298b2518ef",
+  "pins": {
+    "schema": "458c4f4bd580311fd844c6f5aeeccb7212db863a",
+    "compiler": "4a3bddd06d4d8d91f65279649c7545661c81729d",
+    "masterCompiler": "f821a0a1adfde84264a43e8c0395fe15dda7f6f9",
+    "original": "7d3af45a5cb201d9d4d3106390fd520417e184d9",
+    "master": "8ef514b0384210c8e550e345c09be5f895990afa",
+    "repair": "fe668de5b7ce656fd77ff8f622ef8363cbf3e901",
+    "windows": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "furniture": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "cube": "01be82e6c308e47a35fa6588cc6ed1ebeafca307"
+  },
+  "id": "r4:arcane-academy:enchanted-forest:large:03",
+  "cells": 34892,
+  "nav": 9642,
+  "counts": {
+    "live": 34801,
+    "pack4": 91,
+    "states": 91,
+    "previewTriangles": 5724,
+    "collisionBoxes": 35276,
+    "selectionBoxes": 35278,
+    "neighborPairs": 4010,
+    "bodyPairs": 0,
+    "mounts": 2,
+    "windowEdgeContacts": 178
+  },
+  "issues": [
+    {
+      "kind": "window side backing absent",
+      "at": [
+        64,
+        3,
+        15
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        101,
+        3,
+        48
+      ],
+      "side": -1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        101,
+        3,
+        48
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        100,
+        3,
+        49
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        92,
+        3,
+        51
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        5,
+        3,
+        56
+      ],
+      "side": -1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        100,
+        3,
+        58
+      ],
+      "side": -1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        100,
+        3,
+        58
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        6,
+        3,
+        60
+      ],
+      "side": -1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        6,
+        3,
+        60
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        109,
+        3,
+        62
+      ],
+      "side": 1
+    },
+    {
+      "kind": "window side backing absent",
+      "at": [
+        11,
+        3,
+        64
+      ],
+      "side": -1
+    }
+  ],
+  "scope": "exact Pack4 producer geometry plus legacy full-cube contract; local geometric body and neighbor checks only; door closure and native load/runtime not qualified",
+  "nativeApproved": false
+}
