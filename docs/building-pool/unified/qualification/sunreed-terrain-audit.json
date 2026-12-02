@@ -1,0 +1,104 @@
+{
+  "scope": "Actual V6 desert terrain, schema-1 replay, foundation chunk remesh, Pack3 refusal and isolated native replay of a same-ID roof and mount repair.",
+  "canonicalId": "r1:house:desert:small:020",
+  "sourceVersion": "ac0ab5c8a3004dce132cee63b3115087cbf01425a7b90abe745c39e4ca35fc3e",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "origin": [
+    361,
+    11,
+    -130
+  ],
+  "turns": 1,
+  "bounds": {
+    "min": [
+      360,
+      11,
+      -131
+    ],
+    "max": [
+      390,
+      23,
+      -95
+    ]
+  },
+  "contactColumns": 754,
+  "fillColumns": 753,
+  "fillVoxels": 1552,
+  "entrances": [
+    {
+      "at": [
+        387,
+        12,
+        -116
+      ],
+      "facing": "east",
+      "road": true
+    }
+  ],
+  "naturalRoadApproach": [
+    [
+      389,
+      11,
+      -116
+    ],
+    [
+      390,
+      10,
+      -116
+    ],
+    [
+      391,
+      10,
+      -116
+    ],
+    [
+      392,
+      10,
+      -116
+    ],
+    [
+      393,
+      10,
+      -116
+    ]
+  ],
+  "savedFillOnly": {
+    "schema": 1,
+    "edits": 1552,
+    "sha256": "fde738bd911658a41144feb35a9afae917c08f05953fbcc0330b70ecefbe45a8",
+    "sampleChunk": [
+      22,
+      -9
+    ],
+    "meshBytesAfterReload": 2097576
+  },
+  "roofHold": {
+    "placements": 724,
+    "rejectedQuarterTurn": 1,
+    "rejection": "uncertified Pack3 roof yaw",
+    "northOrientationChunkVertexLimit": 12000,
+    "northOrientationMaxChunkVertices": 62916,
+    "northOrientationOverBudgetChunks": 5,
+    "registeredRoofCells": 0
+  },
+  "nativeSuccessor": {
+    "version": "4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751",
+    "baseVoxelsWithFill": 4461,
+    "pack2Cells": 22,
+    "pack4Cells": 18,
+    "pack5Instances": 688,
+    "preservedDoorPairs": 8,
+    "openWalkPositionsChecked": 477,
+    "blockedOpenPositions": 0,
+    "reachableFromEntrance": 477,
+    "interpolatedRouteEdgesTested": 476,
+    "blockedRouteEdges": 0,
+    "fixtureSnapshotBytes": 107516,
+    "snapshotSha256": "c555219e486ff58a939cec20c9eaf67fc13efe7864a34a0318237220ef2d336a"
+  }
+}

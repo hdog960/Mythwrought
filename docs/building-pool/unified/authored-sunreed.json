@@ -12,17 +12,17 @@
     {
       "slot": "roadmap-1a/house/desert/small/20",
       "canonicalId": "r1:house:desert:small:020",
-      "sourcePath": "src/building-pool/unified/sunreed-kitchen-mount.mjs",
-      "sourceRef": "10069e72f8cd22dc51269f5ed23d4d60f17d7755",
-      "sourceBlob": "75a847f2b3aa5b3deae18504e9bfa185c2ced72a",
-      "sourceExport": "buildSunreedKitchenMount",
+      "sourcePath": "src/building-pool/unified/sunreed-native-roof.mjs",
+      "sourceRef": "7adc89a98fa8c8f80e1f5c3e2c1fe358f73df410",
+      "sourceBlob": "8fef0ba7d9e48b6e161a08dba66ec0944ac4436f",
+      "sourceExport": "buildSunreedNativeRoof",
       "title": "Sunreed Three-Recess Windbreak House",
       "dimensions": [
         34,
         12,
         28
       ],
-      "version": "ac0ab5c8a3004dce132cee63b3115087cbf01425a7b90abe745c39e4ca35fc3e",
+      "version": "4b784c3528db519bccafcdea5e6b3e2317c723fb1cd8f8c3fbda56fbac76f751",
       "placements": 3621,
       "navigation": 477,
       "rooms": 7,
@@ -30,8 +30,8 @@
       "windowCells": 13,
       "immediateRoofContacts": 724,
       "pairedDoorOverlay": {
-        "sourceExport": "buildSunreedKitchenDoorOverlay",
-        "version": "6204bce527e477e60686c4ad0cf2c02c9a941711d1af050f4a2c32ddd1962d1d",
+        "sourceExport": "buildSunreedNativeRoofDoorOverlay",
+        "version": "402412b6d4aba2a4dad7aa99c4ca5936925471ee16f52da89835cba46f42299c",
         "doorCount": 8
       },
       "qualification": "provisional",
@@ -122,5 +122,59 @@
       "blockedAuthoredWalkPositions": 0,
       "nativeTest": "tests/unified-sunreed-house.test.mjs"
     }
+  },
+  "kitchenMountSource": {
+    "slot": "roadmap-1a/house/desert/small/20",
+    "canonicalId": "r1:house:desert:small:020",
+    "sourcePath": "src/building-pool/unified/sunreed-kitchen-mount.mjs",
+    "sourceRef": "10069e72f8cd22dc51269f5ed23d4d60f17d7755",
+    "sourceBlob": "75a847f2b3aa5b3deae18504e9bfa185c2ced72a",
+    "sourceExport": "buildSunreedKitchenMount",
+    "title": "Sunreed Three-Recess Windbreak House",
+    "dimensions": [
+      34,
+      12,
+      28
+    ],
+    "version": "ac0ab5c8a3004dce132cee63b3115087cbf01425a7b90abe745c39e4ca35fc3e",
+    "placements": 3621,
+    "navigation": 477,
+    "rooms": 7,
+    "portals": 8,
+    "windowCells": 13,
+    "immediateRoofContacts": 724,
+    "pairedDoorOverlay": {
+      "sourceExport": "buildSunreedKitchenDoorOverlay",
+      "version": "6204bce527e477e60686c4ad0cf2c02c9a941711d1af050f4a2c32ddd1962d1d",
+      "doorCount": 8
+    },
+    "qualification": "provisional",
+    "sourceBearingDiagnostic": {
+      "anchoredDeckCells": 724,
+      "maximumHorizontalDistanceFromGroundedColumn": 4,
+      "cellsBeyondFiveVoxelDiagnostic": 0,
+      "supportedWindowAndDoorLintels": 21,
+      "fullMaterialCapacityQualified": false
+    }
+  },
+  "nativeRepair": {
+    "predecessorVersion": "ac0ab5c8a3004dce132cee63b3115087cbf01425a7b90abe745c39e4ca35fc3e",
+    "roof": {
+      "changedCells": 724,
+      "originalAsset": "pack3:024",
+      "effectiveAsset": "live:wood",
+      "sameVoxelCoordinates": true
+    },
+    "kitchenBearing": {
+      "at": [
+        25,
+        1,
+        9
+      ],
+      "originalAsset": "pack5:080",
+      "effectiveAsset": "live:stone"
+    },
+    "nativeEvidence": "qualification/sunreed-terrain-audit.json",
+    "candidateVisualEvidence": "qualification/sunreed-native-visuals/manifest.json"
   }
 }
