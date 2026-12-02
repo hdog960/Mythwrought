@@ -1,0 +1,446 @@
+{
+  "base": "77b40110c0c999aac35627d446eb5c8db55d5522",
+  "scope": "Actual additional canonical authored same-category occupied normalized D4 IoU across ten immutable source modules, all sizes; exclude exact prior S15 pairs; no full staged/retained coverage claim.",
+  "threshold": 0.85,
+  "summary": {
+    "modules": [
+      {
+        "blob": "ca0d765656aad4e62e42406cf12a58d07c673e0c",
+        "name": "TRADE_CULTURE_M1_EXEMPLARS",
+        "count": 5
+      },
+      {
+        "blob": "1975133b2aeecc0223491cc6e8d6da641c2a9de5",
+        "name": "M1_NEW_REGION_ARCHITECTURES",
+        "count": 8
+      },
+      {
+        "blob": "1ef444752a5fe1823964b9573e03f6b7a73bfbf8",
+        "name": "M1_SPECIALTY_COURTS",
+        "count": 8
+      },
+      {
+        "blob": "9797e29905072171b5408f8a80940e4c98a4c99d",
+        "name": "M1_CLIFF_AND_FESTIVAL",
+        "count": 8
+      },
+      {
+        "blob": "550cf8c704226e49db1b97728785010742f3143b",
+        "name": "M1_NORTHERN_ARCADES",
+        "count": 4
+      },
+      {
+        "blob": "ea8aae7508e686dda5d3fb30c8118fe511d1f789",
+        "name": "M1_REGIONAL_GUILDWINGS",
+        "count": 3
+      },
+      {
+        "blob": "30c3b39a702685ce1d2b7c119a3cb1b306725747",
+        "name": "M1_REGIONAL_FORMS",
+        "count": 3
+      },
+      {
+        "blob": "371094edbde23d17eb8ed6a8690020cc85c27d55",
+        "name": "M1_HIGHLAND_GROVE_SIX",
+        "count": 6
+      },
+      {
+        "blob": "b22d4cee013217ba49d7c18b02464b03df9c6ee8",
+        "name": "M1_DIADEM_FOLIOS",
+        "count": 3
+      },
+      {
+        "blob": "4217442c793c0a6febcaa08a031415a3f5b824bc",
+        "name": "M1_ECHO_SIX",
+        "count": 6
+      }
+    ],
+    "uniquePeers": 54,
+    "errors": [],
+    "rows": 21,
+    "passes": 21,
+    "failures": [],
+    "max": 0.4693597142071998,
+    "byCandidate": [
+      {
+        "id": "r2:butcher:temperate:small:02",
+        "pairs": 1,
+        "passed": 1
+      },
+      {
+        "id": "r2:bookshop:enchanted-forest:small:03",
+        "pairs": 4,
+        "passed": 4
+      },
+      {
+        "id": "r2:butcher:mountain:small:02",
+        "pairs": 8,
+        "passed": 8
+      },
+      {
+        "id": "r2:jeweler:enchanted-forest:small:03",
+        "pairs": 8,
+        "passed": 8
+      }
+    ]
+  },
+  "rows": [
+    {
+      "candidate": "r2:butcher:temperate:small:02",
+      "historical": "r2:butcher:temperate:large:02",
+      "metrics": [
+        0.13954289652004134,
+        0.17309056514542445,
+        0.05150487494701145,
+        0.15762454789406136,
+        0.1388888888888889,
+        0.07404200043299415,
+        0.14308755760368663,
+        0.16729411764705882
+      ],
+      "max": 0.17309056514542445,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:temperate:medium:01",
+      "metrics": [
+        0.40817213649206696,
+        0.3957345971563981,
+        0.40817213649206696,
+        0.4205218153913615,
+        0.4069489685124864,
+        0.39243498817966904,
+        0.41586538461538464,
+        0.4167942269844741
+      ],
+      "max": 0.4205218153913615,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:mountain:medium:02",
+      "metrics": [
+        0.34428473648186175,
+        0.3143717584072277,
+        0.35191877473756666,
+        0.2895600787918582,
+        0.2938076416337286,
+        0.3489010989010989,
+        0.3010930771778735,
+        0.3586994119681771
+      ],
+      "max": 0.3586994119681771,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:snow:large:02",
+      "metrics": [
+        0.16005364045121084,
+        0.14899601531369638,
+        0.13638822347577467,
+        0.15713274057754348,
+        0.1535927204267336,
+        0.1355984555984556,
+        0.15386426049431148,
+        0.1544983513895431
+      ],
+      "max": 0.16005364045121084,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:bookshop:enchanted-forest:small:03",
+      "historical": "r2:bookshop:temperate:large:02",
+      "metrics": [
+        0.19347548393436179,
+        0.1888029754331017,
+        0.21581581581581583,
+        0.15467249738568306,
+        0.15808543096872615,
+        0.21740002004610604,
+        0.18451336063975035,
+        0.20043486855109705
+      ],
+      "max": 0.21740002004610604,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:temperate:small:01",
+      "metrics": [
+        0.38740694789081886,
+        0.39345794392523364,
+        0.388699161751009,
+        0.388699161751009,
+        0.3878374185541421,
+        0.3925902864259029,
+        0.388699161751009,
+        0.3895619757688723
+      ],
+      "max": 0.39345794392523364,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:snow:small:01",
+      "metrics": [
+        0.4295004433934378,
+        0.42402826855123676,
+        0.4269696075538507,
+        0.42151675485008816,
+        0.4295004433934378,
+        0.42402826855123676,
+        0.42739079102715466,
+        0.42109903026741113
+      ],
+      "max": 0.4295004433934378,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:enchanted-forest:small:01",
+      "metrics": [
+        0.4580108913728862,
+        0.438631221719457,
+        0.4534285714285714,
+        0.4361942405420666,
+        0.4584288990825688,
+        0.43903818953323903,
+        0.4534285714285714,
+        0.43659983055634
+      ],
+      "max": 0.4584288990825688,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:mountain:small:01",
+      "metrics": [
+        0.4486589000270929,
+        0.4693597142071998,
+        0.4455258177885915,
+        0.4447446636044312,
+        0.44944429384657086,
+        0.4693597142071998,
+        0.4455258177885915,
+        0.44591671173607356
+      ],
+      "max": 0.4693597142071998,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:desert:small:02",
+      "metrics": [
+        0.31013874066168623,
+        0.4097381717960496,
+        0.3836789900811542,
+        0.2892249527410208,
+        0.29411764705882354,
+        0.38399098083427285,
+        0.40554156171284633,
+        0.30902111324376197
+      ],
+      "max": 0.4097381717960496,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:enchanted-forest:small:02",
+      "metrics": [
+        0.18553741252467254,
+        0.22647113421199183,
+        0.2513257575757576,
+        0.13249914295509085,
+        0.14824469933958986,
+        0.22578849721706865,
+        0.25014191106906336,
+        0.17228530872959547
+      ],
+      "max": 0.2513257575757576,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:temperate:large:02",
+      "metrics": [
+        0.1750507826502569,
+        0.1707142857142857,
+        0.07699047201839886,
+        0.16544204787864422,
+        0.1651658767772512,
+        0.07252699312902171,
+        0.17308839317666708,
+        0.17210965435041717
+      ],
+      "max": 0.1750507826502569,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:butcher:mountain:small:02",
+      "historical": "r2:butcher:snow:small:02",
+      "metrics": [
+        0.24046692607003892,
+        0.2088578795692401,
+        0.17482311320754718,
+        0.19813589897775105,
+        0.2225801503298052,
+        0.15944137329066047,
+        0.22089460784313725,
+        0.22108166079362648
+      ],
+      "max": 0.24046692607003892,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:temperate:small:01",
+      "metrics": [
+        0.2589869281045752,
+        0.25625,
+        0.2545454545454545,
+        0.2638053581191908,
+        0.2545454545454545,
+        0.25590872045639773,
+        0.25659146507203046,
+        0.25590872045639773
+      ],
+      "max": 0.2638053581191908,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:enchanted-forest:small:01",
+      "metrics": [
+        0.3241935483870968,
+        0.29802371541501976,
+        0.31852248394004284,
+        0.29836584080126516,
+        0.31852248394004284,
+        0.29768177028451,
+        0.3263327948303716,
+        0.29802371541501976
+      ],
+      "max": 0.3263327948303716,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:desert:small:01",
+      "metrics": [
+        0.33903208837453974,
+        0.3365712785508007,
+        0.34185556141275697,
+        0.337624802942722,
+        0.33481908757210277,
+        0.33727344365642237,
+        0.3496818663838812,
+        0.33692226890756305
+      ],
+      "max": 0.3496818663838812,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:mountain:small:01",
+      "metrics": [
+        0.38145338879373625,
+        0.4115,
+        0.38179148311306904,
+        0.3831455169034787,
+        0.3858615611192931,
+        0.3961424332344214,
+        0.380440097799511,
+        0.38518155053974484
+      ],
+      "max": 0.4115,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:snow:small:02",
+      "metrics": [
+        0.27019187862561356,
+        0.3764506769825919,
+        0.4154649428145201,
+        0.35612196283944736,
+        0.2851015801354402,
+        0.3313844714686623,
+        0.36424634555475677,
+        0.3784503631961259
+      ],
+      "max": 0.4154649428145201,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:mountain:large:02",
+      "metrics": [
+        0.1131157510642611,
+        0.11719226856561546,
+        0.11120105231205099,
+        0.11844383338425502,
+        0.11277738372682136,
+        0.11719226856561546,
+        0.11120105231205099,
+        0.11844383338425502
+      ],
+      "max": 0.11844383338425502,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:snow:medium:02",
+      "metrics": [
+        0.24204392649036308,
+        0.1911448631609113,
+        0.23503194176199674,
+        0.2453932584269663,
+        0.24782347643350344,
+        0.18587731811697575,
+        0.23319982198486872,
+        0.262798116360322
+      ],
+      "max": 0.262798116360322,
+      "exactDistinct": true,
+      "pass": true
+    },
+    {
+      "candidate": "r2:jeweler:enchanted-forest:small:03",
+      "historical": "r2:jeweler:desert:medium:02",
+      "metrics": [
+        0.20300429184549357,
+        0.2081896551724138,
+        0.17723645527089457,
+        0.213770207852194,
+        0.1941209883555808,
+        0.19344308827703663,
+        0.20697574278742645,
+        0.21429602888086643
+      ],
+      "max": 0.21429602888086643,
+      "exactDistinct": true,
+      "pass": true
+    }
+  ]
+}
