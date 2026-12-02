@@ -1,5 +1,6 @@
 import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
-import {createVeilreachDistanceRenderer,VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
+import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
+import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
@@ -511,7 +512,7 @@ function start(nonblockStage=null){
   // Cave-only outer-ring opaque meshes, never scheduled in normal save profiles.
   // Keep accepted M5/legacy module graph free of cave-only imports.
   const caveFarGpu=createCaveFarWallGpu(gl);
-  const veilreachDistance=createVeilreachDistanceRenderer(gl);
+  const veilreachDistance=createVeilreachMountedRenderer(gl);
   const name=chunkKey;
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
@@ -1711,7 +1712,8 @@ function start(nonblockStage=null){
       // near and far rock meshes. Surface entrances keep their outdoor sky.
       const caveShade=combinedWorld()?Math.max(0,Math.min(1,(-player.feet-10)/10)):0;
       // Submit bounded visual uploads before this frame's terrain draws.
-      veilreachDistance.prepare({world:world.base,player,caveShade});
+      const veilreachCamera={eye:eye(),forward:facing(),right:[-Math.cos(player.yaw),0,Math.sin(player.yaw)],up:[-Math.sin(player.pitch)*Math.sin(player.yaw),Math.cos(player.pitch),-Math.sin(player.pitch)*Math.cos(player.yaw)],aspect:w/h,tan:Math.tan(72*Math.PI/360)};
+      veilreachDistance.prepare({world:world.base,player,chunks,caveShade,camera:veilreachCamera});
       const caveFog=[.053,.068,.088];
       const fadeCave=(color,target=caveFog)=>caveShade===0?color:
         color.map((value,i)=>value+(target[i]-value)*caveShade);
@@ -1894,7 +1896,8 @@ function start(nonblockStage=null){
       // Original source-composed far-rock opaque pass: same terrain shader,
       // depth buffer and fog, before the existing transparent-water draw.
       canvas.dataset.veilreachDistanceVertices=String(veilreachDistance.draw({
-        world:world.base,player,chunks,caveShade,atPos,atColor,atUv,atMat
+        world:world.base,player,chunks,caveShade,atPos,atColor,atUv,atMat,program,camera:veilreachCamera,
+        appearance:{skyLight:fadeCave(lunar.moonlight>0?skyLight:atmosphere.light,[.76,.81,.91]),fog,artQuality:renderPreset==='economy'?0:1,fastReject:true}
       }));
       canvas.dataset.c6FarDrawn=String(caveFarGpu?.draw({atPos,atColor,atUv,atMat})??0);
       // Pack 5 uses the EXISTING game terrain program and fog, exactly one

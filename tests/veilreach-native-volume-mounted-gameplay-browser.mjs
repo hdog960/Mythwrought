@@ -1,0 +1,145 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+import {chromium} from 'playwright';
+import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
+import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
+import {GAME_RELEASE} from '../src/app-update.mjs';
+
+const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
+const out=process.env.VEILREACH_EVIDENCE??'artifacts/mounted-gameplay';
+const editReturn=process.env.VEILREACH_EDIT_RETURN==='1';
+const editStance=process.env.VEILREACH_EDIT_STANCE==='1';
+assert.ok(!editStance||editReturn);
+const seed=180;
+const oldKey='mythwrought-v002-world-179';
+const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
+const terrain=createSkylands(seed,VEILREACH_SOURCE_V2),crown=terrain.region(0,0)[0];
+const top=terrain.topAt(crown.x,crown.z);
+const viewport={width:640,height:300};
+const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
+  '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+await mkdir(out,{recursive:true});
+const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:1,serviceWorkers:'block',
+  ...(editReturn?{recordVideo:{dir:out,size:viewport}}:{})});
+const page=await context.newPage();
+page.setDefaultTimeout(20000);
+const report={revision:process.env.VEILREACH_SOURCE??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+  seed,crown,viewport,editReturn,editStance,checks:{},errors:[]};
+const accept=(name,value)=>{report.checks[name]=value;console.log(name,JSON.stringify(value));};
+const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:80});
+const flight=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
+const snapshot=()=>page.evaluate(()=>window.__mythwroughtTest.snapshot());
+const stats=()=>page.locator('#scene').evaluate(({dataset:d})=>({
+  chunks:Number(d.loadedChunks),distanceVertices:Number(d.veilreachDistanceVertices),
+  upperVertices:Number(d.upperMeshVertices),upperBytes:Number(d.upperGpuBytes),
+  upperOwners:Number(d.upperGpuOwners),daylight:Number(d.skyDaylight),
+  ambient:d.skyAmbient,moons:Number(d.skyMoonCount)
+}));
+const aim=(x,y,z)=>page.evaluate(args=>window.__mythwroughtTest.aimAt(...args),[x,y,z]);
+const shot=name=>page.screenshot({path:join(out,name)});
+const start=()=>wait(()=>Boolean(window.__mythwroughtTest)&&
+  Number(document.querySelector('#scene').dataset.loadedChunks)>15);
+const openMenu=()=>page.locator('#menu').click();
+const closeMenu=()=>page.locator('#closeHelp').click();
+const hold=async(key,condition,arg)=>{
+  await page.keyboard.down(key);
+  try{await wait(condition,arg);}finally{await page.keyboard.up(key);}
+};
+page.on('pageerror',e=>{console.error(e);report.errors.push(e.message);});
+page.on('dialog',d=>d.accept());
+try{
+  await page.addInitScript(({key,save,seed})=>{
+    if(localStorage.getItem(key)===null)localStorage.setItem(key,save);
+    // Supply a repeatable random seed to the actual NEW WORLD pathway.
+    const get=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=array=>{
+      if(array instanceof Int32Array&&array.length===1){array[0]=seed;return array;}
+      return get(array);
+    };
+  },{key:oldKey,save:oldSave,seed});
+  await page.goto(new URL('?production-ui=1',origin).href,{waitUntil:'domcontentloaded'});
+  await start();
+  await openMenu();
+  await page.locator('#skySetDay').click();
+  await closeMenu();
+  await wait(()=>Number(document.querySelector('#scene').dataset.skyDaylight)===1);
+  const legacy=await stats();
+  assert.equal(legacy.distanceVertices,0);
+  await openMenu();
+  await page.locator('#newWorld').click();
+  await wait(g=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===g,VEILREACH_GENERATOR);
+  await start();
+  const oldAfterAdmission=await page.evaluate(key=>localStorage.getItem(key),oldKey);
+  assert.equal(oldAfterAdmission,oldSave);
+  accept('normalNewWorld',{profile:await page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile()),
+    historicalSaveUnchanged:true});
+  await openMenu();
+  await page.locator('#skySetDay').click();
+  await closeMenu();
+  await page.locator('#g2bFlightEnable').check();
+  await aim(crown.x,crown.y-15,crown.z);
+  await wait(()=>Number(document.querySelector('#scene').dataset.veilreachDistanceVertices)>0&&
+    Number(document.querySelector('#scene').dataset.skyDaylight)===1&&
+    window.__mythwroughtTest.flightInfo().resident);
+  const ground=await stats();
+  assert.equal(ground.daylight,legacy.daylight);
+  assert.equal(ground.ambient,legacy.ambient);
+  assert.equal(ground.moons,3);
+  assert.equal(ground.upperBytes,0);
+  accept('ground',ground);
+  await shot('01-distant.png');
+
+  const cdp=await context.newCDPSession(page);
+  const doubleTap=async()=>{
+    const b=await page.locator('#jump').boundingBox(),t=Date.now()/1000;
+    for(let i=0;i<2;i++){
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',
+        touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2,id:i+1}],timestamp:t+i*.3});
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[],timestamp:t+i*.3+.075});
+    }
+  };
+  const flyTo=async(x,z,y)=>{
+    const start=(await flight()).position;
+    const target={x:x+.5,z:z+.5};
+    await aim(x,y,z);
+    await hold('w',({start,target})=>{
+      const p=window.__mythwroughtTest.flightInfo().position;
+      const dx=p.x-target.x,dz=p.z-target.z;
+      return Math.hypot(dx,dz)<.72||dx*(target.x-start.x)+dz*(target.z-start.z)>=0;
+    },{start,target});
+    const p=(await flight()).position;
+    assert.ok(Math.hypot(p.x-target.x,p.z-target.z)<3,'flight passed the target at an unexpected offset');
+  };
+  const mounted=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMounted??'null'));
+  const waitMount=()=>wait(()=>{const s=JSON.parse(document.querySelector('#scene').dataset.veilreachMounted??'null');return s?.mode==='native-v2'&&s.drawable&&s.publications>0;},undefined,240000);
+  await waitMount();
+  accept('mountedGround',await mounted());
+  await doubleTap();await wait(()=>window.__mythwroughtTest.flightInfo().active);await page.locator('#scene').focus();
+  // Actual continuous controls, same accepted underside route. Measure
+  // RAF intervals separately from bounded prepare/draw CPU time.
+  await page.evaluate(()=>{const samples=[];window.__veilreachFlightSamples=samples;let last=performance.now();
+    function sample(now){if(samples.length>=3600)return;const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null');
+      if(s)samples.push({dt:now-last,prepare:s.prepareMs,draw:s.drawMs,drawable:s.drawable,owners:s.owners,volumes:s.volumes,visibleVolumes:s.visibleVolumes,masked:s.maskedCount,bytes:s.allocatedBytes,upperOwners:Number(d.upperGpuOwners),upperBytes:Number(d.upperGpuBytes),chunks:Number(d.loadedChunks),error:s.lastError});last=now;requestAnimationFrame(sample);}
+    requestAnimationFrame(sample);
+  });
+  const undersideHeight=49;
+  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,undersideHeight);
+  await flyTo(42,28,undersideHeight);await aim(crown.x,103,crown.z);
+  await wait(()=>Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
+  accept('underside',{position:(await flight()).position,...await stats(),mount:await mounted()});await shot('02-mounted-underside.png');
+  await flyTo(0,0,undersideHeight);
+  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
+  await flyTo(crown.x,crown.z,top);await aim(crown.x+4,top-4,crown.z+3);
+  await waitMount();
+  const close={position:(await flight()).position,...await stats(),mount:await mounted()};
+  accept('close',close);await shot('03-mounted-close.png');
+  const samples=await page.evaluate(()=>window.__veilreachFlightSamples.slice());
+  const summary=key=>{const v=samples.map(s=>s[key]).filter(Number.isFinite).sort((a,b)=>a-b);return {count:v.length,p95:v[Math.ceil(v.length*.95)-1],p99:v[Math.ceil(v.length*.99)-1],max:v.at(-1)};};
+  accept('performance',{raf:summary('dt'),prepare:summary('prepare'),draw:summary('draw'),drawable:samples.filter(s=>s.drawable).length,frames:samples.length,physicalMasks:samples.filter(s=>s.masked>0).length});
+  await writeFile(join(out,'flight-samples.json'),JSON.stringify(samples));
+  assert.ok(samples.length>0);assert.ok(samples.every(s=>s.bytes<=884736&&s.upperOwners<=8&&s.upperBytes<=7077888&&s.chunks<=25));assert.ok(samples.some(s=>s.masked>0));assert.ok(samples.some(s=>s.volumes>0));assert.ok(samples.every(s=>!s.error));
+  assert.equal(close.mount.mode,'native-v2');assert.ok(close.mount.drawable);assert.equal(close.mount.allocatedBytes,883440);assert.ok(close.mount.peakCpu<=2097152);
+  assert.deepEqual(report.errors,[]);report.pass=true;
+}finally{await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();}
