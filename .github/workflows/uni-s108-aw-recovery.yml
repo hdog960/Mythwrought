@@ -1,4 +1,4 @@
-name: UNI isolated AW clip residual qualification
+name: UNI isolated AW browser runtime qualification
 on:
   push:
     branches: [dev/age-of-unification-20261129]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  clip-gpu:
+  runtime-gpu:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -27,5 +27,5 @@ jobs:
       - run: |
           git rev-parse HEAD
           test "$(git -C aw-source rev-parse HEAD)" = "8540637a96455919916bc54a32531982a2790ffb"
-          node tests/age-of-unification-s109-clip.mjs
+          node tests/age-of-unification-s110-runtime.mjs
 
