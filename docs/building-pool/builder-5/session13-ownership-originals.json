@@ -1,0 +1,422 @@
+{
+  "session": 13,
+  "base": "eeb798098fa7bda75df0a3d8f58b14aa438a7386",
+  "priorLedger": "619a2b2114b1a7e754b181c1ff55734d9221ee42",
+  "reservation": 7333110579,
+  "scope": "Seven successor compare deltas; two new other-owner modules non-domestic; 740 visible assignment comments no matching claims; main, retained B/C, Master, staged inn unchanged. Additional protected/staged lanes use exact source tuples only.",
+  "snapshotHeads": {
+    "builder1": "16f9973f2ef611c495bcabb92fb70b9e3dedc2a5",
+    "builder2": "7451ac1fd78dfa0a966938df984524ef161c0cda",
+    "builder3": "765582f69984ef33e9d1b8342637daf1f4184664",
+    "builder4": "58ee7359ef0c9a61744daecacbfd33b026fb88bb",
+    "builder6": "c8ad767d0586a6e5e40e8699439316c8c925bc3b",
+    "builder7": "93036225e37618249f798e826c088fbe93430da5",
+    "builder8": "3f5e0b748981355f655b1c5dbffdc7eb581813fa",
+    "retainedB": "ca3ced0e535413627f3d3e3cfbe543f5b73d8b43",
+    "retainedC": "857f9c8cf39ac6159da79af26e0cbdfc158042d8",
+    "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "PR384": "f0fc5cbae665ea7262bc3d4eae74f43e02a55fe2",
+    "main": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"
+  },
+  "otherOwnerNewSourceBlobs": [
+    "0118f827cdf4781d0bd63c75343fc93cbf2426c4",
+    "ad694698fa47b408621319418c5afe5f94b1ece4"
+  ],
+  "updates": [
+    {
+      "canonicalId": "r1:house:snow:large:011",
+      "rank": 42,
+      "classification": "provisional-new-original",
+      "title": "Rimecedar Shieldwing Residence",
+      "source": {
+        "path": "src/building-pool/builder-5/session13-new-houses.mjs",
+        "blob": "adde6f5023985aa2ffc7eea864a11d080ebba687",
+        "ref": "f640431d5f98842e81f525a87f59660dbf96e05a"
+      },
+      "reservation": 7333110579
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:large:014",
+      "rank": 58,
+      "classification": "provisional-new-original",
+      "title": "Elderwren Crooked Canopy Court",
+      "source": {
+        "path": "src/building-pool/builder-5/session13-new-houses.mjs",
+        "blob": "adde6f5023985aa2ffc7eea864a11d080ebba687",
+        "ref": "f640431d5f98842e81f525a87f59660dbf96e05a"
+      },
+      "reservation": 7333110579
+    }
+  ],
+  "unresolved": [
+    {
+      "canonicalId": "r1:house:temperate:large:001",
+      "rank": 10,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:temperate:large:017",
+      "rank": 14,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:desert:large:016",
+      "rank": 28,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:snow:large:019",
+      "rank": 44,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:house:mountain:large:001",
+      "rank": 70,
+      "classification": "unreconciled—not certified vacant"
+    },
+    {
+      "canonicalId": "r1:inn:snow:large:003",
+      "rank": 86,
+      "classification": "unreconciled—not certified vacant"
+    }
+  ],
+  "counts": {
+    "unreconciled": 89,
+    "protected-catalog-authored-identity": 22,
+    "provisional-new-original": 20,
+    "staged-historical-source": 12,
+    "retained-C-original-source": 14,
+    "provisional-same-ID-bearing-successor": 1,
+    "master-published-original": 20,
+    "protected-2b-historical-source": 27,
+    "retained-C-2b-original-source": 21,
+    "protected-historical-temple-reservation": 4,
+    "protected-3b-authored-source": 28,
+    "protected-master-S58-reservation": 1,
+    "retained-C-3b-original-source": 1,
+    "historical-1a-authored-source-record": 30,
+    "occupied-published-1a-source": 7,
+    "protected-4b-historical-source": 18,
+    "protected-4a-historical-source": 19,
+    "staged-4b-historical-source": 1,
+    "protected-3a-historical-source": 43,
+    "protected-1b-historical-source": 6
+  },
+  "classified": 295,
+  "lane": {
+    "total": 57,
+    "classified": 51,
+    "unresolved": 6
+  },
+  "lanes": {
+    "1A": [
+      51,
+      57
+    ],
+    "1B": [
+      6,
+      54
+    ],
+    "2A": [
+      54,
+      54
+    ],
+    "2B": [
+      53,
+      53
+    ],
+    "3A": [
+      43,
+      43
+    ],
+    "3B": [
+      46,
+      46
+    ],
+    "4A": [
+      19,
+      41
+    ],
+    "4B": [
+      23,
+      36
+    ]
+  },
+  "additionalRecords": [
+    {
+      "path": "docs/building-pool/builder-5/session13-4a-protected-first.json",
+      "blob": "2fed41cac6690e572da548b80742adff0e029b35",
+      "newClassified": 9,
+      "counts": {
+        "classified4A": 9,
+        "unresolved4A": 32
+      }
+    },
+    {
+      "path": "docs/building-pool/builder-5/session13-4a-protected-second.json",
+      "blob": "1203fce5a0116f6e4c56c80ce3ee38cbd6c71365",
+      "newClassified": 10,
+      "counts": {
+        "classified4A": 19,
+        "unresolved4A": 22
+      }
+    },
+    {
+      "path": "docs/building-pool/builder-5/session13-4b-staged-reconciliation.json",
+      "blob": "65a1c91944e796d832dc4b88380b9bbbed27ebee",
+      "newClassified": 1,
+      "counts": {
+        "classified4B": 23,
+        "unresolved4B": 13
+      }
+    },
+    {
+      "path": "docs/building-pool/builder-5/session13-3a-protected-reconciliation.json",
+      "blob": "3f8a373f82b00ad6219b31e355647b61af1587db",
+      "newClassified": 33,
+      "counts": {
+        "classified3A": 33,
+        "unresolved3A": 10
+      }
+    },
+    {
+      "path": "docs/building-pool/builder-5/session13-3a-m1-reconciliation.json",
+      "blob": "6a79cbebca3b1d0c729ff80b12c8feaf0a29443e",
+      "newClassified": 10,
+      "counts": {
+        "classified3A": 43,
+        "unresolved3A": 0
+      }
+    },
+    {
+      "path": "docs/building-pool/builder-5/session13-1b-regional-reconciliation.json",
+      "blob": "d1604747d8e783d8e6356150773684d1b688011f",
+      "newClassified": 6,
+      "counts": {
+        "classified1B": 6,
+        "unresolved1B": 48
+      }
+    }
+  ],
+  "originals": [
+    {
+      "id": "r1:house:snow:large:011",
+      "title": "Rimecedar Shieldwing Residence",
+      "placements": 13610,
+      "walk": 2013,
+      "rooms": 7,
+      "portals": 9,
+      "roof": 2532,
+      "voidColumns": 692,
+      "schema": true
+    },
+    {
+      "id": "r1:house:enchanted-forest:large:014",
+      "title": "Elderwren Crooked Canopy Court",
+      "placements": 15206,
+      "walk": 2168,
+      "rooms": 8,
+      "portals": 11,
+      "roof": 2814,
+      "voidColumns": 752,
+      "schema": true
+    }
+  ],
+  "cumulativeOriginals": 20,
+  "cumulativePlacements": 174267,
+  "sourceBlob": "adde6f5023985aa2ffc7eea864a11d080ebba687",
+  "compilerBlob": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+  "schemaBlob": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+  "execution": "Exact protected compiler/schema and strict 1A predicate in transformed V8",
+  "siblingQualification": {
+    "thresholds": {
+      "partition": 0.88,
+      "silhouette": 0.975
+    },
+    "predicateTestBlob": "567d41ba31fd006477a1bd1838e6834204467f0f",
+    "pairs": [
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.07228915662650602,
+        "silhouette": 0.8705357142857143,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.17391304347826086,
+        "silhouette": 0.5778688524590164,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.08974358974358974,
+        "silhouette": 0.875,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.3880597014925373,
+        "silhouette": 0.7324561403508771,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.15584415584415584,
+        "silhouette": 0.7232142857142857,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.18666666666666668,
+        "silhouette": 0.813953488372093,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.10975609756097561,
+        "silhouette": 0.813953488372093,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.12222222222222222,
+        "silhouette": 0.7023255813953488,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:snow:medium:016",
+        "partition": 0.15384615384615385,
+        "silhouette": 0.6517857142857143,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:enchanted-forest:medium:019",
+        "partition": 0.4696969696969697,
+        "silhouette": 0.53125,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:desert:medium:017",
+        "partition": 0.22784810126582278,
+        "silhouette": 0.7056277056277056,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:snow:large:011",
+        "b": "r1:house:mountain:medium:014",
+        "partition": 0.323943661971831,
+        "silhouette": 0.5942622950819673,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:snow:small:017",
+        "partition": 0.18421052631578946,
+        "silhouette": 0.6640625,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:mountain:small:019",
+        "partition": 0.22388059701492538,
+        "silhouette": 0.7117903930131004,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:desert:small:014",
+        "partition": 0.04878048780487805,
+        "silhouette": 0.609375,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:temperate:medium:014",
+        "partition": 0.20512820512820512,
+        "silhouette": 0.675,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:temperate:small:011",
+        "partition": 0.18421052631578946,
+        "silhouette": 0.6172839506172839,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:enchanted-forest:small:016",
+        "partition": 0.16883116883116883,
+        "silhouette": 0.6270491803278688,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:mountain:small:011",
+        "partition": 0.16455696202531644,
+        "silhouette": 0.6072874493927125,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:desert:medium:001",
+        "partition": 0.2,
+        "silhouette": 0.5672268907563025,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:snow:medium:016",
+        "partition": 0.3582089552238806,
+        "silhouette": 0.5840336134453782,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:enchanted-forest:medium:019",
+        "partition": 0.2894736842105263,
+        "silhouette": 0.9090909090909091,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:desert:medium:017",
+        "partition": 0.07692307692307693,
+        "silhouette": 0.7063829787234043,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:mountain:medium:014",
+        "partition": 0.26666666666666666,
+        "silhouette": 0.65,
+        "exactD4Duplicate": false
+      },
+      {
+        "a": "r1:house:enchanted-forest:large:014",
+        "b": "r1:house:snow:large:011",
+        "partition": 0.25,
+        "silhouette": 0.58203125,
+        "exactD4Duplicate": false
+      }
+    ],
+    "failures": []
+  },
+  "limitations": [
+    "Six unresolved 1A not certified vacant",
+    "New originals source-only; actual physical and historical qualification pending",
+    "Additional lanes occupancy only, not effective geometry qualification",
+    "Unpublished work unverifiable"
+  ]
+}
