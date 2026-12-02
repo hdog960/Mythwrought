@@ -1,0 +1,2 @@
+# S101 guard mesh and selection
+Intake bf6bc3b155cc25e4260e5a898c8cb08800c8e6e2, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Reconstruct exact S100 guard union. Coordinate-compressed exterior mesh, immutable collision boxes, selection face ray against independent triangle intersection, winding/edge incidence and bounded caps. New piecewise-linear jump and step paths report bypasses (not original physics or physical player movement). No global registration, original placement, edits or load qualification. Pending execution.
