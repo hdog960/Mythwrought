@@ -991,11 +991,16 @@
       "canonicalId": "r1:farm-barn:enchanted-forest:small:004",
       "title": "Ferncrown Zigzag Harvest Barn",
       "status": "provisional",
-      "openWork": "S11 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "openWork": "S11 original schema/allocation, S12 static physical pass; protected/staged histories and acceptance pending",
       "originalSource": {
         "ref": "f8662295a5d51478c22316575fa226d615af872b",
         "path": "src/building-pool/builder-6/session11-husbandry.mjs",
         "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+      },
+      "physicalEvidence": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-husbandry-physical.json",
+        "blob": "3cc79874097464b0b098774640d0a1c35ff0bd34"
       }
     },
     {
@@ -1288,10 +1293,15 @@
       "biome": "mountain",
       "size": "medium",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:greenhouse:mountain:medium:002",
+      "title": "Cairnleaf Switchback Glasshouse",
+      "status": "provisional",
+      "openWork": "S12 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "originalSource": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+        "blob": "89dd2b70481c3269a8a865bd7a8db94c43cfe452"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1565,11 +1575,16 @@
       "canonicalId": "r1:stable:desert:small:002",
       "title": "Dunebridle Bent Shelter Stable",
       "status": "provisional",
-      "openWork": "S11 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "openWork": "S11 original schema/allocation, S12 static physical pass; protected/staged histories and acceptance pending",
       "originalSource": {
         "ref": "f8662295a5d51478c22316575fa226d615af872b",
         "path": "src/building-pool/builder-6/session11-husbandry.mjs",
         "blob": "7a56c925fb22133d4b54e970780fbead173f0bc9"
+      },
+      "physicalEvidence": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-husbandry-physical.json",
+        "blob": "3cc79874097464b0b098774640d0a1c35ff0bd34"
       }
     },
     {
@@ -1650,10 +1665,15 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:stable:enchanted-forest:large:002",
+      "title": "Rootrein Staggered Paddock Hall",
+      "status": "provisional",
+      "openWork": "S12 reserved source and frozen schema/allocation pass; physical and historical qualification pending",
+      "originalSource": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "src/building-pool/builder-6/session12-husbandry.mjs",
+        "blob": "89dd2b70481c3269a8a865bd7a8db94c43cfe452"
+      }
     },
     {
       "lane": "roadmap-1b",
@@ -1738,7 +1758,23 @@
         "blob": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
         "bearingEvidence": "6a6040e1423a6e8b261e14c367d38ea822040f96",
         "schemaHistoryEvidence": "1f5d1bce3d3e3e7dca0af1cdfb950ec153cd7111",
-        "status": "static-bearing-zero-residual-protected-schema-scoped-history-pass-not-promoted"
+        "status": "static-bearing-zero-residual-protected-schema-scoped-history-pass-not-promoted",
+        "additionalHistory": {
+          "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+          "path": "docs/building-pool/builder-6/session12-commercial-five-court.json",
+          "blob": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+          "version": "S11 repaired bearing",
+          "cells": 20509,
+          "pairs": 6
+        }
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-commercial-five-court.json",
+        "blob": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+        "version": "original",
+        "cells": 20341,
+        "pairs": 6
       }
     },
     {
@@ -1830,7 +1866,23 @@
         "blob": "c4b77ec6436110ab203832c07be61c33be0d3ff6",
         "bearingEvidence": "6a6040e1423a6e8b261e14c367d38ea822040f96",
         "schemaHistoryEvidence": "1f5d1bce3d3e3e7dca0af1cdfb950ec153cd7111",
-        "status": "static-bearing-zero-residual-protected-schema-scoped-history-pass-not-promoted"
+        "status": "static-bearing-zero-residual-protected-schema-scoped-history-pass-not-promoted",
+        "additionalHistory": {
+          "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+          "path": "docs/building-pool/builder-6/session12-commercial-five-court.json",
+          "blob": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+          "version": "S11 repaired bearing",
+          "cells": 25140,
+          "pairs": 6
+        }
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-commercial-five-court.json",
+        "blob": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+        "version": "original",
+        "cells": 24832,
+        "pairs": 6
       }
     },
     {
@@ -2376,6 +2428,14 @@
           "docs/building-pool/builder-6/session06-frozen-protected36a.json"
         ],
         "detailedPairRetentionPending": true
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-frozen-frostden-skyline.json",
+        "blob": "d2c667ab2a4458ffea279abc1145dfde3b51569b",
+        "version": "frozen/composed exact target",
+        "cells": 18550,
+        "pairs": 6
       }
     },
     {
@@ -2459,6 +2519,14 @@
         "path": "src/building-pool/builder-6/session05-bearing-final.mjs",
         "version": "S05 final bearing",
         "cells": 21450
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-commercial-five-court.json",
+        "blob": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+        "version": "S05 final bearing",
+        "cells": 21450,
+        "pairs": 6
       }
     },
     {
@@ -2576,6 +2644,14 @@
           "docs/building-pool/builder-6/session06-frostden-protected18.json"
         ],
         "detailedPairRetentionPending": true
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-frozen-frostden-skyline.json",
+        "blob": "d2c667ab2a4458ffea279abc1145dfde3b51569b",
+        "version": "frozen/composed exact target",
+        "cells": 8906,
+        "pairs": 6
       }
     },
     {
@@ -2632,6 +2708,14 @@
         "path": "src/building-pool/builder-6/session05-bearing-final.mjs",
         "version": "S05 final bearing",
         "cells": 17293
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-commercial-five-court.json",
+        "blob": "ad1622324bbfbf0b4342504fa6256aceaf611fcd",
+        "version": "S05 final bearing",
+        "cells": 17293,
+        "pairs": 6
       }
     },
     {
@@ -2702,6 +2786,14 @@
           "docs/building-pool/builder-6/session06-frozen-protected36a.json"
         ],
         "detailedPairRetentionPending": true
+      },
+      "additionalHistory": {
+        "ref": "05f12c89180a64aecdf74454133d1805fcb984b8",
+        "path": "docs/building-pool/builder-6/session12-frozen-frostden-skyline.json",
+        "blob": "d2c667ab2a4458ffea279abc1145dfde3b51569b",
+        "version": "frozen/composed exact target",
+        "cells": 11339,
+        "pairs": 6
       }
     },
     {
@@ -6356,11 +6448,11 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "44f6fc6bbd01a36dcb51a4fd5c45905a1a15b4dd",
+  "lastReconciled": "05f12c89180a64aecdf74454133d1805fcb984b8",
   "statusCounts": {
     "protected-historical": 217,
-    "unreconciled": 74,
-    "provisional": 86,
+    "unreconciled": 72,
+    "provisional": 88,
     "protected-reservation": 7
   }
 }
