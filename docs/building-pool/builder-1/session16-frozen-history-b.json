@@ -1,0 +1,151 @@
+{
+  "session": 16,
+  "base": "7d765d17d43c98b961e99de4c214784747e5d509",
+  "ref": "6ab800a9cc16f31fdc5655f119979390992effcf",
+  "rows": [
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:mountain:large:002",
+      "path": "src/building-pool/roadmap-1b/m2l-regional-source.mjs",
+      "peerCells": 5408,
+      "floor": 0.365564,
+      "volume": 0.113641,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:mountain:large:002",
+      "path": "src/building-pool/roadmap-1b/m2l-regional-source.mjs",
+      "peerCells": 5408,
+      "floor": 0.365816,
+      "volume": 0.11258,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:enchanted-forest:large:002",
+      "path": "src/building-pool/roadmap-1b/m2m-regional-source.mjs",
+      "peerCells": 5618,
+      "floor": 0.390647,
+      "volume": 0.12361,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:enchanted-forest:large:002",
+      "path": "src/building-pool/roadmap-1b/m2m-regional-source.mjs",
+      "peerCells": 5618,
+      "floor": 0.395502,
+      "volume": 0.1218,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:desert:medium:002",
+      "path": "src/building-pool/roadmap-1b/m2n-regional-source.mjs",
+      "peerCells": 4880,
+      "floor": 0.349515,
+      "volume": 0.107638,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:desert:medium:002",
+      "path": "src/building-pool/roadmap-1b/m2n-regional-source.mjs",
+      "peerCells": 4880,
+      "floor": 0.377866,
+      "volume": 0.11499,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:snow:large:002",
+      "path": "src/building-pool/roadmap-1b/m2o-regional-source.mjs",
+      "peerCells": 6703,
+      "floor": 0.482014,
+      "volume": 0.129913,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:snow:large:002",
+      "path": "src/building-pool/roadmap-1b/m2o-regional-source.mjs",
+      "peerCells": 6703,
+      "floor": 0.493411,
+      "volume": 0.152306,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:temperate:large:002",
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "peerCells": 7210,
+      "floor": 0.463389,
+      "volume": 0.127835,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:temperate:large:002",
+      "path": "src/building-pool/roadmap-1b/m2p-regional-source.mjs",
+      "peerCells": 7210,
+      "floor": 0.455556,
+      "volume": 0.142698,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:enchanted-forest:small:002",
+      "path": "src/building-pool/roadmap-1b/m2q-regional-source.mjs",
+      "peerCells": 4822,
+      "floor": 0.306122,
+      "volume": 0.104665,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:enchanted-forest:small:002",
+      "path": "src/building-pool/roadmap-1b/m2q-regional-source.mjs",
+      "peerCells": 4822,
+      "floor": 0.312624,
+      "volume": 0.102572,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:temperate:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:enchanted-forest:small:003",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "peerCells": 5548,
+      "floor": 0.307106,
+      "volume": 0.117107,
+      "passed": true
+    },
+    {
+      "target": "r1:lighthouse:mountain:large:003",
+      "targetVersion": "S15-backing",
+      "historical": "r1:lighthouse:enchanted-forest:small:003",
+      "path": "src/building-pool/roadmap-1b/m2r-regional-source.mjs",
+      "peerCells": 5548,
+      "floor": 0.353941,
+      "volume": 0.12313,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "threshold": 0.85,
+  "precision": "Metrics rounded to six decimal places from executed producer comparisons; pass determined before rounding.",
+  "scope": "Actual S15 backing successors versus frozen cohort B; normalized D4 floor and volume. Execution completed before connector call limit interrupted publication; persisted observed results separately."
+}
