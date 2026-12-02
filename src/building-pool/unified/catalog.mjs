@@ -25,12 +25,14 @@ const SOURCE_RECORDS = [
   'authored-cragwick.json',
   'authored-duneclasp.json',
   'authored-fenwillow.json',
+  'authored-frostbloom.json',
   'authored-ochreshade.json',
   'authored-redwash.json',
   'authored-reedglass.json',
   'authored-rimebank.json',
   'authored-siltarch.json',
   'authored-sunreed.json',
+  'authored-sunshale.json',
 ];
 const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];
 

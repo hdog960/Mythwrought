@@ -5,6 +5,7 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 import { hearthsDoorBoxes } from '../../src/building-pool/builder-b-hearths/session08-door-successors.mjs';
 import { validateBlueprint } from '../../src/building-pool/roadmap-2b/schema.mjs';
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse } from '../../src/building-pool/unified/trade-culture-originals.mjs';
+import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
 import { traceTradeNavigation } from './trace-trade-navigation.mjs';
 
@@ -59,7 +60,7 @@ function audit(blueprint) {
     }
   }
   const deck = blueprint.voxels.filter(cell => cell.kind === 'roof' && cell.y === 6);
-  const covers = blueprint.voxels.filter(cell => cell.material === 'pack3:023');
+  const covers = blueprint.voxels.filter(cell => cell.material === 'pack3:023' || cell.role === 'deck-backed timber cover');
   const deckCells = new Set(deck.map(({ x, z }) => key(x, z)));
   assert.equal(covers.length, deck.length);
   for (const { x, y, z } of covers) {
@@ -140,6 +141,12 @@ function audit(blueprint) {
     for (const tread of expectedTreads) assert.ok(get(x, y, z).shape.collisionBoxes.some(box => sameBox(box, tread)));
   }
   const { verifiedStairs, reachedPositions, routeEdgesTested, clearRouteEdges } = traceTradeNavigation(blueprint, clear);
+  if (blueprint.openCourtyard) {
+    const [x0, z0, x1, z1] = blueprint.openCourtyard;
+    const isInCourt = ({ x, z }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+    assert.ok(!blueprint.voxels.some(cell => cell.kind === 'roof' && isInCourt(cell)));
+    assert.equal(blueprint.voxels.filter(cell => cell.material === 'pack4:035' && isInCourt(cell)).length, 5);
+  }
   return {
     canonicalId: blueprint.id, version: digest(blueprint), cells: occupied.size, rooms: blueprint.rooms.length,
     collisionBoxes, selectionBoxes, visibleBoxes, mountedFixtures, coverContacts: covers.length,
@@ -148,12 +155,15 @@ function audit(blueprint) {
   };
 }
 
-const rows = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()].map(audit);
+const temples = process.argv.includes('--temples');
+const rows = (temples ? [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()]
+  : [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()]).map(audit);
 const report = {
   scope: 'Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.',
   rows,
 };
-const target = new URL('../../docs/building-pool/unified/qualification/trade-culture-originals-physical.json', import.meta.url);
+const filename = temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';
+const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const contents = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));
 else await writeFile(target, contents);

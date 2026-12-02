@@ -187,6 +187,37 @@ test('Rimebank enters its reserved canonical slot with a supported seven-room so
   assert.equal(await catalog.loadBlueprint(record.canonicalId, { settlement: 'village' }), null);
 });
 
+for (const [name, cells, positions] of [['sunshale', 3634, 542], ['frostbloom', 3831, 546]]) {
+  test(`${name} registers exact temple geometry and its generated-site evidence`, async () => {
+    const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const { canonicalId, version } = record;
+    const blueprint = await catalog.inspectBlueprint(canonicalId, version);
+    assert.equal(sha256(JSON.stringify(blueprint)), version);
+    assert.equal(validateTrade(blueprint).voxels, cells);
+    assert.equal(blueprint.rooms.length, 5);
+    const stone = new Set(blueprint.nativeMaterialOverrides.filter(row => row.asset === 'live:stone')
+      .map(row => row.at.join(',')));
+    assert.ok(blueprint.voxels.filter(cell => cell.kind === 'foundation')
+      .every(({ x, y, z }) => stone.has([x, y, z].join(','))));
+    const [native, visual, history] = await Promise.all([
+      readJson(record.nativeEvidence), readJson(record.visualEvidence), readJson(record.historicalComparison),
+    ]);
+    const replay = native.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(replay.version, version);
+    assert.equal(replay.replay.navigation.reachedPositions, positions);
+    assert.deepEqual(replay.rotations.map(row => row.turns), [0, 1, 2, 3]);
+    assert.equal(visual.version, version);
+    assert.equal(visual.totalImages, 12);
+    const comparisons = history.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(comparisons.version, version);
+    assert.equal(comparisons.comparisonCount, 337);
+    assert.deepEqual(comparisons.violations, []);
+    assert.equal(catalog.get(canonicalId).disposition, 'provisional');
+    assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'town', version }), null);
+  });
+}
+
 for (const [name, expectedCells, expectedRooms, expectedDoors] of [
   ['ochreshade', 3320, 8, 8],
   ['reedglass', 2223, 6, 7],

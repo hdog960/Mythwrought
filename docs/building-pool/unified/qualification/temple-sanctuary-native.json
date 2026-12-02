@@ -1,0 +1,355 @@
+{
+  "scope": "Exact temple sources in four isolated native rotations and one generated site per biome. Tests cover restored panel states, room paths, fixture mounts and fill-only entrance approaches.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "rows": [
+    {
+      "canonicalId": "r2:temple:desert:small:03",
+      "version": "df1703ac31095b5fabe04f3617aecc9f4abcbcdbb39c10f8dd235026ef724b5c",
+      "origin": [
+        349,
+        12,
+        -43
+      ],
+      "biome": "desert",
+      "contactColumns": 735,
+      "foundationCells": 1611,
+      "maximumFoundationDepth": 4,
+      "approachFill": 13,
+      "entrances": [
+        {
+          "at": [
+            383,
+            14,
+            -27
+          ],
+          "facing": "east",
+          "road": true
+        },
+        {
+          "at": [
+            383,
+            14,
+            -26
+          ],
+          "facing": "east",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            384,
+            13,
+            -27
+          ],
+          [
+            385,
+            12,
+            -27
+          ],
+          [
+            386,
+            11,
+            -27
+          ],
+          [
+            387,
+            11,
+            -27
+          ],
+          [
+            388,
+            11,
+            -27
+          ]
+        ],
+        [
+          [
+            384,
+            13,
+            -26
+          ],
+          [
+            385,
+            12,
+            -26
+          ],
+          [
+            386,
+            11,
+            -26
+          ],
+          [
+            387,
+            11,
+            -26
+          ],
+          [
+            388,
+            11,
+            -26
+          ]
+        ]
+      ],
+      "replay": {
+        "turns": 1,
+        "nativeFootingCells": 736,
+        "pack2Cells": 2872,
+        "manual14Cells": 30,
+        "pack5Instances": 0,
+        "openPositionChecks": 542,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 542,
+          "routeEdgesTested": 542,
+          "clearRouteEdges": 541
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "dfc7d1601375d9bdf6c5d1165ffceb4dcba84d01b45dbe531e574d647237a16a"
+      },
+      "rotations": [
+        {
+          "turns": 0,
+          "nativeFootingCells": 736,
+          "pack2Cells": 2872,
+          "manual14Cells": 30,
+          "pack5Instances": 0,
+          "openPositionChecks": 542,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 542,
+            "routeEdgesTested": 542,
+            "clearRouteEdges": 541
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "dab945483ac0a671c85bbc8187fa1eb6253e1084dd1cdabba9c0ec97573fcb35"
+        },
+        {
+          "turns": 1,
+          "nativeFootingCells": 736,
+          "pack2Cells": 2872,
+          "manual14Cells": 30,
+          "pack5Instances": 0,
+          "openPositionChecks": 542,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 542,
+            "routeEdgesTested": 542,
+            "clearRouteEdges": 541
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "172ce4d29207e95fadef35c73cdd05b3a3d06d2a27a0803807aef32b64224245"
+        },
+        {
+          "turns": 2,
+          "nativeFootingCells": 736,
+          "pack2Cells": 2872,
+          "manual14Cells": 30,
+          "pack5Instances": 0,
+          "openPositionChecks": 542,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 542,
+            "routeEdgesTested": 542,
+            "clearRouteEdges": 541
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "75cfbddd01ab243ec6553189a365a1bd7e1eaeacca485365b817d65e22c3de5c"
+        },
+        {
+          "turns": 3,
+          "nativeFootingCells": 736,
+          "pack2Cells": 2872,
+          "manual14Cells": 30,
+          "pack5Instances": 0,
+          "openPositionChecks": 542,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 542,
+            "routeEdgesTested": 542,
+            "clearRouteEdges": 541
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "f140a31197fbf9b9c95a42982ddf09de12f3a5bd1dcb01e0885946866ae69656"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:temple:snow:small:03",
+      "version": "fa9797b0bfff14db468a080cc67c3c9affeb532c7ca2e2a528d9a139769a8c99",
+      "origin": [
+        -162,
+        11,
+        626
+      ],
+      "biome": "snow",
+      "contactColumns": 739,
+      "foundationCells": 1514,
+      "maximumFoundationDepth": 4,
+      "approachFill": 2,
+      "entrances": [
+        {
+          "at": [
+            -149,
+            13,
+            627
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            -148,
+            13,
+            627
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            -149,
+            12,
+            626
+          ],
+          [
+            -149,
+            11,
+            625
+          ],
+          [
+            -149,
+            10,
+            624
+          ],
+          [
+            -149,
+            10,
+            623
+          ],
+          [
+            -149,
+            10,
+            622
+          ]
+        ],
+        [
+          [
+            -148,
+            12,
+            626
+          ],
+          [
+            -148,
+            11,
+            625
+          ],
+          [
+            -148,
+            10,
+            624
+          ],
+          [
+            -148,
+            10,
+            623
+          ],
+          [
+            -148,
+            10,
+            622
+          ]
+        ]
+      ],
+      "replay": {
+        "turns": 0,
+        "nativeFootingCells": 740,
+        "pack2Cells": 3061,
+        "manual14Cells": 34,
+        "pack5Instances": 0,
+        "openPositionChecks": 546,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 546,
+          "routeEdgesTested": 546,
+          "clearRouteEdges": 545
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "45e33762020e00254513a9bcd9c84c283a6c0c36c1ac6079a47a3693677d25cb"
+      },
+      "rotations": [
+        {
+          "turns": 0,
+          "nativeFootingCells": 740,
+          "pack2Cells": 3061,
+          "manual14Cells": 34,
+          "pack5Instances": 0,
+          "openPositionChecks": 546,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 546,
+            "routeEdgesTested": 546,
+            "clearRouteEdges": 545
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "ec16ff249c5f1dab9aed633f0f53819909ac9f2d2e80af2372e61cf042c6f3ce"
+        },
+        {
+          "turns": 1,
+          "nativeFootingCells": 740,
+          "pack2Cells": 3061,
+          "manual14Cells": 34,
+          "pack5Instances": 0,
+          "openPositionChecks": 546,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 546,
+            "routeEdgesTested": 546,
+            "clearRouteEdges": 545
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "fe8a92d69e66fed3d3d799399a5a8b839fb34d65d423d81e85dea359343232b7"
+        },
+        {
+          "turns": 2,
+          "nativeFootingCells": 740,
+          "pack2Cells": 3061,
+          "manual14Cells": 34,
+          "pack5Instances": 0,
+          "openPositionChecks": 546,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 546,
+            "routeEdgesTested": 546,
+            "clearRouteEdges": 545
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "c76d5b5746f7f5879bbd9fecf2ed3c1572d50e3a139ca8369b44a67bd06415aa"
+        },
+        {
+          "turns": 3,
+          "nativeFootingCells": 740,
+          "pack2Cells": 3061,
+          "manual14Cells": 34,
+          "pack5Instances": 0,
+          "openPositionChecks": 546,
+          "navigation": {
+            "verifiedStairs": 0,
+            "reachedPositions": 546,
+            "routeEdgesTested": 546,
+            "clearRouteEdges": 545
+          },
+          "preservedDoorPairs": 2,
+          "snapshotDigest": "382c0938d6145a03daf81f3657e5ad65dee2c0e61beb7ae323408b79d262863b"
+        }
+      ]
+    }
+  ]
+}
