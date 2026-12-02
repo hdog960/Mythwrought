@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import {statueAssets} from '../src/age-of-ancients/statue-assets.mjs';
+import {buildStatueMeshes} from '../src/age-of-ancients/statue-meshes.mjs';
+import {createPackedStatues,expandPacked,planResidency} from '../src/age-of-ancients/statue-packed.mjs';
+function verifyPacked(assets,reference,pack,expand,plan){let checks=0,bytes=pack.atlas.byteLength,raw=reference.atlas.byteLength,max=0;const ok=(v,m)=>{if(!v)throw Error(m);checks++};for(let i=0;i<pack.atlas.length;i++)ok(pack.atlas[i]===reference.atlas[i],"atlas");for(let i=0;i<pack.entries.length;i++){const e=pack.entries[i],m=expand(pack,e),r=reference.entries[i];bytes+=e.codes.byteLength;let n=0;for(const k of ["positions","normals","uv","awakenedEmission","indices"]){ok(m[k].length===r[k].length,"array length");for(let j=0;j<m[k].length;j++)ok(m[k][j]===r[k][j],"exact "+k);n+=m[k].byteLength}raw+=n;max=Math.max(max,n);const p=plan(pack,[e.statueId],n+pack.atlas.byteLength);ok(p.ok&&p.bytes===n+pack.atlas.byteLength,"exact admission");ok(!plan(pack,[e.statueId],p.bytes-1).ok,"over cap rejection");}
+ const ids=pack.entries.map(e=>e.statueId);ok(!plan(pack,ids,512*1024).ok,"all over provisional cap");ok(plan(pack,[],pack.atlas.byteLength).ok,"empty");ok(!plan(pack,["unknown"],512*1024).ok,"unknown");return {checks,packedBytes:bytes,rawBytes:raw,maxSingleExpandedBytes:max}}
+test('AS1 exact packed roundtrip and bounded expanded preflight',()=>verifyPacked(statueAssets,buildStatueMeshes(),createPackedStatues(),expandPacked,planResidency));
