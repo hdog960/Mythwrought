@@ -505,7 +505,14 @@ def make_ledger():
             blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
             native = read(DOCS / "unified" / record["nativeEvidence"])
             visual = read(DOCS / "unified" / record["visualEvidence"])
-            if (blob != record["sourceBlob"] or native["nativeSuccessor"]["version"] != record["version"]
+            if "nativeSuccessor" in native:
+                replay = native["nativeSuccessor"]
+            else:
+                reports = [report for report in native["rows"] if report["canonicalId"] == row[1]]
+                if len(reports) != 1 or reports[0]["version"] != record["version"]:
+                    raise ValueError(f"Physical repair native identity differs at {key}")
+                replay = reports[0]["replay"]
+            if (blob != record["sourceBlob"] or replay["version"] != record["version"]
                     or visual["sourceBlob"] != blob or visual["version"] != record["version"]):
                 raise ValueError(f"Physical repair evidence differs at {key}")
     return {

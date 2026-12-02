@@ -1,0 +1,165 @@
+{
+  "scope": "Isolated source bearing and portal checks, native player collision and Pack sidecar save replay. Reedglass uses natural forest bearing terrain. Ochreshade uses a graded desert fixture.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "nodeVersion": "24.22.3",
+  "rows": [
+    {
+      "canonicalId": "r1:stable:desert:medium:001",
+      "version": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+      "cells": 3320,
+      "rooms": 8,
+      "source": {
+        "deckCells": 777,
+        "groundedRoofColumns": 199,
+        "maxBearingDistance": 5,
+        "supportedLintels": 19,
+        "exactPortalCrossings": 8
+      },
+      "origin": [
+        361,
+        11,
+        -130
+      ],
+      "turns": 1,
+      "contactColumns": 853,
+      "grading": {
+        "cut": 357,
+        "fill": 4370
+      },
+      "fillVoxels": 0,
+      "entrances": [
+        {
+          "at": [
+            390,
+            12,
+            -109
+          ],
+          "facing": "east",
+          "road": true
+        }
+      ],
+      "roadApproach": [
+        [
+          392,
+          11,
+          -109
+        ],
+        [
+          393,
+          11,
+          -109
+        ],
+        [
+          394,
+          11,
+          -109
+        ],
+        [
+          395,
+          11,
+          -109
+        ],
+        [
+          396,
+          11,
+          -109
+        ]
+      ],
+      "replay": {
+        "version": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+        "baseVoxelsWithFill": 8031,
+        "pack2Cells": 16,
+        "pack4Cells": 16,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 8,
+        "openWalkPositionsChecked": 615,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 615,
+        "interpolatedRouteEdgesTested": 614,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 125485,
+        "snapshotSha256": "3f3ab2a1411a1705bac9a3a1350a3930c49614ae62205194d943f1e818e63d43"
+      }
+    },
+    {
+      "canonicalId": "r1:harbor-office:enchanted-forest:small:004",
+      "version": "eaa356131cfd5200dac0218f2884b5e8f4b9cd12510a72df77b1fa97568ed5d5",
+      "cells": 2223,
+      "rooms": 6,
+      "source": {
+        "deckCells": 502,
+        "groundedRoofColumns": 97,
+        "maxBearingDistance": 5,
+        "supportedLintels": 20,
+        "exactPortalCrossings": 7
+      },
+      "origin": [
+        -32,
+        11,
+        -515
+      ],
+      "turns": 3,
+      "contactColumns": 576,
+      "grading": null,
+      "fillVoxels": 1495,
+      "entrances": [
+        {
+          "at": [
+            -31,
+            12,
+            -494
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "roadApproach": [
+        [
+          -33,
+          11,
+          -494
+        ],
+        [
+          -34,
+          10,
+          -494
+        ],
+        [
+          -35,
+          10,
+          -494
+        ],
+        [
+          -36,
+          10,
+          -494
+        ],
+        [
+          -37,
+          10,
+          -494
+        ]
+      ],
+      "replay": {
+        "version": "eaa356131cfd5200dac0218f2884b5e8f4b9cd12510a72df77b1fa97568ed5d5",
+        "baseVoxelsWithFill": 3697,
+        "pack2Cells": 14,
+        "pack4Cells": 20,
+        "pack5Instances": 1,
+        "preservedDoorPairs": 7,
+        "openWalkPositionsChecked": 416,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 416,
+        "interpolatedRouteEdgesTested": 415,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 60647,
+        "snapshotSha256": "2383716b827533b1b482bfda5b0871df15ca5e89c43b4d110be15039289ac971"
+      }
+    }
+  ]
+}

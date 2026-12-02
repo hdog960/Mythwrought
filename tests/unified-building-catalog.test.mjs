@@ -65,7 +65,7 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   const repair = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === id);
   assert.equal(hearthSources.rows.length, 351);
   assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 355);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 357);
   assert.equal(catalog.get(id).disposition, 'provisional');
   assert.equal(sha256(JSON.stringify(await loadInheritedBuilding(source))), source.version);
   assert.equal(repair.predecessor.version, source.version);
@@ -129,12 +129,21 @@ for (const [name, expectedCells, expectedRooms, expectedDoors] of [
   ['ochreshade', 3320, 8, 8],
   ['reedglass', 2223, 6, 7],
 ]) {
-  test(`${name} resolves to exactly its provisional geometry and native evidence`, async () => {
+  test(`${name} keeps its exact predecessor and resolves the native-checked repair`, async () => {
     const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
-    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const [predecessor] = (await readJson(`authored-${name}.json`)).rows;
+    const record = (await readJson('physical-source-repairs.json')).rows
+      .find(row => row.canonicalId === predecessor.canonicalId);
     const { canonicalId, version } = record;
     const blueprint = await catalog.inspectBlueprint(canonicalId, version);
     const entry = catalog.get(canonicalId);
+    const original = await loadInheritedBuilding(predecessor);
+    assert.equal(sha256(JSON.stringify(original)), predecessor.version);
+    assert.equal(record.predecessor.version, predecessor.version);
+    assert.notEqual(version, predecessor.version);
+    assert.equal(await catalog.inspectBlueprint(canonicalId, predecessor.version), null);
+    assert.deepEqual(blueprint.placements.map(row => row.at), original.placements.map(row => row.at));
+    assert.deepEqual(blueprint.walkable, original.walkable);
     assert.equal(validateService(blueprint), true);
     assert.equal(entry.disposition, 'provisional');
     assert.equal(sha256(JSON.stringify(blueprint)), version);
@@ -155,6 +164,15 @@ for (const [name, expectedCells, expectedRooms, expectedDoors] of [
     assert.equal(visual.version, version);
     assert.equal(visual.sourceBlob, record.sourceBlob);
     assert.equal(visual.totalImages, 12);
+    if (name === 'ochreshade') {
+      assert.equal(blueprint.placements.find(cell => cell.purpose === 'tack bench').asset, 'pack4:058');
+      assert.equal(blueprint.placements.find(cell => cell.purpose === 'grooming table').asset, 'pack4:059');
+    } else {
+      const counter = blueprint.placements.find(cell => cell.purpose === 'registry counter');
+      assert.equal(counter.asset, 'pack5:086');
+      assert.equal(counter.variant, 'ledger-service');
+      assert.equal(native.replay.pack5Instances, 1);
+    }
     for (const settlement of ['village', 'town', 'city']) {
       assert.equal(await catalog.loadBlueprint(canonicalId, { settlement, version }), null);
     }
@@ -190,6 +208,30 @@ for (const [name, expectedCells, expectedRooms, expectedStairs] of [
     assert.equal(visual.version, version);
     assert.equal(visual.sourceBlob, record.sourceBlob);
     assert.equal(visual.totalImages, 12);
+    assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'town', version }), null);
+  });
+}
+
+for (const [name, expectedCells, expectedPositions, expectedDoors, natural] of [
+  ['brumewick', 3779, 386, 7, true],
+  ['siltarch', 4655, 738, 9, false],
+]) {
+  test(`${name} exposes the exact voxel source and scoped native replay`, async () => {
+    const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const { canonicalId, version } = record;
+    const blueprint = await catalog.inspectBlueprint(canonicalId, version);
+    assert.equal(validateHousing(blueprint), true);
+    assert.equal(sha256(JSON.stringify(blueprint)), version);
+    assert.equal(blueprint.placements.length, expectedCells);
+    assert.equal(blueprint.walkable.length, expectedPositions);
+    assert.equal(blueprint.portals.length, expectedDoors);
+    const native = (await readJson(record.nativeEvidence)).rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(native.version, version);
+    assert.equal(native.naturalTerrain, natural);
+    assert.equal(native.replay.reachableFromEntrance, expectedPositions);
+    assert.equal(native.replay.preservedDoorPairs, expectedDoors);
+    assert.equal(catalog.get(canonicalId).disposition, 'provisional');
     assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'town', version }), null);
   });
 }

@@ -3,11 +3,11 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { auditHearthsLintels } from '../../src/building-pool/builder-b-hearths/session09-support.mjs';
 import { hearthsDoorBoxes, hearthsDoorCrossingSweep } from '../../src/building-pool/builder-b-hearths/session08-door-successors.mjs';
+import { buildOchreshadeFurnishingRepairOverlay, buildReedglassFurnishingRepairOverlay }
+  from '../../src/building-pool/unified/regional-service-furnishing-repairs.mjs';
 import { buildOchreshadeStableDoorOverlay, buildReedglassQuayOfficeDoorOverlay } from '../../src/building-pool/unified/regional-service-originals.mjs';
-import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
-import { WORLD_MAX_Y } from '../../src/depth.mjs';
-import { BLOCK } from '../../src/voxel.mjs';
-import { planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
+import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
+import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
 const neighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const key = cells => cells.join(',');
@@ -79,39 +79,19 @@ function auditSource(overlay) {
     exactPortalCrossings: doors.length };
 }
 
-// This disposable pad represents a graded site supplied by a future terrain owner.
-// Its edits never leave the local fixture and provide no natural placement approval.
-function prepareDesertPad([originX, baseY, originZ], { width, depth }) {
-  const graded = restoreFourRegionWorld(natural, profile);
-  let cut = 0;
-  let fill = 0;
-  for (let x = originX - 1; x <= originX + depth + 5; x++) {
-    for (let z = originZ - 1; z <= originZ + width; z++) {
-      for (let y = WORLD_MAX_Y; y >= baseY; y--) {
-        if (graded.get(x, y, z) === BLOCK.AIR) continue;
-        assert.equal(graded.set(x, y, z, BLOCK.AIR), true);
-        cut++;
-      }
-      for (let y = baseY - 1; graded.get(x, y, z) === BLOCK.AIR; y--) {
-        assert.ok(y >= 0, 'The graded fixture must bear on existing terrain');
-        assert.equal(graded.set(x, y, z, BLOCK.STONE), true);
-        fill++;
-      }
-    }
-  }
-  assert.ok(cut > 0 && fill > 0);
-  return { world: graded, grading: { cut, fill } };
-}
-
+const repair = process.argv.includes('--furnishing-repairs');
+const overlays = repair
+  ? [buildOchreshadeFurnishingRepairOverlay(), buildReedglassFurnishingRepairOverlay()]
+  : [buildOchreshadeStableDoorOverlay(), buildReedglassQuayOfficeDoorOverlay()];
 const rows = [];
 for (const { overlay, origin, turns, grade } of [
-  { overlay: buildOchreshadeStableDoorOverlay(), origin: [361, 11, -130], turns: 1, grade: true },
-  { overlay: buildReedglassQuayOfficeDoorOverlay(), origin: [-32, 11, -515], turns: 3, grade: false },
+  { overlay: overlays[0], origin: [361, 11, -130], turns: 1, grade: true },
+  { overlay: overlays[1], origin: [-32, 11, -515], turns: 3, grade: false },
 ]) {
   const { original: blueprint } = overlay;
   const version = digest(blueprint);
   const source = auditSource(overlay);
-  const site = grade ? prepareDesertPad(origin, blueprint.footprint) : { world, grading: null };
+  const site = grade ? gradeHearthTestPad(natural, profile, origin, blueprint.footprint) : { world, grading: null };
   const baseline = site.world.save();
   const { plan, contactColumns, approach } = planHearthTerrain(site.world, blueprint, {
     sourceVersion: version, origin, turns, maxFoundationCells: 3000,
@@ -133,7 +113,8 @@ const output = {
   scope: 'Isolated source bearing and portal checks, native player collision and Pack sidecar save replay. Reedglass uses natural forest bearing terrain. Ochreshade uses a graded desert fixture.',
   profile, nodeVersion: process.versions.node, rows,
 };
-const target = new URL('../../docs/building-pool/unified/qualification/regional-service-originals-native.json', import.meta.url);
+const reportName = repair ? 'regional-service-furnishing-repairs-native.json' : 'regional-service-originals-native.json';
+const target = new URL('../../docs/building-pool/unified/qualification/' + reportName, import.meta.url);
 const contents = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   const stored = JSON.parse(await readFile(target, 'utf8'));

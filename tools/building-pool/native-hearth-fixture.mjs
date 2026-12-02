@@ -73,6 +73,31 @@ export function planHearthTerrain(world, blueprint, { sourceVersion, origin, tur
   return { plan, contactColumns: contract.foundations.length, approach: roadApproach(plan.entrances[0], 5) };
 }
 
+// This disposable pad represents a graded site supplied by a future terrain owner.
+// Its edits never leave the local fixture and provide no natural placement approval.
+export function gradeHearthTestPad(baseline, profile, [originX, baseY, originZ], { width, depth }) {
+  // The fixed fixture faces east after one clockwise quarter-turn.
+  const graded = restoreFourRegionWorld(baseline, profile);
+  let cut = 0;
+  let fill = 0;
+  for (let x = originX - 1; x <= originX + depth + 5; x++) {
+    for (let z = originZ - 1; z <= originZ + width; z++) {
+      for (let y = WORLD_MAX_Y; y >= baseY; y--) {
+        if (graded.get(x, y, z) === BLOCK.AIR) continue;
+        assert.equal(graded.set(x, y, z, BLOCK.AIR), true);
+        cut++;
+      }
+      for (let y = baseY - 1; graded.get(x, y, z) === BLOCK.AIR; y--) {
+        assert.ok(y >= 0, 'The graded fixture must bear on existing terrain');
+        assert.equal(graded.set(x, y, z, BLOCK.STONE), true);
+        fill++;
+      }
+    }
+  }
+  assert.ok(cut > 0 && fill > 0);
+  return { world: graded, grading: { cut, fill } };
+}
+
 export function stageHearthFoundation(baseline, profile, plan) {
   const staged = restoreFourRegionWorld(baseline, profile);
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {

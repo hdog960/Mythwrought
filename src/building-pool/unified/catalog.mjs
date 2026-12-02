@@ -20,12 +20,14 @@ const SOURCE_RECORDS = [
   'recovered-published-sources.json',
   'recovered-regional-services.json',
   'recovered-sunquill-lineage.json',
+  'authored-brumewick.json',
   'authored-cragwick.json',
   'authored-fenwillow.json',
   'authored-ochreshade.json',
   'authored-redwash.json',
   'authored-reedglass.json',
   'authored-rimebank.json',
+  'authored-siltarch.json',
   'authored-sunreed.json',
 ];
 const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];

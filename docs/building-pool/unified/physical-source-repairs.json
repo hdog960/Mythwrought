@@ -26,6 +26,72 @@
       },
       "nativeEvidence": "qualification/frostwillow-native-audit.json",
       "visualEvidence": "qualification/frostwillow-native-visuals/manifest.json"
+    },
+    {
+      "slot": "roadmap-1b/stable/desert/medium/1",
+      "canonicalId": "r1:stable:desert:medium:001",
+      "sourcePath": "src/building-pool/unified/regional-service-furnishing-repairs.mjs",
+      "sourceRef": "0afb3e368d90465b09490efa211ee5ee3753d744",
+      "sourceBlob": "70ee6848874379ae227cd5dbc53166873664c128",
+      "sourceExport": "buildOchreshadeFurnishingRepair",
+      "title": "Ochreshade Split-Yard Stable",
+      "version": "586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d",
+      "dimensions": [
+        44,
+        10,
+        31
+      ],
+      "placements": 3320,
+      "rooms": 8,
+      "navigation": 615,
+      "pairedDoorOverlay": {
+        "sourceExport": "buildOchreshadeFurnishingRepairOverlay",
+        "version": "ae976e62fb0a073c2d4d4b97cad5de99f32c08a321371fd9e7cd797531ab1e78",
+        "doorCount": 8
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/regional-service-furnishing-repairs-native.json",
+      "visualEvidence": "qualification/ochreshade-furnishing-visuals/manifest.json",
+      "repairReceipt": 7355764488,
+      "predecessor": {
+        "sourcePath": "src/building-pool/unified/regional-service-originals.mjs",
+        "sourceBlob": "d8f847dc5226f53f1f0d1a6baa2b931311b5aa86",
+        "sourceRef": "261d63a5a2ed5415e7992fdb04edbcdabc86e38c",
+        "version": "5df92eff0f601cd23faef60e99936b6a51e1c46045619bac1bc7857fe918e67c"
+      }
+    },
+    {
+      "slot": "roadmap-1b/harbor-office/enchanted-forest/small/4",
+      "canonicalId": "r1:harbor-office:enchanted-forest:small:004",
+      "sourcePath": "src/building-pool/unified/regional-service-furnishing-repairs.mjs",
+      "sourceRef": "0afb3e368d90465b09490efa211ee5ee3753d744",
+      "sourceBlob": "70ee6848874379ae227cd5dbc53166873664c128",
+      "sourceExport": "buildReedglassFurnishingRepair",
+      "title": "Reedglass Angled Quay Office",
+      "version": "eaa356131cfd5200dac0218f2884b5e8f4b9cd12510a72df77b1fa97568ed5d5",
+      "dimensions": [
+        32,
+        12,
+        27
+      ],
+      "placements": 2223,
+      "rooms": 6,
+      "navigation": 416,
+      "pairedDoorOverlay": {
+        "sourceExport": "buildReedglassFurnishingRepairOverlay",
+        "version": "0cbce9372a94f751a45fd4a68d229f16eb95ab83d4878a6d1f25bd6126225547",
+        "doorCount": 7
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/regional-service-furnishing-repairs-native.json",
+      "visualEvidence": "qualification/reedglass-furnishing-visuals/manifest.json",
+      "repairReceipt": 7355764488,
+      "predecessor": {
+        "sourcePath": "src/building-pool/unified/regional-service-originals.mjs",
+        "sourceBlob": "d8f847dc5226f53f1f0d1a6baa2b931311b5aa86",
+        "sourceRef": "261d63a5a2ed5415e7992fdb04edbcdabc86e38c",
+        "version": "67926071553f3db3468f513d675d84dc9cc1edb36cb6042002b1a11150565f7a"
+      }
     }
   ]
 }

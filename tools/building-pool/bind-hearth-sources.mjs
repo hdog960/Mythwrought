@@ -43,8 +43,10 @@ function matchesFrozen(text, witness) {
 
 const jobs = new Map();
 const unchanged = [];
-for (const [slot, canonicalId, , disposition, , pointer] of ledger.rows) {
+for (const [slot, canonicalId, , status, evidence, pointer] of ledger.rows) {
   if (!slot.startsWith('roadmap-1a/')) continue;
+  const disposition = evidence[0].startsWith('unified/authored-') && !existing.has(canonicalId)
+    ? 'unresolved' : status;
   if (existing.has(canonicalId)) {
     unchanged.push({ slot, canonicalId, disposition, reason: 'existing-binding' });
     continue;
