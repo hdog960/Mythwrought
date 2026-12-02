@@ -1,0 +1,395 @@
+{
+  "base": "2624d319b877c44a39c86dc62c4f522f5c39ca15",
+  "scope": "Actual eight full allocation ledgers exact tuple join; proves exclusive current allocation, not source vacancy. Historical C/D reservations retained as provenance, no duplicate ownership in current partition.",
+  "counts": [
+    380,
+    379,
+    380,
+    379,
+    384,
+    384,
+    372,
+    372
+  ],
+  "unique": 3030,
+  "conflicts": [],
+  "remaining": [
+    {
+      "k": "roadmap-1b:fishing-lodge:temperate:small:2",
+      "owner": 4,
+      "historical": null,
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-1b:stable:temperate:small:2",
+      "owner": 4,
+      "historical": null,
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:bookshop:desert:large:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:bookshop:desert:large:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:bookshop:snow:medium:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:bookshop:snow:medium:03",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:bookshop:enchanted-forest:small:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:bookshop:enchanted-forest:small:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:butcher:temperate:small:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:butcher:temperate:small:02",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:butcher:enchanted-forest:medium:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:butcher:enchanted-forest:medium:02",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:butcher:mountain:small:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:butcher:mountain:small:02",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:butcher:mountain:large:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:butcher:mountain:large:04",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:jeweler:temperate:medium:1",
+      "owner": 4,
+      "historical": {
+        "id": "r2:jeweler:temperate:medium:01",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:jeweler:desert:large:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:jeweler:desert:large:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:jeweler:snow:medium:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:jeweler:snow:medium:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:jeweler:enchanted-forest:small:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:jeweler:enchanted-forest:small:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:market-square:temperate:large:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:market-square:temperate:large:04",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:market-square:desert:medium:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:market-square:desert:medium:04",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:market-square:snow:small:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:market-square:snow:small:04",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:market-square:snow:large:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:market-square:snow:large:02",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:tailor:desert:large:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:tailor:desert:large:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:tailor:snow:medium:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:tailor:snow:medium:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:tailor:enchanted-forest:small:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:tailor:enchanted-forest:small:03",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:tailor:enchanted-forest:large:1",
+      "owner": 4,
+      "historical": {
+        "id": "r2:tailor:enchanted-forest:large:01",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:tailor:mountain:medium:1",
+      "owner": 4,
+      "historical": {
+        "id": "r2:tailor:mountain:medium:01",
+        "owner": "C",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-C-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:temple:desert:medium:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:temple:desert:medium:04",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "sacred no authoring"
+    },
+    {
+      "k": "roadmap-2b:temple:snow:small:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:temple:snow:small:04",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "sacred no authoring"
+    },
+    {
+      "k": "roadmap-2b:temple:snow:large:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:temple:snow:large:02",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "sacred no authoring"
+    },
+    {
+      "k": "roadmap-2b:temple:enchanted-forest:large:5",
+      "owner": 4,
+      "historical": {
+        "id": "r2:temple:enchanted-forest:large:05",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "sacred no authoring"
+    },
+    {
+      "k": "roadmap-2b:temple:mountain:large:4",
+      "owner": 4,
+      "historical": {
+        "id": "r2:temple:mountain:large:04",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "sacred no authoring"
+    },
+    {
+      "k": "roadmap-2b:theater:desert:large:3",
+      "owner": 4,
+      "historical": {
+        "id": "r2:theater:desert:large:03",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:theater:enchanted-forest:medium:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:theater:enchanted-forest:medium:02",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-2b:theater:mountain:small:2",
+      "owner": 4,
+      "historical": {
+        "id": "r2:theater:mountain:small:02",
+        "owner": "D",
+        "state": "exclusively-reserved",
+        "origin": "Roadmap-D-v1",
+        "file": null
+      },
+      "hold": "no vacancy inference"
+    },
+    {
+      "k": "roadmap-3b:city-wall:snow:medium:3",
+      "owner": 4,
+      "historical": null,
+      "hold": "Master S58"
+    },
+    {
+      "k": "roadmap-3b:city-wall:enchanted-forest:large:1",
+      "owner": 4,
+      "historical": null,
+      "hold": "no vacancy inference"
+    }
+  ],
+  "allocationBlobs": [
+    "28f6b38d6a02ecd12b35d3b4f86a28154af2d998",
+    "906d23d6b70e80bdcdc1f16f7207e605237c0fd0",
+    "6619e5fa5af68212a08acfeb81d2efc6a8a886dd",
+    "18c7887ae869b2e9509ecde25fcd931b2ec5459f",
+    "a222fd485024cb12142cc3f3eb321dd0d8c6fbb6",
+    "d50390324f6f71586d0d5266d0ebc39f6f9cee4f",
+    "bbac045b7165e5d39893d05cbf36c8e115ca5691",
+    "fdce6d6041332703b8f6d18bc3c163dbdba684bc"
+  ],
+  "transferComments": [
+    7326289500,
+    7326292603,
+    7326298691,
+    7326311619,
+    7326322975
+  ]
+}
