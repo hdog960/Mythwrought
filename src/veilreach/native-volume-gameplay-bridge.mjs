@@ -7,7 +7,7 @@ import {createVeilreachViewPriority} from './native-volume-view-priority.mjs';
 export function createVeilreachGameplayBridge(gl,{readRevision,readPhysical,makeHost=()=>createVeilreachVolumeHost(gl)}={}){
   if(typeof readRevision!=='function'||typeof readPhysical!=='function')throw Error('missing live authority');
   const host=makeHost();let source=null,index=null,closed=false,viewCache=null;
-  let viewHits=0,viewMisses=0;
+  let viewHits=0,viewMisses=0,sourceCensus=null;
   // Exact same immutable rows, camera and mask only. Store one bounded
   // camera sample, not a second terrain representation.
   const sameView=(eye,rays,mask)=>{
@@ -17,12 +17,15 @@ export function createVeilreachGameplayBridge(gl,{readRevision,readPhysical,make
     for(let i=0;i<rays.length;i++)for(let j=0;j<3;j++)if(viewCache.coords[3+i*3+j]!==rays[i][j])return false;
     return true;
   };
-  function priorities(eye,rays,mask){
-    if(sameView(eye,rays,mask)){viewHits++;return viewCache.priority.slice();}
+  function priorities(eye,rays,mask,policy){
+    const sourceAware=typeof policy?.terrain?.rock==='function';
+    if(!sourceAware&&sameView(eye,rays,mask)){viewHits++;return viewCache.priority.slice();}
     viewMisses++;
-    const result=index.select(eye,rays,mask).priorityOwners;
+    const census=sourceAware?index.selectSource(eye,rays,mask,policy):index.select(eye,rays,mask);
+    sourceCensus=sourceAware?{samples:census.samples,missing:census.missing,sourceChecks:census.sourceChecks,wrongFaces:census.wrongFaces,excluded:census.excluded,owners:census.owners.slice(0,16)}:null;
+    const result=census.priorityOwners;
     viewCache=null;
-    if(mask.size<=256){
+    if(!sourceAware&&mask.size<=256){
       const coords=new Float64Array(3+3*rays.length);coords.set(eye);
       for(let i=0;i<rays.length;i++)coords.set(rays[i],3+i*3);
       viewCache={coords,mask:new Set(mask),priority:result.slice()};
@@ -38,13 +41,13 @@ export function createVeilreachGameplayBridge(gl,{readRevision,readPhysical,make
       const next=createVeilreachViewPriority(rows);index=next;source={rows,identity:sourceIdentity,revision};viewCache=null;
     }
     const {world,chunks}=readPhysical(),masked=veilreachHostPhysicalOwners(world,chunks);
-    const priorityOwners=priorities(eye,rays,masked);
+    const priorityOwners=priorities(eye,rays,masked,{terrain,focus,protectedOwners,editedTiles});
     const result=host.offer({sourceIdentity,terrain,rows,focus,revision,readRevision,readPhysical,protectedOwners,editedTiles,priorityOwners});
     return {...result,priorityOwners:priorityOwners.slice()};
   }
   return Object.freeze({offer,prepare:budget=>host.prepare(budget),advanceBackground:budget=>host.advanceBackground(budget),draw:args=>host.draw(args),finishFrame:()=>host.finishFrame(),
     hasVisual:key=>host.hasVisual(key),pendingVisuals:()=>host.pendingVisuals(),
-    stats:()=>({...host.stats(),viewBytes:index?.bytes??0,viewCacheBytes:viewCache?.coords.byteLength??0,viewHits,viewMisses}),
-    invalidate(lost=false){index=source=viewCache=null;host.invalidate(lost);},
-    dispose(){if(closed)return;closed=true;index=source=viewCache=null;host.dispose();}});
+    stats:()=>({...host.stats(),viewBytes:index?.bytes??0,viewCacheBytes:viewCache?.coords.byteLength??0,viewHits,viewMisses,sourceCensus}),
+    invalidate(lost=false){index=source=viewCache=sourceCensus=null;host.invalidate(lost);},
+    dispose(){if(closed)return;closed=true;index=source=viewCache=sourceCensus=null;host.dispose();}});
 }
