@@ -32,7 +32,9 @@ const landmarkCases=[
  {slug:'sleeping-colossus', key:'sleepingColossus', factory:'SleepingColossus', seed:-743,
   site:{x:878,z:-1124,axis:'z',direction:-1}, cells:342, cameraIndex:4, target:[878,53,-1118], ids:[505,504]},
  {slug:'worldscar', key:'worldscar', factory:'Worldscar', seed:-743,
-  site:{x:1088,z:-1179,axis:'x'}, cells:537, cameraIndex:9, ids:[505,504]}
+  site:{x:1088,z:-1179,axis:'x'}, cells:537, cameraIndex:9, ids:[505,504]},
+ {slug:'starwatch-observatory', key:'starwatchObservatory', factory:'StarwatchObservatory', seed:10301,
+  site:{x:-1593,z:-1181,axis:'x'}, cells:385, cameraIndex:9, target:[-1590,38,-1178], ids:[504,504], night:true}
 ];
 const chosenLandmarks=landmarkCases.filter(({slug})=>process.argv.includes('--'+slug));
 const [landmarkCase]=chosenLandmarks;
@@ -367,10 +369,28 @@ try{
    assert.deepEqual(view.ids,ids);
    assert.equal(view.focus,target.join(','),JSON.stringify(view));
    assert.ok(view.upperOwners<=8&&view.upperBytes<=7077888&&view.error===0);
+   let sky;
+   if(landmarkCase.night){
+    await page.locator('#menu').click();
+    await page.locator('#skySetNight').click();
+    await page.locator('#closeHelp').click();
+    const midnight=await page.waitForFunction(()=>{
+     const d=document.querySelector('#scene').dataset;
+     return d.skyDaylight==='0.0000'&&Number(d.skyClockPhaseMs)>0&&Number(d.skyClockPhaseMs)<4000;
+    },null,{timeout:8000});
+    await midnight.dispose();
+    sky=await page.evaluate(()=>{
+     const canvas=document.querySelector('#scene'),d=canvas.dataset;
+     return {moons:Number(d.skyMoonCount),sunAltitude:Number(d.skySunAltitude),
+      stars:Number(d.skyS4StarVisibility),error:canvas.getContext('webgl2').getError()};
+    });
+    assert.equal(sky.moons,3);
+    assert.ok(sky.sunAltitude<0&&sky.stars>0&&sky.error===0);
+   }
    const file=landmarkCase.slug+'.png';
    const png=await page.screenshot({path:path.join(out,file)});
    vaultProof={camera,target,crest,footings:vault.footings.length,cells:vault.cells.length,...view,
-    ...(vault.roof?{roofCells:vault.roof.length}:{}),file,sha256:createHash('sha256').update(png).digest('hex')};
+    ...(vault.roof?{roofCells:vault.roof.length}:{}),...(sky?{sky}:{}),file,sha256:createHash('sha256').update(png).digest('hex')};
   }
   groundProof={stations:route.length,uphill,downhill,...(ascent?{ascent:{treadCells:ascent.cells.length,stations:ascent.route.length}}:{}),
    ...(stair?{stair}:{}),...(shrineProof?{shrine:shrineProof}:{}),...(crossingProof?{crossing:crossingProof}:{}),
