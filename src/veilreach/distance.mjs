@@ -1257,7 +1257,7 @@ function* replaceNativeShells(terrain,x,z,feet,rows,edits,maxVertices,stats,deli
   if(changed){rows.length=0;for(const bundle of bundles.values())rows.push(...bundle);}
 }
 
-function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats){
+function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats,readDetailFocus=null){
   const bundles=new Map();
   for(const row of rows){
     const key=tileKey(row.cx,row.cz);
@@ -1290,7 +1290,15 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
   let middleAttempts=0;
   for(const middle of [false,true]){
     const attemptLimit=middle?10:12;
-    const vertexLimit=Math.min(maxVertices,initialCount+(middle?6144:localCoverageVertices));
+    // The existing middle-distance lane has always favored the island top.
+    // When the actual camera looks upward, spend its same bounded allowance
+    // on visible bottom fidelity instead, reserving later connected capacity.
+    const view=middle?readDetailFocus?.():null;
+    const upward=Boolean(view?.reserveConnected&&view.masked instanceof Set);
+    const focus=upward?view:{x,z,feet};
+    const visible=upward&&typeof view.selectPriority==='function'?new Set(view.selectPriority([...bundles.values()].flat(),view.masked)):new Set();
+    const vertexLimit=Math.min(upward?Math.max(count,maxVertices-768):maxVertices,initialCount+(middle?6144:localCoverageVertices));
+    if(upward)stats.middleUndersideRequested=(stats.middleUndersideRequested??0)+1;
     attempts=0;
     let candidates=nearCandidates;
     if(middle){
@@ -1299,20 +1307,23 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
       for(const [key,cfg] of configs){
         if(cfg.step<=2||!bundles.has(key)||edits.has(key))continue;
         const {cx,cz}=cfg;
-        const horizontal=Math.hypot(Math.max(cx*16-x,0,x-(cx+1)*16),
-          Math.max(cz*16-z,0,z-(cz+1)*16));
+        const previous=bundles.get(key);
+        if(upward&&(previous.some(r=>view.masked.has(r.key))||cardinal.some(([a,b])=>edits.has(tileKey(cx+a,cz+b)))))continue;
+        const horizontal=Math.hypot(Math.max(cx*16-focus.x,0,focus.x-(cx+1)*16),
+          Math.max(cz*16-focus.z,0,focus.z-(cz+1)*16));
         if(horizontal>96)continue;
         const vertical=Math.min(...bundles.get(key).map(row=>{
           const {minY,maxY}=runtimeSectionBounds(row.section);
-          return Math.max(minY-feet,0,feet-maxY-1);
+          return Math.max(minY-focus.feet,0,focus.feet-maxY-1);
         }));
         const distance=Math.hypot(horizontal,vertical);
         if(distance>128)continue;
-        const quality=veilreachTileTopFidelity(terrain,cx,cz,bundles.get(key));
-        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality});
+        const quality=(upward?veilreachTileBottomFidelity:veilreachTileTopFidelity)(terrain,cx,cz,previous);
+        const seen=upward&&previous.some(r=>visible.has(r.key));
+        if(quality.score>0)candidates.push({key,distance,target:cfg.step>=8?4:2,quality,seen});
         yield;
       }
-      candidates.sort((a,b)=>b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
+      candidates.sort((a,b)=>Number(b.seen)-Number(a.seen)||b.quality.score-a.quality.score||a.distance-b.distance||a.key.localeCompare(b.key));
     }
     for(const {key,target} of candidates){
       if(attempts>=attemptLimit||middle&&count>=vertexLimit-6)break;
@@ -1340,21 +1351,37 @@ function* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,column
           stepAt,neighborSampling:cfg.neighborSampling,interiorBaseStep:cfg.step,columnCache});
         yield;
         const keys=new Set(next.map(row=>row.key));
-        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key)))continue;
+        if(keys.size!==next.length||previous.some(row=>!keys.has(row.key))||upward&&keys.size!==previous.length)continue;
         if(!equalFaceMaps(edges,veilreachEdgeFaces(next,cfg.cx,cfg.cz)))continue;
         if(!retainsRootContacts(roots,veilreachRootContacts(terrain,cfg.cx,cfg.cz,next)))continue;
         const total=count-oldCount+meshVertexCount(next);
-        if(total>vertexLimit||middle&&total<=count)continue;
+        if(total>vertexLimit||middle&&!upward&&total<=count)continue;
         if(middle){
-          const before=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous);
-          const after=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
+          const measure=upward?veilreachTileBottomFidelity:veilreachTileTopFidelity;
+          const before=measure(terrain,cfg.cx,cfg.cz,previous);
+          const after=measure(terrain,cfg.cx,cfg.cz,next);
+          if(upward){
+            const t0=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,previous),t1=veilreachTileTopFidelity(terrain,cfg.cx,cfg.cz,next);
+            if(!noFidelityRegression(t0,t1)||t1.error>t0.error||after.error>before.error)continue;
+            let safe=true;
+            for(const row of previous){
+              const a=veilreachCliffFidelity(terrain,row),b=veilreachCliffFidelity(terrain,next.find(r=>r.key===row.key));
+              if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate||b.error>a.error){safe=false;break;}
+              yield;
+            }
+            if(!safe)continue;
+          }
           // Do not trade away coverage or introduce more large deviations.
           if(after.score>=before.score||after.missing>before.missing||
             after.phantom>before.phantom||after.severe>before.severe)continue;
           stats.middleErrorReduction=(stats.middleErrorReduction??0)+before.score-after.score;
           stats.middleAccepted=(stats.middleAccepted??0)+1;
           stats.middleAddedVertices=(stats.middleAddedVertices??0)+total-count;
-          bandCandidates.push({key,cfg,step,quality:after});
+          if(upward){
+            stats.middleUndersideAccepted=(stats.middleUndersideAccepted??0)+1;
+            stats.middleUndersideErrorReduction=(stats.middleUndersideErrorReduction??0)+before.score-after.score;
+            (stats.middleUndersideTiles??=[]).push(key);
+          }else bandCandidates.push({key,cfg,step,quality:after});
         }
         bundles.set(key,next);
         // Lock the hybrid tile; ordinary transactions cannot reinterpret it
@@ -1574,7 +1601,7 @@ export function* prepareAtlas(terrain,x,z,world,feet,stats={},readDetailFocus=nu
       const key=tileKey(row.cx,row.cz),cfg=configs.get(key);
       if(cfg&&!cfg.ownerKeys.has(row.key))configs.delete(key);
     }
-    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats);
+    yield* refineNearAtlas(terrain,x,z,feet,rows,edits,configs,maxVertices,columnCache,stats,readDetailFocus);
     // Recover exact representational waste before allocating native shells.
     yield* reclaimNativeShellBudget(rows,edits,stats);
     // Native shell replaces eligible visual tiles; no changes to physical owners.
