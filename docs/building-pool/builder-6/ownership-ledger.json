@@ -147,10 +147,15 @@
       "biome": "desert",
       "size": "small",
       "variant": 18,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:house:desert:small:018",
+      "title": "Saffronstep Three-Court Artisan House",
+      "status": "protected-historical",
+      "openWork": "S14 exact compiled protected original; effective physical acceptance pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/master-builder/session3-regional-houses.mjs",
+        "blob": "a4d337f311487973852dec9ea068b150688a9894"
+      }
     },
     {
       "lane": "roadmap-1a",
@@ -395,10 +400,15 @@
       "biome": "enchanted-forest",
       "size": "large",
       "variant": 2,
-      "canonicalId": null,
-      "title": null,
-      "status": "unreconciled",
-      "openWork": "authenticate original/effective source and reservation before classification"
+      "canonicalId": "r1:house:enchanted-forest:large:002",
+      "title": "Elderbloom Split-Gallery House",
+      "status": "protected-historical",
+      "openWork": "S14 exact compiled protected original; effective physical acceptance pending",
+      "originalSource": {
+        "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "path": "src/building-pool/roadmap-1a/m2-housing-tranche.mjs",
+        "blob": "5a7fe70a17850af9ea61dba58a399c57c2b4c386"
+      }
     },
     {
       "lane": "roadmap-1a",
@@ -6604,10 +6614,10 @@
       "openWork": "authenticate original/effective source and reservation before classification"
     }
   ],
-  "lastReconciled": "c419ff6f4d580460f02699733ccf3799b12cc961",
+  "lastReconciled": "a3dfd2796d73a53ffccc109bc38db6979f06f28d",
   "statusCounts": {
-    "protected-historical": 231,
-    "unreconciled": 58,
+    "protected-historical": 233,
+    "unreconciled": 56,
     "provisional": 88,
     "protected-reservation": 7
   }
