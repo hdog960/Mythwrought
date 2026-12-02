@@ -485,7 +485,7 @@ function start(nonblockStage=null){
       'if(vMat==23){ float f=smoothstep(14.0,24.0,vDistance);'+
       'outColor=vec4(vColor,vPack2Alpha*(1.0-f)); return; }'
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
-  let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer;
+  let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao;
   function initializeGpuPipeline(){
     const resources=buildGpuPipeline(gl,{
       terrainVertex:VS,terrainFragment:FS,
@@ -497,6 +497,9 @@ function start(nonblockStage=null){
     U=resources.uniforms;skyU=resources.skyUniforms;
     U.uVeilreachWorld=gl.getUniformLocation(program,'uVeilreachWorld');
     outlineBuffer=resources.outlineBuffer;
+    // The fullscreen sky uses gl_VertexID, never the terrain attribute state.
+    skyVao=gl.createVertexArray();
+    if(!skyVao)throw Error('WebGL sky VAO allocation failed');
     gl.viewport(0,0,canvas.width,canvas.height);
   }
   try{initializeGpuPipeline();}
@@ -1759,7 +1762,11 @@ function start(nonblockStage=null){
         gl.uniform2fv(skyU.s5Center,skyEventCenter);
         gl.uniform2fv(skyU.s5Vector,skyEvent.vector);
         gl.uniform3fv(skyU.s5Color,skyEvent.color);
-        gl.drawArrays(gl.TRIANGLES,0,3);
+        // Retired chunk buffers may leave enabled attributes unbound on
+        // the default VAO. Isolate the attribute-free fullscreen pass.
+        gl.bindVertexArray(skyVao);
+        try{gl.drawArrays(gl.TRIANGLES,0,3);}
+        finally{gl.bindVertexArray(null);}
       }
       gl.enable(gl.DEPTH_TEST);
       gl.useProgram(program);
@@ -3618,6 +3625,7 @@ function start(nonblockStage=null){
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     mobRenderer=null;
     veilreachDistance.invalidate(true);
     caveFarGpu?.resetForLostContext();
