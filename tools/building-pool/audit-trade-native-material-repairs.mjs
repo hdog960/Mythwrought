@@ -9,10 +9,17 @@ import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs
 import { createPack5ConstructionLayer } from '../../src/pack5-integration/construction-layer.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
 import { BLOCK, CHUNK_SIZE, VoxelWorld, collides } from '../../src/voxel.mjs';
+import { WORLD_MAX_Y } from '../../src/depth.mjs';
+import { biome130Block, isBiome130BlockId } from '../../src/biome130-registry.mjs';
+import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR, restoreFourRegionWorld }
+  from '../../src/manual-biomes/profile-world.mjs';
+import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
+import { createPlacementContract, planBuildingPlacement } from '../../src/building-pool/unified/placement.mjs';
 import { buildCragwickNativeRepair, buildFenwillowNativeRepair, buildRedwashNativeRepair }
   from '../../src/building-pool/unified/trade-native-material-repairs.mjs';
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse }
   from '../../src/building-pool/unified/trade-culture-originals.mjs';
+import { stageHearthFoundation } from './native-hearth-fixture.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const key = at => at.join(',');
@@ -23,16 +30,20 @@ function mount(host) {
   host.pack5Collision = box => host.pack5Layer.collidesPack5(box);
 }
 
-function replay(blueprint, turns) {
-  const world = new Pack2LiveWorld(new VoxelWorld(179));
+function replay(blueprint, turns, {
+  base = new VoxelWorld(179), origin = [210, 26, 210], restore = VoxelWorld.restore,
+  approaches = [],
+} = {}) {
+  const world = new Pack2LiveWorld(base);
   mount(world);
   const { x: width, z: depth } = blueprint.extents;
+  const [ox, oy, oz] = origin;
   function orient([x, y, z], cell = 1) {
     switch (turns) {
-      case 1: return [210 + depth - cell - z, 26 + y, 210 + x];
-      case 2: return [210 + width - cell - x, 26 + y, 210 + depth - cell - z];
-      case 3: return [210 + z, 26 + y, 210 + width - cell - x];
-      default: return [210 + x, 26 + y, 210 + z];
+      case 1: return [ox + depth - cell - z, oy + y, oz + x];
+      case 2: return [ox + width - cell - x, oy + y, oz + depth - cell - z];
+      case 3: return [ox + z, oy + y, oz + width - cell - x];
+      default: return [ox + x, oy + y, oz + z];
     }
   }
   const nativeFloor = new Map(blueprint.nativeMaterialOverrides.map(({ at, asset }) => [key(at), asset]));
@@ -71,7 +82,7 @@ function replay(blueprint, turns) {
   const pack2 = world.pack2Snapshot();
   const manual = world.manual14Layer.snapshot();
   const pack5 = world.pack5Layer.snapshot();
-  const next = validatePack2Snapshot(structuredClone(pack2), VoxelWorld.restore(structuredClone(baseline)));
+  const next = validatePack2Snapshot(structuredClone(pack2), restore(structuredClone(baseline)));
   mount(next);
   next.manual14Layer.restore(structuredClone(manual));
   next.pack5Layer.restore(structuredClone(pack5));
@@ -80,6 +91,12 @@ function replay(blueprint, turns) {
   assert.deepEqual(next.manual14Layer.snapshot(), manual);
   assert.deepEqual(next.pack5Layer.snapshot(), pack5);
 
+  for (const approach of approaches) {
+    for (const { at: [x, y, z] } of approach) {
+      assert.equal(collides(next, x + .5, y, z + .5), false, `Obstructed terrain approach at ${x},${y},${z}`);
+      assert.equal(collides(next, x + .5, y - .1, z + .5), true, `Unsupported terrain approach at ${x},${y},${z}`);
+    }
+  }
   const occupied = new Set(blueprint.voxels.map(({ x, y, z }) => key([x, y, z])));
   const entrance = new Set(openings.map(({ x, y, z }) => key([x, y, z])));
   let openPositionChecks = 0;
@@ -100,6 +117,100 @@ function replay(blueprint, turns) {
   return { turns, nativeFootingCells: nativeFloor.size, pack2Cells: pack2.cells.length, manual14Cells: manual.entries.length,
     pack5Instances: pack5.entries.length, openPositionChecks, preservedDoorPairs: openings.length,
     snapshotDigest: digest({ baseline, pack2, manual, pack5 }) };
+}
+
+const approachVectors = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
+
+function planTradeTerrain(world, blueprint, { origin, turns }) {
+  const biome = blueprint.biome === 'enchanted-forest' ? 'enchanted' : blueprint.biome;
+  const contract = createPlacementContract({
+    canonicalId: blueprint.id, sourceVersion: digest(blueprint),
+    dimensions: [blueprint.extents.x, blueprint.extents.y, blueprint.extents.z],
+    foundations: blueprint.voxels.filter(cell => cell.kind === 'foundation').map(({ x, z }) => [x, z]),
+    entrances: blueprint.openings.filter(row => row.type === 'entrance')
+      .map(({ x, y, z }) => ({ at: [x, y, z], facing: 'north', road: true })),
+    orientations: [turns], surfaceKinds: [biome], setbacks: 1,
+    maxFoundationDepth: 4, maxFoundationCells: 3_000, maxSurfaceRise: 4,
+  });
+  function surfaceAt(x, z) {
+    const kind = v6BiomeAt(x, z, world.seed)?.name;
+    for (let y = WORLD_MAX_Y; y >= 0; y--) {
+      const id = world.get(x, y, z);
+      if (id === BLOCK.AIR) continue;
+      const bearing = isBiome130BlockId(id) ? biome130Block(id).solid === true :
+        [BLOCK.GRASS, BLOCK.DIRT, BLOCK.STONE].includes(id);
+      return { kind, topY: y, bearing };
+    }
+    return null;
+  }
+  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
+    for (let x = x0; x < x1; x++) for (let z = z0; z < z1; z++) {
+      for (let y = y0; y < y1; y++) if (world.get(x, y, z) !== BLOCK.AIR) return false;
+    }
+    return true;
+  }
+  function walkApproach({ at: [x, y, z], facing }, length) {
+    const [dx, dz] = approachVectors[facing];
+    const segments = [];
+    let lastY = y;
+    for (let offset = 1; offset <= length; offset++) {
+      const px = x + offset * dx;
+      const pz = z + offset * dz;
+      const surface = surfaceAt(px, pz);
+      if (!surface?.bearing || surface.kind !== biome) return [];
+      const fromY = surface.topY + 1;
+      const feetY = offset < 4 ? Math.max(fromY, y - offset) : fromY;
+      if (Math.abs(feetY - lastY) > 1 || feetY - fromY > 4 ||
+          !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] })) return [];
+      segments.push({ at: [px, feetY, pz], fill: { x: px, z: pz, fromY, toYExclusive: feetY } });
+      lastY = feetY;
+    }
+    return segments;
+  }
+  const adapter = {
+    surfaceAt, isClear,
+    canUseEntrance: anchor => walkApproach(anchor, 1).length === 1,
+    canConnectRoad: anchor => walkApproach(anchor, 5).length === 5,
+  };
+  const plan = planBuildingPlacement(contract, { origin, turns }, adapter);
+  assert.equal(plan.ok, true, `${blueprint.id} refused on generated terrain with ${plan.reason}`);
+  assert.deepEqual(plan, planBuildingPlacement(contract, { origin, turns }, adapter));
+  return {
+    plan, approach: plan.entrances.map(anchor => walkApproach(anchor, 5)),
+    contactColumns: contract.foundations.length,
+  };
+}
+
+function naturalFixture(world, profile, blueprint, site, expectedWalk) {
+  const baseline = world.save();
+  assert.equal(baseline.edits.length, 0);
+  const { plan, approach, contactColumns } = planTradeTerrain(world, blueprint, site);
+  assert.equal(plan.foundationCells, site.fill);
+  assert.ok(approach.every(lane => lane.length === 5));
+  const staged = stageHearthFoundation(baseline, profile, plan);
+  let approachFill = 0;
+  for (const { fill: { x, z, fromY, toYExclusive } } of approach.flat()) {
+    for (let y = fromY; y < toYExclusive; y++) {
+      assert.equal(staged.get(x, y, z), BLOCK.AIR);
+      assert.equal(staged.set(x, y, z, BLOCK.STONE), true);
+      approachFill++;
+    }
+  }
+  assert.equal(staged.save().edits.length, plan.foundationCells + approachFill);
+  const result = replay(blueprint, site.turns, {
+    base: staged, origin: site.origin, restore: snapshot => restoreFourRegionWorld(snapshot, profile),
+    approaches: approach,
+  });
+  assert.equal(result.openPositionChecks, expectedWalk);
+  assert.equal(result.preservedDoorPairs, plan.entrances.length);
+  assert.deepEqual(world.save(), baseline);
+  return {
+    canonicalId: blueprint.id, version: plan.sourceVersion, origin: site.origin, biome: blueprint.biome,
+    contactColumns, foundationCells: plan.foundationCells,
+    maximumFoundationDepth: Math.max(...plan.foundation.map(column => column.toYExclusive - column.fromY)),
+    approachFill, entrances: plan.entrances, approaches: approach.map(lane => lane.map(point => point.at)),
+    replay: result,
+  };
 }
 
 function originalPreflight(blueprint) {
@@ -133,26 +244,44 @@ function originalPreflight(blueprint) {
     basePlacementsAfterRefusal: baseStage.snapshot().entries.length };
 }
 
-const rows = [];
-for (const [original, repaired, expectedWalk] of [
-  [buildFenwillowBookshop(), buildFenwillowNativeRepair(), 697],
-  [buildRedwashProvisionHouse(), buildRedwashNativeRepair(), 355],
-  [buildCragwickPlayhouse(), buildCragwickNativeRepair(), 673],
-]) {
+function materialFixture(original, repaired, expectedWalk) {
   const coordinates = blueprint => blueprint.voxels.map(({ x, y, z, kind }) => [x, y, z, kind]);
   assert.deepEqual(coordinates(repaired), coordinates(original));
   const rotations = [0, 1, 2, 3].map(turns => replay(repaired, turns));
   assert.ok(rotations.every(result => result.openPositionChecks === expectedWalk));
   const version = digest(repaired);
-  rows.push({
+  return {
     canonicalId: repaired.id, version, predecessorVersion: digest(original),
     replay: { version, rotations }, originalPreflight: originalPreflight(original),
-  });
+  };
 }
-const report = { scope: 'Exact authored geometry in isolated native Pack2, Manual14 and Pack5 worlds at four rotations. Synthetic elevation, preserved physical assets and save sidecar replay.',
-  rows };
-const target = new URL('../../docs/building-pool/unified/qualification/trade-native-material-repairs.json', import.meta.url);
-const contents = JSON.stringify(report, null, 2) + '\n';
-if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));
-else await writeFile(target, contents);
-for (const row of rows) console.log(`${row.canonicalId}: all four native rotations passed`);
+
+const fixtures = [
+  [buildFenwillowBookshop, buildFenwillowNativeRepair, 697, { origin: [56, 10, -515], turns: 3, fill: 1231 }],
+  [buildRedwashProvisionHouse, buildRedwashNativeRepair, 355, { origin: [349, 12, -35], turns: 1, fill: 973 }],
+  [buildCragwickPlayhouse, buildCragwickNativeRepair, 673, { origin: [-545, 17, 112], turns: 0, fill: 1127 }],
+];
+async function saveReport(name, data) {
+  const target = new URL(`../../docs/building-pool/unified/qualification/${name}.json`, import.meta.url);
+  const contents = JSON.stringify(data, null, 2) + '\n';
+  if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));
+  else await writeFile(target, contents);
+}
+
+if (process.argv.includes('--natural')) {
+  const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
+  const world = new FourRegionWorld(profile.seed, profile);
+  const rows = fixtures.map(([, repaired, expectedWalk, site]) => naturalFixture(world, profile, repaired(), site, expectedWalk));
+  await saveReport('trade-native-natural-sites', {
+    scope: 'Three isolated native replays on generated V6 terrain with foundation fill and paired entrance approaches. Original world immutable, no terrain cuts.',
+    profile, rows,
+  });
+  for (const row of rows) console.log(`${row.canonicalId}: generated ${row.biome} site passed native save replay`);
+} else {
+  const rows = fixtures.map(([original, repaired, expectedWalk]) => materialFixture(original(), repaired(), expectedWalk));
+  await saveReport('trade-native-material-repairs', {
+    scope: 'Exact authored geometry in isolated native Pack2, Manual14 and Pack5 worlds at four rotations. Synthetic elevation, preserved physical assets and save sidecar replay.',
+    rows,
+  });
+  for (const row of rows) console.log(`${row.canonicalId}: all four native rotations passed`);
+}
