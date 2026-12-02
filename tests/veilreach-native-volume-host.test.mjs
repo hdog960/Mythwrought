@@ -160,3 +160,19 @@ test('background advances only active CPU work, never starts requests or publish
   f.setRevision(2);assert.equal(h.advanceBackground(budget),null);assert.equal(h.draw({}).drawn,false);
   f.setLost(true);assert.equal(h.advanceBackground(budget),null);h.dispose();assert.equal(f.counts().live,0);
 });
+
+test('camera mode supersedes private normal work while retaining resident owner and frame fence',()=>{
+  const f=fixture(),h=f.host;f.setStatus(f.gl.CONDITION_SATISFIED);
+  const readers={readRevision:()=>1,readPhysical:()=>({world:f.world,chunks:f.physical})};
+  assert.ok(f.offer(readers).accepted);assert.ok(h.prepare().accepted);
+  f.setDelay(3);
+  assert.ok(f.offer({...readers,focus:{x:2,z:2,feet:120,underside:false}}).accepted);
+  assert.ok(h.prepare().pending);assert.ok(h.draw({}).drawn);
+  const n=f.counts();
+  assert.equal(f.offer({...readers,focus:{x:2,z:2,feet:120,underside:true}}).reason,'camera-mode-superseded');
+  assert.equal(f.counts().publishes,n.publishes);assert.ok(f.counts().cancels>n.cancels);assert.ok(h.hasVisual('old'));assert.ok(h.draw({}).drawn);
+  assert.ok(h.prepare().pending);assert.equal(f.seenFocus.at(-1).underside,true);
+  h.advanceBackground();h.advanceBackground();h.advanceBackground();
+  assert.equal(h.prepare().reason,'gpu-fence');assert.ok(h.finishFrame());assert.ok(h.prepare().accepted);
+  assert.equal(f.counts().publishes,n.publishes+1);h.dispose();assert.equal(f.counts().live,0);
+});
