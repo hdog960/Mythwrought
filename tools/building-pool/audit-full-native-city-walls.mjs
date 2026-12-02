@@ -10,24 +10,48 @@ import { BLOCK, CHUNK_SIZE, VoxelWorld, collides, meshChunk } from '../../src/vo
 import { physicalBodyRegions, runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { admitUpperGpuBatch, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 import { planHeightStream } from '../../src/world-height-stream.mjs';
+import { FourRegionWorld, M7_ENVIRONMENT_GENERATOR, fourRegionProfile, restoreFourRegionWorld }
+  from '../../src/manual-biomes/profile-world.mjs';
+import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
+import { biome130Block, isBiome130BlockId } from '../../src/biome130-registry.mjs';
+import { environmentGround } from '../../src/environment-ground.mjs';
+import { WORLD_MAX_Y } from '../../src/depth.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const baseMaterials = new Map([['builtin:stone', BLOCK.STONE], ['builtin:wood', BLOCK.WOOD]]);
-const origin = [1024, 80, 1024];
+const testOrigin = [1024, 80, 1024];
 const mount = world => {
   world.manual14Layer = createManual14Layer(world);
   world.manual14Collision = box => world.manual14Layer.collision(box);
   return world;
 };
 
-function audit(blueprint, turns, auditMeshes) {
-  const { depth } = blueprint.envelope;
+function checkRoute(world, waypoints) {
+  for (const [segment, end] of waypoints.slice(1).entries()) {
+    const begin = waypoints[segment];
+    for (let sample = 0; sample <= 10; sample++) {
+      const point = begin.map((value, axis) => value + (end[axis] - value) * sample / 10);
+      assert.equal(collides(world, ...point), false, `Blocked route at ${point}`);
+    }
+  }
+  return 11 * (waypoints.length - 1);
+}
+
+function audit(blueprint, turns, auditMeshes, site = null) {
+  const { width, depth } = blueprint.envelope;
   const { navigation, fortification } = blueprint;
+  const origin = site?.origin ?? testOrigin;
   const [ox, oy, oz] = origin;
   function orient([x, y, z], cell = 0) {
-    return turns === 1 ? [ox + depth - cell - z, oy + y, oz + x] : [ox + x, oy + y, oz + z];
+    switch (turns) {
+      case 1: return [ox + depth - cell - z, oy + y, oz + x];
+      case 2: return [ox + width - cell - x, oy + y, oz + depth - cell - z];
+      case 3: return [ox + z, oy + y, oz + width - cell - x];
+      default: return [ox + x, oy + y, oz + z];
+    }
   }
-  const world = mount(new Pack2LiveWorld(new VoxelWorld(179)));
+  const terrain = site ? stageNaturalWallSite(blueprint, orient, site) : null;
+  const world = mount(new Pack2LiveWorld(terrain?.staged ?? new VoxelWorld(179)));
   const stairs = resolveManualFivePackAsset('pack2:017', { orientation: turns });
   const lantern = resolveManualFivePackAsset('pack4:035', { orientation: turns });
   const placements = blueprint.modules.flatMap(group => group.cells);
@@ -66,13 +90,30 @@ function audit(blueprint, turns, auditMeshes) {
   }
 
   const snapshot = { base: world.save(), sidecar: world.pack2Snapshot(), manual14: world.manual14Layer.snapshot() };
-  assert.equal(snapshot.base.edits.length + stairCells.length + lanterns.length, placements.length);
+  const fillCells = (terrain?.foundationFill ?? 0) + (terrain?.approachFill ?? 0);
+  assert.equal(snapshot.base.edits.length + stairCells.length + lanterns.length, placements.length + fillCells);
   assert.equal(snapshot.sidecar.cells.length, stairCells.length + gatePanels.length);
-  const restored = mount(validatePack2Snapshot(structuredClone(snapshot.sidecar), VoxelWorld.restore(structuredClone(snapshot.base))));
+  const base = structuredClone(snapshot.base);
+  const restoredBase = site ? restoreFourRegionWorld(base, site.profile) : VoxelWorld.restore(base);
+  const restored = mount(validatePack2Snapshot(structuredClone(snapshot.sidecar), restoredBase));
   restored.manual14Layer.restore(structuredClone(snapshot.manual14));
   assert.deepEqual(restored.save(), snapshot.base);
   assert.deepEqual(restored.pack2Snapshot(), snapshot.sidecar);
   assert.deepEqual(restored.manual14Layer.snapshot(), snapshot.manual14);
+  let approachBodySamples = 0;
+  for (const { threshold, lane } of terrain?.approaches ?? []) {
+    for (const [x, feet, z] of lane) {
+      assert.equal(collides(restored, x + .5, feet, z + .5), false);
+      assert.equal(collides(restored, x + .5, feet - .1, z + .5), true);
+    }
+    const path = [threshold, ...lane].map(([x, feet, z]) => [x + .5, feet, z + .5]);
+    for (const [index, end] of path.slice(1).entries()) {
+      const begin = path[index];
+      const top = Math.max(begin[1], end[1]);
+      const steps = [begin, [begin[0], top, begin[2]], [end[0], top, end[2]], end];
+      approachBodySamples += checkRoute(restored, steps);
+    }
+  }
 
   const nodes = new Map(navigation.nodes.map(row => [row.id, row]));
   if (auditMeshes) {
@@ -110,14 +151,7 @@ function audit(blueprint, turns, auditMeshes) {
           [x + .5, y + 1, z + .19], [x + .5, y + 1, z + .69],
         ];
         if (i === run.rise - 1) waypoints.push([x + .5, y + 1, z + 1.5]);
-        for (const [segment, end] of waypoints.slice(1).entries()) {
-          const start = waypoints[segment];
-          for (let t = 0; t <= 10; t++) {
-            const at = start.map((value, axis) => value + (end[axis] - value) * t / 10);
-            assert.equal(collides(restored, ...orient(at)), false, `Native stair blocked at ${at}`);
-            stairBodySamples++;
-          }
-        }
+        stairBodySamples += checkRoute(restored, waypoints.map(at => orient(at)));
       }
     }
   }
@@ -146,7 +180,75 @@ function audit(blueprint, turns, auditMeshes) {
     levelRoutes: levelRoutes.length, levelBodySamples, stairRuns: fortification.stairRuns.length,
     stairBodySamples, sealedGateSamples,
     openSnapshotSha256: digest(snapshot), closedPack2Sha256: digest(closedSnapshot),
+    ...(terrain ? {
+      terrain: {
+        profile: site.profile, contactColumns: terrain.contactColumns, foundationFill: terrain.foundationFill,
+        maximumFillDepth: terrain.maximumFillDepth, approachFill: terrain.approachFill, approaches: terrain.approaches,
+        approachBodySamples,
+      },
+    } : {}),
   };
+}
+
+function stageNaturalWallSite(blueprint, orient, site) {
+  const natural = new FourRegionWorld(site.profile.seed, site.profile);
+  const baseline = natural.save();
+  assert.equal(baseline.edits.length, 0);
+  const staged = restoreFourRegionWorld(baseline, site.profile);
+  function bearingTop(x, z) {
+    assert.equal(v6BiomeAt(x, z, natural.seed)?.name, blueprint.biome);
+    for (let y = WORLD_MAX_Y; y >= -4; y--) {
+      const id = natural.get(x, y, z);
+      if (id === BLOCK.AIR) continue;
+      const bearing = isBiome130BlockId(id) ? biome130Block(id).solid
+        : environmentGround(id) || [BLOCK.STONE, BLOCK.DIRT, BLOCK.GRASS].includes(id);
+      assert.ok(bearing && collides(natural, x + .5, y + .9, z + .5), `Unsupported wall contact at ${x},${y},${z}`);
+      return y;
+    }
+    throw new Error(`Missing bearing terrain at ${x},${z}`);
+  }
+  function fill(x, z, bottom, top) {
+    assert.ok(top >= bottom);
+    for (let y = bottom; y < top; y++) {
+      assert.equal(staged.get(x, y, z), BLOCK.AIR);
+      assert.ok(staged.set(x, y, z, BLOCK.STONE));
+    }
+    return top - bottom;
+  }
+  let foundationFill = 0;
+  let maximumFillDepth = 0;
+  const contacts = blueprint.modules.find(group => group.role === 'foundation').cells;
+  for (const [x, y, z] of contacts) {
+    const [wx, baseY, wz] = orient([x, y, z], 1);
+    const depth = fill(wx, wz, bearingTop(wx, wz) + 1, baseY);
+    foundationFill += depth;
+    maximumFillDepth = Math.max(maximumFillDepth, depth);
+  }
+  const approaches = [];
+  let approachFill = 0;
+  for (const gate of blueprint.openings) {
+    for (let x = gate.x; x < gate.x + gate.width; x++) {
+      const lane = [];
+      const entryY = site.origin[1] + gate.y;
+      const threshold = orient([x, gate.y, gate.z], 1);
+      let lastFeet = entryY;
+      for (let offset = 1; offset <= 10; offset++) {
+        const [wx, , wz] = orient([x, 0, gate.z - offset], 1);
+        const naturalFeet = bearingTop(wx, wz) + 1;
+        const feet = Math.max(naturalFeet, entryY - offset);
+        approachFill += fill(wx, wz, naturalFeet, feet);
+        assert.ok(Math.abs(feet - lastFeet) <= 1);
+        lane.push([wx, feet, wz]);
+        lastFeet = feet;
+      }
+      approaches.push({ openingId: gate.id, threshold, lane });
+    }
+  }
+  assert.deepEqual(natural.save(), baseline);
+  assert.equal(staged.save().edits.length, foundationFill + approachFill);
+  assert.equal(foundationFill, site.foundationFill);
+  assert.equal(approachFill, site.approachFill);
+  return { staged, foundationFill, maximumFillDepth, approachFill, approaches, contactColumns: contacts.length };
 }
 
 function checkMeshAndStreaming(blueprint, world, restored, columns, positions, gates, snapshot) {
@@ -223,11 +325,19 @@ function checkMeshAndStreaming(blueprint, world, restored, columns, positions, g
 
 const panelAssemblies = process.argv.includes('--panel-assemblies');
 const auditMeshes = process.argv.includes('--mesh');
+const naturalSite = process.argv.includes('--natural');
 if (auditMeshes && !panelAssemblies) throw new Error('--mesh requires --panel-assemblies');
-const rows = panelAssemblies
+if (naturalSite && (!panelAssemblies || auditMeshes)) throw new Error('--natural requires --panel-assemblies alone');
+const rows = naturalSite ? [audit(buildDuneclaspPanelGateWall(), 2, false, {
+  origin: [-674, 15, -1190], profile: fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR),
+  foundationFill: 68_834, approachFill: 99,
+})] : panelAssemblies
   ? [audit(buildDuneclaspPanelGateWall(), 0, auditMeshes), audit(buildAlderrootPanelGateWall(), 1, auditMeshes)]
   : [audit(buildDuneclaspFreightCircuit(), 0), audit(buildAlderrootGreenwall(), 1)];
-const output = auditMeshes ? {
+const output = naturalSite ? {
+  scope: 'Isolated full Duneclasp wall on generated V7 desert terrain using bearing fill and no cuts. Native save replay covers occupied cells, both gate states and the slope-adjusted approaches.',
+  rows,
+} : auditMeshes ? {
   scope: 'Native wall and Pack2 section meshes before and after synthetic-elevation save replay, actual stream planning, and the budgeted replacement of affected gate meshes. Manual14 fixtures use separate renderer ownership.',
   rows,
 } : {
@@ -237,7 +347,8 @@ const output = auditMeshes ? {
   remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
   rows: panelAssemblies ? rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })) : rows,
 };
-const filename = auditMeshes ? 'large-city-wall-mesh-stream' : panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
+const filename = naturalSite ? 'duneclasp-natural-wall-site' :
+  auditMeshes ? 'large-city-wall-mesh-stream' : panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const text = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(text, await readFile(target, 'utf8'));
