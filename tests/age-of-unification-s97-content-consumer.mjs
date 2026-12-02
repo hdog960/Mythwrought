@@ -17,17 +17,20 @@ for(const r of stationRows){const a=auditBuilding9(r),occupied=new Set(r.cells.m
  const pass=clear&&fixture&&adjacent;const role=roles.get(s.kind)??{total:0,pass:0};role.total++;role.pass+=pass;roles.set(s.kind,role);if(!pass)issues.push({plan:r.id,role:s.kind,approach:p,clear,fixture,adjacent});}
 }
 eq(stationChecks,978);eq(roles.size,27);
-const w=createComposedWorld(createAetherwildsProvider({worldSeed:9702,isolatedCandidate:true}),{expandedMorphology:true}),found=new Map(),reasons={};
+const found=new Map(),reasons={},seedAttempts=[];
+for(const seed of [9702,9703,9704]){const w=createComposedWorld(createAetherwildsProvider({worldSeed:seed,isolatedCandidate:true}),{expandedMorphology:true}),budgets=new Map();
 search:for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)for(let dz=-30;dz<=30;dz+=6)for(let dx=-30;dx<=30;dx+=6){
- if(found.size===6||attempts>=1200)break search;const x=i*768+384+dx,z=j*768+384+dz,p=w.surface(x,z),b=p.biome;if(found.has(b)||w.aerialSite(Math.floor(x/192),Math.floor(z/192))||w.wonderSite(Math.floor(x/192),Math.floor(z/192)))continue;
+ if(found.size===6)break search;const x=i*768+384+dx,z=j*768+384+dz,p=w.surface(x,z),b=p.biome;if(found.has(b)||(budgets.get(b)??0)>=1200||w.aerialSite(Math.floor(x/192),Math.floor(z/192))||w.wonderSite(Math.floor(x/192),Math.floor(z/192)))continue;
  if(![[-4,-5],[-4,5],[4,-5],[4,5],[0,-7],[0,7]].every(([u,v])=>Math.abs(w.surface(x+u,z+v).height-p.height)<=2))continue;
- attempts++;const r=diagnoseSurface21(w,x,z,{experimental:true});reasons[r.reason]=(reasons[r.reason]??0)+1;if(!r.plan)continue;const plan=r.plan,o=surfaceOverlay21(w,plan,{experimental:true}),a=architecture21(BIOMES.indexOf(b),0),original=rows.find(v=>v.id===a.id);
+ attempts++;budgets.set(b,(budgets.get(b)??0)+1);const r=diagnoseSurface21(w,x,z,{experimental:true});reasons[r.reason]=(reasons[r.reason]??0)+1;if(!r.plan)continue;const plan=r.plan,o=surfaceOverlay21(w,plan,{experimental:true}),a=architecture21(BIOMES.indexOf(b),0),original=rows.find(v=>v.id===a.id);
  eq(plan.building,original.id);eq(o.cells.length,plan.cellCount);const map=new Map(o.cells.map(c=>[key(c.x,c.y,c.z),c.material]));eq(map.size,o.cells.length);
  for(const c of original.cells){const k=key(x+c.x,plan.y+c.y,z+c.z);eq(map.get(k),c.material);eq(o.cell(x+c.x,plan.y+c.y,z+c.z),c.material);cellReads++;}
  for(const c of o.cells){eq(known.has(c.material),true);eq(w.cell(c.x,c.y,c.z),'aw:air');eq(o.cell(c.x,c.y,c.z),c.material);cellReads++;}
  for(const route of plan.routes)for(const p of route){eq(o.cell(p.x,p.y-1,p.z)!=='aw:air',true);eq(o.cell(p.x,p.y,p.z),'aw:air');eq(o.cell(p.x,p.y+1,p.z),'aw:air');routeChecks++;}
  assert.throws(()=>surfaceOverlay21(w,{...plan},{experimental:true}));assertions++;eq(diagnoseSurface21(o,x,z,{experimental:true}).reason,'boundary');
- found.set(b,{biome:b,x,y:plan.y,z,authored:original.cells.length,overlay:plan.cellCount,supportColumns:plan.supportColumns});
+ found.set(b,{seed,biome:b,x,y:plan.y,z,authored:original.cells.length,overlay:plan.cellCount,supportColumns:plan.supportColumns});
 }
-eq(found.size>0,true);eq(diagnoseSurface21(w,0,0).reason,'boundary');
-console.log('S97 AW content consumer',JSON.stringify({assertions,registrySymbols:known.size,stationPlans:stationRows.length,stationChecks,stationPass:stationChecks-issues.length,issues,roles:[...roles],auditTotals,attempts,cellReads,routeChecks,reasons,sites:[...found.values()],placed:false,registered:false}));
+ eq(diagnoseSurface21(w,0,0).reason,'boundary');seedAttempts.push({seed,budgets:[...budgets]});if(found.size===6)break;
+}
+console.log('S97 surface search diagnostic',JSON.stringify({attempts,reasons,seedAttempts,sites:[...found.values()]}));eq(found.size>0,true);
+console.log('S97 AW content consumer',JSON.stringify({assertions,registrySymbols:known.size,stationPlans:stationRows.length,stationChecks,stationPass:stationChecks-issues.length,issues,roles:[...roles],auditTotals,attempts,cellReads,routeChecks,reasons,seedAttempts,sites:[...found.values()],placed:false,registered:false}));
