@@ -1,0 +1,2 @@
+# S107 independent edge convention and clipping
+Exact parent241e976f78c1cdf674635d160abb0a7e26748df3. Independently determine shared-edge convention from actual synthetic GPU controls before original scenes. Fixed viewport/full/2x/8x guardband models, no per-pixel model selection. Separate exact ID, coplanar adjacent geometry, category, coverage, and depth results. Capture all remaining Elderwood coverage/depth witnesses. Original .000025 threshold untouched. Pending qualification; no live authority or production claim.
