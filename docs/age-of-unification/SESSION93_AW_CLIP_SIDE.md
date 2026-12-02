@@ -1,0 +1,2 @@
+# S93 held-out side-plane diagnostic
+Exact predecessor 2d6456cfcfbdef07141d1479e3c85293cc4c1add. Two new camera transforms, both original projection shaders, evenly distributed selection of actual side-clipped source triangles before inspecting residuals. Independent homogeneous side-plane clipping, actual GPU explicit clipped homogeneous replay and snapped near/full projected fans, CPU integer edge masks. Fixed policies, no rounding sweep, no driver-internal or acceptance claims. Pending exact execution.
