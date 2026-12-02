@@ -1,0 +1,178 @@
+{
+  "scope": "Read-only wall placement contracts for the exact catalog geometry. The Duneclasp result uses its authenticated V7 desert fixture and the orientation references use disposable flat adapters.",
+  "natural": {
+    "canonicalId": "r3:city-wall:desert:large:1",
+    "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-five-surface-regions-v7",
+      "seed": 179
+    },
+    "origin": [
+      -674,
+      15,
+      -1190
+    ],
+    "turns": 2,
+    "nativeEvidenceSha256": "53055bc9353c7085d7aff988ce91761a9894e6d941f339dfc070b1b237da9dff",
+    "envelope": {
+      "min": [
+        -674,
+        15,
+        -1190
+      ],
+      "max": [
+        -205,
+        37,
+        -809
+      ]
+    },
+    "occupiedSpans": 12350,
+    "routeClearances": 129,
+    "contactColumns": 11334,
+    "foundationCells": 68834,
+    "maximumFillDepth": 15,
+    "reservationsSha256": "9bf3459e33b7214536ec5df4e7c46ddd4348630edb2f23b64cd20e9876ac360b",
+    "fillSha256": "f793aad496bcbaecc66903db5469c1bc7b489c2d301423ff90be1ca1b3a41cf8",
+    "entrances": [
+      {
+        "at": [
+          -298,
+          16,
+          -813
+        ],
+        "facing": "south",
+        "road": true,
+        "openingId": "gate-0"
+      },
+      {
+        "at": [
+          -299,
+          16,
+          -813
+        ],
+        "facing": "south",
+        "road": true,
+        "openingId": "gate-0"
+      },
+      {
+        "at": [
+          -484,
+          16,
+          -813
+        ],
+        "facing": "south",
+        "road": true,
+        "openingId": "gate-1"
+      },
+      {
+        "at": [
+          -485,
+          16,
+          -813
+        ],
+        "facing": "south",
+        "road": true,
+        "openingId": "gate-1"
+      }
+    ],
+    "courtyardObstructionAllowed": [
+      -396,
+      18,
+      -911
+    ],
+    "structureObstructionRefused": [
+      -210,
+      15,
+      -814
+    ],
+    "routeObstructionRefused": [
+      -213,
+      30,
+      -816
+    ]
+  },
+  "dryRuns": [
+    {
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "turns": 0,
+      "facing": "north",
+      "reservations": 12479,
+      "foundationCells": 11334,
+      "entranceLanes": 4,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "turns": 1,
+      "facing": "east",
+      "reservations": 12479,
+      "foundationCells": 11334,
+      "entranceLanes": 4,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "turns": 2,
+      "facing": "south",
+      "reservations": 12479,
+      "foundationCells": 11334,
+      "entranceLanes": 4,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "sourceVersion": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "turns": 3,
+      "facing": "west",
+      "reservations": 12479,
+      "foundationCells": 11334,
+      "entranceLanes": 4,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+      "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+      "turns": 0,
+      "facing": "north",
+      "reservations": 13907,
+      "foundationCells": 12471,
+      "entranceLanes": 2,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+      "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+      "turns": 1,
+      "facing": "east",
+      "reservations": 13907,
+      "foundationCells": 12471,
+      "entranceLanes": 2,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+      "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+      "turns": 2,
+      "facing": "south",
+      "reservations": 13907,
+      "foundationCells": 12471,
+      "entranceLanes": 2,
+      "blockedFillAndRoadRefused": true
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+      "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+      "turns": 3,
+      "facing": "west",
+      "reservations": 13907,
+      "foundationCells": 12471,
+      "entranceLanes": 2,
+      "blockedFillAndRoadRefused": true
+    }
+  ]
+}

@@ -14,10 +14,8 @@ import { admitUpperGpuBatch, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpp
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 import { FourRegionWorld, M7_ENVIRONMENT_GENERATOR, fourRegionProfile, restoreFourRegionWorld }
   from '../../src/manual-biomes/profile-world.mjs';
-import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
-import { biome130Block, isBiome130BlockId } from '../../src/biome130-registry.mjs';
-import { environmentGround } from '../../src/environment-ground.mjs';
-import { WORLD_MAX_Y, sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../../src/depth.mjs';
+import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../../src/depth.mjs';
+import { planNativeWallSite } from './native-wall-site.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const baseMaterials = new Map([['builtin:stone', BLOCK.STONE], ['builtin:wood', BLOCK.WOOD]]);
@@ -52,7 +50,7 @@ function audit(blueprint, turns, auditMeshes, site = null) {
       default: return [ox + x, oy + y, oz + z];
     }
   }
-  const terrain = site ? stageNaturalWallSite(blueprint, orient, site) : null;
+  const terrain = site ? stageNaturalWallSite(blueprint, { ...site, turns }) : null;
   const world = mount(new Pack2LiveWorld(terrain?.staged ?? new VoxelWorld(179)));
   const stairs = resolveManualFivePackAsset('pack2:017', { orientation: turns });
   const lantern = resolveManualFivePackAsset('pack4:035', { orientation: turns });
@@ -198,65 +196,29 @@ function audit(blueprint, turns, auditMeshes, site = null) {
   };
 }
 
-function stageNaturalWallSite(blueprint, orient, site) {
+function stageNaturalWallSite(blueprint, site) {
   const natural = new FourRegionWorld(site.profile.seed, site.profile);
   const baseline = natural.save();
   assert.equal(baseline.edits.length, 0);
+  const { contract, plan, approaches, approachFill } = planNativeWallSite(blueprint, digest(blueprint), site, natural);
+  assert.equal(plan.ok, true, `The natural wall fixture was refused: ${plan.reason}`);
+  assert.deepEqual(natural.save(), baseline);
   const staged = restoreFourRegionWorld(baseline, site.profile);
-  function bearingTop(x, z) {
-    assert.equal(v6BiomeAt(x, z, natural.seed)?.name, blueprint.biome);
-    for (let y = WORLD_MAX_Y; y >= -4; y--) {
-      const id = natural.get(x, y, z);
-      if (id === BLOCK.AIR) continue;
-      const bearing = isBiome130BlockId(id) ? biome130Block(id).solid
-        : environmentGround(id) || [BLOCK.STONE, BLOCK.DIRT, BLOCK.GRASS].includes(id);
-      assert.ok(bearing && collides(natural, x + .5, y + .9, z + .5), `Unsupported wall contact at ${x},${y},${z}`);
-      return y;
-    }
-    throw new Error(`Missing bearing terrain at ${x},${z}`);
-  }
-  function fill(x, z, bottom, top) {
-    assert.ok(top >= bottom);
-    for (let y = bottom; y < top; y++) {
+  for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) {
+    for (let y = fromY; y < toYExclusive; y++) {
       assert.equal(staged.get(x, y, z), BLOCK.AIR);
       assert.ok(staged.set(x, y, z, BLOCK.STONE));
     }
-    return top - bottom;
   }
-  let foundationFill = 0;
-  let maximumFillDepth = 0;
-  const contacts = blueprint.modules.find(group => group.role === 'foundation').cells;
-  for (const [x, y, z] of contacts) {
-    const [wx, baseY, wz] = orient([x, y, z], 1);
-    const depth = fill(wx, wz, bearingTop(wx, wz) + 1, baseY);
-    foundationFill += depth;
-    maximumFillDepth = Math.max(maximumFillDepth, depth);
-  }
-  const approaches = [];
-  let approachFill = 0;
-  for (const gate of blueprint.openings) {
-    for (let x = gate.x; x < gate.x + gate.width; x++) {
-      const lane = [];
-      const entryY = site.origin[1] + gate.y;
-      const threshold = orient([x, gate.y, gate.z], 1);
-      let lastFeet = entryY;
-      for (let offset = 1; offset <= 10; offset++) {
-        const [wx, , wz] = orient([x, 0, gate.z - offset], 1);
-        const naturalFeet = bearingTop(wx, wz) + 1;
-        const feet = Math.max(naturalFeet, entryY - offset);
-        approachFill += fill(wx, wz, naturalFeet, feet);
-        assert.ok(Math.abs(feet - lastFeet) <= 1);
-        lane.push([wx, feet, wz]);
-        lastFeet = feet;
-      }
-      approaches.push({ openingId: gate.id, threshold, lane });
-    }
-  }
-  assert.deepEqual(natural.save(), baseline);
-  assert.equal(staged.save().edits.length, foundationFill + approachFill);
-  assert.equal(foundationFill, site.foundationFill);
-  assert.equal(approachFill, site.approachFill);
-  return { staged, foundationFill, maximumFillDepth, approachFill, approaches, contactColumns: contacts.length };
+  const approachCells = approachFill.reduce((sum, row) => sum + row.toYExclusive - row.fromY, 0);
+  assert.equal(staged.save().edits.length, plan.foundationCells + approachCells);
+  assert.equal(plan.foundationCells, site.foundationFill);
+  assert.equal(approachCells, site.approachFill);
+  return {
+    staged, approaches, foundationFill: plan.foundationCells, approachFill: approachCells,
+    maximumFillDepth: Math.max(...plan.foundation.map(row => row.toYExclusive - row.fromY)),
+    contactColumns: contract.placement.foundations.length,
+  };
 }
 
 function checkMeshAndStreaming(blueprint, world, restored, columns, positions, gates, snapshot, site) {
@@ -373,7 +335,7 @@ if (auditMeshes && !panelAssemblies) throw new Error('--mesh requires --panel-as
 if (naturalSite && !panelAssemblies) throw new Error('--natural requires --panel-assemblies');
 const rows = naturalSite ? [audit(buildDuneclaspPanelGateWall(), 2, auditMeshes, {
   origin: [-674, 15, -1190], profile: fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR),
-  foundationFill: 68_834, approachFill: 99,
+  foundationFill: 68_834, approachFill: 99, maximumFillDepth: 15,
 })] : panelAssemblies
   ? [audit(buildDuneclaspPanelGateWall(), 0, auditMeshes), audit(buildAlderrootPanelGateWall(), 1, auditMeshes)]
   : [audit(buildDuneclaspFreightCircuit(), 0), audit(buildAlderrootGreenwall(), 1)];

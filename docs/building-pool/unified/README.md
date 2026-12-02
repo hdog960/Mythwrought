@@ -20,6 +20,8 @@ The source and admission records are trusted, versioned inputs supplied by the c
 
 The [placement candidate export](qualification/fixture-placement-candidates.json) gives CIV DEV seven exact-version contracts for the existing isolated terrain fixtures. It includes local foundation and entrance coordinates, the tested rotation, the generated profile and world origin, and hashes for the matching native evidence. Each `placement` object can be validated with `createPlacementContract` and evaluated with `planBuildingPlacement` against an independent world adapter. These fixtures cover snow, desert, mountain and enchanted forest. Reedglass's contract covers land bearing and the land entrance. All seven remain provisional, with production admission subject to the catalog's independent receipt checks.
 
+Large walls use the provisional `createWallPlacementContract` and `planWallPlacement` functions in `src/building-pool/unified/wall-placement.mjs`. Supply the exact source version and site criteria for fill, allowable relief, surfaces and rotations. A successful plan returns the broad envelope for indexing, the occupied and navigation clearance volumes for reservation, foundation fill ranges, and an oriented anchor for each gate lane. The existing world owner supplies entrance and road checks and commits any later placement against the evaluated revision. The Duneclasp fixture replayed the exact published fill and approach lanes. It allowed an obstruction in the open courtyard and refused obstructions in the structure and route volumes. Both wall contracts were exercised in all four rotations. [Wall placement evidence](qualification/large-city-wall-placement-contract.json)
+
 ## Qualification evidence
 
 - The [4A recovery](recovered-state-knowledge.json) verifies 17 designs and 378,136 occupied cells, with exact producer blobs, schema checks, room counts and navigation positions.
@@ -82,6 +84,7 @@ Use `--panel-assemblies --mesh --check` to verify section parity, stream selecti
 Use `--panel-assemblies --natural --check` to verify Duneclasp's generated desert site.
 Add `--mesh` to verify the site against the native surface and upper mesh planners.
 Run `node tools/building-pool/audit-native-wall-gate-alternative.mjs --group-plan --check` to verify the grouped gate plans.
+Run `node tools/building-pool/audit-wall-placement-contract.mjs --check` to verify the sparse wall placement contracts and the Duneclasp site.
 
 Reproduce the two natural desert fixtures with `node tools/building-pool/audit-natural-desert-originals.mjs --check`.
 Reproduce the Reedglass quay and temporary water fixture with `node tools/building-pool/audit-reedglass-quay.mjs --check`.
