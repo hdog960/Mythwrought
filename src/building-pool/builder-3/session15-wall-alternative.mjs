@@ -46,5 +46,5 @@ export function buildWallAlternative(id){
  }
  for(const q of bp.clearances)for(let x=q.x;x<q.x+q.width;x++)for(let z=q.z;z<q.z+q.depth;z++){stats.routeSupportPositions++;const c=lookup(alternate,x,q.y-1,z);if(!c?.boxes)stats.unresolvedRouteSupports++;else if(c.ref==='pack1:008')stats.stairRouteSupports++;else if(fullTop(c.boxes))stats.fullRouteSupports++;else stats.nonFullRouteSupports++;}
  for(const s of bp.spaces.filter(s=>s.kind.startsWith('covered'))){const q=s.bounds;for(let x=q.x;x<q.x+q.width;x++)for(let z=q.z;z<q.z+q.depth;z++){stats.roofUndersides++;const c=lookup(alternate,x,q.y+3,z);if(c?.boxes?.some(b=>b[0]===0&&b[2]===0&&b[3]===1&&b[5]===1&&b[1]===0))stats.fullRoofUndersides++;}}
- return {bp,p,source,alternate,variants,index,lookup,report:{id,...stats,changed,mounts,examples,originalUnchanged:true,materialAlternativeOnly:true,livePlaced:false,loadQualified:false}};
+ return {bp,p,source,alternate,variants,index,lookup,report:{id,...stats,changedByReason:changed,mounts,examples,originalUnchanged:true,materialAlternativeOnly:true,livePlaced:false,loadQualified:false}};
 }
