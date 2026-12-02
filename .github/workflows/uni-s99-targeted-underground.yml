@@ -1,0 +1,28 @@
+name: UNI S99 AW targeted underground suitability
+on:
+  push:
+    branches: [dev/age-of-unification-20261129]
+    paths:
+      - '.github/workflows/uni-s99-targeted-underground.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '8540637a96455919916bc54a32531982a2790ffb'
+          path: aw-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git rev-parse HEAD
+          test "$(git -C aw-source rev-parse HEAD)" = "8540637a96455919916bc54a32531982a2790ffb"
+          node tests/age-of-unification-s99-targeted-underground.mjs
