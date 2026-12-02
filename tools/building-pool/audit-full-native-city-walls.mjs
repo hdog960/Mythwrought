@@ -3,10 +3,12 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs';
+import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall } from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
-import { BLOCK, CHUNK_SIZE, VoxelWorld, collides, meshChunk } from '../../src/voxel.mjs';
+import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
+import { BLOCK, CHUNK_SIZE, VoxelWorld, chunkWindow, collides, meshChunk } from '../../src/voxel.mjs';
 import { physicalBodyRegions, runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { admitUpperGpuBatch, UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 import { planHeightStream } from '../../src/world-height-stream.mjs';
@@ -15,7 +17,7 @@ import { FourRegionWorld, M7_ENVIRONMENT_GENERATOR, fourRegionProfile, restoreFo
 import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { biome130Block, isBiome130BlockId } from '../../src/biome130-registry.mjs';
 import { environmentGround } from '../../src/environment-ground.mjs';
-import { WORLD_MAX_Y } from '../../src/depth.mjs';
+import { WORLD_MAX_Y, sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../../src/depth.mjs';
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const baseMaterials = new Map([['builtin:stone', BLOCK.STONE], ['builtin:wood', BLOCK.WOOD]]);
@@ -119,11 +121,17 @@ function audit(blueprint, turns, auditMeshes, site = null) {
   if (auditMeshes) {
     const columns = placements.map(([x, y, z]) => orient([x, y, z], 1));
     const viewPositions = navigation.nodes.map(({ x, y, z }) => orient([x + .6, y, z + .5]));
+    for (const { lane } of terrain?.approaches ?? []) {
+      for (const [x, y, z] of lane) {
+        columns.push([x, y - 1, z]);
+        viewPositions.push([x + .5, y, z + .5]);
+      }
+    }
     const gatePositions = assemblies.map(({ openingId, cells }) => {
       const { x, y, z } = nodes.get(openingId);
       return { openingId, viewer: orient([x + .6, y, z + .5]), panels: cells.map(cell => orient(cell, 1)) };
     });
-    return checkMeshAndStreaming(blueprint, world, restored, columns, viewPositions, gatePositions, snapshot.sidecar);
+    return checkMeshAndStreaming(blueprint, world, restored, columns, viewPositions, gatePositions, snapshot.sidecar, site);
   }
   let levelBodySamples = 0;
   const levelRoutes = navigation.edges.filter(row => row.kind === 'level');
@@ -251,21 +259,41 @@ function stageNaturalWallSite(blueprint, orient, site) {
   return { staged, foundationFill, maximumFillDepth, approachFill, approaches, contactColumns: contacts.length };
 }
 
-function checkMeshAndStreaming(blueprint, world, restored, columns, positions, gates, snapshot) {
+function checkMeshAndStreaming(blueprint, world, restored, columns, positions, gates, snapshot, site) {
   const owner = ([x, y, z]) => [Math.floor(x / CHUNK_SIZE), Math.floor(z / CHUNK_SIZE), runtimeSectionForY(y)];
   const owners = new Map(columns.map(at => {
     const item = owner(at);
     return [runtimeMeshKey(...item), item];
   }));
-  const water = new Float32Array();
+  const empty = new Float32Array();
+  function append(base, extra) {
+    if (!extra.length) return base;
+    const combined = new Float32Array(base.length + extra.length);
+    combined.set(base);
+    combined.set(extra, base.length);
+    return combined;
+  }
+  function sectionMesh(host, item) {
+    const solid = meshChunk(host, ...item);
+    if (!site) return { vertices: solid, water: empty };
+    const manual = meshManual14Chunk(host.manual14Layer, ...item);
+    return {
+      vertices: append(solid, manual.opaque),
+      water: append(pack2WaterSectionVertices(host, ...item), manual.transparent),
+    };
+  }
   const bytes = new Map();
+  const waterBytes = new Map();
   const meshHash = createHash('sha256');
   for (const [key, item] of owners) {
-    const before = meshChunk(world, ...item);
-    const after = meshChunk(restored, ...item);
+    const before = sectionMesh(world, item);
+    const after = sectionMesh(restored, item);
     assert.deepEqual(after, before);
-    bytes.set(key, validateUpperSectionGeometry(after, water));
-    meshHash.update(key).update(Buffer.from(after.buffer, after.byteOffset, after.byteLength));
+    const { vertices, water } = after;
+    bytes.set(key, item[2] > 0 ? validateUpperSectionGeometry(vertices, water) : vertices.byteLength + water.byteLength);
+    waterBytes.set(key, water.byteLength);
+    meshHash.update(key);
+    for (const mesh of [vertices, water]) meshHash.update(Buffer.from(mesh.buffer, mesh.byteOffset, mesh.byteLength));
   }
 
   let maxPlannedOwners = 0;
@@ -273,15 +301,20 @@ function checkMeshAndStreaming(blueprint, world, restored, columns, positions, g
   let maxResidentBytes = 0;
   function viewPlan([x, feet, z]) {
     const viewer = { x, feet, z };
-    const plan = planHeightStream(restored, viewer, []);
+    const sections = site ? sectionWindow(feet, surfaceOpeningNearby(restored, x, z)) : [];
+    const legacy = sections.flatMap(section =>
+      chunkWindow(x, z, sectionChunkRadius(section, sections[0])).map(chunk => ({ ...chunk, section })));
+    const plan = planHeightStream(restored, viewer, legacy);
     const keys = new Set(plan.map(({ cx, cz, section }) => runtimeMeshKey(cx, cz, section)));
     for (const region of physicalBodyRegions(viewer)) assert.ok(keys.has(region.key));
-    return { plan, keys };
+    return plan;
   }
   for (const position of positions) {
-    const { plan, keys } = viewPlan(position);
-    const nonempty = plan.filter(entry => entry.occupied).length;
-    const residentBytes = Array.from(keys).reduce((total, key) => total + (bytes.get(key) ?? 0), 0);
+    const plan = viewPlan(position);
+    const upper = plan.filter(entry => entry.section > 0);
+    const nonempty = upper.filter(entry => entry.occupied).length;
+    const residentBytes = upper.reduce((total, { cx, cz, section }) =>
+      total + (bytes.get(runtimeMeshKey(cx, cz, section)) ?? 0), 0);
     assert.ok(plan.length <= 25 && nonempty <= UPPER_GPU_OWNERS && residentBytes <= UPPER_RESIDENT_BYTES);
     maxPlannedOwners = Math.max(maxPlannedOwners, plan.length);
     maxNonemptyOwners = Math.max(maxNonemptyOwners, nonempty);
@@ -294,25 +327,30 @@ function checkMeshAndStreaming(blueprint, world, restored, columns, positions, g
     for (const at of panels) {
       const item = owner(at);
       const key = runtimeMeshKey(...item);
-      if (!affectedOwners.has(key)) affectedOwners.set(key, { item, open: meshChunk(restored, ...item) });
+      if (!affectedOwners.has(key)) affectedOwners.set(key, { item, open: sectionMesh(restored, item) });
     }
     const resident = new Map();
-    for (const { cx, cz, section } of viewPlan(viewer).plan) {
+    for (const { cx, cz, section } of viewPlan(viewer)) {
       const key = runtimeMeshKey(cx, cz, section);
-      resident.set(key, { section, count: (bytes.get(key) ?? 0) / 36, waterCount: 0 });
+      const transparent = waterBytes.get(key) ?? 0;
+      resident.set(key, { section, count: ((bytes.get(key) ?? 0) - transparent) / 36, waterCount: transparent / 36 });
     }
     for (const at of panels) assert.ok(restored.updatePack2State(...at, { ...restored.getPack2State(...at), open: false }));
     const batch = [];
     for (const [key, { item, open }] of affectedOwners) {
       assert.ok(resident.has(key), 'The viewed gate mesh must already be resident');
-      const vertices = meshChunk(restored, ...item);
-      assert.notDeepEqual(vertices, open);
+      const { vertices, water } = sectionMesh(restored, item);
+      assert.notDeepEqual(vertices, open.vertices);
+      assert.deepEqual(water, open.water);
       batch.push({ key, section: item[2], vertices, water });
     }
     const budget = admitUpperGpuBatch(resident, batch);
     for (const at of panels) assert.ok(restored.updatePack2State(...at, { ...restored.getPack2State(...at), open: true }));
-    for (const { item, open } of affectedOwners.values()) assert.deepEqual(meshChunk(restored, ...item), open);
-    gateReplacements.push({ openingId, replacedOwners: affectedOwners.size, budget });
+    for (const { item, open } of affectedOwners.values()) assert.deepEqual(sectionMesh(restored, item), open);
+    gateReplacements.push({
+      openingId, replacedOwners: affectedOwners.size, budget,
+      ...(site ? { replacementSectionBytes: batch.map(({ key, vertices, water }) => [key, vertices.byteLength + water.byteLength]) } : {}),
+    });
   }
   assert.deepEqual(restored.pack2Snapshot(), snapshot);
   return {
@@ -320,6 +358,11 @@ function checkMeshAndStreaming(blueprint, world, restored, columns, positions, g
     checkedMeshOwners: owners.size, maximumSectionBytes: Math.max(...bytes.values()), meshSha256: meshHash.digest('hex'),
     sampledStreamPositions: positions.length, maxPlannedOwners, maxNonemptyOwners, maxResidentBytes,
     gateReplacements,
+    ...(site ? {
+      profile: site.profile, origin: site.origin,
+      legacyMeshOwners: [...owners.values()].filter(([, , section]) => section <= 0).length,
+      maximumUpperMeshBytes: Math.max(...[...owners].filter(([, [, , section]]) => section > 0).map(([key]) => bytes.get(key))),
+    } : {}),
   };
 }
 
@@ -327,14 +370,17 @@ const panelAssemblies = process.argv.includes('--panel-assemblies');
 const auditMeshes = process.argv.includes('--mesh');
 const naturalSite = process.argv.includes('--natural');
 if (auditMeshes && !panelAssemblies) throw new Error('--mesh requires --panel-assemblies');
-if (naturalSite && (!panelAssemblies || auditMeshes)) throw new Error('--natural requires --panel-assemblies alone');
-const rows = naturalSite ? [audit(buildDuneclaspPanelGateWall(), 2, false, {
+if (naturalSite && !panelAssemblies) throw new Error('--natural requires --panel-assemblies');
+const rows = naturalSite ? [audit(buildDuneclaspPanelGateWall(), 2, auditMeshes, {
   origin: [-674, 15, -1190], profile: fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR),
   foundationFill: 68_834, approachFill: 99,
 })] : panelAssemblies
   ? [audit(buildDuneclaspPanelGateWall(), 0, auditMeshes), audit(buildAlderrootPanelGateWall(), 1, auditMeshes)]
   : [audit(buildDuneclaspFreightCircuit(), 0), audit(buildAlderrootGreenwall(), 1)];
-const output = naturalSite ? {
+const output = naturalSite && auditMeshes ? {
+  scope: 'Exact wall, Pack2 and Manual14 meshes before and after isolated V7 desert fixture reload, including native terrain and water, stream selection and both gate replacements.',
+  rows,
+} : naturalSite ? {
   scope: 'Isolated full Duneclasp wall on generated V7 desert terrain using bearing fill and no cuts. Native save replay covers occupied cells, both gate states and the slope-adjusted approaches.',
   rows,
 } : auditMeshes ? {
@@ -347,7 +393,7 @@ const output = naturalSite ? {
   remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
   rows: panelAssemblies ? rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })) : rows,
 };
-const filename = naturalSite ? 'duneclasp-natural-wall-site' :
+const filename = naturalSite ? (auditMeshes ? 'duneclasp-natural-wall-mesh-stream' : 'duneclasp-natural-wall-site') :
   auditMeshes ? 'large-city-wall-mesh-stream' : panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const text = JSON.stringify(output, null, 2) + '\n';

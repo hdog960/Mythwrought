@@ -1,0 +1,63 @@
+{
+  "scope": "Exact wall, Pack2 and Manual14 meshes before and after isolated V7 desert fixture reload, including native terrain and water, stream selection and both gate replacements.",
+  "rows": [
+    {
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "version": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "checkedMeshOwners": 348,
+      "maximumSectionBytes": 322488,
+      "meshSha256": "9bebb4257599639e9013c9f2662d7008215cbe0d6c91f05ba01bc8d93f24e867",
+      "sampledStreamPositions": 118,
+      "maxPlannedOwners": 25,
+      "maxNonemptyOwners": 8,
+      "maxResidentBytes": 739152,
+      "gateReplacements": [
+        {
+          "openingId": "gate-0",
+          "replacedOwners": 1,
+          "budget": {
+            "bytes": 584496,
+            "owners": 8,
+            "staged": 0,
+            "peak": 584496
+          },
+          "replacementSectionBytes": [
+            [
+              "-19,-51",
+              304344
+            ]
+          ]
+        },
+        {
+          "openingId": "gate-1",
+          "replacedOwners": 1,
+          "budget": {
+            "bytes": 464400,
+            "owners": 8,
+            "staged": 0,
+            "peak": 464400
+          },
+          "replacementSectionBytes": [
+            [
+              "-31,-51",
+              261144
+            ]
+          ]
+        }
+      ],
+      "profile": {
+        "kind": "mythwrought-generation-profile",
+        "version": 1,
+        "generator": "mythwrought-five-surface-regions-v7",
+        "seed": 179
+      },
+      "origin": [
+        -674,
+        15,
+        -1190
+      ],
+      "legacyMeshOwners": 182,
+      "maximumUpperMeshBytes": 200664
+    }
+  ]
+}
