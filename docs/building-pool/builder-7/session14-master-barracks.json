@@ -1,0 +1,163 @@
+{
+  "scope": "Exact previously unscreened Master barracks constructor pools; actual original 3B validator for matching exclusively owned unresolved rows; no physical/native or final approval.",
+  "base": "6b263e9bf818629f22b99ac2de04808d61903775",
+  "pins": {
+    "master": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+    "roster": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "assets": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "contract": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946"
+  },
+  "screened": [
+    {
+      "path": "src/building-pool/master-builder/session15-barracks.mjs",
+      "blob": "c61794492cebe0987233e483f7771aa19bd60271",
+      "declared": 2,
+      "ids": [
+        "r3:barracks:desert:medium:2",
+        "r3:barracks:enchanted-forest:medium:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session16-barracks.mjs",
+      "blob": "cdabddd26a73cd88ef47321f06f1166eb99bb288",
+      "declared": 3,
+      "ids": [
+        "r3:barracks:temperate:small:3",
+        "r3:barracks:desert:small:3",
+        "r3:barracks:snow:small:3"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session17-barracks.mjs",
+      "blob": "1d61776e273163884a15ddded8527337f28b3d6c",
+      "declared": 2,
+      "ids": [
+        "r3:barracks:enchanted-forest:small:3",
+        "r3:barracks:mountain:small:3"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session18-barracks.mjs",
+      "blob": "97d0ee9b4a1e5ce666364a9c05788471eabb4d65",
+      "declared": 3,
+      "ids": [
+        "r3:barracks:temperate:small:4",
+        "r3:barracks:desert:small:4",
+        "r3:barracks:snow:small:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session21-barracks.mjs",
+      "blob": "da3076a809c34fbc70561a66d337e29ae8d531bf",
+      "declared": 3,
+      "ids": [
+        "r3:barracks:mountain:medium:3",
+        "r3:barracks:temperate:medium:4",
+        "r3:barracks:desert:medium:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session22-barracks.mjs",
+      "blob": "7e70a864b63e284be477ecf15d6c1c793d963cb6",
+      "declared": 3,
+      "ids": [
+        "r3:barracks:snow:medium:4",
+        "r3:barracks:enchanted-forest:medium:4",
+        "r3:barracks:mountain:medium:4"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session25-barracks.mjs",
+      "blob": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+      "declared": 3,
+      "ids": [
+        "r3:barracks:snow:large:2",
+        "r3:barracks:enchanted-forest:large:2",
+        "r3:barracks:mountain:large:2"
+      ]
+    },
+    {
+      "path": "src/building-pool/master-builder/session26-barracks.mjs",
+      "blob": "ac842f52442b09652f6fcfaec59350dd7e460f94",
+      "declared": 3,
+      "ids": [
+        "r3:barracks:temperate:large:3",
+        "r3:barracks:desert:large:3",
+        "r3:barracks:snow:large:3"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r3:barracks:desert:medium:2",
+      "title": "Duneshade Split-Court Caravan Garrison",
+      "path": "src/building-pool/master-builder/session15-barracks.mjs",
+      "blob": "c61794492cebe0987233e483f7771aa19bd60271",
+      "cells": 19486,
+      "modules": 9,
+      "spaces": 7
+    },
+    {
+      "id": "r3:barracks:temperate:small:4",
+      "title": "Riveroak Four-Court Bridgewatch Barracks",
+      "path": "src/building-pool/master-builder/session18-barracks.mjs",
+      "blob": "97d0ee9b4a1e5ce666364a9c05788471eabb4d65",
+      "cells": 12157,
+      "modules": 9,
+      "spaces": 5
+    },
+    {
+      "id": "r3:barracks:enchanted-forest:medium:4",
+      "title": "Starwillow Six-Court Lantern Bastion",
+      "path": "src/building-pool/master-builder/session22-barracks.mjs",
+      "blob": "7e70a864b63e284be477ecf15d6c1c793d963cb6",
+      "cells": 31740,
+      "modules": 9,
+      "spaces": 7
+    },
+    {
+      "id": "r3:barracks:mountain:large:2",
+      "title": "Granitecrown Eight-Wing Skyward Stronghold",
+      "path": "src/building-pool/master-builder/session25-barracks.mjs",
+      "blob": "bb8f3d5891267935c47c635617bbb77f8f4176b3",
+      "cells": 69804,
+      "modules": 9,
+      "spaces": 9
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 50
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 35
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 35
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}
