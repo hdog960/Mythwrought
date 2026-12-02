@@ -30,8 +30,8 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     function* prepare(){
       const bank=yield* prepareVeilreachHybridBank(terrain,rows,r.focus,{masked:new Set(readMasked()),
         protectedOwners:r.protectedOwners,editedTiles:r.editedTiles,maxVolumes:VEILREACH_FIXED_VOLUME_CAPACITY,retainWitnesses:false,priorityOwners:r.priorityOwners,allowMeshOnly:true});
-      const detail={ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,bytes:bank.bytes,
-        ordinaryAttempts:bank.stats.ordinaryAttempts,attempts:bank.stats.attempts,underside:bank.stats.underside,priorityOutcomes:bank.priorityOutcomes};
+      const detail={ownersCount:bank.volumes.length,meshOnlyAccepted:bank.stats.meshOnlyAccepted,meshPromoted:bank.stats.meshPromoted,meshPromotionVertices:bank.stats.meshPromotionVertices,bytes:bank.bytes,
+        ordinaryAttempts:bank.stats.ordinaryAttempts,visibleAttempts:bank.stats.visibleAttempts,attempts:bank.stats.attempts,underside:bank.stats.underside,priorityOutcomes:bank.priorityOutcomes};
       if(!bank.volumes.length&&!bank.stats.meshOnlyAccepted)return {ticket:null,...detail};
       const ticket=yield* exchange.prepare(bank);
       return {ticket,...detail};
@@ -75,7 +75,7 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     try{
       const result=exchange.commitPrepared(r.ticket,options(r));
       if(lastAttempt)lastAttempt={...lastAttempt,outcome:result.accepted?'published':result.reason};
-      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,ordinaryAttempts:r.ordinaryAttempts,attempts:r.attempts,underside:r.underside,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
+      if(result.accepted){stats.completed++;last={kind:'hybrid',owners:r.ownersCount,meshOnlyAccepted:r.meshOnlyAccepted,meshPromoted:r.meshPromoted,meshPromotionVertices:r.meshPromotionVertices,ordinaryAttempts:r.ordinaryAttempts,visibleAttempts:r.visibleAttempts,attempts:r.attempts,underside:r.underside,bytes:r.bytes,...(r.priorityOutcomes?{priorityOutcomes:r.priorityOutcomes}:{})};}
       else stats.refused++;
       return result;
     }finally{exchange.discardPrepared(r.ticket);stats.commitMs+=clock()-t;}
@@ -84,6 +84,6 @@ export function createVeilreachVolumeRuntime(exchange,{clock=()=>performance.now
     if(closed)return {drawn:false};
     return exchange.draw(args);
   }
-  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),lastAttempt:lastAttempt?{...lastAttempt}:null,last: last?{...last,...(last.priorityOutcomes?{priorityOutcomes:last.priorityOutcomes.map(x=>({...x}))}:{})}:null}),
+  return {request,advance,publish,draw,cancelPreparation:cancel,stats:()=>({...stats,pending:Boolean(pending),ready:Boolean(ready),pendingFocus:pending?{...pending.focus}:null,lastAttempt:lastAttempt?{...lastAttempt}:null,last: last?{...last,...(last.priorityOutcomes?{priorityOutcomes:last.priorityOutcomes.map(x=>({...x}))}:{})}:null}),
     dispose(){if(closed)return;cancel();closed=true;source=null;last=lastAttempt=null;exchange.dispose();}};
 }
