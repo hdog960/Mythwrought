@@ -65,17 +65,34 @@ test('fortification and industry bindings replay the authenticated producers and
   }
 });
 
-for (const [name, expectedCells, expectedStairs] of [
-  ['duneclasp', 157573, 56], ['alderroot', 191245, 64],
+for (const [name, expectedCells, expectedStairs, expectedGates] of [
+  ['duneclasp', 157573, 56, 2], ['alderroot', 191245, 64, 1],
 ]) {
-  test(`${name} exposes connected original city-wall geometry with two physical ascents`, async () => {
+  test(`${name} preserves its wall and exposes native full-height gate assemblies`, async () => {
     const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
     const [record] = (await readJson(`authored-${name}.json`)).rows;
     const { canonicalId, version } = record;
-    const blueprint = await catalog.inspectBlueprint(canonicalId, version);
-    assert.equal(sha256(JSON.stringify(blueprint)), version);
+    const repair = (await readJson('physical-source-repairs.json')).rows
+      .find(row => row.canonicalId === canonicalId);
+    const blueprint = await catalog.inspectBlueprint(canonicalId, repair.version);
+    const original = await loadInheritedBuilding(record);
+    assert.equal(sha256(JSON.stringify(original)), version);
+    assert.equal(sha256(JSON.stringify(blueprint)), repair.version);
+    assert.equal(repair.predecessor.version, version);
+    assert.equal(catalog.get(canonicalId).sourceVersion, repair.version);
+    assert.deepEqual(blueprint.modules, original.modules);
+    assert.deepEqual(blueprint.navigation, original.navigation);
     assert.equal(blueprint.modules.flatMap(row => row.cells).length, expectedCells);
     assert.equal(blueprint.modules.find(row => row.role === 'stair').cells.length, expectedStairs);
+    assert.equal(blueprint.gateAssemblies.length, expectedGates);
+    for (const [index, gate] of blueprint.gateAssemblies.entries()) {
+      const { id, x, y, width, height } = blueprint.openings[index];
+      assert.equal(gate.openingId, id);
+      assert.equal(gate.asset, 'pack2:020');
+      assert.equal(gate.defaultState.open, true);
+      assert.deepEqual(gate.cells, Array.from({ length: width }, (_, lane) =>
+        Array.from({ length: height }, (_, level) => [x + lane, y + level, 6])).flat());
+    }
     assert.equal(blueprint.fortification.stairRuns.length, 2);
     assert.equal(blueprint.navigation.nodes.length, record.navigation);
     const [physical, historical, visual] = await Promise.all([
@@ -92,7 +109,14 @@ for (const [name, expectedCells, expectedStairs] of [
     assert.deepEqual(comparison.failures, []);
     assert.equal(visual.version, version);
     assert.equal(visual.totalImages, 6);
-    assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'city', version }), null);
+    const [native, repairedVisual] = await Promise.all([readJson(repair.nativeEvidence), readJson(repair.visualEvidence)]);
+    const nativeRow = native.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(nativeRow.version, repair.version);
+    assert.equal(nativeRow.replay.nativeGatePanels, expectedGates * 6);
+    assert.ok(nativeRow.replay.sealedGateSamples > 0);
+    assert.equal(repairedVisual.version, repair.version);
+    assert.equal(repairedVisual.totalImages, 6);
+    assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: repair.version }), null);
   });
 }
 

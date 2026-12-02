@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
+import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall } from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
 import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
 
@@ -26,7 +27,6 @@ function audit(blueprint, turns) {
   const world = mount(new Pack2LiveWorld(new VoxelWorld(179)));
   const stairs = resolveManualFivePackAsset('pack2:017', { orientation: turns });
   const lantern = resolveManualFivePackAsset('pack4:035', { orientation: turns });
-  const door = resolveManualFivePackAsset('pack2:020', { orientation: turns, state: { open: true } });
   const placements = blueprint.modules.flatMap(group => group.cells);
   const stairCells = [];
   const lanterns = [];
@@ -45,9 +45,22 @@ function audit(blueprint, turns) {
   for (const at of stairCells) assert.ok(world.placePack2(...at, stairs.numericId, { rotation: turns }));
   assert.equal(world.manual14Layer.placeMany(lanterns), lanterns.length);
 
-  const gatePanels = fortification.gateIndices.flatMap(gateX =>
-    [gateX, gateX + 1].flatMap(x => [1, 2, 3].map(y => orient([x, y, 6], 1))));
-  for (const at of gatePanels) assert.ok(world.placePack2(...at, door.numericId, { rotation: turns, open: true }));
+  const assemblies = blueprint.gateAssemblies ?? fortification.gateIndices.map(gateX => ({
+    asset: 'pack2:020', orientation: 0, defaultState: { open: true },
+    cells: [gateX, gateX + 1].flatMap(x => [1, 2, 3].map(y => [x, y, 6])),
+  }));
+  assert.equal(assemblies.length, blueprint.openings.length);
+  const gatePanels = [];
+  for (const { asset, orientation, defaultState, cells } of assemblies) {
+    const rotation = (orientation + turns) % 4;
+    const door = resolveManualFivePackAsset(asset, { orientation: rotation, state: defaultState });
+    assert.equal(cells.length, 6);
+    for (const cell of cells) {
+      const at = orient(cell, 1);
+      assert.ok(world.placePack2(...at, door.numericId, { rotation, ...defaultState }));
+      gatePanels.push(at);
+    }
+  }
 
   const snapshot = { base: world.save(), sidecar: world.pack2Snapshot(), manual14: world.manual14Layer.snapshot() };
   assert.equal(snapshot.base.edits.length + stairCells.length + lanterns.length, placements.length);
@@ -124,16 +137,19 @@ function audit(blueprint, turns) {
   };
 }
 
-const rows = [
-  audit(buildDuneclaspFreightCircuit(), 0),
-  audit(buildAlderrootGreenwall(), 1),
-];
+const panelAssemblies = process.argv.includes('--panel-assemblies');
+const rows = panelAssemblies
+  ? [audit(buildDuneclaspPanelGateWall(), 0), audit(buildAlderrootPanelGateWall(), 1)]
+  : [audit(buildDuneclaspFreightCircuit(), 0), audit(buildAlderrootGreenwall(), 1)];
 const report = {
-  scope: 'Full authored geometry in two isolated native worlds at a synthetic elevation. Temporary six-panel Pack2 gates use preserved threshold coordinates. Open and closed state survives replay.',
+  scope: panelAssemblies
+    ? 'Full authored panel-assembly versions in isolated native worlds at a synthetic elevation. Every Pack2 panel and both gate states survive save replay.'
+    : 'Full authored geometry in two isolated native worlds at a synthetic elevation. Temporary six-panel Pack2 gates use preserved threshold coordinates. Open and closed state survives replay.',
   remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
-  rows,
+  rows: panelAssemblies ? rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })) : rows,
 };
-const target = new URL('../../docs/building-pool/unified/qualification/large-city-wall-full-native.json', import.meta.url);
+const filename = panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
+const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const text = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(text, await readFile(target, 'utf8'));
 else await writeFile(target, text);

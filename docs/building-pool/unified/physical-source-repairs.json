@@ -177,6 +177,62 @@
       "nativeEvidence": "qualification/trade-native-material-repairs.json",
       "visualEvidence": "qualification/cragwick-native-visuals/manifest.json",
       "historicalComparison": "qualification/trade-culture-originals-history.json"
+    },
+    {
+      "slot": "roadmap-3b/city-wall/desert/large/1",
+      "canonicalId": "r3:city-wall:desert:large:1",
+      "title": "Duneclasp Twin Freight Circuit",
+      "dimensions": [
+        469,
+        22,
+        381
+      ],
+      "placements": 157573,
+      "rooms": 36,
+      "navigation": 78,
+      "sourcePath": "src/building-pool/unified/large-city-wall-panel-gates.mjs",
+      "sourceRef": "ac1abe5da082391a550f2c8b00f2225e82934185",
+      "sourceBlob": "6daa5950073279f97e161ee5cb856e040ced3976",
+      "sourceExport": "buildDuneclaspPanelGateWall",
+      "version": "d391f702e3b7df5cc98d298348ea6ff6d6ea594316c855cf01a2bef50e208b84",
+      "qualification": "provisional",
+      "predecessor": {
+        "sourcePath": "src/building-pool/unified/large-city-wall-originals.mjs",
+        "sourceRef": "2968277a9ae74512ccc8b8a8a39782532af3c299",
+        "sourceBlob": "7ff52f07f8f84f974234948905cbd65bcafa85b4",
+        "version": "0094572d5af9da7fdbb1377d64c78765d19277e983524ff2a23fd4017992c90e"
+      },
+      "nativeEvidence": "qualification/large-city-wall-panel-native.json",
+      "visualEvidence": "qualification/duneclasp-panel-visuals/manifest.json",
+      "historicalComparison": "qualification/large-city-wall-history.json"
+    },
+    {
+      "slot": "roadmap-3b/city-wall/enchanted-forest/large/1",
+      "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+      "title": "Alderroot Forked Greenwall",
+      "dimensions": [
+        455,
+        24,
+        431
+      ],
+      "placements": 191245,
+      "rooms": 41,
+      "navigation": 88,
+      "sourcePath": "src/building-pool/unified/large-city-wall-panel-gates.mjs",
+      "sourceRef": "ac1abe5da082391a550f2c8b00f2225e82934185",
+      "sourceBlob": "6daa5950073279f97e161ee5cb856e040ced3976",
+      "sourceExport": "buildAlderrootPanelGateWall",
+      "version": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+      "qualification": "provisional",
+      "predecessor": {
+        "sourcePath": "src/building-pool/unified/large-city-wall-originals.mjs",
+        "sourceRef": "2968277a9ae74512ccc8b8a8a39782532af3c299",
+        "sourceBlob": "7ff52f07f8f84f974234948905cbd65bcafa85b4",
+        "version": "e8a08f99d87f72ce1454a37789c697fd62aef2c11cff636fdf386835276dff61"
+      },
+      "nativeEvidence": "qualification/large-city-wall-panel-native.json",
+      "visualEvidence": "qualification/alderroot-panel-visuals/manifest.json",
+      "historicalComparison": "qualification/large-city-wall-history.json"
     }
   ]
 }

@@ -1,0 +1,132 @@
+--- a/tests/building-pool/roadmap-1a/m2-preview.html
++++ b/tests/building-pool/roadmap-1a/m2-preview.html
+@@ -1,5 +1,5 @@
+ <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>Builder 1A — Authored voxel WebGL2 evidence</title><style>
++<title>Builder 3B — Authored voxel WebGL2 evidence</title><style>
+ :root{color-scheme:dark;font:14px system-ui,-apple-system,Arial,sans-serif}*{box-sizing:border-box}
+ body{margin:0;padding:7px;background:#101b26;color:#ebf4ed;height:100dvh;min-height:220px;display:flex;flex-direction:column}
+ header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}header strong{color:#f3d8a6}
+@@ -10,10 +10,10 @@
+ footer{font-size:11px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-top:6px;color:#bbd4d7}
+ #notice{color:#ffd99d}
+ </style></head><body>
+-<header><strong>Mythwrought · Builder 1A source QA</strong>
++<header><strong>Mythwrought · Builder 3B source QA</strong>
+ <label>Blueprint <select id="blueprint" aria-label="Source-authored building"></select></label>
+-<label>Geometry <select id="geometry"><option value="cube">Authored cell cubes</option><option value="physical">Source Pack visibleBoxes (provisional)</option></select></label>
+-<label>View <select id="view"><option value="exterior">Exterior</option><option value="cutaway">Cutaway</option></select></label>
++<label>Geometry <select id="geometry"><option value="physical">Source Pack visibleBoxes (provisional)</option></select></label>
++<label>View <select id="view"><option value="exterior">Open panels</option><option value="cutaway">Closed panels</option></select></label>
+ </header><div id="frame"><canvas id="render" aria-label="Real WebGL2 voxel diagnostic, cube proxies only"></canvas></div>
+ <footer><span id="details">Initializing source WebGL2…</span><span id="notice">Cell cube mode or source physical AABB mode · no final textures/load/weather/saves, live game or iPhone approval</span></footer>
+ <script type="module" src="./m2-preview.mjs"></script></body></html>
+--- a/tests/building-pool/roadmap-1a/m2-preview.mjs
++++ b/tests/building-pool/roadmap-1a/m2-preview.mjs
+@@ -1,32 +1,25 @@
+-import {getM1Blueprints} from '../../../src/building-pool/roadmap-1a/legacy-buildings.mjs';
+-import {getM1InnExemplars} from '../../../src/building-pool/roadmap-1a/m1-inn-exemplars.mjs';
+-import {getM2Originals} from '../../../src/building-pool/roadmap-1a/m2-originals.mjs';
+-import {getM2HousingTranche} from '../../../src/building-pool/roadmap-1a/m2-housing-tranche.mjs';
+-import {getM2HousingWave2} from '../../../src/building-pool/roadmap-1a/m2-housing-wave2.mjs';
+-import {getM2HousingWave3} from '../../../src/building-pool/roadmap-1a/m2-housing-wave3.mjs';
+-import {getM2HousingWave4} from '../../../src/building-pool/roadmap-1a/m2-housing-wave4.mjs';
+-import {getM2HousingWave5} from '../../../src/building-pool/roadmap-1a/m2-housing-wave5.mjs';
+-import {getM2HousingWave6} from '../../../src/building-pool/roadmap-1a/m2-housing-wave6.mjs';
+-import {getM2HousingWave7} from '../../../src/building-pool/roadmap-1a/m2-housing-wave7.mjs';
+-import {getM2HousingWave8} from '../../../src/building-pool/roadmap-1a/m2-housing-wave8.mjs';
+-import {getM2HousingWave9} from '../../../src/building-pool/roadmap-1a/m2-housing-wave9.mjs';
+-import {getHospitalityWave1} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave1.mjs';
+-import {getHospitalityWave2} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave2.mjs';
+-import {getHospitalityWave3} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave3.mjs';
+-import {getHospitalityWave4} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave4.mjs';
+-import {getHospitalityWave5} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave5.mjs';
+-import {getHospitalityWave6} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave6.mjs';
+-import {getHospitalityWave7} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave7.mjs';
+-import {getHospitalityWave8} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave8.mjs';
+-import {getHospitalityWave9} from '../../../src/building-pool/roadmap-1a/m3-hospitality-wave9.mjs';
+ import {makeM2DiagnosticMesh} from './m2-preview-mesh.mjs';
+ import {makeM2SourceAABBMesh} from './m2-source-aabb-mesh.mjs';
+ import {fitM2Camera} from './m2-preview-camera.mjs';
+-const inherited=getM1Blueprints().filter(b=>[
+- 'r1:house:enchanted-forest:medium:002','r1:tavern:enchanted-forest:small:001'].includes(b.id));
+-const buildings=[...inherited,...getM1InnExemplars(),...getM2Originals(),...getM2HousingTranche(),...getM2HousingWave2(),...getM2HousingWave3(),...getM2HousingWave4(),...getM2HousingWave5(),...getM2HousingWave6(),...getM2HousingWave7(),...getM2HousingWave8(),...getM2HousingWave9(),...getHospitalityWave1(),...getHospitalityWave2(),...getHospitalityWave3(),...getHospitalityWave4(),...getHospitalityWave5(),...getHospitalityWave6(),...getHospitalityWave7(),...getHospitalityWave8(),...getHospitalityWave9()];
+-const unique=new Map(buildings.map(b=>[b.id,b]));
+-if(unique.size!==237)throw Error('Expected 227 distinct source-authored QA candidates');
++import { buildDuneclaspPanelGateWall, buildAlderrootPanelGateWall } from '/src/building-pool/unified/large-city-wall-panel-gates.mjs';
++const buildings = [buildDuneclaspPanelGateWall(), buildAlderrootPanelGateWall()];
++const unique = new Map(buildings.map(b => [b.id, b]));
++function wallMesh(blueprint, closed) {
++  const assembly = blueprint.gateAssemblies[innerWidth >= 900 && blueprint.gateAssemblies.length > 1 ? 1 : 0];
++  const [anchor] = assembly.cells[0];
++  const placements = blueprint.modules.flatMap(({role,cells}) => cells
++    .filter(([x,y,z]) => x >= anchor-4 && x < anchor+6 && y < 7 && z >= 3 && z <= 10)
++    .map(([x,y,z,ref]) => ({at:[x-anchor+4,y,z-3],asset:ref.replace('builtin:','live:'),role,
++      orientation:'north'})));
++  // The section leaves its front lintel and both jambs visible in both states.
++  for (const [x,y,z] of assembly.cells) {
++    placements.push({at:[x-anchor+4,y,z-3],asset:assembly.asset,role:'door',orientation:assembly.facing,
++      state:{open:!closed}});
++  }
++  const footprint = { width:10, height:7, depth:8 };
++  const mesh = makeM2SourceAABBMesh({...blueprint, footprint, placements});
++  return {...mesh, cameraFootprint:footprint, openingId:assembly.openingId, panelCount:assembly.cells.length};
++}
+ const input=document.getElementById('blueprint'),view=document.getElementById('view'),mode=document.getElementById('geometry');
+ const canvas=document.getElementById('render'),details=document.getElementById('details');
+ for(const b of buildings){const o=document.createElement('option');o.value=b.id;o.textContent=b.title+' ('+b.biome+', '+b.size+')';input.add(o);}
+@@ -57,7 +50,7 @@
+  const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(2,Math.floor(canvas.clientWidth*dpr)),h=Math.max(2,Math.floor(canvas.clientHeight*dpr));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  gl.viewport(0,0,w,h);
+- const cam=fitM2Camera(current.building,current.geometry.vertices,w,h);
++ const cam=fitM2Camera({...current.building,footprint:current.geometry.cameraFootprint},current.geometry.vertices,w,h);
+  gl.uniformMatrix4fv(mvp,false,cam.matrix);
+  gl.clearColor(18/255,28/255,41/255,1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+@@ -66,12 +59,12 @@
+ function update(){
+  const b=unique.get(input.value);if(!b)throw Error('Unknown authored blueprint '+input.value);
+  const isPhysical=mode.value==='physical';
+- const geometry=isPhysical?makeM2SourceAABBMesh(b,{cutaway:view.value==='cutaway'}):makeM2DiagnosticMesh(b,{cutaway:view.value==='cutaway'});
++ const geometry=isPhysical?wallMesh(b, view.value==='cutaway'):makeM2DiagnosticMesh(b,{cutaway:view.value==='cutaway'});
+  gl.bufferData(gl.ARRAY_BUFFER,geometry.vertices,gl.STATIC_DRAW);
+  current={building:b,geometry};
+- details.textContent=b.id+' · '+geometry.displayedCells+'/'+geometry.sourceCells+' authored cells · '+
++ details.textContent=b.id+' · '+geometry.openingId+' · '+geometry.panelCount+' panels · '+geometry.displayedCells+'/'+geometry.sourceCells+' authored cells · '+
+   geometry.triangles+(isPhysical?' Pack visibleBox-derived AABB triangles (provisional state, diagnostic colors)':' cube triangles')+
+-  ' · '+b.rooms.length+' rooms · '+b.portals.length+' portals · '+
++  ' · '+b.spaces.length+' rooms · '+b.openings.length+' portals · '+
+   (isPhysical?'Pack source AABBs WebGL2 active · ':'WebGL2 active · ')+view.value;
+  draw();
+ }
+--- a/tests/building-pool/roadmap-1a/m2-source-aabb-mesh.mjs
++++ b/tests/building-pool/roadmap-1a/m2-source-aabb-mesh.mjs
+@@ -31,14 +31,14 @@
+  const variant=p.asset.startsWith('pack5:')?(p.variant??variants.get(p.asset)):null;
+  if(p.asset.startsWith('pack5:')&&!variant)
+   throw Error('Pack5 physical-source preview needs exact authored variant '+p.asset);
+- const key=[p.asset,yaw,variant??'',p.numericId??''].join('|');
++ const key=[p.asset,yaw,variant??'',p.numericId??'',p.state?.open??''].join('|');
+  let value=cache.get(key);
+  if(!value){
+   const resolved=resolveManualFivePackAsset(p.asset,{orientation:yaw,variant,numericId:p.numericId??null,
+    // Door sidecar OPEN-STOWED was never production-certified. The source
+    // Pack2 default physical state is intentionally previewed without pretending
+    // to reconcile swept-volume/hinge state or save orientation.
+-   state:{}});
++   state:p.state??{}});
+   if(!resolved.physical||!resolved.visibleBoxes.length||resolved.livePlaceable||resolved.saveWritten)
+    throw Error('Invalid fail-closed physical source '+p.asset);
+   value={boxes:resolved.visibleBoxes,pack:true,chosenVariant:resolved.variant};
+--- a/tests/building-pool/roadmap-1a/m2-preview-camera.mjs
++++ b/tests/building-pool/roadmap-1a/m2-preview-camera.mjs
+@@ -21,7 +21,7 @@
+  }
+  const mid=lo.map((x,i)=>(x+hi[i])/2);
+  const {width:w,height:h,depth:d}=b.footprint;
+- const eye=[mid[0]+w*1.3,mid[1]+h*1.12,mid[2]-d*1.35];
++ const eye=[mid[0]+w*.1,mid[1]+h*.16,mid[2]-d*1.5];
+  const f=unit(sub(mid,eye)),s=unit(cross(f,[0,1,0])),u=cross(s,f);
+  let halfX=0,halfY=0;
+  for(const x of [lo[0],hi[0]])for(const y of [lo[1],hi[1]])for(const z of [lo[2],hi[2]]){
