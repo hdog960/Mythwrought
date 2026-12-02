@@ -1,0 +1,15 @@
+// Builder 8 S18 isolated additive north-edge guards; no native or final guard approval.
+export function developS18NorthEdgeGuards(bp,prior,panels,baseline){
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),over=(a,b)=>[0,1,2].every(i=>Math.min(a[i+3],b[i+3])-Math.max(a[i],b[i])>1e-8),cube=([x,y,z])=>[x,y,z,x+1,y+1,z+1],k=p=>p.join(",");
+ if([prior,panels,baseline].some(x=>x.id!==bp.id)||bp.placements.length!==panels.originalCells||bp.walkable.length!==panels.retainedWalk)throw Error("source mismatch");
+ const occ=new Map(bp.placements.map(c=>[k(c.at),c])),body=bp.walkable.map(([x,y,z])=>[x+.2,y,z+.2,x+.8,y+1.78,z+.8]),route=[];
+ for(const f of bp.architecturalIdentity.routeWitnesses)for(let i=1;i<f.route.length;i++){const a=f.route[i-1],d=f.route[i],t=f.transitions[i-1];route.push([a[0]+.2,a[1],a[2]+.2,a[0]+.8,t[1]+1.78,a[2]+.8],[Math.min(t[0],d[0])+.2,t[1],Math.min(t[2],d[2])+.2,Math.max(t[0],d[0])+.8,t[1]+1.78,Math.max(t[2],d[2])+.8]);}const [ex,ey,ez]=bp.portals[0].at;route.push([ex+.2,ey,ez-.8,ex+1.8,ey+1.78,ez+1.8]);
+ const boxes=[...prior.admitted.filter(x=>x.boxes).flatMap(x=>x.boxes),...panels.admitted.map(x=>x.box)],added=[],rejected=[],counts={standing:0,sweep:0,sourceEnvelope:0,priorGuard:0,anchor:0,analytic:0};
+ for(const r of baseline.results.filter(r=>!r.pass)){const e=r.edge,[x,y,z]=e.from;if(e.to[0]!==x||e.to[1]!==y||e.to[2]!==z-1||!prior.admitted.some(p=>eq(p.edge,e)&&p.kind==="shared crossing witness"&&!p.boxes))throw Error("unexpected residual");const b=[x+.08,y,z,x+.92,y+1.4,z+.08];let reason=null;const anchor=occ.get(k([x,y-1,z]));counts.anchor++;if(!anchor||!anchor.asset.startsWith("live:"))reason="no exact full-cell anchor";
+ for(const [arr,key] of [[body,"standing"],[route,"sweep"],[boxes,"priorGuard"]])for(const q of arr){counts[key]++;if(over(b,q))reason=key;}
+ for(let X=Math.floor(b[0]);X<=Math.floor(b[3]);X++)for(let Y=Math.floor(b[1]);Y<=Math.floor(b[4]);Y++)for(let Z=Math.floor(b[2]);Z<=Math.floor(b[5]);Z++){counts.sourceEnvelope++;if(occ.has(k([X,Y,Z]))&&over(b,cube([X,Y,Z])))reason="source envelope";}
+ // Strict interval containment proves every S17 tangent/footRise pair intersects, not just sampled offsets.
+ counts.analytic++;const continuous=b[0]<x+.3+.3&&b[3]>x+.7-.3&&b[0]<x+.7+.3&&b[3]>x+.3-.3&&b[1]<y+1.78&&b[4]>y+1&&b[2]<z+.3&&b[5]>z-.3;if(!continuous)reason="continuous interval";
+ if(reason){rejected.push({edge:e,reason});continue;}const [u,v,w,U,V,W]=b,mesh={vertices:[[u,v,w],[U,v,w],[U,V,w],[u,V,w],[u,v,W],[U,v,W],[U,V,W],[u,V,W]],triangles:[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[3,7,6],[3,6,2],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]};added.push({edge:e,box:b,anchor:[x,y-1,z],mesh,state:{type:"b8-edge-plane-v1",edge:e,box:b}});boxes.push(b);}
+ return {id:bp.id,sourceCells:bp.placements.length,sourceWalk:bp.walkable.length,counts,added,rejected,previousPass:baseline.results.filter(r=>r.pass).length,continuousPass:baseline.results.filter(r=>r.pass).length+added.length,originalGeometryChanged:false,nativeApproval:false,combinedTopApproval:false};
+}
