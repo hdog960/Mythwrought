@@ -28,6 +28,7 @@ import {hasValidatedV6SkyProfile,resolveV6SkyBiome} from './sky-v6-adapter.mjs';
 import {SKY_DAY_MS,SKY_DAY_TARGET_MS,SKY_NIGHT_TARGET_MS,
   loadSkyClock,sampleSkyClock,selectSkyClockTime,formatSkyTime} from './world-clock.mjs';
 import {STORYBOOK_MATERIAL_FRAGMENT_SHADER} from './storybook-materials.mjs';
+import {VEILREACH_DEEPSTONE_ART} from './veilreach/native-volume-material-art.mjs';
 import {clampLook,forwardVector,compassDegrees,MAX_PITCH} from './camera.mjs';
 import {normalizedStick,safePointerDelta,stickLookDelta,selectedLookMode,isWorldControlTarget,touchMovementX,touchCameraX} from './input.mjs';
 import {chunkKey,editAffectedChunks} from './chunks.mjs';
@@ -446,21 +447,22 @@ function start(nonblockStage=null){
     'in vec3 aPos; in vec3 aColor; in vec2 aUv; in float aMat;',
     'uniform vec3 uEye,uForward,uRight,uUp;',
     'uniform float uAspect,uTan,uVeilreachWorld;',
-    'out vec3 vColor; out float vDistance; out vec2 vTextureUv; flat out int vMat; flat out int vVeilreachSky,vVeilreachRepeat; out float vPack2Alpha;',
+    'out vec3 vColor,vSkyWorld; out float vDistance; out vec2 vTextureUv; flat out int vMat; flat out int vVeilreachSky,vVeilreachRepeat; out float vPack2Alpha;',
     'void main(){ vec3 d=aPos-uEye;',
     'float x=dot(d,uRight); float y=dot(d,uUp); float z=dot(d,uForward);',
     `int farOwner=int(aMat>=${VEILREACH_DISTANCE_OFFSET}.0);`,
     'vVeilreachSky=int(farOwner==1||(uVeilreachWorld>.5&&aPos.y>=35.0));',
     'float pz=vVeilreachSky==1&&z>68.0?z-0.0481:1.0015*z-0.1501;',
     'gl_Position=vec4(x/(uAspect*uTan),y/uTan,pz,z);',
-    'vColor=aColor; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001))-farOwner*'+VEILREACH_DISTANCE_OFFSET+';'+
+    'vColor=aColor; vSkyWorld=aPos; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001))-farOwner*'+VEILREACH_DISTANCE_OFFSET+';'+
     'vVeilreachRepeat=int(farOwner==1&&vMat>0&&vMat<20); vPack2Alpha=fract(aMat); }'
   ].join('\n');
   // Reserved transparent-water material 20; legacy materials stay unchanged.
   const FS=STORYBOOK_MATERIAL_FRAGMENT_SHADER
     .replace('uniform vec3 uFog;',
-      'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze;'+
+      'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze; in vec3 vSkyWorld;'+
       'flat in int vVeilreachSky,vVeilreachRepeat;'+
+      VEILREACH_DEEPSTONE_ART+
       // Nearby sampled cliffs still resolve their block art when one axis
       // is foreshortened. Restore the usual filter as the cliff recedes.
       'float veilreachArtFilter(vec2 uv,float distanceToEye){ vec2 footprint=fwidth(uv);'+
@@ -480,6 +482,10 @@ function start(nonblockStage=null){
     .replace('in float vDistance;','in float vDistance; in float vPack2Alpha;')
     .replace('void main(){',
       'void main(){ vec2 vUv=vVeilreachRepeat==1?fract(vTextureUv):vTextureUv;'+
+      'vec2 rockUv=veilreachRockUV(vSkyWorld); vec2 rockFootprint=fwidth(rockUv);'+
+      'if(uArtQuality>=.5&&vVeilreachSky==1&&vMat==19){'+
+      'vec3 rock=veilreachDeepstoneArt(vColor,rockUv,max(rockFootprint.x,rockFootprint.y),vDistance);'+
+      'outColor=vec4(mix(rock*uSkyLight,uFog,worldFog(vDistance)),1.0); return; }'+
       'if(vMat==20){ float f=smoothstep(29.0,68.0,vDistance);'+
       'outColor=vec4(mix(vColor*uSkyLight,uFog,f),vPack2Alpha); return; }'+
       `if(vMat==${nonblockGeometry.NONBLOCK_SCENERY_MATERIAL}){ float f=smoothstep(29.0,68.0,vDistance);`+

@@ -65,7 +65,9 @@ try{
     // not a diagnostic approximation. No execution of main or its state.
     const mainSource=await (await fetch('/src/main.mjs')).text(),startShader=mainSource.indexOf('  const VS=['),endShader=mainSource.indexOf('  let program,skyProgram',startShader);
     if(startShader<0||endShader<=startShader)throw Error('main shader extraction failed');
-    const shaders=new Function('VEILREACH_DISTANCE_OFFSET','STORYBOOK_MATERIAL_FRAGMENT_SHADER','nonblockGeometry',mainSource.slice(startShader,endShader)+'\nreturn {VS,FS};')(D.VEILREACH_DISTANCE_OFFSET,S.STORYBOOK_MATERIAL_FRAGMENT_SHADER,nonblockGeometry);
+    const {VEILREACH_DEEPSTONE_ART}=await import('/src/veilreach/native-volume-material-art.mjs');
+    const shaders=new Function('VEILREACH_DISTANCE_OFFSET','STORYBOOK_MATERIAL_FRAGMENT_SHADER','nonblockGeometry','VEILREACH_DEEPSTONE_ART',
+      mainSource.slice(startShader,endShader)+'\nreturn {VS,FS};')(D.VEILREACH_DISTANCE_OFFSET,S.STORYBOOK_MATERIAL_FRAGMENT_SHADER,nonblockGeometry,VEILREACH_DEEPSTONE_ART);
     const vs=compile(gl.VERTEX_SHADER,shaders.VS),fs=compile(gl.FRAGMENT_SHADER,shaders.FS),program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.deleteShader(vs);gl.deleteShader(fs);

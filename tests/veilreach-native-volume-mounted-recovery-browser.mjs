@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {VEILREACH_GENERATOR} from '../src/environment-ground.mjs';
 import {GAME_RELEASE} from '../src/app-update.mjs';
@@ -11,15 +11,22 @@ const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 const out=process.env.VEILREACH_EVIDENCE??'artifacts/mounted-gameplay';
 const editReturn=process.env.VEILREACH_EDIT_RETURN==='1';
 const stripDiagnostic=process.env.VEILREACH_STRIP_DIAGNOSTIC==='1';
+const stripStance=process.env.VEILREACH_STRIP_STANCE==='1';
+const stripResident=process.env.VEILREACH_STRIP_RESIDENT==='1';
+const stripArtCompare=process.env.VEILREACH_STRIP_ART_COMPARE==='1';
 const editStance=process.env.VEILREACH_EDIT_STANCE==='1';
 assert.ok(!editStance||editReturn);
+assert.ok(!stripStance||stripDiagnostic&&!editReturn);
+assert.ok(!stripResident||stripDiagnostic&&!editReturn);
+assert.ok(!stripArtCompare||stripResident);
 const seed=180;
 const oldKey='mythwrought-v002-world-179';
 const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
 const terrain=createSkylands(seed,VEILREACH_SOURCE_V2),crown=terrain.region(0,0)[0];
 const top=terrain.topAt(crown.x,crown.z);
 const viewport={width:640,height:300};
-const browser=await chromium.launch({args:['--enable-webgl','--use-gl=angle',
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--enable-webgl','--use-gl=angle',
   '--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 await mkdir(out,{recursive:true});
 const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:1,serviceWorkers:'block',
@@ -27,7 +34,7 @@ const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,dev
 const page=await context.newPage();
 page.setDefaultTimeout(20000);
 const report={revision:process.env.VEILREACH_SOURCE??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  seed,crown,viewport,editReturn,editStance,checks:{},errors:[]};
+  seed,crown,viewport,editReturn,editStance,stripStance,stripResident,stripArtCompare,checks:{},errors:[]};
 const accept=(name,value)=>{report.checks[name]=value;console.log(name,JSON.stringify(value));};
 const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:80});
 const flight=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
@@ -81,16 +88,26 @@ try{
     // Test-only source instrumentation. No physical or proxy ownership,
     // draw order, depth, scene state or production shader file changes.
     const proto=WebGL2RenderingContext.prototype,source=proto.shaderSource,
-      use=proto.useProgram,loc=proto.getUniformLocation,uniform=proto.uniform1i;
-    const locations=new WeakMap(),counts={terrain:0,native:0};
-    window.__veilreachStripDiagnostic={mode:0,counts};
+      use=proto.useProgram,loc=proto.getUniformLocation,uniform=proto.uniform1i,poll=proto.clientWaitSync;
+    const locations=new WeakMap(),counts={terrain:0,native:0,artComparison:0};
+    const diagnostic=window.__veilreachStripDiagnostic={mode:0,holdBank:false,counts};
+    proto.clientWaitSync=function(fence,flags,timeout){
+      const status=poll.call(this,fence,flags,timeout);
+      if(diagnostic.holdBank&&(status===this.ALREADY_SIGNALED||status===this.CONDITION_SATISFIED))return this.TIMEOUT_EXPIRED;
+      return status;
+    };
     proto.shaderSource=function(shader,code){
       if(code.includes('int farOwner=int(aMat>=')&&code.includes('vVeilreachSky')){
         code=code.replace('void main(){','out vec3 vDiagnosticWorld; flat out int vDiagnosticFar;\nvoid main(){')
           .replace('vVeilreachSky=int(','vDiagnosticWorld=aPos; vDiagnosticFar=farOwner; vVeilreachSky=int(');
       }else if(code.includes('float veilreachArtFilter(')&&code.includes('vVeilreachSky')){
+        const grain='if(uArtQuality>=.5&&vVeilreachSky==1&&vMat==19){';
+        if(code.includes(grain)){
+          code=code.replace(grain,grain.replace('){','&&uStripDiagnostic!=4){'));
+          counts.artComparison++;
+        }
         code=code.replace('void main(){','in vec3 vDiagnosticWorld; flat in int vDiagnosticFar; uniform int uStripDiagnostic;\nvoid main(){'+
-          'if(vVeilreachSky==1 && uStripDiagnostic!=0 && vMat!=20){'+
+          'if(vVeilreachSky==1 && uStripDiagnostic>=1 && uStripDiagnostic<=3 && vMat!=20){'+
           'if(uStripDiagnostic==1){outColor=vec4(vDiagnosticFar==1?vec3(.12,.85,.20):vec3(.85,.12,.12),1.);return;}'+
           'if(uStripDiagnostic==2){vec3 n=normalize(cross(dFdx(vDiagnosticWorld),dFdy(vDiagnosticWorld)));outColor=vec4(.20+.65*abs(n),1.);return;}'+
           'if(uStripDiagnostic==3){outColor=vec4(mix(vColor*uSkyLight,uFog,worldFog(vDistance)),1.);return;}'+
@@ -181,6 +198,14 @@ try{
   // canonical baseline here; hybrid publication is required at close range.
   const initialMount=await mounted();assert.equal(initialMount.mode,'native-v2');assert.ok(initialMount.drawable);
   accept('mountedGround',initialMount);
+  if(stripStance){
+    // Move along the ground before Creative flight takes ownership.
+    await page.evaluate(()=>window.__mythwroughtTest.teleport(42,28));
+    await wait(()=>{
+      const f=window.__mythwroughtTest.flightInfo();
+      return f.resident&&f.bodyClear&&Math.abs(f.position.x-42.5)<1&&Math.abs(f.position.z-28.5)<1;
+    });
+  }
   await doubleTap();await wait(()=>window.__mythwroughtTest.flightInfo().active);await page.locator('#scene').focus();
   // Actual continuous controls, same accepted underside route. Measure
   // RAF intervals separately from bounded prepare/draw CPU time.
@@ -191,28 +216,33 @@ try{
   });
   const undersideHeight=49;
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,undersideHeight);
-  await flyTo(42,28,undersideHeight);await aim(crown.x,103,crown.z);
+  if(!stripStance)await flyTo(42,28,undersideHeight);
+  await aim(crown.x,103,crown.z);
   await wait(()=>Number(document.querySelector('#scene').dataset.upperMeshVertices)>0);
   accept('underside',{position:(await flight()).position,...await stats(),mount:await mounted()});await shot('02-mounted-underside.png');
   // Distinguish the moving arrival from the same-camera bounded detail
   // settling interval. Keep the original flight route and all strict gates.
   const undersideStart=await page.evaluate(()=>window.__veilreachFlightSamples.length);
-  let undersideSettled=true;
-  try{await wait(()=>{
+  let undersideSettled=false;
+  if(!stripResident)try{await wait(()=>{
     const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
     const attempt=JSON.parse(d.veilreachMountedAttempt??'null');
     return s?.drawable&&!s.pending&&s.anchor&&attempt?.focus?.underside===true&&attempt.outcome==='published'&&
       Math.max(Math.abs(attempt.focus.x-p.x),Math.abs(attempt.focus.z-p.z),Math.abs(attempt.focus.feet-p.y))<=8&&
       Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
-  },undefined,60000);}catch(error){if(error.name!=='TimeoutError')throw error;undersideSettled=false;}
+  },undefined,60000);undersideSettled=true;}catch(error){if(error.name!=='TimeoutError')throw error;}
   const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
   accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority(),attempt:await attempt()});
   await shot('02b-mounted-underside-detail.png');
   if(stripDiagnostic){
-    assert.ok(undersideSettled,'diagnostic requires settled detail');
-    const initial=await flight(),initialMount=await mounted();
+    assert.ok(undersideSettled||stripResident,'diagnostic requires settled detail or an explicit resident-bank capture');
+    if(stripResident)await page.evaluate(()=>{window.__veilreachStripDiagnostic.holdBank=true;});
+    const initial=await flight(),initialMount=await mounted(),initialStats=await stats();
     const captures=[];
-    for(const [mode,name] of [[1,'strip-01-ownership.png'],[2,'strip-02-orientation.png'],[3,'strip-03-base-color.png'],[0,'strip-04-restored.png']]){
+    const stripModes=[[1,'strip-01-ownership.png'],[2,'strip-02-orientation.png'],[3,'strip-03-base-color.png']];
+    if(stripArtCompare)stripModes.push([4,'strip-storybook-art.png']);
+    stripModes.push([0,'strip-04-restored.png']);
+    for(const [mode,name] of stripModes){
       const before=await page.evaluate(mode=>{window.__veilreachStripDiagnostic.mode=mode;return JSON.parse(document.querySelector('#scene').dataset.veilreachMounted).drawnFrames;},mode);
       await wait(n=>JSON.parse(document.querySelector('#scene').dataset.veilreachMounted).drawnFrames>=n+3,before);
       await shot(name);
@@ -220,13 +250,21 @@ try{
       assert.deepEqual(now.position,initial.position);
       assert.equal(mount.publications,initialMount.publications);
       assert.equal(mount.allocatedBytes,initialMount.allocatedBytes);
+      assert.equal(mount.triangleVertices,initialMount.triangleVertices);
+      assert.equal(mount.visibleVolumes,initialMount.visibleVolumes);
+      const currentStats=await stats();
+      assert.equal(currentStats.upperBytes,initialStats.upperBytes);
+      assert.equal(currentStats.upperVertices,initialStats.upperVertices);
       captures.push({mode,name,position:now.position,publications:mount.publications});
     }
+    if(stripResident)await page.evaluate(()=>{window.__veilreachStripDiagnostic.holdBank=false;});
     const counts=await page.evaluate(()=>window.__veilreachStripDiagnostic.counts);
     assert.ok(counts.terrain>0&&counts.native>0);
+    if(stripArtCompare)assert.ok(counts.artComparison>0);
     assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);
     assert.deepEqual(screenshotFailures,[]);
-    accept('stripDiagnostic',{captures,counts,legend:{ownership:{red:'physical',green:'proxy mesh',blue:'native volume'},orientation:{red:'X',green:'Y',blue:'Z'},baseColor:'material art bypassed, source colors and fog retained'}});
+    accept('stripDiagnostic',{captures,counts,settled:undersideSettled,residentVisibleVolumes:initialMount.visibleVolumes,
+      legend:{ownership:{red:'physical',green:'proxy mesh',blue:'native volume'},orientation:{red:'X',green:'Y',blue:'Z'},baseColor:'material art bypassed, source colors and fog retained'}});
     report.pass=true;
   }else{
   await flyTo(0,0,undersideHeight);

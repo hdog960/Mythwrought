@@ -3,7 +3,7 @@
 // One 4-bit cell palette index per source voxel; no per-face mesh allocation.
 import {voxelTerrainAppearance} from '../voxel.mjs';
 import {veilreachProductionAppearance} from './native-volume-appearance.mjs';
-import {veilreachMaterialArtSource} from './native-volume-material-art.mjs';
+import {VEILREACH_DEEPSTONE_ART,veilreachMaterialArtSource} from './native-volume-material-art.mjs';
 import {runtimeSectionBounds,runtimeMeshKey} from '../world-height.mjs';
 
 export const VEILREACH_VOLUME_MAX_OWNERS=64;
@@ -271,6 +271,7 @@ flat in int vBoundsWord;
 flat in ivec4 vRetainedHeader;
 out vec4 outColor;
 ${veilreachMaterialArtSource()}
+${VEILREACH_DEEPSTONE_ART}
 vec2 faceUV(vec3 p,int axis,bool positive,int tag){
   if(tag>=40)return vec2(axis==0?p.z:p.x,axis==1?p.z:p.y);
   return axis==0?vec2(positive?p.z:-p.z,p.y):axis==1?vec2(positive?-p.z:p.z,p.x):vec2(positive?-p.x:p.x,p.y);
@@ -281,6 +282,11 @@ vec2 planeUV(vec3 ray,int axis,float plane,bool positive,int tag,vec2 fallback){
   if(abs(ray[axis])<1e-8)return fallback+vec2(1.);
   float t=(plane-uEye[axis])/ray[axis];if(t<=0.)return fallback+vec2(1.);
   return faceUV(uEye+ray*t,axis,positive,tag);
+}
+vec2 rockPlaneUV(vec3 ray,int axis,float plane,vec2 fallback){
+  if(abs(ray[axis])<1e-8)return fallback+vec2(1.);
+  float t=(plane-uEye[axis])/ray[axis];if(t<=0.)return fallback+vec2(1.);
+  return veilreachRockUV(uEye+ray*t);
 }
 uint cellAt(ivec3 c){
   int i=(c.x*16+c.z)*16+c.y;
@@ -405,15 +411,21 @@ void main(){
         float distanceToEye=length(p-uEye);
         int tag=int(floor(palette.a*255.+.5));
         if(uArtQuality==1&&tag>0&&tag<255&&distanceToEye<105.){
-          vec2 uv=faceUV(p,axis,positive,tag);
           vec3 dx=normalize(forward+right*((ndc.x+2./uViewport.z)/dot(right,right))+up*(ndc.y/dot(up,up)));
           vec3 dy=normalize(forward+right*(ndc.x/dot(right,right))+up*((ndc.y+2./uViewport.w)/dot(up,up)));
-          vec2 footprint=abs(planeUV(dx,axis,p[axis],positive,tag,uv)-uv)+abs(planeUV(dy,axis,p[axis],positive,tag,uv)-uv);
-          bool repeatArt=tag<20;
-          float nearby=repeatArt?1.-smoothstep(24.,50.,distanceToEye):0.;
-          float artFilter=1.-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y));
-          float detail=(1.-smoothstep(25.,105.,distanceToEye))*artFilter;
-          if(detail>0.)color=veilreachMaterialArt(color,repeatArt?fract(uv):uv,tag,detail);
+          if(tag==19){
+            vec2 uv=veilreachRockUV(p);
+            vec2 footprint=abs(rockPlaneUV(dx,axis,p[axis],uv)-uv)+abs(rockPlaneUV(dy,axis,p[axis],uv)-uv);
+            color=veilreachDeepstoneArt(color,uv,max(footprint.x,footprint.y),distanceToEye);
+          }else{
+            vec2 uv=faceUV(p,axis,positive,tag);
+            vec2 footprint=abs(planeUV(dx,axis,p[axis],positive,tag,uv)-uv)+abs(planeUV(dy,axis,p[axis],positive,tag,uv)-uv);
+            bool repeatArt=tag<20;
+            float nearby=repeatArt?1.-smoothstep(24.,50.,distanceToEye):0.;
+            float artFilter=1.-smoothstep(mix(.035,.075,nearby),mix(.11,.26,nearby),max(footprint.x,footprint.y));
+            float detail=(1.-smoothstep(25.,105.,distanceToEye))*artFilter;
+            if(detail>0.)color=veilreachMaterialArt(color,repeatArt?fract(uv):uv,tag,detail);
+          }
         }
         color=mix(color*uSkyLight,uFog,.88*smoothstep(55.,460.,distanceToEye));
       }
