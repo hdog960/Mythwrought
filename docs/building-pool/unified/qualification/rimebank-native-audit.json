@@ -1,0 +1,79 @@
+{
+  "scope": "Source geometry and isolated native replay on generated V6 snow terrain. The bearing distance measures contiguous cell geometry.",
+  "canonicalId": "r1:fishing-lodge:snow:medium:004",
+  "cells": 5013,
+  "rooms": 7,
+  "roof": {
+    "deckCells": 1263,
+    "groundedRoofColumns": 191,
+    "maxBearingDistance": 5,
+    "supportedLintels": 21
+  },
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "origin": [
+    -190,
+    10,
+    610
+  ],
+  "turns": 1,
+  "contactColumns": 1263,
+  "fillVoxels": 2687,
+  "entrances": [
+    {
+      "at": [
+        -154,
+        11,
+        626
+      ],
+      "facing": "east",
+      "road": true
+    }
+  ],
+  "naturalRoadApproach": [
+    [
+      -152,
+      10,
+      626
+    ],
+    [
+      -151,
+      10,
+      626
+    ],
+    [
+      -150,
+      11,
+      626
+    ],
+    [
+      -149,
+      11,
+      626
+    ],
+    [
+      -148,
+      11,
+      626
+    ]
+  ],
+  "nativeSuccessor": {
+    "version": "f8ee11fca98e39075e221c361b39da6d12a31dc064c2a735b30879d006feaef0",
+    "baseVoxelsWithFill": 7679,
+    "pack2Cells": 14,
+    "pack4Cells": 21,
+    "pack5Instances": 0,
+    "preservedDoorPairs": 7,
+    "openWalkPositionsChecked": 982,
+    "blockedOpenPositions": 0,
+    "reachableFromEntrance": 982,
+    "interpolatedRouteEdgesTested": 981,
+    "blockedRouteEdges": 0,
+    "fixtureSnapshotBytes": 123021,
+    "snapshotSha256": "b57eea80a916aab0a8d7faaf4516c8fd1fcbc0169df82bb7cc96e6724e5f5e7a"
+  }
+}

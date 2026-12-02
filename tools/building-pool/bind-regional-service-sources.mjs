@@ -39,8 +39,9 @@ const errors = [];
 const unchanged = [];
 const skip = new Set(recovered.rows.map(row => row.canonicalId));
 const lane = /^src\/building-pool\/(?:roadmap-1b\/|roadmap-b\/(?:builder-b-essentials|wave\d+-community)|builder-(?:[1-8b]|b-hearths|d-enlightenment)\/session\d+-[^/]*(?:bathhouse|farm-barn|husbandry|service|stable|harbor|lighthouse|greenhouse|origina|bearing)|builder-d-enlightenment\/en\d+-[^/]*(?:bathhouse|farm-barn|service))/i;
-for (const [slot, id, , disposition, , currentPointer] of ledger.rows) {
+for (const [slot, id, , status, evidence, currentPointer] of ledger.rows) {
   if (!slot.startsWith('roadmap-1b/')) continue;
+  const disposition = evidence[0].startsWith('unified/authored-') ? 'unresolved' : status;
   if (skip.has(id) || !['source-reported', 'provisional'].includes(disposition)) {
     unchanged.push({ slot, canonicalId: id, disposition, reason: skip.has(id) ? 'existing-binding' : 'open-slot' });
     continue;

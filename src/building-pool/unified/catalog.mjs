@@ -20,6 +20,7 @@ const SOURCE_RECORDS = [
   'recovered-published-sources.json',
   'recovered-regional-services.json',
   'recovered-sunquill-lineage.json',
+  'authored-rimebank.json',
   'authored-sunreed.json',
 ];
 const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];

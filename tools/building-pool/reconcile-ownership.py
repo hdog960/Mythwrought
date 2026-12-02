@@ -475,6 +475,11 @@ def make_ledger():
             blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
             if not record["placements"] or blob != record["sourceBlob"]:
                 raise ValueError(f"Original source blob differs at {key}")
+            if document.get("vacancyEvidence"):
+                vacancy = read(DOCS / "unified" / document["vacancyEvidence"])
+                if (vacancy["canonicalId"] != row[1] or vacancy["reservation"] != document["reservation"]
+                        or vacancy["previousDisposition"] != row[3] or vacancy["executableGeometryMatches"]):
+                    raise ValueError(f"Original vacancy evidence differs at {key}")
             row[3] = "provisional"
             row[4] = evidence(path, "rows", index)
             row[5] = [relative_source, blob, record["sourceRef"]]

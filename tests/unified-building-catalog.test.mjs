@@ -88,7 +88,7 @@ test('regional services and civic trade replay pinned sources and their authenti
   assert.equal(service.rows.length, 379);
   assert.equal(trade.rows.length, 309);
   assert.equal(lineages.rows.length, 29);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 414);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 415);
   const bath = 'r1:bathhouse:desert:medium:001';
   const bathBlueprint = await catalog.inspectBlueprint(bath);
   assert.equal(validateService(bathBlueprint), true);
@@ -109,6 +109,20 @@ test('regional services and civic trade replay pinned sources and their authenti
   assert.deepEqual(trade.pending, []);
   assert.equal(catalog.get('r2:temple:desert:medium:05').disposition, 'reserved');
   assert.equal(await catalog.inspectBlueprint('r2:temple:desert:medium:05'), null);
+});
+
+test('Rimebank enters its reserved canonical slot with a supported seven-room source', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const [record] = (await readJson('authored-rimebank.json')).rows;
+  const blueprint = await catalog.inspectBlueprint(record.canonicalId, record.version);
+  assert.equal(validateService(blueprint), true);
+  assert.equal(sha256(JSON.stringify(blueprint)), record.version);
+  assert.equal(blueprint.placements.length, 5013);
+  assert.equal(blueprint.rooms.length, 7);
+  assert.equal(blueprint.portals.length, 7);
+  assert.ok(blueprint.placements.every(({ at: [x, , z] }) => x < 24 || x > 28 || z < 24 || z > 28));
+  assert.equal(catalog.get(record.canonicalId).disposition, 'provisional');
+  assert.equal(await catalog.loadBlueprint(record.canonicalId, { settlement: 'village' }), null);
 });
 
 test('the recovered 4A blueprints replay from the pinned original producers and schema', async () => {

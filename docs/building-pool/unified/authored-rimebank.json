@@ -1,0 +1,34 @@
+{
+  "schema": "mythwrought.unified-original-authoring.v1",
+  "reservation": 7349897113,
+  "vacancyEvidence": "qualification/rimebank-vacancy.json",
+  "rows": [
+    {
+      "slot": "roadmap-1b/fishing-lodge/snow/medium/4",
+      "canonicalId": "r1:fishing-lodge:snow:medium:004",
+      "sourcePath": "src/building-pool/unified/rimebank-net-lodge.mjs",
+      "sourceRef": "d09cd46f31424b00bcdd4e8d04ff2bc7c0a254c7",
+      "sourceBlob": "1d11adf4930aa57cf90e3f30539d99932de118f2",
+      "sourceExport": "buildRimebankNetLodge",
+      "title": "Rimebank Sled-and-Net Lodge",
+      "dimensions": [
+        46,
+        12,
+        38
+      ],
+      "version": "f8ee11fca98e39075e221c361b39da6d12a31dc064c2a735b30879d006feaef0",
+      "placements": 5013,
+      "rooms": 7,
+      "navigation": 982,
+      "pairedDoorOverlay": {
+        "sourceExport": "buildRimebankNetLodgeDoorOverlay",
+        "version": "700fa541eb80b7b13b55472b25c836625aa82cea3fe41bea86d162f276d6aede",
+        "doorCount": 7
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/rimebank-native-audit.json",
+      "visualEvidence": "qualification/rimebank-visuals/manifest.json",
+      "historicalComparison": "qualification/rimebank-history.json"
+    }
+  ]
+}
