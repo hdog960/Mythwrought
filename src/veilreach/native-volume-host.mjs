@@ -151,6 +151,13 @@ export function createVeilreachVolumeHost(gl,{
       invalidate();return {pending:false,reason:'host-failure',error:String(error.message??error)};
     }
   }
+  // CPU-only progress for the already-authorized active request. No queue
+  // activation, GPU allocation/upload, fence, publication or draw here.
+  function advanceBackground(budget){
+    if(!available()||!runtime.stats().pending)return false;
+    const result=runtime.advance(budget);
+    return Boolean(result.pending&&!result.ready);
+  }
   function draw({vp,eye,drawMesh,debug=0,appearance=null}){
     if(!available())return {drawn:false};
     try{
@@ -177,7 +184,7 @@ export function createVeilreachVolumeHost(gl,{
     if(queued&&valid(queued))return true;
     return available()&&Boolean(runtime.stats().pending||runtime.stats().ready);
   }
-  return Object.freeze({offer,prepare,draw,finishFrame,hasVisual,pendingVisuals,invalidate,
+  return Object.freeze({offer,prepare,advanceBackground,draw,finishFrame,hasVisual,pendingVisuals,invalidate,
     stats:()=>({...counters,drawable:available(),owners:available()?current.keys.size:0,
       queued:Boolean(queued),fenced:Boolean(fence),requestedFocus:available()?{...current.focus}:null,
       queuedFocus:queued?{...queued.focus}:null,committedFocus:available()&&compatible(committedDetail?.request,current)?{...committedDetail.request.focus}:null,
