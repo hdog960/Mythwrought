@@ -25,7 +25,7 @@ test('upward-view work remains bounded and cannot admit masked, protected, edite
   const original=JSON.stringify(rows),priorityOwners=['r0,0','r1,0','r-1,0','far'];
   const g=prepareVeilreachHybridBank({rockSpan:()=>null},rows,{x:8,z:8,feet:120,underside:true},{priorityOwners,allowMeshOnly:true,masked:new Set(['r0,0']),protectedOwners:new Set(['r1,0']),editedTiles:new Set(['-2,0'])});
   let out;do{out=g.next();}while(!out.done);
-  const bank=out.value;assert.ok(bank.stats.ordinaryAttempts<=12);assert.ok(bank.stats.attempts<=12);
+  const bank=out.value;assert.ok(bank.stats.ordinaryAttempts<=4);assert.ok(bank.stats.attempts<=4);assert.equal(bank.stats.visibleAttempts,0);
   assert.equal(bank.volumes.length,0);assert.equal(bank.stats.meshOnlyAccepted,0);
   assert.deepEqual(bank.priorityOutcomes.slice(0,4).map(x=>x.reason),['physical-mask','protected-owner','edited-neighbor','outside-radius']);
   assert.equal(JSON.stringify(rows),original);assert.deepEqual(bank.rows,rows);
