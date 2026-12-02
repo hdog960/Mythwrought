@@ -1,0 +1,2 @@
+# S98 underground content consumer
+Exact predecessor a7fb41821e31d85d57168ca39d6d5a77153cdbc9, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Fresh underground candidates near S97 aerial regional anchors on seed9705; original planUnderground24 and exact original underground crypt catalog / independent roomCatalog19 dungeon entry. Entire bounded excavation envelope compared to source material, authored tuple, liner, air and exact changes; grounded routes and unchanged exterior; no writes. No actual placement or new quotas. Pending execution.
