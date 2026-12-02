@@ -1642,8 +1642,17 @@ function* applyDetailFocus(terrain,x,z,feet,rows,edits,stats,readDetailFocus){
     stats.sectionShellPriorityOwners=delivery.priorityOwners??[];
     yield;
   }
-  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
-  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,indexedVertices,stats,delivery);
+  // Mounted upward views reserve existing capacity for the later exact
+  // connected repair. Never remove a contour owner or reduce its mesh to
+  // manufacture reserve. Only optional shell expansion uses this ceiling.
+  const contourVertices=meshVertexCount(rows);
+  const reserve=delivery&&focus.reserveConnected===true?768:0;
+  const detailCeiling=Math.max(contourVertices,indexedVertices-reserve);
+  stats.connectedReserveRequested=reserve;
+  stats.connectedReserveBefore=indexedVertices-contourVertices;
+  const sectionCoverage=yield* replaceSectionShells(terrain,focus.x,focus.z,focus.feet,rows,edits,detailCeiling,stats,delivery);
+  if(!sectionCoverage)yield* replaceNativeShells(terrain,focus.x,focus.z,focus.feet,rows,edits,detailCeiling,stats,delivery);
+  stats.connectedReserveRemaining=indexedVertices-meshVertexCount(rows);
 }
 export function* prepareFocusedAtlas(terrain,x,z,world,feet,stats,cache,readDetailFocus){
   const edits=yield* editSnapshot(world,x,z);
