@@ -145,3 +145,18 @@ test('return cannot reuse a committed bank across guard, reader, source or revis
     h.dispose();assert.equal(f.counts().live,0);
   }
 });
+
+test('background advances only active CPU work, never starts requests or publishes outside guarded frame',()=>{
+  const f=fixture(),h=f.host,budget={maxSteps:16,maxMs:4};f.setDelay(2);
+  assert.equal(h.advanceBackground(budget),null);
+  assert.ok(f.offer().accepted);assert.equal(h.advanceBackground(budget),null);
+  assert.equal(f.counts().requests,0);assert.ok(h.prepare().pending);
+  assert.ok(h.draw({}).drawn);assert.ok(h.advanceBackground(budget).pending);
+  assert.ok(h.advanceBackground(budget).ready);assert.equal(f.counts().publishes,0);
+  assert.equal(h.advanceBackground(budget),null);assert.equal(h.prepare().reason,'gpu-fence');
+  assert.ok(h.finishFrame());f.setStatus(f.gl.CONDITION_SATISFIED);
+  assert.ok(h.prepare().accepted);assert.equal(f.counts().publishes,1);
+  assert.ok(f.offer({focus:{x:4,z:2,feet:120}}).accepted);assert.ok(h.prepare().pending);
+  f.setRevision(2);assert.equal(h.advanceBackground(budget),null);assert.equal(h.draw({}).drawn,false);
+  f.setLost(true);assert.equal(h.advanceBackground(budget),null);h.dispose();assert.equal(f.counts().live,0);
+});
