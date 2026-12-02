@@ -41,7 +41,10 @@ const coordinates = key => key.split(',').map(Number);
 const output = resolve(process.env.RUNNER_TEMP ?? 'artifacts', 'world-ascension-surface-entrances');
 const rows = [];
 const discover = process.argv.includes('--discover');
-const surveySites = discover ? [...sites, { biome: 'snow', seed: 10301, region: [0, 0], unfiltered: true }] : sites;
+const flight = process.argv.includes('--flight-discovery');
+assert.ok(!flight || !discover, 'Use the exact desert entrance for Creative flight');
+const surveySites = discover ? [...sites, { biome: 'snow', seed: 10301, region: [0, 0], unfiltered: true }] :
+  flight ? sites.filter(site => site.biome === 'desert') : sites;
 
 for (const site of surveySites) {
   const { biome, seed, region } = site;
@@ -152,13 +155,15 @@ for (const site of surveySites) {
     approvedOpenings: openings.size, releasedMissingFloorStations: windows.filter(row => row.releaseMissingFloor).length,
     maximumOwners: Math.max(...windows.map(row => row.owners)), maxFaces: Math.max(...windows.map(row => row.faces)),
     cutsSha256: createHash('sha256').update([...cuts].sort().join('\n')).digest('hex'), originalSaveByteExact: true };
-  if (biome === 'desert' && process.argv.includes('--webgl2')) {
+  if (biome === 'desert' && (flight || process.argv.includes('--webgl2'))) {
     const { walkReleasedInterlayer } = await import('./world-ascension-interlayer-walk-webgl2.mjs');
     const approach = route.slice(-17);
     assert.equal(approach.at(-1).feet, y);
+    const flightTarget = flight ? visibleEntranceFloor(approach, cuts, view, V.raycast) : null;
+    assert.ok(!flight || flightTarget, 'The natural mouth needs a retained floor visible from Creative flight');
     result.mouthWebGL2 = await walkReleasedInterlayer({ root, planner, output, seed, cuts, route: approach,
       costs: new Map([...buckets].map(([key, row]) => [key, row.faces])), limits, ownerLimit: projection.limit,
-      viewNames: ['below-surface', 'desert-mouth', 'return-below-surface'], entranceOpenings: openings });
+      viewNames: ['below-surface', 'desert-mouth', 'return-below-surface'], entranceOpenings: openings, flightTarget });
   }
   assert.equal(JSON.stringify(original.save()), before);
   rows.push(result);
@@ -168,3 +173,14 @@ await mkdir(output, { recursive: true });
 const report = { release, depthPlannerSha256, rows };
 await writeFile(resolve(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));
+
+function visibleEntranceFloor(route, cuts, view, raycast) {
+  const mouth = route.at(-1);
+  const eye = [mouth.x + .5, mouth.feet + 4.1, mouth.z + .5];
+  for (const { x, feet, z } of route.toReversed()) {
+    if (!cuts.has(`${x},${feet},${z}`)) continue;
+    const target = [x, feet - 1, z], direction = target.map((coordinate, axis) => coordinate + .5 - eye[axis]);
+    if (raycast(view, eye, direction, 6)?.hit.join(',') === target.join(',')) return target;
+  }
+  return null;
+}

@@ -12,7 +12,7 @@ const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/jav
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export async function walkReleasedInterlayer({ root, planner, output, seed, cuts, route, costs, limits, ownerLimit,
-  viewNames = ['lower-approach', 'upper-stair', 'lower-return'], entranceOpenings = null }) {
+  viewNames = ['lower-approach', 'upper-stair', 'lower-return'], entranceOpenings = null, flightTarget = null }) {
   root = resolve(root);
   const original = await readFile(resolve(root, 'src/main.mjs'), 'utf8');
   const entry = '  function loadWorld(seed){', observation = '      m5ObservedPose(){';
@@ -156,6 +156,14 @@ const interlayerOpenings = new Set(${openingData});
       } finally { await page.keyboard.up('w'); }
     }
     const first = route[0], last = route.at(-1);
+    if (flightTarget) {
+      await page.evaluate(({ x, feet, z }) => window.__mythwroughtTest.teleportCave(x, feet, z), last);
+      await capture('entrance-ground', last, route.at(-3));
+      const flight = await inspectEntranceFromFlight(page, last, flightTarget, ownerLimit, output);
+      assert.deepEqual(errors, []);
+      return { seed, last, flight, views, diagnostics: [...diagnostics], originalSha256: sha(original),
+        projectedCutsSha256: sha(bytes), chromium: browser.version() };
+    }
     await page.evaluate(({ x, feet, z }) => window.__mythwroughtTest.teleportCave(x, feet, z), first);
     await capture(viewNames[0], first, route[2]);
     const ascent = await walk(route);
@@ -170,4 +178,49 @@ const interlayerOpenings = new Set(${openingData});
     await browser?.close();
     await new Promise(done => server.close(done));
   }
+}
+
+async function inspectEntranceFromFlight(page, mouth, target, ownerLimit, output) {
+  const jump = page.locator('#jump');
+  await page.locator('#g2bFlightEnable').check();
+  await jump.dblclick({ delay: 20 });
+  const enabled = await page.waitForFunction(() => document.querySelector('#scene').dataset.g2bFlight === 'true');
+  await enabled.dispose();
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.keyboard.down('e');
+  try {
+    const raised = await page.waitForFunction(feet => window.__mythwroughtTest.m5ObservedPose().feet >= feet + 2.4, mouth.feet,
+      { timeout: 15000, polling: 'raf' });
+    await raised.dispose();
+  } finally { await page.keyboard.up('e'); }
+  const airborne = await page.evaluate(point => {
+    const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
+    api.aimAt(...point);
+    return { pose: api.m5ObservedPose(), target: api.heightTarget(), owners: api.interlayerCoverage().active.length,
+      error: canvas.getContext('webgl2').getError() };
+  }, target);
+  assert.ok(airborne.pose.feet > mouth.feet + 2 && !airborne.pose.onGround && airborne.owners <= ownerLimit);
+  assert.deepEqual(airborne.target.hit, target);
+  assert.equal(airborne.error, 0);
+  const screenshot = await page.screenshot({ path: resolve(output, 'entrance-from-creative-flight.png') });
+  await page.keyboard.down('q');
+  try {
+    const lowered = await page.waitForFunction(feet => window.__mythwroughtTest.m5ObservedPose().feet <= feet + 1, mouth.feet,
+      { timeout: 15000, polling: 'raf' });
+    await lowered.dispose();
+  } finally { await page.keyboard.up('q'); }
+  await jump.dblclick({ delay: 20 });
+  const landed = await page.waitForFunction(feet => {
+    const p = window.__mythwroughtTest.m5ObservedPose(), d = document.querySelector('#scene').dataset;
+    return d.g2bFlight === 'false' && p.onGround && Math.abs(p.feet - feet) < .12;
+  }, mouth.feet, { timeout: 15000 });
+  await landed.dispose();
+  const landing = await page.evaluate(() => {
+    const api = window.__mythwroughtTest, canvas = document.querySelector('#scene');
+    return { pose: api.m5ObservedPose(), owners: api.interlayerCoverage().active.length,
+      error: canvas.getContext('webgl2').getError(), worldKeys: Object.keys(localStorage).filter(key => key.includes('-world-')) };
+  });
+  assert.ok(landing.owners <= ownerLimit && landing.error === 0);
+  assert.deepEqual(landing.worldKeys, []);
+  return { target, airborne, landing, screenshotSha256: sha(screenshot) };
 }
