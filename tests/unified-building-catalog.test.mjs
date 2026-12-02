@@ -58,19 +58,25 @@ test('fortification and industry bindings replay the authenticated producers and
   }
 });
 
-test('the unified catalog replays Frostwillow and keeps the inherited frozen hearth corpus', async () => {
+test('the unified catalog replays the Frostwillow repair and keeps the exact Master Builder source', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const id = 'r1:house:snow:small:018';
   const source = hearthSources.rows.find(row => row.canonicalId === id);
+  const repair = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === id);
   assert.equal(hearthSources.rows.length, 351);
   assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
   assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 355);
   assert.equal(catalog.get(id).disposition, 'provisional');
-  assert.equal(catalog.get(id).sourceVersion, source.version);
-  const blueprint = await catalog.inspectBlueprint(id, source.version);
+  assert.equal(sha256(JSON.stringify(await loadInheritedBuilding(source))), source.version);
+  assert.equal(repair.predecessor.version, source.version);
+  assert.equal(catalog.get(id).sourceVersion, repair.version);
+  assert.equal(await catalog.inspectBlueprint(id, source.version), null);
+  const blueprint = await catalog.inspectBlueprint(id, repair.version);
   assert.equal(validateHousing(blueprint), true);
   assert.equal(blueprint.placements.length, 4612);
-  assert.equal(sha256(JSON.stringify(blueprint)), source.version);
+  assert.equal(sha256(JSON.stringify(blueprint)), repair.version);
+  assert.deepEqual(blueprint.placements.find(cell => cell.asset === 'pack4:064').at, [24, 1, 13]);
+  assert.ok(blueprint.placements.filter(cell => cell.role === 'roof').every(cell => cell.asset === 'live:wood'));
   assert.equal(await catalog.loadBlueprint(id, { settlement: 'village' }), null);
 });
 

@@ -201,11 +201,26 @@ async function fetchCatalogJson(url) {
 
 /** Open the repository's unified catalog without loading any geometry. */
 export async function openUnifiedBuildingCatalog({ readJson = fetchCatalogJson, admissions = [] } = {}) {
-  const [ledger, ...records] = await Promise.all(
-    ['ownership-ledger.json', ...SOURCE_RECORDS].map(file => readJson(new URL(file, CATALOG_DATA))),
+  const [ledger, repairs, ...records] = await Promise.all(
+    ['ownership-ledger.json', 'physical-source-repairs.json', ...SOURCE_RECORDS]
+      .map(file => readJson(new URL(file, CATALOG_DATA))),
   );
+  if (repairs.schema !== 'mythwrought.unified-physical-source-repairs.v1') {
+    throw new TypeError('Invalid physical source repair index');
+  }
+  const sources = indexById(records.flatMap(record => record.rows), 'source');
+  for (const repair of indexById(repairs.rows, 'physical repair').values()) {
+    const prior = sources.get(repair.canonicalId);
+    if (!prior || repair.slot !== prior.slot || repair.predecessor?.version !== prior.version ||
+        repair.predecessor.sourcePath !== prior.sourcePath || repair.predecessor.sourceBlob !== prior.sourceBlob) {
+      throw new TypeError(`Physical repair has a conflicting predecessor for ${repair.canonicalId}`);
+    }
+    sources.set(repair.canonicalId, {
+      ...repair, evidencePath: prior.evidencePath ?? prior.sourcePath, evidenceBlob: prior.evidenceBlob ?? prior.sourceBlob,
+    });
+  }
   return createBuildingCatalog(ledger, {
-    sources: records.flatMap(record => record.rows),
+    sources: [...sources.values()],
     admissions,
     loadSource: loadInheritedBuilding,
   });

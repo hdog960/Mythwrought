@@ -479,6 +479,30 @@ def make_ledger():
             row[4] = evidence(path, "rows", index)
             row[5] = [relative_source, blob, record["sourceRef"]]
             row[7] = document["reservation"]
+    repairs_path = DOCS / "unified/physical-source-repairs.json"
+    if repairs_path.exists():
+        repairs = read(repairs_path)
+        if repairs.get("schema") != "mythwrought.unified-physical-source-repairs.v1":
+            raise ValueError("Unknown physical source repair schema")
+        repaired_slots = set()
+        for record in repairs["rows"]:
+            key = record["slot"]
+            row = output[key]
+            prior = record["predecessor"]
+            source = record["sourcePath"]
+            if (key in repaired_slots or row[1] != record["canonicalId"] or not row[5]
+                    or row[3] not in ("source-reported", "provisional")
+                    or row[5][:2] != [prior["sourcePath"], prior["sourceBlob"]]
+                    or not source.startswith("src/building-pool/unified/")):
+                raise ValueError(f"Physical repair conflicts with the inherited source at {key}")
+            repaired_slots.add(key)
+            body = (ROOT / source).read_bytes()
+            blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
+            native = read(DOCS / "unified" / record["nativeEvidence"])
+            visual = read(DOCS / "unified" / record["visualEvidence"])
+            if (blob != record["sourceBlob"] or native["nativeSuccessor"]["version"] != record["version"]
+                    or visual["sourceBlob"] != blob or visual["version"] != record["version"]):
+                raise ValueError(f"Physical repair evidence differs at {key}")
     return {
         "schema": "mythwrought.unified-building-ownership.v1",
         "owner": "Business Codex",

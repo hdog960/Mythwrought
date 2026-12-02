@@ -1,0 +1,103 @@
+{
+  "scope": "Isolated native whole-house replay on generated snow terrain with real Pack2, Pack4 and Pack5 collision and sidecar restore.",
+  "canonicalId": "r1:house:snow:small:018",
+  "originalVersion": "5f1dea6acdb8367848594452e03a0f9d701488acc87e4ba4b11aba2e617df8d7",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "origin": [
+    -164,
+    11,
+    610
+  ],
+  "turns": 0,
+  "foundation": {
+    "contactColumns": 892,
+    "fillColumns": 881,
+    "fillVoxels": 1576
+  },
+  "entrances": [
+    {
+      "at": [
+        -142,
+        12,
+        611
+      ],
+      "facing": "north",
+      "road": true
+    }
+  ],
+  "naturalRoadApproach": [
+    [
+      -142,
+      11,
+      609
+    ],
+    [
+      -142,
+      11,
+      608
+    ],
+    [
+      -142,
+      11,
+      607
+    ],
+    [
+      -142,
+      11,
+      606
+    ],
+    [
+      -142,
+      11,
+      605
+    ]
+  ],
+  "predecessorRoofHold": {
+    "roofCells": 883,
+    "chunkVertexLimit": 12000,
+    "registeredRoofCells": 0
+  },
+  "mount": {
+    "previous": [
+      23,
+      1,
+      11
+    ],
+    "oldBacking": [
+      23,
+      1,
+      12
+    ],
+    "position": [
+      24,
+      1,
+      13
+    ],
+    "newBacking": [
+      24,
+      1,
+      14
+    ]
+  },
+  "shelfVariant": "scholar-oak-stack",
+  "nativeSuccessor": {
+    "version": "2c674758e894eb5f6af92f0d4f58b114414adcc01ceb52ca3190d54274d966ff",
+    "baseVoxelsWithFill": 6158,
+    "pack2Cells": 24,
+    "pack4Cells": 21,
+    "pack5Instances": 3,
+    "preservedDoorPairs": 9,
+    "openWalkPositionsChecked": 582,
+    "blockedOpenPositions": 0,
+    "reachableFromEntrance": 582,
+    "interpolatedRouteEdgesTested": 581,
+    "blockedRouteEdges": 0,
+    "fixtureSnapshotBytes": 101346,
+    "snapshotSha256": "fe80bd172672dfb4ec676fc2c476ce20715ef72bbc58cbeae18a20bf81398b94"
+  }
+}

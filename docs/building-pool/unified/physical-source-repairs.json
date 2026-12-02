@@ -1,0 +1,31 @@
+{
+  "schema": "mythwrought.unified-physical-source-repairs.v1",
+  "rows": [
+    {
+      "slot": "roadmap-1a/house/snow/small/18",
+      "canonicalId": "r1:house:snow:small:018",
+      "title": "Frostwillow Dogleg Hearth House",
+      "dimensions": [
+        31,
+        12,
+        42
+      ],
+      "placements": 4612,
+      "rooms": 7,
+      "navigation": 582,
+      "sourcePath": "src/building-pool/unified/frostwillow-native-repair.mjs",
+      "sourceRef": "3a537717c59e3c0adda4445aa92337fed1aa9ef0",
+      "sourceBlob": "fc01332ad6e92ceb0e4381feee7a2c04cf99cb7b",
+      "sourceExport": "buildFrostwillowNativeRepair",
+      "version": "2c674758e894eb5f6af92f0d4f58b114414adcc01ceb52ca3190d54274d966ff",
+      "predecessor": {
+        "sourcePath": "src/building-pool/master-builder/session3-regional-houses.mjs",
+        "sourceBlob": "a4d337f311487973852dec9ea068b150688a9894",
+        "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+        "version": "5f1dea6acdb8367848594452e03a0f9d701488acc87e4ba4b11aba2e617df8d7"
+      },
+      "nativeEvidence": "qualification/frostwillow-native-audit.json",
+      "visualEvidence": "qualification/frostwillow-native-visuals/manifest.json"
+    }
+  ]
+}
