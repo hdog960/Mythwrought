@@ -194,6 +194,23 @@ try{
   assert.deepEqual(await oldSave(),saved);
   assert.deepEqual(errors,[]);
   console.log('PASS World Ascension from normal New World and offline Home Screen reload',visible);
+
+  // The seed-180 entrance already exists in the authored cave source.
+  // Move the local test camera onto its retained floor and let the ordinary
+  // offline game select and upload its own resident sections.
+  assert.equal(await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(-121,-3,63);
+    return game.block(-119,-4,64);
+  }),0);
+  await page.waitForFunction(()=>{
+    const d=document.querySelector('#scene').dataset;
+    return d.chunkCenter?.includes('|0,-1|cave:')&&Number(d.loadedChunks)===25;
+  },undefined,{timeout:120000});
+  assert.deepEqual(await oldSave(),saved);
+  assert.deepEqual(errors,[]);
+  console.log('PASS authored cave seam streams offline with 25 owners');
+
   const cacheMix=await browser.newContext({viewport:{width:956,height:440},serviceWorkers:'block'});
   const mixedPage=await cacheMix.newPage(),mixedErrors=[];
   mixedPage.on('pageerror',error=>mixedErrors.push(error.message));

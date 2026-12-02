@@ -149,7 +149,12 @@ export class FourRegionWorld extends VoxelWorld{
       if(this.enchantedTreesEnabled)this._environmentCandidateSiteBiomes=new EnchantedSiteBiomeCache();
       this._environmentOases=new Map();
     }
-    if(ascension)this._columnPlan=createAscensionColumnReader(this,terrainHeight);
+    if(ascension){
+      this._columnPlan=createAscensionColumnReader(this,terrainHeight);
+      this.naturalDepthOpening=(x,z)=>
+        this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
+        this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
+    }
   }
   _columnPlan(x,z){
     const key=x+','+z;

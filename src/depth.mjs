@@ -25,19 +25,22 @@ export function sectionBounds(section){
     maxY:LEGACY_WORLD_MIN_Y+(section+1)*DEPTH_SECTION_HEIGHT-1
   };
 }
-// The original -3 floor is naturally solid. Only an explicit player-mined
-// AIR delta can connect the legacy volume to deeper rock. No generated cave
-// (whose legacy minimum remains -3) should silently expand its GPU footprint.
+// Historical profiles open the extra section only for a player-mined AIR
+// delta. Ascension can also supply an authored opening across the seam.
 export function surfaceOpeningNearby(world,x,z,radius=2){
   if(!world||!(world.edits instanceof Map)||
      ![x,z].every(Number.isFinite)||
      !Number.isInteger(radius)||radius<0||radius>2)
     throw Error('Invalid surface opening query');
-  if(world.edits.size===0)return false;
+  const natural=(world.base??world).naturalDepthOpening;
+  if(world.edits.size===0&&!natural)return false;
   const bx=Math.floor(x),bz=Math.floor(z);
-  for(let dx=-radius;dx<=radius;dx++)
-    for(let dz=-radius;dz<=radius;dz++)
-      if(world.edits.get((bx+dx)+','+LEGACY_WORLD_MIN_Y+','+(bz+dz))===0)return true;
+  for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
+    const a=bx+dx,b=bz+dz;
+    if(world.edits.get(a+','+LEGACY_WORLD_MIN_Y+','+b)===0)return true;
+    if(natural?.(a,b)&&world.get(a,LEGACY_WORLD_MIN_Y,b)===0&&world.get(a,LEGACY_WORLD_MIN_Y-1,b)===0)
+      return true;
+  }
   return false;
 }
 export function sectionWindow(feet,openShaft=false){

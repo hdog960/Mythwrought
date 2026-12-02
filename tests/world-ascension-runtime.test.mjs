@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BLOCK, chunkWindow } from '../src/voxel.mjs';
-import { sectionChunkRadius, sectionWindow } from '../src/depth.mjs';
+import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
 import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
@@ -82,6 +82,15 @@ test('Enchanted Wilds moss uses the canonical terrain and keeps the original loa
 test('the shared Ascension streamer retains the player and floor within 25 cave owners', () => {
   const seed = -743, world = new FourRegionWorld(seed, fourRegionProfile(seed, ascension));
   const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  const [x, z] = [-119, 64], mouth = [x, -3, z];
+  assert.equal(world.get(...mouth), BLOCK.AIR);
+  assert.equal(historic.get(...mouth), BLOCK.AIR);
+  assert.equal(surfaceOpeningNearby(world, x, z, 0), true);
+  assert.equal(surfaceOpeningNearby(historic, x, z, 0), false);
+  assert.ok(world.set(x, -4, z, BLOCK.STONE));
+  assert.equal(surfaceOpeningNearby(world, x, z, 0), false);
+  assert.ok(world.set(x, -4, z, BLOCK.AIR));
+  assert.deepEqual(world.save().edits, []);
   for (const [feet, shaft] of [[-2.99, true], [-4, false], [-18.1, false], [-179.99, false]]) {
     const player = { x: -16.08, feet, z: -32.08 };
     const sections = sectionWindow(feet, shaft);
