@@ -1,0 +1,97 @@
+{
+  "session": 10,
+  "retiredHead": "455012d3c46910e7bb0fbfcb6595bae2274b7926",
+  "pins": {
+    "src/building-pool/builder-a/session08-commerce.mjs": "747aaca33242ab0c9f1587960149e84e35641204",
+    "src/building-pool/builder-a/session09-roof-repairs.mjs": "78a6ae0c425ff7a8f711d115db117f518ce904d7",
+    "src/building-pool/builder-a/session11-commerce.mjs": "379dcc3a445f2a20b42e55dbaaf134cbab8c8eb7",
+    "src/building-pool/builder-a/session12-support-successors.mjs": "6740f59cbc3a145a674ddfb778fdbd0b45dab801",
+    "src/building-pool/builder-a/session27-residual-alternatives.mjs": "9e51e00fcd07b47fd7787497266ae104b2ca0868",
+    "src/building-pool/builder-a/session31-commerce.mjs": "965c0b14d0bcec4298f83ecbae113fd65de17569",
+    "src/building-pool/builder-a/session32-commerce.mjs": "2303a1966ff176a96513f710c9fc4b2b99c26253",
+    "src/building-pool/builder-a/session33-support-successors.mjs": "1c026182face9f57513d0341dd4e54568d7e4024",
+    "src/building-pool/builder-a/session34-support-successors.mjs": "fcb1c7ff1ef7cdae6e58fec2f24e45fe929a9c2b",
+    "src/building-pool/builder-a/session46-commerce.mjs": "f47b5765e4a74eff16ff2c4ad2db222b0ed8c876",
+    "src/building-pool/builder-a/session48-support-successors.mjs": "16237e29361fd0b26b8a81471b081c5a22709ece"
+  },
+  "pairs": [
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:general-store:mountain:medium:04",
+      "bCells": 5989,
+      "scores": [
+        0.14760857614073666,
+        0.16701607267645002,
+        0.13749886477159204,
+        0.2053120338738392,
+        0.18619187423051425,
+        0.16815892557358703,
+        0.11486937558413815,
+        0.19942542494613358
+      ],
+      "max": 0.2053120338738392,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session33-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bank:snow:large:01",
+      "bCells": 13028,
+      "scores": [
+        0.33348570478723405,
+        0.2966300307095523,
+        0.33426195426195426,
+        0.28397087067861715,
+        0.3240767485042294,
+        0.29412001935796095,
+        0.3367074897942181,
+        0.2866995468944224
+      ],
+      "max": 0.3367074897942181,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session33-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:pet-shop:enchanted-forest:small:02",
+      "bCells": 3417,
+      "scores": [
+        0.13290660752986241,
+        0.11914363953198905,
+        0.11035368504248172,
+        0.12345061975209916,
+        0.11293756498489875,
+        0.1153674390909542,
+        0.12272114280005994,
+        0.1314809221785966
+      ],
+      "max": 0.13290660752986241,
+      "overlay": true,
+      "source": "src/building-pool/builder-a/session34-support-successors.mjs"
+    },
+    {
+      "a": "r2:bakery:enchanted-forest:large:04",
+      "aCells": 19061,
+      "b": "r2:bakery:desert:small:04",
+      "bCells": 4078,
+      "scores": [
+        0.1319896286874419,
+        0.13127016720445878,
+        0.12281638198757763,
+        0.141032595295626,
+        0.12593061164906816,
+        0.12834641829619153,
+        0.1355449771801541,
+        0.13850619956701438
+      ],
+      "max": 0.141032595295626,
+      "overlay": false,
+      "source": "src/building-pool/builder-a/session32-commerce.mjs"
+    }
+  ],
+  "threshold": 0.85,
+  "scope": "S31/S32 direct originals replaced by S33/S34 exact same-ID support successors where present. Later lineage remains open."
+}
