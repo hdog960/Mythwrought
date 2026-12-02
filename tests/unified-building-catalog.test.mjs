@@ -52,11 +52,49 @@ test('fortification and industry bindings replay the authenticated producers and
   }
   assert.equal(fortificationSources.open.filter(row => row.disposition === 'reserved').length, 3);
   assert.equal(fortificationSources.open.filter(row => row.disposition === 'unresolved').length, 4);
+  const authoredWallIds = new Set([
+    'r3:city-wall:desert:large:1', 'r3:city-wall:enchanted-forest:large:1',
+  ]);
   for (const { canonicalId, disposition } of fortificationSources.open) {
+    if (authoredWallIds.has(canonicalId)) {
+      assert.equal(catalog.get(canonicalId).disposition, 'provisional');
+      continue;
+    }
     assert.equal(catalog.get(canonicalId).disposition, disposition);
     assert.equal(await catalog.inspectBlueprint(canonicalId), null);
   }
 });
+
+for (const [name, expectedCells, expectedStairs] of [
+  ['duneclasp', 157573, 56], ['alderroot', 191245, 64],
+]) {
+  test(`${name} exposes connected original city-wall geometry with two physical ascents`, async () => {
+    const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const { canonicalId, version } = record;
+    const blueprint = await catalog.inspectBlueprint(canonicalId, version);
+    assert.equal(sha256(JSON.stringify(blueprint)), version);
+    assert.equal(blueprint.modules.flatMap(row => row.cells).length, expectedCells);
+    assert.equal(blueprint.modules.find(row => row.role === 'stair').cells.length, expectedStairs);
+    assert.equal(blueprint.fortification.stairRuns.length, 2);
+    assert.equal(blueprint.navigation.nodes.length, record.navigation);
+    const [physical, historical, visual] = await Promise.all([
+      readJson(record.physicalEvidence), readJson(record.historicalComparison), readJson(record.visualEvidence),
+    ]);
+    const evidence = physical.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(evidence.version, version);
+    assert.equal(evidence.directlyConnectedCells, expectedCells);
+    assert.equal(evidence.openPerimeter.interiorReachable, true);
+    assert.equal(evidence.sealedPerimeter.interiorReachable, false);
+    const comparison = historical.rows.find(row => row.canonicalId === canonicalId);
+    assert.equal(comparison.version, version);
+    assert.equal(comparison.comparisonCount, 39);
+    assert.deepEqual(comparison.failures, []);
+    assert.equal(visual.version, version);
+    assert.equal(visual.totalImages, 6);
+    assert.equal(await catalog.loadBlueprint(canonicalId, { settlement: 'city', version }), null);
+  });
+}
 
 test('the unified catalog replays the Frostwillow repair and keeps the exact Master Builder source', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });

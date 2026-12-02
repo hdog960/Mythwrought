@@ -69,8 +69,9 @@ if (!isMainThread) {
   const originalEvidence = new Map();
   const jobs = new Map();
   const open = [];
-  for (const [slot, canonicalId, , disposition, evidence, pointer] of ledger.rows) {
+  for (const [slot, canonicalId, , status, evidence, pointer] of ledger.rows) {
     if (!slot.startsWith(slots)) continue;
+    const disposition = evidence[0].startsWith('unified/authored-') ? 'unresolved' : status;
     if (!['source-reported', 'provisional'].includes(disposition)) {
       open.push({ slot, canonicalId, disposition });
       continue;
