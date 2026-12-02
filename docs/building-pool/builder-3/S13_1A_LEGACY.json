@@ -1,0 +1,135 @@
+{
+  "scope": "Frozen original M2 and legacy M1 source pools, actual schema-validated owned identities",
+  "ref": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+  "priorClassified": 222,
+  "classified": 226,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-1a/m2-originals.mjs",
+      "blob": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+      "plans": 8,
+      "owned": [
+        {
+          "id": "r1:tavern:temperate:small:002",
+          "cells": 1092
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "blob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "plans": 30,
+      "owned": [
+        {
+          "id": "r1:house:enchanted-forest:medium:002",
+          "cells": 1020
+        },
+        {
+          "id": "r1:tavern:desert:small:001",
+          "cells": 588
+        },
+        {
+          "id": "r1:tavern:enchanted-forest:medium:002",
+          "cells": 1125
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 94,
+      "owner": 3,
+      "canonicalId": "r1:tavern:temperate:small:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/m2-originals.mjs",
+      "sourceBlob": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 1092,
+      "portals": 3,
+      "walk": 128
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "house",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 2,
+      "residue": 1,
+      "rank": 50,
+      "owner": 3,
+      "canonicalId": "r1:house:enchanted-forest:medium:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 1020,
+      "portals": 4,
+      "walk": 136
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "desert",
+      "size": "small",
+      "variant": 1,
+      "residue": 1,
+      "rank": 98,
+      "owner": 3,
+      "canonicalId": "r1:tavern:desert:small:001",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 588,
+      "portals": 2,
+      "walk": 61
+    },
+    {
+      "lane": "roadmap-1a",
+      "category": "tavern",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 2,
+      "residue": 1,
+      "rank": 106,
+      "owner": 3,
+      "canonicalId": "r1:tavern:enchanted-forest:medium:002",
+      "status": "protected-occupied",
+      "remaining": [
+        "effective physical qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-1a/legacy-buildings.mjs",
+      "sourceBlob": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+      "sourceRef": "094537ed1ee05b8915605582dcc2da0a4006be0a",
+      "cells": 1125,
+      "portals": 4,
+      "walk": 161
+    }
+  ],
+  "blobs": {
+    "src/building-pool/roadmap-1a/m2-originals.mjs": "d54ac32eed40971bf7b18e7c4433c2207fb397be",
+    "src/building-pool/roadmap-1a/legacy-schema.mjs": "802bbffc64b7852f78bcb7ffab2488b0f8ba1552",
+    "src/building-pool/roadmap-1a/legacy-buildings.mjs": "b0c07602dd5625aed10d42f566bb60e18fa661dc",
+    "src/building-pool/roadmap-1a/legacy-designs.mjs": "05cfa61d8f848b736afd8a1113c07cb3b830d07d",
+    "src/building-pool/roadmap-1a/legacy-candidate-footprints.mjs": "2fdbb4e6d6b04e9f2ce4aa4685ae840bcaa7798e"
+  }
+}
