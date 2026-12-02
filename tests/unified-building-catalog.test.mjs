@@ -276,9 +276,25 @@ test('the repository entry point combines the catalog and source bindings', asyn
   });
   const entries = catalog.query();
   assert.equal(entries.length, 3030);
-  assert.equal(entries.filter(entry => entry.sourceVersion).length, 707);
+  assert.equal(entries.filter(entry => entry.sourceVersion).length, 950);
   const source = catalog.get('r1:house:desert:small:020');
   assert.equal((await catalog.inspectBlueprint(source.canonicalId, source.sourceVersion)).id,
     source.canonicalId);
   assert.deepEqual(catalog.query({ settlement: 'village' }), []);
+});
+
+
+test('commerce binds only compatible lineage and retains alternate published sources', async () => {
+  const commerce = await readJson('bound-roadmap-2a.json');
+  assert.equal(commerce.rows.length, 243);
+  assert.equal(commerce.alternateSources.length, 177);
+  assert.equal(new Set([...commerce.rows, ...commerce.alternateSources]
+    .map(source => source.canonicalId)).size, 420);
+  const catalog = createBuildingCatalog(ledger, { sources: commerce.rows, loadSource: loadInheritedBuilding });
+  const [source] = commerce.rows;
+  const blueprint = await catalog.inspectBlueprint(source.canonicalId, source.version);
+  assert.equal(blueprint.voxels.length, source.placements);
+  assert.equal(sha256(JSON.stringify(blueprint)), source.version);
+  const [alternative] = commerce.alternateSources;
+  assert.equal(await catalog.inspectBlueprint(alternative.canonicalId), null);
 });

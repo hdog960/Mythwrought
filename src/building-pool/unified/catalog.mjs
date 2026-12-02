@@ -7,6 +7,7 @@ const GIT_BLOB = /^[a-f0-9]{40}$/;
 const GEOMETRY_VERSION = /^[a-f0-9]{64}$/;
 const CATALOG_DATA = new URL('../../../docs/building-pool/unified/', import.meta.url);
 const SOURCE_RECORDS = [
+  'bound-roadmap-2a.json',
   'bound-roadmap-3a.json',
   'bound-roadmap-4a.json',
   'recovered-published-sources.json',

@@ -247,6 +247,29 @@ def make_ledger():
                 raise ValueError(f"Conflicting source recovery evidence for {key}")
             row[3] = "contested"
             row[4] = evidence(path, "ambiguous", index)
+    commerce_path = DOCS / "unified/bound-roadmap-2a.json"
+    if commerce_path.exists():
+        commerce = read(commerce_path)
+        if commerce.get("schema") != "mythwrought.unified-roadmap-2a-sources.v1":
+            raise ValueError("Unknown commerce source binding schema")
+        identities = commerce["rows"] + commerce["alternateSources"]
+        commerce_slots = {key for key in output if key.startswith("roadmap-2a/")}
+        if len(identities) != len(commerce_slots) or {r["slot"] for r in identities} != commerce_slots:
+            raise ValueError("Incomplete or duplicate protected commerce source slots")
+        for record in commerce["rows"]:
+            key = record["slot"]
+            row = output[key]
+            path = record["sourcePath"]
+            blob = record["sourceBlob"]
+            if row[1] != record["canonicalId"] or manifest_blobs.get(path) != blob:
+                raise ValueError(f"Incorrect commerce source pin at {key}")
+            if row[5]:
+                if row[5][0] != path or (row[5][1] and row[5][1] != blob):
+                    raise ValueError(f"Commerce binding would replace the inherited source at {key}")
+            elif row[3] == "source-reported":
+                row[5] = [path, blob, record["sourceRef"]]
+            else:
+                raise ValueError(f"Commerce binding requires an existing confirmed source claim at {key}")
     for path in sorted((DOCS / "unified").glob("authored-*.json")):
         document = read(path)
         if document.get("schema") != "mythwrought.unified-original-authoring.v1":
