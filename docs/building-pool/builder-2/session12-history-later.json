@@ -1,0 +1,208 @@
+{
+  "session": 12,
+  "base": "8804fc04a6f8a77378469f6a42f1c3136c82747d",
+  "scope": "Exact later protected cohort, actual source producers and original validators adapted V8, same-category S10 targets only.",
+  "pins": {
+    "legacy": "ea1cb53b48dd7f4c51c8da69bf59531d1226aad2",
+    "allocation": "f1e10c5372d49f6ad9b4d138b887cfb6f2297b96",
+    "target": "775da59d1c0905eb410a79a18367c02131d674a4",
+    "predicate": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "community": "64b93c02e262b7fe4049408c2458faa985a710a3"
+  },
+  "sources": [
+    {
+      "blob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "factory": "getM2Asymmetric1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "factory": "getM2Beacon1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "factory": "getM2GroveHarbor1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "factory": "getM2IRegional1BPlans",
+      "count": 9
+    },
+    {
+      "blob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "factory": "getM2JRegional1BPlans",
+      "count": 9
+    }
+  ],
+  "rows": [
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.13144536468073736,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:temperate:large:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.04973333333333333,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:medium:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "floor",
+      "iou": 0.09202286958889191,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:medium:001",
+      "sourceBlob": "a84b1694f0492bc09988935e5074948d59232ac7",
+      "mode": "volume",
+      "iou": 0.034214830970556165,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.11331956633970057,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.047453703703703706,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "floor",
+      "iou": 0.10667026735079665,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:medium:001",
+      "sourceBlob": "71e66fa6eaf364b9ca55f7b632d9ff2fd5fed809",
+      "mode": "volume",
+      "iou": 0.04157106222162235,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.149895178197065,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:large:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.06209024296182029,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:small:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "floor",
+      "iou": 0.06445523193096009,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:small:001",
+      "sourceBlob": "574619bf7c3f9aa89eb2d8922359db6b6f30455d",
+      "mode": "volume",
+      "iou": 0.02376399890740235,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.12430379746835443,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:snow:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.05361896311319559,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "floor",
+      "iou": 0.1595017098192477,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:enchanted-forest:large:001",
+      "sourceBlob": "159bec275114ba4f5333e7df06338afca0f6130a",
+      "mode": "volume",
+      "iou": 0.056695992179863146,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.06720214190093708,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:desert:small:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.031764307483914664,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:large:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "floor",
+      "iou": 0.19237656689690458,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:mountain:large:003",
+      "historical": "r1:fishing-lodge:mountain:large:001",
+      "sourceBlob": "2310e6cb50143b59f17b3a917d1f16d5e8eb8011",
+      "mode": "volume",
+      "iou": 0.07234836702954899,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "metrics": 20,
+    "pairs": 10,
+    "transforms": 160,
+    "max": 0.19237656689690458,
+    "failed": []
+  }
+}
