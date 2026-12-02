@@ -1,0 +1,215 @@
+{
+  "scope": "Exact 2B retained source original schema; additional non-temple modules; no native or final approval",
+  "base": "db650d9f3bd9b728cc64a5534d9aea58d42537e4",
+  "schemaSha": "7acbaed0b0ebbedeff80cec0acfa79d4946adfdf",
+  "catSha": "c109f5349cc5aa32fac39e029109da837912cb08",
+  "screened": [
+    {
+      "path": "src/building-pool/roadmap-2b/m1-bespoke-courts.mjs",
+      "blob": "052da00cc31280dc9a1473c7758a68d9dbdc12d7",
+      "validated": 3,
+      "ids": [
+        "r2:jeweler:temperate:medium:02",
+        "r2:jeweler:enchanted-forest:large:02",
+        "r2:butcher:mountain:large:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-cliff-and-festival.mjs",
+      "blob": "9797e29905072171b5408f8a80940e4c98a4c99d",
+      "validated": 8,
+      "ids": [
+        "r2:market-square:mountain:small:02",
+        "r2:tailor:mountain:small:01",
+        "r2:butcher:mountain:small:01",
+        "r2:jeweler:mountain:small:01",
+        "r2:bookshop:mountain:small:01",
+        "r2:theater:mountain:small:01",
+        "r2:market-square:enchanted-forest:medium:01",
+        "r2:theater:snow:medium:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-crescent-merchants.mjs",
+      "blob": "b4b228ef9cf430f2c14b748169e9a6386166647f",
+      "validated": 3,
+      "ids": [
+        "r2:market-square:enchanted-forest:medium:02",
+        "r2:market-square:desert:small:02",
+        "r2:bookshop:temperate:medium:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-crossbar-switchback.mjs",
+      "blob": "eb59a46d92cb0b88f61492d788e1c71c2a3122e4",
+      "validated": 2,
+      "ids": [
+        "r2:tailor:enchanted-forest:small:02",
+        "r2:butcher:mountain:medium:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-five-courts.mjs",
+      "blob": "1f7d30214b25de37c7d2a04ae628dcd6b74f5f9c",
+      "validated": 5,
+      "ids": [
+        "r2:market-square:desert:large:02",
+        "r2:tailor:mountain:medium:02",
+        "r2:butcher:snow:medium:02",
+        "r2:bookshop:desert:medium:02",
+        "r2:theater:temperate:large:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-northern-arcades.mjs",
+      "blob": "550cf8c704226e49db1b97728785010742f3143b",
+      "validated": 4,
+      "ids": [
+        "r2:market-square:snow:medium:02",
+        "r2:market-square:enchanted-forest:small:02",
+        "r2:bookshop:mountain:medium:02",
+        "r2:bookshop:snow:small:02"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-public-monuments.mjs",
+      "blob": "e5f75fd786be8ee386c6e17b473a5cdf52575af4",
+      "validated": 4,
+      "ids": [
+        "r2:market-square:mountain:small:01",
+        "r2:market-square:enchanted-forest:large:01",
+        "r2:theater:desert:medium:01",
+        "r2:theater:mountain:large:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs",
+      "blob": "0a43995558754a71aeda62624a70c65f07e94f75",
+      "validated": 12,
+      "ids": [
+        "r2:market-square:desert:medium:01",
+        "r2:market-square:snow:large:01",
+        "r2:tailor:enchanted-forest:medium:01",
+        "r2:tailor:mountain:large:01",
+        "r2:butcher:snow:medium:01",
+        "r2:butcher:desert:large:01",
+        "r2:jeweler:desert:medium:01",
+        "r2:jeweler:mountain:large:01",
+        "r2:bookshop:mountain:medium:01",
+        "r2:bookshop:enchanted-forest:large:01",
+        "r2:theater:enchanted-forest:medium:01",
+        "r2:theater:snow:large:01"
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-2b/m1-regional-forms.mjs",
+      "blob": "30c3b39a702685ce1d2b7c119a3cb1b306725747",
+      "validated": 3,
+      "ids": [
+        "r2:tailor:mountain:large:02",
+        "r2:butcher:enchanted-forest:small:02",
+        "r2:jeweler:mountain:large:02"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "id": "r2:bookshop:desert:medium:02",
+      "title": "Sunspoke Crescent Archive",
+      "path": "src/building-pool/roadmap-2b/m1-five-courts.mjs",
+      "blob": "1f7d30214b25de37c7d2a04ae628dcd6b74f5f9c",
+      "cells": 5896,
+      "rooms": 4,
+      "openings": 51
+    },
+    {
+      "id": "r2:theater:temperate:large:02",
+      "title": "Rainbridge Staggered Opera House",
+      "path": "src/building-pool/roadmap-2b/m1-five-courts.mjs",
+      "blob": "1f7d30214b25de37c7d2a04ae628dcd6b74f5f9c",
+      "cells": 6247,
+      "rooms": 5,
+      "openings": 45
+    },
+    {
+      "id": "r2:bookshop:snow:small:02",
+      "title": "Thawmark Three-Wing Chronicle House",
+      "path": "src/building-pool/roadmap-2b/m1-northern-arcades.mjs",
+      "blob": "550cf8c704226e49db1b97728785010742f3143b",
+      "cells": 3542,
+      "rooms": 4,
+      "openings": 40
+    },
+    {
+      "id": "r2:butcher:snow:medium:01",
+      "title": "Frostcellar Covered Butchery",
+      "path": "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs",
+      "blob": "0a43995558754a71aeda62624a70c65f07e94f75",
+      "cells": 2418,
+      "rooms": 3,
+      "openings": 11
+    },
+    {
+      "id": "r2:butcher:desert:large:01",
+      "title": "Sunscarp Spice Butcher Hall",
+      "path": "src/building-pool/roadmap-2b/m1-regional-exemplars.mjs",
+      "blob": "0a43995558754a71aeda62624a70c65f07e94f75",
+      "cells": 3415,
+      "rooms": 4,
+      "openings": 12
+    },
+    {
+      "id": "r2:tailor:mountain:large:02",
+      "title": "Hawkspine L-Cliff Clothworks",
+      "path": "src/building-pool/roadmap-2b/m1-regional-forms.mjs",
+      "blob": "30c3b39a702685ce1d2b7c119a3cb1b306725747",
+      "cells": 5407,
+      "rooms": 4,
+      "openings": 44
+    },
+    {
+      "id": "r2:jeweler:mountain:large:02",
+      "title": "Vespercrag Hollow-Square Gem Treasury",
+      "path": "src/building-pool/roadmap-2b/m1-regional-forms.mjs",
+      "blob": "30c3b39a702685ce1d2b7c119a3cb1b306725747",
+      "cells": 8068,
+      "rooms": 4,
+      "openings": 69
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "roadmap-1a": {
+      "total": 56,
+      "classified": 36
+    },
+    "roadmap-1b": {
+      "total": 54,
+      "classified": 54
+    },
+    "roadmap-2a": {
+      "total": 50,
+      "classified": 50
+    },
+    "roadmap-2b": {
+      "total": 52,
+      "classified": 32
+    },
+    "roadmap-3a": {
+      "total": 42,
+      "classified": 42
+    },
+    "roadmap-3b": {
+      "total": 45,
+      "classified": 23
+    },
+    "roadmap-4a": {
+      "total": 38,
+      "classified": 38
+    },
+    "roadmap-4b": {
+      "total": 35,
+      "classified": 30
+    }
+  }
+}
