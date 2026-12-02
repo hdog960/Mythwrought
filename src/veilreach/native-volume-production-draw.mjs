@@ -13,7 +13,7 @@ export function createVeilreachProductionDraw(gl,bridge){
     if(!resolved)throw Error('missing resolved production appearance');
     const vp=veilreachProductionVP(camera);
     let meshIndexCount=0;
-    const result=bridge.draw({vp,eye:camera.eye,appearance:resolved,drawMesh:({ranges,stride})=>{
+    const result=bridge.draw({vp,eye:camera.eye,appearance:resolved,productionState:true,drawMesh:({ranges,stride})=>{
       if(stride!==28)throw Error('unexpected packed terrain stride');
       gl.useProgram(program);
       for(const loc of locations)gl.enableVertexAttribArray(loc);
