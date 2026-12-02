@@ -1,6 +1,8 @@
 import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,usesMountainV8Terrain} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
+import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
+import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
 import {planVeilreachFlightStream,planVeilreachRetirement,veilreachCoveredExchange,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
@@ -1036,7 +1038,7 @@ function start(nonblockStage=null){
     try{
       if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
-      return {buffer,count:vertices.length/9,waterBuffer,waterCount:water.length/9};
+      return {buffer,count:vertices.length/9,waterBuffer,waterCount:water.length/9,visualBounds:section>0?veilreachUploadedBounds(vertices):null};
     }catch(error){
       if(buffer)gl.deleteBuffer(buffer);
       if(waterBuffer)gl.deleteBuffer(waterBuffer);
@@ -1099,7 +1101,7 @@ function start(nonblockStage=null){
       throw error;
     }
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
-      buffer:item.buffer,count:item.count,waterBuffer:item.waterBuffer,waterCount:item.waterCount});
+      buffer:item.buffer,count:item.count,waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
     return ready;
@@ -1891,8 +1893,13 @@ function start(nonblockStage=null){
       }
       canvas.dataset.manual14MeshVertices=String(manual14ResidentVerts);
       canvas.dataset.manual14VisibleInstances=String(manual14ResidentInstances);
+      // Draw-only rejection of actual uploaded upper geometry. Physical
+      // residency, collision, masks, edits and retirement remain untouched.
+      const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
+      let upperCulled=0,upperCulledVertices=0;
       for(const c of chunks.values()){
         if(!c.buffer||!c.count)continue;
+        if(upperPlanes&&c.section>0&&veilreachOutsideSideFrustum(upperPlanes,c.visualBounds)){upperCulled++;upperCulledVertices+=c.count;continue;}
         gl.bindBuffer(gl.ARRAY_BUFFER,c.buffer);
         gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
         gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
@@ -1900,6 +1907,8 @@ function start(nonblockStage=null){
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
         gl.drawArrays(gl.TRIANGLES,0,c.count);
       }
+      canvas.dataset.veilreachPhysicalCulled=String(upperCulled);
+      canvas.dataset.veilreachPhysicalCulledVertices=String(upperCulledVertices);
       // Original source-composed far-rock opaque pass: same terrain shader,
       // depth buffer and fog, before the existing transparent-water draw.
       canvas.dataset.veilreachDistanceVertices=String(veilreachDistance.draw({
