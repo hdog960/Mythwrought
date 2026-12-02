@@ -111,12 +111,14 @@ export function createVeilreachMountedRenderer(gl,{
     }else{mode='legacy';legacy=makeLegacy(gl);}
   }
   function* build(wanted,revision){
-    const selectPriority=(rows,masked)=>{
+    const selectPriority=(rows,masked,mode)=>{
       const camera=latestCamera;if(!camera)return [];
       // 8x6 subset of the existing ray grid; single ephemeral selector,
       // no second retained bank and no new physical owner authority.
       const rays=veilreachCameraRays(camera).filter((_,i)=>i%16%2===1&&Math.floor(i/16)%2===1);
-      return createVeilreachViewPriority(rows).select(camera.eye,rays,masked).priorityOwners;
+      const selector=createVeilreachViewPriority(rows);
+      if(mode==='middle-underside')return selector.selectSource(camera.eye,rays,masked,{terrain,focus:wanted,middleUnderside:true}).priorityOwners;
+      return selector.select(camera.eye,rays,masked).priorityOwners;
     };
     const result=yield* makeBaseline({terrain,world,focus:wanted,revision,readRevision,readMasked,selectPriority,reserveConnected:()=>latestCamera?.forward?.[1]>.5});
     if(!result.accepted)return result;
