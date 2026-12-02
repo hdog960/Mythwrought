@@ -1,0 +1,648 @@
+{
+  "session": 16,
+  "base": "e84a1871b2b33a4b115369215b7653041b73369d",
+  "sourceCommit": "05eff41e72d67c8b1717a3d4ccf878d17c925ae3",
+  "doorBindingBlob": "9d9b32d5677414b31cc24f7131a3d925e908bea5",
+  "sourceBlobs": {
+    "src/building-pool/builder-5/session16-inherited-bearing.mjs": "aeb009beb56957db12384ea221f7d6d1ba6767b0",
+    "src/building-pool/builder-c-bastions/session17-roof-support.mjs": "486c52e0f46bbdf7ce390ab52ba02948bf5bf35b",
+    "src/building-pool/builder-c-bastions/session16-commerce.mjs": "edce520cb2d12becd228f732d029f0d37ea2f8c3",
+    "src/building-pool/builder-c-bastions/session4-commerce.mjs": "9eed93aaa61f7a751f7aacae91c6accb10dec0b8",
+    "src/block-packs/pack-4/builder-handoff.mjs": "ab51fe23aa83ed3c3817478ca97b36ecbc1b93b9",
+    "src/block-packs/pack-4/windows.mjs": "ce8b7fdbae853f8551d0de29099f3f6b150ff0c4",
+    "src/block-packs/pack-4/lighting.mjs": "396b692701b5dc36c57d6d78d4522684282d1ac9",
+    "src/block-packs/pack-4/furnishings.mjs": "76d612906f618b1f2aed8911f60320031dfdfdf6",
+    "src/block-packs/pack-4/hearth-civic.mjs": "aadbf2d30918e1e12b61dc2f4fe0eb3741d84332",
+    "src/block-packs/pack-4/fixture.mjs": "74e61dc3e9dfef74ff4c77e8b98f5f598fe3acfe",
+    "src/block-packs/pack-5/shop-workshop.mjs": "0aa60a46fe1efbeee5dba8e95710a9e559b10f45",
+    "src/block-packs/pack-5/fixture.mjs": "b5f2b49285a010bee98c720462c4a324bf0f5057",
+    "src/building-pool/builder-c-bastions/session18-commerce.mjs": "eae3e705dd51663e2497eb9e6578f0df9899d425",
+    "src/building-pool/builder-c-bastions/session22-commerce.mjs": "c4fb20476db8e7d91c878cf273957fbf5cbf5777",
+    "src/building-pool/builder-c-bastions/session23-commerce.mjs": "4334dfeb10dd24531a05535238b79aee6c645cab",
+    "src/building-pool/builder-c-bastions/session26-commerce.mjs": "ec4a8ee247029ee03eeabddfad7088a954fc97fd",
+    "src/building-pool/builder-c-bastions/session27-commerce.mjs": "d8bee817501f690b3e5a442846f539bf7f00fd9a"
+  },
+  "scope": "Five later inherited actual incremental bearing geometry; unchanged original cells and routes",
+  "results": [
+    {
+      "id": "r2:butcher:mountain:small:03",
+      "predecessor": "retained C exact original and actual static overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 10,
+          "z": 34,
+          "previousDistance": 6,
+          "residualBefore": 3,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 4,
+      "priorReachable": 715,
+      "remainingReachable": 714,
+      "before": {
+        "positions": 948,
+        "over5": 3,
+        "max": 6,
+        "anchors": 199
+      },
+      "after": {
+        "positions": 948,
+        "over5": 0,
+        "max": 5,
+        "anchors": 200
+      },
+      "counts": {
+        "fixture": 1303,
+        "door": 120,
+        "sweep": 5
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 4701,
+      "effectiveCells": 4705,
+      "originalCellsAndRoutesPreserved": true
+    },
+    {
+      "id": "r2:jeweler:enchanted-forest:small:04",
+      "predecessor": "retained C exact original and actual static overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 14,
+          "z": 36,
+          "previousDistance": 7,
+          "residualBefore": 24,
+          "residualAfter": 10,
+          "alternate": false
+        },
+        {
+          "x": 13,
+          "z": 9,
+          "previousDistance": 6,
+          "residualBefore": 10,
+          "residualAfter": 9,
+          "alternate": false
+        },
+        {
+          "x": 19,
+          "z": 35,
+          "previousDistance": 6,
+          "residualBefore": 9,
+          "residualAfter": 8,
+          "alternate": false
+        },
+        {
+          "x": 41,
+          "z": 34,
+          "previousDistance": 6,
+          "residualBefore": 8,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 43,
+          "z": 29,
+          "previousDistance": 6,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 20,
+      "priorReachable": 885,
+      "remainingReachable": 880,
+      "before": {
+        "positions": 1199,
+        "over5": 24,
+        "max": 7,
+        "anchors": 270
+      },
+      "after": {
+        "positions": 1199,
+        "over5": 0,
+        "max": 5,
+        "anchors": 275
+      },
+      "counts": {
+        "fixture": 7850,
+        "door": 840,
+        "sweep": 35
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 6024,
+      "effectiveCells": 6044,
+      "originalCellsAndRoutesPreserved": true
+    },
+    {
+      "id": "r2:butcher:temperate:large:01",
+      "predecessor": "retained C exact original and actual static overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 16,
+          "z": 51,
+          "previousDistance": 11,
+          "residualBefore": 515,
+          "residualAfter": 454,
+          "alternate": false
+        },
+        {
+          "x": 54,
+          "z": 15,
+          "previousDistance": 10,
+          "residualBefore": 454,
+          "residualAfter": 400,
+          "alternate": false
+        },
+        {
+          "x": 59,
+          "z": 47,
+          "previousDistance": 10,
+          "residualBefore": 400,
+          "residualAfter": 345,
+          "alternate": false
+        },
+        {
+          "x": 72,
+          "z": 47,
+          "previousDistance": 10,
+          "residualBefore": 345,
+          "residualAfter": 291,
+          "alternate": false
+        },
+        {
+          "x": 23,
+          "z": 53,
+          "previousDistance": 9,
+          "residualBefore": 291,
+          "residualAfter": 248,
+          "alternate": false
+        },
+        {
+          "x": 64,
+          "z": 17,
+          "previousDistance": 9,
+          "residualBefore": 248,
+          "residualAfter": 207,
+          "alternate": false
+        },
+        {
+          "x": 16,
+          "z": 13,
+          "previousDistance": 8,
+          "residualBefore": 207,
+          "residualAfter": 176,
+          "alternate": false
+        },
+        {
+          "x": 21,
+          "z": 18,
+          "previousDistance": 8,
+          "residualBefore": 176,
+          "residualAfter": 150,
+          "alternate": false
+        },
+        {
+          "x": 68,
+          "z": 12,
+          "previousDistance": 8,
+          "residualBefore": 150,
+          "residualAfter": 127,
+          "alternate": false
+        },
+        {
+          "x": 18,
+          "z": 46,
+          "previousDistance": 7,
+          "residualBefore": 127,
+          "residualAfter": 114,
+          "alternate": false
+        },
+        {
+          "x": 19,
+          "z": 56,
+          "previousDistance": 7,
+          "residualBefore": 114,
+          "residualAfter": 106,
+          "alternate": false
+        },
+        {
+          "x": 25,
+          "z": 15,
+          "previousDistance": 7,
+          "residualBefore": 106,
+          "residualAfter": 100,
+          "alternate": false
+        },
+        {
+          "x": 27,
+          "z": 49,
+          "previousDistance": 7,
+          "residualBefore": 100,
+          "residualAfter": 86,
+          "alternate": false
+        },
+        {
+          "x": 58,
+          "z": 18,
+          "previousDistance": 7,
+          "residualBefore": 86,
+          "residualAfter": 72,
+          "alternate": false
+        },
+        {
+          "x": 62,
+          "z": 51,
+          "previousDistance": 7,
+          "residualBefore": 72,
+          "residualAfter": 55,
+          "alternate": false
+        },
+        {
+          "x": 67,
+          "z": 49,
+          "previousDistance": 7,
+          "residualBefore": 55,
+          "residualAfter": 43,
+          "alternate": false
+        },
+        {
+          "x": 9,
+          "z": 15,
+          "previousDistance": 6,
+          "residualBefore": 43,
+          "residualAfter": 29,
+          "alternate": false
+        },
+        {
+          "x": 10,
+          "z": 51,
+          "previousDistance": 6,
+          "residualBefore": 29,
+          "residualAfter": 28,
+          "alternate": false
+        },
+        {
+          "x": 21,
+          "z": 49,
+          "previousDistance": 6,
+          "residualBefore": 28,
+          "residualAfter": 27,
+          "alternate": false
+        },
+        {
+          "x": 49,
+          "z": 16,
+          "previousDistance": 6,
+          "residualBefore": 27,
+          "residualAfter": 21,
+          "alternate": false
+        },
+        {
+          "x": 52,
+          "z": 19,
+          "previousDistance": 6,
+          "residualBefore": 21,
+          "residualAfter": 19,
+          "alternate": false
+        },
+        {
+          "x": 52,
+          "z": 49,
+          "previousDistance": 6,
+          "residualBefore": 19,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 55,
+          "z": 10,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 8,
+          "alternate": false
+        },
+        {
+          "x": 59,
+          "z": 13,
+          "previousDistance": 6,
+          "residualBefore": 8,
+          "residualAfter": 6,
+          "alternate": false
+        },
+        {
+          "x": 71,
+          "z": 15,
+          "previousDistance": 6,
+          "residualBefore": 6,
+          "residualAfter": 5,
+          "alternate": false
+        },
+        {
+          "x": 74,
+          "z": 51,
+          "previousDistance": 6,
+          "residualBefore": 5,
+          "residualAfter": 2,
+          "alternate": false
+        },
+        {
+          "x": 77,
+          "z": 48,
+          "previousDistance": 6,
+          "residualBefore": 2,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 108,
+      "priorReachable": 2975,
+      "remainingReachable": 2948,
+      "before": {
+        "positions": 3591,
+        "over5": 515,
+        "max": 11,
+        "anchors": 526
+      },
+      "after": {
+        "positions": 3591,
+        "over5": 0,
+        "max": 5,
+        "anchors": 553
+      },
+      "counts": {
+        "fixture": 56268,
+        "door": 5832,
+        "sweep": 243
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 16792,
+      "effectiveCells": 16900,
+      "originalCellsAndRoutesPreserved": true
+    },
+    {
+      "id": "r2:tailor:enchanted-forest:large:02",
+      "predecessor": "retained C exact original and actual static overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 43,
+          "z": 14,
+          "previousDistance": 11,
+          "residualBefore": 269,
+          "residualAfter": 208,
+          "alternate": false
+        },
+        {
+          "x": 42,
+          "z": 45,
+          "previousDistance": 9,
+          "residualBefore": 208,
+          "residualAfter": 161,
+          "alternate": false
+        },
+        {
+          "x": 30,
+          "z": 45,
+          "previousDistance": 7,
+          "residualBefore": 161,
+          "residualAfter": 145,
+          "alternate": false
+        },
+        {
+          "x": 36,
+          "z": 14,
+          "previousDistance": 7,
+          "residualBefore": 145,
+          "residualAfter": 125,
+          "alternate": false
+        },
+        {
+          "x": 47,
+          "z": 11,
+          "previousDistance": 7,
+          "residualBefore": 125,
+          "residualAfter": 109,
+          "alternate": false
+        },
+        {
+          "x": 48,
+          "z": 17,
+          "previousDistance": 7,
+          "residualBefore": 109,
+          "residualAfter": 94,
+          "alternate": false
+        },
+        {
+          "x": 48,
+          "z": 46,
+          "previousDistance": 7,
+          "residualBefore": 94,
+          "residualAfter": 75,
+          "alternate": false
+        },
+        {
+          "x": 54,
+          "z": 45,
+          "previousDistance": 7,
+          "residualBefore": 75,
+          "residualAfter": 52,
+          "alternate": false
+        },
+        {
+          "x": 30,
+          "z": 77,
+          "previousDistance": 6,
+          "residualBefore": 52,
+          "residualAfter": 49,
+          "alternate": false
+        },
+        {
+          "x": 33,
+          "z": 42,
+          "previousDistance": 6,
+          "residualBefore": 49,
+          "residualAfter": 42,
+          "alternate": false
+        },
+        {
+          "x": 36,
+          "z": 45,
+          "previousDistance": 6,
+          "residualBefore": 42,
+          "residualAfter": 35,
+          "alternate": false
+        },
+        {
+          "x": 38,
+          "z": 18,
+          "previousDistance": 6,
+          "residualBefore": 35,
+          "residualAfter": 28,
+          "alternate": false
+        },
+        {
+          "x": 38,
+          "z": 75,
+          "previousDistance": 6,
+          "residualBefore": 28,
+          "residualAfter": 17,
+          "alternate": false
+        },
+        {
+          "x": 39,
+          "z": 10,
+          "previousDistance": 6,
+          "residualBefore": 17,
+          "residualAfter": 11,
+          "alternate": false
+        },
+        {
+          "x": 43,
+          "z": 74,
+          "previousDistance": 6,
+          "residualBefore": 11,
+          "residualAfter": 6,
+          "alternate": false
+        },
+        {
+          "x": 50,
+          "z": 74,
+          "previousDistance": 6,
+          "residualBefore": 6,
+          "residualAfter": 3,
+          "alternate": false
+        },
+        {
+          "x": 58,
+          "z": 43,
+          "previousDistance": 6,
+          "residualBefore": 3,
+          "residualAfter": 1,
+          "alternate": false
+        },
+        {
+          "x": 50,
+          "z": 14,
+          "previousDistance": 5,
+          "residualBefore": 1,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 72,
+      "priorReachable": 2362,
+      "remainingReachable": 2344,
+      "before": {
+        "positions": 3001,
+        "over5": 269,
+        "max": 11,
+        "anchors": 554
+      },
+      "after": {
+        "positions": 3001,
+        "over5": 0,
+        "max": 5,
+        "anchors": 572
+      },
+      "counts": {
+        "fixture": 37404,
+        "door": 3888,
+        "sweep": 162
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 14521,
+      "effectiveCells": 14593,
+      "originalCellsAndRoutesPreserved": true
+    },
+    {
+      "id": "r2:theater:mountain:small:03",
+      "predecessor": "retained C exact original and actual static overlay binding",
+      "quotaDelta": 0,
+      "piers": [
+        {
+          "x": 10,
+          "z": 9,
+          "previousDistance": 6,
+          "residualBefore": 15,
+          "residualAfter": 14,
+          "alternate": false
+        },
+        {
+          "x": 13,
+          "z": 30,
+          "previousDistance": 6,
+          "residualBefore": 14,
+          "residualAfter": 6,
+          "alternate": false
+        },
+        {
+          "x": 18,
+          "z": 29,
+          "previousDistance": 6,
+          "residualBefore": 6,
+          "residualAfter": 0,
+          "alternate": false
+        }
+      ],
+      "addedCells": 12,
+      "priorReachable": 557,
+      "remainingReachable": 554,
+      "before": {
+        "positions": 763,
+        "over5": 15,
+        "max": 6,
+        "anchors": 171
+      },
+      "after": {
+        "positions": 763,
+        "over5": 0,
+        "max": 5,
+        "anchors": 174
+      },
+      "counts": {
+        "fixture": 3228,
+        "door": 360,
+        "sweep": 15
+      },
+      "rejections": {
+        "physical": 0,
+        "access": 0
+      },
+      "structuralStrengthQualified": false,
+      "terrainContactQualified": false,
+      "visualQualified": false,
+      "originalCells": 3853,
+      "effectiveCells": 3865,
+      "originalCellsAndRoutesPreserved": true
+    }
+  ],
+  "limitations": [
+    "Source static comparison only; no schema/history, final overlay, structural, native or terrain certification."
+  ]
+}
