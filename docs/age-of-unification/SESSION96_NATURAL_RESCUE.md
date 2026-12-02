@@ -1,0 +1,2 @@
+# S96 natural cave rescue
+Exact intake e986e6901f3422a1d2da5f1005b8d1c3b235e1c3. Fresh unedited original VoxelWorld seed9601, bounded original base cave search with actual physical support/headroom/roof, original spawnEligible under explicitly controlled light/residency and source-derived roof observation. Detached original companion rescue via exclusive canonical owner, lost acknowledgment recovered without resubmit. No terrain edits, no live ecology or physical player movement. Pending execution.
