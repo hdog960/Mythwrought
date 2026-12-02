@@ -1,0 +1,80 @@
+{
+  "session": 12,
+  "base": "7ecda2b3323355281e83148a5b68b3511d6bc661",
+  "pins": {
+    "7ecda2b3323355281e83148a5b68b3511d6bc661:src/building-pool/builder-1/session11-services.mjs": "7267ec8e2f2ac587e49a69647e789465d6a4c1d5",
+    "7ecda2b3323355281e83148a5b68b3511d6bc661:src/building-pool/builder-1/session03-d4.mjs": "7a134b0a945b5e5d1ae000c8b917686cbd05fd46",
+    "66e431fe4ff451c033231a58cb589132f09ef625:src/building-pool/builder-2/session10-originals.mjs": "775da59d1c0905eb410a79a18367c02131d674a4",
+    "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366:src/building-pool/builder-6/session10-services.mjs": "f1024d7d509c8eb4b986b1a84028eb084c71466d",
+    "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366:src/building-pool/builder-6/session11-husbandry.mjs": "7a56c925fb22133d4b54e970780fbead173f0bc9",
+    "ba4ab0ccf6815a0e06f1aba2a363d611c76c0320:src/building-pool/builder-7/session09-originals.mjs": "3b66866617ac7e2d936b71015fda0c3358edbb21",
+    "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24:src/building-pool/builder-8/session10-services.mjs": "386d1492a3a69b91b2126970df60756cb07d641a",
+    "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24:src/building-pool/builder-8/session11-services.mjs": "9a4d8320281fcecb76262a919290c17fbe81834e"
+  },
+  "rows": [
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:mountain:large:003",
+      "ref": "66e431fe4ff451c033231a58cb589132f09ef625",
+      "path": "src/building-pool/builder-2/session10-originals.mjs",
+      "version": "raw",
+      "floor": 0.4596524636991193,
+      "volume": 0.3608271511186401,
+      "passed": true
+    },
+    {
+      "target": "r1:fishing-lodge:enchanted-forest:large:004",
+      "historical": "r1:fishing-lodge:mountain:small:003",
+      "ref": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+      "path": "src/building-pool/builder-6/session10-services.mjs",
+      "version": "raw",
+      "floor": 0.32658321060382917,
+      "volume": 0.25,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:mountain:small:003",
+      "ref": "8ba733c2f3ff40f85b44c0716bcb11fff1a7e366",
+      "path": "src/building-pool/builder-6/session10-services.mjs",
+      "version": "raw",
+      "floor": 0.2797330097087379,
+      "volume": 0.22502270663033605,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:snow:large:004",
+      "ref": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "path": "src/building-pool/builder-8/session10-services.mjs",
+      "version": "raw",
+      "floor": 0.5560514570753479,
+      "volume": 0.3131586580295852,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:mountain:large:002",
+      "ref": "f5c511512d16f4fe70a1babd2e3da0bfd44a1d24",
+      "path": "src/building-pool/builder-8/session11-services.mjs",
+      "version": "raw",
+      "floor": 0.6140529531568228,
+      "volume": 0.3202095229917135,
+      "passed": true
+    },
+    {
+      "target": "r1:harbor-office:desert:large:002",
+      "historical": "r1:harbor-office:snow:large:004",
+      "version": "B8-S12-bearing-repair",
+      "patchBlob": "785c0d6c5779af4788819d026b08bef271d54d04",
+      "rawCells": 16263,
+      "effectiveCells": 16398,
+      "floor": 0.5560514570753479,
+      "volume": 0.31175820479554084,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "threshold": 0.85,
+  "scope": "Selected current retained source snapshots and one actual reconstructed B8 S12 bearing successor, not exhaustive current effective history."
+}
