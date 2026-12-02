@@ -165,7 +165,15 @@ export function packVeilreachVolumeBank(entries){
       if(!Number.isInteger(tag)||tag<1||tag>=255)throw Error('unsupported volume material tag');
       colors[i*paletteWidth*4+slot*4+3]=tag;
     }
-    if(hybrid)colors.set(e.retainedRects,i*paletteWidth*4+64);
+    if(hybrid){
+      // GPU-only ordering: the same valid prefix and exact rectangles, no
+      // source mutation, additional texture bytes, or geometry changes.
+      const rects=[];
+      for(let j=0;j<e.retainedRects.length&&e.retainedRects[j];j+=4)
+        rects.push(e.retainedRects.subarray(j,j+4));
+      rects.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      for(let j=0;j<rects.length;j++)colors.set(rects[j],i*paletteWidth*4+64+j*4);
+    }
     origins.set([...e.origin,veilreachVolumeBoundsWord(e)],i*4);
   }
   return {count,cells,colors,origins,paletteWidth,keys:[...keys],bytes:cells.byteLength+colors.byteLength+origins.byteLength};
@@ -272,7 +280,10 @@ bool retainedFace(ivec3 c,int axis,bool positive){
   int plane=c[axis]+int(positive),direction=1+axis*2+int(positive);
   for(int i=0;i<64;i++){
     ivec4 r=ivec4(floor(texelFetch(uColors,ivec3(16+i,0,vLayer),0)*255.+.5));
-    if(r.x==0)break;
+    // Packed rectangles are ordered by direction and plane. All later
+    // records are irrelevant after the matching group; preserve exact
+    // coverage and avoid scanning unrelated retained faces per pixel.
+    if(r.x==0||r.x>direction||(r.x==direction&&r.y>plane))break;
     if(r.x==direction&&r.y==plane&&c[u]>=(r.z&15)&&c[u]<(r.z>>4)&&c[w]>=(r.w&15)&&c[w]<(r.w>>4))return true;
   }
   return false;
