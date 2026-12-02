@@ -1,0 +1,96 @@
+{
+  "parent": "755c8a426da621d03b34fa6c4d3d5fdf776ad881",
+  "repairBlob": "785c0d6c5779af4788819d026b08bef271d54d04",
+  "scope": "Remaining three staged cohorts with matching category per authenticated S10/S11 exact source census; nonmatching staged cohorts excluded",
+  "summary": {
+    "pairs": 4,
+    "floorPass": 4,
+    "roleExecuted": 8,
+    "roleSkipped": 24,
+    "failures": []
+  },
+  "errors": [],
+  "records": [
+    {
+      "candidate": "r1:stable:snow:medium:001",
+      "other": "r1:stable:desert:medium:005",
+      "floorScore": 0.626984126984127,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "5686a9f8bdcc3859a2f65332e9e3c88a8274087a"
+    },
+    {
+      "candidate": "r1:stable:snow:medium:001",
+      "other": "r1:stable:mountain:small:005",
+      "floorScore": 0.6898167873881551,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "e9757fbb44c063089c70782a5d01687d5442e489"
+    },
+    {
+      "candidate": "r1:harbor-office:snow:large:004",
+      "other": "r1:harbor-office:desert:small:004",
+      "floorScore": 0.4919085538145389,
+      "floorPass": true,
+      "roleScores": [],
+      "roleSkipped": 8,
+      "rolePass": null,
+      "otherBlob": "fd20a303880296e6ac4c1489a92a415fd031290c"
+    },
+    {
+      "candidate": "r1:stable:snow:medium:001",
+      "other": "r1:stable:mountain:large:005",
+      "floorScore": 0.42345202993876163,
+      "floorPass": true,
+      "roleScores": [
+        {
+          "mirror": false,
+          "rot": 0,
+          "iou": 0.09020359281437126
+        },
+        {
+          "mirror": false,
+          "rot": 1,
+          "iou": 0.08921221403273667
+        },
+        {
+          "mirror": false,
+          "rot": 2,
+          "iou": 0.08978595029449792
+        },
+        {
+          "mirror": false,
+          "rot": 3,
+          "iou": 0.09740572861413829
+        },
+        {
+          "mirror": true,
+          "rot": 0,
+          "iou": 0.09729990356798457
+        },
+        {
+          "mirror": true,
+          "rot": 1,
+          "iou": 0.09297858034770916
+        },
+        {
+          "mirror": true,
+          "rot": 2,
+          "iou": 0.08801453363293016
+        },
+        {
+          "mirror": true,
+          "rot": 3,
+          "iou": 0.09745864879201427
+        }
+      ],
+      "roleSkipped": 0,
+      "rolePass": true,
+      "otherBlob": "fd20a303880296e6ac4c1489a92a415fd031290c"
+    }
+  ]
+}
