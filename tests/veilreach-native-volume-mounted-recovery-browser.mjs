@@ -39,7 +39,19 @@ const stats=()=>page.locator('#scene').evaluate(({dataset:d})=>({
 }));
 const aim=(x,y,z)=>page.evaluate(args=>window.__mythwroughtTest.aimAt(...args),[x,y,z]);
 const screenshotFailures=[];
+const cdp=await context.newCDPSession(page);
 const shot=async name=>{
+  // Chromium's composited screenshot does not wait for Playwright's font
+  // or stable-frame machinery while the GPU is saturated. Preserve PNG
+  // evidence and fall back to the original capture if CDP fails.
+  let timer;
+  try{
+    const result=await Promise.race([cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false}),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('CDP screenshot timeout')),15000);})]);
+    const png=Buffer.from(result.data,'base64');assert.ok(png.length>1000&&png.readUInt32BE(0)===0x89504e47);
+    await writeFile(join(out,name),png);return;
+  }catch(error){console.log('CDP capture fallback',name,error.message);}
+  finally{clearTimeout(timer);}
   try{await page.screenshot({path:join(out,name),timeout:20000});}
   catch(error){if(error.name!=='TimeoutError')throw error;screenshotFailures.push(name);console.log('SCREENSHOT TIMEOUT',name);}
 };
@@ -96,7 +108,6 @@ try{
   accept('ground',ground);
   await shot('01-distant.png');
 
-  const cdp=await context.newCDPSession(page);
   const doubleTap=async()=>{
     const b=await page.locator('#jump').boundingBox(),t=Date.now()/1000;
     for(let i=0;i<2;i++){
@@ -118,6 +129,7 @@ try{
     assert.ok(Math.hypot(p.x-target.x,p.z-target.z)<3,'flight passed the target at an unexpected offset');
   };
   const mounted=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMounted??'null'));
+  const priority=()=>page.locator('#scene').evaluate(e=>JSON.parse(e.dataset.veilreachMountedPriority??'[]'));
   const waitMount=()=>wait(()=>{
     const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
     // Require a current settled bank, not a cumulative publication from
@@ -152,13 +164,13 @@ try{
     return s?.drawable&&!s.pending&&s.anchor&&Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
   },undefined,30000);}catch(error){if(error.name!=='TimeoutError')throw error;undersideSettled=false;}
   const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
-  accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted()});
+  accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority()});
   await shot('02b-mounted-underside-detail.png');
   await flyTo(0,0,undersideHeight);
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
   await flyTo(crown.x,crown.z,top);await aim(crown.x+4,top-4,crown.z+3);
   await waitMount();
-  const close={position:(await flight()).position,...await stats(),mount:await mounted()};
+  const close={position:(await flight()).position,...await stats(),mount:await mounted(),priority:await priority()};
   accept('close',close);await shot('03-mounted-close.png');
   const samples=await page.evaluate(()=>window.__veilreachFlightSamples.slice());
   const movingSamples=samples.filter((_,i)=>i<undersideStart||i>=undersideEnd);
@@ -179,7 +191,12 @@ try{
   const afterLoss=await page.evaluate(()=>{const g=window.__mythwroughtTest;return {profile:g.fourBiomeProfile(),flight:g.flightInfo(),block:g.block(57,118,39)};});
   assert.deepEqual(afterLoss.profile,beforeLoss.profile);assert.equal(afterLoss.block,beforeLoss.block);assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
   const restored=await mounted();assert.ok(restored.allocatedBytes<=884736&&restored.peakCpu<=2097152);assert.equal(restored.lastFailure,null);
+  assert.deepEqual(afterLoss.flight.position,beforeLoss.flight.position);assert.equal(afterLoss.flight.active,beforeLoss.flight.active);
   accept('contextRecovery',{before:beforeLoss,after:afterLoss,mount:restored});await shot('04-mounted-context-restored.png');
+  await waitMount();
+  const restoredDetail=await mounted();assert.ok(restoredDetail.allocatedBytes<=884736&&restoredDetail.triangleVertices<=36864&&restoredDetail.peakCpu<=2097152);
+  assert.equal(restoredDetail.lastFailure,null);assert.equal(restoredDetail.upstreamErrors,0);
+  accept('contextNativeDetail',{mount:restoredDetail,priority:await priority()});await shot('05-mounted-context-native.png');
   assert.equal(flightErrors,0,'renderer failure recorded during flight');
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.screenshotFailures=screenshotFailures;
   assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');report.pass=true;
