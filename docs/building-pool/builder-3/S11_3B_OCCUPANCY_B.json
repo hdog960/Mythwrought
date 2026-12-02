@@ -1,0 +1,372 @@
+{
+  "scope": "Actual 3B frozen source pools instantiated and validated; corrected adapter checks export syntax only at line starts. Resolves six adapter errors in S11_3B_OCCUPANCY_A; no inferred vacancy.",
+  "ref": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+  "priorClassified": 134,
+  "newClassified": 11,
+  "classified": 145,
+  "screen": [
+    {
+      "path": "src/building-pool/roadmap-3b/m2-frontier.mjs",
+      "blob": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+      "export": "createFrontierIndustryPool",
+      "count": 6,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "blob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "export": "createVariant2IndustryPool",
+      "count": 6,
+      "owned": [
+        {
+          "id": "r3:mill:mountain:small:2",
+          "cells": 2889
+        },
+        {
+          "id": "r3:mill:enchanted-forest:medium:2",
+          "cells": 4315
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+      "blob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "export": "createVariant2ExpansionPool",
+      "count": 8,
+      "owned": [
+        {
+          "id": "r3:mill:temperate:small:2",
+          "cells": 2387
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "blob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "export": "createVariant2CompletionPool",
+      "count": 16,
+      "owned": [
+        {
+          "id": "r3:mill:snow:large:2",
+          "cells": 8970
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "blob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "export": "createVariant3FirstPool",
+      "count": 10,
+      "owned": [
+        {
+          "id": "r3:lumberyard:desert:large:3",
+          "cells": 8865
+        },
+        {
+          "id": "r3:lumberyard:snow:medium:3",
+          "cells": 7160
+        },
+        {
+          "id": "r3:lumberyard:enchanted-forest:small:3",
+          "cells": 3678
+        }
+      ]
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant3-second.mjs",
+      "blob": "daa832caf187f25657a1287fbbf3dd6321a87316",
+      "export": "createVariant3SecondPool",
+      "count": 10,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant4-first.mjs",
+      "blob": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+      "export": "createVariant4FirstPool",
+      "count": 10,
+      "owned": []
+    },
+    {
+      "path": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "blob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "export": "createVariant4CompletionPool",
+      "count": 20,
+      "owned": [
+        {
+          "id": "r3:mill:temperate:large:4",
+          "cells": 10428
+        },
+        {
+          "id": "r3:mill:desert:medium:4",
+          "cells": 6446
+        },
+        {
+          "id": "r3:mill:snow:small:4",
+          "cells": 4069
+        },
+        {
+          "id": "r3:mill:mountain:large:4",
+          "cells": 12823
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "mountain",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 588,
+      "owner": 3,
+      "canonicalId": "r3:mill:mountain:small:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "sourceBlob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 2889,
+      "spaces": 3,
+      "modules": 10
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "enchanted-forest",
+      "size": "medium",
+      "variant": 2,
+      "residue": 1,
+      "rank": 586,
+      "owner": 3,
+      "canonicalId": "r3:mill:enchanted-forest:medium:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant2.mjs",
+      "sourceBlob": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 4315,
+      "spaces": 3,
+      "modules": 13
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "temperate",
+      "size": "small",
+      "variant": 2,
+      "residue": 1,
+      "rank": 576,
+      "owner": 3,
+      "canonicalId": "r3:mill:temperate:small:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs",
+      "sourceBlob": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 2387,
+      "spaces": 3,
+      "modules": 12
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "snow",
+      "size": "large",
+      "variant": 2,
+      "residue": 1,
+      "rank": 584,
+      "owner": 3,
+      "canonicalId": "r3:mill:snow:large:2",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant2-completion.mjs",
+      "sourceBlob": "51436374defd2f7d8556d46d2164340a6b6d3049",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 8970,
+      "spaces": 3,
+      "modules": 17
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "desert",
+      "size": "large",
+      "variant": 3,
+      "residue": 1,
+      "rank": 566,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:desert:large:3",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "sourceBlob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 8865,
+      "spaces": 3,
+      "modules": 15
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "snow",
+      "size": "medium",
+      "variant": 3,
+      "residue": 1,
+      "rank": 568,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:snow:medium:3",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "sourceBlob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 7160,
+      "spaces": 3,
+      "modules": 18
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "lumberyard",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "variant": 3,
+      "residue": 1,
+      "rank": 570,
+      "owner": 3,
+      "canonicalId": "r3:lumberyard:enchanted-forest:small:3",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant3-first.mjs",
+      "sourceBlob": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 3678,
+      "spaces": 3,
+      "modules": 17
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "temperate",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 578,
+      "owner": 3,
+      "canonicalId": "r3:mill:temperate:large:4",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 10428,
+      "spaces": 3,
+      "modules": 15
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "desert",
+      "size": "medium",
+      "variant": 4,
+      "residue": 1,
+      "rank": 580,
+      "owner": 3,
+      "canonicalId": "r3:mill:desert:medium:4",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 6446,
+      "spaces": 3,
+      "modules": 14
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "snow",
+      "size": "small",
+      "variant": 4,
+      "residue": 1,
+      "rank": 582,
+      "owner": 3,
+      "canonicalId": "r3:mill:snow:small:4",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 4069,
+      "spaces": 3,
+      "modules": 15
+    },
+    {
+      "lane": "roadmap-3b",
+      "category": "mill",
+      "biome": "mountain",
+      "size": "large",
+      "variant": 4,
+      "residue": 1,
+      "rank": 590,
+      "owner": 3,
+      "canonicalId": "r3:mill:mountain:large:4",
+      "status": "inherited-source-occupied",
+      "remaining": [
+        "effective physical producer qualification",
+        "no final acceptance"
+      ],
+      "source": "src/building-pool/roadmap-3b/m2-variant4-completion.mjs",
+      "sourceBlob": "77159e45fdcaab84cb40f5e7ffb63395b800be7d",
+      "sourceRef": "de4b798901b11f2d8c81e6431822cf3a812f8b80",
+      "cells": 12823,
+      "spaces": 3,
+      "modules": 15
+    }
+  ],
+  "errors": [],
+  "blobs": {
+    "src/building-pool/roadmap-3b/contract.mjs": "306e67a0b8e5a5cc77cc6f7ef392a56f44adb946",
+    "src/building-pool/roadmap-3b/roster.mjs": "6c8b5a832a7090b1b32afe216c2ecce1171eac47",
+    "src/building-pool/roadmap-3b/assets.mjs": "3c510de4056d17d4953b301e181bc2ef7c98f7e8",
+    "src/building-pool/roadmap-3b/m2-frontier.mjs": "efca249e458ec7cfb672dd3a63a5b3cdc4a32743",
+    "src/building-pool/roadmap-3b/m2-variant2.mjs": "13a08ed4ff990bd41093130670fcb397cb3f791d",
+    "src/building-pool/roadmap-3b/m2-variant2-expansion.mjs": "d295eeac83fcee7fd215326f27d40974a6330fe4",
+    "src/building-pool/roadmap-3b/m2-variant2-completion.mjs": "51436374defd2f7d8556d46d2164340a6b6d3049",
+    "src/building-pool/roadmap-3b/m2-variant3-first.mjs": "54d7a18ff17cbf8e328a0645f67149cb31a32336",
+    "src/building-pool/roadmap-3b/m2-variant3-second.mjs": "daa832caf187f25657a1287fbbf3dd6321a87316",
+    "src/building-pool/roadmap-3b/m2-variant4-first.mjs": "136a0085c9427f11f2af300a631fb26fe2e01b30",
+    "src/building-pool/roadmap-3b/m2-variant4-completion.mjs": "77159e45fdcaab84cb40f5e7ffb63395b800be7d"
+  }
+}
