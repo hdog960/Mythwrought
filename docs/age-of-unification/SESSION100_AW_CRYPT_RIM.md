@@ -1,0 +1,2 @@
+# S100 crypt rim attribution
+Intake c77b9c62a5a3955953990f36c525129d0023dc15, unchanged AW 8540637a96455919916bc54a32531982a2790ffb. Fresh seed10001, five remaining crypts only; choose southmost natural supported two-cell air anchor adjacent to rock, 72 ranked centers per biome. Separate exact protected, biome, overburden, roof, floor, non-rock and authored route refusal facts; original unchanged planner only after preflight. Full volume/authoring readbacks on admission. No terrain writes. Pending execution.
