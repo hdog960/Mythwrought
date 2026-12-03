@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "owner": "world-ascension",
+  "branch": "dev/business/mythwrought-alpha-civilization-20261203",
+  "head": "dec4d327c24748f8b9fec823e3143ff5140aadde",
+  "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+  "pr": 564,
+  "systems": ["world", "height", "materials", "creatures", "render", "movement", "persistence", "offline", "interfaces"],
+  "protected": [
+    {"ref": "main", "sha": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f"},
+    {"ref": "dev/business/unified-builder-geometry-20261202", "sha": "adcdef7351e4c18a0129c50624cad4f7889e828b"},
+    {"ref": "dev/business/world-ascension-resume-integration-20261129", "sha": "a48fda19d8418c891ddedbd76b10304939b86811"},
+    {"ref": "dev/business/world-ascension-uni-integration-20261202", "sha": "57a119b6dd37ebb531ec53d6c6faa1bfce64d11d"},
+    {"ref": "dev/business/floating-fix-frame-validation-20261203", "sha": "9b02c26cee57665ebedc3998aaac5385832ed5bf"},
+    {"ref": "dev/business/world-ascension-peaks-mount-20261203", "sha": "9521b38876e4e1bdd8c103d60ee80408fb832457"},
+    {"ref": "dev/business/world-ascension-mirrorfrost-20261203", "sha": "b3e43761bae58e41a057a9c1241aa60c39e4fa8a"}
+  ],
+  "evidence": [],
+  "pending": [],
+  "phase": "Alpha development continuity, CIV0 complete, CIV1–CIV3 underway",
+  "session": "alpha-20261203-continuity",
+  "operator": null,
+  "done": "CIV intake preserves 3,030 exact Builder identities and 200 fixture contracts. CIV weighted completion is 4%, 1/18 phases and 0/16 gates. The current game source passed installed Chromium rollback, 408-asset upgrade, historical save preservation, new world, and natural ice mining with offline replay. R61 passed full local flight and graphics recovery. Source, reports, roadmaps, ownership protocol and historical work are now versioned together.",
+  "blocker": "Physical iPhone and creator acceptance gate Veilreach expansion. Actual canonical gameplay writer admission and Aetherwilds gateway/material authorities remain open. Live Personal-to-Business and return ownership claims require the respective accounts.",
+  "remaining": "Qualify CIV1–CIV17 and all 16 CIV gates. All 3,030 building versions await production qualification. Complete remaining regional mounts and the original UNI, Aetherwilds and Veilreach requirements. Preserve the physical device, offline, save, performance and creator release gates.",
+  "next": "Start the first real village placement slice by adapting an exact qualified-source small-house contract to a discovered surface site. Keep production admission fail-closed while the real terrain, access, lightweight catalog loading and placement-transaction proofs mature.",
+  "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
+  "tests": [
+    "node --test tests/cross-codex-continuity.test.mjs. Local isolated clones transferred both ways, refused stale claims, held one winner under a simultaneous claim and rehearsed explicitly authorized interruption recovery.",
+    "node tools/civilization/audit-builder-intake.mjs <detached-builder-checkout>. Exact Builder catalog open verified 3,030 unique source versions, 200 fixtures and zero production settlement admissions. The native shortlist found 128 candidates across 14 of 15 pairs and returned five honest wall refusals.",
+    "Verified the full R61 browser flight and graphics restore and the published Mirrorfrost browser branch's 408-asset installed offline replay. Exact source pins and indexed artifacts are in the architecture and evidence register."
+  ],
+  "files": [
+    "docs/CROSS_CODEX_CONTINUITY.md",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/ARCHITECTURE_AND_EVIDENCE.md",
+    "docs/developer-checkpoints/evidence/2026-12-03/",
+    "dev-recovery/README.md",
+    "tools/devkit/continuity.mjs"
+  ],
+  "recovery": [
+    "Read the remote owner record and exact head through the continuity status command. Claim only when authority is vacant.",
+    "Preserve local commits if a push is rejected. Compare with the published head and carry forward only verified work. An unreleased previous session requires creator-authorized recovery after verified writer cessation.",
+    "Reopen exact published source refs and use the indexed portable evidence. Do not depend on the previous Codex conversation or execution paths."
+  ]
+}
