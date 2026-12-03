@@ -69,7 +69,7 @@ for(const [b,x,z,rotation] of [[1,-4992,-5016,0],[2,-4236,-4986,0],[5,-3468,-501
  const allVerts=[...guardVerts,...terrain.vertices],cat=id=>id===0?0:id<=guardVerts.length/9?1:2;
  function sharedCoplanar(a,b){if(!a||!b||cat(a)!==cat(b))return false;const points=id=>Array.from({length:3},(_,j)=>allVerts.slice((id-1)*9+j*3,(id-1)*9+j*3+3)),p=points(a),q=points(b),shared=p.filter(v=>q.some(w=>v.every((x,i)=>x===w[i]))).length;if(shared!==2)return false;const u=p[1].map((v,i)=>v-p[0][i]),v=p[2].map((v,i)=>v-p[0][i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];return q.every(v=>Math.abs(v.reduce((s,x,i)=>s+(x-p[0][i])*n[i],0))<1e-9);}
  for(let j=0;j<cams.length;j++){const b=batch.results[j];eq(b.clip.length,oracle.count*12);
- const models=[['full',{sideClip:true}],['floatClip',{sideClip:true,clipMode:'float'}],['weightedClip',{sideClip:true,clipMode:'weighted'}],['fan1',{sideClip:true,fan:1}],['fan2',{sideClip:true,fan:2}],['originalPlane',{sideClip:true,depthMode:'original'}],['floatProjection',{sideClip:true,projection:'float'}]].map(([name,opts])=>[name,predictClipRaster(b.clip,16,batch.subpixel,{...opts,edgeRule})]);const m=models[0][1];
+ const models=[['full',{sideClip:true}],['floatClip',{sideClip:true,clipMode:'float'}],['weightedClip',{sideClip:true,clipMode:'weighted'}],['fan1',{sideClip:true,fan:1}],['fan2',{sideClip:true,fan:2}],['originalPlane',{sideClip:true,depthMode:'original'}],['originalFloatPlane',{sideClip:true,depthMode:'original-f32'}],['floatProjection',{sideClip:true,projection:'float'}]].map(([name,opts])=>[name,predictClipRaster(b.clip,16,batch.subpixel,{...opts,edgeRule})]);const m=models[0][1];
  for(let i=0;i<256;i++){const tri=decodeUint(b.winner,4*i),d=decodeDepthFloat(b.depth,4*i),pred=m.winner[i];out.pixels++;if(tri)out.covered++;if(pred!==tri){out.primitiveMismatch++;if(sharedCoplanar(pred,tri))out.coplanarAdjacent++;}if(cat(pred)!==cat(tri))out.categoryMismatch++;if(!!pred!==!!tri)out.coverageMismatch++;
  if(tri&&pred){const e=Math.abs(m.depth[i]-d);out.depthMax=Math.max(out.depthMax,e);if(e>S104_DEPTH_LIMIT)out.depthResiduals++;}
  for(const [name,r] of models){const x=out.models[name]??={primitive:0,category:0,coverage:0,depth:0,max:0};const p=r.winner[i];if(p!==tri)x.primitive++;if(cat(p)!==cat(tri))x.category++;if(!!p!==!!tri)x.coverage++;if(p&&tri){const e=Math.abs(r.depth[i]-d);x.max=Math.max(x.max,e);if(e>S104_DEPTH_LIMIT)x.depth++;}}
@@ -77,5 +77,13 @@ for(const [b,x,z,rotation] of [[1,-4992,-5016,0],[2,-4236,-4986,0],[5,-3468,-501
  }}
  eq(out.pixels,768);results.push(out);inputBoxes+=inputs.length;unionParts+=union.length;
 }
-eq(inputBoxes,138);eq(unionParts,142);console.log('S109 independent clip arithmetic and fan diagnosis',JSON.stringify({edgeRule,limit:S104_DEPTH_LIMIT,results,parityQualified:results.every(r=>!r.primitiveMismatch&&!r.depthResiduals&&!r.coverageMismatch)}));
+eq(inputBoxes,138);eq(unionParts,142);
+const floatPlaneQualified=results.every(({models:{originalFloatPlane:m}})=>
+ !m.primitive&&!m.depth&&!m.coverage&&!m.category);
+console.log('S109 independent clip arithmetic and fan diagnosis',JSON.stringify({
+ edgeRule,limit:S104_DEPTH_LIMIT,results,
+ parityQualified:results.every(r=>!r.primitiveMismatch&&!r.depthResiduals&&!r.coverageMismatch),
+ floatPlaneQualified
+}));
+assert.ok(floatPlaneQualified,'original float32 scanline depth or primitive parity failed');
 }finally{await gpu.close();}
