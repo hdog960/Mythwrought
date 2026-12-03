@@ -32,6 +32,7 @@ const reports = [
   { file: 'bookshops-and-butchers-native', contract: createTradeFixtureContract },
   { file: 'medium-temples-native', contract: createTradeFixtureContract },
   { file: 'regional-tailors-native', contract: createTradeFixtureContract },
+  { file: 'regional-theaters-native', contract: createTradeFixtureContract },
 ];
 const seen = new Set();
 const rows = [];

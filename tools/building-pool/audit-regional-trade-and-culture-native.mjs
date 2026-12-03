@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildRegionalTheaterCohort } from '../../src/building-pool/unified/regional-theaters.mjs';
 import { buildRegionalTailorCohort } from '../../src/building-pool/unified/regional-tailors.mjs';
 import { buildMediumTempleCohort } from '../../src/building-pool/unified/medium-temples.mjs';
 import { buildBookshopButcherCohort } from '../../src/building-pool/unified/bookshops-and-butchers.mjs';
@@ -18,14 +19,15 @@ const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
 const market = process.argv.includes('--workshops-and-markets');
 const temple = process.argv.includes('--small-temples');
+const theaters = process.argv.includes('--regional-theaters');
 const tailors = process.argv.includes('--regional-tailors');
 const mediumTemples = process.argv.includes('--medium-temples');
 const shops = process.argv.includes('--bookshops-and-butchers');
 const jewelers = process.argv.includes('--regional-jewelers');
 const regionalMarket = process.argv.includes('--regional-markets');
-const batch = tailors ? 'regional-tailors' : mediumTemples ? 'medium-temples' : shops ? 'bookshops-and-butchers' : jewelers ? 'regional-jewelers' : regionalMarket ? 'regional-markets'
+const batch = theaters ? 'regional-theaters' : tailors ? 'regional-tailors' : mediumTemples ? 'medium-temples' : shops ? 'bookshops-and-butchers' : jewelers ? 'regional-jewelers' : regionalMarket ? 'regional-markets'
   : temple ? 'small-temples' : market ? 'workshops-and-markets' : 'regional-trade-and-culture';
-const singleSite = tailors || mediumTemples || shops || jewelers || regionalMarket || temple || market;
+const singleSite = theaters || tailors || mediumTemples || shops || jewelers || regionalMarket || temple || market;
 const sites = {
   'r2:butcher:enchanted-forest:small:03': { origin: [-28, 10, -515], turns: 1, fill: 1090 },
   'r2:jeweler:mountain:small:02': { origin: [-545, 17, 128], turns: 0, fill: 797 },
@@ -78,13 +80,20 @@ const sites = {
   'r2:tailor:mountain:medium:01': { origin: [-553, 17, 128], turns: 2, fill: 1147 },
   'r2:tailor:snow:large:02': { origin: [-194, 10, 610], turns: 3, fill: 2412 },
   'r2:tailor:snow:medium:03': { origin: [-202, 9, 626], turns: 3, fill: 874 },
+  'r2:theater:desert:large:02': { origin: [341, 12, -35], turns: 1, fill: 2512 },
+  'r2:theater:desert:large:03': { origin: [341, 12, -43], turns: 1, fill: 2499 },
+  'r2:theater:desert:small:01': { origin: [731, 11, 7], turns: 2, fill: 1090 },
+  'r2:theater:enchanted-forest:medium:02': { origin: [70, 10, -395], turns: 1, fill: 786 },
+  'r2:theater:enchanted-forest:small:03': { origin: [70, 10, -387], turns: 3, fill: 523 },
+  'r2:theater:snow:medium:02': { origin: [-194, 10, 618], turns: 1, fill: 2260 },
+  'r2:theater:snow:small:03': { origin: [-202, 9, 626], turns: 1, fill: 787 },
 };
 const docs = new URL('../../docs/building-pool/unified/qualification/', import.meta.url);
 const source = await readFile(new URL(`${batch}-physical.json`, docs));
 const sourceRows = new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row]));
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
 const rows = [];
-const buildings = tailors ? buildRegionalTailorCohort() : mediumTemples ? buildMediumTempleCohort() : shops ? buildBookshopButcherCohort() : jewelers ? buildRegionalJewelerCohort() : regionalMarket ? buildRegionalMarketCohort()
+const buildings = theaters ? buildRegionalTheaterCohort() : tailors ? buildRegionalTailorCohort() : mediumTemples ? buildMediumTempleCohort() : shops ? buildBookshopButcherCohort() : jewelers ? buildRegionalJewelerCohort() : regionalMarket ? buildRegionalMarketCohort()
   : temple ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort() : buildRegionalVenues();
 for (const blueprint of buildings) {
   const qualification = sourceRows.get(blueprint.id);
@@ -104,7 +113,8 @@ for (const blueprint of buildings) {
   rows.push({ ...natural, replay: { version, ...natural.replay }, ...(singleSite ? {} : { rotations }) });
 }
 const report = {
-  scope: tailors ? 'Generated-site native save replay, route collision, and mesh parity for six original tailors.'
+  scope: theaters ? 'Generated-site native save replay, route collision, and mesh parity for seven original theaters.'
+    : tailors ? 'Generated-site native save replay, route collision, and mesh parity for six original tailors.'
     : mediumTemples ? 'Generated-site native save replay, route collision, and mesh parity for eight original medium temples.'
     : shops ? 'Generated-site native save replay, route collision, and mesh parity for seven original bookshops and butchers.'
     : jewelers ? 'Generated-site native save replay, route collision, and mesh parity for six original jewelers.'

@@ -1,0 +1,393 @@
+{
+  "scope": "Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.",
+  "rows": [
+    {
+      "canonicalId": "r2:theater:desert:large:02",
+      "version": "99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b",
+      "cells": 6573,
+      "rooms": 6,
+      "collisionBoxes": 7176,
+      "selectionBoxes": 7219,
+      "visibleBoxes": 7243,
+      "mountedFixtures": 37,
+      "coverContacts": 1083,
+      "groundedDeckColumns": 219,
+      "maxBearingDistance": 5,
+      "checkedWindows": 19,
+      "checkedDoors": 2,
+      "verifiedStairs": 6,
+      "roomTargets": [
+        {
+          "name": "Shaded north ticket hall",
+          "x": 17,
+          "y": 2,
+          "z": 9
+        },
+        {
+          "name": "Open banked audience court",
+          "x": 21,
+          "y": 2,
+          "z": 22
+        },
+        {
+          "name": "Raised court stage",
+          "x": 22,
+          "y": 3,
+          "z": 29
+        },
+        {
+          "name": "West rehearsal wing",
+          "x": 8,
+          "y": 2,
+          "z": 24
+        },
+        {
+          "name": "East costume and storage wing",
+          "x": 37,
+          "y": 2,
+          "z": 25
+        },
+        {
+          "name": "Rear scenery room",
+          "x": 25,
+          "y": 2,
+          "z": 36
+        }
+      ],
+      "reachedPositions": 880,
+      "routeEdgesTested": 880,
+      "clearRouteEdges": 879,
+      "bodyChecks": 20016
+    },
+    {
+      "canonicalId": "r2:theater:desert:large:03",
+      "version": "ad56f08edb41a1afede30a517a7771c75da8ef1770dca5b240228563552ac8ff",
+      "cells": 7606,
+      "rooms": 6,
+      "collisionBoxes": 8129,
+      "selectionBoxes": 8167,
+      "visibleBoxes": 8183,
+      "mountedFixtures": 31,
+      "coverContacts": 1181,
+      "groundedDeckColumns": 236,
+      "maxBearingDistance": 5,
+      "checkedWindows": 19,
+      "checkedDoors": 2,
+      "verifiedStairs": 6,
+      "roomTargets": [
+        {
+          "name": "Northeast box office",
+          "x": 32,
+          "y": 2,
+          "z": 8
+        },
+        {
+          "name": "Cross-aisle audience hall",
+          "x": 23,
+          "y": 2,
+          "z": 21
+        },
+        {
+          "name": "East offset raised stage",
+          "x": 36,
+          "y": 3,
+          "z": 27
+        },
+        {
+          "name": "West rehearsal wing",
+          "x": 9,
+          "y": 2,
+          "z": 23
+        },
+        {
+          "name": "South costumes and props",
+          "x": 20,
+          "y": 2,
+          "z": 33
+        },
+        {
+          "name": "East backstage annex",
+          "x": 35,
+          "y": 2,
+          "z": 33
+        }
+      ],
+      "reachedPositions": 889,
+      "routeEdgesTested": 889,
+      "clearRouteEdges": 888,
+      "bodyChecks": 20214
+    },
+    {
+      "canonicalId": "r2:theater:desert:small:01",
+      "version": "d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4",
+      "cells": 3829,
+      "rooms": 5,
+      "collisionBoxes": 4236,
+      "selectionBoxes": 4265,
+      "visibleBoxes": 4281,
+      "mountedFixtures": 24,
+      "coverContacts": 652,
+      "groundedDeckColumns": 137,
+      "maxBearingDistance": 4,
+      "checkedWindows": 15,
+      "checkedDoors": 2,
+      "verifiedStairs": 3,
+      "roomTargets": [
+        {
+          "name": "Low northwest ticket porch",
+          "x": 10,
+          "y": 2,
+          "z": 8
+        },
+        {
+          "name": "Compact two-block audience hall",
+          "x": 15,
+          "y": 2,
+          "z": 19
+        },
+        {
+          "name": "Short raised stage",
+          "x": 16,
+          "y": 3,
+          "z": 22
+        },
+        {
+          "name": "East scenery wing",
+          "x": 27,
+          "y": 2,
+          "z": 24
+        },
+        {
+          "name": "South costume store",
+          "x": 14,
+          "y": 2,
+          "z": 27
+        }
+      ],
+      "reachedPositions": 473,
+      "routeEdgesTested": 473,
+      "clearRouteEdges": 472,
+      "bodyChecks": 10747
+    },
+    {
+      "canonicalId": "r2:theater:enchanted-forest:medium:02",
+      "version": "f16ad70dcd049ba5d861dc7690da544ab7fb965c6abab60d07926bbf45544772",
+      "cells": 5767,
+      "rooms": 6,
+      "collisionBoxes": 6279,
+      "selectionBoxes": 6317,
+      "visibleBoxes": 6333,
+      "mountedFixtures": 32,
+      "coverContacts": 915,
+      "groundedDeckColumns": 182,
+      "maxBearingDistance": 5,
+      "checkedWindows": 16,
+      "checkedDoors": 2,
+      "verifiedStairs": 6,
+      "roomTargets": [
+        {
+          "name": "North forest foyer",
+          "x": 20,
+          "y": 2,
+          "z": 9
+        },
+        {
+          "name": "Three-bay audience room",
+          "x": 19,
+          "y": 2,
+          "z": 21
+        },
+        {
+          "name": "Raised hooked stage",
+          "x": 19,
+          "y": 3,
+          "z": 26
+        },
+        {
+          "name": "West rehearsal bay",
+          "x": 7,
+          "y": 2,
+          "z": 24
+        },
+        {
+          "name": "East dressing bay",
+          "x": 32,
+          "y": 2,
+          "z": 23
+        },
+        {
+          "name": "Rear scenery gallery",
+          "x": 20,
+          "y": 2,
+          "z": 32
+        }
+      ],
+      "reachedPositions": 679,
+      "routeEdgesTested": 679,
+      "clearRouteEdges": 678,
+      "bodyChecks": 15594
+    },
+    {
+      "canonicalId": "r2:theater:enchanted-forest:small:03",
+      "version": "7266676595816eb32bd6bcf8e728c225923d15f546abeb0f95d63ad91d11e94b",
+      "cells": 4226,
+      "rooms": 5,
+      "collisionBoxes": 4607,
+      "selectionBoxes": 4635,
+      "visibleBoxes": 4643,
+      "mountedFixtures": 22,
+      "coverContacts": 683,
+      "groundedDeckColumns": 142,
+      "maxBearingDistance": 5,
+      "checkedWindows": 16,
+      "checkedDoors": 2,
+      "verifiedStairs": 3,
+      "roomTargets": [
+        {
+          "name": "Off-axis east ticket porch",
+          "x": 24,
+          "y": 2,
+          "z": 8
+        },
+        {
+          "name": "Short audience glade hall",
+          "x": 16,
+          "y": 2,
+          "z": 20
+        },
+        {
+          "name": "Deep narrow raised stage",
+          "x": 17,
+          "y": 3,
+          "z": 25
+        },
+        {
+          "name": "West rehearsal wing",
+          "x": 5,
+          "y": 2,
+          "z": 24
+        },
+        {
+          "name": "Rear wardrobe and scenery store",
+          "x": 18,
+          "y": 2,
+          "z": 31
+        }
+      ],
+      "reachedPositions": 500,
+      "routeEdgesTested": 500,
+      "clearRouteEdges": 499,
+      "bodyChecks": 11341
+    },
+    {
+      "canonicalId": "r2:theater:snow:medium:02",
+      "version": "c8298d69043d76c2a189038624f7948582b436f2c784700906033dc33ab298b9",
+      "cells": 6743,
+      "rooms": 6,
+      "collisionBoxes": 7281,
+      "selectionBoxes": 7319,
+      "visibleBoxes": 7335,
+      "mountedFixtures": 32,
+      "coverContacts": 1034,
+      "groundedDeckColumns": 205,
+      "maxBearingDistance": 5,
+      "checkedWindows": 21,
+      "checkedDoors": 2,
+      "verifiedStairs": 6,
+      "roomTargets": [
+        {
+          "name": "Protected north ticket hall",
+          "x": 11,
+          "y": 2,
+          "z": 8
+        },
+        {
+          "name": "Covered winter cross-aisle",
+          "x": 19,
+          "y": 2,
+          "z": 22
+        },
+        {
+          "name": "Raised winter stage",
+          "x": 20,
+          "y": 3,
+          "z": 30
+        },
+        {
+          "name": "West warmup room",
+          "x": 7,
+          "y": 2,
+          "z": 26
+        },
+        {
+          "name": "East costume wing",
+          "x": 33,
+          "y": 2,
+          "z": 22
+        },
+        {
+          "name": "Enclosed rear scenery room",
+          "x": 20,
+          "y": 2,
+          "z": 34
+        }
+      ],
+      "reachedPositions": 770,
+      "routeEdgesTested": 770,
+      "clearRouteEdges": 769,
+      "bodyChecks": 17596
+    },
+    {
+      "canonicalId": "r2:theater:snow:small:03",
+      "version": "d438f05ee89107ab9fc79450487962667570238a3bcb7b5f4a94c393472a4742",
+      "cells": 4381,
+      "rooms": 5,
+      "collisionBoxes": 4787,
+      "selectionBoxes": 4819,
+      "visibleBoxes": 4827,
+      "mountedFixtures": 26,
+      "coverContacts": 696,
+      "groundedDeckColumns": 161,
+      "maxBearingDistance": 5,
+      "checkedWindows": 11,
+      "checkedDoors": 2,
+      "verifiedStairs": 4,
+      "roomTargets": [
+        {
+          "name": "Short warming foyer",
+          "x": 15,
+          "y": 2,
+          "z": 8
+        },
+        {
+          "name": "Small crosswise winter audience",
+          "x": 17,
+          "y": 2,
+          "z": 21
+        },
+        {
+          "name": "Southeast raised corner stage",
+          "x": 24,
+          "y": 3,
+          "z": 26
+        },
+        {
+          "name": "West performers and costumes",
+          "x": 7,
+          "y": 2,
+          "z": 25
+        },
+        {
+          "name": "Rear covered prop room",
+          "x": 25,
+          "y": 2,
+          "z": 30
+        }
+      ],
+      "reachedPositions": 494,
+      "routeEdgesTested": 494,
+      "clearRouteEdges": 493,
+      "bodyChecks": 11314
+    }
+  ]
+}
