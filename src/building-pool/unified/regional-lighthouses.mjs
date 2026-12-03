@@ -190,13 +190,20 @@ function buildBeacon(plan) {
     const [tx, tz] = domain.get(column);
     if (!routeClearance.has(column)) solidAt(tx, beaconFeet - 1, tz, 'floor', timber);
   }
+  const lensOffsets = size === 'small' ? [-2, 0, 2] : [-4, -2, 0, 2, 4];
   for (const [tx, tz, face] of [
     [Math.floor((x0 + x1) / 2), z0, 'north'], [Math.floor((x0 + x1) / 2), z1, 'south'],
     [x0, Math.floor((z0 + z1) / 2), 'west'], [x1, Math.floor((z0 + z1) / 2), 'east'],
   ]) {
-    if (!tower.has(key(tx, tz))) continue;
-    source.cut(tx, beaconFeet + 1, tz);
-    source.put(tx, beaconFeet + 1, tz, 'window', 'pack4:030', face);
+    const [dx, dz] = face === 'north' || face === 'south' ? [1, 0] : [0, 1];
+    for (const offset of lensOffsets) {
+      const wx = tx + dx * offset;
+      const wz = tz + dz * offset;
+      const y = beaconFeet + 1;
+      if ([-1, 0, 1].some(side => source.clear(wx + dx * side, y, wz + dz * side))) continue;
+      source.cut(wx, y, wz);
+      source.put(wx, y, wz, 'window', 'pack4:030', face);
+    }
   }
   source.put(plan.lens[0], beaconFeet, plan.lens[1], 'support', stone);
   source.put(plan.lens[0], beaconFeet + 1, plan.lens[1], 'lighting', 'live:crystal');
@@ -229,6 +236,7 @@ function buildBeacon(plan) {
   const original = source.finish(plan.program, {
     towerPlan: plan.tower, stairFlights: plan.flights.length, roofProfile: plan.roof,
     beaconHeight: beaconFeet, beaconStation: [x, beaconFeet, z],
+    beaconRoom: { min: [x0 + 1, beaconFeet, z0 + 1], max: [x1, beaconFeet + 3, z1], use: 'beacon-service' },
     upperRoute: { approach, stairs: stairRoute, stations, upperWalk },
   });
   const at = [plan.entry, 1, 1];
