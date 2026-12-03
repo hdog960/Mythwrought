@@ -40,15 +40,19 @@ export function planVeilreachPriorityCapacity({meshVertices,volumeCount,addedVer
   }
   return null;
 }
-function* safeTile(terrain,old,next){
+function* safeTile(terrain,old,next,priorFidelity){
   const {cx,cz}=old[0],keys=new Set(next.map(r=>r.key));
   if(keys.size!==old.length||next.length!==old.length||old.some(r=>!keys.has(r.key)))return 'owner-set';
   const edgeBefore=veilreachEdgeFaces(old,cx,cz);yield;
   if(!sameMap(edgeBefore,veilreachEdgeFaces(next,cx,cz)))return 'edge-fidelity';yield;
   const roots=veilreachRootContacts(terrain,cx,cz,next);yield;
   for(const [k,v] of veilreachRootContacts(terrain,cx,cz,old))if(!roots.has(k)||v&&!roots.get(k))return 'root-fidelity';
+  let prior=priorFidelity.get(old);
+  if(!prior){prior=new Map();priorFidelity.set(old,prior);}
   for(const metric of [veilreachTileTopFidelity,veilreachTileBottomFidelity]){
-    yield;const a=metric(terrain,cx,cz,old);yield;const b=metric(terrain,cx,cz,next);
+    if(!prior.has(metric)){yield;prior.set(metric,metric(terrain,cx,cz,old));}
+    const a=prior.get(metric);
+    yield;const b=metric(terrain,cx,cz,next);
     for(const k of ['missing','phantom','severe','error','score'])if(b[k]>a[k])return (metric===veilreachTileTopFidelity?'top-':'bottom-')+k;
   }
   return null;
@@ -164,6 +168,9 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
   // collar rows. Separate full witnesses avoid measuring a missing mesh
   // interior as a terrain hole.
   const witnesses=new Map(bundles),originalBundles=new Map(bundles),contributions=new Map(),priorityTiles=new Set(rows.filter(r=>prioritySet.has(r.key)).map(tileKey));
+  // Repeated singleton and connected trials use the same immutable witnesses.
+  // Retain only their scalar fidelity results for the current preparation.
+  const priorFidelity=new WeakMap(),priorCliffs=new WeakMap();
   let reclaimedVertices=0;
   // Exact lossless rectangle compaction on untouched natural fallback rows.
   // Retain protected, masked and edited rows byte-for-byte. Do this only for
@@ -207,8 +214,9 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     // Refused priority owners are handled as one connected transaction below.
     if(!shell){stats.refused++;note(r.key,'shell-refused');continue;}
     const next=before.map(q=>q.key===r.key?shell:q);
-    yield;const a=veilreachCliffFidelity(terrain,old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
-    const unsafe=yield* safeTile(terrain,before,next);
+    if(!priorCliffs.has(old)){yield;priorCliffs.set(old,veilreachCliffFidelity(terrain,old));}
+    const a=priorCliffs.get(old);yield;const b=veilreachCliffFidelity(terrain,shell);yield;
+    const unsafe=yield* safeTile(terrain,before,next,priorFidelity);
     if(unsafe||b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){stats.refused++;note(r.key,unsafe??'cliff-fidelity');continue;}
     const split=volume?yield* prepareSplitShell(shell,volume):null;
     const current=bundles.get(key),prior=current.find(q=>q.key===r.key);
@@ -280,11 +288,12 @@ export function* prepareVeilreachHybridBank(terrain,rows,focus,{masked=new Set()
     for(const row of old){const key=tileKey(row);if(!tiles.has(key))tiles.set(key,witnesses.get(key));}
     for(const [key,before] of tiles){
       const next=before.map(r=>changes.get(r.key)??r);
-      const unsafe=yield* safeTile(terrain,before,next);
+      const unsafe=yield* safeTile(terrain,before,next,priorFidelity);
       if(unsafe){refusal=unsafe;break;}
     }
     if(!refusal)for(const row of old){
-      const shell=changes.get(row.key),a=veilreachCliffFidelity(terrain,row);yield;
+      if(!priorCliffs.has(row)){yield;priorCliffs.set(row,veilreachCliffFidelity(terrain,row));}
+      const shell=changes.get(row.key),a=priorCliffs.get(row);yield;
       const b=veilreachCliffFidelity(terrain,shell);yield;
       if(b.missing>a.missing||b.phantom>a.phantom||b.duplicate>a.duplicate){refusal='cliff-fidelity';break;}
       const volume=yield* prepareVeilreachVolume(terrain,row.cx,row.cz,row.section,true);
