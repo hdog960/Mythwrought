@@ -107,10 +107,13 @@ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,powe
 function message(s){status.textContent=s;}
 function fatal(s){notice.hidden=false;notice.textContent=s;message('3D renderer unavailable');}
 // Rule #492: alternate generators exist only in loopback developer fixtures.
-const developerWorldFixtures=['localhost','127.0.0.1'].includes(location.hostname)&&
+const loopback=['localhost','127.0.0.1'].includes(location.hostname);
+const civGameFixture=loopback&&new URLSearchParams(location.search).has('civ-host-fixture');
+const developerWorldFixtures=loopback&&!civGameFixture&&
   !new URLSearchParams(location.search).has('production-ui');
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
-else if(['localhost','127.0.0.1'].includes(location.hostname)&&
+else if(civGameFixture)void startCivGameFixture();
+else if(loopback&&
     new URLSearchParams(location.search).has('nonblock-stage')){
   const url=new URL(location.href);
   let layout;
@@ -124,6 +127,27 @@ else if(['localhost','127.0.0.1'].includes(location.hostname)&&
   }
   start(layout?{layout,offline,effects}:null);
 }else void startLatestProductionWorld();
+
+async function startCivGameFixture(){
+  function paused(reason){
+    canvas.dataset.civHost=reason;
+    notice.hidden=false;
+    notice.textContent='Civilization fixture paused · '+reason;
+    message('Civilization save remains protected');
+  }
+  try{
+    const {mountCivGameFixture}=await import('./civilization/game-host-fixture.mjs');
+    const result=await mountCivGameFixture({storage:window.localStorage,indexedDB:globalThis.indexedDB,
+      locks:navigator.locks,hostname:location.hostname},async host=>{
+      start(null,host);
+      canvas.dataset.civHost='active';
+      window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+      await new Promise(resolve=>window.addEventListener('pagehide',()=>resolve(),{once:true}));
+      return {ok:true,state:'closed'};
+    });
+    if(!result.ok)paused(result.state);
+  }catch(error){paused(String(error.message||error));}
+}
 
 async function startLatestProductionWorld(){
   // A completely new installation gets the same combined generator as
@@ -152,15 +176,19 @@ async function startLatestProductionWorld(){
   }
 }
 
-function start(nonblockStage=null){
-  const rawStorage=window.localStorage;
+function start(nonblockStage=null,developmentHost=null){
+  const rawStorage=developmentHost?.rawStorage??window.localStorage;
   // Combined production profile uses internal storage isolation, not a player opt-in.
   const mountainEnabled=!nonblockStage;
   const isolatedMountain=mountainEnabled&&rawStorage.getItem(V8_ACTIVE_KEY)==='1';
   // Bind once for the lifetime of this game session; no closure can retain an
   // ordinary storage writer after entering the isolated candidate.
-  const localStorage=isolatedMountain?mountainV8Storage(rawStorage):rawStorage;
-  const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(globalThis.indexedDB):globalThis.indexedDB;
+  const localStorage=developmentHost?.storage??(isolatedMountain?mountainV8Storage(rawStorage):rawStorage);
+  const rawDatabase=developmentHost?.databaseFactory??globalThis.indexedDB;
+  const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase;
+  function requireWorldTransfer(){
+    if(developmentHost)throw Error('This Civilization fixture is bound to one world');
+  }
   let gameplayRecorder=null;
   let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
@@ -361,6 +389,7 @@ function start(nonblockStage=null){
   }
   // Every supported offline profile uses the original installation scope.
   function ensureWorldOfflineCache(){
+    if(developmentHost)return Promise.resolve({supported:false,reason:'Closed fixture uses its own online shell'});
     if(!nonblockStage?.offline)return ensureM5OfflineCache();
     return import('./nonblock/stage-offline.mjs').then(async ({ensureStagedOfflineCache})=>{
       const registration=await ensureStagedOfflineCache();
@@ -3029,6 +3058,7 @@ function start(nonblockStage=null){
     vaultStatus.textContent='Backup verified. Tap DOWNLOAD VERIFIED JSON BACKUP; use regular IMPORT to restore this file later.';
   });
   document.getElementById('vaultRestore').onclick=()=>useVault(async()=>{
+    requireWorldTransfer();
     clearVaultLink();
     const activeSeed=world.seed;
     const snapshot=await inspectVaultBackup(chosenVaultId(),databaseFactory);
@@ -3161,6 +3191,7 @@ function start(nonblockStage=null){
     mirrorStatus.textContent='Verified '+mirrorSlot.value+' copy. Tap the separate DOWNLOAD link to export the verified world JSON.';
   });
   document.getElementById('mirrorRestore').onclick=()=>withMirror(async()=>{
+    requireWorldTransfer();
     if(storageReadOnly)throw Error('Read-only startup protection active; use the regular IMPORT flow to repair damaged saved bytes');
     await settleMirrorWrites(); // Never let an older queued write race a restore.
     const seed=world.seed,which=mirrorSlot.value;
@@ -3201,6 +3232,7 @@ function start(nonblockStage=null){
   const caveWorldStatus=document.getElementById('caveWorldStatus');
   async function openExplicitCaveWorld(action){
     try{
+      requireWorldTransfer();
       const next=worldSeedFromText(seedInput.value);
       if(!window.confirm(action==='create'?
         'CREATE a separate NEW CAVE WORLD for seed '+next+'? Existing worlds are never converted. Use a seed you have not used before.':
@@ -3303,6 +3335,7 @@ function start(nonblockStage=null){
     createEnchantedButton.insertAdjacentElement('afterend',enchantedHint);
   }
   function enterPreparedM2World(candidate,statusText){
+    requireWorldTransfer();
     // This commits only a PREVIOUSLY verified and persisted candidate.
     for(const c of chunks.values())deleteChunkBuffers(c);
     chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
@@ -3397,7 +3430,7 @@ function start(nonblockStage=null){
     if(isolatedMountain){
       const exit=document.createElement('button');exit.id='exitMountainV8Candidate';exit.type='button';
       exit.textContent='RETURN TO PREVIOUS SAVED WORLD';seedRow.append(exit);
-      exit.onclick=()=>{try{if(!storageReadOnly&&!save())throw Error('Save Mountain V8 first');
+      exit.onclick=()=>{try{requireWorldTransfer();if(!storageReadOnly&&!save())throw Error('Save Mountain V8 first');
         setMountainV8Active(rawStorage,false);location.reload();
       }catch(error){seedMessage.textContent=String(error.message||error);}};
     }
@@ -3448,6 +3481,7 @@ function start(nonblockStage=null){
     }
   }
   async function createLatestMenuWorld(next){
+    requireWorldTransfer();
     if(next===world.seed)throw Error('Choose a different unused seed for a new world');
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
     if(!window.confirm('CREATE NEW WORLD with all current released systems for unused seed '+next+'? Existing worlds stay intact.'))return false;
@@ -3468,6 +3502,7 @@ function start(nonblockStage=null){
   document.getElementById('newWorld').onclick=async()=>{
     const button=document.getElementById('newWorld');if(button.disabled)return;button.disabled=true;
     try{
+      requireWorldTransfer();
       // A fresh random signed 32-bit seed, checked against the actual existing
       // profile/slot/sidecar gate. No old world is reinterpreted or deleted.
       let next=null;
@@ -3484,6 +3519,7 @@ function start(nonblockStage=null){
   };
   document.getElementById('switchWorld').onclick=async()=>{
     try{
+      requireWorldTransfer();
       const next=worldSeedFromText(seedInput.value);
       if(caveSession&&next===world.seed)
         throw Error('This seed belongs to a cave profile. LOAD CAVE PROFILE or enter a different ordinary world seed.');
@@ -3568,6 +3604,7 @@ function start(nonblockStage=null){
   document.getElementById('importFile').addEventListener('change',async e=>{
     const f=e.target.files?.[0];if(!f)return;
     try{
+      requireWorldTransfer();
       if(caveSession)throw Error('Ordinary WORLD IMPORT is disabled while cave profile is selected. Save/export Cave World or switch to another seed first.');
       if(f.size>MAX_IMPORT_BYTES)throw Error('Backup file is too large');
       const rawImport=await f.text();

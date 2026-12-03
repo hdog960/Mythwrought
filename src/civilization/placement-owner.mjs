@@ -153,6 +153,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
           if (!keys.has(key)) throw Error('Village live save is outside the recorded save slot');
         };
         const saves = Object.freeze({
+          isCurrent: () => live && current() && storage.getItem(witnessKey) === null,
           getItem: key => storage.getItem(key),
           setItem(key, value) {
             if (key === SELECTED_SEED_KEY) {

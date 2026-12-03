@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, resolve, sep } from 'node:path';
+import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
+import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
+import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+
+const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
+assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
+const source = mountainV8Storage(localStorage);
+const seed = Number(source.getItem(SELECTED_SEED_KEY));
+const record = source.getItem(villagePlacementWitnessKey(seed));
+const identity = villagePlacementStageScope(record);
+assert.equal(seed, 180);
+assert.equal(identity.seed, seed);
+const sha256 = createHash('sha256').update(record).digest('hex');
+assert.equal(sha256, '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
+const reference = villagePlacementReceiptReference(identity, sha256);
+const rows = Array.from({ length: source.length }, (_, index) => {
+  const key = source.key(index);
+  return [key, source.getItem(key)];
+});
+const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const server = createServer(async (request, response) => {
+  try {
+    const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if (path === '/prepare-civ-host') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<!doctype html>');
+    if (!path.startsWith(scope)) return response.writeHead(404).end();
+    const file = resolve(root, path.slice(scope.length) || 'index.html');
+    if (!file.startsWith(root + sep)) return response.writeHead(404).end();
+    const bytes = await readFile(file);
+    response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream' }).end(bytes);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+await new Promise(ready => server.listen(0, '127.0.0.1', ready));
+const url = 'http://127.0.0.1:' + server.address().port;
+const app = url + scope + '?civ-host-fixture=1';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const errors = [];
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+    args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
+  const setup = await context.newPage();
+  await setup.goto(url + '/prepare-civ-host');
+  await setup.evaluate(async ({ scope, rows, identity, reference }) => {
+    const load = path => import(scope + 'src/' + path);
+    const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
+    const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
+    const { withVillagePlacementOwner, villagePlacementWitnessKey } = await load('civilization/placement-owner.mjs');
+    const { villagePlacementSaveKeys, readVillagePlacementSave } = await load('civilization/placement-save-repair.mjs');
+    const { openM2World, saveM2World, planM2WorldChoice } = await load('manual-biomes/m2-runtime-bridge.mjs');
+    const { SELECTED_SEED_KEY, worldSlotKey } = await load('seeds.mjs');
+    const { inspectVillagePlacementStage } = await load('civilization/placement-stage.mjs');
+    const { seed, generator, site } = identity;
+    const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(localStorage, indexedDB);
+    for (const [key, bytes] of rows) worldStorage.setItem(key, bytes);
+    setMountainV8Active(rawStorage, true);
+    const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
+    const { before, staged } = JSON.parse(JSON.parse(record).raw);
+    const old = mountainV8Storage(localStorage);
+    for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [i, key] of keys.entries())
+      if (before[owner][i] !== null) old.setItem(key, before[owner][i]);
+    old.setItem(SELECTED_SEED_KEY, String(seed));
+    localStorage.setItem(key, 'ordinary-seed sentinel');
+    window.fixture = {
+      state() { return { witness: worldStorage.getItem(witnessKey) !== null, privatePrimary: worldStorage.getItem(key),
+        oldPrimary: old.getItem(key), ordinaryPrimary: localStorage.getItem(key),
+        physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(staged) }; },
+      saveOldWorld() {
+        const { world } = openM2World(old, planM2WorldChoice(String(seed)));
+        if (!world.set(440, 256, 442, 3) || !saveM2World(old, world).ok) throw Error('Historical writer failed');
+      },
+      async commit() {
+        const request = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
+        const finalState = JSON.stringify({ settlement: site });
+        const result = await withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
+          const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+            readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
+            canInitialize: () => true, initialState: '{}', validateState: raw => raw === '{}' || raw === finalState,
+            plan: req => req.evidence === reference && owner.read().state === 'staged' &&
+              inspectVillagePlacementStage(worldStorage, record, identity).state === 'staged'
+              ? { claim: site, state: finalState, outcome: reference } : null,
+          });
+          try {
+            if (!(await tx.initialize()).ok) throw Error('Receipt initialization failed');
+            return await tx.commit(request);
+          } finally { tx.close(); }
+        });
+        if (!result.ok) throw Error('Receipt commit refused: ' + JSON.stringify(result));
+      },
+    };
+  }, { scope, rows, identity, reference });
+  const state = () => setup.evaluate(() => window.fixture.state());
+  const openApp = async () => {
+    const page = await context.newPage();
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(app, { waitUntil: 'domcontentloaded' });
+    return page;
+  };
+  const expectHost = (page, status) => page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status,
+    status, { timeout: 60000 });
+  const first = await openApp();
+  await expectHost(first, 'receipt-unverified');
+  assert.equal(await first.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+  const repaired = await state();
+  assert.ok(repaired.witness && repaired.physicalRecovered);
+  await setup.evaluate(() => window.fixture.commit());
+  await first.reload({ waitUntil: 'domcontentloaded' });
+  await expectHost(first, 'active');
+  assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
+  assert.equal((await state()).witness, false);
+
+  const competing = await openApp();
+  await expectHost(competing, 'busy');
+  assert.equal(await competing.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+  const beforeOldWrite = await state();
+  await setup.evaluate(() => window.fixture.saveOldWorld());
+  const afterOldWrite = await state();
+  assert.notEqual(afterOldWrite.oldPrimary, beforeOldWrite.oldPrimary);
+  assert.equal(afterOldWrite.privatePrimary, beforeOldWrite.privatePrimary);
+  assert.equal(afterOldWrite.ordinaryPrimary, 'ordinary-seed sentinel');
+
+  const cell = [440, 256, 441];
+  assert.equal(await first.evaluate(cell => window.__mythwroughtTest.editBiomeCell(...cell, 3), cell), true);
+  await first.locator('#menu').click();
+  await first.locator('#advancedMenu > summary').click();
+  await first.locator('#save').click();
+  const saved = await state();
+  assert.ok(JSON.parse(saved.privatePrimary).edits.some(edit => JSON.stringify(edit) === JSON.stringify([...cell, 3])));
+  await first.locator('#importFile').setInputFiles({ name: 'foreign.json', mimeType: 'application/json',
+    buffer: Buffer.from('{"schema":1,"seed":180,"edits":[]}') });
+  await first.waitForFunction(() => document.querySelector('#status').textContent.includes('bound to one world'));
+  assert.deepEqual(await state(), saved);
+  await first.close();
+  await competing.reload({ waitUntil: 'domcontentloaded' });
+  await expectHost(competing, 'active');
+  assert.equal(await competing.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
+  assert.deepEqual(await state(), saved);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: (await competing.locator('meta[name="mythwrought-release"]').getAttribute('content')),
+    chromium: browser.version(), seed, recordSha256: sha256, interruptedWorldRepairedBeforeMount: true,
+    originalReceiptRequired: true, oldTabAndOrdinarySaveIsolated: true, competingGameTabRefused: true,
+    importRefused: true, leasedGameSaveReopened: true }, null, 2));
+} finally {
+  await browser?.close();
+  await new Promise(closed => server.close(closed));
+}
