@@ -8,6 +8,7 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildMountainSnowDwellingOverlays } from '../../src/building-pool/unified/mountain-and-snow-dwellings.mjs';
 import { buildDesertWoodlandDwellingOverlays } from '../../src/building-pool/unified/desert-and-woodland-dwellings.mjs';
 import { buildMediumDwellingOverlays } from '../../src/building-pool/unified/medium-dwellings.mjs';
 import { buildSmallDwellingOverlays } from '../../src/building-pool/unified/small-dwellings.mjs';
@@ -90,6 +91,16 @@ const desertWoodlandSites = {
   'r1:house:enchanted-forest:medium:017': { origin: [70, 10, -395], turns: 1 },
   'r1:house:mountain:medium:015': { origin: [-553, 17, 128], turns: 0 },
 };
+const mountainSnowSites = {
+  'r1:house:mountain:medium:016': { origin: [-553, 17, 120], turns: 0 },
+  'r1:house:mountain:medium:018': { origin: [-553, 17, 144], turns: 0 },
+  'r1:house:mountain:medium:019': { origin: [-545, 17, 136], turns: 3 },
+  'r1:house:snow:medium:001': { origin: [-50, 9, 482], turns: 2 },
+  'r1:house:snow:medium:014': { origin: [-66, 10, 498], turns: 3 },
+  'r1:house:snow:medium:017': { origin: [-66, 10, 498], turns: 3 },
+  'r1:house:snow:medium:018': { origin: [-50, 9, 482], turns: 2 },
+  'r1:house:snow:medium:020': { origin: [-66, 10, 506], turns: 3 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
@@ -133,8 +144,13 @@ const batches = {
     scope: 'Source bearing and native save replay for nine medium desert, woodland and mountain houses on generated terrain.',
     fixtures: () => naturalFixtures(buildDesertWoodlandDwellingOverlays(), desertWoodlandSites),
   },
+  'mountain-and-snow-dwellings': {
+    scope: 'Source structural backing and native save replay for eight mountain and snow medium houses on generated terrain.',
+    fixtures: () => naturalFixtures(buildMountainSnowDwellingOverlays(), mountainSnowSites),
+  },
 };
-const batch = process.argv.includes('--desert-woodland-dwellings') ? 'desert-and-woodland-dwellings'
+const batch = process.argv.includes('--mountain-snow-dwellings') ? 'mountain-and-snow-dwellings'
+  : process.argv.includes('--desert-woodland-dwellings') ? 'desert-and-woodland-dwellings'
   : process.argv.includes('--medium-dwellings') ? 'medium-dwellings'
   : process.argv.includes('--small-dwellings') ? 'small-dwellings'
   : process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'

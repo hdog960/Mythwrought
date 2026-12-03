@@ -9,6 +9,7 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildMountainSnowDwellingOverlays } from '../../src/building-pool/unified/mountain-and-snow-dwellings.mjs';
 import { buildDesertWoodlandDwellingOverlays } from '../../src/building-pool/unified/desert-and-woodland-dwellings.mjs';
 import { buildMediumDwellingOverlays } from '../../src/building-pool/unified/medium-dwellings.mjs';
 import { buildSmallDwellingOverlays } from '../../src/building-pool/unified/small-dwellings.mjs';
@@ -34,6 +35,9 @@ const smallDwellingRecords = [...guesthouseRecords, 'authored-micasill.json', 'a
 const mediumDwellingRecords = [...smallDwellingRecords, 'authored-sundrift.json', 'authored-clayarch.json',
   'authored-gladesill.json', 'authored-amberbough.json', 'authored-basaltmere.json', 'authored-slateverge.json',
   'authored-birchrime.json', 'authored-stormwillow.json', 'authored-millreed.json'];
+const desertWoodlandRecords = [...mediumDwellingRecords, 'authored-datecourt.json', 'authored-clayrill.json',
+  'authored-sandglass.json', 'authored-coppershade.json', 'authored-rootporch.json', 'authored-gleamleaf.json',
+  'authored-fernbridge.json', 'authored-shadebough.json', 'authored-screecrest.json'];
 const batches = {
   'housing-hospitality-originals': {
     recordFiles: earlierRecords, sourceCount: 355,
@@ -80,8 +84,14 @@ const batches = {
     candidates: () => buildDesertWoodlandDwellingOverlays().map(overlay => overlay.original),
     scope: 'Each house compared with 402 versioned Roadmap 1A sources and eight other houses in the batch.',
   },
+  'mountain-and-snow-dwellings': {
+    recordFiles: desertWoodlandRecords, sourceCount: 411,
+    candidates: () => buildMountainSnowDwellingOverlays().map(overlay => overlay.original),
+    scope: 'Each house compared with 411 versioned Roadmap 1A sources and seven other houses in the batch.',
+  },
 };
-const batch = process.argv.includes('--desert-woodland-dwellings') ? 'desert-and-woodland-dwellings'
+const batch = process.argv.includes('--mountain-snow-dwellings') ? 'mountain-and-snow-dwellings'
+  : process.argv.includes('--desert-woodland-dwellings') ? 'desert-and-woodland-dwellings'
   : process.argv.includes('--medium-dwellings') ? 'medium-dwellings'
   : process.argv.includes('--small-dwellings') ? 'small-dwellings'
   : process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'

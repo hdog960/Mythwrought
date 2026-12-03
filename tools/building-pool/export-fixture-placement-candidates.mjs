@@ -18,6 +18,7 @@ const reports = [
   { file: 'small-dwellings-native', contract: createHearthFixtureContract },
   { file: 'medium-dwellings-native', contract: createHearthFixtureContract },
   { file: 'desert-and-woodland-dwellings-native', contract: createHearthFixtureContract },
+  { file: 'mountain-and-snow-dwellings-native', contract: createHearthFixtureContract },
   { file: 'natural-desert-originals', contract: createHearthFixtureContract },
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
   { file: 'ridge-and-water-services-native', contract: createHearthFixtureContract },
