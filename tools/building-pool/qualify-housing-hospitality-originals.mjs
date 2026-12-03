@@ -5,24 +5,40 @@ import { compareHearthsHistory } from '../../src/building-pool/builder-b-hearths
 import { structuralFingerprint } from '../../src/building-pool/roadmap-1a/legacy-schema.mjs';
 import { buildBrumewickSnowHouse, buildSiltarchLanternInn } from '../../src/building-pool/unified/housing-hospitality-originals.mjs';
 import { buildRegionalSmallHouseOverlays } from '../../src/building-pool/unified/regional-small-houses.mjs';
+import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/regional-courts-and-halls.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
 const docs = new URL('docs/building-pool/unified/', root);
-const regional = process.argv.includes('--regional-houses');
-const recordFiles = [
-  'bound-roadmap-1a.json', 'recovered-published-sources.json', 'authored-sunreed.json',
-];
-if (regional) recordFiles.push('authored-brumewick.json', 'authored-siltarch.json');
+const earlierRecords = ['bound-roadmap-1a.json', 'recovered-published-sources.json', 'authored-sunreed.json'];
+const housingRecords = [...earlierRecords, 'authored-brumewick.json', 'authored-siltarch.json'];
+const batches = {
+  'housing-hospitality-originals': {
+    recordFiles: earlierRecords, sourceCount: 355,
+    candidates: () => [buildBrumewickSnowHouse(), buildSiltarchLanternInn()],
+    scope: 'Each original compared to the 355 versioned historical Roadmap 1A sources and the other new original.',
+  },
+  'regional-small-houses': {
+    recordFiles: housingRecords, sourceCount: 357,
+    candidates: () => buildRegionalSmallHouseOverlays().map(overlay => overlay.original),
+    scope: 'Each original compared with 357 versioned Roadmap 1A sources and the other three new houses.',
+  },
+  'regional-courts-and-halls': {
+    recordFiles: [...housingRecords, 'authored-brookmere.json', 'authored-fernweft.json', 'authored-marrowdune.json', 'authored-shalewind.json'],
+    sourceCount: 361, candidates: () => buildCourtsAndHallsOverlays().map(overlay => overlay.original),
+    scope: 'Each original compared with 361 versioned Roadmap 1A sources and the other four houses in its batch.',
+  },
+};
+const batch = process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
+  : process.argv.includes('--regional-houses') ? 'regional-small-houses' : 'housing-hospitality-originals';
+const { recordFiles, sourceCount, candidates: buildCandidates, scope } = batches[batch];
 const records = await Promise.all(recordFiles.map(async name => JSON.parse(await readFile(new URL(name, docs)))));
 const sources = records.flatMap(record => record.rows).filter(row => row.slot.startsWith('roadmap-1a/'));
-assert.equal(sources.length, regional ? 357 : 355);
+assert.equal(sources.length, sourceCount);
 assert.equal(new Set(sources.map(row => row.canonicalId)).size, sources.length);
 
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
-const candidates = regional
-  ? buildRegionalSmallHouseOverlays().map(overlay => overlay.original)
-  : [buildBrumewickSnowHouse(), buildSiltarchLanternInn()];
+const candidates = buildCandidates();
 function forComparison(blueprint) {
   return {
     id: blueprint.id,
@@ -69,9 +85,7 @@ for (const cohort of jobs.values()) {
 for (const [index, blueprint] of candidates.entries()) compare(geometry[index], digest(blueprint));
 
 const output = {
-  scope: regional
-    ? 'Each original compared with 357 versioned Roadmap 1A sources and the other three new houses.'
-    : 'Each original compared to the 355 versioned historical Roadmap 1A sources and the other new original.',
+  scope,
   thresholds: { d4: 0.89, silhouette: 0.975, wall: 0.88 },
   rows: candidates.map((blueprint, index) => {
     const comparisons = rows[index].sort((a, b) => a.id.localeCompare(b.id));
@@ -85,9 +99,7 @@ const output = {
     };
   }),
 };
-const target = new URL(regional
-  ? 'qualification/regional-small-houses-history.json'
-  : 'qualification/housing-hospitality-originals-history.json', docs);
+const target = new URL(`qualification/${batch}-history.json`, docs);
 const contents = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));
 else await writeFile(target, contents);
