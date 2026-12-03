@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b8870b2a9a5d68a7cc854d0be110ebcd426a6193",
+  "head": "08d06ef8f1017e9848dac823591b545743703c4b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Enchanted Wilds v4 installed Chromium offline replay.",
+  "phase": "Alpha development continuity. Paired native Wilds cold mesh census.",
   "session": "alpha-20261203-personal-wilds-01",
   "operator": "personal",
-  "done": "Personal recovered active authority at 02dd16904. Wilds v4 installed all 418 public assets with verified SHA-256 digests. The normal Mine button removed the signed seed -743 Runestone Circle slate cell. A service-worker offline reload retained the exact one-cell edit. Historical v2 and v3 terrain and profile bytes survived reopening, and switching back preserved exact v4 bytes. At the approach the renderer admitted 25 owners and zero upper GPU owners.",
-  "blocker": "The distant cold Runestone Circle sample took 31,773 ms under Linux SwiftShader. This is a single software-rendered browser scenario. No physical iPhone timing or production release is attested. The existing default New World profile and creator publication rule remain in force.",
-  "remaining": "Measure signed v3/v4 cold streaming, finish ordinary-world regional and mobility integration, and close CIV, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone gates before creator publication.",
-  "next": "Measure two signed Wilds 25-owner windows on both v3 and v4 with fresh native terrain and canonical Pack 2 water. Compare repeatable geometry and cold work before changing the receiving generator or advancing ordinary New World admission.",
+  "done": "Measured 25-owner v3 and v4 streams at both signed Runestone Circle and Fallen Sacred Arch with original Pack 2 water and fresh worlds. All three runs per case retained exact mesh digests, the player body owners, and unchanged saves. Both profiles stayed at 25 owners and zero upper GPU owners. Only the intended landmark holder gained different geometry at each site. Median window work was 688 to 781 ms and 783 to 744 ms. The prior installed v4 Mine and exact v2/v3/v4 save evidence remains pinned.",
+  "blocker": "The paired native meshes do not establish target-device streaming performance or account for the 31.8 s software-rendered browser cold approach. Ordinary New World v4 promotion still depends on broader acceptance.",
+  "remaining": "Close ordinary-world release integration, CIV live placement, UNI canonical host ownership, Aetherwilds gateway admission, Veilreach and Floating Fix physical iPhone gates, and creator publication.",
+  "next": "Reconcile CIV live settlement placement with the existing two-house native staging evidence and inherited UNI canonical transaction owner. Identify how the live host can persist and authenticate the staged receipt using existing storage/write authority before binding placement to gameplay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --wilds passed. The evidence records the exact v4 source tree, harness and package digests, renderer, seed, viewport and historical save digests.",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check verified all 420 staged assets. Browser verification independently matched every one of the 418 public cache entries. Harness syntax and git diff --check passed.",
-    "Rules #492, #498, #501 and #509 applied. Reused 6b2217ebc416c1636774c1939be17bc34c967228 native Wilds qualification and the prior installed Sands v2 save digest. The v4 browser run was required for the new installed package and offline Mine behavior."
+    "node tools/world-ascension/audit-wilds-cold-mesh.mjs passed three alternating samples per profile and site. It checks signed natural cells, exact repeated solid and Pack 2 water mesh digests, owner limits and unchanged saves.",
+    "Applied #492, #498, #501 and #509. Reused the installed Wilds evidence from checkpoint 5ea8079b09873b2434cc8fc4c39e74d99cc96ec6. The focused Node run measures cold native work independently of the browser and generated cache."
   ],
   "files": [
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/wilds-v4-offline-browser.json",
+    "tools/world-ascension/audit-wilds-cold-mesh.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/wilds-v4-cold-mesh.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Use node tools/devkit/continuity.mjs status to verify the latest exact remote HEAD and active Personal session alpha-20261203-personal-wilds-01. The authorized recovery event is 02dd16904e83e2ad6a7c315b80f6f52d4c6f6da6.",
-    "The Wilds source comes from 276148350f66b86eae277d6d6faad86af83f4c25. Preserve historical generator identities and prior CIV, Sands and UNI evidence in docs/civilization/CONTINUATION.md."
+    "Personal session alpha-20261203-personal-wilds-01 owns the consolidated development branch. Use node tools/devkit/continuity.mjs status to verify exact remote identity before writes.",
+    "Installed Wilds report is docs/developer-checkpoints/evidence/2026-12-03/wilds-v4-offline-browser.json. CIV and UNI original source pins and two-house staged recovery proof are in docs/civilization/CONTINUATION.md."
   ]
 }
