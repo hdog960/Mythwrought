@@ -1,8 +1,9 @@
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { inspectVillagePlacementStage, repairVillagePlacementStage,
-  villagePlacementReceiptReference } from './placement-stage.mjs';
+  villagePlacementReceiptReference, villagePlacementStageScope } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
 
@@ -11,11 +12,10 @@ export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-pla
 export async function withVillagePlacementOwner({ storage: raw, isolated, scope, verifyWriteAuthority,
   locks = globalThis.navigator?.locks } = {}, run) {
   const { seed, site, generator } = scope ?? {};
-  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof isolated !== 'boolean' ||
+  if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof isolated !== 'boolean' || !isWorldAscensionGenerator(generator) ||
       !raw || !['getItem', 'setItem', 'removeItem'].every(method => typeof raw[method] === 'function') ||
       typeof locks?.request !== 'function' || typeof verifyWriteAuthority !== 'function' || typeof run !== 'function')
     throw TypeError('Village placement owner requires a scoped host and exclusive writer');
-  const identity = Object.freeze({ seed, site, generator, isolated });
   const storage = isolated ? mountainV8Storage(raw) : raw;
   const name = 'mythwrought-village-placement:' + (isolated ? V8_STORAGE_PREFIX : '') + worldSlotKey(seed);
   const witnessKey = villagePlacementWitnessKey(seed);
@@ -24,6 +24,17 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
   return locks.request(name, { mode: 'exclusive', ifAvailable: true }, async lock => {
     if (lock === null) return { ok: false, state: 'busy' };
     if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('Invalid village writer lock');
+    let activeSite = site;
+    if (activeSite === undefined) {
+      const pending = storage.getItem(witnessKey);
+      if (pending !== null) {
+        const discovered = villagePlacementStageScope(pending);
+        if (!discovered) return { ok: false, state: 'invalid-stage' };
+        if (discovered.seed !== seed || discovered.generator !== generator) return { ok: false, state: 'foreign-stage' };
+        activeSite = discovered.site;
+      }
+    }
+    const identity = Object.freeze({ seed, site: activeSite, generator, isolated });
     let held = true, writing = false;
     const current = () => {
       if (held && verifyWriteAuthority(identity) !== true) held = false;
@@ -109,8 +120,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
           const result = await readCommittedReceipt(reference);
           const { receipt } = result ?? {};
           const request = receipt?.request;
-          if (result?.ok !== true || result.replayed !== true || receipt?.claim !== site ||
-              request?.source !== 'civ:placement' || request?.attemptId !== site ||
+          if (result?.ok !== true || result.replayed !== true || receipt?.claim !== activeSite ||
+              request?.source !== 'civ:placement' || request?.attemptId !== activeSite ||
               request?.evidence !== reference || receipt.outcome !== reference ||
               !Number.isSafeInteger(receipt.revision) || receipt.revision < 1 ||
               !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0 ||
@@ -132,5 +143,22 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
     } finally {
       held = false;
     }
+  });
+}
+
+// Run game startup while the host holds the same save-slot lock as placement.
+// Recovering the physical save is sufficient only once UNI returns its receipt.
+export async function withReconciledVillageWorld({ seed, generator, readCommittedReceipt, ...options }, start) {
+  if (typeof readCommittedReceipt !== 'function' || typeof start !== 'function')
+    throw TypeError('Expected the canonical receipt owner and a world startup callback');
+  return withVillagePlacementOwner({ ...options, scope: { seed, generator } }, async owner => {
+    const { state } = owner.read();
+    if (state === 'empty') return start({ ok: true, state });
+    const reopened = owner.repair();
+    if (!reopened.ok) return reopened;
+    const resolved = await owner.finalize(readCommittedReceipt);
+    if (!resolved.ok) return resolved;
+    const latest = owner.read();
+    return latest.state === 'empty' ? start(resolved) : { ok: false, state: 'startup-conflict' };
   });
 }

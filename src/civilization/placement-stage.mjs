@@ -60,7 +60,7 @@ export function matchesVillagePlacementPlans(record, scope, plans) {
   return Boolean(stage) && JSON.stringify(stage.plots.map(placementIdentity)) === JSON.stringify(plans.map(placementIdentity));
 }
 
-function openStage(record, expectedScope) {
+function decodeStage(record) {
   try {
     if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
     const { version, checksum, raw } = JSON.parse(record);
@@ -68,11 +68,22 @@ function openStage(record, expectedScope) {
       return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
     validateStage(stage);
-    if (!expectedScope || !hasScope(stage, expectedScope)) return { state: 'foreign-stage' };
     return { state: 'verified', stage };
   } catch {
     return { state: 'invalid-stage' };
   }
+}
+
+export function villagePlacementStageScope(record) {
+  const { stage } = decodeStage(record);
+  if (!stage) return null;
+  return { site: stage.site, seed: stage.seed, generator: stage.generator };
+}
+
+function openStage(record, expectedScope) {
+  const result = decodeStage(record);
+  if (!result.stage) return result;
+  return expectedScope && hasScope(result.stage, expectedScope) ? result : { state: 'foreign-stage' };
 }
 
 export function inspectVillagePlacementStage(storage, record, expectedScope) {

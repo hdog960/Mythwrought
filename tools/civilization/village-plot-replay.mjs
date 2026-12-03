@@ -10,9 +10,10 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
-import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
+import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
@@ -230,7 +231,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort, finalize }) {
+export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort, finalize, startup }) {
   const prepared = await stageVillagePlots(world, plots);
   const seed = world.seed;
   reopenVillage(world, prepared);
@@ -238,6 +239,7 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
   const scope = { site, seed, generator: world.base.generationProfile.generator };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots.map(plot => plot.plan),
     before: prepared.before, staged: expected });
+  if (startup) return auditVillageStartup({ scope, prepared, record, expected, reviewReceipt });
   if (finalize) return auditVillageFinalization({ world, cohort, scope, prepared, record, expected, reviewReceipt });
   if (cohort) return auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected });
   if (resumePartial) return auditPartialVillage({ scope, prepared, record, expected });
@@ -320,6 +322,63 @@ function saveNativeVillage(writes, seed, positioned) {
   const layers = mountConstruction(world, writes);
   for (const { overlay, plan, at } of positioned) placeHouse(world, layers, overlay, plan, at);
   return saveM2World(writes, world);
+}
+
+async function auditVillageStartup({ scope, prepared, record, expected, reviewReceipt }) {
+  const { seed, generator } = scope;
+  const raw = memoryStorage();
+  const { storage, options } = startVillagePlacementFixture(raw, scope, prepared);
+  const witness = villagePlacementWitnessKey(seed);
+  const boot = (readCommittedReceipt, start, activeGenerator = generator) => withReconciledVillageWorld({
+    storage: raw, isolated: true, seed, generator: activeGenerator, readCommittedReceipt,
+    verifyWriteAuthority: scope => scope.seed === seed && scope.isolated,
+  }, start);
+  const notMounted = () => assert.fail('An unresolved placement started a writable session');
+  const noReceipt = () => assert.fail('A placement receipt was requested unexpectedly');
+  assert.deepEqual(await boot(noReceipt, status => status), { ok: true, state: 'empty' });
+  await withVillagePlacementOwner(options, owner => assert.equal(owner.prepare(record).state, 'prior'));
+  assert.deepEqual(await boot(noReceipt, notMounted), { ok: false, state: 'prior' });
+  assert.deepEqual(await boot(noReceipt, notMounted, WORLD_ASCENSION_SANDS_GENERATOR), { ok: false, state: 'foreign-stage' });
+  storage.setItem(witness, '{damaged');
+  assert.deepEqual(await boot(noReceipt, notMounted), { ok: false, state: 'invalid-stage' });
+  assert.equal(storage.getItem(witness), '{damaged');
+  assert.deepEqual(readVillagePlacementSave(storage, seed), prepared.before);
+  storage.setItem(witness, record);
+
+  const primary = worldSlotKey(seed);
+  const store = raw.setItem;
+  raw.setItem = (key, bytes) => {
+    if (key === V8_STORAGE_PREFIX + primary) throw Error('Injected primary interruption');
+    store(key, bytes);
+  };
+  const interrupted = await withVillagePlacementOwner(options, owner => owner.apply(writes => {
+    const result = saveNativeVillage(writes, seed, prepared.positioned);
+    assert.equal(result.ok, false);
+    assert.match(result.reason, /Injected primary interruption/);
+  }));
+  assert.equal(interrupted.state, 'journal-recoverable');
+  raw.setItem = store;
+  assert.deepEqual(await boot(() => ({ ok: false, reason: 'not-committed' }), notMounted),
+    { ok: false, state: 'receipt-unverified' });
+  assert.equal(storage.getItem(witness), record);
+  assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+  let committed;
+  const receipt = reviewReceipt({ storage, scope, record, observeReceipt: result => { committed = result; } });
+  const mounted = await boot(reference => {
+    assert.equal(reference, committed.receipt.request.evidence);
+    return committed;
+  }, async status => {
+    assert.equal(storage.getItem(witness), null);
+    const rival = await withVillagePlacementOwner(options, notMounted);
+    assert.deepEqual(rival, { ok: false, state: 'busy' });
+    return status;
+  });
+  assert.deepEqual(mounted, { ok: true, state: 'finalized', revision: 1 });
+  assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+  assert.equal(storage.getItem(SELECTED_SEED_KEY), String(seed));
+  return { receipt, emptySlotMounted: true, priorWitnessRefused: true, foreignProfileRefused: true,
+    damagedWitnessPreserved: true, exactJournalRecovered: true, missingReceiptBlockedStartup: true,
+    siteDiscoveredAtStartup: true, finalizedUnderSameLockAsStartup: true, physicalBytesPreserved: true };
 }
 
 async function auditVillageFinalization({ world, cohort, scope, prepared, record, expected, reviewReceipt }) {

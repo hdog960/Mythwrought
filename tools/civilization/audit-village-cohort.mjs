@@ -13,10 +13,10 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 
 const [sourceRoot, mode, uniRoot, ...extra] = process.argv.slice(2);
-const usesUni = ['--gi2', '--durable', '--finalize'].includes(mode);
-assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize'].includes(mode) &&
+const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
+assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
   (usesUni ? uniRoot : uniRoot === undefined),
-  'Pass the detached Builder checkout and optional --replay, --stage, --gi2, --durable, --partial, --cohort-preflight or --finalize. GI2, durable and finalize modes also need a detached UNI checkout.');
+  'Pass the detached Builder checkout and optional --replay, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -147,7 +147,8 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
       qualification = mode === '--replay'
         ? await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing })
         : await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt,
-          durably: mode === '--durable', resumePartial: mode === '--partial', cohort, finalize: mode === '--finalize' });
+          durably: mode === '--durable', resumePartial: mode === '--partial', cohort,
+          finalize: mode === '--finalize', startup: mode === '--startup' });
     }
     break;
   }
