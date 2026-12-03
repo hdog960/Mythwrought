@@ -5,7 +5,8 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
-import { WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR } from '../src/environment-ground.mjs';
+import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
+  WORLD_ASCENSION_WILDS_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -17,6 +18,12 @@ const fixture = '/prepare-test-profiles';
 const basinSeed = -743, historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
+const wilds = process.argv.includes('--wilds');
+const runestone = [-187, 7, -584], circleApproach = [-190, 7, -586];
+const historicV3Seed = 10301;
+const activeGenerator = wilds ? WORLD_ASCENSION_WILDS_GENERATOR : WORLD_ASCENSION_SANDS_GENERATOR;
+const historical = [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
+if (wilds) historical.push([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -38,7 +45,12 @@ await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
 const errors = [];
 let browser, page;
-let phase = 'profile preparation';
+let phase;
+function startPhase(name) {
+  phase = name;
+  console.error(name);
+}
+startPhase('profile preparation');
 
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -47,22 +59,21 @@ try {
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
-  await page.evaluate(async ({ scope, profiles, basinSeed, historicEdit }) => {
+  await page.evaluate(async ({ scope, profiles, basinSeed }) => {
     const { createMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
     const { SELECTED_SEED_KEY } = await import(scope + 'src/seeds.mjs');
     const storage = mountainV8Storage(localStorage);
-    for (const [seed, generator] of profiles) {
+    for (const [seed, generator, edit] of profiles) {
       const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
-      if (seed !== basinSeed && !world.set(...historicEdit)) throw Error('Could not record the v2 edit');
+      if (edit && !world.set(...edit)) throw Error('Could not record historical edit for ' + generator);
       const result = saveM2World(storage, world);
       if (!result.ok) throw Error(result.reason);
     }
     storage.setItem(SELECTED_SEED_KEY, String(basinSeed));
     setMountainV8Active(localStorage, true);
-  }, { scope, basinSeed, historicEdit, profiles: [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR],
-    [basinSeed, WORLD_ASCENSION_SANDS_GENERATOR]] });
+  }, { scope, basinSeed, profiles: [...historical, [basinSeed, activeGenerator]] });
 
   const saved = seed => {
     const key = V8_STORAGE_PREFIX + worldSlotKey(seed);
@@ -70,6 +81,11 @@ try {
   };
   const originalV2 = await saved(historicSeed);
   assert.ok(originalV2.every(Boolean));
+  const originalV3 = wilds ? await saved(historicV3Seed) : undefined;
+  if (wilds) assert.ok(originalV3.every(Boolean));
+  const selectSeed = seed => page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
+    seed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
+  });
   const settle = (seed, generator) => page.waitForFunction(({ seed, generator }) => {
     const profile = window.__mythwroughtTest?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
@@ -81,12 +97,12 @@ try {
     await settle(seed, generator);
   };
   const readCell = cell => page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell);
-  const aim = (target, field, expected) => {
-    return page.evaluate(({ approach, target }) => {
+  const aim = (target, field, expected, from = approach) => {
+    return page.evaluate(({ from, target }) => {
       const game = window.__mythwroughtTest;
-      game.teleportCave(...approach);
+      game.teleportCave(...from);
       game.aimAt(...target);
-    }, { approach, target }).then(() => page.waitForFunction(({ field, expected }) => {
+    }, { from, target }).then(() => page.waitForFunction(({ field, expected }) => {
       const { dataset } = document.querySelector('#scene');
       return Number(dataset.loadedChunks) === 25 && dataset[field] === expected &&
         window.__mythwroughtTest.m5ObservedPose().onGround;
@@ -98,10 +114,24 @@ try {
     if (!await advanced.getAttribute('open').then(value => value !== null)) await advanced.locator('summary').click();
     await page.locator('#save').click();
   };
+  const rendererBudget = async () => {
+    const renderer = await page.locator('#scene').evaluate(({ dataset }) => ({ owners: Number(dataset.loadedChunks),
+      upperGpuOwners: Number(dataset.upperGpuOwners), upperGpuBytes: Number(dataset.upperGpuBytes) }));
+    assert.ok(renderer.upperGpuOwners <= 8 && renderer.upperGpuBytes <= 7077888);
+    return renderer;
+  };
+  const historicalReplay = async (seed, generator, original) => {
+    startPhase('historical offline reopening of ' + generator);
+    await selectSeed(seed);
+    await reload(seed, generator);
+    assert.equal(await readCell(historicEdit.slice(0, 3)), historicEdit[3]);
+    assert.deepEqual(await saved(seed), original);
+  };
+  const digest = bytes => createHash('sha256').update(JSON.stringify(bytes)).digest('hex');
 
-  phase = 'v3 shell installation';
+  startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + '?production-ui=1', { waitUntil: 'domcontentloaded' });
-  await settle(basinSeed, WORLD_ASCENSION_SANDS_GENERATOR);
+  await settle(basinSeed, activeGenerator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json'), 'utf8'));
   const assets = Object.entries(manifest.assets).filter(([name]) =>
@@ -117,51 +147,82 @@ try {
         throw Error('Cached asset mismatch ' + name);
     }
   }, { assets, release: GAME_RELEASE });
+  console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  phase = 'offline Place and cold replay';
-  await reload(basinSeed, WORLD_ASCENSION_SANDS_GENERATOR);
-  assert.equal(await readCell(refill), 0);
-  assert.equal(await readCell(floor), 261);
-  const basinStart = performance.now();
-  await aim(floor, 'targetPlace', refill);
-  const basinReadyMs = Math.round(performance.now() - basinStart);
-  const renderer = await page.locator('#scene').evaluate(({ dataset }) => ({ owners: Number(dataset.loadedChunks),
-    upperGpuOwners: Number(dataset.upperGpuOwners), upperGpuBytes: Number(dataset.upperGpuBytes) }));
-  assert.ok(renderer.upperGpuOwners <= 8 && renderer.upperGpuBytes <= 7077888);
-  await page.locator('#place').tap();
-  assert.equal(await readCell(refill), 3);
-  await saveWithMenu();
-  const placed = await saved(basinSeed);
-  assert.deepEqual(JSON.parse(placed[0]).edits, [[...refill, 3]]);
-  await reload(basinSeed, WORLD_ASCENSION_SANDS_GENERATOR);
-  assert.equal(await readCell(refill), 3);
-  assert.deepEqual(await saved(basinSeed), placed);
+  if (wilds) {
+    startPhase('offline Runestone Circle Mine and cold replay');
+    const originalProfile = (await saved(basinSeed))[1];
+    const coldStart = performance.now();
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await readCell(runestone), ENVIRONMENT_GROUND.slate);
+    assert.equal(await readCell(refill), 0);
+    await aim(runestone, 'targetBlock', runestone, circleApproach);
+    const coldReadyMs = Math.round(performance.now() - coldStart);
+    const renderer = await rendererBudget();
+    await page.locator('#dig').tap();
+    assert.equal(await readCell(runestone), 0);
+    await saveWithMenu();
+    const mined = await saved(basinSeed);
+    assert.deepEqual(JSON.parse(mined[0]).edits, [[...runestone, 0]]);
+    assert.equal(mined[1], originalProfile);
+    startPhase('offline v4 save replay');
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await readCell(runestone), 0);
+    assert.deepEqual(await saved(basinSeed), mined);
 
-  phase = 'offline Mine and cold replay';
-  await aim(refill, 'targetBlock', refill);
-  await page.locator('#dig').tap();
-  assert.equal(await readCell(refill), 0);
-  await saveWithMenu();
-  const mined = await saved(basinSeed);
-  assert.deepEqual(JSON.parse(mined[0]).edits, []);
-  assert.equal(mined[1], placed[1]);
-  await reload(basinSeed, WORLD_ASCENSION_SANDS_GENERATOR);
-  assert.equal(await readCell(refill), 0);
-  assert.deepEqual(await saved(basinSeed), mined);
+    await historicalReplay(historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, originalV3);
+    await historicalReplay(historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, originalV2);
+    startPhase('return to the v4 save after opening historical profiles');
+    await selectSeed(basinSeed);
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await readCell(runestone), 0);
+    assert.deepEqual(await saved(basinSeed), mined);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      seed: basinSeed, generator: activeGenerator, landmark: 'Runestone Circle', approach: circleApproach,
+      naturalRunestone: [...runestone, ENVIRONMENT_GROUND.slate], minedEdit: [...runestone, 0], coldReadyMs,
+      renderer, offlineMineReplayed: true, dryBasinBaselinePreserved: true,
+      historicalSaves: [[historicSeed, originalV2], [historicV3Seed, originalV3]].map(([seed, original]) => ({
+        seed, edit: historicEdit, exactBytesPreserved: true, saveAndProfileDigest: digest(original),
+      })), exactV4BytesPreservedOnReturn: true }, null, 2));
+  } else {
+    startPhase('offline Place and cold replay');
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await readCell(refill), 0);
+    assert.equal(await readCell(floor), 261);
+    const basinStart = performance.now();
+    await aim(floor, 'targetPlace', refill);
+    const basinReadyMs = Math.round(performance.now() - basinStart);
+    const renderer = await rendererBudget();
+    await page.locator('#place').tap();
+    assert.equal(await readCell(refill), 3);
+    await saveWithMenu();
+    const placed = await saved(basinSeed);
+    assert.deepEqual(JSON.parse(placed[0]).edits, [[...refill, 3]]);
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await readCell(refill), 3);
+    assert.deepEqual(await saved(basinSeed), placed);
 
-  phase = 'historical v2 offline reopening';
-  await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
-    seed: historicSeed, key: V8_STORAGE_PREFIX + SELECTED_SEED_KEY,
-  });
-  await reload(historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
-  assert.equal(await readCell(historicEdit.slice(0, 3)), historicEdit[3]);
-  assert.deepEqual(await saved(historicSeed), originalV2);
-  assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-    basinSeed, approach, refill, basinReadyMs, renderer, offlinePlaceAndMineReplay: true,
-    historicSeed, historicEdit, historicalV2BytesPreserved: true,
-    historicSaveAndProfileDigest: createHash('sha256').update(JSON.stringify(originalV2)).digest('hex') }, null, 2));
+    startPhase('offline Mine and cold replay');
+    await aim(refill, 'targetBlock', refill);
+    await page.locator('#dig').tap();
+    assert.equal(await readCell(refill), 0);
+    await saveWithMenu();
+    const mined = await saved(basinSeed);
+    assert.deepEqual(JSON.parse(mined[0]).edits, []);
+    assert.equal(mined[1], placed[1]);
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await readCell(refill), 0);
+    assert.deepEqual(await saved(basinSeed), mined);
+
+    await historicalReplay(historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, originalV2);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      basinSeed, approach, refill, basinReadyMs, renderer, offlinePlaceAndMineReplay: true,
+      historicSeed, historicEdit, historicalV2BytesPreserved: true,
+      historicSaveAndProfileDigest: digest(originalV2) }, null, 2));
+  }
 } catch (error) {
   const state = await page?.evaluate(() => ({ notice: document.querySelector('#notice')?.textContent,
     pose: window.__mythwroughtTest?.m5ObservedPose(), profile: window.__mythwroughtTest?.fourBiomeProfile(),
