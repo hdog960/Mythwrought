@@ -1,0 +1,431 @@
+{
+  "scope": "Native collision and save replay for six hospitality buildings on generated terrain, with source bearing and door checks.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "rows": [
+    {
+      "canonicalId": "r1:inn:enchanted-forest:small:005",
+      "version": "6e44cebb0a4d36b71cc53f133d5ad61e91fd12f1a5e844ea1b7afa76d8f586b1",
+      "cells": 4295,
+      "rooms": 6,
+      "roofContacts": 785,
+      "maxBearingDistance": 4,
+      "supportedLintels": 19,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        72,
+        10,
+        -395
+      ],
+      "turns": 1,
+      "contactColumns": 785,
+      "entrance": {
+        "at": [
+          98,
+          11,
+          -384
+        ],
+        "facing": "east",
+        "road": true
+      },
+      "foundationFillVoxels": 841,
+      "roadApproach": [
+        [
+          100,
+          10,
+          -384
+        ],
+        [
+          101,
+          10,
+          -384
+        ],
+        [
+          102,
+          10,
+          -384
+        ],
+        [
+          103,
+          10,
+          -384
+        ],
+        [
+          104,
+          10,
+          -384
+        ]
+      ],
+      "replay": {
+        "version": "6e44cebb0a4d36b71cc53f133d5ad61e91fd12f1a5e844ea1b7afa76d8f586b1",
+        "baseVoxelsWithFill": 5109,
+        "pack2Cells": 25,
+        "pack4Cells": 15,
+        "pack5Instances": 3,
+        "preservedDoorPairs": 8,
+        "openWalkPositionsChecked": 466,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 466,
+        "interpolatedRouteEdgesTested": 465,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 78797,
+        "snapshotSha256": "f6baf4a37777c76e8088ae7e0ea4b836f8151f80a425d461a96780cbea253ffd"
+      }
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:002",
+      "version": "6dfcb66343b248ae12408dd2af80d329aa80671d61b5556c07dda55a0291effc",
+      "cells": 5173,
+      "rooms": 8,
+      "roofContacts": 941,
+      "maxBearingDistance": 5,
+      "supportedLintels": 22,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        -553,
+        17,
+        120
+      ],
+      "turns": 2,
+      "contactColumns": 941,
+      "entrance": {
+        "at": [
+          -531,
+          18,
+          150
+        ],
+        "facing": "south",
+        "road": true
+      },
+      "foundationFillVoxels": 1248,
+      "roadApproach": [
+        [
+          -531,
+          17,
+          152
+        ],
+        [
+          -531,
+          17,
+          153
+        ],
+        [
+          -531,
+          16,
+          154
+        ],
+        [
+          -531,
+          16,
+          155
+        ],
+        [
+          -531,
+          16,
+          156
+        ]
+      ],
+      "replay": {
+        "version": "6dfcb66343b248ae12408dd2af80d329aa80671d61b5556c07dda55a0291effc",
+        "baseVoxelsWithFill": 6391,
+        "pack2Cells": 29,
+        "pack4Cells": 17,
+        "pack5Instances": 4,
+        "preservedDoorPairs": 10,
+        "openWalkPositionsChecked": 597,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 597,
+        "interpolatedRouteEdgesTested": 596,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 105785,
+        "snapshotSha256": "551445c9b811609fe574845b34adde120d9bc48bd4c3b104d89b86525b3c8e89"
+      }
+    },
+    {
+      "canonicalId": "r1:inn:snow:medium:005",
+      "version": "60ef35e33cf331d215c8ee2c5861456495274f5b55f17ef89ac67535e91e0c20",
+      "cells": 5681,
+      "rooms": 8,
+      "roofContacts": 973,
+      "maxBearingDistance": 4,
+      "supportedLintels": 22,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        -74,
+        10,
+        506
+      ],
+      "turns": 0,
+      "contactColumns": 973,
+      "entrance": {
+        "at": [
+          -56,
+          11,
+          507
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 803,
+      "roadApproach": [
+        [
+          -56,
+          10,
+          505
+        ],
+        [
+          -56,
+          10,
+          504
+        ],
+        [
+          -56,
+          10,
+          503
+        ],
+        [
+          -56,
+          10,
+          502
+        ],
+        [
+          -56,
+          10,
+          501
+        ]
+      ],
+      "replay": {
+        "version": "60ef35e33cf331d215c8ee2c5861456495274f5b55f17ef89ac67535e91e0c20",
+        "baseVoxelsWithFill": 6453,
+        "pack2Cells": 27,
+        "pack4Cells": 18,
+        "pack5Instances": 4,
+        "preservedDoorPairs": 9,
+        "openWalkPositionsChecked": 619,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 619,
+        "interpolatedRouteEdgesTested": 618,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 99399,
+        "snapshotSha256": "6884b2cbf013e7a00b2c04334e19cdcaba883260fcf792e8bcab79875f8eea87"
+      }
+    },
+    {
+      "canonicalId": "r1:inn:temperate:medium:004",
+      "version": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+      "cells": 5116,
+      "rooms": 8,
+      "roofContacts": 909,
+      "maxBearingDistance": 5,
+      "supportedLintels": 22,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        95,
+        11,
+        36
+      ],
+      "turns": 0,
+      "contactColumns": 944,
+      "entrance": {
+        "at": [
+          109,
+          12,
+          37
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 1667,
+      "roadApproach": [
+        [
+          109,
+          11,
+          35
+        ],
+        [
+          109,
+          11,
+          34
+        ],
+        [
+          109,
+          11,
+          33
+        ],
+        [
+          109,
+          11,
+          32
+        ],
+        [
+          109,
+          11,
+          31
+        ]
+      ],
+      "replay": {
+        "version": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+        "baseVoxelsWithFill": 6754,
+        "pack2Cells": 31,
+        "pack4Cells": 16,
+        "pack5Instances": 4,
+        "preservedDoorPairs": 11,
+        "openWalkPositionsChecked": 604,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 604,
+        "interpolatedRouteEdgesTested": 603,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 96509,
+        "snapshotSha256": "38bc094a27d82d4d05fad0eab49a4b30d3c3f8825cc053a6daab2357a7984cb4"
+      }
+    },
+    {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "version": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "cells": 4234,
+      "rooms": 7,
+      "roofContacts": 840,
+      "maxBearingDistance": 4,
+      "supportedLintels": 21,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        731,
+        11,
+        7
+      ],
+      "turns": 0,
+      "contactColumns": 882,
+      "entrance": {
+        "at": [
+          744,
+          12,
+          8
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 1687,
+      "roadApproach": [
+        [
+          744,
+          11,
+          6
+        ],
+        [
+          744,
+          10,
+          5
+        ],
+        [
+          744,
+          10,
+          4
+        ],
+        [
+          744,
+          11,
+          3
+        ],
+        [
+          744,
+          11,
+          2
+        ]
+      ],
+      "replay": {
+        "version": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+        "baseVoxelsWithFill": 5890,
+        "pack2Cells": 27,
+        "pack4Cells": 21,
+        "pack5Instances": 1,
+        "preservedDoorPairs": 9,
+        "openWalkPositionsChecked": 581,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 581,
+        "interpolatedRouteEdgesTested": 580,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 84666,
+        "snapshotSha256": "41a9a600347605f0c1863fd35a69d276074a50dfc14282dd4514621c88c57e66"
+      }
+    },
+    {
+      "canonicalId": "r1:tavern:temperate:large:002",
+      "version": "1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec",
+      "cells": 6517,
+      "rooms": 8,
+      "roofContacts": 1108,
+      "maxBearingDistance": 4,
+      "supportedLintels": 24,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        95,
+        11,
+        36
+      ],
+      "turns": 0,
+      "contactColumns": 1162,
+      "entrance": {
+        "at": [
+          111,
+          12,
+          37
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 2364,
+      "roadApproach": [
+        [
+          111,
+          11,
+          35
+        ],
+        [
+          111,
+          11,
+          34
+        ],
+        [
+          111,
+          11,
+          33
+        ],
+        [
+          111,
+          11,
+          32
+        ],
+        [
+          111,
+          11,
+          31
+        ]
+      ],
+      "replay": {
+        "version": "1ce92aa74b25166298a5900aae3703dc86c8e6c7aee237a714e5e084d1128eec",
+        "baseVoxelsWithFill": 8847,
+        "pack2Cells": 31,
+        "pack4Cells": 23,
+        "pack5Instances": 2,
+        "preservedDoorPairs": 11,
+        "openWalkPositionsChecked": 787,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 787,
+        "interpolatedRouteEdgesTested": 786,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 125853,
+        "snapshotSha256": "c2644ca0126f3eed69265b0207ba8691a7e3c20733e35e98d43cbd9206f7506b"
+      }
+    }
+  ]
+}

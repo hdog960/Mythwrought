@@ -6,6 +6,7 @@ import { buildBrumewickSnowHouseDoorOverlay, buildSiltarchLanternInnDoorOverlay 
 import { buildRegionalSmallHouseOverlays } from '../../src/building-pool/unified/regional-small-houses.mjs';
 import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/regional-courts-and-halls.mjs';
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
+import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -35,8 +36,16 @@ const hospitalitySites = {
   snow: { origin: [-158, 11, 626], turns: 0 },
   temperate: { origin: [95, 11, 36], turns: 0 },
 };
+const innTavernSites = {
+  'r1:inn:enchanted-forest:small:005': { origin: [72, 10, -395], turns: 1 },
+  'r1:inn:mountain:medium:002': { origin: [-553, 17, 120], turns: 2 },
+  'r1:inn:snow:medium:005': { origin: [-74, 10, 506], turns: 0 },
+  'r1:inn:temperate:medium:004': { origin: [95, 11, 36], turns: 0 },
+  'r1:tavern:desert:medium:001': { origin: [731, 11, 7], turns: 0 },
+  'r1:tavern:temperate:large:002': { origin: [95, 11, 36], turns: 0 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
-  overlay, ...sites[overlay.original.biome], graded: false,
+  overlay, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]), graded: false,
 }));
 const batches = {
   'housing-hospitality-originals': {
@@ -58,8 +67,13 @@ const batches = {
     scope: 'Bearing, natural terrain placement and saved native collision replay for two inns and three houses.',
     fixtures: () => naturalFixtures(buildHospitalityCourtyardOverlays(), hospitalitySites),
   },
+  'inns-and-taverns': {
+    scope: 'Native collision and save replay for six hospitality buildings on generated terrain, with source bearing and door checks.',
+    fixtures: () => naturalFixtures(buildInnTavernOverlays(), innTavernSites),
+  },
 };
-const batch = process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
+const batch = process.argv.includes('--inns-and-taverns') ? 'inns-and-taverns'
+  : process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
   : process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
   : process.argv.includes('--regional-houses') ? 'regional-small-houses' : 'housing-hospitality-originals';
 const { scope, fixtures } = batches[batch];

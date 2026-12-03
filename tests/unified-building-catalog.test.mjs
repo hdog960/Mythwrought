@@ -127,7 +127,7 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   const repair = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === id);
   assert.equal(hearthSources.rows.length, 351);
   assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 371);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 377);
   assert.equal(catalog.get(id).disposition, 'provisional');
   assert.equal(sha256(JSON.stringify(await loadInheritedBuilding(source))), source.version);
   assert.equal(repair.predecessor.version, source.version);
@@ -142,13 +142,14 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   assert.equal(await catalog.loadBlueprint(id, { settlement: 'village' }), null);
 });
 
-test('the regional houses and inns use their native and visual evidence versions', async () => {
+test('the regional houses, inns and taverns use their native and visual evidence versions', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const candidates = await readJson('qualification/fixture-placement-candidates.json');
   const expectedComparisons = {
     brookmere: 360, fernweft: 360, marrowdune: 360, shalewind: 360,
     boughcross: 365, emberwell: 365, granitefold: 365, reedfold: 365, rimesill: 365,
     alderlamps: 370, brassfan: 370, ivorybirch: 370, slatehook: 370, willowspan: 370,
+    hawthorn: 376, quarrystone: 376, meltglass: 376, spinnerbrook: 376, saffroncup: 376, clovercask: 376,
   };
   for (const [name, count] of Object.entries(expectedComparisons)) {
     const { rows: [row] } = await readJson(`authored-${name}.json`);

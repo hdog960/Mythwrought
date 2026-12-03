@@ -13,6 +13,7 @@ const reports = [
   { file: 'regional-small-houses-native', contract: createHearthFixtureContract },
   { file: 'regional-courts-and-halls-native', contract: createHearthFixtureContract },
   { file: 'hospitality-courtyards-native', contract: createHearthFixtureContract },
+  { file: 'inns-and-taverns-native', contract: createHearthFixtureContract },
   { file: 'natural-desert-originals', contract: createHearthFixtureContract },
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
   { file: 'ridge-and-water-services-native', contract: createHearthFixtureContract },
