@@ -466,6 +466,23 @@ test('six large temple courts keep their exact altar and foundation requirements
   }
 });
 
+test('all eligible trade and culture slots resolve after the final temples are bound', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const entries = catalog.query().filter(row => row.allocation === 'roadmap-2b');
+  assert.equal(entries.length, 420);
+  assert.equal(entries.filter(row => row.disposition === 'reserved').length, 11);
+  assert.ok(entries.filter(row => row.disposition !== 'reserved').every(row => row.sourceVersion));
+  const { rows: fixtures } = await readJson('qualification/large-temple-halls-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 6);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.ok(blueprint.rooms.some(room => room.uses.includes('altar')));
+    assert.ok(placements.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');
