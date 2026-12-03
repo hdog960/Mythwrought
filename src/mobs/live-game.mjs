@@ -25,8 +25,14 @@ const TERRAIN_BIOMES=Object.freeze({
   forest:'forest',meadow:'meadow',cave:'cave'
 });
 const modelIds=new Set(speciesRegistry.map(x=>x.id));
+const starterHostiles=new Set(['goblin','zombie','skeleton','giant-spider']);
+const nativeStarterReaders=new WeakMap();
 if(modelIds.size!==LIVE_MOB_COUNT || speciesRegistry.some(s=>s.implementation!=='preview'))
   throw Error('All 40 creature definitions must be gameplay implemented');
+
+export function readNativeStarterBirth(session,id){
+  return nativeStarterReaders.get(session)?.(id)??null;
+}
 
 export function mobSaveKey(seed,worldKind='normal'){
   if(!Number.isSafeInteger(seed)||seed!==(seed|0))
@@ -50,7 +56,7 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision,canonicalRoster
+  sourceRevision,canonicalRoster,trackNaturalStarter=false
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -62,6 +68,8 @@ export function createLiveMobSession({
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
   const projection=canonicalRoster!==undefined;
+  const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
+  let nativeStarterBirth;
   let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=100,lastStored=null,elapsed=0;
   // Original M7 ground IDs 400–410 are physical full cubes, but the generic
   // source mob shape reader treats them as unknown. The current owner approves
@@ -181,7 +189,16 @@ export function createLiveMobSession({
     elapsed+=dt;
     damageCooldown=Math.max(0,damageCooldown-dt);
     companions.advance(dt);animals.advance(dt);
-    ecology.advance(dt,player.position,regions);
+    const observer=player.position;
+    const revision=trackBirth?query.revision():null;
+    const {spawned}=ecology.advance(dt,observer,regions);
+    if(trackBirth&&!nativeStarterBirth&&spawned&&revision===query.revision()&&canAct()){
+      const birth=engine.get(spawned);
+      if(birth?.homeChunk&&starterHostiles.has(birth.species.id)){
+        nativeStarterBirth=Object.freeze({id:birth.id,species:birth.species.id,origin:Object.freeze([...birth.origin]),
+          homeChunk:birth.homeChunk,observer:Object.freeze([...observer]),worldRevision:revision});
+      }
+    }
     const peers=engine.all();
     const threat=peers.find(m=>m.species.classification==='hostile'&&
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
@@ -411,7 +428,14 @@ export function createLiveMobSession({
     engine.dispose();
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
-  return {advance,drawEntities,attack,interact,spawnCreative,save,dispose,status,revive,
+  const session={advance,drawEntities,attack,interact,spawnCreative,save,dispose,status,revive,
     toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
     get query(){return query;}, get engine(){return rosterView;}};
+  if(trackBirth)nativeStarterReaders.set(session,id=>{
+    if(nativeStarterBirth?.id!==id||!canAct()||query.revision()!==nativeStarterBirth.worldRevision)return null;
+    const actor=engine.get(id);
+    return actor&&['idle','active'].includes(actor.state)&&!actor.important&&!actor.juvenile?
+      nativeStarterBirth:null;
+  });
+  return session;
 }

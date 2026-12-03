@@ -126,6 +126,8 @@ The focused `tests/civ-placement-startup-browser.mjs` fixture also exercises ori
 
 Run `tests/civ-closed-game-browser.mjs --canonical-roster` with the same disposable durable fixture. The loopback game restores the committed UNI roster before starting its native creature renderer. Chromium rendered the same Glownewt at the same position after closing and reopening the game, even with a deliberately invalid private legacy primary. The game leaves that primary, its backup, the ordinary creature slot and the physical settlement unchanged. The projection is read-only until authenticated canonical gameplay writes are available. [Closed game projection evidence](../developer-checkpoints/evidence/2026-12-03/uni-private-roster-game.json)
 
+Use `--natural-starter` with the same durable fixture to exercise the original ecology on seed 180’s generated deep terrain. Five native ticks produced the eligible Goblin at `[103.5, -61, 98.5]` in section `-4`. The original retirement and roster owner commit its observed birth with the exact roster and Civilization receipt. A manually spawned Goblin with the same home chunk and a real birth whose terrain was edited and reverted both failed verification. The real game drew the committed Goblin again after a cold reopen. This supplies a durable creature origin for the next UNI attack integration. [Native birth evidence](../developer-checkpoints/evidence/2026-12-03/uni-native-starter-birth.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh

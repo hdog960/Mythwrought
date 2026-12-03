@@ -1,6 +1,7 @@
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
+import { readNativeStarterBirth } from '../mobs/live-game.mjs';
 
 const actorId = 'civ-builder';
 const adoptionSource = 'mob:adopt-legacy-roster';
@@ -22,6 +23,13 @@ function rosterField(raw) {
   return Object.hasOwn(state, 'roster') ? raw : JSON.stringify({ ...state, roster: null });
 }
 
+function verifyStarterInRoster(birth, payload) {
+  const actor = payload.engine.entities.find(entry => entry.id === birth.id);
+  return actor?.species === birth.species && actor.homeChunk === birth.homeChunk &&
+    JSON.stringify(actor.origin) === JSON.stringify(birth.origin) && !actor.important && !actor.juvenile &&
+    ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
+}
+
 export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent }) {
   if (!isCurrent()) return fail('write-authority');
   const owner = await openGameplayTransactions({ indexedDB, scope,
@@ -39,9 +47,11 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     if (roster == null && !adoption) return { ok: true };
     try {
       const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
+      const payload = JSON.parse(source.payload);
       if (adoption.request.source === adoptionSource && adoption.request.evidence === source.checksum &&
           adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
-          outcome.checksum === source.checksum && outcome.seed === seed && JSON.parse(source.payload).engine.seed === seed)
+          outcome.checksum === source.checksum && outcome.seed === seed && payload.engine.seed === seed &&
+          (!Object.hasOwn(outcome, 'starterBirth') || verifyStarterInRoster(outcome.starterBirth, payload)))
         return { ok: true, roster };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
@@ -52,14 +62,22 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
 
 // The caller already holds the private host lease and owns the only legacy
 // session. This adapter adopts a roster into that world's existing UNI aggregate.
-export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, session, storage, isCurrent } = {}) {
+export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, session, storage, isCurrent, starterBirthId } = {}) {
   if (typeof isCurrent !== 'function' || isCurrent() !== true) return fail('write-authority');
+  const birth = starterBirthId === undefined ? null : readNativeStarterBirth(session, starterBirthId);
+  if (starterBirthId !== undefined && birth === null) return fail('starter-birth-unverified');
   let owner, retired, tx;
   try {
     tx = await openGameplayTransactions({ indexedDB, scope,
       readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
       canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState,
-      plan: (request, raw) => owner?.migrationPlan(request, rosterField(raw)) ?? null,
+      plan: (request, raw) => {
+        const proposed = owner?.migrationPlan(request, rosterField(raw)) ?? null;
+        if (!proposed || !birth) return proposed;
+        const { roster } = JSON.parse(proposed.state);
+        if (!verifyStarterInRoster(birth, JSON.parse(JSON.parse(roster).payload))) return null;
+        return { ...proposed, outcome: JSON.stringify({ ...JSON.parse(proposed.outcome), starterBirth: birth }) };
+      },
       commitGuard: (before, after, request) => {
         if (!owner || request?.source !== adoptionSource) return false;
         const previous = JSON.parse(before);
@@ -77,6 +95,8 @@ export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, sessi
       return fail('placement-receipt');
 
     const worldQuery = session.query, revision = worldQuery.revision();
+    if (birth && (birth.worldRevision !== revision || readNativeStarterBirth(session, birth.id) !== birth))
+      return fail('starter-birth-stale');
     const currentWorld = () => isCurrent() === true && worldQuery.revision() === revision;
     retired = retireOriginalMobWriter({ session, storage, scope, seed,
       authorizeFlush: currentWorld, verifyOtherWriters: currentWorld });

@@ -10,7 +10,8 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
-const canonical = process.argv.includes('--canonical-roster');
+const natural = process.argv.includes('--natural-starter');
+const canonical = natural || process.argv.includes('--canonical-roster');
 assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = mountainV8Storage(localStorage);
 const seed = Number(source.getItem(SELECTED_SEED_KEY));
@@ -114,7 +115,7 @@ try {
         });
         if (!result.ok) throw Error('Receipt commit refused: ' + JSON.stringify(result));
       },
-      async adoptRoster() {
+      async adoptRoster(natural) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey } = await load('mobs/live-game.mjs');
         const { createMobSourceRevision } = await load('mobs/source-edit-epoch.mjs');
@@ -135,21 +136,47 @@ try {
         }, async (result, saves) => {
           const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
           const { x, feet, z } = findSafeSpawn(world, 0, 3);
-          const point = [x, feet, z];
-          const session = createLiveMobSession({ world, seed, storage: worldStorage, resident: () => true,
-            biomeAt: () => 'plains', caveAt: () => ({ underground: false }), skyAt: () => ({ light: .8, dayPhase: 'day' }),
-            playerAt: () => point, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent });
+          const point = natural ? [103.5, -61, 98.5] : [x, feet, z];
+          const observer = natural ? [96.5, -65, 104.5] : point;
+          const makeSession = () => createLiveMobSession({ world, seed, storage: worldStorage,
+            resident: (cx, cz, section) => !natural || (section === -4 && Math.abs(cx - 6) <= 1 && Math.abs(cz - 6) <= 1),
+            biomeAt: () => natural ? 'cave' : 'plains', caveAt: () => ({ underground: natural }),
+            skyAt: () => natural ? { light: .29, dayPhase: 'night' } : { light: .8, dayPhase: 'day' },
+            playerAt: () => observer, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent,
+            spawnOnFirstVisit: natural, trackNaturalStarter: natural });
+          const adopt = (session, starterBirthId) => adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
+            session, storage: worldStorage, isCurrent: saves.isCurrent, starterBirthId });
+          const letEcologySpawn = session => {
+            for (let tick = 0; tick < 5; tick++) session.advance(.1, [{ cx: 6, cz: 6, section: -4, feet: observer[1] }]);
+            return session.engine.all().find(actor => actor.species.id === 'goblin' && actor.homeChunk === '6,6,-4');
+          };
+          if (natural) {
+            const trial = makeSession();
+            try {
+              const manual = trial.engine.spawn('goblin', point, { homeChunk: '6,6,-4' });
+              if (!manual || (await adopt(trial, manual)).state !== 'starter-birth-unverified')
+                throw Error('Direct engine spawn passed natural birth verification');
+              trial.engine.transition(manual, 'removed');
+              const observed = letEcologySpawn(trial);
+              if (!observed) throw Error('Expected ecology birth for revision check');
+              const cell = [440, 256, 441], previous = world.get(...cell);
+              if (!world.set(...cell, previous === 3 ? 0 : 3) || !world.set(...cell, previous))
+                throw Error('Could not change and revert the physical source');
+              if ((await adopt(trial, observed.id)).state !== 'starter-birth-unverified')
+                throw Error('Stale natural birth passed revision verification');
+            } finally { trial.dispose(); }
+          }
+          const session = makeSession();
           try {
             if (!session.save()) throw Error('Could not save original creature roster');
-            const id = session.engine.spawn('glownewt', point);
+            const id = natural ? letEcologySpawn(session)?.id : session.engine.spawn('glownewt', point);
             if (!id) throw Error('Original creature did not spawn');
-            const adoption = await adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
-              session, storage: worldStorage, isCurrent: saves.isCurrent });
+            const adoption = await adopt(session, natural ? id : undefined);
             if (!adoption.ok) throw Error('Roster adoption refused: ' + JSON.stringify(adoption));
             if (session.save() || session.engine.spawn('glownewt', point) !== null) throw Error('Legacy writer was still active');
             worldStorage.setItem(key, 'retired legacy primary sentinel');
             localStorage.setItem(key, 'ordinary creature primary sentinel');
-            return { id, point, revision: adoption.revision };
+            return { id, point, revision: adoption.revision, starterBirth: JSON.parse(adoption.receipt.outcome).starterBirth };
           } finally { session.dispose(); }
         });
       },
@@ -175,7 +202,7 @@ try {
   const repaired = await state();
   assert.ok(repaired.witness && repaired.physicalRecovered);
   await setup.evaluate(() => window.fixture.commit());
-  const adoption = canonical ? await setup.evaluate(() => window.fixture.adoptRoster()) : null;
+  const adoption = canonical ? await setup.evaluate(natural => window.fixture.adoptRoster(natural), natural) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
@@ -188,7 +215,10 @@ try {
     assert.equal(before.ordinary, 'ordinary creature primary sentinel');
     assert.ok(before.backup);
     assert.equal(adoption.revision, 2);
+    if (natural) assert.deepEqual(adoption.starterBirth, { id: adoption.id, species: 'goblin', origin: adoption.point,
+      homeChunk: '6,6,-4', observer: [96.5, -65, 104.5], worldRevision: 0 });
     async function expectProjected(page) {
+      if (natural) await page.evaluate(() => window.__mythwroughtTest.teleportCave(104, -61, 98));
       await page.waitForFunction(id => window.__mythwroughtTest.mobRoster().some(actor => actor.id === id), adoption.id);
       const actor = await page.evaluate(({ id, point }) => {
         const game = window.__mythwroughtTest;
@@ -198,7 +228,7 @@ try {
       assert.equal(actor.status.projection, 'uni-committed');
       assert.equal(actor.status.readonly, true);
       assert.equal(actor.status.damaged, false);
-      assert.deepEqual(actor.actor, { id: adoption.id, species: 'glownewt', position: adoption.point, state: 'idle' });
+      assert.deepEqual(actor.actor, { id: adoption.id, species: natural ? 'goblin' : 'glownewt', position: adoption.point, state: 'idle' });
       await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.mobDrawCalls) > 0);
       return actor.actor;
     }
@@ -213,6 +243,7 @@ try {
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
       nativeDrawOnColdReopen: true, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
+      ...(natural ? { starterBirth: adoption.starterBirth, manualSpawnRefused: true, staleSourceRevoked: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {
 
