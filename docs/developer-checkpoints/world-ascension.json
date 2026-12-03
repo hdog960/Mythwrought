@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ce1945e8fd03e40094e59873eeebc84c0ba2047b",
+  "head": "c34cd4b5aa36606ea597c7a6b843b3e988b7f0f2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW04 / UNI: strict browser recovery around real starter attacks",
+  "phase": "CIV4 / first physical road between the exact Micasill and Saltbough houses",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The actual Mine control and strict IndexedDB owner survived two injected native write failures. The failed hit kept 31 health and its reservation; the next game cold-start cancelled it. A failed clear preserved the already committed 23 health; the next startup cleared it without a second debit. A new Mine reached 15 at revision 10. Both original receipts retained their exact digest and the physical terrain and legacy MOB saves stayed exact.",
-  "blocker": "The witnessed combat is a private seed-180 game. Valid production survival, inventory, device and release authority require their own original gates.",
-  "remaining": "CIV road and complete village criteria, production catalog approval, World Ascension and inherited release gates. UNI canonical health, inventory, loot and ecology authority remain open. Preserve the installed v21 combat runtime evidence.",
-  "next": "Advance CIV4 with the first physical infrastructure between the existing Micasill and Saltbough witnesses. Reuse their verified 68-position native connection, the Pack 2 original path or paving cell, and current save ownership. Keep both building plots and their entrance cells unchanged. Inspect support, bends, native movement in both directions and exact persistence in a disposable signed v2 store. Keep placement provisional until original Builder catalog admission.",
+  "done": "The signed seed-180 v2 desert route admits 66 original Pack 2 limestone walking cobbles between its natural approach endpoints. Real terrain and Pack 2 owners save and reopen all 66 cells. The native controller reaches all 68 positions in both directions. Both natural approach thresholds and all original construction outside the route remain exact. A reserved cell and an intervening edit followed by rollback fail preflight.",
+  "blocker": "The original Micasill and Saltbough source contracts remain provisional. The two-house fixture proves physical compatibility under the original owners; production catalog admission and device/release authorization remain separate requirements.",
+  "remaining": "Bind road placement to the live settlement's authenticated physical commit. More village structures and entrances, road networks, city walls, all 3,030 Builder admissions, and production CIV remain open. Continue UNI, World Ascension and the original Alpha release gates.",
+  "next": "Bind the approved-in-fixture 66-cell road plan to the same scoped CIV placement and recovery owner by authenticating the exact road-only terrain and Pack 2 delta. Reuse the two pre-existing building contracts, preserve the old v1 settlement witness and receipt, and check that a changed road or intervening terrain write refuses. Then mount the preserved paved fixture in the closed game and exercise actual movement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --starter-attack-recovery. Reuse the established seed-180 durable fixture.",
-    "node --check tests/civ-closed-game-browser.mjs and git diff --check. This checkpoint changes the test and evidence only; it reuses sequence 52's native and cache test results."
+    "node tools/civilization/audit-village-cohort.mjs BUILDER_CHECKOUT --road against adcdef7351e4c18a0129c50624cad4f7889e828b. The exact road plan digest is 4968249c5c48a37b1f93f92ac889a7582286a4dd87d4870d5d7693d4797c2061.",
+    "Native movement reached all 68 route positions forward (1152 frames) and reverse (1171 frames). Schema-1 saved 8653 edits, 109 Pack 2 cells, 27 manual 1/4 cells and four Pack 5 instances. git diff --check passed."
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md and docs/developer-checkpoints/evidence/2026-12-03/uni-native-starter-combat-recovery.json"
+    "src/civilization/village-road.mjs and tools/civilization/audit-village-cohort.mjs",
+    "tools/civilization/village-plot-replay.mjs and docs/civilization/VILLAGE_PAVED_CONNECTION_EVIDENCE.json"
   ],
   "recovery": [
-    "Exact pinned combat implementation and its no-fault gameplay result are established at sequence 52.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md and confirm remote state. Use normal release to personal after Business stops. Creator-authorized recovery must name the exact remote HEAD if the Business session is unavailable."
+    "Original two-house and native entrance evidence remains in VILLAGE_COHORT_EVIDENCE.json and VILLAGE_COHORT_REPLAY_EVIDENCE.json. The sequence 53 browser attack recovery remains valid.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md and confirm exact remote state, then release to personal when Business ends. Unexpected recovery must use explicit creator authorization for the exact HEAD."
   ]
 }
