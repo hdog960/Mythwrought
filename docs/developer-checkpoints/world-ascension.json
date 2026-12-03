@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cbed6e3cca1c0bd02e195d20daf369593d9b2831",
+  "head": "e8c9bd4f2d94cda83673fafae240106835c23065",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Shattered Peaks v2 mounts on the receiving branch. CIV0 complete, CIV1–CIV3 underway.",
+  "phase": "Alpha development continuity. Aetherwilds main-world gateway approaches witnessed. Shattered Peaks v2 native mount and CIV preflight published.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Mounted the optimized Shattered Peaks source into World Ascension v2 through the current terrain, profiles and height streamer. Seed 180 kept historical v1 crest air and v1 edit replay. V2 has native crest collision and raycast, exact pinned ground and summit mesh hashes, 25/8 owner limits, and schema-1 replay for a mined crest. Mirrorfrost ice and Pack 2 water, the starting Underworld chamber and the existing Veilreach source retained the sampled behavior. The development shell lists all seven new modules and checks 417 assets. Regular New World still selects v1. CIV remains 4%, 1/18 phases, 0/16 gates and zero production admissions.",
-  "blocker": "The v2 profile has native qualification. Its regular New World selection and installed browser and target-device evidence are open. Creator release approval remains pending. CIV cross-owner recovery and GI2 admission remain open. Aetherwilds canonical material, terrain connector, safe route and gameplay authority are still required.",
-  "remaining": "Qualify the receiving Peaks profile in actual Chromium across v1 reopen, v2 import and mining replay, then advance ordinary New World selection. Address cold terrain approach, distant views, target iPhone and release acceptance. Continue CIV physical save recovery, catalog and remaining phases, all regional mounts, original UNI/Aetherwilds ownership and Veilreach gates.",
-  "next": "Use a targeted real Chromium run to open and replay the receiving v2 profile alongside v1 and exercise the seven-module offline package. Qualify the mountain approach before switching normal New World to v2. Continue Aetherwilds natural gateway and CIV recovery independently where browser or target device evidence is pending.",
+  "done": "The exact Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb selected the seed-180 gateway site [141,-31,128]. In both receiving World Ascension v1 and v2, the native controller walked ten positions from the current hub to each proposed entrance coordinate at the existing chamber floor and back. The 353-cell blueprint has 49 occupied placements, all unprotected stone inside the inherited network. The original Underworld face calculator predicts 78 added faces across four depth owners, maximum 39 per owner, for clearing those cells alone. Both exact threshold poses are ungrounded and nine points along each existing approach intersect the future blueprint. Surveys preserved all save bytes and owner refusal.",
+  "blocker": "The observed approaches use the existing chamber floor. The gateway threshold stands a cell higher, with proposed structure conflict along the current path. Four symbolic materials still require canonical admission. The active production gateway and writer need separate qualification. Regular New World v2 selection and target device checks remain open.",
+  "remaining": "Prove a bounded supported gateway connector, preservation of the existing cave route, complete shaped gateway budget, symbolic material admission and canonical actors, storage and gameplay. Continue the 72 authored Aetherwilds rooms, original UNI workstreams, World Ascension remaining mounts and CIV phases. Physical iPhone and creator release gates still apply. CIV remains 4% with zero production admissions.",
+  "next": "Publish the targeted Peaks v2 installed Chromium witness after verifying the full offline inventory and both saves. Then qualify v2 through regular New World. For the gateway, compare alternative supported approach paths outside the blueprint footprint and use the original material and terrain owners for any actual placement proof.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node v24.22.3: node --test tests/world-ascension-runtime.test.mjs tests/shared-world-height-h1-h2.test.mjs passed 15/15, including exact receiving and pinned Peaks ground and summit hashes, 25/8 streaming, schema-1 crest edits, v1 save isolation and retained sampled regional owners.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16. node scripts/ci/build-stage-cache-manifest.mjs --check verified 417 source assets and the new development shell ID. No prior browser or device receipt was relabeled.",
-    "The six inherited Peaks kernels and mount match experiment tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0. Existing environment height, writer and release rules #492, #498, #501 and #509 apply."
+    "Node v24.22.3: node dev-recovery/probe-aetherwilds-gateway-witness.mjs <clean-detached-aetherwilds-checkout> reproduced aetherwilds-gateway-witness.json byte-for-byte. The exact blueprint, both route round trips, support flags, occupied source and bounded face deltas were identical across v1 and v2. Neither original save changed.",
+    "node --check and git diff --check passed. Standing rules #492, #498, #501 and #509 apply. The slice is a read-only development probe and does not need additional browser or offline work."
   ],
   "files": [
-    "src/manual-biomes/profile-world.mjs",
-    "src/world-ascension/shattered-peaks-source.mjs",
-    "src/environment-ground.mjs",
-    "src/world-height-stream.mjs",
-    "tests/world-ascension-runtime.test.mjs",
-    "tests/unified-offline-atomic-cache.test.mjs",
+    "dev-recovery/probe-aetherwilds-gateway-witness.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/aetherwilds-gateway-witness.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status. Verify current HEAD and the active Business session alpha-20261203-business-civ-plot-01. For Personal transfer, release normally or use explicit creator recovery of the exact verified head if Business usage caused an interruption.",
-    "Historical v1 and v2 are separate immutable generation profiles. Preserve v1 save bytes and source behavior. Keep one regular New World flow and qualify the v2 candidate before changing its selection.",
-    "The prior two Peaks reports, optimized source patch and CIV survey/replay/preflight/save-failure receipts are in the committed continuation index."
+    "Verify the current branch and active session with node tools/devkit/continuity.mjs status. If Business usage interrupts the session, use the documented exact-head creator recovery after confirming writer cessation.",
+    "Mount no diagnostic terrain or gateway data into an existing save. Reopen the pinned source and reproduce the two profile witnesses, then review the source material, depth and owner gates in docs/civilization/CONTINUATION.md."
   ]
 }
