@@ -9,6 +9,7 @@ import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/buil
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildBookshopButcherCohort } from '../../src/building-pool/unified/bookshops-and-butchers.mjs';
 import { buildRegionalJewelerCohort } from '../../src/building-pool/unified/regional-jewelers.mjs';
 import { buildRegionalMarketCohort } from '../../src/building-pool/unified/regional-markets.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
@@ -166,9 +167,11 @@ const temples = process.argv.includes('--temples');
 const regional = process.argv.includes('--regional-venues');
 const market = process.argv.includes('--workshops-and-markets');
 const smallTemples = process.argv.includes('--small-temples');
+const shops = process.argv.includes('--bookshops-and-butchers');
 const jewelers = process.argv.includes('--regional-jewelers');
 const regionalMarkets = process.argv.includes('--regional-markets');
-const rows = jewelers ? buildRegionalJewelerCohort().map(blueprint => audit(blueprint))
+const rows = shops ? buildBookshopButcherCohort().map(blueprint => audit(blueprint))
+  : jewelers ? buildRegionalJewelerCohort().map(blueprint => audit(blueprint))
   : regionalMarkets ? buildRegionalMarketCohort().map(blueprint => audit(blueprint))
   : smallTemples ? buildSmallTempleCohort().map(blueprint => audit(blueprint))
   : market ? buildWorkshopMarketCohort().map(blueprint => audit(blueprint))
@@ -179,7 +182,7 @@ const report = {
   scope: 'Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.',
   rows,
 };
-const filename = jewelers ? 'regional-jewelers-physical' : regionalMarkets ? 'regional-markets-physical'
+const filename = shops ? 'bookshops-and-butchers-physical' : jewelers ? 'regional-jewelers-physical' : regionalMarkets ? 'regional-markets-physical'
   : smallTemples ? 'small-temples-physical' : market ? 'workshops-and-markets-physical'
   : regional ? 'regional-trade-and-culture-physical'
   : temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';

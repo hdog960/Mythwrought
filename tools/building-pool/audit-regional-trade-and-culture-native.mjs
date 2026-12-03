@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildBookshopButcherCohort } from '../../src/building-pool/unified/bookshops-and-butchers.mjs';
 import { buildRegionalJewelerCohort } from '../../src/building-pool/unified/regional-jewelers.mjs';
 import { buildRegionalMarketCohort } from '../../src/building-pool/unified/regional-markets.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
@@ -15,11 +16,12 @@ const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
 const market = process.argv.includes('--workshops-and-markets');
 const temple = process.argv.includes('--small-temples');
+const shops = process.argv.includes('--bookshops-and-butchers');
 const jewelers = process.argv.includes('--regional-jewelers');
 const regionalMarket = process.argv.includes('--regional-markets');
-const batch = jewelers ? 'regional-jewelers' : regionalMarket ? 'regional-markets'
+const batch = shops ? 'bookshops-and-butchers' : jewelers ? 'regional-jewelers' : regionalMarket ? 'regional-markets'
   : temple ? 'small-temples' : market ? 'workshops-and-markets' : 'regional-trade-and-culture';
-const singleSite = jewelers || regionalMarket || temple || market;
+const singleSite = shops || jewelers || regionalMarket || temple || market;
 const sites = {
   'r2:butcher:enchanted-forest:small:03': { origin: [-28, 10, -515], turns: 1, fill: 1090 },
   'r2:jeweler:mountain:small:02': { origin: [-545, 17, 128], turns: 0, fill: 797 },
@@ -51,13 +53,20 @@ const sites = {
   'r2:jeweler:snow:large:02': { origin: [-194, 10, 618], turns: 3, fill: 2444 },
   'r2:jeweler:snow:medium:03': { origin: [-202, 9, 626], turns: 3, fill: 831 },
   'r2:jeweler:temperate:large:04': { origin: [95, 11, 36], turns: 2, fill: 1884 },
+  'r2:bookshop:desert:large:03': { origin: [341, 12, -43], turns: 2, fill: 2407 },
+  'r2:bookshop:desert:medium:04': { origin: [739, 11, 7], turns: 1, fill: 1682 },
+  'r2:butcher:desert:large:03': { origin: [341, 12, -43], turns: 1, fill: 2483 },
+  'r2:butcher:enchanted-forest:large:03': { origin: [94, 11, -395], turns: 2, fill: 1458 },
+  'r2:butcher:enchanted-forest:medium:02': { origin: [70, 10, -395], turns: 1, fill: 637 },
+  'r2:butcher:mountain:large:04': { origin: [-553, 17, 136], turns: 3, fill: 1516 },
+  'r2:butcher:snow:medium:03': { origin: [-194, 9, 618], turns: 0, fill: 897 },
 };
 const docs = new URL('../../docs/building-pool/unified/qualification/', import.meta.url);
 const source = await readFile(new URL(`${batch}-physical.json`, docs));
 const sourceRows = new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row]));
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
 const rows = [];
-const buildings = jewelers ? buildRegionalJewelerCohort() : regionalMarket ? buildRegionalMarketCohort()
+const buildings = shops ? buildBookshopButcherCohort() : jewelers ? buildRegionalJewelerCohort() : regionalMarket ? buildRegionalMarketCohort()
   : temple ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort() : buildRegionalVenues();
 for (const blueprint of buildings) {
   const qualification = sourceRows.get(blueprint.id);
@@ -77,7 +86,8 @@ for (const blueprint of buildings) {
   rows.push({ ...natural, replay: { version, ...natural.replay }, ...(singleSite ? {} : { rotations }) });
 }
 const report = {
-  scope: jewelers ? 'Generated-site native save replay, route collision, and mesh parity for six original jewelers.'
+  scope: shops ? 'Generated-site native save replay, route collision, and mesh parity for seven original bookshops and butchers.'
+    : jewelers ? 'Generated-site native save replay, route collision, and mesh parity for six original jewelers.'
     : regionalMarket ? 'Generated-site native save replay, route collision, and mesh parity for five original regional markets.'
     : temple ? 'Generated-site native save replay, route collision, and mesh parity for the eight small temples.'
     : market ? 'Generated-site native save replay, route collision, and section mesh parity for each workshop and market.'

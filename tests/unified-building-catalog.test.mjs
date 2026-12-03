@@ -361,6 +361,25 @@ test('six jeweler originals complete the category and bind their native fixtures
   }
 });
 
+test('the completed bookshop and butcher rosters expose the seven new placement versions', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  for (const category of ['bookshop', 'butcher']) {
+    const entries = catalog.query({ category });
+    assert.equal(entries.length, 60);
+    assert.ok(entries.every(row => row.sourceVersion));
+  }
+  const { rows: fixtures } = await readJson('qualification/bookshops-and-butchers-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 7);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    const required = blueprint.category === 'bookshop' ? 'book-repair' : 'cold-storage';
+    assert.ok(blueprint.rooms.some(room => room.uses.includes(required)));
+    assert.ok(placements.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');
