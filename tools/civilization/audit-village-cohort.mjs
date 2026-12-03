@@ -14,9 +14,9 @@ import { STEP_HEIGHT } from '../../src/physics.mjs';
 
 const [sourceRoot, mode, uniRoot, ...extra] = process.argv.slice(2);
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
-assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
+assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--road', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
   (usesUni ? uniRoot : uniRoot === undefined),
-  'Pass the detached Builder checkout and optional --replay, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout.');
+  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -136,7 +136,7 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     if (mode) {
       const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
         await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
-      const { replayVillageCohort, auditVillageCohortStage } = await import('./village-plot-replay.mjs');
+      const { replayVillageCohort, replayVillageRoad, auditVillageCohortStage } = await import('./village-plot-replay.mjs');
       const candidates = [a.candidate, b.candidate];
       const plots = candidates.map(({ plan, approaches }) => {
         const { blueprint } = sources.find(source => source.contract.canonicalId === plan.canonicalId);
@@ -144,11 +144,17 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
       });
       const cohort = ['--cohort-preflight', '--finalize'].includes(mode) ? { site, planBuildingPlacement,
         plots: candidates.map(candidate => ({ contract: contracts.find(row => row.canonicalId === candidate.plan.canonicalId), candidate })) } : undefined;
-      qualification = mode === '--replay'
-        ? await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing })
-        : await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt,
+      if (mode === '--replay') {
+        qualification = await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing });
+      } else if (mode === '--road') {
+        const reservations = candidates.map(reserve);
+        qualification = await replayVillageRoad({ world, plots, site, route: connection.route,
+          reserved: (x, z) => reservations.some(check => check(x, z)) });
+      } else {
+        qualification = await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt,
           durably: mode === '--durable', resumePartial: mode === '--partial', cohort,
           finalize: mode === '--finalize', startup: mode === '--startup' });
+      }
     }
     break;
   }

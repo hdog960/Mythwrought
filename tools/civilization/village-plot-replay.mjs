@@ -12,6 +12,7 @@ import { classifyVillagePlacementRecovery } from '../../src/civilization/placeme
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -229,6 +230,61 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
+}
+
+export async function replayVillageRoad({ world, plots, site, route, reserved }) {
+  const prepared = await stageVillagePlots(world, plots);
+  const { staged } = prepared;
+  const before = { edits: staged.save().edits, pack2: staged.pack2Snapshot().cells };
+  const roadEnds = [route[0], route.at(-1)].map(([x, feet, z]) => ({ at: [x, feet - 1, z], id: staged.get(x, feet - 1, z) }));
+  const [, [reservedX, , reservedZ]] = route;
+  assert.equal(prepareVillageRoad(staged, { site, route, reserved: (x, z) =>
+    reserved(x, z) || (x === reservedX && z === reservedZ) }), null);
+
+  const plan = () => prepareVillageRoad(staged, { site, route, reserved });
+  const initial = plan();
+  assert.ok(initial?.isCurrent());
+  const testCell = initial.cells[0], [px, py, pz] = testCell.at;
+  assert.ok(staged.set(px, py, pz, BLOCK.AIR));
+  assert.equal(plan(), null);
+  assert.ok(staged.set(px, py, pz, testCell.prior));
+  assert.equal(initial.isCurrent(), false);
+  assert.deepEqual(staged.save().edits, before.edits);
+
+  const replacement = plan();
+  assert.ok(replacement?.isCurrent());
+  assert.deepEqual(replacement.cells, initial.cells);
+  const { cells } = replacement;
+  for (const { at, prior, state } of cells) {
+    assert.equal(staged.get(...at), prior);
+    assert.ok(staged.set(...at, BLOCK.AIR));
+    assert.ok(staged.placePack2(...at, state.id, state));
+  }
+
+  const { loaded, reloaded } = reopenVillage(world, prepared);
+  const roadKeys = new Set(cells.map(({ at }) => at.join(',')));
+  const outsideRoad = cell => !roadKeys.has(cell.slice(0, 3).join(','));
+  assert.deepEqual(loaded.save().edits.filter(outsideRoad), before.edits);
+  assert.deepEqual(loaded.pack2Snapshot().cells.filter(outsideRoad), before.pack2);
+  for (const { at, state } of cells) assert.deepEqual(loaded.getPack2State(...at), state);
+  for (const { at, id } of roadEnds) assert.equal(loaded.get(...at), id);
+  const poses = route.map(([x, feet, z], index) => {
+    if (index === 0 || index === route.length - 1) return { x, feet, z };
+    let low = feet - 1, high = feet;
+    // Use the original player-body collider to read the authored cobble height.
+    for (let i = 0; i < 12; i++) {
+      const mid = (low + high) / 2;
+      if (collides(loaded, x + .5, mid, z + .5)) low = mid;
+      else high = mid;
+    }
+    return { x, feet: high, z };
+  });
+  const forward = traverseRetainedDescent(loaded, poses), reverse = traverseRetainedDescent(loaded, poses.toReversed());
+  assert.equal(forward.reached, route.length);
+  assert.equal(reverse.reached, route.length);
+  return { ...replaySnapshot(loaded, reloaded, staged), paving: 'limestone-cobbled-walk',
+    roadCells: cells.length, roadSha256: sha256(cells), roadEnds,
+    forward, reverse, originalConstructionPreserved: true, reservedAndStaleRefused: true };
 }
 
 export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort, finalize, startup }) {
