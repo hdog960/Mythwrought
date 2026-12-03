@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d8924f1fc2a1d29d4d0da0a57ed72741c2bd7462",
+  "head": "33b0e15eab20e3be164061b585273f3bc4d55137",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV0 complete, CIV1–CIV3 underway. Exact placement failure modes authenticated.",
+  "phase": "Alpha development continuity. World Ascension Shattered Peaks mount measured. CIV0 complete, CIV1–CIV3 underway.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "The exact Micasill house, seed 180, was placed through the native owners in disposable storage twice with an injected base save failure. Failing its journal left zero base edits and 20 Pack 2 cells. Manual 1/4 and Pack 5 rejected unsupported furniture on reload. Failing its primary after writing the journal restored all 3,587 base edits and every construction sidecar. Both failures reported partial commit. Per-owner before/after digests and unchanged post-reload bytes are committed. The pinned UNI owner at 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d commits its own aggregate and receipts atomically in strict IndexedDB. Its existing scope does not cover the four physical localStorage owners. CIV remains 4%, 1/18 phases, 0/16 gates and zero production admissions.",
-  "blocker": "Canonical CIV publication requires a physical placement recovery boundary before GI2 can index a completion receipt. A failed save alone does not distinguish partial placement from a fully recoverable house. Physical iPhone and creator acceptance still gate Veilreach and Aetherwilds still requires natural gateway, material and gameplay authority.",
-  "remaining": "CIV still needs production catalog qualification for all 3,030 versions, canonical physical placement recovery, full access, settlements, actors, services and all other CIV phases and gates. Continue World Ascension regional mounts, original UNI and Aetherwilds owner integration and pending Veilreach gates. Preserve physical iPhone, save, offline, performance and creator release requirements.",
-  "next": "Advance the independent World Ascension Shattered Peaks slice from pinned 9521b38876e4e1bdd8c103d60ee80408fb832457. Compare the immutable-tile cache against current receiving terrain and measure cold physical mesh loading while preserving actual terrain and GPU budgets. For CIV, next prove guarded classification of interrupted owner bytes before attempting any canonical placement writer.",
+  "done": "Compared Shattered Peaks sources 06abd8c1be06a25068e44b899f959d2582fdfeb1 and 9521b38876e4e1bdd8c103d60ee80408fb832457 on seed 180. The old and new ground and summit mesh pairs matched byte-for-byte. Three fresh worlds per sample yielded ground medians 901/917 ms and summit 682/673 ms before/after tile reuse. Both view anchors retained 25 owners including eight occupied upper owners. The same schema-1 save and World Ascension v1 profile produced air at [-528,127,0] on receiving head 87b01506d76796f8e8124540d377fe9cfa733a8e and material 505 on both Peaks forks. CIV preflight and distinct cross-owner partial-save recovery cases are published at 53e6ae6462221d4d0faec2b5d054fc9ecf04f684 and 87b01506d76796f8e8124540d377fe9cfa733a8e. CIV remains 4%, 1/18 phases and 0/16 gates.",
+  "blocker": "The pinned Peaks mount changes terrain under the receiving World Ascension v1 profile ID, and tile reuse did not resolve cold mesh cost. Peaks remains a separate evidence source. Physical iPhone and creator approval gate Veilreach and release. CIV cross-owner interruption classification and Aetherwilds material, gateway and canonical writer authority remain open.",
+  "remaining": "Profile and reduce Peaks cold mesh cost, qualify a fresh immutable generator ID, preserve original v1 saves, and qualify distant views and target-device performance. Complete World Ascension regional mounts, UNI and Aetherwilds authorities, Veilreach gates and CIV1–CIV17. All 3,030 catalog versions await production settlement admission. CIV canonical placement requires recovery and owner receipts before GI2 settlement indexing.",
+  "next": "Profile the pinned Peaks cold ground and summit builds to isolate the expensive terrain synthesis path, then test one bounded optimization against the exact mesh hashes and occupancy receipt. Plan a separately versioned Peaks successor for ordinary New World after performance qualification. In parallel with regional work, continue the CIV recovery proof at the existing owner boundaries and read the pinned UNI/Aetherwilds natural gateway contracts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node v24.22.3: node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> --save-failure reproduced both native failures and validated exact base, profile, Pack 2, manual 1/4 and Pack 5 bytes before/after reload.",
-    "The same audit with --replay reproduced VILLAGE_PLOT_REPLAY_EVIDENCE.json byte-for-byte after extracting the shared fixture staging path. Both audit modules passed node --check and the staged diff passed git diff --check.",
-    "Standing creator rules #492, #498, #501 and #509 apply. Only developer tools and evidence changed. The previously qualified browser, offline and device evidence remains linked to its own inputs."
+    "Node v24.22.3 linux x64: node tools/world-ascension/audit-peaks-cold-mesh.mjs <clean-before-worktree> <clean-after-worktree> ran three fresh-world measurements per section and revision. Ground 64,152 bytes and summit 27,216 bytes matched their original SHA-256 hashes across all samples. Summit GPU budget, native collision and raycast, streaming occupancy and same-save source divergence asserted.",
+    "Two measured display labels were clarified after capture. All source IDs, raw durations, hashes and occupancy evidence are original. node --check and git diff --check passed. Standing rules #492, #498, #501 and #509 reviewed. This diagnostic changed no runtime package or browser dependency."
   ],
   "files": [
-    "tools/civilization/audit-village-plot.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/VILLAGE_PLOT_SAVE_FAILURE_EVIDENCE.json",
-    "docs/civilization/VILLAGE_PLOT_PREFLIGHT_EVIDENCE.json",
-    "docs/civilization/CONTINUATION.md"
+    "tools/world-ascension/audit-peaks-cold-mesh.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-cold-mesh.json",
+    "docs/civilization/CONTINUATION.md",
+    "docs/civilization/VILLAGE_PLOT_SAVE_FAILURE_EVIDENCE.json"
   ],
   "recovery": [
-    "Verify current remote HEAD and owner using node tools/devkit/continuity.mjs status. This milestone was published by Business session alpha-20261203-business-civ-plot-01.",
-    "If Business can finish the handoff normally, run documented release to personal from the recorded active session. If Business usage prevents release, confirm the old writer ceased and use explicit creator recovery for the exact verified HEAD. The published branch includes the tested source and evidence.",
-    "Use the frozen Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b for audits. Review docs/civilization/CONTINUATION.md for the distinct terrain, UNI and CIV dependencies. The disposable fixture stores no player data."
+    "Begin with node tools/devkit/continuity.mjs status and verify remote head plus the active owner. Release to personal before a planned handoff. For usage interruption, obtain creator-confirmed writer cessation and the exact-head recovery authorization as documented.",
+    "Use clean detached Peaks before and after worktrees at the two exact refs in the report. Compare stable geometry and occupancy independently of environment-specific wall clock timing.",
+    "Keep the recorded v1 source behavior for already created worlds. Do not copy the fork's generator binding or application shell over the receiving source. Use the existing ordinary New World path for a future qualified generator."
   ]
 }
