@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d206df17d961aa8fa7be94840b5390842dbd979d",
+  "head": "15fa40d5825932927bfd15383d2b353e7d47c4af",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Four original Frostbound landmarks reconciled with v2 and v4 terrain.",
+  "phase": "Alpha development continuity. Original Frostbound first four formations mount under an immutable v5 candidate.",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The original four-family Frostbound tile planner at 9546093f7 reproduced Frozen Worldwyrm, Crown of Winter, Glacier Bridge and Whispering Stones at exact pinned origins, scan counts, geometry and native walks. Both v2 and v4 matched and retained their saves. The receiving controller walked 21, 12, 15 and 11 positions in each direction. Exact upper section allocations were at most 7,344 bytes in the narrow witness and windows used 25 total and at most two occupied upper owners. Each receiving addition occupied original air outside authored cave cuts. Single cold v4 scan measurements ranged from 53 to 99 ms.",
-  "blocker": "The Frostbound witness is detached from normal play. Production cold streaming requires its own scoped evidence and the larger original landmark roster and device gates are open. The closed CIV game route remains separate from normal world admission and UNI canonical runtime.",
-  "remaining": "Integrate the original first four Frostbound forms into an immutable candidate with bounded tile outcomes, protecting existing snow, Ice/water, caves and other regional profiles. Complete the independent inherited roadmap and preserve the creator release decision.",
-  "next": "Mount the source-qualified four-family Frostbound catalog under a fresh generator identity, keeping the originally pinned tile schedule, Y ceiling and upper residency. Verify exact native signed sites and older v4 saves, then run only the affected cold check and decide whether a targeted browser scenario is warranted.",
+  "done": "Mounted Frozen Worldwyrm, Crown of Winter, Glacier Bridge and Whispering Stones through the original four-family tile roll and exact shape kernels from 9546093f7, with at most 4,096 probes and 32 retained outcomes. Native v5 matched every signed source layout and walked all four routes in both directions. Removing a signed voxel in each form survived schema-1 reopen, then restoring its original material cleared the delta. The older v4 worlds retained the exact bytes. Worldwyrm and Crown used two and one existing upper owners with 25 total. Normal New World still creates v2.",
+  "blocker": "v5 has native qualification and verified package assets. Linux spot meshes at the four cold signed chunks cost 96–172 ms in v5 versus 48–77 ms in v4. Installed v5, target-device cold performance, broader Frostbound roster and creator approval remain open. Other branches retain exact pending CIV and UNI runtime gates.",
+  "remaining": "Qualify one installed v5 landmark with mixed ground and upper ownership and exact older profile replay. Continue the original remaining regional scope and CIV, UNI, Aetherwilds, Veilreach, Floating Fix, physical iPhone and creator release gates.",
+  "next": "Use one focused installed Chromium v5 Frozen Worldwyrm scenario at a signed approach. Verify the original Mine control, exact edited save reopen, first upper owner budget and current offline asset package. Keep ordinary New World on v2.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostbound-landmarks.mjs /workspace/scratch/mythwrought-frostbound passed. Receiving schedules used 17 and 64 probe slices. Exact original results and whole plans matched. Native movement, upper meshes, approach selection and preserved save bytes verified.",
-    "git diff --check passed. No installed assets or runtime terrain were modified. The cold measurements are single Linux Node survey samples."
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs /workspace/scratch/mythwrought-frostbound --mounted passed. Signed footprints, native rounds, previous saves and canonical mining deltas matched. Cold values are one local Linux Node sample per form and profile.",
+    "node --test tests/world-ascension-runtime.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 29/29. Manifest check verified 428 source assets at 20261203-v17 for shell 20261203-world-ascension-frostbound-rc1. git diff --check passed."
   ],
   "files": [
+    "src/frostbound/landmark-formations.mjs",
+    "src/frostbound/mirrorfrost-weight.mjs",
+    "src/world-ascension/frostbound-landmarks.mjs",
+    "src/manual-biomes/profile-world.mjs",
     "tools/world-ascension/audit-frostbound-landmarks.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/frostbound-landmark-profile-audit.json",
+    "docs/developer-checkpoints/evidence/2026-12-03/frostbound-landmark-mount.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Use node tools/devkit/continuity.mjs status to verify exact live head and Business session alpha-20261203-business-civ-host-02. Preserve the documented Personal handoff and creator-approved recovery procedure.",
-    "Pin the Frostbound checkout to 9546093f7681f1dafc960318e369d0b9af0b43e2 and use docs/civilization/CONTINUATION.md to reproduce and locate the CIV, UNI and regional scope boundaries."
+    "Use node tools/devkit/continuity.mjs status to verify exact remote head and Business session alpha-20261203-business-civ-host-02 before continuing. Use normal release to Personal or the documented creator-authorized exact-head recovery if interrupted.",
+    "Keep Frostbound pinned at 9546093f7681f1dafc960318e369d0b9af0b43e2 and reproduce native qualification as recorded in docs/civilization/CONTINUATION.md. The fixture is preselected development terrain pending installed and device acceptance."
   ]
 }
