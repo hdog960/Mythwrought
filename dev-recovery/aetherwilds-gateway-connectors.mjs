@@ -7,10 +7,12 @@ import { BLOCK, collides, worldKey } from '../src/voxel.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 
 const horizontal = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const stairOffsets = [...horizontal, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+const stairSourceNeighbors = [...stairOffsets, [0, 0]];
 const adjacent = [...horizontal.map(([dx, dz]) => [dx, 0, dz]), [0, 1, 0], [0, -1, 0]];
 const localKey = ({ x, feet, z }) => worldKey(x, feet, z);
 
-function connectionPath(view, site, start, goal) {
+function findStandingPath(view, start, goal, neighbors) {
   const startKey = localKey(start), goalKey = localKey(goal);
   const cells = new Map([[startKey, { point: start, previous: null }]]);
   const queue = [startKey];
@@ -19,24 +21,56 @@ function connectionPath(view, site, start, goal) {
   for (let index = 0; index < queue.length && !cells.has(goalKey); index++) {
     const previous = queue[index];
     const { point } = cells.get(previous);
-    for (const [dx, dz] of horizontal) {
-      const x = point.x + dx, z = point.z + dz;
-      const ox = Math.abs(x - site.x), oz = Math.abs(z - site.z);
-      if (ox > 15 || oz > 12 || (ox <= 6 && oz <= 7)) continue;
-      for (const feet of [site.y, site.y + 1]) {
-        const next = { x, feet, z }, key = localKey(next);
-        if (cells.has(key) || collides(view, x + .5, feet, z + .5) ||
-            !collides(view, x + .5, feet - .002, z + .5)) continue;
-        cells.set(key, { point: next, previous });
-        queue.push(key);
-      }
+    for (const next of neighbors(point)) {
+      const { x, feet, z } = next, key = localKey(next);
+      if (cells.has(key) || collides(view, x + .5, feet, z + .5) ||
+          !collides(view, x + .5, feet - .002, z + .5)) continue;
+      cells.set(key, { point: next, previous });
+      queue.push(key);
     }
   }
   const route = [];
   for (let key = cells.has(goalKey) ? goalKey : null; key !== null; key = cells.get(key).previous) {
     route.push(cells.get(key).point);
   }
-  return route.reverse();
+  return { route: route.reverse(), walkablePositions: cells.size };
+}
+
+function connectionPath(view, site, start, goal) {
+  return findStandingPath(view, start, goal, function* (point) {
+    for (const [dx, dz] of horizontal) {
+      const x = point.x + dx, z = point.z + dz;
+      const ox = Math.abs(x - site.x), oz = Math.abs(z - site.z);
+      if (ox > 15 || oz > 12 || (ox <= 6 && oz <= 7)) continue;
+      for (const feet of [site.y, site.y + 1]) yield { x, feet, z };
+    }
+  }).route;
+}
+
+function surfacePath(view, world, start, anchor) {
+  return findStandingPath(view, start, anchor, function* (point) {
+    for (const [dx, dz] of stairOffsets) {
+      const x = point.x + dx, z = point.z + dz;
+      // The witness covers the existing seed-180 mouth and starting chamber.
+      if (x < 56 || x > 163 || z < 106 || z > 178) continue;
+      for (const dy of [0, -1, 1]) {
+        const feet = point.feet + dy;
+        if (feet < -34 || feet > 9 || !stairSourceNeighbors.some(([a, b]) =>
+          world.base.naturalUnderworldCutAt(x + a, feet, z + b) ||
+          world.base.naturalUnderworldCutAt(x + a, feet + 1, z + b))) continue;
+        yield { x, feet, z };
+      }
+    }
+  });
+}
+
+function traverseBoth(world, route) {
+  assert.ok(route.length > 0, 'No connected route');
+  const outbound = traverseRetainedDescent(world, route);
+  const inbound = traverseRetainedDescent(world, route.toReversed());
+  assert.equal(outbound.ok, true, JSON.stringify(outbound));
+  assert.equal(inbound.ok, true, JSON.stringify(inbound));
+  return { outbound, inbound };
 }
 
 function addedFaces(world, added) {
@@ -57,7 +91,7 @@ function addedFaces(world, added) {
 
 // Replay the exact symbolic collision geometry. The terrain and item owners
 // retain all material registration, writes and relic eligibility.
-export function auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor) {
+export function auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor, surfaceStart = null) {
   const materials = new Map();
   const positions = new Set(), added = new Map();
   const asWorld = ({ x, y, z }) => [site.x + x, site.y + y, site.z + z];
@@ -121,19 +155,33 @@ export function auditGatewayConnectors(world, site, blueprint, materialCatalog, 
     const route = connectionPath(view, site, anchor, goal);
     assert.ok(route.length > 0, 'No route around the symbolic footprint');
     for (let offset = 1; offset <= 4; offset++) route.push({ x, feet, z: z - Math.sign(entry.z) * offset });
-    const outbound = traverseRetainedDescent(view, route);
-    const inbound = traverseRetainedDescent(view, route.toReversed());
-    assert.equal(outbound.ok, true, JSON.stringify(outbound));
-    assert.equal(inbound.ok, true, JSON.stringify(inbound));
-    return { route, outbound, inbound };
+    return { route, ...traverseBoth(view, route) };
   });
   const ownerFaces = addedFaces(world, added);
   const positiveFaceGrowth = ownerFaces.reduce((sum, row) => sum + row.growth, 0);
   assert.ok(positiveFaceGrowth <= GALLERY_CONSTRUCTION_LIMITS.faceGrowth);
   assert.ok(ownerFaces.every(row => row.growth <= GALLERY_CONSTRUCTION_LIMITS.perChunkFaceGrowth));
-  return {
+  const witness = {
     anchor, treadCells: [...treads].map(key => key.split(',').map(Number)),
     materials: [...materials.values()].sort((a, b) => a.id.localeCompare(b.id)),
     newOccupiedCells: added.size, ownerFaces, positiveFaceGrowth, routes,
   };
+  if (surfaceStart) {
+    const prior = surfacePath(world, world, surfaceStart, anchor);
+    const projected = surfacePath(view, world, surfaceStart, anchor);
+    const divergence = prior.route.findIndex((point, index) =>
+      index >= projected.route.length || localKey(point) !== localKey(projected.route[index]));
+    witness.surfaceAccess = {
+      prior: { ...prior, ...traverseBoth(world, prior.route) },
+      projected: { ...projected, ...traverseBoth(view, projected.route) },
+      firstChangedPosition: divergence === -1 ? null : {
+        index: divergence, prior: prior.route[divergence], projected: projected.route[divergence] ?? null,
+      },
+      complete: routes.map(({ route }) => {
+        const path = [...projected.route, ...route.slice(1)];
+        return { end: path.at(-1), positions: path.length, ...traverseBoth(view, path) };
+      }),
+    };
+  }
+  return witness;
 }

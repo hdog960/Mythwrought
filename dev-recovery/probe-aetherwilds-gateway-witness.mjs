@@ -16,13 +16,13 @@ import { auditGatewayConnectors } from './aetherwilds-gateway-connectors.mjs';
 
 const [root, mode, ...extra] = process.argv.slice(2);
 assert.ok(root, 'Pass the clean detached Aetherwilds checkout');
-assert.ok(extra.length === 0 && (mode === undefined || mode === '--connectors'));
+assert.ok(extra.length === 0 && [undefined, '--connectors', '--surface-route'].includes(mode));
 const sourceHead = '8540637a96455919916bc54a32531982a2790ffb';
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
 assert.equal(git('status', '--porcelain'), '');
 const { planBoundGateway } = await import(pathToFileURL(resolve(root, 'src/aetherwilds/gateway.mjs')).href);
-const materialCatalog = mode === '--connectors'
+const materialCatalog = mode
   ? (await import(pathToFileURL(resolve(root, 'src/aetherwilds/material-port.mjs')).href)).CANDIDATE_MATERIALS
   : null;
 const seed = 180, site = { x: 141, y: -31, z: 128 };
@@ -88,7 +88,8 @@ function audit(generator) {
       withinCarveLimits, routes };
     if (materialCatalog) {
       const anchor = { x: upper.hub.x + 8, feet: upper.hub.y, z: upper.hub.z };
-      witness.connectors = auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor);
+      const surfaceStart = mode === '--surface-route' ? { x: 65, feet: 7, z: 151 } : null;
+      witness.connectors = auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor, surfaceStart);
     }
     return { siteId, caveSourceId: 'living-underworld:initial-chamber', revision: expected,
       caveReachable: routes.every(route => route.outward.ok && route.inward.ok),
