@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261203-world-ascension-frostbound-rc1';
-const ASSET_RELEASE='20261203-world-ascension-frostbound-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261203-uni-roster-rc1';
+const ASSET_RELEASE='20261203-uni-roster-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -31,6 +31,9 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/desert-ground.mjs",
   "./src/world-ascension/dry-basin.mjs",
   "./src/age-of-integration/gameplay-transactions.mjs",
+  "./src/age-of-integration/canonical-roster-owner.mjs",
+  "./src/age-of-integration/original-mob-writer-retirement.mjs",
+  "./src/age-of-integration/private-roster-adoption.mjs",
   "./src/civilization/game-host-fixture.mjs",
   "./src/civilization/placement-owner.mjs",
   "./src/civilization/placement-recovery.mjs",

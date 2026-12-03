@@ -22,6 +22,34 @@ function rosterField(raw) {
   return Object.hasOwn(state, 'roster') ? raw : JSON.stringify({ ...state, roster: null });
 }
 
+export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent }) {
+  if (!isCurrent()) return fail('write-authority');
+  const owner = await openGameplayTransactions({ indexedDB, scope,
+    readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent() === true, writable: true }),
+    canInitialize: () => false, initialState: '{}', validateState: raw => raw === '{}' || validPrivateCivilizationState(raw),
+    plan: () => null,
+  });
+  try {
+    const snapshot = await owner.snapshot();
+    if (!isCurrent()) return fail('write-authority');
+    if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
+    const { state: raw, receipts } = JSON.parse(snapshot.raw);
+    const { roster } = JSON.parse(raw);
+    const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
+    if (roster == null && !adoption) return { ok: true };
+    try {
+      const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
+      if (adoption.request.source === adoptionSource && adoption.request.evidence === source.checksum &&
+          adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
+          outcome.checksum === source.checksum && outcome.seed === seed && JSON.parse(source.payload).engine.seed === seed)
+        return { ok: true, roster };
+    } catch { /* A malformed aggregate cannot authorize an original writer. */ }
+    return fail('roster-receipt');
+  } finally {
+    owner.close();
+  }
+}
+
 // The caller already holds the private host lease and owns the only legacy
 // session. This adapter adopts a roster into that world's existing UNI aggregate.
 export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, session, storage, isCurrent } = {}) {

@@ -50,7 +50,7 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision
+  sourceRevision,canonicalRoster
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -61,7 +61,8 @@ export function createLiveMobSession({
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
-  let damaged=false,readOnly=false,disposed=false,damageCooldown=0,health=100,lastStored=null,elapsed=0;
+  const projection=canonicalRoster!==undefined;
+  let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=100,lastStored=null,elapsed=0;
   // Original M7 ground IDs 400–410 are physical full cubes, but the generic
   // source mob shape reader treats them as unknown. The current owner approves
   // historical M7, Enchanted P2, Snow P1 and Mountain V8 exact profiles.
@@ -77,7 +78,9 @@ export function createLiveMobSession({
   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
     throw new TypeError('Invalid live mob source revision authority');
   const query=createMobHostView(collisionWorld,{
-    resident,revision:sourceRevision??(()=>world.editRevision||0),
+    // The committed snapshot is restored before GPU chunks exist. Validate it
+    // against physical terrain at startup, then render only resident actors.
+    resident:projection?()=>true:resident,revision:sourceRevision??(()=>world.editRevision||0),
     biomeAt(point){
       const biome=classifyLiveBiome(biomeAt(point),point[1],caveAt(point)?.underground);
       return {id:biome,hazard:false,climbable:biome==='cave'||biome==='alpine'};
@@ -115,7 +118,8 @@ export function createLiveMobSession({
   // and eye ray. No mob can spawn on an unloaded or unknown physical surface.
   let engine,behavior,combat,companions,animals;
   const creativeSpawnIds=new Set();
-  const raw=storage.getItem(key);
+  const raw=projection?canonicalRoster:storage.getItem(key);
+  if(projection&&typeof raw!=='string')throw Error('Missing committed creature roster');
   if(raw!==null){
     try{
       const restored=restoreRoster(raw,query,null,{maxProjectiles:LIVE_PROJECTILE_LIMIT});
@@ -123,6 +127,7 @@ export function createLiveMobSession({
       for(const id of restored.creativeSpawnIds)creativeSpawnIds.add(id);
       lastStored=raw;
     }catch(error){
+      if(projection)throw error;
       readOnly=true;
       damaged=true; // Preserve corrupt primary and backup; never silently replace.
     }
@@ -196,7 +201,7 @@ export function createLiveMobSession({
   }
   function drawEntities(){
     if(disposed)return [];
-    const creatures=engine.all().filter(m=>m.state!=='dormant').map(m=>({
+    const creatures=engine.all().filter(m=>m.state!=='dormant'&&(!projection||queryResident(m.position))).map(m=>({
       ...m, visual:behavior.state(m.id)
     }));
     // Real hostile ranged attacks must not strike an invisible projectile.
@@ -260,8 +265,8 @@ export function createLiveMobSession({
     }
     return 'No nearby tamed rideable creature with safe headroom';
   }
-  function dismount(){return disposed?false:animals.dismount(player);}
-  function riderPosition(){return disposed?null:animals.riderPosition(player);}
+  function dismount(){return disposed||projection?false:animals.dismount(player);}
+  function riderPosition(){return disposed||projection?null:animals.riderPosition(player);}
   function steerMount(strafe,forward,yaw,run=false){
     if(!canAct()||!riderPosition()||![strafe,forward,yaw].every(Number.isFinite))
       return false;
@@ -393,18 +398,20 @@ export function createLiveMobSession({
       lastStored=value;return true;
     }catch(error){readOnly=true;damaged=true;return false;}
   }
-  function revive(){if(disposed)return health;health=100;damageCooldown=2;return health;}
+  function revive(){if(disposed||projection)return health;health=100;damageCooldown=2;return health;}
   function status(){return {
     enabled:!disposed,species:LIVE_MOB_COUNT,counts:engine.counts(),
     health,readonly:readOnly,damaged,companions:companions.slots().length,
-    mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed
+    mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed,
+    ...(projection?{projection:'uni-committed'}:{})
   };}
   function dispose(){
     if(disposed)return;
     disposed=true; // Revoke old-world authority before engine removal events.
     engine.dispose();
   }
+  const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   return {advance,drawEntities,attack,interact,spawnCreative,save,dispose,status,revive,
     toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
-    get query(){return query;}, get engine(){return engine;}};
+    get query(){return query;}, get engine(){return rosterView;}};
 }

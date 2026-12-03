@@ -1,4 +1,5 @@
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
@@ -27,10 +28,10 @@ export function civFixtureReceiptRequest(site, evidence) {
 async function readCommittedReceipt(indexedDB, seed, generator, reference) {
   const { site } = JSON.parse(reference);
   const scope = civFixtureReceiptScope(seed, generator);
-  const finalState = JSON.stringify({ settlement: site });
   const owner = await openGameplayTransactions({ indexedDB, scope,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: true, writable: true }),
-    canInitialize: () => false, initialState: '{}', validateState: raw => raw === '{}' || raw === finalState,
+    canInitialize: () => false, initialState: '{}',
+    validateState: raw => raw === '{}' || (validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site),
     plan: () => null,
   });
   try { return await owner.recover(civFixtureReceiptRequest(site, reference)); }
@@ -73,15 +74,17 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       verifyWriteAuthority: identity => identity.seed === slot && identity.generator === generator &&
         rawStorage.getItem(V8_ACTIVE_KEY) === '1',
       readCommittedReceipt: reference => readCommittedReceipt(databaseFactory, slot, generator, reference),
-    }, (result, saves) => {
+    }, async (result, saves) => {
       const opened = openM2World(saves, planM2WorldChoice(String(slot)));
       if (opened.source === 'new' || opened.base.generationProfile?.generator !== generator)
         return { ok: false, state: 'fixture-profile' };
-      return run(result, saves);
+      const canonical = await readPrivateCreatureRoster({ indexedDB: databaseFactory, scope: civFixtureReceiptScope(slot, generator),
+        seed: slot, isCurrent: saves.isCurrent });
+      return canonical.ok ? run(result, saves, canonical.roster) : canonical;
     });
   }
 
-  return openSlot(seed, (result, saves) => {
+  return openSlot(seed, (result, saves, canonicalRoster) => {
     let switching = false;
     async function switchSavedWorld(next, navigate) {
       if (switching || !saves.isCurrent()) return { ok: false, state: 'busy' };
@@ -95,6 +98,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         switching = false;
       }
     }
-    return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld });
+    return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory,
+      switchSavedWorld, canonicalRoster });
   });
 }

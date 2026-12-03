@@ -10,6 +10,7 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
+const canonical = process.argv.includes('--canonical-roster');
 assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = mountainV8Storage(localStorage);
 const seed = Number(source.getItem(SELECTED_SEED_KEY));
@@ -56,7 +57,8 @@ try {
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
     const { openGameplayTransactions } = await load('age-of-integration/gameplay-transactions.mjs');
-    const { withVillagePlacementOwner, villagePlacementWitnessKey } = await load('civilization/placement-owner.mjs');
+    const { withVillagePlacementOwner, withReconciledVillageWorld, villagePlacementWitnessKey } =
+      await load('civilization/placement-owner.mjs');
     const { villagePlacementSaveKeys, readVillagePlacementSave } = await load('civilization/placement-save-repair.mjs');
     const { openM2World, saveM2World, planM2WorldChoice } = await load('manual-biomes/m2-runtime-bridge.mjs');
     const { createMountainV8IsolatedWorld } = await load('manual-biomes/mountain-v8-new-world-admission.mjs');
@@ -112,6 +114,50 @@ try {
         });
         if (!result.ok) throw Error('Receipt commit refused: ' + JSON.stringify(result));
       },
+      async adoptRoster() {
+        const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
+        const { createLiveMobSession, mobSaveKey } = await load('mobs/live-game.mjs');
+        const { createMobSourceRevision } = await load('mobs/source-edit-epoch.mjs');
+        const { findSafeSpawn } = await load('physics.mjs');
+        const key = mobSaveKey(seed), scope = civFixtureReceiptScope(seed, generator);
+        const request = civFixtureReceiptRequest(site, reference);
+        const readCommittedReceipt = async evidence => {
+          if (evidence !== reference) throw Error('Incorrect physical placement reference');
+          const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+            readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
+            canInitialize: () => false, initialState: '{}', validateState: raw => raw === '{}' || validPrivateCivilizationState(raw),
+            plan: () => null });
+          try { return await tx.recover(request); }
+          finally { tx.close(); }
+        };
+        return withReconciledVillageWorld({ storage: rawStorage, isolated: true, seed, generator,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator, readCommittedReceipt,
+        }, async (result, saves) => {
+          const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
+          const { x, feet, z } = findSafeSpawn(world, 0, 3);
+          const point = [x, feet, z];
+          const session = createLiveMobSession({ world, seed, storage: worldStorage, resident: () => true,
+            biomeAt: () => 'plains', caveAt: () => ({ underground: false }), skyAt: () => ({ light: .8, dayPhase: 'day' }),
+            playerAt: () => point, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent });
+          try {
+            if (!session.save()) throw Error('Could not save original creature roster');
+            const id = session.engine.spawn('glownewt', point);
+            if (!id) throw Error('Original creature did not spawn');
+            const adoption = await adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
+              session, storage: worldStorage, isCurrent: saves.isCurrent });
+            if (!adoption.ok) throw Error('Roster adoption refused: ' + JSON.stringify(adoption));
+            if (session.save() || session.engine.spawn('glownewt', point) !== null) throw Error('Legacy writer was still active');
+            worldStorage.setItem(key, 'retired legacy primary sentinel');
+            localStorage.setItem(key, 'ordinary creature primary sentinel');
+            return { id, point, revision: adoption.revision };
+          } finally { session.dispose(); }
+        });
+      },
+      async rosterSidecars() {
+        const { mobSaveKey } = await load('mobs/live-game.mjs');
+        const key = mobSaveKey(seed);
+        return { primary: worldStorage.getItem(key), backup: worldStorage.getItem(key + '.backup'), ordinary: localStorage.getItem(key) };
+      },
     };
   }, { scope, rows, identity, reference });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -129,72 +175,109 @@ try {
   const repaired = await state();
   assert.ok(repaired.witness && repaired.physicalRecovered);
   await setup.evaluate(() => window.fixture.commit());
+  const adoption = canonical ? await setup.evaluate(() => window.fixture.adoptRoster()) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
 
-  const competing = await openApp();
-  await expectHost(competing, 'busy');
-  assert.equal(await competing.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
-  const beforeOldWrite = await state();
-  await setup.evaluate(() => window.fixture.saveOldWorld());
-  const afterOldWrite = await state();
-  assert.notEqual(afterOldWrite.oldPrimary, beforeOldWrite.oldPrimary);
-  assert.equal(afterOldWrite.privatePrimary, beforeOldWrite.privatePrimary);
-  assert.equal(afterOldWrite.ordinaryPrimary, 'ordinary-seed sentinel');
+  if (canonical) {
+    const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
+    const before = await rosterSidecars();
+    assert.equal(before.primary, 'retired legacy primary sentinel');
+    assert.equal(before.ordinary, 'ordinary creature primary sentinel');
+    assert.ok(before.backup);
+    assert.equal(adoption.revision, 2);
+    async function expectProjected(page) {
+      await page.waitForFunction(id => window.__mythwroughtTest.mobRoster().some(actor => actor.id === id), adoption.id);
+      const actor = await page.evaluate(({ id, point }) => {
+        const game = window.__mythwroughtTest;
+        game.aimAt(...point.map(Math.floor));
+        return { status: game.mobStatus(), actor: game.mobRoster().find(actor => actor.id === id) };
+      }, adoption);
+      assert.equal(actor.status.projection, 'uni-committed');
+      assert.equal(actor.status.readonly, true);
+      assert.equal(actor.status.damaged, false);
+      assert.deepEqual(actor.actor, { id: adoption.id, species: 'glownewt', position: adoption.point, state: 'idle' });
+      await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.mobDrawCalls) > 0);
+      return actor.actor;
+    }
+    const actor = await expectProjected(first);
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.deepEqual(await expectProjected(reopened), actor);
+    assert.deepEqual(await rosterSidecars(), before);
+    assert.ok((await state()).physicalRecovered);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
+      nativeDrawOnColdReopen: true, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
+      physicalPlacementUnchanged: true }, null, 2));
+  } else {
 
-  const cell = [440, 256, 441];
-  assert.equal(await first.evaluate(cell => window.__mythwroughtTest.editBiomeCell(...cell, 3), cell), true);
-  await first.locator('#menu').click();
-  await first.locator('#advancedMenu > summary').click();
-  await first.locator('#save').click();
-  const saved = await state();
-  assert.ok(JSON.parse(saved.privatePrimary).edits.some(edit => JSON.stringify(edit) === JSON.stringify([...cell, 3])));
-  await first.locator('#importFile').setInputFiles({ name: 'foreign.json', mimeType: 'application/json',
-    buffer: Buffer.from('{"schema":1,"seed":180,"edits":[]}') });
-  await first.waitForFunction(() => document.querySelector('#status').textContent.includes('bound to one world'));
-  assert.deepEqual(await state(), saved);
-  await first.close();
-  await competing.reload({ waitUntil: 'domcontentloaded' });
-  await expectHost(competing, 'active');
-  assert.equal(await competing.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
-  assert.deepEqual(await state(), saved);
+    const competing = await openApp();
+    await expectHost(competing, 'busy');
+    assert.equal(await competing.evaluate(() => typeof window.__mythwroughtTest), 'undefined');
+    const beforeOldWrite = await state();
+    await setup.evaluate(() => window.fixture.saveOldWorld());
+    const afterOldWrite = await state();
+    assert.notEqual(afterOldWrite.oldPrimary, beforeOldWrite.oldPrimary);
+    assert.equal(afterOldWrite.privatePrimary, beforeOldWrite.privatePrimary);
+    assert.equal(afterOldWrite.ordinaryPrimary, 'ordinary-seed sentinel');
 
-  const destinationSeed = 2026;
-  const destinationRoute = app + '&civ-seed=' + destinationSeed;
-  const destinationTab = await openApp(destinationRoute);
-  await expectHost(destinationTab, 'active');
-  await competing.locator('#menu').click();
-  await competing.locator('#seedInput').fill(String(destinationSeed));
-  const digest = await setup.evaluate(() => window.fixture.sourceDigest());
-  await competing.locator('#switchWorld').click();
-  await competing.waitForFunction(() => document.querySelector('#seedMessage').textContent.includes('busy'));
-  assert.equal(await competing.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
-  assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), digest);
+    const cell = [440, 256, 441];
+    assert.equal(await first.evaluate(cell => window.__mythwroughtTest.editBiomeCell(...cell, 3), cell), true);
+    await first.locator('#menu').click();
+    await first.locator('#advancedMenu > summary').click();
+    await first.locator('#save').click();
+    const saved = await state();
+    assert.ok(JSON.parse(saved.privatePrimary).edits.some(edit => JSON.stringify(edit) === JSON.stringify([...cell, 3])));
+    await first.locator('#importFile').setInputFiles({ name: 'foreign.json', mimeType: 'application/json',
+      buffer: Buffer.from('{"schema":1,"seed":180,"edits":[]}') });
+    await first.waitForFunction(() => document.querySelector('#status').textContent.includes('bound to one world'));
+    assert.deepEqual(await state(), saved);
+    await first.close();
+    await competing.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(competing, 'active');
+    assert.equal(await competing.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
+    assert.deepEqual(await state(), saved);
 
-  await destinationTab.close();
-  await Promise.all([competing.waitForURL(destinationRoute), competing.locator('#switchWorld').click()]);
-  await expectHost(competing, 'active');
-  assert.equal(await competing.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), destinationSeed);
-  assert.equal(await competing.evaluate(() => window.__mythwroughtTest.block(450, 256, 450)), 3);
-  await competing.locator('#menu').click();
-  await competing.locator('#advancedMenu > summary').click();
-  await competing.locator('#save').click();
-  assert.equal(await competing.evaluate(() => document.querySelector('#saveHealth').textContent
-    .startsWith('Verified biome-generation profile')), true);
-  assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), digest);
-  assert.deepEqual(await state(), saved);
-  const restoredSource = await openApp();
-  await expectHost(restoredSource, 'active');
-  assert.equal(await restoredSource.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
-  assert.equal(await restoredSource.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
-  assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ release: (await competing.locator('meta[name="mythwrought-release"]').getAttribute('content')),
-    chromium: browser.version(), seed, recordSha256: sha256, interruptedWorldRepairedBeforeMount: true,
-    originalReceiptRequired: true, oldTabAndOrdinarySaveIsolated: true, competingGameTabRefused: true,
-    importRefused: true, leasedGameSaveReopened: true, destinationSeed,
-    busyDestinationRefused: true, destinationOpenedAndSaved: true, sourceSlotReleasedAndExact: true }, null, 2));
+    const destinationSeed = 2026;
+    const destinationRoute = app + '&civ-seed=' + destinationSeed;
+    const destinationTab = await openApp(destinationRoute);
+    await expectHost(destinationTab, 'active');
+    await competing.locator('#menu').click();
+    await competing.locator('#seedInput').fill(String(destinationSeed));
+    const digest = await setup.evaluate(() => window.fixture.sourceDigest());
+    await competing.locator('#switchWorld').click();
+    await competing.waitForFunction(() => document.querySelector('#seedMessage').textContent.includes('busy'));
+    assert.equal(await competing.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), digest);
+
+    await destinationTab.close();
+    await Promise.all([competing.waitForURL(destinationRoute), competing.locator('#switchWorld').click()]);
+    await expectHost(competing, 'active');
+    assert.equal(await competing.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), destinationSeed);
+    assert.equal(await competing.evaluate(() => window.__mythwroughtTest.block(450, 256, 450)), 3);
+    await competing.locator('#menu').click();
+    await competing.locator('#advancedMenu > summary').click();
+    await competing.locator('#save').click();
+    assert.equal(await competing.evaluate(() => document.querySelector('#saveHealth').textContent
+      .startsWith('Verified biome-generation profile')), true);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), digest);
+    assert.deepEqual(await state(), saved);
+    const restoredSource = await openApp();
+    await expectHost(restoredSource, 'active');
+    assert.equal(await restoredSource.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
+    assert.equal(await restoredSource.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: (await competing.locator('meta[name="mythwrought-release"]').getAttribute('content')),
+      chromium: browser.version(), seed, recordSha256: sha256, interruptedWorldRepairedBeforeMount: true,
+      originalReceiptRequired: true, oldTabAndOrdinarySaveIsolated: true, competingGameTabRefused: true,
+      importRefused: true, leasedGameSaveReopened: true, destinationSeed,
+      busyDestinationRefused: true, destinationOpenedAndSaved: true, sourceSlotReleasedAndExact: true }, null, 2));
+  }
 } finally {
   await browser?.close();
   await new Promise(closed => server.close(closed));

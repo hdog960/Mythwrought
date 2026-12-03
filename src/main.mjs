@@ -564,6 +564,7 @@ function start(nonblockStage=null,developmentHost=null){
     try{
       mobSession=createLiveMobSession({
         world,seed:world.seed,storage:localStorage,
+        canonicalRoster:developmentHost?.canonicalRoster,
         sourceRevision:createMobSourceRevision(world),
         worldKind:caveSession?'cave':'normal',
         spawnOnFirstVisit:combinedWorld(),
