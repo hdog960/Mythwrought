@@ -361,6 +361,23 @@ test('all mountain and snow medium houses expose the eight new native placement 
   }
 });
 
+test('all one hundred medium houses expose source geometry and the last six site contracts', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const entries = catalog.query({ category: 'house', size: 'medium' });
+  assert.equal(entries.length, 100);
+  assert.ok(entries.every(row => row.sourceVersion));
+  const { rows: fixtures } = await readJson('qualification/temperate-medium-dwellings-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 6);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(blueprint.biome, 'temperate');
+    assert.equal(blueprint.portals.length, fixture.replay.preservedDoorPairs);
+    assert.ok(placements.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('the market square roster binds the historical Ironpass version and all five original markets', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const recovery = await readJson('recovered-ironpass-market.json');
