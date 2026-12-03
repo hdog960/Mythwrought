@@ -1,0 +1,119 @@
+{
+  "builderCommit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "canonicalId": "r1:house:desert:small:015",
+  "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+  "fixture": {
+    "evidence": "qualification/small-dwellings-native.json",
+    "evidenceSha256": "441077afe7a301a01f0a30a61916148c06e798c24470ca33c88f85f9a862c381",
+    "snapshotSha256": "94d8538bcf7bbd0c2a42e3473faadb7c7bf8a07ed98679cd923f761e4c793a5c"
+  },
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v1",
+  "sitesTried": [
+    {
+      "site": "civ:surface-v1:180:-4:-3",
+      "attempts": 33,
+      "refusals": {
+        "plot-surface": 21,
+        "entrance": 10,
+        "foundation-depth": 1
+      }
+    }
+  ],
+  "witness": {
+    "site": {
+      "id": "civ:surface-v1:180:-4:-3",
+      "classification": "village",
+      "biome": "desert",
+      "center": [
+        -2651,
+        13,
+        -1924
+      ],
+      "radius": 16,
+      "minY": 8,
+      "maxY": 12,
+      "bearingSamples": 24,
+      "surfaceMaterials": [
+        258,
+        261
+      ],
+      "waterSamples": 0
+    },
+    "ok": true,
+    "canonicalId": "r1:house:desert:small:015",
+    "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+    "origin": [
+      -2651,
+      13,
+      -1942
+    ],
+    "turns": 3,
+    "bounds": {
+      "min": [
+        -2652,
+        13,
+        -1943
+      ],
+      "max": [
+        -2625,
+        25,
+        -1913
+      ]
+    },
+    "foundationCells": 1240,
+    "entrances": [
+      {
+        "at": [
+          -2650,
+          14,
+          -1925
+        ],
+        "facing": "west",
+        "road": true
+      }
+    ],
+    "foundationColumns": 518,
+    "approaches": [
+      [
+        [
+          -2652,
+          13,
+          -1925
+        ],
+        [
+          -2653,
+          13,
+          -1925
+        ],
+        [
+          -2654,
+          12,
+          -1925
+        ],
+        [
+          -2655,
+          12,
+          -1925
+        ],
+        [
+          -2656,
+          12,
+          -1925
+        ]
+      ]
+    ]
+  },
+  "protection": {
+    "playerBlock": [
+      -2651,
+      24,
+      -1942
+    ],
+    "originalPlotRefused": true,
+    "editPreserved": true
+  },
+  "productionAdmitted": false,
+  "worldSaveChanged": false
+}

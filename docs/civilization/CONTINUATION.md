@@ -26,7 +26,7 @@ The authoritative directives are preserved as received. [Unified Alpha roadmap](
 | --- | --- |
 | Preserved geometry | 3,030/3,030 canonical IDs with exact effective versions. 42,095,286 occupied cells in the inherited catalog. |
 | Production-qualified versions | 0/3,030. The real catalog refuses city admission and production placement for all three inspected wall versions. |
-| Natural surface siting | 128 read-only candidates across three signed seeds, all five biomes and 14 of 15 biome/classification pairs. The shortlist contains 96 village, 26 town and 6 city sites. Mountain cities remain unrepresented in this sample. |
+| Natural surface siting | 128 read-only candidates across three signed seeds, all five biomes and 14 of 15 biome/classification pairs. The shortlist contains 96 village, 26 town and 6 city sites. Mountain cities remain unrepresented in this sample. One exact small-house contract passed the provisional desert plot survey on seed 180. |
 | Qualified generated settlements | 0 village, 0 town, 0 city. Witness targets remain 50 of each, at least ten per biome/classification pair, across at least ten seeds. |
 | Citizens and economy | Canonical UNI actor, commerce, inventory, quest and shrine integration pending. No new competing simulation or writer was introduced. |
 | Persistence | Existing schema-1 and source identities are preserved. CIV placement, actor, service and destruction replay are pending. |
@@ -40,7 +40,7 @@ The machine-readable evidence records each seed, biome and class count and each 
 | CIV0 ownership, recovery and intake | 4% | Complete. Exact source, allocation ledger, remaining admission requirements and protected source checkpoints recorded. |
 | CIV1 production catalog | 5% | Intake probe opens the original catalog and reads three exact walls one at a time. Bounded production source loaders and admissions are open. |
 | CIV2 natural geography | 6% | Seeded surface shortlist implemented. Full natural distribution, footprint eligibility, reservations and resource checks are open. |
-| CIV3 foundations | 7% | Sunrack returned a bearing-surface refusal. Mossarch and Frostline returned clearance refusals at all four sampled sites. Natural final qualification is open. |
+| CIV3 foundations | 7% | One desert house passed the inherited foundation and short approach rules on generated terrain. Sunrack returned a bearing-surface refusal. Mossarch and Frostline returned clearance refusals at all four sampled sites. Natural final qualification is open. |
 | CIV4–CIV8 infrastructure, villages, towns, cities and identity | 30% | Open. Use the original counts, weights and uniqueness rules. |
 | CIV9–CIV14 citizens, behavior, commerce, quests, institutions and defense | 32% | Open. Use the existing UNI and Adventure authorities. |
 | CIV15 persistence | 5% | Open. |
@@ -57,6 +57,8 @@ node tools/civilization/audit-builder-intake.mjs ../mythwrought-builder-intake
 ```
 
 The intake opens the frozen Builder metadata once, validates 3,030 distinct identities and 200 fixture rows, checks the exact hashes of the three final walls, and exercises the existing refusal contract. The generated world survey uses real terrain from signed seeds 180, −743 and 3912. The receiving branch adds a read-only `src/civilization` source and development tooling with no numeric asset allocation or persistent settlement writer.
+
+Run `node tools/civilization/audit-village-plot.mjs ../mythwrought-builder-intake` for the first village-plot witness. The exact `r1:house:desert:small:015` contract passed at `[-2651, 13, -1942]` with the inherited quarter-turn 3, 1,240 proposed fill cells and a five-cell natural approach. The audit replayed the result deterministically, refused the original plot after a player block was introduced in a disposable world, and verified the unmodified survey save and the catalog's production refusal. [Village-plot evidence](VILLAGE_PLOT_EVIDENCE.json)
 
 ## Next engineering decision
 

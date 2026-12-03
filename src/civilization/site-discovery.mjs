@@ -22,12 +22,21 @@ function siteRoll(seed, x, z, salt) {
   return (n ^ (n >>> 16)) >>> 0;
 }
 
-function biomeAt(x, z, seed) {
+export function settlementBiomeAt(x, z, seed) {
   const name = v6BiomeAt(x, z, seed)?.name;
   return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
 }
 
-function readBearingColumn(world, base, x, z) {
+export function settlementCellProtected(world, x, y, z) {
+  const base = world.base ?? world;
+  const at = [x, y, z];
+  return base.edits.has(worldKey(x, y, z)) || base.naturalUnderworldCutAt(x, y, z) ||
+    base.environmentCaves.get(x, y, z) !== undefined ||
+    Boolean(world.manual14Layer?.get?.(at) || world.pack3Runtime?.get?.(at) ||
+      world.pack5Layer?.cell?.(at));
+}
+
+export function readSettlementBearingColumn(world, x, z) {
   for (let y = WORLD_MAX_Y; y >= 2; y--) {
     const id = world.get(x, y, z);
     if (id === BLOCK.AIR) continue;
@@ -35,8 +44,7 @@ function readBearingColumn(world, base, x, z) {
       return { water: true };
     if (!bearingMaterial(id) || !bearingMaterial(world.get(x, y - 1, z))) return null;
     for (let py = y - 2; py <= y + 2; py++) {
-      if (base.edits.has(worldKey(x, py, z)) || base.naturalUnderworldCutAt(x, py, z) ||
-          base.environmentCaves.get(x, py, z) !== undefined) return null;
+      if (settlementCellProtected(world, x, py, z)) return null;
     }
     if (!collides(world, x + .5, y + .99, z + .5) ||
         collides(world, x + .5, y + 1, z + .5)) return null;
@@ -58,16 +66,16 @@ export function discoverSettlementSite(world, regionX, regionZ) {
   const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
   const x = regionX * spacing + spacing / 2 + offset(9553);
   const z = regionZ * spacing + spacing / 2 + offset(21991);
-  const biome = biomeAt(x, z, seed);
-  const center = readBearingColumn(world, base, x, z);
+  const biome = settlementBiomeAt(x, z, seed);
+  const center = readSettlementBearingColumn(world, x, z);
   if (!center || center.water) return null;
 
   const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
   const samples = [];
   for (const dz of offsets) for (const dx of offsets) {
     const sx = x + dx, sz = z + dz;
-    if (biomeAt(sx, sz, seed) !== biome) return null;
-    const column = dx === 0 && dz === 0 ? center : readBearingColumn(world, base, sx, sz);
+    if (settlementBiomeAt(sx, sz, seed) !== biome) return null;
+    const column = dx === 0 && dz === 0 ? center : readSettlementBearingColumn(world, sx, sz);
     if (column) samples.push({ x: sx, z: sz, ...column });
   }
   const bearing = samples.filter(column => !column.water);
