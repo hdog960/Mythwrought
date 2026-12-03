@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "97638600f88898b30b70ed521c4ce6559f5200e9",
+  "head": "3d196a3468862bba1e2844728fa9408118e6319a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV proves two distinct reserved village plots connected on natural v2 terrain.",
+  "phase": "Alpha development continuity. CIV reloads and walks two distinct village houses in one disposable v2 world.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Opened exact provisional Micasill and Saltbough versions from the pinned Builder catalog and verified their native fixture receipts. On natural World Ascension v2 seed 180, the first 16-cell search retained Micasill at [-2651,13,-1942] quarter-turn 3. The secondary bounded 48-cell search found Saltbough at [-2670,13,-1990] quarter-turn 1. The footprints, setbacks and approaches are disjoint. The reserved search refused 150 overlaps. The existing native player controller walked the measured 68-position connection in both directions across unmodified sand terrain. Both production catalog admissions remain explicitly closed.",
-  "blocker": "This is a two-building site survey with a natural route, before physical construction, durable placement or the original full village minimum of six buildings. No new qualified production settlement is credited. The active development v3 Dry Basin shell remains preselected only after two further cache experiments failed to improve its cold timing without changing exact terrain.",
-  "remaining": "Materialize a disposable two-house replay via the original physical owners, then bind runtime staging to a qualified durable lease. Complete production Builder and settlement gates, UNI host adoption, remaining Sands/World Ascension, Aetherwilds/Veilreach, Floating Fix and the physical device journey.",
-  "next": "Generalize the existing disposable replay to the two pinned house rotations and their original doorway sources. Use the same native owners and measured connection to verify both houses after one reopen, preserving original single-house evidence and no release activation.",
+  "done": "Placed the exact Micasill quarter-turn 3 and Saltbough quarter-turn 1 sources through original terrain, Pack 2, manual 1/4 and Pack 5 owners. Saved and reopened a single native v2 world with 8,587 terrain edit deltas, 43 Pack 2 cells, 27 manual 1/4 cells and four Pack 5 instances. Native movement entered each house. All 712 authored walkable positions cleared the body and 14 door pairs blocked closed and cleared when reopened. The 68-position natural connecting route remained walkable in both directions after construction. The original single-house result still matched its committed report at exact bytes.",
+  "blocker": "The two-house replay is disposable development evidence. Neither catalog admission is production-approved. A durable authorized cross-owner placement coordinator, the remainder of the original six-to-eight-building village composition, broad biome eligibility and the civilization gameplay systems remain open.",
+  "remaining": "Develop and qualify actual owner-authorized placement with exact stage witnesses and preserved player edits. Continue UNI production host coverage, World Ascension cold/device and regional content, Aetherwilds/Veilreach, Floating Fix and release acceptance.",
+  "next": "Use the two-house replay to stage one durable placement witness, verify partial terrain and participant failure cases and refuse an intervening mutation. Continue the independent UNI live scope and marked World Ascension/physical-device dependencies in separate milestones.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-cohort.mjs /workspace/scratch/mythwrought-builder passed. The normal controller ran the 68-position walk in 1,068 and 1,086 frames. The exact planned result repeated and original v2 schema-1 and Pack 2 bytes stayed intact.",
-    "node tools/civilization/audit-village-plot.mjs /workspace/scratch/mythwrought-builder reproduced the original single-plot evidence byte for byte. git diff --check passed. Native v3 memo/footprint experiments were reverted after matching full geometry bytes but failing to improve the cold samples."
+    "node tools/civilization/audit-village-cohort.mjs /workspace/scratch/mythwrought-builder --replay passed with exact disposable snapshot SHA-256 3a09033f9b95470fcf0d814abb2a2db81172b1970e56314ce2f88cc52c76a1d2. Both native entrance walks took 95 frames. The connection passed 68 positions in both directions.",
+    "node tools/civilization/audit-village-plot.mjs /workspace/scratch/mythwrought-builder --replay produced bytes identical to docs/civilization/VILLAGE_PLOT_REPLAY_EVIDENCE.json. No production world was altered. git diff --check passed."
   ],
   "files": [
-    "src/civilization/village-plot.mjs",
     "tools/civilization/audit-village-cohort.mjs",
-    "docs/civilization/VILLAGE_COHORT_EVIDENCE.json",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/civilization/VILLAGE_COHORT_REPLAY_EVIDENCE.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify latest remote HEAD and Business session alpha-20261203-business-civ-plot-01 using node tools/devkit/continuity.mjs status. Transfer through documented release or creator-authorized exact-head recovery after verified cessation.",
-    "Read docs/civilization/CONTINUATION.md for the exact pinned Builder source, retained v2/pending v3 and UNI writer tests. The new bounded survey leaves all durable gameplay data untouched."
+    "Verify latest remote HEAD and active Business alpha-20261203-business-civ-plot-01 with node tools/devkit/continuity.mjs status. Use normal release or creator-authorized exact-head recovery after writer cessation.",
+    "Use docs/civilization/CONTINUATION.md for the exact source pins, two-house witnesses, existing CIV native repair and scoped UNI and World Ascension proofs."
   ]
 }
