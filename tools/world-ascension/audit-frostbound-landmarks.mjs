@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR } from '../../src/environment-ground.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { BLOCK, chunkWindow, meshChunk } from '../../src/voxel.mjs';
+import { physicalRegionAt } from '../../src/world-height.mjs';
+import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
+import { planHeightStream } from '../../src/world-height-stream.mjs';
+
+const [source, ...extra] = process.argv.slice(2);
+assert.ok(source && !extra.length, 'Pass the clean detached Frostbound checkout');
+const sourceHead = '9546093f7681f1dafc960318e369d0b9af0b43e2';
+const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
+assert.equal(git('rev-parse', 'HEAD'), sourceHead);
+assert.equal(git('status', '--porcelain'), '');
+const load = name => import(pathToFileURL(resolve(source, 'src/frostbound', name)).href);
+const [{ FrostboundSixRegionsCandidate }, { surveyFrostboundLandmarkTile }, { openFrostboundIceFormationWitness }] =
+  await Promise.all([load('s4-silverwood-barrens.mjs'), load('s9-landmark-tiles.mjs'), load('s5-glacier-arch.mjs')]);
+const profiles = [WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR];
+const fixtures = [
+  { seed: -743, tile: [-2, 4], family: 'Frozen Worldwyrm', origin: [-176, 9, 545], probes: 138 },
+  { seed: -743, tile: [1, 5], family: 'Crown of Winter', origin: [149, 9, 658], probes: 1056 },
+  { seed: 19777, tile: [-2, 3], family: 'Glacier Bridge', origin: [-145, 10, 438], probes: 108 },
+  { seed: 19777, tile: [-3, 7], family: 'Whispering Stones', origin: [-320, 7, 1003], probes: 3842 },
+];
+
+function scan(world, tile, limit) {
+  let result, cursor, probes = 0;
+  const started = performance.now();
+  do {
+    result = surveyFrostboundLandmarkTile(world, ...tile, { cursor, limit });
+    probes += result.probes;
+    cursor = result.cursor;
+  } while (cursor);
+  return { ...result, probes, ms: Math.round(performance.now() - started) };
+}
+
+function receivingSource(world) {
+  return {
+    seed: world.seed, edits: world.edits, generationProfile: world.generationProfile,
+    forestSourceVersion: 'world-ascension-receiving', _columnPlan: world._columnPlan.bind(world),
+    environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
+      ? BLOCK.AIR : world.environmentCaves.get(x, y, z) },
+    get: world.get.bind(world), naturalAndLandmarkBlock: world.naturalAndLandmarkBlock.bind(world),
+    upperNaturalOccupied: world.upperNaturalOccupied.bind(world), upperNaturalRevision: world.upperNaturalRevision,
+    surfaceApproachUpperOccupied: world.surfaceApproachUpperOccupied.bind(world),
+  };
+}
+
+function qualify(world, formation) {
+  for (const [x, y, z] of formation.cells) {
+    assert.equal(world.get(x, y, z), BLOCK.AIR);
+    assert.equal(world.environmentCaves.get(x, y, z), undefined);
+  }
+  const projected = openFrostboundIceFormationWitness(world, formation);
+  const route = formation.route.map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = traverseRetainedDescent(projected, route), reverse = traverseRetainedDescent(projected, route.toReversed());
+  assert.equal(forward.reached, route.length);
+  assert.equal(reverse.reached, route.length);
+  const sections = new Map();
+  for (const [x, y, z] of formation.cells) {
+    const owner = physicalRegionAt(x, y, z);
+    if (owner.kind === 'upper') sections.set(owner.key, owner);
+  }
+  const upperMeshes = [...sections.values()].map(({ cx, cz, section, key }) => ({ key,
+    bytes: validateUpperSectionGeometry(meshChunk(projected, cx, cz, section + 1), new Float32Array()),
+  }));
+  assert.ok(upperMeshes.reduce((total, mesh) => total + mesh.bytes, 0) <= UPPER_STAGE_BYTES);
+  Object.defineProperty(projected, 'surfaceApproachUpperOccupied', {
+    value: key => sections.has(key) || world.surfaceApproachUpperOccupied(key),
+  });
+  const visibility = [route[0], route.at(-1)].map(({ x, feet, z }) => {
+    const ground = chunkWindow(x, z, 2).map(chunk => ({ ...chunk, section: 0 }));
+    const owners = planHeightStream(projected, { x: x + .5, feet, z: z + .5 }, ground);
+    assert.equal(owners.length, 25);
+    const occupiedUpper = owners.filter(owner => owner.section > 0 && owner.occupied).length;
+    assert.ok(occupiedUpper <= UPPER_GPU_OWNERS);
+    return { owners: owners.length, occupiedUpper };
+  });
+  if (sections.size) assert.ok(visibility.some(view => view.occupiedUpper > 0));
+  return { forward, reverse, upperMeshes, visibility };
+}
+
+const cases = fixtures.map(({ seed, tile, family, origin, probes }) => {
+  const inherited = scan(new FrostboundSixRegionsCandidate(seed), tile, 64);
+  assert.equal(inherited.state, 'admitted');
+  assert.equal(inherited.family, family);
+  assert.equal(inherited.probes, probes);
+  assert.deepEqual(inherited.formation.origin, origin);
+  const receiving = profiles.map((generator, index) => {
+    const world = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
+    const before = world.save();
+    const baseline = receivingSource(world);
+    const result = scan(baseline, tile, index ? 64 : 17);
+    assert.equal(result.state, 'admitted');
+    assert.equal(result.probes, probes);
+    assert.deepEqual(result.formation, inherited.formation);
+    assert.deepEqual(result.walk, inherited.walk);
+    const native = index ? qualify(baseline, result.formation) : undefined;
+    assert.deepEqual(world.save(), before);
+    return { generator, scanMs: result.ms, native };
+  });
+  const formation = inherited.formation;
+  return { seed, tile, family, origin, probes, cells: formation.cells.length, route: formation.route.length,
+    layoutSha256: createHash('sha256').update(JSON.stringify(formation)).digest('hex'), inheritedWalk: inherited.walk, receiving };
+});
+console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), catalogVersion: 2,
+  nativeSavesPreserved: true, cases }, null, 2));
