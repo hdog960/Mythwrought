@@ -3,6 +3,7 @@
 // natural foot traversal. Physical terrain comes from the actual V6 world.
 // Legacy V2-V5 baseline and player saves are not mutated by screenshot proof.
 import {chromium} from 'playwright';
+import {GAME_RELEASE} from '../../src/app-update.mjs';
 import {PNG} from 'pngjs';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -16,7 +17,7 @@ import {WORLD_MAX_Y} from '../../src/depth.mjs';
 
 const root=process.cwd(),out=path.join(root,'artifacts/manual-v6-live');
 await mkdir(out,{recursive:true});
-const release='20261130-veilreach-near-field-v4';
+const release=GAME_RELEASE;
 const expectedBank='mythwrought-m5-shell-'+release;
 const stagedManifest=JSON.parse(await readFile(path.join(root,'nonblock-stage-assets.json'),'utf8'));
 const publicEntries=Object.entries(stagedManifest.assets).filter(([p])=>!['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(p));

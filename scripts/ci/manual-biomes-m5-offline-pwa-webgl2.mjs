@@ -3,6 +3,7 @@
 // real WASD/fog, save/reload, corrupted profile/map fail-closed restoration.
 // No native stepping shortcut, teleport, orientation setter or production deploy.
 import {chromium} from 'playwright';
+import {GAME_RELEASE} from '../../src/app-update.mjs';
 import {PNG} from 'pngjs';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
@@ -16,7 +17,7 @@ if(!Object.hasOwn(layouts,selected))throw Error('Invalid M5 viewport');
 const [width,height]=layouts[selected],seed=179;
 const root=process.cwd(),out=path.join(root,'artifacts/m5-offline-'+selected);
 await mkdir(out,{recursive:true});
-const release='20261130-veilreach-near-field-v4';
+const release=GAME_RELEASE;
 const expectedBank='mythwrought-m5-shell-'+release;
 const stagedManifest=JSON.parse(await readFile(path.join(root,'nonblock-stage-assets.json'),'utf8'));
 const publicEntries=Object.entries(stagedManifest.assets).filter(([p])=>!['./src/nonblock/stage-offline.mjs','./sw-nonblock-stage.js'].includes(p));
