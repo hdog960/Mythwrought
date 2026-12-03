@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b7194be1f7740cbbd210510f1967f81488e18e38",
+  "head": "c23efed1fcc4ec242a7f1d9a40b215508b585eba",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Dry Basin installed scope qualified and cold mesh costs measured.",
+  "phase": "Alpha development continuity. CIV proves scoped base-journal repair on the pinned village plot.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Measured three alternating cold native samples for each of the two signed Dry Basin seeds and both World Ascension profiles. v2/v3 center medians were 36/91 ms and 28/126 ms. Adjacent v3 chunks reused the tile cache and took 27 and 31 ms. On seed 10301 a cold v3 chunk outside the cuts but in the same tile cost 116 ms versus 30 ms in v2, at identical geometry bytes. The seed -743 center-independent outside tile measured 53 ms in both. A temporary cap memo reproduced all mesh digests and did not improve cost, so it was omitted.",
-  "blocker": "Ordinary v3 admission awaits acceptable terrain startup and physical-device qualification. Device evidence cannot be obtained on this Linux host. CIV cross-owner placement and the authenticated UNI host are open. Aetherwilds also needs the approved complete registry reservation.",
-  "remaining": "Reduce tile qualification cost without altering the immutable v3 cut layout or v2 saves. Continue current CIV and UNI work and finish the inherited regional content, renderer, Aetherwilds, Veilreach and device gates before creator publication.",
-  "next": "Verify the staged-journal CIV branch can be repaired using the original base owner and all other exact persisted owner bytes remain intact. Refuse partial and unknown intervening owner bytes. Continue the v3 loading and UNI host investigations separately.",
+  "done": "Recovered the full staged Micasill base journal through the existing schema-1 base owner in a disposable store. The repair requires write authority and permits exact staged bytes only at the canonical base backup, journal and primary keys. All Pack 2, manual 1/4, Pack 5, profile and selected-seed bytes stayed exact. A second interrupted primary write left the same recoverable state, then retry succeeded. Replaying the completed outcome made no writes. A failed journal write, ungranted writer lease, an incomplete construction owner and an intervening valid Pack 2 water placement preserved the observed bytes.",
+  "blocker": "The repair caller must own the active storage lease for every participating writer. The actual combined host, durable staging witness, writer retirement and normal production settlement placement are open. Sands v3 remains scoped to its qualified development profile pending cold/device qualification.",
+  "remaining": "Mount the inherited UNI canonical actor and gameplay owner only after authenticating its source and inventorying all current writers. Bind CIV private staging and the native repair cases to an authenticated world authority. Complete regional content, Aetherwilds admission, Veilreach, Floating Fix and physical iPhone/creator qualifications.",
+  "next": "Reconcile UNI's pinned S75 active-session retirement plan with the current production main.mjs, profile-aware Pack 2 runtime, and actual original MOB writer. Prove the first bounded writer retirement slice without activating split authority. Continue CIV coordinator and v3 cost fixes independently.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-sands-cold-mesh.mjs passed. All repeat mesh digests match, both signed basin meshes differ from v2 as intended, and outside meshes match v2 at exact bytes. Linux Node v24.22.3 three samples per profile and seed.",
-    "The temporary cap memo was compared for identical full geometry digests and produced no cold timing improvement. Runtime v3 source was restored to the exact Chromium-qualified implementation."
+    "node tools/civilization/audit-village-plot.mjs /workspace/scratch/mythwrought-builder --recovery passed at pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b. It uses the exact provisional house, native loaders, real save bytes, injected primary retry failure, and a live Pack 2 writer for the intervening change.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check passed at 418 source assets. The recovery candidate is not mounted into the installed app. git diff --check passed."
   ],
   "files": [
-    "tools/world-ascension/audit-sands-cold-mesh.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/forgotten-sands-cold-mesh.json",
+    "src/civilization/placement-save-repair.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/civilization/VILLAGE_PLOT_SAVE_REPAIR_EVIDENCE.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify current head and active Business alpha-20261203-business-civ-plot-01 with node tools/devkit/continuity.mjs status. Transfer through the recorded release/recovery procedure.",
-    "Use the evidence and instructions in docs/civilization/CONTINUATION.md for the exact installed Sands fixture, common source pins, native CIV owner cases and physical device prerequisites."
+    "Verify exact remote HEAD and Business session alpha-20261203-business-civ-plot-01 using node tools/devkit/continuity.mjs status. Continue through normal release or creator-authorized exact-head recovery after writer cessation.",
+    "Use docs/civilization/CONTINUATION.md for all native owner, profile and renderer source pins. The save repair only recognizes an exact known staged journal. Preserve partial and foreign bytes for explicit recovery."
   ]
 }
