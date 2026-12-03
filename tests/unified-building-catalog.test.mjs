@@ -127,7 +127,7 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   const repair = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === id);
   assert.equal(hearthSources.rows.length, 351);
   assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 384);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 393);
   assert.equal(catalog.get(id).disposition, 'provisional');
   assert.equal(sha256(JSON.stringify(await loadInheritedBuilding(source))), source.version);
   assert.equal(repair.predecessor.version, source.version);
@@ -151,6 +151,8 @@ test('the regional houses, inns and taverns use their native and visual evidence
     alderlamps: 370, brassfan: 370, ivorybirch: 370, slatehook: 370, willowspan: 370,
     hawthorn: 376, quarrystone: 376, meltglass: 376, spinnerbrook: 376, saffroncup: 376, clovercask: 376,
     elmguard: 383, ridgekettle: 383, cloudhollow: 383, snowhaven: 383, ochrebowl: 383, duneflute: 383, hearthspruce: 383,
+    micasill: 392, saltbough: 392, greenbriar: 392, wrenfold: 392, ferncourt: 392,
+    larkhollow: 392, shalefinch: 392, flintwater: 392, reedwarm: 392,
   };
   for (const [name, count] of Object.entries(expectedComparisons)) {
     const { rows: [row] } = await readJson(`authored-${name}.json`);
@@ -185,6 +187,9 @@ test('the regional houses, inns and taverns use their native and visual evidence
     assert.equal(entries.length, 75);
     assert.ok(entries.every(row => row.sourceVersion));
   }
+  const smallHouses = catalog.query({ category: 'house', size: 'small' });
+  assert.equal(smallHouses.length, 100);
+  assert.ok(smallHouses.every(row => row.sourceVersion));
 });
 
 test('regional services and civic trade replay pinned sources and their authenticated repairs', async () => {

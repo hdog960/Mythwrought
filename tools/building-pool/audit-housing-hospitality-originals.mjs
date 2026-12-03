@@ -8,6 +8,7 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildSmallDwellingOverlays } from '../../src/building-pool/unified/small-dwellings.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -54,6 +55,17 @@ const guesthouseTaproomSites = {
   'r1:tavern:desert:large:002': { origin: [341, 12, -27], turns: 0 },
   'r1:tavern:snow:medium:001': { origin: [-74, 10, 506], turns: 0 },
 };
+const dwellingSites = {
+  'r1:house:desert:small:015': { origin: [739, 10, 215], turns: 3 },
+  'r1:house:desert:small:016': { origin: [739, 11, 199], turns: 1 },
+  'r1:house:enchanted-forest:small:014': { origin: [-176, 8, -395], turns: 0 },
+  'r1:house:enchanted-forest:small:017': { origin: [-40, 10, -379], turns: 2 },
+  'r1:house:enchanted-forest:small:018': { origin: [72, 10, -395], turns: 2 },
+  'r1:house:enchanted-forest:small:020': { origin: [-40, 10, -395], turns: 2 },
+  'r1:house:mountain:small:016': { origin: [-441, 12, 128], turns: 1 },
+  'r1:house:mountain:small:017': { origin: [-545, 17, 128], turns: 0 },
+  'r1:house:snow:small:015': { origin: [-74, 10, 514], turns: 0 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
@@ -85,8 +97,13 @@ const batches = {
     scope: 'Bearing and native save replay for seven hospitality designs on six natural sites and one graded desert fixture.',
     fixtures: () => naturalFixtures(buildGuesthouseTaproomOverlays(), guesthouseTaproomSites),
   },
+  'small-dwellings': {
+    scope: 'Source bearing and native save replay for nine variant small houses on generated terrain.',
+    fixtures: () => naturalFixtures(buildSmallDwellingOverlays(), dwellingSites),
+  },
 };
-const batch = process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'
+const batch = process.argv.includes('--small-dwellings') ? 'small-dwellings'
+  : process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'
   : process.argv.includes('--inns-and-taverns') ? 'inns-and-taverns'
   : process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
   : process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
