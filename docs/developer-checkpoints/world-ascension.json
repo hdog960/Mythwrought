@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e5b773421437e0744391cf0c99c028bf984ac808",
+  "head": "a1440e954d5a2f5cfa7c589c4bb089c5b730de16",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV5 / six connected provisional village plots",
+  "phase": "CIV5 / all six original buildings replay together in one signed v2 save",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The original Sunshale Court temple, Emberwell house and Marrowdune house passed bounded search on signed seed 180 v2 beside the two existing houses and Redwash. Sunshale uses [-2726,8,-1923] with 1615 foundation cells, Emberwell [-2588,13,-1890] with 848, and Marrowdune [-2634,11,-2044] with 1327. Four exact native path links of 41, 42, 44 and 51 positions join the network. The earlier plots, paved road and access paths stayed reserved. Six distinct building plots now share a verified connected layout.",
-  "blocker": "The new plots have source-verified provisional geometry and native access plans. Sunshale and both added houses still need full physical placement and save/renderer checks.",
-  "remaining": "Materialize and replay the newly admitted-in-fixture three sources, qualify the full six-building native and browser routes, and finish CIV production admission and genuine service owners. The inherited UNI, World Ascension and Alpha release gates remain open.",
-  "next": "Materialize the exact Sunshale, Emberwell and Marrowdune geometry in a disposable clone of the authenticated Redwash closed save. Use the original Builder house door successor and trade materializer already used by the branch. Apply all three on their exact preflight poses and check Sunshale's expected 542 native interior positions, doors, full link traversal, original per-section render budgets and preserved earlier construction rows.",
+  "done": "Materialized Sunshale, Emberwell and Marrowdune beside the authenticated Redwash, Micasill and Saltbough image. The original source navigation reached all 542, 416 and 526 new interior positions respectively. All four external links walk both ways and each authentic door pair blocks or clears correctly. The largest affected upper section used 47520 bytes. Schema-1 terrain and all native sidecars round-trip, with every older construction row retained.",
+  "blocker": "The six-building replay qualifies the native provisional sources and terrain. Full village production admission and active service functionality still await the recorded authority gates.",
+  "remaining": "Open all six in the scoped closed browser with an exact extension receipt and then integrate genuine service owners. CIV market/citizens/production catalog and all inherited World Ascension, UNI, device and release gates remain open.",
+  "next": "Bind the exact three-building extension to the existing private six-building village, using the same scoped terrain and construction writers and a distinct strict UNI extension receipt. Preserve the original settlement, road and Redwash receipts. Size the staged witness against the existing 2 MiB cap. Verify a closed Chromium cold reopen and native access, then proceed to original service gameplay authorities.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-extension.mjs BUILDER_CHECKOUT at adcdef7351e4c18a0129c50624cad4f7889e828b. Every candidate was rechecked at its exact pose and four native links passed both directions.",
-    "node tools/civilization/audit-village-cohort.mjs BUILDER_CHECKOUT produced bytes identical to docs/civilization/VILLAGE_COHORT_EVIDENCE.json. git diff --check passed."
+    "node tools/civilization/audit-village-extension.mjs BUILDER_CHECKOUT --replay REDWASH_FIXTURE at adcdef7351e4c18a0129c50624cad4f7889e828b and exact prior service record f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706.",
+    "27282 schema-1 edits, 163 Pack 2 cells, 112 manual 1/4 cells and ten Pack 5 instances. Snapshot SHA-256 ed06596569bcce4ee1b9fae19d54f761f2e3bff39fe53c99f6669436da1e23a1. git diff --check passed."
   ],
   "files": [
-    "src/civilization/village-plot.mjs and tools/civilization/audit-village-extension.mjs",
-    "docs/civilization/VILLAGE_SIX_BUILDING_SURVEY_EVIDENCE.json"
+    "tools/civilization/audit-village-extension.mjs, tools/civilization/village-plot-replay.mjs and docs/civilization/VILLAGE_SIX_BUILDING_REPLAY_EVIDENCE.json"
   ],
   "recovery": [
-    "Sequence 62 preserves the exact Redwash closed service witness and house/road receipts. Reproduce the v3 service-stage fixture through audit-village-service.mjs BUILDER_CHECKOUT --stage PATH with the existing disposable v1 house store.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Use normal release to personal when ending Business. Unexpected recovery requires the creator to authorize the exact current remote head."
+    "Sequence 62 produced the exact Redwash fixture and its three strict receipts. Sequence 63 carries the immutable six-plot survey and routes. Do not overwrite either historical record.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md. Release normally to personal when ending Business, or authorize unexpected recovery of the exact current remote head if Business has stopped."
   ]
 }
