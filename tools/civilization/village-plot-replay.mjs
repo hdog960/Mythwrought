@@ -15,6 +15,7 @@ import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlac
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { paveVillageRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
+import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -86,42 +87,6 @@ function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
     }
   }
   pack5.save();
-}
-
-function placeTrade(world, { manual14, pack5 }, blueprint, candidate, orient) {
-  const { plan, approachFill } = candidate;
-  for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill]) for (let y = fromY; y < toYExclusive; y++) {
-    assert.equal(world.get(x, y, z), BLOCK.AIR);
-    assert.ok(world.set(x, y, z, BLOCK.STONE));
-  }
-  const overrides = new Map(blueprint.nativeMaterialOverrides.map(({ at, asset }) => [at.join(','), liveIds[asset]]));
-  const furnishings = [];
-  for (const { x, y, z, material, orientation = 0, physicalVariant: variant } of blueprint.voxels) {
-    const local = [x, y, z], at = orient(local), native = overrides.get(local.join(','));
-    assert.equal(world.get(...at), BLOCK.AIR);
-    if (native) {
-      assert.ok(world.set(...at, native));
-      continue;
-    }
-    const yaw = material === 'pack2:013' ? 0 : (plan.turns + orientation) % 4;
-    const shape = resolveManualFivePackAsset(material, { orientation: yaw, variant });
-    if (shape.sourcePack === 2) assert.ok(world.placePack2(...at, shape.numericId, { rotation: shape.orientation }));
-    else if (shape.sourcePack === 4) furnishings.push({ at, asset: material, numericId: shape.numericId, orientation: shape.orientation });
-    else {
-      assert.equal(shape.sourcePack, 5);
-      const placed = pack5.layer.place(material, at, shape.orientation, shape.variant);
-      assert.equal(placed.ok, true, placed.reason);
-    }
-  }
-  const manual = manual14.placeMany(furnishings);
-  assert.equal(manual.ok, true, manual.reason);
-  const state = { rotation: plan.turns, open: true };
-  const panel = resolveManualFivePackAsset('pack2:020', { orientation: plan.turns, state });
-  const doors = blueprint.openings.filter(opening => opening.type === 'entrance');
-  const doorCells = doors.flatMap(({ x, y, z }) => [[x, y, z], [x, y + 1, z]].map(at => orient(at)));
-  for (const at of doorCells) assert.ok(world.placePack2(...at, panel.numericId, state));
-  pack5.save();
-  return { doors, doorCells };
 }
 
 function walkExterior(world, approach, [doorX, doorY, doorZ], crossingZ) {
@@ -325,7 +290,7 @@ export async function replayVillageRoad({ world, plots, site, route, reserved })
 }
 
 export function replayVillageService({ blueprint, contract, candidate, site, connection, houseReserved, reserved, planBuildingPlacement,
-  traceTradeNavigation, serviceLink }) {
+  traceTradeNavigation, serviceLink, priorPlans, captureStage }) {
   const fixture = mountainV8Storage(localStorage), seed = Number(fixture.getItem(SELECTED_SEED_KEY));
   const witness = fixture.getItem(villagePlacementWitnessKey(seed));
   assert.equal(createHash('sha256').update(witness).digest('hex'), '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
@@ -342,16 +307,16 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
   assert.equal(road.cells.length, 66);
   assert.ok(paveVillageRoad(staged, road.cells));
   assert.equal(saveM2World(storage, staged).ok, true);
+  const before = captureStage ? readVillagePlacementSave(storage, seed) : null;
   const prior = { base: staged.save().edits, pack2: staged.pack2Snapshot().cells,
     manual14: layers.manual14.snapshot().entries, pack5: layers.pack5.snapshot().entries };
 
   const preflight = prepareHearthVillagePlacement(() => staged, site, contract, planBuildingPlacement, candidate,
     { isReserved: reserved, tradeApproach: true });
   assert.ok(preflight.ok, preflight.reason);
-  const { plan, approaches } = candidate, [ox, oy, oz] = plan.origin;
-  assert.equal(plan.turns, 1);
-  const orient = ([x, y, z], cell = 1) => [ox + blueprint.extents.z - cell - z, oy + y, oz + x];
-  const { doors, doorCells } = placeTrade(staged, layers, blueprint, candidate, orient);
+  const { plan, approaches } = candidate;
+  const orient = tradePlacementTransform(blueprint, plan);
+  const { doors, doorCells } = placeVillageTrade(staged, layers, blueprint, candidate, orient);
   const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers });
   const after = { base: loaded.save().edits, pack2: loaded.pack2Snapshot().cells,
     manual14: reloaded.manual14.snapshot().entries, pack5: reloaded.pack5.snapshot().entries };
@@ -390,6 +355,10 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
     upperSections++;
     maximumUpperBytes = Math.max(maximumUpperBytes, total);
   }
+  if (captureStage) captureStage({ blueprint, candidate, record: encodeVillagePlacementStage({
+    site: site.id, seed, generator: staged.base.generationProfile.generator, plans: [...priorPlans, plan],
+    before, staged: readVillagePlacementSave(storage, seed), service: blueprint.id,
+  }) });
   return { ...replaySnapshot(loaded, reloaded, staged), navigation, exterior, verifiedDoorPairs: doors.length,
     link: { forward, reverse }, upperSections, maximumUpperBytes, priorConstructionRetained: true };
 }

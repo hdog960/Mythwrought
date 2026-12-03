@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
@@ -11,8 +11,9 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 
-const [source, mode, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length && [undefined, '--replay'].includes(mode), 'Pass the pinned Builder checkout and optional --replay');
+const [source, mode, stagePath, ...extra] = process.argv.slice(2);
+assert.ok(source && !extra.length && [undefined, '--replay', '--stage'].includes(mode) && (mode === '--stage' ? stagePath : !stagePath),
+  'Pass the pinned Builder checkout and optional --replay or --stage PATH');
 if (mode) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the original disposable house store');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
@@ -85,17 +86,20 @@ const toSecondEntrance = traverseRetainedDescent(world, crossing);
 assert.ok(toSecondEntrance.ok);
 assert.deepEqual(world.save().edits, cells.toSorted((a, b) => a[0]-b[0] || a[1]-b[1] || a[2]-b[2]));
 
-let replay;
-if (mode === '--replay') {
+let replay, fixtureStage;
+if (mode) {
   const [{ replayVillageService }, { traceTradeNavigation }] = await Promise.all([
     import('./village-plot-replay.mjs'),
     import(pathToFileURL(resolve(source, 'tools/building-pool/trace-trade-navigation.mjs'))),
   ]);
   replay = replayVillageService({ blueprint, contract, candidate: survey.candidate, site, connection,
-    houseReserved, reserved: oldReserved, planBuildingPlacement, traceTradeNavigation, serviceLink: link.route });
+    houseReserved, reserved: oldReserved, planBuildingPlacement, traceTradeNavigation, serviceLink: link.route,
+    priorPlans: buildings.map(building => building.plan), captureStage: stagePath ? stage => { fixtureStage = stage; } : null });
 }
+if (stagePath) await writeFile(stagePath, JSON.stringify(fixtureStage) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ sourceHead, canonicalId, sourceVersion, seed, generator, site: site.id,
   inheritedSnapshot: fixture.testedSite.snapshotSha256, origin: plan.origin, turns: plan.turns,
   approachFill: cells.length, foundationCells: plan.foundationCells, approaches, entranceTravel,
   roadLink: link, toSecondEntrance, refusals: survey.refusals, originalFootprintsReserved: true,
-  sourceRevisionBound: true, productionAdmitted: false, ...(replay ? { replay } : {}) }, null, 2));
+  sourceRevisionBound: true, productionAdmitted: false, ...(replay ? { replay } : {}),
+  ...(fixtureStage ? { serviceStageSha256: digest(fixtureStage.record) } : {}) }, null, 2));

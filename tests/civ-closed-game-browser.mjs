@@ -10,7 +10,8 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
-const villageRoad = process.argv.includes('--village-road');
+const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
+const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const attack = recovery || process.argv.includes('--starter-attack');
 const natural = attack || process.argv.includes('--natural-starter');
@@ -26,6 +27,9 @@ const sha256 = createHash('sha256').update(record).digest('hex');
 assert.equal(sha256, '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
 const reference = villagePlacementReceiptReference(identity, sha256);
 const roadWitness = villageRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null;
+const serviceFixture = serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null;
+if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
+  'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
 const rows = Array.from({ length: source.length }, (_, index) => {
   const key = source.key(index);
   return [key, source.getItem(key)];
@@ -57,7 +61,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -191,6 +195,76 @@ try {
           } finally { tx.close(); }
         });
       },
+      async stageService() {
+        const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
+        const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
+        const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
+        const { villagePlacementReceiptReference } = await load('civilization/placement-stage.mjs');
+        const { blueprint, candidate, record: stagedRecord } = serviceFixture;
+        const { staged, service } = JSON.parse(JSON.parse(stagedRecord).raw);
+        if (service !== blueprint.id || candidate.plan.canonicalId !== service) throw Error('Foreign service fixture');
+        const placement = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
+        const road = { ...placement, source: 'civ:road', attemptId: site + ':road', expectedRevision: 1,
+          evidence: villagePlacementReceiptReference(identity, window.road.digest, 'road') };
+        const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+          readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }), plan: () => null });
+        const options = { storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
+        const finalized = await withReconciledVillageWorld({ ...options, seed, generator,
+          readCommittedReceipt: evidence => evidence === road.evidence ? tx.recover(road) : null },
+        result => result).finally(() => tx.close());
+        if (!finalized.ok) throw Error('Road finalization refused');
+        const result = await withVillagePlacementOwner(options, async owner => {
+          if (owner.prepare(stagedRecord).state !== 'prior') throw Error('Road bytes differ from the service baseline');
+          return owner.apply(writes => {
+            const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
+            const manual14 = createManual14SavedBridge(world, writes), pack5 = createPack5LiveAdapter(world, { storage: writes });
+            world.manual14Layer = manual14.layer;
+            world.manual14Collision = manual14.collision;
+            world.pack5Layer = pack5.layer;
+            world.pack5Collision = pack5.collision;
+            const orient = tradePlacementTransform(blueprint, candidate.plan);
+            placeVillageTrade(world, { manual14, pack5 }, blueprint, candidate, orient);
+            if (!saveM2World(writes, world).ok) throw Error('Service save refused');
+          });
+        });
+        if (result.state !== 'staged') throw Error('Service materialization differed: ' + result.state);
+        const bytes = new TextEncoder().encode(stagedRecord);
+        const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+          .map(byte => byte.toString(16).padStart(2, '0')).join('');
+        const evidence = villagePlacementReceiptReference(identity, digest, 'service', service);
+        const request = { ...placement, source: 'civ:service', attemptId: site + ':service:' + service, expectedRevision: 2, evidence };
+        const door = candidate.plan.entrances[0].at, approach = candidate.approaches[0].at(-1);
+        window.service = { staged, request, road, placement };
+        return { digest, service, door, approach };
+      },
+      serviceRecovered() {
+        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.service.staged);
+      },
+      async commitService() {
+        const { request, road, placement } = window.service;
+        const scope = civFixtureReceiptScope(seed, generator);
+        return withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
+          const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+            readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
+            canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }),
+            plan: (candidate, state) => candidate.evidence === request.evidence && owner.read().state === 'staged' && window.fixture.serviceRecovered()
+              ? { claim: request.attemptId, state, outcome: request.evidence } : null,
+          });
+          try {
+            const oldPlacement = await tx.recover(placement), oldRoad = await tx.recover(road);
+            if (!oldPlacement.ok || !oldRoad.ok) throw Error('Existing house or road receipt missing');
+            const result = await tx.commit(request);
+            const receipts = await Promise.all([placement, road, request].map(entry => tx.recover(entry)));
+            if (!result.ok || receipts.some(entry => !entry.ok || !entry.replayed) ||
+                JSON.stringify(receipts.slice(0, 2)) !== JSON.stringify([oldPlacement, oldRoad]))
+              throw Error('Service, road and placement receipts did not recover');
+            return receipts.map(entry => entry.receipt.revision);
+          } finally { tx.close(); }
+        });
+      },
       async adoptRoster(natural) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey } = await load('mobs/live-game.mjs');
@@ -284,7 +358,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -308,13 +382,45 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
     assert.equal(await setup.evaluate(() => window.fixture.commitRoad()), 2);
   }
+  const serviceResult = serviceFixture ? await setup.evaluate(() => window.fixture.stageService()) : null;
+  if (serviceResult) {
+    await first.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitService()), [1, 2, 3]);
+  }
   const adoption = canonical ? await setup.evaluate(natural => window.fixture.adoptRoster(natural), natural) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
 
-  if (villageRoad) {
+  if (serviceResult) {
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), serviceResult.door));
+    await reopened.evaluate(({ approach, door }) => {
+      window.__mythwroughtTest.teleportCave(...approach, { offsetZ: .6 });
+      window.__mythwroughtTest.aimAt(door[0], door[1], door[2] + .1);
+    }, serviceResult);
+    await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await reopened.keyboard.down('w');
+    try {
+      await reopened.waitForFunction(([x]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && pose.x < x;
+      }, serviceResult.door, { timeout: 20000 });
+    } catch (error) {
+      const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+      throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
+    } finally { await reopened.keyboard.up('w'); }
+    assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), seed, ...serviceResult, receipts: [1, 2, 3],
+      mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true }, null, 2));
+  } else if (villageRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];
     await first.evaluate(({ start, next }) => {

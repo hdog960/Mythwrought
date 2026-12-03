@@ -3,7 +3,7 @@ import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { inspectVillagePlacementStage, repairVillagePlacementStage,
-  villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageKind,
+  villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension,
   villagePlacementStageScope } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
@@ -117,7 +117,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         try {
           const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
           const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-          const reference = villagePlacementReceiptReference(identity, digest, villagePlacementStageKind(record));
+          const { kind, service } = villagePlacementStageExtension(record);
+          const reference = villagePlacementReceiptReference(identity, digest, kind, service);
           const { source, claim } = villagePlacementReceiptRoute(reference);
           requireCurrent();
           const result = await readCommittedReceipt(reference);

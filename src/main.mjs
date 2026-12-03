@@ -3828,12 +3828,13 @@ function start(nonblockStage=null,developmentHost=null){
         jumpQueued=false;
         return {...pos};
       },
-      teleportCave(x,y,z){
+      teleportCave(x,y,z,{offsetX=.5,offsetZ=.5}={}){
         // Local regression-only camera for inspecting actual underground art.
         // Never accessible from the public GitHub Pages build.
-        if(![x,y,z].every(Number.isInteger)||collides(world,x+.5,y+.01,z+.5))
+        if(![x,y,z].every(Number.isInteger)||![offsetX,offsetZ].every(value=>Number.isFinite(value)&&value>=0&&value<1)||
+           collides(world,x+offsetX,y+.01,z+offsetZ))
           throw Error('Unsafe local-only underground camera position');
-        Object.assign(player,{x:x+.5,feet:y+.01,z:z+.5,
+        Object.assign(player,{x:x+offsetX,feet:y+.01,z:z+offsetZ,
           vX:0,vY:0,vZ:0,onGround:true});
         jumpQueued=false;
         return {x:player.x,feet:player.feet,z:player.z};

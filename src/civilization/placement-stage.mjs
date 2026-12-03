@@ -8,16 +8,20 @@ import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const stageVersion = 1;
 const roadStageVersion = 2;
+const serviceStageVersion = 3;
 const maxStageLength = 2 * 1024 * 1024;
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
 const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
 
-export const villagePlacementReceiptReference = ({ site, seed, generator }, digest, kind) =>
-  JSON.stringify({ site, seed, generator, digest, ...(kind === 'road' ? { kind } : {}) });
+export const villagePlacementReceiptReference = ({ site, seed, generator }, digest, kind, service) =>
+  JSON.stringify({ site, seed, generator, digest, ...(kind === 'road' ? { kind } : {}),
+    ...(kind === 'service' ? { kind, service } : {}) });
 
 export function villagePlacementReceiptRoute(reference) {
-  const { site, kind } = JSON.parse(reference);
-  return kind === 'road' ? { source: 'civ:road', claim: site + ':road' } : { source: 'civ:placement', claim: site };
+  const { site, kind, service } = JSON.parse(reference);
+  if (kind === 'road') return { source: 'civ:road', claim: site + ':road' };
+  if (kind === 'service') return { source: 'civ:service', claim: site + ':service:' + service };
+  return { source: 'civ:placement', claim: site };
 }
 
 function hasScope(stage, scope) {
@@ -26,7 +30,8 @@ function hasScope(stage, scope) {
 
 function validateStage(stage, version) {
   const { site, seed, generator, plots, before, staged } = stage;
-  const expectedFields = version === roadStageVersion ? [...fields, 'road'] : fields;
+  const expectedFields = version === roadStageVersion ? [...fields, 'road'] :
+    version === serviceStageVersion ? [...fields, 'service'] : fields;
   if (Object.keys(stage).length !== expectedFields.length || expectedFields.some(field => !Object.hasOwn(stage, field)) ||
       !Number.isInteger(seed) || seed !== (seed | 0) || !isWorldAscensionGenerator(generator) ||
       typeof site !== 'string' || !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) ||
@@ -48,6 +53,8 @@ function validateStage(stage, version) {
           Number.isSafeInteger(prior) && prior > 0 && state?.id === VILLAGE_ROAD_PAVING_ID && [0, 1].includes(state.rotation)))
       throw Error('Invalid staged village road');
   }
+  if (version === serviceStageVersion && (typeof stage.service !== 'string' || !ids.has(stage.service)))
+    throw Error('Invalid staged village service');
   if (classifyVillagePlacementRecovery(before, staged, staged).state !== 'staged')
     throw Error('Invalid staged village owner bytes');
   const key = worldSlotKey(seed) + BIOME_PROFILE_SUFFIX;
@@ -60,10 +67,11 @@ function validateStage(stage, version) {
 
 // Serialize observed owner bytes for the caller's existing durable transaction
 // owner. The checksum verifies integrity; authority comes from that owner.
-export function encodeVillagePlacementStage({ site, seed, generator, plans, before, staged, road }) {
+export function encodeVillagePlacementStage({ site, seed, generator, plans, before, staged, road, service }) {
   const plots = plans.map(placementIdentity);
-  const version = road === undefined ? stageVersion : roadStageVersion;
-  const stage = { site, seed, generator, plots, before, staged, ...(road === undefined ? {} : { road }) };
+  const version = service !== undefined ? serviceStageVersion : road !== undefined ? roadStageVersion : stageVersion;
+  const stage = { site, seed, generator, plots, before, staged, ...(road === undefined ? {} : { road }),
+    ...(service === undefined ? {} : { service }) };
   validateStage(stage, version);
   const raw = JSON.stringify(stage);
   const record = JSON.stringify({ version, checksum: saveFingerprint(raw), raw });
@@ -73,7 +81,7 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
 
 export function matchesVillagePlacementPlans(record, scope, plans) {
   const { stage } = openStage(record, scope);
-  return Boolean(stage) && stage.road === undefined &&
+  return Boolean(stage) && stage.road === undefined && stage.service === undefined &&
     JSON.stringify(stage.plots.map(placementIdentity)) === JSON.stringify(plans.map(placementIdentity));
 }
 
@@ -81,7 +89,7 @@ function decodeStage(record) {
   try {
     if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
     const { version, checksum, raw } = JSON.parse(record);
-    if (![stageVersion, roadStageVersion].includes(version) || typeof raw !== 'string' || saveFingerprint(raw) !== checksum)
+    if (![stageVersion, roadStageVersion, serviceStageVersion].includes(version) || typeof raw !== 'string' || saveFingerprint(raw) !== checksum)
       return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
     validateStage(stage, version);
@@ -97,9 +105,10 @@ export function villagePlacementStageScope(record) {
   return { site: stage.site, seed: stage.seed, generator: stage.generator };
 }
 
-export function villagePlacementStageKind(record) {
+export function villagePlacementStageExtension(record) {
   const { stage } = decodeStage(record);
-  return stage && (stage.road === undefined ? 'placement' : 'road');
+  if (stage?.service) return { kind: 'service', service: stage.service };
+  return stage?.road ? { kind: 'road' } : {};
 }
 
 function openStage(record, expectedScope) {

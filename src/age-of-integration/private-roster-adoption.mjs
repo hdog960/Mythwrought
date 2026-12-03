@@ -2,6 +2,7 @@ import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { readNativeStarterBirth } from '../mobs/live-game.mjs';
+import { villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
 
 const actorId = 'civ-builder';
 const adoptionSource = 'mob:adopt-legacy-roster';
@@ -39,9 +40,11 @@ function rosterReceiptMatches(receipts, adoption, birth, original, checksum, set
       case 'mob:attack-clear':
         if (!birth) return false;
         break;
-      case 'civ:road': {
+      case 'civ:road':
+      case 'civ:service': {
         const reference = JSON.parse(receipt.outcome);
-        if (reference.kind !== 'road' || reference.site !== settlement || receipt.claim !== settlement + ':road' ||
+        const route = villagePlacementReceiptRoute(receipt.outcome);
+        if (reference.site !== settlement || receipt.claim !== route.claim || receipt.request.source !== route.source ||
             receipt.request.evidence !== receipt.outcome) return false;
         break;
       }
