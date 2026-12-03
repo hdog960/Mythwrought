@@ -9,18 +9,21 @@ import { BLOCK } from '../../src/voxel.mjs';
 
 const seed = 180;
 const crest = [-528, 127, 0];
-const fixtures = [
-  { label: 'before-tile-reuse', head: '06abd8c1be06a25068e44b899f959d2582fdfeb1' },
-  { label: 'after-tile-reuse', head: '9521b38876e4e1bdd8c103d60ee80408fb832457' },
-];
-const roots = process.argv.slice(2);
-assert.equal(roots.length, fixtures.length, 'Pass clean Peaks worktrees from before and after tile reuse');
+const tileReuse = { label: 'after-tile-reuse', head: '9521b38876e4e1bdd8c103d60ee80408fb832457' };
+const measureMemo = process.argv[2] === '--memo';
+const fixtures = measureMemo ? [tileReuse, {
+  label: 'bounded-baseline-memo', tree: '2389b9c345360ec01c754bff1e8cbdafd82c9db0',
+}] : [{ label: 'before-tile-reuse', head: '06abd8c1be06a25068e44b899f959d2582fdfeb1' }, tileReuse];
+const roots = process.argv.slice(measureMemo ? 3 : 2);
+assert.equal(roots.length, fixtures.length, 'Pass the two clean Peaks worktrees for this comparison');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = (root, path) => import(pathToFileURL(resolve(root, path)).href);
 
 async function readFixture(fixture, root) {
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-  assert.equal(git('rev-parse', 'HEAD'), fixture.head);
+  const head = git('rev-parse', 'HEAD'), tree = git('rev-parse', 'HEAD^{tree}');
+  if (fixture.head) assert.equal(head, fixture.head);
+  if (fixture.tree) assert.equal(tree, fixture.tree);
   assert.equal(git('status', '--porcelain'), '');
   const [profile, voxel, height, budget, stream] = await Promise.all([
     load(root, 'src/manual-biomes/profile-world.mjs'),
@@ -29,7 +32,7 @@ async function readFixture(fixture, root) {
     load(root, 'src/world-height-budget.mjs'),
     load(root, 'src/world-height-stream.mjs'),
   ]);
-  return { ...fixture, tree: git('rev-parse', 'HEAD^{tree}'), profile, voxel, height, budget, stream };
+  return { ...fixture, head, tree, profile, voxel, height, budget, stream };
 }
 
 const revisions = await Promise.all(fixtures.map((fixture, index) => readFixture(fixture, roots[index])));

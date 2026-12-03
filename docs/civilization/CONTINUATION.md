@@ -80,6 +80,18 @@ node tools/world-ascension/audit-peaks-cold-mesh.mjs ../peaks-before ../peaks-af
 
 On the shared Linux host, the median of three fresh-world ground meshes was 901 ms before tile reuse and 917 ms after. The summit medians were 682 ms and 673 ms. Both mesh pairs were byte-identical. On seed 180, the recorded view anchors retained the 25-owner and eight occupied upper-owner limits. Reopening identical schema-1 bytes under the same World Ascension profile ID yielded air at `[-528, 127, 0]` on the receiving branch and solid material 505 on both Peaks revisions. Qualify a distinct immutable profile for the Peaks mount and preserve the current profile's generated terrain on reopen. [Measurement and save evidence](../developer-checkpoints/evidence/2026-12-03/shattered-peaks-cold-mesh.json)
 
+The next Peaks experiment caches only immutable pre-overlay cells from Y−3 through Y19 in up to 24 horizontal tiles. Its maximum cell payload is 282,624 bytes per world. Against the tile-reuse revision on the same run, median cold time fell from 875 to 456 ms for the ground mesh and from 675 to 326 ms for the summit. Both meshes remained byte-identical and retained the same occupancy and crest behavior. The pinned fork remains subject to the generator ID and cold loading gates. [Cache experiment](../../dev-recovery/shattered-peaks/bounded-baseline-memo.patch) · [Measurement](../developer-checkpoints/evidence/2026-12-03/shattered-peaks-baseline-memo.json)
+
+From this repository root, apply the experiment to a fresh detached worktree from the tile-reuse head. The audit verifies the resulting tree, so the local commit date may vary.
+
+```sh
+repo=$(git rev-parse --show-toplevel)
+git worktree add --detach ../peaks-memo 9521b38876e4e1bdd8c103d60ee80408fb832457
+git -C ../peaks-memo apply --index "$repo/dev-recovery/shattered-peaks/bounded-baseline-memo.patch"
+git -C ../peaks-memo commit -m "Bound repeated immutable Peaks baseline reads"
+node tools/world-ascension/audit-peaks-cold-mesh.mjs --memo ../peaks-after ../peaks-memo
+```
+
 ## Next engineering decision
 
 Use a small authenticated village cohort as the first placement slice. Bind one candidate settlement to existing exact-version building contracts, real access routes and revision-checked world placement. The wall refusals justify a separate perimeter-based terrain search with oriented footprint samples and source-protected foundations. Preserve inherited fill and renderer limits. Advance UNI canonical actor and gameplay integration alongside those CIV foundations. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest.
