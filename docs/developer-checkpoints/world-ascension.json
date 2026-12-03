@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2ac921debfff2f6d159913dfbd5007f19fcf60e3",
+  "head": "2815c1b5ce90c19e2d8a0894d595ad4319d7dc04",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Actual game starts under the authenticated Civilization save lease in a private closed route.",
+  "phase": "Alpha development continuity. Closed Civilization game verifies safe saved-world selection across two save-slot leases.",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "Mounted the reconciled Civilization bootstrap in the real game through a loopback-only route. It verifies and repairs the seeded interruption and refuses to mount until the original pinned UNI module recovers the committed receipt. Under the same lock the actual game Save button recorded a terrain edit. A second real game tab was refused until the first closed, then reopened the exact edit. An older same-seed writer could update its original Mountain slot without affecting the private fixture or ordinary save. An imported world was refused while the live lease was held.",
-  "blocker": "The fixed-seed host is loopback-only and uses provisional house evidence. Normal-world transfer needs coordinated source and destination leases, and normal New World still needs actual catalog and host authority before Civilization admission. Remaining UNI, World Ascension, Aetherwilds and physical iPhone gates are open.",
-  "remaining": "Develop a scoped transfer that preserves the current world on failure. Qualify the broader real game host, canonical UNI state and catalog approvals, and continue the other inherited workstreams. Preserve creator release approval and exact handoff procedure.",
-  "next": "Design and implement the fixed private host's destination-lease handoff on saved-world selection. Prove separate seed ownership, refusal while a destination is owned, and reload under a new lease without modifying the source or ordinary saves. Continue independent requirements efficiently and publish durable milestones.",
+  "done": "The private game route preflights an existing destination under its lease while the source remains owned. A busy destination leaves the source active. Available selections save the source before navigating to the exact destination URL. Destination startup reacquires and revalidates that lease. Chromium verified independent simultaneous seed ownership, refused a busy destination, saved after switching to seed 2026, and reopened the released source with exact native owner bytes. Ordinary and previously used Mountain namespaces remained isolated and the persistent private default stayed on seed 180.",
+  "blocker": "This is a closed fixture for previously provisioned saves and provisional assets. A destination can become busy between preflight and the new document, where startup refuses safely. Normal New World, imports, production catalog and broader CIV/UNI activation remain open, along with regional and physical device acceptance.",
+  "remaining": "Advance the compiled Alpha roadmap across World Ascension, UNI and CIV. Qualify the normal path only with authenticated shared runtime ownership, actual catalog admissions, remaining regional scope, physical iPhone and creator release approval.",
+  "next": "Reconcile the original Frostbound signed landmark outcomes against current v2 and v4 terrain. Choose a source-compatible candidate slice while preserving cave, older snow, water, terrain and shared GPU limits. Keep separate incomplete CIV and UNI work in their measured scope.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=<durable-fixture-file> tests/civ-closed-game-browser.mjs passed in Chromium 156 for shell 20261203-civ-host-rc1. Verified real rendered game startup, live UI Save, locked second tab, older native writer, imported-world refusal, strict UNI proof and exact reopen.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16. Stage manifest verified 426 source assets at 20261203-v15. UNI module byte-identical to original blob 019c044dcaa2c9e2ca760e13dd16f86bdfa0dacd. git diff --check passed."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=<existing durable fixture> tests/civ-closed-game-browser.mjs passed in Chromium 156 for shell 20261203-civ-host-rc2. One focused fixture reused previous interruption input and covered actual GO navigation, busy destination, Save, older namespace and exact source release/reopen.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16. Stage manifest check verified 426 source assets at 20261203-v16. Syntax and git diff --check passed."
   ],
   "files": [
     "src/civilization/game-host-fixture.mjs",
-    "src/civilization/placement-owner.mjs",
-    "src/age-of-integration/gameplay-transactions.mjs",
     "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/VILLAGE_CLOSED_GAME_EVIDENCE.json",
+    "docs/civilization/VILLAGE_GAME_TRANSFER_EVIDENCE.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Business holds alpha-20261203-business-civ-host-02. Verify the live HEAD with node tools/devkit/continuity.mjs status. Personal can take over after normal release or creator-authorized exact-head recovery if work stops unexpectedly.",
-    "Use docs/civilization/CONTINUATION.md to reconstruct the disposable native witness and the real loopback game check. Keep normal world entry and all historic save identities intact, and retain exact physical-device and publication gates."
+    "Verify current remote HEAD and active Business alpha-20261203-business-civ-host-02 using node tools/devkit/continuity.mjs status. A planned takeover uses release to personal, otherwise use the documented creator-authorized exact-head recovery after active work has ceased.",
+    "Reproduce the durable and test browser inputs using docs/civilization/CONTINUATION.md and the pinned original Builder and UNI checkouts. The closed game branch has no catalog approval or device evidence."
   ]
 }
