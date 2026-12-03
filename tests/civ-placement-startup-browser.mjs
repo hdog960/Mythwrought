@@ -1,0 +1,157 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { resolve, sep } from 'node:path';
+import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
+import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const [uniPath] = process.argv.slice(2);
+assert.ok(uniPath && process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
+  'Use the disposable Web Storage file produced by the --durable audit and the pinned UNI checkout');
+const uni = resolve(uniPath);
+const git = (...args) => execFileSync('git', args, { cwd: uni, encoding: 'utf8' }).trim();
+assert.equal(git('rev-parse', 'HEAD'), '57a119b6dd37ebb531ec53d6c6faa1bfce64d11d');
+assert.equal(git('status', '--porcelain'), '');
+const witness = mountainV8Storage(localStorage).getItem(villagePlacementWitnessKey(180));
+const scope = villagePlacementStageScope(witness);
+assert.ok(scope && scope.seed === 180);
+const recordSha256 = createHash('sha256').update(witness).digest('hex');
+assert.equal(recordSha256, '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
+const reference = villagePlacementReceiptReference(scope, recordSha256);
+
+const server = createServer(async (request, response) => {
+  try {
+    const path = new URL(request.url, 'http://localhost').pathname;
+    if (path === '/') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<!doctype html><title>CIV recovery fixture</title>');
+    const base = path.startsWith('/uni/src/') ? uni : root;
+    const relative = base === uni ? path.slice('/uni/'.length) : path.slice(1);
+    const file = resolve(base, relative);
+    if (!relative.startsWith('src/') || !file.startsWith(base + sep + 'src' + sep) || !file.endsWith('.mjs'))
+      return response.writeHead(404).end();
+    const bytes = await readFile(file);
+    return response.writeHead(200, { 'Content-Type': 'text/javascript' }).end(bytes);
+  } catch {
+    return response.writeHead(404).end();
+  }
+});
+await new Promise(ready => server.listen(0, '127.0.0.1', ready));
+const { chromium } = createRequire(import.meta.url)('playwright');
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
+  const context = await browser.newContext();
+  const openTab = async () => {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + server.address().port);
+    await page.evaluate(async ({ record, scope, reference }) => {
+      const { withVillagePlacementOwner, withReconciledVillageWorld, villagePlacementWitnessKey } =
+        await import('/src/civilization/placement-owner.mjs');
+      const { readVillagePlacementSave, villagePlacementSaveKeys } = await import('/src/civilization/placement-save-repair.mjs');
+      const { inspectVillagePlacementStage } = await import('/src/civilization/placement-stage.mjs');
+      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const { openM2World, planM2WorldChoice } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
+      const { savePack2LiveWorld } = await import('/src/pack2-world.mjs');
+      const { saveWorldSafe } = await import('/src/persistence.mjs');
+      const { SELECTED_SEED_KEY, worldSlotKey } = await import('/src/seeds.mjs');
+      const { openGameplayTransactions } = await import('/uni/src/age-of-integration/gameplay-transactions.mjs');
+      const { before, staged } = JSON.parse(JSON.parse(record).raw);
+      const storage = mountainV8Storage(localStorage);
+      const { seed, generator, site } = scope;
+      const keys = villagePlacementSaveKeys(seed);
+      const primary = worldSlotKey(seed);
+      const witnessKey = villagePlacementWitnessKey(seed);
+      const options = { storage: localStorage, isolated: true, scope, verifyWriteAuthority: identity => identity.seed === seed && identity.isolated };
+      const check = (condition, label) => { if (!condition) throw Error(label); };
+      const actorId = 'civ-builder';
+      const uniScope = { worldId: 'world:' + seed, profileId: generator, generation: 'civ-browser-audit' };
+      const request = { actorId, source: 'civ:placement', sourceRevision: '0', attemptId: site, expectedRevision: 0, evidence: reference };
+      const finalState = JSON.stringify({ settlement: site });
+      const tx = () => openGameplayTransactions({ indexedDB, scope: uniScope,
+        readContext: () => ({ ...uniScope, actorId, mode: 'survival', active: true, writable: true }),
+        canInitialize: () => true, initialState: '{}', validateState: value => value === '{}' || value === finalState,
+        plan: q => q.evidence === reference && inspectVillagePlacementStage(storage, record, scope).state === 'staged'
+          ? { claim: site, state: finalState, outcome: reference } : null,
+      });
+      let starts = 0;
+      const boot = db => withReconciledVillageWorld({ ...options, seed, generator,
+        readCommittedReceipt: value => { check(value === reference, 'receipt reference'); return db.recover(request); },
+      }, result => { starts++; return result; });
+      window.civ = {
+        hold() {
+          localStorage.setItem(primary, 'ordinary slot sentinel');
+          storage.setItem(SELECTED_SEED_KEY, String(seed));
+          for (const [owner, names] of Object.entries(keys)) names.forEach((key, i) => {
+            if (before[owner][i] !== null) storage.setItem(key, before[owner][i]);
+          });
+          withVillagePlacementOwner(options, async owner => {
+            check(owner.prepare(record).state === 'prior', 'witness preparation');
+            const result = await owner.apply(writes => {
+              // Seed the already-verified construction sidecars of the exact
+              // fixture, then reproduce an interruption in the real save code.
+              for (const owner of ['manual14', 'pack5']) keys[owner].forEach((key, i) => {
+                if (staged[owner][i] !== null) writes.setItem(key, staged[owner][i]);
+              });
+              const image = new Map(Object.entries(keys).flatMap(([owner, names]) =>
+                names.map((key, i) => [key, staged[owner][i]])));
+              const { world } = openM2World({ getItem: key => image.get(key) ?? null }, planM2WorldChoice(String(seed)));
+              check(savePack2LiveWorld(writes, world).ok, 'Pack 2 save');
+              const result = saveWorldSafe({ ...writes, setItem(key, value) {
+                if (key === primary) throw Error('Injected primary interruption');
+                writes.setItem(key, value);
+              } }, world.base, { select: false });
+              check(!result.ok && result.detail.includes('Injected primary interruption'), 'base interruption');
+            });
+            window.writerState = result.state;
+            await new Promise(() => {});
+          }).catch(error => { window.writerState = error.message; });
+        },
+        async busy() {
+          const result = await withReconciledVillageWorld({ ...options, seed, generator,
+            readCommittedReceipt: () => { throw Error('Busy tab read a receipt'); } },
+          () => { throw Error('Busy tab mounted a world'); });
+          return result;
+        },
+        async recover() {
+          let db = await tx();
+          check((await db.initialize()).ok, 'strict IndexedDB initialization');
+          const missing = await boot(db);
+          check(starts === 0 && storage.getItem(witnessKey) === record, 'premature startup');
+          check(JSON.stringify(readVillagePlacementSave(storage, seed)) === JSON.stringify(staged), 'native journal recovery');
+          const committed = await withVillagePlacementOwner(options, () => db.commit(request));
+          check(committed.ok, 'strict IndexedDB receipt commit');
+          db.close();
+          db = await tx();
+          const started = await boot(db);
+          const persisted = await db.read();
+          db.close();
+          return { missing, started, starts, persisted, witnessCleared: storage.getItem(witnessKey) === null,
+            exactPhysicalBytes: JSON.stringify(readVillagePlacementSave(storage, seed)) === JSON.stringify(staged),
+            ordinarySlotPreserved: localStorage.getItem(primary) === 'ordinary slot sentinel' };
+        },
+      };
+    }, { record: witness, scope, reference });
+    return page;
+  };
+  const first = await openTab(), second = await openTab();
+  await first.evaluate(() => window.civ.hold());
+  await first.waitForFunction(() => window.writerState !== undefined, { }, { timeout: 20000 });
+  assert.equal(await first.evaluate(() => window.writerState), 'journal-recoverable');
+  assert.deepEqual(await second.evaluate(() => window.civ.busy()), { ok: false, state: 'busy' });
+  await first.close();
+  const result = await second.evaluate(() => window.civ.recover());
+  assert.deepEqual(result.missing, { ok: false, state: 'receipt-unverified' });
+  assert.deepEqual(result.started, { ok: true, state: 'finalized', revision: 1 });
+  assert.deepEqual(result.persisted, { ok: true, revision: 1, state: JSON.stringify({ settlement: scope.site }) });
+  assert.equal(result.starts, 1);
+  assert.ok(result.witnessCleared && result.exactPhysicalBytes && result.ordinarySlotPreserved);
+  console.log(JSON.stringify({ chromium: browser.version(), node: process.version, scope, recordSha256,
+    competingTabRefused: true, parentTabClosedBeforeRecovery: true, strictIndexedDbReceiptReopened: true, ...result }, null, 2));
+} finally {
+  await browser?.close();
+  await new Promise(closed => server.close(closed));
+}
