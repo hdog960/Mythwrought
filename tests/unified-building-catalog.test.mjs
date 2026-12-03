@@ -378,6 +378,21 @@ test('all one hundred medium houses expose source geometry and the last six site
   }
 });
 
+test('large desert and woodland houses bind nine exact source and site versions', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const { rows: fixtures } = await readJson('qualification/desert-and-woodland-large-houses-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 9);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(blueprint.portals.length, fixture.replay.preservedDoorPairs);
+    const placement = placements.find(row => row.canonicalId === fixture.canonicalId);
+    assert.equal(placement.sourceVersion, fixture.version);
+    assert.deepEqual(placement.testedSite.grading ?? null, fixture.grading);
+  }
+});
+
 test('the market square roster binds the historical Ironpass version and all five original markets', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const recovery = await readJson('recovered-ironpass-market.json');

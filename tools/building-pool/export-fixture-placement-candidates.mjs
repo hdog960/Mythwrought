@@ -20,6 +20,7 @@ const reports = [
   { file: 'desert-and-woodland-dwellings-native', contract: createHearthFixtureContract },
   { file: 'mountain-and-snow-dwellings-native', contract: createHearthFixtureContract },
   { file: 'temperate-medium-dwellings-native', contract: createHearthFixtureContract },
+  { file: 'desert-and-woodland-large-houses-native', contract: createHearthFixtureContract },
   { file: 'natural-desert-originals', contract: createHearthFixtureContract },
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
   { file: 'ridge-and-water-services-native', contract: createHearthFixtureContract },
@@ -83,6 +84,7 @@ for (const { file, contract, take = () => true } of reports) {
         profile, origin, turns, entrances, foundationFill, approachFill: row.approachFill ?? 0,
         evidence: path, evidenceSha256: hash(evidence),
         snapshotSha256,
+        ...(row.grading ? { grading: row.grading } : {}),
       },
     });
   }

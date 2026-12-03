@@ -8,6 +8,7 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildLargeDesertWoodlandHouseOverlays } from '../../src/building-pool/unified/desert-and-woodland-large-houses.mjs';
 import { buildTemperateMediumDwellingOverlays } from '../../src/building-pool/unified/temperate-medium-dwellings.mjs';
 import { buildMountainSnowDwellingOverlays } from '../../src/building-pool/unified/mountain-and-snow-dwellings.mjs';
 import { buildDesertWoodlandDwellingOverlays } from '../../src/building-pool/unified/desert-and-woodland-dwellings.mjs';
@@ -110,6 +111,17 @@ const temperateMediumSites = {
   'r1:house:temperate:medium:019': { origin: [-568, 10, -412], turns: 2 },
   'r1:house:temperate:medium:020': { origin: [-73, 9, 100], turns: 3 },
 };
+const largeDesertWoodlandSites = {
+  'r1:house:desert:large:001': { origin: [731, 13, 7], turns: 1, graded: true },
+  'r1:house:desert:large:012': { origin: [405, 9, -72], turns: 1, graded: true },
+  'r1:house:desert:large:013': { origin: [361, 9, -137], turns: 1, graded: true },
+  'r1:house:desert:large:014': { origin: [731, 14, 7], turns: 1, graded: true },
+  'r1:house:desert:large:017': { origin: [731, 15, 7], turns: 1, graded: true },
+  'r1:house:desert:large:018': { origin: [731, 9, 7], turns: 1, graded: true },
+  'r1:house:enchanted-forest:large:011': { origin: [86, 10, -379], turns: 0 },
+  'r1:house:enchanted-forest:large:012': { origin: [78, 10, -379], turns: 0 },
+  'r1:house:enchanted-forest:large:015': { origin: [94, 10, -379], turns: 0 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
@@ -161,8 +173,13 @@ const batches = {
     scope: 'Source backing and native save replay for the final six temperate medium houses on generated terrain.',
     fixtures: () => naturalFixtures(buildTemperateMediumDwellingOverlays(), temperateMediumSites),
   },
+  'desert-and-woodland-large-houses': {
+    scope: 'Source bearing and native save replay for six large desert houses on graded pads and three large woodland houses on natural sites.',
+    fixtures: () => naturalFixtures(buildLargeDesertWoodlandHouseOverlays(), largeDesertWoodlandSites),
+  },
 };
-const batch = process.argv.includes('--temperate-medium-dwellings') ? 'temperate-medium-dwellings'
+const batch = process.argv.includes('--large-desert-woodland-houses') ? 'desert-and-woodland-large-houses'
+  : process.argv.includes('--temperate-medium-dwellings') ? 'temperate-medium-dwellings'
   : process.argv.includes('--mountain-snow-dwellings') ? 'mountain-and-snow-dwellings'
   : process.argv.includes('--desert-woodland-dwellings') ? 'desert-and-woodland-dwellings'
   : process.argv.includes('--medium-dwellings') ? 'medium-dwellings'
