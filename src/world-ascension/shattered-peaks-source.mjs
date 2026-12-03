@@ -46,7 +46,8 @@ export function createAscensionPeaks(baseline, readOriginal, sky, entrance) {
 
   return Object.freeze({
     get(x, y, z) {
-      if (y < 3 || !hasPeakCandidate(Math.floor(x / 16), Math.floor(z / 16))) return BLOCK.AIR;
+      if (y < 3 || ![x, y, z].every(Number.isSafeInteger) ||
+          !hasPeakCandidate(Math.floor(x / 16), Math.floor(z / 16))) return BLOCK.AIR;
       return peaks().addedMountainBlock(x, y, z);
     },
     occupied(key) {

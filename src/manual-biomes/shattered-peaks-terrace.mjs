@@ -34,7 +34,7 @@ export function protectedDistance(mask,width){
  return d;
 }
 export class ShatteredPeaksTerraceWorld extends VoxelWorld{
- #baseline;#provider;#tiles=new Map();#profile;
+ #baseline;#provider;#tiles=new Map();#profile;#lastTile;
  constructor(seed,sourceOptions){
   if(!Number.isInteger(seed)||seed!==(seed|0))throw TypeError('Invalid signed seed');
   super(seed);
@@ -60,9 +60,10 @@ export class ShatteredPeaksTerraceWorld extends VoxelWorld{
  originalNatural(x,y,z){return this.#baseline.originalNatural(x,y,z);}
  originalAdmission(x,z){return this.#baseline.basalColumn(x,z);}
  #tile(cx,cz){
+  if(this.#lastTile?.cx===cx&&this.#lastTile.cz===cz)return this.#lastTile;
   const key=cx+','+cz;
   if(this.#tiles.has(key)){
-   const row=this.#tiles.get(key);this.#tiles.delete(key);this.#tiles.set(key,row);return row;
+   const row=this.#tiles.get(key);this.#tiles.delete(key);this.#tiles.set(key,row);this.#lastTile=row;return row;
   }
   const mask=new Uint8Array(side*side),base=new Uint8Array(side*side),peak=new Uint16Array(side*side);
   const ox=cx*16-SP2_HALO,oz=cz*16-SP2_HALO;
@@ -80,18 +81,22 @@ export class ShatteredPeaksTerraceWorld extends VoxelWorld{
    tops[k]=Math.min(this._shapeSummit(peak[i]),base[i]+Math.max(0,distances[i]-1)*SP2_SLOPE);
    max=Math.max(max,tops[k]);
   }
-  const row={caps,tops,rawTops,clearance,max};this.#tiles.set(key,row);
+  const row={cx,cz,caps,tops,rawTops,clearance,max};this.#tiles.set(key,row);this.#lastTile=row;
   if(this.#tiles.size>SP2_TILE_LIMIT)this.#tiles.delete(this.#tiles.keys().next().value);
   return row;
  }
- terraceColumn(x,z){
-  if(!valid(x,z)||v6BiomeAt(x,z,this.seed)?.name!=='mountain')return null;
+ #column(x,z){
   const cx=Math.floor(x/16),cz=Math.floor(z/16),t=this.#tile(cx,cz),i=(z-cz*16)*16+x-cx*16;
   if(!t.rawTops[i])return null;
-  return Object.freeze({cap:t.caps[i],topY:t.tops[i],rawTopY:t.rawTops[i],clearance:t.clearance[i]});
+  return {cap:t.caps[i],topY:t.tops[i],rawTopY:t.rawTops[i],clearance:t.clearance[i]};
+ }
+ terraceColumn(x,z){
+  if(!valid(x,z)||v6BiomeAt(x,z,this.seed)?.name!=='mountain')return null;
+  const column=this.#column(x,z);
+  return column?Object.freeze(column):null;
  }
  #upperCell(x,y,z){
-  const p=this.terraceColumn(x,z);
+  const p=this.#column(x,z);
   if(!p||y>p.topY||y<20)return BLOCK.AIR;
   return this.#fill(p,y,x,z);
  }
@@ -117,8 +122,8 @@ export class ShatteredPeaksTerraceWorld extends VoxelWorld{
  }
  addedMountainBlock(x,y,z){
   if(y>=20)return this.#provider.get(x,y,z);
-  if(y>=3){
-   const p=this.terraceColumn(x,z);
+  if(y>=3&&valid(x,z)){
+   const p=this.#column(x,z);
    if(p&&y>p.cap&&y<=p.topY)return this.#fill(p,y,x,z);
   }
   return BLOCK.AIR;

@@ -327,11 +327,10 @@ export class FourRegionWorld extends VoxelWorld{
       const sky=this.#upperSource?.get(x,y,z)??BLOCK.AIR;
       return sky!==BLOCK.AIR?sky:this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
     }
-    const ground=this.#groundNatural(x,y,z);
-    if(ground!==BLOCK.AIR||!this.#ascensionPeaks||y<3||
-       this.#ascensionEntrance?.cutsAt(x,y,z)||this.environmentCaves.get(x,y,z)!==undefined)
-      return ground;
-    return this.#ascensionPeaks.get(x,y,z);
+    // Peak admission has already checked the complete bridge column against
+    // original support, caves, surface cuts, and vegetation.
+    const peak=this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
+    return peak!==BLOCK.AIR?peak:this.#groundNatural(x,y,z);
   }
   #groundNatural(x,y,z){
     if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
