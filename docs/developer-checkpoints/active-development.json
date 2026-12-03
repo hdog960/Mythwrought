@@ -1,14 +1,16 @@
 {
   "schema": 1,
-  "sequence": 29,
+  "sequence": 30,
   "active": {
-    "operator": "business",
-    "session": "alpha-20261203-business-civ-plot-01"
+    "operator": "personal",
+    "session": "alpha-20261203-personal-wilds-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "checkpoint",
-    "codeHead": "6b2217ebc416c1636774c1939be17bc34c967228",
-    "previousHead": "2d5aaff8c47a96d5376bca9a09d06f7fbf0e670f"
+    "type": "recover",
+    "previousSession": "alpha-20261203-business-civ-plot-01",
+    "authorization": "Creator reply in this Codex conversation authorizing recovery of exact HEAD 93650fe8d3ff6c47d863bfe97d3cfcada4e1f23d",
+    "reason": "Creator confirmed Business has stopped writing and explicitly authorized recovery of this GitHub HEAD.",
+    "previousHead": "93650fe8d3ff6c47d863bfe97d3cfcada4e1f23d"
   }
 }
