@@ -23,6 +23,43 @@ const fortificationSources = await readJson('bound-roadmap-3b.json');
 const hearthSources = await readJson('bound-roadmap-1a.json');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
+test('CIV DEV reads exact source placement data and matching fixture evidence', async () => {
+  let fixtureReads = 0;
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => {
+    if (url.pathname.endsWith('/fixture-placement-candidates.json')) fixtureReads++;
+    return JSON.parse(await readFile(url));
+  } });
+  const houseId = 'r1:house:desert:large:001';
+  const houseVersion = catalog.get(houseId).sourceVersion;
+  assert.equal(await catalog.inspectPlacementSource(houseId, '0'.repeat(64)), null);
+  assert.equal(await catalog.inspectPlacementSource('r3:city-wall:desert:medium:3'), null);
+  assert.equal(fixtureReads, 0);
+
+  const house = await catalog.inspectPlacementSource(houseId, houseVersion);
+  assert.equal(house.entry.sourceVersion, houseVersion);
+  assert.equal(house.fixture.sourceVersion, houseVersion);
+  assert.ok(house.fixture.testedSite.grading.cut > 0);
+  assert.deepEqual(house.foundations, house.fixture.placement.foundations);
+  assert.ok(house.baseFootprint.length >= house.foundations.length);
+  assert.deepEqual(house.entrances[0].at, house.blueprint.portals[0].at);
+  assert.deepEqual(house.navigation.walkable, house.blueprint.walkable);
+  assert.deepEqual(house.entry.settlements, []);
+
+  for (const id of [
+    'r1:bathhouse:desert:large:001', 'r2:bakery:desert:large:01', 'r2:bookshop:desert:large:01',
+    'r3a:armorer:desert:large:1', 'r3:city-wall:desert:large:1',
+    'r4:castle-palace:desert:large:01', 'r4:arcane-academy:desert:large:01',
+  ]) {
+    const source = await catalog.inspectPlacementSource(id, catalog.get(id).sourceVersion);
+    assert.ok(source.baseFootprint.length > 0, id);
+    assert.ok(source.entrances.length > 0, id);
+    assert.ok(source.entrances.every(entrance => entrance.at.every(Number.isInteger)), id);
+    assert.ok(source.navigation, id);
+    assert.deepEqual(source.entry.settlements, []);
+  }
+  assert.equal(fixtureReads, 1);
+});
+
 test('the complete catalog filters by canonical metadata and withholds unqualified designs', async () => {
   const catalog = createBuildingCatalog(ledger, {
     sources: recovery.rows,

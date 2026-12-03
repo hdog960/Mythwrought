@@ -100,4 +100,6 @@ The [final unreserved house scope](https://github.com/hdog960/Mythwrought/issues
 
 The 186 terrain fixtures now expose versioned draft placement contracts, including 177 natural sites and nine graded pads. They share the audited foundation cells, local entry points and tested orientation with the native fixtures, and each contract pins the matching report and save digest. CIV DEV can consume the data through the read-only placement evaluator. No production admissions were issued. [Placement candidate export](qualification/fixture-placement-candidates.json)
 
+The catalog handoff adds `inspectPlacementSource` for exact-version source geometry, base and foundation columns, exterior entrances, navigation, clearance and terrain data. It attaches a fixture when its version matches and exposes authored geometry for the other bound entries. A focused check exercised the lookup across all eight allocations and verified the graded desert fixture record. [Handoff scope](https://github.com/hdog960/Mythwrought/issues/507#issuecomment-7369247764) · [Catalog interface](README.md#building-and-placement-interfaces)
+
 All unreserved building slots have source geometry. The remaining 17 entries require recorded ownership reconciliation. The full qualification schedule depends on source recovery, physical-device access and downstream representative settlement tests.

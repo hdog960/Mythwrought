@@ -1,4 +1,5 @@
 import { createPlacementContract, planBuildingPlacement } from './placement.mjs';
+import { describePlacementSource } from './placement-source.mjs';
 import { loadInheritedBuilding } from './source-loader.mjs';
 
 const OWNERSHIP_SCHEMA = 'mythwrought.unified-building-ownership.v1';
@@ -260,6 +261,7 @@ export function createBuildingCatalog(ledger, {
   sources = [],
   admissions = [],
   loadSource,
+  readFixtureCandidates,
   maxConcurrentLoads = 2,
 } = {}) {
   if (ledger.schema !== OWNERSHIP_SCHEMA || !Array.isArray(ledger.rows) ||
@@ -286,6 +288,7 @@ export function createBuildingCatalog(ledger, {
   const aliases = new Map();
   const byBiome = new Map();
   const active = new Map();
+  let fixtureCandidates;
 
   for (const [slot, canonicalId, predecessorBuilder, disposition, evidence, pointer, historicalIds] of ledger.rows) {
     const source = sourceById.get(canonicalId);
@@ -367,6 +370,33 @@ export function createBuildingCatalog(ledger, {
     return pending;
   }
 
+  async function inspectPlacementSource(id, version) {
+    const entry = get(id);
+    if (!entry?.sourceVersion || (version !== undefined && version !== entry.sourceVersion)) return null;
+    if (readFixtureCandidates && !fixtureCandidates) {
+      fixtureCandidates = Promise.resolve().then(readFixtureCandidates).then(index => {
+        if (index.schema !== 'mythwrought.unified-fixture-placement-candidates.v1') {
+          throw new TypeError('Invalid building placement fixture index');
+        }
+        return indexById(index.rows, 'placement fixture');
+      }).catch(error => {
+        fixtureCandidates = undefined;
+        throw error;
+      });
+    }
+    const [blueprint, fixtures] = await Promise.all([
+      inspectBlueprint(entry.canonicalId, entry.sourceVersion), fixtureCandidates,
+    ]);
+    const fixture = fixtures?.get(entry.canonicalId);
+    const matchingFixture = fixture?.sourceVersion === entry.sourceVersion ? fixture : null;
+    return {
+      entry,
+      blueprint,
+      ...describePlacementSource(blueprint, entry.allocation),
+      fixture: matchingFixture ? structuredClone(matchingFixture) : null,
+    };
+  }
+
   function loadBlueprint(id, { settlement, version } = {}) {
     if (!SETTLEMENTS.has(settlement)) throw new RangeError('A village, town or city classification is required');
     const entry = get(id);
@@ -382,7 +412,7 @@ export function createBuildingCatalog(ledger, {
     return planBuildingPlacement(entry.placement, { origin, turns }, world);
   }
 
-  return Object.freeze({ get, query, inspectBlueprint, loadBlueprint, planPlacement });
+  return Object.freeze({ get, query, inspectBlueprint, inspectPlacementSource, loadBlueprint, planPlacement });
 }
 
 
@@ -416,5 +446,6 @@ export async function openUnifiedBuildingCatalog({ readJson = fetchCatalogJson, 
     sources: [...sources.values()],
     admissions,
     loadSource: loadInheritedBuilding,
+    readFixtureCandidates: () => readJson(new URL('qualification/fixture-placement-candidates.json', CATALOG_DATA)),
   });
 }
