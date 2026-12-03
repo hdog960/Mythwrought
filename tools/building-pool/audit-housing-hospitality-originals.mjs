@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { auditHearthsLintels, hearthsDeckDistances } from '../../src/building-pool/builder-b-hearths/session09-support.mjs';
 import { buildBrumewickSnowHouseDoorOverlay, buildSiltarchLanternInnDoorOverlay } from '../../src/building-pool/unified/housing-hospitality-originals.mjs';
+import { buildRegionalSmallHouseOverlays } from '../../src/building-pool/unified/regional-small-houses.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -11,11 +12,21 @@ const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
 const baseline = world.save();
 const rows = [];
+const regional = process.argv.includes('--regional-houses');
+const regionalSites = {
+  desert: { origin: [353, 12, -43], turns: 3 },
+  'enchanted-forest': { origin: [-32, 11, -511], turns: 3 },
+  mountain: { origin: [-545, 17, 128], turns: 0 },
+  temperate: { origin: [91, 11, 36], turns: 0 },
+};
 
-for (const { overlay, origin, turns, graded } of [
+const fixtures = regional ? buildRegionalSmallHouseOverlays().map(overlay => ({
+  overlay, ...regionalSites[overlay.original.biome], graded: false,
+})) : [
   { overlay: buildBrumewickSnowHouseDoorOverlay(), origin: [-162, 11, 626], turns: 0, graded: false },
   { overlay: buildSiltarchLanternInnDoorOverlay(), origin: [361, 11, -130], turns: 1, graded: true },
-]) {
+];
+for (const { overlay, origin, turns, graded } of fixtures) {
   const { original, staticPlacements, doors } = overlay;
   const version = digest(original);
   const solid = new Set(staticPlacements.filter(cell => cell.occupancy.kind === 'full-cell').map(cell => cell.at.join(',')));
@@ -57,8 +68,12 @@ for (const { overlay, origin, turns, graded } of [
   });
 }
 assert.deepEqual(world.save(), baseline);
-const target = new URL('../../docs/building-pool/unified/qualification/housing-hospitality-originals-native.json', import.meta.url);
-const report = { scope: 'Standalone bearing, isolated generated-terrain placement and native saved collision replay for two provisional Roadmap 1A originals.',
+const target = new URL(regional
+  ? '../../docs/building-pool/unified/qualification/regional-small-houses-native.json'
+  : '../../docs/building-pool/unified/qualification/housing-hospitality-originals-native.json', import.meta.url);
+const report = { scope: regional
+  ? 'Bearing, natural terrain placement and saved native collision replay for four provisional regional houses.'
+  : 'Standalone bearing, isolated generated-terrain placement and native saved collision replay for two provisional Roadmap 1A originals.',
   profile, rows };
 const contents = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));

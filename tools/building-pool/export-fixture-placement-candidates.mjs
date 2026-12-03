@@ -10,6 +10,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
 const reports = [
   { file: 'housing-hospitality-originals-native', contract: createHearthFixtureContract, take: row => row.naturalTerrain },
+  { file: 'regional-small-houses-native', contract: createHearthFixtureContract },
   { file: 'natural-desert-originals', contract: createHearthFixtureContract },
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
   { file: 'trade-native-timber', contract: createTradeFixtureContract },

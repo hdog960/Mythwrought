@@ -127,7 +127,7 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   const repair = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === id);
   assert.equal(hearthSources.rows.length, 351);
   assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 357);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 361);
   assert.equal(catalog.get(id).disposition, 'provisional');
   assert.equal(sha256(JSON.stringify(await loadInheritedBuilding(source))), source.version);
   assert.equal(repair.predecessor.version, source.version);
@@ -140,6 +140,34 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   assert.deepEqual(blueprint.placements.find(cell => cell.asset === 'pack4:064').at, [24, 1, 13]);
   assert.ok(blueprint.placements.filter(cell => cell.role === 'roof').every(cell => cell.asset === 'live:wood'));
   assert.equal(await catalog.loadBlueprint(id, { settlement: 'village' }), null);
+});
+
+test('the four regional houses use their native and visual evidence versions', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const candidates = await readJson('qualification/fixture-placement-candidates.json');
+  for (const name of ['brookmere', 'fernweft', 'marrowdune', 'shalewind']) {
+    const { rows: [row] } = await readJson(`authored-${name}.json`);
+    const blueprint = await catalog.inspectBlueprint(row.canonicalId, row.version);
+    assert.equal(validateHousing(blueprint), true);
+    assert.equal(sha256(JSON.stringify(blueprint)), row.version);
+    const [native, history, visual] = await Promise.all([
+      readJson(row.nativeEvidence), readJson(row.historicalComparison), readJson(row.visualEvidence),
+    ]);
+    const replay = native.rows.find(receipt => receipt.canonicalId === row.canonicalId);
+    assert.equal(replay.version, row.version);
+    assert.equal(replay.naturalTerrain, true);
+    assert.equal(replay.replay.reachableFromEntrance, blueprint.walkable.length);
+    assert.equal(replay.replay.preservedDoorPairs, blueprint.portals.length);
+    const comparison = history.rows.find(receipt => receipt.canonicalId === row.canonicalId);
+    assert.equal(comparison.comparisonCount, 360);
+    assert.deepEqual(comparison.failures, []);
+    assert.equal(visual.version, row.version);
+    assert.equal(visual.totalImages, 6);
+    const contract = candidates.rows.find(candidate => candidate.canonicalId === row.canonicalId);
+    assert.equal(contract.sourceVersion, row.version);
+    assert.deepEqual(contract.testedSite.origin, replay.origin);
+    assert.equal(await catalog.loadBlueprint(row.canonicalId, { settlement: 'village' }), null);
+  }
 });
 
 test('regional services and civic trade replay pinned sources and their authenticated repairs', async () => {

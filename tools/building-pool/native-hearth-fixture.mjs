@@ -26,7 +26,7 @@ export function planHearthTerrain(world, blueprint, { sourceVersion, origin, tur
       if (id === BLOCK.AIR) continue;
       const bearing = isBiome130BlockId(id) ? biome130Block(id).solid === true :
         [BLOCK.GRASS, BLOCK.DIRT, BLOCK.STONE].includes(id);
-      return { kind: v6BiomeAt(x, z, world.seed)?.name, topY: y, bearing };
+      return { kind: v6BiomeAt(x, z, world.seed)?.name ?? 'temperate', topY: y, bearing };
     }
     return null;
   }
