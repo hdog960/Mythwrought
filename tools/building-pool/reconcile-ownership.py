@@ -483,6 +483,23 @@ def make_ledger():
                 row[5] = [path, blob, record["sourceRef"]]
             else:
                 raise ValueError(f"Institution binding requires a confirmed historical source claim at {key}")
+    resolution_path = DOCS / "unified/ownership-resolution-7379570370.json"
+    resolution = read(resolution_path)
+    if (resolution["schema"] != "mythwrought.unified-ownership-resolution.v1"
+            or resolution["successor"] != "Business Codex"
+            or resolution["decision"] != "https://github.com/hdog960/Mythwrought/issues/507#issuecomment-7379570370"
+            or resolution["reservation"] != 7379570370):
+        raise ValueError("Unexpected ownership resolution")
+    for index, release in enumerate(resolution["rows"]):
+        row = output[release["slot"]]
+        if (row[1:5] != [release["canonicalId"], release["predecessorPartition"],
+                         release["previousDisposition"], release["historicalEvidence"]]
+                or row[3] not in {"reserved", "contested", "quarantined"} or row[5]
+                or row[7] != release["historicalReservation"]):
+            raise ValueError(f"Ownership resolution conflicts with predecessor evidence at {row[0]}")
+        row[3] = "unresolved"
+        row[4] = evidence(resolution_path, "rows", index)
+        row[7] = resolution["reservation"]
     for path in sorted((DOCS / "unified").glob("authored-*.json")):
         document = read(path)
         if document.get("schema") != "mythwrought.unified-original-authoring.v1":
