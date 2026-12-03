@@ -8,6 +8,8 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildTaluskeepHouseOverlays } from '../../src/building-pool/unified/taluskeep-house.mjs';
+import { buildHighlandWinterLargeHouseOverlays } from '../../src/building-pool/unified/highland-and-winter-large-houses.mjs';
 import { buildLargeDesertWoodlandHouseOverlays } from '../../src/building-pool/unified/desert-and-woodland-large-houses.mjs';
 import { buildTemperateMediumDwellingOverlays } from '../../src/building-pool/unified/temperate-medium-dwellings.mjs';
 import { buildMountainSnowDwellingOverlays } from '../../src/building-pool/unified/mountain-and-snow-dwellings.mjs';
@@ -122,9 +124,24 @@ const largeDesertWoodlandSites = {
   'r1:house:enchanted-forest:large:012': { origin: [78, 10, -379], turns: 0 },
   'r1:house:enchanted-forest:large:015': { origin: [94, 10, -379], turns: 0 },
 };
+const largeHighlandWinterSites = {
+  'r1:house:enchanted-forest:large:016': { origin: [86, 10, -379], turns: 0 },
+  'r1:house:mountain:large:001': { origin: [-553, 17, 136], turns: 0 },
+  'r1:house:mountain:large:013': { origin: [-549, 17, 128], turns: 3, maxFoundationCells: 3440 },
+  'r1:house:mountain:large:014': { origin: [-433, 17, -24], turns: 0, maxFoundationCells: 4492 },
+  'r1:house:mountain:large:019': { origin: [-549, 17, 136], turns: 3, maxFoundationCells: 4496 },
+  'r1:house:snow:large:001': { origin: [86, 10, 354], turns: 0, maxFoundationCells: 3587 },
+  'r1:house:snow:large:015': { origin: [-66, 10, 490], turns: 3 },
+  'r1:house:snow:large:016': { origin: [86, 10, 354], turns: 3, maxFoundationCells: 4132 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
+const buildFinalHighlandWinterHouseOverlays = () => {
+  const [taluskeep] = buildTaluskeepHouseOverlays();
+  return buildHighlandWinterLargeHouseOverlays().map(overlay =>
+    overlay.original.id === taluskeep.original.id ? taluskeep : overlay);
+};
 const batches = {
   'housing-hospitality-originals': {
     scope: 'Standalone bearing, isolated generated-terrain placement and native saved collision replay for two provisional Roadmap 1A originals.',
@@ -177,8 +194,13 @@ const batches = {
     scope: 'Source bearing and native save replay for six large desert houses on graded pads and three large woodland houses on natural sites.',
     fixtures: () => naturalFixtures(buildLargeDesertWoodlandHouseOverlays(), largeDesertWoodlandSites),
   },
+  'highland-and-winter-large-houses': {
+    scope: 'Source support and native save replay for eight large woodland, mountain and snow houses on natural terrain.',
+    fixtures: () => naturalFixtures(buildFinalHighlandWinterHouseOverlays(), largeHighlandWinterSites),
+  },
 };
-const batch = process.argv.includes('--large-desert-woodland-houses') ? 'desert-and-woodland-large-houses'
+const batch = process.argv.includes('--large-highland-winter-houses') ? 'highland-and-winter-large-houses'
+  : process.argv.includes('--large-desert-woodland-houses') ? 'desert-and-woodland-large-houses'
   : process.argv.includes('--temperate-medium-dwellings') ? 'temperate-medium-dwellings'
   : process.argv.includes('--mountain-snow-dwellings') ? 'mountain-and-snow-dwellings'
   : process.argv.includes('--desert-woodland-dwellings') ? 'desert-and-woodland-dwellings'
@@ -190,7 +212,7 @@ const batch = process.argv.includes('--large-desert-woodland-houses') ? 'desert-
   : process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
   : process.argv.includes('--regional-houses') ? 'regional-small-houses' : 'housing-hospitality-originals';
 const { scope, fixtures } = batches[batch];
-for (const { overlay, origin, turns, graded } of fixtures()) {
+for (const { overlay, origin, turns, graded, maxFoundationCells = 3000 } of fixtures()) {
   const { original, staticPlacements, doors } = overlay;
   const version = digest(original);
   const solid = new Set(staticPlacements.filter(cell => cell.occupancy.kind === 'full-cell').map(cell => cell.at.join(',')));
@@ -217,7 +239,7 @@ for (const { overlay, origin, turns, graded } of fixtures()) {
   const site = graded ? gradeHearthTestPad(baseline, profile, origin, original.footprint) : { world, grading: null };
   const before = site.world.save();
   const { plan, contactColumns, approach } = planHearthTerrain(site.world, original, {
-    sourceVersion: version, origin, turns, maxFoundationCells: 3000,
+    sourceVersion: version, origin, turns, maxFoundationCells,
   });
   const replay = replayHearthFixture(stageHearthFoundation(before, profile, plan), profile, overlay, plan);
   assert.equal(replay.reachableFromEntrance, original.walkable.length);
@@ -228,6 +250,7 @@ for (const { overlay, origin, turns, graded } of fixtures()) {
     canonicalId: original.id, version, cells: original.placements.length, rooms: original.rooms.length,
     roofContacts: roof.length, maxBearingDistance: max, supportedLintels: lintels.length,
     naturalTerrain: !graded, grading: site.grading, origin, turns, contactColumns,
+    ...(maxFoundationCells === 3000 ? {} : { maxFoundationCells }),
     entrance: plan.entrances[0], foundationFillVoxels: plan.foundationCells, roadApproach: approach, replay,
   });
 }
