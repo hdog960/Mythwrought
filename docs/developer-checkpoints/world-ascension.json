@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f9e1b73a1100271f721017fc0aea4d773a670783",
+  "head": "82c39c3fca47f96928f45990df4919ee49f0b14f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV scope-bound partial native save recovery.",
+  "phase": "Alpha development continuity. CIV exact cohort and active-world revision binding.",
   "session": "alpha-20261203-personal-wilds-01",
   "operator": "personal",
-  "done": "Completed verified Pack 2 journal and base journal interruptions under the durable placement lease when the constructor sidecars match exact staging. The original owners rewrote only the expected Pack 2 and base bytes. The previous base primary repair still passes. Every tested retry wrote nothing, and the durable owner refused to overwrite a subsequent genuine Pack 2 edit.",
-  "blocker": "These proofs use the isolated placement owner. The two Builder sources are provisional and the live route needs native revision checks and exclusive ownership over cooperating and retired writer paths.",
-  "remaining": "Bind the durable path to current live world revisions and the qualified Builder source, finish the live writer fence and original CIV acceptance. Complete World Ascension, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone release requirements.",
-  "next": "Bind the durable placement path to the existing world-revision and exact-plot preflight for both houses. Prove that a stale host revision cannot persist a witness or put down physical blocks, including when the intervening edit restores identical bytes.",
+  "done": "Bound the two-house durable placement entry point to both original plot preflights and the active collision-source revision. Identical-byte reversal, world switch and wrong Builder version all refuse before a witness write. A later revision revokes physical writes while retaining the prepared witness. The permitted path commits the exact original native terrain and construction bytes.",
+  "blocker": "The cohort path is exercised in isolated storage. Live save owners and authenticated catalog admission still need integration. A complete receipt currently leaves the exclusive witness slot occupied.",
+  "remaining": "Complete durable staged-receipt finalization and mount the placement route under the actual game writer and approved Builder catalog. Close remaining regional, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone gates.",
+  "next": "Finalize the durable pending placement only after UNI reads back its exact committed receipt. Release the witness slot for a later placement while rejecting stale or foreign receipts and preserving physical saves.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-cohort.mjs <pinned-builder> --partial passed in Node 24 with three native interruptions, reopened exact terrain and sidecars, write-free retry and preservation of later Pack 2 edits.",
-    "The measured witness hash matches the previous disk restart and UNI receipt evidence. Existing standalone semantics for earlier partial states were checked in the same run. Syntax and git diff --check passed. Rules #492, #498, #501 and #509 preserved."
+    "node tools/civilization/audit-village-cohort.mjs <pinned-builder> --cohort-preflight passed. It covers exact native stage identity, byte-identical edit/revert, switch, immutable source version, mid-write revocation and successful native placement.",
+    "The witness digest matches the previously reported disk restart and partial save evidence. Syntax and git diff --check passed. Rules #492, #498, #501 and #509 preserved."
   ],
   "files": [
-    "src/civilization/placement-owner.mjs",
-    "src/civilization/placement-save-repair.mjs",
+    "src/civilization/cohort-placement.mjs",
+    "src/civilization/village-plot.mjs",
     "src/civilization/placement-stage.mjs",
     "tools/civilization/audit-village-cohort.mjs",
     "tools/civilization/village-plot-replay.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/civilization/VILLAGE_COHORT_PARTIAL_EVIDENCE.json"
+    "docs/civilization/VILLAGE_COHORT_BOUND_PREFLIGHT_EVIDENCE.json"
   ],
   "recovery": [
-    "Use node tools/devkit/continuity.mjs status before resuming. This session has published under Personal alpha-20261203-personal-wilds-01.",
-    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b and UNI source 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Remain on the exact GitHub continuity branch. Prior installed Wilds and CIV disk restart evidence remain linked in CONTINUATION.md."
+    "Check active authority with node tools/devkit/continuity.mjs status. Personal session alpha-20261203-personal-wilds-01 is the active writer for this checkpoint.",
+    "Use exact Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Prior disk restart and partial interruption evidence is indexed in CONTINUATION.md."
   ]
 }
