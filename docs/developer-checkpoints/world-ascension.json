@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5ac1a7473a3849f17ba300f892453de53b806793",
+  "head": "a2b9972f056d78f4db5b6adefcebef568445e9d3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 / scoped road stage, receipt and native game movement",
+  "phase": "MW02 / Frostbound catalog v3 source and exact ground-drift audit",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The private road owner derives the exact 66-cell road delta using the original terrain and Pack 2 save writers. A v2 road witness rejects tampering and stale terrain. Chromium reproduced an interrupted road base primary, repaired it from the original journal, waited for the exact road receipt at GI2 revision 2 and recovered the old v1 settlement receipt at revision 1. The real forward control moved across the paved save and the game reopened it with exact bytes. The v1 witness retained its original SHA-256.",
-  "blocker": "Builder source admissions remain provisional. This Chromium fixture and its recovery proof do not satisfy physical iPhone or creator production approval.",
-  "remaining": "CIV full villages, all 3,030 eligible Builder sources, walls, citizens and economic/quest authorities are open. UNI broader canon and World Ascension inherited region and release gates remain. Ordinary New World stays v2 and the paved settlement is closed.",
-  "next": "Advance World Ascension's next exact Frostbound cohort. Read the pinned 9546093f7681f1dafc960318e369d0b9af0b43e2 catalog v3 and its original Sleeping Titan and Frostfire Shrine witnesses. Compare their exact layouts, physical approach, protected terrain and any occupied upper owners against the receiving Frostbound v5 world. Preserve all four historical v5 landmarks and prepare the next immutable receiving profile only after matching source evidence.",
+  "done": "Verified the original Sleeping Titan and Frostfire Shrine source at 9546093f7681f1dafc960318e369d0b9af0b43e2. Both original layouts and native bidirectional approaches replay on receiving v5 at their authored origins. The shrine retains probe 129. The Titan's original 668-cell geometry and 19 positions remain physical, but the v5 survey selects an earlier candidate at probe 2036 because the original snowdrift ID 273 at [-365,12,675] is absent. The original Titan uses probe 2799 and three occupied upper owners within the existing 25-owner window.",
+  "blocker": "The v5 receiving world intentionally preserves earlier saves. Its missing physical S3/S4 ground detail alters the natural Titan atlas. A direct matching formation at the original origin is compatibility evidence only.",
+  "remaining": "Restore the required bounded authored ground detail in the next immutable profile, confirm the original natural selections and mount the expanded Frostbound content. CIV and UNI private milestones remain durable. Full Alpha, all device and creator release gates remain open.",
+  "next": "Port the pinned Frostbound S3 ground-detail pockets and their S4 material selection onto the receiving terrain in a new immutable profile, preserving v5 exactly. Reuse original pocket hashes, protection and geometry rather than adding a coordinate exception. Recover the snowdrift at [-365,12,675] in seed 42 and verify that catalog v3 returns its original Titan and Shrine choices. Keep the existing 64 ground-detail cache and 25-owner budgets.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --village-road. Reuse the original v1 seed-180 durable fixture digest 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 focused checks. node scripts/ci/build-stage-cache-manifest.mjs --check verified 449 assets for 20261203-civ-village-road-rc1. git diff --check passed."
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs FROSTBOUND_CHECKOUT --catalog-v3 against 9546093f7681f1dafc960318e369d0b9af0b43e2.",
+    "The exact inherited layout SHA-256s are 3e58830ad23aab4cc1d36c2797bf38fbd326086ba18691e06e54d6a9b2fca608 and 4d1402866d3e53dc9addbbffd80bce31792ca82b74621cc6777998388ade71b8. Both native approaches replayed both ways. git diff --check passed."
   ],
   "files": [
-    "src/civilization/road-placement.mjs, village-road.mjs, placement-owner.mjs and placement-stage.mjs",
-    "tests/civ-closed-game-browser.mjs and docs/civilization/VILLAGE_AUTHORIZED_ROAD_EVIDENCE.json"
+    "tools/world-ascension/audit-frostbound-landmarks.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-catalog-v3-audit.json"
   ],
   "recovery": [
-    "Use the original v1 house witness for all prior tests and the recorded v2 road digest b3edb6e413c75054ce86eefeafc6c8cc204b99e965e607bb504aff2bc7cdf0cd for this staged road. Do not overwrite the historical receipt.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Release to personal when ending Business work, or verify creator-authorized recovery of the exact published head if this session disappears."
+    "Re-use sequence 55 for real road movement and receipt evidence. Re-use sequence 50 for the exact v5 cold mesh and offline comparison.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md. Release to personal when Business work ends. If the Business operator is unavailable, the creator must authorize recovery of the exact current remote head."
   ]
 }
