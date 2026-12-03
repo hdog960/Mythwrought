@@ -330,6 +330,22 @@ test('the market square roster binds the historical Ironpass version and all fiv
   }
 });
 
+test('six jeweler originals complete the category and bind their native fixtures', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const jewelers = catalog.query({ category: 'jeweler' });
+  assert.equal(jewelers.length, 60);
+  assert.ok(jewelers.every(row => row.sourceVersion));
+  const native = await readJson('qualification/regional-jewelers-native.json');
+  const { rows: placement } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(native.rows.length, 6);
+  for (const fixture of native.rows) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.ok(blueprint.rooms.some(room => room.uses.includes('secure-workroom')));
+    assert.ok(placement.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');

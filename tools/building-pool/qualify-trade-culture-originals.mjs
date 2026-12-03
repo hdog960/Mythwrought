@@ -7,17 +7,19 @@ import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/buil
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildRegionalJewelerCohort } from '../../src/building-pool/unified/regional-jewelers.mjs';
 import { buildRegionalMarketCohort } from '../../src/building-pool/unified/regional-markets.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
 const docs = new URL('docs/building-pool/unified/', root);
 const files = ['bound-roadmap-2b.json', 'recovered-published-sources.json', 'recovered-sunquill-lineage.json'];
+const jewelers = process.argv.includes('--regional-jewelers');
 const regionalMarkets = process.argv.includes('--regional-markets');
-if (regionalMarkets) files.push('recovered-ironpass-market.json');
+if (regionalMarkets || jewelers) files.push('recovered-ironpass-market.json');
 const records = await Promise.all(files.map(async name => JSON.parse(await readFile(new URL(name, docs)))));
 const sources = records.flatMap(record => record.rows).filter(source => source.slot.startsWith('roadmap-2b/'));
-assert.equal(sources.length, regionalMarkets ? 334 : 333);
+assert.equal(sources.length, regionalMarkets || jewelers ? 334 : 333);
 assert.equal(new Set(sources.map(row => row.canonicalId)).size, sources.length);
 
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -29,11 +31,13 @@ const market = process.argv.includes('--workshops-and-markets');
 const smallTemples = process.argv.includes('--small-temples');
 const tradeOriginals = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()];
 const templeOriginals = [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()];
-const originals = regionalMarkets ? buildRegionalMarketCohort()
+const originals = jewelers ? buildRegionalJewelerCohort() : regionalMarkets ? buildRegionalMarketCohort()
   : smallTemples ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort()
   : regional ? buildRegionalVenues() : temples ? templeOriginals : tradeOriginals;
 const established = [...tradeOriginals, ...templeOriginals];
-const earlierOriginals = regionalMarkets
+const earlierOriginals = jewelers
+  ? [...established, ...buildRegionalVenues(), ...buildWorkshopMarketCohort(), ...buildSmallTempleCohort(), ...buildRegionalMarketCohort()]
+  : regionalMarkets
   ? [...established, ...buildRegionalVenues(), ...buildWorkshopMarketCohort(), ...buildSmallTempleCohort()]
   : smallTemples ? [...established, ...buildRegionalVenues(), ...buildWorkshopMarketCohort()]
   : market ? [...established, ...buildRegionalVenues()]
@@ -88,7 +92,9 @@ const rows = work.map(({ id, blueprint, volume, comparisons }) => {
   };
 });
 const report = {
-  scope: regionalMarkets
+  scope: jewelers
+    ? 'Strict translation-normalized occupied-volume D4 against 363 versioned Roadmap 2B sources and the other five jewelers.'
+    : regionalMarkets
     ? 'Strict translation-normalized occupied-volume D4 against 358 versioned Roadmap 2B producers and four other market designs in the batch.'
     : smallTemples
     ? 'Strict translation-normalized occupied-volume D4 against 349 versioned Roadmap 2B producers and seven other small temples in the batch.'
@@ -101,7 +107,7 @@ const report = {
     : 'Strict translation-normalized occupied-volume D4 across 333 versioned Roadmap 2B producers and this three-building batch.',
   limit, rows,
 };
-const filename = regionalMarkets ? 'regional-markets-history'
+const filename = jewelers ? 'regional-jewelers-history' : regionalMarkets ? 'regional-markets-history'
   : smallTemples ? 'small-temples-history' : market ? 'workshops-and-markets-history'
   : regional ? 'regional-trade-and-culture-history'
   : temples ? 'temple-sanctuary-history' : 'trade-culture-originals-history';

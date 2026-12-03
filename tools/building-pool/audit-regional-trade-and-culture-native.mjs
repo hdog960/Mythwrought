@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildRegionalJewelerCohort } from '../../src/building-pool/unified/regional-jewelers.mjs';
 import { buildRegionalMarketCohort } from '../../src/building-pool/unified/regional-markets.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
@@ -14,10 +15,11 @@ const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
 const market = process.argv.includes('--workshops-and-markets');
 const temple = process.argv.includes('--small-temples');
+const jewelers = process.argv.includes('--regional-jewelers');
 const regionalMarket = process.argv.includes('--regional-markets');
-const batch = regionalMarket ? 'regional-markets'
+const batch = jewelers ? 'regional-jewelers' : regionalMarket ? 'regional-markets'
   : temple ? 'small-temples' : market ? 'workshops-and-markets' : 'regional-trade-and-culture';
-const singleSite = regionalMarket || temple || market;
+const singleSite = jewelers || regionalMarket || temple || market;
 const sites = {
   'r2:butcher:enchanted-forest:small:03': { origin: [-28, 10, -515], turns: 1, fill: 1090 },
   'r2:jeweler:mountain:small:02': { origin: [-545, 17, 128], turns: 0, fill: 797 },
@@ -43,13 +45,19 @@ const sites = {
   'r2:market-square:snow:large:02': { origin: [-194, 10, 610], turns: 3, fill: 2422 },
   'r2:market-square:snow:medium:03': { origin: [-194, 9, 618], turns: 3, fill: 896 },
   'r2:market-square:temperate:large:04': { origin: [95, 12, 20], turns: 0, fill: 2089 },
+  'r2:jeweler:desert:large:03': { origin: [341, 12, -35], turns: 1, fill: 1928 },
+  'r2:jeweler:desert:medium:04': { origin: [731, 11, 7], turns: 2, fill: 1094 },
+  'r2:jeweler:enchanted-forest:medium:02': { origin: [70, 10, -395], turns: 1, fill: 528 },
+  'r2:jeweler:snow:large:02': { origin: [-194, 10, 618], turns: 3, fill: 2444 },
+  'r2:jeweler:snow:medium:03': { origin: [-202, 9, 626], turns: 3, fill: 831 },
+  'r2:jeweler:temperate:large:04': { origin: [95, 11, 36], turns: 2, fill: 1884 },
 };
 const docs = new URL('../../docs/building-pool/unified/qualification/', import.meta.url);
 const source = await readFile(new URL(`${batch}-physical.json`, docs));
 const sourceRows = new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row]));
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
 const rows = [];
-const buildings = regionalMarket ? buildRegionalMarketCohort()
+const buildings = jewelers ? buildRegionalJewelerCohort() : regionalMarket ? buildRegionalMarketCohort()
   : temple ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort() : buildRegionalVenues();
 for (const blueprint of buildings) {
   const qualification = sourceRows.get(blueprint.id);
@@ -69,7 +77,8 @@ for (const blueprint of buildings) {
   rows.push({ ...natural, replay: { version, ...natural.replay }, ...(singleSite ? {} : { rotations }) });
 }
 const report = {
-  scope: regionalMarket ? 'Generated-site native save replay, route collision, and mesh parity for five original regional markets.'
+  scope: jewelers ? 'Generated-site native save replay, route collision, and mesh parity for six original jewelers.'
+    : regionalMarket ? 'Generated-site native save replay, route collision, and mesh parity for five original regional markets.'
     : temple ? 'Generated-site native save replay, route collision, and mesh parity for the eight small temples.'
     : market ? 'Generated-site native save replay, route collision, and section mesh parity for each workshop and market.'
     : 'Generated-site and four elevated rotations with native save, navigation, collision and section mesh replay.',
