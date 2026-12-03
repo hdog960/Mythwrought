@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a95793f863bb24cdecab1efb9970fb5b0d582919",
+  "head": "b11a6a16d4a49fddb75847348160c8dc3d964341",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Shattered Peaks v2 installed Chromium witness complete for the preselected profile. Aetherwilds approaches and CIV preflight published.",
+  "phase": "Alpha development continuity. Shattered Peaks v2 selected by the normal development candidate. CIV0 complete, CIV1–CIV3 underway.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "On receiving runtime cbed6e3cca1c0bd02e195d20daf369593d9b2831, Chromium verified all 415 public offline cache bytes against the manifest. At the natural foothill and summit on seed 180 the renderer settled at 25 resident owners and eight occupied upper owners, with 514,512 and 624,024 upper GPU bytes. The normal Mine control removed the summit at [-528,127,0] while offline, and a cold offline reload replayed the exact schema-1 AIR edit. The v1 seed-2026 save and profile bytes remained identical when reopened offline. No runtime change in this checkpoint. The Aetherwilds probe at 3b630c67a812f33d45923c6a560f620fa61eae71 preserves two native approach routes and blocked threshold/blueprint facts.",
-  "blocker": "The Chromium fixture prepared v2 through the original profile owner and opened it in the actual app. Regular New World still selects v1; changing it requires verification of both normal creation paths. Expanded streaming, physical iPhone and creator release gates remain. The CIV and Aetherwilds canonical terrain and gameplay owners require additional proofs.",
-  "remaining": "Make the qualified v2 profile the development candidate's normal New World selection and smoke-test the existing button and fresh startup. Distant physical views, target iPhone, original regional workstreams, UNI/Aetherwilds canonical gameplay and all remaining CIV and Veilreach gates stay open. CIV 4%, 1/18 phases, 0/16 gates and no production settlement admissions.",
-  "next": "Switch ordinary New World and first-run fresh world selection to the qualified v2 generator on the development branch. Use the original installed harness or a targeted normal-create check for the new selection and protect the v1 reopen behavior. Keep release approvals, distant views and physical iPhone gates. Continue CIV recovery and Aetherwilds connectors as independent tasks.",
+  "done": "The development release 20261203-world-ascension-peaks-rc2 now selects World Ascension v2 for both first launch and the existing New World button. The targeted Chromium run used a fresh install and a separate v1 installation, verified both creation paths and 415 cache entries, rendered offline at the foothill and crest within 25/8 owners and 514,512/624,024 upper GPU bytes, mined the summit through the native input, and replayed the edit offline. The existing v1 schema-1 and profile bytes remained identical. Earlier Aetherwilds gateway and CIV placement recovery evidence remain indexed.",
+  "blocker": "This is the Chromium-qualified development creation slice. Physical iPhone and creator acceptance remain open. CIV needs guarded cross-owner physical persistence and Aetherwilds needs an authorized gateway, materials and canonical owner wiring.",
+  "remaining": "Qualify Peaks distant views, cold streaming on target and the combined physical iPhone gate. Continue remaining World Ascension regional mounts, UNI canonical gameplay, Aetherwilds material and gateway integration, Veilreach after required acceptance, and CIV1–CIV17. CIV remains 4%, 1/18 phases, 0/16 gates with all 3,030 versions awaiting production admission. Obtain creator approval for release.",
+  "next": "Publish the guarded CIV recovery classification for prior, complete, recoverable-journal, partial and intervening owner bytes using the exact native house fixture. Advance independent Aetherwilds supported-route work and remaining regional mounts while preserving the new-world acceptance scope.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs passed on Node v24.22.3, Playwright 1.62.1 and Chromium 156.0.8078.79. The final run checked exact source assets, offline native GPU foothill and summit, actual Mine, unmodified v1 save bytes, and no page errors.",
-    "The existing protected rules #492, #498, #501 and #509 apply. Did not repeat unrelated gameplay or full installed upgrade suites. The prior 31 native application, cache and height checks remain linked to cbed6e3cca1c0bd02e195d20daf369593d9b2831."
+    "Node v24.22.3, Playwright 1.62.1 and Chromium 156.0.8078.79: CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs passed first launch, the ordinary New World button, cache bytes, offline foothill and summit rendering, normal Mine and reload, and historical v1 readback.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16 after the new development package. node scripts/ci/build-stage-cache-manifest.mjs --check verified 417 source assets. Existing Home Screen and graphics recovery harnesses now expect the correct ordinary v2 generator when run. Those broader journeys and target-device checks were not repeated in this slice.",
+    "Standing rules #492, #498, #501 and #509 apply. The normal player flow remains singular, source limits and schema stay fixed, and the production release decision stays with the creator."
   ],
   "files": [
+    "src/main.mjs",
     "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-offline-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-new-world-browser.json",
+    "nonblock-stage-assets.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify node tools/devkit/continuity.mjs status and the recorded Business session. For planned Personal handoff use release to personal. For usage exhaustion without release, confirm Business has stopped and authorize recovery of the exact GitHub HEAD.",
-    "Run the dedicated Chromium fixture with Playwright available. Compare the evidence to its exact runtime head. Do not treat the preselected-profile witness as qualification of ordinary fresh world selection or the physical iPhone gate.",
-    "CIV placement save-failure findings and the pinned original Aetherwilds route are both indexed in docs/civilization/CONTINUATION.md."
+    "Verify the exact branch and current session with node tools/devkit/continuity.mjs status. Business session alpha-20261203-business-civ-plot-01 is active. Release to personal for a planned transfer. If Business usage prevents release, confirm writer cessation and ask the creator to authorize recovery of the exact published HEAD.",
+    "Use tests/world-ascension-peaks-offline-browser.mjs to reproduce the verified creation path. Store v1 and v2 as distinct immutable generation profiles and open historical worlds using their saved identity.",
+    "The continuation index links all prior CIV and Aetherwilds evidence. Do not depend on this thread's scratch tools or browser context after handoff."
   ]
 }
