@@ -5,22 +5,26 @@ import { compareHearthsHistory } from '../../src/building-pool/builder-b-hearths
 import { structuralFingerprint } from '../../src/building-pool/roadmap-1b/legacy-stable-schema.mjs';
 import { buildOchreshadeStable, buildReedglassQuayOffice } from '../../src/building-pool/unified/regional-service-originals.mjs';
 import { buildRidgeAndWaterOverlays } from '../../src/building-pool/unified/ridge-and-water-services.mjs';
+import { buildWoodlandAndHighlandOverlays } from '../../src/building-pool/unified/woodland-and-highland-services.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
 const docs = new URL('docs/building-pool/unified/', root);
 const regional = process.argv.includes('--ridge-and-water');
+const highland = process.argv.includes('--woodland-and-highland');
 const recordFiles = [
   'bound-roadmap-1b.json', 'bound-roadmap-1b-successors.json', 'recovered-regional-services.json', 'authored-rimebank.json',
 ];
-if (regional) recordFiles.push('authored-ochreshade.json', 'authored-reedglass.json');
+if (regional || highland) recordFiles.push('authored-ochreshade.json', 'authored-reedglass.json');
+if (highland) recordFiles.push('authored-cairnspring.json', 'authored-netwillow.json', 'authored-stonebridle.json', 'authored-tidalroot.json');
 const records = await Promise.all(recordFiles.map(async name => JSON.parse(await readFile(new URL(name, docs)))));
 const sources = records.flatMap(record => record.rows).filter(row => row.slot.startsWith('roadmap-1b/'));
-assert.equal(sources.length, regional ? 417 : 415);
+assert.equal(sources.length, highland ? 421 : regional ? 417 : 415);
 assert.equal(new Set(sources.map(row => row.canonicalId)).size, sources.length);
 
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
-const candidates = regional ? buildRidgeAndWaterOverlays().map(overlay => overlay.original)
+const candidates = highland ? buildWoodlandAndHighlandOverlays().map(overlay => overlay.original)
+  : regional ? buildRidgeAndWaterOverlays().map(overlay => overlay.original)
   : [buildOchreshadeStable(), buildReedglassQuayOffice()];
 function forComparison(blueprint) {
   return {
@@ -59,7 +63,9 @@ for (const cohort of jobs.values()) {
 for (const [index, blueprint] of candidates.entries()) compare(geometry[index], digest(blueprint));
 
 const output = {
-  scope: regional
+  scope: highland
+    ? 'Each original compared with 421 versioned regional-service sources and the other four buildings in the batch.'
+    : regional
     ? 'Each original compared with 417 versioned regional-service sources and the other three buildings in the batch.'
     : 'Each original compared to the 415 versioned historical regional-service sources and the other new original.',
   thresholds: { d4: 0.89, silhouette: 0.975, wall: 0.88 },
@@ -75,7 +81,8 @@ const output = {
     };
   }),
 };
-const target = new URL(regional ? 'qualification/ridge-and-water-services-history.json'
+const target = new URL(highland ? 'qualification/woodland-and-highland-services-history.json'
+  : regional ? 'qualification/ridge-and-water-services-history.json'
   : 'qualification/regional-service-originals-history.json', docs);
 const contents = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));

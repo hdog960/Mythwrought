@@ -183,7 +183,7 @@ test('regional services and civic trade replay pinned sources and their authenti
   assert.equal(service.rows.length, 379);
   assert.equal(trade.rows.length, 309);
   assert.equal(lineages.rows.length, 29);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 421);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 426);
   const bath = 'r1:bathhouse:desert:medium:001';
   const bathBlueprint = await catalog.inspectBlueprint(bath);
   assert.equal(validateService(bathBlueprint), true);
@@ -236,10 +236,14 @@ test('new trade and culture venues bind the versions tested on natural terrain a
   }
 });
 
-test('ridge and water services bind exact geometry with native land placement evidence', async () => {
+test('regional services bind exact geometry with native land placement evidence', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');
-  for (const name of ['cairnspring', 'netwillow', 'tidalroot', 'stonebridle']) {
+  const expectedComparisons = {
+    cairnspring: 420, netwillow: 420, tidalroot: 420, stonebridle: 420,
+    mossbasin: 425, palecreel: 425, cliffnet: 425, highfetter: 425, greenhalter: 425,
+  };
+  for (const [name, count] of Object.entries(expectedComparisons)) {
     const { rows: [row] } = await readJson(`authored-${name}.json`);
     const blueprint = await catalog.inspectBlueprint(row.canonicalId, row.version);
     assert.equal(validateService(blueprint), true);
@@ -253,7 +257,7 @@ test('ridge and water services bind exact geometry with native land placement ev
     assert.equal(receipt.replay.preservedDoorPairs, blueprint.portals.length);
     const comparison = history.rows.find(r => r.canonicalId === row.canonicalId);
     assert.equal(comparison.version, row.version);
-    assert.equal(comparison.comparisonCount, 420);
+    assert.equal(comparison.comparisonCount, count);
     assert.deepEqual(comparison.failures, []);
     assert.equal(visual.version, row.version);
     assert.equal(visual.totalImages, 6);
