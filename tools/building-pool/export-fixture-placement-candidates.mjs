@@ -33,6 +33,7 @@ const reports = [
   { file: 'medium-temples-native', contract: createTradeFixtureContract },
   { file: 'regional-tailors-native', contract: createTradeFixtureContract },
   { file: 'regional-theaters-native', contract: createTradeFixtureContract },
+  { file: 'large-temple-courts-native', contract: createTradeFixtureContract },
 ];
 const seen = new Set();
 const rows = [];
@@ -51,7 +52,8 @@ for (const { file, contract, take = () => true } of reports) {
     const blueprint = await catalog.inspectBlueprint(canonicalId, version);
     assert.equal(hash(JSON.stringify(blueprint)), version);
     const turns = row.turns ?? replay.turns;
-    const placement = contract(blueprint, { sourceVersion: version, turns, maxFoundationCells: 3_000 });
+    const maxFoundationCells = row.maxFoundationCells ?? 3_000;
+    const placement = contract(blueprint, { sourceVersion: version, turns, maxFoundationCells });
     assert.deepEqual(placement.dimensions, entry.dimensions);
     assert.equal(placement.foundations.length, contactColumns);
     const foundationFill = row.foundationCells ?? row.foundationFillVoxels ?? row.fillVoxels;

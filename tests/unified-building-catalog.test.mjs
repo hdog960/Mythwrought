@@ -450,6 +450,22 @@ test('the completed theater roster retrieves raised stages and native stair rout
   }
 });
 
+test('six large temple courts keep their exact altar and foundation requirements', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const { rows: fixtures } = await readJson('qualification/large-temple-courts-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 6);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(blueprint.size, 'large');
+    assert.ok(blueprint.rooms.some(room => room.uses.includes('altar')));
+    const contract = placements.find(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version);
+    assert.equal(contract.testedSite.foundationFill, fixture.foundationCells);
+    assert.equal(contract.placement.maxFoundationCells, fixture.maxFoundationCells ?? 3_000);
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');

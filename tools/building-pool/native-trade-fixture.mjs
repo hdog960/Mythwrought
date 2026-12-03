@@ -120,9 +120,9 @@ export function replayTradeFixture(blueprint, turns, {
 
 const approachVectors = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
-export function planTradeTerrain(world, blueprint, { origin, turns }) {
+export function planTradeTerrain(world, blueprint, { origin, turns, maxFoundationCells = 3_000 }) {
   const contract = createTradeFixtureContract(blueprint, {
-    sourceVersion: digest(blueprint), turns, maxFoundationCells: 3_000,
+    sourceVersion: digest(blueprint), turns, maxFoundationCells,
   });
   const [biome] = contract.surfaceKinds;
   function surfaceAt(x, z) {
@@ -200,6 +200,7 @@ export function replayTradeOnNaturalTerrain(world, profile, blueprint, site, exp
   return {
     canonicalId: blueprint.id, version: plan.sourceVersion, origin: site.origin, biome: blueprint.biome,
     contactColumns, foundationCells: plan.foundationCells,
+    ...(site.maxFoundationCells === undefined ? {} : { maxFoundationCells: site.maxFoundationCells }),
     maximumFoundationDepth: Math.max(...plan.foundation.map(column => column.toYExclusive - column.fromY)),
     approachFill, entrances: plan.entrances, approaches: approach.map(lane => lane.map(point => point.at)),
     replay: result,
