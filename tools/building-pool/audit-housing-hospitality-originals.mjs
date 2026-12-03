@@ -5,6 +5,7 @@ import { auditHearthsLintels, hearthsDeckDistances } from '../../src/building-po
 import { buildBrumewickSnowHouseDoorOverlay, buildSiltarchLanternInnDoorOverlay } from '../../src/building-pool/unified/housing-hospitality-originals.mjs';
 import { buildRegionalSmallHouseOverlays } from '../../src/building-pool/unified/regional-small-houses.mjs';
 import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/regional-courts-and-halls.mjs';
+import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -27,6 +28,13 @@ const courtSites = {
   snow: { origin: [-162, 10, 630], turns: 0 },
   temperate: { origin: [95, 11, 36], turns: 0 },
 };
+const hospitalitySites = {
+  desert: { origin: [353, 12, -43], turns: 3 },
+  'enchanted-forest': { origin: [-28, 10, -515], turns: 3 },
+  mountain: { origin: [-545, 17, 128], turns: 0 },
+  snow: { origin: [-158, 11, 626], turns: 0 },
+  temperate: { origin: [95, 11, 36], turns: 0 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, ...sites[overlay.original.biome], graded: false,
 }));
@@ -46,8 +54,13 @@ const batches = {
     scope: 'Bearing, natural terrain placement and saved native collision replay for five provisional houses across the five biomes.',
     fixtures: () => naturalFixtures(buildCourtsAndHallsOverlays(), courtSites),
   },
+  'hospitality-courtyards': {
+    scope: 'Bearing, natural terrain placement and saved native collision replay for two inns and three houses.',
+    fixtures: () => naturalFixtures(buildHospitalityCourtyardOverlays(), hospitalitySites),
+  },
 };
-const batch = process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
+const batch = process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
+  : process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
   : process.argv.includes('--regional-houses') ? 'regional-small-houses' : 'housing-hospitality-originals';
 const { scope, fixtures } = batches[batch];
 for (const { overlay, origin, turns, graded } of fixtures()) {

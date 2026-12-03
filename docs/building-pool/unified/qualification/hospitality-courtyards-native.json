@@ -1,0 +1,361 @@
+{
+  "scope": "Bearing, natural terrain placement and saved native collision replay for two inns and three houses.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "rows": [
+    {
+      "canonicalId": "r1:inn:desert:small:004",
+      "version": "862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d",
+      "cells": 5189,
+      "rooms": 8,
+      "roofContacts": 921,
+      "maxBearingDistance": 4,
+      "supportedLintels": 21,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        353,
+        12,
+        -43
+      ],
+      "turns": 3,
+      "contactColumns": 961,
+      "entrance": {
+        "at": [
+          354,
+          13,
+          -23
+        ],
+        "facing": "west",
+        "road": true
+      },
+      "foundationFillVoxels": 2200,
+      "roadApproach": [
+        [
+          352,
+          12,
+          -23
+        ],
+        [
+          351,
+          12,
+          -23
+        ],
+        [
+          350,
+          11,
+          -23
+        ],
+        [
+          349,
+          11,
+          -23
+        ],
+        [
+          348,
+          11,
+          -23
+        ]
+      ],
+      "replay": {
+        "version": "862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d",
+        "baseVoxelsWithFill": 7357,
+        "pack2Cells": 27,
+        "pack4Cells": 20,
+        "pack5Instances": 3,
+        "preservedDoorPairs": 9,
+        "openWalkPositionsChecked": 613,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 613,
+        "interpolatedRouteEdgesTested": 612,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 113241,
+        "snapshotSha256": "8134b4b281472d99054c1bdffcd1cecc1d5569254307def1a99a3e732ee013b6"
+      }
+    },
+    {
+      "canonicalId": "r1:inn:enchanted-forest:small:004",
+      "version": "0ded9d0a23362ca62507d4192258f6fe5dca041db84e2683a9cdfb9afdb4dac4",
+      "cells": 4482,
+      "rooms": 6,
+      "roofContacts": 753,
+      "maxBearingDistance": 4,
+      "supportedLintels": 23,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        -28,
+        10,
+        -515
+      ],
+      "turns": 3,
+      "contactColumns": 753,
+      "entrance": {
+        "at": [
+          -27,
+          11,
+          -488
+        ],
+        "facing": "west",
+        "road": true
+      },
+      "foundationFillVoxels": 1181,
+      "roadApproach": [
+        [
+          -29,
+          10,
+          -488
+        ],
+        [
+          -30,
+          10,
+          -488
+        ],
+        [
+          -31,
+          10,
+          -488
+        ],
+        [
+          -32,
+          10,
+          -488
+        ],
+        [
+          -33,
+          10,
+          -488
+        ]
+      ],
+      "replay": {
+        "version": "0ded9d0a23362ca62507d4192258f6fe5dca041db84e2683a9cdfb9afdb4dac4",
+        "baseVoxelsWithFill": 5626,
+        "pack2Cells": 28,
+        "pack4Cells": 23,
+        "pack5Instances": 2,
+        "preservedDoorPairs": 8,
+        "openWalkPositionsChecked": 447,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 447,
+        "interpolatedRouteEdgesTested": 446,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 91351,
+        "snapshotSha256": "1a88dff477a9b08d7669646fb09638f3c06248c359c6f2275ac8ed860dbf9edd"
+      }
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:015",
+      "version": "99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467",
+      "cells": 3507,
+      "rooms": 6,
+      "roofContacts": 644,
+      "maxBearingDistance": 4,
+      "supportedLintels": 20,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        -545,
+        17,
+        128
+      ],
+      "turns": 0,
+      "contactColumns": 644,
+      "entrance": {
+        "at": [
+          -532,
+          18,
+          129
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 753,
+      "roadApproach": [
+        [
+          -532,
+          17,
+          127
+        ],
+        [
+          -532,
+          17,
+          126
+        ],
+        [
+          -532,
+          17,
+          125
+        ],
+        [
+          -532,
+          17,
+          124
+        ],
+        [
+          -532,
+          17,
+          123
+        ]
+      ],
+      "replay": {
+        "version": "99e0abc613a9f957ed922d8780a3f5ea5e87f17bcce6c22ddea8c0cc50a8a467",
+        "baseVoxelsWithFill": 4235,
+        "pack2Cells": 22,
+        "pack4Cells": 18,
+        "pack5Instances": 1,
+        "preservedDoorPairs": 8,
+        "openWalkPositionsChecked": 397,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 397,
+        "interpolatedRouteEdgesTested": 396,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 70815,
+        "snapshotSha256": "9a2bc9f7c20d98716d8bf1ff72a08bbafe7a5a880bfc2dc6944c9afe7e77f256"
+      }
+    },
+    {
+      "canonicalId": "r1:house:snow:small:014",
+      "version": "c028d2b485f1eec54b4e0490ba38820f93a39c09aa4309ffc09f69ee789f1c8a",
+      "cells": 4579,
+      "rooms": 7,
+      "roofContacts": 762,
+      "maxBearingDistance": 3,
+      "supportedLintels": 21,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        -158,
+        11,
+        626
+      ],
+      "turns": 0,
+      "contactColumns": 762,
+      "entrance": {
+        "at": [
+          -148,
+          12,
+          627
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 1470,
+      "roadApproach": [
+        [
+          -148,
+          11,
+          625
+        ],
+        [
+          -148,
+          10,
+          624
+        ],
+        [
+          -148,
+          10,
+          623
+        ],
+        [
+          -148,
+          10,
+          622
+        ],
+        [
+          -148,
+          10,
+          621
+        ]
+      ],
+      "replay": {
+        "version": "c028d2b485f1eec54b4e0490ba38820f93a39c09aa4309ffc09f69ee789f1c8a",
+        "baseVoxelsWithFill": 6024,
+        "pack2Cells": 24,
+        "pack4Cells": 17,
+        "pack5Instances": 2,
+        "preservedDoorPairs": 9,
+        "openWalkPositionsChecked": 453,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 453,
+        "interpolatedRouteEdgesTested": 452,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 98846,
+        "snapshotSha256": "8adbab0c2ffd4ec06252b36ac16c4bcad5d6fce40cc26a6838eefccd2e072536"
+      }
+    },
+    {
+      "canonicalId": "r1:house:temperate:small:017",
+      "version": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+      "cells": 4035,
+      "rooms": 7,
+      "roofContacts": 740,
+      "maxBearingDistance": 4,
+      "supportedLintels": 21,
+      "naturalTerrain": true,
+      "grading": null,
+      "origin": [
+        95,
+        11,
+        36
+      ],
+      "turns": 0,
+      "contactColumns": 770,
+      "entrance": {
+        "at": [
+          110,
+          12,
+          37
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "foundationFillVoxels": 1448,
+      "roadApproach": [
+        [
+          110,
+          11,
+          35
+        ],
+        [
+          110,
+          11,
+          34
+        ],
+        [
+          110,
+          11,
+          33
+        ],
+        [
+          110,
+          11,
+          32
+        ],
+        [
+          110,
+          11,
+          31
+        ]
+      ],
+      "replay": {
+        "version": "924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708",
+        "baseVoxelsWithFill": 5454,
+        "pack2Cells": 25,
+        "pack4Cells": 18,
+        "pack5Instances": 2,
+        "preservedDoorPairs": 8,
+        "openWalkPositionsChecked": 478,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 478,
+        "interpolatedRouteEdgesTested": 477,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 78276,
+        "snapshotSha256": "75d1b43a21e341b8953365de9486ddf906b38cfc154c8a171673195577fba7c0"
+      }
+    }
+  ]
+}

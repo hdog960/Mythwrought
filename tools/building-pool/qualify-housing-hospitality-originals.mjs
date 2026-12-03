@@ -6,12 +6,14 @@ import { structuralFingerprint } from '../../src/building-pool/roadmap-1a/legacy
 import { buildBrumewickSnowHouse, buildSiltarchLanternInn } from '../../src/building-pool/unified/housing-hospitality-originals.mjs';
 import { buildRegionalSmallHouseOverlays } from '../../src/building-pool/unified/regional-small-houses.mjs';
 import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/regional-courts-and-halls.mjs';
+import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
 const docs = new URL('docs/building-pool/unified/', root);
 const earlierRecords = ['bound-roadmap-1a.json', 'recovered-published-sources.json', 'authored-sunreed.json'];
 const housingRecords = [...earlierRecords, 'authored-brumewick.json', 'authored-siltarch.json'];
+const regionalRecords = [...housingRecords, 'authored-brookmere.json', 'authored-fernweft.json', 'authored-marrowdune.json', 'authored-shalewind.json'];
 const batches = {
   'housing-hospitality-originals': {
     recordFiles: earlierRecords, sourceCount: 355,
@@ -24,12 +26,18 @@ const batches = {
     scope: 'Each original compared with 357 versioned Roadmap 1A sources and the other three new houses.',
   },
   'regional-courts-and-halls': {
-    recordFiles: [...housingRecords, 'authored-brookmere.json', 'authored-fernweft.json', 'authored-marrowdune.json', 'authored-shalewind.json'],
+    recordFiles: regionalRecords,
     sourceCount: 361, candidates: () => buildCourtsAndHallsOverlays().map(overlay => overlay.original),
     scope: 'Each original compared with 361 versioned Roadmap 1A sources and the other four houses in its batch.',
   },
+  'hospitality-courtyards': {
+    recordFiles: [...regionalRecords, 'authored-boughcross.json', 'authored-emberwell.json', 'authored-granitefold.json', 'authored-reedfold.json', 'authored-rimesill.json'],
+    sourceCount: 366, candidates: () => buildHospitalityCourtyardOverlays().map(overlay => overlay.original),
+    scope: 'Each inn and house compared with 366 versioned Roadmap 1A sources and the other four buildings in its batch.',
+  },
 };
-const batch = process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
+const batch = process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
+  : process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
   : process.argv.includes('--regional-houses') ? 'regional-small-houses' : 'housing-hospitality-originals';
 const { recordFiles, sourceCount, candidates: buildCandidates, scope } = batches[batch];
 const records = await Promise.all(recordFiles.map(async name => JSON.parse(await readFile(new URL(name, docs)))));

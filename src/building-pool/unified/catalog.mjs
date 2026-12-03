@@ -21,7 +21,9 @@ const SOURCE_RECORDS = [
   'recovered-regional-services.json',
   'recovered-sunquill-lineage.json',
   'authored-alderroot.json',
+  'authored-alderlamps.json',
   'authored-boughcross.json',
+  'authored-brassfan.json',
   'authored-brumewick.json',
   'authored-brookmere.json',
   'authored-cragwick.json',
@@ -31,6 +33,7 @@ const SOURCE_RECORDS = [
   'authored-fernweft.json',
   'authored-frostbloom.json',
   'authored-granitefold.json',
+  'authored-ivorybirch.json',
   'authored-marrowdune.json',
   'authored-ochreshade.json',
   'authored-redwash.json',
@@ -40,8 +43,10 @@ const SOURCE_RECORDS = [
   'authored-rimesill.json',
   'authored-shalewind.json',
   'authored-siltarch.json',
+  'authored-slatehook.json',
   'authored-sunreed.json',
   'authored-sunshale.json',
+  'authored-willowspan.json',
 ];
 const REQUIRED_RECEIPTS = ['structural', 'functional', 'visual', 'placement', 'approval'];
 
