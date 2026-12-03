@@ -4,16 +4,16 @@ import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/wate
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
+import { readVillagePlacementSave, repairVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
-import { BIOME_PROFILE_SUFFIX } from '../../src/manual-biomes/profile-storage.mjs';
-import { pack2StorageKey } from '../../src/pack2-world.mjs';
+import { savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { createPack5LiveAdapter } from '../../src/pack5-integration/live-adapter.mjs';
 import { pack5SidecarKey } from '../../src/pack5-integration/sidecar-storage.mjs';
-import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX } from '../../src/persistence.mjs';
+import { SAVE_JOURNAL_SUFFIX } from '../../src/persistence.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
-import { worldSlotKey } from '../../src/seeds.mjs';
+import { SELECTED_SEED_KEY, worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL };
@@ -115,7 +115,7 @@ async function stageVillagePlot({ world, overlay, plan }) {
   const at = ([dx, dy, dz]) => [x + dz, y + dy, z + width - 1 - dx];
   const playerAt = ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx];
   const layers = mountConstruction(staged, storage);
-  const before = ownerBytes(storage, seed, layers.manual14.key);
+  const before = readVillagePlacementSave(storage, seed);
   placeHouse(staged, layers, overlay, plan, at);
   return { storage, staged, layers, at, playerAt, before };
 }
@@ -179,21 +179,6 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
   };
 }
 
-function ownerBytes(storage, seed, manual14) {
-  const base = worldSlotKey(seed);
-  const profile = base + BIOME_PROFILE_SUFFIX;
-  const pack2 = pack2StorageKey(seed);
-  const pack5 = pack5SidecarKey(seed);
-  const read = (...keys) => keys.map(key => storage.getItem(key));
-  return {
-    base: read(base, base + SAVE_JOURNAL_SUFFIX, base + SAVE_BACKUP_SUFFIX),
-    profile: read(profile, profile + '-journal'),
-    pack2: read(pack2, pack2 + '-journal', pack2 + '-backup'),
-    manual14: read(manual14, manual14 + ':previous-good'),
-    pack5: read(pack5, pack5 + '.journal', pack5 + '.backup'),
-  };
-}
-
 /** Separate native owner saves under an injected failure in disposable storage. */
 export async function auditVillageWriteFailures({ world, overlay, plan, observe }) {
   const results = [];
@@ -219,7 +204,7 @@ export async function auditVillageWriteFailures({ world, overlay, plan, observe 
     assert.equal(saved.partialCommit, true);
     assert.match(saved.reason, /Injected base/);
 
-    const persisted = ownerBytes(storage, seed, layers.manual14.key);
+    const persisted = readVillagePlacementSave(storage, seed);
     assert.deepEqual(persisted.profile, before.profile);
     assert.equal(persisted.base[0], before.base[0]);
     assert.equal(persisted.pack2[0], JSON.stringify(staged.pack2Snapshot()));
@@ -249,8 +234,8 @@ export async function auditVillageWriteFailures({ world, overlay, plan, observe 
       manual14Restored = true;
       pack5Restored = true;
     }
-    assert.deepEqual(ownerBytes(storage, seed, layers.manual14.key), persisted);
-    observe?.(stage, persisted);
+    assert.deepEqual(readVillagePlacementSave(storage, seed), persisted);
+    observe?.(stage, persisted, storage);
     const ownerEvidence = Object.fromEntries(Object.entries(persisted).map(([owner, values]) => [owner, {
       before: sha256(before[owner]), after: sha256(values),
     }]));
@@ -264,19 +249,67 @@ export async function auditVillageWriteFailures({ world, overlay, plan, observe 
 }
 
 export async function auditVillageRecovery({ world, overlay, plan }) {
-  const { storage, staged, layers, before } = await stageVillagePlot({ world, overlay, plan });
+  const { storage, staged, before } = await stageVillagePlot({ world, overlay, plan });
   const { seed } = staged;
   const saved = saveM2World(storage, staged);
   assert.equal(saved.ok, true, saved.reason);
-  const expected = ownerBytes(storage, seed, layers.manual14.key);
+  const expected = readVillagePlacementSave(storage, seed);
   const classify = observed => classifyVillagePlacementRecovery(before, expected, observed);
   const prior = classify(before), complete = classify(expected), writeFailures = {};
   assert.equal(prior.state, 'prior');
   assert.equal(complete.state, 'staged');
-  let partialJournal;
-  await auditVillageWriteFailures({ world, overlay, plan, observe(stage, observed) {
+  let partialJournal, retryAfterWriteFailure, journalRepair, journalRetry, authorityRefused, interveningBeforeRepair;
+  await auditVillageWriteFailures({ world, overlay, plan, observe(stage, observed, interruptedStore) {
     writeFailures[stage] = classify(observed);
-    if (stage === 'primary') partialJournal = observed;
+    const resolve = store => repairVillagePlacementSave(store, { seed, before, staged: expected,
+      hasWriteAuthority: candidate => candidate === seed });
+    if (stage === 'journal') {
+      assert.deepEqual(resolve(interruptedStore), { ok: false, state: 'partial' });
+      assert.deepEqual(readVillagePlacementSave(interruptedStore, seed), observed);
+      return;
+    }
+    partialJournal = observed;
+    authorityRefused = repairVillagePlacementSave(interruptedStore, { seed, before, staged: expected,
+      hasWriteAuthority: () => false });
+    assert.deepEqual(authorityRefused, { ok: false, state: 'write-authority' });
+    assert.deepEqual(readVillagePlacementSave(interruptedStore, seed), observed);
+    const interrupted = new Map(Array.from({ length: interruptedStore.length }, (_, i) => {
+      const key = interruptedStore.key(i);
+      return [key, interruptedStore.getItem(key)];
+    }));
+    const changedStore = { getItem: key => interrupted.get(key) ?? null,
+      setItem: (key, value) => interrupted.set(key, value) };
+    const foreign = openM2World(changedStore, planM2WorldChoice(String(seed))).world;
+    const [x, y, z] = plan.origin;
+    assert.equal(foreign.placePack2(x + 100, y + 20, z, WATER_CANDIDATE_ID, waterCell()), true);
+    assert.equal(savePack2LiveWorld(changedStore, foreign).ok, true);
+    const interveningBytes = readVillagePlacementSave(changedStore, seed);
+    interveningBeforeRepair = resolve(changedStore);
+    assert.deepEqual(interveningBeforeRepair, { ok: false, state: 'unknown-bytes' });
+    assert.deepEqual(readVillagePlacementSave(changedStore, seed), interveningBytes);
+
+    interruptedStore.setItem(SELECTED_SEED_KEY, '2026');
+    const blockedPrimary = { getItem: interruptedStore.getItem, setItem(key, bytes) {
+      if (key === worldSlotKey(seed)) throw Error('Injected primary failure during repair');
+      interruptedStore.setItem(key, bytes);
+    } };
+    retryAfterWriteFailure = resolve(blockedPrimary);
+    assert.deepEqual(retryAfterWriteFailure, { ok: false, state: 'write-failed', observed: 'journal-recoverable' });
+    assert.deepEqual(readVillagePlacementSave(interruptedStore, seed), observed);
+
+    const writes = [];
+    const witnessed = { getItem: interruptedStore.getItem, setItem(key, value) {
+      writes.push(key);
+      interruptedStore.setItem(key, value);
+    } };
+    journalRepair = resolve(witnessed);
+    assert.deepEqual(journalRepair, { ok: true, state: 'staged', repaired: true });
+    assert.deepEqual(readVillagePlacementSave(interruptedStore, seed), expected);
+    assert.equal(interruptedStore.getItem(SELECTED_SEED_KEY), '2026');
+    journalRetry = resolve(witnessed);
+    assert.deepEqual(journalRetry, { ok: true, state: 'staged', repaired: false });
+    assert.equal(writes.length, 3);
+    journalRepair = { ...journalRepair, writes };
   } });
   assert.equal(writeFailures.journal.state, 'partial');
   assert.equal(writeFailures.primary.state, 'journal-recoverable');
@@ -287,8 +320,9 @@ export async function auditVillageRecovery({ world, overlay, plan }) {
   assert.equal(staged.placePack2(x + 100, y + 20, z, WATER_CANDIDATE_ID, waterCell()), true);
   const intervening = saveM2World(storage, staged);
   assert.equal(intervening.ok, true, intervening.reason);
-  const interveningOwnerWrite = classify(ownerBytes(storage, seed, layers.manual14.key));
+  const interveningOwnerWrite = classify(readVillagePlacementSave(storage, seed));
   assert.equal(interveningOwnerWrite.state, 'unknown-bytes');
   assert.equal(interveningOwnerWrite.ownerStates.pack2, 'unknown');
-  return { prior, complete, writeFailures, missingConstruction, interveningOwnerWrite };
+  return { prior, complete, writeFailures, missingConstruction, interveningOwnerWrite,
+    retryAfterWriteFailure, journalRepair, journalRetry, authorityRefused, interveningBeforeRepair };
 }
