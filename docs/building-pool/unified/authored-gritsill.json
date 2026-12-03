@@ -1,0 +1,38 @@
+{
+  "schema": "mythwrought.unified-original-authoring.v1",
+  "reservation": 7365902178,
+  "vacancyEvidence": "qualification/gritsill-vacancy.json",
+  "rows": [
+    {
+      "slot": "roadmap-1b/lighthouse/mountain/small/3",
+      "canonicalId": "r1:lighthouse:mountain:small:003",
+      "sourcePath": "src/building-pool/unified/regional-lighthouses.mjs",
+      "sourceRef": "6e21832985cafdf6a1f515142dea09ac91bb5b14",
+      "sourceBlob": "16dbc905489447c3e06bbb85330e0660ed60b79c",
+      "sourceExport": "buildGritsillBeacon",
+      "title": "Gritsill Ridge Lantern",
+      "version": "49967a483468e79fc030f3544510e04d69356a96c01fec3b9e54a7c98bea5598",
+      "dimensions": [
+        27,
+        21,
+        26
+      ],
+      "placements": 2340,
+      "rooms": 1,
+      "navigation": 272,
+      "pairedDoorOverlay": {
+        "version": "bf3a2b1abfe960139d1c31bcdae3e0192530dbcb7ff511caca5675606ad5dbe4",
+        "doorCount": 1
+      },
+      "verticalNavigation": {
+        "stairs": 11,
+        "beaconHeight": 12,
+        "upperPositions": 7
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/regional-lighthouses-native.json",
+      "visualEvidence": "qualification/gritsill-visuals/manifest.json",
+      "historicalComparison": "qualification/regional-lighthouses-history.json"
+    }
+  ]
+}

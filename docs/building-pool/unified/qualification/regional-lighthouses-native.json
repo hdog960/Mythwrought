@@ -1,0 +1,627 @@
+{
+  "scope": "Generated land terrain with native reload, paired doors, complete ground circulation and physical stairs to the beacon level.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "rows": [
+    {
+      "canonicalId": "r1:lighthouse:enchanted-forest:large:004",
+      "version": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+      "cells": 5103,
+      "roofContacts": 868,
+      "supportedGroundLintels": 6,
+      "supportedUpperWindows": 20,
+      "origin": [
+        72,
+        10,
+        -395
+      ],
+      "turns": 1,
+      "contactColumns": 873,
+      "entrance": {
+        "at": [
+          103,
+          11,
+          -379
+        ],
+        "facing": "east",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          105,
+          10,
+          -379
+        ],
+        [
+          106,
+          10,
+          -379
+        ],
+        [
+          107,
+          10,
+          -379
+        ],
+        [
+          108,
+          10,
+          -379
+        ],
+        [
+          109,
+          10,
+          -379
+        ]
+      ],
+      "foundationFillVoxels": 721,
+      "replay": {
+        "version": "d228b347a329887337269b0ddde9d6d364095962f7ed576abdd3b2170862b98e",
+        "baseVoxelsWithFill": 5780,
+        "pack2Cells": 17,
+        "pack4Cells": 29,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 723,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 723,
+        "interpolatedRouteEdgesTested": 722,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 89908,
+        "snapshotSha256": "f4b0fe5b89c1f4c5b1f3bf10130a150591d4217a3f5cd07f9cc048d914265a48",
+        "inspection": {
+          "stairs": 15,
+          "stations": [
+            [
+              32,
+              6,
+              15
+            ],
+            [
+              32,
+              11,
+              25
+            ],
+            [
+              22,
+              16,
+              25
+            ]
+          ],
+          "upperPositions": 8,
+          "samples": 2037,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              72,
+              10,
+              -395
+            ],
+            "checkedSections": 12,
+            "maximumGroundBytes": 4373784,
+            "maximumUpperBytes": 267192,
+            "refusedSections": []
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:lighthouse:enchanted-forest:medium:003",
+      "version": "e11f8d17d6923aeccf5e0ad24839987298d5559aadb52de84aa93106df459516",
+      "cells": 3287,
+      "roofContacts": 503,
+      "supportedGroundLintels": 6,
+      "supportedUpperWindows": 20,
+      "origin": [
+        72,
+        10,
+        -395
+      ],
+      "turns": 3,
+      "contactColumns": 508,
+      "entrance": {
+        "at": [
+          73,
+          11,
+          -380
+        ],
+        "facing": "west",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          71,
+          10,
+          -380
+        ],
+        [
+          70,
+          10,
+          -380
+        ],
+        [
+          69,
+          10,
+          -380
+        ],
+        [
+          68,
+          11,
+          -380
+        ],
+        [
+          67,
+          11,
+          -380
+        ]
+      ],
+      "foundationFillVoxels": 445,
+      "replay": {
+        "version": "e11f8d17d6923aeccf5e0ad24839987298d5559aadb52de84aa93106df459516",
+        "baseVoxelsWithFill": 3689,
+        "pack2Cells": 17,
+        "pack4Cells": 28,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 389,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 389,
+        "interpolatedRouteEdgesTested": 388,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 58389,
+        "snapshotSha256": "fdc4a0ee402dc187f334f908cf6d62d0eee89be832882eceb974f15f62e1d650",
+        "inspection": {
+          "stairs": 15,
+          "stations": [
+            [
+              14,
+              5,
+              15
+            ],
+            [
+              14,
+              9,
+              23
+            ],
+            [
+              6,
+              13,
+              23
+            ],
+            [
+              6,
+              16,
+              17
+            ]
+          ],
+          "upperPositions": 6,
+          "samples": 1995,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              72,
+              10,
+              -395
+            ],
+            "checkedSections": 12,
+            "maximumGroundBytes": 4359744,
+            "maximumUpperBytes": 404568,
+            "refusedSections": []
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:lighthouse:mountain:medium:002",
+      "version": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665",
+      "cells": 3901,
+      "roofContacts": 572,
+      "supportedGroundLintels": 6,
+      "supportedUpperWindows": 20,
+      "origin": [
+        -553,
+        17,
+        128
+      ],
+      "turns": 0,
+      "contactColumns": 577,
+      "entrance": {
+        "at": [
+          -536,
+          18,
+          129
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          -536,
+          17,
+          127
+        ],
+        [
+          -536,
+          17,
+          126
+        ],
+        [
+          -536,
+          17,
+          125
+        ],
+        [
+          -536,
+          17,
+          124
+        ],
+        [
+          -536,
+          17,
+          123
+        ]
+      ],
+      "foundationFillVoxels": 484,
+      "replay": {
+        "version": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665",
+        "baseVoxelsWithFill": 4342,
+        "pack2Cells": 17,
+        "pack4Cells": 28,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 465,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 465,
+        "interpolatedRouteEdgesTested": 464,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 73016,
+        "snapshotSha256": "dc8c049fa66f01a51234415f5b6b3b3b6c39bc9b4b9bf48f8b9935229e834563",
+        "inspection": {
+          "stairs": 15,
+          "stations": [
+            [
+              16,
+              6,
+              22
+            ],
+            [
+              26,
+              11,
+              22
+            ],
+            [
+              26,
+              16,
+              12
+            ]
+          ],
+          "upperPositions": 11,
+          "samples": 2100,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              -553,
+              17,
+              128
+            ],
+            "checkedSections": 16,
+            "maximumGroundBytes": 1787184,
+            "maximumUpperBytes": 363096,
+            "refusedSections": []
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:lighthouse:mountain:small:003",
+      "version": "49967a483468e79fc030f3544510e04d69356a96c01fec3b9e54a7c98bea5598",
+      "cells": 2340,
+      "roofContacts": 351,
+      "supportedGroundLintels": 6,
+      "supportedUpperWindows": 12,
+      "origin": [
+        -553,
+        17,
+        136
+      ],
+      "turns": 0,
+      "contactColumns": 356,
+      "entrance": {
+        "at": [
+          -539,
+          18,
+          137
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          -539,
+          17,
+          135
+        ],
+        [
+          -539,
+          17,
+          134
+        ],
+        [
+          -539,
+          17,
+          133
+        ],
+        [
+          -539,
+          17,
+          132
+        ],
+        [
+          -539,
+          17,
+          131
+        ]
+      ],
+      "foundationFillVoxels": 139,
+      "replay": {
+        "version": "49967a483468e79fc030f3544510e04d69356a96c01fec3b9e54a7c98bea5598",
+        "baseVoxelsWithFill": 2448,
+        "pack2Cells": 13,
+        "pack4Cells": 20,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 272,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 272,
+        "interpolatedRouteEdgesTested": 271,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 41844,
+        "snapshotSha256": "354e5e0ffa88f9b178e5178799fcf1ab4a3c11f18344259dda70af5d461458ee",
+        "inspection": {
+          "stairs": 11,
+          "stations": [
+            [
+              15,
+              5,
+              11
+            ],
+            [
+              15,
+              9,
+              19
+            ],
+            [
+              9,
+              12,
+              19
+            ]
+          ],
+          "upperPositions": 7,
+          "samples": 1512,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              -553,
+              17,
+              136
+            ],
+            "checkedSections": 8,
+            "maximumGroundBytes": 1727136,
+            "maximumUpperBytes": 563328,
+            "refusedSections": []
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:lighthouse:snow:large:003",
+      "version": "00215c03dbac26d1c1a4f0b1a08a173bf6a389ad8f3ac73c53533eae3c17a5c2",
+      "cells": 5516,
+      "roofContacts": 811,
+      "supportedGroundLintels": 6,
+      "supportedUpperWindows": 20,
+      "origin": [
+        -66,
+        10,
+        498
+      ],
+      "turns": 3,
+      "contactColumns": 816,
+      "entrance": {
+        "at": [
+          -65,
+          11,
+          519
+        ],
+        "facing": "west",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          -67,
+          10,
+          519
+        ],
+        [
+          -68,
+          10,
+          519
+        ],
+        [
+          -69,
+          10,
+          519
+        ],
+        [
+          -70,
+          9,
+          519
+        ],
+        [
+          -71,
+          9,
+          519
+        ]
+      ],
+      "foundationFillVoxels": 746,
+      "replay": {
+        "version": "00215c03dbac26d1c1a4f0b1a08a173bf6a389ad8f3ac73c53533eae3c17a5c2",
+        "baseVoxelsWithFill": 6213,
+        "pack2Cells": 22,
+        "pack4Cells": 29,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 683,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 683,
+        "interpolatedRouteEdgesTested": 682,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 96370,
+        "snapshotSha256": "04d3061c08c19a99347669e4dfcc597b03b2b9cb3054c442f553433009639fe2",
+        "inspection": {
+          "stairs": 20,
+          "stations": [
+            [
+              34,
+              6,
+              15
+            ],
+            [
+              34,
+              12,
+              27
+            ],
+            [
+              24,
+              17,
+              27
+            ],
+            [
+              24,
+              21,
+              19
+            ]
+          ],
+          "upperPositions": 9,
+          "samples": 2688,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              -66,
+              10,
+              498
+            ],
+            "checkedSections": 16,
+            "maximumGroundBytes": 2438208,
+            "maximumUpperBytes": 391608,
+            "refusedSections": []
+          }
+        }
+      }
+    },
+    {
+      "canonicalId": "r1:lighthouse:temperate:small:003",
+      "version": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+      "cells": 2528,
+      "roofContacts": 400,
+      "supportedGroundLintels": 6,
+      "supportedUpperWindows": 12,
+      "origin": [
+        103,
+        11,
+        36
+      ],
+      "turns": 0,
+      "contactColumns": 405,
+      "entrance": {
+        "at": [
+          114,
+          12,
+          37
+        ],
+        "facing": "north",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          114,
+          11,
+          35
+        ],
+        [
+          114,
+          11,
+          34
+        ],
+        [
+          114,
+          11,
+          33
+        ],
+        [
+          114,
+          11,
+          32
+        ],
+        [
+          114,
+          11,
+          31
+        ]
+      ],
+      "foundationFillVoxels": 601,
+      "replay": {
+        "version": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+        "baseVoxelsWithFill": 3099,
+        "pack2Cells": 12,
+        "pack4Cells": 20,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 305,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 305,
+        "interpolatedRouteEdgesTested": 304,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 45687,
+        "snapshotSha256": "26edd12f31cc81d3ca6ecaa585c5811d083c7263b82814ac06837b8e31736213",
+        "inspection": {
+          "stairs": 10,
+          "stations": [
+            [
+              22,
+              4,
+              12
+            ],
+            [
+              22,
+              8,
+              20
+            ],
+            [
+              16,
+              11,
+              20
+            ]
+          ],
+          "upperPositions": 8,
+          "samples": 1407,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              103,
+              11,
+              36
+            ],
+            "checkedSections": 10,
+            "maximumGroundBytes": 354240,
+            "maximumUpperBytes": 242136,
+            "refusedSections": []
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "mythwrought.unified-original-authoring.v1",
+  "reservation": 7365902178,
+  "vacancyEvidence": "qualification/slatecrown-vacancy.json",
+  "rows": [
+    {
+      "slot": "roadmap-1b/lighthouse/mountain/medium/2",
+      "canonicalId": "r1:lighthouse:mountain:medium:002",
+      "sourcePath": "src/building-pool/unified/regional-lighthouses.mjs",
+      "sourceRef": "6e21832985cafdf6a1f515142dea09ac91bb5b14",
+      "sourceBlob": "16dbc905489447c3e06bbb85330e0660ed60b79c",
+      "sourceExport": "buildSlatecrownBeacon",
+      "title": "Slatecrown Pass Beacon",
+      "version": "9a20b2f6d341dffc6fc609201750447e2fe6872af9bf76ddb200e51b8102b665",
+      "dimensions": [
+        36,
+        25,
+        30
+      ],
+      "placements": 3901,
+      "rooms": 1,
+      "navigation": 465,
+      "pairedDoorOverlay": {
+        "version": "995cf68a4f1ffb87d43f66e673b6c44dd254d760258884154a41359ed7eb138e",
+        "doorCount": 1
+      },
+      "verticalNavigation": {
+        "stairs": 15,
+        "beaconHeight": 16,
+        "upperPositions": 11
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/regional-lighthouses-native.json",
+      "visualEvidence": "qualification/slatecrown-visuals/manifest.json",
+      "historicalComparison": "qualification/regional-lighthouses-history.json"
+    }
+  ]
+}

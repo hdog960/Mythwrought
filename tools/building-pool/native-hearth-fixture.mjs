@@ -104,7 +104,7 @@ export function stageHearthFoundation(baseline, profile, plan) {
 }
 
 /** Place one exact source in a disposable native world and replay all saved layers. */
-export function replayHearthFixture(staged, profile, successor, { origin: [x, y, z], turns }, waterCells = []) {
+export function replayHearthFixture(staged, profile, successor, { origin: [x, y, z], turns }, waterCells = [], inspectLoaded) {
   const { width, depth } = successor.original.footprint;
   const entry = successor.original.portals.find(portal => portal.from === 'outside');
   const nativeVersion = hash(JSON.stringify(successor.original));
@@ -248,6 +248,7 @@ export function replayHearthFixture(staged, profile, successor, { origin: [x, y,
     }
   }
   assert.deepEqual(loaded.pack2Snapshot(), snapshots.pack2);
+  const inspection = inspectLoaded?.({ world: loaded, before: native, playerAt, placeAt });
   return {
     version: nativeVersion, baseVoxelsWithFill: snapshots.base.edits.length,
     pack2Cells: snapshots.pack2.cells.length, pack4Cells: snapshots.manual14.entries.length,
@@ -255,5 +256,6 @@ export function replayHearthFixture(staged, profile, successor, { origin: [x, y,
     openWalkPositionsChecked: successor.original.walkable.length, blockedOpenPositions: 0,
     reachableFromEntrance: reached.size, interpolatedRouteEdgesTested: testedEdges.size, blockedRouteEdges: blockedEdges,
     fixtureSnapshotBytes: Buffer.byteLength(serialized), snapshotSha256: hash(serialized),
+    ...(inspection ? { inspection } : {}),
   };
 }

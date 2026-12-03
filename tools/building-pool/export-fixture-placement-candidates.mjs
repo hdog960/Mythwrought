@@ -17,6 +17,7 @@ const reports = [
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
   { file: 'ridge-and-water-services-native', contract: createHearthFixtureContract },
   { file: 'woodland-and-highland-services-native', contract: createHearthFixtureContract },
+  { file: 'regional-lighthouses-native', contract: createHearthFixtureContract },
   { file: 'trade-native-timber', contract: createTradeFixtureContract },
   { file: 'temple-native-timber', contract: createTradeFixtureContract },
   { file: 'regional-trade-and-culture-native', contract: createTradeFixtureContract },

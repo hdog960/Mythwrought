@@ -1,0 +1,38 @@
+{
+  "schema": "mythwrought.unified-original-authoring.v1",
+  "reservation": 7365902178,
+  "vacancyEvidence": "qualification/celandine-vacancy.json",
+  "rows": [
+    {
+      "slot": "roadmap-1b/lighthouse/temperate/small/3",
+      "canonicalId": "r1:lighthouse:temperate:small:003",
+      "sourcePath": "src/building-pool/unified/regional-lighthouses.mjs",
+      "sourceRef": "6e21832985cafdf6a1f515142dea09ac91bb5b14",
+      "sourceBlob": "16dbc905489447c3e06bbb85330e0660ed60b79c",
+      "sourceExport": "buildCelandineBeacon",
+      "title": "Celandine River Beacon",
+      "version": "6214b023dae640b7d180c1300e66307cad8ff65eb4db0c380792745d60938d99",
+      "dimensions": [
+        34,
+        22,
+        29
+      ],
+      "placements": 2528,
+      "rooms": 1,
+      "navigation": 305,
+      "pairedDoorOverlay": {
+        "version": "3de8dd3f1f099e971732103c4322aa4f158cb687b4086cefb39ab3bc0305376d",
+        "doorCount": 1
+      },
+      "verticalNavigation": {
+        "stairs": 10,
+        "beaconHeight": 11,
+        "upperPositions": 8
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/regional-lighthouses-native.json",
+      "visualEvidence": "qualification/celandine-visuals/manifest.json",
+      "historicalComparison": "qualification/regional-lighthouses-history.json"
+    }
+  ]
+}

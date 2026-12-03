@@ -1,0 +1,38 @@
+{
+  "schema": "mythwrought.unified-original-authoring.v1",
+  "reservation": 7365902178,
+  "vacancyEvidence": "qualification/palegale-vacancy.json",
+  "rows": [
+    {
+      "slot": "roadmap-1b/lighthouse/snow/large/3",
+      "canonicalId": "r1:lighthouse:snow:large:003",
+      "sourcePath": "src/building-pool/unified/regional-lighthouses.mjs",
+      "sourceRef": "6e21832985cafdf6a1f515142dea09ac91bb5b14",
+      "sourceBlob": "16dbc905489447c3e06bbb85330e0660ed60b79c",
+      "sourceExport": "buildPalegaleBeacon",
+      "title": "Palegale Snow Lantern",
+      "version": "00215c03dbac26d1c1a4f0b1a08a173bf6a389ad8f3ac73c53533eae3c17a5c2",
+      "dimensions": [
+        41,
+        32,
+        34
+      ],
+      "placements": 5516,
+      "rooms": 1,
+      "navigation": 683,
+      "pairedDoorOverlay": {
+        "version": "2768d1ad68648501951ab8d92e2d38829d4d1dcfed0a8d9e7b08cbb291f67723",
+        "doorCount": 1
+      },
+      "verticalNavigation": {
+        "stairs": 20,
+        "beaconHeight": 21,
+        "upperPositions": 9
+      },
+      "qualification": "provisional",
+      "nativeEvidence": "qualification/regional-lighthouses-native.json",
+      "visualEvidence": "qualification/palegale-visuals/manifest.json",
+      "historicalComparison": "qualification/regional-lighthouses-history.json"
+    }
+  ]
+}
