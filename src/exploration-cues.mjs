@@ -1,11 +1,24 @@
 // A quiet discovery cue only when the player physically reaches a natural cave corridor.
 // Uses the current world and original seeded base; never creates entrances or edits terrain.
-import {BLOCK,baseBlock} from './voxel.mjs';
+import {BLOCK,baseBlock,collides} from './voxel.mjs';
 
 const DIRECTIONS=[[1,0],[-1,0],[0,1],[0,-1]];
+function underworldPassage(world,base,x,y,z){
+  const open=(a,c)=>base.naturalUnderworldCutAt(a,y,c)&&
+    world.get(a,y,c)===BLOCK.AIR&&world.get(a,y+1,c)===BLOCK.AIR&&
+    collides(world,a+.5,y-.02,c+.5)&&!collides(world,a+.5,y,c+.5);
+  if(!open(x,z))return false;
+  return DIRECTIONS.some(([dx,dz])=>{
+    for(let i=1;i<=3;i++)if(!open(x+dx*i,z+dz*i))return false;
+    return true;
+  });
+}
+
 export function naturalCaveCorridor(world,position){
   if(!world||!position||![position.x,position.feet,position.z].every(Number.isFinite))return false;
   const x=Math.floor(position.x),z=Math.floor(position.z),y=Math.floor(position.feet);
+  const base=world.base??world;
+  if(y<0&&base.naturalUnderworldCutAt&&underworldPassage(world,base,x,y,z))return true;
   const naturalAir=(a,b,c)=>baseBlock(a,b,c,world.seed)===BLOCK.AIR&&world.get(a,b,c)===BLOCK.AIR;
   const safeFloor=(a,c)=>world.get(a,y-1,c)!==BLOCK.AIR;
   const roof=(a,c)=>world.get(a,y+2,c)!==BLOCK.AIR;

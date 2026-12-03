@@ -7,6 +7,7 @@ import { planHeightStream } from '../src/world-height-stream.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
 import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
+import { naturalCaveCorridor } from '../src/exploration-cues.mjs';
 import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 
@@ -126,6 +127,12 @@ test('the generated starting-region Underworld route is walkable and uses schema
   const hub = { x: 142, feet: -31, z: 128 };
   assert.notEqual(historic.get(150, -31, 128), BLOCK.AIR);
   assert.equal(world.get(150, -31, 128), BLOCK.AIR);
+  const chamberPose = { x: 150.5, feet: -31, z: 128.5 };
+  assert.equal(naturalCaveCorridor(world, chamberPose), true);
+  assert.equal(naturalCaveCorridor(historic, chamberPose), false);
+  assert.ok(world.set(150, -31, 128, BLOCK.STONE));
+  assert.equal(naturalCaveCorridor(world, chamberPose), false);
+  assert.ok(world.set(150, -31, 128, BLOCK.AIR));
   for (const [dx, dz] of [[1, 0], [0, 1]]) {
     const chamber = Array.from({ length: 9 }, (_, i) => ({ x: hub.x + i * dx, feet: hub.feet, z: hub.z + i * dz }));
     assert.equal(traverseRetainedDescent(world, chamber).reached, chamber.length);

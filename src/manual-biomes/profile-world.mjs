@@ -450,6 +450,7 @@ export class FourRegionWorld extends VoxelWorld{
     if(y<=WORLD_MAX_Y||!this.#upperSource||this.edits.has(worldKey(x,y,z)))return [];
     return this.#upperSource.supportedCells(x,y,z).filter(cell=>!this.edits.has(worldKey(...cell)));
   }
+  naturalUnderworldCutAt(x,y,z){return this.#ascensionEntrance?.cutsAt(x,y,z)??false;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)??false;}
