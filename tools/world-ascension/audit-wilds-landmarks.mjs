@@ -3,15 +3,17 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
-import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
+  WORLD_ASCENSION_WILDS_GENERATOR } from '../../src/environment-ground.mjs';
+import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 import { BLOCK, collides, meshChunk, worldKey } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 
-const [source, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length, 'Pass a clean detached Enchanted Wilds checkout');
+const [source, mode, ...extra] = process.argv.slice(2);
+assert.ok(source && !extra.length && [undefined, '--mounted'].includes(mode),
+  'Pass a clean detached Enchanted Wilds checkout and optional --mounted');
 const sourceHead = '276148350f66b86eae277d6d6faad86af83f4c25';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -98,7 +100,38 @@ const cases = [-743, 10301].map(seed => {
       layoutSha256: sha(plan), inheritedWalk: walk, receiving: results[0] };
   });
   assert.deepEqual(worlds.map(world => world.save()), saved);
-  return { seed, landmarks };
+  if (!mode) return { seed, landmarks };
+  const profile = fourRegionProfile(seed, WORLD_ASCENSION_WILDS_GENERATOR);
+  const mounted = new FourRegionWorld(seed, profile);
+  const before = mounted.save();
+  const mountedLandmarks = inherited.flatMap(({ plan }, i) => {
+    if (!landmarks[i].receiving.match) {
+      const oldCell = landmarks[i].receiving.occupiedOriginalCell;
+      if (oldCell) {
+        const [x, y, z, id] = oldCell;
+        assert.equal(mounted.get(x, y, z), id);
+      }
+      return [];
+    }
+    for (const [x, y, z, id] of plan.cells) assert.equal(mounted.get(x, y, z), id, plan.name + ' at ' + [x, y, z]);
+    for (const cell of plan.approach) assert.equal(mounted.get(...cell), BLOCK.AIR);
+    const view = { wildsSource: {}, get: mounted.get.bind(mounted) };
+    const walk = inspectWildsLandmarkWalk(view, plan, { collides, stepPlayer, centered: true });
+    assert.ok(walk?.forward > 0 && walk.reverse > 0);
+    return [{ name: plan.name, walk }];
+  });
+  const [x, y, z, id] = inherited[seed === -743 ? 0 : 3].plan.cells[0];
+  assert.equal(mounted.get(x, y, z), id);
+  assert.equal(worlds[1].get(x, y, z), BLOCK.AIR);
+  assert.deepEqual(mounted.save(), before);
+  assert.equal(mounted.set(x, y, z, BLOCK.AIR), true);
+  const reopened = restoreFourRegionWorld(mounted.save(), profile);
+  assert.deepEqual(reopened.save().edits, [[x, y, z, BLOCK.AIR]]);
+  assert.equal(reopened.get(x, y, z), BLOCK.AIR);
+  assert.equal(reopened.set(x, y, z, id), true);
+  assert.deepEqual(reopened.save(), before);
+  return { seed, mountedLandmarks, removedAndRestored: [x, y, z, id] };
 });
 console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), generators,
+  ...(mode ? { mountedGenerator: WORLD_ASCENSION_WILDS_GENERATOR } : {}),
   materialsPreserved: true, receivingSavesPreserved: true, cases }, null, 2));

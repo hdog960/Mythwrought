@@ -11,11 +11,12 @@ import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
 import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
 import { naturalCaveCorridor } from '../src/exploration-cues.mjs';
 import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR,
-  WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
 import { surveyDesertBasin } from '../src/world-ascension/dry-basin.mjs';
+import { createAscensionWildsLandmarks } from '../src/world-ascension/wilds-landmarks.mjs';
 
 const ascension = 'mythwrought-world-ascension-v1';
 
@@ -295,4 +296,38 @@ test('Forgotten Sands v3 mounts the signed Dry Basins while v2 retains its origi
     assert.equal(v2.get(...cell), stock);
     assert.deepEqual(v2.save().edits, []);
   }
+});
+
+test('Wilds v4 adds the signed Runestone Circle and retains the v3 Dry Basin save baseline', () => {
+  const seed = -743, runestone = [-187, 7, -584], basin = [619, 6, -108];
+  const priorProfile = fourRegionProfile(seed, WORLD_ASCENSION_SANDS_GENERATOR);
+  const profile = fourRegionProfile(seed, WORLD_ASCENSION_WILDS_GENERATOR);
+  const v3 = new FourRegionWorld(seed, priorProfile), v4 = new FourRegionWorld(seed, profile);
+  assert.equal(v3.get(...runestone), BLOCK.AIR);
+  assert.equal(v4.get(...runestone), ENVIRONMENT_GROUND.slate);
+  assert.equal(v3.get(...basin), BLOCK.AIR);
+  assert.equal(v4.get(...basin), BLOCK.AIR);
+  for (const world of [v3, v4]) {
+    assert.equal(world.set(...basin, BLOCK.STONE), true);
+    const reopened = restoreFourRegionWorld(world.save(), world.generationProfile);
+    assert.equal(reopened.get(...basin), BLOCK.STONE);
+    assert.deepEqual(reopened.save().edits, [[...basin, BLOCK.STONE]]);
+  }
+});
+
+test('a high supported Wilds landmark registers only the existing first upper section', () => {
+  const profile = fourRegionProfile(-743, WORLD_ASCENSION_WILDS_GENERATOR);
+  const floor = 18, x = 102, z = -807;
+  const terrain = (x, y, z) => y === floor ? ENVIRONMENT_GROUND.woodlandLoam : y < floor ? BLOCK.STONE : BLOCK.AIR;
+  const world = { seed: profile.seed, _columnPlan: () => new Map([[floor, ENVIRONMENT_GROUND.woodlandLoam]]),
+    environmentCaves: { get: () => undefined }, naturalUnderworldCutAt: () => false };
+  const source = createAscensionWildsLandmarks(world, terrain);
+  const first = runtimeMeshKey(6, -51, 1);
+  assert.equal(source.occupied(first), true);
+  assert.equal(source.occupied(runtimeMeshKey(6, -51, 2)), false);
+  assert.equal(source.get(x, 20, z), ENVIRONMENT_GROUND.gneiss);
+  const view = { seed: profile.seed, generationProfile: profile, get: (x, y, z) => source.get(x, y, z) ?? terrain(x, y, z) };
+  const vertices = meshChunk(view, 6, -51, 1);
+  assert.ok(vertices.length > 0);
+  assert.equal(validateUpperSectionGeometry(vertices, new Float32Array()), vertices.byteLength);
 });
