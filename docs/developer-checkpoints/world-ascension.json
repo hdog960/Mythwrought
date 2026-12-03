@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a2b9972f056d78f4db5b6adefcebef568445e9d3",
+  "head": "61096458dee9c5843be0f9f8e2c6099470fca32d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW02 / Frostbound catalog v3 source and exact ground-drift audit",
+  "phase": "MW02 / immutable v6 Frostbound ground detail and exact v3 atlas recovery",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "Verified the original Sleeping Titan and Frostfire Shrine source at 9546093f7681f1dafc960318e369d0b9af0b43e2. Both original layouts and native bidirectional approaches replay on receiving v5 at their authored origins. The shrine retains probe 129. The Titan's original 668-cell geometry and 19 positions remain physical, but the v5 survey selects an earlier candidate at probe 2036 because the original snowdrift ID 273 at [-365,12,675] is absent. The original Titan uses probe 2799 and three occupied upper owners within the existing 25-owner window.",
-  "blocker": "The v5 receiving world intentionally preserves earlier saves. Its missing physical S3/S4 ground detail alters the natural Titan atlas. A direct matching formation at the original origin is compatibility evidence only.",
-  "remaining": "Restore the required bounded authored ground detail in the next immutable profile, confirm the original natural selections and mount the expanded Frostbound content. CIV and UNI private milestones remain durable. Full Alpha, all device and creator release gates remain open.",
-  "next": "Port the pinned Frostbound S3 ground-detail pockets and their S4 material selection onto the receiving terrain in a new immutable profile, preserving v5 exactly. Reuse original pocket hashes, protection and geometry rather than adding a coordinate exception. Recover the snowdrift at [-365,12,675] in seed 42 and verify that catalog v3 returns its original Titan and Shrine choices. Keep the existing 64 ground-detail cache and 25-owner budgets.",
+  "done": "Mounted original S3/S4 deterministic ground pockets in the signed v6 world, using the inherited 64-chunk cache and original registered marks, drift, ice and stump shapes. Seed 42 recovered snowdrift ID 273 at [-365,12,675], restoring the original Sleeping Titan's natural selection at probe 2799. The Frostfire Shrine still matches at probe 129. Original layouts, native walks, upper budgets and a real removal/save/reopen/restore cycle passed. The historical v5 witness remains air.",
+  "blocker": "This v6 profile qualifies physical ground and both authored atlas selections. The two new formations are currently projected only by the audit. Regular New World remains v2.",
+  "remaining": "Mount the verified two formations in the next immutable profile and qualify installed offline Mine/reopen. Complete later Frostbound catalogs, regional integration and all inherited CIV, UNI, device and release gates.",
+  "next": "Mount both verified v3 formations under an independent signed World Ascension v7 profile. Use the original six-family tile selection for the two added families and the original v5 layer for historical four-family formations. Share the existing 32-tile cache, preserve v6 ground and cave protections, and certify native traversal, edits and upper-owner limits. Carry the exact v6 drift proof forward for one combined installed offline browser check.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostbound-landmarks.mjs FROSTBOUND_CHECKOUT --catalog-v3 against 9546093f7681f1dafc960318e369d0b9af0b43e2.",
-    "The exact inherited layout SHA-256s are 3e58830ad23aab4cc1d36c2797bf38fbd326086ba18691e06e54d6a9b2fca608 and 4d1402866d3e53dc9addbbffd80bce31792ca82b74621cc6777998388ade71b8. Both native approaches replayed both ways. git diff --check passed."
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs FROSTBOUND_CHECKOUT --catalog-v3-ground using 9546093f7681f1dafc960318e369d0b9af0b43e2.",
+    "node --test tests/world-ascension-runtime.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 20. node scripts/ci/build-stage-cache-manifest.mjs --check verified 450 assets for 20261203-frostbound-ground-rc1. git diff --check passed."
   ],
   "files": [
-    "tools/world-ascension/audit-frostbound-landmarks.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-catalog-v3-audit.json"
+    "src/world-ascension/frostbound-ground-details.mjs, src/frostbound/mirrorfrost-weight.mjs and src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/audit-frostbound-landmarks.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-ground-v6-audit.json"
   ],
   "recovery": [
-    "Re-use sequence 55 for real road movement and receipt evidence. Re-use sequence 50 for the exact v5 cold mesh and offline comparison.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Release to personal when Business work ends. If the Business operator is unavailable, the creator must authorize recovery of the exact current remote head."
+    "Exact v5 comparison remains at sequence 56. The closed road and attack milestones are published in sequences 55 and 53.",
+    "Confirm exact remote status through docs/CROSS_CODEX_CONTINUITY.md. Personal may claim after a normal Business release, or recover only with explicit creator authorization against the exact published head."
   ]
 }
