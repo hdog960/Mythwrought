@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc8';
-const ASSET_RELEASE='20261202-world-ascension-rc8';
+const CACHE_NAME=CACHE_PREFIX+'20261203-world-ascension-peaks-mount';
+const ASSET_RELEASE='20261203-world-ascension-peaks-mount';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -20,6 +20,13 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/surface-columns.mjs",
   "./src/frostbound/winter-ground-cover.mjs",
   "./src/world-ascension/underworld-entrance.mjs",
+  "./src/world-ascension/shattered-peaks-source.mjs",
+  "./src/manual-biomes/shattered-peaks-basal.mjs",
+  "./src/manual-biomes/shattered-peaks-colossal.mjs",
+  "./src/manual-biomes/shattered-peaks-sp1.mjs",
+  "./src/manual-biomes/shattered-peaks-strata.mjs",
+  "./src/manual-biomes/shattered-peaks-subregions.mjs",
+  "./src/manual-biomes/shattered-peaks-terrace.mjs",
   "./src/living-underworld/city-floor-proposal.mjs",
   "./src/living-underworld/combined-stair-footprints.mjs",
   "./src/living-underworld/depth-calibrated-proposal.mjs",

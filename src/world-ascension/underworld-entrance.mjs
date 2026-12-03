@@ -40,8 +40,10 @@ export function initialAscensionEntrance(world, rawAt) {
 
 function indexedEntrance(cuts, openings) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
+  const surfaceColumns = new Set();
   for (const key of cuts) {
     const cell = key.split(',').map(Number);
+    if (cell[1] >= 3) surfaceColumns.add(cell[0] + ',' + cell[2]);
     for (let axis = 0; axis < 3; axis++) {
       low[axis] = Math.min(low[axis], cell[axis]);
       high[axis] = Math.max(high[axis], cell[axis]);
@@ -50,6 +52,7 @@ function indexedEntrance(cuts, openings) {
   return Object.freeze({
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),
-    opensAt: (x, z) => openings.has(x + ',' + z)
+    opensAt: (x, z) => openings.has(x + ',' + z),
+    surfaceCutsAt: (x, z) => surfaceColumns.has(x + ',' + z)
   });
 }

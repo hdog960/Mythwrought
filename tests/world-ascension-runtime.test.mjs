@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BLOCK, chunkWindow, raycast } from '../src/voxel.mjs';
+import { BLOCK, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
+import { UPPER_GPU_OWNERS, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
 import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
@@ -179,4 +180,42 @@ test('ordinary Frostbound scenery uses the existing selection and removal sideca
   const restored = open();
   assert.equal(restored.visible().some(object => object.instanceKey === selection.hit.instanceKey), false);
   assert.deepEqual(world.save().edits, []);
+});
+
+test('Shattered Peaks uses ordinary solid terrain, bounded streaming and schema-1 edits', () => {
+  const seed = 180, x = -528, z = 0, crest = [x, 127, z];
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  const profile = fourRegionProfile(seed, ascension), world = new FourRegionWorld(seed, profile);
+  assert.equal(historic.get(x, 19, z), BLOCK.AIR);
+  assert.equal(historic.get(...crest), BLOCK.AIR);
+  assert.notEqual(world.get(x, 19, z), BLOCK.AIR);
+  assert.notEqual(world.get(x, 20, z), BLOCK.AIR);
+  const material = world.get(...crest);
+  assert.notEqual(material, BLOCK.AIR);
+  assert.equal(world.get(x, 128, z), BLOCK.AIR);
+  assert.ok(collides(world, x + .5, 127.99, z + .5));
+  assert.equal(collides(world, x + .5, 128, z + .5), false);
+  const hit = raycast(world, [x + .5, 129, z + .5], [0, -1, 0], 3);
+  assert.deepEqual(hit?.hit, crest);
+
+  for (const feet of [9, 128]) {
+    const player = { x: x + .5, feet, z: z + .5 };
+    const legacy = chunkWindow(player.x, player.z, 2).map(chunk => ({ ...chunk, section: 0 }));
+    const plan = planHeightStream(world, player, legacy);
+    const key = ({ cx, cz, section }) => runtimeMeshKey(cx, cz, section);
+    assert.equal(plan.length, 25);
+    assert.ok(plan.some(owner => owner.section > 0 && owner.occupied));
+    assert.ok(plan.filter(owner => owner.section > 0 && owner.occupied).length <= UPPER_GPU_OWNERS);
+    assert.ok(physicalBodyRegions(player).every(body => plan.some(owner => key(owner) === body.key)));
+  }
+  const owner = physicalRegionAt(...crest);
+  assert.ok(validateUpperSectionGeometry(
+    meshChunk(world, owner.cx, owner.cz, owner.section + 1), new Float32Array()
+  ) > 0);
+  assert.ok(world.set(...crest, BLOCK.AIR));
+  const reopened = restoreFourRegionWorld(world.save(), profile);
+  assert.deepEqual(reopened.save().edits, [[...crest, BLOCK.AIR]]);
+  assert.equal(reopened.get(...crest), BLOCK.AIR);
+  assert.ok(reopened.set(...crest, material));
+  assert.deepEqual(reopened.save().edits, []);
 });
