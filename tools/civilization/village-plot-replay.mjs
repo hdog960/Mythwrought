@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
@@ -193,7 +195,7 @@ function ownerBytes(storage, seed, manual14) {
 }
 
 /** Separate native owner saves under an injected failure in disposable storage. */
-export async function auditVillageWriteFailures({ world, overlay, plan }) {
+export async function auditVillageWriteFailures({ world, overlay, plan, observe }) {
   const results = [];
   for (const stage of ['journal', 'primary']) {
     const { storage, staged, layers, before } = await stageVillagePlot({ world, overlay, plan });
@@ -248,6 +250,7 @@ export async function auditVillageWriteFailures({ world, overlay, plan }) {
       pack5Restored = true;
     }
     assert.deepEqual(ownerBytes(storage, seed, layers.manual14.key), persisted);
+    observe?.(stage, persisted);
     const ownerEvidence = Object.fromEntries(Object.entries(persisted).map(([owner, values]) => [owner, {
       before: sha256(before[owner]), after: sha256(values),
     }]));
@@ -258,4 +261,34 @@ export async function auditVillageWriteFailures({ world, overlay, plan }) {
     });
   }
   return results;
+}
+
+export async function auditVillageRecovery({ world, overlay, plan }) {
+  const { storage, staged, layers, before } = await stageVillagePlot({ world, overlay, plan });
+  const { seed } = staged;
+  const saved = saveM2World(storage, staged);
+  assert.equal(saved.ok, true, saved.reason);
+  const expected = ownerBytes(storage, seed, layers.manual14.key);
+  const classify = observed => classifyVillagePlacementRecovery(before, expected, observed);
+  const prior = classify(before), complete = classify(expected), writeFailures = {};
+  assert.equal(prior.state, 'prior');
+  assert.equal(complete.state, 'staged');
+  let partialJournal;
+  await auditVillageWriteFailures({ world, overlay, plan, observe(stage, observed) {
+    writeFailures[stage] = classify(observed);
+    if (stage === 'primary') partialJournal = observed;
+  } });
+  assert.equal(writeFailures.journal.state, 'partial');
+  assert.equal(writeFailures.primary.state, 'journal-recoverable');
+
+  const missingConstruction = classify({ ...partialJournal, manual14: before.manual14 });
+  assert.equal(missingConstruction.state, 'partial');
+  const [x, y, z] = plan.origin;
+  assert.equal(staged.placePack2(x + 100, y + 20, z, WATER_CANDIDATE_ID, waterCell()), true);
+  const intervening = saveM2World(storage, staged);
+  assert.equal(intervening.ok, true, intervening.reason);
+  const interveningOwnerWrite = classify(ownerBytes(storage, seed, layers.manual14.key));
+  assert.equal(interveningOwnerWrite.state, 'unknown-bytes');
+  assert.equal(interveningOwnerWrite.ownerStates.pack2, 'unknown');
+  return { prior, complete, writeFailures, missingConstruction, interveningOwnerWrite };
 }

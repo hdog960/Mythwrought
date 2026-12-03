@@ -17,7 +17,7 @@ const canonicalId = 'r1:house:desert:small:015';
 const sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
 const [sourceRoot, mode, ...extraArgs] = process.argv.slice(2);
 assert.ok(sourceRoot, 'Pass the detached Builder source checkout');
-assert.ok(extraArgs.length === 0 && [undefined, '--replay', '--preflight', '--save-failure'].includes(mode));
+assert.ok(extraArgs.length === 0 && [undefined, '--replay', '--preflight', '--save-failure', '--recovery'].includes(mode));
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), builderCommit);
 assert.equal(git('rev-parse', 'HEAD^{tree}'), builderTree);
@@ -83,14 +83,19 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
     assert.deepEqual(edited.save(), editedSave);
     protection = { playerBlock: at, originalPlotRefused: true, editPreserved: true };
-    if (mode === '--replay' || mode === '--save-failure') {
+    if (['--replay', '--save-failure', '--recovery'].includes(mode)) {
       const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
         await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
       const overlay = buildHearthsDoorSuccessor(blueprint);
-      const { auditVillageWriteFailures, replayVillagePlot } = await import('./village-plot-replay.mjs');
-      qualification = mode === '--replay'
-        ? await replayVillagePlot({ world, overlay, plan, approach: approaches[0], doorCrossing: hearthsDoorCrossing })
-        : await auditVillageWriteFailures({ world, overlay, plan });
+      const { auditVillageRecovery, auditVillageWriteFailures, replayVillagePlot } = await import('./village-plot-replay.mjs');
+      if (mode === '--replay') {
+        qualification = await replayVillagePlot({ world, overlay, plan,
+          approach: approaches[0], doorCrossing: hearthsDoorCrossing });
+      } else if (mode === '--save-failure') {
+        qualification = await auditVillageWriteFailures({ world, overlay, plan });
+      } else {
+        qualification = await auditVillageRecovery({ world, overlay, plan });
+      }
     } else if (mode === '--preflight') {
       const { auditVillagePreflight } = await import('./village-plot-preflight.mjs');
       qualification = auditVillagePreflight({ world, edited, site, contract, planner: planBuildingPlacement,
