@@ -7,6 +7,7 @@ import { validateBlueprint } from '../../src/building-pool/roadmap-2b/schema.mjs
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse } from '../../src/building-pool/unified/trade-culture-originals.mjs';
 import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
+import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
 import { traceTradeNavigation } from './trace-trade-navigation.mjs';
 
@@ -160,14 +161,17 @@ function audit(blueprint, courtyardLanterns) {
 
 const temples = process.argv.includes('--temples');
 const regional = process.argv.includes('--regional-venues');
-const rows = regional ? buildRegionalVenues().map(blueprint => audit(blueprint))
+const market = process.argv.includes('--workshops-and-markets');
+const rows = market ? buildWorkshopMarketCohort().map(blueprint => audit(blueprint))
+  : regional ? buildRegionalVenues().map(blueprint => audit(blueprint))
   : temples ? [audit(buildSunshaleFiveLamps(), 5), audit(buildFrostbloomSanctuary())]
   : [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()].map(blueprint => audit(blueprint));
 const report = {
   scope: 'Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.',
   rows,
 };
-const filename = regional ? 'regional-trade-and-culture-physical'
+const filename = market ? 'workshops-and-markets-physical'
+  : regional ? 'regional-trade-and-culture-physical'
   : temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const contents = JSON.stringify(report, null, 2) + '\n';

@@ -267,6 +267,26 @@ test('regional services bind exact geometry with native land placement evidence'
   }
 });
 
+test('workshops and markets bind their generated-site versions and preserve open market courts', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const native = await readJson('qualification/workshops-and-markets-native.json');
+  const contracts = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(native.rows.length, 6);
+  for (const fixture of native.rows) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(fixture.replay.preservedDoorPairs, 2);
+    assert.deepEqual(fixture.replay.rendering.refusedSections, []);
+    if (blueprint.category === 'market-square') {
+      const [x0, z0, x1, z1] = blueprint.openCourtyard;
+      assert.ok(!blueprint.voxels.some(cell => cell.kind === 'roof' &&
+        cell.x >= x0 && cell.x <= x1 && cell.z >= z0 && cell.z <= z1));
+    }
+    const contract = contracts.rows.find(r => r.canonicalId === fixture.canonicalId);
+    assert.equal(contract.sourceVersion, fixture.version);
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');

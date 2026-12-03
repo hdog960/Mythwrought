@@ -5,6 +5,7 @@ import { comparePackedWallVolumes, packWallVolume } from '../../src/building-poo
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse } from '../../src/building-pool/unified/trade-culture-originals.mjs';
 import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
+import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -20,10 +21,13 @@ const digest = blueprint => sha(JSON.stringify(blueprint));
 const pack = ({ id, voxels }) => packWallVolume({ id, modules: [{ cells: voxels.map(({ x, y, z }) => [x, y, z]) }] });
 const temples = process.argv.includes('--temples');
 const regional = process.argv.includes('--regional-venues');
+const market = process.argv.includes('--workshops-and-markets');
 const tradeOriginals = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()];
 const templeOriginals = [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()];
-const originals = regional ? buildRegionalVenues() : temples ? templeOriginals : tradeOriginals;
-const earlierOriginals = regional ? [...tradeOriginals, ...templeOriginals] : temples ? tradeOriginals : [];
+const originals = market ? buildWorkshopMarketCohort()
+  : regional ? buildRegionalVenues() : temples ? templeOriginals : tradeOriginals;
+const earlierOriginals = market ? [...tradeOriginals, ...templeOriginals, ...buildRegionalVenues()]
+  : regional ? [...tradeOriginals, ...templeOriginals] : temples ? tradeOriginals : [];
 const work = originals.map(blueprint => ({ id: blueprint.id, blueprint, volume: pack(blueprint), comparisons: [] }));
 const limit = 0.85;
 
@@ -74,14 +78,17 @@ const rows = work.map(({ id, blueprint, volume, comparisons }) => {
   };
 });
 const report = {
-  scope: regional
+  scope: market
+    ? 'Strict translation-normalized occupied-volume D4 against 343 versioned Roadmap 2B producers and five other designs in the batch.'
+    : regional
     ? 'Strict translation-normalized occupied-volume D4 against 338 versioned Roadmap 2B producers and four other originals in the batch.'
     : temples
     ? 'Strict translation-normalized occupied-volume D4 against 336 versioned Roadmap 2B producers and the other temple.'
     : 'Strict translation-normalized occupied-volume D4 across 333 versioned Roadmap 2B producers and this three-building batch.',
   limit, rows,
 };
-const filename = regional ? 'regional-trade-and-culture-history'
+const filename = market ? 'workshops-and-markets-history'
+  : regional ? 'regional-trade-and-culture-history'
   : temples ? 'temple-sanctuary-history' : 'trade-culture-originals-history';
 const target = new URL(`qualification/${filename}.json`, docs);
 const contents = JSON.stringify(report, null, 2) + '\n';

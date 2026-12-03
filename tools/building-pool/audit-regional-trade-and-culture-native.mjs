@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
+import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
 import { auditTradeMeshes } from './audit-native-trade-rendering.mjs';
@@ -9,24 +10,32 @@ import { replayTradeFixture, replayTradeOnNaturalTerrain } from './native-trade-
 
 const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
+const market = process.argv.includes('--workshops-and-markets');
+const batch = market ? 'workshops-and-markets' : 'regional-trade-and-culture';
 const sites = {
   'r2:butcher:enchanted-forest:small:03': { origin: [-28, 10, -515], turns: 1, fill: 1090 },
   'r2:jeweler:mountain:small:02': { origin: [-545, 17, 128], turns: 0, fill: 797 },
   'r2:tailor:snow:small:04': { origin: [-194, 9, 626], turns: 3, fill: 809 },
   'r2:temple:desert:small:04': { origin: [341, 12, -35], turns: 0, fill: 1348 },
   'r2:theater:temperate:small:02': { origin: [95, 11, 36], turns: 2, fill: 1432 },
+  'r2:bookshop:snow:medium:03': { origin: [-194, 9, 618], turns: 1, fill: 912 },
+  'r2:butcher:mountain:medium:01': { origin: [-553, 17, 144], turns: 3, fill: 994 },
+  'r2:jeweler:temperate:medium:01': { origin: [95, 11, 36], turns: 0, fill: 1506 },
+  'r2:market-square:enchanted-forest:small:03': { origin: [70, 10, -395], turns: 1, fill: 698 },
+  'r2:market-square:snow:small:04': { origin: [-194, 9, 618], turns: 3, fill: 882 },
+  'r2:tailor:mountain:small:02': { origin: [-553, 17, 128], turns: 1, fill: 688 },
 };
 const docs = new URL('../../docs/building-pool/unified/qualification/', import.meta.url);
-const source = await readFile(new URL('regional-trade-and-culture-physical.json', docs));
+const source = await readFile(new URL(`${batch}-physical.json`, docs));
 const sourceRows = new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row]));
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
 const rows = [];
-for (const blueprint of buildRegionalVenues()) {
+for (const blueprint of market ? buildWorkshopMarketCohort() : buildRegionalVenues()) {
   const qualification = sourceRows.get(blueprint.id);
   const version = digest(blueprint);
   assert.equal(qualification.version, version);
   const inspectWorld = state => auditTradeMeshes(blueprint, state);
-  const rotations = [0, 1, 2, 3].map(turns => replayTradeFixture(blueprint, turns, { inspectWorld }));
+  const rotations = market ? [] : [0, 1, 2, 3].map(turns => replayTradeFixture(blueprint, turns, { inspectWorld }));
   const natural = replayTradeOnNaturalTerrain(
     world, profile, blueprint, sites[blueprint.id], qualification.reachedPositions, inspectWorld,
   );
@@ -36,14 +45,15 @@ for (const blueprint of buildRegionalVenues()) {
     assert.equal(replay.preservedDoorPairs, qualification.checkedDoors);
     assert.deepEqual(replay.rendering.refusedSections, []);
   }
-  rows.push({ ...natural, replay: { version, ...natural.replay }, rotations });
+  rows.push({ ...natural, replay: { version, ...natural.replay }, ...(market ? {} : { rotations }) });
 }
 const report = {
-  scope: 'Generated-site and four elevated rotations with native save, navigation, collision and section mesh replay.',
+  scope: market ? 'Generated-site native save replay, route collision, and section mesh parity for each workshop and market.'
+    : 'Generated-site and four elevated rotations with native save, navigation, collision and section mesh replay.',
   profile, upperSectionBudgetBytes: UPPER_SECTION_BYTES, rows,
 };
-const target = new URL('regional-trade-and-culture-native.json', docs);
+const target = new URL(`${batch}-native.json`, docs);
 const output = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(output, await readFile(target, 'utf8'));
 else await writeFile(target, output);
-for (const row of rows) console.log(`${row.canonicalId}: four elevated rotations and one generated site passed`);
+for (const row of rows) console.log(`${row.canonicalId}: ${market ? 'one generated site' : 'four elevated rotations and one generated site'} passed`);
