@@ -26,6 +26,7 @@ const reports = [
   { file: 'regional-trade-and-culture-native', contract: createTradeFixtureContract },
   { file: 'workshops-and-markets-native', contract: createTradeFixtureContract },
   { file: 'small-temples-native', contract: createTradeFixtureContract },
+  { file: 'regional-markets-native', contract: createTradeFixtureContract },
 ];
 const seen = new Set();
 const rows = [];

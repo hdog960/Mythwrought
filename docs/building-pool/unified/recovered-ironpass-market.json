@@ -1,0 +1,46 @@
+{
+  "schema": "mythwrought.unified-source-recovery.v1",
+  "scope": "Recover the protected Ironpass market blueprint through its verified historical producer.",
+  "scopeRecord": 7366476674,
+  "lineage": {
+    "original": {
+      "sourceRef": "f9450da2a3f7285273dbb41683cdcff36019d038",
+      "sourceBlob": "08481c7160ecdf49c473e638ffeb2a8910c32533",
+      "reportedCells": 4909,
+      "evidence": "docs/building-pool/roadmap-b/B0_HANDOFF.md"
+    },
+    "repair": {
+      "sourceRef": "247bc5b4a0b5291694e5c860cd5eafe469eb3d03",
+      "sourceBlob": "e9bde6d89c528d0368f33de4200fb4f3e8ad1673",
+      "evidence": "docs/building-pool/roadmap-b/WAVE1_TECHNICAL_ACCEPTANCE_20261118.md"
+    },
+    "protectedPublication": {
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceBlob": "e9bde6d89c528d0368f33de4200fb4f3e8ad1673",
+      "pullRequest": 241,
+      "evidence": "docs/building-pool/roadmap-c-trades/C_PROTECTED_B205_SOURCE_BLOBS.json"
+    }
+  },
+  "rows": [
+    {
+      "slot": "roadmap-2b/market-square/mountain/medium/3",
+      "canonicalId": "r2:market-square:mountain:medium:03",
+      "sourcePath": "src/building-pool/roadmap-b/b2-ironpass-market.mjs",
+      "sourceBlob": "e9bde6d89c528d0368f33de4200fb4f3e8ad1673",
+      "sourceRef": "6ab800a9cc16f31fdc5655f119979390992effcf",
+      "sourceExport": "createIronpassHorseshoeExchange",
+      "sourceSelection": "cohort",
+      "version": "cf2a8ab046b91b5bec96ab4e79cd0ce70c5fa868c5b5c9ac54e1998bcdc32984",
+      "title": "Ironpass Broken-Horseshoe Mountain Exchange",
+      "dimensions": [
+        39,
+        22,
+        43
+      ],
+      "placements": 5110,
+      "rooms": 5,
+      "navigation": 853,
+      "qualification": "provisional"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { validateBlueprint } from '../../src/building-pool/roadmap-2b/schema.mjs';
 import { compileTradeBindings, gitBlob } from './compile-trade-bindings.mjs';
 
@@ -11,16 +11,18 @@ const effectiveWitness = docs + 'builder-a/session49-effective-earlier-d4.json';
 const repairedOriginal = 'src/building-pool/builder-a/session16-commerce.mjs';
 const repairedPath = 'src/building-pool/builder-a/session17-support-successors.mjs';
 const repairedWitness = docs + 'builder-a/session17-support-successors.json';
-const [ledger, manifest, recovered, lineage, history, effectiveHistory, repairs] = await Promise.all([
+const recoveryRecords = (await readdir(new URL(docs + 'unified/', root)))
+  .filter(name => name.startsWith('recovered-') && name.endsWith('.json'));
+const [ledger, manifest, recoveries, history, effectiveHistory, repairs] = await Promise.all([
   json(docs + 'unified/ownership-ledger.json'), json(docs + 'unified/inherited-source-manifest.json'),
-  json(docs + 'unified/recovered-published-sources.json'), json(docs + 'unified/recovered-sunquill-lineage.json'),
+  Promise.all(recoveryRecords.map(name => json(docs + 'unified/' + name))),
   json(protectedPath), json(effectiveWitness), json(repairedWitness),
 ]);
 const pins=new Map(manifest.files.map(([p,b,f])=>[p,{ blob:b, ref:manifest.references[f].head }]));
 const witnessDocs = new Map([...pins].filter(([path]) => path.startsWith(docs)).map(([path, { blob }]) => [blob, path]));
 const historyRefs=new Map(history.pairs.map(row=>[row.b,row.module]));
 const historyPaths=new Map(Object.keys(history.sourceBlobs).map(p=>[p.split('/').at(-1).replace(/\.mjs$/u,''),p]));
-const skip=new Set([...recovered.rows,...lineage.rows].map(r=>r.canonicalId));
+const skip = new Set(recoveries.flatMap(({ rows }) => rows.map(row => row.canonicalId)));
 const jobs = new Map();
 const pending = [];
 const retained = [];

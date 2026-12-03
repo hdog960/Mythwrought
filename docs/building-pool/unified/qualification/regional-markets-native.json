@@ -1,0 +1,602 @@
+{
+  "scope": "Generated-site native save replay, route collision, and mesh parity for five original regional markets.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "upperSectionBudgetBytes": 884736,
+  "rows": [
+    {
+      "canonicalId": "r2:market-square:desert:large:03",
+      "version": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "origin": [
+        341,
+        12,
+        -43
+      ],
+      "biome": "desert",
+      "contactColumns": 1086,
+      "foundationCells": 2323,
+      "maximumFoundationDepth": 4,
+      "approachFill": 15,
+      "entrances": [
+        {
+          "at": [
+            378,
+            14,
+            -30
+          ],
+          "facing": "east",
+          "road": true
+        },
+        {
+          "at": [
+            378,
+            14,
+            -29
+          ],
+          "facing": "east",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            379,
+            13,
+            -30
+          ],
+          [
+            380,
+            12,
+            -30
+          ],
+          [
+            381,
+            11,
+            -30
+          ],
+          [
+            382,
+            10,
+            -30
+          ],
+          [
+            383,
+            10,
+            -30
+          ]
+        ],
+        [
+          [
+            379,
+            13,
+            -29
+          ],
+          [
+            380,
+            12,
+            -29
+          ],
+          [
+            381,
+            11,
+            -29
+          ],
+          [
+            382,
+            10,
+            -29
+          ],
+          [
+            383,
+            10,
+            -29
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+        "turns": 1,
+        "nativeFootingCells": 6364,
+        "pack2Cells": 4,
+        "manual14Cells": 32,
+        "pack5Instances": 8,
+        "openPositionChecks": 840,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 840,
+          "routeEdgesTested": 840,
+          "clearRouteEdges": 839
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "e7d4f68d2423594dab4b4c929de8b9cf8ab3691a7faffd95e4a12d70db037bef",
+        "rendering": {
+          "origin": [
+            341,
+            12,
+            -43
+          ],
+          "checkedSections": 18,
+          "maximumGroundBytes": 1376568,
+          "maximumUpperBytes": 59616,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "version": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "origin": [
+        731,
+        11,
+        7
+      ],
+      "biome": "desert",
+      "contactColumns": 796,
+      "foundationCells": 1392,
+      "maximumFoundationDepth": 4,
+      "approachFill": 12,
+      "entrances": [
+        {
+          "at": [
+            741,
+            13,
+            39
+          ],
+          "facing": "south",
+          "road": true
+        },
+        {
+          "at": [
+            740,
+            13,
+            39
+          ],
+          "facing": "south",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            741,
+            12,
+            40
+          ],
+          [
+            741,
+            11,
+            41
+          ],
+          [
+            741,
+            10,
+            42
+          ],
+          [
+            741,
+            9,
+            43
+          ],
+          [
+            741,
+            9,
+            44
+          ]
+        ],
+        [
+          [
+            740,
+            12,
+            40
+          ],
+          [
+            740,
+            11,
+            41
+          ],
+          [
+            740,
+            10,
+            42
+          ],
+          [
+            740,
+            9,
+            43
+          ],
+          [
+            740,
+            9,
+            44
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+        "turns": 2,
+        "nativeFootingCells": 4712,
+        "pack2Cells": 4,
+        "manual14Cells": 25,
+        "pack5Instances": 5,
+        "openPositionChecks": 593,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 593,
+          "routeEdgesTested": 593,
+          "clearRouteEdges": 592
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "09bd36a55e07eb2288b3fa37d5822ce13f725023b8e17f35a012462f7622ed5c",
+        "rendering": {
+          "origin": [
+            731,
+            11,
+            7
+          ],
+          "checkedSections": 13,
+          "maximumGroundBytes": 2036880,
+          "maximumUpperBytes": 27648,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:snow:large:02",
+      "version": "a145dd61d3e10a478f535be6d22df6f7cb598bfd2cfcbdab1a629b8d75235abf",
+      "origin": [
+        -194,
+        10,
+        610
+      ],
+      "biome": "snow",
+      "contactColumns": 1096,
+      "foundationCells": 2422,
+      "maximumFoundationDepth": 3,
+      "approachFill": 12,
+      "entrances": [
+        {
+          "at": [
+            -193,
+            12,
+            637
+          ],
+          "facing": "west",
+          "road": true
+        },
+        {
+          "at": [
+            -193,
+            12,
+            636
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            -194,
+            11,
+            637
+          ],
+          [
+            -195,
+            10,
+            637
+          ],
+          [
+            -196,
+            9,
+            637
+          ],
+          [
+            -197,
+            8,
+            637
+          ],
+          [
+            -198,
+            8,
+            637
+          ]
+        ],
+        [
+          [
+            -194,
+            11,
+            636
+          ],
+          [
+            -195,
+            10,
+            636
+          ],
+          [
+            -196,
+            9,
+            636
+          ],
+          [
+            -197,
+            8,
+            636
+          ],
+          [
+            -198,
+            8,
+            636
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "a145dd61d3e10a478f535be6d22df6f7cb598bfd2cfcbdab1a629b8d75235abf",
+        "turns": 3,
+        "nativeFootingCells": 6449,
+        "pack2Cells": 4,
+        "manual14Cells": 35,
+        "pack5Instances": 6,
+        "openPositionChecks": 855,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 855,
+          "routeEdgesTested": 855,
+          "clearRouteEdges": 854
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "6ae66e8cf6b453b2e44139c69736313ce408298f184aebfe15299c83058b495b",
+        "rendering": {
+          "origin": [
+            -194,
+            10,
+            610
+          ],
+          "checkedSections": 15,
+          "maximumGroundBytes": 1828872,
+          "maximumUpperBytes": 27000,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:snow:medium:03",
+      "version": "acef2bdb3b446549fa3998011189e14d7066c43c59b81e81fedb62169f8d572e",
+      "origin": [
+        -194,
+        9,
+        618
+      ],
+      "biome": "snow",
+      "contactColumns": 777,
+      "foundationCells": 896,
+      "maximumFoundationDepth": 2,
+      "approachFill": 6,
+      "entrances": [
+        {
+          "at": [
+            -193,
+            11,
+            641
+          ],
+          "facing": "west",
+          "road": true
+        },
+        {
+          "at": [
+            -193,
+            11,
+            640
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            -194,
+            10,
+            641
+          ],
+          [
+            -195,
+            9,
+            641
+          ],
+          [
+            -196,
+            8,
+            641
+          ],
+          [
+            -197,
+            8,
+            641
+          ],
+          [
+            -198,
+            8,
+            641
+          ]
+        ],
+        [
+          [
+            -194,
+            10,
+            640
+          ],
+          [
+            -195,
+            9,
+            640
+          ],
+          [
+            -196,
+            8,
+            640
+          ],
+          [
+            -197,
+            8,
+            640
+          ],
+          [
+            -198,
+            8,
+            640
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "acef2bdb3b446549fa3998011189e14d7066c43c59b81e81fedb62169f8d572e",
+        "turns": 3,
+        "nativeFootingCells": 4607,
+        "pack2Cells": 4,
+        "manual14Cells": 27,
+        "pack5Instances": 6,
+        "openPositionChecks": 568,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 568,
+          "routeEdgesTested": 568,
+          "clearRouteEdges": 567
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "9825dab397c601835de0f129b1c1db7316e677399fd8ae8b4796728ad5d4f727",
+        "rendering": {
+          "origin": [
+            -194,
+            9,
+            618
+          ],
+          "checkedSections": 8,
+          "maximumGroundBytes": 1762560,
+          "maximumUpperBytes": 0,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:market-square:temperate:large:04",
+      "version": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+      "origin": [
+        95,
+        12,
+        20
+      ],
+      "biome": "temperate",
+      "contactColumns": 1038,
+      "foundationCells": 2089,
+      "maximumFoundationDepth": 4,
+      "approachFill": 12,
+      "entrances": [
+        {
+          "at": [
+            119,
+            14,
+            21
+          ],
+          "facing": "north",
+          "road": true
+        },
+        {
+          "at": [
+            120,
+            14,
+            21
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            119,
+            13,
+            20
+          ],
+          [
+            119,
+            12,
+            19
+          ],
+          [
+            119,
+            11,
+            18
+          ],
+          [
+            119,
+            10,
+            17
+          ],
+          [
+            119,
+            10,
+            16
+          ]
+        ],
+        [
+          [
+            120,
+            13,
+            20
+          ],
+          [
+            120,
+            12,
+            19
+          ],
+          [
+            120,
+            11,
+            18
+          ],
+          [
+            120,
+            10,
+            17
+          ],
+          [
+            120,
+            10,
+            16
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915",
+        "turns": 0,
+        "nativeFootingCells": 5907,
+        "pack2Cells": 4,
+        "manual14Cells": 31,
+        "pack5Instances": 6,
+        "openPositionChecks": 805,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 805,
+          "routeEdgesTested": 805,
+          "clearRouteEdges": 804
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "c681e7c48b9e852fb7ad4a6db7d6db23792050f468d0a3ea8222fa90880b6a6f",
+        "rendering": {
+          "origin": [
+            95,
+            12,
+            20
+          ],
+          "checkedSections": 16,
+          "maximumGroundBytes": 419040,
+          "maximumUpperBytes": 57024,
+          "refusedSections": []
+        }
+      }
+    }
+  ]
+}

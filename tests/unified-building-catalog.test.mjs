@@ -310,6 +310,26 @@ test('workshops, markets and small temples bind their generated-site versions an
   assert.ok(smallTemples.filter(row => row.disposition !== 'reserved').every(row => row.sourceVersion));
 });
 
+test('the market square roster binds the historical Ironpass version and all five original markets', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const recovery = await readJson('recovered-ironpass-market.json');
+  const [source] = recovery.rows;
+  const blueprint = await catalog.inspectBlueprint(source.canonicalId, source.version);
+  assert.equal(validateTrade(blueprint).voxels, 5110);
+  assert.equal(sha256(JSON.stringify(blueprint)), source.version);
+  assert.equal(recovery.lineage.repair.sourceBlob, source.sourceBlob);
+  const markets = catalog.query({ category: 'market-square' });
+  assert.equal(markets.length, 60);
+  assert.ok(markets.every(row => row.sourceVersion));
+  const native = await readJson('qualification/regional-markets-native.json');
+  assert.equal(native.rows.length, 5);
+  for (const row of native.rows) {
+    assert.equal(catalog.get(row.canonicalId).sourceVersion, row.version);
+    assert.ok(row.replay.navigation.reachedPositions > 0);
+    assert.deepEqual(row.replay.rendering.refusedSections, []);
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');

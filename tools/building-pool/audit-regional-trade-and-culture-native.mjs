@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildRegionalMarketCohort } from '../../src/building-pool/unified/regional-markets.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
 import { auditTradeMeshes } from './audit-native-trade-rendering.mjs';
@@ -13,8 +14,10 @@ const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
 const market = process.argv.includes('--workshops-and-markets');
 const temple = process.argv.includes('--small-temples');
-const batch = temple ? 'small-temples' : market ? 'workshops-and-markets' : 'regional-trade-and-culture';
-const singleSite = temple || market;
+const regionalMarket = process.argv.includes('--regional-markets');
+const batch = regionalMarket ? 'regional-markets'
+  : temple ? 'small-temples' : market ? 'workshops-and-markets' : 'regional-trade-and-culture';
+const singleSite = regionalMarket || temple || market;
 const sites = {
   'r2:butcher:enchanted-forest:small:03': { origin: [-28, 10, -515], turns: 1, fill: 1090 },
   'r2:jeweler:mountain:small:02': { origin: [-545, 17, 128], turns: 0, fill: 797 },
@@ -35,13 +38,19 @@ const sites = {
   'r2:temple:snow:small:04': { origin: [-194, 9, 618], turns: 3, fill: 805 },
   'r2:temple:temperate:small:04': { origin: [95, 11, 36], turns: 0, fill: 1190 },
   'r2:temple:temperate:small:05': { origin: [103, 11, 36], turns: 2, fill: 1403 },
+  'r2:market-square:desert:large:03': { origin: [341, 12, -43], turns: 1, fill: 2323 },
+  'r2:market-square:desert:medium:04': { origin: [731, 11, 7], turns: 2, fill: 1392 },
+  'r2:market-square:snow:large:02': { origin: [-194, 10, 610], turns: 3, fill: 2422 },
+  'r2:market-square:snow:medium:03': { origin: [-194, 9, 618], turns: 3, fill: 896 },
+  'r2:market-square:temperate:large:04': { origin: [95, 12, 20], turns: 0, fill: 2089 },
 };
 const docs = new URL('../../docs/building-pool/unified/qualification/', import.meta.url);
 const source = await readFile(new URL(`${batch}-physical.json`, docs));
 const sourceRows = new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row]));
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
 const rows = [];
-const buildings = temple ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort() : buildRegionalVenues();
+const buildings = regionalMarket ? buildRegionalMarketCohort()
+  : temple ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort() : buildRegionalVenues();
 for (const blueprint of buildings) {
   const qualification = sourceRows.get(blueprint.id);
   const version = digest(blueprint);
@@ -60,7 +69,8 @@ for (const blueprint of buildings) {
   rows.push({ ...natural, replay: { version, ...natural.replay }, ...(singleSite ? {} : { rotations }) });
 }
 const report = {
-  scope: temple ? 'Generated-site native save replay, route collision, and mesh parity for the eight small temples.'
+  scope: regionalMarket ? 'Generated-site native save replay, route collision, and mesh parity for five original regional markets.'
+    : temple ? 'Generated-site native save replay, route collision, and mesh parity for the eight small temples.'
     : market ? 'Generated-site native save replay, route collision, and section mesh parity for each workshop and market.'
     : 'Generated-site and four elevated rotations with native save, navigation, collision and section mesh replay.',
   profile, upperSectionBudgetBytes: UPPER_SECTION_BYTES, rows,
