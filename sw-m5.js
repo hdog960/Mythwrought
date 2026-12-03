@@ -3,12 +3,26 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc8';
-const ASSET_RELEASE='20261202-world-ascension-rc8';
+const CACHE_NAME=CACHE_PREFIX+'20261203-world-ascension-floating-rc1';
+const ASSET_RELEASE='20261203-world-ascension-floating-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
   "./src/veilreach/distance.mjs",
+  "./src/veilreach/native-volume-appearance.mjs",
+  "./src/veilreach/native-volume-close-baseline.mjs",
+  "./src/veilreach/native-volume-exchange.mjs",
+  "./src/veilreach/native-volume-frustum.mjs",
+  "./src/veilreach/native-volume-gameplay-bridge.mjs",
+  "./src/veilreach/native-volume-host.mjs",
+  "./src/veilreach/native-volume-hybrid.mjs",
+  "./src/veilreach/native-volume-material-art.mjs",
+  "./src/veilreach/native-volume-mounted.mjs",
+  "./src/veilreach/native-volume-production-draw.mjs",
+  "./src/veilreach/native-volume-runtime.mjs",
+  "./src/veilreach/native-volume-view-priority.mjs",
+  "./src/veilreach/native-volume-witnessed-shell.mjs",
+  "./src/veilreach/native-volume.mjs",
   "./src/veilreach/flight-stream.mjs",
   "./src/veilreach/flora.mjs",
   "./src/mining-trace.mjs",
