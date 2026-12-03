@@ -29,7 +29,7 @@ The authoritative directives are preserved as received. [Unified Alpha roadmap](
 | Natural surface siting | 128 read-only candidates across three signed seeds, all five biomes and 14 of 15 biome/classification pairs. The shortlist contains 96 village, 26 town and 6 city sites. Mountain cities remain unrepresented in this sample. One exact small-house contract passed the provisional desert plot survey on seed 180. |
 | Qualified generated settlements | 0 village, 0 town, 0 city. Witness targets remain 50 of each, at least ten per biome/classification pair, across at least ten seeds. |
 | Citizens and economy | Canonical UNI actor, commerce, inventory, quest and shrine integration pending. No new competing simulation or writer was introduced. |
-| Persistence | Existing schema-1 and source identities are preserved. CIV placement, actor, service and destruction replay are pending. |
+| Persistence | One exact house and its terrain and construction sidecars reloaded through existing native save owners in a disposable world. Revision-checked settlement placement, actor, service and destruction replay are pending. |
 | Mobile and PWA | Combined game passes the installed Chromium path. CIV mobile and offline gates await a complete natural settlement and physical iPhone qualification. |
 | Remaining CIV sessions | Rough estimate of 15–30 substantial implementation checkpoints. Reassess after one fully playable natural village and the first complete wall placement. |
 
@@ -59,6 +59,8 @@ node tools/civilization/audit-builder-intake.mjs ../mythwrought-builder-intake
 The intake opens the frozen Builder metadata once, validates 3,030 distinct identities and 200 fixture rows, checks the exact hashes of the three final walls, and exercises the existing refusal contract. The generated world survey uses real terrain from signed seeds 180, −743 and 3912. The receiving branch adds a read-only `src/civilization` source and development tooling with no numeric asset allocation or persistent settlement writer.
 
 Run `node tools/civilization/audit-village-plot.mjs ../mythwrought-builder-intake` for the first village-plot witness. The exact `r1:house:desert:small:015` contract passed at `[-2651, 13, -1942]` with the inherited quarter-turn 3, 1,240 proposed fill cells and a five-cell natural approach. The audit replayed the result deterministically, refused the original plot after a player block was introduced in a disposable world, and verified the unmodified survey save and the catalog's production refusal. [Village-plot evidence](VILLAGE_PLOT_EVIDENCE.json)
+
+Append `--replay` to materialize the exact house through the current terrain, Pack 2, manual 1/4 and Pack 5 owners in an isolated in-memory store. After reload, native movement walked the five-cell approach and stepped up twice into the house. All 318 authored walkable positions cleared the player body, and all seven door pairs blocked the doorway while closed and cleared it when reopened. The isolated replay qualifies these checks on this plot. Production admission and the revision-checked placement transaction remain open. [Native replay evidence](VILLAGE_PLOT_REPLAY_EVIDENCE.json)
 
 ## Next engineering decision
 

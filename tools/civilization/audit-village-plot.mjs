@@ -15,8 +15,9 @@ const builderCommit = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const builderTree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const canonicalId = 'r1:house:desert:small:015';
 const sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
-const sourceRoot = process.argv[2];
+const [sourceRoot, mode, ...extraArgs] = process.argv.slice(2);
 assert.ok(sourceRoot, 'Pass the detached Builder source checkout');
+assert.ok(extraArgs.length === 0 && (mode === undefined || mode === '--replay'));
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), builderCommit);
 assert.equal(git('rev-parse', 'HEAD^{tree}'), builderTree);
@@ -57,6 +58,7 @@ const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const sitesTried = [];
 let witness = null;
 let protection = null;
+let replay = null;
 for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witness; rx++) {
   const site = discoverSettlementSite(world, rx, rz);
   if (site?.classification !== 'village' || site.biome !== 'desert') continue;
@@ -81,12 +83,26 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
     assert.deepEqual(edited.save(), editedSave);
     protection = { playerBlock: at, originalPlotRefused: true, editPreserved: true };
+    if (mode === '--replay') {
+      const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
+        await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
+      const { replayVillagePlot } = await import('./village-plot-replay.mjs');
+      replay = await replayVillagePlot({ world, overlay: buildHearthsDoorSuccessor(blueprint),
+        plan, approach: approaches[0], doorCrossing: hearthsDoorCrossing });
+    }
   }
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
-console.log(JSON.stringify({
-  builderCommit, builderTree, canonicalId, sourceVersion, fixture: { evidence, evidenceSha256, snapshotSha256 },
+const provenance = { builderCommit, builderTree, canonicalId, sourceVersion,
+  fixture: { evidence, evidenceSha256, snapshotSha256 } };
+const report = mode === '--replay' ? {
+  ...provenance, seed, generator: WORLD_ASCENSION_GENERATOR, site: witness?.site.id, origin: witness?.origin, replay,
+} : {
+  ...provenance,
   seed, generator: WORLD_ASCENSION_GENERATOR, sitesTried, witness, protection,
+};
+console.log(JSON.stringify({
+  ...report,
   productionAdmitted: false, worldSaveChanged: false,
 }, null, 2));
 assert.ok(witness, 'No provisional plot passed the inherited placement contract');
