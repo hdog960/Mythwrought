@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ca1da690363998fa2bc981b2d230871436237784",
+  "head": "cbed6e3cca1c0bd02e195d20daf369593d9b2831",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Shattered Peaks immutable-source optimization proven on a pinned local experiment. CIV0 complete, CIV1–CIV3 underway.",
+  "phase": "Alpha development continuity. Shattered Peaks v2 mounts on the receiving branch. CIV0 complete, CIV1–CIV3 underway.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Scoped V8 CPU samples identified repeated immutable terrain reads in the cold Peaks mesh. A 24-tile memo for original Y-3..19 cells at pinned 9521b38876e4e1bdd8c103d60ee80408fb832457 reduced seed-180 Linux x64 medians from 875 to 456 ms for ground and 675 to 326 ms for summit. Ground and summit meshes remained byte-identical, with the same native crest and 25/8 streaming occupancy. The canonical branch preserves a patch that reconstructs exact experiment tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0. The prior v1 generator collision and remaining timing gates still apply. CIV evidence remains published, with 4%, 1/18 phases, 0/16 gates and zero admissions.",
-  "blocker": "The measured Peaks prototype still uses the receiving v1 ID and remains isolated. The faster cold mesh still takes hundreds of milliseconds on the measured Linux host. Target-device qualification and creator release decision remain open. CIV still needs a guarded physical placement recovery classifier before GI2 can record a canonical settlement.",
-  "remaining": "Integrate an explicitly versioned Peaks successor using the receiving terrain and save owners, and qualify historical saves, cold and distant streaming, installed offline behavior and physical iPhone performance. Continue CIV production catalog and cross-owner recovery, remaining World Ascension regions, UNI and Aetherwilds canonical authorities, and Veilreach after Floating Fix acceptance. All original approval gates apply.",
-  "next": "Bring the pinned, optimized Peaks mount onto the receiving terrain behind a distinct fresh generator identity. Keep the historical v1 baseline stable on reopen. Start with exact native terrain, profile, renderer-budget and schema-1 save checks before changing the regular New World selection. Continue bounded CIV owner-byte recovery classification and UNI/Aetherwilds gateway qualification as independent slices.",
+  "done": "Mounted the optimized Shattered Peaks source into World Ascension v2 through the current terrain, profiles and height streamer. Seed 180 kept historical v1 crest air and v1 edit replay. V2 has native crest collision and raycast, exact pinned ground and summit mesh hashes, 25/8 owner limits, and schema-1 replay for a mined crest. Mirrorfrost ice and Pack 2 water, the starting Underworld chamber and the existing Veilreach source retained the sampled behavior. The development shell lists all seven new modules and checks 417 assets. Regular New World still selects v1. CIV remains 4%, 1/18 phases, 0/16 gates and zero production admissions.",
+  "blocker": "The v2 profile has native qualification. Its regular New World selection and installed browser and target-device evidence are open. Creator release approval remains pending. CIV cross-owner recovery and GI2 admission remain open. Aetherwilds canonical material, terrain connector, safe route and gameplay authority are still required.",
+  "remaining": "Qualify the receiving Peaks profile in actual Chromium across v1 reopen, v2 import and mining replay, then advance ordinary New World selection. Address cold terrain approach, distant views, target iPhone and release acceptance. Continue CIV physical save recovery, catalog and remaining phases, all regional mounts, original UNI/Aetherwilds ownership and Veilreach gates.",
+  "next": "Use a targeted real Chromium run to open and replay the receiving v2 profile alongside v1 and exercise the seven-module offline package. Qualify the mountain approach before switching normal New World to v2. Continue Aetherwilds natural gateway and CIV recovery independently where browser or target device evidence is pending.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node v24.22.3 linux x64: node tools/world-ascension/audit-peaks-cold-mesh.mjs --memo <tile-reuse-worktree> <experiment-worktree> ran three alternating comparisons per mesh and reproduced all mesh hashes, crest collision/raycast and 25/8 occupancy. Exact results in shattered-peaks-baseline-memo.json.",
-    "In experiment tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0, node --test --test-name-pattern 'Shattered Peaks' tests/world-ascension-runtime.test.mjs passed the targeted native terrain, streaming and schema-1 edit replay. A focused assertion checked signed tiles, AIR encoding, 24-tile eviction and below-envelope fallback.",
-    "Verified patch application via a separate Git index seeded from 9521b38876e4e1bdd8c103d60ee80408fb832457. The resulting tree exactly matched 2389b9c345360ec01c754bff1e8cbdafd82c9db0. This canonical slice adds only diagnostic and recovery artifacts. Standing rules #492, #498, #501 and #509 apply."
+    "Node v24.22.3: node --test tests/world-ascension-runtime.test.mjs tests/shared-world-height-h1-h2.test.mjs passed 15/15, including exact receiving and pinned Peaks ground and summit hashes, 25/8 streaming, schema-1 crest edits, v1 save isolation and retained sampled regional owners.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16. node scripts/ci/build-stage-cache-manifest.mjs --check verified 417 source assets and the new development shell ID. No prior browser or device receipt was relabeled.",
+    "The six inherited Peaks kernels and mount match experiment tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0. Existing environment height, writer and release rules #492, #498, #501 and #509 apply."
   ],
   "files": [
-    "dev-recovery/shattered-peaks/bounded-baseline-memo.patch",
-    "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-baseline-memo.json",
-    "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-cold-mesh.json",
-    "tools/world-ascension/audit-peaks-cold-mesh.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/world-ascension/shattered-peaks-source.mjs",
+    "src/environment-ground.mjs",
+    "src/world-height-stream.mjs",
+    "tests/world-ascension-runtime.test.mjs",
+    "tests/unified-offline-atomic-cache.test.mjs",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status before writes. Business session alpha-20261203-business-civ-plot-01 owns this checkpoint. To transfer to Personal, release normally or use the documented exact-head creator recovery if Business usage made the session unavailable.",
-    "Recover both pinned Peaks inputs in separate clean detached worktrees. Apply bounded-baseline-memo.patch to 9521b38876e4e1bdd8c103d60ee80408fb832457 and commit. Verify the exact tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0 before using --memo. Full commands are in docs/civilization/CONTINUATION.md.",
-    "Retain receiving v1 save behavior. The earlier cold-mesh report records that unedited schema-1 save bytes and the same v1 profile produced a different crest under the research fork."
+    "Run node tools/devkit/continuity.mjs status. Verify current HEAD and the active Business session alpha-20261203-business-civ-plot-01. For Personal transfer, release normally or use explicit creator recovery of the exact verified head if Business usage caused an interruption.",
+    "Historical v1 and v2 are separate immutable generation profiles. Preserve v1 save bytes and source behavior. Keep one regular New World flow and qualify the v2 candidate before changing its selection.",
+    "The prior two Peaks reports, optimized source patch and CIV survey/replay/preflight/save-failure receipts are in the committed continuation index."
   ]
 }
