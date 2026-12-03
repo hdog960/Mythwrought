@@ -59,6 +59,7 @@ export function mirrorfrostWeight(x, z, seed) {
 }
 
 const SILVERWOOD = { dx: 171, dz: 48, width: 111, depth: 112 };
+const BARRENS = { dx: -174, dz: 118, width: 105, depth: 96 };
 
 function outerShelfWeight(x, z, seed, { dx, dz, width, depth }) {
   const snow = v6BiomeAt(x, z, seed);
@@ -73,3 +74,4 @@ function outerShelfWeight(x, z, seed, { dx, dz, width, depth }) {
 }
 
 export const silverwoodWeight = (x, z, seed) => outerShelfWeight(x, z, seed, SILVERWOOD);
+export const blackfrostWeight = (x, z, seed) => outerShelfWeight(x, z, seed, BARRENS);

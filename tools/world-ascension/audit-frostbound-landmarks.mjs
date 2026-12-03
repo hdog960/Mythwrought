@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR,
+import { WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR,
   WORLD_ASCENSION_WILDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
@@ -13,8 +13,8 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length && [undefined, '--mounted', '--catalog-v3'].includes(mode),
-  'Pass the clean detached Frostbound checkout and optional --mounted or --catalog-v3');
+assert.ok(source && !extra.length && [undefined, '--mounted', '--catalog-v3', '--catalog-v3-ground'].includes(mode),
+  'Pass the clean detached Frostbound checkout and optional --mounted, --catalog-v3 or --catalog-v3-ground');
 const sourceHead = '9546093f7681f1dafc960318e369d0b9af0b43e2';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -22,9 +22,10 @@ assert.equal(git('status', '--porcelain'), '');
 const load = name => import(pathToFileURL(resolve(source, 'src/frostbound', name)).href);
 const [{ FrostboundSixRegionsCandidate }, { surveyFrostboundLandmarkTile }, { openFrostboundIceFormationWitness }] =
   await Promise.all([load('s4-silverwood-barrens.mjs'), load('s9-landmark-tiles.mjs'), load('s5-glacier-arch.mjs')]);
-const catalogVersion = mode === '--catalog-v3' ? 3 : 2;
+const groundDetails = mode === '--catalog-v3-ground';
+const catalogVersion = groundDetails || mode === '--catalog-v3' ? 3 : 2;
 const titanSource = catalogVersion === 3 ? await load('s8-sleeping-titan.mjs') : null;
-const profiles = catalogVersion === 3 ? [WORLD_ASCENSION_FROSTBOUND_GENERATOR] :
+const profiles = catalogVersion === 3 ? [groundDetails ? WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR : WORLD_ASCENSION_FROSTBOUND_GENERATOR] :
   [WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR];
 const fixtures = catalogVersion === 3 ? [
   { seed: 42, tile: [-3, 5], family: 'Sleeping Titan', origin: [-367, 11, 672], probes: 2799,
@@ -144,7 +145,7 @@ const cases = fixtures.map(({ seed, tile, family, origin, probes, earlierReceivi
     assert.equal(result.state, 'admitted');
     assert.equal(result.family, family);
     let exact = result.formation, selection;
-    if (earlierReceiving) {
+    if (earlierReceiving && !groundDetails) {
       const { surveySleepingTitan } = titanSource;
       const [x, , z] = origin, [earlyX, , earlyZ] = earlierReceiving.origin;
       assert.equal(result.probes, earlierReceiving.probes);
@@ -165,7 +166,22 @@ const cases = fixtures.map(({ seed, tile, family, origin, probes, earlierReceivi
     }
     const native = index || catalogVersion === 3 ? qualify(project(baseline, exact), exact) : undefined;
     assert.deepEqual(world.save(), before);
-    return { generator, scanMs: result.ms, native, ...(selection ? { earlierReceivingSelection: selection } : {}) };
+    let restoredDetail;
+    if (groundDetails && earlierReceiving) {
+      const [x, y, z, id] = earlierReceiving.conflictingCell;
+      assert.equal(world.get(x, y, z), id);
+      const historical = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_FROSTBOUND_GENERATOR));
+      assert.equal(historical.get(x, y, z), BLOCK.AIR);
+      assert.ok(world.set(x, y, z, BLOCK.AIR));
+      const reopened = restoreFourRegionWorld(world.save(), world.generationProfile);
+      assert.deepEqual(reopened.save().edits, [[x, y, z, BLOCK.AIR]]);
+      assert.equal(reopened.get(x, y, z), BLOCK.AIR);
+      assert.ok(reopened.set(x, y, z, id));
+      assert.deepEqual(reopened.save(), before);
+      restoredDetail = earlierReceiving.conflictingCell;
+    }
+    return { generator, scanMs: result.ms, native, ...(selection ? { earlierReceivingSelection: selection } : {}),
+      ...(restoredDetail ? { restoredDetail, editReopened: true, historicalCellPreserved: true } : {}) };
   });
   const formation = inherited.formation;
   return { seed, tile, family, origin, probes, cells: formation.cells.length, route: formation.route.length,
