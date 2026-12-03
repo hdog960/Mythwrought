@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0b8c51ce7bb255eeff7624328c9075c0c3bbe671",
+  "head": "d6f7d2d089b7f55fd9dfe4591db0c2b4c07468ec",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Reconciled UNI's pinned creature retirement with the active World Ascension v2 writer.",
+  "phase": "Alpha development continuity. UNI cooperative creature writer lease proven across two real Chromium tabs.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Ran unmodified UNI retirement helper blob 50d770f472e2d72d09bc6209c8040934286dd255 from 57a119b6d against the receiving branch's actual original MOB session and an admitted real World Ascension v2 Pack 2 world. Source revision blob f8cbe0a6 matches both branches. A controlled second active writer and unauthorized flush were refused. Retirement produced verified roster primary and backup, disabled old spawn and save, and revoked the witness on an actual subsequent in-scope native write. The same-seed ordinary namespace and the v2 terrain were intact. A failed final save still disposed its writer.",
-  "blocker": "The production host still invokes the original session across startup, six world transitions, simulation, input, diagnostics, rendering and unload. Current isolation protects ordinary keys while another tab in the same namespace can still create a writer. Real all-writer exclusion, GI2 host adoption and integrated player gameplay remain open. The proof supplies its witness only for a disposable store.",
-  "remaining": "Authenticate a single production writer for the isolated profile and advance a safe canonical migration. Continue CIV durable staging, Sands cold qualification, Aetherwilds materials and natural activation, Floating Fix, Veilreach, device and release gates.",
-  "next": "Integrate the first compatible scope-lease slice for the existing v2 creature writer, preserving old save behavior, world switching, offline reopen and cave namespaces. Use the original UNI retirement helper only with an authenticated current-writer witness. Continue CIV and World Ascension in independent checkpoints.",
+  "done": "An additive scoped API opens the original live MOB writer inside a Web Lock keyed to its existing localStorage slot and namespace. Two Chromium tabs proved same-seed isolated contention, independent ordinary/cave/different-seed slots, final primary/backup persistence, exact reopen, refusal of stale save/spawn, and automatic lock release on tab close. The existing app still runs the original session and the proof is confined to cooperating callers.",
+  "blocker": "Some older tabs may bypass the cooperative lock. Real main host entry points and authentic retirement evidence are required before UNI's GI2 can adopt the roster. Cold installed and physical iPhone behavior for leased entry points remain unqualified. CIV and Aetherwilds production writes remain off pending their native authority and material boundaries.",
+  "remaining": "Prove actual app-world transition and installed observation for a controlled host before canonical adoption. Continue v3 cold generation cost work, regional discoveries, CIV staged placement, Aetherwilds/Veilreach and Floating Fix device and creator gates.",
+  "next": "Address the Dry Basin cold tile scan while preserving the exact v3 generated layout and qualified installed v2 entry point. Continue UNI scope integration by binding current world identity to its lease across actual switch and page lifecycle, with no GI2 activation until authentic old-writer retirement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/age-of-unification/audit-mob-writer-retirement.mjs /workspace/scratch/mythwrought-uni-fence passed on Node. Native source modules ran with a disposable in-memory localStorage-compatible device. Checked exact primary and backup bytes, denied and failed flush, stale session refusal, witness revocation, and preserved unscoped bytes.",
-    "git diff --check passed. Historical UNI S75 Chromium trace remains scoped to the pinned producer; this receiving-branch fixture grants no browser-wide or physical-device qualification."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/live-mob-writer-lease-browser.mjs passed on Chromium 156.0.8078.79. Real same-origin tabs used browser Web Locks and localStorage with the original MOB writer on native v2 Pack 2 terrain.",
+    "node --check src/mobs/leased-live-game.mjs, node scripts/ci/build-stage-cache-manifest.mjs --check and git diff --check passed. The 418-asset installed shell is unchanged."
   ],
   "files": [
-    "tools/age-of-unification/audit-mob-writer-retirement.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/uni-mob-writer-retirement.json",
+    "src/mobs/leased-live-game.mjs",
+    "tests/live-mob-writer-lease-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/uni-mob-writer-lease-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify current remote head and Business session alpha-20261203-business-civ-plot-01 with node tools/devkit/continuity.mjs status. Use the normal release or creator-authorized exact-head recovery procedure if transferring.",
-    "Read docs/civilization/CONTINUATION.md for the exact UNI, CIV and World Ascension source pins and reproduce the scoped original-writer probe before enabling canonical mount."
+    "Verify the live exact remote head and Business session alpha-20261203-business-civ-plot-01 with node tools/devkit/continuity.mjs status. Keep the branch ready for Personal through the documented release or approved recovery procedure.",
+    "Reproduce the scoped browser locking and native retirement using docs/civilization/CONTINUATION.md. A same-origin lock alone attests cooperating writers; verify legacy retirement separately before enabling GI2."
   ]
 }
