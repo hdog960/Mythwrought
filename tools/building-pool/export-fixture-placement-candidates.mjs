@@ -43,6 +43,7 @@ const reports = [
   { file: 'regional-theaters-native', contract: createTradeFixtureContract },
   { file: 'large-temple-courts-native', contract: createTradeFixtureContract },
   { file: 'large-temple-halls-native', contract: createTradeFixtureContract },
+  { file: 'released-temples-native', contract: createTradeFixtureContract },
 ];
 const seen = new Set();
 const rows = [];

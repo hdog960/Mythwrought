@@ -7,6 +7,7 @@ import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/buil
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildReleasedTempleCohort } from '../../src/building-pool/unified/released-temples.mjs';
 import { buildLargeTempleHallCohort } from '../../src/building-pool/unified/large-temple-halls.mjs';
 import { buildLargeTempleCourtCohort } from '../../src/building-pool/unified/large-temple-courts.mjs';
 import { buildRegionalTheaterCohort } from '../../src/building-pool/unified/regional-theaters.mjs';
@@ -20,7 +21,8 @@ import { loadInheritedBuilding } from '../../src/building-pool/unified/source-lo
 const root = new URL('../../', import.meta.url);
 const docs = new URL('docs/building-pool/unified/', root);
 const files = ['bound-roadmap-2b.json', 'recovered-published-sources.json', 'recovered-sunquill-lineage.json'];
-const largeTempleHalls = process.argv.includes('--large-temple-halls');
+const releasedTemples = process.argv.includes('--released-temples');
+const largeTempleHalls = releasedTemples || process.argv.includes('--large-temple-halls');
 const largeTempleCourts = process.argv.includes('--large-temple-courts');
 const theaters = process.argv.includes('--regional-theaters');
 const tailors = process.argv.includes('--regional-tailors');
@@ -43,7 +45,8 @@ const market = process.argv.includes('--workshops-and-markets');
 const smallTemples = process.argv.includes('--small-temples');
 const tradeOriginals = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()];
 const templeOriginals = [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()];
-const originals = largeTempleHalls ? buildLargeTempleHallCohort() : largeTempleCourts ? buildLargeTempleCourtCohort() : theaters ? buildRegionalTheaterCohort() : tailors ? buildRegionalTailorCohort() : mediumTemples ? buildMediumTempleCohort() : shops ? buildBookshopButcherCohort() : jewelers ? buildRegionalJewelerCohort() : regionalMarkets ? buildRegionalMarketCohort()
+const originals = releasedTemples ? buildReleasedTempleCohort()
+  : largeTempleHalls ? buildLargeTempleHallCohort() : largeTempleCourts ? buildLargeTempleCourtCohort() : theaters ? buildRegionalTheaterCohort() : tailors ? buildRegionalTailorCohort() : mediumTemples ? buildMediumTempleCohort() : shops ? buildBookshopButcherCohort() : jewelers ? buildRegionalJewelerCohort() : regionalMarkets ? buildRegionalMarketCohort()
   : smallTemples ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort()
   : regional ? buildRegionalVenues() : temples ? templeOriginals : tradeOriginals;
 const established = [...tradeOriginals, ...templeOriginals];
@@ -53,7 +56,8 @@ const postShopOriginals = () => [...postJewelerOriginals(), ...buildBookshopButc
 const postMediumTempleOriginals = () => [...postShopOriginals(), ...buildMediumTempleCohort()];
 const postTailorOriginals = () => [...postMediumTempleOriginals(), ...buildRegionalTailorCohort()];
 const postTheaterOriginals = () => [...postTailorOriginals(), ...buildRegionalTheaterCohort()];
-const earlierOriginals = largeTempleHalls ? [...postTheaterOriginals(), ...buildLargeTempleCourtCohort()]
+const earlierOriginals = releasedTemples ? [...postTheaterOriginals(), ...buildLargeTempleCourtCohort(), ...buildLargeTempleHallCohort()]
+  : largeTempleHalls ? [...postTheaterOriginals(), ...buildLargeTempleCourtCohort()]
   : largeTempleCourts ? postTheaterOriginals()
   : theaters ? postTailorOriginals()
   : tailors ? postMediumTempleOriginals()
@@ -142,7 +146,7 @@ const report = {
     : 'Strict translation-normalized occupied-volume D4 across 333 versioned Roadmap 2B producers and this three-building batch.',
   limit, rows,
 };
-const filename = largeTempleHalls ? 'large-temple-halls-history' : largeTempleCourts ? 'large-temple-courts-history' : theaters ? 'regional-theaters-history' : tailors ? 'regional-tailors-history' : mediumTemples ? 'medium-temples-history' : shops ? 'bookshops-and-butchers-history' : jewelers ? 'regional-jewelers-history' : regionalMarkets ? 'regional-markets-history'
+const filename = releasedTemples ? 'released-temples-history' : largeTempleHalls ? 'large-temple-halls-history' : largeTempleCourts ? 'large-temple-courts-history' : theaters ? 'regional-theaters-history' : tailors ? 'regional-tailors-history' : mediumTemples ? 'medium-temples-history' : shops ? 'bookshops-and-butchers-history' : jewelers ? 'regional-jewelers-history' : regionalMarkets ? 'regional-markets-history'
   : smallTemples ? 'small-temples-history' : market ? 'workshops-and-markets-history'
   : regional ? 'regional-trade-and-culture-history'
   : temples ? 'temple-sanctuary-history' : 'trade-culture-originals-history';

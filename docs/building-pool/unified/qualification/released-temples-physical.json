@@ -1,0 +1,613 @@
+{
+  "scope": "Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.",
+  "rows": [
+    {
+      "canonicalId": "r2:temple:enchanted-forest:small:04",
+      "version": "1015c90b14c77f49ab9a87a7c3f68068c759bd3ecbf07d93546c47dc146a569b",
+      "cells": 3491,
+      "rooms": 4,
+      "collisionBoxes": 3759,
+      "selectionBoxes": 3780,
+      "visibleBoxes": 3788,
+      "mountedFixtures": 14,
+      "coverContacts": 594,
+      "groundedDeckColumns": 152,
+      "maxBearingDistance": 4,
+      "checkedWindows": 14,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Offset wooded entry",
+          "x": 24,
+          "z": 7,
+          "y": 2
+        },
+        {
+          "name": "Open grove crossing",
+          "x": 20,
+          "z": 16,
+          "y": 2
+        },
+        {
+          "name": "Western votive store",
+          "x": 8,
+          "z": 21,
+          "y": 2
+        },
+        {
+          "name": "Eastern grove altar",
+          "x": 31,
+          "z": 22,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 433,
+      "routeEdgesTested": 433,
+      "clearRouteEdges": 432,
+      "bodyChecks": 9552
+    },
+    {
+      "canonicalId": "r2:temple:mountain:small:03",
+      "version": "bef45c59303fd285f72e913d577876f8817ac07a7f90f3f8d69f9c781eb4bdd8",
+      "cells": 3985,
+      "rooms": 5,
+      "collisionBoxes": 4250,
+      "selectionBoxes": 4269,
+      "visibleBoxes": 4277,
+      "mountedFixtures": 13,
+      "coverContacts": 648,
+      "groundedDeckColumns": 153,
+      "maxBearingDistance": 4,
+      "checkedWindows": 17,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Ridge gate",
+          "x": 12,
+          "z": 7,
+          "y": 2
+        },
+        {
+          "name": "Long seated choir",
+          "x": 15,
+          "z": 21,
+          "y": 2
+        },
+        {
+          "name": "Low offering hall",
+          "x": 6,
+          "z": 23,
+          "y": 2
+        },
+        {
+          "name": "South ridge altar",
+          "x": 15,
+          "z": 32,
+          "y": 2
+        },
+        {
+          "name": "Sealed choir records",
+          "x": 22,
+          "z": 31,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 464,
+      "routeEdgesTested": 464,
+      "clearRouteEdges": 463,
+      "bodyChecks": 10234
+    },
+    {
+      "canonicalId": "r2:temple:snow:small:05",
+      "version": "2f215f3d3aae32e4d770d38f181119f4081b285dec652ed1e8de3e5832302545",
+      "cells": 4231,
+      "rooms": 5,
+      "collisionBoxes": 4526,
+      "selectionBoxes": 4548,
+      "visibleBoxes": 4556,
+      "mountedFixtures": 15,
+      "coverContacts": 698,
+      "groundedDeckColumns": 161,
+      "maxBearingDistance": 4,
+      "checkedWindows": 18,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Heated north entry",
+          "x": 13,
+          "z": 7,
+          "y": 2
+        },
+        {
+          "name": "Central winter nave",
+          "x": 17,
+          "z": 18,
+          "y": 2
+        },
+        {
+          "name": "Western lamp stores",
+          "x": 6,
+          "z": 19,
+          "y": 2
+        },
+        {
+          "name": "East memorial altar",
+          "x": 29,
+          "z": 18,
+          "y": 2
+        },
+        {
+          "name": "Roofed bell room",
+          "x": 21,
+          "z": 27,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 503,
+      "routeEdgesTested": 503,
+      "clearRouteEdges": 502,
+      "bodyChecks": 11092
+    },
+    {
+      "canonicalId": "r2:temple:temperate:small:03",
+      "version": "8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1",
+      "cells": 3663,
+      "rooms": 4,
+      "collisionBoxes": 3939,
+      "selectionBoxes": 3960,
+      "visibleBoxes": 3968,
+      "mountedFixtures": 14,
+      "coverContacts": 597,
+      "groundedDeckColumns": 150,
+      "maxBearingDistance": 4,
+      "checkedWindows": 16,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Orchard door",
+          "x": 17,
+          "z": 6,
+          "y": 2
+        },
+        {
+          "name": "Crosswise vesper nave",
+          "x": 24,
+          "z": 16,
+          "y": 2
+        },
+        {
+          "name": "West fruit offering room",
+          "x": 7,
+          "z": 15,
+          "y": 2
+        },
+        {
+          "name": "Southeast harvest altar",
+          "x": 31,
+          "z": 22,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 416,
+      "routeEdgesTested": 416,
+      "clearRouteEdges": 415,
+      "bodyChecks": 9178
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:05",
+      "version": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+      "cells": 6288,
+      "rooms": 5,
+      "collisionBoxes": 6633,
+      "selectionBoxes": 6657,
+      "visibleBoxes": 6673,
+      "mountedFixtures": 17,
+      "coverContacts": 1012,
+      "groundedDeckColumns": 229,
+      "maxBearingDistance": 5,
+      "checkedWindows": 19,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Northeast shaded vestibule",
+          "x": 28,
+          "z": 8,
+          "y": 2
+        },
+        {
+          "name": "Dusk court",
+          "x": 24,
+          "z": 22,
+          "y": 2
+        },
+        {
+          "name": "West votive chambers",
+          "x": 8,
+          "z": 22,
+          "y": 2
+        },
+        {
+          "name": "East sunset gallery",
+          "x": 34,
+          "z": 30,
+          "y": 2
+        },
+        {
+          "name": "Rear dusk altar",
+          "x": 21,
+          "z": 34,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 774,
+      "routeEdgesTested": 774,
+      "clearRouteEdges": 773,
+      "bodyChecks": 17054
+    },
+    {
+      "canonicalId": "r2:temple:enchanted-forest:medium:03",
+      "version": "f3379c5ef5e2ad062f421466846abf892b4d8776d9c20cf790dba606645587b3",
+      "cells": 6040,
+      "rooms": 6,
+      "collisionBoxes": 6360,
+      "selectionBoxes": 6384,
+      "visibleBoxes": 6392,
+      "mountedFixtures": 16,
+      "coverContacts": 977,
+      "groundedDeckColumns": 221,
+      "maxBearingDistance": 4,
+      "checkedWindows": 19,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "North foresters hall",
+          "x": 11,
+          "z": 8,
+          "y": 2
+        },
+        {
+          "name": "Long verse nave",
+          "x": 16,
+          "z": 20,
+          "y": 2
+        },
+        {
+          "name": "East reading alcove",
+          "x": 27,
+          "z": 23,
+          "y": 2
+        },
+        {
+          "name": "West offering annex",
+          "x": 6,
+          "z": 29,
+          "y": 2
+        },
+        {
+          "name": "Southwest fern altar",
+          "x": 20,
+          "z": 38,
+          "y": 2
+        },
+        {
+          "name": "Vessels chamber",
+          "x": 27,
+          "z": 39,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 720,
+      "routeEdgesTested": 720,
+      "clearRouteEdges": 719,
+      "bodyChecks": 15866
+    },
+    {
+      "canonicalId": "r2:temple:snow:medium:04",
+      "version": "ee2503b881724947a5c7e5034790ae9cca2ed486fd01d33610bc850f598767a1",
+      "cells": 6420,
+      "rooms": 6,
+      "collisionBoxes": 6746,
+      "selectionBoxes": 6768,
+      "visibleBoxes": 6784,
+      "mountedFixtures": 16,
+      "coverContacts": 1005,
+      "groundedDeckColumns": 220,
+      "maxBearingDistance": 4,
+      "checkedWindows": 18,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Warm north arrival",
+          "x": 16,
+          "z": 7,
+          "y": 2
+        },
+        {
+          "name": "Crosswise vigil nave",
+          "x": 22,
+          "z": 18,
+          "y": 2
+        },
+        {
+          "name": "Wide west lamp gallery",
+          "x": 9,
+          "z": 21,
+          "y": 2
+        },
+        {
+          "name": "East winter readers",
+          "x": 36,
+          "z": 20,
+          "y": 2
+        },
+        {
+          "name": "South vigil altar",
+          "x": 24,
+          "z": 29,
+          "y": 2
+        },
+        {
+          "name": "Sheltered rear vessels",
+          "x": 34,
+          "z": 29,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 750,
+      "routeEdgesTested": 750,
+      "clearRouteEdges": 749,
+      "bodyChecks": 16526
+    },
+    {
+      "canonicalId": "r2:temple:temperate:medium:02",
+      "version": "7cca532102b693c767bb6ff81ca8e45bcddc6eb00cf44378454214fc728d67c1",
+      "cells": 6403,
+      "rooms": 6,
+      "collisionBoxes": 6768,
+      "selectionBoxes": 6792,
+      "visibleBoxes": 6808,
+      "mountedFixtures": 17,
+      "coverContacts": 1053,
+      "groundedDeckColumns": 219,
+      "maxBearingDistance": 5,
+      "checkedWindows": 24,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Northeast orchard entrance",
+          "x": 31,
+          "z": 8,
+          "y": 2
+        },
+        {
+          "name": "Open yew procession court",
+          "x": 23,
+          "z": 20,
+          "y": 2
+        },
+        {
+          "name": "West orchard offerings",
+          "x": 7,
+          "z": 20,
+          "y": 2
+        },
+        {
+          "name": "Southwest choir room",
+          "x": 18,
+          "z": 27,
+          "y": 2
+        },
+        {
+          "name": "Southeast yew altar",
+          "x": 32,
+          "z": 29,
+          "y": 2
+        },
+        {
+          "name": "East service annex",
+          "x": 40,
+          "z": 28,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 812,
+      "routeEdgesTested": 812,
+      "clearRouteEdges": 811,
+      "bodyChecks": 17890
+    },
+    {
+      "canonicalId": "r2:temple:desert:large:04",
+      "version": "3002d5d788310287caee644606e14bb334d82e89e46e3abb3ac8b704776e4972",
+      "cells": 8914,
+      "rooms": 6,
+      "collisionBoxes": 9392,
+      "selectionBoxes": 9424,
+      "visibleBoxes": 9448,
+      "mountedFixtures": 24,
+      "coverContacts": 1433,
+      "groundedDeckColumns": 272,
+      "maxBearingDistance": 5,
+      "checkedWindows": 26,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Wide horizon entry",
+          "x": 16,
+          "z": 8,
+          "y": 2
+        },
+        {
+          "name": "Ember procession court",
+          "x": 25,
+          "z": 23,
+          "y": 2
+        },
+        {
+          "name": "West gifts wing",
+          "x": 8,
+          "z": 26,
+          "y": 2
+        },
+        {
+          "name": "East readers gallery",
+          "x": 42,
+          "z": 24,
+          "y": 2
+        },
+        {
+          "name": "Broad southern ember altar",
+          "x": 29,
+          "z": 36,
+          "y": 2
+        },
+        {
+          "name": "Southeast vessels",
+          "x": 41,
+          "z": 35,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 1140,
+      "routeEdgesTested": 1140,
+      "clearRouteEdges": 1139,
+      "bodyChecks": 25106
+    },
+    {
+      "canonicalId": "r2:temple:snow:large:03",
+      "version": "615307797ecf98a8a16c007600009fdbdea5e07e0d8a2ea1b8a6c56d5b7e1712",
+      "cells": 9440,
+      "rooms": 7,
+      "collisionBoxes": 9894,
+      "selectionBoxes": 9923,
+      "visibleBoxes": 9947,
+      "mountedFixtures": 22,
+      "coverContacts": 1478,
+      "groundedDeckColumns": 280,
+      "maxBearingDistance": 5,
+      "checkedWindows": 25,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Northeast winter vestibule",
+          "x": 30,
+          "z": 8,
+          "y": 2
+        },
+        {
+          "name": "Deep traverse nave",
+          "x": 24,
+          "z": 24,
+          "y": 2
+        },
+        {
+          "name": "West lamp preparations",
+          "x": 8,
+          "z": 25,
+          "y": 2
+        },
+        {
+          "name": "East texts gallery",
+          "x": 37,
+          "z": 29,
+          "y": 2
+        },
+        {
+          "name": "Covered south antechamber",
+          "x": 21,
+          "z": 37,
+          "y": 2
+        },
+        {
+          "name": "Southwest hollowstar altar",
+          "x": 17,
+          "z": 45,
+          "y": 2
+        },
+        {
+          "name": "Southeast service stock",
+          "x": 28,
+          "z": 45,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 1150,
+      "routeEdgesTested": 1150,
+      "clearRouteEdges": 1149,
+      "bodyChecks": 25326
+    },
+    {
+      "canonicalId": "r2:temple:temperate:large:05",
+      "version": "7f33d2bf95c9bc3d0b9d97d29890ae99068102b963dda82fa7bb3815a2478027",
+      "cells": 9294,
+      "rooms": 7,
+      "collisionBoxes": 9742,
+      "selectionBoxes": 9771,
+      "visibleBoxes": 9795,
+      "mountedFixtures": 22,
+      "coverContacts": 1510,
+      "groundedDeckColumns": 279,
+      "maxBearingDistance": 5,
+      "checkedWindows": 22,
+      "checkedDoors": 2,
+      "verifiedStairs": 0,
+      "roomTargets": [
+        {
+          "name": "Broad mill road vestibule",
+          "x": 20,
+          "z": 8,
+          "y": 2
+        },
+        {
+          "name": "Crosswater open court",
+          "x": 27,
+          "z": 23,
+          "y": 2
+        },
+        {
+          "name": "West mill gifts",
+          "x": 9,
+          "z": 24,
+          "y": 2
+        },
+        {
+          "name": "East records and reading",
+          "x": 45,
+          "z": 21,
+          "y": 2
+        },
+        {
+          "name": "Rear choir wing",
+          "x": 19,
+          "z": 35,
+          "y": 2
+        },
+        {
+          "name": "South millcandle altar",
+          "x": 32,
+          "z": 34,
+          "y": 2
+        },
+        {
+          "name": "Southeast vessel chamber",
+          "x": 42,
+          "z": 33,
+          "y": 2
+        }
+      ],
+      "reachedPositions": 1240,
+      "routeEdgesTested": 1240,
+      "clearRouteEdges": 1239,
+      "bodyChecks": 27306
+    }
+  ]
+}

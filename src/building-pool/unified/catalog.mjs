@@ -8,6 +8,17 @@ const GIT_BLOB = /^[a-f0-9]{40}$/;
 const GEOMETRY_VERSION = /^[a-f0-9]{64}$/;
 const CATALOG_DATA = new URL('../../../docs/building-pool/unified/', import.meta.url);
 const SOURCE_RECORDS = [
+  'authored-duskroot.json',
+  'authored-shalechoir.json',
+  'authored-snowcairn.json',
+  'authored-pearvesper.json',
+  'authored-duskglass.json',
+  'authored-crownfern.json',
+  'authored-rimevigil.json',
+  'authored-yewlit.json',
+  'authored-emberdune.json',
+  'authored-hollowstar.json',
+  'authored-millcandle.json',
   'authored-rushlight.json', 'authored-sandhalter.json', 'authored-lockmere.json',
   'bound-roadmap-1a.json',
   'bound-roadmap-1b.json',

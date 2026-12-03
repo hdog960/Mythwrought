@@ -86,6 +86,23 @@ test('the final three services complete all 435 Roadmap 1B geometries', async ()
   }
 });
 
+test('the 11 released temples complete the 75-temple roster and all Roadmap 2B slots', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const trade = catalog.query().filter(entry => entry.allocation === 'roadmap-2b');
+  const temples = catalog.query({ category: 'temple' });
+  assert.equal(trade.length, 420);
+  assert.equal(temples.length, 75);
+  assert.ok(trade.every(entry => entry.sourceVersion));
+  const { rows } = await readJson('qualification/released-temples-native.json');
+  assert.equal(rows.length, 11);
+  for (const { canonicalId, version } of rows) {
+    const source = await catalog.inspectPlacementSource(canonicalId, version);
+    assert.equal(sha256(JSON.stringify(source.blueprint)), version);
+    assert.ok(source.blueprint.rooms.some(room => room.uses.includes('altar')));
+    assert.equal(source.fixture.sourceVersion, version);
+  }
+});
+
 test('the complete catalog filters by canonical metadata and withholds unqualified designs', async () => {
   const catalog = createBuildingCatalog(ledger, {
     sources: recovery.rows,
