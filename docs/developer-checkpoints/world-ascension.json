@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "61096458dee9c5843be0f9f8e2c6099470fca32d",
+  "head": "b7e3bce55c1e9c71714403241d04a786cdf5bb08",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW02 / immutable v6 Frostbound ground detail and exact v3 atlas recovery",
+  "phase": "MW02 / native Frostbound v7 atlas",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "Mounted original S3/S4 deterministic ground pockets in the signed v6 world, using the inherited 64-chunk cache and original registered marks, drift, ice and stump shapes. Seed 42 recovered snowdrift ID 273 at [-365,12,675], restoring the original Sleeping Titan's natural selection at probe 2799. The Frostfire Shrine still matches at probe 129. Original layouts, native walks, upper budgets and a real removal/save/reopen/restore cycle passed. The historical v5 witness remains air.",
-  "blocker": "This v6 profile qualifies physical ground and both authored atlas selections. The two new formations are currently projected only by the audit. Regular New World remains v2.",
-  "remaining": "Mount the verified two formations in the next immutable profile and qualify installed offline Mine/reopen. Complete later Frostbound catalogs, regional integration and all inherited CIV, UNI, device and release gates.",
-  "next": "Mount both verified v3 formations under an independent signed World Ascension v7 profile. Use the original six-family tile selection for the two added families and the original v5 layer for historical four-family formations. Share the existing 32-tile cache, preserve v6 ground and cave protections, and certify native traversal, edits and upper-owner limits. Carry the exact v6 drift proof forward for one combined installed offline browser check.",
+  "done": "Mounted the original Sleeping Titan and Frostfire Shrine under signed v7 using the original six-family selection for their additional tiles and the exact earlier four-family layer. A single 32-tile cache bounds both. Native traversal matches each 19- and 13-position route in both directions, one mined voxel per formation reopens and the extracted edit clears on restoring the natural voxel. Both unchanged v6 saves and four earlier v5 landmark samples verified. The Titan retains three occupied upper owners in a 25-owner window.",
+  "blocker": "Native layout and movement evidence qualify the signed candidate profile. Physical device acceptance and production approval still apply.",
+  "remaining": "Complete the in-flight focused installed Chromium offline check. Later Frostbound catalogs, original shrine effect and broader inherited release gates remain open. Regular New World remains v2.",
+  "next": "Finish the focused installed tests/world-ascension-sands-offline-browser.mjs --frost-atlas check for the Sleeping Titan and restored snowdrift. Use actual Mine, save and cold offline replay. An earlier setup attempt used default seed 179 for historical v6, which initial admission correctly refused. The current rerun uses non-default historical v6 seed 2026. Then extend the CIV village with a pinned service building and connect its original entrances to the paved road.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostbound-landmarks.mjs FROSTBOUND_CHECKOUT --catalog-v3-ground using 9546093f7681f1dafc960318e369d0b9af0b43e2.",
-    "node --test tests/world-ascension-runtime.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 20. node scripts/ci/build-stage-cache-manifest.mjs --check verified 450 assets for 20261203-frostbound-ground-rc1. git diff --check passed."
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs FROSTBOUND_CHECKOUT --catalog-v3-mounted using 9546093f7681f1dafc960318e369d0b9af0b43e2.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check verified 452 assets for 20261203-frostbound-atlas-rc1. git diff --check passed."
   ],
   "files": [
-    "src/world-ascension/frostbound-ground-details.mjs, src/frostbound/mirrorfrost-weight.mjs and src/manual-biomes/profile-world.mjs",
-    "tools/world-ascension/audit-frostbound-landmarks.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-ground-v6-audit.json"
+    "src/world-ascension/frostbound-landmarks.mjs, src/frostbound/sleeping-titan.mjs, src/frostbound/frostfire-shrine.mjs and src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/audit-frostbound-landmarks.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-atlas-v7-audit.json"
   ],
   "recovery": [
-    "Exact v5 comparison remains at sequence 56. The closed road and attack milestones are published in sequences 55 and 53.",
-    "Confirm exact remote status through docs/CROSS_CODEX_CONTINUITY.md. Personal may claim after a normal Business release, or recover only with explicit creator authorization against the exact published head."
+    "V6 ground restoration and the protected original seed-42 snowdrift are published at sequence 57. Earlier road and combat work is published at sequences 55 and 53.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md and use a normal release to personal when Business work ends. Unexpected recovery requires exact creator authorization of the latest remote head."
   ]
 }
