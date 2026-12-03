@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ad73ab0b9bd49580c567690819d75a862478b991",
+  "head": "c81230b0ed51e8744880aff7bef468dcdf9e4809",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV durable witness finalization after canonical UNI receipt replay.",
+  "phase": "Alpha development continuity. CIV pending-placement startup discovery and guarded native recovery.",
   "session": "alpha-20261203-personal-wilds-01",
   "operator": "personal",
-  "done": "The owner now releases the pending placement slot only after verified native readback and exact canonical UNI receipt recovery. The scope, digest, claim, request, expected revision and committed outcome must match. A changed witness, an uncommitted or mismatched receipt, and authority revoked while awaiting readback all preserve the witness. Exact finalization clears only the witness and leaves the terrain and construction bytes intact.",
-  "blocker": "The current qualified path is a disposable host. It can resume from an exact site identity supplied by the caller. Actual game startup and same-game browser lock coverage are still open.",
-  "remaining": "Add startup discovery and recovery of a pending placement, qualify the genuine browser storage owners, then integrate live world ownership and approved catalog admission. Continue the remaining regional, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone gates.",
-  "next": "Add startup discovery of the pending stage from its physical save namespace and seed, using only the active generator. Reconcile a recoverable journal and exact committed receipt without a caller supplying the village ID. Refuse foreign, damaged and prior-only witnesses before mounting a writable game session.",
+  "done": "Added a startup entry point that discovers the pending placement inside the physical seed and namespace lock. It resolves the exact staged world through native writers and permits startup only after matching committed UNI receipt readback. It refuses foreign profiles, damaged records, prior-only stages and missing receipts. The qualified startup callback retained the same lock and a later same-slot writer was refused until startup released it.",
+  "blocker": "The five CIV milestones use focused isolated owner fixtures. Actual main-game integration, older writer exclusion and approved catalog entries remain open. The candidate has not been admitted to production.",
+  "remaining": "Qualify the exact startup path in actual browser storage and the canonical strict IndexedDB runtime. Integrate live writer retirement and approved Builder placement. Finish the remaining CIV, World Ascension, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone acceptance.",
+  "next": "Exercise withReconciledVillageWorld in the original browser save namespace with two cooperating tabs and a strict IndexedDB UNI owner. Use the same exact two-house witness and journal interruption. Prove that a closed tab leaves a recoverable witness, a second tab can reopen it, and startup remains fenced until exact receipt readback. Then wire the authenticated bootstrap into the development game host and qualify Builder admission.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-cohort.mjs <pinned-builder> --finalize <pinned-uni> passed with exact placement, the original UNI transition and receipt replay, four finalization refusal cases, and verified physical save preservation.",
-    "Matches the prior exact native witness SHA-256. The previous disk restart and fault tests were reused under rule #501. Syntax and git diff --check passed. Rules #492, #498 and #509 retained."
+    "node tools/civilization/audit-village-cohort.mjs <pinned-builder> --startup <pinned-uni> passed the native journal, damaged and foreign scope, prior-only and absent receipt refusal, exact receipt replay and same-lock startup.",
+    "The exact witness SHA-256 matches the disk restart, earlier journal and native placement evidence. Syntax and git diff --check passed. Rules #492, #498, #501 and #509 retained."
   ],
   "files": [
     "src/civilization/placement-owner.mjs",
     "src/civilization/placement-stage.mjs",
     "tools/civilization/audit-village-cohort.mjs",
-    "tools/civilization/village-gi2-receipt.mjs",
     "tools/civilization/village-plot-replay.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/civilization/VILLAGE_COHORT_FINALIZATION_EVIDENCE.json"
+    "docs/civilization/VILLAGE_COHORT_STARTUP_EVIDENCE.json"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status against GitHub before writing. Personal session alpha-20261203-personal-wilds-01 published this development milestone.",
-    "Reproduce with clean Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Keep the original production release and creator approval requirements."
+    "Run node tools/devkit/continuity.mjs status. When the owner record names Business as the next operator, claim using the exact released remote head and a new session ID. Follow docs/CROSS_CODEX_CONTINUITY.md.",
+    "Use clean exact Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. This checkpoint and the prior four checkpoints include all implementation and evidence needed to resume. Production remains subject to documented creator approval."
   ]
 }
