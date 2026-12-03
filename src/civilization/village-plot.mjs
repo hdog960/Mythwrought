@@ -92,29 +92,35 @@ function orientedFootprint(contract, turns) {
 // Return a witnessed plot and its short natural approach for development only.
 // The caller supplies the pinned Builder planner and an inspected fixture contract.
 export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, {
-  isReserved, radius = site.radius, tradeApproach = false,
+  isReserved, radius = site.radius, tradeApproach = false, centers = [site.center], acceptPlacement = () => true,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   if (!Number.isSafeInteger(radius) || radius < searchStride || radius > 48 || radius % searchStride !== 0)
     return result;
   if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome)) return result;
+  if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
+      !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach);
   const offsets = [];
   for (let dz = -radius; dz <= radius; dz += searchStride) {
     for (let dx = -radius; dx <= radius; dx += searchStride) offsets.push([dx, dz]);
   }
   offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
-  const [centerX, , centerZ] = site.center;
-  for (const [dx, dz] of offsets) for (const turns of contract.orientations) {
+  const tried = new Set();
+  for (const [centerX, , centerZ] of centers) for (const [dx, dz] of offsets) for (const turns of contract.orientations) {
     const [w, d] = orientedFootprint(contract, turns);
     const x = centerX + dx - Math.floor(w / 2), z = centerZ + dz - Math.floor(d / 2);
+    const key = [x, z, turns].join(',');
+    if (tried.has(key)) continue;
+    tried.add(key);
     const plot = tryPlot(x, z, turns);
     result.attempts++;
-    if (plot.ok) {
+    if (plot.ok && acceptPlacement(plot.candidate) === true) {
       result.candidate = plot.candidate;
       return result;
     }
-    result.refusals[plot.reason] = (result.refusals[plot.reason] ?? 0) + 1;
+    const reason = plot.ok ? 'unconnected-plot' : plot.reason;
+    result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
   }
   return result;
 }
