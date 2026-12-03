@@ -9,6 +9,7 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildMediumDwellingOverlays } from '../../src/building-pool/unified/medium-dwellings.mjs';
 import { buildSmallDwellingOverlays } from '../../src/building-pool/unified/small-dwellings.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
@@ -23,6 +24,12 @@ const courtyardRecords = [...courtRecords, 'authored-alderlamps.json', 'authored
   'authored-ivorybirch.json', 'authored-slatehook.json', 'authored-willowspan.json'];
 const innRecords = [...courtyardRecords, 'authored-hawthorn.json', 'authored-quarrystone.json', 'authored-meltglass.json',
   'authored-spinnerbrook.json', 'authored-saffroncup.json', 'authored-clovercask.json'];
+const guesthouseRecords = [...innRecords, 'authored-elmguard.json', 'authored-ridgekettle.json',
+  'authored-cloudhollow.json', 'authored-snowhaven.json', 'authored-ochrebowl.json',
+  'authored-duneflute.json', 'authored-hearthspruce.json'];
+const smallDwellingRecords = [...guesthouseRecords, 'authored-micasill.json', 'authored-saltbough.json',
+  'authored-greenbriar.json', 'authored-wrenfold.json', 'authored-ferncourt.json',
+  'authored-larkhollow.json', 'authored-shalefinch.json', 'authored-flintwater.json', 'authored-reedwarm.json'];
 const batches = {
   'housing-hospitality-originals': {
     recordFiles: earlierRecords, sourceCount: 355,
@@ -55,13 +62,18 @@ const batches = {
     scope: 'Each original compared with 377 versioned Roadmap 1A sources and the other six hospitality designs in its batch.',
   },
   'small-dwellings': {
-    recordFiles: [...innRecords, 'authored-elmguard.json', 'authored-ridgekettle.json', 'authored-cloudhollow.json',
-      'authored-snowhaven.json', 'authored-ochrebowl.json', 'authored-duneflute.json', 'authored-hearthspruce.json'],
+    recordFiles: guesthouseRecords,
     sourceCount: 384, candidates: () => buildSmallDwellingOverlays().map(overlay => overlay.original),
     scope: 'Each house compared with 384 versioned Roadmap 1A sources and eight other houses in the batch.',
   },
+  'medium-dwellings': {
+    recordFiles: smallDwellingRecords,
+    sourceCount: 393, candidates: () => buildMediumDwellingOverlays().map(overlay => overlay.original),
+    scope: 'Each house compared with 393 versioned Roadmap 1A sources and eight other houses in the batch.',
+  },
 };
-const batch = process.argv.includes('--small-dwellings') ? 'small-dwellings'
+const batch = process.argv.includes('--medium-dwellings') ? 'medium-dwellings'
+  : process.argv.includes('--small-dwellings') ? 'small-dwellings'
   : process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'
   : process.argv.includes('--inns-and-taverns') ? 'inns-and-taverns'
   : process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'

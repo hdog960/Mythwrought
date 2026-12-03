@@ -310,6 +310,21 @@ test('workshops, markets and small temples bind their generated-site versions an
   assert.ok(smallTemples.filter(row => row.disposition !== 'reserved').every(row => row.sourceVersion));
 });
 
+test('nine medium houses retain rooms, doors and generated-site placement versions', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const { rows: fixtures } = await readJson('qualification/medium-dwellings-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 9);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(blueprint.size, 'medium');
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(blueprint.rooms.length, fixture.rooms);
+    assert.equal(blueprint.portals.length, fixture.replay.preservedDoorPairs);
+    assert.ok(placements.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('the market square roster binds the historical Ironpass version and all five original markets', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const recovery = await readJson('recovered-ironpass-market.json');

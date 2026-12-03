@@ -8,6 +8,7 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildMediumDwellingOverlays } from '../../src/building-pool/unified/medium-dwellings.mjs';
 import { buildSmallDwellingOverlays } from '../../src/building-pool/unified/small-dwellings.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
@@ -66,6 +67,17 @@ const dwellingSites = {
   'r1:house:mountain:small:017': { origin: [-545, 17, 128], turns: 0 },
   'r1:house:snow:small:015': { origin: [-74, 10, 514], turns: 0 },
 };
+const mediumDwellingSites = {
+  'r1:house:desert:medium:010': { origin: [731, 11, 7], turns: 0 },
+  'r1:house:desert:medium:011': { origin: [349, 12, -27], turns: 2 },
+  'r1:house:enchanted-forest:medium:012': { origin: [72, 10, -395], turns: 1 },
+  'r1:house:enchanted-forest:medium:013': { origin: [-40, 10, -395], turns: 3 },
+  'r1:house:mountain:medium:010': { origin: [-553, 17, 120], turns: 2 },
+  'r1:house:mountain:medium:011': { origin: [-545, 17, 128], turns: 3 },
+  'r1:house:snow:medium:012': { origin: [-74, 10, 506], turns: 3 },
+  'r1:house:snow:medium:013': { origin: [-50, 9, 482], turns: 3 },
+  'r1:house:temperate:medium:011': { origin: [87, 10, 124], turns: 3 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
@@ -101,8 +113,13 @@ const batches = {
     scope: 'Source bearing and native save replay for nine variant small houses on generated terrain.',
     fixtures: () => naturalFixtures(buildSmallDwellingOverlays(), dwellingSites),
   },
+  'medium-dwellings': {
+    scope: 'Source bearing and native save replay for nine variant medium houses on generated terrain.',
+    fixtures: () => naturalFixtures(buildMediumDwellingOverlays(), mediumDwellingSites),
+  },
 };
-const batch = process.argv.includes('--small-dwellings') ? 'small-dwellings'
+const batch = process.argv.includes('--medium-dwellings') ? 'medium-dwellings'
+  : process.argv.includes('--small-dwellings') ? 'small-dwellings'
   : process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'
   : process.argv.includes('--inns-and-taverns') ? 'inns-and-taverns'
   : process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
