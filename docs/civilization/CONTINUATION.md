@@ -26,7 +26,7 @@ The authoritative directives are preserved as received. [Unified Alpha roadmap](
 | --- | --- |
 | Preserved geometry | 3,030/3,030 canonical IDs with exact effective versions. 42,095,286 occupied cells in the inherited catalog. |
 | Production-qualified versions | 0/3,030. The real catalog refuses city admission and production placement for all three inspected wall versions. |
-| Natural surface siting | 126 read-only candidates across three signed seeds, all five biomes and 13 of 15 biome/classification pairs. The shortlist contains 95 village, 25 town and 6 city sites. |
+| Natural surface siting | 128 read-only candidates across three signed seeds, all five biomes and 14 of 15 biome/classification pairs. The shortlist contains 96 village, 26 town and 6 city sites. Mountain cities remain unrepresented in this sample. |
 | Qualified generated settlements | 0 village, 0 town, 0 city. Witness targets remain 50 of each, at least ten per biome/classification pair, across at least ten seeds. |
 | Citizens and economy | Canonical UNI actor, commerce, inventory, quest and shrine integration pending. No new competing simulation or writer was introduced. |
 | Persistence | Existing schema-1 and source identities are preserved. CIV placement, actor, service and destruction replay are pending. |

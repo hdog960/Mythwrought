@@ -1,6 +1,7 @@
 import { WORLD_MAX_Y } from '../depth.mjs';
 import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
+import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 
@@ -11,6 +12,8 @@ const siteLimits = {
   town: { radius: 30, relief: 7 },
   city: { radius: 48, relief: 8 }
 };
+const bearingMaterial = id => id !== BLOCK.AIR &&
+  (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
 
 function siteRoll(seed, x, z, salt) {
   let n = (seed ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b) ^ salt) >>> 0;
@@ -30,8 +33,7 @@ function readBearingColumn(world, base, x, z) {
     if (id === BLOCK.AIR) continue;
     if (id === 76 && world.getPack2State?.(x, y, z)?.source)
       return { water: true };
-    if (!isCandidateGeologyMaterial(id) || !isCandidateGeologyMaterial(world.get(x, y - 1, z)) ||
-        world.get(x, y - 1, z) === BLOCK.AIR) return null;
+    if (!bearingMaterial(id) || !bearingMaterial(world.get(x, y - 1, z))) return null;
     for (let py = y - 2; py <= y + 2; py++) {
       if (base.edits.has(worldKey(x, py, z)) || base.naturalUnderworldCutAt(x, py, z) ||
           base.environmentCaves.get(x, py, z) !== undefined) return null;
