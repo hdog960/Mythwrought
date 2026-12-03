@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4617396a05174abff70ea38b5172958c9f0e8fab",
+  "head": "c43bffd17ecc0cd32b69de9bf925ed679bab86dd",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Forgotten Sands Dry Basin mounts under World Ascension v3. Regular New World remains v2 in development.",
+  "phase": "Alpha development continuity. Forgotten Sands Dry Basin installed v3 offline fixture passes.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Mounted the pinned Dry Basin kernel using the original 128-block tile roll and candidate ordering, up to 512 probes per tile and at most 32 retained tile outcomes. The new v3 profile reproduced the signed original cut hashes for seeds -743 and 10301, kept every floor block, and ran both native routes in both directions. Both basin refills survived schema-1 reopen and then cleared as canonical AIR again. The same cells remained unchanged in v2. A Linux Node spot measurement at the centers recorded 89 ms and 117 ms for the first cold tile read and 2 ms for 1,000 warm reads on each. The v3 development package verifies 418 source assets, with v2 still the normal fresh choice.",
-  "blocker": "The mounted v3 profile has targeted native qualification. Installed v3, target-device timing and ordinary v3 creation remain open. Aetherwilds needs the complete approved material reservation and canonical gameplay path. CIV needs actual coordinated multi-owner placement and qualified settlements.",
-  "remaining": "Qualify installed v3 through the existing UI, basin editing and offline replay. Verify cold terrain and distant loading before changing regular New World to v3. Finish Sands discoveries, other World Ascension mounts, all remaining UNI, CIV, Aetherwilds and Veilreach gates and physical iPhone/creator acceptance.",
-  "next": "Run a focused installed Chromium v3 basin fixture using a signed pinned tile and original Place and Mine controls. Verify offline adoption of the current shell and reopening of an existing v2 save at exact bytes. Continue CIV and UNI scopes independently and keep v2 as the normal choice until a v3 candidate earns that gate.",
+  "done": "Qualified the signed seed -743 Dry Basin under its preselected v3 profile in Linux Chromium 156 with SwiftShader. Every one of 416 public cache entries matches its manifest SHA-256 digest. Stock touch Place refilled [619,6,-108] and stock Mine removed the refill through separate offline reloads. The v3 edit list returned to empty. The basin view settled at 25 resident owners, 0 upper owners and 0 upper GPU bytes. Seed 2026 v2 reopened offline at exact save and profile bytes with its upper edit intact. Ordinary New World is still v2 in this candidate.",
+  "blocker": "Distant basin startup measured 8,884 ms in one Linux software-rendered browser sample. Controlled cold chunk comparison and physical iPhone remain open. CIV still needs coordinated placement across its native owners, and Aetherwilds needs approved complete material reservations and the canonical gateway host.",
+  "remaining": "Compare cold v2 and v3 chunk generation in and away from the signed tile before changing ordinary creation. Continue authenticated CIV multi-owner placement and the UNI owner integrations while preserving prior evidence. Finish outstanding World Ascension regional, Aetherwilds, Veilreach and Floating Fix gates and creator publication approval.",
+  "next": "Compare native v2/v3 cold and adjacent chunk costs under the signed Dry Basin fixture. In CIV, verify the exact staged-journal case can be recovered by the original base save owner without touching any other owner bytes, and refuse unknown intervening player changes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/world-ascension-runtime.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 27/27. The new test verifies exact signed cuts, preserved floors, both route directions and v2/v3 schema-1 identity.",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check verified 418 source assets and shell 20261203-world-ascension-sands-rc1. Measured Linux Node v24.22.3 with a fresh v3 FourRegionWorld, timing first get(619,10,-108) for seed -743 or get(454,10,-149) for seed 10301 after construction and then 1,000 identical reads.",
-    "Standing rules #492, #498, #501 and #509 apply. The previous v2 Chromium source is kept as exact scope evidence. No v3 browser or device gate is credited here."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs passed under Chromium 156.0.8078.79. All offline reloads came from the service worker. No page exceptions. The v2 raw bytes digest was 24e2ac4993b0a39737ca83a47878b17a9150f26a199bc1306df708f1af0b0874.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check verified 418 staged source assets at revision 20261203-v13. git diff --check passed. The installed result is scoped to v3 shell 20261203-world-ascension-sands-rc1 and this signed basin."
   ],
   "files": [
-    "src/world-ascension/dry-basin.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "src/environment-ground.mjs",
-    "tests/world-ascension-runtime.test.mjs",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/forgotten-sands-offline-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status to verify the exact latest HEAD and active session alpha-20261203-business-civ-plot-01. Release normally to personal for a planned transfer, or use creator-authorized exact-head recovery if usage interrupted the session.",
-    "Use the exact source 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54, verify native v2/v3 evidence, and preserve historical profile identities. Restore known world owners through their existing save paths.",
-    "Use docs/civilization/CONTINUATION.md to recover the ready Chromium v2, Aetherwilds symbol census and CIV save recovery evidence."
+    "Use node tools/devkit/continuity.mjs status to verify the exact remote HEAD. Business session alpha-20261203-business-civ-plot-01 remains active. Use normal release to Personal or creator-authorized exact-head recovery after verified writer cessation.",
+    "Follow docs/civilization/CONTINUATION.md for the signed source site, v2 and v3 identities, unchanged original physical iPhone gate, and CIV owner cases. Keep all historical save identity proofs scoped to their exact profile/version."
   ]
 }
