@@ -78,13 +78,20 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const opened = openM2World(saves, planM2WorldChoice(String(slot)));
       if (opened.source === 'new' || opened.base.generationProfile?.generator !== generator)
         return { ok: false, state: 'fixture-profile' };
-      const canonical = await readPrivateCreatureRoster({ indexedDB: databaseFactory, scope: civFixtureReceiptScope(slot, generator),
-        seed: slot, isCurrent: saves.isCurrent });
-      return canonical.ok ? run(result, saves, canonical.roster) : canonical;
+      const scope = civFixtureReceiptScope(slot, generator);
+      const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
+      const canonical = await readRoster();
+      if (!canonical.ok) return canonical;
+      const connectStarter = canonical.starterBirth ? async (world, canAttack) => {
+        const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
+        return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
+          starterBirth: canonical.starterBirth, canAttack, attackPending: canonical.attackPending });
+      } : null;
+      return run(result, saves, { readRoster, roster: canonical.roster, connectStarter });
     });
   }
 
-  return openSlot(seed, (result, saves, canonicalRoster) => {
+  return openSlot(seed, (result, saves, canonical) => {
     let switching = false;
     async function switchSavedWorld(next, navigate) {
       if (switching || !saves.isCurrent()) return { ok: false, state: 'busy' };
@@ -98,7 +105,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         switching = false;
       }
     }
-    return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory,
-      switchSavedWorld, canonicalRoster });
+    return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
+      canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster });
   });
 }

@@ -10,7 +10,8 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
-const natural = process.argv.includes('--natural-starter');
+const attack = process.argv.includes('--starter-attack');
+const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
 assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = mountainV8Storage(localStorage);
@@ -185,6 +186,22 @@ try {
         const key = mobSaveKey(seed);
         return { primary: worldStorage.getItem(key), backup: worldStorage.getItem(key + '.backup'), ordinary: localStorage.getItem(key) };
       },
+      async combatState(id) {
+        const scope = civFixtureReceiptScope(seed, generator);
+        const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
+        const owner = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+          readContext: () => ({ ...scope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState, plan: () => null });
+        try {
+          const snapshot = await owner.snapshot();
+          if (!snapshot.ok) throw Error('Canonical combat state unavailable');
+          const { state, receipts } = JSON.parse(snapshot.raw);
+          const { settlement, roster, attackPending, inventory } = JSON.parse(state);
+          const { engine } = JSON.parse(JSON.parse(roster).payload);
+          return { revision: snapshot.revision, settlement, attackPending, inventory,
+            health: engine.entities.find(actor => actor.id === id).health, receipts: receipts.map(receipt => receipt.request.source) };
+        } finally { owner.close(); }
+      },
     };
   }, { scope, rows, identity, reference });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -233,10 +250,31 @@ try {
       return actor.actor;
     }
     const actor = await expectProjected(first);
+    let hit;
+    if (attack) {
+      await first.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
+      const aggregate = await setup.evaluate(id => window.fixture.combatState(id), adoption.id);
+      assert.equal(aggregate.health, 31);
+      await first.locator('#dig').tap();
+      const status = await first.waitForFunction(() => {
+        const text = document.querySelector('#status').textContent;
+        return /Hit Goblin|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
+      });
+      assert.equal(await status.jsonValue(), 'Hit Goblin · 23 health');
+      assert.equal(await first.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id), 23);
+      hit = await setup.evaluate(id => window.fixture.combatState(id), adoption.id);
+      assert.deepEqual(hit, { ...aggregate, revision: 5, attackPending: null, health: 23,
+        receipts: [...aggregate.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear'] });
+    }
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
     assert.deepEqual(await expectProjected(reopened), actor);
+    if (attack) {
+      await reopened.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
+      assert.equal(await reopened.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id), 23);
+      assert.deepEqual(await setup.evaluate(id => window.fixture.combatState(id), adoption.id), hit);
+    }
     assert.deepEqual(await rosterSidecars(), before);
     assert.ok((await state()).physicalRecovered);
     assert.deepEqual(errors, []);
@@ -244,6 +282,7 @@ try {
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
       nativeDrawOnColdReopen: true, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
       ...(natural ? { starterBirth: adoption.starterBirth, manualSpawnRefused: true, staleSourceRevoked: true } : {}),
+      ...(attack ? { nativeMineCommitted: true, coldHealth: 23, combat: hit } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {
 

@@ -558,13 +558,14 @@ function start(nonblockStage=null,developmentHost=null){
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
+  let committedMobRoster=developmentHost?.canonicalRoster;
   function resetLiveMobSession(){
     mobSession?.dispose();mobSession=null;mobEnvironment=null;
     mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
     try{
       mobSession=createLiveMobSession({
         world,seed:world.seed,storage:localStorage,
-        canonicalRoster:developmentHost?.canonicalRoster,
+        canonicalRoster:committedMobRoster,
         sourceRevision:createMobSourceRevision(world),
         worldKind:caveSession?'cave':'normal',
         spawnOnFirstVisit:combinedWorld(),
@@ -994,6 +995,35 @@ function start(nonblockStage=null,developmentHost=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
+  let starterCombat=null,starterCombatClosed=false;
+  const starterInputActive=()=>!starterCombatClosed&&!storageReadOnly&&!document.hidden&&!graphicsLost&&
+    help.hidden&&!exploration.isOpen()&&!g2Active()&&mobSession?.status().health>0;
+  if(mobSession&&developmentHost?.connectStarter){
+    window.addEventListener('pagehide',()=>{
+      starterCombatClosed=true;
+      void starterCombat?.close();
+    },{once:true});
+    void developmentHost.connectStarter(mobSession.query,starterInputActive).then(combat=>{
+      if(starterCombatClosed)return combat.close();
+      starterCombat=combat;
+      canvas.dataset.civCombat='ready';
+    }).catch(()=>{canvas.dataset.civCombat='unavailable';});
+  }
+  async function commitStarterHit(target,origin,direction){
+    if(!starterCombat){message('Creature attack is unavailable');return;}
+    try{
+      const result=await starterCombat.attack(origin,direction);
+      if(starterCombatClosed)return;
+      if(!result.ok){message('Creature attack is unavailable');return;}
+      const canonical=await developmentHost.readRoster();
+      if(starterCombatClosed)return;
+      if(!canonical.ok||!canonical.roster){message('Creature roster needs to reopen');return;}
+      committedMobRoster=canonical.roster;
+      resetLiveMobSession();
+      const {healthAfter}=JSON.parse(result.receipt.outcome);
+      message('Hit '+target.species.displayName+' · '+healthAfter+' health');
+    }catch{if(!starterCombatClosed)message('Creature roster needs to reopen');}
+  }
   function look(dx,dy,scale=.008){
     const precise=precisionHeld||keys.has('ShiftLeft')||keys.has('ShiftRight');
     const adjusted=clampLook(player.yaw,player.pitch,dx,dy,sensitivity,scale*(precise ? .4 : 1));
@@ -1367,7 +1397,12 @@ function start(nonblockStage=null,developmentHost=null){
       clearCreativeHistory();message('Summoned '+species.displayName+' · verified creature roster saved');return;
     }
     if(mode==='mine'&&mobRenderer&&!mobRuntimeError){
-      const hit=mobSession?.attack(eye(),facing());
+      const origin=eye(),direction=facing();
+      if(committedMobRoster!==undefined){
+        const target=mobSession?.aimedMob(origin,direction);
+        if(target){void commitStarterHit(target,origin,direction);return;}
+      }
+      const hit=mobSession?.attack(origin,direction);
       if(hit){mobSession.save();message('Hit '+hit.name+' · '+
         (hit.downed?'downed':Math.ceil(hit.health)+' health'));return;}
     }
@@ -4001,6 +4036,8 @@ function start(nonblockStage=null,developmentHost=null){
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       mobStatus(){return mobSession?.status()??null;},
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},
+      mobCommittedHealth(id){return committedMobRoster===undefined?null:
+        mobSession?.engine.checkpoint().entities.find(actor=>actor.id===id)?.health??null;},
       mobPersistedRoster(){return mobSession?.engine.checkpoint().entities.map(m=>({
         id:m.id,species:m.species,position:[...m.position],state:m.state,important:m.important
       }))??[];},

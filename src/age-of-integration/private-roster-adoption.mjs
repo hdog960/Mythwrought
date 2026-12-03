@@ -10,9 +10,10 @@ const fail = state => ({ ok: false, state });
 export function validPrivateCivilizationState(raw) {
   try {
     const state = JSON.parse(raw), keys = Object.keys(state);
-    return keys.every(key => key === 'settlement' || key === 'roster') &&
+    return keys.every(key => key === 'settlement' || key === 'roster' || key === 'attackPending') &&
       typeof state.settlement === 'string' && /^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(state.settlement) &&
-      (state.roster === undefined || state.roster === null || typeof state.roster === 'string');
+      (state.roster === undefined || state.roster === null || typeof state.roster === 'string') &&
+      (state.attackPending == null || (typeof state.attackPending === 'object' && !Array.isArray(state.attackPending)));
   } catch {
     return false;
   }
@@ -30,6 +31,27 @@ function verifyStarterInRoster(birth, payload) {
     ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
 }
 
+function rosterReceiptMatches(receipts, adoption, birth, original, checksum) {
+  let current = original;
+  for (const receipt of receipts.slice(adoption.revision)) {
+    switch (receipt.request.source) {
+      case 'mob:attack-reserve':
+      case 'mob:attack-clear':
+        if (!birth) return false;
+        break;
+      case 'mob:starter-nonlethal-hit': {
+        const outcome = JSON.parse(receipt.outcome);
+        if (!birth || outcome.kind !== 'starter-mob-hit' || outcome.mobId !== birth.id ||
+            outcome.rosterBefore !== current || JSON.parse(receipt.request.evidence).rosterChecksum !== current) return false;
+        current = outcome.rosterAfter;
+        break;
+      }
+      default: return false;
+    }
+  }
+  return current === checksum;
+}
+
 export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent }) {
   if (!isCurrent()) return fail('write-authority');
   const owner = await openGameplayTransactions({ indexedDB, scope,
@@ -42,17 +64,18 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     if (!isCurrent()) return fail('write-authority');
     if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
     const { state: raw, receipts } = JSON.parse(snapshot.raw);
-    const { roster } = JSON.parse(raw);
+    const { roster, attackPending } = JSON.parse(raw);
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
     if (roster == null && !adoption) return { ok: true };
     try {
       const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
       const payload = JSON.parse(source.payload);
-      if (adoption.request.source === adoptionSource && adoption.request.evidence === source.checksum &&
+      if (adoption.request.source === adoptionSource && adoption.request.evidence === outcome.checksum &&
           adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
-          outcome.checksum === source.checksum && outcome.seed === seed && payload.engine.seed === seed &&
-          (!Object.hasOwn(outcome, 'starterBirth') || verifyStarterInRoster(outcome.starterBirth, payload)))
-        return { ok: true, roster };
+          outcome.seed === seed && payload.engine.seed === seed &&
+          (!Object.hasOwn(outcome, 'starterBirth') || verifyStarterInRoster(outcome.starterBirth, payload)) &&
+          rosterReceiptMatches(receipts, adoption, outcome.starterBirth, outcome.checksum, source.checksum))
+        return { ok: true, roster, starterBirth: outcome.starterBirth, attackPending };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
   } finally {

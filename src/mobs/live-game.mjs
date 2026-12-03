@@ -230,11 +230,11 @@ export function createLiveMobSession({
     }));
     return [...creatures,...projectiles];
   }
-  function attack(eye,forward){
-    if(!canAct()||!player.alive)return null;
+  function aimedMob(eye,forward){
+    if(disposed||!player.alive)return null;
     let best=null,bestDistance=2.6;
     for(const mob of engine.all()){
-      if(!['active','idle'].includes(mob.state))continue;
+      if(!['active','idle'].includes(mob.state)||(projection&&!queryResident(mob.position)))continue;
       const center=[mob.position[0],mob.position[1]+mob.species.body.height*.58,mob.position[2]];
       const ray=center.map((x,i)=>x-eye[i]);
       const distance=Math.hypot(...ray);
@@ -243,6 +243,11 @@ export function createLiveMobSession({
       if(dot<.965||!query.lineOfSight(eye,center))continue;
       best=mob;bestDistance=distance;
     }
+    return best;
+  }
+  function attack(eye,forward){
+    if(!canAct())return null;
+    const best=aimedMob(eye,forward);
     if(!best)return null;
     const amount=best.species.classification==='hostile'?8:4;
     if(!engine.damage(best.id,amount))return null;
@@ -428,7 +433,7 @@ export function createLiveMobSession({
     engine.dispose();
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
-  const session={advance,drawEntities,attack,interact,spawnCreative,save,dispose,status,revive,
+  const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,
     toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
     get query(){return query;}, get engine(){return rosterView;}};
   if(trackBirth)nativeStarterReaders.set(session,id=>{
