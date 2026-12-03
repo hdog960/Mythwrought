@@ -24,7 +24,7 @@ function smoothUnit(value) {
   return t * t * (3 - 2 * t);
 }
 
-function whiteExpanseWeight(x, z, seed) {
+export function whiteExpanseWeight(x, z, seed) {
   const snow = v6BiomeAt(x, z, seed);
   if (snow?.name !== 'snow' || snow.weight < .8) return 0;
   const [tx, tz] = snow.center;
@@ -37,7 +37,7 @@ function whiteExpanseWeight(x, z, seed) {
   return shelf * clearing * smoothUnit((snow.weight - .8) * 6);
 }
 
-function glacierlandsWeight(x, z, seed) {
+export function glacierlandsWeight(x, z, seed) {
   const snow = v6BiomeAt(x, z, seed);
   if (snow?.name !== 'snow' || snow.weight < .82) return 0;
   const [tx, tz] = snow.center;
@@ -57,3 +57,19 @@ export function mirrorfrostWeight(x, z, seed) {
   const neighbor = Math.max(frostwoodWeight(x, z, seed), whiteExpanseWeight(x, z, seed), glacierlandsWeight(x, z, seed));
   return basin * basin * (3 - 2 * basin) * Math.max(0, 1 - 3 * neighbor);
 }
+
+const SILVERWOOD = { dx: 171, dz: 48, width: 111, depth: 112 };
+
+function outerShelfWeight(x, z, seed, { dx, dz, width, depth }) {
+  const snow = v6BiomeAt(x, z, seed);
+  if (snow?.name !== 'snow' || snow.weight < .82) return 0;
+  const [tx, tz] = snow.center;
+  const distance = Math.hypot((x - tx - dx) / width, (z - tz - dz) / depth);
+  const edge = Math.min(1, Math.max(0, (1 - distance) * 2.7));
+  if (!edge) return 0;
+  const priority = Math.max(frostwoodWeight(x, z, seed), whiteExpanseWeight(x, z, seed),
+    glacierlandsWeight(x, z, seed), mirrorfrostWeight(x, z, seed));
+  return edge * edge * (3 - 2 * edge) * Math.max(0, 1 - 3 * priority);
+}
+
+export const silverwoodWeight = (x, z, seed) => outerShelfWeight(x, z, seed, SILVERWOOD);

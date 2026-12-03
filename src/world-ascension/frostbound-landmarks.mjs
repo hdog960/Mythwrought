@@ -1,0 +1,106 @@
+import { glacierlandsWeight, silverwoodWeight, whiteExpanseWeight } from '../frostbound/mirrorfrost-weight.mjs';
+import { surveyGlacierBridge, surveyWhisperingStones, surveyFrozenWorldwyrm, surveyCrownOfWinter } from '../frostbound/landmark-formations.mjs';
+import { stepPlayer } from '../physics.mjs';
+import { BLOCK, collides, worldKey } from '../voxel.mjs';
+import { physicalRegionAt } from '../world-height.mjs';
+
+// The first four-family tile catalog from Frostbound 9546093f7.
+const tileSize = 128, margin = 16, width = tileSize - 2 * margin, area = width * width;
+const maxProbes = 4096, cacheLimit = 32, maxLandmarkY = 27;
+const axes = [{ axis: 'x' }, { axis: 'z' }];
+const turns = [0, 1, 2, 3].map(turn => ({ turn }));
+const catalog = [
+  { weight: glacierlandsWeight, survey: surveyGlacierBridge,
+    variants: [7, 9, 11, 5].flatMap(span => axes.map(({ axis }) => ({ axis, span }))) },
+  { weight: silverwoodWeight, survey: surveyWhisperingStones, variants: axes },
+  { weight: glacierlandsWeight, survey: surveyFrozenWorldwyrm, variants: axes },
+  { weight: whiteExpanseWeight, survey: surveyCrownOfWinter, variants: turns },
+];
+
+function tileHash(seed, x, z) {
+  let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
+  n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+  return (n ^ (n >>> 16)) >>> 0;
+}
+
+function walkable(world, formation) {
+  const xAxis = formation.axis === 'x';
+  function walk(route) {
+    const [x, feet, z] = route[0], end = route.at(-1), component = xAxis ? 0 : 2;
+    const direction = Math.sign(end[component] - route[0][component]);
+    const yaw = xAxis ? direction * Math.PI / 2 : direction === 1 ? 0 : Math.PI;
+    const player = { x: x + .5, z: z + .5, feet, yaw, vX: 0, vZ: 0, vY: 0, onGround: true, coyote: 0, jumpBuffer: 0 };
+    const along = () => xAxis ? player.x : player.z;
+    let frames = 0;
+    while ((end[component] + .5 - along()) * direction > .1 && frames < 300) {
+      const step = stepPlayer(world, player, { forward: 1 }, 1 / 60);
+      if (step.hitWall || collides(world, player.x, player.feet, player.z)) return false;
+      frames++;
+    }
+    for (let tick = 0; tick < 25; tick++) stepPlayer(world, player, {}, 1 / 60);
+    return frames > 0 && frames < 300 && player.onGround && Math.abs(player.feet - end[1]) < .16 &&
+      Math.abs(end[component] + .5 - along()) < .5;
+  }
+  return walk(formation.route) && walk(formation.route.toReversed());
+}
+
+export function createAscensionFrostboundLandmarks(world, readNatural) {
+  const { seed } = world;
+  const source = { seed, get: readNatural, edits: new Map(), _columnPlan: world._columnPlan.bind(world),
+    environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
+      ? BLOCK.AIR : world.environmentCaves.get(x, y, z) } };
+  const tiles = new Map();
+
+  function surveyTile(tx, tz) {
+    const offset = tileHash(seed, tx, tz);
+    if (offset % 4 !== 0) return null;
+    const { weight, survey, variants } = catalog[(offset >>> 20) % catalog.length];
+    for (let start = 0; start < maxProbes; start += variants.length) {
+      const slot = start / variants.length;
+      // All original variants at this slot share the same immutable weight.
+      const cell = (offset + slot * 191) % area;
+      const x = tx * tileSize + margin + cell % width;
+      const z = tz * tileSize + margin + Math.floor(cell / width);
+      if (weight(x, z, seed) < .72) continue;
+      for (let probe = start; probe < Math.min(start + variants.length, maxProbes); probe++) {
+        const variant = (probe + (offset >>> 8)) % variants.length;
+        const formation = survey(source, { x, z, ...variants[variant] });
+        if (!formation) continue;
+        const cells = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
+        const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? readNatural(x, y, z) };
+        if (!walkable(view, formation)) continue;
+        const upper = new Set();
+        for (const [x, y, z] of formation.cells) {
+          const owner = physicalRegionAt(x, y, z);
+          if (owner.kind === 'upper') upper.add(owner.key);
+        }
+        return { cells, upper };
+      }
+    }
+    return null;
+  }
+
+  function tileAt(x, z) {
+    const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
+    if (Math.max(Math.abs(tx), Math.abs(tz)) > 78000) return null;
+    const key = tx + ',' + tz;
+    if (!tiles.has(key)) {
+      if (tiles.size === cacheLimit) tiles.delete(tiles.keys().next().value);
+      tiles.set(key, surveyTile(tx, tz));
+    }
+    return tiles.get(key);
+  }
+
+  return Object.freeze({
+    get(x, y, z) {
+      if (y < 3 || y > maxLandmarkY || ![x, y, z].every(Number.isSafeInteger)) return undefined;
+      return tileAt(x, z)?.cells.get(worldKey(x, y, z));
+    },
+    occupied(key) {
+      const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
+      if (!match) return false;
+      const x = Number(match[1]) * 16, z = Number(match[2]) * 16;
+      return [x, z].every(Number.isSafeInteger) && tileAt(x, z)?.upper.has(key) === true;
+    },
+  });
+}
