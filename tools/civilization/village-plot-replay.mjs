@@ -5,9 +5,13 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
+import { BIOME_PROFILE_SUFFIX } from '../../src/manual-biomes/profile-storage.mjs';
+import { pack2StorageKey } from '../../src/pack2-world.mjs';
 import { createPack5LiveAdapter } from '../../src/pack5-integration/live-adapter.mjs';
 import { pack5SidecarKey } from '../../src/pack5-integration/sidecar-storage.mjs';
+import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX } from '../../src/persistence.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
+import { worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL };
@@ -85,8 +89,7 @@ function walkExterior(world, approach, [doorX, doorY, doorZ], crossingZ) {
   return { frames, stepUps, from: [x + .5, feet, crossingZ], to: [p.x, p.feet, p.z] };
 }
 
-/** Native terrain and sidecar replay in a disposable store. */
-export async function replayVillagePlot({ world, overlay, plan, approach, doorCrossing }) {
+async function stageVillagePlot({ world, overlay, plan }) {
   const { seed, generationProfile: { generator } } = world.base;
   const entries = new Map();
   const raw = {
@@ -110,7 +113,15 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
   const at = ([dx, dy, dz]) => [x + dz, y + dy, z + width - 1 - dx];
   const playerAt = ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx];
   const layers = mountConstruction(staged, storage);
+  const before = ownerBytes(storage, seed, layers.manual14.key);
   placeHouse(staged, layers, overlay, plan, at);
+  return { storage, staged, layers, at, playerAt, before };
+}
+
+/** Native terrain and sidecar replay in a disposable store. */
+export async function replayVillagePlot({ world, overlay, plan, approach, doorCrossing }) {
+  const { storage, staged, layers, at, playerAt } = await stageVillagePlot({ world, overlay, plan });
+  const { seed } = staged;
   const saved = saveM2World(storage, staged);
   assert.equal(saved.ok, true, saved.reason);
 
@@ -164,4 +175,87 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
     walkableCellsChecked: overlay.original.walkable.length,
     doorPairsChecked: overlay.doors.length, exteriorWalk: walking, snapshotSha256: sha256(snapshots),
   };
+}
+
+function ownerBytes(storage, seed, manual14) {
+  const base = worldSlotKey(seed);
+  const profile = base + BIOME_PROFILE_SUFFIX;
+  const pack2 = pack2StorageKey(seed);
+  const pack5 = pack5SidecarKey(seed);
+  const read = (...keys) => keys.map(key => storage.getItem(key));
+  return {
+    base: read(base, base + SAVE_JOURNAL_SUFFIX, base + SAVE_BACKUP_SUFFIX),
+    profile: read(profile, profile + '-journal'),
+    pack2: read(pack2, pack2 + '-journal', pack2 + '-backup'),
+    manual14: read(manual14, manual14 + ':previous-good'),
+    pack5: read(pack5, pack5 + '.journal', pack5 + '.backup'),
+  };
+}
+
+/** Separate native owner saves under an injected failure in disposable storage. */
+export async function auditVillageWriteFailures({ world, overlay, plan }) {
+  const results = [];
+  for (const stage of ['journal', 'primary']) {
+    const { storage, staged, layers, before } = await stageVillagePlot({ world, overlay, plan });
+    const { seed } = staged;
+    const failedKey = worldSlotKey(seed) + (stage === 'journal' ? SAVE_JOURNAL_SUFFIX : '');
+    let failures = 0;
+    const fault = {
+      getItem: storage.getItem,
+      setItem(key, value) {
+        if (key === failedKey) {
+          failures++;
+          throw new Error('Injected base ' + stage + ' write failure');
+        }
+        storage.setItem(key, value);
+      },
+    };
+    const saved = saveM2World(fault, staged);
+    assert.equal(failures, 1);
+    assert.equal(saved.ok, false);
+    assert.equal(saved.stage, 'base');
+    assert.equal(saved.partialCommit, true);
+    assert.match(saved.reason, /Injected base/);
+
+    const persisted = ownerBytes(storage, seed, layers.manual14.key);
+    assert.deepEqual(persisted.profile, before.profile);
+    assert.equal(persisted.base[0], before.base[0]);
+    assert.equal(persisted.pack2[0], JSON.stringify(staged.pack2Snapshot()));
+    assert.equal(persisted.manual14[0], JSON.stringify(layers.manual14.snapshot()));
+    assert.equal(persisted.pack5[0], JSON.stringify(layers.pack5.snapshot()));
+    const opened = openM2World(storage, planM2WorldChoice(String(seed)));
+    assert.deepEqual(opened.world.pack2Snapshot(), staged.pack2Snapshot());
+    let manual14Restored, pack5Restored;
+    if (stage === 'journal') {
+      assert.equal(opened.source, 'primary');
+      assert.equal(opened.recovered, false);
+      assert.equal(persisted.base[1], before.base[1]);
+      assert.deepEqual(opened.world.save(), world.save());
+      const manual14 = createManual14SavedBridge(opened.world, storage);
+      assert.match(manual14.blocked, /Missing certified structural mount/);
+      assert.throws(() => createPack5LiveAdapter(opened.world, { storage }), /Stored Pack 5 construction is damaged/);
+      manual14Restored = false;
+      pack5Restored = false;
+    } else {
+      assert.equal(opened.source, 'journal');
+      assert.equal(opened.recovered, true);
+      assert.equal(JSON.parse(persisted.base[1]).raw, JSON.stringify(staged.save()));
+      assert.deepEqual(opened.world.save(), staged.save());
+      const reloaded = mountConstruction(opened.world, storage);
+      assert.deepEqual(reloaded.manual14.snapshot(), layers.manual14.snapshot());
+      assert.deepEqual(reloaded.pack5.snapshot(), layers.pack5.snapshot());
+      manual14Restored = true;
+      pack5Restored = true;
+    }
+    assert.deepEqual(ownerBytes(storage, seed, layers.manual14.key), persisted);
+    const ownerEvidence = Object.fromEntries(Object.entries(persisted).map(([owner, values]) => [owner, {
+      before: sha256(before[owner]), after: sha256(values),
+    }]));
+    results.push({ failedBaseWrite: stage, partialCommit: saved.partialCommit, ownerEvidence,
+      reload: { baseSource: opened.source, baseEdits: opened.world.save().edits.length,
+        pack2Cells: opened.world.pack2Snapshot().cells.length, manual14Restored, pack5Restored,
+        recovered: opened.recovered },
+    });
+  }
+  return results;
 }

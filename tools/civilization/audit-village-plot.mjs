@@ -17,7 +17,7 @@ const canonicalId = 'r1:house:desert:small:015';
 const sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
 const [sourceRoot, mode, ...extraArgs] = process.argv.slice(2);
 assert.ok(sourceRoot, 'Pass the detached Builder source checkout');
-assert.ok(extraArgs.length === 0 && [undefined, '--replay', '--preflight'].includes(mode));
+assert.ok(extraArgs.length === 0 && [undefined, '--replay', '--preflight', '--save-failure'].includes(mode));
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), builderCommit);
 assert.equal(git('rev-parse', 'HEAD^{tree}'), builderTree);
@@ -83,12 +83,14 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
     assert.deepEqual(edited.save(), editedSave);
     protection = { playerBlock: at, originalPlotRefused: true, editPreserved: true };
-    if (mode === '--replay') {
+    if (mode === '--replay' || mode === '--save-failure') {
       const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
         await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
-      const { replayVillagePlot } = await import('./village-plot-replay.mjs');
-      qualification = await replayVillagePlot({ world, overlay: buildHearthsDoorSuccessor(blueprint),
-        plan, approach: approaches[0], doorCrossing: hearthsDoorCrossing });
+      const overlay = buildHearthsDoorSuccessor(blueprint);
+      const { auditVillageWriteFailures, replayVillagePlot } = await import('./village-plot-replay.mjs');
+      qualification = mode === '--replay'
+        ? await replayVillagePlot({ world, overlay, plan, approach: approaches[0], doorCrossing: hearthsDoorCrossing })
+        : await auditVillageWriteFailures({ world, overlay, plan });
     } else if (mode === '--preflight') {
       const { auditVillagePreflight } = await import('./village-plot-preflight.mjs');
       qualification = auditVillagePreflight({ world, edited, site, contract, planner: planBuildingPlacement,
@@ -101,7 +103,7 @@ const provenance = { builderCommit, builderTree, canonicalId, sourceVersion,
   fixture: { evidence, evidenceSha256, snapshotSha256 } };
 const report = mode ? {
   ...provenance, seed, generator: WORLD_ASCENSION_GENERATOR, site: witness?.site.id, origin: witness?.origin,
-  [mode.slice(2)]: qualification,
+  [mode === '--save-failure' ? 'writeFailures' : mode.slice(2)]: qualification,
 } : {
   ...provenance,
   seed, generator: WORLD_ASCENSION_GENERATOR, sitesTried, witness, protection,
