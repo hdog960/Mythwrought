@@ -87,15 +87,15 @@ const granitefold = {
   plan: 'A sheltered front hall opens on a stone hearth and crossed workshop routes under a long roof ridge.',
   detail: 'Three setbacks keep the long house clear of the ridge face. Lower roof aprons cover the north entry and rear bedchambers.',
   roof: 'terrace', skin: stone, roofAsset: timber,
-  exteriorNotches: [[0, 0, 7, 8], [21, 12, 26, 22], [0, 25, 10, 34]],
-  segments: [[8, 9, 25, 9], [15, 10, 15, 16], [2, 17, 20, 17], [11, 18, 11, 23],
+  exteriorNotches: [[0, 0, 7, 8], [19, 12, 26, 22], [0, 25, 10, 34]],
+  segments: [[8, 9, 25, 9], [15, 10, 15, 16], [2, 17, 18, 17], [11, 18, 11, 23],
     [2, 24, 25, 24], [16, 25, 16, 32]],
   entry: [13, 1, 'ridge-lobby'],
   doors: [
     door(13, 9, 'ridge-lobby', 'hearth'), door(21, 9, 'ridge-lobby', 'workshop'),
     door(15, 13, 'hearth', 'workshop'), door(7, 17, 'hearth', 'scullery'),
-    door(18, 17, 'workshop', 'stores'), door(11, 21, 'scullery', 'stores'),
-    door(14, 24, 'stores', 'west-bedroom'), door(19, 24, 'stores', 'east-bedroom'),
+    door(17, 17, 'workshop', 'stores'), door(11, 21, 'scullery', 'stores'),
+    door(14, 24, 'stores', 'west-bedroom'), door(17, 24, 'stores', 'east-bedroom'),
     door(16, 29, 'west-bedroom', 'east-bedroom'),
   ],
   rooms: [
@@ -105,10 +105,10 @@ const granitefold = {
     room('east-bedroom', 17, 25, 24, 32),
   ],
   windows: [[10, 1, 'north'], [17, 1, 'north'], [23, 1, 'north'], [8, 6, 'west'],
-    [1, 13, 'west'], [1, 21, 'west'], [20, 16, 'east'], [20, 21, 'east'], [11, 29, 'west'],
+    [1, 13, 'west'], [1, 21, 'west'], [18, 16, 'east'], [18, 21, 'east'], [11, 29, 'west'],
     [25, 28, 'east'], [13, 33, 'south'], [21, 33, 'south']],
   fixtures: [fixture(13, 4, 'ridge-lobby', bench), fixture(10, 13, 'hearth', lamp),
-    fixture(18, 12, 'workshop', table), fixture(5, 21, 'scullery', table),
+    fixture(17, 12, 'workshop', table), fixture(5, 21, 'scullery', table),
     fixture(16, 22, 'stores', crate), bed(12, 28, 'west-bedroom'), bed(22, 29, 'east-bedroom')],
   roofWings: [
     { rect: [0, 10, 20, 23], style: 'long-gable', raise: 2 },
@@ -116,8 +116,8 @@ const granitefold = {
     { rect: [6, 25, 26, 34], style: 'edge-rise', raise: 1 },
   ],
   posts: [10, 18, 23],
-  interiorPiers: [[11, 6], [17, 5], [22, 5], [6, 13], [12, 12], [18, 14],
-    [7, 19], [14, 20], [18, 21], [13, 27], [20, 27], [21, 31]],
+  interiorPiers: [[11, 6], [17, 5], [22, 5], [6, 13], [12, 12], [17, 15],
+    [7, 19], [14, 20], [17, 21], [13, 27], [20, 27], [21, 31]],
 };
 
 const rimesill = {
