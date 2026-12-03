@@ -9,9 +9,10 @@ const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] 
 const approachLength = 5;
 const searchStride = 4;
 
-function createPlotPlanner(world, site, contract, planBuildingPlacement) {
+function createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved = () => false) {
   const surfaces = new Map();
   function surfaceAt(x, z) {
+    if (isReserved(x, z)) return null;
     const key = x + ',' + z;
     if (!surfaces.has(key)) {
       const column = readSettlementBearingColumn(world, x, z);
@@ -24,6 +25,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement) {
 
   function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
     for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
+      if (isReserved(x, z)) return false;
       for (let y = y0; y < y1; y++) {
         if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
       }
@@ -60,6 +62,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement) {
     // the lowest no-cut elevation. Builder still checks every source contact.
     for (let pz = z - setback; pz < z + depth + setback; pz++) {
       for (let px = x - setback; px < x + width + setback; px++) {
+        if (isReserved(px, pz)) return { ok: false, reason: 'plot-reserved' };
         const surface = surfaceAt(px, pz);
         if (surface?.kind !== site.biome) return { ok: false, reason: 'plot-surface' };
         highest = Math.max(highest, surface.topY);
@@ -82,13 +85,17 @@ function orientedFootprint(contract, turns) {
 
 // Return a witnessed plot and its short natural approach for development only.
 // The caller supplies the pinned Builder planner and an inspected fixture contract.
-export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement) {
+export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, {
+  isReserved, radius = site.radius,
+} = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
+  if (!Number.isSafeInteger(radius) || radius < searchStride || radius > 48 || radius % searchStride !== 0)
+    return result;
   if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome)) return result;
-  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement);
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved);
   const offsets = [];
-  for (let dz = -site.radius; dz <= site.radius; dz += searchStride) {
-    for (let dx = -site.radius; dx <= site.radius; dx += searchStride) offsets.push([dx, dz]);
+  for (let dz = -radius; dz <= radius; dz += searchStride) {
+    for (let dx = -radius; dx <= radius; dx += searchStride) offsets.push([dx, dz]);
   }
   offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
   const [centerX, , centerZ] = site.center;
