@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "7b72bdfca9769c62a2e0457a8c109a3c72eb8dca",
+  "head": "34d68ccc02725d83d9f531238b233dd1cd0815c1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV5 / first native service building replay with the two houses and paved road",
+  "phase": "CIV5 / separately authenticated Redwash append in the closed game",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "Materialized pinned Redwash using the ordinary terrain, Pack 2, manual 1/4 and Pack 5 owners in a clone of the exact durable house fixture. The original trade navigation reached all 355 authored interior positions; both native approaches crossed the opened doors, and both toggles block and clear correctly. The 77-position connection still walked both ways. Highest of two upper meshes was 10800 bytes. All prior house and paved-road entries remained exact.",
-  "blocker": "The Redwash material and navigation replay uses the provisional native Builder contract. Production catalog admission, actual commerce and creator release approval remain pending.",
-  "remaining": "Bind Redwash to an authenticated service append in the scoped closed game while preserving the original placement and road receipts. Extend original village composition to its 6–8 target and integrate authorized services. Continue all other inherited Alpha and physical-device gates.",
-  "next": "Publish Redwash as a separately authenticated service append to the existing closed game. Reuse exact trade materialization, the scoped CIV placement and road owner, and the original strict UNI receipts. Keep the v1 settlement and v2 road evidence replayable. Prove the closed game opens the service only after its own receipt and the real player can reach an authored entry after reopening.",
+  "done": "The exact Redwash service image now applies through the original leased terrain, Pack 2, manual 1/4 and Pack 5 writers. A version-3 service witness blocks startup until its strict UNI receipt commits at revision 3. The original house and road receipts replay byte-exact at revisions 1 and 2. Chromium reopened the full site and crossed Redwash's first native doorway using the real forward control. The earlier native proof covers both doors, all 355 interior positions and the 77-position access route.",
+  "blocker": "The original Builder contracts remain provisional. Installed and Chromium evidence does not close physical iPhone or creator production approvals.",
+  "remaining": "Complete the six-to-eight-building village with additional exact protected sources, then integrate canonical services, catalog admission and all other inherited Alpha gates. The current settlement remains private.",
+  "next": "Extend the same village toward a six-building cohort. Use original catalog fixtures and alternative bounded plot centers along the existing road/trail where needed. Candidate source versions include Emberwell 215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33, Marrowdune b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84 and Sunshale d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0. Preserve the exact house/road/Redwash data, original foundation caps and native approaches. Obtain a genuine protected survey before applying further physical content.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --experimental-webstorage --localstorage-file=STORE tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT --replay, using adcdef7351e4c18a0129c50624cad4f7889e828b and the exact durable house witness 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
-    "Native physical result 12922 schema-1 edits, 113 Pack 2 cells, 54 manual 1/4 cells, six Pack 5 instances and snapshot SHA-256 d2a8b0a188c73e0129c3fbb91ea21ffa7e970e64c7e39100db275a4cee6f58c9. git diff --check passed."
+    "Generate --stage PATH with tools/civilization/audit-village-service.mjs and the original disposable --durable house store. Then run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --village-service=PATH.",
+    "The original authored Redwash version, service record SHA-256 f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706 and all prior receipt bytes verified. 16 focused cache/update tests passed; node scripts/ci/build-stage-cache-manifest.mjs --check verified 452 assets for 20261203-civ-service-rc1."
   ],
   "files": [
-    "tools/civilization/audit-village-service.mjs, tools/civilization/village-plot-replay.mjs and docs/civilization/VILLAGE_REDWASH_REPLAY_EVIDENCE.json"
+    "src/civilization/placement-stage.mjs, placement-owner.mjs and trade-materializer.mjs",
+    "tests/civ-closed-game-browser.mjs, tools/civilization/audit-village-service.mjs and docs/civilization/VILLAGE_REDWASH_CLOSED_GAME_EVIDENCE.json"
   ],
   "recovery": [
-    "Re-use the original 77-position route and source-revision proof from sequence 60 and the original closed paved road receipt from sequence 55. Do not independently recreate the Redwash geometry.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Use normal release to personal when ending Business. Unexpected recovery requires explicit creator authorization of the exact current remote head."
+    "Use sequence 61 for the physical Redwash replay and 59 for installed Frostbound v7. The service fixture contains the same older house/road owner rows and keeps the original receipts independently recoverable.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md. Normally release to personal when ending Business. If Business is unavailable, the creator must explicitly authorize recovery of the exact current remote head."
   ]
 }
