@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ed71c4eac4fdd9e4a2c8cea932604ad0c906b78e",
+  "head": "e7a06ddbe946cb2d155d2138226f77f1469b1aae",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV browser restart across real Web Locks and strict IndexedDB.",
-  "session": "alpha-20261203-personal-wilds-01",
-  "operator": "personal",
-  "done": "Qualified CIV startup across two Chromium tabs using the same native two-house witness. The second tab refused to mount while the first held the physical save lock. Closing the first tab preserved the interrupted base journal. The second recovered exact physical bytes, blocked startup until a strict IndexedDB UNI commit, then reopened the receipt through a new connection and started once. The witness cleared and the ordinary same-seed save survived.",
-  "blocker": "Browser evidence uses the exact receiving and UNI modules on a small isolated fixture. The legacy main-game writer still requires retirement or coordination and the provisional Builder houses still require approved catalog admission. Production is pending.",
-  "remaining": "Mount the authenticated bootstrap in the actual game host and coordinate all native writers. Complete Builder admission, CIV, the remaining World Ascension, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone gates. Obtain creator approval for production.",
-  "next": "Map startup, autosave, world switching and each live base, Pack 2, manual 1/4 and Pack 5 writer to one save-slot lease. Mount the authenticated CIV bootstrap in a closed development game route with the original UNI receipt owner. Qualify the route against imported or older tabs before admitting any official Builder version to the normal game.",
+  "phase": "Alpha development continuity. CIV retains its physical save-slot lease through a live game callback.",
+  "session": "alpha-20261203-business-civ-host-02",
+  "operator": "business",
+  "done": "Mapped startup, autosave, page hide, seed changes/imports and the original base, Pack 2, manual 1/4 and Pack 5 writers. The reconciled owner now supplies a live save port to the startup callback while it keeps the placement Web Lock. The four original native writers saved new changes through it. The browser refused another tab, a different selected seed, a foreign slot, the witness key and a retired port. The preceding two-house checkpoint still required the exact durable UNI receipt and matched all physical bytes before live edits.",
+  "blocker": "The main game has not yet entered this leased startup callback. A loopback development route needs its own storage namespace and the original UNI receipt owner so a legacy or imported tab cannot bypass exclusion. A live seed transfer and normal Builder admission remain separate gates.",
+  "remaining": "Mount and verify the closed real game host, coordinate world switching and imports, acquire actual catalog admission, and continue CIV, UNI, World Ascension, Aetherwilds, Veilreach and device gates without changing creator approval.",
+  "next": "Mount the reconciled CIV bootstrap in a loopback-only real game route using the isolated development storage namespace and original pinned UNI receipt backend. Verify blocked startup before the receipt, ordinary-save preservation and real game startup with writes leased. Keep the restricted route off normal New World until the outstanding gates are met.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=<durable-fixture-file> tests/civ-placement-startup-browser.mjs <pinned-uni> passed under Chromium 156. It used two actual browser tabs, Local Storage, Web Locks and strict IndexedDB.",
-    "Reused the exact durable witness and native startup evidence. The scope needs no duplicate broad browser or renderer suite. Syntax and git diff --check passed. Rules #492, #498, #501 and #509 preserved."
+    "Reproduced the durable Web Storage witness then ran tests/civ-placement-startup-browser.mjs against exact UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d in Chromium 156. Two tabs verified the native interruption, strict receipt reopen, and live writer lock. Used the same generated fixture for one focused retry after correcting the test's Pack 5 record accessor.",
+    "node --check src/civilization/placement-owner.mjs, node --check tests/civ-placement-startup-browser.mjs and git diff --check passed. No installed runtime source was changed."
   ],
   "files": [
+    "src/civilization/placement-owner.mjs",
     "tests/civ-placement-startup-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/civilization/VILLAGE_COHORT_BROWSER_EVIDENCE.json"
+    "docs/civilization/VILLAGE_COHORT_LIVE_LEASE_EVIDENCE.json"
   ],
   "recovery": [
-    "Business can take over on dev/business/mythwrought-alpha-civilization-20261203 once the status record designates it as the next operator. Run node tools/devkit/continuity.mjs status and claim the exact release head with a new Business session as documented in docs/CROSS_CODEX_CONTINUITY.md.",
-    "Clone exact Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Rebuild the disposable --durable Web Storage fixture before rerunning the focused Chromium reproduction if the previous file is unavailable.",
-    "Read docs/civilization/CONTINUATION.md for the six published CIV milestones and retained Wilds, other regional, UNI, Aetherwilds, Floating Fix and Veilreach evidence. Preserve the existing iPhone and creator release gates."
+    "Business claimed the published Personal release at c2780de6c6ef2fa51666cf3b6f1e42d660b908e8 under session alpha-20261203-business-civ-host-02. Verify current head and owner with node tools/devkit/continuity.mjs status before writing.",
+    "Follow the exact durable and Chromium reproduction in docs/civilization/CONTINUATION.md. The earlier local Wilds fixture was preserved before fast-forward; the incoming branch contains Personal's independently published installed and cold Wilds evidence."
   ]
 }
