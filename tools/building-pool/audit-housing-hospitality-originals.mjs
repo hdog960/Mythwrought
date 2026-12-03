@@ -8,6 +8,8 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildPearbarrowHouseOverlays } from '../../src/building-pool/unified/pearbarrow-house.mjs';
+import { buildWinterTemperateLargeHouseOverlays } from '../../src/building-pool/unified/winter-and-temperate-large-houses.mjs';
 import { buildTaluskeepHouseOverlays } from '../../src/building-pool/unified/taluskeep-house.mjs';
 import { buildHighlandWinterLargeHouseOverlays } from '../../src/building-pool/unified/highland-and-winter-large-houses.mjs';
 import { buildLargeDesertWoodlandHouseOverlays } from '../../src/building-pool/unified/desert-and-woodland-large-houses.mjs';
@@ -134,6 +136,16 @@ const largeHighlandWinterSites = {
   'r1:house:snow:large:015': { origin: [-66, 10, 490], turns: 3 },
   'r1:house:snow:large:016': { origin: [86, 10, 354], turns: 3, maxFoundationCells: 4132 },
 };
+const largeWinterTemperateSites = {
+  'r1:house:snow:large:017': { origin: [-66, 10, 490], turns: 3 },
+  'r1:house:snow:large:019': { origin: [-202, 9, 602], turns: 1 },
+  'r1:house:temperate:large:001': { origin: [-200, 10, -16], turns: 0, maxFoundationCells: 3173 },
+  'r1:house:temperate:large:013': { origin: [-73, 9, 76], turns: 1 },
+  'r1:house:temperate:large:014': { origin: [95, 9, 36], turns: 1, graded: true },
+  'r1:house:temperate:large:015': { origin: [95, 8, 36], turns: 1, graded: true },
+  'r1:house:temperate:large:018': { origin: [-200, 10, -16], turns: 0, maxFoundationCells: 3148 },
+  'r1:house:temperate:large:019': { origin: [95, 9, 36], turns: 1, graded: true },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
   overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
@@ -141,6 +153,11 @@ const buildFinalHighlandWinterHouseOverlays = () => {
   const [taluskeep] = buildTaluskeepHouseOverlays();
   return buildHighlandWinterLargeHouseOverlays().map(overlay =>
     overlay.original.id === taluskeep.original.id ? taluskeep : overlay);
+};
+const buildFinalWinterTemperateHouseOverlays = () => {
+  const [pearbarrow] = buildPearbarrowHouseOverlays();
+  return buildWinterTemperateLargeHouseOverlays().map(overlay =>
+    overlay.original.id === pearbarrow.original.id ? pearbarrow : overlay);
 };
 const batches = {
   'housing-hospitality-originals': {
@@ -198,8 +215,13 @@ const batches = {
     scope: 'Source support and native save replay for eight large woodland, mountain and snow houses on natural terrain.',
     fixtures: () => naturalFixtures(buildFinalHighlandWinterHouseOverlays(), largeHighlandWinterSites),
   },
+  'winter-and-temperate-large-houses': {
+    scope: 'Source structure and native save replay for eight large snow and temperate houses on five natural sites and three graded pads.',
+    fixtures: () => naturalFixtures(buildFinalWinterTemperateHouseOverlays(), largeWinterTemperateSites),
+  },
 };
-const batch = process.argv.includes('--large-highland-winter-houses') ? 'highland-and-winter-large-houses'
+const batch = process.argv.includes('--large-winter-temperate-houses') ? 'winter-and-temperate-large-houses'
+  : process.argv.includes('--large-highland-winter-houses') ? 'highland-and-winter-large-houses'
   : process.argv.includes('--large-desert-woodland-houses') ? 'desert-and-woodland-large-houses'
   : process.argv.includes('--temperate-medium-dwellings') ? 'temperate-medium-dwellings'
   : process.argv.includes('--mountain-snow-dwellings') ? 'mountain-and-snow-dwellings'

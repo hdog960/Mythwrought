@@ -409,6 +409,25 @@ test('large highland and winter houses bind eight natural terrain site versions'
   }
 });
 
+test('all 300 houses expose source geometry and the last eight site contracts', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const houses = catalog.query({ category: 'house' });
+  assert.equal(houses.length, 300);
+  assert.ok(houses.every(entry => entry.sourceVersion));
+  const { rows: fixtures } = await readJson('qualification/winter-and-temperate-large-houses-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 8);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(blueprint.portals.length, fixture.replay.preservedDoorPairs);
+    const placement = placements.find(row => row.canonicalId === fixture.canonicalId);
+    assert.equal(placement.sourceVersion, fixture.version);
+    assert.equal(placement.placement.maxFoundationCells, fixture.maxFoundationCells ?? 3000);
+    assert.deepEqual(placement.testedSite.grading ?? null, fixture.grading);
+  }
+});
+
 test('the market square roster binds the historical Ironpass version and all five original markets', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const recovery = await readJson('recovered-ironpass-market.json');

@@ -9,6 +9,8 @@ import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/reg
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
 import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
+import { buildPearbarrowHouseOverlays } from '../../src/building-pool/unified/pearbarrow-house.mjs';
+import { buildWinterTemperateLargeHouseOverlays } from '../../src/building-pool/unified/winter-and-temperate-large-houses.mjs';
 import { buildTaluskeepHouseOverlays } from '../../src/building-pool/unified/taluskeep-house.mjs';
 import { buildHighlandWinterLargeHouseOverlays } from '../../src/building-pool/unified/highland-and-winter-large-houses.mjs';
 import { buildLargeDesertWoodlandHouseOverlays } from '../../src/building-pool/unified/desert-and-woodland-large-houses.mjs';
@@ -54,6 +56,14 @@ const buildFinalHighlandWinterHouseOverlays = () => {
   const [taluskeep] = buildTaluskeepHouseOverlays();
   return buildHighlandWinterLargeHouseOverlays().map(overlay =>
     overlay.original.id === taluskeep.original.id ? taluskeep : overlay);
+};
+const largeHighlandWinterRecords = [...largeDesertWoodlandRecords, 'authored-briarwake.json', 'authored-flintledge.json',
+  'authored-taluskeep.json', 'authored-graniteweir.json', 'authored-craghewn.json', 'authored-hoarfir.json',
+  'authored-coldmoss.json', 'authored-glacierrill.json'];
+const buildFinalWinterTemperateHouseOverlays = () => {
+  const [pearbarrow] = buildPearbarrowHouseOverlays();
+  return buildWinterTemperateLargeHouseOverlays().map(overlay =>
+    overlay.original.id === pearbarrow.original.id ? pearbarrow : overlay);
 };
 const batches = {
   'housing-hospitality-originals': {
@@ -121,8 +131,14 @@ const batches = {
     candidates: () => buildFinalHighlandWinterHouseOverlays().map(overlay => overlay.original),
     scope: 'Each house compared with 434 versioned Roadmap 1A sources and seven other houses in the batch.',
   },
+  'winter-and-temperate-large-houses': {
+    recordFiles: largeHighlandWinterRecords, sourceCount: 442,
+    candidates: () => buildFinalWinterTemperateHouseOverlays().map(overlay => overlay.original),
+    scope: 'Each house compared with 442 versioned Roadmap 1A sources and seven other houses in the batch.',
+  },
 };
-const batch = process.argv.includes('--large-highland-winter-houses') ? 'highland-and-winter-large-houses'
+const batch = process.argv.includes('--large-winter-temperate-houses') ? 'winter-and-temperate-large-houses'
+  : process.argv.includes('--large-highland-winter-houses') ? 'highland-and-winter-large-houses'
   : process.argv.includes('--large-desert-woodland-houses') ? 'desert-and-woodland-large-houses'
   : process.argv.includes('--temperate-medium-dwellings') ? 'temperate-medium-dwellings'
   : process.argv.includes('--mountain-snow-dwellings') ? 'mountain-and-snow-dwellings'
