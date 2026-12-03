@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "08ab4e14670e447ab746a6ead01f0a2bd5ad90dd",
+  "head": "84e43eae62599032985204e418c420de2933296e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV physical witness and canonical UNI receipt boundary.",
+  "phase": "Alpha development continuity. CIV durable placement owner and restart recovery.",
   "session": "alpha-20261203-personal-wilds-01",
   "operator": "personal",
-  "done": "Reproduced the exact two-house Builder stage 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1. The original UNI GI2 transition refused the 343,305-byte witness. A 167-byte scoped digest reference committed at revision 1 in the controlled host after exact staged-byte verification. A changed witness and denied writer authority were refused. Recovery returned the same receipt without new state or physical writes.",
-  "blocker": "The compound stage proof runs in a disposable host. Its witness needs a durable physical placement owner and coordinated ownership over all participating active and historical writers. The existing admission and MOB locks each protect their own scope.",
-  "remaining": "Qualify CIV durable stage storage, live placement writer exclusion, source-approved settlements and original acceptance gates. Continue World Ascension ordinary integration, UNI actor ownership, Aetherwilds admission, Veilreach and Floating Fix physical iPhone review and creator publication.",
-  "next": "Prototype the world-scoped placement witness under the host’s existing storage namespace in an isolated fixture. Bind the native writer lease to real save keys, persist the witness before owner writes, and prove restart plus exact receipt replay without permitting a concurrent or retired writer.",
+  "done": "Implemented a storage-namespace and seed-scoped CIV placement owner. It persists and reads back the exact native witness before permitting physical writes. A fresh process reopened the same disposable Web Storage file and repaired the native base primary interruption. Both house versions, all owner bytes, the ordinary same-seed save and the exact UNI receipt survived. Quota failure, a cooperating rival writer and a retired handle were refused.",
+  "blocker": "Live host writers and the Builder catalog admission remain outside this fixture. The existing repair handles a verified base journal. Earlier known Pack 2 and base journal interruptions still retain a partial witness.",
+  "remaining": "Complete native owner recovery for additional known interruptions, integrate live placement ownership and Builder admission, and qualify settlements. Continue the original World Ascension, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone release gates.",
+  "next": "Extend the durable placement owner to reconcile the two already identified partial save states with canonical terrain and Pack 2 writers when all construction sidecars exactly match staging. Refuse unknown writes and keep original standalone repair semantics.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-cohort.mjs <pinned-builder-checkout> --gi2 <pinned-uni-checkout> passed with the exact native staged bytes, original GI2 size refusal, denied authority, exact receipt replay and unchanged physical state.",
-    "The reproduced witness digest matches VILLAGE_COHORT_STAGE_EVIDENCE.json. Its existing failure matrix was reused. Syntax and git diff --check passed. Rules #492, #498, #501 and #509 applied."
+    "node --experimental-webstorage --localstorage-file=<fresh-disposable-file> tools/civilization/audit-village-cohort.mjs <pinned-builder> --durable <pinned-uni> passed on Node 24. It used real Web Locks and reopened disk-backed storage in a new process.",
+    "The witness SHA-256 matches the existing two-house GI2 evidence. Reused the prior installed Wilds and native placement evidence per #501. Syntax and git diff --check passed. Creator rules #492, #498, #501 and #509 retained."
   ],
   "files": [
-    "tools/civilization/village-gi2-receipt.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/placement-save-repair.mjs",
     "tools/civilization/audit-village-cohort.mjs",
     "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/VILLAGE_COHORT_GI2_EVIDENCE.json",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "docs/civilization/VILLAGE_COHORT_DURABLE_EVIDENCE.json"
   ],
   "recovery": [
-    "Personal session alpha-20261203-personal-wilds-01 is active on the consolidated branch. Read the latest exact remote authority with node tools/devkit/continuity.mjs status before shared writes.",
-    "Wilds installed evidence checkpoint 5ea8079b09873b2434cc8fc4c39e74d99cc96ec6 and paired native mesh checkpoint b0ec07f7fe3fdc2a680863f96e4fe9ea98ccec38 apply to unchanged game source 6b2217ebc416c1636774c1939be17bc34c967228.",
-    "CIV pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Reproduce in clean detached source checkouts."
+    "Use node tools/devkit/continuity.mjs status to verify exact GitHub head and active operator before writes. Personal session alpha-20261203-personal-wilds-01 published this milestone.",
+    "Clean Builder source adcdef7351e4c18a0129c50624cad4f7889e828b and UNI source 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d reproduce this case."
   ]
 }
