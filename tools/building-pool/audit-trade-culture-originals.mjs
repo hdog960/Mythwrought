@@ -6,6 +6,7 @@ import { hearthsDoorBoxes } from '../../src/building-pool/builder-b-hearths/sess
 import { validateBlueprint } from '../../src/building-pool/roadmap-2b/schema.mjs';
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse } from '../../src/building-pool/unified/trade-culture-originals.mjs';
 import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
+import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
 import { traceTradeNavigation } from './trace-trade-navigation.mjs';
 
@@ -21,7 +22,7 @@ const centerBody = ([x, feet, z]) => [x - BODY_RADIUS, feet, z - BODY_RADIUS,
   x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-function audit(blueprint) {
+function audit(blueprint, courtyardLanterns) {
   validateBlueprint(blueprint);
   const shapes = new Map();
   const occupied = new Map();
@@ -145,7 +146,9 @@ function audit(blueprint) {
     const [x0, z0, x1, z1] = blueprint.openCourtyard;
     const isInCourt = ({ x, z }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
     assert.ok(!blueprint.voxels.some(cell => cell.kind === 'roof' && isInCourt(cell)));
-    assert.equal(blueprint.voxels.filter(cell => cell.material === 'pack4:035' && isInCourt(cell)).length, 5);
+    if (courtyardLanterns !== undefined) {
+      assert.equal(blueprint.voxels.filter(cell => cell.material === 'pack4:035' && isInCourt(cell)).length, courtyardLanterns);
+    }
   }
   return {
     canonicalId: blueprint.id, version: digest(blueprint), cells: occupied.size, rooms: blueprint.rooms.length,
@@ -156,13 +159,16 @@ function audit(blueprint) {
 }
 
 const temples = process.argv.includes('--temples');
-const rows = (temples ? [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()]
-  : [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()]).map(audit);
+const regional = process.argv.includes('--regional-venues');
+const rows = regional ? buildRegionalVenues().map(blueprint => audit(blueprint))
+  : temples ? [audit(buildSunshaleFiveLamps(), 5), audit(buildFrostbloomSanctuary())]
+  : [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()].map(blueprint => audit(blueprint));
 const report = {
   scope: 'Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.',
   rows,
 };
-const filename = temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';
+const filename = regional ? 'regional-trade-and-culture-physical'
+  : temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const contents = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));

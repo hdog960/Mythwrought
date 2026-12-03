@@ -17,6 +17,7 @@ const reports = [
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
   { file: 'trade-native-timber', contract: createTradeFixtureContract },
   { file: 'temple-native-timber', contract: createTradeFixtureContract },
+  { file: 'regional-trade-and-culture-native', contract: createTradeFixtureContract },
 ];
 const seen = new Set();
 const rows = [];

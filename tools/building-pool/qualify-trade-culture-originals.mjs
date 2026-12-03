@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { comparePackedWallVolumes, packWallVolume } from '../../src/building-pool/builder-3/session14-wall-volume.mjs';
 import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHouse } from '../../src/building-pool/unified/trade-culture-originals.mjs';
 import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
+import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -18,8 +19,11 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 const digest = blueprint => sha(JSON.stringify(blueprint));
 const pack = ({ id, voxels }) => packWallVolume({ id, modules: [{ cells: voxels.map(({ x, y, z }) => [x, y, z]) }] });
 const temples = process.argv.includes('--temples');
+const regional = process.argv.includes('--regional-venues');
 const tradeOriginals = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()];
-const originals = temples ? [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()] : tradeOriginals;
+const templeOriginals = [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()];
+const originals = regional ? buildRegionalVenues() : temples ? templeOriginals : tradeOriginals;
+const earlierOriginals = regional ? [...tradeOriginals, ...templeOriginals] : temples ? tradeOriginals : [];
 const work = originals.map(blueprint => ({ id: blueprint.id, blueprint, volume: pack(blueprint), comparisons: [] }));
 const limit = 0.85;
 
@@ -58,11 +62,11 @@ for (const group of jobs.values()) {
   }
 }
 for (const blueprint of originals) compare(blueprint, digest(blueprint));
-if (temples) for (const blueprint of tradeOriginals) compare(blueprint, digest(blueprint));
+for (const blueprint of earlierOriginals) compare(blueprint, digest(blueprint));
 
 const rows = work.map(({ id, blueprint, volume, comparisons }) => {
   comparisons.sort((a, b) => a.id.localeCompare(b.id));
-  assert.equal(comparisons.length, temples ? 337 : 335);
+  assert.equal(comparisons.length, sources.length + earlierOriginals.length + originals.length - 1);
   const violations = comparisons.filter(row => row.maxD4 >= limit);
   return {
     canonicalId: id, version: digest(blueprint), occupiedCells: volume.count, comparisonCount: comparisons.length,
@@ -70,12 +74,15 @@ const rows = work.map(({ id, blueprint, volume, comparisons }) => {
   };
 });
 const report = {
-  scope: temples
+  scope: regional
+    ? 'Strict translation-normalized occupied-volume D4 against 338 versioned Roadmap 2B producers and four other originals in the batch.'
+    : temples
     ? 'Strict translation-normalized occupied-volume D4 against 336 versioned Roadmap 2B producers and the other temple.'
     : 'Strict translation-normalized occupied-volume D4 across 333 versioned Roadmap 2B producers and this three-building batch.',
   limit, rows,
 };
-const filename = temples ? 'temple-sanctuary-history' : 'trade-culture-originals-history';
+const filename = regional ? 'regional-trade-and-culture-history'
+  : temples ? 'temple-sanctuary-history' : 'trade-culture-originals-history';
 const target = new URL(`qualification/${filename}.json`, docs);
 const contents = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(target, 'utf8'));

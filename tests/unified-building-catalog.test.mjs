@@ -206,6 +206,36 @@ test('regional services and civic trade replay pinned sources and their authenti
   assert.equal(await catalog.inspectBlueprint('r2:temple:desert:medium:05'), null);
 });
 
+test('new trade and culture venues bind the versions tested on natural terrain and in four rotations', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const contracts = await readJson('qualification/fixture-placement-candidates.json');
+  for (const name of ['mossknife', 'cairnfacet', 'hoarfold', 'amberstep', 'willowcue']) {
+    const { rows: [row] } = await readJson(`authored-${name}.json`);
+    const blueprint = await catalog.inspectBlueprint(row.canonicalId, row.version);
+    assert.equal(validateTrade(blueprint).voxels, row.placements);
+    assert.equal(sha256(JSON.stringify(blueprint)), row.version);
+    const [native, history, visual] = await Promise.all([
+      readJson(row.nativeEvidence), readJson(row.historicalComparison), readJson(row.visualEvidence),
+    ]);
+    const replay = native.rows.find(receipt => receipt.canonicalId === row.canonicalId);
+    assert.equal(replay.version, row.version);
+    assert.equal(replay.replay.navigation.reachedPositions, row.navigation);
+    assert.equal(replay.replay.navigation.verifiedStairs, name === 'willowcue' ? 4 : 0);
+    assert.deepEqual(replay.rotations.map(rotation => rotation.turns), [0, 1, 2, 3]);
+    assert.ok(replay.rotations.every(rotation => rotation.rendering.maximumUpperBytes <= native.upperSectionBudgetBytes));
+    const comparison = history.rows.find(receipt => receipt.canonicalId === row.canonicalId);
+    assert.equal(comparison.version, row.version);
+    assert.equal(comparison.comparisonCount, 342);
+    assert.deepEqual(comparison.violations, []);
+    assert.equal(visual.version, row.version);
+    assert.equal(visual.totalImages, 6);
+    const contract = contracts.rows.find(receipt => receipt.canonicalId === row.canonicalId);
+    assert.equal(contract.sourceVersion, row.version);
+    assert.deepEqual(contract.testedSite.entrances, replay.entrances);
+    assert.equal(await catalog.loadBlueprint(row.canonicalId, { settlement: 'town' }), null);
+  }
+});
+
 test('Rimebank enters its reserved canonical slot with a supported seven-room source', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const [record] = (await readJson('authored-rimebank.json')).rows;

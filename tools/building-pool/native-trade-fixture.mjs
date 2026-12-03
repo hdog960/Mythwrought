@@ -126,7 +126,7 @@ export function planTradeTerrain(world, blueprint, { origin, turns }) {
   });
   const [biome] = contract.surfaceKinds;
   function surfaceAt(x, z) {
-    const kind = v6BiomeAt(x, z, world.seed)?.name;
+    const kind = v6BiomeAt(x, z, world.seed)?.name ?? 'temperate';
     for (let y = WORLD_MAX_Y; y >= 0; y--) {
       const id = world.get(x, y, z);
       if (id === BLOCK.AIR) continue;
