@@ -1,13 +1,16 @@
 {
   "schema": 1,
-  "sequence": 2,
+  "sequence": 3,
   "active": {
-    "operator": "personal",
-    "session": "alpha-20261203-civ-plot"
+    "operator": "business",
+    "session": "alpha-20261203-business-civ-plot-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "claim",
-    "previousHead": "1be1581ce41da39ea0b8677eed45fb329f170e21"
+    "type": "recover",
+    "previousSession": "alpha-20261203-civ-plot",
+    "authorization": "Creator response to the exact-head Business Codex recovery request on 2026-12-03: personal is out of usage. take ownership",
+    "reason": "Personal exhausted its usage and the creator transferred the interrupted development session to Business. The selected workspace and published refs have no later Personal checkpoint or release.",
+    "previousHead": "6ea202062672edcd430616d3cadafad82585a641"
   }
 }
