@@ -127,7 +127,7 @@ test('the unified catalog replays the Frostwillow repair and keeps the exact Mas
   const repair = (await readJson('physical-source-repairs.json')).rows.find(row => row.canonicalId === id);
   assert.equal(hearthSources.rows.length, 351);
   assert.equal(hearthSources.rows.filter(row => row.frozenPublication).length, 260);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 377);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1a' && row.sourceVersion).length, 384);
   assert.equal(catalog.get(id).disposition, 'provisional');
   assert.equal(sha256(JSON.stringify(await loadInheritedBuilding(source))), source.version);
   assert.equal(repair.predecessor.version, source.version);
@@ -150,6 +150,7 @@ test('the regional houses, inns and taverns use their native and visual evidence
     boughcross: 365, emberwell: 365, granitefold: 365, reedfold: 365, rimesill: 365,
     alderlamps: 370, brassfan: 370, ivorybirch: 370, slatehook: 370, willowspan: 370,
     hawthorn: 376, quarrystone: 376, meltglass: 376, spinnerbrook: 376, saffroncup: 376, clovercask: 376,
+    elmguard: 383, ridgekettle: 383, cloudhollow: 383, snowhaven: 383, ochrebowl: 383, duneflute: 383, hearthspruce: 383,
   };
   for (const [name, count] of Object.entries(expectedComparisons)) {
     const { rows: [row] } = await readJson(`authored-${name}.json`);
@@ -161,7 +162,7 @@ test('the regional houses, inns and taverns use their native and visual evidence
     ]);
     const replay = native.rows.find(receipt => receipt.canonicalId === row.canonicalId);
     assert.equal(replay.version, row.version);
-    assert.equal(replay.naturalTerrain, true);
+    assert.equal(replay.naturalTerrain, name !== 'ochrebowl');
     assert.equal(replay.replay.reachableFromEntrance, blueprint.walkable.length);
     assert.equal(replay.replay.preservedDoorPairs, blueprint.portals.length);
     const comparison = history.rows.find(receipt => receipt.canonicalId === row.canonicalId);
@@ -170,9 +171,19 @@ test('the regional houses, inns and taverns use their native and visual evidence
     assert.equal(visual.version, row.version);
     assert.equal(visual.totalImages, 6);
     const contract = candidates.rows.find(candidate => candidate.canonicalId === row.canonicalId);
-    assert.equal(contract.sourceVersion, row.version);
-    assert.deepEqual(contract.testedSite.origin, replay.origin);
+    if (replay.naturalTerrain) {
+      assert.equal(contract.sourceVersion, row.version);
+      assert.deepEqual(contract.testedSite.origin, replay.origin);
+    } else {
+      assert.equal(contract, undefined);
+      assert.ok(replay.grading.cut > 0 && replay.grading.fill > 0);
+    }
     assert.equal(await catalog.loadBlueprint(row.canonicalId, { settlement: 'village' }), null);
+  }
+  for (const category of ['inn', 'tavern']) {
+    const entries = catalog.query({ category });
+    assert.equal(entries.length, 75);
+    assert.ok(entries.every(row => row.sourceVersion));
   }
 });
 

@@ -7,6 +7,7 @@ import { buildRegionalSmallHouseOverlays } from '../../src/building-pool/unified
 import { buildCourtsAndHallsOverlays } from '../../src/building-pool/unified/regional-courts-and-halls.mjs';
 import { buildHospitalityCourtyardOverlays } from '../../src/building-pool/unified/hospitality-courtyards.mjs';
 import { buildInnTavernOverlays } from '../../src/building-pool/unified/inns-and-taverns.mjs';
+import { buildGuesthouseTaproomOverlays } from '../../src/building-pool/unified/guesthouses-and-taprooms.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -44,8 +45,17 @@ const innTavernSites = {
   'r1:tavern:desert:medium:001': { origin: [731, 11, 7], turns: 0 },
   'r1:tavern:temperate:large:002': { origin: [95, 11, 36], turns: 0 },
 };
+const guesthouseTaproomSites = {
+  'r1:inn:enchanted-forest:medium:004': { origin: [-40, 10, -395], turns: 2 },
+  'r1:inn:mountain:medium:003': { origin: [-553, 17, 128], turns: 0 },
+  'r1:inn:mountain:medium:004': { origin: [-545, 17, 128], turns: 0 },
+  'r1:inn:snow:large:003': { origin: [-66, 10, 498], turns: 3 },
+  'r1:tavern:desert:large:001': { origin: [361, 11, -137], turns: 1, graded: true },
+  'r1:tavern:desert:large:002': { origin: [341, 12, -27], turns: 0 },
+  'r1:tavern:snow:medium:001': { origin: [-74, 10, 506], turns: 0 },
+};
 const naturalFixtures = (overlays, sites) => overlays.map(overlay => ({
-  overlay, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]), graded: false,
+  overlay, graded: false, ...(sites[overlay.original.id] ?? sites[overlay.original.biome]),
 }));
 const batches = {
   'housing-hospitality-originals': {
@@ -71,8 +81,13 @@ const batches = {
     scope: 'Native collision and save replay for six hospitality buildings on generated terrain, with source bearing and door checks.',
     fixtures: () => naturalFixtures(buildInnTavernOverlays(), innTavernSites),
   },
+  'guesthouses-and-taprooms': {
+    scope: 'Bearing and native save replay for seven hospitality designs on six natural sites and one graded desert fixture.',
+    fixtures: () => naturalFixtures(buildGuesthouseTaproomOverlays(), guesthouseTaproomSites),
+  },
 };
-const batch = process.argv.includes('--inns-and-taverns') ? 'inns-and-taverns'
+const batch = process.argv.includes('--guesthouses-and-taprooms') ? 'guesthouses-and-taprooms'
+  : process.argv.includes('--inns-and-taverns') ? 'inns-and-taverns'
   : process.argv.includes('--hospitality-courtyards') ? 'hospitality-courtyards'
   : process.argv.includes('--courts-and-halls') ? 'regional-courts-and-halls'
   : process.argv.includes('--regional-houses') ? 'regional-small-houses' : 'housing-hospitality-originals';
