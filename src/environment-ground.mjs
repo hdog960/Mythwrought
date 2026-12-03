@@ -10,8 +10,9 @@ export const VEILREACH_V1_GENERATOR='mythwrought-upper-veilreach-v1';
 export const VEILREACH_GENERATOR='mythwrought-upper-veilreach-v2';
 export const WORLD_ASCENSION_GENERATOR='mythwrought-world-ascension-v1';
 export const WORLD_ASCENSION_PEAKS_GENERATOR='mythwrought-world-ascension-v2';
+export const WORLD_ASCENSION_SANDS_GENERATOR='mythwrought-world-ascension-v3';
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
-  generator===WORLD_ASCENSION_PEAKS_GENERATOR;
+  generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR;
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
   isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);

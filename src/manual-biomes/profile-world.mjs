@@ -15,12 +15,13 @@ import {createSnowS17SitePlanner,snowS17ColumnPlan} from './snowy-s17-fresh-sour
 import {EnchantedSiteBiomeCache} from './enchanted-tree-site-biome-cache.mjs';
 import {OASIS_WATER,nearOasisSite,oasisSites,planOasis} from './environment-oasis.mjs';
 import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILREACH_GENERATOR,
-  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,
+  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
 import {createAscensionPeaks,createPeaksBaselineReader} from '../world-ascension/shattered-peaks-source.mjs';
+import {createAscensionDryBasins} from '../world-ascension/dry-basin.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -93,7 +94,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
-  WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
+  WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
   M3_FOUR_REGION_GENERATOR,M2_FOUR_REGION_GENERATOR
 ]);
 const MAX_EDIT_ROWS=300000;
@@ -125,6 +126,7 @@ export class FourRegionWorld extends VoxelWorld{
   #mirrorfrostPond;
   #ascensionPeaks;
   #peaksRaw;
+  #dryBasins;
   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
@@ -161,11 +163,15 @@ export class FourRegionWorld extends VoxelWorld{
       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
       this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
       this.#mirrorfrostPond=createInitialMirrorfrostPond(this,(x,y,z)=>this.#originalTerrain(x,y,z));
-      if(identity.generator===WORLD_ASCENSION_PEAKS_GENERATOR){
+      if(identity.generator!==WORLD_ASCENSION_GENERATOR){
         this.#peaksRaw=createPeaksBaselineReader((x,y,z)=>super.naturalAndLandmarkBlock(x,y,z));
         this.#ascensionPeaks=createAscensionPeaks(this,(x,y,z)=>
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
+      }
+      if(identity.generator===WORLD_ASCENSION_SANDS_GENERATOR){
+        this.#dryBasins=createAscensionDryBasins(this,(x,y,z)=>this.#surfaceWithoutBasin(x,y,z),
+          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z));
       }
       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
@@ -340,6 +346,9 @@ export class FourRegionWorld extends VoxelWorld{
       const sky=this.#upperSource?.get(x,y,z)??BLOCK.AIR;
       return sky!==BLOCK.AIR?sky:this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
     }
+    return this.#dryBasins?.get(x,y,z)??this.#surfaceWithoutBasin(x,y,z);
+  }
+  #surfaceWithoutBasin(x,y,z){
     const pond=this.#mirrorfrostPond?.get(x,y,z);
     if(pond!==undefined)return pond;
     const peak=this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;

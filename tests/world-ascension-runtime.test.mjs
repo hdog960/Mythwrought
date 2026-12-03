@@ -10,10 +10,12 @@ import { traverseRetainedDescent } from '../src/living-underworld/retained-switc
 import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
 import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
 import { naturalCaveCorridor } from '../src/exploration-cues.mjs';
-import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../src/environment-ground.mjs';
+import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR,
+  WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
+import { surveyDesertBasin } from '../src/world-ascension/dry-basin.mjs';
 
 const ascension = 'mythwrought-world-ascension-v1';
 
@@ -259,4 +261,38 @@ test('the Shattered Peaks profile preserves v1, retained regions and exact peak 
   assert.equal(reopened.get(...crest), BLOCK.AIR);
   assert.equal(reopened.set(...crest, material), true);
   assert.deepEqual(reopened.save().edits, []);
+});
+
+test('Forgotten Sands v3 mounts the signed Dry Basins while v2 retains its original terrain', () => {
+  const cases = [
+    { seed: -743, x: 619, z: -108, cuts: 746, digest: '3e90c27441f74e0a3204fc81c8178d69fec41c78621acd45d867348a7d8ca27e' },
+    { seed: 10301, x: 454, z: -149, cuts: 721, digest: 'c97071cd93491d8cbdab14f7ed06642d5a76104dd2e6414f2f0d79bea37eeb26' },
+  ];
+  for (const { seed, x, z, cuts, digest } of cases) {
+    const v2 = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR));
+    const profile = fourRegionProfile(seed, WORLD_ASCENSION_SANDS_GENERATOR);
+    const world = new FourRegionWorld(seed, profile);
+    const plan = surveyDesertBasin(v2, { x, z, axis: 'z' });
+    assert.equal(plan.cells.length, cuts);
+    assert.equal(createHash('sha256').update(JSON.stringify(plan)).digest('hex'), digest);
+    for (const cell of plan.cells) {
+      assert.notEqual(v2.get(...cell), BLOCK.AIR);
+      assert.equal(world.get(...cell), BLOCK.AIR);
+    }
+    for (const floor of plan.floors) assert.equal(world.get(...floor), v2.get(...floor));
+    const route = plan.route.map(([x, feet, z]) => ({ x, feet, z }));
+    assert.equal(traverseRetainedDescent(world, route).reached, 29);
+    assert.equal(traverseRetainedDescent(world, route.toReversed()).reached, 29);
+    assert.deepEqual(world.save(), v2.save());
+
+    const cell = plan.cells[0], stock = v2.get(...cell);
+    assert.equal(world.set(...cell, stock), true);
+    const restored = restoreFourRegionWorld(world.save(), profile);
+    assert.deepEqual(restored.save(), { schema: 1, seed, edits: [[...cell, stock]] });
+    assert.equal(restored.get(...cell), stock);
+    assert.equal(restored.set(...cell, BLOCK.AIR), true);
+    assert.deepEqual(restored.save().edits, []);
+    assert.equal(v2.get(...cell), stock);
+    assert.deepEqual(v2.save().edits, []);
+  }
 });

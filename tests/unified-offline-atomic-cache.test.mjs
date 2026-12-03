@@ -8,7 +8,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const source=readFileSync(new URL('../sw-m5.js',import.meta.url),'utf8');
-const RELEASE='20261203-world-ascension-peaks-rc2';
+const RELEASE='20261203-world-ascension-sands-rc1';
 const CACHE='mythwrought-m5-shell-'+RELEASE;
 const PREVIOUS='mythwrought-m5-shell-20261129-veilreach-corrective-v2';
 const ROOT='https://example.test/Mythwrought/';
@@ -101,6 +101,7 @@ test('complete unified original Home Screen shell installs source-exact and leav
     assert.ok(entries.has(ROOT+source),'Missing required shared-height source '+source);
   for(const required of ['src/creative-integration/creative-history.mjs','src/creative-integration/creative-inventory.mjs','src/navigation00/observed-navigation.mjs','src/navigation00/navigation-live-observation.mjs','src/mobs/source-edit-epoch.mjs'])assert.ok(entries.has(ROOT+required),'Missing combined source '+required);
   assert.ok(entries.has(ROOT+'src/world-ascension/shattered-peaks-source.mjs'));
+  assert.ok(entries.has(ROOT+'src/world-ascension/dry-basin.mjs'));
   for(const kernel of ['basal','colossal','sp1','strata','subregions','terrace'])
     assert.ok(entries.has(ROOT+'src/manual-biomes/shattered-peaks-'+kernel+'.mjs'),'Missing Peaks source '+kernel);
   assert.ok(entries.has(ROOT+'index.html'));
