@@ -10,7 +10,8 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
-const attack = process.argv.includes('--starter-attack');
+const recovery = process.argv.includes('--starter-attack-recovery');
+const attack = recovery || process.argv.includes('--starter-attack');
 const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
 assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
@@ -198,8 +199,14 @@ try {
           const { state, receipts } = JSON.parse(snapshot.raw);
           const { settlement, roster, attackPending, inventory } = JSON.parse(state);
           const { engine } = JSON.parse(JSON.parse(roster).payload);
+          const priorReceipts = new TextEncoder().encode(JSON.stringify(receipts.slice(0, 2)));
+          const priorDigest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', priorReceipts))]
+            .map(byte => byte.toString(16).padStart(2, '0')).join('');
           return { revision: snapshot.revision, settlement, attackPending, inventory,
-            health: engine.entities.find(actor => actor.id === id).health, receipts: receipts.map(receipt => receipt.request.source) };
+            health: engine.entities.find(actor => actor.id === id).health, receipts: receipts.map(receipt => receipt.request.source),
+            priorDigest,
+            clearStatuses: receipts.filter(receipt => receipt.request.source === 'mob:attack-clear')
+              .map(receipt => JSON.parse(receipt.outcome).status) };
         } finally { owner.close(); }
       },
     };
@@ -250,39 +257,99 @@ try {
       return actor.actor;
     }
     const actor = await expectProjected(first);
-    let hit;
-    if (attack) {
-      await first.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
-      const aggregate = await setup.evaluate(id => window.fixture.combatState(id), adoption.id);
-      assert.equal(aggregate.health, 31);
-      await first.locator('#dig').tap();
-      const status = await first.waitForFunction(() => {
+    let active = first, hit, interruptions;
+    const combatState = () => setup.evaluate(id => window.fixture.combatState(id), adoption.id);
+    const waitCombat = page => page.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
+    const displayedHealth = page => page.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id);
+    async function reopen(page) {
+      await page.close();
+      const opened = await openApp();
+      await expectHost(opened, 'active');
+      assert.deepEqual(await expectProjected(opened), actor);
+      if (attack) await waitCombat(opened);
+      return opened;
+    }
+    async function swing(page, expected) {
+      await page.locator('#dig').tap();
+      const status = await page.waitForFunction(() => {
         const text = document.querySelector('#status').textContent;
         return /Hit Goblin|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
       });
-      assert.equal(await status.jsonValue(), 'Hit Goblin · 23 health');
-      assert.equal(await first.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id), 23);
-      hit = await setup.evaluate(id => window.fixture.combatState(id), adoption.id);
-      assert.deepEqual(hit, { ...aggregate, revision: 5, attackPending: null, health: 23,
-        receipts: [...aggregate.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear'] });
+      assert.equal(await status.jsonValue(), expected);
     }
-    await first.close();
-    const reopened = await openApp();
-    await expectHost(reopened, 'active');
-    assert.deepEqual(await expectProjected(reopened), actor);
+    async function interrupt(page, source) {
+      // Abort one actual strict write transaction by failing its native put.
+      // The fixture itself never edits or repairs the gameplay aggregate.
+      await page.evaluate(source => {
+        const put = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function (value, ...args) {
+          if (this.name === 'profiles' && typeof value === 'string' && JSON.parse(value)?.receipts?.at(-1)?.request?.source === source) {
+            window.interruptedCombatSource = source;
+            IDBObjectStore.prototype.put = put;
+            throw new DOMException('Injected strict transaction interruption', 'AbortError');
+          }
+          return put.call(this, value, ...args);
+        };
+      }, source);
+      await swing(page, 'Creature attack is unavailable');
+      assert.equal(await page.evaluate(() => window.interruptedCombatSource), source);
+      const state = await combatState();
+      assert.equal(state.attackPending?.request.source, 'mob:starter-nonlethal-hit');
+      return state;
+    }
     if (attack) {
-      await reopened.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
-      assert.equal(await reopened.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id), 23);
-      assert.deepEqual(await setup.evaluate(id => window.fixture.combatState(id), adoption.id), hit);
+      await waitCombat(active);
+      const aggregate = await combatState();
+      assert.equal(aggregate.health, 31);
+      if (recovery) {
+        const pending = await interrupt(active, 'mob:starter-nonlethal-hit');
+        assert.deepEqual(pending, { ...aggregate, revision: 3, attackPending: pending.attackPending,
+          receipts: [...aggregate.receipts, 'mob:attack-reserve'] });
+        active = await reopen(active);
+        assert.equal(await displayedHealth(active), 31);
+        const cancelled = await combatState();
+        assert.deepEqual(cancelled, { ...pending, revision: 4, attackPending: null,
+          receipts: [...pending.receipts, 'mob:attack-clear'], clearStatuses: ['cancelled'] });
+
+        const committed = await interrupt(active, 'mob:attack-clear');
+        assert.deepEqual(committed, { ...cancelled, revision: 6, attackPending: committed.attackPending, health: 23,
+          receipts: [...cancelled.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit'] });
+        active = await reopen(active);
+        assert.equal(await displayedHealth(active), 23);
+        const reconciled = await combatState();
+        assert.deepEqual(reconciled, { ...committed, revision: 7, attackPending: null,
+          receipts: [...committed.receipts, 'mob:attack-clear'], clearStatuses: ['cancelled', 'committed'] });
+
+        await swing(active, 'Hit Goblin · 15 health');
+        assert.equal(await displayedHealth(active), 15);
+        hit = await combatState();
+        assert.deepEqual(hit, { ...reconciled, revision: 10, health: 15,
+          receipts: [...reconciled.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear'],
+          clearStatuses: ['cancelled', 'committed', 'committed'] });
+        interruptions = { pending, cancelled, committed, reconciled };
+      } else {
+        await swing(active, 'Hit Goblin · 23 health');
+        assert.equal(await displayedHealth(active), 23);
+        hit = await combatState();
+        assert.deepEqual(hit, { ...aggregate, revision: 5, attackPending: null, health: 23,
+          receipts: [...aggregate.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear'],
+          clearStatuses: ['committed'] });
+        active = await reopen(active);
+        assert.equal(await displayedHealth(active), 23);
+        assert.deepEqual(await combatState(), hit);
+      }
+    } else {
+      active = await reopen(active);
     }
     assert.deepEqual(await rosterSidecars(), before);
     assert.ok((await state()).physicalRecovered);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+    console.log(JSON.stringify({ release: await active.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
       nativeDrawOnColdReopen: true, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
       ...(natural ? { starterBirth: adoption.starterBirth, manualSpawnRefused: true, staleSourceRevoked: true } : {}),
       ...(attack ? { nativeMineCommitted: true, coldHealth: 23, combat: hit } : {}),
+      ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {
 

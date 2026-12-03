@@ -1,0 +1,155 @@
+{
+  "release": "20261203-uni-starter-combat-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 180,
+  "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+  "revision": 2,
+  "actor": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "position": [
+      103.5,
+      -61,
+      98.5
+    ],
+    "state": "idle"
+  },
+  "nativeDrawOnColdReopen": true,
+  "canonicalReadOnly": true,
+  "legacyAndOrdinarySidecarsUnchanged": true,
+  "starterBirth": {
+    "id": "mob-50-1",
+    "species": "goblin",
+    "origin": [
+      103.5,
+      -61,
+      98.5
+    ],
+    "homeChunk": "6,6,-4",
+    "observer": [
+      96.5,
+      -65,
+      104.5
+    ],
+    "worldRevision": 0
+  },
+  "manualSpawnRefused": true,
+  "staleSourceRevoked": true,
+  "nativeMineCommitted": true,
+  "coldHealth": 23,
+  "combat": {
+    "revision": 10,
+    "settlement": "civ:surface-v1:180:-4:-3",
+    "attackPending": null,
+    "health": 15,
+    "receipts": [
+      "civ:placement",
+      "mob:adopt-legacy-roster",
+      "mob:attack-reserve",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear",
+      "mob:attack-reserve",
+      "mob:starter-nonlethal-hit",
+      "mob:attack-clear"
+    ],
+    "priorDigest": "77750e5a2e733dc3f31ec8f681f29c71848d504a1436657a58773cd987607e61",
+    "clearStatuses": [
+      "cancelled",
+      "committed",
+      "committed"
+    ]
+  },
+  "interruptions": {
+    "pending": {
+      "revision": 3,
+      "settlement": "civ:surface-v1:180:-4:-3",
+      "attackPending": {
+        "version": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-nonlethal-hit",
+          "sourceRevision": "civ-native-1",
+          "attemptId": "11292e28-ff15-4187-9d1b-4d4cc658729d",
+          "expectedRevision": 3,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"11292e28-ff15-4187-9d1b-4d4cc658729d\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"01af31b0\",\"hitId\":\"11292e28-ff15-4187-9d1b-4d4cc658729d\",\"eye\":[104.5,-59.44900375,98.5],\"forward\":[-0.6893121397389309,-0.7244644739450904,4.220819527723474e-17],\"worldRevision\":1}"
+        }
+      },
+      "health": 31,
+      "receipts": [
+        "civ:placement",
+        "mob:adopt-legacy-roster",
+        "mob:attack-reserve"
+      ],
+      "priorDigest": "77750e5a2e733dc3f31ec8f681f29c71848d504a1436657a58773cd987607e61",
+      "clearStatuses": []
+    },
+    "cancelled": {
+      "revision": 4,
+      "settlement": "civ:surface-v1:180:-4:-3",
+      "attackPending": null,
+      "health": 31,
+      "receipts": [
+        "civ:placement",
+        "mob:adopt-legacy-roster",
+        "mob:attack-reserve",
+        "mob:attack-clear"
+      ],
+      "priorDigest": "77750e5a2e733dc3f31ec8f681f29c71848d504a1436657a58773cd987607e61",
+      "clearStatuses": [
+        "cancelled"
+      ]
+    },
+    "committed": {
+      "revision": 6,
+      "settlement": "civ:surface-v1:180:-4:-3",
+      "attackPending": {
+        "version": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "mob:starter-nonlethal-hit",
+          "sourceRevision": "civ-native-1",
+          "attemptId": "031fdc1e-95ff-4249-ba90-ca43633a36be",
+          "expectedRevision": 5,
+          "evidence": "{\"worldId\":\"world:180\",\"profileId\":\"mythwrought-world-ascension-v2\",\"generation\":\"civ-host-fixture\",\"actorId\":\"civ-builder\",\"attemptId\":\"031fdc1e-95ff-4249-ba90-ca43633a36be\",\"sourceRevision\":\"civ-native-1\",\"mode\":\"survival\",\"playerAlive\":true,\"rosterChecksum\":\"01af31b0\",\"hitId\":\"031fdc1e-95ff-4249-ba90-ca43633a36be\",\"eye\":[104.5,-59.44900375,98.5],\"forward\":[-0.6893121397389309,-0.7244644739450904,4.220819527723474e-17],\"worldRevision\":1}"
+        }
+      },
+      "health": 23,
+      "receipts": [
+        "civ:placement",
+        "mob:adopt-legacy-roster",
+        "mob:attack-reserve",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit"
+      ],
+      "priorDigest": "77750e5a2e733dc3f31ec8f681f29c71848d504a1436657a58773cd987607e61",
+      "clearStatuses": [
+        "cancelled"
+      ]
+    },
+    "reconciled": {
+      "revision": 7,
+      "settlement": "civ:surface-v1:180:-4:-3",
+      "attackPending": null,
+      "health": 23,
+      "receipts": [
+        "civ:placement",
+        "mob:adopt-legacy-roster",
+        "mob:attack-reserve",
+        "mob:attack-clear",
+        "mob:attack-reserve",
+        "mob:starter-nonlethal-hit",
+        "mob:attack-clear"
+      ],
+      "priorDigest": "77750e5a2e733dc3f31ec8f681f29c71848d504a1436657a58773cd987607e61",
+      "clearStatuses": [
+        "cancelled",
+        "committed"
+      ]
+    }
+  },
+  "subsequentNativeMine": true,
+  "physicalPlacementUnchanged": true
+}

@@ -130,6 +130,8 @@ Use `--natural-starter` with the same durable fixture to exercise the original e
 
 Use `--starter-attack` to strike that Goblin through the real Mine control. The exact UNI starter combat and guarded host from `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d` commit reservation, the nonlethal hit and clear at revisions 3–5. The game immediately shows 23 health after the native 8-point hit, and the renderer reads the same health after a cold reopen. The prior settlement and adoption receipts, physical world, legacy creature sidecars and ordinary inventory authority are preserved. Lethal settlement requires the canonical inventory owner. [Starter combat evidence](../developer-checkpoints/evidence/2026-12-03/uni-native-starter-combat.json)
 
+Use `--starter-attack-recovery` to exercise two strict IndexedDB write interruptions with the real Mine control. A failed hit left 31 health and a durable reservation. Cold startup cancelled that reservation. A later hit committed 23 health before its clear failed. The next cold startup cleared the committed hit without another debit. A fresh Mine then reached 15 health at revision 10. The original two receipt digests, physical terrain and legacy creature sidecars stayed exact. [Starter combat recovery evidence](../developer-checkpoints/evidence/2026-12-03/uni-native-starter-combat-recovery.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh
