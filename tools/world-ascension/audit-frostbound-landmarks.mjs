@@ -13,8 +13,8 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length && [undefined, '--mounted'].includes(mode),
-  'Pass the clean detached Frostbound checkout and optional --mounted');
+assert.ok(source && !extra.length && [undefined, '--mounted', '--catalog-v3'].includes(mode),
+  'Pass the clean detached Frostbound checkout and optional --mounted or --catalog-v3');
 const sourceHead = '9546093f7681f1dafc960318e369d0b9af0b43e2';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -22,8 +22,15 @@ assert.equal(git('status', '--porcelain'), '');
 const load = name => import(pathToFileURL(resolve(source, 'src/frostbound', name)).href);
 const [{ FrostboundSixRegionsCandidate }, { surveyFrostboundLandmarkTile }, { openFrostboundIceFormationWitness }] =
   await Promise.all([load('s4-silverwood-barrens.mjs'), load('s9-landmark-tiles.mjs'), load('s5-glacier-arch.mjs')]);
-const profiles = [WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR];
-const fixtures = [
+const catalogVersion = mode === '--catalog-v3' ? 3 : 2;
+const titanSource = catalogVersion === 3 ? await load('s8-sleeping-titan.mjs') : null;
+const profiles = catalogVersion === 3 ? [WORLD_ASCENSION_FROSTBOUND_GENERATOR] :
+  [WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR];
+const fixtures = catalogVersion === 3 ? [
+  { seed: 42, tile: [-3, 5], family: 'Sleeping Titan', origin: [-367, 11, 672], probes: 2799,
+    earlierReceiving: { origin: [-368, 11, 676], probes: 2036, turn: 3, conflictingCell: [-365, 12, 675, 273] } },
+  { seed: 179, tile: [11, 12], family: 'Frostfire Shrine', origin: [1428, 8, 1634], probes: 129 },
+] : [
   { seed: -743, tile: [-2, 4], family: 'Frozen Worldwyrm', origin: [-176, 9, 545], probes: 138 },
   { seed: -743, tile: [1, 5], family: 'Crown of Winter', origin: [149, 9, 658], probes: 1056 },
   { seed: 19777, tile: [-2, 3], family: 'Glacier Bridge', origin: [-145, 10, 438], probes: 108 },
@@ -34,7 +41,7 @@ function scan(world, tile, limit) {
   let result, cursor, probes = 0;
   const started = performance.now();
   do {
-    result = surveyFrostboundLandmarkTile(world, ...tile, { cursor, limit });
+    result = surveyFrostboundLandmarkTile(world, ...tile, { cursor, limit, version: catalogVersion });
     probes += result.probes;
     cursor = result.cursor;
   } while (cursor);
@@ -122,8 +129,9 @@ function qualifyMount(seed, formation) {
   return { generator: profile.generator, groundMesh, native, removedAndRestored: [x, y, z, id] };
 }
 
-const cases = fixtures.map(({ seed, tile, family, origin, probes }) => {
-  const inherited = scan(new FrostboundSixRegionsCandidate(seed), tile, 64);
+const cases = fixtures.map(({ seed, tile, family, origin, probes, earlierReceiving }) => {
+  const inheritedWorld = new FrostboundSixRegionsCandidate(seed);
+  const inherited = scan(inheritedWorld, tile, 64);
   assert.equal(inherited.state, 'admitted');
   assert.equal(inherited.family, family);
   assert.equal(inherited.probes, probes);
@@ -134,17 +142,35 @@ const cases = fixtures.map(({ seed, tile, family, origin, probes }) => {
     const baseline = receivingSource(world);
     const result = scan(baseline, tile, index ? 64 : 17);
     assert.equal(result.state, 'admitted');
-    assert.equal(result.probes, probes);
-    assert.deepEqual(result.formation, inherited.formation);
-    assert.deepEqual(result.walk, inherited.walk);
-    const native = index ? qualify(project(baseline, result.formation), result.formation) : undefined;
+    assert.equal(result.family, family);
+    let exact = result.formation, selection;
+    if (earlierReceiving) {
+      const { surveySleepingTitan } = titanSource;
+      const [x, , z] = origin, [earlyX, , earlyZ] = earlierReceiving.origin;
+      assert.equal(result.probes, earlierReceiving.probes);
+      assert.deepEqual(result.formation.origin, earlierReceiving.origin);
+      assert.equal(surveySleepingTitan(inheritedWorld, { x: earlyX, z: earlyZ, turn: earlierReceiving.turn }), null);
+      const [a, y, b, material] = earlierReceiving.conflictingCell;
+      assert.equal(inheritedWorld.get(a, y, b), material);
+      assert.equal(baseline.get(a, y, b), BLOCK.AIR);
+      exact = [0, 1, 2, 3].map(turn => surveySleepingTitan(baseline, { x, z, turn }))
+        .find(candidate => JSON.stringify(candidate) === JSON.stringify(inherited.formation));
+      assert.ok(exact, 'Inherited Sleeping Titan geometry at its original origin');
+      selection = { ...earlierReceiving, inheritedMaterial: material, receivingMaterial: BLOCK.AIR,
+        native: qualify(project(baseline, result.formation), result.formation) };
+    } else {
+      assert.equal(result.probes, probes);
+      assert.deepEqual(result.formation, inherited.formation);
+      assert.deepEqual(result.walk, inherited.walk);
+    }
+    const native = index || catalogVersion === 3 ? qualify(project(baseline, exact), exact) : undefined;
     assert.deepEqual(world.save(), before);
-    return { generator, scanMs: result.ms, native };
+    return { generator, scanMs: result.ms, native, ...(selection ? { earlierReceivingSelection: selection } : {}) };
   });
   const formation = inherited.formation;
   return { seed, tile, family, origin, probes, cells: formation.cells.length, route: formation.route.length,
     layoutSha256: createHash('sha256').update(JSON.stringify(formation)).digest('hex'), inheritedWalk: inherited.walk,
-    ...(mode ? { mounted: qualifyMount(seed, formation) } : { receiving }) };
+    ...(mode === '--mounted' ? { mounted: qualifyMount(seed, formation) } : { receiving }) };
 });
-console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), catalogVersion: 2,
+console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), catalogVersion,
   nativeSavesPreserved: true, cases }, null, 2));
