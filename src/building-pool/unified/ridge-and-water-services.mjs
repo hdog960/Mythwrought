@@ -89,7 +89,7 @@ const netwillow = {
   posts: [[11, 5], [17, 5], [21, 7], [8, 12], [15, 14], [18, 16], [23, 13], [25, 17],
     [5, 15], [8, 17], [5, 21], [16, 22], [23, 21], [27, 20], [29, 23]],
   fixtures: [
-    [14, 5, counter, 'weighing ledger counter'], [19, 7, barrel, 'arrival catch barrel'],
+    [14, 5, counter, 'weighing ledger counter', 'ledger-service'], [19, 7, barrel, 'arrival catch barrel'],
     [16, 16, table, 'sorting table'], [6, 16, table, 'net mending table'], [8, 20, bench, 'net mending bench'],
     [27, 22, crate, 'cold stock crate'], [29, 19, barrel, 'cool catch barrel'],
     [18, 21, crate, 'loading manifest crate'], [24, 27, barrel, 'quay barrel'],
@@ -133,10 +133,10 @@ const tidalroot = {
   posts: [[26, 6], [31, 6], [33, 10], [13, 14], [18, 13], [21, 16], [17, 18],
     [20, 21], [11, 22], [6, 20], [6, 24], [11, 25], [27, 24], [31, 24], [34, 26], [22, 26]],
   fixtures: [
-    [28, 5, counter, 'harbor registry counter'], [34, 8, bench, 'registry waiting bench'],
+    [28, 5, counter, 'harbor registry counter', 'ledger-service'], [34, 8, bench, 'registry waiting bench'],
     [17, 15, table, 'chart table'], [21, 19, lantern, 'chart lantern'],
     [8, 21, crate, 'sealed manifest chest'], [5, 25, table, 'archive work table'],
-    [29, 24, counter, 'dispatch counter'], [33, 27, crate, 'dispatch bin'],
+    [29, 24, counter, 'dispatch counter', 'ledger-service'], [33, 27, crate, 'dispatch bin'],
     [18, 26, bench, 'pier head bench'], [12, 34, barrel, 'west pier mooring barrel'],
   ],
 };
@@ -223,9 +223,9 @@ function buildService(plan) {
     if (source.clear(x, 2, z)) throw new Error(`${title} window off a wall at ${x},${z}`);
     source.pane(x, z, facing);
   }
-  for (const [x, z, asset, purpose] of plan.fixtures) {
+  for (const [x, z, asset, purpose, variant] of plan.fixtures) {
     if (!columns.has([x, z].join(',')) || !source.clear(x, 2, z)) throw new Error(`${title} blocked fixture at ${x},${z}`);
-    source.fitting(x, z, purpose, asset);
+    source.put(x, 1, z, 'furnishing', asset, 'north', { purpose, workingMechanics: false, ...(variant ? { variant } : {}) });
   }
   for (const [x0, z0, x1, z1, gap] of plan.basins ?? []) {
     source.rim(x0, x1, z0, z1, gap, stone, 'plunge basin coping');
