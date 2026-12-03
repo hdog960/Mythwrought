@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "sequence": 1,
-  "active": null,
+  "sequence": 2,
+  "active": {
+    "operator": "personal",
+    "session": "alpha-20261203-civ-plot"
+  },
   "nextOperator": null,
   "lastAction": {
-    "type": "initialize",
-    "reason": "The receiving branch contains the first shared checkpoint. Either authorized Codex operator can make the first claim.",
-    "previousHead": "dec4d327c24748f8b9fec823e3143ff5140aadde"
+    "type": "claim",
+    "previousHead": "1be1581ce41da39ea0b8677eed45fb329f170e21"
   }
 }
