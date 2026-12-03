@@ -22,7 +22,7 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
   '.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json',
   '.svg':'image/svg+xml','.png':'image/png'};
 const scope='/Mythwrought/';
-let source=prior,withholdDistance=false,withheldRequests=0;
+let source=prior,withholdRenderer=false,withheldRequests=0;
 const retryRequests={ worker:0, assets:0, missing:[] };
 const server=createServer(async(req,res)=>{
   let retriedAsset=null;
@@ -30,11 +30,11 @@ const server=createServer(async(req,res)=>{
     const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
     if(!pathname.startsWith(scope))return res.writeHead(404).end();
     const path=decodeURIComponent(pathname.slice(scope.length));
-    if(source===candidate&&withholdDistance&&path==='src/veilreach/distance.mjs'){
+    if(source===candidate&&withholdRenderer&&path==='src/veilreach/native-volume-mounted.mjs'){
       withheldRequests++;
       return res.writeHead(404).end();
     }
-    if(source===candidate&&!withholdDistance){
+    if(source===candidate&&!withholdRenderer){
       if(path==='sw-m5.js')retryRequests.worker++;
       if(url.searchParams.has('mw-cache-install')){retryRequests.assets++;retriedAsset=path;}
     }
@@ -110,7 +110,7 @@ try{
 
   // An incomplete atlas package must preserve the previous-good shell.
   source=candidate;
-  withholdDistance=true;
+  withholdRenderer=true;
   await page.reload({waitUntil:'domcontentloaded'});
   const failureDeadline=Date.now()+120000;
   while(Date.now()<failureDeadline){
@@ -131,7 +131,7 @@ try{
   console.log('PASS missing renderer dependency preserves the previous offline installation');
 
   // An ordinary online reopen checks for the complete package on this install.
-  withholdDistance=false;
+  withholdRenderer=false;
   await context.setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
   // Request the existing registration's online check after the deliberate
@@ -207,6 +207,10 @@ try{
   assert.equal((await state()).generator,WORLD_ASCENSION_GENERATOR);
   assert.equal((await state()).seed,180);
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
+  await page.waitForFunction(()=>{
+    const mounted=JSON.parse(document.querySelector('#scene')?.dataset.veilreachMounted??'null');
+    return mounted?.mode==='native-v2'&&mounted.drawable&&mounted.allocatedBytes<=884736;
+  },undefined,{timeout:120000});
   assert.deepEqual(await oldSave(),saved);
   assert.deepEqual(errors,[]);
   console.log('PASS World Ascension from normal New World and offline Home Screen reload',visible);
