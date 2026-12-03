@@ -44,7 +44,8 @@ export function buildHearthsDoorSuccessor(original){
   const leaves=original.placements.filter(p=>p.role==='door'&&p.mount?.[0]===x&&p.mount?.[1]===z);
   if(leaves.length!==1)throw Error('Missing unique historical stowed leaf');
   const old=leaves[0],jamb=map.get(key([old.at[0],3,old.at[2]]));
-  if(!jamb||!['wall','partition'].includes(jamb.role)||!['live:wood','pack1:006','pack2:013','pack5:080'].includes(jamb.asset))throw Error('Unknown historical jamb material '+original.id+' '+key(old.at));
+  const solidStoneJamb=jamb?.asset==='live:stone'&&jamb.occupancy?.kind==='full-cell';
+  if(!jamb||!['wall','partition'].includes(jamb.role)||(!solidStoneJamb&&!['live:wood','pack1:006','pack2:013','pack5:080'].includes(jamb.asset)))throw Error('Unknown historical jamb material '+original.id+' '+key(old.at));
   const cells=[[x,y,z],[x,y+1,z]];
   if(cells.some(c=>map.has(key(c))||claimed.has(key(c))))throw Error('Portal overlay occupancy conflict');
   cells.forEach(c=>claimed.add(key(c)));
