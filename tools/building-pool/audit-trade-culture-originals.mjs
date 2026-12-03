@@ -9,6 +9,7 @@ import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/buil
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
 import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
+import { buildRegionalTailorCohort } from '../../src/building-pool/unified/regional-tailors.mjs';
 import { buildMediumTempleCohort } from '../../src/building-pool/unified/medium-temples.mjs';
 import { buildBookshopButcherCohort } from '../../src/building-pool/unified/bookshops-and-butchers.mjs';
 import { buildRegionalJewelerCohort } from '../../src/building-pool/unified/regional-jewelers.mjs';
@@ -168,11 +169,13 @@ const temples = process.argv.includes('--temples');
 const regional = process.argv.includes('--regional-venues');
 const market = process.argv.includes('--workshops-and-markets');
 const smallTemples = process.argv.includes('--small-temples');
+const tailors = process.argv.includes('--regional-tailors');
 const mediumTemples = process.argv.includes('--medium-temples');
 const shops = process.argv.includes('--bookshops-and-butchers');
 const jewelers = process.argv.includes('--regional-jewelers');
 const regionalMarkets = process.argv.includes('--regional-markets');
-const rows = mediumTemples ? buildMediumTempleCohort().map(blueprint => audit(blueprint))
+const rows = tailors ? buildRegionalTailorCohort().map(blueprint => audit(blueprint))
+  : mediumTemples ? buildMediumTempleCohort().map(blueprint => audit(blueprint))
   : shops ? buildBookshopButcherCohort().map(blueprint => audit(blueprint))
   : jewelers ? buildRegionalJewelerCohort().map(blueprint => audit(blueprint))
   : regionalMarkets ? buildRegionalMarketCohort().map(blueprint => audit(blueprint))
@@ -185,7 +188,7 @@ const report = {
   scope: 'Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.',
   rows,
 };
-const filename = mediumTemples ? 'medium-temples-physical' : shops ? 'bookshops-and-butchers-physical' : jewelers ? 'regional-jewelers-physical' : regionalMarkets ? 'regional-markets-physical'
+const filename = tailors ? 'regional-tailors-physical' : mediumTemples ? 'medium-temples-physical' : shops ? 'bookshops-and-butchers-physical' : jewelers ? 'regional-jewelers-physical' : regionalMarkets ? 'regional-markets-physical'
   : smallTemples ? 'small-temples-physical' : market ? 'workshops-and-markets-physical'
   : regional ? 'regional-trade-and-culture-physical'
   : temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';

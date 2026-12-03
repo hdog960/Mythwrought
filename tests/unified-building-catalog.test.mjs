@@ -416,6 +416,22 @@ test('the eligible wall roster exposes both new circuits and their gate placemen
   }
 });
 
+test('the completed tailor roster exposes fittings, workrooms and six placement versions', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const entries = catalog.query({ category: 'tailor' });
+  assert.equal(entries.length, 60);
+  assert.ok(entries.every(row => row.sourceVersion));
+  const { rows: fixtures } = await readJson('qualification/regional-tailors-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 6);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    for (const use of ['fitting-area', 'workroom']) assert.ok(blueprint.rooms.some(room => room.uses.includes(use)));
+    assert.ok(placements.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');

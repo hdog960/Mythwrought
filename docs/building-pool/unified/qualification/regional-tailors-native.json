@@ -1,0 +1,720 @@
+{
+  "scope": "Generated-site native save replay, route collision, and mesh parity for six original tailors.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "upperSectionBudgetBytes": 884736,
+  "rows": [
+    {
+      "canonicalId": "r2:tailor:desert:large:03",
+      "version": "0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639",
+      "origin": [
+        341,
+        12,
+        -43
+      ],
+      "biome": "desert",
+      "contactColumns": 1178,
+      "foundationCells": 2453,
+      "maximumFoundationDepth": 4,
+      "approachFill": 16,
+      "entrances": [
+        {
+          "at": [
+            377,
+            14,
+            -21
+          ],
+          "facing": "east",
+          "road": true
+        },
+        {
+          "at": [
+            377,
+            14,
+            -20
+          ],
+          "facing": "east",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            378,
+            13,
+            -21
+          ],
+          [
+            379,
+            12,
+            -21
+          ],
+          [
+            380,
+            11,
+            -21
+          ],
+          [
+            381,
+            10,
+            -21
+          ],
+          [
+            382,
+            10,
+            -21
+          ]
+        ],
+        [
+          [
+            378,
+            13,
+            -20
+          ],
+          [
+            379,
+            12,
+            -20
+          ],
+          [
+            380,
+            11,
+            -20
+          ],
+          [
+            381,
+            10,
+            -20
+          ],
+          [
+            382,
+            10,
+            -20
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639",
+        "turns": 1,
+        "nativeFootingCells": 6901,
+        "pack2Cells": 4,
+        "manual14Cells": 39,
+        "pack5Instances": 5,
+        "openPositionChecks": 913,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 913,
+          "routeEdgesTested": 913,
+          "clearRouteEdges": 912
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "f4f06cd0831a7e11a455a380de9ad4a53653e87f8dd93afdd04fc6de5264a432",
+        "rendering": {
+          "origin": [
+            341,
+            12,
+            -43
+          ],
+          "checkedSections": 21,
+          "maximumGroundBytes": 1416096,
+          "maximumUpperBytes": 41688,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:tailor:enchanted-forest:large:01",
+      "version": "4069c2fbd7b5528b4a449a63a88d0b2457513fbb48d66a45e3f5b3c0d6648500",
+      "origin": [
+        94,
+        11,
+        -395
+      ],
+      "biome": "enchanted-forest",
+      "contactColumns": 1163,
+      "foundationCells": 1653,
+      "maximumFoundationDepth": 3,
+      "approachFill": 12,
+      "entrances": [
+        {
+          "at": [
+            109,
+            13,
+            -357
+          ],
+          "facing": "south",
+          "road": true
+        },
+        {
+          "at": [
+            108,
+            13,
+            -357
+          ],
+          "facing": "south",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            109,
+            12,
+            -356
+          ],
+          [
+            109,
+            11,
+            -355
+          ],
+          [
+            109,
+            10,
+            -354
+          ],
+          [
+            109,
+            9,
+            -353
+          ],
+          [
+            109,
+            10,
+            -352
+          ]
+        ],
+        [
+          [
+            108,
+            12,
+            -356
+          ],
+          [
+            108,
+            11,
+            -355
+          ],
+          [
+            108,
+            10,
+            -354
+          ],
+          [
+            108,
+            10,
+            -353
+          ],
+          [
+            108,
+            10,
+            -352
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "4069c2fbd7b5528b4a449a63a88d0b2457513fbb48d66a45e3f5b3c0d6648500",
+        "turns": 2,
+        "nativeFootingCells": 7472,
+        "pack2Cells": 4,
+        "manual14Cells": 35,
+        "pack5Instances": 5,
+        "openPositionChecks": 889,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 889,
+          "routeEdgesTested": 889,
+          "clearRouteEdges": 888
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "278b1ac96cb1c1d151c5047e80f38bd0ed930ef124979f707f2d976b0ebc3544",
+        "rendering": {
+          "origin": [
+            94,
+            11,
+            -395
+          ],
+          "checkedSections": 17,
+          "maximumGroundBytes": 4405320,
+          "maximumUpperBytes": 65448,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:tailor:enchanted-forest:small:03",
+      "version": "9eb1fdb3f7eb8c294cd10f22d761cc9ceb01e53a9c8cd6b8c1f2444eff96b4f2",
+      "origin": [
+        70,
+        10,
+        -387
+      ],
+      "biome": "enchanted-forest",
+      "contactColumns": 601,
+      "foundationCells": 379,
+      "maximumFoundationDepth": 3,
+      "approachFill": 2,
+      "entrances": [
+        {
+          "at": [
+            102,
+            12,
+            -378
+          ],
+          "facing": "east",
+          "road": true
+        },
+        {
+          "at": [
+            102,
+            12,
+            -377
+          ],
+          "facing": "east",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            103,
+            11,
+            -378
+          ],
+          [
+            104,
+            10,
+            -378
+          ],
+          [
+            105,
+            10,
+            -378
+          ],
+          [
+            106,
+            10,
+            -378
+          ],
+          [
+            107,
+            10,
+            -378
+          ]
+        ],
+        [
+          [
+            103,
+            11,
+            -377
+          ],
+          [
+            104,
+            10,
+            -377
+          ],
+          [
+            105,
+            10,
+            -377
+          ],
+          [
+            106,
+            10,
+            -377
+          ],
+          [
+            107,
+            10,
+            -377
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "9eb1fdb3f7eb8c294cd10f22d761cc9ceb01e53a9c8cd6b8c1f2444eff96b4f2",
+        "turns": 1,
+        "nativeFootingCells": 3638,
+        "pack2Cells": 4,
+        "manual14Cells": 27,
+        "pack5Instances": 4,
+        "openPositionChecks": 429,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 429,
+          "routeEdgesTested": 429,
+          "clearRouteEdges": 428
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "55b0e1d7233e0180b0ce3d26f133382db702a9abe4630dcbc4756cb171d793c9",
+        "rendering": {
+          "origin": [
+            70,
+            10,
+            -387
+          ],
+          "checkedSections": 7,
+          "maximumGroundBytes": 4357800,
+          "maximumUpperBytes": 8208,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:tailor:mountain:medium:01",
+      "version": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+      "origin": [
+        -553,
+        17,
+        128
+      ],
+      "biome": "mountain",
+      "contactColumns": 851,
+      "foundationCells": 1147,
+      "maximumFoundationDepth": 4,
+      "approachFill": 2,
+      "entrances": [
+        {
+          "at": [
+            -539,
+            19,
+            160
+          ],
+          "facing": "south",
+          "road": true
+        },
+        {
+          "at": [
+            -540,
+            19,
+            160
+          ],
+          "facing": "south",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            -539,
+            18,
+            161
+          ],
+          [
+            -539,
+            17,
+            162
+          ],
+          [
+            -539,
+            17,
+            163
+          ],
+          [
+            -539,
+            17,
+            164
+          ],
+          [
+            -539,
+            17,
+            165
+          ]
+        ],
+        [
+          [
+            -540,
+            18,
+            161
+          ],
+          [
+            -540,
+            17,
+            162
+          ],
+          [
+            -540,
+            17,
+            163
+          ],
+          [
+            -540,
+            17,
+            164
+          ],
+          [
+            -540,
+            17,
+            165
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b",
+        "turns": 2,
+        "nativeFootingCells": 5383,
+        "pack2Cells": 4,
+        "manual14Cells": 36,
+        "pack5Instances": 4,
+        "openPositionChecks": 630,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 630,
+          "routeEdgesTested": 630,
+          "clearRouteEdges": 629
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "95c5403c283f0bfb9eed40f6d0f4a720f66d8851f3120aaa94d05fb785d578e8",
+        "rendering": {
+          "origin": [
+            -553,
+            17,
+            128
+          ],
+          "checkedSections": 16,
+          "maximumGroundBytes": 1745712,
+          "maximumUpperBytes": 220968,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:tailor:snow:large:02",
+      "version": "b4451cfa2ccaaee37b9835bfd9c8d215341c7fa2cd3c8ec03c010ed73baf8ea1",
+      "origin": [
+        -194,
+        10,
+        610
+      ],
+      "biome": "snow",
+      "contactColumns": 1140,
+      "foundationCells": 2412,
+      "maximumFoundationDepth": 3,
+      "approachFill": 12,
+      "entrances": [
+        {
+          "at": [
+            -193,
+            12,
+            638
+          ],
+          "facing": "west",
+          "road": true
+        },
+        {
+          "at": [
+            -193,
+            12,
+            637
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            -194,
+            11,
+            638
+          ],
+          [
+            -195,
+            10,
+            638
+          ],
+          [
+            -196,
+            9,
+            638
+          ],
+          [
+            -197,
+            8,
+            638
+          ],
+          [
+            -198,
+            8,
+            638
+          ]
+        ],
+        [
+          [
+            -194,
+            11,
+            637
+          ],
+          [
+            -195,
+            10,
+            637
+          ],
+          [
+            -196,
+            9,
+            637
+          ],
+          [
+            -197,
+            8,
+            637
+          ],
+          [
+            -198,
+            8,
+            637
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "b4451cfa2ccaaee37b9835bfd9c8d215341c7fa2cd3c8ec03c010ed73baf8ea1",
+        "turns": 3,
+        "nativeFootingCells": 7426,
+        "pack2Cells": 4,
+        "manual14Cells": 40,
+        "pack5Instances": 5,
+        "openPositionChecks": 868,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 868,
+          "routeEdgesTested": 868,
+          "clearRouteEdges": 867
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "6b7b1f7775cbcf54535709938f5037b2889b5c3ea3e48ff0fcca3fde50975336",
+        "rendering": {
+          "origin": [
+            -194,
+            10,
+            610
+          ],
+          "checkedSections": 17,
+          "maximumGroundBytes": 1785672,
+          "maximumUpperBytes": 38880,
+          "refusedSections": []
+        }
+      }
+    },
+    {
+      "canonicalId": "r2:tailor:snow:medium:03",
+      "version": "2d1e46e3f0dc7a7981a9e3a9f30a5c29d32c111abe2f853b9c84c2dcac9d8b90",
+      "origin": [
+        -202,
+        9,
+        626
+      ],
+      "biome": "snow",
+      "contactColumns": 794,
+      "foundationCells": 874,
+      "maximumFoundationDepth": 2,
+      "approachFill": 6,
+      "entrances": [
+        {
+          "at": [
+            -201,
+            11,
+            637
+          ],
+          "facing": "west",
+          "road": true
+        },
+        {
+          "at": [
+            -201,
+            11,
+            636
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "approaches": [
+        [
+          [
+            -202,
+            10,
+            637
+          ],
+          [
+            -203,
+            9,
+            637
+          ],
+          [
+            -204,
+            8,
+            637
+          ],
+          [
+            -205,
+            8,
+            637
+          ],
+          [
+            -206,
+            8,
+            637
+          ]
+        ],
+        [
+          [
+            -202,
+            10,
+            636
+          ],
+          [
+            -203,
+            9,
+            636
+          ],
+          [
+            -204,
+            8,
+            636
+          ],
+          [
+            -205,
+            8,
+            636
+          ],
+          [
+            -206,
+            8,
+            636
+          ]
+        ]
+      ],
+      "replay": {
+        "version": "2d1e46e3f0dc7a7981a9e3a9f30a5c29d32c111abe2f853b9c84c2dcac9d8b90",
+        "turns": 3,
+        "nativeFootingCells": 4988,
+        "pack2Cells": 4,
+        "manual14Cells": 28,
+        "pack5Instances": 5,
+        "openPositionChecks": 577,
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 577,
+          "routeEdgesTested": 577,
+          "clearRouteEdges": 576
+        },
+        "preservedDoorPairs": 2,
+        "snapshotDigest": "e6cc7116129d684743fae779a129bfc91c14cf3155d110429a2f5779e27ca8f1",
+        "rendering": {
+          "origin": [
+            -202,
+            9,
+            626
+          ],
+          "checkedSections": 8,
+          "maximumGroundBytes": 1343088,
+          "maximumUpperBytes": 0,
+          "refusedSections": []
+        }
+      }
+    }
+  ]
+}
