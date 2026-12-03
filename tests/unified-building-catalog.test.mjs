@@ -397,6 +397,25 @@ test('all eligible medium temples resolve with preserved altar routes and placem
   }
 });
 
+test('the eligible wall roster exposes both new circuits and their gate placement contracts', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const entries = catalog.query({ category: 'city-wall' });
+  assert.equal(entries.length, 45);
+  assert.equal(entries.filter(row => row.disposition === 'reserved').length, 3);
+  assert.ok(entries.filter(row => row.disposition !== 'reserved').every(row => row.sourceVersion));
+  const { rows: contracts } = await readJson('qualification/regional-city-wall-placement.json');
+  const { rows: fixtures } = await readJson('qualification/regional-city-wall-mesh-stream.json');
+  assert.equal(contracts.length, 2);
+  for (const { canonicalId, sourceVersion, rotations } of contracts) {
+    const blueprint = await catalog.inspectBlueprint(canonicalId, sourceVersion);
+    assert.equal(sha256(JSON.stringify(blueprint)), sourceVersion);
+    assert.equal(rotations.length, 4);
+    const { replay } = fixtures.find(row => row.canonicalId === canonicalId && row.version === sourceVersion);
+    assert.equal(replay.nativeGatePanels, 6 * blueprint.openings.length);
+    assert.ok(replay.rendering.checkedMeshOwners > 0);
+  }
+});
+
 test('regional lighthouses bind the sources with native routes to their beacon decks', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const contracts = await readJson('qualification/fixture-placement-candidates.json');

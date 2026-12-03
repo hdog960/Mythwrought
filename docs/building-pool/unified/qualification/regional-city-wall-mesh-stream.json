@@ -1,0 +1,133 @@
+{
+  "scope": "Exact panel-gate versions on isolated elevation fixtures. The same save replay covers both gate states, body clearance, stairs and native meshes.",
+  "rows": [
+    {
+      "canonicalId": "r3:city-wall:mountain:large:2",
+      "version": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+      "replay": {
+        "canonicalId": "r3:city-wall:mountain:large:2",
+        "version": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+        "origin": [
+          1024,
+          80,
+          1024
+        ],
+        "turns": 0,
+        "authoredCells": 123001,
+        "baseEdits": 122954,
+        "pack2Stairs": 44,
+        "pack4Fixtures": 3,
+        "nativeGatePanels": 12,
+        "levelRoutes": 53,
+        "levelBodySamples": 29138,
+        "stairRuns": 2,
+        "stairBodySamples": 1980,
+        "sealedGateSamples": 432,
+        "openSnapshotSha256": "bf27f5ab0584306006feb0d6310518ec3d44ae399daed55422dbc6c3dc316d73",
+        "closedPack2Sha256": "6db7e605233af2b6b0fdb3ec15227f374c1217da383340b26d73bb05d61f90a2",
+        "rendering": {
+          "canonicalId": "r3:city-wall:mountain:large:2",
+          "version": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+          "checkedMeshOwners": 336,
+          "maximumSectionBytes": 299592,
+          "meshSha256": "b7a00b30e315b6810ab004da2ce6ff54db463d8da1c567a3ff6a35f16d35ccf9",
+          "sampledStreamPositions": 74,
+          "maxPlannedOwners": 25,
+          "maxNonemptyOwners": 8,
+          "maxResidentBytes": 1107000,
+          "gateReplacements": [
+            {
+              "openingId": "gate-0",
+              "replacedOwners": 1,
+              "budget": {
+                "bytes": 769176,
+                "owners": 8,
+                "staged": 201312,
+                "peak": 1011960
+              }
+            },
+            {
+              "openingId": "gate-1",
+              "replacedOwners": 2,
+              "budget": {
+                "bytes": 833328,
+                "owners": 8,
+                "staged": 260064,
+                "peak": 1134864
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "canonicalId": "r3:city-wall:temperate:large:2",
+      "version": "4baf7c69ad77705b5d77a7eee08af7e2bc3bc0038bbe976f4c6ed73628be5be7",
+      "replay": {
+        "canonicalId": "r3:city-wall:temperate:large:2",
+        "version": "4baf7c69ad77705b5d77a7eee08af7e2bc3bc0038bbe976f4c6ed73628be5be7",
+        "origin": [
+          1024,
+          80,
+          1024
+        ],
+        "turns": 1,
+        "authoredCells": 148510,
+        "baseEdits": 148454,
+        "pack2Stairs": 52,
+        "pack4Fixtures": 4,
+        "nativeGatePanels": 18,
+        "levelRoutes": 59,
+        "levelBodySamples": 35518,
+        "stairRuns": 2,
+        "stairBodySamples": 2332,
+        "sealedGateSamples": 648,
+        "openSnapshotSha256": "b79ff1d4e29ba93c3c4fe3ea2384fc2fd8c970b9e5c21f652b35263a6a173dce",
+        "closedPack2Sha256": "7523c4aeb6592fbd63a2fc743e78d4e94c7d32934cb66298f97326144669e656",
+        "rendering": {
+          "canonicalId": "r3:city-wall:temperate:large:2",
+          "version": "4baf7c69ad77705b5d77a7eee08af7e2bc3bc0038bbe976f4c6ed73628be5be7",
+          "checkedMeshOwners": 333,
+          "maximumSectionBytes": 368064,
+          "meshSha256": "b4aa0accc25fcdc2b34e216be539492c8b1ab45375d7b5fa3c082df9330ca9dc",
+          "sampledStreamPositions": 84,
+          "maxPlannedOwners": 25,
+          "maxNonemptyOwners": 8,
+          "maxResidentBytes": 1042416,
+          "gateReplacements": [
+            {
+              "openingId": "gate-0",
+              "replacedOwners": 2,
+              "budget": {
+                "bytes": 740448,
+                "owners": 8,
+                "staged": 275400,
+                "peak": 1033992
+              }
+            },
+            {
+              "openingId": "gate-1",
+              "replacedOwners": 1,
+              "budget": {
+                "bytes": 729864,
+                "owners": 7,
+                "staged": 224640,
+                "peak": 972648
+              }
+            },
+            {
+              "openingId": "gate-2",
+              "replacedOwners": 1,
+              "budget": {
+                "bytes": 780840,
+                "owners": 8,
+                "staged": 221400,
+                "peak": 1020384
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

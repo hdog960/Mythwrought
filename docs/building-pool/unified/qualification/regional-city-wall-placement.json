@@ -1,0 +1,617 @@
+{
+  "scope": "Exact source placement contracts on disposable flat bearing adapters, covering oriented gate lanes and physical reservations.",
+  "rows": [
+    {
+      "canonicalId": "r3:city-wall:mountain:large:2",
+      "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+      "criteria": {
+        "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+        "orientations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "surfaceKinds": [
+          "mountain"
+        ],
+        "maxFoundationDepth": 1,
+        "maxFoundationCells": 11530,
+        "maxSurfaceRise": 0
+      },
+      "contactColumns": 11530,
+      "origin": [
+        1024,
+        80,
+        1024
+      ],
+      "occupiedSpans": 13112,
+      "routeClearances": 127,
+      "blockedRoadAndFoundationRefused": true,
+      "rotations": [
+        {
+          "turns": 0,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1455,
+              99,
+              1346
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1123,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1124,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1327,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1328,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-1"
+            }
+          ],
+          "reservationsSha256": "2bca9efc49dbd66bf2506781b55223ff5bbda359f050f662e9afca4393ffb800",
+          "foundationSha256": "6b0243dc97de402a9964321cdbfd2918d1934e35a18d9e863ea6811dd9a3d267"
+        },
+        {
+          "turns": 1,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1346,
+              99,
+              1455
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1342,
+                81,
+                1123
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1342,
+                81,
+                1124
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1342,
+                81,
+                1327
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1342,
+                81,
+                1328
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-1"
+            }
+          ],
+          "reservationsSha256": "37fd5e72123433a8e13f5092b57eed6db8d7488cd7ea1c9301fcb635977a0942",
+          "foundationSha256": "25a1c6328a470c3aea3d64cb23f5fcf685966dd5774de21b25f4333f06011e9b"
+        },
+        {
+          "turns": 2,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1455,
+              99,
+              1346
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1355,
+                81,
+                1342
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1354,
+                81,
+                1342
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1151,
+                81,
+                1342
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1150,
+                81,
+                1342
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-1"
+            }
+          ],
+          "reservationsSha256": "f7776b75f5efb9b53dd316b0a0e2501d5d8d2cd3ca3d80de6c6b13fd1f70d1a8",
+          "foundationSha256": "3cc6ff9fcc5c0f91c99637ffdd28d9da0d5b2cd9ea5ac91120bcfb39a93107a7"
+        },
+        {
+          "turns": 3,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1346,
+              99,
+              1455
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1027,
+                81,
+                1355
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1354
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1151
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1150
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-1"
+            }
+          ],
+          "reservationsSha256": "9d9e66a57a6ba8a07f4f86426da2d4c1fcf6e23ed09e71448efdf947e6b4afe5",
+          "foundationSha256": "4c900e5bf869861f2d390584cf72640dc751b5f5b76199e4bc5eff5bc2fbe1a4"
+        }
+      ]
+    },
+    {
+      "canonicalId": "r3:city-wall:temperate:large:2",
+      "sourceVersion": "4baf7c69ad77705b5d77a7eee08af7e2bc3bc0038bbe976f4c6ed73628be5be7",
+      "criteria": {
+        "sourceVersion": "4baf7c69ad77705b5d77a7eee08af7e2bc3bc0038bbe976f4c6ed73628be5be7",
+        "orientations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "surfaceKinds": [
+          "temperate"
+        ],
+        "maxFoundationDepth": 1,
+        "maxFoundationCells": 12365,
+        "maxSurfaceRise": 0
+      },
+      "contactColumns": 12365,
+      "origin": [
+        1024,
+        80,
+        1024
+      ],
+      "occupiedSpans": 14230,
+      "routeClearances": 143,
+      "blockedRoadAndFoundationRefused": true,
+      "rotations": [
+        {
+          "turns": 0,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1438,
+              101,
+              1393
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1071,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1072,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1196,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1197,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1342,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-2"
+            },
+            {
+              "at": [
+                1343,
+                81,
+                1027
+              ],
+              "facing": "north",
+              "road": true,
+              "openingId": "gate-2"
+            }
+          ],
+          "reservationsSha256": "7f7ca204991addb0d49a7b47a4fbdaac55779f95b0647c8d602f575a9332f96d",
+          "foundationSha256": "0eafd2e7c07924b9b7f615f36fb05740c45ee553303e82b91715259ebe001d37"
+        },
+        {
+          "turns": 1,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1393,
+              101,
+              1438
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1389,
+                81,
+                1071
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1389,
+                81,
+                1072
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1389,
+                81,
+                1196
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1389,
+                81,
+                1197
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1389,
+                81,
+                1342
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-2"
+            },
+            {
+              "at": [
+                1389,
+                81,
+                1343
+              ],
+              "facing": "east",
+              "road": true,
+              "openingId": "gate-2"
+            }
+          ],
+          "reservationsSha256": "a143ae247bd48bf09a8ac73e2ef31d9f2c7e951089cb9b62be1d53a9f2e82421",
+          "foundationSha256": "705e613108c396cf3f5e533bb294402c2758bc726cfeeea856fbc130a29dcce4"
+        },
+        {
+          "turns": 2,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1438,
+              101,
+              1393
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1390,
+                81,
+                1389
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1389,
+                81,
+                1389
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1265,
+                81,
+                1389
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1264,
+                81,
+                1389
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1119,
+                81,
+                1389
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-2"
+            },
+            {
+              "at": [
+                1118,
+                81,
+                1389
+              ],
+              "facing": "south",
+              "road": true,
+              "openingId": "gate-2"
+            }
+          ],
+          "reservationsSha256": "55942355e441de3e8a9e563b79d14fef081bd92227a3cae7ebafee9a269a557e",
+          "foundationSha256": "6e05df1e73359ab95b34404750a75233a25f95a91410612bddbe721258779d10"
+        },
+        {
+          "turns": 3,
+          "envelope": {
+            "min": [
+              1024,
+              80,
+              1024
+            ],
+            "max": [
+              1393,
+              101,
+              1438
+            ]
+          },
+          "entrances": [
+            {
+              "at": [
+                1027,
+                81,
+                1390
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1389
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-0"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1265
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1264
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-1"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1119
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-2"
+            },
+            {
+              "at": [
+                1027,
+                81,
+                1118
+              ],
+              "facing": "west",
+              "road": true,
+              "openingId": "gate-2"
+            }
+          ],
+          "reservationsSha256": "0f0074187b6c0bf05cbe54eaf5a1a8def0c4e19c846508e963e50bbe17126060",
+          "foundationSha256": "e816a50a09cf0ab3e7973f4246d2164ef7496e2e94e2dd80fd78a89699a97828"
+        }
+      ]
+    }
+  ]
+}

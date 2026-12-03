@@ -1,0 +1,51 @@
+{
+  "scope": "Source schema and geometry, supported passage cells, exact Pack2 horizontal/vertical stair envelopes and independent alternate routes. Sealed-perimeter flood uses a virtual gate occupancy stencil.",
+  "rows": [
+    {
+      "canonicalId": "r3:city-wall:mountain:large:2",
+      "version": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+      "cells": 123001,
+      "spaces": 36,
+      "routeNodes": 74,
+      "routeEdges": 75,
+      "levelLaneCells": 4687,
+      "checkedStairCells": 44,
+      "exactStairBodyChecks": 1980,
+      "independentStairRuns": 2,
+      "openPerimeter": {
+        "interiorReachable": true,
+        "visited": 130541
+      },
+      "sealedPerimeter": {
+        "interiorReachable": false,
+        "visited": 29821
+      },
+      "directlyConnectedCells": 123001,
+      "roofCells": 1759,
+      "maxRoofBearingDistance": 4
+    },
+    {
+      "canonicalId": "r3:city-wall:temperate:large:2",
+      "version": "4baf7c69ad77705b5d77a7eee08af7e2bc3bc0038bbe976f4c6ed73628be5be7",
+      "cells": 148510,
+      "spaces": 39,
+      "routeNodes": 84,
+      "routeEdges": 85,
+      "levelLaneCells": 5565,
+      "checkedStairCells": 52,
+      "exactStairBodyChecks": 2332,
+      "independentStairRuns": 2,
+      "openPerimeter": {
+        "interiorReachable": true,
+        "visited": 144109
+      },
+      "sealedPerimeter": {
+        "interiorReachable": false,
+        "visited": 32832
+      },
+      "directlyConnectedCells": 148510,
+      "roofCells": 2116,
+      "maxRoofBearingDistance": 4
+    }
+  ]
+}

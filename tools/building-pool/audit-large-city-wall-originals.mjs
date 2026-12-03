@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { buildReedcrossCityWall, buildShalegateCityWall } from '../../src/building-pool/unified/regional-city-walls.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { ASSET_CATALOG } from '../../src/building-pool/roadmap-3b/assets.mjs';
 import { validateBlueprint } from '../../src/building-pool/roadmap-3b/contract.mjs';
@@ -177,12 +178,15 @@ function audit(blueprint) {
   };
 }
 
-const rows = [buildDuneclaspFreightCircuit, buildAlderrootGreenwall].map(make => audit(make()));
+const regional = process.argv.includes('--regional');
+const walls = regional ? [buildShalegateCityWall, buildReedcrossCityWall] : [buildDuneclaspFreightCircuit, buildAlderrootGreenwall];
+const rows = walls.map(make => audit(make()));
 const contents = JSON.stringify({
   scope: 'Source schema and geometry, supported passage cells, exact Pack2 horizontal/vertical stair envelopes and independent alternate routes. Sealed-perimeter flood uses a virtual gate occupancy stencil.',
   rows,
 }, null, 2) + '\n';
-const output = new URL('../../docs/building-pool/unified/qualification/large-city-wall-physical.json', import.meta.url);
+const filename = regional ? 'regional-city-wall-physical' : 'large-city-wall-physical';
+const output = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(output, 'utf8'));
 else await writeFile(output, contents);
 for (const row of rows) console.log(`${row.canonicalId}: ${row.cells} connected placements and ${row.checkedStairCells} clear physical stairs`);

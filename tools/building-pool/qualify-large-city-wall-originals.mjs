@@ -3,7 +3,10 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { comparePackedWallVolumes, packWallVolume } from '../../src/building-pool/builder-3/session14-wall-volume.mjs';
+import { buildReedcrossCityWall, buildShalegateCityWall } from '../../src/building-pool/unified/regional-city-walls.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
+import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall }
+  from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const repo = new URL('../../', import.meta.url);
@@ -40,7 +43,10 @@ if (!isMainThread) {
   const rows = bound.rows.filter(row => row.slot.startsWith('roadmap-3b/city-wall/'));
   assert.equal(rows.length, 38);
   assert.equal(new Set(rows.map(row => row.canonicalId)).size, rows.length);
-  const authored = [buildDuneclaspFreightCircuit(), buildAlderrootGreenwall()];
+  const regional = process.argv.includes('--regional');
+  const authored = regional
+    ? [buildShalegateCityWall(), buildReedcrossCityWall()]
+    : [buildDuneclaspFreightCircuit(), buildAlderrootGreenwall()];
   const versions = authored.map(digest);
   const volumes = authored.map(packWallVolume);
   const cohorts = Map.groupBy(rows, row => [row.sourcePath, row.sourceExport, row.sourceSelection].join('|'));
@@ -64,6 +70,9 @@ if (!isMainThread) {
     .sort((a, b) => a.id.localeCompare(b.id));
   assert.equal(compared.length, rows.length);
   const mutual = comparePackedWallVolumes(volumes[0], volumes[1]);
+  const additions = regional ? [buildDuneclaspPanelGateWall(), buildAlderrootPanelGateWall()].map(blueprint => ({
+    volume: packWallVolume(blueprint), version: digest(blueprint),
+  })) : [];
   const result = volumes.map(({ id, count }, index) => {
     const other = 1 - index;
     const comparisons = compared.map(row => ({
@@ -71,11 +80,16 @@ if (!isMainThread) {
       maxD4: row.comparisons.find(entry => entry.canonicalId === id).maxD4,
     }));
     comparisons.push({ id: volumes[other].id, version: versions[other], occupiedCells: volumes[other].count, maxD4: mutual.max });
+    for (const { volume, version } of additions) {
+      comparisons.push({ id: volume.id, version, occupiedCells: volume.count,
+        maxD4: comparePackedWallVolumes(volumes[index], volume).max });
+    }
     const failures = comparisons.filter(row => row.maxD4 >= limit);
     return { canonicalId: id, version: versions[index], cells: count, comparisonCount: comparisons.length,
       maxD4: Math.max(...comparisons.map(row => row.maxD4)), failures, comparisons };
   });
-  const output = new URL('qualification/large-city-wall-history.json', docs);
+  const filename = regional ? 'regional-city-wall-history' : 'large-city-wall-history';
+  const output = new URL(`qualification/${filename}.json`, docs);
   const contents = JSON.stringify({ scope: 'Exact versioned 3B city-wall occupied-volume D4 checks', limit, rows: result }, null, 2) + '\n';
   if (process.argv.includes('--check')) assert.equal(contents, await readFile(output, 'utf8'));
   else await writeFile(output, contents);

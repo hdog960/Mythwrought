@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { buildReedcrossCityWall, buildShalegateCityWall } from '../../src/building-pool/unified/regional-city-walls.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall } from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
@@ -37,7 +38,7 @@ function checkRoute(world, waypoints) {
   return 11 * (waypoints.length - 1);
 }
 
-function audit(blueprint, turns, auditMeshes, site = null) {
+function audit(blueprint, turns, auditMeshes, site = null, includePhysicalWithMeshes = false) {
   const { width, depth } = blueprint.envelope;
   const { navigation, fortification } = blueprint;
   const origin = site?.origin ?? testOrigin;
@@ -116,6 +117,7 @@ function audit(blueprint, turns, auditMeshes, site = null) {
   }
 
   const nodes = new Map(navigation.nodes.map(row => [row.id, row]));
+  let rendering;
   if (auditMeshes) {
     const columns = placements.map(([x, y, z]) => orient([x, y, z], 1));
     const viewPositions = navigation.nodes.map(({ x, y, z }) => orient([x + .6, y, z + .5]));
@@ -129,7 +131,8 @@ function audit(blueprint, turns, auditMeshes, site = null) {
       const { x, y, z } = nodes.get(openingId);
       return { openingId, viewer: orient([x + .6, y, z + .5]), panels: cells.map(cell => orient(cell, 1)) };
     });
-    return checkMeshAndStreaming(blueprint, world, restored, columns, viewPositions, gatePositions, snapshot.sidecar, site);
+    rendering = checkMeshAndStreaming(blueprint, world, restored, columns, viewPositions, gatePositions, snapshot.sidecar, site);
+    if (!includePhysicalWithMeshes) return rendering;
   }
   let levelBodySamples = 0;
   const levelRoutes = navigation.edges.filter(row => row.kind === 'level');
@@ -186,6 +189,7 @@ function audit(blueprint, turns, auditMeshes, site = null) {
     levelRoutes: levelRoutes.length, levelBodySamples, stairRuns: fortification.stairRuns.length,
     stairBodySamples, sealedGateSamples,
     openSnapshotSha256: digest(snapshot), closedPack2Sha256: digest(closedSnapshot),
+    ...(rendering ? { rendering } : {}),
     ...(terrain ? {
       terrain: {
         profile: site.profile, contactColumns: terrain.contactColumns, foundationFill: terrain.foundationFill,
@@ -328,18 +332,26 @@ function checkMeshAndStreaming(blueprint, world, restored, columns, positions, g
   };
 }
 
-const panelAssemblies = process.argv.includes('--panel-assemblies');
+const regional = process.argv.includes('--regional');
+const panelAssemblies = regional || process.argv.includes('--panel-assemblies');
 const auditMeshes = process.argv.includes('--mesh');
 const naturalSite = process.argv.includes('--natural');
 if (auditMeshes && !panelAssemblies) throw new Error('--mesh requires --panel-assemblies');
 if (naturalSite && !panelAssemblies) throw new Error('--natural requires --panel-assemblies');
-const rows = naturalSite ? [audit(buildDuneclaspPanelGateWall(), 2, auditMeshes, {
+const rows = regional ? [
+  audit(buildShalegateCityWall(), 0, auditMeshes, null, true),
+  audit(buildReedcrossCityWall(), 1, auditMeshes, null, true),
+]
+  : naturalSite ? [audit(buildDuneclaspPanelGateWall(), 2, auditMeshes, {
   origin: [-674, 15, -1190], profile: fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR),
   foundationFill: 68_834, approachFill: 99, maximumFillDepth: 15,
 })] : panelAssemblies
   ? [audit(buildDuneclaspPanelGateWall(), 0, auditMeshes), audit(buildAlderrootPanelGateWall(), 1, auditMeshes)]
   : [audit(buildDuneclaspFreightCircuit(), 0), audit(buildAlderrootGreenwall(), 1)];
-const output = naturalSite && auditMeshes ? {
+const output = regional ? {
+  scope: 'Exact panel-gate versions on isolated elevation fixtures. The same save replay covers both gate states, body clearance, stairs and native meshes.',
+  rows: rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })),
+} : naturalSite && auditMeshes ? {
   scope: 'Exact wall, Pack2 and Manual14 meshes before and after isolated V7 desert fixture reload, including native terrain and water, stream selection and both gate replacements.',
   rows,
 } : naturalSite ? {
@@ -355,13 +367,14 @@ const output = naturalSite && auditMeshes ? {
   remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
   rows: panelAssemblies ? rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })) : rows,
 };
-const filename = naturalSite ? (auditMeshes ? 'duneclasp-natural-wall-mesh-stream' : 'duneclasp-natural-wall-site') :
+const filename = regional ? (auditMeshes ? 'regional-city-wall-mesh-stream' : 'regional-city-wall-native')
+  : naturalSite ? (auditMeshes ? 'duneclasp-natural-wall-mesh-stream' : 'duneclasp-natural-wall-site') :
   auditMeshes ? 'large-city-wall-mesh-stream' : panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const text = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) assert.equal(text, await readFile(target, 'utf8'));
 else await writeFile(target, text);
 for (const row of rows) {
-  console.log(auditMeshes ? `${row.canonicalId}: verified ${row.checkedMeshOwners} native mesh owners`
+  console.log(auditMeshes ? `${row.canonicalId}: verified ${row.rendering?.checkedMeshOwners ?? row.checkedMeshOwners} native mesh owners`
     : `${row.canonicalId}: restored all ${row.authoredCells} cells and verified native stair, level and gate collision`);
 }

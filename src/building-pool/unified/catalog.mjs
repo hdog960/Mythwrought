@@ -45,6 +45,8 @@ const SOURCE_RECORDS = [
   'authored-saffronvault.json',
   'authored-whitebriar.json',
   'authored-willowchoir.json',
+  'authored-shalegate.json',
+  'authored-reedcross.json',
   'authored-alderfair.json',
   'authored-alderfen.json',
   'authored-alderlamps.json',
