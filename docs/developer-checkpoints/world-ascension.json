@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "01ce4d2129ca89c32875096265825a10e7d1834f",
+  "head": "ce1945e8fd03e40094e59873eeebc84c0ba2047b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW04 / UNI: actual player Mine action commits the first private nonlethal hit",
+  "phase": "MW04 / UNI: strict browser recovery around real starter attacks",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The real Mine control now uses the exact UNI durable starter combat source and guarded world under the existing private CIV lease. Chromium committed Goblin health 31 to 23 in GI2, with reserve/hit/clear at revisions 3/4/5. The native renderer uses the new roster immediately and after cold reopen, and the original CIV placement, adoption, ordinary save and legacy roster bytes stayed intact. Imported 14 UNI dependency blobs byte-for-byte from 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d.",
-  "blocker": "The supported attack uses the private natural-origin witness. The closed host still lacks an authorized inventory writer for lethal loot and the production canonical actor lifecycle. No public release or device approval has been granted.",
-  "remaining": "Prove restart around pending attacks. Supply genuine canonical inventory and health authorities, natural ecology continuation and creature lifecycle before full combat and production adoption. Complete CIV, World Ascension, inherited assignments, device qualification and creator approvals.",
-  "next": "Rehearse real Chromium interruption around the exact durable reservation. In the existing --starter-attack fixture, simulate an IndexedDB write loss before the hit and a lost clear after a committed hit. Reopen under the documented private lease and verify the owner clears the rejected pending input without replay, recovers a durable hit without doubling it, preserves earlier CIV and adoption data, and re-enables real Mine.",
+  "done": "The actual Mine control and strict IndexedDB owner survived two injected native write failures. The failed hit kept 31 health and its reservation; the next game cold-start cancelled it. A failed clear preserved the already committed 23 health; the next startup cleared it without a second debit. A new Mine reached 15 at revision 10. Both original receipts retained their exact digest and the physical terrain and legacy MOB saves stayed exact.",
+  "blocker": "The witnessed combat is a private seed-180 game. Valid production survival, inventory, device and release authority require their own original gates.",
+  "remaining": "CIV road and complete village criteria, production catalog approval, World Ascension and inherited release gates. UNI canonical health, inventory, loot and ecology authority remain open. Preserve the installed v21 combat runtime evidence.",
+  "next": "Advance CIV4 with the first physical infrastructure between the existing Micasill and Saltbough witnesses. Reuse their verified 68-position native connection, the Pack 2 original path or paving cell, and current save ownership. Keep both building plots and their entrance cells unchanged. Inspect support, bends, native movement in both directions and exact persistence in a disposable signed v2 store. Keep placement provisional until original Builder catalog admission.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Use the existing disposable --durable store and run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --starter-attack.",
-    "node --test tests/live-five-system-mobs.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 28 focused checks. node scripts/ci/build-stage-cache-manifest.mjs --check verified 446 assets for 20261203-uni-starter-combat-rc1. Verified all 14 original Git blob hashes."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --starter-attack-recovery. Reuse the established seed-180 durable fixture.",
+    "node --check tests/civ-closed-game-browser.mjs and git diff --check. This checkpoint changes the test and evidence only; it reuses sequence 52's native and cache test results."
   ],
   "files": [
-    "src/age-of-integration/private-starter-combat.mjs, private-roster-adoption.mjs, and the original guarded UNI dependencies",
-    "src/civilization/game-host-fixture.mjs, src/main.mjs, src/mobs/live-game.mjs, and docs/developer-checkpoints/evidence/2026-12-03/uni-native-starter-combat.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md and docs/developer-checkpoints/evidence/2026-12-03/uni-native-starter-combat-recovery.json"
   ],
   "recovery": [
-    "The rendered Goblin is mob-50-1 and the source camera is [104,-61,98] looking toward [103.5,-61,98.5]. Its natural birth and receipt were published at sequence 51.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md and use normal release to personal when ending Business. Unexpected cessation requires creator-authorized recovery of the latest exact remote HEAD."
+    "Exact pinned combat implementation and its no-fault gameplay result are established at sequence 52.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md and confirm remote state. Use normal release to personal after Business stops. Creator-authorized recovery must name the exact remote HEAD if the Business session is unavailable."
   ]
 }
