@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR,
-  WORLD_ASCENSION_WILDS_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_WILDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BLOCK, chunkCoord, chunkWindow, meshChunk } from '../../src/voxel.mjs';
@@ -13,8 +14,8 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length && [undefined, '--mounted', '--catalog-v3', '--catalog-v3-ground'].includes(mode),
-  'Pass the clean detached Frostbound checkout and optional --mounted, --catalog-v3 or --catalog-v3-ground');
+assert.ok(source && !extra.length && [undefined, '--mounted', '--catalog-v3', '--catalog-v3-ground', '--catalog-v3-mounted'].includes(mode),
+  'Pass the clean detached Frostbound checkout and optional --mounted, --catalog-v3, --catalog-v3-ground or --catalog-v3-mounted');
 const sourceHead = '9546093f7681f1dafc960318e369d0b9af0b43e2';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -22,7 +23,8 @@ assert.equal(git('status', '--porcelain'), '');
 const load = name => import(pathToFileURL(resolve(source, 'src/frostbound', name)).href);
 const [{ FrostboundSixRegionsCandidate }, { surveyFrostboundLandmarkTile }, { openFrostboundIceFormationWitness }] =
   await Promise.all([load('s4-silverwood-barrens.mjs'), load('s9-landmark-tiles.mjs'), load('s5-glacier-arch.mjs')]);
-const groundDetails = mode === '--catalog-v3-ground';
+const mountedV3 = mode === '--catalog-v3-mounted';
+const groundDetails = mountedV3 || mode === '--catalog-v3-ground';
 const catalogVersion = groundDetails || mode === '--catalog-v3' ? 3 : 2;
 const titanSource = catalogVersion === 3 ? await load('s8-sleeping-titan.mjs') : null;
 const profiles = catalogVersion === 3 ? [groundDetails ? WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR : WORLD_ASCENSION_FROSTBOUND_GENERATOR] :
@@ -102,9 +104,10 @@ function project(world, formation) {
 }
 
 function qualifyMount(seed, formation) {
-  const profile = fourRegionProfile(seed, WORLD_ASCENSION_FROSTBOUND_GENERATOR);
+  const profile = fourRegionProfile(seed, mountedV3 ? WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR : WORLD_ASCENSION_FROSTBOUND_GENERATOR);
   const world = new FourRegionWorld(seed, profile);
-  const v4 = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_WILDS_GENERATOR));
+  const previous = new FourRegionWorld(seed, fourRegionProfile(seed,
+    mountedV3 ? WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR : WORLD_ASCENSION_WILDS_GENERATOR));
   const [x, y, z, id] = formation.cells[0];
   const cx = chunkCoord(x), cz = chunkCoord(z);
   function measure(chunkWorld) {
@@ -112,14 +115,15 @@ function qualifyMount(seed, formation) {
     const mesh = meshChunk(chunkWorld, cx, cz);
     return { ms: Math.round(performance.now() - started), bytes: mesh.byteLength };
   }
-  const groundMesh = { v4: measure(v4), v5: measure(world) };
-  const before = world.save(), prior = v4.save();
+  const oldMesh = measure(previous), currentMesh = measure(world);
+  const groundMesh = mountedV3 ? { v6: oldMesh, v7: currentMesh } : { v4: oldMesh, v5: currentMesh };
+  const before = world.save(), prior = previous.save();
   for (const [x, y, z, id] of formation.cells) {
-    assert.equal(v4.get(x, y, z), BLOCK.AIR);
+    assert.equal(previous.get(x, y, z), BLOCK.AIR);
     assert.equal(world.get(x, y, z), id);
   }
   const native = qualify(world, formation);
-  assert.deepEqual(v4.save(), prior);
+  assert.deepEqual(previous.save(), prior);
   assert.deepEqual(world.save(), before);
   assert.equal(world.set(x, y, z, BLOCK.AIR), true);
   const reopened = restoreFourRegionWorld(world.save(), profile);
@@ -186,7 +190,17 @@ const cases = fixtures.map(({ seed, tile, family, origin, probes, earlierReceivi
   const formation = inherited.formation;
   return { seed, tile, family, origin, probes, cells: formation.cells.length, route: formation.route.length,
     layoutSha256: createHash('sha256').update(JSON.stringify(formation)).digest('hex'), inheritedWalk: inherited.walk,
-    ...(mode === '--mounted' ? { mounted: qualifyMount(seed, formation) } : { receiving }) };
+    ...(mode === '--mounted' || mountedV3 ? { mounted: qualifyMount(seed, formation) } : { receiving }) };
 });
+let historicalLandmarks;
+if (mountedV3) {
+  const old = JSON.parse(await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-03/frostbound-landmark-mount.json', import.meta.url), 'utf8'));
+  historicalLandmarks = old.cases.map(({ seed, family, mounted }) => {
+    const [x, y, z, id] = mounted.removedAndRestored;
+    const world = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR));
+    assert.equal(world.get(x, y, z), id);
+    return { seed, family, retainedCell: [x, y, z, id] };
+  });
+}
 console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), catalogVersion,
-  nativeSavesPreserved: true, cases }, null, 2));
+  nativeSavesPreserved: true, cases, ...(historicalLandmarks ? { historicalLandmarks } : {}) }, null, 2));

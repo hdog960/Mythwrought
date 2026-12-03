@@ -6,7 +6,8 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
-  WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -15,19 +16,23 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(import.meta.dirname, '..');
 const scope = '/Mythwrought/';
 const fixture = '/prepare-test-profiles';
-const basinSeed = -743, historicSeed = 2026;
+const frostAtlas = process.argv.includes('--frost-atlas');
+const basinSeed = frostAtlas ? 42 : -743, historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
-assert.ok(!wilds || !frostbound);
-const landmark = frostbound ? { name: 'Frozen Worldwyrm', cell: [-187, 13, 543], material: 276,
+assert.ok([wilds, frostbound, frostAtlas].filter(Boolean).length <= 1);
+const landmark = frostAtlas ? { name: 'Sleeping Titan', cell: [-359, 13, 674], material: 278,
+  approach: [-358, 9, 677], generator: WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR } :
+  frostbound ? { name: 'Frozen Worldwyrm', cell: [-187, 13, 543], material: 276,
   approach: [-186, 10, 545], generator: WORLD_ASCENSION_FROSTBOUND_GENERATOR } : wilds ? {
   name: 'Runestone Circle', cell: [-187, 7, -584], material: ENVIRONMENT_GROUND.slate,
   approach: [-190, 7, -586], generator: WORLD_ASCENSION_WILDS_GENERATOR } : null;
 const historicV3Seed = 10301;
 const activeGenerator = landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
-const historical = frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
+const historical = frostAtlas ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, historicEdit]] :
+  frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -165,9 +170,10 @@ try {
     const coldStart = performance.now();
     await reload(basinSeed, activeGenerator);
     assert.equal(await readCell(landmark.cell), landmark.material);
-    assert.equal(await readCell(refill), 0);
+    const preservedGround = frostAtlas ? [-365, 12, 675] : refill;
+    assert.equal(await readCell(preservedGround), frostAtlas ? 273 : 0);
     await aim(landmark.cell, 'targetBlock', landmark.cell, landmark.approach);
-    if (frostbound) await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.upperGpuOwners) > 0);
+    if (frostbound || frostAtlas) await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.upperGpuOwners) > 0);
     const coldReadyMs = Math.round(performance.now() - coldStart);
     const renderer = await rendererBudget();
     await page.locator('#dig').tap();
@@ -179,6 +185,7 @@ try {
     startPhase('offline candidate save replay');
     await reload(basinSeed, activeGenerator);
     assert.equal(await readCell(landmark.cell), 0);
+    assert.equal(await readCell(preservedGround), frostAtlas ? 273 : 0);
     assert.deepEqual(await saved(basinSeed), mined);
 
     for (const profile of historical) await historicalReplay(profile);
@@ -193,7 +200,8 @@ try {
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
-      renderer, offlineMineReplayed: true, dryBasinBaselinePreserved: true,
+      renderer, offlineMineReplayed: true,
+      ...(frostAtlas ? { snowdriftPreserved: [...preservedGround, 273] } : { dryBasinBaselinePreserved: true }),
       historicalSaves: historical.map(([seed, generator, edit]) => ({
         seed, generator, edit, exactBytesPreserved: true, saveAndProfileDigest: digest(originals.get(seed)),
       })), exactCandidateBytesPreserved: true }, null, 2));

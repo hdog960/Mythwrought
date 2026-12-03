@@ -208,6 +208,8 @@ Append `--catalog-v3` to the pinned landmark audit for the Sleeping Titan and Fr
 
 Use `--catalog-v3-ground` for the signed v6 receiving profile. It restores the original Frostbound S3/S4 ground pockets under the existing 64-chunk cache. The seed-42 snowdrift returns, so the native atlas finds the original Titan at probe 2,799 and the Shrine at probe 129. The snowdrift can be removed, reopened as an exact save delta, and restored to the natural voxel. The same historical v5 cell remains air. [Ground-detail and selection evidence](../developer-checkpoints/evidence/2026-12-03/frostbound-ground-v6-audit.json)
 
+Use `--catalog-v3-mounted` for v7. The original two new families mount alongside the four v5 landmark sources in one bounded tile cache. The Titan and Shrine retain their exact layouts and 19- and 13-position native approaches. Both reopen a mined voxel, and the Titan keeps its three occupied upper owners inside the 25-owner window. Four historical landmark sample cells stay exact in v7. [Mounted atlas evidence](../developer-checkpoints/evidence/2026-12-03/frostbound-atlas-v7-audit.json)
+
 ## Next engineering decision
 
 Use a small authenticated village cohort as the first placement slice. Bind one candidate settlement to existing exact-version building contracts, real access routes and revision-checked world placement. The wall refusals justify a separate perimeter-based terrain search with oriented footprint samples and source-protected foundations. Preserve inherited fill and renderer limits. Advance UNI canonical actor and gameplay integration alongside those CIV foundations. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest.
