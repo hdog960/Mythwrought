@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "456d424d4f96b71c99bc7d2c5461760945c5764c",
+  "head": "01491bb8bc43b93935b68bf5290d496eb9d02bd0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV0 complete, CIV1–CIV3 underway. First exact house placement replayed in a disposable world.",
+  "phase": "Alpha development continuity. CIV0 complete, CIV1–CIV3 underway. Exact house preflight is revision-checked.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Business recovered the interrupted Personal session at 2a2dfe04f130d5f8a5f96730b951d0fc47bb8088 and checkpointed the natural plot at 6be7f8ca751a9b016f5a3dcdf0c4b357c4d1bfb0. Micasill Step House r1:house:desert:small:015 was built on World Ascension seed 180 at [-2651, 13, -1942], using 1,240 foundation fills without grading. Existing schema-1 and construction owners reloaded 3,587 base edits, 20 Pack 2 cells, 13 manual 1/4 cells, and two Pack 5 instances. Native movement crossed the five-cell approach and doorway in 95 frames with two step-ups. All 318 source walk positions cleared the player body and all seven paired doors changed collision correctly. Original survey saves stayed unchanged. CIV is 4% with 1/18 phases, 0/16 gates and zero production admissions.",
-  "blocker": "Revision-checked canonical placement and cross-owner admission receipts remain open. This one-plot native replay uses disposable storage and separate save owners. It does not qualify a production settlement, mobile performance, rendering, or installed offline behavior. Physical iPhone and creator acceptance gate Veilreach expansion. Actual canonical gameplay writer admission and Aetherwilds material and gateway authorities remain open.",
-  "remaining": "Qualify CIV1–CIV17 and 16 CIV gates. All 3,030 versions await production qualification. Complete bounded runtime catalog loading, revision-checked placement, cross-owner persistence and failure handling, settlement roads, actors and services. Complete remaining World Ascension mounts, original UNI, Aetherwilds and Veilreach requirements. Preserve the physical iPhone, offline, save, performance and creator release gates and the return handoff exercise.",
-  "next": "Map the current terrain and sidecar mutation authorities into a bounded revision-checked dry run for this exact plot. Verify refusal after a stale terrain revision or protected cell change and determine what the canonical owners require for cross-owner rollback and durable replay. Keep production catalog admission closed.",
+  "done": "The seed 180 Micasill Step House plot at [-2651,13,-1942] now has a read-only exact-pose preflight that reuses canonical collision-source revision tracking and freshly checks support, clearance and approach. It refused a reverted terrain edit, an obstructing protected block, a Pack 2 write, active-world replacement and a live approach obstruction. The original survey and native placement replay evidence reproduced byte-for-byte. The native replay covers 318 authored walk positions and seven door pairs. CIV remains 4%, 1/18 phases, 0/16 gates and zero production admissions.",
+  "blocker": "The preflight lives in memory. Base terrain, Pack 2, manual 1/4 and Pack 5 own separate durable saves. The profiled world writer reports partial commit across base and Pack 2 and the five-pack builder has no mixed-pack batch. A canonical cross-owner commit receipt and interruption proof are needed. Physical iPhone and creator acceptance gate Veilreach expansion. Aetherwilds material, gateway and canonical gameplay admission remain open.",
+  "remaining": "Qualify CIV1–CIV17 and the 16 CIV gates. All 3,030 catalog versions await production admission. Complete bounded catalog loading, canonical cross-owner placement and recovery, settlement roads, actors and services. Finish World Ascension regional mounts, original UNI and Aetherwilds ownership requirements and Veilreach after Floating Fix acceptance. Preserve original approval and qualification gates.",
+  "next": "Inspect the pinned UNI transaction owner at 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d for a compatible staged receipt and recovery contract. Reuse its authority where applicable. Exercise an injected owner write failure on the exact disposable house placement, compare each persisted owner independently, and record what is still necessary before canonical placement can be admitted.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node v24.22.3: node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> --replay reproduced docs/civilization/VILLAGE_PLOT_REPLAY_EVIDENCE.json byte-for-byte. Native schema-1 and three sidecar snapshots SHA-256 5e53a00fd809380d6b56e8260419306c42312ed2322b6a09609700524dbdfafb. Pack 5 replay chose the journal and matched primary bytes.",
-    "node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> continued to reproduce docs/civilization/VILLAGE_PLOT_EVIDENCE.json byte-for-byte and verified production refusal.",
-    "node --test tests/manual14-layer.test.mjs tests/pack5-integration-live.test.mjs tests/cross-codex-continuity.test.mjs passed all 19 checks. node scripts/ci/build-stage-cache-manifest.mjs --check verified 410 assets.",
-    "Standing rules #492, #498, #501 and #509 remain applicable. This slice adds only development tooling and evidence. No browser or installed gate was rerun. The original gate receipts retain their exact source revisions."
+    "Node v24.22.3: node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> --preflight verified five failure paths and the unchanged exact plan. The fixture is from Builder adcdef7351e4c18a0129c50624cad4f7889e828b.",
+    "The same audit without a mode and with --replay reproduced VILLAGE_PLOT_EVIDENCE.json and VILLAGE_PLOT_REPLAY_EVIDENCE.json byte-for-byte after the planner refactor. The replay reuses canonical schema-1 and construction owners and remains disposable.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check verified 410 source assets. Standing rules #492, #498, #501 and #509 apply. The development-only changes do not require a new browser or installed gate. Existing browser and device receipts retain their exact source revisions."
   ],
   "files": [
+    "src/civilization/village-plot.mjs",
     "tools/civilization/audit-village-plot.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/VILLAGE_PLOT_EVIDENCE.json",
-    "docs/civilization/VILLAGE_PLOT_REPLAY_EVIDENCE.json",
+    "tools/civilization/village-plot-preflight.mjs",
+    "docs/civilization/VILLAGE_PLOT_PREFLIGHT_EVIDENCE.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status and verify the current owner and exact branch head before writes. The documented release or creator-authorized recovery is mandatory for an ownership change.",
-    "Use the clean detached Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b. The receiving audit verifies the geometry and Builder fixture evidence and reruns both the read-only survey and the optional native replay.",
-    "No separate Personal workspace was available in this task. Draft PR 564 records its seed 180 trial. Preserve any later-recovered Personal work as separate evidence and reconcile it against the exact current checkpoint."
+    "Start with node tools/devkit/continuity.mjs status and verify remote HEAD and owner. Business session alpha-20261203-business-civ-plot-01 inherited the interrupted Personal session via creator-authorized recovery at 2a2dfe04f130d5f8a5f96730b951d0fc47bb8088.",
+    "For Personal handoff, release to personal from the active Business session when possible. If the Business writer ends unexpectedly, the creator confirms cessation and authorizes recovery of the exact published HEAD. Preserve local unpublished commits under a separate recovery ref.",
+    "Use the clean Builder pin and run the three audit modes. Consult docs/civilization/CONTINUATION.md for the save owner map and readiness gates. Draft PR 564 is the consolidated scope record."
   ]
 }
