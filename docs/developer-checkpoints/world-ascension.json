@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "08d06ef8f1017e9848dac823591b545743703c4b",
+  "head": "08ab4e14670e447ab746a6ead01f0a2bd5ad90dd",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Paired native Wilds cold mesh census.",
+  "phase": "Alpha development continuity. CIV physical witness and canonical UNI receipt boundary.",
   "session": "alpha-20261203-personal-wilds-01",
   "operator": "personal",
-  "done": "Measured 25-owner v3 and v4 streams at both signed Runestone Circle and Fallen Sacred Arch with original Pack 2 water and fresh worlds. All three runs per case retained exact mesh digests, the player body owners, and unchanged saves. Both profiles stayed at 25 owners and zero upper GPU owners. Only the intended landmark holder gained different geometry at each site. Median window work was 688 to 781 ms and 783 to 744 ms. The prior installed v4 Mine and exact v2/v3/v4 save evidence remains pinned.",
-  "blocker": "The paired native meshes do not establish target-device streaming performance or account for the 31.8 s software-rendered browser cold approach. Ordinary New World v4 promotion still depends on broader acceptance.",
-  "remaining": "Close ordinary-world release integration, CIV live placement, UNI canonical host ownership, Aetherwilds gateway admission, Veilreach and Floating Fix physical iPhone gates, and creator publication.",
-  "next": "Reconcile CIV live settlement placement with the existing two-house native staging evidence and inherited UNI canonical transaction owner. Identify how the live host can persist and authenticate the staged receipt using existing storage/write authority before binding placement to gameplay.",
+  "done": "Reproduced the exact two-house Builder stage 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1. The original UNI GI2 transition refused the 343,305-byte witness. A 167-byte scoped digest reference committed at revision 1 in the controlled host after exact staged-byte verification. A changed witness and denied writer authority were refused. Recovery returned the same receipt without new state or physical writes.",
+  "blocker": "The compound stage proof runs in a disposable host. Its witness needs a durable physical placement owner and coordinated ownership over all participating active and historical writers. The existing admission and MOB locks each protect their own scope.",
+  "remaining": "Qualify CIV durable stage storage, live placement writer exclusion, source-approved settlements and original acceptance gates. Continue World Ascension ordinary integration, UNI actor ownership, Aetherwilds admission, Veilreach and Floating Fix physical iPhone review and creator publication.",
+  "next": "Prototype the world-scoped placement witness under the host’s existing storage namespace in an isolated fixture. Bind the native writer lease to real save keys, persist the witness before owner writes, and prove restart plus exact receipt replay without permitting a concurrent or retired writer.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-wilds-cold-mesh.mjs passed three alternating samples per profile and site. It checks signed natural cells, exact repeated solid and Pack 2 water mesh digests, owner limits and unchanged saves.",
-    "Applied #492, #498, #501 and #509. Reused the installed Wilds evidence from checkpoint 5ea8079b09873b2434cc8fc4c39e74d99cc96ec6. The focused Node run measures cold native work independently of the browser and generated cache."
+    "node tools/civilization/audit-village-cohort.mjs <pinned-builder-checkout> --gi2 <pinned-uni-checkout> passed with the exact native staged bytes, original GI2 size refusal, denied authority, exact receipt replay and unchanged physical state.",
+    "The reproduced witness digest matches VILLAGE_COHORT_STAGE_EVIDENCE.json. Its existing failure matrix was reused. Syntax and git diff --check passed. Rules #492, #498, #501 and #509 applied."
   ],
   "files": [
-    "tools/world-ascension/audit-wilds-cold-mesh.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/wilds-v4-cold-mesh.json",
+    "tools/civilization/village-gi2-receipt.mjs",
+    "tools/civilization/audit-village-cohort.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/civilization/VILLAGE_COHORT_GI2_EVIDENCE.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Personal session alpha-20261203-personal-wilds-01 owns the consolidated development branch. Use node tools/devkit/continuity.mjs status to verify exact remote identity before writes.",
-    "Installed Wilds report is docs/developer-checkpoints/evidence/2026-12-03/wilds-v4-offline-browser.json. CIV and UNI original source pins and two-house staged recovery proof are in docs/civilization/CONTINUATION.md."
+    "Personal session alpha-20261203-personal-wilds-01 is active on the consolidated branch. Read the latest exact remote authority with node tools/devkit/continuity.mjs status before shared writes.",
+    "Wilds installed evidence checkpoint 5ea8079b09873b2434cc8fc4c39e74d99cc96ec6 and paired native mesh checkpoint b0ec07f7fe3fdc2a680863f96e4fe9ea98ccec38 apply to unchanged game source 6b2217ebc416c1636774c1939be17bc34c967228.",
+    "CIV pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Reproduce in clean detached source checkouts."
   ]
 }
