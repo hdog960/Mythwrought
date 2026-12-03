@@ -12,14 +12,19 @@ import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile
 import { createMobSourceRevision } from '../src/mobs/source-edit-epoch.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { BLOCK, baseBlock, collides, worldKey } from '../src/voxel.mjs';
+import { auditGatewayConnectors } from './aetherwilds-gateway-connectors.mjs';
 
-const root = process.argv[2];
+const [root, mode, ...extra] = process.argv.slice(2);
 assert.ok(root, 'Pass the clean detached Aetherwilds checkout');
+assert.ok(extra.length === 0 && (mode === undefined || mode === '--connectors'));
 const sourceHead = '8540637a96455919916bc54a32531982a2790ffb';
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
 assert.equal(git('status', '--porcelain'), '');
 const { planBoundGateway } = await import(pathToFileURL(resolve(root, 'src/aetherwilds/gateway.mjs')).href);
+const materialCatalog = mode === '--connectors'
+  ? (await import(pathToFileURL(resolve(root, 'src/aetherwilds/material-port.mjs')).href)).CANDIDATE_MATERIALS
+  : null;
 const seed = 180, site = { x: 141, y: -31, z: 128 };
 const upper = planUnderworldRegion(seed, 0, 0).layers[0];
 const asWorld = ({ x, y, z }) => [site.x + x, site.y + y, site.z + z];
@@ -81,6 +86,10 @@ function audit(generator) {
       materials: [...materials].sort(), floorContacts, supportingFloorCells, openEntranceCells,
       blockedCells: cuts.size, occupiedByMaterial, protectedCuts, outsideNetwork, sectionCosts, faceGrowth,
       withinCarveLimits, routes };
+    if (materialCatalog) {
+      const anchor = { x: upper.hub.x + 8, feet: upper.hub.y, z: upper.hub.z };
+      witness.connectors = auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor);
+    }
     return { siteId, caveSourceId: 'living-underworld:initial-chamber', revision: expected,
       caveReachable: routes.every(route => route.outward.ok && route.inward.ok),
       clearVolume: cuts.size === 0, supported: supportingFloorCells === floorContacts,
