@@ -10,8 +10,31 @@ import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
 import { naturalCaveCorridor } from '../src/exploration-cues.mjs';
 import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
+import { Pack2LiveWorld } from '../src/pack2-world.mjs';
+import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
 
 const ascension = 'mythwrought-world-ascension-v1';
+
+test('the natural Frostbound pond uses the original water owner under mineable ice', () => {
+  const seed = 180, water = [119, 4, 347], ice = [119, 5, 347];
+  const profile = fourRegionProfile(seed, ascension);
+  const base = new FourRegionWorld(seed, profile), world = new Pack2LiveWorld(base);
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  assert.equal(world.get(...ice), 275);
+  assert.equal(historic.get(...ice), BLOCK.AIR);
+  assert.equal(world.get(...water), 76);
+  assert.equal(world.getPack2State(...water)?.source, true);
+  assert.equal(world.pack2WaterSectionEntries(7, 21, 0).length, 60);
+  assert.equal(world.pack2WaterSectionEntries(7, 22, 0).length, 26);
+  assert.ok(pack2WaterSectionVertices(world, 7, 21, 0).byteLength > 0);
+  assert.deepEqual(raycast(world, [119.5, 6.8, 347.5], [0, -1, 0], 4)?.hit, ice);
+  assert.equal(world.set(...ice, BLOCK.AIR), true);
+  const reopened = new Pack2LiveWorld(restoreFourRegionWorld(base.save(), profile));
+  assert.deepEqual(reopened.base.save().edits, [[...ice, BLOCK.AIR]]);
+  assert.equal(reopened.get(...ice), BLOCK.AIR);
+  assert.equal(reopened.getPack2State(...water)?.source, true);
+  assert.deepEqual(raycast(reopened, [119.5, 6.8, 347.5], [0, -1, 0], 4)?.hit, [119, 3, 347]);
+});
 
 test('World Ascension keeps a distinct canonical profile and reopens edits against it', () => {
   const seed = -743, point = [120, 7, 45];

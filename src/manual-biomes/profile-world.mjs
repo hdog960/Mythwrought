@@ -18,6 +18,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
+import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -119,6 +120,7 @@ export function validateFourRegionProfile(input,seed){
 export class FourRegionWorld extends VoxelWorld{
   #upperSource;
   #ascensionEntrance;
+  #mirrorfrostPond;
   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
@@ -154,6 +156,7 @@ export class FourRegionWorld extends VoxelWorld{
     if(ascension){
       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
       this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
+      this.#mirrorfrostPond=createInitialMirrorfrostPond(this,(x,y,z)=>this.#originalTerrain(x,y,z));
       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
@@ -195,10 +198,13 @@ export class FourRegionWorld extends VoxelWorld{
   environmentOasisWaterEntries(cx,cz){
     if(!this._environmentOases)return [];
     const site=this._oasisNear(cx*16+8,cz*16+8,8);
-    return (site?.water??[]).filter(([x,,z,key])=>chunkCoord(x)===cx&&chunkCoord(z)===cz&&
+    const desert=(site?.water??[]).filter(([x,,z,key])=>chunkCoord(x)===cx&&chunkCoord(z)===cz&&
       !this.edits.has(key)).map(([,,,key])=>[key,OASIS_WATER]);
+    return this.#mirrorfrostPond?[...desert,...this.#mirrorfrostPond.waterEntries(cx,cz)]:desert;
   }
   environmentWaterState(x,y,z){
+    const pond=this.#mirrorfrostPond?.waterState(x,y,z);
+    if(pond)return pond;
     if(!this._environmentOases||y<2||y>13)return null;
     const cell=this._oasisNear(x,z)?.columns.get(x+','+z);
     return cell?.get(y)===OASIS_WATER.id&&!this.edits.has(worldKey(x,y,z))?OASIS_WATER:null;
@@ -321,6 +327,9 @@ export class FourRegionWorld extends VoxelWorld{
   }
   naturalAndLandmarkBlock(x,y,z){
     if(y>WORLD_MAX_Y)return this.#upperSource?.get(x,y,z)??BLOCK.AIR;
+    return this.#mirrorfrostPond?.get(x,y,z)??this.#originalTerrain(x,y,z);
+  }
+  #originalTerrain(x,y,z){
     if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
     const cave=this.environmentCaves?.get(x,y,z);
     if(cave!==undefined)return cave;
