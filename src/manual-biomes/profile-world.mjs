@@ -282,7 +282,9 @@ export class FourRegionWorld extends VoxelWorld{
   }
   _environmentBaseline(x,y,z,block=super.naturalAndLandmarkBlock(x,y,z)){
     const cave=this.environmentCaves.get(x,y,z);
-    if(cave!==undefined)return cave;
+    return cave??this.#environmentTreeBaseline(x,y,z,block);
+  }
+  #environmentTreeBaseline(x,y,z,block){
     // Suppress only naturally seeded WOOD/LEAVES from grove trees and authored
     // tree-shaped landmarks that would cross Desert. Non-tree landmarks, caves
     // and player edits retain their independent readers and precedence.
@@ -376,12 +378,12 @@ export class FourRegionWorld extends VoxelWorld{
     const base=this.#peaksRaw?.(x,y,z)??super.naturalAndLandmarkBlock(x,y,z);
     // Critical collision/mesh fast path: deep sections never scan a surface
     // column. Only natural topsoil and potentially raised shelves are sampled.
-    if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||
-       y>WORLD_MAX_Y||y<terrainHeight(x,z,this.seed)-2)
-      return base;
+    if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||y>WORLD_MAX_Y)return base;
+    const legacyHeight=terrainHeight(x,z,this.seed);
+    if(y<legacyHeight-2)return base;
     const overlay=this._columnPlan(x,z).get(y);
     if(!environmentalProfile(this.profile.generator))return overlay??base;
-    const ground=overlay??this._environmentBaseline(x,y,z,base);
+    const ground=overlay??this.#environmentTreeBaseline(x,y,z,base);
     // Some Desert shoulder columns deliberately fail the full terrain plan
     // because protected underlying cave air or authored geometry would be
     // overwritten. Preserve that entire protected envelope; recolor ONLY
@@ -389,9 +391,9 @@ export class FourRegionWorld extends VoxelWorld{
     // Explicit edits remain authoritative in VoxelWorld.get, and all older
     // generation profiles already returned above.
     if(overlay===undefined&&ground===BLOCK.GRASS&&
-       y===terrainHeight(x,z,this.seed)&&
+       y===legacyHeight&&
        v6BiomeAt(x,z,this.seed)?.name==='desert')return 256;
-    if(ground!==BLOCK.AIR||y<=terrainHeight(x,z,this.seed))return ground;
+    if(ground!==BLOCK.AIR||y<=legacyHeight)return ground;
     const existing=this._environmentTreeAt(x,y,z);
     if(existing!==BLOCK.AIR)return existing;
     if(usesMountainV8Terrain(this.profile.generator)){
