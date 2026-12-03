@@ -9,7 +9,7 @@ const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] 
 const approachLength = 5;
 const searchStride = 4;
 
-function createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved = () => false) {
+function createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved = () => false, tradeApproach = false) {
   const surfaces = new Map();
   function surfaceAt(x, z) {
     if (isReserved(x, z)) return null;
@@ -35,21 +35,25 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, isReser
 
   function approach({ at: [x, y, z], facing }, length) {
     const [dx, dz] = directions[facing];
-    const route = [];
+    const route = [], fill = [];
     let previousY = y;
-    // The qualified Hearth source has an exterior floor cell ahead of its portal.
-    for (let offset = 2; offset < 2 + length; offset++) {
+    // The Hearth source already supplies the exterior threshold. The trade
+    // source uses its original stepped approach starting at the first cell.
+    const first = tradeApproach ? 1 : 2;
+    for (let offset = first; offset < first + length; offset++) {
       const px = x + offset * dx, pz = z + offset * dz;
       const surface = surfaceAt(px, pz);
       if (surface?.kind !== site.biome) break;
-      const feetY = surface.topY + 1;
+      const fromY = surface.topY + 1;
+      const feetY = tradeApproach && offset < 4 ? Math.max(fromY, y - offset) : fromY;
       if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
-          !isClear({ min: [px, feetY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
+          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
           collides(world, px + .5, feetY, pz + .5)) break;
       route.push([px, feetY, pz]);
+      if (feetY > fromY) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
       previousY = feetY;
     }
-    return route;
+    return { route, fill };
   }
 
   return (x, z, turns) => {
@@ -70,11 +74,13 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, isReser
     }
     const plan = planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
       isClear, surfaceAt,
-      canUseEntrance: anchor => approach(anchor, 1).length === 1,
-      canConnectRoad: anchor => approach(anchor, approachLength).length === approachLength,
+      canUseEntrance: anchor => approach(anchor, 1).route.length === 1,
+      canConnectRoad: anchor => approach(anchor, approachLength).route.length === approachLength,
     });
     if (!plan.ok) return plan;
-    return { ok: true, candidate: { plan, approaches: plan.entrances.map(anchor => approach(anchor, approachLength)) } };
+    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength));
+    return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
+      ...(tradeApproach ? { approachFill: lanes.flatMap(lane => lane.fill) } : {}) } };
   };
 }
 
@@ -86,13 +92,13 @@ function orientedFootprint(contract, turns) {
 // Return a witnessed plot and its short natural approach for development only.
 // The caller supplies the pinned Builder planner and an inspected fixture contract.
 export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, {
-  isReserved, radius = site.radius,
+  isReserved, radius = site.radius, tradeApproach = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   if (!Number.isSafeInteger(radius) || radius < searchStride || radius > 48 || radius % searchStride !== 0)
     return result;
   if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome)) return result;
-  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved);
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach);
   const offsets = [];
   for (let dz = -radius; dz <= radius; dz += searchStride) {
     for (let dx = -radius; dx <= radius; dx += searchStride) offsets.push([dx, dz]);
@@ -116,7 +122,8 @@ export function surveyHearthVillagePlot(world, site, contract, planBuildingPlace
 // Bind one surveyed plot to the current owner's collision-source epoch.
 // Fresh exact-pose reads also guard the planner's terrain and approach inputs.
 // The resulting preflight is in-memory evidence only.
-export function prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate) {
+export function prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate,
+  { isReserved, tradeApproach = false } = {}) {
   const world = getWorld();
   const revision = createMobSourceRevision(world);
   const expectedRevision = revision();
@@ -135,7 +142,7 @@ export function prepareHearthVillagePlacement(getWorld, site, contract, planBuil
   function recheck() {
     checkRevision();
     if (refusal) return Object.freeze(refusal);
-    const current = createPlotPlanner(world, site, contract, planBuildingPlacement)(x, z, turns);
+    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach)(x, z, turns);
     refusal ??= stale();
     if (!refusal && !current.ok) refusal = current;
     if (!refusal && JSON.stringify(current.candidate) !== expected) {

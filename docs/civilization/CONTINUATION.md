@@ -20,16 +20,16 @@ The authoritative directives are preserved as received. [Unified Alpha roadmap](
 
 ## CIV progress
 
-**4% weighted completion.** CIV0 is complete and accounts for 4 points. CIV1–CIV3 have partial evidence and account for no completed phase weight yet. **1/18 phases and 0/16 acceptance gates passed.** The overall Alpha gate ledger now includes the 18 CIV phases and 16 gates alongside the full earlier programs. The source roadmaps specify individual program weights. A single overall percentage would require a creator-approved cross-program weighting.
+**4% weighted completion.** CIV0 is complete and accounts for 4 points. CIV1–CIV5 and CIV15 have partial evidence and remain open. **1/18 phases and 0/16 acceptance gates passed.** The overall Alpha gate ledger now includes the 18 CIV phases and 16 gates alongside the full earlier programs. The source roadmaps specify individual program weights. A single overall percentage would require a creator-approved cross-program weighting.
 
 | Measure | Evidence |
 | --- | --- |
 | Preserved geometry | 3,030/3,030 canonical IDs with exact effective versions. 42,095,286 occupied cells in the inherited catalog. |
 | Production-qualified versions | 0/3,030. The real catalog refuses city admission and production placement for all three inspected wall versions. |
-| Natural surface siting | 128 read-only candidates across three signed seeds, all five biomes and 14 of 15 biome/classification pairs. The shortlist contains 96 village, 26 town and 6 city sites. Mountain cities remain unrepresented in this sample. One exact small-house contract passed the provisional desert plot survey on seed 180. |
+| Natural surface siting | 128 read-only candidates across three signed seeds, all five biomes and 14 of 15 biome/classification pairs. The shortlist contains 96 village, 26 town and 6 city sites. Mountain cities remain unrepresented in this sample. Two exact small houses and the original Redwash provision house passed provisional plot surveys on seed 180. |
 | Qualified generated settlements | 0 village, 0 town, 0 city. Witness targets remain 50 of each, at least ten per biome/classification pair, across at least ten seeds. |
 | Citizens and economy | Canonical UNI actor, commerce, inventory, quest and shrine integration pending. No new competing simulation or writer was introduced. |
-| Persistence | One exact house and its terrain and construction sidecars reloaded through existing native save owners in a disposable world. Revision-checked settlement placement, actor, service and destruction replay are pending. |
+| Persistence | Two exact houses and the first paved road reopened with independent, revision-checked UNI receipts through existing terrain and construction owners. General settlement, services and destruction replay remain open. |
 | Mobile and PWA | Combined game passes the installed Chromium path. CIV mobile and offline gates await a complete natural settlement and physical iPhone qualification. |
 | Remaining CIV sessions | Rough estimate of 15–30 substantial implementation checkpoints. Reassess after one fully playable natural village and the first complete wall placement. |
 
@@ -41,7 +41,8 @@ The machine-readable evidence records each seed, biome and class count and each 
 | CIV1 production catalog | 5% | Intake probe opens the original catalog and reads three exact walls one at a time. Bounded production source loaders and admissions are open. |
 | CIV2 natural geography | 6% | Seeded surface shortlist implemented. Full natural distribution, footprint eligibility, reservations and resource checks are open. |
 | CIV3 foundations | 7% | One desert house passed the inherited foundation and short approach rules on generated terrain. Sunrack returned a bearing-surface refusal. Mossarch and Frostline returned clearance refusals at all four sampled sites. Natural final qualification is open. |
-| CIV4–CIV8 infrastructure, villages, towns, cities and identity | 30% | Open. Use the original counts, weights and uniqueness rules. |
+| CIV4 roads, paths and infrastructure | 7% | A 66-cell paved connection replays between two house approaches in the closed game. Regional coverage and full settlement routes remain open. |
+| CIV5–CIV8 villages, towns, cities and identity | 23% | The first provisional service plot is connected to the two-house road. Use the original settlement counts, weights and uniqueness rules. |
 | CIV9–CIV14 citizens, behavior, commerce, quests, institutions and defense | 32% | Open. Use the existing UNI and Adventure authorities. |
 | CIV15 persistence | 5% | Open. |
 | CIV16 mobile performance | 5% | Open. |
@@ -81,6 +82,8 @@ Append `--replay` to place and reload both houses in one disposable v2 store wit
 Append `--road` to pave the interior of the 68-position connection in a disposable signed v2 save. The 66 original Pack 2 limestone cobbles survived the existing Pack 2 and terrain save and reload. The native controller walked every position in both directions. Both natural approach endpoints and all original house geometry, shaped pieces and doors retained their bytes. The road plan rejected a reserved column and a terrain edit even after the edit was reverted. [Paved connection evidence](VILLAGE_PAVED_CONNECTION_EVIDENCE.json)
 
 Run the closed browser fixture with `--village-road` against the original disposable durable house store. Under its scoped lease, the road owner derives the exact terrain and Pack 2 journal bytes and rejects an altered record or stale terrain. The closed game repaired an interrupted road primary, waited for the new UNI road receipt at revision 2, and preserved the original house receipt at revision 1. Chromium moved the player across the cobbles with the real forward control and reopened the same paved save. [Authorized private road evidence](VILLAGE_AUTHORIZED_ROAD_EVIDENCE.json)
+
+Run `node tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT` for Redwash Offset Provision House. Its pinned trade contract found a seed-180 plot at `[-2633, 11, -1911]` using turn 1 and 1,447 foundation cells. The original stepped entrance rule supports both five-position approaches with two fill cells total. A 77-position native trail connects the service plot to the existing road endpoint in both directions, and the native player can cross between the two approach ends. The survey reserves the earlier houses and road, and invalidates its authorization after a terrain revision. [Redwash plot and approach evidence](VILLAGE_REDWASH_PLOT_EVIDENCE.json)
 
 Append `--stage` to serialize the two-house versions, poses, world profile and exact prior and final save bytes from the native owners. The development fixture writes and reopens the 343,305-byte witness through a temporary file. An injected Pack 2 journal failure and a base journal failure remain partial and preserve the existing bytes. A verified base journal with all construction owners staged repairs through the original base writer. A later genuine Pack 2 player write, a corrupt witness and a different world scope each refuse repair. The receiving game still needs a durable authority to supply this witness and certify write exclusion. [Two-house stage evidence](VILLAGE_COHORT_STAGE_EVIDENCE.json)
 

@@ -4,13 +4,12 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
+import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
-import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { STEP_HEIGHT } from '../../src/physics.mjs';
+import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 
 const [sourceRoot, mode, uniRoot, ...extra] = process.argv.slice(2);
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
@@ -68,43 +67,6 @@ function record(result) {
   return { attempts, refusals, plan, approaches: candidate.approaches, foundationColumns: foundation.length };
 }
 
-function connectApproaches(site, a, b) {
-  const start = a.approaches[0].at(-1), end = b.approaches[0].at(-1);
-  const blockedByA = reserve(a), blockedByB = reserve(b);
-  const key = (x, z) => x + ',' + z;
-  const endKey = key(end[0], end[2]);
-  const x0 = Math.min(start[0], end[0]) - 12, x1 = Math.max(start[0], end[0]) + 12;
-  const z0 = Math.min(start[2], end[2]) - 12, z1 = Math.max(start[2], end[2]) + 12;
-  const neighbors = [[1, 0], [0, -1], [-1, 0], [0, 1]];
-  const queue = [{ cell: start, prior: null }];
-  const visited = new Set([key(start[0], start[2])]);
-  const surfaces = new Map();
-  for (let index = 0; index < queue.length; index++) {
-    const current = queue[index];
-    const [x, feet, z] = current.cell;
-    if (key(x, z) === endKey) {
-      const route = [];
-      for (let entry = current; entry; entry = entry.prior) route.push(entry.cell);
-      route.reverse();
-      const poses = route.map(([x, feet, z]) => ({ x, feet, z }));
-      const forward = traverseRetainedDescent(world, poses);
-      const reverse = traverseRetainedDescent(world, poses.toReversed());
-      return { route, forward, reverse };
-    }
-    for (const [dx, dz] of neighbors) {
-      const nx = x + dx, nz = z + dz, id = key(nx, nz);
-      if (nx < x0 || nx > x1 || nz < z0 || nz > z1 || visited.has(id)) continue;
-      if (id !== endKey && (blockedByA(nx, nz) || blockedByB(nx, nz))) continue;
-      if (!surfaces.has(id)) surfaces.set(id, settlementBiomeAt(nx, nz, seed) === site.biome
-        ? readSettlementBearingColumn(world, nx, nz) : null);
-      const column = surfaces.get(id);
-      if (!column || column.water || Math.abs(column.topY + 1 - feet) > STEP_HEIGHT) continue;
-      visited.add(id);
-      queue.push({ cell: [nx, column.topY + 1, nz], prior: current });
-    }
-  }
-  return null;
-}
 for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witness; rx++) {
   const site = discoverSettlementSite(world, rx, rz);
   if (site?.classification !== 'village' || site.biome !== 'desert') continue;
@@ -128,7 +90,9 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     }
     for (const [x, , z] of approaches.flat()) assert.equal(reserved(x, z), false);
     assert.deepEqual(surveyHearthVillagePlot(world, site, second, planBuildingPlacement, search), b);
-    const connection = connectApproaches(site, a.candidate, b.candidate);
+    const blockedByB = reserve(b.candidate);
+    const connection = findVillageConnection(world, site, a.candidate.approaches[0].at(-1), b.candidate.approaches[0].at(-1),
+      (x, z) => reserved(x, z) || blockedByB(x, z));
     assert.ok(connection?.forward.ok && connection.reverse.ok, 'Native approach connection failed');
     assert.equal(connection.forward.reached, connection.route.length);
     assert.equal(connection.reverse.reached, connection.route.length);
