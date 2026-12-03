@@ -13,8 +13,8 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 
 const [sourceRoot, mode, ...extra] = process.argv.slice(2);
-assert.ok(sourceRoot && !extra.length && [undefined, '--replay'].includes(mode),
-  'Pass the detached Builder source checkout and optional --replay');
+assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage'].includes(mode),
+  'Pass the detached Builder source checkout and optional --replay or --stage');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -46,7 +46,7 @@ const seed = 180;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const observed = [];
-let witness, replay;
+let witness, qualification;
 function contains({ min, max }, x, z) {
   return x >= min[0] && x < max[0] && z >= min[2] && z < max[2];
 }
@@ -126,15 +126,17 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     assert.equal(connection.forward.reached, connection.route.length);
     assert.equal(connection.reverse.reached, connection.route.length);
     witness = { site, buildings: [record(a), record(b)], connection };
-    if (mode === '--replay') {
+    if (mode) {
       const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
         await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
-      const { replayVillageCohort } = await import('./village-plot-replay.mjs');
+      const { replayVillageCohort, auditVillageCohortStage } = await import('./village-plot-replay.mjs');
       const plots = [a.candidate, b.candidate].map(({ plan, approaches }) => {
         const { blueprint } = sources.find(source => source.contract.canonicalId === plan.canonicalId);
         return { plan, approach: approaches[0], overlay: buildHearthsDoorSuccessor(blueprint) };
       });
-      replay = await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing });
+      qualification = mode === '--replay'
+        ? await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing })
+        : await auditVillageCohortStage({ world, plots, site: site.id });
     }
     break;
   }
@@ -142,5 +144,5 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
 assert.ok(witness, 'No two distinct houses passed the bounded site search');
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ sourceHead, seed, generator: world.base.generationProfile.generator,
-  contracts: pins, ...(replay ? { site: witness.site.id, replay } : { observed, witness }),
+  contracts: pins, ...(mode ? { site: witness.site.id, [mode.slice(2)]: qualification } : { observed, witness }),
   productionAdmitted: false, worldSaveChanged: false }, null, 2));

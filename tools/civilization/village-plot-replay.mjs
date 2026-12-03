@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
+import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
-import { savePack2LiveWorld } from '../../src/pack2-world.mjs';
+import { pack2StorageKey, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { createPack5LiveAdapter } from '../../src/pack5-integration/live-adapter.mjs';
 import { pack5SidecarKey } from '../../src/pack5-integration/sidecar-storage.mjs';
 import { SAVE_JOURNAL_SUFFIX } from '../../src/persistence.mjs';
@@ -217,6 +221,73 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
+}
+
+export async function auditVillageCohortStage({ world, plots, site }) {
+  const prepared = await stageVillagePlots(world, plots);
+  const seed = world.seed;
+  reopenVillage(world, prepared);
+  const expected = readVillagePlacementSave(prepared.storage, seed);
+  const scope = { site, seed, generator: world.base.generationProfile.generator };
+  const record = encodeVillagePlacementStage({ ...scope, plans: plots.map(plot => plot.plan),
+    before: prepared.before, staged: expected });
+  const directory = await mkdtemp(join(tmpdir(), 'mythwrought-village-stage-'));
+  let reopened;
+  try {
+    const path = join(directory, 'stage.json');
+    await writeFile(path, record, { flag: 'wx' });
+    reopened = await readFile(path, 'utf8');
+  } finally {
+    await rm(directory, { recursive: true });
+  }
+  assert.equal(reopened, record);
+  const inspect = storage => inspectVillagePlacementStage(storage, reopened, scope);
+  const authorize = candidate => candidate === seed;
+  const repair = storage => repairVillagePlacementStage(storage, reopened, scope, authorize);
+  assert.equal(inspect(prepared.storage).state, 'staged');
+  const corrupt = { ...JSON.parse(reopened), checksum: '00000000' };
+  assert.equal(inspectVillagePlacementStage(prepared.storage, JSON.stringify(corrupt), scope).state, 'invalid-stage');
+  assert.equal(inspectVillagePlacementStage(prepared.storage, reopened, { ...scope, seed: 10301 }).state, 'foreign-stage');
+
+  const failures = {};
+  for (const [label, key, failedOwner, classification] of [
+    ['pack2Journal', pack2StorageKey(seed) + '-journal', 'pack2', 'partial'],
+    ['baseJournal', worldSlotKey(seed) + SAVE_JOURNAL_SUFFIX, 'base', 'partial'],
+    ['basePrimary', worldSlotKey(seed), 'base', 'journal-recoverable'],
+  ]) {
+    const { storage, staged } = await stageVillagePlots(world, plots);
+    const fault = { getItem: storage.getItem, setItem(name, bytes) {
+      if (name === key) throw Error('Injected ' + label + ' failure');
+      storage.setItem(name, bytes);
+    } };
+    const saved = saveM2World(fault, staged);
+    assert.equal(saved.ok, false);
+    assert.equal(saved.stage, failedOwner);
+    assert.match(saved.reason, /Injected/);
+    const observed = readVillagePlacementSave(storage, seed);
+    const result = inspect(storage);
+    assert.equal(result.state, classification);
+    const recovered = repair(storage);
+    if (classification === 'journal-recoverable') {
+      assert.deepEqual(recovered, { ok: true, state: 'staged', repaired: true });
+      assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+    } else {
+      assert.deepEqual(recovered, { ok: false, state: 'partial' });
+      assert.deepEqual(readVillagePlacementSave(storage, seed), observed);
+    }
+    failures[label] = { failedOwner, result, recovered };
+  }
+
+  const [x, y, z] = plots[0].plan.origin;
+  const later = openM2World(prepared.storage, planM2WorldChoice(String(seed))).world;
+  assert.equal(later.placePack2(x + 100, y + 20, z, WATER_CANDIDATE_ID, waterCell()), true);
+  assert.equal(savePack2LiveWorld(prepared.storage, later).ok, true);
+  const intervening = readVillagePlacementSave(prepared.storage, seed);
+  assert.equal(inspect(prepared.storage).state, 'unknown-bytes');
+  assert.deepEqual(repair(prepared.storage), { ok: false, state: 'unknown-bytes' });
+  assert.deepEqual(readVillagePlacementSave(prepared.storage, seed), intervening);
+  return { recordBytes: Buffer.byteLength(reopened), recordSha256: createHash('sha256').update(reopened).digest('hex'),
+    wrongScopeRefused: true, corruptRecordRefused: true, newPlayerWritePreserved: true, failures };
 }
 
 /** Separate native owner saves under an injected failure in disposable storage. */

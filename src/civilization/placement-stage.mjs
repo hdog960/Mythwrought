@@ -1,0 +1,85 @@
+import { isWorldAscensionGenerator } from '../environment-ground.mjs';
+import { BIOME_PROFILE_SUFFIX, readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
+import { saveFingerprint } from '../persistence.mjs';
+import { worldSlotKey } from '../seeds.mjs';
+import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
+import { readVillagePlacementSave, repairVillagePlacementSave } from './placement-save-repair.mjs';
+
+const stageVersion = 1;
+const maxStageLength = 2 * 1024 * 1024;
+const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
+
+function hasScope(stage, scope) {
+  return stage.site === scope.site && stage.seed === scope.seed && stage.generator === scope.generator;
+}
+
+function validateStage(stage) {
+  const { site, seed, generator, plots, before, staged } = stage;
+  if (Object.keys(stage).length !== fields.length || fields.some(field => !Object.hasOwn(stage, field)) ||
+      !Number.isInteger(seed) || seed !== (seed | 0) || !isWorldAscensionGenerator(generator) ||
+      typeof site !== 'string' || !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) ||
+      !site.startsWith('civ:surface-v1:' + seed + ':') ||
+      !Array.isArray(plots) || plots.length < 1 || plots.length > 8)
+    throw Error('Invalid village stage scope');
+  const ids = new Set();
+  for (const { canonicalId, sourceVersion, origin, turns } of plots) {
+    if (typeof canonicalId !== 'string' || !/^[a-z0-9:-]{1,128}$/.test(canonicalId) || ids.has(canonicalId) ||
+        typeof sourceVersion !== 'string' || !/^[a-f0-9]{64}$/.test(sourceVersion) ||
+        !Array.isArray(origin) || origin.length !== 3 || !origin.every(Number.isSafeInteger) ||
+        ![0, 1, 2, 3].includes(turns)) throw Error('Invalid staged building identity');
+    ids.add(canonicalId);
+  }
+  if (classifyVillagePlacementRecovery(before, staged, staged).state !== 'staged')
+    throw Error('Invalid staged village owner bytes');
+  const key = worldSlotKey(seed) + BIOME_PROFILE_SUFFIX;
+  const profileRecords = new Map([[key, staged.profile[0]], [key + '-journal', staged.profile[1]]]);
+  const identity = readFourRegionProfile({ getItem: key => profileRecords.get(key) ?? null }, seed);
+  if (identity?.recovered !== false || identity.profile.generator !== generator ||
+      JSON.parse(before.base[0])?.seed !== seed || JSON.parse(staged.base[0])?.seed !== seed)
+    throw Error('Staged village save belongs to a different world');
+}
+
+// Serialize observed owner bytes for the caller's existing durable transaction
+// owner. The checksum verifies integrity; authority comes from that owner.
+export function encodeVillagePlacementStage({ site, seed, generator, plans, before, staged }) {
+  const plots = plans.map(({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns }));
+  const stage = { site, seed, generator, plots, before, staged };
+  validateStage(stage);
+  const raw = JSON.stringify(stage);
+  const record = JSON.stringify({ version: stageVersion, checksum: saveFingerprint(raw), raw });
+  if (record.length > maxStageLength) throw Error('Village stage exceeds its save budget');
+  return record;
+}
+
+function openStage(record, expectedScope) {
+  try {
+    if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
+    const { version, checksum, raw } = JSON.parse(record);
+    if (version !== stageVersion || typeof raw !== 'string' || saveFingerprint(raw) !== checksum)
+      return { state: 'invalid-stage' };
+    const stage = JSON.parse(raw);
+    validateStage(stage);
+    if (!expectedScope || !hasScope(stage, expectedScope)) return { state: 'foreign-stage' };
+    return { state: 'verified', stage };
+  } catch {
+    return { state: 'invalid-stage' };
+  }
+}
+
+export function inspectVillagePlacementStage(storage, record, expectedScope) {
+  const result = openStage(record, expectedScope);
+  if (!result.stage) return result;
+  const { seed, before, staged } = result.stage;
+  try {
+    return classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed));
+  } catch {
+    return { state: 'owner-unavailable' };
+  }
+}
+
+export function repairVillagePlacementStage(storage, record, expectedScope, hasWriteAuthority) {
+  const result = openStage(record, expectedScope);
+  if (!result.stage) return { ok: false, state: result.state };
+  const { seed, before, staged } = result.stage;
+  return repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority });
+}
