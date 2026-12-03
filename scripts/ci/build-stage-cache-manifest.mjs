@@ -27,11 +27,24 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
     .map(path=>[path,path+'?mw-release='+release]));
   const pinScript='<script type="importmap" id="releaseModulePins">\n'+
     JSON.stringify({imports},null,2)+'\n</script>';
-  if(!importMapMarker.test(index))throw new Error('Release module pin map is missing');
-  if(index.match(importMapMarker)[0]!==pinScript){
-    if(!updatePins)throw new Error('Release module pin map is stale');
-    await writeFile(indexPath,index.replace(importMapMarker,pinScript));
+  const htmlPins=[
+    ['release meta tag',/<meta name="mythwrought-release" data-mw-release="[^"]+" content="[^"]+">/,
+      '<meta name="mythwrought-release" data-mw-release="'+release+'" content="'+release+'">'],
+    ['stylesheet URL',/<link rel="stylesheet" href="\.\/styles\.css\?mw-release=[^"]+">/,
+      '<link rel="stylesheet" href="./styles.css?mw-release='+release+'">'],
+    ['main module URL',/<script type="module" src="\.\/src\/main\.mjs\?mw-release=[^"]+">/,
+      '<script type="module" src="./src/main.mjs?mw-release='+release+'">'],
+    ['module pin map',importMapMarker,pinScript]
+  ];
+  let pinnedIndex=index;
+  for(const [name,pattern,expected] of htmlPins){
+    const actual=index.match(pattern)?.[0];
+    if(!actual)throw new Error('Missing HTML '+name);
+    if(actual===expected)continue;
+    if(!updatePins)throw new Error('Stale HTML '+name);
+    pinnedIndex=pinnedIndex.replace(pattern,()=>expected);
   }
+  if(pinnedIndex!==index)await writeFile(indexPath,pinnedIndex);
   const assets=await Promise.all(paths.map(async path=>{
     const bytes=await readFile(resolve(root,path==='./'?'index.html':path));
     return [path,createHash('sha256').update(bytes).digest('hex')];
