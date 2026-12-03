@@ -15,10 +15,12 @@ import {createSnowS17SitePlanner,snowS17ColumnPlan} from './snowy-s17-fresh-sour
 import {EnchantedSiteBiomeCache} from './enchanted-tree-site-biome-cache.mjs';
 import {OASIS_WATER,nearOasisSite,oasisSites,planOasis} from './environment-oasis.mjs';
 import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILREACH_GENERATOR,
-  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+  VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,
+  isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
+import {createAscensionPeaks,createPeaksBaselineReader} from '../world-ascension/shattered-peaks-source.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -91,7 +93,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
-  WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
+  WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
   M3_FOUR_REGION_GENERATOR,M2_FOUR_REGION_GENERATOR
 ]);
 const MAX_EDIT_ROWS=300000;
@@ -121,11 +123,13 @@ export class FourRegionWorld extends VoxelWorld{
   #upperSource;
   #ascensionEntrance;
   #mirrorfrostPond;
+  #ascensionPeaks;
+  #peaksRaw;
   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
     Object.defineProperty(this,'profile',{value:identity,enumerable:true});
-    const ascension=identity.generator===WORLD_ASCENSION_GENERATOR;
+    const ascension=isWorldAscensionGenerator(identity.generator);
     if(isVeilreachGenerator(identity.generator))this.#upperSource=createVeilreachSource(seed,ascension?VEILREACH_GENERATOR:identity.generator);
     if(!Number.isInteger(maxCachedColumns)||maxCachedColumns<1||
        maxCachedColumns>4096)throw Error('Invalid biome column budget');
@@ -157,6 +161,12 @@ export class FourRegionWorld extends VoxelWorld{
       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
       this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
       this.#mirrorfrostPond=createInitialMirrorfrostPond(this,(x,y,z)=>this.#originalTerrain(x,y,z));
+      if(identity.generator===WORLD_ASCENSION_PEAKS_GENERATOR){
+        this.#peaksRaw=createPeaksBaselineReader((x,y,z)=>super.naturalAndLandmarkBlock(x,y,z));
+        this.#ascensionPeaks=createAscensionPeaks(this,(x,y,z)=>
+          this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
+          this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
+      }
       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
@@ -169,7 +179,7 @@ export class FourRegionWorld extends VoxelWorld{
     if(environmentalProfile(this.profile.generator)){
       const region=v6BiomeAt(x,z,this.seed);
       if(usesMountainV8Terrain(this.profile.generator)&&region?.name==='mountain'&&region.weight>=.82){
-        const raw=(a,b,c)=>super.naturalAndLandmarkBlock(a,b,c);
+        const raw=this.#peaksRaw??((a,b,c)=>super.naturalAndLandmarkBlock(a,b,c));
         lookup=planMountainV8RegisteredTerrain(x,z,this.seed,raw,(a,b,c)=>
           this.environmentCaves.get(a,b,c)!==undefined||raw(a,b,c)!==baseBlock(a,b,c,this.seed),
           ()=>planEnvironmentalColumn(x,z,this.seed,(a,b,c)=>this._environmentBaseline(a,b,c),region,{experimentalEnchantedTrees:this.enchantedTreesEnabled}));
@@ -312,7 +322,7 @@ export class FourRegionWorld extends VoxelWorld{
     const cx=chunkCoord(x),cz=chunkCoord(z),key=cx+','+cz;
     let cells=this._mountainV8ConiferChunks.get(key);
     if(!cells){
-      const raw=(a,b,c)=>super.naturalAndLandmarkBlock(a,b,c);
+      const raw=this.#peaksRaw??((a,b,c)=>super.naturalAndLandmarkBlock(a,b,c));
       cells=mountainV8ConifersForChunk(cx,cz,this.seed,{
         readOriginal:raw,
         protectedAt:(a,b,c)=>this.environmentCaves.get(a,b,c)!==undefined||raw(a,b,c)!==baseBlock(a,b,c,this.seed),
@@ -326,14 +336,20 @@ export class FourRegionWorld extends VoxelWorld{
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
   naturalAndLandmarkBlock(x,y,z){
-    if(y>WORLD_MAX_Y)return this.#upperSource?.get(x,y,z)??BLOCK.AIR;
-    return this.#mirrorfrostPond?.get(x,y,z)??this.#originalTerrain(x,y,z);
+    if(y>WORLD_MAX_Y){
+      const sky=this.#upperSource?.get(x,y,z)??BLOCK.AIR;
+      return sky!==BLOCK.AIR?sky:this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
+    }
+    const pond=this.#mirrorfrostPond?.get(x,y,z);
+    if(pond!==undefined)return pond;
+    const peak=this.#ascensionPeaks?.get(x,y,z)??BLOCK.AIR;
+    return peak!==BLOCK.AIR?peak:this.#originalTerrain(x,y,z);
   }
   #originalTerrain(x,y,z){
     if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
     const cave=this.environmentCaves?.get(x,y,z);
     if(cave!==undefined)return cave;
-    const base=super.naturalAndLandmarkBlock(x,y,z);
+    const base=this.#peaksRaw?.(x,y,z)??super.naturalAndLandmarkBlock(x,y,z);
     // Critical collision/mesh fast path: deep sections never scan a surface
     // column. Only natural topsoil and potentially raised shelves are sampled.
     if(![x,y,z].every(Number.isInteger)||y<LEGACY_WORLD_MIN_Y||
@@ -462,7 +478,8 @@ export class FourRegionWorld extends VoxelWorld{
   naturalUnderworldCutAt(x,y,z){return this.#ascensionEntrance?.cutsAt(x,y,z)??false;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
-  upperNaturalOccupied(key){return this.#upperSource?.occupied(key)??false;}
+  upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.#ascensionPeaks?.occupied(key)||false;}
+  surfaceApproachUpperOccupied(key){return this.#ascensionPeaks?.occupied(key)??false;}
   get hasNaturalNonCubeShapes(){return usesMountainV8Terrain(this.profile.generator);}
   get cachedBiomeColumns(){return this._biomeColumns.size;}
   get generationProfile(){return this.profile;}

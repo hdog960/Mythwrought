@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { BLOCK, chunkWindow, raycast } from '../src/voxel.mjs';
+import { BLOCK, chunkWindow, collides, meshChunk, raycast } from '../src/voxel.mjs';
 import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
+import { UPPER_GPU_OWNERS, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
 import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
 import { naturalCaveCorridor } from '../src/exploration-cues.mjs';
-import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
+import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
@@ -202,4 +204,59 @@ test('ordinary Frostbound scenery uses the existing selection and removal sideca
   const restored = open();
   assert.equal(restored.visible().some(object => object.instanceKey === selection.hit.instanceKey), false);
   assert.deepEqual(world.save().edits, []);
+});
+
+test('the Shattered Peaks profile preserves v1, retained regions and exact peak meshes', () => {
+  const seed = 180, crest = [-528, 127, 0];
+  const [x, y, z] = crest;
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, ascension));
+  const profile = fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  const base = new FourRegionWorld(seed, profile), world = new Pack2LiveWorld(base);
+
+  assert.equal(historic.get(...crest), BLOCK.AIR);
+  assert.equal(historic.set(...crest, BLOCK.WOOD), true);
+  const v1Save = historic.save();
+  const v1Reopened = restoreFourRegionWorld(v1Save, historic.generationProfile);
+  assert.deepEqual(v1Reopened.save(), v1Save);
+  assert.equal(v1Reopened.get(...crest), BLOCK.WOOD);
+  assert.equal(v1Reopened.set(...crest, BLOCK.AIR), true);
+  assert.deepEqual(v1Reopened.save().edits, []);
+  assert.deepEqual(base.upperSourceProfile, historic.upperSourceProfile);
+  assert.equal(world.get(119, 5, 347), 275);
+  assert.equal(world.getPack2State(119, 4, 347)?.source, true);
+  assert.equal(world.get(150, -31, 128), BLOCK.AIR);
+
+  const material = world.get(...crest);
+  assert.equal(material, 505);
+  assert.notEqual(world.get(x, 19, z), BLOCK.AIR);
+  assert.notEqual(world.get(x, 20, z), BLOCK.AIR);
+  assert.equal(world.get(x, y + 1, z), BLOCK.AIR);
+  assert.equal(collides(world, x + .5, y + .99, z + .5), true);
+  assert.equal(collides(world, x + .5, y + 1, z + .5), false);
+  assert.deepEqual(raycast(world, [x + .5, y + 2, z + .5], [0, -1, 0], 3)?.hit, crest);
+
+  const legacy = chunkWindow(x + .5, z + .5, 2).map(chunk => ({ ...chunk, section: 0 }));
+  for (const feet of [9, y + 1]) {
+    const player = { x: x + .5, feet, z: z + .5 };
+    const owners = planHeightStream(world, player, legacy);
+    assert.equal(owners.length, 25);
+    assert.equal(owners.filter(owner => owner.section > 0 && owner.occupied).length, UPPER_GPU_OWNERS);
+    assert.ok(physicalBodyRegions(player).every(body => owners.some(({ cx, cz, section }) =>
+      runtimeMeshKey(cx, cz, section) === body.key)));
+  }
+  const { cx, cz, section } = physicalRegionAt(...crest);
+  const ground = meshChunk(base, cx, cz, 0), summit = meshChunk(base, cx, cz, section + 1);
+  const hash = vertices => createHash('sha256').update(new Uint8Array(vertices.buffer,
+    vertices.byteOffset, vertices.byteLength)).digest('hex');
+  assert.equal(hash(ground), '2d93125264065ecd8bdf40a6b7155d7909e3cc63a458c26eadb6140e7e36c846');
+  assert.equal(hash(summit), 'ce9723e6a5bb90b9ed568b6fa61529b4691968d8307d6de9b201b959f8e5578d');
+  assert.equal(validateUpperSectionGeometry(summit, new Float32Array()), summit.byteLength);
+  assert.equal(world.set(...crest, BLOCK.AIR), true);
+  const saved = world.save();
+  const reopened = restoreFourRegionWorld(saved, profile);
+  assert.equal(reopened.generationProfile.generator, WORLD_ASCENSION_PEAKS_GENERATOR);
+  assert.deepEqual(reopened.save(), { schema: 1, seed, edits: [[...crest, BLOCK.AIR]] });
+  assert.equal(reopened.get(...crest), BLOCK.AIR);
+  assert.equal(reopened.set(...crest, material), true);
+  assert.deepEqual(reopened.save().edits, []);
 });

@@ -1,5 +1,5 @@
 import { WORLD_MAX_Y } from '../depth.mjs';
-import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
+import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -56,7 +56,7 @@ export function readSettlementBearingColumn(world, x, z) {
 /** Read-only surface shortlist. Exact plot, road and ownership admission follow this survey. */
 export function discoverSettlementSite(world, regionX, regionZ) {
   const base = world.base ?? world, { seed } = base;
-  if (base.generationProfile?.generator !== WORLD_ASCENSION_GENERATOR ||
+  if (!isWorldAscensionGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
 

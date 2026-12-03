@@ -1,7 +1,7 @@
 import {BLOCK,terrainHeight,worldKey} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
-import {ENVIRONMENT_GROUND as G,WORLD_ASCENSION_GENERATOR} from '../environment-ground.mjs';
+import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
 import {M3_DESERT_IDS} from '../manual-biomes/desert-m3.mjs';
@@ -218,7 +218,7 @@ function environmentalCaveSite(world,baseline,x,z,section,hash,options){
 
 export function planEnvironmentalScenery(world,cx,cz,options={}){
   if(!isEnvironmentGenerator(world.generationProfile?.generator))return [];
-  const ascension=world.generationProfile?.generator===WORLD_ASCENSION_GENERATOR;
+  const ascension=isWorldAscensionGenerator(world.generationProfile?.generator);
   if(ascension)registerWinterGroundCover();
   const requests=[];
   const cave=[];
