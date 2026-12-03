@@ -80,6 +80,8 @@ Run `node tools/age-of-unification/audit-mob-writer-retirement.mjs <detached-uni
 
 The original host currently creates the legacy writer at startup and through six world transitions. Its periodic simulation/save, interactions and riding, creative spawning, mining attacks, page hide, diagnostics, renderer and HUD still use the original session. The existing storage wrapper excludes ordinary keys, while another tab in the same isolated namespace can still open the same writer. Before switching the real host to GI2, provide scoped writer exclusion across those entry points and verify restart and world switching. [Current host](../../src/main.mjs) · [Pinned UNI handoff](https://github.com/hdog960/Mythwrought/blob/57a119b6dd37ebb531ec53d6c6faa1bfce64d11d/docs/age-of-unification/SESSION75_HANDOFF_RETENTION.md)
 
+Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/live-mob-writer-lease-browser.mjs` with Playwright available to Node. Two tabs sharing one origin used real Web Locks and localStorage. The same isolated v2 roster slot refused a simultaneous second open, and the ordinary same-seed roster, cave roster, and different seed could each open under their own locks. After the final save, the first session could no longer save or spawn, the other tab reloaded the exact roster and backup, and closing it released the lock for recovery. The scoped candidate uses the existing writer and leaves the installed app entry points on their original session. Historical running tabs that bypass the lock still require a verified handoff. [Cross-tab writer evidence](../developer-checkpoints/evidence/2026-12-03/uni-mob-writer-lease-browser.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh
