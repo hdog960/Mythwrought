@@ -23,21 +23,30 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
   '.svg':'image/svg+xml','.png':'image/png'};
 const scope='/Mythwrought/';
 let source=prior,withholdDistance=false,withheldRequests=0;
+const retryRequests={ worker:0, assets:0, missing:[] };
 const server=createServer(async(req,res)=>{
+  let retriedAsset=null;
   try{
-    const pathname=new URL(req.url,'http://localhost').pathname;
+    const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
     if(!pathname.startsWith(scope))return res.writeHead(404).end();
     const path=decodeURIComponent(pathname.slice(scope.length));
     if(source===candidate&&withholdDistance&&path==='src/veilreach/distance.mjs'){
       withheldRequests++;
       return res.writeHead(404).end();
     }
+    if(source===candidate&&!withholdDistance){
+      if(path==='sw-m5.js')retryRequests.worker++;
+      if(url.searchParams.has('mw-cache-install')){retryRequests.assets++;retriedAsset=path;}
+    }
     const file=resolve(source,path||'index.html');
     if(!file.startsWith(source+sep))return res.writeHead(404).end();
     const bytes=await readFile(file);
     res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream',
       'Cache-Control':'no-store'}).end(bytes);
-  }catch{res.writeHead(404).end();}
+  }catch{
+    if(retriedAsset)retryRequests.missing.push(retriedAsset);
+    res.writeHead(404).end();
+  }
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const appUrl='http://127.0.0.1:'+server.address().port+scope+'?production-ui=1';
@@ -125,6 +134,13 @@ try{
   withholdDistance=false;
   await context.setOffline(false);
   await page.reload({waitUntil:'domcontentloaded'});
+  // Request the existing registration's online check after the deliberate
+  // failure. Chromium may suppress a second implicit check after the reload.
+  await page.evaluate(async()=>{
+    const worker=await navigator.serviceWorker.getRegistration();
+    if(!worker)throw Error('Previous Home Screen registration was lost');
+    if(!worker.installing&&!worker.waiting)await worker.update();
+  });
   // A new script byte starts the install while this launch can still render
   // the previous shell. Wait for the candidate cache, then cold-open it.
   const manifest=JSON.parse(await readFile('nonblock-stage-assets.json','utf8'));
@@ -154,7 +170,7 @@ try{
     }
     await page.waitForTimeout(450);
   }
-  assert.equal(verified,entries.length);
+  assert.equal(verified,entries.length,JSON.stringify(retryRequests));
   assert.deepEqual(await cacheInventory(priorRelease),priorFiles);
   await context.setOffline(true);
   await reload();
@@ -195,13 +211,12 @@ try{
   assert.deepEqual(errors,[]);
   console.log('PASS World Ascension from normal New World and offline Home Screen reload',visible);
 
-  // The seed-180 entrance already exists in the authored cave source.
-  // Move the local test camera onto its retained floor and let the ordinary
-  // offline game select and upload its own resident sections.
+  // Move the local test camera onto the generated entrance's retained floor
+  // so the offline game selects and uploads its own resident sections.
   assert.equal(await page.evaluate(()=>{
     const game=window.__mythwroughtTest;
-    game.teleportCave(-121,-3,63);
-    return game.block(-119,-4,64);
+    game.teleportCave(85,-3,144);
+    return game.block(66,6,151);
   }),0);
   await page.waitForFunction(()=>{
     const d=document.querySelector('#scene').dataset;
@@ -209,7 +224,7 @@ try{
   },undefined,{timeout:120000});
   assert.deepEqual(await oldSave(),saved);
   assert.deepEqual(errors,[]);
-  console.log('PASS authored cave seam streams offline with 25 owners');
+  console.log('PASS generated Underworld cave seam streams offline with 25 owners');
 
   const cacheMix=await browser.newContext({viewport:{width:956,height:440},serviceWorkers:'block'});
   const mixedPage=await cacheMix.newPage(),mixedErrors=[];

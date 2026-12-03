@@ -17,6 +17,7 @@ import {OASIS_WATER,nearOasisSite,oasisSites,planOasis} from './environment-oasi
 import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILREACH_GENERATOR,
   VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
+import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
 import {M8_MOUNTAIN_GENERATOR,planMountainV8RegisteredTerrain} from './mountain-v8-runtime-terrain.mjs';
 import {mountainV8ConifersForChunk,MOUNTAIN_V8_PINE} from './mountain-v8-runtime-conifers.mjs';
 import {MOUNTAIN_V8_MATERIAL as M,isMountainV8Material} from './mountain-v8-materials.mjs';
@@ -117,6 +118,7 @@ export function validateFourRegionProfile(input,seed){
  */
 export class FourRegionWorld extends VoxelWorld{
   #upperSource;
+  #ascensionEntrance;
   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
     super(seed);
     const identity=validateFourRegionProfile(profile,seed);
@@ -151,7 +153,8 @@ export class FourRegionWorld extends VoxelWorld{
     }
     if(ascension){
       this._columnPlan=createAscensionColumnReader(this,terrainHeight);
-      this.naturalDepthOpening=(x,z)=>
+      this.#ascensionEntrance=initialAscensionEntrance(this,this._snowSource.raw);
+      this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
     }
@@ -318,6 +321,7 @@ export class FourRegionWorld extends VoxelWorld{
   }
   naturalAndLandmarkBlock(x,y,z){
     if(y>WORLD_MAX_Y)return this.#upperSource?.get(x,y,z)??BLOCK.AIR;
+    if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
     const cave=this.environmentCaves?.get(x,y,z);
     if(cave!==undefined)return cave;
     const base=super.naturalAndLandmarkBlock(x,y,z);

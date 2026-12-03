@@ -4,6 +4,7 @@ import { BLOCK, chunkWindow } from '../src/voxel.mjs';
 import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
+import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 
@@ -104,4 +105,28 @@ test('the shared Ascension streamer retains the player and floor within 25 cave 
     assert.ok(selected.has(floor.key), floor.key);
     assert.equal(planHeightStream(historic, player, stock), stock);
   }
+});
+
+test('the generated starting-region Underworld route is walkable and uses schema-1 terrain edits', () => {
+  const seed = 180, cut = [66, 6, 151];
+  const profile = fourRegionProfile(seed, ascension), world = new FourRegionWorld(seed, profile);
+  const historic = new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR));
+  const route = [
+    [89, -5, 143], [88, -5, 143], [87, -4, 143], [86, -4, 144],
+    [85, -3, 144], [84, -3, 144], [83, -2, 145], [82, -2, 145]
+  ].map(([x, feet, z]) => ({ x, feet, z }));
+  assert.equal(historic.get(...cut), BLOCK.GRASS);
+  assert.equal(world.get(...cut), BLOCK.AIR);
+  assert.equal(surfaceOpeningNearby(world, 87, 143, 0), true);
+  assert.equal(surfaceOpeningNearby(historic, 87, 143, 0), false);
+  assert.equal(traverseRetainedDescent(world, route).reached, route.length);
+  assert.equal(traverseRetainedDescent(world, route.toReversed()).reached, route.length);
+  assert.deepEqual(world.save().edits, []);
+  assert.ok(world.set(...cut, BLOCK.GRASS));
+  const saved = world.save();
+  const reopened = restoreFourRegionWorld(saved, profile);
+  assert.deepEqual(reopened.save().edits, [[...cut, BLOCK.GRASS]]);
+  assert.equal(reopened.get(...cut), BLOCK.GRASS);
+  assert.ok(reopened.set(...cut, BLOCK.AIR));
+  assert.deepEqual(reopened.save().edits, []);
 });

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc4';
-const ASSET_RELEASE='20261202-world-ascension-rc4';
+const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc5';
+const ASSET_RELEASE='20261202-world-ascension-rc5';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -18,6 +18,20 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/depth-residency.mjs",
   "./src/world-ascension/frostbound-ground.mjs",
   "./src/world-ascension/surface-columns.mjs",
+  "./src/world-ascension/underworld-entrance.mjs",
+  "./src/living-underworld/city-floor-proposal.mjs",
+  "./src/living-underworld/combined-stair-footprints.mjs",
+  "./src/living-underworld/depth-calibrated-proposal.mjs",
+  "./src/living-underworld/entrance-mesh-costs.mjs",
+  "./src/living-underworld/ordinary-surface-entrance.mjs",
+  "./src/living-underworld/physical-connectivity-audit.mjs",
+  "./src/living-underworld/procedural-core.mjs",
+  "./src/living-underworld/protected-entrance-envelope.mjs",
+  "./src/living-underworld/protected-subsurface-stairs.mjs",
+  "./src/living-underworld/retained-switchback-descent-route.mjs",
+  "./src/living-underworld/surface-entrance-proposal.mjs",
+  "./src/living-underworld/walkable-entrance-stairs.mjs",
+  "./src/living-underworld/worldwide-network.mjs",
   "./src/manual-biomes/environment-v7.mjs",
   "./src/manual-biomes/enchanted-tree-candidates.mjs",
   "./src/manual-biomes/enchanted-tree-footings.mjs",
