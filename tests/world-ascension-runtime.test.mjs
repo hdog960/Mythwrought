@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BLOCK, chunkWindow } from '../src/voxel.mjs';
+import { BLOCK, chunkWindow, raycast } from '../src/voxel.mjs';
 import { sectionChunkRadius, sectionWindow, surfaceOpeningNearby } from '../src/depth.mjs';
 import { physicalBodyRegions, physicalRegionAt, runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
+import { createCandidateScene } from '../src/nonblock/candidate-scene.mjs';
+import { planEnvironmentalScenery } from '../src/nonblock/staged-habitats.mjs';
 import { ENVIRONMENT_GROUND, VEILREACH_GENERATOR, VEILREACH_V1_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 
@@ -121,6 +123,14 @@ test('the generated starting-region Underworld route is walkable and uses schema
   assert.equal(surfaceOpeningNearby(historic, 87, 143, 0), false);
   assert.equal(traverseRetainedDescent(world, route).reached, route.length);
   assert.equal(traverseRetainedDescent(world, route.toReversed()).reached, route.length);
+  const hub = { x: 142, feet: -31, z: 128 };
+  assert.notEqual(historic.get(150, -31, 128), BLOCK.AIR);
+  assert.equal(world.get(150, -31, 128), BLOCK.AIR);
+  for (const [dx, dz] of [[1, 0], [0, 1]]) {
+    const chamber = Array.from({ length: 9 }, (_, i) => ({ x: hub.x + i * dx, feet: hub.feet, z: hub.z + i * dz }));
+    assert.equal(traverseRetainedDescent(world, chamber).reached, chamber.length);
+    assert.equal(traverseRetainedDescent(world, chamber.toReversed()).reached, chamber.length);
+  }
   assert.deepEqual(world.save().edits, []);
   assert.ok(world.set(...cut, BLOCK.GRASS));
   const saved = world.save();
@@ -129,4 +139,37 @@ test('the generated starting-region Underworld route is walkable and uses schema
   assert.equal(reopened.get(...cut), BLOCK.GRASS);
   assert.ok(reopened.set(...cut, BLOCK.AIR));
   assert.deepEqual(reopened.save().edits, []);
+});
+
+test('ordinary Frostbound scenery uses the existing selection and removal sidecar', () => {
+  const seed = 179, profile = fourRegionProfile(seed, ascension);
+  const world = new FourRegionWorld(seed, profile);
+  const layout = planEnvironmentalScenery(world, -16, 20);
+  const covers = layout.filter(row => row.sceneId.startsWith('frostbound:s3:'));
+  assert.ok(layout.length <= 27);
+  assert.deepEqual(new Set(covers.map(({ sceneId }) => sceneId)), new Set([
+    'frostbound:s3:frost-lichen', 'frostbound:s3:rimed-seedheads'
+  ]));
+  const records = new Map();
+  const storage = {
+    getItem: key => records.get(key) ?? null,
+    setItem: (key, value) => records.set(key, value),
+    removeItem: key => records.delete(key)
+  };
+  const open = () => createCandidateScene(seed, ascension, layout, {
+    storage, blockAt: (...point) => world.get(...point) !== BLOCK.AIR,
+    voxelPick: (eye, direction, distance) => raycast(world, eye, direction, distance)
+  });
+  const scene = open(), { anchor: [x, y, z], sceneId } = covers.find(p => p.sceneId.endsWith('frost-lichen'));
+  const direction = [0, -1, 0];
+  let selection;
+  for (const dx of [.2, .35, .5, .65, .8]) for (const dz of [.2, .35, .5, .65, .8]) {
+    const eye = [x + dx, y + 1.5, z + dz], hit = scene.pick(eye, direction);
+    if (hit?.sceneId === sceneId) selection = { hit, eye };
+  }
+  assert.ok(selection);
+  assert.ok(scene.breakHit(selection.hit, selection.eye, direction));
+  const restored = open();
+  assert.equal(restored.visible().some(object => object.instanceKey === selection.hit.instanceKey), false);
+  assert.deepEqual(world.save().edits, []);
 });

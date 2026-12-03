@@ -1,7 +1,9 @@
 import {BLOCK,terrainHeight,worldKey} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
-import {ENVIRONMENT_GROUND as G} from '../environment-ground.mjs';
+import {ENVIRONMENT_GROUND as G,WORLD_ASCENSION_GENERATOR} from '../environment-ground.mjs';
+import {biome130Block} from '../biome130-registry.mjs';
+import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
 import {M3_DESERT_IDS} from '../manual-biomes/desert-m3.mjs';
 import {M4_PHYSICAL_MATERIALS} from '../manual-biomes/three-regions-m4.mjs';
 import {v6BiomeAt} from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -216,6 +218,8 @@ function environmentalCaveSite(world,baseline,x,z,section,hash,options){
 
 export function planEnvironmentalScenery(world,cx,cz,options={}){
   if(!isEnvironmentGenerator(world.generationProfile?.generator))return [];
+  const ascension=world.generationProfile?.generator===WORLD_ASCENSION_GENERATOR;
+  if(ascension)registerWinterGroundCover();
   const requests=[];
   const cave=[];
   const props=[];
@@ -230,6 +234,10 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
       const specimen=environmentalCaveSite(world,baseline,x,z,options.caveSection,hash,options);
       if(specimen)cave.push(specimen);
       continue;
+    }
+    if(ascension&&site===0){
+      const cover=frostboundGroundCover(world,baseline,tx,tz);
+      if(cover){props.push(cover);continue;}
     }
     if(site===2){
       const districtId=Math.floor(x/LIVE_DISTRICT_SIZE)+','+Math.floor(z/LIVE_DISTRICT_SIZE);
@@ -261,4 +269,30 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
     requests.push({habitat,column:[x,z],sceneId:families[(hash>>>12)%families.length],variant:hash%4});
   }
   return Number.isInteger(options.caveSection)?cave:[...planStagedHabitat(world,requests,options),...props];
+}
+
+const winterPockets=[[6,8,FROST_LICHEN_SCENE,42],[10,7,RIMED_SEEDHEADS_SCENE,38]];
+const winterCaps=new Set([272,276,279]);
+function frostboundGroundCover(world,baseline,cx,cz){
+  for(const [dx,dz,sceneId,frequency] of winterPockets){
+    const x=cx*16+dx,z=cz*16+dz,region=v6BiomeAt(x,z,world.seed);
+    if(region?.name!=='snow'||region.weight<.8||Math.abs(x)>=9999||Math.abs(z)>=9999)continue;
+    let roll=Math.imul(x^1847,0x7feb352d)^Math.imul(z^world.seed,0x846ca68b);
+    roll=Math.imul(roll^(roll>>>16),0x45d9f3b);
+    roll=(roll^(roll>>>16))>>>0;
+    if(roll%100>=frequency)continue;
+    const cap=world._columnPlan(x,z);
+    const y=1+(cap.size?Math.max(...cap.keys()):terrainHeight(x,z,world.seed));
+    if(y<3||y>17)continue;
+    const id=baseline.get(x,y-1,z);
+    if(!winterCaps.has(id)||baseline.get(x,y-2,z)===BLOCK.AIR||
+       [y-2,y-1,y,y+1].some(height=>world.environmentCaves.get(x,height,z)!==undefined)||
+       !biome130Block(id).boxes.some(box=>box[0]===0&&box[2]===0&&box[3]===1&&box[4]===1&&box[5]===1))
+      continue;
+    const placement={sceneId,anchor:[x,y,z],variant:(roll>>>20)%4};
+    if(createCandidateScene(world.seed,world.generationProfile.generator,[placement],{
+      storage:emptyStorage,blockAt:(...point)=>baseline.get(...point)!==BLOCK.AIR,voxelPick:emptyPick
+    }).visible().length)return placement;
+  }
+  return null;
 }

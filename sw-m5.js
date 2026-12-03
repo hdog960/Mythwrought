@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc6';
-const ASSET_RELEASE='20261202-world-ascension-rc6';
+const CACHE_NAME=CACHE_PREFIX+'20261202-world-ascension-rc7';
+const ASSET_RELEASE='20261202-world-ascension-rc7';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -18,10 +18,12 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/depth-residency.mjs",
   "./src/world-ascension/frostbound-ground.mjs",
   "./src/world-ascension/surface-columns.mjs",
+  "./src/frostbound/winter-ground-cover.mjs",
   "./src/world-ascension/underworld-entrance.mjs",
   "./src/living-underworld/city-floor-proposal.mjs",
   "./src/living-underworld/combined-stair-footprints.mjs",
   "./src/living-underworld/depth-calibrated-proposal.mjs",
+  "./src/living-underworld/entrance-chamber.mjs",
   "./src/living-underworld/entrance-mesh-costs.mjs",
   "./src/living-underworld/ordinary-surface-entrance.mjs",
   "./src/living-underworld/physical-connectivity-audit.mjs",

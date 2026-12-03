@@ -1,4 +1,5 @@
 import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
+import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { stepPlayer } from '../physics.mjs';
@@ -28,13 +29,16 @@ export function initialAscensionEntrance(world, rawAt) {
     result = surveyUnderworldEntrance(seed, 0, 0, { ...options, cursor });
     cursor = result.cursor;
   } while (cursor);
-  const entrance = result.plan ? indexedEntrance(result.plan) : null;
+  const entrance = result.plan ? indexedEntrance(
+    admitEntranceChamber(seed, result.plan, source, options.getPack2State) ?? result.plan.cuts,
+    result.plan.openings
+  ) : null;
   entries.set(seed, entrance);
   if (entries.size > 4) entries.delete(entries.keys().next().value);
   return entrance;
 }
 
-function indexedEntrance({ cuts, openings }) {
+function indexedEntrance(cuts, openings) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   for (const key of cuts) {
     const cell = key.split(',').map(Number);
