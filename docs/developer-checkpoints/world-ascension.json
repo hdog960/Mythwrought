@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5ce68858d7a13fa4e1d4fbdbf6fa9b3a52455162",
+  "head": "7b72bdfca9769c62a2e0457a8c109a3c72eb8dca",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV5 / native survey of the first village service and both approaches",
+  "phase": "CIV5 / first native service building replay with the two houses and paved road",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The original Redwash Offset Provision House contract dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b found a supported plot on signed seed 180 v2 at [-2633,11,-1911], turn 1, with 1447 foundation cells. The inherited trade grading uses two total fill cells and each five-position approach walks natively both directions. A 77-position native trail connects to the existing paved road endpoint while reserving both houses and the road. The plot preflight revokes after a terrain edit.",
-  "blocker": "This is a protected provisional service plot and access proof. The original catalog still denies production admission. Commerce and gathering authorities remain pending.",
-  "remaining": "Materialize Redwash's exact original floor, trade interior, two doors and fittings. Verify both native entrances and more village services within the real catalog and original resource ceilings. Continue the full inherited UNI, World Ascension and Alpha gates.",
-  "next": "Materialize the exact pinned Redwash trade geometry on its supported plot. Reuse original Builder trade voxel and navigation sources and the receiving terrain, Pack 2, manual 1/4 and Pack 5 save owners. Verify both authored doors and the 355 qualified interior positions, the original upper mesh limit, native approach replay and existing two house/road bytes. Leave real commerce and production admission behind their recorded owner gates.",
+  "done": "Materialized pinned Redwash using the ordinary terrain, Pack 2, manual 1/4 and Pack 5 owners in a clone of the exact durable house fixture. The original trade navigation reached all 355 authored interior positions; both native approaches crossed the opened doors, and both toggles block and clear correctly. The 77-position connection still walked both ways. Highest of two upper meshes was 10800 bytes. All prior house and paved-road entries remained exact.",
+  "blocker": "The Redwash material and navigation replay uses the provisional native Builder contract. Production catalog admission, actual commerce and creator release approval remain pending.",
+  "remaining": "Bind Redwash to an authenticated service append in the scoped closed game while preserving the original placement and road receipts. Extend original village composition to its 6–8 target and integrate authorized services. Continue all other inherited Alpha and physical-device gates.",
+  "next": "Publish Redwash as a separately authenticated service append to the existing closed game. Reuse exact trade materialization, the scoped CIV placement and road owner, and the original strict UNI receipts. Keep the v1 settlement and v2 road evidence replayable. Prove the closed game opens the service only after its own receipt and the real player can reach an authored entry after reopening.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT at adcdef7351e4c18a0129c50624cad4f7889e828b.",
-    "node tools/civilization/audit-village-cohort.mjs BUILDER_CHECKOUT produced the exact original VILLAGE_COHORT_EVIDENCE.json bytes after extracting the shared route search. git diff --check passed."
+    "node --experimental-webstorage --localstorage-file=STORE tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT --replay, using adcdef7351e4c18a0129c50624cad4f7889e828b and the exact durable house witness 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
+    "Native physical result 12922 schema-1 edits, 113 Pack 2 cells, 54 manual 1/4 cells, six Pack 5 instances and snapshot SHA-256 d2a8b0a188c73e0129c3fbb91ea21ffa7e970e64c7e39100db275a4cee6f58c9. git diff --check passed."
   ],
   "files": [
-    "src/civilization/village-plot.mjs and src/civilization/village-connection.mjs",
-    "tools/civilization/audit-village-service.mjs and docs/civilization/VILLAGE_REDWASH_PLOT_EVIDENCE.json"
+    "tools/civilization/audit-village-service.mjs, tools/civilization/village-plot-replay.mjs and docs/civilization/VILLAGE_REDWASH_REPLAY_EVIDENCE.json"
   ],
   "recovery": [
-    "The original Builder trade replay is tools/building-pool/native-trade-fixture.mjs at the pinned Builder commit. Its source-specific qualified native evidence is qualification/trade-native-timber.json.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Release to personal normally when stopping Business, or use creator authorization tied to the exact published head for unexpected recovery."
+    "Re-use the original 77-position route and source-revision proof from sequence 60 and the original closed paved road receipt from sequence 55. Do not independently recreate the Redwash geometry.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md. Use normal release to personal when ending Business. Unexpected recovery requires explicit creator authorization of the exact current remote head."
   ]
 }
