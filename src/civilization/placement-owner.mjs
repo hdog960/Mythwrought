@@ -35,7 +35,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       }
     }
     const identity = Object.freeze({ seed, site: activeSite, generator, isolated });
-    let held = true, writing = false;
+    let held = true, writing = false, live = false;
     const current = () => {
       if (held && verifyWriteAuthority(identity) !== true) held = false;
       return held;
@@ -53,6 +53,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       read,
       prepare(record) {
         requireCurrent();
+        if (live) return { state: 'busy' };
         const existing = storage.getItem(witnessKey);
         if (existing !== null) return existing === record ? read() : { state: 'witness-conflict' };
         const status = inspect(record);
@@ -64,7 +65,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       },
       async apply(writeNative) {
         if (typeof writeNative !== 'function') throw TypeError('Expected native placement writer');
-        if (writing) return { state: 'busy' };
+        if (writing || live) return { state: 'busy' };
         const staged = read();
         if (staged.state !== 'prior') return staged;
         let activeWriter = true;
@@ -98,7 +99,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         }
       },
       repair() {
-        if (writing) return { ok: false, state: 'busy' };
+        if (writing || live) return { ok: false, state: 'busy' };
         const { state, record } = read();
         if (record === undefined) return { ok: false, state };
         return repairVillagePlacementStage(storage, record, identity,
@@ -106,7 +107,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
       },
       async finalize(readCommittedReceipt) {
         if (typeof readCommittedReceipt !== 'function') throw TypeError('Expected the canonical UNI receipt owner');
-        if (writing) return { ok: false, state: 'busy' };
+        if (writing || live) return { ok: false, state: 'busy' };
         const { state, record } = read();
         if (state !== 'staged') return { ok: false, state };
         const verified = repairVillagePlacementStage(storage, record, identity, current);
@@ -136,6 +137,36 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
           writing = false;
         }
       },
+      startLiveWorld(result, start) {
+        requireCurrent();
+        if (writing || live || storage.getItem(witnessKey) !== null)
+          return { ok: false, state: 'startup-conflict' };
+        // Only the selected world may be edited through this port. Original
+        // native writers keep their primary, journal, backup and rollback.
+        const requireLive = () => {
+          requireCurrent();
+          if (!live || storage.getItem(witnessKey) !== null)
+            throw Error('Village live save is unavailable');
+        };
+        const write = key => {
+          requireLive();
+          if (!keys.has(key)) throw Error('Village live save is outside the recorded save slot');
+        };
+        const saves = Object.freeze({
+          getItem: key => storage.getItem(key),
+          setItem(key, value) {
+            if (key === SELECTED_SEED_KEY) {
+              requireLive();
+              if (value === String(seed) && storage.getItem(key) === value) return;
+            }
+            write(key);
+            storage.setItem(key, value);
+          },
+          removeItem(key) { write(key); storage.removeItem(key); },
+        });
+        live = true;
+        return start(result, saves);
+      },
     });
     try {
       if (!current()) return { ok: false, state: 'write-authority' };
@@ -153,12 +184,11 @@ export async function withReconciledVillageWorld({ seed, generator, readCommitte
     throw TypeError('Expected the canonical receipt owner and a world startup callback');
   return withVillagePlacementOwner({ ...options, scope: { seed, generator } }, async owner => {
     const { state } = owner.read();
-    if (state === 'empty') return start({ ok: true, state });
+    if (state === 'empty') return owner.startLiveWorld({ ok: true, state }, start);
     const reopened = owner.repair();
     if (!reopened.ok) return reopened;
     const resolved = await owner.finalize(readCommittedReceipt);
     if (!resolved.ok) return resolved;
-    const latest = owner.read();
-    return latest.state === 'empty' ? start(resolved) : { ok: false, state: 'startup-conflict' };
+    return owner.startLiveWorld(resolved, start);
   });
 }

@@ -96,6 +96,20 @@ Append `--startup <detached-uni-checkout>` to exercise startup of the native pro
 
 Reuse the disposable Web Storage file left by the `--durable` command and run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=<fixture-file> tests/civ-placement-startup-browser.mjs <detached-uni-checkout>`. In Chromium the second tab could not take the native save lock while the first tab held it. Closing the first tab released the lock and preserved its journal. The second tab repaired the exact physical bytes and blocked startup until the strict IndexedDB UNI receipt committed and reopened through a new connection. The recovery admitted startup once and cleared only the witness. The ordinary same-seed slot retained its original bytes. [Browser storage and startup evidence](VILLAGE_COHORT_BROWSER_EVIDENCE.json)
 
+## Main-game save ownership
+
+| Live game path | Native writer under the Civilization save-slot lock |
+| --- | --- |
+| Startup and reload | `startLatestProductionWorld` and `start` select storage and the exact seed. The closed host must reconcile its outstanding witness with UNI before `loadWorld` constructs the game world. The owner keeps the same lock for the entire live callback. |
+| Base, autosave and page hide | `saveOriginal` and `saveM2World` save Pack 2 and then the schema-1 base through their original verified writes. The leased port accepts those keys and the existing current-seed acknowledgment. |
+| Pack 2 edit and history | `Pack2LiveWorld` updates the live overlay, with `savePack2LiveWorld` persisting it through the same port. |
+| Manual 1/4 construction | `resetManual14ForWorld` binds `createManual14SavedBridge`. Its primary, previous-good and rollback calls use the same port. |
+| Pack 5 construction | The live adapter and import/load helpers use the Pack 5 journal, primary and backup. Their existing compensating writes remain inside the same port. |
+| Seed changes, world creation and imports | The existing user actions may change profile keys, selected seed or namespace before swapping the world. Those operations need a destination lease and explicit transfer before they can open in the closed host. One held slot permits writes to its current seed only. |
+| Ancillary stores | The existing Pack 3, creature, preferences, exploration, Vault and Mirror owners need the closed route's private storage namespace. The physical save port refuses their unrelated keys. |
+
+The leased port builds on the same named lock as placement and expires with its live callback. The two-tab Chromium fixture verified new edits by the four native writers during that callback. It refused another tab, selection of a different seed, writing to another save or the placement witness, and writes after the callback returned. [Live save lease evidence](VILLAGE_COHORT_LIVE_LEASE_EVIDENCE.json) A game must consume these ports from a trusted host. Existing or imported tabs can still write under the original public namespaces until the closed route selects separate storage.
+
 ## Reconcile UNI's original creature writer
 
 Run `node tools/age-of-unification/audit-mob-writer-retirement.mjs <detached-uni-checkout>` at `57a119b6dd37ebb531ec53d6c6faa1bfce64d11d`. The exact inherited retirement helper uses the same source revision implementation and accepts the receiving branch's updated original MOB writer on a real World Ascension v2 Pack 2 world. The disposable audit refuses a second active writer and a denied flush. Authorized retirement verifies the actual final roster and previous-good copy in the isolated namespace. The retired writer cannot save or spawn, and its witness revokes after a different native writer changes those bytes. The ordinary namespace's same-seed roster and v2 terrain stay intact. A failed final save still disposes the old session. [Writer evidence](../developer-checkpoints/evidence/2026-12-03/uni-mob-writer-retirement.json)

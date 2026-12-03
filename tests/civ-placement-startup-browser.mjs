@@ -54,7 +54,10 @@ try {
       const { readVillagePlacementSave, villagePlacementSaveKeys } = await import('/src/civilization/placement-save-repair.mjs');
       const { inspectVillagePlacementStage } = await import('/src/civilization/placement-stage.mjs');
       const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-      const { openM2World, planM2WorldChoice } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
+      const { openM2World, planM2WorldChoice, saveM2World } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
+      const { createManual14SavedBridge } = await import('/src/builder-assets/manual14-layer.mjs');
+      const { createPack5LiveAdapter } = await import('/src/pack5-integration/live-adapter.mjs');
+      const { WATER_CANDIDATE_ID, waterCell } = await import('/src/block-packs/pack-2/water.mjs');
       const { savePack2LiveWorld } = await import('/src/pack2-world.mjs');
       const { saveWorldSafe } = await import('/src/persistence.mjs');
       const { SELECTED_SEED_KEY, worldSlotKey } = await import('/src/seeds.mjs');
@@ -133,6 +136,43 @@ try {
             exactPhysicalBytes: JSON.stringify(readVillagePlacementSave(storage, seed)) === JSON.stringify(staged),
             ordinarySlotPreserved: localStorage.getItem(primary) === 'ordinary slot sentinel' };
         },
+        play() {
+          let savePort;
+          const target = [430, 256, 431], water = [431, 256, 431];
+          withReconciledVillageWorld({ ...options, seed, generator,
+            readCommittedReceipt: () => { throw Error('Clean slot read a receipt'); },
+          }, async (result, saves) => {
+            check(result.state === 'empty', 'clean slot startup');
+            savePort = saves;
+            const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
+            check(world.set(...target, 3), 'live base edit');
+            check(world.placePack2(...water, WATER_CANDIDATE_ID, waterCell()), 'live Pack 2 edit');
+            check(saveM2World(saves, world).ok, 'native base and Pack 2 autosave');
+            const manual = createManual14SavedBridge(world, saves);
+            check(manual.remove(manual.snapshot().entries[0].at).ok, 'native manual save');
+            const pack5 = createPack5LiveAdapter(world, { storage: saves });
+            check(pack5.layer.remove(pack5.layer.list()[0].anchor), 'live Pack 5 edit');
+            pack5.save();
+            const final = readVillagePlacementSave(saves, seed);
+            check(['base', 'pack2', 'manual14', 'pack5'].every(owner => final[owner][0] !== staged[owner][0]),
+              'each participating native owner saved under the live lease');
+            for (const [key, value] of [[SELECTED_SEED_KEY, '2026'], [worldSlotKey(2026), 'foreign bytes'], [witnessKey, record]]) {
+              let refused = false;
+              try { saves.setItem(key, value); } catch { refused = true; }
+              check(refused, 'out-of-scope save: ' + key);
+            }
+            window.liveState = 'playing';
+            await new Promise(resolve => { window.releaseLiveWorld = resolve; });
+            return { ok: true, state: 'played' };
+          }).then(result => {
+            check(result.state === 'played', 'live callback completion');
+            let refused = false;
+            try { savePort.setItem(primary, 'retired write'); } catch { refused = true; }
+            check(refused, 'retired live writer remained active');
+            check(storage.getItem(worldSlotKey(2026)) === null && storage.getItem(SELECTED_SEED_KEY) === String(seed), 'foreign slot changed');
+            window.liveState = 'released';
+          }).catch(error => { window.liveState = error.message; });
+        },
       };
     }, { record: witness, scope, reference });
     return page;
@@ -149,8 +189,18 @@ try {
   assert.deepEqual(result.persisted, { ok: true, revision: 1, state: JSON.stringify({ settlement: scope.site }) });
   assert.equal(result.starts, 1);
   assert.ok(result.witnessCleared && result.exactPhysicalBytes && result.ordinarySlotPreserved);
+  const competing = await openTab();
+  await second.evaluate(() => window.civ.play());
+  await second.waitForFunction(() => window.liveState !== undefined, {}, { timeout: 20000 });
+  assert.equal(await second.evaluate(() => window.liveState), 'playing');
+  assert.deepEqual(await competing.evaluate(() => window.civ.busy()), { ok: false, state: 'busy' });
+  await second.evaluate(() => window.releaseLiveWorld());
+  await second.waitForFunction(() => window.liveState !== 'playing');
+  assert.equal(await second.evaluate(() => window.liveState), 'released');
   console.log(JSON.stringify({ chromium: browser.version(), node: process.version, scope, recordSha256,
-    competingTabRefused: true, parentTabClosedBeforeRecovery: true, strictIndexedDbReceiptReopened: true, ...result }, null, 2));
+    competingTabRefused: true, parentTabClosedBeforeRecovery: true, strictIndexedDbReceiptReopened: true,
+    nativeOwnersSavedUnderLiveLease: true, liveCompetingTabRefused: true, foreignAndRetiredWritesRefused: true,
+    ...result }, null, 2));
 } finally {
   await browser?.close();
   await new Promise(closed => server.close(closed));
