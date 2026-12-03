@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "0d9c650f7c92c35153f045c45e1854e498562e69",
+  "head": "456d424d4f96b71c99bc7d2c5461760945c5764c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV0 complete, CIV1–CIV3 underway. First exact house plot witnessed.",
+  "phase": "Alpha development continuity. CIV0 complete, CIV1–CIV3 underway. First exact house placement replayed in a disposable world.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Personal to Business recovery was authorized and published at 2a2dfe04f130d5f8a5f96730b951d0fc47bb8088. The exact Builder house r1:house:desert:small:015 passed the read-only World Ascension seed 180 survey at [-2651, 13, -1942], turn 3, on attempt 33. The inherited contract proposed 1,240 fill cells across 518 columns with a five-cell natural exterior approach. The same plan was reproducible, an edited copy refused the obstructed plot, and the survey did not change either save. Production admissions remain zero. CIV remains 4%, 1/18 phases and 0/16 gates.",
-  "blocker": "Physical iPhone and creator acceptance gate Veilreach expansion. Canonical gameplay writer admission and Aetherwilds gateway/material authorities remain open. The short natural approach is provisional and the house has yet to be placed and traversed in the receiving World Ascension world.",
-  "remaining": "Qualify CIV1–CIV17 and all 16 CIV gates. Production qualification is open for all 3,030 versions. Complete catalog loading, canonical placement and persistence, full settlement access, remaining regional mounts, original UNI and Aetherwilds requirements, Veilreach after Floating Fix acceptance, and the authorized return ownership exercise. Preserve the physical device, offline, save, performance and creator release gates.",
-  "next": "Materialize the exact house at civ:surface-v1:180:-4:-3 in a disposable World Ascension world through the existing terrain and construction owners. Verify the exterior approach, door collision and native save/reload before considering revision-checked canonical placement or admission. Keep production fail-closed.",
+  "done": "Business recovered the interrupted Personal session at 2a2dfe04f130d5f8a5f96730b951d0fc47bb8088 and checkpointed the natural plot at 6be7f8ca751a9b016f5a3dcdf0c4b357c4d1bfb0. Micasill Step House r1:house:desert:small:015 was built on World Ascension seed 180 at [-2651, 13, -1942], using 1,240 foundation fills without grading. Existing schema-1 and construction owners reloaded 3,587 base edits, 20 Pack 2 cells, 13 manual 1/4 cells, and two Pack 5 instances. Native movement crossed the five-cell approach and doorway in 95 frames with two step-ups. All 318 source walk positions cleared the player body and all seven paired doors changed collision correctly. Original survey saves stayed unchanged. CIV is 4% with 1/18 phases, 0/16 gates and zero production admissions.",
+  "blocker": "Revision-checked canonical placement and cross-owner admission receipts remain open. This one-plot native replay uses disposable storage and separate save owners. It does not qualify a production settlement, mobile performance, rendering, or installed offline behavior. Physical iPhone and creator acceptance gate Veilreach expansion. Actual canonical gameplay writer admission and Aetherwilds material and gateway authorities remain open.",
+  "remaining": "Qualify CIV1–CIV17 and 16 CIV gates. All 3,030 versions await production qualification. Complete bounded runtime catalog loading, revision-checked placement, cross-owner persistence and failure handling, settlement roads, actors and services. Complete remaining World Ascension mounts, original UNI, Aetherwilds and Veilreach requirements. Preserve the physical iPhone, offline, save, performance and creator release gates and the return handoff exercise.",
+  "next": "Map the current terrain and sidecar mutation authorities into a bounded revision-checked dry run for this exact plot. Verify refusal after a stale terrain revision or protected cell change and determine what the canonical owners require for cross-owner rollback and durable replay. Keep production catalog admission closed.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> reproduced the committed report, verified the exact fixture and Blueprint SHA-256, checked deterministic siting and ensured an obstructing player block was preserved. Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b.",
-    "node tools/civilization/audit-builder-intake.mjs <detached-builder-checkout> reproduced docs/civilization/BUILDER_INTAKE_EVIDENCE.json byte-for-byte.",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check passed for 410 source-verified cache assets. No runtime entry point or cached asset changed.",
-    "Standing rules #492, #498, #501 and #509 reviewed. Prior browser and physical geometry receipts stay on their original revisions. The plot survey exercises no browser behavior and needs no additional broad qualification run. PR 564 may trigger its existing automatic verification."
+    "Node v24.22.3: node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> --replay reproduced docs/civilization/VILLAGE_PLOT_REPLAY_EVIDENCE.json byte-for-byte. Native schema-1 and three sidecar snapshots SHA-256 5e53a00fd809380d6b56e8260419306c42312ed2322b6a09609700524dbdfafb. Pack 5 replay chose the journal and matched primary bytes.",
+    "node tools/civilization/audit-village-plot.mjs <detached-builder-checkout> continued to reproduce docs/civilization/VILLAGE_PLOT_EVIDENCE.json byte-for-byte and verified production refusal.",
+    "node --test tests/manual14-layer.test.mjs tests/pack5-integration-live.test.mjs tests/cross-codex-continuity.test.mjs passed all 19 checks. node scripts/ci/build-stage-cache-manifest.mjs --check verified 410 assets.",
+    "Standing rules #492, #498, #501 and #509 remain applicable. This slice adds only development tooling and evidence. No browser or installed gate was rerun. The original gate receipts retain their exact source revisions."
   ],
   "files": [
-    "src/civilization/site-discovery.mjs",
-    "src/civilization/village-plot.mjs",
     "tools/civilization/audit-village-plot.mjs",
+    "tools/civilization/village-plot-replay.mjs",
     "docs/civilization/VILLAGE_PLOT_EVIDENCE.json",
+    "docs/civilization/VILLAGE_PLOT_REPLAY_EVIDENCE.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status and verify the exact current owner and head. Preserve any local unpublished work. Follow the documented release or creator-authorized exact-head recovery.",
-    "The previous Personal session stopped after exhausting usage. Its only published change after the initial checkpoint was the ownership claim. Its seed 180 trial is described in draft PR 564. No separate Personal local work was accessible in this workspace.",
-    "Open the pinned Builder commit in a clean detached worktree, run the village-plot audit and compare it with the committed report. Keep the World Ascension generator and Builder source identities pinned."
+    "Run node tools/devkit/continuity.mjs status and verify the current owner and exact branch head before writes. The documented release or creator-authorized recovery is mandatory for an ownership change.",
+    "Use the clean detached Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b. The receiving audit verifies the geometry and Builder fixture evidence and reruns both the read-only survey and the optional native replay.",
+    "No separate Personal workspace was available in this task. Draft PR 564 records its seed 180 trial. Preserve any later-recovered Personal work as separate evidence and reconcile it against the exact current checkpoint."
   ]
 }
