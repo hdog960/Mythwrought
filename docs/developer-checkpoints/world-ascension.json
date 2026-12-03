@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c34cd4b5aa36606ea597c7a6b843b3e988b7f0f2",
+  "head": "5ac1a7473a3849f17ba300f892453de53b806793",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV4 / first physical road between the exact Micasill and Saltbough houses",
+  "phase": "CIV4 / scoped road stage, receipt and native game movement",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The signed seed-180 v2 desert route admits 66 original Pack 2 limestone walking cobbles between its natural approach endpoints. Real terrain and Pack 2 owners save and reopen all 66 cells. The native controller reaches all 68 positions in both directions. Both natural approach thresholds and all original construction outside the route remain exact. A reserved cell and an intervening edit followed by rollback fail preflight.",
-  "blocker": "The original Micasill and Saltbough source contracts remain provisional. The two-house fixture proves physical compatibility under the original owners; production catalog admission and device/release authorization remain separate requirements.",
-  "remaining": "Bind road placement to the live settlement's authenticated physical commit. More village structures and entrances, road networks, city walls, all 3,030 Builder admissions, and production CIV remain open. Continue UNI, World Ascension and the original Alpha release gates.",
-  "next": "Bind the approved-in-fixture 66-cell road plan to the same scoped CIV placement and recovery owner by authenticating the exact road-only terrain and Pack 2 delta. Reuse the two pre-existing building contracts, preserve the old v1 settlement witness and receipt, and check that a changed road or intervening terrain write refuses. Then mount the preserved paved fixture in the closed game and exercise actual movement.",
+  "done": "The private road owner derives the exact 66-cell road delta using the original terrain and Pack 2 save writers. A v2 road witness rejects tampering and stale terrain. Chromium reproduced an interrupted road base primary, repaired it from the original journal, waited for the exact road receipt at GI2 revision 2 and recovered the old v1 settlement receipt at revision 1. The real forward control moved across the paved save and the game reopened it with exact bytes. The v1 witness retained its original SHA-256.",
+  "blocker": "Builder source admissions remain provisional. This Chromium fixture and its recovery proof do not satisfy physical iPhone or creator production approval.",
+  "remaining": "CIV full villages, all 3,030 eligible Builder sources, walls, citizens and economic/quest authorities are open. UNI broader canon and World Ascension inherited region and release gates remain. Ordinary New World stays v2 and the paved settlement is closed.",
+  "next": "Advance World Ascension's next exact Frostbound cohort. Read the pinned 9546093f7681f1dafc960318e369d0b9af0b43e2 catalog v3 and its original Sleeping Titan and Frostfire Shrine witnesses. Compare their exact layouts, physical approach, protected terrain and any occupied upper owners against the receiving Frostbound v5 world. Preserve all four historical v5 landmarks and prepare the next immutable receiving profile only after matching source evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-cohort.mjs BUILDER_CHECKOUT --road against adcdef7351e4c18a0129c50624cad4f7889e828b. The exact road plan digest is 4968249c5c48a37b1f93f92ac889a7582286a4dd87d4870d5d7693d4797c2061.",
-    "Native movement reached all 68 route positions forward (1152 frames) and reverse (1171 frames). Schema-1 saved 8653 edits, 109 Pack 2 cells, 27 manual 1/4 cells and four Pack 5 instances. git diff --check passed."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --village-road. Reuse the original v1 seed-180 durable fixture digest 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 focused checks. node scripts/ci/build-stage-cache-manifest.mjs --check verified 449 assets for 20261203-civ-village-road-rc1. git diff --check passed."
   ],
   "files": [
-    "src/civilization/village-road.mjs and tools/civilization/audit-village-cohort.mjs",
-    "tools/civilization/village-plot-replay.mjs and docs/civilization/VILLAGE_PAVED_CONNECTION_EVIDENCE.json"
+    "src/civilization/road-placement.mjs, village-road.mjs, placement-owner.mjs and placement-stage.mjs",
+    "tests/civ-closed-game-browser.mjs and docs/civilization/VILLAGE_AUTHORIZED_ROAD_EVIDENCE.json"
   ],
   "recovery": [
-    "Original two-house and native entrance evidence remains in VILLAGE_COHORT_EVIDENCE.json and VILLAGE_COHORT_REPLAY_EVIDENCE.json. The sequence 53 browser attack recovery remains valid.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md and confirm exact remote state, then release to personal when Business ends. Unexpected recovery must use explicit creator authorization for the exact HEAD."
+    "Use the original v1 house witness for all prior tests and the recorded v2 road digest b3edb6e413c75054ce86eefeafc6c8cc204b99e965e607bb504aff2bc7cdf0cd for this staged road. Do not overwrite the historical receipt.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md. Release to personal when ending Business work, or verify creator-authorized recovery of the exact published head if this session disappears."
   ]
 }
