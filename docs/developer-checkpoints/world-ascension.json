@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5c9f96ae258023d4d75d2ed60ac1307d74ab0a68",
+  "head": "5ce68858d7a13fa4e1d4fbdbf6fa9b3a52455162",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW02 / installed offline v7 Frostbound atlas",
+  "phase": "CIV5 / native survey of the first village service and both approaches",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "Chromium verified 450 exact public assets and used the real Mine control at Sleeping Titan voxel [-359,12,674]. Both the edit and restored snowdrift [-365,12,675,273] survived offline reopening. A historical v6 seed-2026 profile and its prior edit retained exact bytes. The native renderer kept 25 owners, three occupied upper owners and 22680 upper GPU bytes. Linux SwiftShader cold reopening plus approach took 26739 ms in this run.",
-  "blocker": "This Chromium run qualifies source-exact installed offline replay. Physical iPhone and creator production acceptance are pending; Regular New World remains v2.",
-  "remaining": "Further Frostbound cohorts, shrine visuals and physical iPhone work remain. Advance CIV village infrastructure and the full 6–8 building example while retaining original catalog and production authority. All other inherited Alpha gates remain open.",
-  "next": "Extend the private CIV village with the original Redwash Offset Provision House r2:butcher:desert:small:01, pinned dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b. The original trade approach rules found a supported seed-180 plot at [-2633,11,-1911], turn 1, with 1447 foundation cells, two short grades and a 77-position trail from the existing paved road. Publish the protected survey and then materialize its real authored geometry with the existing native save owners.",
+  "done": "The original Redwash Offset Provision House contract dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b found a supported plot on signed seed 180 v2 at [-2633,11,-1911], turn 1, with 1447 foundation cells. The inherited trade grading uses two total fill cells and each five-position approach walks natively both directions. A 77-position native trail connects to the existing paved road endpoint while reserving both houses and the road. The plot preflight revokes after a terrain edit.",
+  "blocker": "This is a protected provisional service plot and access proof. The original catalog still denies production admission. Commerce and gathering authorities remain pending.",
+  "remaining": "Materialize Redwash's exact original floor, trade interior, two doors and fittings. Verify both native entrances and more village services within the real catalog and original resource ceilings. Continue the full inherited UNI, World Ascension and Alpha gates.",
+  "next": "Materialize the exact pinned Redwash trade geometry on its supported plot. Reuse original Builder trade voxel and navigation sources and the receiving terrain, Pack 2, manual 1/4 and Pack 5 save owners. Verify both authored doors and the 355 qualified interior positions, the original upper mesh limit, native approach replay and existing two house/road bytes. Leave real commerce and production admission behind their recorded owner gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --frost-atlas.",
-    "The fixture now aims at the lower Titan voxel confirmed by the actual shaped-world ray from [-358,9,677]. Earlier native v7 evidence is at sequence 58. git diff --check passed."
+    "node tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT at adcdef7351e4c18a0129c50624cad4f7889e828b.",
+    "node tools/civilization/audit-village-cohort.mjs BUILDER_CHECKOUT produced the exact original VILLAGE_COHORT_EVIDENCE.json bytes after extracting the shared route search. git diff --check passed."
   ],
   "files": [
-    "tests/world-ascension-sands-offline-browser.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-atlas-v7-browser.json"
+    "src/civilization/village-plot.mjs and src/civilization/village-connection.mjs",
+    "tools/civilization/audit-village-service.mjs and docs/civilization/VILLAGE_REDWASH_PLOT_EVIDENCE.json"
   ],
   "recovery": [
-    "The original v6 ground report and v7 native mount are already published. Preserve the explicit generator identities and prior receipts.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Use normal release to personal when finishing Business. If Business is unavailable, recovery requires explicit Creator authorization against the exact published head."
+    "The original Builder trade replay is tools/building-pool/native-trade-fixture.mjs at the pinned Builder commit. Its source-specific qualified native evidence is qualification/trade-native-timber.json.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md. Release to personal normally when stopping Business, or use creator authorization tied to the exact published head for unexpected recovery."
   ]
 }
