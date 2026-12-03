@@ -1,0 +1,78 @@
+{
+  "sourceHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "seed": 180,
+  "generator": "mythwrought-world-ascension-v2",
+  "contracts": [
+    [
+      "r1:house:desert:small:015",
+      "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78"
+    ],
+    [
+      "r1:house:desert:small:016",
+      "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9"
+    ]
+  ],
+  "site": "civ:surface-v1:180:-4:-3",
+  "partial": {
+    "recordSha256": "908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1",
+    "cases": [
+      {
+        "failure": "pack2-journal",
+        "interruptedState": "partial",
+        "interruptedOwners": {
+          "base": "prior",
+          "profile": "prior",
+          "pack2": "prior",
+          "manual14": "staged",
+          "pack5": "staged"
+        },
+        "exactOwnersRestored": true,
+        "standaloneRepairRefused": true,
+        "retryWroteNothing": true,
+        "interveningEditPreserved": true
+      },
+      {
+        "failure": "base-journal",
+        "interruptedState": "partial",
+        "interruptedOwners": {
+          "base": "staged-backup",
+          "profile": "prior",
+          "pack2": "staged",
+          "manual14": "staged",
+          "pack5": "staged"
+        },
+        "exactOwnersRestored": true,
+        "standaloneRepairRefused": true,
+        "retryWroteNothing": true,
+        "interveningEditPreserved": true
+      },
+      {
+        "failure": "base-primary",
+        "interruptedState": "journal-recoverable",
+        "interruptedOwners": {
+          "base": "staged-journal",
+          "profile": "prior",
+          "pack2": "staged",
+          "manual14": "staged",
+          "pack5": "staged"
+        },
+        "exactOwnersRestored": true,
+        "retryWroteNothing": true,
+        "interveningEditPreserved": true
+      }
+    ]
+  },
+  "productionAdmitted": false,
+  "worldSaveChanged": false,
+  "qualification": {
+    "receivingHead": "dbdc1f14f03b0f22bb8a120e15b48623979b41e5",
+    "node": "v24.22.3",
+    "sourceDigests": {
+      "src/civilization/placement-owner.mjs": "35f7fb6d24ced6e4da4f9283180c232af79c9937fc3ad4fcbe5b93a6d7955e10",
+      "src/civilization/placement-save-repair.mjs": "dc385035297292e907d70e5a21e41fed2d3ccdff7ae6fce1e6f7ab9452c7edb2",
+      "src/civilization/placement-stage.mjs": "52e9343c5eb5216ac268c3c3456e2189b2bb10d99ad081ebe9bfcec215a16b43",
+      "tools/civilization/audit-village-cohort.mjs": "e0f53e8643cde7716d9f4ece92b4b5e189519df01572d8c2b3fe298621c76b15",
+      "tools/civilization/village-plot-replay.mjs": "7bdae181b0b32e71935fe1d2a4b58658a12133385b363464a34a431d764408c3"
+    }
+  }
+}

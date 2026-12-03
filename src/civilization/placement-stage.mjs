@@ -77,9 +77,9 @@ export function inspectVillagePlacementStage(storage, record, expectedScope) {
   }
 }
 
-export function repairVillagePlacementStage(storage, record, expectedScope, hasWriteAuthority) {
+export function repairVillagePlacementStage(storage, record, expectedScope, hasWriteAuthority, { resumePartial = false } = {}) {
   const result = openStage(record, expectedScope);
   if (!result.stage) return { ok: false, state: result.state };
   const { seed, before, staged } = result.stage;
-  return repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority });
+  return repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority, resumePartial });
 }

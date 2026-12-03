@@ -90,7 +90,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         const { state, record } = read();
         if (record === undefined) return { ok: false, state };
         return repairVillagePlacementStage(storage, record, identity,
-          () => current() && storage.getItem(witnessKey) === record);
+          () => current() && storage.getItem(witnessKey) === record, { resumePartial: true });
       },
     });
     try {

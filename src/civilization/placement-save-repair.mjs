@@ -1,7 +1,7 @@
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
-import { pack2StorageKey } from '../pack2-world.mjs';
+import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
 import { worldSlotKey } from '../seeds.mjs';
@@ -32,47 +32,59 @@ export function readVillagePlacementSave(storage, seed) {
     [owner, keys.map(key => storage.getItem(key))]));
 }
 
-// This repair handles the exact known base-journal interruption only. The
-// caller must hold the authenticated lease for every writer in this scope.
-// The existing owner does the canonical writes and no seed selection is made.
-export function repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority } = {}) {
+// The durable owner may also complete an interrupted Pack 2 or base journal
+// when all construction sidecars already match the verified staging.
+export function repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority,
+  resumePartial = false } = {}) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof hasWriteAuthority !== 'function')
     return { ok: false, state: 'invalid-request' };
 
-  const inspect = () => classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed)).state;
+  const snapshot = () => readVillagePlacementSave(storage, seed);
+  const inspect = () => classifyVillagePlacementRecovery(before, staged, snapshot()).state;
   const choice = planM2WorldChoice(String(seed));
-  function reopen(source) {
-    const result = openM2World(storage, choice);
+  function reopen(source, savedStorage = storage) {
+    const result = openM2World(savedStorage, choice);
     if (result.source !== source || result.mode !== 'four-regions' ||
         JSON.stringify(result.base.save()) !== staged.base[0]) throw Error('Village base readback does not match staging');
     const pack2 = result.world.pack2Snapshot();
     if (staged.pack2[0] === null ? pack2.cells.length > 0 : JSON.stringify(pack2) !== staged.pack2[0])
       throw Error('Village Pack 2 readback does not match staging');
-    return result.base;
+    return result.world;
   }
 
   try {
-    const state = inspect();
+    const observed = snapshot();
+    const { state, ownerStates } = classifyVillagePlacementRecovery(before, staged, observed);
     if (state === 'staged') {
       reopen('primary');
       return { ok: true, state, repaired: false };
     }
-    if (state !== 'journal-recoverable') return { ok: false, state };
+    const earlyInterrupt = resumePartial && state === 'partial' &&
+      (ownerStates.base === 'prior' || ownerStates.base === 'staged-backup') &&
+      ['manual14', 'pack5'].every(owner => observed[owner].every((bytes, i) => bytes === staged[owner][i]));
+    if (state !== 'journal-recoverable' && !earlyInterrupt) return { ok: false, state };
     if (hasWriteAuthority(seed) !== true) return { ok: false, state: 'write-authority' };
-    const base = reopen('journal');
-    if (hasWriteAuthority(seed) !== true || inspect() !== 'journal-recoverable')
+    const keyGroups = villagePlacementSaveKeys(seed);
+    const expected = new Map(Object.entries(keyGroups).flatMap(([owner, keys]) =>
+      keys.map((key, index) => [key, staged[owner][index]])));
+    const world = earlyInterrupt ? reopen('primary', { getItem: key => expected.get(key) ?? null }) : reopen('journal');
+    if (hasWriteAuthority(seed) !== true || JSON.stringify(snapshot()) !== JSON.stringify(observed))
       return { ok: false, state: 'stale-repair' };
-    const keys = baseKeys(seed);
+    const keys = new Set(keyGroups.base);
+    const resumePack2 = earlyInterrupt && ownerStates.pack2 === 'prior' &&
+      observed.pack2.some((bytes, i) => bytes !== staged.pack2[i]);
+    if (resumePack2) keyGroups.pack2.forEach(key => keys.add(key));
     const writer = {
       getItem: key => storage.getItem(key),
       setItem(key, bytes) {
-        const index = keys.indexOf(key);
-        if (index < 0 || staged.base[index] !== bytes || hasWriteAuthority(seed) !== true)
-          throw Error('Village repair write is outside the staged base owner');
+        if (!keys.has(key) || expected.get(key) !== bytes || hasWriteAuthority(seed) !== true)
+          throw Error('Village repair write is outside the verified staged owner bytes');
         storage.setItem(key, bytes);
       },
     };
-    const saved = saveWorldSafe(writer, base, { select: false });
+    if (resumePack2 && !savePack2LiveWorld(writer, world).ok)
+      return { ok: false, state: 'write-failed', observed: inspect() };
+    const saved = saveWorldSafe(writer, world.base, { select: false });
     if (!saved.ok) return { ok: false, state: 'write-failed', observed: inspect() };
     if (inspect() !== 'staged') return { ok: false, state: 'readback-conflict' };
     reopen('primary');

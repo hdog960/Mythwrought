@@ -229,7 +229,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably }) {
+export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial }) {
   const prepared = await stageVillagePlots(world, plots);
   const seed = world.seed;
   reopenVillage(world, prepared);
@@ -237,6 +237,7 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
   const scope = { site, seed, generator: world.base.generationProfile.generator };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots.map(plot => plot.plan),
     before: prepared.before, staged: expected });
+  if (resumePartial) return auditPartialVillage({ scope, prepared, record, expected });
   if (durably) return auditDurableVillage({ scope, prepared, record, expected, reviewReceipt });
   if (reviewReceipt) return reviewReceipt({ storage: prepared.storage, scope, record });
   const directory = await mkdtemp(join(tmpdir(), 'mythwrought-village-stage-'));
@@ -298,6 +299,26 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
     wrongScopeRefused: true, corruptRecordRefused: true, newPlayerWritePreserved: true, failures };
 }
 
+function startVillagePlacementFixture(raw, scope, prepared) {
+  const storage = mountainV8Storage(raw);
+  storage.setItem(SELECTED_SEED_KEY, String(scope.seed));
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(scope.seed))) {
+    keys.forEach((key, index) => {
+      const bytes = prepared.before[owner][index];
+      if (bytes !== null) storage.setItem(key, bytes);
+    });
+  }
+  return { storage, options: { storage: raw, isolated: true, scope,
+    verifyWriteAuthority: who => who.seed === scope.seed && who.isolated } };
+}
+
+function saveNativeVillage(writes, seed, positioned) {
+  const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
+  const layers = mountConstruction(world, writes);
+  for (const { overlay, plan, at } of positioned) placeHouse(world, layers, overlay, plan, at);
+  return saveM2World(writes, world);
+}
+
 async function auditDurableVillage({ scope, prepared, record, expected, reviewReceipt }) {
   const { seed } = scope;
   const storageFlag = process.execArgv.find(arg => arg.startsWith('--localstorage-file='));
@@ -311,18 +332,10 @@ async function auditDurableVillage({ scope, prepared, record, expected, reviewRe
     key: index => backing.key(index),
     get length() { return backing.length; },
   };
-  const storage = mountainV8Storage(raw);
   const primary = worldSlotKey(seed);
   raw.setItem(primary, 'ordinary slot sentinel');
-  storage.setItem(SELECTED_SEED_KEY, String(seed));
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) {
-    keys.forEach((key, index) => {
-      const bytes = prepared.before[owner][index];
-      if (bytes !== null) storage.setItem(key, bytes);
-    });
-  }
+  const { storage, options } = startVillagePlacementFixture(raw, scope, prepared);
   const witnessKey = villagePlacementWitnessKey(seed);
-  const options = { storage: raw, isolated: true, scope, verifyWriteAuthority: who => who.seed === seed && who.isolated };
   let leaked, nativeWrites = 0, rejectWitness = true;
   const originalWrite = raw.setItem;
   raw.setItem = (key, value) => {
@@ -347,10 +360,7 @@ async function auditDurableVillage({ scope, prepared, record, expected, reviewRe
     const interrupted = await owner.apply(writes => {
       leaked = writes;
       assert.throws(() => writes.setItem(SELECTED_SEED_KEY, '999'), /outside the recorded save slot/);
-      const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
-      const layers = mountConstruction(world, writes);
-      for (const { overlay, plan, at } of prepared.positioned) placeHouse(world, layers, overlay, plan, at);
-      const result = saveM2World(writes, world);
+      const result = saveNativeVillage(writes, seed, prepared.positioned);
       assert.equal(result.ok, false);
       assert.match(result.reason, /Injected primary interruption/);
     });
@@ -389,6 +399,66 @@ await withVillagePlacementOwner({ storage: localStorage, isolated: true, scope,
       retiredWriterRefused: true, restartedFromJournalInNewProcess: true, repairReplayWroteNothing: true,
       ordinarySlotPreserved: true, receipt };
   });
+}
+
+async function auditPartialVillage({ scope, prepared, record, expected }) {
+  const { seed } = scope;
+  const cases = [];
+  for (const [failure, failedOwner, key, interruptedState] of [
+    ['pack2-journal', 'pack2', pack2StorageKey(seed) + '-journal', 'partial'],
+    ['base-journal', 'base', worldSlotKey(seed) + SAVE_JOURNAL_SUFFIX, 'partial'],
+    ['base-primary', 'base', worldSlotKey(seed), 'journal-recoverable'],
+  ]) {
+    const raw = memoryStorage();
+    const { storage, options } = startVillagePlacementFixture(raw, scope, prepared);
+    let fail = true, ownerWrites = 0;
+    const put = raw.setItem;
+    raw.setItem = (name, bytes) => {
+      if (fail && name === V8_STORAGE_PREFIX + key) throw Error('Injected journal interruption');
+      ownerWrites++;
+      put(name, bytes);
+    };
+    const interrupted = await withVillagePlacementOwner(options, async owner => {
+      assert.equal(owner.prepare(record).state, 'prior');
+      return owner.apply(writes => {
+        const result = saveNativeVillage(writes, seed, prepared.positioned);
+        assert.equal(result.ok, false);
+        assert.equal(result.stage, failedOwner);
+        assert.match(result.reason, /Injected journal interruption/);
+      });
+    });
+    assert.equal(interrupted.state, interruptedState);
+    assert.equal(interrupted.record, record);
+    const priorWrites = ownerWrites;
+    if (interruptedState === 'partial') {
+      assert.deepEqual(repairVillagePlacementStage(storage, record, scope, () => true), { ok: false, state: 'partial' });
+    }
+    assert.equal(ownerWrites, priorWrites);
+    fail = false;
+    await withVillagePlacementOwner(options, owner => {
+      assert.deepEqual(owner.repair(), { ok: true, state: 'staged', repaired: true });
+      assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+      const completed = ownerWrites;
+      assert.deepEqual(owner.repair(), { ok: true, state: 'staged', repaired: false });
+      assert.equal(ownerWrites, completed);
+    });
+    assert.equal(storage.getItem(SELECTED_SEED_KEY), String(seed));
+    const later = openM2World(storage, planM2WorldChoice(String(seed))).world;
+    const [x, y, z] = prepared.positioned[0].plan.origin;
+    assert.equal(later.placePack2(x + 100, y + 20, z, WATER_CANDIDATE_ID, waterCell()), true);
+    assert.equal(savePack2LiveWorld(storage, later).ok, true);
+    const intervening = readVillagePlacementSave(storage, seed);
+    const completed = ownerWrites;
+    await withVillagePlacementOwner(options, owner => {
+      assert.deepEqual(owner.repair(), { ok: false, state: 'unknown-bytes' });
+    });
+    assert.equal(ownerWrites, completed);
+    assert.deepEqual(readVillagePlacementSave(storage, seed), intervening);
+    cases.push({ failure, interruptedState, interruptedOwners: interrupted.ownerStates, exactOwnersRestored: true,
+      ...(interruptedState === 'partial' ? { standaloneRepairRefused: true } : {}),
+      retryWroteNothing: true, interveningEditPreserved: true });
+  }
+  return { recordSha256: createHash('sha256').update(record).digest('hex'), cases };
 }
 
 /** Separate native owner saves under an injected failure in disposable storage. */
