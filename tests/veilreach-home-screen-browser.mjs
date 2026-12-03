@@ -194,6 +194,9 @@ try{
   },{generator:WORLD_ASCENSION_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
+  // The native renderer culls the sky behind the stock spawn camera.
+  // Aim the local acceptance camera at the inherited seed-180 crown.
+  await page.evaluate(()=>window.__mythwroughtTest.aimAt(57,105,39));
   await page.waitForFunction(()=>+document.querySelector('#scene')?.dataset.veilreachDistanceVertices>0,
     undefined,{timeout:120000});
   const visible=await page.evaluate(()=>{
@@ -230,6 +233,30 @@ try{
   assert.deepEqual(errors,[]);
   console.log('PASS generated Underworld cave seam streams offline with 25 owners');
 
+  const ice=[119,5,347],water=[119,4,347];
+  const pond=()=>page.evaluate(({ice,water})=>{
+    const game=window.__mythwroughtTest;
+    return [game.block(...ice),game.block(...water)];
+  },{ice,water});
+  await page.evaluate(ice=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(ice[0],ice[1]+1,ice[2]);
+    game.aimAt(...ice);
+  },ice);
+  await page.waitForFunction(key=>document.querySelector('#scene').dataset.targetBlock===key,ice.join(','));
+  assert.deepEqual(await pond(),[275,76]);
+  await page.locator('#dig').tap();
+  await page.waitForFunction(ice=>window.__mythwroughtTest.block(...ice)===0,ice);
+  assert.deepEqual(await pond(),[0,76]);
+  await page.locator('#menu').click();
+  await page.locator('#advancedMenu > summary').click();
+  await page.locator('#save').click();
+  await reload();
+  assert.deepEqual(await pond(),[0,76]);
+  assert.deepEqual(await oldSave(),saved);
+  assert.deepEqual(errors,[]);
+  console.log('PASS original Mine control exposes natural pond water and saves the edit offline');
+
   const cacheMix=await browser.newContext({viewport:{width:956,height:440},serviceWorkers:'block'});
   const mixedPage=await cacheMix.newPage(),mixedErrors=[];
   mixedPage.on('pageerror',error=>mixedErrors.push(error.message));
@@ -249,6 +276,16 @@ try{
   assert.deepEqual(mixedErrors,[]);
   console.log('PASS original startup with an older unpinned module response available',moduleVersions);
   await cacheMix.close();
+}catch(error){
+  try{
+    console.error('Home Screen failure state',await page.evaluate(()=>{
+      const scene=document.querySelector('#scene')?.dataset;
+      return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
+        distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
+        notice:document.querySelector('#notice:not([hidden])')?.textContent };
+    }),errors);
+  }catch{}
+  throw error;
 }finally{
   await browser.close();
   await new Promise(r=>server.close(r));
