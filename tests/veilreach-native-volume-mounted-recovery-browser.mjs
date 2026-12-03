@@ -14,11 +14,13 @@ const stripDiagnostic=process.env.VEILREACH_STRIP_DIAGNOSTIC==='1';
 const stripStance=process.env.VEILREACH_STRIP_STANCE==='1';
 const stripResident=process.env.VEILREACH_STRIP_RESIDENT==='1';
 const stripArtCompare=process.env.VEILREACH_STRIP_ART_COMPARE==='1';
+const undersideOnly=process.env.VEILREACH_UNDERSIDE_ONLY==='1';
 const editStance=process.env.VEILREACH_EDIT_STANCE==='1';
 assert.ok(!editStance||editReturn);
 assert.ok(!stripStance||stripDiagnostic&&!editReturn);
 assert.ok(!stripResident||stripDiagnostic&&!editReturn);
 assert.ok(!stripArtCompare||stripResident);
+assert.ok(!undersideOnly||!stripDiagnostic&&!editReturn);
 const seed=180;
 const oldKey='mythwrought-v002-world-179';
 const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
@@ -34,7 +36,7 @@ const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,dev
 const page=await context.newPage();
 page.setDefaultTimeout(20000);
 const report={revision:process.env.VEILREACH_SOURCE??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  seed,crown,viewport,editReturn,editStance,stripStance,stripResident,stripArtCompare,checks:{},errors:[]};
+  seed,crown,viewport,editReturn,editStance,stripStance,stripResident,stripArtCompare,undersideOnly,checks:{},errors:[]};
 const accept=(name,value)=>{report.checks[name]=value;console.log(name,JSON.stringify(value));};
 const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:80});
 const flight=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
@@ -265,6 +267,12 @@ try{
     assert.deepEqual(screenshotFailures,[]);
     accept('stripDiagnostic',{captures,counts,settled:undersideSettled,residentVisibleVolumes:initialMount.visibleVolumes,
       legend:{ownership:{red:'physical',green:'proxy mesh',blue:'native volume'},orientation:{red:'X',green:'Y',blue:'Z'},baseColor:'material art bypassed, source colors and fog retained'}});
+    report.pass=true;
+  }else if(undersideOnly){
+    assert.ok(undersideSettled,'underside detail did not settle within bounded interval');
+    assert.deepEqual(report.errors,[]);
+    assert.deepEqual(report.webglWarnings,[]);
+    assert.deepEqual(screenshotFailures,[]);
     report.pass=true;
   }else{
   await flyTo(0,0,undersideHeight);
