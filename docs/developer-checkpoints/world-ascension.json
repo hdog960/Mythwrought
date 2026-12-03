@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1920555a49115f44c7e0b7378d3e32014bd61084",
+  "head": "b394dd04e46139097f05f378e5f7d8fc35312905",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "MW04 / UNI: native game projection of the committed private creature roster",
+  "phase": "MW02 / World Ascension: reduce cold Frostbound terrain-window cost",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The loopback Civilization host now reads the existing GI2 adoption receipt and committed roster under its private world lease. It restores the original actor through the native renderer and tests cold game reopen with a deliberately invalid legacy primary. Chromium drew Glownewt mob-50-1 at the same position, with no changes to its legacy and ordinary sidecars or the physical settlement. Committed rosters suspend original simulation, writes and mutable engine access. Installed shell 20261203-uni-roster-rc1 has 431 verified manifest assets.",
-  "blocker": "Canonical runtime movement and combat require real authenticated action and world authority. Copies of this closed world or its disposable MOB roster cannot certify production content or device qualification. Physical iPhone acceptance and production approval remain creator gates.",
-  "remaining": "Authenticate canonical MOB actions and natural ecology with the inherited UNI ports. CIV settlement production admission, full independent local and creator ledgers, natural Aetherwilds registration, Floating Fix device acceptance, Veilreach activation and the integrated Alpha 1.0 gates are open. Ordinary New World remains v2.",
-  "next": "Profile the World Ascension v5 cold approach and remove duplicate terrain and Frostbound source lookups while preserving every original v2/v4/v5 formation and the existing budget. Use identical cold native comparison cases, prioritize the actual largest cost and rerun only focused applicable checks. Keep the committed private UNI projection and continue the inherited canonical action route afterwards.",
+  "done": "Combined cave terrain now uses the exact authored surface maps to skip impossible cave lookups. The original terrain reader reuses its cave answer and legacy column height. Across three Node cold 25-owner meshes per profile and case, v5 medians fell from 665/715/744/803 ms to 591/604/610/616 ms. Every v4 and v5 mesh byte and owner count matched its prior profile. Four v5 formations still match the exact Frostbound source and native routes. Installed 20261203-world-ascension-stream-rc1 verifies 431 staged assets.",
+  "blocker": "Native timings begin after warming the immutable shared seed cave source. Browser and physical device timings use different workloads. The Linux run does not certify a physical iPhone or authorize production.",
+  "remaining": "Complete natural World Ascension production admission, MOB/UNI gameplay ports, CIV catalog and settlement gates, full inherited programs, physical iPhone acceptance and creator approvals. Ordinary New World remains v2.",
+  "next": "Authenticate a naturally spawned starter hostile under the existing private CIV lease before wiring canonical player attacks. Native source discovery found a real seed-180 goblin at [103.5,-61,98.5] in section -4 after five original ecology ticks near [96.5,-65,104.5]. Bind that actual birth to the committed UNI adoption receipt and refuse a manual or stale actor witness. Use the source-pinned starter attack producer and durable input ports for the subsequent gameplay action.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Generate the disposable --durable store with tools/civilization/audit-village-cohort.mjs using Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=STORE tests/civ-closed-game-browser.mjs --canonical-roster.",
-    "node --test tests/live-five-system-mobs.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 28 checks. node scripts/ci/build-stage-cache-manifest.mjs --check verified 431 assets."
+    "node --cpu-prof tools/world-ascension/measure-frostbound-approach.mjs CHECKOUT 3. Compare baseline 1920555a49115f44c7e0b7378d3e32014bd61084 and this implementation using the unchanged four positions and exact profile digests.",
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs FROSTBOUND_CHECKOUT --mounted against 9546093f7681f1dafc960318e369d0b9af0b43e2; node --test tests/world-ascension-runtime.test.mjs tests/app-update.test.mjs passed 22; stage cache asset digests verified.",
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --frostbound verified 429 cached assets, native offline Mine and exact v4/v5 replay. Frozen Worldwyrm remained at 25 owners with 2 upper owners and 8424 GPU bytes. One Linux SwiftShader cold spot observation was 20205 ms."
   ],
   "files": [
-    "src/age-of-integration/private-roster-adoption.mjs and src/civilization/game-host-fixture.mjs",
-    "src/mobs/live-game.mjs and src/main.mjs",
-    "tests/civ-closed-game-browser.mjs and docs/developer-checkpoints/evidence/2026-12-03/uni-private-roster-game.json"
+    "src/manual-caves/opt-in-runtime.mjs and src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/measure-frostbound-approach.mjs and docs/developer-checkpoints/evidence/2026-12-03/frostbound-cold-approach.json"
   ],
   "recovery": [
-    "Both exact prior receipts and the original writer retirement are established at sequence 48. Use the new Chromium evidence and the earlier native evidence, retaining separate receipts for CIV and adoption.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md and verify branch status. Use normal release to personal when ending Business work. If Business stops unexpectedly, the original writer must stop and the creator must explicitly authorize Personal recovery of the exact current remote head."
+    "Original gameplay roster and receipt recovery are published at sequence 49. Read both pinned sources and re-use existing coordinates. The scratch discovery used the original live session and real v2 terrain, with no direct spawn or terrain edit.",
+    "Read docs/CROSS_CODEX_CONTINUITY.md for exact ownership and use normal release to personal when ending Business work. Unexpected interruption requires creator-authorized recovery against the exact published head."
   ]
 }
