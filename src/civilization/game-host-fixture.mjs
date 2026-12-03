@@ -1,6 +1,7 @@
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
+import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage, prefixedDatabaseFactory, prefixedStorage, V8_ACTIVE_KEY } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
@@ -43,23 +44,57 @@ function routeStorage(seed, scoped, saves) {
     if (!saves.isCurrent()) throw Error('Civilization fixture lease expired');
     return key === SELECTED_SEED_KEY || prefixes.some(prefix => key.startsWith(prefix)) ? saves : scoped;
   };
-  return Object.freeze({ getItem: scoped.getItem, key: scoped.key, get length() { return scoped.length; },
-    setItem: (key, value) => writer(key).setItem(key, value), removeItem: key => writer(key).removeItem(key) });
+  return Object.freeze({
+    getItem: key => key === SELECTED_SEED_KEY ? String(seed) : scoped.getItem(key),
+    key: scoped.key, get length() { return scoped.length; },
+    setItem(key, value) {
+      const storage = writer(key);
+      // A live save acknowledges the explicitly opened tab's world. The
+      // private namespace's persistent default belongs to its fixture setup.
+      if (key === SELECTED_SEED_KEY && value === String(seed)) return;
+      storage.setItem(key, value);
+    },
+    removeItem: key => writer(key).removeItem(key),
+  });
 }
 
-// This route opens an already-provisioned single save in the private test
-// namespace. It never initializes, imports or commits a gameplay receipt.
-export async function mountCivGameFixture({ storage, indexedDB, locks, hostname }, start) {
+// Open previously provisioned saves in the private test namespace. A tab may
+// choose a saved seed without changing the namespace's persistent default.
+export async function mountCivGameFixture({ storage, indexedDB, locks, hostname, requestedSeed }, start) {
   if (!['localhost', '127.0.0.1'].includes(hostname)) return { ok: false, state: 'development-only' };
   const { rawStorage, worldStorage, databaseFactory } = civFixtureStorage(storage, indexedDB);
-  const selected = worldStorage.getItem(SELECTED_SEED_KEY);
+  const selected = requestedSeed ?? worldStorage.getItem(SELECTED_SEED_KEY);
   if (rawStorage.getItem(V8_ACTIVE_KEY) !== '1' || selected === null) return { ok: false, state: 'fixture-unavailable' };
   const seed = worldSeedFromText(selected);
-  const generator = readFourRegionProfile(worldStorage, seed)?.profile.generator;
-  if (!isWorldAscensionGenerator(generator)) return { ok: false, state: 'fixture-profile' };
-  return withReconciledVillageWorld({ storage: rawStorage, isolated: true, seed, generator, locks,
-    verifyWriteAuthority: identity => identity.seed === seed && identity.generator === generator &&
-      worldStorage.getItem(SELECTED_SEED_KEY) === selected && rawStorage.getItem(V8_ACTIVE_KEY) === '1',
-    readCommittedReceipt: reference => readCommittedReceipt(databaseFactory, seed, generator, reference),
-  }, (result, saves) => start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory }));
+  function openSlot(slot, run) {
+    const generator = readFourRegionProfile(worldStorage, slot)?.profile.generator;
+    if (!isWorldAscensionGenerator(generator)) return { ok: false, state: 'fixture-profile' };
+    return withReconciledVillageWorld({ storage: rawStorage, isolated: true, seed: slot, generator, locks,
+      verifyWriteAuthority: identity => identity.seed === slot && identity.generator === generator &&
+        rawStorage.getItem(V8_ACTIVE_KEY) === '1',
+      readCommittedReceipt: reference => readCommittedReceipt(databaseFactory, slot, generator, reference),
+    }, (result, saves) => {
+      const opened = openM2World(saves, planM2WorldChoice(String(slot)));
+      if (opened.source === 'new' || opened.base.generationProfile?.generator !== generator)
+        return { ok: false, state: 'fixture-profile' };
+      return run(result, saves);
+    });
+  }
+
+  return openSlot(seed, (result, saves) => {
+    let switching = false;
+    async function switchSavedWorld(next, navigate) {
+      if (switching || !saves.isCurrent()) return { ok: false, state: 'busy' };
+      switching = true;
+      try {
+        return await openSlot(next, () => {
+          if (!saves.isCurrent()) return { ok: false, state: 'source-released' };
+          return navigate();
+        });
+      } finally {
+        switching = false;
+      }
+    }
+    return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld });
+  });
 }

@@ -59,6 +59,7 @@ try {
     const { withVillagePlacementOwner, villagePlacementWitnessKey } = await load('civilization/placement-owner.mjs');
     const { villagePlacementSaveKeys, readVillagePlacementSave } = await load('civilization/placement-save-repair.mjs');
     const { openM2World, saveM2World, planM2WorldChoice } = await load('manual-biomes/m2-runtime-bridge.mjs');
+    const { createMountainV8IsolatedWorld } = await load('manual-biomes/mountain-v8-new-world-admission.mjs');
     const { SELECTED_SEED_KEY, worldSlotKey } = await load('seeds.mjs');
     const { inspectVillagePlacementStage } = await load('civilization/placement-stage.mjs');
     const { seed, generator, site } = identity;
@@ -67,6 +68,13 @@ try {
     setMountainV8Active(rawStorage, true);
     const key = worldSlotKey(seed), witnessKey = villagePlacementWitnessKey(seed), record = worldStorage.getItem(witnessKey);
     const { before, staged } = JSON.parse(JSON.parse(record).raw);
+    const destinationSeed = 2026, destinationCell = [450, 256, 450];
+    const { world: destination } = await createMountainV8IsolatedWorld(String(destinationSeed), {
+      confirmed: true, storage: rawStorage, generator,
+    });
+    if (!destination.set(...destinationCell, 3) || !saveM2World(worldStorage, destination).ok)
+      throw Error('Cannot provision destination fixture');
+    worldStorage.setItem(SELECTED_SEED_KEY, String(seed));
     const old = mountainV8Storage(localStorage);
     for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) for (const [i, key] of keys.entries())
       if (before[owner][i] !== null) old.setItem(key, before[owner][i]);
@@ -75,7 +83,12 @@ try {
     window.fixture = {
       state() { return { witness: worldStorage.getItem(witnessKey) !== null, privatePrimary: worldStorage.getItem(key),
         oldPrimary: old.getItem(key), ordinaryPrimary: localStorage.getItem(key),
+        privateDestination: worldStorage.getItem(worldSlotKey(destinationSeed)), defaultSeed: worldStorage.getItem(SELECTED_SEED_KEY),
         physicalRecovered: JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(staged) }; },
+      async sourceDigest() {
+        const bytes = new TextEncoder().encode(JSON.stringify(readVillagePlacementSave(worldStorage, seed)));
+        return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))];
+      },
       saveOldWorld() {
         const { world } = openM2World(old, planM2WorldChoice(String(seed)));
         if (!world.set(440, 256, 442, 3) || !saveM2World(old, world).ok) throw Error('Historical writer failed');
@@ -102,10 +115,10 @@ try {
     };
   }, { scope, rows, identity, reference });
   const state = () => setup.evaluate(() => window.fixture.state());
-  const openApp = async () => {
+  const openApp = async (route = app) => {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(app, { waitUntil: 'domcontentloaded' });
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
     return page;
   };
   const expectHost = (page, status) => page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status,
@@ -147,11 +160,41 @@ try {
   await expectHost(competing, 'active');
   assert.equal(await competing.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
   assert.deepEqual(await state(), saved);
+
+  const destinationSeed = 2026;
+  const destinationRoute = app + '&civ-seed=' + destinationSeed;
+  const destinationTab = await openApp(destinationRoute);
+  await expectHost(destinationTab, 'active');
+  await competing.locator('#menu').click();
+  await competing.locator('#seedInput').fill(String(destinationSeed));
+  const digest = await setup.evaluate(() => window.fixture.sourceDigest());
+  await competing.locator('#switchWorld').click();
+  await competing.waitForFunction(() => document.querySelector('#seedMessage').textContent.includes('busy'));
+  assert.equal(await competing.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
+  assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), digest);
+
+  await destinationTab.close();
+  await Promise.all([competing.waitForURL(destinationRoute), competing.locator('#switchWorld').click()]);
+  await expectHost(competing, 'active');
+  assert.equal(await competing.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), destinationSeed);
+  assert.equal(await competing.evaluate(() => window.__mythwroughtTest.block(450, 256, 450)), 3);
+  await competing.locator('#menu').click();
+  await competing.locator('#advancedMenu > summary').click();
+  await competing.locator('#save').click();
+  assert.equal(await competing.evaluate(() => document.querySelector('#saveHealth').textContent
+    .startsWith('Verified biome-generation profile')), true);
+  assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), digest);
+  assert.deepEqual(await state(), saved);
+  const restoredSource = await openApp();
+  await expectHost(restoredSource, 'active');
+  assert.equal(await restoredSource.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
+  assert.equal(await restoredSource.evaluate(cell => window.__mythwroughtTest.block(...cell), cell), 3);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: (await competing.locator('meta[name="mythwrought-release"]').getAttribute('content')),
     chromium: browser.version(), seed, recordSha256: sha256, interruptedWorldRepairedBeforeMount: true,
     originalReceiptRequired: true, oldTabAndOrdinarySaveIsolated: true, competingGameTabRefused: true,
-    importRefused: true, leasedGameSaveReopened: true }, null, 2));
+    importRefused: true, leasedGameSaveReopened: true, destinationSeed,
+    busyDestinationRefused: true, destinationOpenedAndSaved: true, sourceSlotReleasedAndExact: true }, null, 2));
 } finally {
   await browser?.close();
   await new Promise(closed => server.close(closed));

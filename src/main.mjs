@@ -138,7 +138,7 @@ async function startCivGameFixture(){
   try{
     const {mountCivGameFixture}=await import('./civilization/game-host-fixture.mjs');
     const result=await mountCivGameFixture({storage:window.localStorage,indexedDB:globalThis.indexedDB,
-      locks:navigator.locks,hostname:location.hostname},async host=>{
+      locks:navigator.locks,hostname:location.hostname,requestedSeed:new URL(location.href).searchParams.get('civ-seed')},async host=>{
       start(null,host);
       canvas.dataset.civHost='active';
       window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
@@ -3519,11 +3519,21 @@ function start(nonblockStage=null,developmentHost=null){
   };
   document.getElementById('switchWorld').onclick=async()=>{
     try{
-      requireWorldTransfer();
       const next=worldSeedFromText(seedInput.value);
       if(caveSession&&next===world.seed)
         throw Error('This seed belongs to a cave profile. LOAD CAVE PROFILE or enter a different ordinary world seed.');
       if(next===world.seed&&!storageReadOnly){seedMessage.textContent='Already exploring this seed.';return;}
+      if(developmentHost){
+        const result=await developmentHost.switchSavedWorld(next,()=>{
+          if(storageReadOnly||!save())return {ok:false,state:'source-save'};
+          const destination=new URL(location.href);
+          destination.searchParams.set('civ-seed',String(next));
+          location.assign(destination);
+          return {ok:true,state:'selected'};
+        });
+        if(!result.ok)seedMessage.textContent='Saved world unavailable · '+result.state;
+        return;
+      }
       if(!developerWorldFixtures){
         // Explicit test codes may open saved worlds, or create the exact
         // same latest profile as NEW WORLD; never create a legacy generator.
