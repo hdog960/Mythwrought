@@ -1,3 +1,4 @@
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import {
@@ -8,12 +9,7 @@ const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] 
 const approachLength = 5;
 const searchStride = 4;
 
-// Return a witnessed plot and its short natural approach for development only.
-// The caller supplies the pinned Builder planner and an inspected fixture contract.
-export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement) {
-  const result = { attempts: 0, refusals: {}, candidate: null };
-  if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome)) return result;
-
+function createPlotPlanner(world, site, contract, planBuildingPlacement) {
   const surfaces = new Map();
   function surfaceAt(x, z) {
     const key = x + ',' + z;
@@ -54,7 +50,10 @@ export function surveyHearthVillagePlot(world, site, contract, planBuildingPlace
     return route;
   }
 
-  function tryPlot(x, z, width, depth, turns) {
+  return (x, z, turns) => {
+    if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome) ||
+        !contract.orientations.includes(turns)) return { ok: false, reason: 'plot-contract' };
+    const [width, depth] = orientedFootprint(contract, turns);
     const setback = contract.setbacks;
     let highest = -Infinity;
     // The highest natural top inside the rotated clearance rectangle determines
@@ -66,30 +65,73 @@ export function surveyHearthVillagePlot(world, site, contract, planBuildingPlace
         highest = Math.max(highest, surface.topY);
       }
     }
-    return planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
+    const plan = planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
       isClear, surfaceAt,
       canUseEntrance: anchor => approach(anchor, 1).length === 1,
       canConnectRoad: anchor => approach(anchor, approachLength).length === approachLength,
     });
-  }
+    if (!plan.ok) return plan;
+    return { ok: true, candidate: { plan, approaches: plan.entrances.map(anchor => approach(anchor, approachLength)) } };
+  };
+}
 
+function orientedFootprint(contract, turns) {
+  const [width, , depth] = contract.dimensions;
+  return turns % 2 === 0 ? [width, depth] : [depth, width];
+}
+
+// Return a witnessed plot and its short natural approach for development only.
+// The caller supplies the pinned Builder planner and an inspected fixture contract.
+export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement) {
+  const result = { attempts: 0, refusals: {}, candidate: null };
+  if (site.classification !== 'village' || !contract.surfaceKinds.includes(site.biome)) return result;
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement);
   const offsets = [];
   for (let dz = -site.radius; dz <= site.radius; dz += searchStride) {
     for (let dx = -site.radius; dx <= site.radius; dx += searchStride) offsets.push([dx, dz]);
   }
   offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
   const [centerX, , centerZ] = site.center;
-  const [width, , depth] = contract.dimensions;
   for (const [dx, dz] of offsets) for (const turns of contract.orientations) {
-    const [w, d] = turns % 2 === 0 ? [width, depth] : [depth, width];
+    const [w, d] = orientedFootprint(contract, turns);
     const x = centerX + dx - Math.floor(w / 2), z = centerZ + dz - Math.floor(d / 2);
-    const plan = tryPlot(x, z, w, d, turns);
+    const plot = tryPlot(x, z, turns);
     result.attempts++;
-    if (plan.ok) {
-      result.candidate = { plan, approaches: plan.entrances.map(anchor => approach(anchor, approachLength)) };
+    if (plot.ok) {
+      result.candidate = plot.candidate;
       return result;
     }
-    result.refusals[plan.reason] = (result.refusals[plan.reason] ?? 0) + 1;
+    result.refusals[plot.reason] = (result.refusals[plot.reason] ?? 0) + 1;
   }
   return result;
+}
+
+// Bind one surveyed plot to the current owner's collision-source epoch.
+// Fresh exact-pose reads also guard the planner's terrain and approach inputs.
+// The resulting preflight is in-memory evidence only.
+export function prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate) {
+  const world = getWorld();
+  const revision = createMobSourceRevision(world);
+  const expectedRevision = revision();
+  const { origin: [x, , z], turns } = candidate.plan;
+  const expected = JSON.stringify(candidate);
+  let refusal = null;
+  function stale() {
+    if (getWorld() !== world) return { ok: false, reason: 'world-changed' };
+    if (revision() !== expectedRevision) return { ok: false, reason: 'stale-world-revision' };
+    return null;
+  }
+  function recheck() {
+    refusal ??= stale();
+    if (refusal) return Object.freeze(refusal);
+    const current = createPlotPlanner(world, site, contract, planBuildingPlacement)(x, z, turns);
+    refusal ??= stale();
+    if (!refusal && !current.ok) refusal = current;
+    if (!refusal && JSON.stringify(current.candidate) !== expected) {
+      refusal = { ok: false, reason: 'plot-changed' };
+    }
+    return refusal ? Object.freeze(refusal) : current;
+  }
+  const initial = recheck();
+  return initial.ok ? Object.freeze({ ok: true, recheck }) : initial;
 }
