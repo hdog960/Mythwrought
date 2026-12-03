@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c23efed1fcc4ec242a7f1d9a40b215508b585eba",
+  "head": "0b8c51ce7bb255eeff7624328c9075c0c3bbe671",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. CIV proves scoped base-journal repair on the pinned village plot.",
+  "phase": "Alpha development continuity. Reconciled UNI's pinned creature retirement with the active World Ascension v2 writer.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Recovered the full staged Micasill base journal through the existing schema-1 base owner in a disposable store. The repair requires write authority and permits exact staged bytes only at the canonical base backup, journal and primary keys. All Pack 2, manual 1/4, Pack 5, profile and selected-seed bytes stayed exact. A second interrupted primary write left the same recoverable state, then retry succeeded. Replaying the completed outcome made no writes. A failed journal write, ungranted writer lease, an incomplete construction owner and an intervening valid Pack 2 water placement preserved the observed bytes.",
-  "blocker": "The repair caller must own the active storage lease for every participating writer. The actual combined host, durable staging witness, writer retirement and normal production settlement placement are open. Sands v3 remains scoped to its qualified development profile pending cold/device qualification.",
-  "remaining": "Mount the inherited UNI canonical actor and gameplay owner only after authenticating its source and inventorying all current writers. Bind CIV private staging and the native repair cases to an authenticated world authority. Complete regional content, Aetherwilds admission, Veilreach, Floating Fix and physical iPhone/creator qualifications.",
-  "next": "Reconcile UNI's pinned S75 active-session retirement plan with the current production main.mjs, profile-aware Pack 2 runtime, and actual original MOB writer. Prove the first bounded writer retirement slice without activating split authority. Continue CIV coordinator and v3 cost fixes independently.",
+  "done": "Ran unmodified UNI retirement helper blob 50d770f472e2d72d09bc6209c8040934286dd255 from 57a119b6d against the receiving branch's actual original MOB session and an admitted real World Ascension v2 Pack 2 world. Source revision blob f8cbe0a6 matches both branches. A controlled second active writer and unauthorized flush were refused. Retirement produced verified roster primary and backup, disabled old spawn and save, and revoked the witness on an actual subsequent in-scope native write. The same-seed ordinary namespace and the v2 terrain were intact. A failed final save still disposed its writer.",
+  "blocker": "The production host still invokes the original session across startup, six world transitions, simulation, input, diagnostics, rendering and unload. Current isolation protects ordinary keys while another tab in the same namespace can still create a writer. Real all-writer exclusion, GI2 host adoption and integrated player gameplay remain open. The proof supplies its witness only for a disposable store.",
+  "remaining": "Authenticate a single production writer for the isolated profile and advance a safe canonical migration. Continue CIV durable staging, Sands cold qualification, Aetherwilds materials and natural activation, Floating Fix, Veilreach, device and release gates.",
+  "next": "Integrate the first compatible scope-lease slice for the existing v2 creature writer, preserving old save behavior, world switching, offline reopen and cave namespaces. Use the original UNI retirement helper only with an authenticated current-writer witness. Continue CIV and World Ascension in independent checkpoints.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-plot.mjs /workspace/scratch/mythwrought-builder --recovery passed at pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b. It uses the exact provisional house, native loaders, real save bytes, injected primary retry failure, and a live Pack 2 writer for the intervening change.",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check passed at 418 source assets. The recovery candidate is not mounted into the installed app. git diff --check passed."
+    "node tools/age-of-unification/audit-mob-writer-retirement.mjs /workspace/scratch/mythwrought-uni-fence passed on Node. Native source modules ran with a disposable in-memory localStorage-compatible device. Checked exact primary and backup bytes, denied and failed flush, stale session refusal, witness revocation, and preserved unscoped bytes.",
+    "git diff --check passed. Historical UNI S75 Chromium trace remains scoped to the pinned producer; this receiving-branch fixture grants no browser-wide or physical-device qualification."
   ],
   "files": [
-    "src/civilization/placement-save-repair.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/VILLAGE_PLOT_SAVE_REPAIR_EVIDENCE.json",
+    "tools/age-of-unification/audit-mob-writer-retirement.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/uni-mob-writer-retirement.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify exact remote HEAD and Business session alpha-20261203-business-civ-plot-01 using node tools/devkit/continuity.mjs status. Continue through normal release or creator-authorized exact-head recovery after writer cessation.",
-    "Use docs/civilization/CONTINUATION.md for all native owner, profile and renderer source pins. The save repair only recognizes an exact known staged journal. Preserve partial and foreign bytes for explicit recovery."
+    "Verify current remote head and Business session alpha-20261203-business-civ-plot-01 with node tools/devkit/continuity.mjs status. Use the normal release or creator-authorized exact-head recovery procedure if transferring.",
+    "Read docs/civilization/CONTINUATION.md for the exact UNI, CIV and World Ascension source pins and reproduce the scoped original-writer probe before enabling canonical mount."
   ]
 }
