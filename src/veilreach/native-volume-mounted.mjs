@@ -22,6 +22,32 @@ export function veilreachCameraRays(camera){
 }
 const drift=(a,b)=>a&&b?Math.max(Math.abs(a.x-b.x),Math.abs(a.z-b.z),Math.abs(a.feet-b.feet)):Infinity;
 const same=(a,b)=>a&&b&&a.x===b.x&&a.z===b.z&&a.feet===b.feet;
+
+export function createVeilreachFramePacer(gl){
+  let fence=null;
+  function reset(lost=false){
+    if(fence&&!lost)gl.deleteSync(fence);
+    fence=null;
+  }
+  return {
+    ready(){
+      if(!fence)return true;
+      if(gl.isContextLost()){reset(true);return false;}
+      // Wait for the prior submitted scene without blocking
+      // the main thread. Continuations can advance the private atlas here.
+      const status=gl.clientWaitSync(fence,0,0);
+      if(status===gl.TIMEOUT_EXPIRED)return false;
+      reset();
+      return true;
+    },
+    submit(){
+      if(fence||gl.isContextLost())return;
+      fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+      if(fence)gl.flush();
+    },
+    reset
+  };
+}
 // Keep guard metadata limited to candidate owner tiles and their cardinal
 // halo. Scan real upper edit deltas cooperatively; no fabricated occupancy.
 function* editedGuard(world,rows,revision,readRevision){
@@ -41,6 +67,8 @@ export function createVeilreachMountedRenderer(gl,{
   clock=()=>performance.now(),schedule=typeof document==='object'?fn=>setTimeout(fn,0):null,
   unschedule=id=>clearTimeout(id),hidden=()=>typeof document==='object'&&document.hidden
 }={}){
+  const framePacer=createVeilreachFramePacer(gl);
+  let paceFrame=false,deferredFrames=0;
   let mode=null,world=null,source=null,terrain=null,revisionReader=null,chunks=new Map(),legacy=null,bridge=null,productionDraw=null;
   let task=null,baseline=null,frame=0,lastOffer=-120,focus=null,lastError=null,prepareMs=0,drawMs=0,baselineSteps=0,baselineBuilds=0,drawnFrames=0,missingFrames=0,maskedCount=0;
   let lastDiagnostic=null,lastPublished=null;
@@ -95,8 +123,9 @@ export function createVeilreachMountedRenderer(gl,{
   }
   function invalidate(lost=false){
     cancel();legacy?.invalidate(lost);bridge?.dispose();legacy=bridge=productionDraw=null;
+    framePacer.reset(lost);paceFrame=false;deferredFrames=0;
     chunks=new Map();
-    if(gl.canvas?.dataset){delete gl.canvas.dataset.veilreachMounted;delete gl.canvas.dataset.veilreachMountedPriority;delete gl.canvas.dataset.veilreachMountedAttempt;}
+    if(gl.canvas?.dataset){delete gl.canvas.dataset.veilreachMounted;delete gl.canvas.dataset.veilreachMountedPriority;delete gl.canvas.dataset.veilreachMountedAttempt;delete gl.canvas.dataset.veilreachDeferredFrames;}
     lastDiagnostic=lastPublished=null;
     mode=world=source=terrain=revisionReader=baseline=focus=latestCamera=null;
     frame=0;lastOffer=-120;lastError=lastFailure=null;retryAt=baselineFailures=0;prepareMs=drawMs=backgroundMs=upstreamErrors=superseded=0;retargeted=false;baselineSteps=baselineBuilds=drawnFrames=missingFrames=maskedCount=0;
@@ -128,6 +157,7 @@ export function createVeilreachMountedRenderer(gl,{
   }
   function prepare(args){
     const begin=clock();prepareMs=0;
+    paceFrame=false;
     // A lost context is not a new rendering owner. Defer all factories
     // until the main pipeline has actually restored its GL context.
     if(gl.isContextLost()){if(mode)invalidate(true);return;}
@@ -135,6 +165,7 @@ export function createVeilreachMountedRenderer(gl,{
     if(mode!=='native-v2'){legacy.prepare(args);return;}
     chunks=args.chunks;
     if(args.caveShade>.35||gl.isContextLost()){stopBackground();return;}
+    paceFrame=args.player.feet>=32;
     latestCamera=args.camera;
     frame++;const revision=readRevision(),wanted={x:args.player.x,z:args.player.z,feet:args.player.feet};
     if(task&&task.revision!==revision){cancel();retargeted=false;}
@@ -183,14 +214,26 @@ export function createVeilreachMountedRenderer(gl,{
     const st=bridge.stats(),gpu=st.gpu,rt=st.runtime;
     if(gl.canvas?.dataset){
       gl.canvas.dataset.veilreachMounted=JSON.stringify({mode,drawable:result.drawn,pending:Boolean(task)||bridge.pendingVisuals(),baselineBuilds,baselineSteps,anchor:baseline?.anchor,revision:baseline?.revision,owners:st.owners,volumes:rt?.last?.owners??0,meshOnlyAccepted:rt?.last?.meshOnlyAccepted??0,meshPromoted:rt?.last?.meshPromoted??0,meshPromotionVertices:rt?.last?.meshPromotionVertices??0,visibleAttempts:rt?.last?.visibleAttempts??0,requestedFocus:st.requestedFocus??null,pendingFocus:rt?.pendingFocus??null,queuedFocus:st.queuedFocus??null,hybridSteps:rt?.steps??0,hybridReady:rt?.ready??false,fenced:st.fenced??false,ordinaryAttempts:rt?.last?.ordinaryAttempts??0,visibleVolumes:result.volume?.drawn??0,maskedCount,publications:st.publications,requests:rt?.requests??0,allocatedBytes:gpu?.allocatedBytes??0,triangleVertices:gpu?.triangleVertices??0,peakCpu:gpu?.peakCpu??0,viewCacheBytes:st.viewCacheBytes,sourceChecks:st.sourceCensus?.sourceChecks??0,sourceWrongFaces:st.sourceCensus?.wrongFaces??0,sourceExcluded:st.sourceCensus?.excluded??0,drawnFrames,missingFrames,prepareMs,drawMs,meshMs:result.meshMs??0,volumeMs:result.volumeMs??0,stateMs:result.stateMs??0,upstreamMs:result.upstreamMs??0,meshCulled:result.meshCulled??0,meshCulledVertices:result.meshCulledVertices??0,volumeCulled:result.volumeCulled??0,backgroundMs,superseded,upstreamErrors,lastError,lastFailure,baselineFailures,retryAt,baselinePriorityOwners:baseline?.stats?.sectionShellPriorityOwners??[],baselinePriorityAttempts:baseline?.stats?.sectionShellPriorityAttempts??0,baselinePriorityAccepted:baseline?.stats?.sectionShellPriorityAccepted??0,connectedReserveRequested:baseline?.stats?.connectedReserveRequested??0,connectedReserveBefore:baseline?.stats?.connectedReserveBefore??0,connectedReserveRemaining:baseline?.stats?.connectedReserveRemaining??0,middleUndersideRequested:baseline?.stats?.middleUndersideRequested??0,middleUndersideAccepted:baseline?.stats?.middleUndersideAccepted??0,middleUndersideErrorReduction:baseline?.stats?.middleUndersideErrorReduction??0,middleUndersideTiles:baseline?.stats?.middleUndersideTiles??[],middleUndersideCandidates:baseline?.stats?.middleUndersideCandidates??0,middleUndersideRefusals:baseline?.stats?.middleUndersideRefusals??{},middleUndersideShellRecovered:baseline?.stats?.middleUndersideShellRecovered??0,middleUndersideShellCount:baseline?.stats?.middleUndersideShellCount??0,middleUndersideShellCliffGain:baseline?.stats?.middleUndersideShellCliffGain??0});
+      gl.canvas.dataset.veilreachDeferredFrames=String(deferredFrames);
       const diagnostic=rt?.lastAttempt,diagnosticKey=diagnostic?diagnostic.request+':'+diagnostic.outcome:null,publishedKey=st.publications+':'+(rt?.last?.kind??'none');
       if(lastPublished!==publishedKey||frame%12===0){gl.canvas.dataset.veilreachMountedPriority=JSON.stringify(rt?.last?.priorityOutcomes??[]);lastPublished=publishedKey;}
       if(lastDiagnostic!==diagnosticKey){gl.canvas.dataset.veilreachMountedAttempt=JSON.stringify(diagnostic??null);lastDiagnostic=diagnosticKey;}
     }
     return result.drawn?(result.meshIndexCount??0)+36*(result.volume?.drawn??0):0;
   }
+  const pendingVisuals=()=>mode==='native-v2'?Boolean(task)||bridge.pendingVisuals():legacy?.pendingVisuals()??false;
   return Object.freeze({prepare,draw,invalidate,
-    finishFrame(){if(mode==='native-v2')bridge.finishFrame();else legacy?.finishFrame();},
-    pendingVisuals:()=>mode==='native-v2'?Boolean(task)||bridge.pendingVisuals():legacy?.pendingVisuals()??false,
+    canStartFrame(){
+      if(framePacer.ready())return true;
+      deferredFrames++;
+      return false;
+    },
+    finishFrame(){
+      if(mode==='native-v2'){
+        bridge.finishFrame();
+        if(paceFrame&&pendingVisuals())framePacer.submit();
+      }else legacy?.finishFrame();
+    },
+    pendingVisuals,
     hasVisual:key=>mode==='native-v2'?bridge.hasVisual(key):legacy?.hasVisual(key)??false});
 }

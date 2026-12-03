@@ -1,7 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createVeilreachMountedRenderer} from '../src/veilreach/native-volume-mounted.mjs';
+import {createVeilreachFramePacer,createVeilreachMountedRenderer} from '../src/veilreach/native-volume-mounted.mjs';
 import {VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
+test('frame pacing retains one outstanding fence, polls without blocking, and drops lost handles',()=>{
+ const entries=[],deleted=[];
+ let lost=false,status=1,flushed=0,polls=0;
+ const gl={
+  SYNC_GPU_COMMANDS_COMPLETE:0,TIMEOUT_EXPIRED:1,CONDITION_SATISFIED:2,
+  isContextLost:()=>lost,
+  fenceSync(type,flags){assert.equal(type,0);assert.equal(flags,0);const fence={};entries.push(fence);return fence;},
+  flush(){flushed++;},
+  clientWaitSync(fence,flags,timeout){
+   assert.equal(fence,entries.at(-1));assert.equal(flags,0);assert.equal(timeout,0);polls++;return status;
+  },
+  deleteSync(fence){deleted.push(fence);}
+ };
+ const pacer=createVeilreachFramePacer(gl);
+ assert.equal(pacer.ready(),true);
+ pacer.submit();pacer.submit();
+ assert.equal(entries.length,1);assert.equal(flushed,1);
+ assert.equal(pacer.ready(),false);assert.equal(polls,1);
+ status=gl.CONDITION_SATISFIED;assert.equal(pacer.ready(),true);
+ assert.deepEqual(deleted,[entries[0]]);
+ pacer.submit();
+ lost=true;assert.equal(pacer.ready(),false);pacer.submit();
+ assert.equal(entries.length,2);assert.deepEqual(deleted,[entries[0]]);
+ lost=false;assert.equal(pacer.ready(),true);pacer.submit();
+ pacer.reset();assert.deepEqual(deleted,[entries[0],entries[2]]);
+});
 function fixture(){
  let lost=false,time=0,active=0,peak=0,builds=0,fail=false,revision=1,disposed=0,canceled=0,offers=[];
  const gl={canvas:{dataset:{}},isContextLost:()=>lost};
