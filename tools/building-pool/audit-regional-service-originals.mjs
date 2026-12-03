@@ -8,6 +8,7 @@ import { buildOchreshadeFurnishingRepairOverlay, buildReedglassFurnishingRepairO
 import { buildOchreshadeStableDoorOverlay, buildReedglassQuayOfficeDoorOverlay } from '../../src/building-pool/unified/regional-service-originals.mjs';
 import { buildRidgeAndWaterOverlays } from '../../src/building-pool/unified/ridge-and-water-services.mjs';
 import { buildWoodlandAndHighlandOverlays } from '../../src/building-pool/unified/woodland-and-highland-services.mjs';
+import { buildReleasedServiceOverlays } from '../../src/building-pool/unified/last-regional-services.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -81,6 +82,7 @@ function auditSource(overlay) {
     exactPortalCrossings: doors.length };
 }
 
+const released = process.argv.includes('--released-services');
 const repair = process.argv.includes('--furnishing-repairs');
 const regional = process.argv.includes('--ridge-and-water');
 const highland = process.argv.includes('--woodland-and-highland');
@@ -104,7 +106,12 @@ const rows = [];
 const naturalFixtures = (build, sites) => build().map(overlay => ({
   overlay, ...sites[overlay.original.id], grade: false,
 }));
-const fixtures = highland ? naturalFixtures(buildWoodlandAndHighlandOverlays, highlandSites)
+const releasedSites = {
+  'r1:harbor-office:temperate:large:002': { origin: [-82, 10, 68], turns: 3, grade: false },
+  'r1:stable:desert:large:001': { origin: [731, 9, 7], turns: 1, grade: true },
+};
+const fixtures = released ? buildReleasedServiceOverlays().map(overlay => ({ overlay, ...releasedSites[overlay.original.id] }))
+  : highland ? naturalFixtures(buildWoodlandAndHighlandOverlays, highlandSites)
   : regional ? naturalFixtures(buildRidgeAndWaterOverlays, serviceSites) : [
   { overlay: overlays[0], origin: [361, 11, -130], turns: 1, grade: true },
   { overlay: overlays[1], origin: [-32, 11, -515], turns: 3, grade: false },
@@ -132,14 +139,16 @@ for (const { overlay, origin, turns, grade } of fixtures) {
 }
 assert.deepEqual(world.save(), natural);
 const output = {
-  scope: highland
+  scope: released
+    ? 'Source bearing, portal geometry and native save replay for a natural land harbor office and a graded desert stable.'
+    : highland
     ? 'Source bearing and portal geometry, native collision, and Pack sidecar save replay at five woodland and highland land sites.'
     : regional
     ? 'Source bearing and portal geometry, native collision, and Pack sidecar save replay at four generated land sites.'
     : 'Isolated source bearing and portal checks, native player collision and Pack sidecar save replay. Reedglass uses natural forest bearing terrain. Ochreshade uses a graded desert fixture.',
   profile, nodeVersion: process.versions.node, rows,
 };
-const reportName = highland ? 'woodland-and-highland-services-native.json'
+const reportName = released ? 'last-regional-services-native.json' : highland ? 'woodland-and-highland-services-native.json'
   : regional ? 'ridge-and-water-services-native.json'
   : repair ? 'regional-service-furnishing-repairs-native.json' : 'regional-service-originals-native.json';
 const target = new URL('../../docs/building-pool/unified/qualification/' + reportName, import.meta.url);

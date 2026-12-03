@@ -7,26 +7,31 @@ import { buildOchreshadeStable, buildReedglassQuayOffice } from '../../src/build
 import { buildRidgeAndWaterOverlays } from '../../src/building-pool/unified/ridge-and-water-services.mjs';
 import { buildWoodlandAndHighlandOverlays } from '../../src/building-pool/unified/woodland-and-highland-services.mjs';
 import { buildRegionalLighthouseOverlays } from '../../src/building-pool/unified/regional-lighthouses.mjs';
+import { buildReleasedLighthouseOverlay, buildReleasedServiceOverlays } from '../../src/building-pool/unified/last-regional-services.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
 const docs = new URL('docs/building-pool/unified/', root);
 const regional = process.argv.includes('--ridge-and-water');
 const highland = process.argv.includes('--woodland-and-highland');
-const lighthouse = process.argv.includes('--lighthouses');
+const released = process.argv.includes('--released-services');
+const lighthouse = released || process.argv.includes('--lighthouses');
 const recordFiles = [
   'bound-roadmap-1b.json', 'bound-roadmap-1b-successors.json', 'recovered-regional-services.json', 'authored-rimebank.json',
 ];
 if (regional || highland || lighthouse) recordFiles.push('authored-ochreshade.json', 'authored-reedglass.json');
 if (highland || lighthouse) recordFiles.push('authored-cairnspring.json', 'authored-netwillow.json', 'authored-stonebridle.json', 'authored-tidalroot.json');
 if (lighthouse) recordFiles.push('authored-cliffnet.json', 'authored-greenhalter.json', 'authored-highfetter.json', 'authored-mossbasin.json', 'authored-palecreel.json');
+if (released) recordFiles.push('authored-briarwatch.json', 'authored-moonbark.json', 'authored-slatecrown.json',
+  'authored-gritsill.json', 'authored-palegale.json', 'authored-celandine.json');
 const records = await Promise.all(recordFiles.map(async name => JSON.parse(await readFile(new URL(name, docs)))));
 const sources = records.flatMap(record => record.rows).filter(row => row.slot.startsWith('roadmap-1b/'));
-assert.equal(sources.length, lighthouse ? 426 : highland ? 421 : regional ? 417 : 415);
+assert.equal(sources.length, released ? 432 : lighthouse ? 426 : highland ? 421 : regional ? 417 : 415);
 assert.equal(new Set(sources.map(row => row.canonicalId)).size, sources.length);
 
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
-const candidates = lighthouse ? buildRegionalLighthouseOverlays().map(overlay => overlay.original)
+const candidates = released ? [buildReleasedLighthouseOverlay(), ...buildReleasedServiceOverlays()].map(overlay => overlay.original)
+  : lighthouse ? buildRegionalLighthouseOverlays().map(overlay => overlay.original)
   : highland ? buildWoodlandAndHighlandOverlays().map(overlay => overlay.original)
   : regional ? buildRidgeAndWaterOverlays().map(overlay => overlay.original)
   : [buildOchreshadeStable(), buildReedglassQuayOffice()];
@@ -67,7 +72,9 @@ for (const cohort of jobs.values()) {
 for (const [index, blueprint] of candidates.entries()) compare(geometry[index], digest(blueprint));
 
 const output = {
-  scope: lighthouse
+  scope: released
+    ? 'Each released service compared with 432 versioned Roadmap 1B sources and both other services in the batch.'
+    : lighthouse
     ? 'Each lighthouse compared with 426 versioned regional-service sources and the other five lighthouses in the batch.'
     : highland
     ? 'Each original compared with 421 versioned regional-service sources and the other four buildings in the batch.'
@@ -87,7 +94,8 @@ const output = {
     };
   }),
 };
-const target = new URL(lighthouse ? 'qualification/regional-lighthouses-history.json'
+const target = new URL(released ? 'qualification/last-regional-services-history.json'
+  : lighthouse ? 'qualification/regional-lighthouses-history.json'
   : highland ? 'qualification/woodland-and-highland-services-history.json'
   : regional ? 'qualification/ridge-and-water-services-history.json'
   : 'qualification/regional-service-originals-history.json', docs);

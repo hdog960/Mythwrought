@@ -73,6 +73,19 @@ test('the creator decision releases the 17 former ownership holds', async () => 
   }
 });
 
+test('the final three services complete all 435 Roadmap 1B geometries', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const services = catalog.query().filter(entry => entry.allocation === 'roadmap-1b');
+  assert.equal(services.length, 435);
+  assert.ok(services.every(entry => entry.sourceVersion));
+  for (const name of ['rushlight', 'sandhalter', 'lockmere']) {
+    const [record] = (await readJson(`authored-${name}.json`)).rows;
+    const source = await catalog.inspectPlacementSource(record.canonicalId, record.version);
+    assert.equal(sha256(JSON.stringify(source.blueprint)), record.version);
+    assert.equal(source.fixture.sourceVersion, record.version);
+  }
+});
+
 test('the complete catalog filters by canonical metadata and withholds unqualified designs', async () => {
   const catalog = createBuildingCatalog(ledger, {
     sources: recovery.rows,

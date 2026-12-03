@@ -1,0 +1,165 @@
+{
+  "scope": "Source bearing, portal geometry and native save replay for a natural land harbor office and a graded desert stable.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "nodeVersion": "24.22.3",
+  "rows": [
+    {
+      "canonicalId": "r1:stable:desert:large:001",
+      "version": "eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007",
+      "cells": 6353,
+      "rooms": 9,
+      "source": {
+        "deckCells": 1194,
+        "groundedRoofColumns": 248,
+        "maxBearingDistance": 5,
+        "supportedLintels": 22,
+        "exactPortalCrossings": 10
+      },
+      "origin": [
+        731,
+        9,
+        7
+      ],
+      "turns": 1,
+      "contactColumns": 1312,
+      "grading": {
+        "cut": 750,
+        "fill": 783
+      },
+      "fillVoxels": 0,
+      "entrances": [
+        {
+          "at": [
+            767,
+            10,
+            18
+          ],
+          "facing": "east",
+          "road": true
+        }
+      ],
+      "roadApproach": [
+        [
+          769,
+          9,
+          18
+        ],
+        [
+          770,
+          9,
+          18
+        ],
+        [
+          771,
+          9,
+          18
+        ],
+        [
+          772,
+          9,
+          18
+        ],
+        [
+          773,
+          9,
+          18
+        ]
+      ],
+      "replay": {
+        "version": "eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007",
+        "baseVoxelsWithFill": 7417,
+        "pack2Cells": 20,
+        "pack4Cells": 22,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 10,
+        "openWalkPositionsChecked": 1042,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 1042,
+        "interpolatedRouteEdgesTested": 1041,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 104548,
+        "snapshotSha256": "a6c534d6aa6385afcd8f0c5f96f48c499c8ba8d223a5882eac68e20b471b90e9"
+      }
+    },
+    {
+      "canonicalId": "r1:harbor-office:temperate:large:002",
+      "version": "462bfee86b35ee2523c319e7d306a8409fef25c89e8158147265a135af102554",
+      "cells": 6717,
+      "rooms": 10,
+      "source": {
+        "deckCells": 1169,
+        "groundedRoofColumns": 261,
+        "maxBearingDistance": 5,
+        "supportedLintels": 24,
+        "exactPortalCrossings": 11
+      },
+      "origin": [
+        -82,
+        10,
+        68
+      ],
+      "turns": 3,
+      "contactColumns": 1275,
+      "grading": null,
+      "fillVoxels": 2923,
+      "entrances": [
+        {
+          "at": [
+            -81,
+            11,
+            93
+          ],
+          "facing": "west",
+          "road": true
+        }
+      ],
+      "roadApproach": [
+        [
+          -83,
+          10,
+          93
+        ],
+        [
+          -84,
+          10,
+          93
+        ],
+        [
+          -85,
+          10,
+          93
+        ],
+        [
+          -86,
+          10,
+          93
+        ],
+        [
+          -87,
+          10,
+          93
+        ]
+      ],
+      "replay": {
+        "version": "462bfee86b35ee2523c319e7d306a8409fef25c89e8158147265a135af102554",
+        "baseVoxelsWithFill": 9615,
+        "pack2Cells": 22,
+        "pack4Cells": 25,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 11,
+        "openWalkPositionsChecked": 989,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 989,
+        "interpolatedRouteEdgesTested": 988,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 138393,
+        "snapshotSha256": "bf9edeb5918c277649109cdb3156b025303935f31cff78de7b9ac02f9943eac3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "scope": "Generated land terrain with native reload, paired doors, complete ground circulation and physical stairs to the beacon level.",
+  "profile": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-five-surface-regions-v6",
+    "seed": 179
+  },
+  "rows": [
+    {
+      "canonicalId": "r1:lighthouse:temperate:small:004",
+      "version": "c40b7aae6fe1305ef4a4a4c125125673bedce464a4a201526744701798185a74",
+      "cells": 3894,
+      "roofContacts": 709,
+      "supportedGroundLintels": 7,
+      "supportedUpperWindows": 12,
+      "origin": [
+        95,
+        10,
+        124
+      ],
+      "turns": 1,
+      "contactColumns": 714,
+      "entrance": {
+        "at": [
+          127,
+          11,
+          147
+        ],
+        "facing": "east",
+        "road": true
+      },
+      "roadApproach": [
+        [
+          129,
+          10,
+          147
+        ],
+        [
+          130,
+          10,
+          147
+        ],
+        [
+          131,
+          10,
+          147
+        ],
+        [
+          132,
+          11,
+          147
+        ],
+        [
+          133,
+          11,
+          147
+        ]
+      ],
+      "foundationFillVoxels": 1275,
+      "replay": {
+        "version": "c40b7aae6fe1305ef4a4a4c125125673bedce464a4a201526744701798185a74",
+        "baseVoxelsWithFill": 5136,
+        "pack2Cells": 13,
+        "pack4Cells": 22,
+        "pack5Instances": 0,
+        "preservedDoorPairs": 1,
+        "openWalkPositionsChecked": 569,
+        "blockedOpenPositions": 0,
+        "reachableFromEntrance": 569,
+        "interpolatedRouteEdgesTested": 568,
+        "blockedRouteEdges": 0,
+        "fixtureSnapshotBytes": 78257,
+        "snapshotSha256": "b94234986eaefdd6f7964f54f4e14efadb896adb4470cfa1bee39774d0612604",
+        "inspection": {
+          "stairs": 11,
+          "stations": [
+            [
+              16,
+              5,
+              16
+            ],
+            [
+              16,
+              9,
+              24
+            ],
+            [
+              10,
+              12,
+              24
+            ]
+          ],
+          "upperPositions": 5,
+          "samples": 1470,
+          "beaconReached": true,
+          "rendering": {
+            "origin": [
+              95,
+              10,
+              124
+            ],
+            "checkedSections": 10,
+            "maximumGroundBytes": 361368,
+            "maximumUpperBytes": 283608,
+            "refusedSections": []
+          }
+        }
+      }
+    }
+  ]
+}

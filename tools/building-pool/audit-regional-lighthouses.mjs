@@ -3,15 +3,18 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { auditHearthsLintels } from '../../src/building-pool/builder-b-hearths/session09-support.mjs';
 import { buildRegionalLighthouseOverlays } from '../../src/building-pool/unified/regional-lighthouses.mjs';
+import { buildReleasedLighthouseOverlay } from '../../src/building-pool/unified/last-regional-services.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { auditLighthouseNavigation } from './audit-lighthouse-navigation.mjs';
 import { auditTradeMeshes } from './audit-native-trade-rendering.mjs';
 import { planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
+const released = process.argv.includes('--released-lighthouse');
 const profile = fourRegionProfile(179, M6_BALANCED_GENERATOR);
 const world = new FourRegionWorld(profile.seed, profile);
 const baseline = world.save();
 const sites = {
+  'r1:lighthouse:temperate:small:004': { origin: [95, 10, 124], turns: 1 },
   'r1:lighthouse:enchanted-forest:large:004': { origin: [72, 10, -395], turns: 1 },
   'r1:lighthouse:enchanted-forest:medium:003': { origin: [72, 10, -395], turns: 3 },
   'r1:lighthouse:mountain:medium:002': { origin: [-553, 17, 128], turns: 0 },
@@ -21,7 +24,7 @@ const sites = {
 };
 const rows = [];
 const digest = blueprint => createHash('sha256').update(JSON.stringify(blueprint)).digest('hex');
-for (const overlay of buildRegionalLighthouseOverlays()) {
+for (const overlay of released ? [buildReleasedLighthouseOverlay()] : buildRegionalLighthouseOverlays()) {
   const { original: blueprint } = overlay;
   const version = digest(blueprint);
   const cells = new Map(blueprint.placements.map(cell => [cell.at.join(','), cell]));
@@ -56,7 +59,8 @@ for (const overlay of buildRegionalLighthouseOverlays()) {
     foundationFillVoxels: plan.foundationCells, replay,
   });
 }
-const target = new URL('../../docs/building-pool/unified/qualification/regional-lighthouses-native.json', import.meta.url);
+const filename = released ? 'rushlight-native' : 'regional-lighthouses-native';
+const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 const report = {
   scope: 'Generated land terrain with native reload, paired doors, complete ground circulation and physical stairs to the beacon level.',
   profile, rows,
