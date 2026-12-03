@@ -8,6 +8,7 @@ import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHo
 import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
+import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
 import { traceTradeNavigation } from './trace-trade-navigation.mjs';
 
@@ -162,7 +163,9 @@ function audit(blueprint, courtyardLanterns) {
 const temples = process.argv.includes('--temples');
 const regional = process.argv.includes('--regional-venues');
 const market = process.argv.includes('--workshops-and-markets');
-const rows = market ? buildWorkshopMarketCohort().map(blueprint => audit(blueprint))
+const smallTemples = process.argv.includes('--small-temples');
+const rows = smallTemples ? buildSmallTempleCohort().map(blueprint => audit(blueprint))
+  : market ? buildWorkshopMarketCohort().map(blueprint => audit(blueprint))
   : regional ? buildRegionalVenues().map(blueprint => audit(blueprint))
   : temples ? [audit(buildSunshaleFiveLamps(), 5), audit(buildFrostbloomSanctuary())]
   : [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()].map(blueprint => audit(blueprint));
@@ -170,7 +173,7 @@ const report = {
   scope: 'Source Pack-producer AABB, bearing contact, mount, entrance state and player clearance checks on isolated blueprints.',
   rows,
 };
-const filename = market ? 'workshops-and-markets-physical'
+const filename = smallTemples ? 'small-temples-physical' : market ? 'workshops-and-markets-physical'
   : regional ? 'regional-trade-and-culture-physical'
   : temples ? 'temple-sanctuary-physical' : 'trade-culture-originals-physical';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);

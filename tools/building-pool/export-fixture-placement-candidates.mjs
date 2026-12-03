@@ -24,6 +24,7 @@ const reports = [
   { file: 'temple-native-timber', contract: createTradeFixtureContract },
   { file: 'regional-trade-and-culture-native', contract: createTradeFixtureContract },
   { file: 'workshops-and-markets-native', contract: createTradeFixtureContract },
+  { file: 'small-temples-native', contract: createTradeFixtureContract },
 ];
 const seen = new Set();
 const rows = [];

@@ -6,6 +6,7 @@ import { buildCragwickPlayhouse, buildFenwillowBookshop, buildRedwashProvisionHo
 import { buildFrostbloomSanctuary, buildSunshaleFiveLamps } from '../../src/building-pool/unified/temple-sanctuary-originals.mjs';
 import { buildRegionalVenues } from '../../src/building-pool/unified/regional-trade-and-culture.mjs';
 import { buildWorkshopMarketCohort } from '../../src/building-pool/unified/workshops-and-markets.mjs';
+import { buildSmallTempleCohort } from '../../src/building-pool/unified/small-temples.mjs';
 import { loadInheritedBuilding } from '../../src/building-pool/unified/source-loader.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -22,11 +23,14 @@ const pack = ({ id, voxels }) => packWallVolume({ id, modules: [{ cells: voxels.
 const temples = process.argv.includes('--temples');
 const regional = process.argv.includes('--regional-venues');
 const market = process.argv.includes('--workshops-and-markets');
+const smallTemples = process.argv.includes('--small-temples');
 const tradeOriginals = [buildFenwillowBookshop(), buildRedwashProvisionHouse(), buildCragwickPlayhouse()];
 const templeOriginals = [buildSunshaleFiveLamps(), buildFrostbloomSanctuary()];
-const originals = market ? buildWorkshopMarketCohort()
+const originals = smallTemples ? buildSmallTempleCohort() : market ? buildWorkshopMarketCohort()
   : regional ? buildRegionalVenues() : temples ? templeOriginals : tradeOriginals;
-const earlierOriginals = market ? [...tradeOriginals, ...templeOriginals, ...buildRegionalVenues()]
+const established = [...tradeOriginals, ...templeOriginals];
+const earlierOriginals = smallTemples ? [...established, ...buildRegionalVenues(), ...buildWorkshopMarketCohort()]
+  : market ? [...established, ...buildRegionalVenues()]
   : regional ? [...tradeOriginals, ...templeOriginals] : temples ? tradeOriginals : [];
 const work = originals.map(blueprint => ({ id: blueprint.id, blueprint, volume: pack(blueprint), comparisons: [] }));
 const limit = 0.85;
@@ -78,7 +82,9 @@ const rows = work.map(({ id, blueprint, volume, comparisons }) => {
   };
 });
 const report = {
-  scope: market
+  scope: smallTemples
+    ? 'Strict translation-normalized occupied-volume D4 against 349 versioned Roadmap 2B producers and seven other small temples in the batch.'
+    : market
     ? 'Strict translation-normalized occupied-volume D4 against 343 versioned Roadmap 2B producers and five other designs in the batch.'
     : regional
     ? 'Strict translation-normalized occupied-volume D4 against 338 versioned Roadmap 2B producers and four other originals in the batch.'
@@ -87,7 +93,7 @@ const report = {
     : 'Strict translation-normalized occupied-volume D4 across 333 versioned Roadmap 2B producers and this three-building batch.',
   limit, rows,
 };
-const filename = market ? 'workshops-and-markets-history'
+const filename = smallTemples ? 'small-temples-history' : market ? 'workshops-and-markets-history'
   : regional ? 'regional-trade-and-culture-history'
   : temples ? 'temple-sanctuary-history' : 'trade-culture-originals-history';
 const target = new URL(`qualification/${filename}.json`, docs);
