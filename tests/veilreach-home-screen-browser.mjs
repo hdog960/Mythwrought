@@ -194,6 +194,9 @@ try{
   },{generator:WORLD_ASCENSION_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
+  // The native renderer culls the sky behind the stock spawn camera.
+  // Aim the local acceptance camera at the inherited seed-180 crown.
+  await page.evaluate(()=>window.__mythwroughtTest.aimAt(57,105,39));
   await page.waitForFunction(()=>+document.querySelector('#scene')?.dataset.veilreachDistanceVertices>0,
     undefined,{timeout:120000});
   const visible=await page.evaluate(()=>{
@@ -249,6 +252,16 @@ try{
   assert.deepEqual(mixedErrors,[]);
   console.log('PASS original startup with an older unpinned module response available',moduleVersions);
   await cacheMix.close();
+}catch(error){
+  try{
+    console.error('Home Screen failure state',await page.evaluate(()=>{
+      const scene=document.querySelector('#scene')?.dataset;
+      return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
+        distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
+        notice:document.querySelector('#notice:not([hidden])')?.textContent };
+    }),errors);
+  }catch{}
+  throw error;
 }finally{
   await browser.close();
   await new Promise(r=>server.close(r));
