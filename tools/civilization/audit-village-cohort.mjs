@@ -12,8 +12,9 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 
-const sourceRoot = process.argv[2];
-assert.ok(sourceRoot, 'Pass the detached Builder source checkout');
+const [sourceRoot, mode, ...extra] = process.argv.slice(2);
+assert.ok(sourceRoot && !extra.length && [undefined, '--replay'].includes(mode),
+  'Pass the detached Builder source checkout and optional --replay');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -27,7 +28,7 @@ const pins = [
   ['r1:house:desert:small:016', '79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9'],
 ];
 const sha = raw => createHash('sha256').update(raw).digest('hex');
-const contracts = await Promise.all(pins.map(async ([id, version]) => {
+const sources = await Promise.all(pins.map(async ([id, version]) => {
   const { blueprint, fixture } = await catalog.inspectPlacementSource(id, version);
   assert.equal(sha(JSON.stringify(blueprint)), version);
   assert.equal(fixture.qualification, 'provisional');
@@ -37,14 +38,15 @@ const contracts = await Promise.all(pins.map(async ([id, version]) => {
   assert.equal(sha(bytes), evidenceSha256);
   const row = JSON.parse(bytes).rows.find(row => row.canonicalId === id);
   assert.equal(row.replay.snapshotSha256, snapshotSha256);
-  return createPlacementContract(fixture.placement);
+  return { blueprint, contract: createPlacementContract(fixture.placement) };
 }));
+const contracts = sources.map(source => source.contract);
 
 const seed = 180;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const observed = [];
-let witness;
+let witness, replay;
 function contains({ min, max }, x, z) {
   return x >= min[0] && x < max[0] && z >= min[2] && z < max[2];
 }
@@ -124,10 +126,21 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
     assert.equal(connection.forward.reached, connection.route.length);
     assert.equal(connection.reverse.reached, connection.route.length);
     witness = { site, buildings: [record(a), record(b)], connection };
+    if (mode === '--replay') {
+      const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
+        await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
+      const { replayVillageCohort } = await import('./village-plot-replay.mjs');
+      const plots = [a.candidate, b.candidate].map(({ plan, approaches }) => {
+        const { blueprint } = sources.find(source => source.contract.canonicalId === plan.canonicalId);
+        return { plan, approach: approaches[0], overlay: buildHearthsDoorSuccessor(blueprint) };
+      });
+      replay = await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing });
+    }
     break;
   }
 }
 assert.ok(witness, 'No two distinct houses passed the bounded site search');
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ sourceHead, seed, generator: world.base.generationProfile.generator,
-  contracts: pins, observed, witness, productionAdmitted: false, worldSaveChanged: false }, null, 2));
+  contracts: pins, ...(replay ? { site: witness.site.id, replay } : { observed, witness }),
+  productionAdmitted: false, worldSaveChanged: false }, null, 2));

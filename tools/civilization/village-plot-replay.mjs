@@ -5,6 +5,7 @@ import { createManual14SavedBridge } from '../../src/builder-assets/manual14-lay
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMountainV8IsolatedWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
@@ -31,13 +32,14 @@ function mountConstruction(world, storage) {
 }
 
 function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
+  const originalEditCount = world.save().edits.length;
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {
     for (let y = fromY; y < toYExclusive; y++) {
       assert.equal(world.get(x, y, z), BLOCK.AIR);
       assert.equal(world.set(x, y, z, BLOCK.STONE), true);
     }
   }
-  assert.equal(world.save().edits.length, plan.foundationCells);
+  assert.equal(world.save().edits.length, originalEditCount + plan.foundationCells);
   for (const cell of overlay.staticPlacements.filter(cell => Object.hasOwn(liveIds, cell.asset))) {
     const position = at(cell.at);
     assert.equal(world.get(...position), BLOCK.AIR);
@@ -75,23 +77,38 @@ function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
 function walkExterior(world, approach, [doorX, doorY, doorZ], crossingZ) {
   const [x, feet, z] = approach.at(-1);
   assert.ok(approach.every(cell => cell[2] === doorZ));
-  const p = { x: x + .5, feet, z: crossingZ, yaw: Math.PI / 2,
+  const direction = Math.sign(doorX - x);
+  assert.notEqual(direction, 0);
+  const p = { x: x + .5, feet, z: crossingZ, yaw: direction * Math.PI / 2,
     vX: 0, vY: 0, vZ: 0, onGround: true, coyote: 0, jumpBuffer: 0 };
   assert.equal(z, Math.floor(crossingZ));
   assert.equal(collides(world, p.x, p.feet, p.z), false);
-  const inside = doorX + 1;
+  const inside = doorX + Number(direction > 0);
   let frames = 0, stepUps = 0;
-  for (; frames < 180 && p.x < inside; frames++) {
+  for (; frames < 180 && direction * (p.x - inside) < 0; frames++) {
     const action = stepPlayer(world, p, { forward: 1 }, 1 / 60);
     assert.equal(action.hitWall, false, 'Native approach blocked at ' + JSON.stringify(p));
     if (action.stepped) stepUps++;
   }
-  assert.ok(p.x >= inside && Math.abs(p.feet - doorY) < .01 && p.onGround);
+  assert.ok(direction * (p.x - inside) >= 0 && Math.abs(p.feet - doorY) < .01 && p.onGround);
   assert.equal(collides(world, p.x, p.feet, p.z), false);
   return { frames, stepUps, from: [x + .5, feet, crossingZ], to: [p.x, p.feet, p.z] };
 }
 
-async function stageVillagePlot({ world, overlay, plan }) {
+function housePositions(overlay, plan) {
+  const [x, y, z] = plan.origin;
+  const { width, depth } = overlay.original.footprint;
+  assert.ok(plan.turns === 1 || plan.turns === 3);
+  assert.equal(plan.entrances[0].facing, plan.turns === 3 ? 'west' : 'east');
+  const playerAt = plan.turns === 3
+    ? ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx]
+    : ([dx, dy, dz]) => [x + depth - dz, y + dy, z + dx];
+  // Rotate cell centers by the same continuous transform, then recover cells.
+  const at = ([dx, dy, dz]) => playerAt([dx + .5, dy, dz + .5]).map(Math.floor);
+  return { at, playerAt };
+}
+
+async function stageVillagePlots(world, plots) {
   const { seed, generationProfile: { generator } } = world.base;
   const entries = new Map();
   const raw = {
@@ -107,22 +124,16 @@ async function stageVillagePlot({ world, overlay, plan }) {
   const staged = disposable.world;
   assert.deepEqual(staged.save(), world.save());
   assert.deepEqual(staged.pack2Snapshot(), world.pack2Snapshot());
-  const [x, y, z] = plan.origin;
-  const { width } = overlay.original.footprint;
-  // The adapter's only fixture uses the pinned west-facing quarter-turn.
-  assert.equal(plan.turns, 3);
-  assert.equal(plan.entrances[0].facing, 'west');
-  const at = ([dx, dy, dz]) => [x + dz, y + dy, z + width - 1 - dx];
-  const playerAt = ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx];
   const layers = mountConstruction(staged, storage);
   const before = readVillagePlacementSave(storage, seed);
-  placeHouse(staged, layers, overlay, plan, at);
-  return { storage, staged, layers, at, playerAt, before };
+  const positioned = plots.map(plot => ({ ...plot, ...housePositions(plot.overlay, plot.plan) }));
+  for (const { overlay, plan, at } of positioned) placeHouse(staged, layers, overlay, plan, at);
+  return { storage, staged, layers, before, positioned };
 }
 
-/** Native terrain and sidecar replay in a disposable store. */
-export async function replayVillagePlot({ world, overlay, plan, approach, doorCrossing }) {
-  const { storage, staged, layers, at, playerAt } = await stageVillagePlot({ world, overlay, plan });
+const stageVillagePlot = ({ world, overlay, plan }) => stageVillagePlots(world, [{ overlay, plan }]);
+
+function reopenVillage(world, { storage, staged, layers }) {
   const { seed } = staged;
   const saved = saveM2World(storage, staged);
   assert.equal(saved.ok, true, saved.reason);
@@ -140,7 +151,10 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
   assert.deepEqual(reloaded.manual14.snapshot(), layers.manual14.snapshot());
   assert.deepEqual(reloaded.pack5.snapshot(), layers.pack5.snapshot());
+  return { loaded, reloaded };
+}
 
+function walkHouse(loaded, { overlay, plan, approach, at, playerAt }, doorCrossing) {
   const doorsByCell = new Map(overlay.doors.map(door => [door.portalAt.join(','), door]));
   function center(door) {
     const [left, feet, front, right, , back] = doorCrossing(door);
@@ -167,6 +181,11 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
     }
     assert.equal(collides(loaded, ...center(door)), false);
   }
+  return { walkableCellsChecked: overlay.original.walkable.length,
+    doorPairsChecked: overlay.doors.length, exteriorWalk: walking };
+}
+
+function replaySnapshot(loaded, reloaded, staged) {
   const snapshots = { base: loaded.save(), pack2: loaded.pack2Snapshot(),
     manual14: reloaded.manual14.snapshot(), pack5: reloaded.pack5.snapshot() };
   assert.deepEqual(snapshots.pack2, staged.pack2Snapshot());
@@ -174,9 +193,30 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
     schema: snapshots.base.schema, baseEdits: snapshots.base.edits.length,
     pack2Cells: snapshots.pack2.cells.length, manual14Cells: snapshots.manual14.entries.length,
     pack5Instances: snapshots.pack5.entries.length, pack5ReplaySource: reloaded.pack5.load.source,
-    walkableCellsChecked: overlay.original.walkable.length,
-    doorPairsChecked: overlay.doors.length, exteriorWalk: walking, snapshotSha256: sha256(snapshots),
+    snapshotSha256: sha256(snapshots),
   };
+}
+
+/** Native terrain and sidecar replay in a disposable store. */
+export async function replayVillagePlot({ world, overlay, plan, approach, doorCrossing }) {
+  const prepared = await stageVillagePlots(world, [{ overlay, plan, approach }]);
+  const { loaded, reloaded } = reopenVillage(world, prepared);
+  const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
+  const { snapshotSha256, ...snapshot } = replaySnapshot(loaded, reloaded, prepared.staged);
+  return { ...snapshot, ...walking, snapshotSha256 };
+}
+
+export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {
+  const prepared = await stageVillagePlots(world, plots);
+  const { loaded, reloaded } = reopenVillage(world, prepared);
+  const houses = prepared.positioned.map(plot => ({ canonicalId: plot.plan.canonicalId,
+    ...walkHouse(loaded, plot, doorCrossing) }));
+  const route = connection.map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = traverseRetainedDescent(loaded, route);
+  const reverse = traverseRetainedDescent(loaded, route.toReversed());
+  assert.equal(forward.reached, route.length);
+  assert.equal(reverse.reached, route.length);
+  return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
 /** Separate native owner saves under an injected failure in disposable storage. */
