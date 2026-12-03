@@ -23,7 +23,7 @@ const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas].filter(Boolean).length <= 1);
-const landmark = frostAtlas ? { name: 'Sleeping Titan', cell: [-359, 13, 674], material: 278,
+const landmark = frostAtlas ? { name: 'Sleeping Titan', cell: [-359, 12, 674], material: 278,
   approach: [-358, 9, 677], generator: WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR } :
   frostbound ? { name: 'Frozen Worldwyrm', cell: [-187, 13, 543], material: 276,
   approach: [-186, 10, 545], generator: WORLD_ASCENSION_FROSTBOUND_GENERATOR } : wilds ? {
