@@ -1,0 +1,84 @@
+import { WORLD_MAX_Y } from '../depth.mjs';
+import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
+import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
+import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
+import { BLOCK, collides, worldKey } from '../voxel.mjs';
+
+const spacing = 768;
+const jitter = 96;
+const siteLimits = {
+  village: { radius: 16, relief: 6 },
+  town: { radius: 30, relief: 7 },
+  city: { radius: 48, relief: 8 }
+};
+
+function siteRoll(seed, x, z, salt) {
+  let n = (seed ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b) ^ salt) >>> 0;
+  n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+  n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+  return (n ^ (n >>> 16)) >>> 0;
+}
+
+function biomeAt(x, z, seed) {
+  const name = v6BiomeAt(x, z, seed)?.name;
+  return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
+}
+
+function readBearingColumn(world, base, x, z) {
+  for (let y = WORLD_MAX_Y; y >= 2; y--) {
+    const id = world.get(x, y, z);
+    if (id === BLOCK.AIR) continue;
+    if (id === 76 && world.getPack2State?.(x, y, z)?.source)
+      return { water: true };
+    if (!isCandidateGeologyMaterial(id) || !isCandidateGeologyMaterial(world.get(x, y - 1, z)) ||
+        world.get(x, y - 1, z) === BLOCK.AIR) return null;
+    for (let py = y - 2; py <= y + 2; py++) {
+      if (base.edits.has(worldKey(x, py, z)) || base.naturalUnderworldCutAt(x, py, z) ||
+          base.environmentCaves.get(x, py, z) !== undefined) return null;
+    }
+    if (!collides(world, x + .5, y + .99, z + .5) ||
+        collides(world, x + .5, y + 1, z + .5)) return null;
+    return { topY: y, id };
+  }
+  return null;
+}
+
+/** Read-only surface shortlist. Exact plot, road and ownership admission follow this survey. */
+export function discoverSettlementSite(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (base.generationProfile?.generator !== WORLD_ASCENSION_GENERATOR ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
+
+  const roll = siteRoll(seed, regionX, regionZ, 71571) % 100;
+  const classification = roll < 7 ? 'city' : roll < 28 ? 'town' : 'village';
+  const { radius, relief } = siteLimits[classification];
+  const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
+  const x = regionX * spacing + spacing / 2 + offset(9553);
+  const z = regionZ * spacing + spacing / 2 + offset(21991);
+  const biome = biomeAt(x, z, seed);
+  const center = readBearingColumn(world, base, x, z);
+  if (!center || center.water) return null;
+
+  const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
+  const samples = [];
+  for (const dz of offsets) for (const dx of offsets) {
+    const sx = x + dx, sz = z + dz;
+    if (biomeAt(sx, sz, seed) !== biome) return null;
+    const column = dx === 0 && dz === 0 ? center : readBearingColumn(world, base, sx, sz);
+    if (column) samples.push({ x: sx, z: sz, ...column });
+  }
+  const bearing = samples.filter(column => !column.water);
+  if (bearing.length < 19) return null;
+  const top = bearing.map(column => column.topY);
+  const minY = Math.min(...top), maxY = Math.max(...top);
+  if (maxY - minY > relief + (biome === 'mountain' ? 2 : 0)) return null;
+
+  return Object.freeze({
+    id: 'civ:surface-v1:' + [seed, regionX, regionZ].join(':'),
+    classification, biome, center: Object.freeze([x, center.topY + 1, z]),
+    radius, minY, maxY, bearingSamples: bearing.length,
+    surfaceMaterials: Object.freeze([...new Set(bearing.map(column => column.id))].sort((a, b) => a - b)),
+    waterSamples: samples.length - bearing.length
+  });
+}
