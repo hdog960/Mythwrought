@@ -10,6 +10,9 @@ const maxStageLength = 2 * 1024 * 1024;
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
 const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
 
+export const villagePlacementReceiptReference = ({ site, seed, generator }, digest) =>
+  JSON.stringify({ site, seed, generator, digest });
+
 function hasScope(stage, scope) {
   return stage.site === scope.site && stage.seed === scope.seed && stage.generator === scope.generator;
 }

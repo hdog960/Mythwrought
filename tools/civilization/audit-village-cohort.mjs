@@ -13,10 +13,10 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 
 const [sourceRoot, mode, uniRoot, ...extra] = process.argv.slice(2);
-const usesUni = mode === '--gi2' || mode === '--durable';
-assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight'].includes(mode) &&
+const usesUni = ['--gi2', '--durable', '--finalize'].includes(mode);
+assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize'].includes(mode) &&
   (usesUni ? uniRoot : uniRoot === undefined),
-  'Pass the detached Builder checkout and optional --replay, --stage, --gi2, --durable, --partial or --cohort-preflight. GI2 and durable modes also need a detached UNI checkout.');
+  'Pass the detached Builder checkout and optional --replay, --stage, --gi2, --durable, --partial, --cohort-preflight or --finalize. GI2, durable and finalize modes also need a detached UNI checkout.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -142,12 +142,12 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
         const { blueprint } = sources.find(source => source.contract.canonicalId === plan.canonicalId);
         return { plan, approach: approaches[0], overlay: buildHearthsDoorSuccessor(blueprint) };
       });
-      const cohort = mode === '--cohort-preflight' ? { site, planBuildingPlacement,
+      const cohort = ['--cohort-preflight', '--finalize'].includes(mode) ? { site, planBuildingPlacement,
         plots: candidates.map(candidate => ({ contract: contracts.find(row => row.canonicalId === candidate.plan.canonicalId), candidate })) } : undefined;
       qualification = mode === '--replay'
         ? await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing })
         : await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt,
-          durably: mode === '--durable', resumePartial: mode === '--partial', cohort });
+          durably: mode === '--durable', resumePartial: mode === '--partial', cohort, finalize: mode === '--finalize' });
     }
     break;
   }

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { inspectVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { inspectVillagePlacementStage, villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 
 const uniHead = '57a119b6dd37ebb531ec53d6c6faa1bfce64d11d';
@@ -16,12 +16,12 @@ export async function openVillageGi2ReceiptAudit(uniRoot) {
   const source = resolve(uniRoot, 'src/age-of-integration/gameplay-transactions.mjs');
   const { gameplayTransition } = await import(pathToFileURL(source));
 
-  return ({ storage, scope, record }) => {
+  return ({ storage, scope, record, observeReceipt }) => {
     const before = readVillagePlacementSave(storage, scope.seed);
     const actorId = 'civ-builder';
     const giScope = { worldId: 'world:' + scope.seed, profileId: scope.generator, generation: 'civ-audit' };
     const digest = hash(record);
-    const reference = JSON.stringify({ ...scope, digest });
+    const reference = villagePlacementReceiptReference(scope, digest);
     const initialState = JSON.stringify({ settlement: null });
     const finalState = JSON.stringify({ settlement: scope.site });
     let stage = record, writerCurrent = true, plans = 0;
@@ -67,6 +67,7 @@ export async function openVillageGi2ReceiptAudit(uniRoot) {
     assert.equal(Object.hasOwn(recovered, 'next'), false);
     assert.equal(plans, 2);
     assert.deepEqual(readVillagePlacementSave(storage, scope.seed), before);
+    observeReceipt?.(recovered.result);
     return { uniHead, recordBytes: Buffer.byteLength(record), recordSha256: digest,
       referenceBytes: Buffer.byteLength(reference), oversizedRecordRefused: true, changedStageRefused: true,
       writeAuthorityRefused: true, receiptRevision: 1, exactReceiptReplay: true, physicalBytesPreserved: true };

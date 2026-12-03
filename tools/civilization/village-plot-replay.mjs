@@ -230,7 +230,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort }) {
+export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort, finalize }) {
   const prepared = await stageVillagePlots(world, plots);
   const seed = world.seed;
   reopenVillage(world, prepared);
@@ -238,6 +238,7 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
   const scope = { site, seed, generator: world.base.generationProfile.generator };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots.map(plot => plot.plan),
     before: prepared.before, staged: expected });
+  if (finalize) return auditVillageFinalization({ world, cohort, scope, prepared, record, expected, reviewReceipt });
   if (cohort) return auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected });
   if (resumePartial) return auditPartialVillage({ scope, prepared, record, expected });
   if (durably) return auditDurableVillage({ scope, prepared, record, expected, reviewReceipt });
@@ -319,6 +320,48 @@ function saveNativeVillage(writes, seed, positioned) {
   const layers = mountConstruction(world, writes);
   for (const { overlay, plan, at } of positioned) placeHouse(world, layers, overlay, plan, at);
   return saveM2World(writes, world);
+}
+
+async function auditVillageFinalization({ world, cohort, scope, prepared, record, expected, reviewReceipt }) {
+  const { seed } = scope;
+  const { storage, options } = startVillagePlacementFixture(memoryStorage(), scope, prepared);
+  const witnessKey = villagePlacementWitnessKey(seed);
+  const preflight = prepareHearthVillageCohort({ ...cohort, getWorld: () => world });
+  assert.equal(preflight.ok, true);
+  const staged = await preflight.place({ ...options, record, writeNative(writes) {
+    assert.equal(saveNativeVillage(writes, seed, prepared.positioned).ok, true);
+  } });
+  assert.equal(staged.state, 'staged');
+  let committed;
+  const receiptEvidence = reviewReceipt({ storage, scope, record, observeReceipt: result => { committed = result; } });
+  const expectedReference = committed.receipt.request.evidence;
+  const finalize = read => withVillagePlacementOwner(options, owner => owner.finalize(read));
+  assert.deepEqual(await finalize(() => ({ ...committed, replayed: false })), { ok: false, state: 'receipt-unverified' });
+  assert.deepEqual(await finalize(() => ({ ...committed,
+    receipt: { ...committed.receipt, outcome: expectedReference + ' ' } })), { ok: false, state: 'receipt-unverified' });
+  assert.equal(storage.getItem(witnessKey), record);
+  assert.deepEqual(await finalize(() => {
+    storage.setItem(witnessKey, record + ' ');
+    return committed;
+  }), { ok: false, state: 'stale-finalization' });
+  assert.equal(storage.getItem(witnessKey), record + ' ');
+  storage.setItem(witnessKey, record);
+
+  let authorized = true;
+  await assert.rejects(withVillagePlacementOwner({ ...options, verifyWriteAuthority: () => authorized },
+    owner => owner.finalize(() => { authorized = false; return committed; })), /authority expired/);
+  assert.equal(storage.getItem(witnessKey), record);
+  assert.deepEqual(await finalize(reference => {
+    assert.equal(reference, expectedReference);
+    return committed;
+  }), { ok: true, state: 'finalized', revision: committed.receipt.revision });
+  assert.equal(storage.getItem(witnessKey), null);
+  assert.deepEqual(await finalize(() => assert.fail('An empty slot needs no receipt')), { ok: false, state: 'empty' });
+  assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+  assert.equal(storage.getItem(SELECTED_SEED_KEY), String(seed));
+  return { receipt: receiptEvidence, uncommittedReceiptRefused: true, wrongReceiptRefused: true,
+    changedWitnessPreserved: true, revokedOwnerRefused: true, witnessSlotReleased: true,
+    physicalBytesPreserved: true };
 }
 
 async function auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected }) {

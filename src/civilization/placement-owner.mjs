@@ -1,7 +1,8 @@
 import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
-import { inspectVillagePlacementStage, repairVillagePlacementStage } from './placement-stage.mjs';
+import { inspectVillagePlacementStage, repairVillagePlacementStage,
+  villagePlacementReceiptReference } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
 
@@ -91,6 +92,38 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (record === undefined) return { ok: false, state };
         return repairVillagePlacementStage(storage, record, identity,
           () => current() && storage.getItem(witnessKey) === record, { resumePartial: true });
+      },
+      async finalize(readCommittedReceipt) {
+        if (typeof readCommittedReceipt !== 'function') throw TypeError('Expected the canonical UNI receipt owner');
+        if (writing) return { ok: false, state: 'busy' };
+        const { state, record } = read();
+        if (state !== 'staged') return { ok: false, state };
+        const verified = repairVillagePlacementStage(storage, record, identity, current);
+        if (!verified.ok) return verified;
+        writing = true;
+        try {
+          const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
+          const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+          const reference = villagePlacementReceiptReference(identity, digest);
+          requireCurrent();
+          const result = await readCommittedReceipt(reference);
+          const { receipt } = result ?? {};
+          const request = receipt?.request;
+          if (result?.ok !== true || result.replayed !== true || receipt?.claim !== site ||
+              request?.source !== 'civ:placement' || request?.attemptId !== site ||
+              request?.evidence !== reference || receipt.outcome !== reference ||
+              !Number.isSafeInteger(receipt.revision) || receipt.revision < 1 ||
+              !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0 ||
+              receipt.revision !== request.expectedRevision + 1) return { ok: false, state: 'receipt-unverified' };
+          const latest = read();
+          if (latest.state !== 'staged' || latest.record !== record) return { ok: false, state: 'stale-finalization' };
+          requireCurrent();
+          storage.removeItem(witnessKey);
+          if (storage.getItem(witnessKey) !== null) throw Error('Village witness finalization could not be verified');
+          return { ok: true, state: 'finalized', revision: receipt.revision };
+        } finally {
+          writing = false;
+        }
       },
     });
     try {
