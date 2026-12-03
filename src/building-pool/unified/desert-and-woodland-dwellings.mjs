@@ -27,7 +27,7 @@ const datecourt = {
   plan: 'A central daylit living court joins two stone rooms to a rear dining and sleeping wing.',
   detail: 'A deep northwest setback and west garden alcove flank a low linen wing and tall rear dining gable.',
   roof: 'courtyard', courtRoofMassing: 'hip-ring', courtyard: [17, 14, 23, 20],
-  exteriorNotches: [[0, 0, 15, 8], [29, 24, 40, 35], [0, 14, 9, 21]],
+  exteriorNotches: [[0, 0, 15, 9], [29, 22, 40, 35], [0, 14, 9, 21]],
   segments: [[2, 10, 38, 10], [27, 2, 27, 9], [14, 11, 14, 24], [26, 11, 26, 24],
     [2, 24, 28, 24], [11, 25, 11, 33], [18, 25, 18, 33]],
   entry: [19, 1, 'arrival'],
@@ -37,7 +37,7 @@ const datecourt = {
   rooms: [
     ['arrival', [17, 2, 26, 9], [[18, 5, bench]]], ['study', [28, 2, 38, 9], [[32, 5, table]]],
     ['court', [15, 11, 25, 23], [[16, 20, lantern]]], ['kitchen', [11, 11, 13, 23], [[11, 15, table], [11, 19, chest]]],
-    ['east-bedroom', [27, 11, 38, 23], [[33, 16, bed]]], ['west-bedroom', [12, 25, 17, 33], [[13, 28, bed]]],
+    ['east-bedroom', [27, 11, 38, 20], [[33, 16, bed]]], ['west-bedroom', [12, 25, 17, 33], [[13, 28, bed]]],
     ['linen', [2, 25, 10, 33], [[6, 30, chest]]],
     ['dining', [19, 25, 27, 33], [[23, 28, table]]],
   ],
@@ -45,7 +45,7 @@ const datecourt = {
     [39, 15, 'east'], [6, 34, 'south'], [14, 34, 'south'], [25, 34, 'south']],
   roofWings: [[[16, 0, 40, 10], 'step-front', 1], [[0, 11, 14, 26], 'edge-rise', 0], [[11, 24, 28, 35], 'long-gable', 2], [[0, 24, 11, 35], 'edge-rise', 0]],
   posts: [17, 24, 34], interiorPiers: [[17, 6], [22, 6], [31, 7], [36, 5], [5, 12], [8, 12], [12, 17], [10, 22],
-    [16, 13], [23, 12], [17, 22], [24, 22], [30, 14], [35, 15], [30, 20], [36, 21], [4, 27], [8, 28], [5, 31], [8, 32], [14, 30], [15, 31], [22, 31], [26, 30]],
+    [16, 13], [23, 12], [17, 22], [24, 22], [30, 14], [35, 15], [30, 20], [36, 18], [4, 27], [8, 28], [5, 31], [8, 32], [14, 30], [15, 31], [22, 31], [26, 30]],
 };
 
 const clayrill = {
