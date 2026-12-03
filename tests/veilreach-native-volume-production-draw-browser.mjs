@@ -119,7 +119,9 @@ try{
     const build=C.prepareVeilreachCloseBaseline({terrain,world:{edits:new Map()},focus:wanted,revision,readRevision,readMasked:()=>originalMask});
     let next;do{next=build.next()}while(!next.done);if(!next.value.accepted)throw Error('baseline');rows=next.value.rows;
     const view=P.createVeilreachViewPriority(rows),viewSamples=eye=>{const c=camera(eye,target,128,96),rays=[];for(let y=4;y<96;y+=8)for(let x=4;x<128;x+=8)rays.push(c.ray(x+.5,y+.5));return rays;};
-    const priorCensus=view.select(close,viewSamples(close),originalMask),priorityOwners=priorCensus.priorityOwners;
+    const policy={terrain,focus:wanted},rays=viewSamples(close);
+    const sourceCensus=view.selectSource(close,rays,originalMask,policy),priorityOwners=sourceCensus.priorityOwners;
+    if(!sourceCensus.sourceChecks)throw Error('Missing actual terrain source sample');
     const offer=(nextFocus,eye)=>host.offer({sourceIdentity,terrain,rows,focus:nextFocus,revision,eye,rays:viewSamples(eye)});
     const initial=offer(wanted,close),timings=[],errors=[];let frames=0,missing=0;
     async function frame(eye=close){
@@ -139,10 +141,10 @@ try{
     await window.persistVeilreachStage('production',productionMetrics,[production,productionFar].map(({name,png})=>({name,png})));
     // Same camera samples as the actual bridge. Compare repeated exact
     // view selection with direct selection on the same resident rows.
-    const rays=viewSamples(close),request={sourceIdentity,terrain,rows,focus:wanted,revision,eye:close,rays};
+    const request={sourceIdentity,terrain,rows,focus:wanted,revision,eye:close,rays};
     const cacheBefore=host.stats(),selectionTimes=[],offerTimes=[],equal=[];
     for(let i=0;i<32;i++){
-      const one=()=>{const start=performance.now(),r=view.select(close,rays,originalMask);selectionTimes.push(performance.now()-start);return r.priorityOwners;};
+      const one=()=>{const start=performance.now(),r=view.selectSource(close,rays,originalMask,policy);selectionTimes.push(performance.now()-start);return r.priorityOwners;};
       const two=()=>{const start=performance.now(),r=host.offer(request);offerTimes.push(performance.now()-start);return r.priorityOwners;};
       const a=i%2?two():one(),b=i%2?one():two();equal.push(JSON.stringify(a)===JSON.stringify(b));
     }
