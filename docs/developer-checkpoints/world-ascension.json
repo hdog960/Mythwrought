@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c43bffd17ecc0cd32b69de9bf925ed679bab86dd",
+  "head": "b7194be1f7740cbbd210510f1967f81488e18e38",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Forgotten Sands Dry Basin installed v3 offline fixture passes.",
+  "phase": "Alpha development continuity. Dry Basin installed scope qualified and cold mesh costs measured.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Qualified the signed seed -743 Dry Basin under its preselected v3 profile in Linux Chromium 156 with SwiftShader. Every one of 416 public cache entries matches its manifest SHA-256 digest. Stock touch Place refilled [619,6,-108] and stock Mine removed the refill through separate offline reloads. The v3 edit list returned to empty. The basin view settled at 25 resident owners, 0 upper owners and 0 upper GPU bytes. Seed 2026 v2 reopened offline at exact save and profile bytes with its upper edit intact. Ordinary New World is still v2 in this candidate.",
-  "blocker": "Distant basin startup measured 8,884 ms in one Linux software-rendered browser sample. Controlled cold chunk comparison and physical iPhone remain open. CIV still needs coordinated placement across its native owners, and Aetherwilds needs approved complete material reservations and the canonical gateway host.",
-  "remaining": "Compare cold v2 and v3 chunk generation in and away from the signed tile before changing ordinary creation. Continue authenticated CIV multi-owner placement and the UNI owner integrations while preserving prior evidence. Finish outstanding World Ascension regional, Aetherwilds, Veilreach and Floating Fix gates and creator publication approval.",
-  "next": "Compare native v2/v3 cold and adjacent chunk costs under the signed Dry Basin fixture. In CIV, verify the exact staged-journal case can be recovered by the original base save owner without touching any other owner bytes, and refuse unknown intervening player changes.",
+  "done": "Measured three alternating cold native samples for each of the two signed Dry Basin seeds and both World Ascension profiles. v2/v3 center medians were 36/91 ms and 28/126 ms. Adjacent v3 chunks reused the tile cache and took 27 and 31 ms. On seed 10301 a cold v3 chunk outside the cuts but in the same tile cost 116 ms versus 30 ms in v2, at identical geometry bytes. The seed -743 center-independent outside tile measured 53 ms in both. A temporary cap memo reproduced all mesh digests and did not improve cost, so it was omitted.",
+  "blocker": "Ordinary v3 admission awaits acceptable terrain startup and physical-device qualification. Device evidence cannot be obtained on this Linux host. CIV cross-owner placement and the authenticated UNI host are open. Aetherwilds also needs the approved complete registry reservation.",
+  "remaining": "Reduce tile qualification cost without altering the immutable v3 cut layout or v2 saves. Continue current CIV and UNI work and finish the inherited regional content, renderer, Aetherwilds, Veilreach and device gates before creator publication.",
+  "next": "Verify the staged-journal CIV branch can be repaired using the original base owner and all other exact persisted owner bytes remain intact. Refuse partial and unknown intervening owner bytes. Continue the v3 loading and UNI host investigations separately.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs passed under Chromium 156.0.8078.79. All offline reloads came from the service worker. No page exceptions. The v2 raw bytes digest was 24e2ac4993b0a39737ca83a47878b17a9150f26a199bc1306df708f1af0b0874.",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check verified 418 staged source assets at revision 20261203-v13. git diff --check passed. The installed result is scoped to v3 shell 20261203-world-ascension-sands-rc1 and this signed basin."
+    "node tools/world-ascension/audit-sands-cold-mesh.mjs passed. All repeat mesh digests match, both signed basin meshes differ from v2 as intended, and outside meshes match v2 at exact bytes. Linux Node v24.22.3 three samples per profile and seed.",
+    "The temporary cap memo was compared for identical full geometry digests and produced no cold timing improvement. Runtime v3 source was restored to the exact Chromium-qualified implementation."
   ],
   "files": [
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/forgotten-sands-offline-browser.json",
+    "tools/world-ascension/audit-sands-cold-mesh.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/forgotten-sands-cold-mesh.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Use node tools/devkit/continuity.mjs status to verify the exact remote HEAD. Business session alpha-20261203-business-civ-plot-01 remains active. Use normal release to Personal or creator-authorized exact-head recovery after verified writer cessation.",
-    "Follow docs/civilization/CONTINUATION.md for the signed source site, v2 and v3 identities, unchanged original physical iPhone gate, and CIV owner cases. Keep all historical save identity proofs scoped to their exact profile/version."
+    "Verify current head and active Business alpha-20261203-business-civ-plot-01 with node tools/devkit/continuity.mjs status. Transfer through the recorded release/recovery procedure.",
+    "Use the evidence and instructions in docs/civilization/CONTINUATION.md for the exact installed Sands fixture, common source pins, native CIV owner cases and physical device prerequisites."
   ]
 }
