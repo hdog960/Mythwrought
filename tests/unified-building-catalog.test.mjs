@@ -68,8 +68,8 @@ test('the creator decision releases the 17 former ownership holds', async () => 
   for (const { canonicalId, predecessorPartition } of resolution.rows) {
     const entry = catalog.get(canonicalId);
     assert.equal(entry.predecessorBuilder, predecessorPartition);
-    assert.ok(['unresolved', 'provisional'].includes(entry.disposition));
-    assert.equal(Boolean(entry.sourceVersion), entry.disposition === 'provisional');
+    assert.equal(entry.disposition, 'provisional');
+    assert.ok(entry.sourceVersion);
   }
 });
 
@@ -100,6 +100,26 @@ test('the 11 released temples complete the 75-temple roster and all Roadmap 2B s
     assert.equal(sha256(JSON.stringify(source.blueprint)), version);
     assert.ok(source.blueprint.rooms.some(room => room.uses.includes('altar')));
     assert.equal(source.fixture.sourceVersion, version);
+  }
+});
+
+test('the three Session 58 walls complete the 3030-slot geometry catalog', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const entries = catalog.query();
+  assert.equal(entries.length, 3030);
+  assert.ok(entries.every(entry => entry.sourceVersion && ['source-reported', 'provisional'].includes(entry.disposition)));
+  assert.equal(catalog.query({ category: 'city-wall' }).length, 45);
+  const { rows: fixtures } = await readJson('qualification/session58-medium-walls-mesh-stream.json');
+  const { rows: placements } = await readJson('qualification/session58-medium-walls-placement.json');
+  assert.equal(fixtures.length, 3);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    const placement = placements.find(row => row.canonicalId === fixture.canonicalId);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(fixture.replay.stairRuns, 2);
+    assert.equal(fixture.replay.nativeGatePanels, 6 * blueprint.openings.length);
+    assert.equal(placement.sourceVersion, fixture.version);
+    assert.equal(placement.rotations.length, 4);
   }
 });
 
@@ -384,7 +404,7 @@ test('workshops, markets and small temples bind their generated-site versions an
   }
   const smallTemples = catalog.query({ category: 'temple', size: 'small' });
   assert.equal(smallTemples.length, 25);
-  assert.ok(smallTemples.filter(row => row.disposition !== 'unresolved').every(row => row.sourceVersion));
+  assert.ok(smallTemples.every(row => row.sourceVersion));
 });
 
 test('nine medium houses retain rooms, doors and generated-site placement versions', async () => {
@@ -564,7 +584,7 @@ test('all eligible medium temples resolve with preserved altar routes and placem
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const entries = catalog.query({ category: 'temple', size: 'medium' });
   assert.equal(entries.length, 25);
-  assert.ok(entries.filter(row => row.disposition !== 'unresolved').every(row => row.sourceVersion));
+  assert.ok(entries.every(row => row.sourceVersion));
   const { rows: fixtures } = await readJson('qualification/medium-temples-native.json');
   const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
   assert.equal(fixtures.length, 8);
@@ -580,7 +600,7 @@ test('the eligible wall roster exposes both new circuits and their gate placemen
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const entries = catalog.query({ category: 'city-wall' });
   assert.equal(entries.length, 45);
-  assert.ok(entries.filter(row => row.disposition !== 'unresolved').every(row => row.sourceVersion));
+  assert.ok(entries.every(row => row.sourceVersion));
   const { rows: contracts } = await readJson('qualification/regional-city-wall-placement.json');
   const { rows: fixtures } = await readJson('qualification/regional-city-wall-mesh-stream.json');
   assert.equal(contracts.length, 2);
@@ -648,7 +668,7 @@ test('all eligible trade and culture slots resolve after the final temples are b
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const entries = catalog.query().filter(row => row.allocation === 'roadmap-2b');
   assert.equal(entries.length, 420);
-  assert.ok(entries.filter(row => row.disposition !== 'unresolved').every(row => row.sourceVersion));
+  assert.ok(entries.every(row => row.sourceVersion));
   const { rows: fixtures } = await readJson('qualification/large-temple-halls-native.json');
   const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
   assert.equal(fixtures.length, 6);

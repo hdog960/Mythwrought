@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { buildFrostlineCityWall, buildMossarchCityWall, buildSunrackCityWall }
+  from '../../src/building-pool/unified/session58-medium-walls.mjs';
 import { buildReedcrossCityWall, buildShalegateCityWall } from '../../src/building-pool/unified/regional-city-walls.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { ASSET_CATALOG } from '../../src/building-pool/roadmap-3b/assets.mjs';
@@ -178,14 +180,15 @@ function audit(blueprint) {
   };
 }
 
+const released = process.argv.includes('--session58');
 const regional = process.argv.includes('--regional');
-const walls = regional ? [buildShalegateCityWall, buildReedcrossCityWall] : [buildDuneclaspFreightCircuit, buildAlderrootGreenwall];
+const walls = released ? [buildSunrackCityWall, buildMossarchCityWall, buildFrostlineCityWall] : regional ? [buildShalegateCityWall, buildReedcrossCityWall] : [buildDuneclaspFreightCircuit, buildAlderrootGreenwall];
 const rows = walls.map(make => audit(make()));
 const contents = JSON.stringify({
   scope: 'Source schema and geometry, supported passage cells, exact Pack2 horizontal/vertical stair envelopes and independent alternate routes. Sealed-perimeter flood uses a virtual gate occupancy stencil.',
   rows,
 }, null, 2) + '\n';
-const filename = regional ? 'regional-city-wall-physical' : 'large-city-wall-physical';
+const filename = released ? 'session58-medium-walls-physical' : regional ? 'regional-city-wall-physical' : 'large-city-wall-physical';
 const output = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);
 if (process.argv.includes('--check')) assert.equal(contents, await readFile(output, 'utf8'));
 else await writeFile(output, contents);

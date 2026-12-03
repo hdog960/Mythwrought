@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { comparePackedWallVolumes, packWallVolume } from '../../src/building-pool/builder-3/session14-wall-volume.mjs';
+import { buildFrostlineCityWall, buildMossarchCityWall, buildSunrackCityWall }
+  from '../../src/building-pool/unified/session58-medium-walls.mjs';
 import { buildReedcrossCityWall, buildShalegateCityWall } from '../../src/building-pool/unified/regional-city-walls.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall }
@@ -43,8 +45,10 @@ if (!isMainThread) {
   const rows = bound.rows.filter(row => row.slot.startsWith('roadmap-3b/city-wall/'));
   assert.equal(rows.length, 38);
   assert.equal(new Set(rows.map(row => row.canonicalId)).size, rows.length);
+  const released = process.argv.includes('--session58');
   const regional = process.argv.includes('--regional');
-  const authored = regional
+  const authored = released ? [buildSunrackCityWall(), buildMossarchCityWall(), buildFrostlineCityWall()]
+    : regional
     ? [buildShalegateCityWall(), buildReedcrossCityWall()]
     : [buildDuneclaspFreightCircuit(), buildAlderrootGreenwall()];
   const versions = authored.map(digest);
@@ -69,17 +73,23 @@ if (!isMainThread) {
   const compared = (await Promise.all([runGroups(), runGroups(), runGroups()])).flat()
     .sort((a, b) => a.id.localeCompare(b.id));
   assert.equal(compared.length, rows.length);
-  const mutual = comparePackedWallVolumes(volumes[0], volumes[1]);
-  const additions = regional ? [buildDuneclaspPanelGateWall(), buildAlderrootPanelGateWall()].map(blueprint => ({
-    volume: packWallVolume(blueprint), version: digest(blueprint),
-  })) : [];
+  const historicalPair = released ? null : comparePackedWallVolumes(volumes[0], volumes[1]);
+  const recent = [buildDuneclaspPanelGateWall, buildAlderrootPanelGateWall];
+  if (released) recent.push(buildShalegateCityWall, buildReedcrossCityWall);
+  const additions = released || regional ? recent.map(build => {
+    const blueprint = build();
+    return { volume: packWallVolume(blueprint), version: digest(blueprint) };
+  }) : [];
   const result = volumes.map(({ id, count }, index) => {
-    const other = 1 - index;
     const comparisons = compared.map(row => ({
       id: row.id, version: row.version, occupiedCells: row.occupiedCells,
       maxD4: row.comparisons.find(entry => entry.canonicalId === id).maxD4,
     }));
-    comparisons.push({ id: volumes[other].id, version: versions[other], occupiedCells: volumes[other].count, maxD4: mutual.max });
+    for (const [other, sibling] of volumes.entries()) {
+      if (other === index) continue;
+      comparisons.push({ id: sibling.id, version: versions[other], occupiedCells: sibling.count,
+        maxD4: (historicalPair ?? comparePackedWallVolumes(volumes[index], sibling)).max });
+    }
     for (const { volume, version } of additions) {
       comparisons.push({ id: volume.id, version, occupiedCells: volume.count,
         maxD4: comparePackedWallVolumes(volumes[index], volume).max });
@@ -88,7 +98,7 @@ if (!isMainThread) {
     return { canonicalId: id, version: versions[index], cells: count, comparisonCount: comparisons.length,
       maxD4: Math.max(...comparisons.map(row => row.maxD4)), failures, comparisons };
   });
-  const filename = regional ? 'regional-city-wall-history' : 'large-city-wall-history';
+  const filename = released ? 'session58-medium-walls-history' : regional ? 'regional-city-wall-history' : 'large-city-wall-history';
   const output = new URL(`qualification/${filename}.json`, docs);
   const contents = JSON.stringify({ scope: 'Exact versioned 3B city-wall occupied-volume D4 checks', limit, rows: result }, null, 2) + '\n';
   if (process.argv.includes('--check')) assert.equal(contents, await readFile(output, 'utf8'));

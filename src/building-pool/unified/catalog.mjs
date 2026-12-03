@@ -8,6 +8,7 @@ const GIT_BLOB = /^[a-f0-9]{40}$/;
 const GEOMETRY_VERSION = /^[a-f0-9]{64}$/;
 const CATALOG_DATA = new URL('../../../docs/building-pool/unified/', import.meta.url);
 const SOURCE_RECORDS = [
+  'authored-sunrack.json', 'authored-mossarch.json', 'authored-frostline.json',
   'authored-duskroot.json',
   'authored-shalechoir.json',
   'authored-snowcairn.json',

@@ -4,6 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createManual14Layer } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { buildFrostlineCityWall, buildMossarchCityWall, buildSunrackCityWall }
+  from '../../src/building-pool/unified/session58-medium-walls.mjs';
 import { buildReedcrossCityWall, buildShalegateCityWall } from '../../src/building-pool/unified/regional-city-walls.mjs';
 import { buildAlderrootGreenwall, buildDuneclaspFreightCircuit } from '../../src/building-pool/unified/large-city-wall-originals.mjs';
 import { buildAlderrootPanelGateWall, buildDuneclaspPanelGateWall } from '../../src/building-pool/unified/large-city-wall-panel-gates.mjs';
@@ -332,13 +334,16 @@ function checkMeshAndStreaming(blueprint, world, restored, columns, positions, g
   };
 }
 
-const regional = process.argv.includes('--regional');
+const released = process.argv.includes('--session58');
+const regional = released || process.argv.includes('--regional');
 const panelAssemblies = regional || process.argv.includes('--panel-assemblies');
 const auditMeshes = process.argv.includes('--mesh');
 const naturalSite = process.argv.includes('--natural');
 if (auditMeshes && !panelAssemblies) throw new Error('--mesh requires --panel-assemblies');
 if (naturalSite && !panelAssemblies) throw new Error('--natural requires --panel-assemblies');
-const rows = regional ? [
+const rows = released ? [buildSunrackCityWall, buildMossarchCityWall, buildFrostlineCityWall]
+  .map((wall, index) => audit(wall(), index, auditMeshes, null, true))
+  : regional ? [
   audit(buildShalegateCityWall(), 0, auditMeshes, null, true),
   audit(buildReedcrossCityWall(), 1, auditMeshes, null, true),
 ]
@@ -367,7 +372,8 @@ const output = regional ? {
   remaining: ['Natural siting and bearing', 'Live streaming', 'Grouped gate interaction', 'Final visual and device acceptance'],
   rows: panelAssemblies ? rows.map(replay => ({ canonicalId: replay.canonicalId, version: replay.version, replay })) : rows,
 };
-const filename = regional ? (auditMeshes ? 'regional-city-wall-mesh-stream' : 'regional-city-wall-native')
+const filename = released ? (auditMeshes ? 'session58-medium-walls-mesh-stream' : 'session58-medium-walls-native')
+  : regional ? (auditMeshes ? 'regional-city-wall-mesh-stream' : 'regional-city-wall-native')
   : naturalSite ? (auditMeshes ? 'duneclasp-natural-wall-mesh-stream' : 'duneclasp-natural-wall-site') :
   auditMeshes ? 'large-city-wall-mesh-stream' : panelAssemblies ? 'large-city-wall-panel-native' : 'large-city-wall-full-native';
 const target = new URL(`../../docs/building-pool/unified/qualification/${filename}.json`, import.meta.url);

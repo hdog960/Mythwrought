@@ -1,0 +1,74 @@
+{
+  "scope": "Source schema and geometry, supported passage cells, exact Pack2 horizontal/vertical stair envelopes and independent alternate routes. Sealed-perimeter flood uses a virtual gate occupancy stencil.",
+  "rows": [
+    {
+      "canonicalId": "r3:city-wall:desert:medium:3",
+      "version": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+      "cells": 82436,
+      "spaces": 36,
+      "routeNodes": 73,
+      "routeEdges": 74,
+      "levelLaneCells": 3642,
+      "checkedStairCells": 40,
+      "exactStairBodyChecks": 1804,
+      "independentStairRuns": 2,
+      "openPerimeter": {
+        "interiorReachable": true,
+        "visited": 66485
+      },
+      "sealedPerimeter": {
+        "interiorReachable": false,
+        "visited": 16335
+      },
+      "directlyConnectedCells": 82436,
+      "roofCells": 1470,
+      "maxRoofBearingDistance": 4
+    },
+    {
+      "canonicalId": "r3:city-wall:enchanted-forest:medium:3",
+      "version": "e0d461e6f84021bc6be6f1798351b3f5a4f4e0a83a4ad2f98e87d32ae50b7e49",
+      "cells": 93459,
+      "spaces": 35,
+      "routeNodes": 73,
+      "routeEdges": 74,
+      "levelLaneCells": 3702,
+      "checkedStairCells": 44,
+      "exactStairBodyChecks": 1980,
+      "independentStairRuns": 2,
+      "openPerimeter": {
+        "interiorReachable": true,
+        "visited": 64650
+      },
+      "sealedPerimeter": {
+        "interiorReachable": false,
+        "visited": 15805
+      },
+      "directlyConnectedCells": 93459,
+      "roofCells": 1493,
+      "maxRoofBearingDistance": 4
+    },
+    {
+      "canonicalId": "r3:city-wall:snow:medium:3",
+      "version": "c57c4116ce17768d58e20b2c927e0d847d6d12600ea172179892176cc62bcbe6",
+      "cells": 102282,
+      "spaces": 36,
+      "routeNodes": 76,
+      "routeEdges": 77,
+      "levelLaneCells": 3326,
+      "checkedStairCells": 48,
+      "exactStairBodyChecks": 2156,
+      "independentStairRuns": 2,
+      "openPerimeter": {
+        "interiorReachable": true,
+        "visited": 66800
+      },
+      "sealedPerimeter": {
+        "interiorReachable": false,
+        "visited": 20772
+      },
+      "directlyConnectedCells": 102282,
+      "roofCells": 1722,
+      "maxRoofBearingDistance": 4
+    }
+  ]
+}
