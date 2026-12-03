@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6b2217ebc416c1636774c1939be17bc34c967228",
+  "head": "b8870b2a9a5d68a7cc854d0be110ebcd426a6193",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Enchanted Wilds confirmed landmarks mount under an immutable v4 development profile.",
-  "session": "alpha-20261203-business-civ-plot-01",
-  "operator": "business",
-  "done": "Mounted original E7 geometry and route qualification from 276148350, with a 64-chunk bounded memo and only the six confirmed families eligible. Exact shapes and native round trips passed on eight signed sites. All three previously conflicting tree blocks stayed intact. Native mining and replacement on both seeds reopened exact save deltas and then removed those deltas on restoring the baseline. The distinct v4 profile keeps the v3 basin and earlier protected profiles. The high supported fixture uses only the original first upper owner within the section cap. Ordinary New World remains v2.",
-  "blocker": "The v4 release candidate has native and cache-manifest verification. Installed v4, cold stream and physical device gates remain open. Older v3 still has measured cold basin overhead. CIV needs the live placement authority, and Aetherwilds and UNI retain their documented activation gates.",
-  "remaining": "Verify installed v4 at one signed Wilds landmark and its historical saves. Continue ordinary-world regional, mobility, CIV, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone acceptance before creator publication.",
-  "next": "Run the installed offline check on seed -743 Runestone Circle with the stock Mine control and verify exact historical save bytes and 418 public cache assets. Reuse the current Sands PWA fixture for the shared package and v3/v4 switching where appropriate.",
+  "phase": "Alpha development continuity. Enchanted Wilds v4 installed Chromium offline replay.",
+  "session": "alpha-20261203-personal-wilds-01",
+  "operator": "personal",
+  "done": "Personal recovered active authority at 02dd16904. Wilds v4 installed all 418 public assets with verified SHA-256 digests. The normal Mine button removed the signed seed -743 Runestone Circle slate cell. A service-worker offline reload retained the exact one-cell edit. Historical v2 and v3 terrain and profile bytes survived reopening, and switching back preserved exact v4 bytes. At the approach the renderer admitted 25 owners and zero upper GPU owners.",
+  "blocker": "The distant cold Runestone Circle sample took 31,773 ms under Linux SwiftShader. This is a single software-rendered browser scenario. No physical iPhone timing or production release is attested. The existing default New World profile and creator publication rule remain in force.",
+  "remaining": "Measure signed v3/v4 cold streaming, finish ordinary-world regional and mobility integration, and close CIV, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone gates before creator publication.",
+  "next": "Measure two signed Wilds 25-owner windows on both v3 and v4 with fresh native terrain and canonical Pack 2 water. Compare repeatable geometry and cold work before changing the receiving generator or advancing ordinary New World admission.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-wilds-landmarks.mjs /workspace/scratch/mythwrought-echoing-wilds --mounted passed all eight original walkable sites and both exact terrain delta replays. Existing native v2/v3 saves and three conflicting native tree cells stayed intact.",
-    "node --test tests/world-ascension-runtime.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 29/29. node scripts/ci/build-stage-cache-manifest.mjs --check verified 420 staged assets at 20261203-v14 for shell 20261203-world-ascension-wilds-rc1. No installed v4 scope is credited yet."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --wilds passed. The evidence records the exact v4 source tree, harness and package digests, renderer, seed, viewport and historical save digests.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check verified all 420 staged assets. Browser verification independently matched every one of the 418 public cache entries. Harness syntax and git diff --check passed.",
+    "Rules #492, #498, #501 and #509 applied. Reused 6b2217ebc416c1636774c1939be17bc34c967228 native Wilds qualification and the prior installed Sands v2 save digest. The v4 browser run was required for the new installed package and offline Mine behavior."
   ],
   "files": [
-    "src/world-ascension/wilds-landmarks.mjs",
-    "src/world-ascension/wilds-landmark-walk.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "tests/world-ascension-runtime.test.mjs",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/wilds-v4-offline-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Use node tools/devkit/continuity.mjs status to read the latest verified remote HEAD and active Business session alpha-20261203-business-civ-plot-01. Transfer through normal release or creator-authorized exact-head recovery after verified writer cessation.",
-    "The Wilds source comes from 276148350f66b86eae277d6d6faad86af83f4c25. Preserve exact historic profile identities and all previous CIV, Sands and UNI evidence listed in docs/civilization/CONTINUATION.md."
+    "Use node tools/devkit/continuity.mjs status to verify the latest exact remote HEAD and active Personal session alpha-20261203-personal-wilds-01. The authorized recovery event is 02dd16904e83e2ad6a7c315b80f6f52d4c6f6da6.",
+    "The Wilds source comes from 276148350f66b86eae277d6d6faad86af83f4c25. Preserve historical generator identities and prior CIV, Sands and UNI evidence in docs/civilization/CONTINUATION.md."
   ]
 }
