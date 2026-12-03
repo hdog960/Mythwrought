@@ -53,7 +53,7 @@ try {
         await import('/src/civilization/placement-owner.mjs');
       const { readVillagePlacementSave, villagePlacementSaveKeys } = await import('/src/civilization/placement-save-repair.mjs');
       const { inspectVillagePlacementStage } = await import('/src/civilization/placement-stage.mjs');
-      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const { civFixtureStorage } = await import('/src/civilization/game-host-fixture.mjs');
       const { openM2World, planM2WorldChoice, saveM2World } = await import('/src/manual-biomes/m2-runtime-bridge.mjs');
       const { createManual14SavedBridge } = await import('/src/builder-assets/manual14-layer.mjs');
       const { createPack5LiveAdapter } = await import('/src/pack5-integration/live-adapter.mjs');
@@ -61,22 +61,27 @@ try {
       const { savePack2LiveWorld } = await import('/src/pack2-world.mjs');
       const { saveWorldSafe } = await import('/src/persistence.mjs');
       const { SELECTED_SEED_KEY, worldSlotKey } = await import('/src/seeds.mjs');
+      const { createLiveMobSession, mobSaveKey } = await import('/src/mobs/live-game.mjs');
+      const { createMobSourceRevision } = await import('/src/mobs/source-edit-epoch.mjs');
+      const { findSafeSpawn } = await import('/src/physics.mjs');
+      const { adoptPrivateCreatureRoster, validPrivateCivilizationState } =
+        await import('/src/age-of-integration/private-roster-adoption.mjs');
       const { openGameplayTransactions } = await import('/uni/src/age-of-integration/gameplay-transactions.mjs');
       const { before, staged } = JSON.parse(JSON.parse(record).raw);
-      const storage = mountainV8Storage(localStorage);
+      const { rawStorage, worldStorage: storage, databaseFactory } = civFixtureStorage(localStorage, indexedDB);
       const { seed, generator, site } = scope;
       const keys = villagePlacementSaveKeys(seed);
       const primary = worldSlotKey(seed);
       const witnessKey = villagePlacementWitnessKey(seed);
-      const options = { storage: localStorage, isolated: true, scope, verifyWriteAuthority: identity => identity.seed === seed && identity.isolated };
+      const options = { storage: rawStorage, isolated: true, scope, verifyWriteAuthority: identity => identity.seed === seed && identity.isolated };
       const check = (condition, label) => { if (!condition) throw Error(label); };
       const actorId = 'civ-builder';
       const uniScope = { worldId: 'world:' + seed, profileId: generator, generation: 'civ-browser-audit' };
       const request = { actorId, source: 'civ:placement', sourceRevision: '0', attemptId: site, expectedRevision: 0, evidence: reference };
       const finalState = JSON.stringify({ settlement: site });
-      const tx = () => openGameplayTransactions({ indexedDB, scope: uniScope,
+      const tx = () => openGameplayTransactions({ indexedDB: databaseFactory, scope: uniScope,
         readContext: () => ({ ...uniScope, actorId, mode: 'survival', active: true, writable: true }),
-        canInitialize: () => true, initialState: '{}', validateState: value => value === '{}' || value === finalState,
+        canInitialize: () => true, initialState: '{}', validateState: value => value === '{}' || validPrivateCivilizationState(value),
         plan: q => q.evidence === reference && inspectVillagePlacementStage(storage, record, scope).state === 'staged'
           ? { claim: site, state: finalState, outcome: reference } : null,
       });
@@ -173,6 +178,51 @@ try {
             window.liveState = 'released';
           }).catch(error => { window.liveState = error.message; });
         },
+        async adopt() {
+          const key = mobSaveKey(seed);
+          return withReconciledVillageWorld({ ...options, seed, generator,
+            readCommittedReceipt: () => { throw Error('Clean slot read a receipt'); },
+          }, async (result, saves) => {
+            check(result.state === 'empty', 'verified private startup');
+            const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
+            const { x, feet, z } = findSafeSpawn(world);
+            const point = [x, feet, z];
+            const session = createLiveMobSession({ world, seed, storage, resident: () => true,
+              biomeAt: () => 'plains', caveAt: () => ({ underground: false }), skyAt: () => ({ light: .8, dayPhase: 'day' }),
+              playerAt: () => point, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent });
+            try {
+              check(session.save(), 'prior legacy bytes');
+              const prior = storage.getItem(key);
+              const id = session.engine.spawn('glownewt', point);
+              check(typeof id === 'string', 'native actor spawn');
+              const options = { indexedDB: databaseFactory, scope: uniScope, seed, session, storage };
+              const denied = await adoptPrivateCreatureRoster({ ...options, isCurrent: () => false });
+              check(denied.state === 'write-authority' && session.status().enabled && storage.getItem(key) === prior,
+                'revoked author changed native data');
+              const adopted = await adoptPrivateCreatureRoster({ ...options, isCurrent: saves.isCurrent });
+              check(adopted.ok && adopted.revision === 2, 'canonical adoption: ' + JSON.stringify(adopted));
+              const bytes = storage.getItem(key), backup = storage.getItem(key + '.backup');
+              check(backup === prior && session.save() === false && session.engine.spawn('goblin', point) === null,
+                'retired native writer remained usable');
+              check((await adoptPrivateCreatureRoster({ ...options, isCurrent: saves.isCurrent })).state === 'already-adopted',
+                'repeat adoption accepted');
+              const reopened = await tx();
+              try {
+                const aggregate = await reopened.read();
+                const settlement = await reopened.recover(request);
+                const roster = await reopened.recover(adopted.receipt.request);
+                const payload = JSON.parse(aggregate.state);
+                check(aggregate.ok && aggregate.revision === 2 && payload.settlement === site && payload.roster === bytes,
+                  'cold aggregate differs');
+                check(settlement.ok && settlement.replayed && settlement.receipt.revision === 1 &&
+                  roster.ok && roster.replayed && roster.receipt.revision === 2, 'canonical receipts were not preserved');
+                check(JSON.parse(JSON.parse(payload.roster).payload).engine.entities[0].id === id, 'roster actor identity changed');
+                return { revision: aggregate.revision, actor: id, settlement: site, legacyPrimaryAndBackupPreserved: true,
+                  revokedAuthorityAndRepeatRefused: true, originalWriterRetired: true, exactReceiptsReopened: true };
+              } finally { reopened.close(); }
+            } finally { session.dispose(); }
+          });
+        },
       };
     }, { record: witness, scope, reference });
     return page;
@@ -197,10 +247,13 @@ try {
   await second.evaluate(() => window.releaseLiveWorld());
   await second.waitForFunction(() => window.liveState !== 'playing');
   assert.equal(await second.evaluate(() => window.liveState), 'released');
+  const canonical = await second.evaluate(() => window.civ.adopt());
+  assert.equal(canonical.revision, 2);
+  assert.equal(canonical.settlement, scope.site);
   console.log(JSON.stringify({ chromium: browser.version(), node: process.version, scope, recordSha256,
     competingTabRefused: true, parentTabClosedBeforeRecovery: true, strictIndexedDbReceiptReopened: true,
     nativeOwnersSavedUnderLiveLease: true, liveCompetingTabRefused: true, foreignAndRetiredWritesRefused: true,
-    ...result }, null, 2));
+    ...result, canonical }, null, 2));
 } finally {
   await browser?.close();
   await new Promise(closed => server.close(closed));

@@ -122,6 +122,8 @@ The original host currently creates the legacy writer at startup and through six
 
 Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/live-mob-writer-lease-browser.mjs` with Playwright available to Node. Two tabs sharing one origin used real Web Locks and localStorage. The same isolated v2 roster slot refused a simultaneous second open, and the ordinary same-seed roster, cave roster, and different seed could each open under their own locks. After the final save, the first session could no longer save or spawn, the other tab reloaded the exact roster and backup, and closing it released the lock for recovery. The scoped candidate uses the existing writer and leaves the installed app entry points on their original session. Historical running tabs that bypass the lock still require a verified handoff. [Cross-tab writer evidence](../developer-checkpoints/evidence/2026-12-03/uni-mob-writer-lease-browser.json)
 
+The focused `tests/civ-placement-startup-browser.mjs` fixture also exercises original creature adoption under the same private world lease. The exact pinned UNI retirement and canonical roster owners flush and dispose the original MOB writer. Strict IndexedDB appends adoption at revision 2 to the existing Civilization aggregate. Reopening returns the exact settlement receipt at revision 1 and the new actor with its native identity. The original roster and previous-good backup remain intact, and a retired or repeated write is refused. The current visible game still needs a guarded canonical roster projection on load. [Private roster adoption evidence](../developer-checkpoints/evidence/2026-12-03/uni-private-roster-adoption.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh
