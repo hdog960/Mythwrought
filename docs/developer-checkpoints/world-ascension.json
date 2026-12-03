@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "33b0e15eab20e3be164061b585273f3bc4d55137",
+  "head": "ca1da690363998fa2bc981b2d230871436237784",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. World Ascension Shattered Peaks mount measured. CIV0 complete, CIV1–CIV3 underway.",
+  "phase": "Alpha development continuity. Shattered Peaks immutable-source optimization proven on a pinned local experiment. CIV0 complete, CIV1–CIV3 underway.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Compared Shattered Peaks sources 06abd8c1be06a25068e44b899f959d2582fdfeb1 and 9521b38876e4e1bdd8c103d60ee80408fb832457 on seed 180. The old and new ground and summit mesh pairs matched byte-for-byte. Three fresh worlds per sample yielded ground medians 901/917 ms and summit 682/673 ms before/after tile reuse. Both view anchors retained 25 owners including eight occupied upper owners. The same schema-1 save and World Ascension v1 profile produced air at [-528,127,0] on receiving head 87b01506d76796f8e8124540d377fe9cfa733a8e and material 505 on both Peaks forks. CIV preflight and distinct cross-owner partial-save recovery cases are published at 53e6ae6462221d4d0faec2b5d054fc9ecf04f684 and 87b01506d76796f8e8124540d377fe9cfa733a8e. CIV remains 4%, 1/18 phases and 0/16 gates.",
-  "blocker": "The pinned Peaks mount changes terrain under the receiving World Ascension v1 profile ID, and tile reuse did not resolve cold mesh cost. Peaks remains a separate evidence source. Physical iPhone and creator approval gate Veilreach and release. CIV cross-owner interruption classification and Aetherwilds material, gateway and canonical writer authority remain open.",
-  "remaining": "Profile and reduce Peaks cold mesh cost, qualify a fresh immutable generator ID, preserve original v1 saves, and qualify distant views and target-device performance. Complete World Ascension regional mounts, UNI and Aetherwilds authorities, Veilreach gates and CIV1–CIV17. All 3,030 catalog versions await production settlement admission. CIV canonical placement requires recovery and owner receipts before GI2 settlement indexing.",
-  "next": "Profile the pinned Peaks cold ground and summit builds to isolate the expensive terrain synthesis path, then test one bounded optimization against the exact mesh hashes and occupancy receipt. Plan a separately versioned Peaks successor for ordinary New World after performance qualification. In parallel with regional work, continue the CIV recovery proof at the existing owner boundaries and read the pinned UNI/Aetherwilds natural gateway contracts.",
+  "done": "Scoped V8 CPU samples identified repeated immutable terrain reads in the cold Peaks mesh. A 24-tile memo for original Y-3..19 cells at pinned 9521b38876e4e1bdd8c103d60ee80408fb832457 reduced seed-180 Linux x64 medians from 875 to 456 ms for ground and 675 to 326 ms for summit. Ground and summit meshes remained byte-identical, with the same native crest and 25/8 streaming occupancy. The canonical branch preserves a patch that reconstructs exact experiment tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0. The prior v1 generator collision and remaining timing gates still apply. CIV evidence remains published, with 4%, 1/18 phases, 0/16 gates and zero admissions.",
+  "blocker": "The measured Peaks prototype still uses the receiving v1 ID and remains isolated. The faster cold mesh still takes hundreds of milliseconds on the measured Linux host. Target-device qualification and creator release decision remain open. CIV still needs a guarded physical placement recovery classifier before GI2 can record a canonical settlement.",
+  "remaining": "Integrate an explicitly versioned Peaks successor using the receiving terrain and save owners, and qualify historical saves, cold and distant streaming, installed offline behavior and physical iPhone performance. Continue CIV production catalog and cross-owner recovery, remaining World Ascension regions, UNI and Aetherwilds canonical authorities, and Veilreach after Floating Fix acceptance. All original approval gates apply.",
+  "next": "Bring the pinned, optimized Peaks mount onto the receiving terrain behind a distinct fresh generator identity. Keep the historical v1 baseline stable on reopen. Start with exact native terrain, profile, renderer-budget and schema-1 save checks before changing the regular New World selection. Continue bounded CIV owner-byte recovery classification and UNI/Aetherwilds gateway qualification as independent slices.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node v24.22.3 linux x64: node tools/world-ascension/audit-peaks-cold-mesh.mjs <clean-before-worktree> <clean-after-worktree> ran three fresh-world measurements per section and revision. Ground 64,152 bytes and summit 27,216 bytes matched their original SHA-256 hashes across all samples. Summit GPU budget, native collision and raycast, streaming occupancy and same-save source divergence asserted.",
-    "Two measured display labels were clarified after capture. All source IDs, raw durations, hashes and occupancy evidence are original. node --check and git diff --check passed. Standing rules #492, #498, #501 and #509 reviewed. This diagnostic changed no runtime package or browser dependency."
+    "Node v24.22.3 linux x64: node tools/world-ascension/audit-peaks-cold-mesh.mjs --memo <tile-reuse-worktree> <experiment-worktree> ran three alternating comparisons per mesh and reproduced all mesh hashes, crest collision/raycast and 25/8 occupancy. Exact results in shattered-peaks-baseline-memo.json.",
+    "In experiment tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0, node --test --test-name-pattern 'Shattered Peaks' tests/world-ascension-runtime.test.mjs passed the targeted native terrain, streaming and schema-1 edit replay. A focused assertion checked signed tiles, AIR encoding, 24-tile eviction and below-envelope fallback.",
+    "Verified patch application via a separate Git index seeded from 9521b38876e4e1bdd8c103d60ee80408fb832457. The resulting tree exactly matched 2389b9c345360ec01c754bff1e8cbdafd82c9db0. This canonical slice adds only diagnostic and recovery artifacts. Standing rules #492, #498, #501 and #509 apply."
   ],
   "files": [
-    "tools/world-ascension/audit-peaks-cold-mesh.mjs",
+    "dev-recovery/shattered-peaks/bounded-baseline-memo.patch",
+    "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-baseline-memo.json",
     "docs/developer-checkpoints/evidence/2026-12-03/shattered-peaks-cold-mesh.json",
-    "docs/civilization/CONTINUATION.md",
-    "docs/civilization/VILLAGE_PLOT_SAVE_FAILURE_EVIDENCE.json"
+    "tools/world-ascension/audit-peaks-cold-mesh.mjs",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Begin with node tools/devkit/continuity.mjs status and verify remote head plus the active owner. Release to personal before a planned handoff. For usage interruption, obtain creator-confirmed writer cessation and the exact-head recovery authorization as documented.",
-    "Use clean detached Peaks before and after worktrees at the two exact refs in the report. Compare stable geometry and occupancy independently of environment-specific wall clock timing.",
-    "Keep the recorded v1 source behavior for already created worlds. Do not copy the fork's generator binding or application shell over the receiving source. Use the existing ordinary New World path for a future qualified generator."
+    "Run node tools/devkit/continuity.mjs status before writes. Business session alpha-20261203-business-civ-plot-01 owns this checkpoint. To transfer to Personal, release normally or use the documented exact-head creator recovery if Business usage made the session unavailable.",
+    "Recover both pinned Peaks inputs in separate clean detached worktrees. Apply bounded-baseline-memo.patch to 9521b38876e4e1bdd8c103d60ee80408fb832457 and commit. Verify the exact tree 2389b9c345360ec01c754bff1e8cbdafd82c9db0 before using --memo. Full commands are in docs/civilization/CONTINUATION.md.",
+    "Retain receiving v1 save behavior. The earlier cold-mesh report records that unedited schema-1 save bytes and the same v1 profile produced a different crest under the research fork."
   ]
 }
