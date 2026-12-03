@@ -183,7 +183,7 @@ const stonebridle = {
   ],
 };
 
-function buildService(plan) {
+export function buildService(plan) {
   const { kind, biome, size, index, title, footprint: [width, height, depth] } = plan;
   const source = sourcePlan(kind, biome, size, index, title, width, height, depth);
   const columns = new Map();
