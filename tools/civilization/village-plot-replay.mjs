@@ -223,7 +223,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function auditVillageCohortStage({ world, plots, site }) {
+export async function auditVillageCohortStage({ world, plots, site, reviewReceipt }) {
   const prepared = await stageVillagePlots(world, plots);
   const seed = world.seed;
   reopenVillage(world, prepared);
@@ -231,6 +231,7 @@ export async function auditVillageCohortStage({ world, plots, site }) {
   const scope = { site, seed, generator: world.base.generationProfile.generator };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots.map(plot => plot.plan),
     before: prepared.before, staged: expected });
+  if (reviewReceipt) return reviewReceipt({ storage: prepared.storage, scope, record });
   const directory = await mkdtemp(join(tmpdir(), 'mythwrought-village-stage-'));
   let reopened;
   try {
