@@ -16,6 +16,7 @@ const fixture = '/prepare-test-profiles';
 const crest = [-528, 127, 0];
 const approach = [-560, 12, 0];
 const historicSeed = 2026, peaksSeed = 180;
+const viewport = { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -40,52 +41,82 @@ let browser, page;
 let phase = 'profile preparation';
 const errors = [];
 
+function useFreshSeed(seed) {
+  const random = crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues = values => {
+    if (values instanceof Int32Array && values.length === 1) {
+      values[0] = seed;
+      return values;
+    }
+    return random(values);
+  };
+}
+
+function settle(page, seed, generator) {
+  return page.waitForFunction(({ seed, generator }) => {
+    const profile = window.__mythwroughtTest?.fourBiomeProfile();
+    return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
+      Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18;
+  }, { seed, generator }, { timeout: 120000 });
+}
+
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
-  const context = await browser.newContext({ viewport: { width: 956, height: 440 }, isMobile: true, hasTouch: true });
+  phase = 'first-run fresh World Ascension creation';
+  const appUrl = url + scope + '?production-ui=1';
+  const firstRun = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await firstRun.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(useFreshSeed, peaksSeed);
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await settle(page, peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  await firstRun.close();
+
+  phase = 'historical profile preparation';
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   page.on('dialog', dialog => dialog.accept());
+  await page.addInitScript(useFreshSeed, peaksSeed);
   await page.goto(url + fixture);
-  await page.evaluate(async ({ scope, historicSeed, peaksSeed, historicGenerator, peaksGenerator }) => {
+  await page.evaluate(async ({ scope, historicSeed, historicGenerator }) => {
     const { createMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
     const { SELECTED_SEED_KEY } = await import(scope + 'src/seeds.mjs');
     const storage = mountainV8Storage(localStorage);
-    const profiles = [[historicSeed, historicGenerator], [peaksSeed, peaksGenerator]];
-    for (const [seed, generator] of profiles) {
-      const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
-      if (seed === historicSeed && !world.set(450, 256, 450, 3)) throw Error('Could not record historical edit');
-      const result = saveM2World(storage, world);
-      if (!result.ok) throw Error(result.reason);
-    }
-    storage.setItem(SELECTED_SEED_KEY, String(peaksSeed));
+    const { world } = await createMountainV8IsolatedWorld(String(historicSeed), {
+      confirmed: true, generator: historicGenerator,
+    });
+    if (!world.set(450, 256, 450, 3)) throw Error('Could not record historical edit');
+    const result = saveM2World(storage, world);
+    if (!result.ok) throw Error(result.reason);
+    storage.setItem(SELECTED_SEED_KEY, String(historicSeed));
     setMountainV8Active(localStorage, true);
-  }, { scope, historicSeed, peaksSeed, historicGenerator: WORLD_ASCENSION_GENERATOR,
-    peaksGenerator: WORLD_ASCENSION_PEAKS_GENERATOR });
+  }, { scope, historicSeed, historicGenerator: WORLD_ASCENSION_GENERATOR });
 
   const keys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed),
     V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
   const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), keys(seed));
   const originalV1 = await save(historicSeed);
   assert.ok(originalV1.every(Boolean));
-  const settle = (seed, generator) => page.waitForFunction(({ seed, generator }) => {
-    const profile = window.__mythwroughtTest?.fourBiomeProfile();
-    return profile?.seed === seed && profile.generator === generator && document.querySelector('#notice')?.hidden &&
-      Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18;
-  }, { seed, generator }, { timeout: 120000 });
   const reload = async (seed, generator) => {
     const response = await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(response.fromServiceWorker());
-    await settle(seed, generator);
+    await settle(page, seed, generator);
   };
   const cell = position => page.evaluate(position => window.__mythwroughtTest.block(...position), position);
 
-  phase = 'WebGL startup and shell installation';
-  await page.goto(url + scope + '?production-ui=1', { waitUntil: 'domcontentloaded' });
-  await settle(peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  phase = 'ordinary New World and shell installation';
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await settle(page, historicSeed, WORLD_ASCENSION_GENERATOR);
+  assert.equal(await page.locator('#createFourBiomeWorld').count(), 0);
+  assert.equal(await page.locator('#newWorld').count(), 1);
+  await page.locator('#menu').click();
+  await page.locator('#newWorld').click();
+  await settle(page, peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  assert.deepEqual(await save(historicSeed), originalV1);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile('nonblock-stage-assets.json', 'utf8'));
   const assets = Object.entries(manifest.assets).filter(([name]) =>
@@ -161,7 +192,8 @@ try {
   assert.deepEqual(await save(historicSeed), originalV1);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-    historicSeed, peaksSeed, approach, approachView, crest, crestView,
+    historicSeed, peaksSeed, firstRunCreatedV2: true, normalNewWorldCreatedV2: true,
+    approach, approachView, crest, crestView,
     offlineMiningReplay: true, historicalV1BytesPreserved: true }, null, 2));
 } catch (error) {
   const state = await page?.evaluate(() => {

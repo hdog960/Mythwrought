@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
-import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR} from '../src/environment-ground.mjs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 
@@ -191,7 +191,7 @@ try{
     return profile?.generator===generator&&profile.seed===seed&&
       document.querySelector('meta[data-mw-release]')?.getAttribute('data-mw-release')===release&&
       document.querySelector('#notice')?.hidden;
-  },{generator:WORLD_ASCENSION_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
+  },{generator:WORLD_ASCENSION_PEAKS_GENERATOR,seed:180,release:GAME_RELEASE},{timeout:120000});
   await settle();
   assert.equal((await state()).seed,180);
   // The native renderer culls the sky behind the stock spawn camera.
@@ -207,7 +207,7 @@ try{
   assert.deepEqual(await oldSave(),saved);
   await context.setOffline(true);
   await reload();
-  assert.equal((await state()).generator,WORLD_ASCENSION_GENERATOR);
+  assert.equal((await state()).generator,WORLD_ASCENSION_PEAKS_GENERATOR);
   assert.equal((await state()).seed,180);
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   await page.waitForFunction(()=>{
