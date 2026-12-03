@@ -12,7 +12,7 @@ const reports = [
   { file: 'housing-hospitality-originals-native', contract: createHearthFixtureContract, take: row => row.naturalTerrain },
   { file: 'natural-desert-originals', contract: createHearthFixtureContract },
   { file: 'regional-service-furnishing-repairs-native', contract: createHearthFixtureContract, take: row => row.grading === null },
-  { file: 'trade-native-natural-sites', contract: createTradeFixtureContract },
+  { file: 'trade-native-timber', contract: createTradeFixtureContract },
   { file: 'temple-native-timber', contract: createTradeFixtureContract },
 ];
 const seen = new Set();

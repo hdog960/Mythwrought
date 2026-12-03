@@ -36,6 +36,30 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def verify_physical_repair(record, key, canonical_id):
+    source = record["sourcePath"]
+    if (record["slot"] != key or record["canonicalId"] != canonical_id
+            or not source.startswith("src/building-pool/unified/")):
+        raise ValueError(f"Physical repair identity differs at {key}")
+    body = (ROOT / source).read_bytes()
+    blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
+    native = read(DOCS / "unified" / record["nativeEvidence"])
+    visual = read(DOCS / "unified" / record["visualEvidence"])
+    previous_version = None
+    if "nativeSuccessor" in native:
+        replay = native["nativeSuccessor"]
+    else:
+        reports = [report for report in native["rows"] if report["canonicalId"] == canonical_id]
+        if len(reports) != 1 or reports[0]["version"] != record["version"]:
+            raise ValueError(f"Physical repair native identity differs at {key}")
+        replay = reports[0]["replay"]
+        previous_version = reports[0].get("predecessorVersion")
+    if (blob != record["sourceBlob"] or replay["version"] != record["version"]
+            or visual["sourceBlob"] != blob or visual["version"] != record["version"]):
+        raise ValueError(f"Physical repair evidence differs at {key}")
+    return previous_version
+
+
 def key_for(row):
     if "logicalKey" in row:
         return row["logicalKey"]
@@ -494,27 +518,21 @@ def make_ledger():
             key = record["slot"]
             row = output[key]
             prior = record["predecessor"]
-            source = record["sourcePath"]
             if (key in repaired_slots or row[1] != record["canonicalId"] or not row[5]
                     or row[3] not in ("source-reported", "provisional")
-                    or row[5][:2] != [prior["sourcePath"], prior["sourceBlob"]]
-                    or not source.startswith("src/building-pool/unified/")):
+                    or row[5][:2] != [prior["sourcePath"], prior["sourceBlob"]]):
                 raise ValueError(f"Physical repair conflicts with the inherited source at {key}")
             repaired_slots.add(key)
-            body = (ROOT / source).read_bytes()
-            blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
-            native = read(DOCS / "unified" / record["nativeEvidence"])
-            visual = read(DOCS / "unified" / record["visualEvidence"])
-            if "nativeSuccessor" in native:
-                replay = native["nativeSuccessor"]
-            else:
-                reports = [report for report in native["rows"] if report["canonicalId"] == row[1]]
-                if len(reports) != 1 or reports[0]["version"] != record["version"]:
-                    raise ValueError(f"Physical repair native identity differs at {key}")
-                replay = reports[0]["replay"]
-            if (blob != record["sourceBlob"] or replay["version"] != record["version"]
-                    or visual["sourceBlob"] != blob or visual["version"] != record["version"]):
-                raise ValueError(f"Physical repair evidence differs at {key}")
+            previous_version = None
+            seen_versions = {prior["version"]}
+            for repair in [*record.get("priorRepairs", []), record]:
+                if repair["predecessor"] != prior or repair["version"] in seen_versions:
+                    raise ValueError(f"Physical repair history conflicts at {key}")
+                native_previous = verify_physical_repair(repair, key, row[1])
+                if previous_version and native_previous != previous_version:
+                    raise ValueError(f"Physical repair evidence breaks the lineage at {key}")
+                seen_versions.add(repair["version"])
+                previous_version = repair["version"]
     return {
         "schema": "mythwrought.unified-building-ownership.v1",
         "owner": "Business Codex",

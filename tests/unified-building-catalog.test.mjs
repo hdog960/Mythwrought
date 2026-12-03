@@ -300,6 +300,10 @@ for (const [name, expectedCells, expectedRooms, expectedStairs] of [
     assert.equal(record.predecessor.version, original.version);
     const archived = await loadInheritedBuilding(original);
     assert.equal(sha256(JSON.stringify(archived)), original.version);
+    const [firstRepair] = record.priorRepairs;
+    const former = await loadInheritedBuilding(firstRepair);
+    assert.equal(sha256(JSON.stringify(former)), firstRepair.version);
+    assert.deepEqual(blueprint.voxels, former.voxels);
     const coordinates = row => row.voxels.map(cell => [cell.x, cell.y, cell.z, cell.kind]);
     assert.deepEqual(coordinates(blueprint), coordinates(archived));
     const [physical, historical, native, visual] = await Promise.all([
@@ -314,8 +318,11 @@ for (const [name, expectedCells, expectedRooms, expectedStairs] of [
     assert.equal(originality.version, original.version);
     const replay = native.rows.find(row => row.canonicalId === canonicalId);
     assert.equal(replay.version, version);
-    assert.deepEqual(replay.replay.rotations.map(row => row.turns), [0, 1, 2, 3]);
-    assert.ok(replay.replay.rotations.every(row => row.openPositionChecks === record.navigation));
+    assert.equal(replay.predecessorVersion, firstRepair.version);
+    assert.equal(replay.replay.navigation.reachedPositions, record.navigation);
+    assert.deepEqual(replay.rotations.map(row => row.turns), [0, 1, 2, 3]);
+    assert.ok(replay.rotations.every(row => row.openPositionChecks === record.navigation &&
+      row.rendering.maximumUpperBytes <= native.upperSectionBudgetBytes));
     assert.equal(originality.comparisonCount, 335);
     assert.deepEqual(originality.violations, []);
     assert.equal(visual.version, version);
