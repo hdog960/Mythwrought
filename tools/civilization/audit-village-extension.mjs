@@ -9,8 +9,9 @@ import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../sr
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
-const source = process.argv[2];
-assert.ok(source, 'Pass the exact detached Builder checkout');
+const [source, mode, servicePath, ...extra] = process.argv.slice(2);
+assert.ok(source && !extra.length && (mode === '--replay' ? servicePath : !mode && !servicePath),
+  'Pass the exact detached Builder checkout and optional --replay REDWASH_FIXTURE');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -38,7 +39,7 @@ async function inspect(id, version) {
   assert.equal(await catalog.loadBlueprint(id, { settlement: 'village', version }), null);
   const bytes = await readFile(resolve(source, 'docs/building-pool/unified', fixture.testedSite.evidence));
   assert.equal(sha256(bytes), fixture.testedSite.evidenceSha256);
-  return { contract: createPlacementContract(fixture.placement), testedSite: fixture.testedSite };
+  return { blueprint, contract: createPlacementContract(fixture.placement), testedSite: fixture.testedSite };
 }
 
 const { contract: redwashContract } = await inspect(redwash.canonicalId, redwash.sourceVersion);
@@ -63,9 +64,9 @@ const pins = [
   ['r1:house:desert:small:012', '215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33', false],
   ['r1:house:desert:small:011', 'b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84', false],
 ];
-const placements = [];
+const placements = [], additions = [];
 for (const [id, version, tradeApproach] of pins) {
-  const { contract, testedSite } = await inspect(id, version);
+  const { blueprint, contract, testedSite } = await inspect(id, version);
   let links;
   function connect({ plan, approaches }) {
     const localApproaches = new Set(approaches.flat().map(([x, , z]) => columnKey(x, z)));
@@ -96,6 +97,11 @@ for (const [id, version, tradeApproach] of pins) {
     { isReserved: reserved, tradeApproach });
   assert.ok(checked.ok);
   const { plan, approaches, approachFill = [] } = result.candidate;
+  if (mode) {
+    const oldBounds = [...footprints], oldPaths = new Set(path.keys());
+    const priorReserved = (x, z) => oldPaths.has(columnKey(x, z)) || oldBounds.some(bounds => contains(bounds, x, z));
+    additions.push({ blueprint, contract, candidate: result.candidate, reserved: priorReserved, tradeApproach, links });
+  }
   footprints.push(plan.bounds);
   remember([...approaches, ...links.map(link => link.route)]);
   placements.push({ id, version, inheritedSnapshot: testedSite.snapshotSha256, attempts: result.attempts, refusals: result.refusals,
@@ -105,5 +111,16 @@ for (const [id, version, tradeApproach] of pins) {
 assert.equal(JSON.stringify(world.save()), snapshot);
 assert.equal(placements.filter(row => row.plan).length, 3, JSON.stringify(placements.filter(row => !row.plan)));
 assert.deepEqual(placements.map(row => row.plan.origin), [[-2726, 8, -1923], [-2588, 13, -1890], [-2634, 11, -2044]]);
+let replay;
+if (mode) {
+  const [serviceFixture, { replayVillageExtension }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }] =
+    await Promise.all([
+      json(servicePath), import('./village-plot-replay.mjs'),
+      import(pathToFileURL(resolve(source, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
+      import(pathToFileURL(resolve(source, 'tools/building-pool/trace-trade-navigation.mjs'))),
+    ]);
+  replay = replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
+    buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation });
+}
 console.log(JSON.stringify({ sourceHead, seed, generator, site: site.id, centers, placements,
-  connectedBuildings: buildings.length + 1 + placements.length, productionAdmitted: false }, null, 2));
+  connectedBuildings: buildings.length + 1 + placements.length, productionAdmitted: false, ...(replay ? { replay } : {}) }, null, 2));

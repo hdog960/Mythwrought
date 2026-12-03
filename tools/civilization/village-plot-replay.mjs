@@ -134,6 +134,15 @@ function memoryStorage() {
   };
 }
 
+function storageForVillageImage(seed, image) {
+  const storage = memoryStorage();
+  storage.setItem(SELECTED_SEED_KEY, String(seed));
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) keys.forEach((key, index) => {
+    if (image[owner][index] !== null) storage.setItem(key, image[owner][index]);
+  });
+  return storage;
+}
+
 async function stageVillagePlots(world, plots) {
   const { seed, generationProfile: { generator } } = world.base;
   const raw = memoryStorage();
@@ -295,11 +304,7 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
   const witness = fixture.getItem(villagePlacementWitnessKey(seed));
   assert.equal(createHash('sha256').update(witness).digest('hex'), '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
   const { staged: original } = JSON.parse(JSON.parse(witness).raw);
-  const storage = memoryStorage();
-  storage.setItem(SELECTED_SEED_KEY, String(seed));
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) keys.forEach((key, index) => {
-    if (original[owner][index] !== null) storage.setItem(key, original[owner][index]);
-  });
+  const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage);
   const road = prepareVillageRoad(staged, { site, route: connection.route, reserved: houseReserved });
@@ -308,8 +313,7 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
   assert.ok(paveVillageRoad(staged, road.cells));
   assert.equal(saveM2World(storage, staged).ok, true);
   const before = captureStage ? readVillagePlacementSave(storage, seed) : null;
-  const prior = { base: staged.save().edits, pack2: staged.pack2Snapshot().cells,
-    manual14: layers.manual14.snapshot().entries, pack5: layers.pack5.snapshot().entries };
+  const prior = constructionRows(staged, layers);
 
   const preflight = prepareHearthVillagePlacement(() => staged, site, contract, planBuildingPlacement, candidate,
     { isReserved: reserved, tradeApproach: true });
@@ -318,15 +322,37 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
   const orient = tradePlacementTransform(blueprint, plan);
   const { doors, doorCells } = placeVillageTrade(staged, layers, blueprint, candidate, orient);
   const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers });
-  const after = { base: loaded.save().edits, pack2: loaded.pack2Snapshot().cells,
-    manual14: reloaded.manual14.snapshot().entries, pack5: reloaded.pack5.snapshot().entries };
+  assertConstructionRetained(prior, constructionRows(loaded, reloaded));
+  const { navigation, exterior } = verifyTradeTravel(loaded, { blueprint, plan, approaches, orient, doors, doorCells }, traceTradeNavigation, 355);
+  assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
+  const linked = serviceLink.map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = traverseRetainedDescent(loaded, linked), reverse = traverseRetainedDescent(loaded, linked.toReversed());
+  assert.ok(forward.ok && reverse.ok);
+
+  const { upperSections, maximumUpperBytes } = upperConstruction(loaded, blueprint.voxels.map(({ x, y, z }) => orient([x, y, z])));
+  if (captureStage) captureStage({ blueprint, candidate, record: encodeVillagePlacementStage({
+    site: site.id, seed, generator: staged.base.generationProfile.generator, plans: [...priorPlans, plan],
+    before, staged: readVillagePlacementSave(storage, seed), service: blueprint.id,
+  }) });
+  return { ...replaySnapshot(loaded, reloaded, staged), navigation, exterior, verifiedDoorPairs: doors.length,
+    link: { forward, reverse }, upperSections, maximumUpperBytes, priorConstructionRetained: true };
+}
+
+function constructionRows(world, { manual14, pack5 }) {
+  return { base: world.save().edits, pack2: world.pack2Snapshot().cells,
+    manual14: manual14.snapshot().entries, pack5: pack5.snapshot().entries };
+}
+
+function assertConstructionRetained(prior, after) {
   for (const [owner, rows] of Object.entries(prior)) {
     const current = new Set(after[owner].map(row => JSON.stringify(row)));
     assert.ok(rows.every(row => current.has(JSON.stringify(row))), owner + ' prior construction changed');
   }
+}
 
+function verifyTradeTravel(loaded, { blueprint, plan, approaches, orient, doors, doorCells }, traceTradeNavigation, expected) {
   const navigation = traceTradeNavigation(blueprint, point => !collides(loaded, ...orient(point, 0)));
-  assert.equal(navigation.reachedPositions, 355);
+  assert.equal(navigation.reachedPositions, expected);
   const exterior = doors.map(({ x, y, z }, i) => walkExterior(loaded, approaches[i], plan.entrances[i].at,
     orient([x + .6, y, z + .5], 0)[2]));
   assert.equal(exterior.length, 2);
@@ -334,33 +360,67 @@ export function replayVillageService({ blueprint, contract, candidate, site, con
     for (const at of doorCells) assert.ok(loaded.updatePack2State(...at, { ...loaded.getPack2State(...at), open }));
     for (const { x, y, z } of doors) assert.equal(collides(loaded, ...orient([x + .6, y, z + .5], 0)), !open);
   }
-  assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
-  const linked = serviceLink.map(([x, feet, z]) => ({ x, feet, z }));
-  const forward = traverseRetainedDescent(loaded, linked), reverse = traverseRetainedDescent(loaded, linked.toReversed());
-  assert.ok(forward.ok && reverse.ok);
+  return { navigation, exterior, verifiedDoorPairs: doors.length };
+}
 
+function upperConstruction(loaded, cells) {
   const sections = new Map();
-  for (const { x, y, z } of blueprint.voxels) {
-    const [wx, wy, wz] = orient([x, y, z]), section = [chunkCoord(wx), chunkCoord(wz), runtimeSectionForY(wy)];
-    sections.set(runtimeMeshKey(...section), section);
+  for (const [x, y, z] of cells) {
+    const section = [chunkCoord(x), chunkCoord(z), runtimeSectionForY(y)];
+    if (section[2] > 0) sections.set(runtimeMeshKey(...section), section);
   }
-  let maximumUpperBytes = 0, upperSections = 0;
+  let maximumUpperBytes = 0;
   for (const [key, section] of sections) {
-    if (section[2] <= 0) continue;
     const terrain = meshChunk(loaded, ...section), water = pack2WaterSectionVertices(loaded, ...section);
     const fixtures = meshManual14Chunk(loaded.manual14Layer, ...section);
     const total = terrain.byteLength + water.byteLength + fixtures.opaque.byteLength + fixtures.transparent.byteLength +
       loaded.pack5Layer.upperMesh(key).byteLength;
-    assert.ok(total <= UPPER_SECTION_BYTES, 'Original upper section limit');
-    upperSections++;
+    assert.ok(total <= UPPER_SECTION_BYTES, 'Original upper section limit at ' + key);
     maximumUpperBytes = Math.max(maximumUpperBytes, total);
   }
-  if (captureStage) captureStage({ blueprint, candidate, record: encodeVillagePlacementStage({
-    site: site.id, seed, generator: staged.base.generationProfile.generator, plans: [...priorPlans, plan],
-    before, staged: readVillagePlacementSave(storage, seed), service: blueprint.id,
-  }) });
-  return { ...replaySnapshot(loaded, reloaded, staged), navigation, exterior, verifiedDoorPairs: doors.length,
-    link: { forward, reverse }, upperSections, maximumUpperBytes, priorConstructionRetained: true };
+  return { upperSections: sections.size, maximumUpperBytes };
+}
+
+export function replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
+  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation }) {
+  assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
+    'f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706');
+  const { staged: original } = JSON.parse(JSON.parse(serviceFixture.record).raw);
+  const storage = storageForVillageImage(seed, original);
+  const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
+  const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
+  const placed = additions.map(({ blueprint, contract, candidate, reserved, tradeApproach, links }) => {
+    const preflight = prepareHearthVillagePlacement(() => staged, site, contract, planBuildingPlacement, candidate,
+      { isReserved: reserved, tradeApproach });
+    assert.ok(preflight.ok, preflight.reason);
+    const { plan, approaches } = candidate;
+    if (tradeApproach) {
+      const orient = tradePlacementTransform(blueprint, plan);
+      const doors = placeVillageTrade(staged, layers, blueprint, candidate, orient);
+      const cells = blueprint.voxels.map(({ x, y, z }) => orient([x, y, z]));
+      return { blueprint, plan, approaches, orient, links, cells, ...doors };
+    }
+    const overlay = buildHearthsDoorSuccessor(blueprint), { at, playerAt } = housePositions(overlay, plan);
+    placeHouse(staged, layers, overlay, plan, at);
+    const cells = overlay.staticPlacements.map(placement => at(placement.at));
+    return { plan, overlay, approach: approaches[0], at, playerAt, links, cells };
+  });
+  const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers });
+  assertConstructionRetained(prior, constructionRows(loaded, reloaded));
+  const buildings = placed.map(placement => {
+    const travel = placement.overlay ? walkHouse(loaded, placement, hearthsDoorCrossing) :
+      verifyTradeTravel(loaded, placement, traceTradeNavigation, 542);
+    const links = placement.links.map(({ route }) => {
+      const points = route.map(([x, feet, z]) => ({ x, feet, z }));
+      const forward = traverseRetainedDescent(loaded, points), reverse = traverseRetainedDescent(loaded, points.toReversed());
+      assert.ok(forward.ok && reverse.ok, placement.plan.canonicalId + ' connection');
+      return { forward, reverse };
+    });
+    return { id: placement.plan.canonicalId, ...travel, links };
+  });
+  assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
+  return { ...replaySnapshot(loaded, reloaded, staged), buildings,
+    ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true };
 }
 
 export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort, finalize, startup }) {
