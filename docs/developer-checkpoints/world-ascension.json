@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2815c1b5ce90c19e2d8a0894d595ad4319d7dc04",
+  "head": "d206df17d961aa8fa7be94840b5390842dbd979d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Closed Civilization game verifies safe saved-world selection across two save-slot leases.",
+  "phase": "Alpha development continuity. Four original Frostbound landmarks reconciled with v2 and v4 terrain.",
   "session": "alpha-20261203-business-civ-host-02",
   "operator": "business",
-  "done": "The private game route preflights an existing destination under its lease while the source remains owned. A busy destination leaves the source active. Available selections save the source before navigating to the exact destination URL. Destination startup reacquires and revalidates that lease. Chromium verified independent simultaneous seed ownership, refused a busy destination, saved after switching to seed 2026, and reopened the released source with exact native owner bytes. Ordinary and previously used Mountain namespaces remained isolated and the persistent private default stayed on seed 180.",
-  "blocker": "This is a closed fixture for previously provisioned saves and provisional assets. A destination can become busy between preflight and the new document, where startup refuses safely. Normal New World, imports, production catalog and broader CIV/UNI activation remain open, along with regional and physical device acceptance.",
-  "remaining": "Advance the compiled Alpha roadmap across World Ascension, UNI and CIV. Qualify the normal path only with authenticated shared runtime ownership, actual catalog admissions, remaining regional scope, physical iPhone and creator release approval.",
-  "next": "Reconcile the original Frostbound signed landmark outcomes against current v2 and v4 terrain. Choose a source-compatible candidate slice while preserving cave, older snow, water, terrain and shared GPU limits. Keep separate incomplete CIV and UNI work in their measured scope.",
+  "done": "The original four-family Frostbound tile planner at 9546093f7 reproduced Frozen Worldwyrm, Crown of Winter, Glacier Bridge and Whispering Stones at exact pinned origins, scan counts, geometry and native walks. Both v2 and v4 matched and retained their saves. The receiving controller walked 21, 12, 15 and 11 positions in each direction. Exact upper section allocations were at most 7,344 bytes in the narrow witness and windows used 25 total and at most two occupied upper owners. Each receiving addition occupied original air outside authored cave cuts. Single cold v4 scan measurements ranged from 53 to 99 ms.",
+  "blocker": "The Frostbound witness is detached from normal play. Production cold streaming requires its own scoped evidence and the larger original landmark roster and device gates are open. The closed CIV game route remains separate from normal world admission and UNI canonical runtime.",
+  "remaining": "Integrate the original first four Frostbound forms into an immutable candidate with bounded tile outcomes, protecting existing snow, Ice/water, caves and other regional profiles. Complete the independent inherited roadmap and preserve the creator release decision.",
+  "next": "Mount the source-qualified four-family Frostbound catalog under a fresh generator identity, keeping the originally pinned tile schedule, Y ceiling and upper residency. Verify exact native signed sites and older v4 saves, then run only the affected cold check and decide whether a targeted browser scenario is warranted.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=<existing durable fixture> tests/civ-closed-game-browser.mjs passed in Chromium 156 for shell 20261203-civ-host-rc2. One focused fixture reused previous interruption input and covered actual GO navigation, busy destination, Save, older namespace and exact source release/reopen.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16. Stage manifest check verified 426 source assets at 20261203-v16. Syntax and git diff --check passed."
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs /workspace/scratch/mythwrought-frostbound passed. Receiving schedules used 17 and 64 probe slices. Exact original results and whole plans matched. Native movement, upper meshes, approach selection and preserved save bytes verified.",
+    "git diff --check passed. No installed assets or runtime terrain were modified. The cold measurements are single Linux Node survey samples."
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "src/main.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/VILLAGE_GAME_TRANSFER_EVIDENCE.json",
+    "tools/world-ascension/audit-frostbound-landmarks.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/frostbound-landmark-profile-audit.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Verify current remote HEAD and active Business alpha-20261203-business-civ-host-02 using node tools/devkit/continuity.mjs status. A planned takeover uses release to personal, otherwise use the documented creator-authorized exact-head recovery after active work has ceased.",
-    "Reproduce the durable and test browser inputs using docs/civilization/CONTINUATION.md and the pinned original Builder and UNI checkouts. The closed game branch has no catalog approval or device evidence."
+    "Use node tools/devkit/continuity.mjs status to verify exact live head and Business session alpha-20261203-business-civ-host-02. Preserve the documented Personal handoff and creator-approved recovery procedure.",
+    "Pin the Frostbound checkout to 9546093f7681f1dafc960318e369d0b9af0b43e2 and use docs/civilization/CONTINUATION.md to reproduce and locate the CIV, UNI and regional scope boundaries."
   ]
 }
