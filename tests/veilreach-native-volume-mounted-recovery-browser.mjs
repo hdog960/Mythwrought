@@ -15,12 +15,14 @@ const stripStance=process.env.VEILREACH_STRIP_STANCE==='1';
 const stripResident=process.env.VEILREACH_STRIP_RESIDENT==='1';
 const stripArtCompare=process.env.VEILREACH_STRIP_ART_COMPARE==='1';
 const undersideOnly=process.env.VEILREACH_UNDERSIDE_ONLY==='1';
+const closeOnly=process.env.VEILREACH_CLOSE_ONLY==='1';
 const editStance=process.env.VEILREACH_EDIT_STANCE==='1';
 assert.ok(!editStance||editReturn);
 assert.ok(!stripStance||stripDiagnostic&&!editReturn);
 assert.ok(!stripResident||stripDiagnostic&&!editReturn);
 assert.ok(!stripArtCompare||stripResident);
 assert.ok(!undersideOnly||!stripDiagnostic&&!editReturn);
+assert.ok(!closeOnly||!undersideOnly&&!stripDiagnostic&&!editReturn);
 const seed=180;
 const oldKey='mythwrought-v002-world-179';
 const oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
@@ -36,7 +38,7 @@ const context=await browser.newContext({viewport,hasTouch:true,isMobile:true,dev
 const page=await context.newPage();
 page.setDefaultTimeout(20000);
 const report={revision:process.env.VEILREACH_SOURCE??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  seed,crown,viewport,editReturn,editStance,stripStance,stripResident,stripArtCompare,undersideOnly,checks:{},errors:[]};
+  seed,crown,viewport,editReturn,editStance,stripStance,stripResident,stripArtCompare,undersideOnly,closeOnly,checks:{},errors:[]};
 const accept=(name,value)=>{report.checks[name]=value;console.log(name,JSON.stringify(value));};
 const wait=(fn,arg,timeout=120000)=>page.waitForFunction(fn,arg,{timeout,polling:80});
 const flight=()=>page.evaluate(()=>window.__mythwroughtTest.flightInfo());
@@ -177,11 +179,21 @@ try{
     const start=(await flight()).position;
     const target={x:x+.5,z:z+.5};
     await aim(x,y,z);
-    await hold('w',({start,target})=>{
-      const p=window.__mythwroughtTest.flightInfo().position;
-      const dx=p.x-target.x,dz=p.z-target.z;
-      return Math.hypot(dx,dz)<.72||dx*(target.x-start.x)+dz*(target.z-start.z)>=0;
-    },{start,target});
+    try{
+      await hold('w',({start,target})=>{
+        const p=window.__mythwroughtTest.flightInfo().position;
+        const dx=p.x-target.x,dz=p.z-target.z;
+        return Math.hypot(dx,dz)<.72||dx*(target.x-start.x)+dz*(target.z-start.z)>=0;
+      },{start,target});
+    }catch(error){
+      const progress=await page.evaluate(()=>{
+        const d=document.querySelector('#scene').dataset;
+        return {flight:window.__mythwroughtTest.flightInfo(),stream:JSON.parse(d.veilreachPhysicalStream??'null'),
+          center:d.chunkCenter,pending:Number(d.pendingChunks),rendered:Number(d.renderedFrames)};
+      });
+      accept('flightLegFailure',{start,target,progress});
+      throw error;
+    }
     const p=(await flight()).position;
     assert.ok(Math.hypot(p.x-target.x,p.z-target.z)<3,'flight passed the target at an unexpected offset');
   };
@@ -208,6 +220,11 @@ try{
       return f.resident&&f.bodyClear&&Math.abs(f.position.x-42.5)<1&&Math.abs(f.position.z-28.5)<1;
     });
   }
+  if(closeOnly){
+    // Start at the stock ascent's clear endpoint to isolate the crown leg.
+    await page.evaluate(y=>window.__mythwroughtTest.teleportCave(0,y,0),top+11);
+    await wait(()=>window.__mythwroughtTest.flightInfo().resident);
+  }
   await doubleTap();await wait(()=>window.__mythwroughtTest.flightInfo().active);await page.locator('#scene').focus();
   // Actual continuous controls, same accepted underside route. Measure
   // RAF intervals separately from bounded prepare/draw CPU time.
@@ -217,6 +234,8 @@ try{
     requestAnimationFrame(sample);
   });
   const undersideHeight=49;
+  let undersideStart=0,undersideEnd=0,undersideSettled=false;
+  if(!closeOnly){
   await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,undersideHeight);
   if(!stripStance)await flyTo(42,28,undersideHeight);
   await aim(crown.x,103,crown.z);
@@ -224,8 +243,7 @@ try{
   accept('underside',{position:(await flight()).position,...await stats(),mount:await mounted()});await shot('02-mounted-underside.png');
   // Distinguish the moving arrival from the same-camera bounded detail
   // settling interval. Keep the original flight route and all strict gates.
-  const undersideStart=await page.evaluate(()=>window.__veilreachFlightSamples.length);
-  let undersideSettled=false;
+  undersideStart=await page.evaluate(()=>window.__veilreachFlightSamples.length);
   if(!stripResident)try{await wait(()=>{
     const d=document.querySelector('#scene').dataset,s=JSON.parse(d.veilreachMounted??'null'),p=window.__mythwroughtTest.flightInfo().position;
     const attempt=JSON.parse(d.veilreachMountedAttempt??'null');
@@ -233,9 +251,10 @@ try{
       Math.max(Math.abs(attempt.focus.x-p.x),Math.abs(attempt.focus.z-p.z),Math.abs(attempt.focus.feet-p.y))<=8&&
       Math.max(Math.abs(s.anchor.x-p.x),Math.abs(s.anchor.z-p.z),Math.abs(s.anchor.feet-p.y))<=24;
   },undefined,60000);undersideSettled=true;}catch(error){if(error.name!=='TimeoutError')throw error;}
-  const undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
+  undersideEnd=await page.evaluate(()=>window.__veilreachFlightSamples.length);
   accept('undersideDetail',{settled:undersideSettled,arrivalSample:undersideStart,endSample:undersideEnd,position:(await flight()).position,mount:await mounted(),priority:await priority(),attempt:await attempt()});
   await shot('02b-mounted-underside-detail.png');
+  }
   if(stripDiagnostic){
     assert.ok(undersideSettled||stripResident,'diagnostic requires settled detail or an explicit resident-bank capture');
     if(stripResident)await page.evaluate(()=>{window.__veilreachStripDiagnostic.holdBank=true;});
@@ -275,8 +294,10 @@ try{
     assert.deepEqual(screenshotFailures,[]);
     report.pass=true;
   }else{
-  await flyTo(0,0,undersideHeight);
-  await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
+  if(!closeOnly){
+    await flyTo(0,0,undersideHeight);
+    await hold('e',height=>window.__mythwroughtTest.flightInfo().position.y>=height,top+11);
+  }
   await flyTo(crown.x,crown.z,top);await aim(crown.x+4,top-4,crown.z+3);
   await waitMount();
   const close={position:(await flight()).position,...await stats(),mount:await mounted(),priority:await priority(),attempt:await attempt()};
@@ -309,7 +330,7 @@ try{
   assert.equal(flightErrors,0,'renderer failure recorded during flight');
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.webglWarnings,[]);report.screenshotFailures=screenshotFailures;
   assert.deepEqual(screenshotFailures,[],'required gameplay screenshots missing');
-  assert.ok(undersideSettled,'underside detail did not settle within bounded interval');report.pass=true;
+  assert.ok(closeOnly||undersideSettled,'underside detail did not settle within bounded interval');report.pass=true;
   }
 }finally{
   // Save partial flight samples on timeout or a later assertion failure.

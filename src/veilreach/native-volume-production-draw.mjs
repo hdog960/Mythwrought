@@ -5,7 +5,7 @@
 import {veilreachProductionVP,veilreachProductionAppearance} from './native-volume-appearance.mjs';
 export function createVeilreachProductionDraw(gl,bridge){
   if(!gl||typeof bridge?.draw!=='function')throw Error('invalid production draw owner');
-  return function draw({program,attributes,camera,appearance}){
+  return function draw({program,attributes,camera,appearance,deferDrawValidation=false}){
     if(!program||!attributes)throw Error('missing terrain program');
     const {atPos,atColor,atUv,atMat}=attributes,locations=[atPos,atColor,atUv,atMat];
     if(locations.some(n=>!Number.isInteger(n)||n<0)||new Set(locations).size!==4)throw Error('invalid terrain attributes');
@@ -13,7 +13,7 @@ export function createVeilreachProductionDraw(gl,bridge){
     if(!resolved)throw Error('missing resolved production appearance');
     const vp=veilreachProductionVP(camera);
     let meshIndexCount=0;
-    const result=bridge.draw({vp,eye:camera.eye,appearance:resolved,productionState:true,drawMesh:({ranges,stride})=>{
+    const result=bridge.draw({vp,eye:camera.eye,appearance:resolved,productionState:true,deferDrawValidation,drawMesh:({ranges,stride})=>{
       if(stride!==28)throw Error('unexpected packed terrain stride');
       gl.useProgram(program);
       for(const loc of locations)gl.enableVertexAttribArray(loc);

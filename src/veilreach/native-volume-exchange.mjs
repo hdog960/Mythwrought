@@ -172,10 +172,11 @@ export function createVeilreachHybridExchange(gl){
     }
     current=next;token=revision;updates++;return {accepted:true};
   }
-  function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null,productionState=false}){
+  function draw({vp,eye,masked=new Set(),revision,drawMesh,debug=0,appearance=null,productionState=false,deferDrawValidation=false}){
     if(closed||failed||!current||revision!==token)return {drawn:false};
     if(typeof drawMesh!=='function')throw Error('mesh draw callback required');
-    const start=performance.now(),upstreamGlError=gl.getError(),upstreamMs=performance.now()-start;
+    const start=performance.now(),upstreamGlError=deferDrawValidation?gl.NO_ERROR:gl.getError(),
+      upstreamMs=deferDrawValidation?0:performance.now()-start;
     const planes=productionState?veilreachSideFrustum(vp):null;
     const meshSelection=ranges(current.owners,masked,planes,current.bounds);
     let volumeMask=masked,volumeCulled=0;
@@ -202,7 +203,9 @@ export function createVeilreachHybridExchange(gl){
       let volume={calls:0,drawn:0};
       if(hasVolume){const v=performance.now();gl.bindVertexArray(vao);gl.disable(gl.CULL_FACE);volume=gpu.draw(vp,eye,debug,volumeMask,true,appearance)??volume;volumeMs=performance.now()-v;}
       return {drawn:true,meshRanges:meshRanges.length,volume};
-    });check('draw state restore');return {...result,upstreamGlError,upstreamMs,meshMs,volumeMs,stateMs:Math.max(0,performance.now()-stateStart-meshMs-volumeMs),meshCulled:meshSelection.culled,meshCulledVertices:meshSelection.culledVertices,volumeCulled};
+    });
+    if(!deferDrawValidation)check('draw state restore');
+    return {...result,upstreamGlError,upstreamMs,meshMs,volumeMs,stateMs:Math.max(0,performance.now()-stateStart-meshMs-volumeMs),meshCulled:meshSelection.culled,meshCulledVertices:meshSelection.culledVertices,volumeCulled};
   }
   return {commit,prepare,commitPrepared,discardPrepared,draw,stats:()=>({updates,rollbacks,failed,peakCpu,preparedCount,allocatedBytes:closed?0:meshBytes+indexBytes+(gpu?.allocatedBytes()??0),triangleVertices:current?.triangleVertices??0}),
     dispose(){if(closed)return;closed=true;current=null;staged=null;token=null;cleanup();}};

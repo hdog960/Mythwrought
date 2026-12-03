@@ -1682,8 +1682,13 @@ function start(nonblockStage=null){
     return miningTrace.frame(now,eligible,{feet:player.feet,owners:chunks.size},()=>drawOriginal(now));
   }
   function drawOriginal(now){
-    if(!veilreachDistance.canStartFrame())return;
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+    if(!veilreachDistance.canStartFrame()){
+      // Input and swept collision continue while the previous image renders.
+      // The same resident-region checks still guard every flight step.
+      if(!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen())move(dt);
+      return;
+    }
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);

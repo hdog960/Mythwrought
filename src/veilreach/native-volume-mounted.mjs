@@ -23,7 +23,7 @@ export function veilreachCameraRays(camera){
 const drift=(a,b)=>a&&b?Math.max(Math.abs(a.x-b.x),Math.abs(a.z-b.z),Math.abs(a.feet-b.feet)):Infinity;
 const same=(a,b)=>a&&b&&a.x===b.x&&a.z===b.z&&a.feet===b.feet;
 
-export function createVeilreachFramePacer(gl){
+export function createVeilreachFramePacer(gl,validateFrame){
   let fence=null;
   function reset(lost=false){
     if(fence&&!lost)gl.deleteSync(fence);
@@ -38,12 +38,15 @@ export function createVeilreachFramePacer(gl){
       const status=gl.clientWaitSync(fence,0,0);
       if(status===gl.TIMEOUT_EXPIRED)return false;
       reset();
+      validateFrame?.();
       return true;
     },
     submit(){
-      if(fence||gl.isContextLost())return;
+      if(fence)return true;
+      if(gl.isContextLost())return false;
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       if(fence)gl.flush();
+      return Boolean(fence);
     },
     reset
   };
@@ -67,7 +70,7 @@ export function createVeilreachMountedRenderer(gl,{
   clock=()=>performance.now(),schedule=typeof document==='object'?fn=>setTimeout(fn,0):null,
   unschedule=id=>clearTimeout(id),hidden=()=>typeof document==='object'&&document.hidden
 }={}){
-  const framePacer=createVeilreachFramePacer(gl);
+  const framePacer=createVeilreachFramePacer(gl,validatePacedFrame);
   let paceFrame=false,deferredFrames=0;
   let mode=null,world=null,source=null,terrain=null,revisionReader=null,chunks=new Map(),legacy=null,bridge=null,productionDraw=null;
   let task=null,baseline=null,frame=0,lastOffer=-120,focus=null,lastError=null,prepareMs=0,drawMs=0,baselineSteps=0,baselineBuilds=0,drawnFrames=0,missingFrames=0,maskedCount=0;
@@ -205,7 +208,8 @@ export function createVeilreachMountedRenderer(gl,{
     if(mode!=='native-v2')return legacy?.draw(args)??0;
     if(args.caveShade>.35||gl.isContextLost())return 0;
     chunks=args.chunks;const begin=clock();
-    const result=productionDraw({program:args.program,attributes:{atPos:args.atPos,atColor:args.atColor,atUv:args.atUv,atMat:args.atMat},camera:args.camera,appearance:args.appearance});
+    const result=productionDraw({program:args.program,attributes:{atPos:args.atPos,atColor:args.atColor,atUv:args.atUv,atMat:args.atMat},
+      camera:args.camera,appearance:args.appearance,deferDrawValidation:paceFrame});
     drawMs=clock()-begin;
     if(result.upstreamGlError){upstreamErrors++;lastError=lastFailure='upstream GL '+result.upstreamGlError+' before hybrid draw';}
     if(result.drawn){drawnFrames++;maskedCount=readMasked().size;}else{missingFrames++;if(result.reason)lastError=lastFailure=result.error??result.reason;}
@@ -221,6 +225,14 @@ export function createVeilreachMountedRenderer(gl,{
     }
     return result.drawn?(result.meshIndexCount??0)+36*(result.volume?.drawn??0):0;
   }
+  function validatePacedFrame(){
+    if(gl.isContextLost())return;
+    const error=gl.getError();
+    if(error!==gl.NO_ERROR){
+      upstreamErrors++;
+      lastError=lastFailure='GL '+error+' in completed airborne scene';
+    }
+  }
   const pendingVisuals=()=>mode==='native-v2'?Boolean(task)||bridge.pendingVisuals():legacy?.pendingVisuals()??false;
   return Object.freeze({prepare,draw,invalidate,
     canStartFrame(){
@@ -231,7 +243,9 @@ export function createVeilreachMountedRenderer(gl,{
     finishFrame(){
       if(mode==='native-v2'){
         bridge.finishFrame();
-        if(paceFrame&&pendingVisuals())framePacer.submit();
+        // Validate draw commands after the complete scene fence signals.
+        // Upload and publication transactions retain their immediate checks.
+        if(paceFrame&&!framePacer.submit())validatePacedFrame();
       }else legacy?.finishFrame();
     },
     pendingVisuals,
