@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261203-uni-starter-combat-rc1';
-const ASSET_RELEASE='20261203-uni-starter-combat-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261203-civ-village-road-rc1';
+const ASSET_RELEASE='20261203-civ-village-road-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -54,6 +54,9 @@ const SOURCE_ASSETS=[
   "./src/civilization/placement-recovery.mjs",
   "./src/civilization/placement-save-repair.mjs",
   "./src/civilization/placement-stage.mjs",
+  "./src/civilization/village-road.mjs",
+  "./src/civilization/site-discovery.mjs",
+  "./src/civilization/road-placement.mjs",
   "./src/world-ascension/wilds-landmark-walk.mjs",
   "./src/world-ascension/wilds-landmarks.mjs",
   "./src/world-ascension/depth-residency.mjs",

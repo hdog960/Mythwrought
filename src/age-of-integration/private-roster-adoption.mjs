@@ -31,7 +31,7 @@ function verifyStarterInRoster(birth, payload) {
     ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
 }
 
-function rosterReceiptMatches(receipts, adoption, birth, original, checksum) {
+function rosterReceiptMatches(receipts, adoption, birth, original, checksum, settlement) {
   let current = original;
   for (const receipt of receipts.slice(adoption.revision)) {
     switch (receipt.request.source) {
@@ -39,6 +39,12 @@ function rosterReceiptMatches(receipts, adoption, birth, original, checksum) {
       case 'mob:attack-clear':
         if (!birth) return false;
         break;
+      case 'civ:road': {
+        const reference = JSON.parse(receipt.outcome);
+        if (reference.kind !== 'road' || reference.site !== settlement || receipt.claim !== settlement + ':road' ||
+            receipt.request.evidence !== receipt.outcome) return false;
+        break;
+      }
       case 'mob:starter-nonlethal-hit': {
         const outcome = JSON.parse(receipt.outcome);
         if (!birth || outcome.kind !== 'starter-mob-hit' || outcome.mobId !== birth.id ||
@@ -64,7 +70,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     if (!isCurrent()) return fail('write-authority');
     if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : fail('current-aggregate');
     const { state: raw, receipts } = JSON.parse(snapshot.raw);
-    const { roster, attackPending } = JSON.parse(raw);
+    const { roster, attackPending, settlement } = JSON.parse(raw);
     const adoption = receipts.find(entry => entry.claim === 'mob:legacy-roster-adopted');
     if (roster == null && !adoption) return { ok: true };
     try {
@@ -74,7 +80,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
           outcome.seed === seed && payload.engine.seed === seed &&
           (!Object.hasOwn(outcome, 'starterBirth') || verifyStarterInRoster(outcome.starterBirth, payload)) &&
-          rosterReceiptMatches(receipts, adoption, outcome.starterBirth, outcome.checksum, source.checksum))
+          rosterReceiptMatches(receipts, adoption, outcome.starterBirth, outcome.checksum, source.checksum, settlement))
         return { ok: true, roster, starterBirth: outcome.starterBirth, attackPending };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');

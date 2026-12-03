@@ -3,7 +3,8 @@ import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { inspectVillagePlacementStage, repairVillagePlacementStage,
-  villagePlacementReceiptReference, villagePlacementStageScope } from './placement-stage.mjs';
+  villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageKind,
+  villagePlacementStageScope } from './placement-stage.mjs';
 
 export const villagePlacementWitnessKey = seed => worldSlotKey(seed) + '-civ-placement-v1';
 
@@ -116,13 +117,14 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         try {
           const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
           const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-          const reference = villagePlacementReceiptReference(identity, digest);
+          const reference = villagePlacementReceiptReference(identity, digest, villagePlacementStageKind(record));
+          const { source, claim } = villagePlacementReceiptRoute(reference);
           requireCurrent();
           const result = await readCommittedReceipt(reference);
           const { receipt } = result ?? {};
           const request = receipt?.request;
-          if (result?.ok !== true || result.replayed !== true || receipt?.claim !== activeSite ||
-              request?.source !== 'civ:placement' || request?.attemptId !== activeSite ||
+          if (result?.ok !== true || result.replayed !== true || receipt?.claim !== claim ||
+              request?.source !== source || request?.attemptId !== claim ||
               request?.evidence !== reference || receipt.outcome !== reference ||
               !Number.isSafeInteger(receipt.revision) || receipt.revision < 1 ||
               !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0 ||

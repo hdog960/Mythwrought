@@ -10,6 +10,7 @@ import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
+const villageRoad = process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const attack = recovery || process.argv.includes('--starter-attack');
 const natural = attack || process.argv.includes('--natural-starter');
@@ -24,6 +25,7 @@ assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
 assert.equal(sha256, '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
 const reference = villagePlacementReceiptReference(identity, sha256);
+const roadWitness = villageRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null;
 const rows = Array.from({ length: source.length }, (_, index) => {
   const key = source.key(index);
   return [key, source.getItem(key)];
@@ -55,7 +57,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -116,6 +118,78 @@ try {
           } finally { tx.close(); }
         });
         if (!result.ok) throw Error('Receipt commit refused: ' + JSON.stringify(result));
+      },
+      async stageRoad() {
+        const { prepareVillageRoadPlacement } = await load('civilization/road-placement.mjs');
+        const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
+        const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
+        const { V8_STORAGE_PREFIX } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
+        const claim = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
+        const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+          readContext: () => ({ ...scope, actorId: claim.actorId, mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }), plan: () => null });
+        const options = { storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
+        const world = await withReconciledVillageWorld({ ...options, seed, generator, readCommittedReceipt: () => tx.recover(claim) },
+          () => openM2World(worldStorage, planM2WorldChoice(String(seed))).world).finally(() => tx.close());
+        const manual14 = createManual14SavedBridge(world, worldStorage), pack5 = createPack5LiveAdapter(world, { storage: worldStorage });
+        world.manual14Layer = manual14.layer;
+        world.manual14Collision = manual14.collision;
+        world.pack5Layer = pack5.layer;
+        world.pack5Collision = pack5.collision;
+        const plots = roadWitness.buildings.map(building => building.plan);
+        const approaches = new Set(roadWitness.buildings.flatMap(building => building.approaches.flat()
+          .map(([x, , z]) => x + ',' + z)));
+        const reserved = (x, z) => approaches.has(x + ',' + z) || plots.some(({ bounds: { min, max } }) =>
+          x >= min[0] && x < max[0] && z >= min[2] && z < max[2]);
+        const roads = { getWorld: () => world, storage: worldStorage, site: roadWitness.site,
+          route: roadWitness.connection.route, reserved, plots };
+        const preflight = prepareVillageRoadPlacement(roads);
+        if (!preflight.ok) throw Error('Road preflight failed: ' + JSON.stringify(preflight));
+        if ((await preflight.place({ ...options, record: preflight.record + ' ' })).state !== 'unmatched-stage')
+          throw Error('Changed road stage was accepted');
+        const cell = [440, 256, 441], prior = world.get(...cell);
+        if (!world.set(...cell, prior === 3 ? 0 : 3) || !world.set(...cell, prior) ||
+            (await preflight.place({ ...options, record: preflight.record })).state !== 'stale-road')
+          throw Error('Road stage survived a terrain edit');
+        const prepared = prepareVillageRoadPlacement(roads);
+        if (!prepared.ok || prepared.record !== preflight.record) throw Error('Road source did not deterministically recover');
+        const failingStorage = { ...rawStorage, setItem(name, value) {
+          if (name === V8_STORAGE_PREFIX + key) throw Error('Injected road base primary failure');
+          rawStorage.setItem(name, value);
+        } };
+        const result = await prepared.place({ ...options, storage: failingStorage, record: prepared.record });
+        if (result.state !== 'journal-recoverable') throw Error('Unexpected interrupted road state: ' + result.state);
+        const stage = JSON.parse(JSON.parse(prepared.record).raw), bytes = new TextEncoder().encode(prepared.record);
+        const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+          .map(byte => byte.toString(16).padStart(2, '0')).join('');
+        window.road = { staged: stage.staged, digest, cell: stage.road[0].at, count: stage.road.length };
+        return { digest, cell: window.road.cell, count: window.road.count };
+      },
+      roadRecovered() {
+        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.road.staged);
+      },
+      async commitRoad() {
+        const { villagePlacementReceiptReference } = await load('civilization/placement-stage.mjs');
+        const scope = civFixtureReceiptScope(seed, generator), evidence = villagePlacementReceiptReference(identity, window.road.digest, 'road');
+        const placement = civFixtureReceiptRequest(site, reference), claim = site + ':road';
+        const request = { ...placement, source: 'civ:road', attemptId: claim, expectedRevision: 1, evidence };
+        return withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
+          const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+            readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
+            canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }),
+            plan: (candidate, state) => candidate.evidence === evidence && owner.read().state === 'staged' && window.fixture.roadRecovered()
+              ? { claim, state, outcome: evidence } : null,
+          });
+          try {
+            if (!(await tx.recover(placement)).ok) throw Error('Original placement receipt missing before road');
+            const result = await tx.commit(request);
+            if (!result.ok || !(await tx.recover(placement)).ok || !(await tx.recover(request)).ok)
+              throw Error('Road and original placement receipts did not recover');
+            return result.receipt.revision;
+          } finally { tx.close(); }
+        });
       },
       async adoptRoster(natural) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
@@ -210,7 +284,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference });
+  }, { scope, rows, identity, reference, roadWitness });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -226,13 +300,48 @@ try {
   const repaired = await state();
   assert.ok(repaired.witness && repaired.physicalRecovered);
   await setup.evaluate(() => window.fixture.commit());
+  const roadResult = villageRoad ? await setup.evaluate(() => window.fixture.stageRoad()) : null;
+  if (villageRoad) {
+    assert.equal(roadResult.count, 66);
+    await first.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
+    assert.equal(await setup.evaluate(() => window.fixture.commitRoad()), 2);
+  }
   const adoption = canonical ? await setup.evaluate(natural => window.fixture.adoptRoster(natural), natural) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
 
-  if (canonical) {
+  if (villageRoad) {
+    assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
+    const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];
+    await first.evaluate(({ start, next }) => {
+      window.__mythwroughtTest.teleportCave(...start);
+      window.__mythwroughtTest.aimAt(...next);
+    }, { start, next });
+    await first.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await first.keyboard.down('w');
+    try {
+      await first.waitForFunction(([x, , z]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z;
+      }, next);
+    } finally { await first.keyboard.up('w'); }
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
+    assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), seed, priorPlacementSha256: sha256, ...roadResult,
+      roadReceiptRevision: 2, priorPlacementReceiptPreserved: true, changedStageRefused: true, staleSourceRefused: true,
+      interruptedPrimaryRepaired: true, mountHeldForRoadReceipt: true, realForwardControlFrom: start,
+      realForwardControlTo: next, nativeRoadReopened: true }, null, 2));
+  } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();
     assert.equal(before.primary, 'retired legacy primary sentinel');

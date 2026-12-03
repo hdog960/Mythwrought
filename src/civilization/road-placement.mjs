@@ -1,0 +1,53 @@
+import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
+import { SELECTED_SEED_KEY } from '../seeds.mjs';
+import { withVillagePlacementOwner } from './placement-owner.mjs';
+import { readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
+import { encodeVillagePlacementStage } from './placement-stage.mjs';
+import { paveVillageRoad, prepareVillageRoad } from './village-road.mjs';
+
+function copySlot(seed, snapshot) {
+  const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) {
+    keys.forEach((key, index) => {
+      const value = snapshot[owner][index];
+      if (value !== null) bytes.set(key, value);
+    });
+  }
+  return { getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
+    removeItem: key => bytes.delete(key) };
+}
+
+const writeRoad = (storage, scope, cells) => {
+  const { world, base, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+  if (source !== 'primary' || base.generationProfile?.generator !== scope.generator || !paveVillageRoad(world, cells))
+    return { ok: false };
+  return saveM2World(storage, world);
+};
+
+export function prepareVillageRoadPlacement({ getWorld, storage, site, route, reserved, plots }) {
+  const world = getWorld(), { seed } = world;
+  const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
+  const plan = prepareVillageRoad(world, { site, route, reserved });
+  if (!plan) return { ok: false, state: 'road-preflight' };
+  const before = readVillagePlacementSave(storage, seed);
+  if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
+    return { ok: false, state: 'unsaved-source' };
+  const staging = copySlot(seed, before);
+  if (!writeRoad(staging, scope, plan.cells).ok) return { ok: false, state: 'road-staging' };
+  const staged = readVillagePlacementSave(staging, seed);
+  const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, road: plan.cells });
+  const sameSource = () => getWorld() === world && plan.sameRevision();
+  const isCurrent = () => sameSource() && plan.isCurrent();
+
+  async function place({ record: supplied, verifyWriteAuthority, ...options }) {
+    if (supplied !== record) return { ok: false, state: 'unmatched-stage' };
+    if (!isCurrent()) return { ok: false, state: 'stale-road' };
+    return withVillagePlacementOwner({ ...options, scope,
+      verifyWriteAuthority: identity => verifyWriteAuthority(identity) === true && sameSource() }, async owner => {
+      if (!isCurrent()) return { ok: false, state: 'stale-road' };
+      const result = owner.prepare(record);
+      return result.state === 'prior' ? owner.apply(writes => writeRoad(writes, scope, plan.cells)) : result;
+    });
+  }
+  return Object.freeze({ ok: true, record, place });
+}

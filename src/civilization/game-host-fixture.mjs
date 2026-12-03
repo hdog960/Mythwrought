@@ -8,6 +8,7 @@ import { readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
+import { villagePlacementReceiptRoute } from './placement-stage.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 const actorId = 'civ-builder';
@@ -34,7 +35,15 @@ async function readCommittedReceipt(indexedDB, seed, generator, reference) {
     validateState: raw => raw === '{}' || (validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site),
     plan: () => null,
   });
-  try { return await owner.recover(civFixtureReceiptRequest(site, reference)); }
+  try {
+    const { source, claim } = villagePlacementReceiptRoute(reference);
+    if (source === 'civ:placement') return await owner.recover(civFixtureReceiptRequest(site, reference));
+    const snapshot = await owner.snapshot();
+    if (!snapshot.ok) return snapshot;
+    const receipt = JSON.parse(snapshot.raw).receipts.find(entry => entry.claim === claim &&
+      entry.request.source === source && entry.request.evidence === reference && entry.outcome === reference);
+    return receipt ? await owner.recover(receipt.request) : { ok: false, state: 'receipt-unverified' };
+  }
   finally { owner.close(); }
 }
 

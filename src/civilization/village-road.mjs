@@ -1,9 +1,10 @@
 import { groundCell } from '../block-packs/pack-2/ground.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { BLOCK } from '../voxel.mjs';
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
-const walkingCobbles = 71;
+export const VILLAGE_ROAD_PAVING_ID = 71;
 
 /** Plan a paved connection between the existing, separately protected approaches. */
 export function prepareVillageRoad(world, { site, route, reserved }) {
@@ -18,6 +19,7 @@ export function prepareVillageRoad(world, { site, route, reserved }) {
         Math.abs(feet - path[i][1]) > 1)) return null;
 
   const revision = createMobSourceRevision(world), expectedRevision = revision();
+  const sameRevision = () => revision() === expectedRevision;
   function read() {
     const cells = [];
     for (let i = 1; i < path.length - 1; i++) {
@@ -25,14 +27,24 @@ export function prepareVillageRoad(world, { site, route, reserved }) {
       if (reserved(x, z) || settlementBiomeAt(x, z, base.seed) !== site.biome) return null;
       const column = readSettlementBearingColumn(world, x, z);
       if (column?.topY !== y || column.water) return null;
-      const state = groundCell(walkingCobbles, path[i + 1][0] === x ? 0 : 1);
+      const state = groundCell(VILLAGE_ROAD_PAVING_ID, path[i + 1][0] === x ? 0 : 1);
       cells.push(Object.freeze({ at: Object.freeze([x, y, z]), prior: column.id, state }));
     }
-    return revision() === expectedRevision ? Object.freeze(cells) : null;
+    return sameRevision() ? Object.freeze(cells) : null;
   }
   const cells = read();
   if (!cells) return null;
-  return Object.freeze({ cells, isCurrent() {
-    return revision() === expectedRevision && JSON.stringify(read()) === JSON.stringify(cells);
+  return Object.freeze({ cells, sameRevision, isCurrent() {
+    return sameRevision() && JSON.stringify(read()) === JSON.stringify(cells);
   } });
+}
+
+// Call only on a fresh staged world. The placement owner publishes the two
+// native save owners after the whole road has been applied successfully.
+export function paveVillageRoad(world, cells) {
+  if (!cells.every(({ at, prior }) => world.get(...at) === prior)) return false;
+  for (const { at, state } of cells) {
+    if (!world.set(...at, BLOCK.AIR) || !world.placePack2(...at, state.id, state)) return false;
+  }
+  return true;
 }
