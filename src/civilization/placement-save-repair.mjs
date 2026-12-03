@@ -12,20 +12,24 @@ function baseKeys(seed) {
   return [primary, primary + SAVE_JOURNAL_SUFFIX, primary + SAVE_BACKUP_SUFFIX];
 }
 
-export function readVillagePlacementSave(storage, seed) {
+export function villagePlacementSaveKeys(seed) {
   const base = baseKeys(seed);
   const profile = base[0] + BIOME_PROFILE_SUFFIX;
   const pack2 = pack2StorageKey(seed);
   const manual14 = MANUAL14_STORAGE_PREFIX + seed;
   const pack5 = pack5SidecarKey(seed);
-  const read = (...keys) => keys.map(key => storage.getItem(key));
   return {
-    base: read(...base),
-    profile: read(profile, profile + '-journal'),
-    pack2: read(pack2, pack2 + '-journal', pack2 + '-backup'),
-    manual14: read(manual14, manual14 + ':previous-good'),
-    pack5: read(pack5, pack5 + '.journal', pack5 + '.backup'),
+    base,
+    profile: [profile, profile + '-journal'],
+    pack2: [pack2, pack2 + '-journal', pack2 + '-backup'],
+    manual14: [manual14, manual14 + ':previous-good'],
+    pack5: [pack5, pack5 + '.journal', pack5 + '.backup'],
   };
+}
+
+export function readVillagePlacementSave(storage, seed) {
+  return Object.fromEntries(Object.entries(villagePlacementSaveKeys(seed)).map(([owner, keys]) =>
+    [owner, keys.map(key => storage.getItem(key))]));
 }
 
 // This repair handles the exact known base-journal interruption only. The

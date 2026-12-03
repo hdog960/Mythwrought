@@ -13,15 +13,16 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { STEP_HEIGHT } from '../../src/physics.mjs';
 
 const [sourceRoot, mode, uniRoot, ...extra] = process.argv.slice(2);
-assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2'].includes(mode) &&
-  (mode === '--gi2' ? uniRoot : uniRoot === undefined),
-  'Pass the detached Builder checkout and optional --replay, --stage or --gi2 <detached UNI checkout>');
+const usesUni = mode === '--gi2' || mode === '--durable';
+assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--stage', '--gi2', '--durable'].includes(mode) &&
+  (usesUni ? uniRoot : uniRoot === undefined),
+  'Pass the detached Builder checkout and optional --replay, --stage, --gi2 or --durable. The last two need a detached UNI checkout.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
 assert.equal(git('status', '--porcelain'), '');
 let reviewReceipt;
-if (mode === '--gi2') {
+if (usesUni) {
   const { openVillageGi2ReceiptAudit } = await import('./village-gi2-receipt.mjs');
   reviewReceipt = await openVillageGi2ReceiptAudit(uniRoot);
 }
@@ -142,7 +143,7 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
       });
       qualification = mode === '--replay'
         ? await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing })
-        : await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt });
+        : await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt, durably: mode === '--durable' });
     }
     break;
   }
