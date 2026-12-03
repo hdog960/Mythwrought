@@ -325,6 +325,24 @@ test('nine medium houses retain rooms, doors and generated-site placement versio
   }
 });
 
+test('all desert and woodland medium houses expose exact source geometry and the new fixtures', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  for (const biome of ['desert', 'enchanted-forest']) {
+    const entries = catalog.query({ category: 'house', size: 'medium', biome });
+    assert.equal(entries.length, 20);
+    assert.ok(entries.every(row => row.sourceVersion));
+  }
+  const { rows: fixtures } = await readJson('qualification/desert-and-woodland-dwellings-native.json');
+  const { rows: placements } = await readJson('qualification/fixture-placement-candidates.json');
+  assert.equal(fixtures.length, 9);
+  for (const fixture of fixtures) {
+    const blueprint = await catalog.inspectBlueprint(fixture.canonicalId, fixture.version);
+    assert.equal(sha256(JSON.stringify(blueprint)), fixture.version);
+    assert.equal(blueprint.rooms.length, fixture.rooms);
+    assert.ok(placements.some(row => row.canonicalId === fixture.canonicalId && row.sourceVersion === fixture.version));
+  }
+});
+
 test('the market square roster binds the historical Ironpass version and all five original markets', async () => {
   const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
   const recovery = await readJson('recovered-ironpass-market.json');
