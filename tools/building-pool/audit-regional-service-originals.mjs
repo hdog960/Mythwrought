@@ -6,6 +6,7 @@ import { hearthsDoorBoxes, hearthsDoorCrossingSweep } from '../../src/building-p
 import { buildOchreshadeFurnishingRepairOverlay, buildReedglassFurnishingRepairOverlay }
   from '../../src/building-pool/unified/regional-service-furnishing-repairs.mjs';
 import { buildOchreshadeStableDoorOverlay, buildReedglassQuayOfficeDoorOverlay } from '../../src/building-pool/unified/regional-service-originals.mjs';
+import { buildRidgeAndWaterOverlays } from '../../src/building-pool/unified/ridge-and-water-services.mjs';
 import { FourRegionWorld, fourRegionProfile, M6_BALANCED_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { gradeHearthTestPad, planHearthTerrain, replayHearthFixture, stageHearthFoundation } from './native-hearth-fixture.mjs';
 
@@ -80,14 +81,24 @@ function auditSource(overlay) {
 }
 
 const repair = process.argv.includes('--furnishing-repairs');
+const regional = process.argv.includes('--ridge-and-water');
 const overlays = repair
   ? [buildOchreshadeFurnishingRepairOverlay(), buildReedglassFurnishingRepairOverlay()]
   : [buildOchreshadeStableDoorOverlay(), buildReedglassQuayOfficeDoorOverlay()];
+const serviceSites = {
+  'r1:bathhouse:mountain:medium:002': { origin: [-553, 17, 128], turns: 0 },
+  'r1:fishing-lodge:enchanted-forest:small:004': { origin: [-160, 11, -515], turns: 2 },
+  'r1:harbor-office:enchanted-forest:medium:003': { origin: [-40, 10, -395], turns: 2 },
+  'r1:stable:mountain:small:003': { origin: [-553, 17, 128], turns: 0 },
+};
 const rows = [];
-for (const { overlay, origin, turns, grade } of [
+const fixtures = regional ? buildRidgeAndWaterOverlays().map(overlay => ({
+  overlay, ...serviceSites[overlay.original.id], grade: false,
+})) : [
   { overlay: overlays[0], origin: [361, 11, -130], turns: 1, grade: true },
   { overlay: overlays[1], origin: [-32, 11, -515], turns: 3, grade: false },
-]) {
+];
+for (const { overlay, origin, turns, grade } of fixtures) {
   const { original: blueprint } = overlay;
   const version = digest(blueprint);
   const source = auditSource(overlay);
@@ -110,10 +121,13 @@ for (const { overlay, origin, turns, grade } of [
 }
 assert.deepEqual(world.save(), natural);
 const output = {
-  scope: 'Isolated source bearing and portal checks, native player collision and Pack sidecar save replay. Reedglass uses natural forest bearing terrain. Ochreshade uses a graded desert fixture.',
+  scope: regional
+    ? 'Source bearing and portal geometry, native collision, and Pack sidecar save replay at four generated land sites.'
+    : 'Isolated source bearing and portal checks, native player collision and Pack sidecar save replay. Reedglass uses natural forest bearing terrain. Ochreshade uses a graded desert fixture.',
   profile, nodeVersion: process.versions.node, rows,
 };
-const reportName = repair ? 'regional-service-furnishing-repairs-native.json' : 'regional-service-originals-native.json';
+const reportName = regional ? 'ridge-and-water-services-native.json'
+  : repair ? 'regional-service-furnishing-repairs-native.json' : 'regional-service-originals-native.json';
 const target = new URL('../../docs/building-pool/unified/qualification/' + reportName, import.meta.url);
 const contents = JSON.stringify(output, null, 2) + '\n';
 if (process.argv.includes('--check')) {

@@ -183,7 +183,7 @@ test('regional services and civic trade replay pinned sources and their authenti
   assert.equal(service.rows.length, 379);
   assert.equal(trade.rows.length, 309);
   assert.equal(lineages.rows.length, 29);
-  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 417);
+  assert.equal(catalog.query().filter(row => row.allocation === 'roadmap-1b' && row.sourceVersion).length, 421);
   const bath = 'r1:bathhouse:desert:medium:001';
   const bathBlueprint = await catalog.inspectBlueprint(bath);
   assert.equal(validateService(bathBlueprint), true);
@@ -233,6 +233,33 @@ test('new trade and culture venues bind the versions tested on natural terrain a
     assert.equal(contract.sourceVersion, row.version);
     assert.deepEqual(contract.testedSite.entrances, replay.entrances);
     assert.equal(await catalog.loadBlueprint(row.canonicalId, { settlement: 'town' }), null);
+  }
+});
+
+test('ridge and water services bind exact geometry with native land placement evidence', async () => {
+  const catalog = await openUnifiedBuildingCatalog({ readJson: async url => JSON.parse(await readFile(url)) });
+  const contracts = await readJson('qualification/fixture-placement-candidates.json');
+  for (const name of ['cairnspring', 'netwillow', 'tidalroot', 'stonebridle']) {
+    const { rows: [row] } = await readJson(`authored-${name}.json`);
+    const blueprint = await catalog.inspectBlueprint(row.canonicalId, row.version);
+    assert.equal(validateService(blueprint), true);
+    assert.equal(sha256(JSON.stringify(blueprint)), row.version);
+    const [native, history, visual] = await Promise.all([
+      readJson(row.nativeEvidence), readJson(row.historicalComparison), readJson(row.visualEvidence),
+    ]);
+    const receipt = native.rows.find(r => r.canonicalId === row.canonicalId);
+    assert.equal(receipt.grading, null);
+    assert.equal(receipt.replay.reachableFromEntrance, blueprint.walkable.length);
+    assert.equal(receipt.replay.preservedDoorPairs, blueprint.portals.length);
+    const comparison = history.rows.find(r => r.canonicalId === row.canonicalId);
+    assert.equal(comparison.version, row.version);
+    assert.equal(comparison.comparisonCount, 420);
+    assert.deepEqual(comparison.failures, []);
+    assert.equal(visual.version, row.version);
+    assert.equal(visual.totalImages, 6);
+    const contract = contracts.rows.find(r => r.canonicalId === row.canonicalId);
+    assert.equal(contract.sourceVersion, row.version);
+    assert.deepEqual(contract.testedSite.entrances, receipt.entrances);
   }
 });
 
