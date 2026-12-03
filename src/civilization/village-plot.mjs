@@ -128,8 +128,12 @@ export function prepareHearthVillagePlacement(getWorld, site, contract, planBuil
     if (revision() !== expectedRevision) return { ok: false, reason: 'stale-world-revision' };
     return null;
   }
-  function recheck() {
+  function checkRevision() {
     refusal ??= stale();
+    return refusal && Object.freeze(refusal);
+  }
+  function recheck() {
+    checkRevision();
     if (refusal) return Object.freeze(refusal);
     const current = createPlotPlanner(world, site, contract, planBuildingPlacement)(x, z, turns);
     refusal ??= stale();
@@ -140,5 +144,5 @@ export function prepareHearthVillagePlacement(getWorld, site, contract, planBuil
     return refusal ? Object.freeze(refusal) : current;
   }
   const initial = recheck();
-  return initial.ok ? Object.freeze({ ok: true, recheck }) : initial;
+  return initial.ok ? Object.freeze({ ok: true, recheck, checkRevision }) : initial;
 }

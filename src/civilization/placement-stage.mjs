@@ -8,6 +8,7 @@ import { readVillagePlacementSave, repairVillagePlacementSave } from './placemen
 const stageVersion = 1;
 const maxStageLength = 2 * 1024 * 1024;
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
+const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
 
 function hasScope(stage, scope) {
   return stage.site === scope.site && stage.seed === scope.seed && stage.generator === scope.generator;
@@ -42,13 +43,18 @@ function validateStage(stage) {
 // Serialize observed owner bytes for the caller's existing durable transaction
 // owner. The checksum verifies integrity; authority comes from that owner.
 export function encodeVillagePlacementStage({ site, seed, generator, plans, before, staged }) {
-  const plots = plans.map(({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns }));
+  const plots = plans.map(placementIdentity);
   const stage = { site, seed, generator, plots, before, staged };
   validateStage(stage);
   const raw = JSON.stringify(stage);
   const record = JSON.stringify({ version: stageVersion, checksum: saveFingerprint(raw), raw });
   if (record.length > maxStageLength) throw Error('Village stage exceeds its save budget');
   return record;
+}
+
+export function matchesVillagePlacementPlans(record, scope, plans) {
+  const { stage } = openStage(record, scope);
+  return Boolean(stage) && JSON.stringify(stage.plots.map(placementIdentity)) === JSON.stringify(plans.map(placementIdentity));
 }
 
 function openStage(record, expectedScope) {

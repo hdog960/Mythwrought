@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
@@ -229,7 +230,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial }) {
+export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort }) {
   const prepared = await stageVillagePlots(world, plots);
   const seed = world.seed;
   reopenVillage(world, prepared);
@@ -237,6 +238,7 @@ export async function auditVillageCohortStage({ world, plots, site, reviewReceip
   const scope = { site, seed, generator: world.base.generationProfile.generator };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots.map(plot => plot.plan),
     before: prepared.before, staged: expected });
+  if (cohort) return auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected });
   if (resumePartial) return auditPartialVillage({ scope, prepared, record, expected });
   if (durably) return auditDurableVillage({ scope, prepared, record, expected, reviewReceipt });
   if (reviewReceipt) return reviewReceipt({ storage: prepared.storage, scope, record });
@@ -317,6 +319,66 @@ function saveNativeVillage(writes, seed, positioned) {
   const layers = mountConstruction(world, writes);
   for (const { overlay, plan, at } of positioned) placeHouse(world, layers, overlay, plan, at);
   return saveM2World(writes, world);
+}
+
+async function auditVillageCohortPreflight({ world, cohort, scope, prepared, record, expected }) {
+  const { seed } = scope;
+  const raw = memoryStorage();
+  const { storage, options } = startVillagePlacementFixture(raw, scope, prepared);
+  const witnessKey = villagePlacementWitnessKey(seed);
+  const first = prepared.positioned[0].plan;
+  const cell = [first.origin[0], 30, first.origin[2]];
+  const editThenRevert = () => {
+    const snapshot = world.save();
+    assert.equal(world.get(...cell), BLOCK.AIR);
+    assert.equal(world.set(...cell, BLOCK.STONE), true);
+    assert.equal(world.set(...cell, BLOCK.AIR), true);
+    assert.deepEqual(world.save(), snapshot);
+  };
+  let activeWorld = world;
+  const issue = () => {
+    const preflight = prepareHearthVillageCohort({ ...cohort, getWorld: () => activeWorld });
+    assert.equal(preflight.ok, true);
+    return preflight;
+  };
+  const writeNative = () => assert.fail('Rejected placement called a save owner');
+  const refusal = async (preflight, state, stage = record) => {
+    assert.deepEqual(await preflight.place({ ...options, record: stage, writeNative }), { ok: false, state });
+    assert.equal(storage.getItem(witnessKey), null);
+    assert.deepEqual(readVillagePlacementSave(storage, seed), prepared.before);
+  };
+  const stale = issue();
+  editThenRevert();
+  await refusal(stale, 'stale-world-revision');
+  const switched = issue();
+  activeWorld = openM2World(storage, planM2WorldChoice(String(seed))).world;
+  await refusal(switched, 'world-changed');
+  activeWorld = world;
+  const plans = prepared.positioned.map(plot => plot.plan);
+  const other = encodeVillagePlacementStage({ ...scope, before: prepared.before, staged: expected,
+    plans: [first, { ...plans[1], sourceVersion: '0'.repeat(64) }] });
+  await refusal(issue(), 'unmatched-stage', other);
+
+  const interrupted = issue();
+  const separate = startVillagePlacementFixture(memoryStorage(), scope, prepared);
+  await assert.rejects(interrupted.place({ ...separate.options, record, writeNative(writes) {
+    assert.equal(separate.storage.getItem(witnessKey), record);
+    editThenRevert();
+    writes.setItem(worldSlotKey(seed), expected.base[0]);
+  } }), /authority expired/);
+  assert.deepEqual(readVillagePlacementSave(separate.storage, seed), prepared.before);
+
+  const placed = await issue().place({ ...options, record, writeNative(writes) {
+    assert.equal(storage.getItem(witnessKey), record);
+    const saved = saveNativeVillage(writes, seed, prepared.positioned);
+    assert.equal(saved.ok, true, saved.reason);
+  } });
+  assert.equal(placed.state, 'staged');
+  assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
+  return { recordSha256: createHash('sha256').update(record).digest('hex'),
+    revertedEditRefusedBeforeWitness: true, worldSwitchRefusedBeforeWitness: true,
+    differentVersionRefusedBeforeWitness: true, midPlacementRevocationPreservedSaves: true,
+    validCohortPlacedExactOwnerBytes: true };
 }
 
 async function auditDurableVillage({ scope, prepared, record, expected, reviewReceipt }) {

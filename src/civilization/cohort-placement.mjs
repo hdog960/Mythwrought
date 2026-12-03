@@ -1,0 +1,43 @@
+import { withVillagePlacementOwner } from './placement-owner.mjs';
+import { matchesVillagePlacementPlans } from './placement-stage.mjs';
+import { prepareHearthVillagePlacement } from './village-plot.mjs';
+
+// Authorize the canonical native placement against the same geometry and
+// collision-source revision that were used for the preflight of every plot.
+export function prepareHearthVillageCohort({ getWorld, site, plots, planBuildingPlacement }) {
+  const world = getWorld();
+  const { generator } = world.base?.generationProfile ?? {};
+  const scope = Object.freeze({ site: site.id, seed: world.seed, generator });
+  if (!Array.isArray(plots) || plots.length < 1 || plots.length > 8)
+    return { ok: false, state: 'invalid-cohort' };
+  const plans = plots.map(({ candidate }) => structuredClone(candidate.plan));
+  const checks = plots.map(({ contract, candidate }) =>
+    prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate));
+  const refused = checks.find(check => !check.ok);
+  if (refused) return { ok: false, state: refused.reason };
+
+  const stale = () => {
+    for (const check of checks) {
+      const failure = check.checkRevision();
+      if (failure) return failure.reason;
+    }
+    return null;
+  };
+  async function place({ record, writeNative, verifyWriteAuthority, ...options }) {
+    if (typeof writeNative !== 'function' || typeof verifyWriteAuthority !== 'function')
+      throw TypeError('Expected scoped village placement host');
+    const result = await withVillagePlacementOwner({ ...options, scope,
+      verifyWriteAuthority: identity => !stale() && verifyWriteAuthority(identity) === true }, async owner => {
+      if (!matchesVillagePlacementPlans(record, scope, plans)) return { ok: false, state: 'unmatched-stage' };
+      for (const check of checks) {
+        const latest = check.recheck();
+        if (!latest.ok) return { ok: false, state: latest.reason };
+      }
+      const prepared = owner.prepare(record);
+      return prepared.state === 'prior' ? owner.apply(writeNative) : prepared;
+    });
+    const failure = result.state === 'write-authority' ? stale() : null;
+    return failure ? { ok: false, state: failure } : result;
+  }
+  return Object.freeze({ ok: true, place });
+}
