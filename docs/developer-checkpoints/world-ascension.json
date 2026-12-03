@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "af796ecda26344a837d00b6fa504d15d1aafafcc",
+  "head": "9ce4b59210ca11fade17879f160449e4c077c594",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha development continuity. Aetherwilds gateway material census and original registry fence reconciled.",
+  "phase": "Alpha development continuity. Forgotten Sands Dry Basin qualified against receiving v2 terrain.",
   "session": "alpha-20261203-business-civ-plot-01",
   "operator": "business",
-  "done": "Verified the exact 353-cell gateway uses 283 ancient rune masonry, 41 aetherstone, 23 veil metal and six luminal stone cells. All four uniquely resolve to the pinned full-cell source descriptors. Ran the original UNI readAWRegistryFence with its original dependencies and with the receiving runtime's four exact registry readers. Both returned 272 known IDs with the same digest and Creative revision. No matching host labels or approved numeric map were present. No allocations or registrations occurred. The two native surface-to-gateway paths remain verified in a read-only view.",
-  "blocker": "The original material fence explicitly covers known IDs and does not certify complete global reservations. The exact gateway materials are symbolic on the receiving branch. A canonical numeric map and owner approval remain required before actual placement. This does not block independent regional work or CIV read-only recovery development.",
-  "remaining": "Reconcile a complete approved global material reservation before registering the original symbols. Qualify gateway GPU and canonical writer integration, natural activation, Aetherwilds gameplay, other UNI lanes, remaining World Ascension regions, CIV and Veilreach gates. Preserve physical device and creator release requirements.",
-  "next": "Advance Forgotten Sands on actual World Ascension terrain using the pinned Dry Basin source at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Reuse its existing signed fixture and native controller, verify current cave/oasis/read-only source protection and plan an immutable generation successor for any admitted changes. Continue CIV owner admission and Aetherwilds registration decisions independently.",
+  "done": "The original Forgotten Sands source at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54 proposed the exact retained basins on v2 seed -743 at [619,5,-108] and seed 10301 at [454,4,-149]. They match the original 32 and 206 probes and 746 and 721 cuts. Batch limits 17 and 64 yielded identical layouts. Current native movement walked both 29-position routes in each direction. Each retained 391 original floor cells, protected cave and oasis owners, refused an explicit reservation and player edit, and preserved the original save. Maximum positive binary face growth per owner was 93 and 82.",
+  "blocker": "The two basin layouts are verified read-only views. Current v2 natural terrain is immutable and the original surveys perform up to 512 probes per candidate tile, so profile the mounted reader before selecting the successor in regular New World. Aetherwilds materials require the complete approved reservation and CIV requires canonical physical persistence.",
+  "remaining": "Mount the bounded exact basin survey in a fresh immutable World Ascension successor, preserve v1/v2 worlds and qualify performance, rendering and the normal New World release candidate. Continue all other regional, CIV, UNI and Aetherwilds workstreams, with physical iPhone and creator release approval still open.",
+  "next": "Mount only the exact original Dry Basin tile selection and survey on a distinct receiving generation profile. Reuse the current desert, authored cave, oasis and save owners. Verify exact receiving v2/v3 comparison, bounded cold survey and schema-1 basin refill/replay on both signed fixtures before advancing regular New World selection.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node v24.22.3: node dev-recovery/probe-aetherwilds-material-fence.mjs <clean-Aetherwilds-checkout> <clean-UNI-checkout> reproduced the committed report byte-for-byte. The probe validates source heads, blueprint cell census, exact descriptors and every original fence dependency redirected for the receiving comparison.",
-    "node --check and git diff --check passed. This read-only preflight changes no material registry, terrain, renderer, save or public cache dependencies. Standing rules #492, #498, #501 and #509 apply."
+    "Node v24.22.3: node tools/world-ascension/audit-dry-basin.mjs <clean-detached-forgotten-sands-checkout> reproduced the committed report byte-for-byte. It verified the original survey schedules, signed plans, native movement, protected cells, stable saves and face counts.",
+    "node --check and git diff --check passed. This development-only audit did not change the 417-asset shell or reuse unrelated regional browser results as a new gate. Standing rules #492, #498, #501 and #509 apply."
   ],
   "files": [
-    "dev-recovery/probe-aetherwilds-material-fence.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-03/aetherwilds-gateway-material-fence.json",
+    "tools/world-ascension/audit-dry-basin.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-03/forgotten-sands-dry-basin-v2.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/devkit/continuity.mjs status and verify the exact head and active Business session before writes. Release normally to personal if possible. When Business usage interrupts and release cannot run, confirm writer cessation and authorize recovery of the exactly reported head.",
-    "Reconstruct the exact probes using Aetherwilds 8540637a96455919916bc54a32531982a2790ffb and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. See the continuation index for normal Peaks v2 New World and CIV recovery evidence."
+    "Check node tools/devkit/continuity.mjs status for current HEAD and Business session alpha-20261203-business-civ-plot-01. If the session ends through usage, Personal can resume via exact-head creator-authorized recovery after writer cessation. Release to personal for a planned handoff.",
+    "Reopen the pinned Forgotten Sands source 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54 and run the audit from the current branch. Use the existing source hash, chosen tile and protected inputs to verify any mounted successor.",
+    "Peaks v2 is the current ordinary development generator with verified installed Chromium evidence. The material and CIV open owner decisions remain documented separately in the continuation index."
   ]
 }
