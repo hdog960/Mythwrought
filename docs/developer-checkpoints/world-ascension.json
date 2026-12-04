@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a82d7e209d11072df01cdae1a8434e7aa8dddd4c",
+  "head": "cd004daed38379a38bb7132defe1a9943309557d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV / strict village extension and existing adopted creature roster recovery.",
+  "phase": "World Ascension / bounded v7 Frostbound atlas lookups and identical native terrain.",
   "session": "alpha-20261203-personal-civ-extension-01",
   "operator": "personal",
-  "done": "The roster reader now recognizes an extension receipt tied to the same settlement, seed, generator, canonical claim and digest. A focused closed Chromium run adopted the original roster after Redwash, committed the extension as receipt 5, preserved all prior receipts and aggregate bytes, and reopened the same creature with the retired writer still fenced. The native build and Sunshale walk remained exact.",
-  "blocker": "Existing Adventure commerce still requires funded wallet, admitted stock and merchant owners for an actual purchase. World Ascension v7 is mounted in a development profile and still requires target-device performance and the original release gates.",
-  "remaining": "Continue regional runtime optimization and ordinary New World readiness, preserve the pending CIV commerce and inhabitant admissions, and close the full Alpha roadmap, device and creator publication gates.",
-  "next": "Measure and reduce repeated Frostbound atlas tile lookup work for signed Sleeping Titan and Frostfire Shrine cold approaches. Preserve exact v7 mesh, native collision and save baselines and the live 32-tile bound. Keep the ordinary world creation default until the original admission gates close.",
+  "done": "Removed repeated tile map lookup and out-of-formation voxel key generation from the active atlas path. Cold native 25-owner mesh medians fell 559→526 ms at Sleeping Titan, 508→462 ms at Frostfire Shrine and 567→504 ms at Frozen Worldwyrm. The mesh digests are byte-identical in every sample. Exact signed layouts, native walks and mine/save replay still pass. Older source-owned landmark cells and the 32-tile limit are retained.",
+  "blocker": "The new release candidate has exact native and PWA atomic-cache evidence. A fresh installed-game replay and physical iPhone performance are still open. The existing World Ascension profile default is subject to those gates.",
+  "remaining": "Complete the original Alpha workstreams, the canonical CIV merchant and item authorities, the target-device Frostbound and Floating Fix gates, ordinary World Ascension integration and separately approved publication.",
+  "next": "Run one targeted installed v7 Frostbound offline replay for the optimized package and prepare the signed physical iPhone acceptance recipe. In parallel when device input is pending, advance an independent original Alpha gate such as bounded CIV natural wall surveying or approved Aetherwilds material-owner qualification. Reuse the recent exact browser roster and Redwash evidence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The closed Chromium harness with --village-service, --village-extension and --roster-before-extension passed with receipts 1–5, cold adopted creature, unchanged physical and aggregate bytes, and forward passage through Sunshale.",
-    "The focused update and atomic cache suite passed 16/16 and the manifest validator verified 452 staged assets. The exact native stage digest was unchanged. Rule #501 evidence reuse and creator publication gates preserved."
+    "node tools/world-ascension/measure-frostbound-approach.mjs . 3 BASELINE_CHECKOUT passed three alternating native samples each at the signed Titan, Shrine and Worldwyrm. Every measured mesh digest, resident owner count and opaque byte count matched.",
+    "node tools/world-ascension/audit-frostbound-landmarks.mjs ORIGINAL_FROSTBOUND_CHECKOUT --catalog-v3-mounted preserved both exact native layouts, walks, save edits and four historical landmarks.",
+    "The focused update and atomic PWA suite passed 16/16. Manifest verified 452 staged assets. Rule #501 focused qualification and #492, #498, #509 preserved."
   ],
   "files": [
-    "src/age-of-integration/private-roster-adoption.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/civilization/VILLAGE_ROSTER_EXTENSION_EVIDENCE.json",
+    "src/world-ascension/frostbound-landmarks.mjs",
+    "tools/world-ascension/measure-frostbound-approach.mjs",
     "src/app-update.mjs",
     "sw-m5.js",
     "sw-nonblock-stage.js",
     "index.html",
-    "nonblock-stage-assets.json"
+    "nonblock-stage-assets.json",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-03/frostbound-atlas-v7-lookup.json"
   ],
   "recovery": [
-    "Verify GitHub authority using node tools/devkit/continuity.mjs status. Personal session alpha-20261203-personal-civ-extension-01 published this state.",
-    "Use the exact Redwash and extension fixtures and disposable --durable save file from CONTINUATION.md. Preserve both the plain and roster-first browser evidence."
+    "Resume from GitHub continuity status and keep exact owner sequencing. For performance comparison detach the listed baseline and use the exact original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2.",
+    "The current branch retains the CIV counter and roster extension checkpoint. The release candidate and tests are development qualification. Physical iPhone and explicit production approval remain recorded gates."
   ]
 }
