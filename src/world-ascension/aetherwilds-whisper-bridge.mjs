@@ -1,0 +1,59 @@
+import { dungeonRoom13 } from '../aetherwilds/dungeon-thirteen.mjs';
+import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
+import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
+
+const room = dungeonRoom13(0, 0);
+const air = 'aw:air';
+const shell = allocation17()[0].ids.at(-1);
+const center = { x: -1680, y: -51, z: -2249 };
+export const WHISPER_GATE = Object.freeze({ x: -1726, z: center.z });
+const [entry, exit] = room.entrances.map(point => center.x + point.z);
+const roof = Math.max(...room.cells.map(point => point.y));
+const key = (x, y, z) => [x, y, z].join(',');
+
+export function createAetherwildsWhisperBridge(world, gallery) {
+  const floor = center.y, arrival = world.arrival();
+  const testedGate = [1, 2, 3].map(dy => [WHISPER_GATE.x, floor + dy, WHISPER_GATE.z]);
+  if (testedGate.some(([x, y, z]) => gallery.cell(x, y, z) !== shell || gallery.cell(x - 1, y, z) !== air))
+    throw Error('Whisper Bridge requires the original Cloud Gallery wall');
+  for (let dz = -1; dz <= 1; dz++) for (let dy = 1; dy <= 3; dy++) {
+    const x = exit + 1, z = center.z + dz;
+    if (world.cell(x, floor + dy, z) !== world.surface(x, z).stone)
+      throw Error('Whisper Bridge far portal must retain its natural seal');
+  }
+
+  const authored = new Map(room.cells.map(({ x, y, z, material }) =>
+    [key(center.x + z, floor + y, center.z - x), material]));
+  const materials = new Map(), changed = [];
+  function put(x, y, z, material) {
+    materials.set(key(x, y, z), material);
+    changed.push([x, y, z]);
+  }
+  function requireNatural(x, z, top) {
+    if (protectedAetherwildsRoomColumn(world, arrival, { biome: room.biome, x, z, floor, top }))
+      throw Error('Whisper Bridge conflicts with protected terrain');
+  }
+  for (const point of room.cells) {
+    if (point.y !== 0) continue;
+    const x = center.x + point.z, z = center.z - point.x;
+    requireNatural(x, z, floor + roof);
+    for (let y = floor; y <= floor + roof; y++) put(x, y, z, authored.get(key(x, y, z)) ?? air);
+  }
+  for (let x = WHISPER_GATE.x + 1; x < entry; x++) {
+    for (let z = center.z - 1; z <= center.z + 1; z++) {
+      requireNatural(x, z, floor + 4);
+      for (let dy = 0; dy <= 4; dy++) put(x, floor + dy, z, dy === 0 || dy === 4 || z !== center.z ? shell : air);
+    }
+  }
+  for (const [x, y, z] of testedGate) put(x, y, z, air);
+  return Object.freeze({ changed,
+    cell(x, y, z) {
+      if (x < WHISPER_GATE.x || x > exit || y < floor || y > floor + roof || Math.abs(z - center.z) > 10) return undefined;
+      return materials.get(key(x, y, z));
+    },
+    nameAt({ x, feet, z, onGround }) {
+      return onGround && x >= entry && x <= exit && Math.abs(feet - floor - 1) <= .1 &&
+        materials.has(key(Math.floor(x), floor, Math.floor(z))) ? room.name : null;
+    },
+  });
+}
