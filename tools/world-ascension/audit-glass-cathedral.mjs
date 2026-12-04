@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR as cathedral,
-  WORLD_ASCENSION_ECHOING_HALL_GENERATOR as hall, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR as forest } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR as hall, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR as forest,
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BLOCK, chunkWindow, meshChunk } from '../../src/voxel.mjs';
@@ -13,9 +14,11 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode] = process.argv.slice(2);
-assert.ok(mode === undefined || mode === '--echoing-hall');
+assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary');
 const echoingHall = mode === '--echoing-hall';
-const current = echoingHall ? hall : cathedral, previous = echoingHall ? cathedral : forest;
+const crownAndSanctuary = mode === '--crown-and-sanctuary';
+const current = crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
+const previous = crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
 const sourceHead = '0f415334a1d965e097824e144f861e089989bfcd';
 assert.ok(source, 'Pass the pinned Shattered Peaks source checkout');
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
@@ -27,23 +30,24 @@ const [{ ShatteredPeaksStrataWorld }, { surveyShatteredPeaksDiscoveryTile }, { s
     load('shattered-peaks-glass-cathedral.mjs')]);
 const digest = mesh => createHash('sha256').update(new Uint8Array(mesh.buffer)).digest('hex');
 
-function auditSite({ seed, tile, origin, probes, cells, crest }) {
+function auditSite({ seed, tile, origin, probes, cells, crest, version = echoingHall ? 4 : 3,
+  family = echoingHall ? 'The Echoing Hall' : 'The Glass Cathedral', footings = echoingHall ? 14 : 10, stations = 13 }) {
   const donor = new ShatteredPeaksStrataWorld(seed);
   let scan, cursor, examined = 0;
   do {
-    scan = surveyShatteredPeaksDiscoveryTile(donor, ...tile, { version: echoingHall ? 4 : 3, limit: 64, cursor });
+    scan = surveyShatteredPeaksDiscoveryTile(donor, ...tile, { version, limit: 64, cursor });
     cursor = scan.cursor;
     examined += scan.probes;
   } while (cursor);
-  assert.equal(scan.family, echoingHall ? 'The Echoing Hall' : 'The Glass Cathedral');
+  assert.equal(scan.family, family);
   assert.equal(scan.state, 'admitted');
   assert.equal(examined, probes);
   const formation = scan.discovery;
   assert.deepEqual(formation.origin, origin);
   assert.deepEqual(formation.crest, crest);
   assert.equal(formation.cells.length, cells);
-  assert.equal(formation.footings.length, echoingHall ? 14 : 10);
-  assert.equal(formation.route.length, 13);
+  assert.equal(formation.footings.length, footings);
+  assert.equal(formation.route.length, stations);
   const profile = fourRegionProfile(seed, current);
   const world = new FourRegionWorld(seed, profile);
   const old = new FourRegionWorld(seed, fourRegionProfile(seed, previous));
@@ -87,6 +91,34 @@ function auditSite({ seed, tile, origin, probes, cells, crest }) {
   return { seed, tile, probes: examined, origin: formation.origin, crest: crestBlock, cells: formation.cells.length,
     footings: formation.footings, route: formation.route, forward, reverse,
     residents: residents.length, upperResidents: occupied.length, meshes };
+}
+
+if (crownAndSanctuary) {
+  const cases = [
+    { seed: 10301, tile: [-5, -2], origin: [-538, 27, -156], crest: [-538, 36, -153], probes: 3446, cells: 47,
+      version: 5, family: 'The Obsidian Crown', footings: 12, stations: 15 },
+    { seed: 10301, tile: [-4, -1], origin: [-392, 53, -21], crest: [-396, 63, -21], probes: 1018, cells: 56,
+      version: 6, family: 'The Crystal Sanctuary', footings: 18, stations: 17 },
+  ].map(auditSite);
+  const world = new FourRegionWorld(10301, fourRegionProfile(10301, current));
+  const before = new FourRegionWorld(10301, fourRegionProfile(10301, previous));
+  const donor = new ShatteredPeaksStrataWorld(10301);
+  let cursor, scan;
+  do {
+    scan = surveyShatteredPeaksDiscoveryTile(donor, -4, -1, { cursor, version: 4, limit: 64 });
+    cursor = scan.cursor;
+  } while (cursor);
+  assert.equal(scan.family, 'The Echoing Hall');
+  for (const [x, y, z, id] of scan.discovery.cells) {
+    assert.equal(before.get(x, y, z), id);
+    assert.equal(world.get(x, y, z), id);
+  }
+  const hallRoute = scan.discovery.route.map(([x, feet, z]) => ({ x, feet, z }));
+  assert.equal(traverseRetainedDescent(world, hallRoute).reached, hallRoute.length);
+  assert.equal(traverseRetainedDescent(world, hallRoute.toReversed()).reached, hallRoute.length);
+  const retainedHall = { origin: scan.discovery.origin, cells: scan.discovery.cells.length, route: scan.discovery.route };
+  console.log(JSON.stringify({ sourceHead, generator: current, previous, cases, retainedHall }, null, 2));
+  process.exit(0);
 }
 
 if (echoingHall) {
