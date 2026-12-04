@@ -282,7 +282,10 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
 }
 
 function inspectSavedVillage(extensionFixture, inspect) {
-  const { seed, staged } = JSON.parse(JSON.parse(extensionFixture.record).raw);
+  const scope = villagePlacementStageScope(serviceFixture.record);
+  const { stage } = openVillagePlacementStage(extensionFixture.record, scope);
+  assert.ok(stage?.extension, 'Invalid Redwash extension');
+  const { seed, staged } = stage;
   const storage = storageForVillageImage(seed, staged);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
   mountConstruction(world, storage);
@@ -539,9 +542,12 @@ function upperConstruction(loaded, cells) {
   return { upperSections: sections.size, maximumUpperBytes };
 }
 
-export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlacement) {
+export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlacement, atCounter) {
   const { blueprint, candidate: { plan, approaches } } = serviceFixture;
-  const { seed, staged } = JSON.parse(JSON.parse(extensionFixture.record).raw);
+  const scope = villagePlacementStageScope(serviceFixture.record);
+  const { stage } = openVillagePlacementStage(extensionFixture.record, scope);
+  assert.ok(stage?.extension, 'Invalid Redwash extension');
+  const { seed, staged } = stage;
   const storage = storageForVillageImage(seed, staged);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
   mountConstruction(world, storage);
@@ -566,6 +572,7 @@ export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlac
     assert.equal(stepPlayer(world, pose, { forward: 1 }, 1 / 60).hitWall, false, 'Native counter approach');
   }
   assert.deepEqual(counter.read()?.point, counter.point);
+  atCounter?.(counter.read);
   const arrived = { ...pose };
   pose.onGround = false;
   assert.equal(counter.read(), null);
