@@ -79,8 +79,9 @@ const v39Placement = v39Village || (!stagedSettlement && identity.generator === 
 const v39Evidence = v39Placement ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json'), 'utf8')) : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
+const districtEvidence = secondTown?.service ? 'civ-v39-second-town-service-native.json' : 'civ-v39-second-town-paved-native.json';
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
-  'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-paved-native.json'), 'utf8')).surveys.at(-1).district : null;
+  'docs/developer-checkpoints/evidence/2026-12-04', districtEvidence), 'utf8')).surveys.at(-1).district : null;
 if (secondTown) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const currentTown = temperateTown && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
 const townStages = currentTown ? JSON.parse(await readFile(resolve(root,
@@ -94,8 +95,9 @@ const roadWitness = stagedSettlement?.road ??
 const serviceFixture = stagedSettlement?.service ??
   (serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null);
 if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
-  temperateTown ? '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b' :
-    'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+  secondDistrict?.replay.service.sourceVersion ?? (temperateTown ? '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b' :
+    'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'));
+if (secondTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), secondDistrict.serviceSha256);
 if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
@@ -861,12 +863,22 @@ try {
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    const entrances = temperateTown ? serviceResult.entrances : serviceResult.entrances.slice(0, 1);
+    const entrances = temperateTown || secondTown ? serviceResult.entrances : serviceResult.entrances.slice(0, 1);
     for (const entrance of entrances) await enterService(reopened, entrance);
     let redwash;
     if (oasisVillage) {
       redwash = await walkToCounter(reopened, serviceResult, serviceFixture.point, serviceFixture.candidate.plan.sourceVersion);
       assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
+    }
+    const districtHouseDoors = [];
+    if (secondTown) {
+      for (const { plan, approaches: [lane] } of roadWitness.buildings) {
+        const { at, facing } = plan.entrances[0];
+        assert.equal(facing, 'north');
+        await enterService(reopened, { at, cross: 0, lane: at[0] + .6, approach: lane.at(-1) });
+        districtHouseDoors.push({ canonicalId: plan.canonicalId, at });
+      }
+      assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     }
     if (secondServiceResult) {
       for (const entrance of secondServiceResult.entrances) await enterService(reopened, entrance);
@@ -882,7 +894,9 @@ try {
         mountHeldForSecondServiceReceipt: true } : {}),
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
       ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
-      ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}) }, null, 2));
+      ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}),
+      ...(secondTown ? { generator: identity.generator, classification: 'town', serviceEntrances: entrances,
+        districtHouseDoors, roadCount: roadResult.count } : {}) }, null, 2));
   } else if (settlementRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];

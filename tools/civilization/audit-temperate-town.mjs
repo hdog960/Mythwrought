@@ -12,6 +12,7 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replayVillageCohort, replayVillageRoad } from './village-plot-replay.mjs';
+import { connectTownService, openTownService } from './town-service-survey.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
@@ -94,54 +95,10 @@ if (stagePath || temple) {
   const roadCells = new Set(road.map(([x, , z]) => x + ',' + z));
   const districtReserved = (x, z) => roadReserved(x, z) || roadCells.has(x + ',' + z);
 
-  async function openService(id, version) {
-    const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
-    assert.equal(hash(JSON.stringify(blueprint)), version);
-    assert.equal(fixture.qualification, 'provisional');
-    assert.equal(await inherited.loadBlueprint(id, { settlement: 'town', version }), null);
-    const original = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
-    assert.equal(hash(original), fixture.testedSite.evidenceSha256);
-    const native = JSON.parse(original).rows.find(row => row.canonicalId === id);
-    assert.equal(native.replay.snapshotDigest, fixture.testedSite.snapshotSha256);
-    const { traceTradeNavigation } = await import(pathToFileURL(resolve(builder, 'tools/building-pool/trace-trade-navigation.mjs')));
-    return { blueprint, contract: createPlacementContract(fixture.placement), traceTradeNavigation,
-      expectedNavigation: native.replay.navigation.reachedPositions };
-  }
-
-  function connectService(terrain, source, centers, isReserved, { radius = 32, reserveApproaches = false } = {}) {
-    const { contract } = source;
-    let connections;
-    const report = surveyHearthTownPlot(terrain, site, contract, planBuildingPlacement, {
-      radius, centers, isReserved, tradeApproach: true,
-      acceptPlacement(candidate) {
-        const { plan, approaches } = candidate;
-        const ownReservation = reserveApproaches ? hearthPlotReservation(candidate) : (x, z) => covers(plan.bounds, x, z);
-        const links = [];
-        for (const lane of approaches) {
-          const end = lane.at(-1);
-          const distance = ([x, , z]) => Math.abs(x - end[0]) + Math.abs(z - end[2]);
-          let link;
-          for (const point of road.toSorted((a, b) => distance(a) - distance(b)).slice(0, 6)) {
-            const found = findVillageConnection(terrain, site, point, end,
-              (x, z) => isReserved(x, z) || ownReservation(x, z));
-            if (found?.forward.ok && found.reverse.ok) {
-              link = { roadIndex: road.indexOf(point), route: found.route };
-              break;
-            }
-          }
-          if (!link) return false;
-          links.push(link);
-        }
-        connections = links;
-        return true;
-      },
-    });
-    const { candidate } = report;
-    if (!candidate) return report;
-    return { ...report, ...source, connections,
-      prepare: getWorld => prepareHearthTownPlacement(getWorld, site, contract, planBuildingPlacement, candidate,
-        { isReserved, tradeApproach: true }) };
-  }
+  const openService = (id, version) => openTownService({ builder, inherited, createPlacementContract }, id, version);
+  const connectService = (terrain, source, centers, isReserved, options) => connectTownService({
+    terrain, site, source, road, centers, isReserved, planBuildingPlacement, ...options,
+  });
 
   let service, extendService;
   if (theater || temple) {

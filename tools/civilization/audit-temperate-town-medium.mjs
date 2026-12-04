@@ -12,13 +12,17 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { prepareTownRoad } from '../../src/civilization/village-road.mjs';
 import { replayVillageCohort, replayVillagePlot, replayVillageRoad } from './village-plot-replay.mjs';
+import { connectTownService, openTownService } from './town-service-survey.mjs';
 
-const [builder, mode, stageFlag, ...extra] = process.argv.slice(2);
+const [builder, mode, ...flags] = process.argv.slice(2);
 const district = mode === '--district';
-const stagePath = stageFlag?.startsWith('--stage=') ? stageFlag.slice('--stage='.length) : null;
-assert.ok(builder && !extra.length && [undefined, '--bramblebend', '--district'].includes(mode) &&
-  (stageFlag === undefined || (district && stagePath)),
-  'Pass the pinned Builder checkout with --bramblebend, or --district and optional --stage=PATH.');
+const serviceRequested = flags.includes('--service');
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
+const stagePath = stageFlag?.slice('--stage='.length);
+assert.ok(builder && [undefined, '--bramblebend', '--district'].includes(mode) && (!stageFlag || stagePath) &&
+  (district || flags.length === 0) && new Set(flags).size === flags.length &&
+  flags.every(flag => flag === stageFlag || flag === '--service'),
+  'Pass the pinned Builder checkout with --bramblebend, or --district with optional --service and --stage=PATH.');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] =
@@ -110,15 +114,37 @@ async function connectDistrict(world, site, first, firstPlot) {
       { isReserved: reserveFirst }).ok);
     const plans = [firstPlot, { overlay: buildHearthsDoorSuccessor(blueprint), plan: candidate.plan, approach: candidate.approaches[0] }];
     for (const [x, , z] of connection.route.slice(1, -1)) assert.ok(!reserveFirst(x, z) && !reserveSecond(x, z));
+    const road = connection.route;
+    const reserved = (x, z) => reserveFirst(x, z) || reserveSecond(x, z);
+    const services = [];
+    const service = serviceRequested ? await surveyDistrictService(world, site, road, reserved, services) : undefined;
     const capture = {};
-    const native = stagePath ? await replayVillageRoad({
-      world, plots: plans, site, route: connection.route, doorCrossing: hearthsDoorCrossing,
-      prepareRoad: prepareTownRoad, reserved: (x, z) => reserveFirst(x, z) || reserveSecond(x, z),
-      capture: records => Object.assign(capture, records),
-    }) : await replayVillageCohort({ world, plots: plans, connection: connection.route, doorCrossing: hearthsDoorCrossing });
+    const native = stagePath || serviceRequested ? await replayVillageRoad({
+      world, plots: plans, site, route: road, doorCrossing: hearthsDoorCrossing, prepareRoad: prepareTownRoad, reserved, service,
+      capture: stagePath ? records => Object.assign(capture, records) : undefined,
+    }) : await replayVillageCohort({ world, plots: plans, connection: road, doorCrossing: hearthsDoorCrossing });
     if (stagePath) await writeFile(stagePath, JSON.stringify(capture) + '\n', { flag: 'wx' });
-    return { surveys, ...(stagePath ? { placementSha256: hash(capture.placement) } : {}), second: { id, version, origin: candidate.plan.origin, foundationCells: candidate.plan.foundationCells,
+    return { surveys, ...(serviceRequested ? { services } : {}),
+      ...(stagePath ? { placementSha256: hash(capture.placement), ...(capture.service ? { serviceSha256: hash(capture.service.record) } : {}) } : {}), second: { id, version, origin: candidate.plan.origin, foundationCells: candidate.plan.foundationCells,
       approaches: candidate.approaches }, route: connection.route, replay: native };
   }
   return { surveys };
+}
+
+async function surveyDistrictService(terrain, site, road, reserved, surveys) {
+  const roadCells = new Set(road.map(([x, , z]) => x + ',' + z));
+  const isReserved = (x, z) => reserved(x, z) || roadCells.has(x + ',' + z);
+  const anchors = [.15, .45, .7, .9].map(ratio => road[Math.floor((road.length - 1) * ratio)]);
+  const centers = anchors.flatMap(([x, y, z]) => [[x - 34, y, z + 15], [x + 25, y, z - 30]]);
+  const pins = [
+    ['r2:jeweler:temperate:medium:01', '91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1'],
+    ['r2:theater:temperate:small:02', '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b'],
+  ];
+  for (const [id, version] of pins) {
+    const source = await openTownService({ builder, inherited, createPlacementContract }, id, version);
+    const result = connectTownService({ terrain, site, source, road, centers, isReserved, planBuildingPlacement,
+      reserveApproaches: true });
+    surveys.push({ id, version, attempts: result.attempts, refusals: result.refusals });
+    if (result.candidate) return result;
+  }
 }
