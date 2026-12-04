@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8a1a862ed963867a0ffc89e22aa6452f9a7e9e30",
+  "head": "78f16ebb7bcb156781482c68c80ebaae5c09ce13",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV qualifies the first two original temperate town residences",
+  "phase": "CIV qualifies the first durable temperate town road",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The signed seed-180 town at region [4,0] accepts original Hearth 009 and 016 under its own terrain authority. Both turn-0 houses reopen via original world and construction saves. Native movement verifies 1051 original interior positions, eighteen paired doors and both directions of the 61-position natural connection. The earlier east- and west-facing oasis evidence remains byte-exact.",
-  "blocker": "The first original large Market Square and medium Jeweler both refused the eight sampled areas with their exact terrain and approach limits. Neither advanced to materialization. A dedicated market district search or another verified type remains necessary.",
-  "remaining": "Pave the verified town connection and qualify services, market, population and receipts under CIV6. The target is 12-16 buildings. Wider CIV, UNI, WA, physical iPhone and creator production release are open.",
-  "next": "Extend the road planner to explicit town authority without changing verified village behavior. Replay the original 61-position native connection with limestone paving and preserve both north-facing approaches. Then continue the exact temperate Theater candidate or use the original market receipt in a bounded flatter town district.",
+  "done": "The original seed-180 town road receives 59 limestone cobble cells through its own placement authority. The paved 61-position connection goes around the three reserved north-approach cells in the initial walk. Both houses and their thresholds remain intact. Chromium repairs an interrupted road primary, rejects stale terrain and changed evidence, waits for receipt 2 and uses native forward input on the cold reopened road and both north-facing doors. Stage v55 has 489 verified assets.",
+  "blocker": "The first town remains a two-residence qualified candidate. The Theater has a viable natural-plot and path scout but no mounted evidence yet.",
+  "remaining": "Temperate Theater and other CIV6 buildings, regional markets, citizens, UNI economic and Harvest settlement and further World Ascension work remain open. Device and creator approval gates apply.",
+  "next": "Add the exact original temperate Theater at [3558,8,358], turn 2, after the authenticated town road. Reuse Builder foundation and four native owner writes. Connect both south-facing doors to the second house approach [3573,8,410] with proposed 27- and 26-position paths. Verify the original 558 navigation positions and 4 stair paths, then persist the original service receipt.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native node tools/civilization/audit-temperate-town.mjs BUILDER verifies both exact original Hearth versions, qualification denials outside provisional placement, native house/road replay and original base state.",
-    "Existing seed-42 --cohort-service regression report compares byte-for-byte to checkpoint 118. v54 manifest still verifies 489 assets. Syntax and git diff --check."
+    "Native audit-temperate-town.mjs --stage validates classifier, protected approach refusal, 59 original paving cells, native approaches and both directions on the 61-position path.",
+    "Chromium --temperate-town=STAGES verifies live readback, failed prior-write recovery, scope-checked road receipt, stock forward through both north entrances, and original settlement receipt. Sixteen update/cache checks, v55 manifest and git diff --check."
   ],
   "files": [
-    "src/civilization/village-plot.mjs",
-    "src/civilization/hearth-materializer.mjs",
+    "src/civilization/road-placement.mjs",
+    "src/civilization/village-road.mjs",
     "tools/civilization/audit-temperate-town.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-road-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-road-browser.json"
   ],
   "recovery": [
-    "Pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Natural town civ:surface-v1:180:4:0. Starter residences [3516,9,430] and [3555,8,415]. Original 61-point road and all exact poses are in civ-temperate-town-native.json.",
-    "Provisional service candidates: Theater r2:theater:temperate:small:02 at 201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b, dimensions [37,14,35], turn 2. Market Square 069eccd89af991455fe0f6c986ef65eefa413645f45b0be46ab32a9138cfe915, Jeweler 91e8b4e5945930be671f835b76ab354e1166730a0f987c24e0eed4f5ea737dd1. Market and Jeweler each refused 2312 poses across eight settings near the starter district."
+    "Town stage bundle command in CONTINUATION.md, SHA-256 0e8f917c088dc7066f32c2f8344dc01e9ed61d3a5aaa437723064371c69a2b5d. Placement witness 0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0, browser road witness 22e269ea6a2b701481ddfd403dd2727eb7b93d883d0cf9299904aa28e44fb332. Stage v55 manifest 223bec14df7fab5e84bda646ece279d39dc9c0c6a055a05be2177cce5d452ded.",
+    "Original Theater source 201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b, fixture regional-trade-and-culture-native.json at Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Probe 614 with radius 32 and center prefix [3500,8,390], [3535,8,370], [3580,8,363], [3485,8,425], [3600,8,397], [3580,8,470], [3495,8,473], [3518,8,500]."
   ]
 }
