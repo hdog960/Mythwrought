@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a1440e954d5a2f5cfa7c589c4bb089c5b730de16",
+  "head": "b60d4fcffb09cb65a38fd7524958ecd27a481059",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,37 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV5 / all six original buildings replay together in one signed v2 save",
-  "session": "alpha-20261203-business-civ-host-02",
-  "operator": "business",
-  "done": "Materialized Sunshale, Emberwell and Marrowdune beside the authenticated Redwash, Micasill and Saltbough image. The original source navigation reached all 542, 416 and 526 new interior positions respectively. All four external links walk both ways and each authentic door pair blocks or clears correctly. The largest affected upper section used 47520 bytes. Schema-1 terrain and all native sidecars round-trip, with every older construction row retained.",
-  "blocker": "The six-building replay qualifies the native provisional sources and terrain. Full village production admission and active service functionality still await the recorded authority gates.",
-  "remaining": "Open all six in the scoped closed browser with an exact extension receipt and then integrate genuine service owners. CIV market/citizens/production catalog and all inherited World Ascension, UNI, device and release gates remain open.",
-  "next": "Bind the exact three-building extension to the existing private six-building village, using the same scoped terrain and construction writers and a distinct strict UNI extension receipt. Preserve the original settlement, road and Redwash receipts. Size the staged witness against the existing 2 MiB cap. Verify a closed Chromium cold reopen and native access, then proceed to original service gameplay authorities.",
+  "phase": "CIV5 / exact six-building extension and strict UNI receipt in the closed game.",
+  "session": "alpha-20261203-personal-civ-extension-01",
+  "operator": "personal",
+  "done": "Personal recovered the creator-authorized Business head and continued its next task. The versioned extension uses the existing native terrain, Pack 2, manual 1/4 and Pack 5 writers. It produces the original six-building snapshot with a 2,026,910-byte witness, 70,242 bytes under the existing cap. A closed Chromium reopen requires and recovers strict receipt 4, preserves settlement, road and Redwash receipts 1–3 byte for byte, and crosses the native Sunshale doorway.",
+  "blocker": "The candidate is active in the isolated loopback game fixture. Production catalog approval and original service inventory, commerce and shrine authority remain open. The extension witness is close to its current size cap.",
+  "remaining": "Connect original services and actors, qualify procedural village generation across the required biomes, and complete original production admissions, regional, UNI, Aetherwilds, Veilreach, Floating Fix and physical iPhone gates.",
+  "next": "Bind Redwash commerce to the existing Adventure and UNI merchant, quote, inventory and debit owners. Trace a real admitted provision item, authentic Redwash interaction pose and original canonical merchant transaction. Keep receipt 4 and all earlier placement receipts intact, and prove one purchase under the existing strict writer before adding UI or a second service.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-village-extension.mjs BUILDER_CHECKOUT --replay REDWASH_FIXTURE at adcdef7351e4c18a0129c50624cad4f7889e828b and exact prior service record f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706.",
-    "27282 schema-1 edits, 163 Pack 2 cells, 112 manual 1/4 cells and ten Pack 5 instances. Snapshot SHA-256 ed06596569bcce4ee1b9fae19d54f761f2e3bff39fe53c99f6669436da1e23a1. git diff --check passed."
+    "Exact Builder audit --stage reproduced six-building snapshot ed06596569bcce4ee1b9fae19d54f761f2e3bff39fe53c99f6669436da1e23a1 and bounded stage c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673.",
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=DISPOSABLE_FILE tests/civ-closed-game-browser.mjs --village-service=REDWASH_FIXTURE --village-extension=EXTENSION_FIXTURE passed. One focused run covers all four receipts and a cold native walk.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16. Cache manifest verified 452 staged assets. Reused Business native access evidence and used focused tests under #501."
   ],
   "files": [
-    "tools/civilization/audit-village-extension.mjs, tools/civilization/village-plot-replay.mjs and docs/civilization/VILLAGE_SIX_BUILDING_REPLAY_EVIDENCE.json"
+    "src/civilization/hearth-materializer.mjs",
+    "src/civilization/placement-owner.mjs",
+    "src/civilization/placement-stage.mjs",
+    "tools/civilization/audit-village-extension.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/civilization/VILLAGE_SIX_BUILDING_CLOSED_GAME_EVIDENCE.json",
+    "src/app-update.mjs",
+    "index.html",
+    "sw-m5.js",
+    "sw-nonblock-stage.js",
+    "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Sequence 62 produced the exact Redwash fixture and its three strict receipts. Sequence 63 carries the immutable six-plot survey and routes. Do not overwrite either historical record.",
-    "Read docs/CROSS_CODEX_CONTINUITY.md. Release normally to personal when ending Business, or authorize unexpected recovery of the exact current remote head if Business has stopped."
+    "Verify GitHub owner with node tools/devkit/continuity.mjs status. The active Personal session is alpha-20261203-personal-civ-extension-01.",
+    "Use exact clean Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Regenerate the --durable seed-180 file from the existing cohort audit and Redwash fixture through audit-village-service.mjs --stage. The six-building fixture is derived from that exact Redwash witness.",
+    "Earlier receipts, native proofs and inherited roadmap continuity remain available in docs/civilization/CONTINUATION.md and draft PR #564. Production needs the original creator approval."
   ]
 }
