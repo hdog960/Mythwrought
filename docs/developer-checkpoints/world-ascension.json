@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "aab1160cb9c6c1f9c8541d2deb47822fc77a42b0",
+  "head": "494fdb844164ceb404f6282a21101bfb617113b2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Regular first launch and New World now select the deep Underworld profile in v82",
+  "phase": "The v40 development profile qualifies closed Civilization startup and original UNI combat and crafting",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Fresh launch and the stock menu create World Ascension v40 in the development shell. Installed Chromium verified the generated stair at [389,-122,122] and all 521 public cached assets. The current save and a previously edited v1 save reopened offline with exact bytes.",
-  "blocker": "Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Verify the latest profile with the closed Civilization and UNI gameplay owners. Continue the remaining authorized Alpha roadmap gates.",
-  "next": "Run the native two-house Civilization durable witness on v40, then verify scoped UNI combat and handcraft through one closed-game replay.",
+  "done": "The seed-180 two-house placement recovers an interrupted save under the native journal on v40. Chromium on v82 cold reopens immutable placement and loot receipts, one Splitwood Slat and one Dry Twig following strict handcraft receipt 27. Earlier v39 reproduction keeps its own exact fixture.",
+  "blocker": "The v40 Civilization and handcraft validation is a closed development fixture. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Complete remaining original development roadmap lanes, including larger CIV districts, inventory and commerce authority, deeper Underworld and physical release gates.",
+  "next": "Continue a bounded original content slice. Check exact inherited Underworld lowest-layer sources for compatible supported geometry, or advance the second town through the existing service and plot owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "tests/world-ascension-peaks-offline-browser.mjs --creation-only passed v82 with first-run creation, stock New World, full cache SHA-256 and exact current and historical saves offline.",
-    "16 focused app-update and atomic offline tests passed. Current manifest verified 523 staged assets."
+    "tools/civilization/audit-village-cohort.mjs --durable with pinned Builder and UNI and --deep-profile reopened the exact placement receipt in a new process.",
+    "tests/civ-closed-game-browser.mjs --starter-handcraft passed on the disposable v40 native saves with no browser errors.",
+    "Node syntax and git diff --check passed."
   ],
   "files": [
-    "src/main.mjs",
-    "src/app-update.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/underworld-v40-stock-creation.json"
+    "tools/civilization/audit-village-cohort.mjs",
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v40-durable-startup.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v40-starter-handcraft-browser.json"
   ],
   "recovery": [
-    "Development release 20261204-underworld-deep-stair-rc2, stage v82, manifest SHA-256 2f4f7fb43f341ca83478f98d98eb5080e6a90d1bf75cb048152f975c6bc544bf."
+    "Recreate the disposable v40 browser input using the documented --durable command and --deep-profile. The authorized v82 dev release remains 20261204-underworld-deep-stair-rc2."
   ]
 }
