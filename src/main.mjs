@@ -1502,6 +1502,7 @@ function start(nonblockStage=null,developmentHost=null){
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             readArchivist:()=>readWorkplaceAction('archivist-lore'),
             readSeedTrader:()=>readWorkplaceAction('seed-exchange'),readLeafWeaver:()=>readWorkplaceAction('leaf-weaving'),
+            readCanopyHealer:()=>readWorkplaceAction('canopy-aid'),
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
               return target&&!target.region&&!regionalBranchActions[target.kind]&&
@@ -1551,6 +1552,7 @@ function start(nonblockStage=null,developmentHost=null){
         const label=trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
           trialTarget.kind==='seed-exchange'?'Trade Rootbell Nectar for Moon Burr Seed':
           trialTarget.kind==='leaf-weaving'?'Weave 2 Hush Fibers':
+          trialTarget.kind==='canopy-aid'?'Ask Canopy Healer for aid':
           regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
           regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
           trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
@@ -1848,6 +1850,15 @@ function start(nonblockStage=null,developmentHost=null){
           message(result.ok?ROOT_ARCHIVIST_LORE:'Face the Root Archivist at his record shelf to speak.');
           return;
         }
+        if(target.kind==='canopy-aid'){
+          const result=await owner.receiveCanopyAid();
+          if(result.ok){
+            const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+            await canonicalHealth?.refresh();
+            message('Canopy Healer restored '+(healthAfter-healthBefore)+' health.');
+          }else message(result.reason==='full-health'?'Your health is already full.':'Face the Canopy Healer at the treatment cot for aid.');
+          return;
+        }
         if(target.kind==='seed-exchange'||target.kind==='leaf-weaving'){
           const weaving=target.kind==='leaf-weaving';
           const entry=weaving?LEAF_WEAVING:SEED_EXCHANGE;
@@ -1905,6 +1916,7 @@ function start(nonblockStage=null,developmentHost=null){
       }catch{message(target.kind==='archivist-lore'?'The Root Archivist conversation could not be saved. Try again.':
         target.kind==='seed-exchange'?'The seed exchange could not be saved. Try again.':
         target.kind==='leaf-weaving'?'The weaving could not be saved. Try again.':
+        target.kind==='canopy-aid'?'The treatment could not be saved. Try again.':
         'The Wind Reliquary action could not be recorded. Try again.');}
       finally{
         windTrialBusy=false;

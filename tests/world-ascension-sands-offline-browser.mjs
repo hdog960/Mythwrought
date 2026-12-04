@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsCanopyAid = process.argv.includes('--aetherwilds-canopy-aid');
 const aetherwildsLeafWeaving = process.argv.includes('--aetherwilds-leaf-weaving');
 const aetherwildsSeedExchange = process.argv.includes('--aetherwilds-seed-exchange');
 const aetherwildsArchivist = process.argv.includes('--aetherwilds-archivist');
@@ -121,7 +122,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
-  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -442,6 +443,10 @@ if (aetherwildsLeafWeaving) {
   const seedTrade = JSON.parse(await readPortable('aetherwilds-seed-exchange-browser.json'));
   crossingFixture.canonical = seedTrade.canonical;
 }
+if (aetherwildsCanopyAid) {
+  const injured = JSON.parse(await readPortable('aetherwilds-canonical-health-browser.json'));
+  crossingFixture.canonical = injured.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -738,7 +743,56 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsLeafWeaving) {
+  if (aetherwildsCanopyAid) {
+    const aid = page.getByRole('button', { name: 'Ask Canopy Healer for aid', exact: true });
+    const cot = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-2300, 51, -1927);
+      game.teleportCave(-2302, 51, -1932);
+      game.aimAtStagedPoint(-2302.5, 51.98, -1932.5);
+    });
+    const showHealth = amount => page.waitForFunction(expected =>
+      document.querySelector('#scene').dataset.mobHealth === String(expected), amount);
+    await aetherwildsSceneReady();
+    await showHealth(93);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const initial = JSON.parse(crossingFixture.canonical.state);
+    assert.equal(initial.health.health, 93);
+    startPhase('treat the authenticated existing injury at the original Rootward cot');
+    await cot();
+    await aid.tap();
+    await regionalFeedback('Canopy Healer restored 7 health.');
+    await showHealth(100);
+    const treatment = await readHarvest(), healed = JSON.parse(treatment.state);
+    assert.equal(treatment.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(healed.health, { ...initial.health, health: 100, healthRevision: 'health:' + treatment.revision });
+    assert.deepEqual(healed.healthPending, initial.healthPending);
+    assert.deepEqual(healed.inventory, initial.inventory);
+    assert.deepEqual(treatment.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    await aid.tap();
+    await regionalFeedback('Your health is already full.');
+    assert.deepEqual(await readHarvest(), treatment);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest();
+    assert.equal(canonical.revision, treatment.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, treatment.revision), treatment.receipts);
+    startPhase('cold reopen the exact canonical healing with the original cooldown');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await showHealth(100);
+    await cot();
+    await aid.tap();
+    await regionalFeedback('Your health is already full.');
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.error, 0);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      treatment: JSON.parse(treatment.receipts.at(-1).outcome), restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsLeafWeaving) {
     const weave = page.getByRole('button', { name: 'Weave 2 Hush Fibers', exact: true });
     const weaver = () => page.evaluate(() => {
       const game = window.__mythwroughtTest;

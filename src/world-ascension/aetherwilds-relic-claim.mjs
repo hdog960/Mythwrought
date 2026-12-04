@@ -13,6 +13,7 @@ import { createAetherwildsSporeTrialOwner } from './aetherwilds-spore-trial-owne
 import { createAetherwildsRegionalTrialOwner } from './aetherwilds-regional-trial-owner.mjs';
 import { createAetherwildsRegionalCrossingOwner, createAetherwildsRegionalReservoirOwner } from './aetherwilds-regional-crossing-owner.mjs';
 import { createAetherwildsWorkplaceInventoryOwner, LEAF_WEAVING, SEED_EXCHANGE } from './aetherwilds-workplace-inventory.mjs';
+import { createAetherwildsCanopyHealer } from './aetherwilds-canopy-aid.mjs';
 import { createAetherwildsArchivistOwner } from './aetherwilds-archivist-lore.mjs';
 import { createAetherwildsHealthHost, validAetherwildsHealth } from './aetherwilds-health-owner.mjs';
 
@@ -99,6 +100,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     [LEAF_WEAVING, rodHost?.readLeafWeaver],
   ].map(([action, observe]) => [action.field, observe && createAetherwildsWorkplaceInventoryOwner(actorId, observe, action)]);
   const acceptsWorkplaceInventory = source => workplaceInventory.find(([, service]) => service?.handles(source))?.[1];
+  const healer = rodHost?.readCanopyHealer && createAetherwildsCanopyHealer({ scope, actorId, observe: rodHost.readCanopyHealer });
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
   const optionalState = ['ore', 'rodInstallation', 'crossing', 'harvestedFlora', 'aetherwildsPosition', 'firstPair',
     'windReliquary', 'rootMaze', 'sporeTrial', 'regionalTrials', 'regionalBranches', 'regionalCouncils', 'elderwoodLore', 'elderwoodTrades', 'elderwoodWeavings', 'health', 'healthPending'];
@@ -151,6 +153,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (regionalCrossing?.handles(request.source)) return regionalCrossing.plan(request, state);
       if (regionalReservoir?.handles(request.source)) return regionalReservoir.plan(request, state);
       if (archivist?.handles(request.source)) return archivist.plan(request, state);
+      if (healer?.handles(request.source)) return healer.plan(request, raw);
       const workplace = acceptsWorkplaceInventory(request.source);
       if (workplace) return workplace.plan(request, state);
       if (request.source === installSource) {
@@ -188,6 +191,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (regionalCrossing?.handles(request.source)) return Boolean(regionalCrossing.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (regionalReservoir?.handles(request.source)) return Boolean(regionalReservoir.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (archivist?.handles(request.source)) return Boolean(archivist.plan(request, JSON.parse(JSON.parse(prior).state)));
+      if (healer?.handles(request.source)) return Boolean(healer.plan(request, JSON.parse(prior).state));
       const workplace = acceptsWorkplaceInventory(request.source);
       if (workplace) return Boolean(workplace.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (crossing?.handles(request.source)) return crossing.verifiesPrior(prior, request) &&
@@ -243,6 +247,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     ...(regionalCrossing ? { actOnRegionalCrossing: () => regionalCrossing.act(owner) } : {}),
     ...(regionalReservoir ? { actOnRegionalReservoir: () => regionalReservoir.act(owner) } : {}),
     ...(archivist ? { readArchivistLore: () => archivist.speak(owner) } : {}),
+    ...(healer ? { receiveCanopyAid: () => healer.treat(owner) } : {}),
     performWorkplaceInventory(source) {
       return acceptsWorkplaceInventory(source)?.perform(owner) ?? { ok: false, reason: 'workplace-action-unavailable' };
     },

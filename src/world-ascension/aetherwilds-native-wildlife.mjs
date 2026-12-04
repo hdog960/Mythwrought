@@ -52,6 +52,7 @@ const ELDERWOOD_WORKPLACE_ACTIONS = [
   { species: 'aw:root-archivist', intent: 'share-lore', kind: 'archivist-lore' },
   { species: 'aw:seed-trader', intent: 'offer-trade', kind: 'seed-exchange' },
   { species: 'aw:leaf-weaver', intent: 'weave-fiber', kind: 'leaf-weaving' },
+  { species: 'aw:canopy-healer', intent: 'offer-aid', kind: 'canopy-aid' },
 ];
 const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
 const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',

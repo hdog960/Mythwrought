@@ -23,6 +23,11 @@ export function createPlayerHealthLifecyclePlan({scope,resolveEvent}={}){
    }else if(event.kind==='revive'){
     if(h.health!==0||event.respawnApproved!==true)return null;
     after=h.healthMax;delay=2000;
+   }else if(event.kind==='heal'){
+    if(h.health<=0||h.health>=h.healthMax||event.treatmentApproved!==true||
+       !Number.isFinite(event.amount)||event.amount<=0)return null;
+    after=Math.min(h.healthMax,h.health+event.amount);
+    delay=Math.max(0,h.cooldownUntilMs-event.activeMs);
    }else return null;
    const nextRevision='health:'+String(q.expectedRevision+1);
    if(!id(nextRevision)||nextRevision===h.healthRevision||!time(event.activeMs+delay))return null;
