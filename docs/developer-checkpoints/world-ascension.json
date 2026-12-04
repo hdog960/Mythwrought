@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d30cf8216d09727f36915b4a52f24c5ce9c8e9e7",
+  "head": "6842c6f8eac67a033f63af8448d304ee245d406f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Pinned Civilization village and road retain their native placement and startup on v39",
+  "phase": "The closed Chromium game recovers the v39 Civilization road and reopens with native movement",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The two exact Builder house versions stage on ordinary v39 terrain in seed 180. The native reopened player walks all 68 positions across 66 cobbles both ways. The native startup audit recovers an interrupted base write, refuses foreign or damaged evidence and waits for the exact v39-scoped UNI receipt. No ordinary save was written.",
+  "done": "The pinned v39 village placement is exported from the original native survey and authenticated by its prior placement hash. The loopback game refuses modified and stale road stages, repairs an interrupted road base write, waits for strict IndexedDB receipt 2, moves with the stock forward control and reopens the same cobble. The ordinary same-seed slot kept its sentinel.",
   "blocker": "Catalog entries remain provisional. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Run the live development game against the v39 village placement and road, then continue Civilization, UNI, and combined Alpha qualification.",
-  "next": "Export the signed v39 native placement witness and use the existing closed game route to verify strict browser receipt, road and native movement on the current generator.",
+  "remaining": "Harden shared placement preflight, advance qualified natural settlements and the remaining UNI and World Ascension requirements.",
+  "next": "Update the cohort owner to enforce mutual plot and approach reservations when it revalidates the exact candidate before save. Continue to regional villages and town services using authenticated Builder versions.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-village-cohort.mjs BUILDER_CHECKOUT --road --current-profile passed.",
-    "audit-village-cohort.mjs BUILDER_CHECKOUT --startup UNI_CHECKOUT --current-profile passed."
+    "Re-exported the v39 road and compared its native evidence byte-for-byte with the previously verified report.",
+    "Chromium passed tests/civ-closed-game-browser.mjs --v39-village=PATH against candidate 20261204-world-ascension-middle-stair-rc2."
   ],
   "files": [
     "tools/civilization/audit-village-cohort.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-browser.json"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. The v39 stage hash is 31f5d59f2ada40533d9c540d61fbe1bbc44926142426c2e083161edde28a9c4b. The audit keeps v2 as its historical default."
+    "Generate PATH with audit-village-cohort.mjs BUILDER_CHECKOUT --road --current-profile --stage=PATH. Placement hash is pinned by civ-v39-village-startup-native.json. The actual game is exercised through the closed development-only route."
   ]
 }
