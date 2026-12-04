@@ -578,7 +578,7 @@ const biomeSurfaceCache=new Map(); // 57 assets x 4 rotations, bounded by regist
 // Exact voxel grid traversal: consistent selection through chunk borders and negative space.
 // Start at the eye point, traverse each crossed cell, and preserve the adjacent empty cell
 // so placement and removal share the same pixel-accurate targeting rule.
-export function raycast(world,eye,direction,maxDistance=7){
+export function raycast(world,eye,direction,maxDistance=7,{includeNaturalPack2Water=false}={}){
   if(!Array.isArray(eye)||!Array.isArray(direction)||eye.length!==3||direction.length!==3||
      ![...eye,...direction,maxDistance].every(Number.isFinite)||maxDistance<0)return null;
   const len=Math.hypot(...direction);
@@ -597,7 +597,9 @@ export function raycast(world,eye,direction,maxDistance=7){
     return {hit:overlay.cell,adjacent:overlay.normal.some(Boolean)?
       overlay.cell.map((v,i)=>v+overlay.normal[i]):null,distance:overlay.distance};
   };
-  if(world?.biomeCellCount>0||world?.pack2Cells?.size>0||
+  // Fishing can explicitly request the same fluid test before any Pack 2 placement.
+  const testWater=world?.pack2Cells?.size>0||includeNaturalPack2Water&&typeof world?.getPack2State==='function';
+  if(world?.biomeCellCount>0||testWater||
      world?.hasNaturalNonCubeShapes===true||world?.base?.hasNaturalNonCubeShapes===true){
     // Mixed physical catalogs: one box-accurate collision ray for all legacy,
     // manual solids and registered biome130 shapes. Static clear-rill water
@@ -612,7 +614,7 @@ export function raycast(world,eye,direction,maxDistance=7){
       return FULL_CUBE;
     },maxDistance);
     let nearestWater=null;
-    if(world?.pack2Cells?.size){
+    if(testWater){
       const unit=direction.map(v=>v/len),cell=eye.map(Math.floor);
       const step=unit.map(Math.sign);
       const tDelta=unit.map(v=>v===0?Infinity:Math.abs(1/v));

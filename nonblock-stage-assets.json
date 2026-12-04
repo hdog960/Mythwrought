@@ -1,5 +1,5 @@
 {
-  "version": "20261204-v45",
+  "version": "20261204-v46",
   "assets": {
     "./src/veilreach/generation.mjs": "b41e76c019cfa38fc07115a9b3858fa28f2c3ac30d2e104309c0552c91f6c198",
     "./src/veilreach/source.mjs": "21661792a1b511ca14222354568368137af5925a02a1c39cdbe1db00a1e60d45",
@@ -73,7 +73,7 @@
     "./src/world-ascension/wilds-landmark-walk.mjs": "324717981cf80a6456e76b8be0370285f1941c4b6febf78d2b3e3ae40e9a4fdb",
     "./src/world-ascension/wilds-landmarks.mjs": "fd1ceaf6a5be924f431523a07ad51a3def7c5d5d13ab0604e62f04e7441247c6",
     "./src/world-ascension/wilds-monuments.mjs": "c6e14deab3a22657ae34ad4cd1ec002e540069b80f5590b3fdbbaac2c7e58757",
-    "./src/world-ascension/wilds-monument-site.mjs": "2dd124e5bc07ea30c35057be5fc2bd8bff539e1c2643aeac2a22be8c8ec4dcdc",
+    "./src/world-ascension/wilds-monument-site.mjs": "3bddad7d2ef9f2bd0f836a1b56e20d560bbe7a6ee0e4c7bc521002a413228410",
     "./src/world-ascension/wilds-monument-tiles.mjs": "e6e4b351550be2f62bf67ed398d8313ed5d720ea466f9ba3bd8cb48e9d7ace7b",
     "./src/world-ascension/wilds-observatory-source.mjs": "9ba9d316e49b5753abdd8b02e4e6607348709f11dfda635753907636447e9060",
     "./src/world-ascension/wilds-canopies.mjs": "267a621d99520baaa176c15e777002a3bf9139df10e0b69e91f7cc9a457bf722",
@@ -210,9 +210,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "a8d512f7581f6f2d5f756fcff35955382648e9abef05d7e77f40cb133627a80e",
+    "./": "fe2091a4e20162742dbd145735b81facb7dcf0fd002e2510e15c3815823f3d2b",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "a8d512f7581f6f2d5f756fcff35955382648e9abef05d7e77f40cb133627a80e",
+    "./index.html": "fe2091a4e20162742dbd145735b81facb7dcf0fd002e2510e15c3815823f3d2b",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -358,7 +358,7 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "d40a97d4b668306a8e43427d5612279dec91a87f2f9101348d518dd81ca2ee13",
+    "./src/app-update.mjs": "e722cea5cc33264a2c7ed254d785fae7ba56171115597d67453ebf7041a468fb",
     "./src/gameplay-recorder.mjs": "1c8e3dbc676a18f2f6d9c15f12016592b86f955839cdd6c88ebce9e7d6788656",
     "./src/main.mjs": "a256a5b1813355f3710eb447cb3af32caf2ec5b69eb7079608e261a7d80b6eed",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
@@ -434,7 +434,7 @@
     "./src/voxel-shape-interactions.mjs": "46049b127f4496ac72b780dc196c72dd581c25e79bd0462df5fcd475425962c9",
     "./src/voxel-trees.mjs": "bfd15de08ff5c7768f9985ab1564827a472ec5dfde48022ec7aca88f3bae4549",
     "./src/voxel-watchtower.mjs": "b157c18c15a66be513013afde4701d3d529027337da660f2b7156e6a1e57008a",
-    "./src/voxel.mjs": "4a39c8e37aaacdb724290d38b254d2023571e25e096d1e357ab87402967bc356",
+    "./src/voxel.mjs": "ab6e3337b856a0d5fd88499db28de5dfbb79ecfa8b75844347a65f78952511c8",
     "./src/floating-islands/sky-runtime-adapter.mjs": "608e4eb3e2f5536b9230c72a53ef0d0b1574e79caeccbd6928a42a50c1de163e",
     "./src/floating-islands/sky-source-mesh.mjs": "b22f0644bb6649dbc324677fe8ea8960145f5b0afdb830ad360a93d2ad0c5e06",
     "./src/world-height.mjs": "b8695447c4a642968415acf17c482bd154e885ea0d3e4daac1b355c58eb8ecae",
@@ -447,7 +447,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "326493a23e278ff7f3c38dcbfad7666bb9ef3a90c3a05e649c60a57007171898",
-    "./sw-m5.js": "c9d03ee9ad9aed3d76e6599d4db1313400ea85421b40fd562d73f3c4c527dd1b",
+    "./sw-m5.js": "0820ab1767429c3f1ca6b7d06a2e2e5d66e1459b466e6be4ad42588213b73ee4",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -478,6 +478,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "8799051e3de0b385f9574716747c96d1eb2ca7c95b8bb0ee9953c87c568234c3"
+    "./sw-nonblock-stage.js": "e6b7bffc626d35b051d8024d154462738bf370cda642ec604e6d6e16ec8445e5"
   }
 }

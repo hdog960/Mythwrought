@@ -19,7 +19,7 @@ export function openOasisShoreAccess({ getWorld, readPlayer, readAuthority, shor
     const eye = [pose.x, pose.feet + 1.55, pose.z];
     const level = Math.cos(pose.pitch);
     const direction = [Math.sin(pose.yaw) * level, Math.sin(pose.pitch), Math.cos(pose.yaw) * level];
-    const result = raycast(world, eye, direction, 6);
+    const result = raycast(world, eye, direction, 6, { includeNaturalPack2Water: true });
     if (!result?.hit.every((coordinate, index) => coordinate === cell[index])) return null;
     const authority = readAuthority(cell);
     return getWorld() === world && revision() === openedAt ? authority : null;

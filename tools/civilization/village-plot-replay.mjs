@@ -186,18 +186,18 @@ export async function replayVillageOasis({ world, overlay, plan, approach, doorC
   const prepared = await stageVillagePlots(world, [{ overlay, plan, approach }]);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const snapshot = replaySnapshot(loaded, reloaded, prepared.staged);
-  const waterWalk = replayOasisWalk(loaded, route, oasis, fishingSource);
+  const waterWalk = replayOasisWalk(loaded, route, oasis, fishingSource ? world : null);
   const house = walkHouse(loaded, prepared.positioned[0], doorCrossing);
   assert.deepEqual(replaySnapshot(loaded, reloaded, prepared.staged), snapshot);
   return { snapshot, house, ...waterWalk };
 }
 
-function replayOasisWalk(world, route, oasis, fishingSource = false) {
+function replayOasisWalk(world, route, oasis, original = null) {
   const waterCells = oasis.water.map(({ at }) => at);
   assert.deepEqual(readNaturalOasisWater(world, waterCells), oasis.water);
   const positions = route.map(([x, feet, z]) => ({ x, feet, z }));
   let groundPose;
-  const controller = fishingSource ? { collides, stepPlayer(world, player, input, dt) {
+  const controller = original ? { collides, stepPlayer(world, player, input, dt) {
     stepPlayer(world, player, input, dt);
     groundPose = { ...player };
   } } : undefined;
@@ -206,28 +206,42 @@ function replayOasisWalk(world, route, oasis, fishingSource = false) {
   assert.ok(forward.ok && reverse.ok);
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
-  const source = fishingSource ? inspectOasisShore(world, route.at(-1), groundPose, waterCells) : null;
-  return { forward, reverse, waterSha256: sha256(oasis.water), ...(source ? { fishingSource: source } : {}) };
+  const result = { forward, reverse, waterSha256: sha256(oasis.water) };
+  if (original) {
+    const shore = route.at(-1);
+    result.fishingSource = inspectOasisShore(world, shore, groundPose, waterCells);
+    const expected = { base: original.save(), pack2: original.pack2Snapshot() };
+    assert.equal(original.pack2Cells.size, 0);
+    const fresh = inspectOasisShore(original, shore, groundPose, waterCells);
+    assert.deepEqual(fresh.source, result.fishingSource.source);
+    assert.notDeepEqual(fresh.stockRayTarget, fresh.source.cell);
+    assert.deepEqual({ base: original.save(), pack2: original.pack2Snapshot() }, expected);
+    result.unbuiltFishingSource = fresh;
+  }
+  return result;
 }
 
 function inspectOasisShore(world, shore, arrival, waterCells) {
   const eye = [arrival.x, arrival.feet + 1.55, arrival.z];
-  const seen = waterCells.find(cell => {
-    const direction = cell.map((position, index) => position + .5 - eye[index]);
-    return raycast(world, eye, direction, 6)?.hit.every((value, index) => value === cell[index]);
-  });
-  assert.ok(seen, 'Original controller must reach a shore with a clear water ray');
-  const [dx, dy, dz] = seen.map((point, index) => point + .5 - eye[index]);
-  const aimed = { ...arrival, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) };
   const profile = world.base.generationProfile.generator, worldId = 'civ:oasis:' + world.seed;
   const generation = 'native-village-oasis', sourceRevision = 0;
-  let active = world, pose = aimed, resident = true;
-  const observe = openOasisShoreAccess({ getWorld: () => active, readPlayer: () => pose, shore,
+  let active = world, pose = arrival, resident = true;
+  const open = () => openOasisShoreAccess({ getWorld: () => active, readPlayer: () => pose, shore,
     readAuthority: cell => ({ world: worldId, profile, generation, revision: sourceRevision, cell, worldRef: world,
       resident, allowed: true, protected: settlementCellProtected(world, ...cell) }) });
-  const request = { world: worldId, profile, cell: seen, expectedRevision: sourceRevision };
+  const observe = open();
+  const request = { world: worldId, profile, expectedRevision: sourceRevision };
+  request.cell = waterCells.find(cell => {
+    const [dx, dy, dz] = cell.map((point, index) => point + .5 - eye[index]);
+    pose = { ...arrival, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) };
+    return observe({ ...request, cell }).eligible;
+  });
+  assert.ok(request.cell, 'Original controller must reach a shore with a clear water ray');
+  const aimed = pose;
+  const direction = request.cell.map((point, index) => point + .5 - eye[index]);
+  const stockRayTarget = raycast(world, eye, direction, 6)?.hit ?? null;
   const accepted = observe(request);
-  assert.equal(accepted.eligible, true, JSON.stringify({ accepted, shore, eye, seen }));
+  assert.equal(accepted.eligible, true, JSON.stringify({ accepted, shore, eye, cell: request.cell }));
   assert.equal(accepted.units, 8);
   assert.deepEqual(observe({ ...request, source: accepted.source }), accepted);
   assert.equal(observe({ ...request, expectedRevision: 1 }).reason, 'stale-source');
@@ -247,8 +261,15 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
   assert.equal(world.set(...edit, BLOCK.STONE), true);
   assert.equal(world.set(...edit, prior), true);
   assert.equal(observe(request).eligible, false);
-  return { shore, nativeArrival: [arrival.x, arrival.feet, arrival.z], source: accepted,
-    unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
+  const distance = Math.hypot(...direction);
+  const occluder = eye.map((point, index) => Math.floor(point + (1.25 / distance) * direction[index]));
+  assert.equal(world.get(...occluder), BLOCK.AIR);
+  assert.equal(world.set(...occluder, BLOCK.STONE), true);
+  assert.equal(open()(request).eligible, false);
+  assert.equal(world.set(...occluder, BLOCK.AIR), true);
+  assert.deepEqual(open()(request), accepted);
+  return { shore, nativeArrival: [arrival.x, arrival.feet, arrival.z], stockRayTarget, source: accepted,
+    occluder, unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
 export function surveySavedVillageOases(extensionFixture, point) {

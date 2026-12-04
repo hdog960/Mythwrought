@@ -66,4 +66,3 @@ export function surveyWildsMonumentSite(world, { id, x, z, turn, allowFootingRel
   const supported = foundations.length ? Object.freeze({ ...plan, cells: Object.freeze([...plan.cells, ...foundations]) }) : plan;
   return { plan: supported, witness: openMonumentWitness(world, cells, upper), upperOwners: [...upper].sort(), support: feet.size };
 }
-
