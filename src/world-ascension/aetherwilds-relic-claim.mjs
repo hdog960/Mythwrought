@@ -8,6 +8,7 @@ import { createAetherwildsHarvestOwner } from './aetherwilds-local-harvest.mjs';
 import { createAetherwildsPositionOwner } from './aetherwilds-position.mjs';
 import { createAetherwildsFirstPairOwner } from './aetherwilds-first-pair-owner.mjs';
 import { createAetherwildsWindTrialOwner } from './aetherwilds-wind-trial-owner.mjs';
+import { createAetherwildsHealthHost, validAetherwildsHealth } from './aetherwilds-health-owner.mjs';
 
 const source = 'aetherwilds:gateway-relic';
 const craftSource = 'aetherwilds:lightning-rod';
@@ -49,7 +50,7 @@ export function observeAetherwildsPedestal(world, player, eye, facing, resident,
   return { site, revision };
 }
 
-export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter, oreHost, rodHost }) {
+export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter, oreHost, rodHost, healthHost }) {
   const scope = { worldId: 'world:' + seed, profileId: 'private-aetherwilds', generation: WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR };
   const current = () => verifyWriter() === true;
   const observe = () => {
@@ -87,7 +88,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     const hasInstallation = Object.hasOwn(state, 'rodInstallation');
     const count = state.claimedSite === null ? 0 : state.claimedSite === site.id ? 1 : -1;
     if (count < 0 || !state.inventory ||
-        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation')) + Number(Object.hasOwn(state, 'crossing')) + Number(Object.hasOwn(state, 'harvestedFlora')) + Number(Object.hasOwn(state, 'aetherwildsPosition')) + Number(Object.hasOwn(state, 'firstPair')) + Number(Object.hasOwn(state, 'windReliquary'))) return false;
+        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation')) + Number(Object.hasOwn(state, 'crossing')) + Number(Object.hasOwn(state, 'harvestedFlora')) + Number(Object.hasOwn(state, 'aetherwildsPosition')) + Number(Object.hasOwn(state, 'firstPair')) + Number(Object.hasOwn(state, 'windReliquary')) + Number(Object.hasOwn(state, 'health')) + Number(Object.hasOwn(state, 'healthPending'))) return false;
+    if (!validAetherwildsHealth(state)) return false;
     if (Object.hasOwn(state, 'ore') && !ore?.validate(state.ore)) return false;
     if (Object.hasOwn(state, 'firstPair') && (!hasInstallation || !firstPair?.validate(state.firstPair))) return false;
     if (Object.hasOwn(state, 'aetherwildsPosition') && (!state.crossing || !position?.validate(state.aetherwildsPosition))) return false;
@@ -102,7 +104,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     return Boolean(expected) && Object.keys(state.inventory).length === Object.keys(expected).length &&
       Object.entries(expected).every(([name, quantity]) => state.inventory[name] === quantity);
   }
-  const owner = await openGameplayTransactions({ indexedDB, scope,
+  const baseHost = { scope,
     readContext: () => ({ ...scope, actorId, writable: true, active: current(), mode: 'survival' }),
     canInitialize: current, initialState: initial, validateState: validate,
     plan(request, raw) {
@@ -148,7 +150,9 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (request.source === craftSource) return Boolean(matches(request, craftSource, rodClaim));
       return Boolean(matches(request, source, site.id));
     },
-  });
+  };
+  const health = healthHost && createAetherwildsHealthHost(baseHost, { actorId, ...healthHost });
+  const owner = await openGameplayTransactions({ indexedDB, ...(health?.host ?? baseHost) });
   async function prepare(allowInitialization) {
     const snapshot = await owner.snapshot();
     if (snapshot.ok || snapshot.reason !== 'missing-profile') return snapshot;
@@ -171,6 +175,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   return Object.freeze({
     close: owner.close,
     read: owner.read,
+    ...(health ? { bindHealth: () => health.bind(owner) } : {}),
     ...(ore ? {
       recoverOre: () => ore.recover(owner),
       async harvest(cell, mine) {

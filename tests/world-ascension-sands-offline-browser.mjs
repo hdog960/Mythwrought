@@ -83,13 +83,15 @@ const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsBarkLantern = process.argv.includes('--aetherwilds-bark-lantern');
 const aetherwildsWildlifeSave = process.argv.includes('--aetherwilds-wildlife-save');
 const aetherwildsPrismHopper = process.argv.includes('--aetherwilds-prism-hopper');
+const aetherwildsCanonicalHealth = process.argv.includes('--aetherwilds-canonical-health');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsPosition;
-const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
+const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
+  aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -584,7 +586,56 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsPrismHopper) {
+  if (aetherwildsCanonicalHealth) {
+    startPhase('attach the original health authority to a legacy Aetherwilds save without adding a receipt');
+    await reload(basinSeed, activeGenerator);
+    await page.waitForFunction(() => window.__mythwroughtTest.mobStatus()?.healthAuthority === 'canonical');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus().health), 100);
+
+    startPhase('an actual live creature attack settles health in the current Aetherwilds gameplay aggregate');
+    await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(4, 5, 4);
+      game.setOrientation(0, 0);
+    });
+    const hostile = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('goblin', { freeze: false }));
+    try {
+      await page.waitForFunction(() => window.__mythwroughtTest.mobStatus().health < 100, undefined, { timeout: 15000 });
+    } catch (error) {
+      const live = await page.evaluate(id => window.__mythwroughtTest.mobAcceptanceSnapshot(id), hostile.entityId);
+      const aggregate = await readHarvest();
+      throw new Error(JSON.stringify({ hostile, live, revision: aggregate.revision,
+        tail: aggregate.receipts.slice(crossingFixture.canonical.revision) }), { cause: error });
+    }
+    const harmed = await readHarvest();
+    const firstDamage = harmed.receipts.find(row => row.request.source === 'health:event');
+    assert.ok(firstDamage);
+    assert.equal(JSON.parse(firstDamage.request.evidence).source, hostile.entityId);
+    assert.equal(JSON.parse(firstDamage.outcome).healthAfter, 93);
+    assert.equal(JSON.parse(harmed.state).healthPending, null);
+
+    startPhase('carry the same authoritative health through the existing rod crossing and cold offline boot');
+    await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(122, -26, 144);
+      game.aimAtStagedPoint(123.5, -25.3, 145.5);
+    });
+    await page.getByRole('button', { name: 'Enter Aetherwilds' }).tap();
+    await aetherwildsSceneReady();
+    const entered = await readHarvest(), health = JSON.parse(entered.state).health;
+    assert.ok(health.health < 100 && health.health > 0);
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus().health), health.health);
+    assert.deepEqual(entered.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await page.waitForFunction(expected => window.__mythwroughtTest.mobStatus()?.health === expected, health.health);
+    assert.deepEqual(await readHarvest(), entered);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      hostile, firstDamage, health, canonical: entered, mainSavePreserved: true, coldHealthPreserved: true }, null, 2));
+  } else if (aetherwildsPrismHopper) {
     const previous = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
     const wildlife = async () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
     const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);

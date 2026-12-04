@@ -30,6 +30,8 @@ const modelIds=new Set(speciesRegistry.map(x=>x.id));
 const starterHostiles=new Set(['goblin','zombie','skeleton','giant-spider']);
 const nativeStarterReaders=new WeakMap();
 export const NATIVE_STARTER_WITNESS_LIMIT=5;
+const validCanonicalHealth=authority=>['isCurrent','project','settleDamage','revive','recover','refresh','cancelPending','retire']
+  .every(key=>typeof authority?.[key]==='function')&&authority.isCurrent()===true&&Boolean(authority.project());
 if(modelIds.size!==LIVE_MOB_COUNT || speciesRegistry.some(s=>s.implementation!=='preview'))
   throw Error('All 40 creature definitions must be gameplay implemented');
 
@@ -67,8 +69,7 @@ export function createLiveMobSession({
     typeof skyAt!=='function'||typeof caveAt!=='function'||
     typeof playerAt!=='function')
     throw TypeError('Invalid live mob host');
-  if(canonicalHealth!==null&&(!['isCurrent','project','settleDamage','revive','recover','refresh','cancelPending','retire']
-    .every(key=>typeof canonicalHealth?.[key]==='function')||canonicalHealth.isCurrent()!==true||!canonicalHealth.project()))
+  if(canonicalHealth!==null&&!validCanonicalHealth(canonicalHealth))
     throw TypeError('Invalid canonical health lease');
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
@@ -79,7 +80,15 @@ export function createLiveMobSession({
     throw TypeError('Invalid natural starter witness limit');
   const nativeStarterBirths=trackBirth?new Map():null;
   let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=canonicalHealth===null?100:null,lastStored=null,elapsed=0;
+  let ownsCanonicalHealth=canonicalHealth!==null;
   const playerHealth=()=>canonicalHealth===null?health:canonicalHealth.project()?.health??null;
+  function useCanonicalHealth(authority){
+    if(disposed||readOnly||!validCanonicalHealth(authority))return false;
+    if(canonicalHealth===authority)return true;
+    if(canonicalHealth?.isCurrent())return false;
+    canonicalHealth=authority;ownsCanonicalHealth=false;
+    return true;
+  }
   // Original M7 ground IDs 400–410 are physical full cubes, but the generic
   // source mob shape reader treats them as unknown. The current owner approves
   // historical M7, Enchanted P2, Snow P1 and Mountain V8 exact profiles.
@@ -179,18 +188,19 @@ export function createLiveMobSession({
       return false;
     }
   }
+  async function settleDamage(event){
+    if(!canAct()||!canonicalHealth)return null;
+    const authority=canonicalHealth,ack=await authority.settleDamage(event);
+    if(!canAct()||authority!==canonicalHealth)return null;
+    if(ack?.status==='committed'&&ack.playEffect===true)onPlayerDamage({health:ack.health.health,
+      amount:ack.outcome.healthBefore-ack.outcome.healthAfter,down:ack.outcome.down});
+    return ack;
+  }
   const player={
     id:OWNER,height:1.72,threatening:true,
     get position(){return playerAt();},
     get alive(){return playerHealth()>0;},
-    ...(canonicalHealth===null?{}:{async settleDamage(event){
-      if(!canAct())return null;
-      const ack=await canonicalHealth.settleDamage(event);
-      if(!canAct())return null;
-      if(ack?.status==='committed'&&ack.playEffect===true)onPlayerDamage({health:ack.health.health,
-        amount:ack.outcome.healthBefore-ack.outcome.healthAfter,down:ack.outcome.down});
-      return ack;
-    }}),
+    get settleDamage(){return canonicalHealth===null?undefined:settleDamage;},
     damage(amount){
       if(canonicalHealth!==null||!canAct()||health<=0||damageCooldown>0||
          !Number.isFinite(amount)||amount<=0)return false;
@@ -445,18 +455,19 @@ export function createLiveMobSession({
   function status(){return {
     enabled:!disposed,species:LIVE_MOB_COUNT,counts:engine.counts(),
     health:playerHealth(),readonly:readOnly,damaged,companions:companions.slots().length,
+    ...(canonicalHealth?{healthAuthority:'canonical'}:{}),
     mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed,
     ...(projection?{projection:'uni-committed'}:{})
   };}
   function dispose(){
     if(disposed)return;
     disposed=true; // Revoke old-world authority before engine removal events.
-    canonicalHealth?.retire();
+    if(ownsCanonicalHealth)canonicalHealth?.retire();
     combat.clearProjectiles();
     engine.dispose();
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
-  const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,
+  const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
     ...(canonicalHealth===null?{}:{
       recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
       refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
