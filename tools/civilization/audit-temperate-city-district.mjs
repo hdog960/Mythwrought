@@ -15,14 +15,16 @@ import { mountainV8Storage } from '../../src/manual-biomes/mountain-v8-isolated-
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openVillageGi2ReceiptAudit } from './village-gi2-receipt.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { auditVillageCohortStage, replayVillageCohort, replayVillageExtension, replayVillagePlot } from './village-plot-replay.mjs';
+import { auditVillageCohortStage, replayCityRoad, replayVillageCohort, replayVillageExtension,
+  replayVillagePlot } from './village-plot-replay.mjs';
 
 const [builder, mode, output, ...extra] = process.argv.slice(2);
-const compact = mode === '--compact';
+const roadMode = mode === '--road';
+const compact = mode === '--compact' || roadMode;
 const durableMode = mode === '--durable';
-assert.ok(builder && !extra.length && (durableMode ? output : mode === undefined && !output || compact),
-  'Pass the pinned Builder checkout, --durable with the pinned UNI checkout, or --compact with an optional stage output');
-if (compact && output) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
+assert.ok(builder && !extra.length && (durableMode || roadMode ? output : mode === undefined && !output || compact),
+  'Pass the pinned Builder checkout, --durable with pinned UNI, --compact with optional output, or --road with the city stage');
+if (compact && output && !roadMode) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
   'Pass the verified city predecessor Web Storage file when exporting an extension');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const source = path => import(pathToFileURL(resolve(builder, 'src/building-pool', path)));
@@ -141,7 +143,17 @@ for (const pin of durableMode ? [] : compact ? [compactPin] : pins.slice(1)) {
     assert.equal(hash(JSON.stringify(original.original)), original.sourceVersion);
   }
   let replay;
-  if (compact && output) {
+  if (roadMode) {
+    const predecessor = JSON.parse(await readFile(new URL(
+      '../../docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-hillwood-native.json', import.meta.url)));
+    const { record } = JSON.parse(await readFile(output, 'utf8'));
+    assert.deepEqual(connection, predecessor.district.connection);
+    const reserveSecond = hearthPlotReservation(candidate);
+    replay = await replayCityRoad({ sourceRecord: record, expectedSourceSha256: predecessor.district.replay.stage.sha256,
+      site, route: connection, reserved: (x, z) => reserveFirst(x, z) || reserveSecond(x, z), doorCrossing: hearthsDoorCrossing,
+      plots: [firstPlot, { plan: candidate.plan, approach: candidate.approaches[0],
+        overlay: buildHearthsDoorSuccessor(original.blueprint) }] });
+  } else if (compact && output) {
     const predecessorEvidence = JSON.parse(await readFile(new URL(
       '../../docs/developer-checkpoints/evidence/2026-12-04/civ-v41-temperate-city-durable.json', import.meta.url)));
     const record = mountainV8Storage(localStorage).getItem(villagePlacementWitnessKey(seed));

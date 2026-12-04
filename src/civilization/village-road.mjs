@@ -15,6 +15,10 @@ export function prepareTownRoad(world, { site, route, reserved }) {
   return prepareSettlementRoad(world, site, route, reserved, 'town');
 }
 
+export function prepareCityRoad(world, { site, route, reserved }) {
+  return prepareSettlementRoad(world, site, route, reserved, 'city');
+}
+
 function prepareSettlementRoad(world, site, route, reserved, classification) {
   const base = world.base ?? world;
   if (!isWorldAscensionGenerator(base.generationProfile?.generator) || site?.classification !== classification ||

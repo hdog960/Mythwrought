@@ -3,7 +3,7 @@ import { SELECTED_SEED_KEY } from '../seeds.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
-import { paveVillageRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
+import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 
 function copySlot(seed, snapshot) {
   const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
@@ -26,6 +26,7 @@ const writeRoad = (storage, scope, cells) => {
 
 export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepareVillageRoad, options);
 export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
+export const prepareCityRoadPlacement = options => prepareRoadPlacement(prepareCityRoad, options);
 
 function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, reserved, plots }) {
   const world = getWorld(), { seed } = world;

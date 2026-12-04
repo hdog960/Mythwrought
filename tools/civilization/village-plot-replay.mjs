@@ -14,6 +14,7 @@ import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementS
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVillagePlacementPlans, openVillagePlacementStage,
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { prepareCityRoadPlacement } from '../../src/civilization/road-placement.mjs';
 import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
@@ -88,8 +89,7 @@ function memoryStorage() {
   };
 }
 
-function storageForVillageImage(seed, image) {
-  const storage = memoryStorage();
+function storageForVillageImage(seed, image, storage = memoryStorage()) {
   storage.setItem(SELECTED_SEED_KEY, String(seed));
   for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) keys.forEach((key, index) => {
     if (image[owner][index] !== null) storage.setItem(key, image[owner][index]);
@@ -411,6 +411,60 @@ function pavedRoadPosition(world, x, feet, z) {
     else high = mid;
   }
   return { x, feet: high, z };
+}
+
+export async function replayCityRoad({ sourceRecord, expectedSourceSha256, site, plots, route, reserved, doorCrossing }) {
+  assert.equal(createHash('sha256').update(sourceRecord).digest('hex'), expectedSourceSha256);
+  const scope = villagePlacementStageScope(sourceRecord);
+  assert.equal(scope.site, site.id);
+  const { seed } = scope;
+  const { stage: previous } = openVillagePlacementStage(sourceRecord, scope);
+  assert.equal(previous.extension, 'city-hillwood');
+  const plans = plots.map(({ plan }) => plan);
+  assert.deepEqual(previous.plots, plans.map(({ canonicalId, sourceVersion, origin, turns }) =>
+    ({ canonicalId, sourceVersion, origin, turns })));
+  const raw = memoryStorage();
+  const isolated = storageForVillageImage(seed, previous.staged, mountainV8Storage(raw));
+  const readWorld = () => openM2World(isolated, planM2WorldChoice(String(seed))).world;
+  const world = readWorld();
+  const priorConstruction = constructionRows(world, mountConstruction(world, isolated));
+  const options = { getWorld: () => world, storage: isolated, site, route, reserved, plots: plans };
+  const [blockedX, , blockedZ] = route[1];
+  assert.deepEqual(prepareCityRoadPlacement({ ...options,
+    reserved: (x, z) => reserved(x, z) || x === blockedX && z === blockedZ }), { ok: false, state: 'road-preflight' });
+  const prepared = prepareCityRoadPlacement(options);
+  assert.ok(prepared.ok, prepared.state);
+  const { record } = prepared;
+  const primary = worldSlotKey(seed);
+  const interrupted = await prepared.place({ record, storage: { ...raw, setItem(key, value) {
+    if (key === V8_STORAGE_PREFIX + primary) throw Error('Injected city street primary interruption');
+    raw.setItem(key, value);
+  } }, isolated: true, verifyWriteAuthority: identity => identity.seed === seed && identity.isolated });
+  assert.equal(interrupted.state, 'journal-recoverable');
+  assert.deepEqual(repairVillagePlacementStage(isolated, record, scope, () => true),
+    { ok: true, state: 'staged', repaired: true });
+  const { stage } = openVillagePlacementStage(record, scope);
+  assert.deepEqual(readVillagePlacementSave(isolated, seed), stage.staged);
+  assert.deepEqual(stage.before, previous.staged);
+  const loaded = readWorld(), reloaded = mountConstruction(loaded, isolated);
+  const roadKeys = new Set(stage.road.map(({ at }) => at.join(',')));
+  const outsideRoad = cell => !roadKeys.has(cell.slice(0, 3).join(','));
+  const current = constructionRows(loaded, reloaded);
+  assert.deepEqual({ ...current, base: current.base.filter(outsideRoad), pack2: current.pack2.filter(outsideRoad) },
+    priorConstruction);
+  for (const { at, state } of stage.road) assert.deepEqual(loaded.getPack2State(...at), state);
+  const access = route.map(([x, feet, z], index) => index === 0 || index === route.length - 1 ?
+    { x, feet, z } : pavedRoadPosition(loaded, x, feet, z));
+  const forward = traverseRetainedDescent(loaded, access), reverse = traverseRetainedDescent(loaded, access.toReversed());
+  assert.ok(forward.ok && reverse.ok);
+  const houses = plots.map(plot => walkHouse(loaded, { ...plot, ...housePositions(plot.overlay, plot.plan) }, doorCrossing));
+  return { paving: 'limestone-cobbled-walk', roadCells: stage.road.length, firstCell: stage.road[0].at,
+    stage: { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex'),
+      format: JSON.parse(record).version, exactJournalRepair: true },
+    forward, reverse, houses, constructionOutsideStreetPreserved: true,
+    witness: { site, connection: { route }, buildings: plots.map(({ plan, approach }) => ({
+      plan, approaches: [approach],
+    })) } };
 }
 
 function replayRoadService(world, prepared, service, roadPoses, waterAccess, stage) {
