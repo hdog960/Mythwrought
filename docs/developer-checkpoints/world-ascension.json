@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "78f16ebb7bcb156781482c68c80ebaae5c09ce13",
+  "head": "f7fce33701b223acc22c76c905dd7ef59b59338a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV qualifies the first durable temperate town road",
+  "phase": "CIV qualifies the first original town service and south-facing entrances",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The original seed-180 town road receives 59 limestone cobble cells through its own placement authority. The paved 61-position connection goes around the three reserved north-approach cells in the initial walk. Both houses and their thresholds remain intact. Chromium repairs an interrupted road primary, rejects stale terrain and changed evidence, waits for receipt 2 and uses native forward input on the cold reopened road and both north-facing doors. Stage v55 has 489 verified assets.",
-  "blocker": "The first town remains a two-residence qualified candidate. The Theater has a viable natural-plot and path scout but no mounted evidence yet.",
-  "remaining": "Temperate Theater and other CIV6 buildings, regional markets, citizens, UNI economic and Harvest settlement and further World Ascension work remain open. Device and creator approval gates apply.",
-  "next": "Add the exact original temperate Theater at [3558,8,358], turn 2, after the authenticated town road. Reuse Builder foundation and four native owner writes. Connect both south-facing doors to the second house approach [3573,8,410] with proposed 27- and 26-position paths. Verify the original 558 navigation positions and 4 stair paths, then persist the original service receipt.",
+  "done": "The exact temperate Theater joins the two seed-180 Hearth residences and the paved district through 27- and 26-position native paths. Its 1394 foundation cells, four verified stairs and 558 original navigation positions survive native reopening. Chromium waits for strict service receipt 3, enters both south-facing doors with stock input, and reopens exact earlier receipt and physical state bytes.",
+  "blocker": "Town production remains unqualified. Its first three authored buildings and native road are verified; the market, trade and citizen authorities are still open.",
+  "remaining": "Add the remaining town buildings, stock and population, and qualify wider CIV production admission. UNI catch settlement, further Frostbound, device and creator release gates remain open.",
+  "next": "Resume Frostbound with original Crystal Labyrinth and Shattered Spire. The v20 original scout matches Labyrinth at seed 19777 tile [-18,0], [-2235,11,19] probe 174, and Spire at seed 179 tile [18,8], [2386,7,1041] probe 121. Use the original winding walk and bounded atlas; keep the earlier blue ice that conflicts with the archived seed -743 and -77 placements and audit their viable successor locations separately.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-temperate-town.mjs --stage validates classifier, protected approach refusal, 59 original paving cells, native approaches and both directions on the 61-position path.",
-    "Chromium --temperate-town=STAGES verifies live readback, failed prior-write recovery, scope-checked road receipt, stock forward through both north entrances, and original settlement receipt. Sixteen update/cache checks, v55 manifest and git diff --check."
+    "Native audit-temperate-town.mjs --stage=PATH --theater verified exact source and retained physical save, both doors, 558 positions and native two-way links. Seed-42 --cohort-service regression output remained byte-exact.",
+    "Chromium --temperate-town=THEATER_BUNDLE waited for the strict service receipt and used native forward movement through both reopened south-facing doors. Confirmed exact receipts 1,2,3, scope and older physical bytes. Runtime and v55 assets verified."
   ],
   "files": [
-    "src/civilization/road-placement.mjs",
-    "src/civilization/village-road.mjs",
-    "tools/civilization/audit-temperate-town.mjs",
+    "src/civilization/village-plot.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-road-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-road-browser.json"
+    "tools/civilization/audit-temperate-town.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-theater-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-theater-browser.json"
   ],
   "recovery": [
-    "Town stage bundle command in CONTINUATION.md, SHA-256 0e8f917c088dc7066f32c2f8344dc01e9ed61d3a5aaa437723064371c69a2b5d. Placement witness 0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0, browser road witness 22e269ea6a2b701481ddfd403dd2727eb7b93d883d0cf9299904aa28e44fb332. Stage v55 manifest 223bec14df7fab5e84bda646ece279d39dc9c0c6a055a05be2177cce5d452ded.",
-    "Original Theater source 201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b, fixture regional-trade-and-culture-native.json at Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Probe 614 with radius 32 and center prefix [3500,8,390], [3535,8,370], [3580,8,363], [3485,8,425], [3600,8,397], [3580,8,470], [3495,8,473], [3518,8,500]."
+    "Use Builder pin adcdef7351e4c18a0129c50624cad4f7889e828b and documented --stage=PATH --theater command. Bundle SHA-256 f7254178bff2e64e64f6133eba42a13c0a07eb183466dc3a0c86bab9ae943d7b and service witness 72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410.",
+    "Frostbound pin 9546093f7681f1dafc960318e369d0b9af0b43e2. Labyrinth seed -743 advances from [1390,11,-156] probe 201 to [1384,10,-145] probe 609 with 166 cells; existing ice at [1391,11,-161] obstructs the signed candidate. Spire seed -77 advances from [2403,7,16] probe 69 to [2398,7,26] probe 90 with 122 cells; retain the existing blue ice at [2402,7,20]."
   ]
 }
