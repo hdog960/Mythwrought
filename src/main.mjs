@@ -1458,7 +1458,8 @@ function start(nonblockStage=null,developmentHost=null){
       }
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
         const changed=arrivalTerrain.trial.openTrial();
-        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+        const gallery=arrivalTerrain.trial.admitGallery(state.windReliquary.bells,saved.revision);
+        nativeDimension?.requestRefresh([...changed,...gallery],{blockMotion:true});
         windBells=state.windReliquary.bells;
       }
       if(!installed&&state.rodInstallation){

@@ -1,10 +1,11 @@
 import { DUNGEON_THEMES11 } from '../aetherwilds/dungeon-morphology-eleven.mjs';
-import { dungeonGraph12 } from '../aetherwilds/dungeons-twelve.mjs';
+import { dungeonAdvance12, dungeonGraph12 } from '../aetherwilds/dungeons-twelve.mjs';
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
 import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { puzzle22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
+import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
 
 // The seed-19 route from the original Verdant cave reaches this supported anchor.
 // Only this issued placement and its original closed gate are mounted here.
@@ -12,12 +13,13 @@ const anchor = { x: -1821, y: -50, z: -2249 };
 const bounds = { L: -1820, R: -1769, F: -2259, B: -2239, minY: -51, maxY: -44 };
 export const WIND_RELIQUARY_SITE = 'aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3';
 export const WIND_ENTRY = dungeonGraph12(0).edges[0];
+const galleryEdge = dungeonGraph12(0).edges[1];
 export const WIND_BELL_NAMES = Object.freeze(['Low bell', 'Middle bell', 'High bell']);
 export const WIND_BELL_SEQUENCE = Object.freeze(puzzle22(0).goal.map(index => WIND_BELL_NAMES[index]));
 const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
 
 export function createAetherwildsWindReliquary(composed) {
-  let view, openView;
+  let view, openView, gallery;
   function originalView() {
     if (view) return view;
     const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
@@ -29,6 +31,8 @@ export function createAetherwildsWindReliquary(composed) {
     return view;
   }
   function cell(x, y, z) {
+    const afterTrial = gallery?.cell(x, y, z);
+    if (afterTrial !== undefined) return afterTrial;
     if (x < bounds.L || x > bounds.R || z < bounds.F || z > bounds.B || y < bounds.minY || y > bounds.maxY)
       return composed.cell(x, y, z);
     return originalView().cell(x, y, z);
@@ -42,6 +46,15 @@ export function createAetherwildsWindReliquary(composed) {
     if (!prepareTrial()) throw Error('Original Wind Reliquary open gate is unavailable');
     view = openView;
     return view.gate.map(({ x, y, z }) => [x, y, z]);
+  }
+  function admitGallery(bells, ownerRevision) {
+    if (gallery || !view?.open || !bells.complete) return [];
+    // The persisted bell result came from an observed resident device and an owner commit.
+    const transition = dungeonAdvance12(0, { ...galleryEdge, dimension: DIMENSION, resident: true,
+      revision: ownerRevision, pending: false, ownerProof: bells.result === 'request-owner-puzzle-verification' });
+    if (!transition || transition.from !== bells.room) throw Error('The original Cloud Gallery transition is unavailable');
+    gallery = createAetherwildsCloudGallery(composed, view);
+    return gallery.changed;
   }
   function observe(player, eye, facing, resident, terrain) {
     if (!player?.onGround || player.x < bounds.L || player.x > bounds.R + 1 || player.z < bounds.F ||
@@ -68,8 +81,9 @@ export function createAetherwildsWindReliquary(composed) {
       dimension: DIMENSION, room: WIND_ENTRY.to, resident: true, pending: false });
   }
   function entranceName({ x, feet, z, onGround }) {
-    return onGround && Math.abs(x - anchor.x - .5) <= 6 && Math.abs(z - anchor.z - .5) <= 2 &&
-      Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null;
+    return gallery?.nameAt({ x, feet, z, onGround }) ??
+      (onGround && Math.abs(x - anchor.x - .5) <= 6 && Math.abs(z - anchor.z - .5) <= 2 &&
+        Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null);
   }
-  return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, ring });
+  return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, admitGallery, ring });
 }

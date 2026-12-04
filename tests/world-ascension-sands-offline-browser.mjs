@@ -74,12 +74,13 @@ const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
 const aetherwildsReliquary = process.argv.includes('--aetherwilds-reliquary');
 const aetherwildsWindTrial = process.argv.includes('--aetherwilds-wind-trial');
+const aetherwildsCloudGallery = process.argv.includes('--aetherwilds-cloud-gallery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsGlider || aetherwildsPosition;
+const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery || aetherwildsGlider || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -285,6 +286,17 @@ if (aetherwildsFirstPair) {
 if (aetherwildsField) {
   const harvestFixture = JSON.parse(await readPortable('aetherwilds-rosebell-harvest-browser.json'));
   crossingFixture.canonical = harvestFixture.canonical;
+}
+const windWitness = aetherwildsCloudGallery ? JSON.parse(await readPortable('aetherwilds-wind-trial-browser.json')) : null;
+if (windWitness) {
+  const lastCompleted = windWitness.receipts.at(-2);
+  const { site, gate, bells } = JSON.parse(lastCompleted.outcome);
+  assert.equal(bells.progress, 2);
+  const old = crossingFixture.canonical;
+  crossingFixture.canonical = { ...old, revision: lastCompleted.revision,
+    state: JSON.stringify({ ...JSON.parse(old.state), windReliquary: { site, gate, bells },
+      aetherwildsPosition: JSON.parse(windWitness.saved.outcome) }),
+    receipts: [...old.receipts, ...windWitness.receipts.slice(0, -1)] };
 }
 if (crossingFixture) {
   const prepared = JSON.parse(imports[basinSeed]);
@@ -552,7 +564,61 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsWindTrial) {
+  if (aetherwildsCloudGallery) {
+    const original = JSON.parse(await readPortable('aetherwilds-wind-reliquary-native.json'));
+    const gallery = JSON.parse(await readPortable('aetherwilds-cloud-gallery-native.json'));
+    const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
+    const cold = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+      await feedback('Restored your Aetherwilds position');
+    };
+
+    startPhase('the original trial exit stays closed with two of three bells recorded');
+    await cold();
+    const cap = gallery.expectedDoors[0][0];
+    await walkAetherwilds(Math.PI / 2, 'x', 1, cap - .4);
+    await page.keyboard.down('w');
+    try {
+      await page.evaluate(async () => {
+        for (let frame = 0; frame < 16; frame++) await new Promise(resolve => requestAnimationFrame(resolve));
+      });
+    } finally { await page.keyboard.up('w'); }
+    const blocked = await inspectAetherwilds();
+    assert.ok(blocked.pose.onGround && blocked.pose.x >= cap - .41 && blocked.pose.x <= cap - .27);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+
+    startPhase('finish the original melody and enter the Cloud Gallery through its earned passage');
+    const device = original.devices[1];
+    await walkAetherwilds(-Math.PI / 2, 'x', -1, device.approach.x + .5);
+    await page.evaluate(point => window.__mythwroughtTest.aimAt(...point),
+      [device.interaction.x, device.interaction.y, device.interaction.z]);
+    await page.getByRole('button', { name: 'Ring middle bell' }).tap();
+    await feedback('Wind-bell trial complete');
+    const completed = await readHarvest();
+    assert.equal(completed.revision, 21);
+    assert.deepEqual(completed.receipts.at(-1), windWitness.receipts.at(-1));
+    const entered = await walkAetherwilds(Math.PI / 2, 'x', 1, gallery.found.anchor[0] + .5);
+    assert.ok(entered.pose.onGround && entered.vertices > 0 && entered.error === 0 && entered.owners.owners <= 12);
+    assert.equal(await page.locator('#targetInfo').textContent(), 'Cloud gallery');
+
+    startPhase('save inside the earned gallery and restore its floor offline');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), savedPose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, 22);
+    assert.deepEqual(canonical.receipts.slice(0, 21), completed.receipts);
+    await cold();
+    const restored = await inspectAetherwilds();
+    assert.ok(Math.hypot(restored.pose.x - savedPose.x, restored.pose.z - savedPose.z) < .01 &&
+      Math.abs(restored.pose.feet - savedPose.feet) < .01 && restored.error === 0);
+    assert.equal(await page.locator('#targetInfo').textContent(), 'Cloud gallery');
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      blocked, entered, restored, savedPose, canonical, originalSavePreserved: true }, null, 2));
+  } else if (aetherwildsWindTrial) {
     const original = JSON.parse(await readPortable('aetherwilds-wind-reliquary-native.json'));
     const { x, z } = original.gate[0], y = original.plan.anchors[0].y;
     const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
