@@ -450,3 +450,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .nav-marker-editor{touch-action:pan-y;scrollbar-width:thin}
 .nav-marker-editor input:focus,.nav-marker-editor select:focus{outline:2px solid #ffe2a5;outline-offset:1px}
 @media(min-width:481px){.exploration-panel{grid-template-columns:minmax(0,1fr) minmax(180px,220px)}}
+
+.temple-inscription {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding-inline: 14px;
+  white-space: nowrap;
+}

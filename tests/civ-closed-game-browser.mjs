@@ -26,6 +26,8 @@ const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
 const templeDiscovery = process.argv.includes('--temple-discovery');
 assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
+const templeTouch = process.argv.includes('--temple-touch');
+assert.ok(!templeTouch || templeDiscovery, 'The touch control requires the temple discovery scene');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -1689,33 +1691,44 @@ try {
     }
     if (templeDiscovery) {
       const point = [-1957, 10, -1162], start = [-1957, 10, -1158];
+      async function walkToAltar(page) {
+        await page.evaluate(({ start, point }) => {
+          const game = window.__mythwroughtTest;
+          game.teleportCave(...start);
+          game.aimAt(...point);
+        }, { start, point });
+        await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+        await page.keyboard.down('w');
+        try {
+          return await (await page.waitForFunction(() => window.__mythwroughtTest.willowchoirVisit(),
+            undefined, { timeout: 20000 })).jsonValue();
+        } finally { await page.keyboard.up('w'); }
+      }
+      const inscription = page => page.getByRole('button', { name: 'Read inscription' });
+      async function readInscription(page, feedback) {
+        await inscription(page).tap({ timeout: 20000 });
+        await page.waitForFunction(value => document.querySelector('#status').textContent === value,
+          feedback, { timeout: 20000 });
+      }
       await reopened.evaluate(async () => { window.templeOwner = await window.__mythwroughtTest.openTempleDiscovery(); });
       assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.willowchoirVisit()), null);
       assert.deepEqual(await reopened.evaluate(() => window.templeOwner.discover()), { ok: false, reason: 'out-of-reach' });
-      await reopened.evaluate(({ start, point }) => {
-        const game = window.__mythwroughtTest;
-        game.teleportCave(...start);
-        game.aimAt(...point);
-      }, { start, point });
-      await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-      await reopened.keyboard.down('w');
-      let visit;
-      try {
-        visit = await (await reopened.waitForFunction(() => window.__mythwroughtTest.willowchoirVisit(),
-          undefined, { timeout: 20000 })).jsonValue();
-      } finally { await reopened.keyboard.up('w'); }
+      if (templeTouch) assert.equal(await inscription(reopened).isVisible(), false);
+      const visit = await walkToAltar(reopened);
       assert.deepEqual(visit.point, point);
       assert.equal(visit.placementDigest, firstCityService.digest);
       const planBefore = await reopened.evaluate(() => window.templeOwner.read());
       await armInterruptedWrite(reopened, 'divinity-discovery');
-      assert.equal(await reopened.evaluate(async () => {
+      if (templeTouch) await readInscription(reopened, 'The inscription could not be recorded. Try again.');
+      else assert.equal(await reopened.evaluate(async () => {
         try { await window.templeOwner.discover(); return false; }
         catch { return window.interruptedCombatSource === 'divinity-discovery'; }
       }), true);
       assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), planBefore);
+      if (templeTouch) await readInscription(reopened, 'Discovered The Wandering Light');
       const newDiscovery = await reopened.evaluate(() => window.templeOwner.discover());
       assert.equal(newDiscovery.ok, true, JSON.stringify(newDiscovery));
-      assert.equal(newDiscovery.replayed, false);
+      assert.equal(newDiscovery.replayed, templeTouch);
       const outcome = JSON.parse(newDiscovery.receipt.outcome);
       assert.equal(outcome.covenant, 'divinity:covenant:wandering-light');
       assert.equal(outcome.locationId, temple.id);
@@ -1740,10 +1753,17 @@ try {
       assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
       assert.deepEqual(await reopened.evaluate(request => window.templeOwner.recover(request), newDiscovery.receipt.request),
         { ok: true, replayed: true, receipt: newDiscovery.receipt });
+      if (templeTouch) {
+        assert.equal(await inscription(reopened).isVisible(), false);
+        await walkToAltar(reopened);
+        await readInscription(reopened, 'Inscription recorded · The Wandering Light');
+        assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
+      }
       assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
       discovery = { point, covenant: outcome.covenant, provisionalFixtureMapping: true, revision: claimed.revision,
         awayRefused: true, abortPreservedState: true, canonicalDiscovery: true, exactColdReceipt: true,
-        repeatReplayed: true, revertedEditRevokedVisit: true, devotion: record.devotion };
+        repeatReplayed: true, revertedEditRevokedVisit: true, devotion: record.devotion,
+        ...(templeTouch ? { touch: { nearbyOnly: true, retryFeedback: true, discoveryFeedback: true, coldFeedback: true } } : {}) };
     }
     assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');

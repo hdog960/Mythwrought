@@ -1,3 +1,4 @@
+import { divinity } from '../age-of-divinity/covenants.mjs';
 import { religionSettlement } from '../age-of-divinity/settlement.mjs';
 import { planSacredDiscovery } from '../age-of-divinity/trials-discovery.mjs';
 import { privateWillowchoirPlacement } from '../civilization/willowchoir-altar.mjs';
@@ -9,6 +10,7 @@ const claim = 'civ:willowchoir-altar-visit';
 const religionScope = 'civ-fixture:2026:willowchoir';
 // This provisional association belongs to the private host fixture.
 const covenant = 'divinity:covenant:wandering-light';
+const covenantName = divinity.religions.find(religion => religion.id === covenant).name;
 const mappingRevision = 'fixture:willowchoir:1';
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
@@ -65,6 +67,7 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, 
     throw error;
   }
   return Object.freeze({
+    covenantName,
     read: owner.read,
     recover: owner.recover,
     close: owner.close,

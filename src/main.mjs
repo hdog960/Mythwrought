@@ -1150,6 +1150,42 @@ function start(nonblockStage=null,developmentHost=null){
     if(visit)willowchoirAltar=candidate;
     return visit;
   }
+  let templeOwnerPromise=null;
+  function openTempleDiscovery(){
+    return templeOwnerPromise??=(developmentHost.connectTempleDiscovery(readWillowchoirVisit).catch(error=>{
+      templeOwnerPromise=null;
+      throw error;
+    }));
+  }
+  let inscriptionButton=null;
+  if(developmentHost?.connectTempleDiscovery){
+    inscriptionButton=document.createElement('button');
+    inscriptionButton.type='button';
+    inscriptionButton.className='action temple-inscription';
+    inscriptionButton.textContent='Read inscription';
+    inscriptionButton.hidden=true;
+    canvas.parentElement.append(inscriptionButton);
+    inscriptionButton.onclick=async()=>{
+      if(!readWillowchoirVisit())return;
+      inscriptionButton.disabled=true;
+      try{
+        const owner=await openTempleDiscovery();
+        const result=await owner.discover();
+        if(!result.ok){
+          message('The inscription must be read at the altar.');
+          return;
+        }
+        message(result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName);
+      }catch{
+        message('The inscription could not be recorded. Try again.');
+      }finally{
+        inscriptionButton.disabled=false;
+      }
+    };
+    window.addEventListener('pagehide',()=>{
+      void templeOwnerPromise?.then(owner=>owner.close(),()=>{});
+    },{once:true});
+  }
   let starterCombat=null,starterCombatClosed=false;
   const starterInputActive=()=>!starterCombatClosed&&!storageReadOnly&&!document.hidden&&!graphicsLost&&
     help.hidden&&!exploration.isOpen()&&!g2Active()&&mobSession?.status().health>0;
@@ -1922,6 +1958,10 @@ function start(nonblockStage=null,developmentHost=null){
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
+    if(inscriptionButton){
+      const hidden=!readWillowchoirVisit();
+      if(inscriptionButton.hidden!==hidden)inscriptionButton.hidden=hidden;
+    }
     if(!veilreachDistance.canStartFrame()){
       // Input and swept collision continue while the previous image renders.
       // The same resident-region checks still guard every flight step.
@@ -4217,7 +4257,7 @@ function start(nonblockStage=null,developmentHost=null){
       ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
         developmentHost?.connectTempleDiscovery?{
           willowchoirVisit:readWillowchoirVisit,
-          openTempleDiscovery:()=>developmentHost.connectTempleDiscovery(readWillowchoirVisit)
+          openTempleDiscovery
         }:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('production-funding-fixture')&&
         developmentHost?.connectProductionFunding?{openProductionFunding:terms=>developmentHost.connectProductionFunding(terms)}:{}),
