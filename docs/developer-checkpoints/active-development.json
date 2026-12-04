@@ -1,11 +1,16 @@
 {
   "schema": 1,
-  "sequence": 141,
-  "active": null,
-  "nextOperator": "business",
+  "sequence": 142,
+  "active": {
+    "operator": "personal",
+    "session": "alpha-20261204-personal-worldscar-03"
+  },
+  "nextOperator": null,
   "lastAction": {
-    "type": "release",
-    "previousSession": "alpha-20261204-personal-frostbound-02",
-    "previousHead": "60899b88f67eba8998d5d8be1dd10d35b78b8992"
+    "type": "recover",
+    "authorization": "Project creator, 2026-12-04, in the Alpha 1.0 Codex thread: Business Codex is done here. You are to work on Alpha 1.0 until it is complete or we run out of usage.",
+    "reason": "Creator ended the Business assignment and reassigned Alpha 1.0 to Personal. The verified GitHub record was vacant and its Business release was unclaimed.",
+    "releasedTo": "business",
+    "previousHead": "e7332e874437df6bc5fc740dba4a8aed5a5dd169"
   }
 }
