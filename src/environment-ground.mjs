@@ -15,10 +15,12 @@ export const WORLD_ASCENSION_WILDS_GENERATOR='mythwrought-world-ascension-v4';
 export const WORLD_ASCENSION_FROSTBOUND_GENERATOR='mythwrought-world-ascension-v5';
 export const WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR='mythwrought-world-ascension-v6';
 export const WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR='mythwrought-world-ascension-v7';
+export const WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR='mythwrought-world-ascension-v8';
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||
-  generator===WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR;
+  generator===WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR||
+  generator===WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR;
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
   isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);

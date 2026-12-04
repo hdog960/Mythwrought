@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-civ-redwash-access-rc1';
-const ASSET_RELEASE='20261204-civ-redwash-access-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-sandstone-rc1';
+const ASSET_RELEASE='20261204-world-ascension-sandstone-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -30,6 +30,7 @@ const SOURCE_ASSETS=[
   "./src/environment-ground.mjs",
   "./src/world-ascension/desert-ground.mjs",
   "./src/world-ascension/dry-basin.mjs",
+  "./src/world-ascension/sandstone-arch.mjs",
   "./src/age-of-integration/gameplay-transactions.mjs",
   "./src/age-of-integration/canonical-roster-owner.mjs",
   "./src/age-of-integration/original-mob-writer-retirement.mjs",
