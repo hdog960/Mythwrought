@@ -12,7 +12,7 @@ import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placem
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
-import { encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
+import { encodeVillagePlacementStage, inspectVillagePlacementStage, matchesVillagePlacementPlans, openVillagePlacementStage,
   repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
@@ -596,11 +596,14 @@ export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlac
 
 export function replayVillageExtension({ sourceFixture, expectedSourceSha256, seed, site, additions, planBuildingPlacement,
   buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage, measureStage,
-  preparePlot = prepareHearthVillagePlacement, extension = 'first-six', retainedRoutes = [] }) {
+  preparePlot = prepareHearthVillagePlacement, extension = 'first-six', retainedRoutes = [], predecessorHouse }) {
   assert.equal(createHash('sha256').update(sourceFixture.record).digest('hex'), expectedSourceSha256);
   const identity = villagePlacementStageScope(sourceFixture.record);
   const { stage: previousStage } = openVillagePlacementStage(sourceFixture.record, { ...identity, seed, site: site.id });
-  assert.ok(previousStage?.extension || (previousStage?.service && previousStage.service === sourceFixture.blueprint?.id),
+  const firstHouse = predecessorHouse && previousStage?.plots.length === 1 && !previousStage.road &&
+    previousStage.plots[0].canonicalId === predecessorHouse.plan.canonicalId &&
+    matchesVillagePlacementPlans(sourceFixture.record, { ...identity, seed, site: site.id }, [predecessorHouse.plan]);
+  assert.ok(firstHouse || previousStage?.extension || (previousStage?.service && previousStage.service === sourceFixture.blueprint?.id),
     'Invalid verified predecessor stage');
   const { staged: original, plots: previousPlots, generator } = previousStage;
   const storage = storageForVillageImage(seed, original);
@@ -638,6 +641,8 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
     const links = placement.links.map(({ route }) => walkLink(route));
     return { id: placement.plan.canonicalId, ...travel, links };
   });
+  const predecessor = firstHouse ? walkHouse(loaded, { ...predecessorHouse,
+    ...housePositions(predecessorHouse.overlay, predecessorHouse.plan) }, hearthsDoorCrossing) : null;
   const retained = placed.length ? retainedRoutes.map(walkLink) : [];
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
   let stage;
@@ -680,6 +685,7 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
     }
   }
   return { ...replaySnapshot(loaded, reloaded, staged), buildings,
+    ...(predecessor ? { predecessor } : {}),
     ...(retained.length ? { retainedRoutes: retained } : {}),
     ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true,
     ...(waterAccess ? { water: replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis, null, true) } : {}),

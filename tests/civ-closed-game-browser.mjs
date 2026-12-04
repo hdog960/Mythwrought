@@ -17,6 +17,9 @@ import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
 const temperateCity = process.argv.includes('--temperate-city');
+const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
+const cityResidence = Boolean(cityResidenceArg);
+assert.ok(!cityResidence || temperateCity, 'The city residence requires the original temperate city fixture');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -124,7 +127,8 @@ if (secondServiceFixture) {
     secondDistrict?.secondServiceSha256 ?? townStages?.secondService.sha256);
 }
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
-const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
+const extensionFile = cityResidenceArg?.slice('--city-residence='.length) ?? extensionArg?.slice('--village-extension='.length);
+const extensionFixture = extensionFile ? JSON.parse(await readFile(extensionFile, 'utf8')) : null;
 const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
 const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
 assert.ok(!followupArg || (secondTown?.secondService && townResidence), 'A follow-up uses the staged second-town residence');
@@ -135,7 +139,12 @@ if (followupFixture) {
   assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), evidence.residence.stage.sha256);
   assert.equal(JSON.parse(followupFixture.record).version, evidence.residence.stage.format);
 }
-if (townResidence) {
+if (cityResidence) {
+  const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+    'civ-v41-city-hillwood-native.json'), 'utf8'));
+  assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), evidence.district.replay.stage.sha256);
+  assert.equal(JSON.parse(extensionFixture.record).version, evidence.district.replay.stage.format);
+} else if (townResidence) {
   const residenceEvidence = secondTown ? 'civ-v39-second-town-residence-native.json' : 'civ-v39-town-compact-residence.json';
   const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', residenceEvidence), 'utf8'));
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.residence.stage.sha256);
@@ -192,7 +201,8 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture, townResidence, copiedRoster }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
+    extensionFixture, followupFixture, townResidence, cityResidence, copiedRoster }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -439,9 +449,11 @@ try {
         const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { record, builds, access } = followup ? followupFixture : extensionFixture;
         const { extension } = villagePlacementStageExtension(record);
-        const { placement, request: service, requests } = window.service;
+        const { placement, request: service, requests } = window.service ?? {
+          placement: civFixtureReceiptRequest(site, reference), requests: [civFixtureReceiptRequest(site, reference)],
+        };
         const prior = followup ? window.extension : null;
-        const predecessor = prior?.request ?? service;
+        const predecessor = cityResidence ? placement : prior?.request ?? service;
         const history = prior ? [...prior.history, predecessor] : adopted ? [...requests, window.latestRosterAdoption] : requests;
         const recovered = () => inspectVillagePlacementStage(worldStorage, record, identity).state === 'staged';
         const options = { storage: rawStorage, isolated: true, scope: identity,
@@ -451,9 +463,11 @@ try {
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
-        const expected = followup ? 'town-residence-followup' : townResidence ? 'town-residence' : 'first-six';
-        if (extension !== expected || builds.length !== (townResidence ? 1 : 3) ||
-            !(prior ? prior.recovered() : window.fixture.serviceRecovered()))
+        const expected = cityResidence ? 'city-hillwood' : followup ? 'town-residence-followup' :
+          townResidence ? 'town-residence' : 'first-six';
+        const predecessorRecovered = cityResidence ? window.fixture.state().physicalRecovered :
+          prior ? prior.recovered() : window.fixture.serviceRecovered();
+        if (extension !== expected || builds.length !== (cityResidence || townResidence ? 1 : 3) || !predecessorRecovered)
           throw Error('Extension does not match the qualified predecessor save');
         const previous = await openOwner(() => null);
         let original;
@@ -462,7 +476,7 @@ try {
           original = await previous.read();
           return status;
         }).finally(() => previous.close());
-        if (!finalized.ok) throw Error('Service receipt did not finalize');
+        if (!finalized.ok) throw Error('Predecessor placement receipt did not finalize');
         if (!original.ok || original.revision !== history.length || JSON.parse(original.state).attackPending != null)
           throw Error('Extension source aggregate is unavailable');
         const result = await withVillagePlacementOwner(options, async owner => {
@@ -730,7 +744,8 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture, townResidence, copiedRoster });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
+    townResidence, cityResidence, copiedRoster });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -858,7 +873,7 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
-  if (extensionResult) {
+  if (extensionResult && !cityResidence) {
     await first.close();
     let reopened = await openApp();
     await expectHost(reopened, 'active');
@@ -1597,12 +1612,23 @@ try {
     const [x, feet, z] = native.replay.exteriorWalk.from;
     const at = villageEvidence.door, cross = Math.floor(x) === at[0] ? 0 : 2;
     await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+    let residence;
+    if (cityResidence) {
+      const { access: { from: [x, feet, z] }, doors: [at], digest } = extensionResult;
+      const cross = Math.floor(x) === at[0] ? 0 : 2;
+      await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+      const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
+      assert.deepEqual(receipts, [1, 2]);
+      assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
+      residence = { digest, door: at, receipts, predecessorReceiptExact: true };
+    }
     assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, generator: identity.generator, site: identity.site, classification: 'city',
       placementSha256: sha256, receipt: placementReceipt.receiptRevision, door: at,
+      ...(residence ? { residence } : {}),
       coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 
