@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a6ba4e87abcb595b64c20c6437c0559c4944ba50",
+  "head": "5be9f894d114ae3ef8b644af37e933754dec4226",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV bounded natural geography covers all fifteen biome and settlement pairs",
+  "phase": "CIV mountain city gains exact wall and medium house placement diagnostics",
   "session": "alpha-20261204-personal-titanveil-01",
   "operator": "personal",
-  "done": "The new read-only survey batches at most sixteen existing region reads under one actual world revision. Ten signed World Ascension v2 seeds and 810 region inspections produced 286 village, 79 town and 24 city candidates across all 15 biome and classification pairs. Seed 10301 yielded the first mountain city. A world switch or a terrain edit restored to identical bytes invalidates the prior survey. Candidate reads preserve all original saves.",
-  "blocker": "The first three archived walls all require zero surface rise. Use their original contracts and exact natural siting, and preserve all admissions and release gates.",
-  "remaining": "Seven biome and classification pairs are below ten shortlist candidates, and all candidates still require actual generated settlement placement and qualification. The new mountain city and other exact shortlist locations are ready for original foundation and entrance checks. Broader Alpha and physical iPhone and release remain open.",
-  "next": "Use the ten-seed census to identify a compatible original mountain wall and test the first native exact foundation contacts. If the authored contract refuses the site, preserve the result and proceed to another original natural settlement or authentic fishing equipment lane.",
+  "done": "The first mountain city on seed 10301 was tested against the original Shalegate wall and original medium Hearth 010. All 100 Shalegate poses failed its authenticated bearing or zero-rise requirements. The city-specific house survey uses the existing Builder planner and native approach checks. All 625 central poses refused surface. Four bounded neighboring district windows produced 74 full solver attempts, each refused by the original four-cell foundation depth, plus 602 surface refusals. Every save remained unchanged. Durable reports cover every attempted range and exact source version.",
+  "blocker": "These exact original candidates cannot be placed at the measured positions under the existing contracts. A different compatible natural position or a separately qualified original stepped building is required. Reed Fishing Rod acquisition and creator/device qualification remain open.",
+  "remaining": "Find a naturally viable mountain district and original wall, qualify physical placement and production admission, and continue remaining CIV, UNI, World Ascension and other Alpha release gates. The current package still needs physical iPhone and creator release acceptance.",
+  "next": "Use the measured foundation refusal boundary to choose another authentic terrain and geometry combination, or advance the original fishing gear material route. Reuse the exact all-619 bounded Builder, ten-seed CIV, installed Observatory and Starfall evidence. Preserve historical saves and all production gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact ten-seed native audit: 810 regions, 389 unique accepted candidates, all 15 groups. A focused revision probe exercised the permanent world-switch and reverted-edit fences once. Syntax and git diff --check."
+    "One exact native mountain wall filter, 100 poses across four rotations. Exact medium house central and four bounded district probes, 1301 attempted poses. Source version, provisional fixture receipt, city authority refusal and loaded save preservation verified.",
+    "Syntax, v47 manifest validation, git diff --check."
   ],
   "files": [
-    "src/civilization/site-survey.mjs",
-    "tools/civilization/audit-site-distribution.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-site-distribution.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/civilization/village-plot.mjs",
+    "tools/civilization/audit-wall-flat-contacts.mjs",
+    "tools/civilization/audit-mountain-city-house.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-mountain-city-district.json"
   ],
   "recovery": [
-    "Reproduce node tools/civilization/audit-site-distribution.mjs. It uses the existing v2 site and terrain authorities. The signed mountain city candidate is civ:surface-v1:10301:-4:1 at [-2667,13,1110]. No Personal scratch files are required for this evidence or the Starfall v17 package."
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b, receiver d7db5b1b760d19d83c414288cd3508325c4275cd. Reproduce node tools/civilization/audit-wall-flat-contacts.mjs RECEIVER_CHECKOUT BUILDER_CHECKOUT --mountain-city and node tools/civilization/audit-mountain-city-house.mjs BUILDER_CHECKOUT with optional --district. All outputs are committed.",
+    "Latest installed Starfall v17 stage 20261204-v47, exact code ecb9edc. See docs/civilization/CONTINUATION.md for immutable native and browser fixtures, current physical iPhone gate and creator release authority."
   ]
 }
