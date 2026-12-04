@@ -11,12 +11,13 @@ const capacity = Object.freeze(Object.fromEntries(known.map(id => [id, 100])));
 const empty = Object.freeze({ revision: 0, stock: Object.freeze({}), capacity });
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-const fiberLure = findHarvestItem('artifice:consumable:fiber-lure');
-const fiberLureRecipe = harvestRecipes.find(recipe => recipe.id === 'artifice:recipe:fiber-lure');
-export const privateInventoryItems = Object.freeze([...catalog, fiberLure]);
+const fishingRecipeIds = new Set(['artifice:recipe:fiber-lure', 'artifice:recipe:reed-fishing-rod']);
+const fishingRecipes = harvestRecipes.filter(recipe => fishingRecipeIds.has(recipe.id));
+const fishingItems = fishingRecipes.flatMap(recipe => recipe.outputs.map(({ itemId }) => findHarvestItem(itemId)));
+export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
-const privateCraftItems = Object.freeze([...craftItems, fiberLure.id]);
-export const privateHandcraftRecipes = Object.freeze([...recipes, fiberLureRecipe].filter(recipe =>
+const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id)]);
+export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, recipe]));
