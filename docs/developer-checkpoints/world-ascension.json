@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "280f3227dc56ea5472e166eaf6d2f7f949d4d6ad",
+  "head": "2fb653bcf5bdfbf4dd35aacce23c5954d9266624",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies Crystal Labyrinth and Shattered Spire in v21",
+  "phase": "World Ascension qualifies Frozen Leviathan and Winter King's Tomb in v22",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The original 41-position Crystal Labyrinth and two-shard Shattered Spire mount in an immutable v21 profile. Two earlier terrain conflicts advance to valid original survey alternatives without changing the occupied ice. Four native signed placements pass original save and two-way walk, and both Spire upper meshes are 1296 bytes. Installed Chromium imports and cold reopens both landmarks offline through the original controls and stage v56.",
-  "blocker": "The seven remaining original Frostbound families still need their bounded placement and runtime qualification. Device timings and creator release approval are independent.",
-  "remaining": "Further Frostbound atlas families, public New World rollout qualification, CIV settlement generation and admissions, UNI catch and commerce, the physical iPhone and creator release gates remain open.",
-  "next": "Mount Frozen Leviathan and Winter King's Tomb using the pinned original surveys and the v21 receiving terrain. Native first-pass probes produce Leviathan 540 voxels at seed 179 [-467,7,1713] probe 94 and 535 at seed -28480 [335,8,1938] probe 295. Tomb selects 183 at seed 25 [66,9,678] probe 41 and exact 182 at seed -142 [80,7,661] probe 113. Preserve all occupied earlier formations and prior approach cells.",
+  "done": "V22 mounts the original route and statues on four signed native fixtures. Leviathan places 540 and 535 cells, and the Tomb places 183 and 182 cells. The first viable survey alternatives preserve older Crown and native ice. Installed Chromium imports both landmarks and cold reopens their exact mining edits, the original casket, earlier Gateway and an exact historical v21 save.",
+  "blocker": "The mounted source is still a development candidate. Release-level device qualification and creator authorization apply.",
+  "remaining": "Five original Frostbound families remain outside the mounted atlas. The wider World Ascension, generated Civilization, UNI resource settlements, physical iPhone and creator release gates remain open.",
+  "next": "Mount Icebound Fortress and Cathedral of Eternal Winter. Fortress v14 matches exact samples on seeds 20 and -24. Cathedral v15 scouts viable alternate poses on seeds 24 and -110 while retaining earlier blue/clear ice. Its authored spire can reach Y31, so qualify the full upper geometry and native nave route.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-broken-crown.mjs --labyrinth verifies two signed examples per family, earlier natural coverage, bounded physical stream, exact save delta and restore.",
-    "Installed Chromium --frostbound-labyrinth verifies both portable imports, 489 public asset digests, native approaches and mining, cold replay of both edits and historical v20. Sixteen scoped cache/update checks."
+    "Native audit-broken-crown.mjs --tomb verified four native mounts, actual two-way routes, older ice retention, 25-owner stream and exact mining restore.",
+    "Installed Chromium --frostbound-tomb verified portable imports, 491 public cache assets, both offline stock Mine actions and cold replay, the Tomb casket, earlier Gateway and historical v21. Sixteen update/cache checks and v57 cache manifest."
   ],
   "files": [
-    "src/frostbound/crystal-labyrinth.mjs",
-    "src/frostbound/shattered-spire.mjs",
+    "src/frostbound/frozen-leviathan.mjs",
+    "src/frostbound/winter-kings-tomb.mjs",
     "src/world-ascension/frostbound-landmarks.mjs",
     "tools/world-ascension/audit-broken-crown.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-labyrinth-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-labyrinth-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-tomb-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-tomb-browser.json"
   ],
   "recovery": [
-    "Pinned Frostbound 9546093f7681f1dafc960318e369d0b9af0b43e2. Package 20261204-world-ascension-frostbound-labyrinth-rc1, v56 manifest SHA-256 1303fb3f78fd10bee9590ef8eeaa5b13b682f15f83c4e81cfc8451de26945791. Portable inputs in frostbound-v21-device-inputs.",
-    "Use original v9 Leviathan tile [-4,13] on seed 179 and [2,15] on seed -28480. Original v13 Tomb tile [0,5] on both seeds 25 and -142. Signed originals and probe limits in pinned tests/frostbound/s9-landmark-tiles.test.mjs."
+    "Protected Frostbound checkout 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-tomb-rc1, stage v57 manifest SHA-256 9efdc5b89cc593c928588e0986c162fdc66dd888df74914eea36632677d9fce6. Both portable inputs in frostbound-v22-device-inputs.",
+    "Fortress atlas v14 seed 20 [0,4] origin [107,13,604], probe 101, 232 cells; seed -24 [1,5] origin [144,7,662], probe 513, 222 cells. Cathedral atlas v15 seed 24 [0,4] original [62,9,610] probe 89 and v22 [59,8,616] probe 101, 170 cells. Seed -110 [0,5] original [107,8,657] probe 85 and v22 [105,7,661] probe 93, 176 cells."
   ]
 }
