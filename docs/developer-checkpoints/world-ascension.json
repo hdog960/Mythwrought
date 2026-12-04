@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6c43ae17d8aa5caa5250755411e9d72e1257ab91",
+  "head": "1cf9e1c34e7855e1668fdf059be9d4a9f9bbb575",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension mounts and qualifies the original Frostbound Broken Crown",
+  "phase": "World Ascension qualifies Everfrozen Falls and Frostbound Gateway in v19",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The immutable World Ascension v18 profile mounts the two original Broken Crown rims at the exact Frostbound v5 tile selection. Both signed seeds reproduce native snow supports and the 13-position passage. Original voxel mining records one schema-1 delta, and both locations can be restored to exact natural bytes. Installed Chromium imports seed -2026, walks and mines offline, and reopens the exact v18 edit and historical v17 save.",
-  "blocker": "Regular New World stays on signed v2 pending the newer profile rollout gates. The current Harvest item source mapping and canonical catch policy remain open.",
-  "remaining": "CIV natural settlement qualification and admissions, UNI catch mapping and durable settlement, the remaining Frostbound families, broader WA and actual iPhone and creator release gates remain open.",
-  "next": "Mount Everfrozen Falls and Frostbound Gateway as the next bounded WA package. Native probes found exact Falls at seed 195, tile [-2,4], [-164,8,540], probe 2082 and exact Gateway at seeds 179 and -28480. Investigate the original Mammoth Graveyard seed -2026 earlier refusal separately; the receiving survey chose a later native site.",
+  "done": "The immutable v19 profile mounts the original 18-voxel Falls with nine footings and nine backing cells, and both signed Gateway layouts with 53 and 63 voxels. The shared bounded atlas reserves prior Frostbound paths. Chromium imports seed 195 and -28480, walks and mines both offline, and cold reopens their exact edits and the historical v18 save. The v52 stage verifies 487 assets.",
+  "blocker": "Mammoth Graveyard seed -2026 needs its original first pose investigated. The late-but-valid receiving pose was at [-1475,8,156], so that family remains outside this mount. Device performance and release approval remain open.",
+  "remaining": "CIV natural settlement generation/admission, UNI catch population and durable settlement, further Frostbound families, World Ascension integration, physical iPhone and creator approval remain open.",
+  "next": "Advance CIV on the seed-42 water-connected village. The original Redwash plan fits at [2027,13,-397], turn 1, with an 83-position proposed native connector from [2015,11,-428]. Extend the exact two-house and paved-road replay through the authenticated original service blueprint, retaining the original 90-position oasis path and all 49 water states.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-broken-crown.mjs verifies the original v5 layout, exact 58/64 cells, two native walks, sampled meshes and older landmarks, and reversible schema-1 edit for both seeds.",
-    "Installed Chromium tests/world-ascension-sands-offline-browser.mjs --broken-crown verifies portable import, cached source SHA-256, native walk and stock Mine, cold offline reopen and exact historical v17 bytes.",
-    "16 app-update and atomic-cache cases, source-verified v51 manifest and git diff --check."
+    "Native Frostbound source audit --passes reproduces three signed mounts, their movement paths, physical mesh owners, backing/footing and restored mining deltas. Earlier Frostbound and Starfall sample cells verified.",
+    "Single installed Chromium --frostbound-passes run imported both fixtures, verified 485 public asset digests, walked and mined both with real controls, cold reopened v19 and historical v18 saves. 16 update/cache checks and git diff --check."
   ],
   "files": [
-    "src/frostbound/broken-crown.mjs",
+    "src/frostbound/everfrozen-falls.mjs",
+    "src/frostbound/frostbound-gateway.mjs",
     "src/world-ascension/frostbound-landmarks.mjs",
-    "src/manual-biomes/profile-world.mjs",
     "tools/world-ascension/audit-broken-crown.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-broken-crown-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-broken-crown-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-passes-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-passes-browser.json"
   ],
   "recovery": [
-    "Use protected Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2 and tests/frostbound/s9-landmark-tiles.test.mjs. v18 portable export is docs/developer-checkpoints/evidence/2026-12-04/frostbound-v18-device-inputs/broken-crown.json SHA-256 23d12d79bcb50700d92dc2cd48dd762809b7e78aa305d5030c2c7ca4c9b74468.",
-    "Installed release 20261204-world-ascension-broken-crown-rc1, cache 20261204-v51 SHA-256 c34310f91c0e2ae683c8ca7df772794e3e25b166cd0f06384aa336810836be14.",
-    "Falls atlas v6, seed 195 yields an 18-voxel curtain with three-cell drop, nine original footings, nine backing support cells and the same 87-frame source walks. Gateway atlas v8 at seed 179 tile [-10,2] is 53 cells, probe 70; seed -28480 tile [-18,6] is 63 cells, probe 105. Mammoth atlas v7 reproduced seed 179 exactly and moved seed -2026 from [-1472,7,150] probe 100 to [-1475,8,156] probe 112."
+    "Protected Frostbound pin 9546093f7681f1dafc960318e369d0b9af0b43e2. Installed package 20261204-world-ascension-frostbound-passes-rc1, stage 20261204-v52, manifest SHA-256 0e9ced5d72c2583a76d83cbded49c85f167a124a54bedb45869f7f03c41c9b3e. Both portable imports are in frostbound-v19-device-inputs.",
+    "CIV baseline command tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT EXTENSION_FIXTURE --cohort and civ-village-oasis-cohort-native.json. Reserve both houses, existing house approaches, full cobble route, all 90 oasis positions and 49 water cells. Search with radius 40 and centers [2032,10,-435], [2045,10,-418], [2055,10,-485], [2010,9,-385], [1980,10,-478], [2030,10,-533]. Redwash survey resolved on attempt 701 using the original service contract."
   ]
 }
