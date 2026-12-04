@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-aw-lightning-rod-rc1';
-const ASSET_RELEASE='20261204-aw-lightning-rod-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-aw-native-arrival-rc1';
+const ASSET_RELEASE='20261204-aw-native-arrival-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -39,6 +39,29 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/aetherwilds-ore.mjs",
   "./src/world-ascension/aetherwilds-gateway-materials.mjs",
   "./src/aetherwilds/gateway.mjs",
+  "./src/aetherwilds/architecture-eleven.mjs",
+  "./src/aetherwilds/architecture-fifteen.mjs",
+  "./src/aetherwilds/architecture-fourteen.mjs",
+  "./src/aetherwilds/architecture-sixteen.mjs",
+  "./src/aetherwilds/architecture-thirteen.mjs",
+  "./src/aetherwilds/architecture-twelve.mjs",
+  "./src/aetherwilds/composed-world.mjs",
+  "./src/aetherwilds/content-eight.mjs",
+  "./src/aetherwilds/content-nine.mjs",
+  "./src/aetherwilds/content-seven.mjs",
+  "./src/aetherwilds/content-ten.mjs",
+  "./src/aetherwilds/crossing.mjs",
+  "./src/aetherwilds/material-port.mjs",
+  "./src/aetherwilds/materials-seventeen.mjs",
+  "./src/aetherwilds/morphology-eight.mjs",
+  "./src/aetherwilds/native-geometry.mjs",
+  "./src/aetherwilds/provider.mjs",
+  "./src/aetherwilds/regional-content.mjs",
+  "./src/aetherwilds/regional-geometry.mjs",
+  "./src/aetherwilds/verdant-flora.mjs",
+  "./src/aetherwilds/verdant-trees.mjs",
+  "./src/world-ascension/aetherwilds-arrival.mjs",
+  "./src/world-ascension/aetherwilds-arrival-gpu.mjs",
   "./src/world-ascension/three-moon-observatory.mjs",
   "./src/world-ascension/hollow-sun.mjs",
   "./src/world-ascension/desert-celestial-forms.mjs",

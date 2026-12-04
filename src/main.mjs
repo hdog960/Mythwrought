@@ -4261,6 +4261,17 @@ function start(nonblockStage=null,developmentHost=null){
           name:e.name,mouth:e.mouth}))??[],
         sourceCounts:caveSession?.world.base.cavePlanReport??null,
         saveIsolation:!caveSession||localStorage.getItem(worldSlotKey(world.seed))===null};},
+      async verifyAetherwildsArrival(){
+        if(!developerWorldFixtures||graphicsLost||document.hidden)throw Error('Local arrival verification unavailable');
+        const [{createAetherwildsArrival},{verifyAetherwildsArrivalGpu}]=await Promise.all([
+          import('./world-ascension/aetherwilds-arrival.mjs'),import('./world-ascension/aetherwilds-arrival-gpu.mjs')
+        ]);
+        const terrain=createAetherwildsArrival(19),{batch,budget}=terrain.stageArrival();
+        const frame=verifyAetherwildsArrivalGpu(gl,terrain.arrival,batch,
+          {program,atPos,atColor,atUv,atMat,uniforms:U});
+        return {arrival:terrain.arrival,metadata:terrain.metadata,budget,frame,
+          owners:batch.map(item=>({key:item.key,bytes:item.vertices.byteLength}))};
+      },
       fourBiomeMode(){return world.base instanceof FourRegionWorld?'four-regions':'legacy';},
       fourBiomeProfile(){return world.base instanceof FourRegionWorld?world.base.generationProfile:null;},
       environmentEntrances(){return world.base?.environmentCaves?.entranceSites??[];},

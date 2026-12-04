@@ -1,0 +1,118 @@
+import { BOUNDS, createAetherwildsProvider } from '../aetherwilds/provider.mjs';
+import { createComposedWorld } from '../aetherwilds/composed-world.mjs';
+import { CANDIDATE_MATERIALS, createNumericReader, SYMBOLS, VERDANT_PLANTS } from '../aetherwilds/material-port.mjs';
+import { EXTRA_VERDANT } from '../aetherwilds/verdant-flora.mjs';
+import { ELDER_FLORA } from '../aetherwilds/regional-content.mjs';
+import { ELDER_MORE, FUNGAL_FLORA } from '../aetherwilds/content-seven.mjs';
+import { DREAD_FLORA, FUNGAL_MORE } from '../aetherwilds/content-eight.mjs';
+import { FLORA9 } from '../aetherwilds/content-nine.mjs';
+import { FLORA10 } from '../aetherwilds/content-ten.mjs';
+import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
+import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
+import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
+import { BLOCK, CHUNK_SIZE, collides } from '../voxel.mjs';
+
+const descriptors = [
+  ...CANDIDATE_MATERIALS, ...VERDANT_PLANTS, ...EXTRA_VERDANT,
+  ...ELDER_FLORA, ...ELDER_MORE, ...FUNGAL_FLORA, ...FUNGAL_MORE, ...DREAD_FLORA,
+  ...FLORA9.flat(), ...FLORA10.flat(),
+];
+const bySymbol = new Map(descriptors.map(material => [material.id, material]));
+const toRGB = hex => [1, 3, 5].map(offset => Number.parseInt(hex.slice(offset, offset + 2), 16) / 255);
+const opaqueCube = material => material?.solid === true && material.boxes.length === 1 &&
+  material.boxes[0].every((coordinate, index) => coordinate === Number(index >= 3));
+const vertexWidth = 9;
+const neighbors = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+const empty = new Float32Array();
+
+export function createAetherwildsArrival(seed) {
+  if (bySymbol.size !== SYMBOLS.length - 1 || !SYMBOLS.slice(1).every(symbol => bySymbol.has(symbol)))
+    throw Error('Original Aetherwilds material scope is incomplete');
+  const provider = createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true });
+  const composed = createComposedWorld(provider, { expandedMorphology: true });
+  const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
+  const reader = createNumericReader(composed, mapping, { approved: true });
+  const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
+  const rendered = new Map();
+
+  function getVisual(x, y, z) {
+    return y < BOUNDS.minY || y > BOUNDS.maxY ? BLOCK.AIR : reader.get(x, y, z);
+  }
+  const world = Object.freeze({
+    seed,
+    get(x, y, z) {
+      const id = getVisual(x, y, z);
+      return byId.get(id)?.solid === true ? id : BLOCK.AIR;
+    },
+  });
+  const arrival = composed.arrival();
+  const { x, feet, z, rod } = arrival;
+  const position = physicalRegionAt(x, feet, z);
+  if (!position || position.kind !== 'upper' || collides(world, x, feet + .01, z) ||
+      !collides(world, x, feet - .05, z) ||
+      world.get(rod.x, rod.y - 1, rod.z) === BLOCK.AIR ||
+      getVisual(rod.x, rod.y, rod.z) !== BLOCK.AIR || getVisual(rod.x, rod.y + 1, rod.z) !== BLOCK.AIR)
+    throw Error('Original Aetherwilds arrival has no supported body and return rod');
+
+  function meshChunk(cx, cz, section, remainingBytes = UPPER_SECTION_BYTES) {
+    const cap = Math.min(UPPER_SECTION_BYTES, remainingBytes);
+    const { minY, maxY } = runtimeSectionBounds(section);
+    const firstX = cx * CHUNK_SIZE;
+    const firstZ = cz * CHUNK_SIZE;
+    const cells = new Map();
+    function sample(x, y, z) {
+      const key = x + ',' + y + ',' + z;
+      if (!cells.has(key)) cells.set(key, getVisual(x, y, z));
+      return cells.get(key);
+    }
+    const vertices = [];
+    for (let x = firstX; x < firstX + CHUNK_SIZE; x++)
+      for (let z = firstZ; z < firstZ + CHUNK_SIZE; z++)
+        for (let y = minY; y <= maxY; y++) {
+          const id = sample(x, y, z);
+          if (id === BLOCK.AIR) continue;
+          const material = byId.get(id);
+          const cube = opaqueCube(material);
+          if (cube && neighbors.every(([dx, dy, dz]) => opaqueCube(byId.get(sample(x + dx, y + dy, z + dz))))) continue;
+          if (!rendered.has(id)) {
+            rendered.set(id, { mesh: prototypeSurfaceMesh({ prototypeOnly: true, boxes: material.boxes }),
+              palette: material.palette.map(toRGB) });
+          }
+          const { mesh, palette } = rendered.get(id);
+          for (let i = 0; i < mesh.indices.length; i += 3) {
+            const normal = mesh.indices[i] * 3;
+            const [nx, ny, nz] = mesh.normals.subarray(normal, normal + 3);
+            if (cube && opaqueCube(byId.get(sample(x + nx, y + ny, z + nz)))) continue;
+            if ((vertices.length + 3 * vertexWidth) * Float32Array.BYTES_PER_ELEMENT > cap)
+              throw Error('Aetherwilds source exceeds native owner budget');
+            const shade = nx ? .78 : nz ? .87 : ny > 0 ? 1 : .58;
+            for (let j = i; j < i + 3; j++) {
+              const index = mesh.indices[j] * 3;
+              const [px, py, pz] = mesh.positions.subarray(index, index + 3);
+              const tone = cube ? Number(ny <= 0) : Math.min(palette.length - 1, Math.floor(py * palette.length));
+              const [r, g, b] = palette[tone];
+              vertices.push(x + px, y + py, z + pz, r * shade, g * shade, b * shade,
+                nx ? pz : px, ny ? pz : py, 0);
+            }
+          }
+        }
+    return Float32Array.from(vertices);
+  }
+
+  function stageArrival() {
+    const section = runtimeSectionForY(feet), { cx, cz } = position;
+    const footprint = [[cx, cz], [cx - 1, cz], [cx, cz - 1], [cx - 1, cz - 1]];
+    let remainingBytes = UPPER_STAGE_BYTES;
+    const batch = footprint.map(([x, z]) => {
+      const vertices = meshChunk(x, z, section, remainingBytes);
+      remainingBytes -= vertices.byteLength;
+      return { key: runtimeMeshKey(x, z, section), cx: x, cz: z, section, vertices, water: empty };
+    });
+    const budget = admitUpperGpuBatch(new Map(), batch);
+    if (budget.owners !== footprint.length) throw Error('Aetherwilds native arrival owner is empty');
+    return { batch, budget };
+  }
+
+  return Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
+    metadata: reader.metadata });
+}

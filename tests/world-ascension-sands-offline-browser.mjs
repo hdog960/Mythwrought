@@ -5,6 +5,8 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
+import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
+import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
   WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
@@ -68,9 +70,10 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
+const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsRod = process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
-const aetherwildsRelic = aetherwildsOre || process.argv.includes('--aetherwilds-relic');
+const aetherwildsRelic = aetherwildsArrival || aetherwildsOre || process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-v42-gateway-native.json', import.meta.url), 'utf8')) : null;
 const deepRoute = deepStair || lowestStair;
@@ -439,7 +442,7 @@ try {
   }
 
   startPhase(activeGenerator + ' shell installation');
-  await page.goto(url + scope + '?production-ui=1', { waitUntil: 'domcontentloaded' });
+  await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1'), { waitUntil: 'domcontentloaded' });
   await settle(basinSeed, activeGenerator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json'), 'utf8'));
@@ -462,7 +465,42 @@ try {
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  if (aetherwildsRelic) {
+  if (aetherwildsArrival) {
+    startPhase('native Aetherwilds landing collision and installed offline WebGL render');
+    const origin = await saved(basinSeed);
+    const terrain = createAetherwildsArrival(19);
+    const expected = { dimension: 'aetherwilds_v1', x: -1964.5, feet: 34, z: -2029.5,
+      rod: { dimension: 'aetherwilds_v1', x: -1964, y: 34, z: -2030 } };
+    assert.deepEqual(terrain.arrival, expected);
+    const x = Math.floor(expected.x), z = Math.floor(expected.z), feet = expected.feet;
+    const route = [[0, 0], [-1, 0], [-2, 0], [-2, -1], [-2, -2], [-1, -2], [0, -2], [1, -2],
+      [2, -2], [2, -1], [2, 0], [2, 1], [1, 1], [0, 1], [0, 0]]
+      .map(([dx, dz]) => ({ x: x + dx, z: z + dz, feet }));
+    const outbound = traverseRetainedDescent(terrain.world, route);
+    const inbound = traverseRetainedDescent(terrain.world, route.toReversed());
+    assert.ok(outbound.ok && inbound.ok && outbound.reached === route.length && inbound.reached === route.length);
+    const sample = [];
+    for (let dx = -8; dx <= 8; dx++) for (let dz = -8; dz <= 8; dz++) for (let dy = -2; dy <= 5; dy++) {
+      const point = [x + dx, feet + dy, z + dz];
+      const visual = terrain.material(terrain.getVisual(...point));
+      if (visual?.solid === false && !sample.some(entry => entry.symbol === visual.id)) {
+        assert.equal(terrain.world.get(...point), 0);
+        sample.push({ symbol: visual.id, point, boxes: visual.boxes.length });
+      }
+    }
+    assert.ok(sample.length >= 4);
+    await reload(basinSeed, activeGenerator);
+    const gpu = await page.evaluate(() => window.__mythwroughtTest.verifyAetherwildsArrival());
+    assert.deepEqual(gpu.arrival, expected);
+    assert.equal(gpu.frame.error, 0);
+    assert.equal(gpu.budget.owners, 4);
+    assert.ok(gpu.budget.staged <= 2097152 && gpu.budget.bytes <= 7077888);
+    assert.equal(gpu.frame.vertices * 36, gpu.budget.bytes);
+    assert.deepEqual(await saved(basinSeed), origin);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      gpu, route, outbound, inbound, originalPassableFlora: sample, originalSavePreserved: true }, null, 2));
+  } else if (aetherwildsRelic) {
     const original = await saved(basinSeed);
     const walkFrom = [122, -26, 138], approach = [122, -26, 142], pedestal = [122, -24, 146];
     const site = 'aw:gateway:v2:19:122:-27:146';
