@@ -1,0 +1,81 @@
+import { religionSettlement } from '../age-of-divinity/settlement.mjs';
+import { planSacredDiscovery } from '../age-of-divinity/trials-discovery.mjs';
+import { privateWillowchoirPlacement } from '../civilization/willowchoir-altar.mjs';
+import { openGameplayTransactions } from './gameplay-transactions.mjs';
+import { privateCivilizationActor as actorId } from './private-inventory-ports.mjs';
+
+const source = 'divinity-discovery';
+const claim = 'civ:willowchoir-altar-visit';
+const religionScope = 'civ-fixture:2026:willowchoir';
+// This provisional association belongs to the private host fixture.
+const covenant = 'divinity:covenant:wandering-light';
+const mappingRevision = 'fixture:willowchoir:1';
+const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+
+export async function openPrivateTempleDiscovery({ indexedDB, scope, readVisit, verifyLease }) {
+  const identity = Object.freeze({ ...scope, actorId });
+  const placement = privateWillowchoirPlacement;
+  const current = () => verifyLease() === true;
+  const readContext = () => ({ ...identity, mode: 'survival', active: current(), writable: true });
+  const visit = () => {
+    const value = current() ? readVisit() : null;
+    return value?.canonicalId === placement.canonicalId && value.sourceVersion === placement.sourceVersion &&
+      value.placementDigest === placement.digest && same(value.point, placement.point) ? value : null;
+  };
+  const matchesVisit = request => {
+    const value = visit();
+    return value !== null && request.source === source && request.attemptId === claim &&
+      request.sourceRevision === 'terrain:' + value.sourceRevision && request.evidence === JSON.stringify(value);
+  };
+  function validateState(raw) {
+    const state = JSON.parse(raw), mark = state.willowchoir;
+    return Object.keys(state).length === 2 && typeof mark?.known === 'boolean' &&
+      same(mark, { known: mark.known, revision: Number(mark.known) }) &&
+      same(state.divinity, religionSettlement.validate(state.divinity)) && state.divinity.core.scope === religionScope;
+  }
+  const discovery = {
+    scope: identity, validateState,
+    resolve(request, raw) {
+      if (!matchesVisit(request)) return null;
+      return { scope: identity, expectedRevision: request.expectedRevision, locationId: placement.canonicalId,
+        sourceType: 'civ:temple', sourceRevision: request.sourceRevision, mappingRevision, claim,
+        religionScope, expectedDiscoveryRevision: 0, covenant, discoveryKind: 'shrine',
+        tick: JSON.parse(raw).divinity.lastTick, request };
+    },
+    verifyObservation: observation => matchesVisit(observation.request),
+    readDiscovery: (_observation, raw) => JSON.parse(raw).willowchoir,
+    verifyDiscovery: (_observation, mark, raw) => same(mark, JSON.parse(raw).willowchoir) && current(),
+    markDiscovery(observation, raw) {
+      if (!matchesVisit(observation.request)) return null;
+      const state = JSON.parse(raw);
+      return state.willowchoir.known ? null : JSON.stringify({ ...state, willowchoir: { known: true, revision: 1 } });
+    },
+  };
+  const initialState = JSON.stringify({ divinity: religionSettlement.initial(religionScope), willowchoir: { known: false, revision: 0 } });
+  const owner = await openGameplayTransactions({ indexedDB, scope, readContext, canInitialize: current, initialState, validateState,
+    plan: (request, raw) => planSacredDiscovery(request, raw, discovery),
+    commitGuard: (_prior, _next, request) => request !== null && matchesVisit(request),
+  });
+  try {
+    const stored = await owner.read();
+    if (!stored.ok && (stored.reason !== 'missing-profile' || !(await owner.initialize()).ok))
+      throw Error('Temple discovery aggregate is unavailable');
+  } catch (error) {
+    owner.close();
+    throw error;
+  }
+  return Object.freeze({
+    read: owner.read,
+    recover: owner.recover,
+    close: owner.close,
+    async discover() {
+      const at = visit();
+      if (!at) return { ok: false, reason: 'out-of-reach' };
+      const snapshot = await owner.snapshot();
+      if (!snapshot.ok) return snapshot;
+      const prior = JSON.parse(snapshot.raw).receipts.find(receipt => receipt.claim === claim);
+      return prior ? owner.recover(prior.request) : owner.commit({ actorId, source, sourceRevision: 'terrain:' + at.sourceRevision,
+        attemptId: claim, expectedRevision: snapshot.revision, evidence: JSON.stringify(at) });
+    },
+  });
+}

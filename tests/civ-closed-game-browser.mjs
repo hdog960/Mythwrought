@@ -24,6 +24,8 @@ const cityRoad = process.argv.includes('--city-road');
 assert.ok(!cityRoad || cityResidence, 'The city street requires both houses');
 const cityServiceArg = process.argv.find(arg => arg.startsWith('--city-service='));
 assert.ok(!cityServiceArg || cityRoad, 'The city service requires the signed city street');
+const templeDiscovery = process.argv.includes('--temple-discovery');
+assert.ok(!templeDiscovery || cityServiceArg, 'Temple discovery requires the authenticated Willowchoir service');
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
@@ -205,7 +207,7 @@ const server = createServer(async (request, response) => {
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
 const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '') +
-  (productionFunding ? '&production-funding-fixture=1' : '');
+  (productionFunding ? '&production-funding-fixture=1' : '') + (templeDiscovery ? '&temple-discovery-fixture=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
 let browser;
@@ -1653,7 +1655,7 @@ try {
       'civ-v41-temperate-city-native.json'), 'utf8'));
     const exactBefore = await setup.evaluate(() => window.fixture.sourceDigest());
     await first.close();
-    const reopened = await openApp();
+    let reopened = await openApp();
     await expectHost(reopened, 'active');
     const [x, feet, z] = native.replay.exteriorWalk.from;
     const at = villageEvidence.door, cross = Math.floor(x) === at[0] ? 0 : 2;
@@ -1673,7 +1675,7 @@ try {
       assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), street.cell), 71);
       await walkRoadStep(reopened);
     }
-    let temple;
+    let temple, discovery;
     if (firstCityService) {
       const entrances = cityService.builds[0].candidate.plan.entrances;
       const exterior = cityServiceEvidence.replay.buildings[0].exterior;
@@ -1685,6 +1687,64 @@ try {
       temple = { id: cityServiceEvidence.id, digest: firstCityService.digest, doors: entrances.map(({ at }) => at),
         receipts: [1, 2, 3, 4], exactEarlierReceipts: true };
     }
+    if (templeDiscovery) {
+      const point = [-1957, 10, -1162], start = [-1957, 10, -1158];
+      await reopened.evaluate(async () => { window.templeOwner = await window.__mythwroughtTest.openTempleDiscovery(); });
+      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.willowchoirVisit()), null);
+      assert.deepEqual(await reopened.evaluate(() => window.templeOwner.discover()), { ok: false, reason: 'out-of-reach' });
+      await reopened.evaluate(({ start, point }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...start);
+        game.aimAt(...point);
+      }, { start, point });
+      await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await reopened.keyboard.down('w');
+      let visit;
+      try {
+        visit = await (await reopened.waitForFunction(() => window.__mythwroughtTest.willowchoirVisit(),
+          undefined, { timeout: 20000 })).jsonValue();
+      } finally { await reopened.keyboard.up('w'); }
+      assert.deepEqual(visit.point, point);
+      assert.equal(visit.placementDigest, firstCityService.digest);
+      const planBefore = await reopened.evaluate(() => window.templeOwner.read());
+      await armInterruptedWrite(reopened, 'divinity-discovery');
+      assert.equal(await reopened.evaluate(async () => {
+        try { await window.templeOwner.discover(); return false; }
+        catch { return window.interruptedCombatSource === 'divinity-discovery'; }
+      }), true);
+      assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), planBefore);
+      const newDiscovery = await reopened.evaluate(() => window.templeOwner.discover());
+      assert.equal(newDiscovery.ok, true, JSON.stringify(newDiscovery));
+      assert.equal(newDiscovery.replayed, false);
+      const outcome = JSON.parse(newDiscovery.receipt.outcome);
+      assert.equal(outcome.covenant, 'divinity:covenant:wandering-light');
+      assert.equal(outcome.locationId, temple.id);
+      const claimed = await reopened.evaluate(() => window.templeOwner.read());
+      const initial = JSON.parse(claimed.state), record = initial.divinity.core.records[0];
+      assert.deepEqual(initial.willowchoir, { known: true, revision: 1 });
+      assert.equal(initial.divinity.core.active, null);
+      assert.equal(record.id, outcome.covenant);
+      assert.equal(record.devotion, 0);
+      assert.deepEqual(await reopened.evaluate(() => window.templeOwner.discover()),
+        { ok: true, replayed: true, receipt: newDiscovery.receipt });
+      await reopened.evaluate(() => {
+        const game = window.__mythwroughtTest, cell = [440, 256, 441], before = game.block(...cell);
+        if (!game.editBiomeCell(...cell, before === 3 ? 0 : 3) || !game.editBiomeCell(...cell, before))
+          throw Error('Temple edit revocation probe failed');
+      });
+      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.willowchoirVisit()), null);
+      await reopened.close();
+      reopened = await openApp();
+      await expectHost(reopened, 'active');
+      await reopened.evaluate(async () => { window.templeOwner = await window.__mythwroughtTest.openTempleDiscovery(); });
+      assert.deepEqual(await reopened.evaluate(() => window.templeOwner.read()), claimed);
+      assert.deepEqual(await reopened.evaluate(request => window.templeOwner.recover(request), newDiscovery.receipt.request),
+        { ok: true, replayed: true, receipt: newDiscovery.receipt });
+      assert.deepEqual(await setup.evaluate(() => window.fixture.extensionReceipts()), [1, 2, 3, 4]);
+      discovery = { point, covenant: outcome.covenant, provisionalFixtureMapping: true, revision: claimed.revision,
+        awayRefused: true, abortPreservedState: true, canonicalDiscovery: true, exactColdReceipt: true,
+        repeatReplayed: true, revertedEditRevokedVisit: true, devotion: record.devotion };
+    }
     assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), exactBefore);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
@@ -1694,6 +1754,7 @@ try {
       ...(residence ? { residence } : {}),
       ...(street ? { street, coldCobbleWalk: true, earlierReceiptsExact: true } : {}),
       ...(temple ? { temple, coldTempleEntranceWalks: true } : {}),
+      ...(discovery ? { discovery } : {}),
       coldNativeAccess: true, exactWorldAndOrdinarySlotPreserved: true }, null, 2));
   } else {
 

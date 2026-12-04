@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-civ-city-temple-rc1';
-const ASSET_RELEASE='20261204-civ-city-temple-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-civ-temple-discovery-rc1';
+const ASSET_RELEASE='20261204-civ-temple-discovery-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -45,6 +45,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/original-mob-writer-retirement.mjs",
   "./src/age-of-integration/private-roster-adoption.mjs",
   "./src/age-of-integration/private-merchant-transactions.mjs",
+  "./src/age-of-integration/private-temple-discovery.mjs",
   "./src/age-of-integration/private-inventory-ports.mjs",
   "./src/age-of-harvest/item-catalog.mjs",
   "./src/age-of-harvest/starter-recipes.mjs",
@@ -60,6 +61,10 @@ const SOURCE_ASSETS=[
   "./src/age-of-discovery/reserved-commerce.mjs",
   "./src/age-of-discovery/trade-recovery.mjs",
   "./src/age-of-divinity/pending-plans.mjs",
+  "./src/age-of-divinity/covenants.mjs",
+  "./src/age-of-divinity/policies.mjs",
+  "./src/age-of-divinity/settlement.mjs",
+  "./src/age-of-divinity/trials-discovery.mjs",
   "./src/age-of-integration/atomic-starter-defeat.mjs",
   "./src/age-of-integration/canonical-durable-starter-combat.mjs",
   "./src/age-of-integration/durable-attack-reservation.mjs",
@@ -81,6 +86,8 @@ const SOURCE_ASSETS=[
   "./src/age-of-harvest/activity.mjs",
   "./src/age-of-harvest/fishing-owner-observer.mjs",
   "./src/civilization/redwash-counter.mjs",
+  "./src/civilization/grounded-service-visit.mjs",
+  "./src/civilization/willowchoir-altar.mjs",
   "./src/civilization/trade-materializer.mjs",
   "./src/civilization/placement-owner.mjs",
   "./src/civilization/placement-recovery.mjs",

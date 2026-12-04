@@ -13,6 +13,7 @@ import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from '
 import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
+import { openPrivateWillowchoirAltar, privateWillowchoirPlacement } from './willowchoir-altar.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 
@@ -110,6 +111,21 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           };
         }
       }
+      let connectWillowchoir = null, connectTempleDiscovery = null;
+      const temple = privateWillowchoirPlacement;
+      if (slot === temple.scope.seed && generator === temple.scope.generator) {
+        const evidence = villagePlacementReceiptReference(temple.scope, temple.digest, 'extension', temple.extension);
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          connectWillowchoir = (getWorld, readPlayer) => openPrivateWillowchoirAltar({ getWorld, readPlayer, verifyLease: saves.isCurrent });
+          connectTempleDiscovery = async readVisit => {
+            const { openPrivateTempleDiscovery } = await import('../age-of-integration/private-temple-discovery.mjs');
+            return openPrivateTempleDiscovery({ indexedDB: databaseFactory, scope: {
+              ...scope, generation: 'civ-host-fixture-temple-divinity',
+            }, readVisit, verifyLease: saves.isCurrent });
+          };
+        }
+      }
       const connectStarter = canonical.starterBirths?.length ? async (world, canAttack, observeCraft) => {
         const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
         return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
@@ -140,7 +156,8 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       } : null;
       const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
-        connectStarter, connectRedwash, connectRedwashCommerce, connectProductionFunding, connectFishing });
+        connectStarter, connectRedwash, connectRedwashCommerce, connectProductionFunding, connectFishing,
+        connectWillowchoir, connectTempleDiscovery });
     });
   }
 
@@ -161,6 +178,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
       connectRedwash: canonical.connectRedwash, connectRedwashCommerce: canonical.connectRedwashCommerce,
+      connectWillowchoir: canonical.connectWillowchoir, connectTempleDiscovery: canonical.connectTempleDiscovery,
       connectProductionFunding: canonical.connectProductionFunding, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });

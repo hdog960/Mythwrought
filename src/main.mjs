@@ -1141,6 +1141,15 @@ function start(nonblockStage=null,developmentHost=null){
     if(access)redwashCounter=candidate;
     return access;
   }
+  let willowchoirAltar=null;
+  function readWillowchoirVisit(){
+    if(willowchoirAltar)return willowchoirAltar.read();
+    const candidate=developmentHost?.connectWillowchoir?.(()=>world,()=>
+      storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player);
+    const visit=candidate?.read()??null;
+    if(visit)willowchoirAltar=candidate;
+    return visit;
+  }
   let starterCombat=null,starterCombatClosed=false;
   const starterInputActive=()=>!starterCombatClosed&&!storageReadOnly&&!document.hidden&&!graphicsLost&&
     help.hidden&&!exploration.isOpen()&&!g2Active()&&mobSession?.status().health>0;
@@ -4205,6 +4214,11 @@ function start(nonblockStage=null,developmentHost=null){
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
       redwashAccess:readRedwashAccess,
+      ...(civGameFixture&&new URLSearchParams(location.search).has('temple-discovery-fixture')&&
+        developmentHost?.connectTempleDiscovery?{
+          willowchoirVisit:readWillowchoirVisit,
+          openTempleDiscovery:()=>developmentHost.connectTempleDiscovery(readWillowchoirVisit)
+        }:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('production-funding-fixture')&&
         developmentHost?.connectProductionFunding?{openProductionFunding:terms=>developmentHost.connectProductionFunding(terms)}:{}),
       ...(civGameFixture&&new URLSearchParams(location.search).has('redwash-commerce-fixture')&&
