@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8874a6d6c8ae9892ee61ea24a93fddbbf957a11a",
+  "head": "3307aaf6eaf1bbfe8206c2a1931107f80a25cc86",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,22 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Two authenticated medium houses form a connected second temperate district",
+  "phase": "The second v39 town opens through durable placement and paved road receipts",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Bramblebend and Meadowford reopen together on seed -743 under their exact Builder contracts. The native controller verifies both entrances, 1443 authored walk positions, 20 paired doors and a 135-position natural connection in each direction. The route respects both footprint and entrance reservations.",
-  "blocker": "The second district has two provisional medium houses. The complete settlement, physical iPhone qualification and separate creator production approval remain open.",
-  "remaining": "Add the paved road and durable district receipt. Continue other eligible Civilization, UNI, World Ascension and integrated Alpha requirements.",
-  "next": "Stage the second town's authenticated two-house district and route through the existing pavement and durable receipt owners. Preserve both entrances through cold reopening.",
+  "done": "Bramblebend and Meadowford reopen together on seed -743 with 133 cobbles and 135 native route positions. The closed game repairs the interrupted road write, waits for strict receipt 2 and enters both original north doors after cold reopening. The public same-seed slot remains exact.",
+  "blocker": "The second town remains a two-house provisional district. Physical iPhone qualification and separate creator production approval are pending.",
+  "remaining": "Develop a broader natural settlement cohort and more regional sites, continue UNI and World Ascension integration, and close the integrated Alpha gates.",
+  "next": "Continue UNI integration on v39 by exercising the canonical creature and inventory owners in an authenticated current-profile save. Carry both town proofs forward as the foundation for additional natural services.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-temperate-town-medium.mjs BUILDER_CHECKOUT --district passed exact native save replay and both directions of the connection. The unedited source save remains exact."
+    "audit-temperate-town-medium.mjs BUILDER_CHECKOUT --district --stage=PATH passed native replay for the two houses and the 133 original paving cells.",
+    "Chromium passed tests/civ-closed-game-browser.mjs --second-town=PATH on v78 and verified exact receipts, road and entrances."
   ],
   "files": [
     "tools/civilization/audit-temperate-town-medium.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-bramblebend-district-native.json"
+    "tests/civ-closed-game-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-paved-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-paved-browser.json"
   ],
   "recovery": [
-    "Seed -743, site civ:surface-v1:-743:2:0, v39. Meadowford r1:house:temperate:medium:015 version a016cb6a9f1da45d9a0cd4880896dffbd9c9f4c9f8fc27908bf5d9d2662682eb. Builder adcdef7351e4c18a0129c50624cad4f7889e828b."
+    "Seed -743, site civ:surface-v1:-743:2:0, candidate 20261204-world-ascension-middle-stair-rc3. Exact native placement SHA-256 b427e5f2e0f65217f3cb1b1551ef3b6d84d3331c955da55f8a416909f1657e0d."
   ]
 }
