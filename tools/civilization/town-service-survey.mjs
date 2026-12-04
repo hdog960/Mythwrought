@@ -4,15 +4,16 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
-import { hearthPlotReservation, prepareHearthTownPlacement, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
+import { hearthPlotReservation, prepareCityServicePlacement, prepareHearthTownPlacement, surveyCityServicePlot,
+  surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export async function openTownService({ builder, inherited, createPlacementContract }, id, version) {
+export async function openTownService({ builder, inherited, createPlacementContract }, id, version, settlement = 'town') {
   const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
   assert.equal(hash(JSON.stringify(blueprint)), version);
   assert.equal(fixture.qualification, 'provisional');
-  assert.equal(await inherited.loadBlueprint(id, { settlement: 'town', version }), null);
+  assert.equal(await inherited.loadBlueprint(id, { settlement, version }), null);
   const original = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
   assert.equal(hash(original), fixture.testedSite.evidenceSha256);
   const native = JSON.parse(original).rows.find(row => row.canonicalId === id);
@@ -22,11 +23,14 @@ export async function openTownService({ builder, inherited, createPlacementContr
     expectedNavigation: native.replay.navigation.reachedPositions };
 }
 
-export function connectTownService({ terrain, site, source, road, centers, isReserved, planBuildingPlacement,
+export const connectTownService = options => connectSettlementService(surveyHearthTownPlot, prepareHearthTownPlacement, options);
+export const connectCityService = options => connectSettlementService(surveyCityServicePlot, prepareCityServicePlacement, options);
+
+function connectSettlementService(survey, prepare, { terrain, site, source, road, centers, isReserved, planBuildingPlacement,
   radius = 32, reserveApproaches = false, anchors = road }) {
   const { contract } = source;
   let connections;
-  const report = surveyHearthTownPlot(terrain, site, contract, planBuildingPlacement, {
+  const report = survey(terrain, site, contract, planBuildingPlacement, {
     radius, centers, isReserved, tradeApproach: true,
     acceptPlacement(candidate) {
       const { plan: { bounds: { min, max } }, approaches } = candidate;
@@ -55,6 +59,6 @@ export function connectTownService({ terrain, site, source, road, centers, isRes
   const { candidate } = report;
   if (!candidate) return report;
   return { ...report, ...source, connections,
-    prepare: getWorld => prepareHearthTownPlacement(getWorld, site, contract, planBuildingPlacement, candidate,
+    prepare: getWorld => prepare(getWorld, site, contract, planBuildingPlacement, candidate,
       { isReserved, tradeApproach: true }) };
 }

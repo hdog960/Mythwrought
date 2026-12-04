@@ -111,6 +111,11 @@ export function surveyHearthCityPlot(world, site, contract, planBuildingPlacemen
     { ...options, tradeApproach: false });
 }
 
+export function surveyCityServicePlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'city',
+    { ...options, tradeApproach: true });
+}
+
 function surveyHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, radius = site.radius, tradeApproach = false, centers = [site.center], acceptPlacement = () => true,
 } = {}) {
@@ -158,6 +163,10 @@ export function prepareHearthTownPlacement(getWorld, site, contract, planBuildin
 
 export function prepareHearthCityPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
   return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'city', { ...options, tradeApproach: false });
+}
+
+export function prepareCityServicePlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'city', { ...options, tradeApproach: true });
 }
 
 function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, classification,

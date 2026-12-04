@@ -413,7 +413,7 @@ function pavedRoadPosition(world, x, feet, z) {
   return { x, feet: high, z };
 }
 
-export async function replayCityRoad({ sourceRecord, expectedSourceSha256, site, plots, route, reserved, doorCrossing }) {
+export async function replayCityRoad({ sourceRecord, expectedSourceSha256, site, plots, route, reserved, doorCrossing, captureStage }) {
   assert.equal(createHash('sha256').update(sourceRecord).digest('hex'), expectedSourceSha256);
   const scope = villagePlacementStageScope(sourceRecord);
   assert.equal(scope.site, site.id);
@@ -458,12 +458,13 @@ export async function replayCityRoad({ sourceRecord, expectedSourceSha256, site,
   const forward = traverseRetainedDescent(loaded, access), reverse = traverseRetainedDescent(loaded, access.toReversed());
   assert.ok(forward.ok && reverse.ok);
   const houses = plots.map(plot => walkHouse(loaded, { ...plot, ...housePositions(plot.overlay, plot.plan) }, doorCrossing));
+  captureStage?.(record);
   return { paving: 'limestone-cobbled-walk', roadCells: stage.road.length, firstCell: stage.road[0].at,
     stage: { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex'),
       format: JSON.parse(record).version, exactJournalRepair: true },
     forward, reverse, houses, constructionOutsideStreetPreserved: true,
-    witness: { site, connection: { route }, buildings: plots.map(({ plan, approach }) => ({
-      plan, approaches: [approach],
+    witness: { site, connection: { route }, buildings: plots.map(({ plan: { canonicalId, sourceVersion, origin, turns, bounds }, approach }) => ({
+      plan: { canonicalId, sourceVersion, origin, turns, bounds }, approaches: [approach],
     })) } };
 }
 
@@ -657,14 +658,16 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
   const firstHouse = predecessorHouse && previousStage?.plots.length === 1 && !previousStage.road &&
     previousStage.plots[0].canonicalId === predecessorHouse.plan.canonicalId &&
     matchesVillagePlacementPlans(sourceFixture.record, { ...identity, seed, site: site.id }, [predecessorHouse.plan]);
-  assert.ok(firstHouse || previousStage?.extension || (previousStage?.service && previousStage.service === sourceFixture.blueprint?.id),
+  const cityStreet = extension === 'city-service' && site.classification === 'city' && previousStage?.road;
+  assert.ok(firstHouse || cityStreet || previousStage?.extension ||
+    (previousStage?.service && previousStage.service === sourceFixture.blueprint?.id),
     'Invalid verified predecessor stage');
   const { staged: original, plots: previousPlots, generator } = previousStage;
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
   const targets = typeof additions === 'function' ? additions(staged) : additions;
-  const placed = targets.map(({ blueprint, contract, candidate, reserved, tradeApproach, links }) => {
+  const placed = targets.map(({ blueprint, contract, candidate, reserved, tradeApproach, links, expectedNavigation }) => {
     const preflight = preparePlot(() => staged, site, contract, planBuildingPlacement, candidate,
       { isReserved: reserved, tradeApproach });
     assert.ok(preflight.ok, preflight.reason);
@@ -673,7 +676,7 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
       const orient = tradePlacementTransform(blueprint, plan);
       const doors = placeVillageTrade(staged, layers, blueprint, candidate, orient);
       const cells = blueprint.voxels.map(({ x, y, z }) => orient([x, y, z]));
-      return { blueprint, candidate, plan, approaches, orient, links, cells, ...doors };
+      return { blueprint, candidate, plan, approaches, orient, links, cells, expectedNavigation, ...doors };
     }
     const overlay = buildHearthsDoorSuccessor(blueprint), { at, playerAt } = housePositions(overlay, plan);
     placeHouse(staged, layers, overlay, plan, at);
@@ -691,7 +694,7 @@ export function replayVillageExtension({ sourceFixture, expectedSourceSha256, se
   }
   const buildings = placed.map(placement => {
     const travel = placement.overlay ? walkHouse(loaded, placement, hearthsDoorCrossing) :
-      verifyTradeTravel(loaded, placement, traceTradeNavigation, 542);
+      verifyTradeTravel(loaded, placement, traceTradeNavigation, placement.expectedNavigation ?? 542);
     const links = placement.links.map(({ route }) => walkLink(route));
     return { id: placement.plan.canonicalId, ...travel, links };
   });

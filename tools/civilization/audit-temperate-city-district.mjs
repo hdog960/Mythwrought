@@ -18,12 +18,13 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { auditVillageCohortStage, replayCityRoad, replayVillageCohort, replayVillageExtension,
   replayVillagePlot } from './village-plot-replay.mjs';
 
-const [builder, mode, output, ...extra] = process.argv.slice(2);
+const [builder, mode, output, roadOutput, ...extra] = process.argv.slice(2);
 const roadMode = mode === '--road';
 const compact = mode === '--compact' || roadMode;
 const durableMode = mode === '--durable';
-assert.ok(builder && !extra.length && (durableMode || roadMode ? output : mode === undefined && !output || compact),
-  'Pass the pinned Builder checkout, --durable with pinned UNI, --compact with optional output, or --road with the city stage');
+assert.ok(builder && !extra.length && (!roadOutput || roadMode) &&
+  (durableMode || roadMode ? output : mode === undefined && !output || compact),
+  'Pass pinned Builder, --durable with pinned UNI, --compact with optional output, or --road with the city stage and optional output');
 if (compact && output && !roadMode) assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')),
   'Pass the verified city predecessor Web Storage file when exporting an extension');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
@@ -149,10 +150,12 @@ for (const pin of durableMode ? [] : compact ? [compactPin] : pins.slice(1)) {
     const { record } = JSON.parse(await readFile(output, 'utf8'));
     assert.deepEqual(connection, predecessor.district.connection);
     const reserveSecond = hearthPlotReservation(candidate);
+    let roadRecord;
     replay = await replayCityRoad({ sourceRecord: record, expectedSourceSha256: predecessor.district.replay.stage.sha256,
       site, route: connection, reserved: (x, z) => reserveFirst(x, z) || reserveSecond(x, z), doorCrossing: hearthsDoorCrossing,
       plots: [firstPlot, { plan: candidate.plan, approach: candidate.approaches[0],
-        overlay: buildHearthsDoorSuccessor(original.blueprint) }] });
+        overlay: buildHearthsDoorSuccessor(original.blueprint) }], captureStage: stage => { roadRecord = stage; } });
+    if (roadOutput) await writeFile(roadOutput, roadRecord, { flag: 'wx' });
   } else if (compact && output) {
     const predecessorEvidence = JSON.parse(await readFile(new URL(
       '../../docs/developer-checkpoints/evidence/2026-12-04/civ-v41-temperate-city-durable.json', import.meta.url)));
