@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "7476cda88716a87d640523cd74a85c414a3f55b4",
+  "head": "aab1160cb9c6c1f9c8541d2deb47822fc77a42b0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The staged v40 profile mounts the original deep Underworld stairs under the existing budget",
+  "phase": "Regular first launch and New World now select the deep Underworld profile in v82",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The supported connectors preserve the original middle stairs and qualify 39 complete routes in the survey. The staged v40 profile mounts routes of 346 and 345 stations on seeds 180 and -743. Chromium verifies 521 cached assets, walks at Y-121, mines at Y-120 and reopens the exact edit and historical v39 save offline.",
-  "blocker": "Regular New World still selects v39. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Verify v40 through ordinary world creation and continue the remaining World Ascension, Civilization and UNI requirements.",
-  "next": "Select v40 for regular first launch and New World in the development shell, and run the focused installed creation gate with historical save preservation.",
+  "done": "Fresh launch and the stock menu create World Ascension v40 in the development shell. Installed Chromium verified the generated stair at [389,-122,122] and all 521 public cached assets. The current save and a previously edited v1 save reopened offline with exact bytes.",
+  "blocker": "Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Verify the latest profile with the closed Civilization and UNI gameplay owners. Continue the remaining authorized Alpha roadmap gates.",
+  "next": "Run the native two-house Civilization durable witness on v40, then verify scoped UNI combat and handcraft through one closed-game replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-deep-underworld-link.mjs --connector qualified 39 combined paths on the signed seeds. audit-mounted-deep-stair.mjs verified mounted native movement, old treads, owner limits and exact save replay.",
-    "Chromium passed tests/world-ascension-sands-offline-browser.mjs --deep-stair on v81.",
-    "The 16 focused update and atomic cache tests and current manifest verification passed."
+    "tests/world-ascension-peaks-offline-browser.mjs --creation-only passed v82 with first-run creation, stock New World, full cache SHA-256 and exact current and historical saves offline.",
+    "16 focused app-update and atomic offline tests passed. Current manifest verified 523 staged assets."
   ],
   "files": [
-    "src/living-underworld/generated-deep-stair.mjs",
-    "src/world-ascension/underworld-entrance.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/underworld-mounted-deep-stair-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/underworld-mounted-deep-stair-browser.json"
+    "src/main.mjs",
+    "src/app-update.mjs",
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/underworld-v40-stock-creation.json"
   ],
   "recovery": [
-    "Candidate 20261204-underworld-deep-stair-rc1, stage v81. The portable v40 import is docs/developer-checkpoints/evidence/2026-12-04/underworld-v40-device-inputs/deep-stair.json."
+    "Development release 20261204-underworld-deep-stair-rc2, stage v82, manifest SHA-256 2f4f7fb43f341ca83478f98d98eb5080e6a90d1bf75cb048152f975c6bc544bf."
   ]
 }
