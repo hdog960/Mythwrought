@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6b39302d670e7c9164137f685a29ad90d51603ad",
+  "head": "522c6c7a318148e683c6ad4e8f94c3a5016725f2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension / original Forgotten Sands Sandstone Arches mounted under immutable v8.",
+  "phase": "World Ascension / installed v8 Sandstone Arch walk, native touch Mine and historical save replay.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "The exact original Sandstone Arch algorithm and small-discovery tile roll now mount in v8 with a 512-probe limit and 32-tile cache per world. Both signed sites retain original generation hashes, 136 and 140 material voxels, 12 natural footings each and bidirectional native walks over all 17 positions. Each site touches two existing ground mesh owners and stays at or below Y19. A mined voxel reopened as one schema-1 edit and restoration cleared it. Both signed Dry Basin samples, three exact Frostbound samples, older v7 generated air and save bytes remain exact. Ordinary New World still uses v2.",
-  "blocker": "v8 native and cache validation are complete for the arch family. Installed cold-reload and iPhone gates remain open. Redwash trade still needs authenticated merchant stock, denomination and provision acquisition.",
-  "remaining": "A targeted installed v8 offline touch replay, target-device acceptance, additional original Forgotten Sands discovery families, and the remaining consolidated CIV, UNI and World Ascension integration.",
-  "next": "Add the signed v8 Sandstone Arch path to the existing installed-world Chromium replay. Use a verified reachable natural arch voxel, native touch Mine and cold offline reload. Reopen a historical v7 save exactly and keep the Dry Basin sample intact. Continue the inherited Forgotten Sands discoveries or an independent supported UNI gate after publication.",
+  "done": "One targeted Chromium 156 installed v8 scenario verified all 454 public assets, used forward input from [1732,12,1054] to [1732,12,1057], and removed original arch sandstone [1729,15,1059,262] with touch Mine. Cold offline reopen kept the one canonical edit and the v3 Dry Basin sample. A v7 seed-2026 historical edit, profile and save stayed byte-exact. The Linux SwiftShader walk and readiness measured 16,240 ms with 25 ground owners and no occupied upper owners. The implementation is unchanged from the exact native v8 milestone.",
+  "blocker": "No physical iPhone result yet. Redwash live access is ready, while original commerce requires authenticated stock, denomination and provision acquisition.",
+  "remaining": "Physical target-device qualification, next Forgotten Sands families and original region gates, remaining CIV and UNI authorities, and the Alpha release path.",
+  "next": "Mount the exact original Lost Oasis waystones under a distinct immutable receiving profile. The original oasis catalog already matched both v8 receiving layouts with 49 native water cells apiece, at seed 10301 tile [4,0], origin [566,4,34] and seed -743 tile [-16,20], origin [-2023,7,2625]. Preserve original water-owner serialization, dry access, existing v8 arches and regular New World identity. Run focused native and installed checks for the new source only.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-sandstone-arches.mjs FORGOTTEN_SANDS_CHECKOUT passed both original landform survey schedules, exact received layouts, native forward/reverse walking, source-protected footings, four measured ground mesh owners, mine/save/restore and earlier profile checks.",
-    "16/16 focused app update and atomic cache tests passed. Stage 20261204-v31 verifies 456 assets. Node syntax and git diff checks pass."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --sandstone-arch passed exactly once. Node syntax and git diff checks pass. Native v8 and 16 focused cache checks from prior checkpoint apply to unchanged game source."
   ],
   "files": [
-    "src/world-ascension/sandstone-arch.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "src/environment-ground.mjs",
-    "src/persistence.mjs",
-    "src/main.mjs",
-    "tools/world-ascension/audit-sandstone-arches.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/sandstone-arches-v8-native.json",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/sandstone-arches-v8-browser.json",
     "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Follow exact continuity status on the authoritative branch. Protected original Forgotten Sands source is 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Candidate game is 20261204-world-ascension-sandstone-rc1. Use the exact audit fixtures and earlier profile witness from the committed evidence.",
-    "Seed -743 arch center is [1732,10,1059], crest voxel [1732,19,1059,262]; seed 10301 arch center is [1484,8,1643], crest voxel [1484,17,1643,262]. Find a reachable bank side voxel for the next native touch Mine run. Keep production inactive until separately authorized."
+    "Use live continuity status and the exact owner. For the v8 replay candidate use 20261204-world-ascension-sandstone-rc1 and the --sandstone-arch scenario. Source 6b39302d670e7c9164137f685a29ad90d51603ad contains the tested v8 implementation.",
+    "The original Lost Oasis geometry and catalog are in source 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54, src/manual-biomes/forgotten-sands-lost-oasis.mjs and forgotten-sands-discovery-distribution.mjs. Original accepted probes are 2 and 4, original walks 143 frames both ways, with 12 waystone cells and six footings per site."
   ]
 }
