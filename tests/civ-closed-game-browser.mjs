@@ -73,7 +73,8 @@ assert.equal(identity.site, secondTown ? 'civ:surface-v1:-743:2:0' :
   oasisVillage ? 'civ:surface-v1:42:2:-1' : temperateTown ? 'civ:surface-v1:180:4:0' : 'civ:surface-v1:180:-4:-3');
 assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
-const v39Evidence = v39Village ? JSON.parse(await readFile(resolve(root,
+const v39Placement = v39Village || (!stagedSettlement && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
+const v39Evidence = v39Placement ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json'), 'utf8')) : null;
 if (v39Village) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 const secondDistrict = secondTown ? JSON.parse(await readFile(resolve(root,
@@ -1331,6 +1332,7 @@ try {
     assert.ok((await state()).physicalRecovered);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await active.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      ...(v39Placement ? { generator: identity.generator, placementSha256: sha256 } : {}),
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
       nativeDrawOnColdReopen: !terminalCombat, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
       ...(natural ? { starterBirth: adoption.starterBirth,
