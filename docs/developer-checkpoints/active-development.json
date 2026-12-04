@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "sequence": 95,
+  "sequence": 96,
   "active": {
     "operator": "personal",
     "session": "alpha-20261204-personal-titanveil-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "recover",
-    "previousSession": "alpha-20261204-business-alpha-03",
-    "authorization": "Creator scheduled continuation message 2026-12-04: Business has stopped writing. I authorize recovery of whatever you need to recover.",
-    "reason": "Verified GitHub draft PR 564 and canonical branch at b2185edfe0b6036f145f0c03dba3bbfafd3ef7d9 immediately before recovery. Creator confirmed Business ceased writing and authorized recovery of the needed GitHub head while away. Prior Business scratch data is inaccessible in this workspace. Published source and earlier Personal local work are preserved.",
-    "previousHead": "b2185edfe0b6036f145f0c03dba3bbfafd3ef7d9"
+    "type": "checkpoint",
+    "codeHead": "c14e76b1188a3b0c470eade1c8026ca5756a18ac",
+    "previousHead": "32fb08b470d9b8799ba9a73b0c6ce8de83ae57fa"
   }
 }
