@@ -995,7 +995,21 @@ function start(nonblockStage=null,developmentHost=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
-  const updatePrivateInventory=developmentHost?.mountInventory?.(document.getElementById('advancedMenu'),developmentHost.inventory);
+  const updatePrivateInventory=developmentHost?.mountInventory?.(document.getElementById('advancedMenu'),developmentHost.inventory,craftPrivateItem);
+  function observePrivateCraft(){
+    return help.hidden||!document.getElementById('advancedMenu').open||storageReadOnly||document.hidden||graphicsLost||g2Active()||
+      !player.onGround||!(mobSession?.status().health>0)?null:[player.x,player.feet,player.z];
+  }
+  async function craftPrivateItem(){
+    try{
+      const result=await starterCombat?.craft();
+      if(!result?.ok||starterCombatClosed)return false;
+      const canonical=await developmentHost.readRoster();
+      if(!canonical.ok||starterCombatClosed)return false;
+      updatePrivateInventory?.(canonical.inventory);
+      return true;
+    }catch{return false;}
+  }
   let redwashCounter=null;
   function readRedwashAccess(){
     if(redwashCounter)return redwashCounter.read();
@@ -1015,7 +1029,7 @@ function start(nonblockStage=null,developmentHost=null){
       starterCombatClosed=true;
       void starterCombat?.close();
     },{once:true});
-    void developmentHost.connectStarter(mobSession.query,starterInputActive).then(combat=>{
+    void developmentHost.connectStarter(mobSession.query,starterInputActive,observePrivateCraft).then(combat=>{
       if(starterCombatClosed)return combat.close();
       starterCombat=combat;
       canvas.dataset.civCombat='ready';

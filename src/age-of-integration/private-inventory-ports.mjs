@@ -1,4 +1,6 @@
+import { craftPreview, known as craftItems, recipes } from '../age-of-artifice/cp/craft.mjs';
 import { known, lootTables, mobIds, resolvePreview } from '../age-of-artifice/lr/loot.mjs';
+import { catalog } from '../age-of-artifice/rm/catalog.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -7,13 +9,21 @@ const capacity = Object.freeze(Object.fromEntries(known.map(id => [id, 100])));
 const empty = Object.freeze({ revision: 0, stock: Object.freeze({}), capacity });
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+export const privateHandcraftRecipe = recipes.find(recipe => recipe.id === 'artifice:recipe:splitwood-slat');
+const [{ itemId: handcraftOutput }] = privateHandcraftRecipe.outputs;
+const { stackMax: handcraftLimit } = catalog.find(item => item.id === handcraftOutput);
+
+function validCapacity(value) {
+  if (!object(value) || !known.every(id => value[id] === capacity[id])) return false;
+  return Object.hasOwn(value, handcraftOutput) ? Object.keys(value).length === known.length + 1 && value[handcraftOutput] === handcraftLimit :
+    Object.keys(value).length === known.length;
+}
 
 export function validPrivateInventory(value) {
   return value === undefined || Boolean(object(value) && Object.keys(value).length === 3 &&
-    Number.isSafeInteger(value.revision) && value.revision > 0 && object(value.stock) && object(value.capacity) &&
-    Object.keys(value.capacity).length === known.length && known.every(id => value.capacity[id] === capacity[id]) &&
-    Object.entries(value.stock).every(([id, count]) => Object.hasOwn(capacity, id) &&
-      Number.isSafeInteger(count) && count > 0 && count <= capacity[id]));
+    Number.isSafeInteger(value.revision) && value.revision > 0 && object(value.stock) && validCapacity(value.capacity) &&
+    Object.entries(value.stock).every(([id, count]) => Object.hasOwn(value.capacity, id) &&
+      Number.isSafeInteger(count) && count > 0 && count <= value.capacity[id]));
 }
 
 // A private save predating the first earned item has no inventory field. The
@@ -40,4 +50,21 @@ export function verifyStarterAward(outcome, claim, seed) {
   const award = resolvePreview(table, { authority: 'isolated-preview', sourceRef: outcome.speciesId,
     claimId: claim, seed: 'seed-' + (seed >>> 0).toString(36) }, known, mobIds);
   return award.ok && outcome.tableId === award.tableId && same(award.awards, outcome.awards) ? award.awards : null;
+}
+
+export function craftPrivateHandcraft(inventory, attemptId, elapsedTicks) {
+  if (!inventory) return null;
+  const capacity = { ...inventory.capacity, [handcraftOutput]: handcraftLimit };
+  const result = craftPreview({ ...inventory, capacity, applied: [] }, {
+    authority: 'isolated-preview', expectedRevision: inventory.revision, transactionId: attemptId,
+    recipeId: privateHandcraftRecipe.id, stationRef: privateHandcraftRecipe.stationRef, elapsedTicks,
+  }, [privateHandcraftRecipe], craftItems);
+  if (!result.ok) return null;
+  const { revision, stock } = result.state;
+  return { revision, stock: Object.fromEntries(Object.entries(stock).filter(([, count]) => count > 0)), capacity };
+}
+
+export function privateHandcraftOutcome(inventory) {
+  const { id: recipeId, ingredients, outputs } = privateHandcraftRecipe;
+  return JSON.stringify({ kind: 'private-handcraft', recipeId, ingredients, outputs, inventoryRevision: inventory.revision });
 }

@@ -1,6 +1,7 @@
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
-import { privateCivilizationActor as actorId, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
+import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
+  readPrivateInventory, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
 import { villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
@@ -37,7 +38,7 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
   let current = original;
   const starters = new Map(births.map(birth => [birth.id, birth]));
   const defeated = new Set();
-  const stock = {};
+  let expectedInventory = readPrivateInventory('{}', actorId);
   if (starters.size !== births.length) return false;
   for (const receipt of receipts.slice(adoption.revision)) {
     switch (receipt.request.source) {
@@ -70,20 +71,31 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
             outcome.speciesId !== birth.species || outcome.actorId !== actorId || outcome.healthAfter !== 0 ||
             receipt.claim !== 'loot:' + birth.id || outcome.rosterBefore !== current ||
             JSON.parse(receipt.request.evidence).rosterChecksum !== current ||
-            outcome.inventoryRevision !== defeated.size + 1) return false;
+            outcome.inventoryRevision !== expectedInventory.revision + 1) return false;
         const awards = verifyStarterAward(outcome, receipt.claim, seed);
         if (!awards) return false;
+        const stock = { ...expectedInventory.stock };
         for (const { itemId, quantity } of awards) stock[itemId] = (stock[itemId] ?? 0) + quantity;
+        expectedInventory = { ...expectedInventory, stock, revision: outcome.inventoryRevision };
         current = outcome.rosterAfter;
         defeated.add(birth.id);
+        break;
+      }
+      case privateHandcraftRecipe.id: {
+        const { actorId: actor, attemptId, sourceRevision, evidence } = receipt.request;
+        const { elapsedTicks } = JSON.parse(evidence);
+        if (actor !== actorId || receipt.claim !== 'craft:' + attemptId || sourceRevision !== String(expectedInventory.revision) ||
+            elapsedTicks !== privateHandcraftRecipe.durationTicks) return false;
+        expectedInventory = craftPrivateHandcraft(expectedInventory, attemptId, elapsedTicks);
+        if (!expectedInventory || receipt.outcome !== privateHandcraftOutcome(expectedInventory)) return false;
         break;
       }
       default: return false;
     }
   }
   if (current !== checksum) return false;
-  if (defeated.size ? inventory?.revision !== defeated.size || JSON.stringify(inventory.stock) !== JSON.stringify(stock) : inventory !== undefined)
-    return false;
+  const recorded = expectedInventory.revision === 0 ? undefined : expectedInventory;
+  if (JSON.stringify(inventory) !== JSON.stringify(recorded)) return false;
   return births.every(birth => defeated.has(birth.id) ? !payload.engine.entities.some(entry => entry.id === birth.id) :
     verifyStarterInRoster(birth, payload));
 }

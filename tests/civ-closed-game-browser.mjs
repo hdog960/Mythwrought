@@ -20,7 +20,8 @@ const rosterBeforeExtension = process.argv.includes('--roster-before-extension')
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
-const starterCohort = process.argv.includes('--starter-loot-cohort');
+const starterHandcraft = process.argv.includes('--starter-handcraft');
+const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
 const terminalCombat = starterCohort || process.argv.includes('--starter-loot');
 const attack = terminalCombat || recovery || process.argv.includes('--starter-attack');
 assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
@@ -468,10 +469,12 @@ try {
           const priorReceipts = new TextEncoder().encode(JSON.stringify(receipts.slice(0, 2)));
           const priorDigest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', priorReceipts))]
             .map(byte => byte.toString(16).padStart(2, '0')).join('');
+          const craftReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:splitwood-slat');
           return { revision: snapshot.revision, settlement, attackPending, inventory,
             health: engine.entities.find(actor => actor.id === id)?.health ?? null,
             receipts: receipts.map(receipt => receipt.request.source),
             ...(inventory ? { lootReceipt: receipts.find(receipt => receipt.claim === 'loot:' + id) } : {}),
+            ...(craftReceipt ? { craftReceipt } : {}),
             priorDigest,
             clearStatuses: receipts.filter(receipt => receipt.request.source === 'mob:attack-clear')
               .map(receipt => JSON.parse(receipt.outcome).status) };
@@ -667,7 +670,7 @@ try {
       return actor.actor;
     }
     const actor = await expectProjected(first);
-    let active = first, hit, interruptions, cohortResult;
+    let active = first, hit, interruptions, cohortResult, handcraft;
     const combatState = (id = adoption.id) => setup.evaluate(id => window.fixture.combatState(id), id);
     const waitCombat = page => page.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
     const displayedHealth = page => page.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id);
@@ -740,7 +743,8 @@ try {
         interruptions = { pending, cancelled, committed, reconciled };
       } else if (terminalCombat) {
         let inventoryLabels = ['2 × Dry Twig'];
-        assert.equal(await active.locator('#civInventory p').textContent(), 'No items yet.');
+        assert.equal(await active.locator('#civInventoryEmpty').textContent(), 'No items yet.');
+        assert.equal(await active.locator('#civInventory button').isDisabled(), true);
         for (const health of [23, 15, 7]) {
           await swing(active, 'Hit Goblin · ' + health + ' health');
           assert.equal(await displayedHealth(active), health);
@@ -772,7 +776,7 @@ try {
           const panel = page.getByRole('region', { name: 'Inventory' });
           assert.equal(await panel.getByRole('listitem').count(), inventoryLabels.length);
           for (const label of inventoryLabels) assert.ok(await panel.getByText(label, { exact: true }).isVisible());
-          assert.equal(await panel.locator('p').isVisible(), false);
+          assert.equal(await panel.locator('#civInventoryEmpty').isVisible(), false);
         }
         await expectInventory(active);
         if (starterCohort) {
@@ -813,6 +817,29 @@ try {
           await expectInventory(active);
           cohortResult = { births: adoption.starterBirths, second: final, visibleInventory: inventoryLabels, earlierLootPreserved: true };
           hit = afterFirst;
+          if (starterHandcraft) {
+            const panel = active.getByRole('region', { name: 'Inventory' });
+            const craft = panel.getByRole('button', { name: 'Craft Splitwood Slat' });
+            assert.equal(await craft.isEnabled(), true);
+            await craft.tap();
+            await panel.getByText('Crafted Splitwood Slat.', { exact: true }).waitFor();
+            assert.equal(await craft.isDisabled(), true);
+            inventoryLabels = ['1 × Dry Twig', '1 × Splitwood Slat'];
+            for (const label of inventoryLabels) assert.ok(await panel.getByText(label, { exact: true }).isVisible());
+            const crafted = await combatState(second.id);
+            assert.deepEqual(crafted.inventory.stock, { 'artifice:material:dry-twig': 1, 'artifice:material:splitwood-slat': 1 });
+            assert.equal(crafted.inventory.revision, 3);
+            assert.equal(crafted.revision, 27);
+            assert.equal(crafted.priorDigest, aggregate.priorDigest);
+            assert.deepEqual(crafted.lootReceipt, final.lootReceipt);
+            assert.equal(crafted.receipts.filter(source => source === 'artifice:recipe:splitwood-slat').length, 1);
+            assert.equal(crafted.craftReceipt.revision, 27);
+            assert.equal(JSON.parse(crafted.craftReceipt.request.evidence).elapsedTicks, 9);
+            hit = await combatState();
+            assert.deepEqual(hit.lootReceipt, afterFirst.lootReceipt);
+            cohortResult.second = crafted;
+            handcraft = { before: stock, after: crafted.inventory.stock, receipt: crafted.craftReceipt, visibleInventory: inventoryLabels };
+          }
         }
         await active.close();
         active = await openApp();
@@ -847,6 +874,7 @@ try {
       ...(terminalCombat ? { coldDefeatAndLootPreserved: true, visibleInventory: '2 × Dry Twig',
         inventoryUpdatedOnAwardAndReopen: true } : {}),
       ...(cohortResult ? { cohort: cohortResult } : {}),
+      ...(handcraft ? { handcraft, handcraftReopened: true } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {

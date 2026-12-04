@@ -163,6 +163,8 @@ The closed game's Advanced Settings inventory reads the same verified UNI aggreg
 
 Use `--starter-loot-cohort` to exercise two actual natural births in adjacent native cave chunks. The same UNI adoption commit verifies the original Goblin and Zombie. Stock Mine settles both deaths using distinct original Artifice loot claims. The game shows **3 × Dry Twig** after the two awards and after cold reopen, with both actors removed and the earlier loot receipt exact. The existing single-starter record form remains supported. [Cohort combat and inventory evidence](../developer-checkpoints/evidence/2026-12-04/uni-native-starter-cohort.json)
 
+Use `--starter-handcraft` to spend two earned Dry Twigs through the closed game's Inventory panel. The original CP reducer uses the exact Splitwood Slat recipe under the existing survival lease after nine active handcraft ticks and one strict UNI commit. The panel shows **1 × Dry Twig** and **1 × Splitwood Slat** immediately and after cold reopen. One remaining twig leaves the action unavailable, and both original loot receipts remain exact. [Handcraft evidence](../developer-checkpoints/evidence/2026-12-04/uni-private-handcraft-browser.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh
