@@ -53,11 +53,16 @@ export function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
 export function housePositions(overlay, plan) {
   const [x, y, z] = plan.origin;
   const { width, depth } = overlay.original.footprint;
-  requirePlacement(plan.turns === 1 || plan.turns === 3, 'House source turn is unsupported');
-  requirePlacement(plan.entrances[0].facing === (plan.turns === 3 ? 'west' : 'east'), 'House entrance differs from its plan');
-  const playerAt = plan.turns === 3
-    ? ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx]
-    : ([dx, dy, dz]) => [x + depth - dz, y + dy, z + dx];
+  const facing = ['north', 'east', 'south', 'west'][plan.turns];
+  requirePlacement(facing && plan.entrances[0].facing === facing, 'House entrance differs from its plan');
+  function playerAt([dx, dy, dz]) {
+    switch (plan.turns) {
+      case 1: return [x + depth - dz, y + dy, z + dx];
+      case 2: return [x + width - dx, y + dy, z + depth - dz];
+      case 3: return [x + dz, y + dy, z + width - dx];
+      default: return [x + dx, y + dy, z + dz];
+    }
+  }
   // Rotate cell centers by the same continuous transform, then recover cells.
   const at = ([dx, dy, dz]) => playerAt([dx + .5, dy, dz + .5]).map(Math.floor);
   return { at, playerAt };

@@ -49,25 +49,31 @@ function mountConstruction(world, storage) {
   return { manual14, pack5 };
 }
 
-function walkExterior(world, approach, [doorX, doorY, doorZ], crossingZ) {
+function walkExterior(world, approach, [doorX, doorY, doorZ], crossing) {
   const [x, feet, z] = approach.at(-1);
-  assert.ok(approach.every(cell => cell[2] === doorZ));
-  const direction = Math.sign(doorX - x);
+  const alongX = x !== doorX;
+  const lane = alongX ? 2 : 0;
+  const fixed = alongX ? doorZ : doorX;
+  assert.ok(approach.every(cell => cell[lane] === fixed));
+  const direction = Math.sign(alongX ? doorX - x : doorZ - z);
   assert.notEqual(direction, 0);
-  const p = { x: x + .5, feet, z: crossingZ, yaw: direction * Math.PI / 2,
+  assert.equal(fixed, Math.floor(crossing));
+  const yaw = alongX ? direction * Math.PI / 2 : direction === 1 ? 0 : Math.PI;
+  const p = { x: alongX ? x + .5 : crossing, feet, z: alongX ? crossing : z + .5, yaw,
     vX: 0, vY: 0, vZ: 0, onGround: true, coyote: 0, jumpBuffer: 0 };
-  assert.equal(z, Math.floor(crossingZ));
   assert.equal(collides(world, p.x, p.feet, p.z), false);
-  const inside = doorX + Number(direction > 0);
+  const from = [p.x, feet, p.z];
+  const inside = (alongX ? doorX : doorZ) + Number(direction > 0);
+  const progress = () => direction * ((alongX ? p.x : p.z) - inside);
   let frames = 0, stepUps = 0;
-  for (; frames < 180 && direction * (p.x - inside) < 0; frames++) {
+  for (; frames < 180 && progress() < 0; frames++) {
     const action = stepPlayer(world, p, { forward: 1 }, 1 / 60);
     assert.equal(action.hitWall, false, 'Native approach blocked at ' + JSON.stringify(p));
     if (action.stepped) stepUps++;
   }
-  assert.ok(direction * (p.x - inside) >= 0 && Math.abs(p.feet - doorY) < .01 && p.onGround);
+  assert.ok(progress() >= 0 && Math.abs(p.feet - doorY) < .01 && p.onGround);
   assert.equal(collides(world, p.x, p.feet, p.z), false);
-  return { frames, stepUps, from: [x + .5, feet, crossingZ], to: [p.x, p.feet, p.z] };
+  return { frames, stepUps, from, to: [p.x, p.feet, p.z] };
 }
 
 function memoryStorage() {
@@ -142,7 +148,9 @@ function walkHouse(loaded, { overlay, plan, approach, at, playerAt }, doorCrossi
     assert.equal(collides(loaded, ...position), false, 'Blocked source walk cell ' + cell);
   }
   const exterior = overlay.doors.find(door => door.from === 'outside');
-  const walking = walkExterior(loaded, approach, plan.entrances[0].at, center(exterior)[2]);
+  const { at: entrance, facing } = plan.entrances[0];
+  const cross = facing === 'east' || facing === 'west' ? 2 : 0;
+  const walking = walkExterior(loaded, approach, entrance, center(exterior)[cross]);
   for (const door of overlay.doors) {
     const cells = door.cells.map(at);
     for (const position of cells) {

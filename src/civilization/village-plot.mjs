@@ -96,6 +96,11 @@ export function surveyHearthVillagePlot(world, site, contract, planBuildingPlace
   return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'village', options);
 }
 
+export function surveyHearthTownPlot(world, site, contract, planBuildingPlacement, options) {
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'town',
+    { ...options, tradeApproach: false });
+}
+
 /** Survey a city house without treating the village or trade paths as city authority. */
 export function surveyHearthCityPlot(world, site, contract, planBuildingPlacement, options) {
   return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'city',
@@ -139,7 +144,16 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 // Bind one surveyed plot to the current owner's collision-source epoch.
 // Fresh exact-pose reads also guard the planner's terrain and approach inputs.
 // The resulting preflight is in-memory evidence only.
-export function prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate,
+export function prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'village', options);
+}
+
+export function prepareHearthTownPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'town',
+    { ...options, tradeApproach: false });
+}
+
+function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, classification,
   { isReserved, tradeApproach = false } = {}) {
   const world = getWorld();
   const revision = createMobSourceRevision(world);
@@ -159,7 +173,7 @@ export function prepareHearthVillagePlacement(getWorld, site, contract, planBuil
   function recheck() {
     checkRevision();
     if (refusal) return Object.freeze(refusal);
-    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach)(x, z, turns);
+    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, isReserved, tradeApproach, classification)(x, z, turns);
     refusal ??= stale();
     if (!refusal && !current.ok) refusal = current;
     if (!refusal && JSON.stringify(current.candidate) !== expected) {
