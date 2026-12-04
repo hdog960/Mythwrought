@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d46716d43eca1c7f6e84f938e4882a2e5f0f43af",
+  "head": "ac19dccd25bb07d81985297036b2635800ddc581",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The regular v39 game acquires the existing per-slot creature writer lock",
+  "phase": "Ordinary v39 roster adoption has its own scoped strict UNI aggregate",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Regular current-profile startup and world changes now acquire the native creature writer lease. In Chromium two regular game tabs shared one v39 slot and only one could open the roster. Switching the first tab to another seed released its prior slot and the second reopened the exact roster and its actor. Both seeds then remained independently writable.",
-  "blocker": "Older live clients that bypass the roster lock need a verified handoff. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Qualify an ordinary-current-save UNI canonical handoff under a trusted realm-scoped aggregate. Continue the remaining Civilization, UNI, World Ascension and integrated Alpha gates.",
-  "next": "Prepare the ordinary v39 realm-scoped UNI roster handoff under the now-integrated writer lock. Preserve source and previous-good roster bytes and prove a scoped canonical cold reopen before changing gameplay admission.",
+  "done": "The ordinary v39 adapter uses the native roster lock and the inherited retirement and canonical owners. Chromium commits the original roster once with its receipt, preserves primary and previous-good bytes, denies a competing writer and reopens the same creature as a read-only projection. A second seed reads an independent empty scope.",
+  "blocker": "The realm adoption is still a scoped rehearsal. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Bind the regular current-profile game to read a committed ordinary roster under its lock before starting any native writer. Continue other eligible Alpha requirements.",
+  "next": "Wire ordinary v39 startup to resolve the canonical roster while holding its native slot lock. Use a loopback-only rehearsal to prove adoption, cold startup and saved-world switching through the real game, without adding a public prompt or automatic migration.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "tests/ordinary-v39-mob-writer-browser.mjs passed with real Web Locks, normal game startup and the GO world switch.",
-    "The regenerated stage manifest verifies 521 assets. All 16 focused update and atomic offline cache tests passed."
+    "tests/live-mob-writer-lease-browser.mjs --realm-adoption passed with strict IndexedDB, two Chromium tabs and the original roster persistence implementation."
   ],
   "files": [
-    "src/main.mjs",
-    "sw-m5.js",
-    "tests/ordinary-v39-mob-writer-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-main-mob-writer.json"
+    "src/age-of-integration/ordinary-roster-adoption.mjs",
+    "tests/live-mob-writer-lease-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-ordinary-realm-adoption.json"
   ],
   "recovery": [
-    "Candidate 20261204-world-ascension-middle-stair-rc4, stage v79, seeds 180 and -743. The lock is scoped to the actual native roster key, while the private projection still holds its existing host lease."
+    "This adapter does not change game admission. It shares the v39 site generation and ordinary native roster lock, and identifies the aggregate generation as ordinary-roster-v1."
   ]
 }
