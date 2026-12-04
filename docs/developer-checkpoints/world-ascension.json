@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c629fd90c91e084a9885364bec881644cdeef0f2",
+  "head": "6cf6b48403c074c27163c22a55a2aea7357a2d28",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "A second temperate city house cold reopens as a successor to the first placement",
+  "phase": "The two v41 temperate city houses gain a paved footway and preserve both strict placements",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Hillwood Cross-Wing House now has a private v41 placement at [-1986,8,-1084], linked to Bramblebend over 45 natural positions in both directions. The pinned original roof's Pack 3 batch exceeded the existing per-chunk budget without placing a cell. The separately hashed successor follows Builder's Frostwillow precedent for a wood roof and study shelf variant. Native checks covered 221 Hillwood positions and four door pairs, retained all Bramblebend construction, and recovered the 923597-byte extension from the exact journal. Chromium entered both homes after a cold reopen and recovered strict receipts 1 and 2 while preserving receipt 1 and both save scopes.",
-  "blocker": "The source's shaped roof exceeds the inherited Pack 3 budget at this plot. Only the separately versioned wood-roof successor qualified. Production is still held for physical iPhone acceptance and the release decision.",
-  "remaining": "Build functioning city districts with 20 to 30 actual buildings and the required medium/large selection, infrastructure, services and inhabitants. Complete independent UNI, World Ascension and physical release gates.",
-  "next": "Pave the exact 45-position v41 city connection through the existing native road owner, keeping both home approaches and receipts. Extend the authenticated path toward a functional city service lot.",
+  "done": "The existing native road owner now admits city footways under city-class terrain guards. It built 43 original Pack 2 limestone cobbles along the authenticated 45-position link between Bramblebend and Hillwood. Native readback and movement covered all 45 positions in both directions after exact base journal repair and preserved the construction outside the footway. Chromium recovered a deliberately interrupted primary, gated entry on strict receipt 3, cold walked the cobbles and both houses, and recovered the exact earlier receipts.",
+  "blocker": "The current city proof remains scoped to the private v41 development fixture. Production still requires the release decision and physical iPhone acceptance.",
+  "remaining": "Expand the two-house city into a working district with qualified services, and then meet the 20 to 30-building, functional district and five-biome city criteria. Other Alpha tracks and physical iPhone release qualification remain open.",
+  "next": "Survey an authentic medium or large temperate service around the two-house street using the original trade footprint and approach rules. Bind a candidate to the actual prior road stage and both native paths before admitting the service.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused pinned Builder native replay verified the original roof refusal, both traversable entrances, exact prior construction, a bidirectional natural link and journal repair.",
-    "Chromium --temperate-city --city-residence confirmed both original doors through the normal controls and recovered the exact prior and new strict receipts."
+    "The focused native city street audit reconstructed its predecessor, refused a reserved cell, recovered exact journal bytes, checked both homes and walked the entire 45-position link both ways.",
+    "Chromium --temperate-city --city-residence --city-road verified the native road interruption, strict receipts 1 through 3 and cold movement. The scoped app update and offline cache suite passed 16 of 16."
   ],
   "files": [
+    "src/civilization/village-road.mjs",
+    "src/civilization/road-placement.mjs",
     "tools/civilization/audit-temperate-city-district.mjs",
-    "tools/civilization/village-plot-replay.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-hillwood-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-hillwood-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-street-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v41-city-street-browser.json"
   ],
   "recovery": [
-    "Repeat the existing --durable city audit to create predecessor Web Storage, then run the same tool with --compact and a new stage output against that Web Storage. The format-4 successor SHA-256 is deccda23af1dcfb31c87411885cfec3fa8099122d45ec54337a82229c324a9e6.",
-    "The staged app remains 20261204-civ-production-funding-rc1 (v89). This milestone changes the development placement and evidence tooling."
+    "Development release 20261204-civ-city-street-rc1, 531 stage assets on v90, manifest SHA-256 844f71ee847fea46fd0e163d5595acb3be39235e82571dd987185d44077f9f87. Road stage SHA-256 ca7e6a5c88255bd8e8983738e0dc07c87fcbf3b36984dbb13eaf889e30b38700.",
+    "With the hillwood stage recovered as in checkpoint 188, run audit-temperate-city-district.mjs <pinned-builder-checkout> --road <hillwood-stage.json> to validate the complete link and produce the browser witness."
   ]
 }
