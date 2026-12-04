@@ -6,6 +6,7 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { puzzle22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
+import { createAetherwildsGaleSanctum } from './aetherwilds-gale-sanctum.mjs';
 
 // The seed-19 route from the original Verdant cave reaches this supported anchor.
 // Only this issued placement and its original closed gate are mounted here.
@@ -14,12 +15,13 @@ const bounds = { L: -1820, R: -1769, F: -2259, B: -2239, minY: -51, maxY: -44 };
 export const WIND_RELIQUARY_SITE = 'aw:underground25:entry-trial:2082165618:-1821:-50:-2249:3';
 export const WIND_ENTRY = dungeonGraph12(0).edges[0];
 const galleryEdge = dungeonGraph12(0).edges[1];
+export const WIND_SANCTUM = dungeonGraph12(0).edges[2];
 export const WIND_BELL_NAMES = Object.freeze(['Low bell', 'Middle bell', 'High bell']);
 export const WIND_BELL_SEQUENCE = Object.freeze(puzzle22(0).goal.map(index => WIND_BELL_NAMES[index]));
 const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
 
 export function createAetherwildsWindReliquary(composed) {
-  let view, openView, gallery;
+  let view, openView, gallery, sanctum, preparedSanctum;
   function originalView() {
     if (view) return view;
     const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
@@ -31,7 +33,7 @@ export function createAetherwildsWindReliquary(composed) {
     return view;
   }
   function cell(x, y, z) {
-    const afterTrial = gallery?.cell(x, y, z);
+    const afterTrial = sanctum?.cell(x, y, z) ?? gallery?.cell(x, y, z);
     if (afterTrial !== undefined) return afterTrial;
     if (x < bounds.L || x > bounds.R || z < bounds.F || z > bounds.B || y < bounds.minY || y > bounds.maxY)
       return composed.cell(x, y, z);
@@ -56,7 +58,22 @@ export function createAetherwildsWindReliquary(composed) {
     gallery = createAetherwildsCloudGallery(composed, view);
     return gallery.changed;
   }
+  function prepareSanctum(ownerRevision) {
+    if (!gallery || !dungeonAdvance12(0, { ...WIND_SANCTUM, dimension: DIMENSION, resident: true,
+      revision: ownerRevision, pending: false, ownerProof: true })) return false;
+    preparedSanctum ??= createAetherwildsGaleSanctum(composed, gallery);
+    return true;
+  }
+  function openSanctum(ownerRevision) {
+    if (sanctum) return [];
+    if (!prepareSanctum(ownerRevision)) throw Error('The original Gale Sanctum transition is unavailable');
+    sanctum = preparedSanctum;
+    return sanctum.changed;
+  }
   function observe(player, eye, facing, resident, terrain) {
+    const galleryPosition = !sanctum && player && gallery?.observe(player);
+    if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
+      return { kind: 'gallery', position: galleryPosition };
     if (!player?.onGround || player.x < bounds.L || player.x > bounds.R + 1 || player.z < bounds.F ||
         player.z > bounds.B + 1 || Math.abs(player.feet - anchor.y) > .06) return null;
     const current = originalView();
@@ -81,9 +98,11 @@ export function createAetherwildsWindReliquary(composed) {
       dimension: DIMENSION, room: WIND_ENTRY.to, resident: true, pending: false });
   }
   function entranceName({ x, feet, z, onGround }) {
-    return gallery?.nameAt({ x, feet, z, onGround }) ??
+    const pose = { x, feet, z, onGround };
+    return sanctum?.nameAt(pose) ?? gallery?.nameAt(pose) ??
       (onGround && Math.abs(x - anchor.x - .5) <= 6 && Math.abs(z - anchor.z - .5) <= 2 &&
         Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null);
   }
-  return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, admitGallery, ring });
+  return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
+    prepareSanctum, openSanctum, ring });
 }

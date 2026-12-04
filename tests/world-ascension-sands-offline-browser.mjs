@@ -75,12 +75,14 @@ const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
 const aetherwildsReliquary = process.argv.includes('--aetherwilds-reliquary');
 const aetherwildsWindTrial = process.argv.includes('--aetherwilds-wind-trial');
 const aetherwildsCloudGallery = process.argv.includes('--aetherwilds-cloud-gallery');
+const aetherwildsGaleSanctum = process.argv.includes('--aetherwilds-gale-sanctum');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery || aetherwildsGlider || aetherwildsPosition;
+const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
+  aetherwildsGaleSanctum || aetherwildsGlider || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -297,6 +299,10 @@ if (windWitness) {
     state: JSON.stringify({ ...JSON.parse(old.state), windReliquary: { site, gate, bells },
       aetherwildsPosition: JSON.parse(windWitness.saved.outcome) }),
     receipts: [...old.receipts, ...windWitness.receipts.slice(0, -1)] };
+}
+if (aetherwildsGaleSanctum) {
+  const gallery = JSON.parse(await readPortable('aetherwilds-cloud-gallery-browser.json'));
+  crossingFixture.canonical = gallery.canonical;
 }
 if (crossingFixture) {
   const prepared = JSON.parse(imports[basinSeed]);
@@ -564,7 +570,65 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsCloudGallery) {
+  if (aetherwildsGaleSanctum) {
+    const original = JSON.parse(await readPortable('aetherwilds-gale-sanctum-native.json'));
+    const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
+    const cold = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+      await feedback('Restored your Aetherwilds position');
+    };
+    startPhase('inspect the authentic grounded Cloud Gallery anchor to verify the original sanctum edge');
+    await cold();
+    const started = await inspectAetherwilds();
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await page.getByRole('button', { name: 'Inspect Cloud Gallery' }).tap();
+    await feedback('Gale sanctum opened');
+    const verified = await readHarvest();
+    assert.equal(verified.revision, 23);
+    assert.equal(JSON.parse(verified.state).windReliquary.sanctum, 'gallery-verified');
+    assert.deepEqual(verified.receipts.slice(0, 22), crossingFixture.canonical.receipts);
+
+    startPhase('follow the protected dogleg with stock movement around the original gallery pillars');
+    const step = (a, b) => [Math.sign(b.x - a.x), Math.sign(b.z - a.z)].join(',');
+    const turns = original.route.filter((position, index, route) => index > 0 &&
+      (index === route.length - 1 || step(route[index - 1], position) !== step(position, route[index + 1])));
+    const traversed = [];
+    for (const point of turns) {
+      await page.locator('#scene').focus();
+      await page.keyboard.down('w');
+      try {
+        await page.waitForFunction(({ x, z, feet }) => {
+          const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+          const dx = x + .5 - pose.x, dz = z + .5 - pose.z;
+          if (pose.onGround && Math.hypot(dx, dz) <= .15 && Math.abs(feet - pose.feet) < .02) return true;
+          game.setOrientation(Math.atan2(dx, dz), -.1);
+          return false;
+        }, point, { timeout: 45000 });
+      } finally { await page.keyboard.up('w'); }
+      const stop = await inspectAetherwilds();
+      assert.ok(stop.error === 0 && stop.owners.owners <= 12 && stop.vertices > 0);
+      traversed.push(stop.pose);
+    }
+    assert.equal(await page.locator('#targetInfo').textContent(), 'Gale sanctum');
+
+    startPhase('reopen the same native Gale Sanctum position and retain the gallery verification offline');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), savedPose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, 24);
+    assert.deepEqual(canonical.receipts.slice(0, 23), verified.receipts);
+    await cold();
+    const restored = await inspectAetherwilds();
+    assert.ok(Math.hypot(restored.pose.x - savedPose.x, restored.pose.z - savedPose.z) < .01 &&
+      Math.abs(restored.pose.feet - savedPose.feet) < .01 && restored.error === 0);
+    assert.equal(await page.locator('#targetInfo').textContent(), 'Gale sanctum');
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      started, traversed, restored, savedPose, canonical, originalSavePreserved: true }, null, 2));
+  } else if (aetherwildsCloudGallery) {
     const original = JSON.parse(await readPortable('aetherwilds-wind-reliquary-native.json'));
     const gallery = JSON.parse(await readPortable('aetherwilds-cloud-gallery-native.json'));
     const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);

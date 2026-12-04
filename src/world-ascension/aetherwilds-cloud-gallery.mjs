@@ -9,10 +9,10 @@ const bounds = { first: -1754, last: -1726, front: -2261, back: -2237, top: -43 
 const exit = -1769;
 const key = (x, y, z) => [x, y, z].join(',');
 
-function protectedColumn(world, arrival, x, z, top) {
+export function protectedAetherwildsRoomColumn(world, arrival, { biome, x, z, floor, top }) {
   const surface = world.surface(x, z);
-  if (surface.biome !== room.biome || surface.height < top + 8 || world.cell(x, top + 1, z) === air ||
-      world.cell(x, center.y - 1, z) === air || world.wonderSite(Math.floor(x / 192), Math.floor(z / 192)) ||
+  if (surface.biome !== biome || surface.height < top + 8 || world.cell(x, top + 1, z) === air ||
+      world.cell(x, floor - 1, z) === air || world.wonderSite(Math.floor(x / 192), Math.floor(z / 192)) ||
       Math.abs(x - Math.floor(arrival.x)) <= 8 && Math.abs(z - Math.floor(arrival.z)) <= 8) return true;
   for (let j = Math.floor((z - 2) / 256); j <= Math.floor((z + 2) / 256); j++) {
     for (let i = Math.floor((x - 2) / 256); i <= Math.floor((x + 2) / 256); i++) {
@@ -26,7 +26,7 @@ function protectedColumn(world, arrival, x, z, top) {
       if (trail.some(point => Math.abs(point.x - x) <= 2 && Math.abs(point.z - z) <= 2)) return true;
     }
   }
-  for (let y = center.y; y <= top; y++) {
+  for (let y = floor; y <= top; y++) {
     const material = world.cell(x, y, z);
     if (material !== air && material !== surface.stone) return true;
   }
@@ -52,7 +52,8 @@ export function createAetherwildsCloudGallery(world, trial) {
     const minZ = corridor ? center.z - 1 : front, maxZ = corridor ? center.z + 1 : back;
     const ceiling = corridor ? center.y + 4 : top;
     for (let z = minZ; z <= maxZ; z++) {
-      if (protectedColumn(world, arrival, x, z, ceiling)) throw Error('Cloud Gallery conflicts with protected terrain');
+      if (protectedAetherwildsRoomColumn(world, arrival, { biome: room.biome, x, z, floor: center.y, top: ceiling }))
+        throw Error('Cloud Gallery conflicts with protected terrain');
       for (let y = center.y; y <= ceiling; y++) {
         const border = z === minZ || z === maxZ || x === last || x === first && z !== center.z;
         const material = authored.get(key(x, y, z)) ?? (y === center.y || y === ceiling || border ? shell : air);
@@ -62,6 +63,10 @@ export function createAetherwildsCloudGallery(world, trial) {
   }
   for (const [x, y, z] of gate) put(x, y, z, air);
   return Object.freeze({ changed,
+    observe({ x, feet, z, onGround }) {
+      return onGround && Math.floor(x) === center.x && Math.floor(z) === center.z &&
+        Math.abs(feet - center.y - 1) <= .06 ? { x: center.x, y: center.y + 1, z: center.z } : null;
+    },
     cell(x, y, z) {
       if (x < exit || x > last || y < center.y || y > top || z < front || z > back) return undefined;
       return materials.get(key(x, y, z));

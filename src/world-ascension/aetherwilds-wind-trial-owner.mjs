@@ -1,6 +1,6 @@
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { WIND_ENTRY, WIND_RELIQUARY_SITE } from './aetherwilds-wind-reliquary.mjs';
+import { WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_SANCTUM } from './aetherwilds-wind-reliquary.mjs';
 
 const source = 'aetherwilds:wind-reliquary';
 const initialBells = puzzleStart22(0, 0);
@@ -9,7 +9,10 @@ const exact = (record, fields) => record && Object.keys(record).length === field
 
 export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
   function validate(record) {
-    if (!exact(record, ['site', 'gate', 'bells']) || record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate)
+    const sanctum = record && Object.hasOwn(record, 'sanctum');
+    if (!exact(record, sanctum ? ['site', 'gate', 'bells', 'sanctum'] : ['site', 'gate', 'bells']) ||
+        record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate ||
+        sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true))
       return false;
     const { bells } = record;
     const initialFields = Object.keys(initialBells);
@@ -30,10 +33,16 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
     if (!target || !crossing || request.source !== source || request.sourceRevision !== crossing ||
         request.attemptId !== String(request.expectedRevision + 1) || request.evidence !== JSON.stringify(target)) return null;
     const prior = state.windReliquary;
-    const bells = target.kind === 'entry' ? (!prior && trial.prepareTrial() ? initialBells : null) :
-      prior && trial.ring(prior.bells, target);
-    if (!bells) return null;
-    const record = { site: WIND_RELIQUARY_SITE, gate: WIND_ENTRY.gate, bells };
+    let record;
+    if (target.kind === 'gallery') {
+      if (!prior?.bells.complete || prior.sanctum || !trial.prepareSanctum(request.expectedRevision)) return null;
+      record = { ...prior, sanctum: WIND_SANCTUM.gate };
+    } else {
+      const bells = target.kind === 'entry' ? (!prior && trial.prepareTrial() ? initialBells : null) :
+        prior && trial.ring(prior.bells, target);
+      if (!bells) return null;
+      record = { site: WIND_RELIQUARY_SITE, gate: WIND_ENTRY.gate, bells };
+    }
     return { claim: WIND_RELIQUARY_SITE + ':' + request.attemptId,
       state: JSON.stringify({ ...state, windReliquary: record }),
       outcome: JSON.stringify({ action: target.kind, ...record }) };

@@ -1333,9 +1333,9 @@ function start(nonblockStage=null,developmentHost=null){
     }
     function readWindTrial(){
       const pose=shrinePlayer();
-      if(!pose||!nativeDimension||!arrivalTerrain?.trial||windBells?.complete||crossingBusy)return null;
+      if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy)return null;
       const target=arrivalTerrain.observeTrial(pose,eye(),facing(),nativeDimension.resident);
-      return target&&readPosition()?target:null;
+      return target&&!(target.kind==='bell'&&windBells?.complete)&&readPosition()?target:null;
     }
     function currentCrossingPose(){
       if(!verifyWriter()||!installed||!shrinePlayer()?.onGround)return null;
@@ -1440,7 +1440,8 @@ function start(nonblockStage=null,developmentHost=null){
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
       trialButton.hidden=!trialTarget;
       if(trialTarget){
-        const label=trialTarget.kind==='entry'?'Open trial gate':'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
+        const label=trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
+          'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
         if(trialButton.textContent!==label)trialButton.textContent=label;
       }
       controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden&&crossButton.hidden&&trialButton.hidden;
@@ -1459,7 +1460,8 @@ function start(nonblockStage=null,developmentHost=null){
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
         const changed=arrivalTerrain.trial.openTrial();
         const gallery=arrivalTerrain.trial.admitGallery(state.windReliquary.bells,saved.revision);
-        nativeDimension?.requestRefresh([...changed,...gallery],{blockMotion:true});
+        const sanctum=state.windReliquary.sanctum?arrivalTerrain.trial.openSanctum(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
         windBells=state.windReliquary.bells;
       }
       if(!installed&&state.rodInstallation){
@@ -1619,7 +1621,7 @@ function start(nonblockStage=null,developmentHost=null){
         if(!result.ok){message('The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
         const {action,bells}=JSON.parse(result.receipt.outcome);
-        message(action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
+        message(action==='gallery'?'Gale sanctum opened':action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
       }catch{message('The Wind Reliquary action could not be recorded. Try again.');}
       finally{
