@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "fc68d8b59e59d0d4e991022464c8ca14020c8c85",
+  "head": "c27a459939fc2ed4ad905e778d01e02c45e4f0cb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original multi-owner Wilds landmarks qualify on the receiving terrain",
+  "phase": "World Ascension v16 mounts the original Amethyst Observatory",
   "session": "alpha-20261204-personal-titanveil-01",
   "operator": "personal",
-  "done": "Two exact Observatory layouts and the graded Library passed original terrain protection and native round trips. The Observatory roof needs one explicit ground-approach owner registration. In the read-only witness it stayed within 25 resident owners, five upper sections, 363096 upper bytes. Two signed archived sites were vetoed by prior trees. Original procedural tile order found valid receiving Observatory and Starfall Altar proposals at probes 233 and 212. Both surveys preserved the unchanged world save.",
-  "blocker": "The observed half-second Linux tile scans need bounded scheduling before wider live use. Physical iPhone and creator acceptance remain pending.",
-  "remaining": "Implement bounded and immutable in-game monument admission, enforce live common/uncommon approach reservations, and verify the installed package. Finish original equipment material acquisition and the remaining Alpha and release gates.",
-  "next": "Develop a terrain and streaming integration for the first validated original multi-owner Wilds monument or take the next independent fishing equipment acquisition slice. Reuse exact Builder and installed Wilds receipts.",
+  "done": "The immutable isolated v16 profile evaluates at most 256 original Observatory probes per 128-block tile and retains 16 results. A necessary four-pillar support precheck avoids allocating full geometry for impossible positions. The full native clearance and approach checks retain prior terrain, caves, trees and both small-landmark approach reservations. Seed 42 matches all 220 original Observatory cells and both 11-block native walks. The roof registers its own ground-approach owner, mines and reopens exactly, and the prior v15 profile remains readable. Stage v45 verifies 478 assets.",
+  "blocker": "Device performance and creator release remain separate gates. The installed Observatory path is in progress.",
+  "remaining": "Finish the exact installed Observatory Chromium run. Qualify other original large Wilds sites, UNI rod materials and fishing settlement, CIV placement and broader Alpha gates. Physical iPhone and creator release remain open.",
+  "next": "Collect the installed Observatory run, then continue qualified Wilds monuments or authentic UNI fishing rod material acquisition. Reuse Builder receipts rather than reopening the catalog audit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Two focused native commands audited five inherited locations, all three accepted round trips, existing foliage vetoes, lower-eye roof residency and three bounded tile traversals. git diff --check."
+    "Exact pinned original source 276148350f66b86eae277d6d6faad86af83f4c25. Native Observatory 220 cells, native forward/reverse, 25 resident owners, five occupied upper owners, source roof ray, cold mined edit replay, and signed inherited canopy and Sanctuary samples. Cold lookup measured 161 ms in one Linux Node run.",
+    "16 focused app-update and offline-cache tests passed. Manifest v45 478 staged entries. Browser fixture parses. Diff checks passed with the copied source blank line at EOF allowed to preserve the running package bytes."
   ],
   "files": [
-    "tools/world-ascension/audit-wilds-monument-sites.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/wilds-monument-sites.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/wilds-monument-tiles.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/wilds-observatory-source.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/audit-wilds-observatory.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/wilds-observatory-v16-native.json",
+    "tests/world-ascension-sands-offline-browser.mjs"
   ],
   "recovery": [
-    "Pinned Wilds 276148350f66b86eae277d6d6faad86af83f4c25 and its original two native survey APIs. Run node tools/world-ascension/audit-wilds-monument-sites.mjs ENCHANTED_WILDS_CHECKOUT and append --tiles for the bounded receiving scan."
+    "Reproduce node tools/world-ascension/audit-wilds-observatory.mjs ENCHANTED_WILDS_CHECKOUT and CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --wilds-observatory. Local targeted browser output /workspace/work/mythwrought-personal-20261204-evidence/wilds-observatory-browser.json."
   ]
 }
