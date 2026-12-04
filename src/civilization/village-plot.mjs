@@ -97,8 +97,7 @@ export function surveyHearthVillagePlot(world, site, contract, planBuildingPlace
 }
 
 export function surveyHearthTownPlot(world, site, contract, planBuildingPlacement, options) {
-  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'town',
-    { ...options, tradeApproach: false });
+  return surveyHearthPlot(world, site, contract, planBuildingPlacement, 'town', options);
 }
 
 /** Survey a city house without treating the village or trade paths as city authority. */
@@ -149,8 +148,7 @@ export function prepareHearthVillagePlacement(getWorld, site, contract, planBuil
 }
 
 export function prepareHearthTownPlacement(getWorld, site, contract, planBuildingPlacement, candidate, options) {
-  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'town',
-    { ...options, tradeApproach: false });
+  return prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, 'town', options);
 }
 
 function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement, candidate, classification,

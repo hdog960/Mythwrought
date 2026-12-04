@@ -13,10 +13,13 @@ import { prepareTownRoad, prepareVillageRoad } from '../../src/civilization/vill
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replayVillageCohort, replayVillageRoad } from './village-plot-replay.mjs';
 
-const [builder, stageFlag, ...extra] = process.argv.slice(2);
+const [builder, ...flags] = process.argv.slice(2);
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
-assert.ok(builder && (!stageFlag || stagePath) && extra.length === 0,
-  'Pass the original detached Builder checkout, optionally with --stage=PATH');
+const theater = flags.includes('--theater');
+assert.ok(builder && (!stageFlag || stagePath) && (!theater || stagePath) &&
+  flags.length === Number(Boolean(stageFlag)) + Number(theater) && flags.every(flag => flag === stageFlag || flag === '--theater'),
+  'Pass the original detached Builder checkout, optionally with --stage=PATH and --theater');
 const { builderHead, builderTree, inherited } = await openPinnedBuilderSources(builder);
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] =
@@ -84,9 +87,59 @@ if (stagePath) {
   assert.ok(pavedLink?.forward.ok && pavedLink.reverse.ok);
   road = pavedLink.route;
   assert.equal(prepareVillageRoad(world, { site, route: road, reserved: roadReserved }), null);
+  let service;
+  if (theater) {
+    const id = 'r2:theater:temperate:small:02';
+    const version = '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b';
+    const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
+    assert.equal(hash(JSON.stringify(blueprint)), version);
+    assert.equal(fixture.qualification, 'provisional');
+    assert.equal(await inherited.loadBlueprint(id, { settlement: 'town', version }), null);
+    const original = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+    assert.equal(hash(original), fixture.testedSite.evidenceSha256);
+    const native = JSON.parse(original).rows.find(row => row.canonicalId === id);
+    assert.equal(native.replay.snapshotDigest, fixture.testedSite.snapshotSha256);
+    const placement = createPlacementContract(fixture.placement);
+    const roadCells = new Set(road.map(([x, , z]) => x + ',' + z));
+    const isReserved = (x, z) => roadReserved(x, z) || roadCells.has(x + ',' + z);
+    const centers = [[3500, 8, 390], [3535, 8, 370], [3580, 8, 363], [3485, 8, 425],
+      [3600, 8, 397], [3580, 8, 470], [3495, 8, 473], [3518, 8, 500]];
+    let connections;
+    const extension = surveyHearthTownPlot(world, site, placement, planBuildingPlacement, {
+      radius: 32, centers, isReserved, tradeApproach: true,
+      acceptPlacement({ plan, approaches }) {
+        const links = [];
+        for (const lane of approaches) {
+          const end = lane.at(-1);
+          const distance = ([x, , z]) => Math.abs(x - end[0]) + Math.abs(z - end[2]);
+          let link;
+          for (const point of [...road].sort((a, b) => distance(a) - distance(b)).slice(0, 6)) {
+            const found = findVillageConnection(world, site, point, end,
+              (x, z) => isReserved(x, z) || covers(plan.bounds, x, z));
+            if (found?.forward.ok && found.reverse.ok) {
+              link = { roadIndex: road.indexOf(point), route: found.route };
+              break;
+            }
+          }
+          if (!link) return false;
+          links.push(link);
+        }
+        connections = links;
+        return true;
+      },
+    });
+    const { candidate } = extension;
+    assert.ok(candidate, JSON.stringify(extension.refusals));
+    assert.deepEqual(candidate.plan.origin, [3558, 8, 358]);
+    assert.equal(candidate.plan.turns, 2);
+    const { traceTradeNavigation } = await import(pathToFileURL(resolve(builder, 'tools/building-pool/trace-trade-navigation.mjs')));
+    service = { blueprint, candidate, connections, traceTradeNavigation, expectedNavigation: native.replay.navigation.reachedPositions,
+      prepare: getWorld => prepareHearthTownPlacement(getWorld, site, placement, planBuildingPlacement, candidate,
+        { isReserved, tradeApproach: true }) };
+  }
   const stages = {};
   replay = await replayVillageRoad({ world, site, plots, route: road, reserved: roadReserved, doorCrossing: hearthsDoorCrossing,
-    prepareRoad: prepareTownRoad, capture: records => Object.assign(stages, records) });
+    prepareRoad: prepareTownRoad, service, capture: records => Object.assign(stages, records) });
   assert.equal(replay.roadCells, road.length - 2);
   await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
 } else {

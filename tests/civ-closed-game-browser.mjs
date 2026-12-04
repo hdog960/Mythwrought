@@ -73,12 +73,15 @@ assert.equal(sha256, temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b11
 const reference = villagePlacementReceiptReference(identity, sha256);
 const roadWitness = stagedSettlement?.road ??
   (settlementRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
-const serviceFixture = oasisVillage?.service ??
+const serviceFixture = stagedSettlement?.service ??
   (serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null);
 if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
-  'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+  temperateTown ? '201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b' :
+    'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
 if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
+if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
+  '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
 const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
@@ -306,11 +309,19 @@ try {
         const evidence = villagePlacementReceiptReference(identity, digest, 'service', service);
         const request = { ...placement, source: 'civ:service', attemptId: site + ':service:' + service, expectedRevision: 2, evidence };
         const door = candidate.plan.entrances[0].at, approach = candidate.approaches[0].at(-1);
-        const southDoor = blueprint.openings.filter(row => row.type === 'entrance')[1];
+        const doors = blueprint.openings.filter(row => row.type === 'entrance');
         const orient = tradePlacementTransform(blueprint, candidate.plan);
-        const counterLane = orient([southDoor.x + .6, southDoor.y, southDoor.z + .5], 0)[2];
+        const entrances = doors.map(({ x, y, z }, index) => {
+          const { at, facing } = candidate.plan.entrances[index];
+          const cross = facing === 'east' || facing === 'west' ? 2 : 0;
+          return { at, facing, cross, lane: orient([x + .6, y, z + .5], 0)[cross],
+            approach: candidate.approaches[index].at(-1) };
+        });
         window.service = { staged, request, road, placement };
-        return { digest, service, door, approach, counterApproach: candidate.approaches[1].at(-1), counterLane };
+        return { digest, service, door, approach, entrances,
+          ...(service === 'r2:butcher:desert:small:01' ? {
+            counterApproach: entrances[1].approach, counterLane: entrances[1].lane,
+          } : {}) };
       },
       serviceRecovered() {
         return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.service.staged);
@@ -656,6 +667,31 @@ try {
     } finally { await page.keyboard.up('w'); }
   }
 
+  async function enterService(page, { at, cross, lane, approach }) {
+    assert.ok(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), at));
+    const axis = cross === 2 ? 0 : 2;
+    const direction = Math.sign(at[axis] - approach[axis]);
+    await page.evaluate(({ at, cross, lane, approach, axis, direction }) => {
+      const game = window.__mythwroughtTest, aim = [at[0] + .5, at[1] + 1.55, at[2] + .5];
+      aim[cross] = lane;
+      aim[axis] += direction;
+      const offset = lane - Math.floor(lane);
+      game.teleportCave(...approach, cross === 2 ? { offsetZ: offset } : { offsetX: offset });
+      game.aimAtStagedPoint(...aim);
+    }, { at, cross, lane, approach, axis, direction });
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(({ at, axis, direction }) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && (pose[axis === 0 ? 'x' : 'z'] - at[axis] - Number(direction > 0)) * direction >= 0;
+      }, { at, axis, direction }, { timeout: 20000 });
+    } catch (error) {
+      const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+      throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
+    } finally { await page.keyboard.up('w'); }
+  }
+
   if (extensionResult) {
     await first.close();
     const reopened = await openApp();
@@ -708,38 +744,25 @@ try {
         awayRefused: true, revertedEditRefused: true } } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
   } else if (serviceResult) {
-    const priorReceipts = oasisVillage ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
+    const priorReceipts = stagedSettlement ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
-    assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), serviceResult.door));
-    await reopened.evaluate(({ approach, door }) => {
-      window.__mythwroughtTest.teleportCave(...approach, { offsetZ: .6 });
-      window.__mythwroughtTest.aimAt(door[0], door[1], door[2] + .1);
-    }, serviceResult);
-    await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await reopened.keyboard.down('w');
-    try {
-      await reopened.waitForFunction(([x]) => {
-        const pose = window.__mythwroughtTest.m5ObservedPose();
-        return pose.onGround && pose.x < x;
-      }, serviceResult.door, { timeout: 20000 });
-    } catch (error) {
-      const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
-      throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
-    } finally { await reopened.keyboard.up('w'); }
+    const entrances = temperateTown ? serviceResult.entrances : serviceResult.entrances.slice(0, 1);
+    for (const entrance of entrances) await enterService(reopened, entrance);
     let redwash;
     if (oasisVillage) {
       redwash = await walkToCounter(reopened, serviceResult, serviceFixture.point, serviceFixture.candidate.plan.sourceVersion);
-      assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
       assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
     }
+    if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...serviceResult, receipts: [1, 2, 3],
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
-      ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}) }, null, 2));
+      ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
+      ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}) }, null, 2));
   } else if (settlementRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];

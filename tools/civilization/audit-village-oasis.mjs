@@ -147,7 +147,8 @@ if (mode === '--cohort' || mode === '--cohort-service') {
     assert.equal(survey.candidate.plan.turns, 1);
     assert.equal(connection.length, 83);
     const { traceTradeNavigation } = await import(pathToFileURL(resolve(builder, 'tools/building-pool/trace-trade-navigation.mjs')));
-    service = { blueprint, candidate: survey.candidate, roadIndex, connection, traceTradeNavigation,
+    service = { blueprint, candidate: survey.candidate, connections: [{ roadIndex, route: connection }],
+      traceTradeNavigation, expectedNavigation: 355,
       prepare: getWorld => prepareHearthVillagePlacement(getWorld, site, placement, planBuildingPlacement, survey.candidate,
         { isReserved, tradeApproach: true }) };
   }
