@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b96e83bdd0d7583b9327d0f859b1220495c60c6d",
+  "head": "191858c68ff850d99d3e6f87e85d2bdf7d97578a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Willowspan reopens in Chromium through the compact fifth town receipt",
+  "phase": "A second temperate town qualifies an authenticated medium house on v39",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v78 loopback game independently materialized Willowspan from the authenticated compact stage. The closed game waited for strict receipt 5, cold reopened the exact house and used stock movement to walk through its door. Receipts 1–4 and the aggregate bytes were preserved. The public same-seed slot stayed intact.",
-  "blocker": "The town has five provisional buildings toward its 12–16 requirement. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Add naturally generated town and village cohorts with sufficient variety and capacity. Continue UNI, World Ascension and the combined Alpha gates.",
-  "next": "Refine the bounded town plot search near candidate entrances while keeping original Builder shapes, foundations and terrain limits. Use alternate temperate districts to target an authenticated medium residence.",
+  "done": "The original north-facing Bramblebend Double Recess House reopens on seed -743 in a separate natural town site. Its exact Builder plan keeps the approved foundation bounds. Native movement checks 669 authored positions, ten paired doors and the original exterior approach.",
+  "blocker": "Bramblebend is provisional and does not yet have a settlement receipt. Physical iPhone qualification and separate creator production approval remain open.",
+  "remaining": "Connect Bramblebend to a second qualified building and grow a broader natural district. Continue the CIV, UNI, World Ascension and combined Alpha requirements.",
+  "next": "Use the exact seed -743 town site to survey a distinct medium or commerce plot, preserve the Bramblebend approach, and qualify the first two-building district connection.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium passed tests/civ-closed-game-browser.mjs --temperate-town=TOWN_PATH --village-extension=RESIDENCE_PATH on the v78 candidate.",
-    "Native exact compact stage, release stamp and five scoped receipts verified."
+    "audit-temperate-town-medium.mjs BUILDER_CHECKOUT --bramblebend passed with an unchanged original save.",
+    "Finer off-grid search added no qualifying positions in the tested sample. The original bounded survey reproduces the selected Bramblebend placement and identical native replay."
   ],
   "files": [
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-compact-residence-browser.json"
+    "tools/civilization/audit-temperate-town-medium.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-bramblebend-town-native.json"
   ],
   "recovery": [
-    "Generate TOWN_PATH with audit-temperate-town.mjs BUILDER_CHECKOUT --current-profile --temple --stage=TOWN_PATH. Generate RESIDENCE_PATH via audit-temperate-town-residence.mjs BUILDER_CHECKOUT TOWN_PATH --small --stage=RESIDENCE_PATH. Candidate 20261204-world-ascension-middle-stair-rc3."
+    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b. Bramblebend r1:house:temperate:medium:016 version d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859. Seed -743, region [2,0], exact origin [1902,7,367]."
   ]
 }
