@@ -20,7 +20,8 @@ const rosterBeforeExtension = process.argv.includes('--roster-before-extension')
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
-const starterHandcraft = process.argv.includes('--starter-handcraft');
+const materialHandcraft = process.argv.includes('--material-handcraft');
+const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
 const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
 const terminalCombat = starterCohort || process.argv.includes('--starter-loot');
 const attack = terminalCombat || recovery || process.argv.includes('--starter-attack');
@@ -470,11 +471,13 @@ try {
           const priorDigest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', priorReceipts))]
             .map(byte => byte.toString(16).padStart(2, '0')).join('');
           const craftReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:splitwood-slat');
+          const pegReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:wooden-peg');
           return { revision: snapshot.revision, settlement, attackPending, inventory,
             health: engine.entities.find(actor => actor.id === id)?.health ?? null,
             receipts: receipts.map(receipt => receipt.request.source),
             ...(inventory ? { lootReceipt: receipts.find(receipt => receipt.claim === 'loot:' + id) } : {}),
             ...(craftReceipt ? { craftReceipt } : {}),
+            ...(pegReceipt ? { pegReceipt } : {}),
             priorDigest,
             clearStatuses: receipts.filter(receipt => receipt.request.source === 'mob:attack-clear')
               .map(receipt => JSON.parse(receipt.outcome).status) };
@@ -691,7 +694,7 @@ try {
       }, previous);
       assert.equal(await status.jsonValue(), expected);
     }
-    async function interrupt(page, source) {
+    async function armInterruptedWrite(page, source) {
       // Abort one actual strict write transaction by failing its native put.
       // The fixture itself never edits or repairs the gameplay aggregate.
       await page.evaluate(source => {
@@ -705,6 +708,9 @@ try {
           return put.call(this, value, ...args);
         };
       }, source);
+    }
+    async function interrupt(page, source) {
+      await armInterruptedWrite(page, source);
       await swing(page, 'Creature attack is unavailable');
       assert.equal(await page.evaluate(() => window.interruptedCombatSource), source);
       const state = await combatState();
@@ -744,7 +750,7 @@ try {
       } else if (terminalCombat) {
         let inventoryLabels = ['2 × Dry Twig'];
         assert.equal(await active.locator('#civInventoryEmpty').textContent(), 'No items yet.');
-        assert.equal(await active.locator('#civInventory button').isDisabled(), true);
+        assert.equal(await active.locator('#civInventory button:enabled').count(), 0);
         for (const health of [23, 15, 7]) {
           await swing(active, 'Hit Goblin · ' + health + ' health');
           assert.equal(await displayedHealth(active), health);
@@ -839,6 +845,39 @@ try {
             assert.deepEqual(hit.lootReceipt, afterFirst.lootReceipt);
             cohortResult.second = crafted;
             handcraft = { before: stock, after: crafted.inventory.stock, receipt: crafted.craftReceipt, visibleInventory: inventoryLabels };
+            if (materialHandcraft) {
+              const peg = panel.getByRole('button', { name: 'Craft Wooden Peg' });
+              assert.equal(await panel.getByRole('button', { name: /^Craft / }).count(), 8);
+              assert.equal(await peg.isEnabled(), true);
+              assert.equal(await panel.getByRole('button', { name: 'Craft Flint Flake' }).isDisabled(), true);
+              await armInterruptedWrite(active, 'artifice:recipe:wooden-peg');
+              await peg.tap();
+              await panel.getByText('Crafting could not complete.', { exact: true }).waitFor();
+              assert.equal(await active.evaluate(() => window.interruptedCombatSource), 'artifice:recipe:wooden-peg');
+              assert.deepEqual(await combatState(second.id), crafted);
+              assert.equal(await peg.isEnabled(), true);
+
+              await peg.tap();
+              await panel.getByText('Crafted Wooden Peg.', { exact: true }).waitFor();
+              inventoryLabels = ['1 × Splitwood Slat', '2 × Wooden Peg'];
+              for (const label of inventoryLabels) assert.ok(await panel.getByText(label, { exact: true }).isVisible());
+              assert.equal(await peg.isDisabled(), true);
+              const pegged = await combatState(second.id);
+              assert.deepEqual(pegged.inventory.stock, { 'artifice:material:splitwood-slat': 1, 'artifice:material:wooden-peg': 2 });
+              assert.equal(pegged.inventory.revision, 4);
+              assert.equal(pegged.revision, 28);
+              assert.deepEqual(pegged.craftReceipt, crafted.craftReceipt);
+              assert.deepEqual(pegged.lootReceipt, crafted.lootReceipt);
+              assert.equal(pegged.priorDigest, crafted.priorDigest);
+              assert.equal(pegged.receipts.filter(source => source === 'artifice:recipe:wooden-peg').length, 1);
+              assert.equal(pegged.pegReceipt.revision, 28);
+              assert.equal(JSON.parse(pegged.pegReceipt.request.evidence).elapsedTicks, 5);
+              hit = await combatState();
+              assert.deepEqual(hit.lootReceipt, afterFirst.lootReceipt);
+              cohortResult.second = pegged;
+              handcraft.woodenPeg = { failedCommitPreservedInventory: true, before: crafted.inventory.stock, after: pegged.inventory.stock,
+                receipt: pegged.pegReceipt, visibleInventory: inventoryLabels };
+            }
           }
         }
         await active.close();

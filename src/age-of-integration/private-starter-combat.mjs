@@ -1,29 +1,31 @@
 import { createCanonicalDurableStarterCombat } from './canonical-durable-starter-combat.mjs';
 import { openExclusiveGameplayWorld } from './exclusive-gameplay-world.mjs';
 import { craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe,
-  readPrivateInventory, replacePrivateInventory } from './private-inventory-ports.mjs';
+  privateHandcraftRecipes, readPrivateInventory, replacePrivateInventory } from './private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from './private-roster-adoption.mjs';
 
 const deny = () => false;
 const unavailable = () => null;
 const unmounted = Object.freeze({ authorize: deny, route: unavailable, headroom: deny, owner: Object.freeze({}) });
 const starterWrites = new Set(['mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:starter-lethal-hit', 'mob:attack-clear',
-  privateHandcraftRecipe.id]);
+  ...privateHandcraftRecipes.map(recipe => recipe.id)]);
 
 export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirths, canAttack, observeCraft, attackPending }) {
   let input = null, crafting = false, craftAttempt = null;
   function currentCraft({ pose, worldRevision }) {
     return verifyLease() === true && world.revision() === worldRevision && JSON.stringify(observeCraft()) === JSON.stringify(pose);
   }
-  const handcraft = { source: privateHandcraftRecipe.id, plan(request, raw) {
+  const handcraft = privateHandcraftRecipes.map(recipe => ({ source: recipe.id, plan(request, raw) {
     if (!craftAttempt || JSON.stringify(request) !== JSON.stringify(craftAttempt.request) || !currentCraft(craftAttempt) ||
         JSON.parse(raw).attackPending != null) return null;
     const before = readPrivateInventory(raw, request.actorId);
     if (!before || request.sourceRevision !== String(before.revision)) return null;
-    const inventory = craftPrivateHandcraft(before, request.attemptId, privateHandcraftRecipe.durationTicks);
+    const { elapsedTicks } = JSON.parse(request.evidence);
+    if (elapsedTicks !== recipe.durationTicks) return null;
+    const inventory = craftPrivateHandcraft(before, recipe, request.attemptId, elapsedTicks);
     return inventory ? { claim: 'craft:' + request.attemptId, state: replacePrivateInventory(raw, request.actorId, inventory),
-      outcome: privateHandcraftOutcome(inventory) } : null;
-  } };
+      outcome: privateHandcraftOutcome(recipe, inventory) } : null;
+  } }));
   const capture = createCanonicalDurableStarterCombat({ actorId, readInput: () => input,
     verifyInput: witness => canAttack() === true && witness.worldRevision === world.revision(),
     authorizeReserve: () => canAttack() === true, authorizeCancel: () => verifyLease() === true,
@@ -31,7 +33,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
     ports: {
       base: { scope, readContext: () => ({ ...scope, actorId, mode: 'survival', active: verifyLease(), writable: verifyLease() }),
         canInitialize: deny, initialState: '{}', validateState: validPrivateCivilizationState },
-      lease: verifyLease, verifyAllWriters: verifyLease, routes: [handcraft], health: { authorizeReserve: deny, authorizeClear: deny },
+      lease: verifyLease, verifyAllWriters: verifyLease, routes: handcraft, health: { authorizeReserve: deny, authorizeClear: deny },
       adventure: { ...unmounted, authorize: (before, after, request) => verifyLease() === true && starterWrites.has(request.source) },
       divinity: unmounted,
     },
@@ -56,12 +58,13 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
         try { return await capture.attack(); }
         finally { input = null; }
       },
-      async craft() {
+      async craft(recipeId) {
+        const recipe = privateHandcraftRecipe(recipeId);
         const pose = observeCraft(), worldRevision = world.revision();
-        if (input || crafting || !pose || !owner.isCurrent()) return { ok: false, reason: 'input-unavailable' };
+        if (!recipe || input || crafting || !pose || !owner.isCurrent()) return { ok: false, reason: 'input-unavailable' };
         crafting = true;
         try {
-          const elapsedTicks = privateHandcraftRecipe.durationTicks;
+          const elapsedTicks = recipe.durationTicks;
           for (let tick = 0; tick < elapsedTicks; tick++) {
             await new Promise(ready => requestAnimationFrame(ready));
             if (!currentCraft({ pose, worldRevision })) return { ok: false, reason: 'craft-interrupted' };
@@ -70,7 +73,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
           if (!snapshot.ok || !currentCraft({ pose, worldRevision })) return { ok: false, reason: 'craft-interrupted' };
           const before = readPrivateInventory(JSON.parse(snapshot.raw).state, actorId);
           if (!before) return { ok: false, reason: 'inventory-unavailable' };
-          const request = { actorId, source: privateHandcraftRecipe.id, attemptId: crypto.randomUUID(),
+          const request = { actorId, source: recipe.id, attemptId: crypto.randomUUID(),
             expectedRevision: snapshot.revision, sourceRevision: String(before.revision),
             evidence: JSON.stringify({ elapsedTicks, worldRevision, pose }) };
           craftAttempt = { pose, worldRevision, request };

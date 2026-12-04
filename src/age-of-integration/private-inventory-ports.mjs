@@ -9,14 +9,19 @@ const capacity = Object.freeze(Object.fromEntries(known.map(id => [id, 100])));
 const empty = Object.freeze({ revision: 0, stock: Object.freeze({}), capacity });
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-export const privateHandcraftRecipe = recipes.find(recipe => recipe.id === 'artifice:recipe:splitwood-slat');
-const [{ itemId: handcraftOutput }] = privateHandcraftRecipe.outputs;
-const { stackMax: handcraftLimit } = catalog.find(item => item.id === handcraftOutput);
+const materials = new Map(catalog.map(item => [item.id, item.stackMax]));
+export const privateHandcraftRecipes = Object.freeze(recipes.filter(recipe =>
+  recipe.stationRef === 'artifice:candidate-station:handcraft' &&
+  [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
+const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, recipe]));
+const outputLimits = new Map(privateHandcraftRecipes.flatMap(recipe =>
+  recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)])));
+export const privateHandcraftRecipe = id => recipesById.get(id);
 
 function validCapacity(value) {
-  if (!object(value) || !known.every(id => value[id] === capacity[id])) return false;
-  return Object.hasOwn(value, handcraftOutput) ? Object.keys(value).length === known.length + 1 && value[handcraftOutput] === handcraftLimit :
-    Object.keys(value).length === known.length;
+  if (!object(value) || !known.every(id => Object.hasOwn(value, id) && value[id] === capacity[id])) return false;
+  return Object.entries(value).every(([id, limit]) =>
+    Object.hasOwn(capacity, id) || (outputLimits.has(id) && outputLimits.get(id) === limit));
 }
 
 export function validPrivateInventory(value) {
@@ -52,19 +57,20 @@ export function verifyStarterAward(outcome, claim, seed) {
   return award.ok && outcome.tableId === award.tableId && same(award.awards, outcome.awards) ? award.awards : null;
 }
 
-export function craftPrivateHandcraft(inventory, attemptId, elapsedTicks) {
-  if (!inventory) return null;
-  const capacity = { ...inventory.capacity, [handcraftOutput]: handcraftLimit };
+export function craftPrivateHandcraft(inventory, recipe, attemptId, elapsedTicks) {
+  if (!inventory || !recipe || privateHandcraftRecipe(recipe.id) !== recipe) return null;
+  const capacity = { ...inventory.capacity };
+  for (const { itemId } of recipe.outputs) capacity[itemId] ??= outputLimits.get(itemId);
   const result = craftPreview({ ...inventory, capacity, applied: [] }, {
     authority: 'isolated-preview', expectedRevision: inventory.revision, transactionId: attemptId,
-    recipeId: privateHandcraftRecipe.id, stationRef: privateHandcraftRecipe.stationRef, elapsedTicks,
-  }, [privateHandcraftRecipe], craftItems);
+    recipeId: recipe.id, stationRef: recipe.stationRef, elapsedTicks,
+  }, [recipe], craftItems);
   if (!result.ok) return null;
   const { revision, stock } = result.state;
   return { revision, stock: Object.fromEntries(Object.entries(stock).filter(([, count]) => count > 0)), capacity };
 }
 
-export function privateHandcraftOutcome(inventory) {
-  const { id: recipeId, ingredients, outputs } = privateHandcraftRecipe;
+export function privateHandcraftOutcome(recipe, inventory) {
+  const { id: recipeId, ingredients, outputs } = recipe;
   return JSON.stringify({ kind: 'private-handcraft', recipeId, ingredients, outputs, inventoryRevision: inventory.revision });
 }

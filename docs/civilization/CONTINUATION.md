@@ -165,6 +165,8 @@ Use `--starter-loot-cohort` to exercise two actual natural births in adjacent na
 
 Use `--starter-handcraft` to spend two earned Dry Twigs through the closed game's Inventory panel. The original CP reducer uses the exact Splitwood Slat recipe under the existing survival lease after nine active handcraft ticks and one strict UNI commit. The panel shows **1 × Dry Twig** and **1 × Splitwood Slat** immediately and after cold reopen. One remaining twig leaves the action unavailable, and both original loot receipts remain exact. [Handcraft evidence](../developer-checkpoints/evidence/2026-12-04/uni-private-handcraft-browser.json)
 
+Use `--material-handcraft` on the same durable Chromium fixture for the eight original raw-material handcraft recipes. The player spent two earned Dry Twigs on the Splitwood Slat and attempted to turn the remaining twig into Wooden Pegs. One interrupted IndexedDB write preserved the prior inventory and receipt. The retried action spent that twig once, credited two pegs, and reopened with the slat, pegs and all earlier receipts exact. Native checks also exercise every admitted recipe and reproduce the earlier slat-only receipt and inventory bytes. [Material handcraft browser evidence](../developer-checkpoints/evidence/2026-12-04/uni-material-handcraft-browser.json) · [Native recipe evidence](../developer-checkpoints/evidence/2026-12-04/uni-material-handcraft-native.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh

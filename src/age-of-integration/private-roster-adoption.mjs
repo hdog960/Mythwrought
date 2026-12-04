@@ -81,16 +81,17 @@ function rosterReceiptMatches(receipts, adoption, births, { original, checksum, 
         defeated.add(birth.id);
         break;
       }
-      case privateHandcraftRecipe.id: {
-        const { actorId: actor, attemptId, sourceRevision, evidence } = receipt.request;
+      default: {
+        const { actorId: actor, source, attemptId, sourceRevision, evidence } = receipt.request;
+        const recipe = privateHandcraftRecipe(source);
+        if (!recipe) return false;
         const { elapsedTicks } = JSON.parse(evidence);
         if (actor !== actorId || receipt.claim !== 'craft:' + attemptId || sourceRevision !== String(expectedInventory.revision) ||
-            elapsedTicks !== privateHandcraftRecipe.durationTicks) return false;
-        expectedInventory = craftPrivateHandcraft(expectedInventory, attemptId, elapsedTicks);
-        if (!expectedInventory || receipt.outcome !== privateHandcraftOutcome(expectedInventory)) return false;
+            elapsedTicks !== recipe.durationTicks) return false;
+        expectedInventory = craftPrivateHandcraft(expectedInventory, recipe, attemptId, elapsedTicks);
+        if (!expectedInventory || receipt.outcome !== privateHandcraftOutcome(recipe, expectedInventory)) return false;
         break;
       }
-      default: return false;
     }
   }
   if (current !== checksum) return false;

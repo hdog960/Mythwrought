@@ -1018,9 +1018,9 @@ function start(nonblockStage=null,developmentHost=null){
     return help.hidden||!document.getElementById('advancedMenu').open||storageReadOnly||document.hidden||graphicsLost||g2Active()||
       !player.onGround||!(mobSession?.status().health>0)?null:[player.x,player.feet,player.z];
   }
-  async function craftPrivateItem(){
+  async function craftPrivateItem(recipeId){
     try{
-      const result=await starterCombat?.craft();
+      const result=await starterCombat?.craft(recipeId);
       if(!result?.ok||starterCombatClosed)return false;
       const canonical=await developmentHost.readRoster();
       if(!canonical.ok||starterCombatClosed)return false;

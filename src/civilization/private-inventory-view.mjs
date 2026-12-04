@@ -1,7 +1,8 @@
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
-import { privateHandcraftRecipe } from '../age-of-integration/private-inventory-ports.mjs';
+import { privateHandcraftRecipes } from '../age-of-integration/private-inventory-ports.mjs';
 
 const materialNames = new Map(catalog.map(({ id, name }) => [id, name]));
+const itemLabel = ({ itemId, quantity }) => `${quantity} × ${materialNames.get(itemId) ?? itemId}`;
 
 export function mountPrivateInventory(root, inventory, craft) {
   const { ownerDocument: doc } = root;
@@ -9,12 +10,9 @@ export function mountPrivateInventory(root, inventory, craft) {
   const title = doc.createElement('h2');
   const empty = doc.createElement('p');
   const items = doc.createElement('ul');
-  const button = doc.createElement('button');
   const feedback = doc.createElement('p');
-  const [ingredient] = privateHandcraftRecipe.ingredients;
-  const [output] = privateHandcraftRecipe.outputs;
-  const outputName = materialNames.get(output.itemId);
-  let crafting = false, canAfford = false;
+  const actions = doc.createElement('div');
+  let crafting = false, current = inventory;
   section.id = 'civInventory';
   section.className = 'looksetting';
   section.setAttribute('aria-labelledby', 'civInventoryTitle');
@@ -23,36 +21,50 @@ export function mountPrivateInventory(root, inventory, craft) {
   title.textContent = 'Inventory';
   empty.id = 'civInventoryEmpty';
   empty.textContent = 'No items yet.';
-  button.type = 'button';
-  button.textContent = 'Craft ' + outputName;
-  button.setAttribute('aria-describedby', 'civHandcraftRequirements');
-  feedback.id = 'civHandcraftRequirements';
   feedback.setAttribute('role', 'status');
-  feedback.textContent = 'Requires two Dry Twigs.';
-  section.append(title, empty, items, button, feedback);
+  section.append(title, empty, items, actions, feedback);
   root.querySelector(':scope > summary').after(section);
 
-  button.addEventListener('click', async () => {
-    if (!canAfford || crafting) return;
-    crafting = true;
-    button.disabled = true;
-    feedback.textContent = 'Crafting ' + outputName + '…';
-    try { feedback.textContent = await craft() ? 'Crafted ' + outputName + '.' : 'Crafting could not complete.'; }
-    finally {
-      crafting = false;
-      button.disabled = !canAfford;
-    }
+  const canAfford = recipe => recipe.ingredients.every(({ itemId, quantity }) =>
+    (current?.stock[itemId] ?? 0) >= quantity);
+  const controls = privateHandcraftRecipes.map((recipe, index) => {
+    const row = doc.createElement('div');
+    const button = doc.createElement('button');
+    const requirements = doc.createElement('span');
+    const outputName = recipe.outputs.map(({ itemId }) => materialNames.get(itemId)).join(', ');
+    button.type = 'button';
+    button.textContent = 'Craft ' + outputName;
+    requirements.id = 'civHandcraftRequirements' + index;
+    requirements.textContent = ' Needs ' + recipe.ingredients.map(itemLabel).join(', ');
+    button.setAttribute('aria-describedby', requirements.id);
+    row.append(button, requirements);
+    actions.append(row);
+    button.addEventListener('click', async () => {
+      if (crafting || !canAfford(recipe)) return;
+      crafting = true;
+      refreshActions();
+      feedback.textContent = 'Crafting ' + outputName + '…';
+      try { feedback.textContent = await craft(recipe.id) ? 'Crafted ' + outputName + '.' : 'Crafting could not complete.'; }
+      finally {
+        crafting = false;
+        refreshActions();
+      }
+    });
+    return { recipe, button };
   });
 
-  function update(current) {
+  function refreshActions() {
+    for (const { recipe, button } of controls) button.disabled = crafting || !canAfford(recipe);
+  }
+  function update(inventory) {
+    current = inventory;
     const rows = Object.entries(current?.stock ?? {});
-    canAfford = (current?.stock[ingredient.itemId] ?? 0) >= ingredient.quantity;
-    button.disabled = crafting || !canAfford;
+    refreshActions();
     empty.hidden = rows.length !== 0;
     items.hidden = rows.length === 0;
     items.replaceChildren(...rows.map(([id, quantity]) => {
       const item = doc.createElement('li');
-      item.textContent = `${quantity} × ${materialNames.get(id) ?? id}`;
+      item.textContent = itemLabel({ itemId: id, quantity });
       return item;
     }));
   }
