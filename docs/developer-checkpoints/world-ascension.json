@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cdbb720569bfabe2091d5eb1dcb7736110396053",
+  "head": "6eae930c32882a92706197b67862b6cdbe2e76d9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Deep Aetherwilds graphics restore rebuilds the active native terrain before input",
+  "phase": "Original Bark Lantern joins the native Meadow Glider engine",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Real Chromium WebGL loss and restoration ran with the game menu open in the original Gale Sanctum. The driver paused and resumed exactly once. The active depth owner rebuilt while movement was still paused, the original return-rod owner remained resident, and the player kept the exact native pose. Normal movement then resumed with a clear drawable frame. The canonical gameplay record and main terrain save remained byte-exact.",
-  "blocker": "Desktop Chromium exercised the actual WebGL recovery event. Only real iPhone Home Screen acceptance can close the device-specific gate.",
-  "remaining": "Integrate the authentic Elderwood Bark Lantern through the same native actor and rendering path as the Meadow Glider. Continue the remaining Aetherwilds and other Alpha gates. Physical device qualification and production approval remain open.",
-  "next": "Mount the original peaceful Bark Lantern at the measured seed-19 Elderwood habitat [-2221.5,42,-1837.5] through the existing Aetherwilds native MobEngine, palette port and bounded world query. Derive the resident ground and seek-shelter behavior from original native-creatures.mjs and leave the inherited Meadow Glider and main-world mob records intact. Confirm real installed movement and camera visibility with a focused local approach fixture.",
+  "done": "The exact authored Elderwood Bark Lantern body, palettes and native intent now use the same bounded MobEngine and instanced renderer as the Meadow Glider. The seed-19 animal admits only with genuine Elderwood ground and resident body clearance. In the installed offline game it walked toward the original nearby Amber Frond under the exact seek-shelter intent. The original glider still rendered and flew under its own source intent, and the main save and prior gameplay state remained exact.",
+  "blocker": "Native creatures currently re-create transiently on cold reopen. The Aetherwilds renderer and both creature behaviors have installed desktop Chromium evidence. Physical iPhone Home Screen qualification remains open.",
+  "remaining": "Persist both native creature identities and bounded states through the existing explicit Aetherwilds Save transaction. Continue additional original actors and gameplay scope and the remaining production gates.",
+  "next": "Capture the two existing native actors through the explicit Aetherwilds Save transaction, with stable paused input and simulation during settlement. Validate exact source identity, seed, habitat bounds, and bounded actor state before restoring the original records to the same shared MobEngine. Preserve legacy pose-only snapshots and the ordinary main-world creature owner. Use the authentic Elderwood witness to avoid repeating broad field traversal.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium --aetherwilds-gpu-recovery, actual WEBGL_lose_context and restoration, 603 verified public assets, exact same underground pose, loaded active owner -108,-139,-3 before movement and zero WebGL errors after native walking",
-    "16 application update and atomic offline checks and v115 shell manifest verification",
-    "Read-only seed-19 natural Elderwood habitat probe confirmed clear supported original adult volume at four nearby viewing positions"
+    "Installed Chromium --aetherwilds-bark-lantern, 603 cached public assets verified, actual glider flight and grounded native Bark Lantern seek-shelter movement",
+    "Nine resident native body and ground observations from [-2221.5,42,-1837.5] to the authored Amber Frond center",
+    "16 application update and atomic offline tests plus v116 manifest check",
+    "The Foundry v1.0.0 strict deep static diagnostics reported no findings across all 60 World Ascension modules"
   ],
   "files": [
-    "src/main.mjs",
+    "src/world-ascension/aetherwilds-native-wildlife.mjs",
+    "src/world-ascension/aetherwilds-crossing-view.mjs",
+    "src/aetherwilds/native-creatures.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-gale-gpu-recovery-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-bark-lantern-browser.json"
   ],
   "recovery": [
-    "Release 20261204-aw-deep-graphics-recovery-rc1, stage 20261204-v115, manifest SHA-256 6594038e803e52f1a87b8b9549a7c06242ec33cb6d955321817d791b8359a4d0.",
-    "The canonical revision-24 Gale Sanctum witness stays exact. The browser test erases stale canvas telemetry before restoring the context, so it reads the newly produced native owners while the menu prevents movement.",
-    "Elderwood candidate home is roughly 320 blocks from the seed-19 original arrival. Center and four side poses [-2224.5,42,-1837.5], [-2218.5,42,-1837.5], [-2221.5,42,-1840.5], [-2221.5,42,-1834.5] all read Elderwood, grounded and body clear in the existing MobEngine query. Avoid the closer biome-edge box that resolved to Verdant after its proposed offset."
+    "Release 20261204-aw-bark-lantern-rc1, stage 20261204-v116, manifest SHA-256 fefb154ad5034e441c9810d532c6fa1ef354674b40b3df8ee69af19513e2d556.",
+    "Seed-19 Bark Lantern exact home [-2221.5,42,-1837.5], body owner sky:-139,-115,1, camera-verified natural player stance [-2218.5,42,-1836.5]. The larger actor body can use a neighboring support that the smaller player body cannot. Do not reuse the earlier unsafe player fixture at z=-1837.5.",
+    "The Meadow Glider source remains in the renamed shared native wildlife runtime. Original authored Aetherwilds modules and main-world global mob catalogue are untouched. The two render models share one local engine and one renderer."
   ]
 }
