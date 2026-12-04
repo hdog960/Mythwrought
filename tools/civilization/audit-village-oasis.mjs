@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
@@ -14,8 +14,10 @@ import { findVillageConnection } from '../../src/civilization/village-connection
 import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey.mjs';
 import { replaySavedVillageFishingShore, replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
-const [builder, extensionPath, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && extensionPath && [undefined, '--cohort', '--cohort-service', '--fishing-source', '--same-world-shore'].includes(mode) && !extra.length,
+const [builder, extensionPath, mode, stageFlag, ...extra] = process.argv.slice(2);
+const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
+assert.ok(builder && extensionPath && [undefined, '--cohort', '--cohort-service', '--fishing-source', '--same-world-shore'].includes(mode) &&
+  !extra.length && (!stageFlag || mode === '--cohort-service' && stagePath),
   'Pass the detached Builder checkout, exact six-building fixture and optional --cohort, --cohort-service, --fishing-source or --same-world-shore');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
@@ -113,6 +115,8 @@ if (mode === '--cohort' || mode === '--cohort-service') {
   const protectedOther = new Set(otherApproach.map(([x, , z]) => x + ',' + z));
   const roadReserved = (x, z) => reserved(x, z) || coversColumn(otherPlan, x, z) || protectedOther.has(x + ',' + z);
   let service;
+  const stages = {};
+  const capture = stagePath ? records => Object.assign(stages, records) : null;
   if (mode === '--cohort-service') {
     const { service: id } = privateRedwashPlacement;
     const version = 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b';
@@ -149,7 +153,11 @@ if (mode === '--cohort' || mode === '--cohort-service') {
   }
   const replay = await replayVillageRoad({ world, site, route: road, plots: [firstPlot,
     { plan: otherPlan, overlay: secondSource.overlay, approach: otherApproach }],
-    reserved: roadReserved, doorCrossing: hearthsDoorCrossing, waterAccess: { route: walk.route, oasis }, service });
+    reserved: roadReserved, doorCrossing: hearthsDoorCrossing, waterAccess: { route: walk.route, oasis }, service, capture });
+  if (stagePath) {
+    await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
+    assert.ok(stages.placement && stages.road && stages.service);
+  }
   result = { secondPlot: { canonicalId: secondId, sourceVersion: secondVersion, origin: otherPlan.origin,
     approach: otherApproach, foundationCells: otherPlan.foundationCells }, road, replay };
 } else {

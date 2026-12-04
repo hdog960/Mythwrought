@@ -10,7 +10,7 @@ import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
-import { openPrivateRedwashCounter, privateRedwashPlacement } from './redwash-counter.mjs';
+import { openPrivateRedwashCounter, privateRedwashPlacementFor } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
 import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 
@@ -95,8 +95,9 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
       let connectRedwash = null;
-      if (slot === privateRedwashPlacement.scope.seed && generator === privateRedwashPlacement.scope.generator) {
-        const { scope, digest, service } = privateRedwashPlacement;
+      const redwash = privateRedwashPlacementFor(slot, generator);
+      if (redwash) {
+        const { scope, digest, service } = redwash;
         const evidence = villagePlacementReceiptReference(scope, digest, 'service', service);
         const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
         if (receipt?.ok && receipt.replayed && saves.isCurrent()) {

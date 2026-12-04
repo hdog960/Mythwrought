@@ -9,17 +9,21 @@ import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mj
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
+import { villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
+const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
+const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
+assert.ok(!oasisVillage || !serviceArg, 'Choose one Redwash fixture');
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const redwashCounter = process.argv.includes('--redwash-counter');
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
-const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
+const villageRoad = Boolean(serviceArg || oasisVillage) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
@@ -51,28 +55,47 @@ assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
 assert.ok([fiberLure, starterCohort, reedRod].filter(Boolean).length <= 1, 'Choose one natural actor fixture');
 const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
-assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
-const source = mountainV8Storage(localStorage);
-const seed = Number(source.getItem(SELECTED_SEED_KEY));
-const record = source.getItem(villagePlacementWitnessKey(seed));
+assert.ok(!oasisVillage || !canonical && !extensionArg, 'The oasis witness covers the seed-42 service path');
+assert.ok(oasisVillage || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
+const source = oasisVillage ? null : mountainV8Storage(localStorage);
+const seed = oasisVillage ? 42 : Number(source.getItem(SELECTED_SEED_KEY));
+const record = oasisVillage?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
 const identity = villagePlacementStageScope(record);
-assert.equal(seed, 180);
+assert.equal(identity.site, oasisVillage ? 'civ:surface-v1:42:2:-1' : 'civ:surface-v1:180:-4:-3');
 assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
-assert.equal(sha256, '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
+assert.equal(sha256, oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
+  '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
 const reference = villagePlacementReceiptReference(identity, sha256);
-const roadWitness = villageRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null;
-const serviceFixture = serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null;
+const roadWitness = oasisVillage?.road ??
+  (villageRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
+const serviceFixture = oasisVillage?.service ??
+  (serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null);
 if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
   'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
+  '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
 const counterWitness = redwashCounter ? JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
-const rows = Array.from({ length: source.length }, (_, index) => {
-  const key = source.key(index);
-  return [key, source.getItem(key)];
-});
+let rows;
+if (oasisVillage) {
+  const { before, staged } = JSON.parse(JSON.parse(record).raw);
+  rows = [[SELECTED_SEED_KEY, String(seed)], [villagePlacementWitnessKey(seed), record]];
+  // Resume a witnessed interruption just before the base primary write.
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed))) {
+    for (const [index, key] of keys.entries()) {
+      const bytes = owner === 'base' && index === 0 ? before.base[0] : staged[owner][index];
+      if (bytes !== null) rows.push([key, bytes]);
+    }
+  }
+} else {
+  rows = Array.from({ length: source.length }, (_, index) => {
+    const key = source.key(index);
+    return [key, source.getItem(key)];
+  });
+}
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const server = createServer(async (request, response) => {
@@ -183,6 +206,7 @@ try {
         const plots = roadWitness.buildings.map(building => building.plan);
         const approaches = new Set(roadWitness.buildings.flatMap(building => building.approaches.flat()
           .map(([x, , z]) => x + ',' + z)));
+        for (const [x, , z] of roadWitness.reservedRoute ?? []) approaches.add(x + ',' + z);
         const reserved = (x, z) => approaches.has(x + ',' + z) || plots.some(({ bounds: { min, max } }) =>
           x >= min[0] && x < max[0] && z >= min[2] && z < max[2]);
         const roads = { getWorld: () => world, storage: worldStorage, site: roadWitness.site,
@@ -306,6 +330,19 @@ try {
             return receipts.map(entry => entry.receipt.revision);
           } finally { tx.close(); }
         });
+      },
+      async readServiceReceipts() {
+        const { placement, road, request: service } = window.service;
+        const scope = civFixtureReceiptScope(seed, generator);
+        const owner = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
+          readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}',
+          validateState: raw => raw === JSON.stringify({ settlement: site }), plan: () => null });
+        try {
+          const receipts = await Promise.all([placement, road, service].map(request => owner.recover(request)));
+          if (receipts.some(result => !result.ok || !result.replayed)) throw Error('Service receipt recovery differs');
+          return receipts.map(result => result.receipt);
+        } finally { owner.close(); }
       },
       async stageExtension(adopted) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
@@ -560,7 +597,7 @@ try {
   await setup.evaluate(() => window.fixture.commit());
   const roadResult = villageRoad ? await setup.evaluate(() => window.fixture.stageRoad()) : null;
   if (villageRoad) {
-    assert.equal(roadResult.count, 66);
+    assert.equal(roadResult.count, oasisVillage ? 58 : 66);
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
@@ -589,6 +626,29 @@ try {
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
 
+  async function walkToCounter(page, serviceInfo, point, sourceVersion) {
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
+    await page.evaluate(({ counterApproach, counterLane, point }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...counterApproach, { offsetZ: counterLane - Math.floor(counterLane) });
+      game.aimAtStagedPoint(point[0] + .5, point[1] + 1.55, counterLane);
+    }, { ...serviceInfo, point });
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
+    await page.keyboard.down('w');
+    try {
+      const access = await page.waitForFunction(() => window.__mythwroughtTest.redwashAccess(), undefined, { timeout: 20000 });
+      const result = await access.jsonValue();
+      assert.deepEqual(result.point, point);
+      assert.equal(result.sourceVersion, sourceVersion);
+      assert.equal(result.canonicalId, serviceInfo.service);
+      return result;
+    } catch (error) {
+      const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+      throw Error('Redwash native counter walk ended at ' + JSON.stringify(pose), { cause: error });
+    } finally { await page.keyboard.up('w'); }
+  }
+
   if (extensionResult) {
     await first.close();
     const reopened = await openApp();
@@ -616,25 +676,8 @@ try {
     let redwash;
     if (counterWitness) {
       const point = counterWitness.access.point;
-      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
-      await reopened.evaluate(({ counterApproach, counterLane, point }) => {
-        const game = window.__mythwroughtTest;
-        game.teleportCave(...counterApproach, { offsetZ: counterLane - Math.floor(counterLane) });
-        game.aimAtStagedPoint(point[0] + .5, point[1] + 1.55, counterLane);
-      }, { ...serviceResult, point });
-      await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
-      await reopened.keyboard.down('w');
-      try {
-        const access = await reopened.waitForFunction(() => window.__mythwroughtTest.redwashAccess(), undefined, { timeout: 20000 });
-        redwash = await access.jsonValue();
-        assert.deepEqual(redwash.point, point);
-        assert.equal(redwash.sourceVersion, counterWitness.sourceVersion);
-        assert.equal(redwash.canonicalId, counterWitness.canonicalId);
-      } catch (error) {
-        const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
-        throw Error('Redwash native counter walk ended at ' + JSON.stringify(pose), { cause: error });
-      } finally { await reopened.keyboard.up('w'); }
+      redwash = await walkToCounter(reopened, serviceResult, point, counterWitness.sourceVersion);
+      assert.equal(redwash.canonicalId, counterWitness.canonicalId);
       const edit = [point[0], 31, point[2]];
       const revoked = await reopened.evaluate(edit => {
         const game = window.__mythwroughtTest;
@@ -656,6 +699,7 @@ try {
         awayRefused: true, revertedEditRefused: true } } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
   } else if (serviceResult) {
+    const priorReceipts = oasisVillage ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
@@ -675,11 +719,18 @@ try {
       const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
       throw Error('Service approach did not reach the door from the native control: ' + JSON.stringify(pose), { cause: error });
     } finally { await reopened.keyboard.up('w'); }
+    let redwash;
+    if (oasisVillage) {
+      redwash = await walkToCounter(reopened, serviceResult, serviceFixture.point, serviceFixture.candidate.plan.sourceVersion);
+      assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
+      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
+    }
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...serviceResult, receipts: [1, 2, 3],
-      mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true }, null, 2));
+      mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
+      ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}) }, null, 2));
   } else if (villageRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];

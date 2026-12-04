@@ -312,9 +312,19 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service }) {
+export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, capture }) {
   const prepared = await stageVillagePlots(world, plots);
-  const { staged } = prepared;
+  const { staged, storage } = prepared;
+  const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
+  const plans = plots.map(plot => plot.plan);
+  if (capture) {
+    reopenVillage(world, prepared);
+    capture({ placement: encodeVillagePlacementStage({ ...scope, plans, before: prepared.before,
+      staged: readVillagePlacementSave(storage, world.seed) }), road: {
+      site, connection: { route }, buildings: plots.map(({ plan, approach }) => ({ plan, approaches: [approach] })),
+      reservedRoute: waterAccess.route,
+    } });
+  }
   const before = { edits: staged.save().edits, pack2: staged.pack2Snapshot().cells };
   const roadEnds = [route[0], route.at(-1)].map(([x, feet, z]) => ({ at: [x, feet - 1, z], id: staged.get(x, feet - 1, z) }));
   const [, [reservedX, , reservedZ]] = route;
@@ -363,7 +373,9 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     ...walkHouse(loaded, plot, doorCrossing) })) : null;
   const oasisWalk = waterAccess ? replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis) : null;
   assert.deepEqual(replaySnapshot(loaded, reloaded, staged), snapshot);
-  const serviceReplay = service ? replayOasisVillageService(world, prepared, service, poses, waterAccess) : null;
+  const serviceReplay = service ? replayOasisVillageService(world, prepared, service, poses, waterAccess, capture && {
+    scope, plans, capture,
+  }) : null;
   return { ...snapshot, paving: 'limestone-cobbled-walk',
     roadCells: cells.length, roadSha256: sha256(cells), roadEnds,
     ...(houses ? { houses } : {}), ...(oasisWalk ? { waterAccess: oasisWalk } : {}),
@@ -371,16 +383,26 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     forward, reverse, originalConstructionPreserved: true, reservedAndStaleRefused: true };
 }
 
-function replayOasisVillageService(world, prepared, service, roadPoses, waterAccess) {
-  const { staged, layers } = prepared;
+function replayOasisVillageService(world, prepared, service, roadPoses, waterAccess, stage) {
+  const { staged, layers, storage } = prepared;
   const { blueprint, candidate, prepare, connection, roadIndex, traceTradeNavigation } = service;
   const prior = constructionRows(staged, layers);
+  const before = stage && readVillagePlacementSave(storage, staged.seed);
   const preflight = prepare(() => staged);
   assert.equal(preflight.ok, true, preflight.reason);
   assert.equal(preflight.recheck().ok, true);
   const { plan, approaches } = candidate, orient = tradePlacementTransform(blueprint, plan);
   const { doors, doorCells } = placeVillageTrade(staged, layers, blueprint, candidate, orient);
   const { loaded, reloaded } = reopenVillage(world, prepared);
+  if (stage) {
+    const target = blueprint.routeTargets.find(row => row.name === 'North public counter');
+    assert.ok(target);
+    const point = orient([target.x, target.y, target.z]);
+    stage.capture({ service: { blueprint, candidate, point, record: encodeVillagePlacementStage({
+      ...stage.scope, plans: [...stage.plans, plan], service: plan.canonicalId, before,
+      staged: readVillagePlacementSave(storage, staged.seed),
+    }) } });
+  }
   assertConstructionRetained(prior, constructionRows(loaded, reloaded));
   const travel = verifyTradeTravel(loaded, { blueprint, plan, approaches, orient, doors, doorCells }, traceTradeNavigation, 355);
   const route = connection.map(([x, feet, z]) => ({ x, feet, z }));

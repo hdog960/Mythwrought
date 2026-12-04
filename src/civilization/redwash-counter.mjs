@@ -14,9 +14,23 @@ export const privateRedwashPlacement = Object.freeze({
   point: Object.freeze([-2613, 13, -1901]),
 });
 
+const oasisRedwashPlacement = Object.freeze({
+  scope: Object.freeze({ site: 'civ:surface-v1:42:2:-1', seed: 42, generator: 'mythwrought-world-ascension-v2' }),
+  service: redwashId,
+  digest: '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2',
+  point: Object.freeze([2047, 15, -387]),
+});
+const placements = [privateRedwashPlacement, oasisRedwashPlacement];
+
+export function privateRedwashPlacementFor(seed, generator) {
+  return placements.find(({ scope }) => scope.seed === seed && scope.generator === generator);
+}
+
 export function openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease }) {
-  if (getWorld()?.seed !== privateRedwashPlacement.scope.seed || verifyLease() !== true) return null;
-  return observeCounter(getWorld, readPlayer, verifyLease, privateRedwashPlacement.point);
+  const world = getWorld();
+  const placement = privateRedwashPlacementFor(world?.seed, world?.base?.generationProfile?.generator);
+  if (!placement || verifyLease() !== true) return null;
+  return observeCounter(getWorld, readPlayer, verifyLease, placement.point);
 }
 
 // This is a read-side adapter. The canonical host supplies the current source
