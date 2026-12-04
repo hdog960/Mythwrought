@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "87a054d00890a5bf5ea06b5cc295793d5cbd8da3",
+  "head": "5fb3387a7ef7946e11c7747a16378dfa61de46ff",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Civilization surveys the complete original city wall perimeters on v37 terrain",
+  "phase": "World Ascension mounts and qualifies the nearby Underworld entrance in v38",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Nine of eleven signed historical districts remained eligible on v37. The oriented natural-ground survey checked 6,084 poses for the exact Desert, Enchanted Forest and Snow wall versions. All failed the original surface or equal-height foundation rules. The read-only audit leaves save bytes unchanged and feeds any flat shortlist into the pinned planner.",
-  "blocker": "The nine tested city districts had no compatible wall pose. The exact authored zero-rise and one-cell fill limits still apply. Physical iPhone qualification and creator production approval are open.",
-  "remaining": "Find alternate city districts for the three original wall circuits and qualify the complete connected settlements. Continue the independent Underworld and UNI production integration tasks.",
-  "next": "Qualify an independent Living Underworld continuation using its original supported entrance or gallery source on the current receiving terrain. Keep the original starting cut, cave vetoes and depth mesh limits.",
+  "done": "One nearby region can mount an original source-safe plains entrance and chamber in the normal v38 world. Native controller checks walk the exact 59-, 88- and 65-position routes both ways on three signed seeds. All meet the 3,500-face growth limit. Installed Chromium verified all 515 public assets, walked down to Y0, mined a natural wall, and reopened exact v38 and historical v37 saves offline.",
+  "blocker": "The original 211-position interlayer candidate is still above its streaming budget. Alpha 1.0 and the Home Screen shortcut still require physical iPhone qualification and separate production release approval.",
+  "remaining": "Qualify live interlayer geometry and galleries, continue canonical gameplay and Civilization integrations, then meet the remaining combined Alpha gates.",
+  "next": "Qualify the narrow exact 211-position native route as a candidate independently of the full gallery union. Preserve both source stair footprints and all retained supports. Its first read-only census is 2,128 resident faces and 3,608 conservative staged faces. Measure exact changed-owner staging and keep the 3,500-face cap.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-wall-perimeter.mjs ../mythwrought-cross-codex-cold-builder against the pinned wall versions and current v37 world."
+    "node tools/world-ascension/audit-nearby-underworld.mjs checks all signed cuts, footings, openings, owner face growth, native walks and exact saved edit round trips.",
+    "Installed Chromium --nearby-underworld checked the native floor, separate old and new chambers, normal walking and Mine, and exact offline replay. The settled Y0 view used 25 owners.",
+    "17 focused update, cache and CIV terrain checks passed and stage v74 manifest checked."
   ],
   "files": [
-    "tools/civilization/audit-wall-perimeter.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-wall-perimeter-v37.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/underworld-entrance.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "tools/world-ascension/audit-nearby-underworld.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/nearby-underworld-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/nearby-underworld-browser.json"
   ],
   "recovery": [
-    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b. This is a tooling and evidence milestone. Current staged runtime candidate remains 20261204-alpha-civilization-terrace-survey-rc1.",
-    "Historical districts are pinned by docs/developer-checkpoints/evidence/2026-12-04/civ-site-distribution.json. The 13 by 13 grid uses eight-cell increments and all four orientations. Results apply only to that surveyed area."
+    "Candidate 20261204-world-ascension-nearby-underworld-rc1, stage v74 manifest SHA-256 c0f74372d64bbb6e306ac42e3ee624757e3a29a193f91ddc6eee5d388bd9fc7f.",
+    "Pinned interlayer evidence 9d8e601384dc8c5e0d225e0f885220b8abd2a475. The three full socket-union profiles remained above cap. The independent narrow test combined the exact source socket and stair footprints with only previously carved gallery air within one horizontal cell and three occupied-height cells of the joined route. It replayed all 211 steps both ways with 1,614 cuts and retained every source footing. Live admission remains open."
   ]
 }
