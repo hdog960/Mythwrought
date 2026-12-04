@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ad93dd85351badfb436d3941e052920b6af6db8b",
+  "head": "07c09182e35031f3dcdb41b684d604e85ba556eb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "UNI / player-facing inventory readback from the verified closed-game aggregate.",
+  "phase": "UNI / two true native starters adopted and cumulative loot settled in the closed game.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "The original closed-game Settings menu now shows Inventory from the same strict UNI roster and stock snapshot. Native Mine earned the original Artifice Goblin award and the panel immediately displayed 2 × Dry Twig. Cold Chromium reopen showed the same one item and quantity while the terminal actor stayed gone. The exact Artifice material catalog supplies names. No new save owner or new item acquisition was added. Earlier receipt bytes and world/legacy saves stayed exact.",
-  "blocker": "One original natural Goblin can award its starter loot in the game. Broader legal material acquisition and the Redwash merchant stock/currency authorities remain open. Physical iPhone acceptance remains open.",
-  "remaining": "More genuine original starter acquisitions, canonical crafting/health/player progression, Redwash economy ownership, regional work, target-device and full Alpha qualification.",
-  "next": "Extend the original native birth proof and scoped UNI roster migration to a small bounded cohort of actual ecology-spawned starters, preserving old single-starter receipts and physical scope. Run a native observation first to choose a reachable distinct natural target. Use exact original loot tables, one claim per actor and cumulative validated inventory, then bind a real original crafting or harvest prerequisite.",
+  "done": "Original seed-180 ecology spawned the same Goblin mob-50-1 at [103.5,-61,98.5] and a distinct Zombie mob-50-2 at [105.5,-60,93.5]. Both physical birth witnesses were captured at source revision zero and verified during the existing strict adoption. The native Mine control settled unique loot at aggregate revisions 13 and 25. Inventory revision 2 holds three genuine dry twigs, visible through the original menu and after cold reopen with both actors absent. Original receipts, physical saves and prior inventory scope stayed valid. Existing single-starter receipt form is accepted.",
+  "blocker": "The two genuine drop receipts award the input for an original handcraft recipe. Redwash commerce remains dependent on actual provision and denomination ownership. Physical iPhone review remains open.",
+  "remaining": "Canonical crafting, broader survival acquisitions and health, Redwash commerce and remaining world/Alpha gates.",
+  "next": "Mount the exact original Artifice splitwood-slat handcraft using two genuinely earned dry twigs and the existing GI2 aggregate. Pin the original CP candidate recipe and verify a legitimate live Survival handcraft interaction, use the original reducer, and refuse any stale, insufficient or repeated input. Show the output in the existing inventory and cold-reopen the exact debit and credit without modifying older loot receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Focused Chromium 156 tests/civ-closed-game-browser.mjs --starter-loot from original seed-180 durable store passed. The first inventory is empty; visible Advanced Settings showed one 2 × Dry Twig row immediately and after cold reopen.",
-    "16/16 focused app update/cache checks pass; 20261204-v34 validates 460 asset hashes. Artifice RM catalog Git blob matched acc53dab6bf97a3456ab30624bb518be88f67294. Node syntax and git diff --check pass."
+    "Chromium 156 tests/civ-closed-game-browser.mjs --starter-loot-cohort against the original seed-180 durable house store passed. Real natural births, duplicate birth refusal, native Goblin and Zombie hits, two distinct strict terminal receipts, cumulative inventory on the stock panel and cold replay verified.",
+    "16/16 focused app update and atomic cache checks pass. Stage 20261204-v35 verifies 460 hashes. Git diff and Node syntax pass."
   ],
   "files": [
-    "src/age-of-artifice/rm/catalog.mjs",
+    "src/mobs/live-game.mjs",
     "src/age-of-integration/private-roster-adoption.mjs",
+    "src/age-of-integration/private-inventory-ports.mjs",
+    "src/age-of-integration/private-starter-combat.mjs",
     "src/civilization/game-host-fixture.mjs",
-    "src/civilization/private-inventory-view.mjs",
-    "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-private-inventory-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-native-starter-cohort.json"
   ],
   "recovery": [
-    "Use the exact continuity status and active Business session. Recreate the original durable CIV house store with the pinned Builder and UNI checkout. The seed-180 house witness digest is 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
-    "Game candidate 20261204-uni-private-inventory-rc1. Existing closed fixture is loopback only. Use original UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d for exact starter combat, loot and item-definition references."
+    "Follow the live owner and head on the canonical branch. Candidate is 20261204-uni-starter-cohort-rc1. Reuse pinned seed-180 house witness 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
+    "Original starter mechanics and craft recipe source remain pinned at UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. The original Artifice CP splitwood-slat recipe consumes two dry twigs, produces one slat and specifies nine handcraft ticks. Preserve live Survival authority and strict original owner semantics."
   ]
 }
