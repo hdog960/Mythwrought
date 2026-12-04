@@ -82,12 +82,13 @@ const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsBarkLantern = process.argv.includes('--aetherwilds-bark-lantern');
 const aetherwildsWildlifeSave = process.argv.includes('--aetherwilds-wildlife-save');
+const aetherwildsPrismHopper = process.argv.includes('--aetherwilds-prism-hopper');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
-  aetherwildsWildlifeSave || aetherwildsPosition;
+  aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -312,6 +313,10 @@ if (aetherwildsGaleSanctum) {
 if (aetherwildsGpuRecovery) {
   const sanctum = JSON.parse(await readPortable('aetherwilds-gale-sanctum-browser.json'));
   crossingFixture.canonical = sanctum.canonical;
+}
+if (aetherwildsPrismHopper) {
+  const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
+  crossingFixture.canonical = field.canonical;
 }
 if (crossingFixture) {
   const prepared = JSON.parse(imports[basinSeed]);
@@ -579,7 +584,64 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsWildlifeSave) {
+  if (aetherwildsPrismHopper) {
+    const previous = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
+    const wildlife = async () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
+    const cold = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+      await feedback('Restored your Aetherwilds position');
+    };
+    startPhase('reopen the authentic legacy two-actor save in the new native wildlife runtime');
+    await cold();
+    const former = await wildlife();
+    assert.equal(former.meadowGlider.id, previous.entities[0].id);
+    assert.equal(former.barkLantern.id, previous.entities[1].id);
+    assert.equal(former.prismHopper, null);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+
+    startPhase('the original Prismatic creature really hops on native supported terrain');
+    const home = [-1961.5, 33, -2477.5];
+    const fixtureStart = await page.evaluate(home => {
+      const game = window.__mythwroughtTest, pose = game.teleportCave(-1965, 33, -2478);
+      game.aimAtStagedPoint(home[0], home[1] + .7, home[2]);
+      return pose;
+    }, home);
+    const hoppedHandle = await page.waitForFunction(home => {
+      const frame = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      const actor = frame.prismHopper;
+      return frame.error || frame.actors === 1 && actor?.intent === 'hop-away' && actor.clearance === 'clear' &&
+        actor.position[1] > home[1] + .18 && actor.position[0] > home[0] + .1 ? frame : null;
+    }, home, { timeout: 30000 });
+    const hopped = await hoppedHandle.jsonValue();
+    await hoppedHandle.dispose();
+    assert.equal(hopped.error, null);
+    assert.equal(hopped.prismHopper.species, 'aw:prism-hopper');
+    assert.deepEqual(hopped.prismHopper.originalHome, home);
+    assert.equal(hopped.prismHopper.modelVertices, 144);
+
+    startPhase('save the expanded native roster once and restore the three exact actor identities offline');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), checkpoint = JSON.parse(canonical.state).aetherwildsPosition.wildlife;
+    assert.equal(canonical.revision, 18);
+    assert.equal(checkpoint.maxEntities, 3);
+    assert.deepEqual(checkpoint.entities.map(actor => actor.id), [...previous.entities.map(actor => actor.id), hopped.prismHopper.id]);
+    assert.deepEqual(canonical.receipts.slice(0, 17), crossingFixture.canonical.receipts);
+    await cold();
+    const restored = await wildlife();
+    assert.equal(restored.error, null);
+    assert.deepEqual([restored.meadowGlider.id, restored.barkLantern.id, restored.prismHopper.id],
+      checkpoint.entities.map(actor => actor.id));
+    assert.equal(restored.prismHopper.clearance, 'clear');
+    assert.equal(await page.locator('#scene').evaluate(canvas => canvas.getContext('webgl2').getError()), 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      fixtureStart, hopped, restored, canonical, legacyRosterPreserved: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsWildlifeSave) {
     const original = JSON.parse(await readPortable('aetherwilds-bark-lantern-browser.json'));
     const home = original.elderwood.frame.barkLantern.originalHome;
     const wildlife = async () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));

@@ -99,7 +99,8 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     approach: stream.approach, preparePosition: stream.preparePosition, stats: stream.stats,
     requestRefresh: stream.requestRefresh,
     resident: actorView.resident,
-    wildlife: () => ({ meadowGlider: null, barkLantern: null, ...fauna?.snapshot(), error: faunaError ?? null, ...animalFrame }),
+    wildlife: () => ({ meadowGlider: null, barkLantern: null, prismHopper: null, ...fauna?.snapshot(),
+      error: faunaError ?? null, ...animalFrame }),
     captureWildlife: () => fauna?.checkpoint() ?? restoredWildlife,
     restoreWildlife(checkpoint) {
       if (!fauna) restoredWildlife = checkpoint;
