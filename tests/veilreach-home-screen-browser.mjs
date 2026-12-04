@@ -12,6 +12,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 assert.ok(process.env.VEILREACH_PREVIOUS_ROOT,'Exact previous app checkout is required');
 const prior=resolve(process.env.VEILREACH_PREVIOUS_ROOT);
 const candidate=process.cwd();
+const upgradeOnly=process.argv.includes('--upgrade-only');
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
@@ -179,6 +180,29 @@ try{
   assert.equal((await state()).generator,priorGenerator);
   console.log('Upgraded same installation and preserved historical edit bytes offline',verified);
 
+  assert.deepEqual(errors,[]);
+  if(upgradeOnly){
+    console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,chromium:browser.version(),
+      historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
+      incompleteCandidateRefused:true,previousColdOfflineBoot:true,updatedColdOfflineBoot:true,
+      historicalBytesPreserved:true}));
+  }else await verifyNewWorldAndMixedModules(saved);
+}catch(error){
+  try{
+    console.error('Home Screen failure state',await page.evaluate(()=>{
+      const scene=document.querySelector('#scene')?.dataset;
+      return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
+        distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
+        notice:document.querySelector('#notice:not([hidden])')?.textContent };
+    }),errors);
+  }catch{}
+  throw error;
+}finally{
+  await browser.close();
+  await new Promise(r=>server.close(r));
+}
+
+async function verifyNewWorldAndMixedModules(saved){
   await context.setOffline(false);
   await page.evaluate(()=>{globalThis.__releaseFixtureSeed=180;});
   await page.locator('#menu').click();
@@ -276,17 +300,4 @@ try{
   assert.deepEqual(mixedErrors,[]);
   console.log('PASS original startup with an older unpinned module response available',moduleVersions);
   await cacheMix.close();
-}catch(error){
-  try{
-    console.error('Home Screen failure state',await page.evaluate(()=>{
-      const scene=document.querySelector('#scene')?.dataset;
-      return { profile:window.__mythwroughtTest?.fourBiomeProfile(), release:document.querySelector('[data-mw-release]')?.getAttribute('data-mw-release'),
-        distanceVertices:scene?.veilreachDistanceVertices, nativeRenderer:scene?.veilreachMounted, pendingChunks:scene?.pendingChunks,
-        notice:document.querySelector('#notice:not([hidden])')?.textContent };
-    }),errors);
-  }catch{}
-  throw error;
-}finally{
-  await browser.close();
-  await new Promise(r=>server.close(r));
 }

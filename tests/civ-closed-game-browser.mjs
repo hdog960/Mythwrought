@@ -117,9 +117,10 @@ if (secondServiceFixture) {
 }
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
-const townResidence = Boolean(currentTown && extensionFixture);
+const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
 if (townResidence) {
-  const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-compact-residence.json'), 'utf8'));
+  const residenceEvidence = secondTown ? 'civ-v39-second-town-residence-native.json' : 'civ-v39-town-compact-residence.json';
+  const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', residenceEvidence), 'utf8'));
   assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.residence.stage.sha256);
   assert.equal(JSON.parse(extensionFixture.record).version, residence.residence.stage.format);
 } else if (extensionFixture) {
@@ -822,7 +823,8 @@ try {
       assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
     if (townResidence) {
       const { access: { from: [x, feet, z] }, doors: [at] } = extensionResult;
-      await enterService(reopened, { at, cross: 0, lane: x, approach: [Math.floor(x), feet, Math.floor(z)] });
+      const cross = Math.floor(x) === at[0] ? 0 : 2;
+      await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
     } else {
       await reopened.evaluate(({ access: { from }, doors: [door] }) => {
         const [x, feet, z] = from;

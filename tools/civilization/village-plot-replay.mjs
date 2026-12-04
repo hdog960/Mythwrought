@@ -12,7 +12,8 @@ import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placem
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
-import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
+  repairVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
@@ -590,7 +591,10 @@ export function replayVillageExtension({ serviceFixture, expectedServiceSha256, 
   buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage, measureStage,
   preparePlot = prepareHearthVillagePlacement, extension = 'first-six' }) {
   assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), expectedServiceSha256);
-  const { staged: original, plots: previousPlots, generator } = JSON.parse(JSON.parse(serviceFixture.record).raw);
+  const identity = villagePlacementStageScope(serviceFixture.record);
+  const { stage: serviceStage } = openVillagePlacementStage(serviceFixture.record, { ...identity, seed, site: site.id });
+  assert.ok(serviceStage?.service && serviceStage.service === serviceFixture.blueprint.id, 'Invalid verified service stage');
+  const { staged: original, plots: previousPlots, generator } = serviceStage;
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);

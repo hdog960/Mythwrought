@@ -140,7 +140,7 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
 }
 
 export function matchesVillagePlacementPlans(record, scope, plans) {
-  const { stage } = openStage(record, scope);
+  const { stage } = openVillagePlacementStage(record, scope);
   return Boolean(stage) && stage.road === undefined && stage.service === undefined && stage.extension === undefined &&
     JSON.stringify(stage.plots.map(placementIdentity)) === JSON.stringify(plans.map(placementIdentity));
 }
@@ -173,14 +173,14 @@ export function villagePlacementStageExtension(record) {
   return stage?.road ? { kind: 'road' } : {};
 }
 
-function openStage(record, expectedScope) {
+export function openVillagePlacementStage(record, expectedScope) {
   const result = decodeStage(record);
   if (!result.stage) return result;
   return expectedScope && hasScope(result.stage, expectedScope) ? result : { state: 'foreign-stage' };
 }
 
 export function inspectVillagePlacementStage(storage, record, expectedScope) {
-  const result = openStage(record, expectedScope);
+  const result = openVillagePlacementStage(record, expectedScope);
   if (!result.stage) return result;
   const { seed, before, staged } = result.stage;
   try {
@@ -191,7 +191,7 @@ export function inspectVillagePlacementStage(storage, record, expectedScope) {
 }
 
 export function repairVillagePlacementStage(storage, record, expectedScope, hasWriteAuthority, { resumePartial = false } = {}) {
-  const result = openStage(record, expectedScope);
+  const result = openVillagePlacementStage(record, expectedScope);
   if (!result.stage) return { ok: false, state: result.state };
   const { seed, before, staged } = result.stage;
   return repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority, resumePartial });
