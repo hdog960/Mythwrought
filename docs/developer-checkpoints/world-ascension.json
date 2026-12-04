@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "20f29cbe7647d1244eb73b41d7b1c3a6c8afd0f5",
+  "head": "9f6cbfcdbed3327a4f77a0393d67d33008ad0632",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The original Aetherwilds Rosebell is now gatherable in the installed game",
+  "phase": "Aetherwilds field positions now persist through the normal Save control",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The existing Mine control gathers a naturally generated, resident Rosebell using the exact original source proposal and a grounded shape-accurate sightline. One strict canonical receipt records both the original cell's harvested marker and one Rosebell Petal. Only that resident visual owner is rebuilt, keeping the original rod and other owners intact. The plant stays absent with one unchanged Petal after the offline cold start. The main world's save bytes were preserved.",
-  "blocker": "The Aetherwilds area and inventory still run under the private seed-19 development profile. The current offline start restores the committed crossing landing, and a durable gameplay position away from the landing still needs integration.",
-  "remaining": "Persist the current active Aetherwilds gameplay position through the stock Save menu, then integrate original creatures, further harvesting and dungeon progression, the remaining Alpha roadmaps and the final Home Screen release.",
-  "next": "Bind a grounded resident Aetherwilds position save to the exact current successful crossing. Use the normal Save action, preserve actual orientation and current planet coordinates in the same authority, and rebuild sufficient source owners before admitting the restored body. Verify a cold offline restart at a stepped-beyond-arrival position, and make sure a later return and reentry cannot adopt the previous visit's stale position.",
+  "done": "The normal Save button stores the actual grounded Aetherwilds pose under the already committed crossing and preserves the original gateway and harvest receipts. Identical repeated saves recover the same position without adding a receipt. The installed game cold rebuilt the native owners for the actual remote field pose beyond the initial landing, restored position and look, and kept the Rosebell harvest and main-world bytes exactly.",
+  "blocker": "Field position, crossing and gathering are private development functionality on v43 seed 19. The physical iPhone Home Screen check and the creator release decision remain separate gates.",
+  "remaining": "Admit the original Aetherwilds wildlife, dungeons and progression through native owners, continue the remaining Alpha gameplay tracks and qualify the production release.",
+  "next": "Qualify the exact original Verdant Highlands Meadow Glider from the pinned Aetherwilds source through the existing native mob engine and renderer. Use its real original body and palette, a physically supported resident natural spawn and nativeIntent behavior. Avoid global overworld catalogue changes and verify real movement and terrain clearance in the normal Aetherwilds view.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-harvest verified the original Rosebell targeting, one stock Mine grant, one mesh owner update, exact duplicate refusal, original rod intact, offline reopen and original main save bytes. All 574 cached public sources passed digest verification.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. The exact pinned harvest source matched byte-for-byte and stage manifest and git diff --check passed."
+    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-position verified the exact previously harvested world state, real movement beyond the original four-owner footprint, stock Save, exact retry without a new receipt, field position cold recovery and all 575 installed offline asset digests.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. Stage manifest, syntax and diff whitespace passed."
   ],
   "files": [
-    "src/aetherwilds/harvest-sixteen.mjs",
-    "src/world-ascension/aetherwilds-local-harvest.mjs",
-    "src/world-ascension/aetherwilds-arrival.mjs",
-    "src/world-ascension/aetherwilds-stream.mjs",
+    "src/world-ascension/aetherwilds-position.mjs",
     "src/world-ascension/aetherwilds-relic-claim.mjs",
+    "src/main.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-rosebell-harvest-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-field-position-browser.json"
   ],
   "recovery": [
-    "Development release 20261204-aw-rosebell-harvest-rc1 stage v106. Manifest SHA-256 0c09ea0c53c731692d6704402d5afe2fb3507db3e2ddc61629e964663a656347.",
-    "Original flora cell [-1966,34,-2026], symbolic 'aw:rosebell', item 'rosebell-petal' from exact source 8540637a96455919916bc54a32531982a2790ffb. Browser report includes the exact private aggregate at the active dimension stage and can seed the next test."
+    "Development release 20261204-aw-field-save-rc1 stage v107. Manifest SHA-256 8062da2e5199b89f94b7c4d9af52aa9b645f4051ec8821698ca15459b0b921be.",
+    "Exact original wildlife source 8540637a96455919916bc54a32531982a2790ffb: src/aetherwilds/native-creatures.mjs includes aw:meadow-glider and its original forage and glide-away intent. The existing engine and renderer are in src/mobs/engine.mjs and src/mobs/live-render.mjs.",
+    "Authenticated crossing and harvest fixtures remain in aetherwilds-paired-crossing-browser.json and aetherwilds-rosebell-harvest-browser.json. Paired rod v103 report retains exact primary world bytes."
   ]
 }
