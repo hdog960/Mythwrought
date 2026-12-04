@@ -84,14 +84,19 @@ export function createAetherwildsGaleCouncil(world, cistern, occupied) {
   return mountRoom(world, dungeonRoom14(0, 1), -2200, beforeGate, false);
 }
 export function createAetherwildsGaleCouncilReturn(world, council, trialCell, occupied) {
-  const portal = GALE_COUNCIL_RETURN_PORTAL, room = dungeonRoom14(0, 1), arrival = world.arrival();
+  const portal = GALE_COUNCIL_RETURN_PORTAL, room = dungeonRoom14(0, 1);
   const stone = room.cells.find(point => point.x === portal.x - cx && point.z === portal.z + 2200 && point.y === 1)?.material;
-  const materials = new Map(), route = [turns[0]];
-  const put = (x, y, z, material) => materials.set(key(x, y, z), { x, y, z, material });
   if (!stone || opening.some(y => council.cell(portal.x, y, portal.z) !== stone ||
       council.cell(portal.fromX, y, portal.fromZ) !== air ||
       trialCell(trialExit.x, y, trialExit.z) !== shell || trialCell(trialExit.x, y, trialExit.z - 1) !== air))
     throw Error('Gale Council return requires the two original closed portals');
+  return createAetherwildsVerdantReturn(world, { room, name: 'Gale Council return passage',
+    portal, exit: trialExit, turns, occupied });
+}
+
+export function createAetherwildsVerdantReturn(world, { room, name, portal, exit, turns, occupied }) {
+  const arrival = world.arrival(), materials = new Map(), route = [turns[0]];
+  const put = (x, y, z, material) => materials.set(key(x, y, z), { x, y, z, material });
   for (let index = 1; index < turns.length; index++) {
     const [x, z, ground] = turns[index - 1], [X, Z, G] = turns[index];
     const distance = Math.abs(X - x) + Math.abs(Z - z);
@@ -102,32 +107,36 @@ export function createAetherwildsGaleCouncilReturn(world, council, trialCell, oc
   const walked = new Map(route.map(([x, z, ground]) => [column(x, z), ground]));
   for (const [x, z, ground] of route) {
     if (!editable(world, room, arrival, occupied, x, z, ground, ground + 4))
-      throw Error('Gale Council return crosses protected terrain at ' + column(x, z));
+      throw Error(name + ' crosses protected terrain at ' + column(x, z));
     for (let dy = 0; dy <= 4; dy++) put(x, ground + dy, z, dy === 0 || dy === 4 ? shell : air);
     for (const [dx, dz] of neighbors) {
       const X = x + dx, Z = z + dz;
-      if (walked.has(column(X, Z)) || X === portal.x && Z === portal.z || X === trialExit.x && Z === trialExit.z) continue;
+      if (walked.has(column(X, Z)) || X === portal.x && Z === portal.z || X === exit.x && Z === exit.z) continue;
       for (let dy = 1; dy <= 3; dy++) {
         const y = ground + dy, existing = occupied(X, y, Z);
         if (existing !== undefined && existing !== air || world.cell(X, y, Z) === rock) continue;
         if (!editable(world, room, arrival, occupied, X, Z, ground, ground + 4))
-          throw Error('Gale Council return would open a protected cave at ' + column(X, Z));
+          throw Error(name + ' would open a protected cave at ' + column(X, Z));
         put(X, y, Z, shell);
       }
     }
   }
-  for (const y of opening) {
-    put(portal.x, y, portal.z, air);
-    put(trialExit.x, y, trialExit.z, air);
+  for (let dy = 1; dy <= 3; dy++) {
+    put(portal.x, route[0][2] + dy, portal.z, air);
+    put(exit.x, route.at(-1)[2] + dy, exit.z, air);
   }
-  return Object.freeze({ changed: [...materials.values()].map(({ x, y, z }) => [x, y, z]),
+  const cells = [...materials.values()], changed = cells.map(({ x, y, z }) => [x, y, z]);
+  const minX = Math.min(...cells.map(cell => cell.x)), maxX = Math.max(...cells.map(cell => cell.x));
+  const minY = Math.min(...cells.map(cell => cell.y)), maxY = Math.max(...cells.map(cell => cell.y));
+  const minZ = Math.min(...cells.map(cell => cell.z)), maxZ = Math.max(...cells.map(cell => cell.z));
+  return Object.freeze({ changed,
     cell(x, y, z) {
-      if (x < -1780 || x > -1776 || y < -59 || y > -47 || z < -2239 || z > -2195) return undefined;
+      if (x < minX || x > maxX || y < minY || y > maxY || z < minZ || z > maxZ) return undefined;
       return materials.get(key(x, y, z))?.material;
     },
     nameAt({ x, feet, z, onGround }) {
       const ground = walked.get(column(Math.floor(x), Math.floor(z)));
-      return onGround && Math.abs(feet - ground - 1) <= .1 ? 'Gale Council return passage' : null;
+      return onGround && Math.abs(feet - ground - 1) <= .1 ? name : null;
     },
   });
 }

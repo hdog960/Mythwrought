@@ -1,7 +1,7 @@
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { GALE_COUNCIL, GALE_COUNCIL_RETURN, WIND_ARCHIVE, WIND_BRIDGE, WIND_CISTERN, WIND_ENTRY, WIND_RELIQUARY_SITE,
-  WIND_RETURN, WIND_SANCTUM } from './aetherwilds-wind-reliquary.mjs';
+import { CLOUD_OBSERVATORY, CLOUD_OBSERVATORY_RETURN, GALE_COUNCIL, GALE_COUNCIL_RETURN, WIND_ARCHIVE, WIND_BRIDGE, WIND_CISTERN,
+  WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_RETURN, WIND_SANCTUM, WIND_WORKSHOP } from './aetherwilds-wind-reliquary.mjs';
 
 const source = 'aetherwilds:wind-reliquary';
 const initialBells = puzzleStart22(0, 0);
@@ -30,9 +30,13 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
     const cistern = record && Object.hasOwn(record, 'cistern');
     const council = record && Object.hasOwn(record, 'council');
     const councilReturn = record && Object.hasOwn(record, 'councilReturn');
+    const workshop = record && Object.hasOwn(record, 'workshop');
+    const observatory = record && Object.hasOwn(record, 'observatory');
+    const observatoryReturn = record && Object.hasOwn(record, 'observatoryReturn');
     if (!exact(record, ['site', 'gate', 'bells', ...(sanctum ? ['sanctum'] : []),
       ...(bridge ? ['bridge'] : []), ...(archive ? ['archive'] : []), ...(returnGate ? ['returnGate'] : []),
-      ...(cistern ? ['cistern'] : []), ...(council ? ['council'] : []), ...(councilReturn ? ['councilReturn'] : [])]) ||
+      ...(cistern ? ['cistern'] : []), ...(council ? ['council'] : []), ...(councilReturn ? ['councilReturn'] : []),
+      ...(workshop ? ['workshop'] : []), ...(observatory ? ['observatory'] : []), ...(observatoryReturn ? ['observatoryReturn'] : [])]) ||
         record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate ||
         sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true) ||
         bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate) ||
@@ -40,7 +44,10 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         returnGate && (!archive || record.returnGate !== WIND_RETURN.gate) ||
         cistern && (record.cistern !== WIND_CISTERN.gate || record.bells?.complete !== true) ||
         council && (!cistern || record.council !== GALE_COUNCIL.gate) ||
-        councilReturn && (!council || record.councilReturn !== GALE_COUNCIL_RETURN.gate))
+        councilReturn && (!council || record.councilReturn !== GALE_COUNCIL_RETURN.gate) ||
+        workshop && (!archive || record.workshop !== WIND_WORKSHOP.gate) ||
+        observatory && (!workshop || record.observatory !== CLOUD_OBSERVATORY.gate) ||
+        observatoryReturn && (!observatory || record.observatoryReturn !== CLOUD_OBSERVATORY_RETURN.gate))
       return false;
     return validSequentialTrial(record.bells, initialBells, WIND_ENTRY.to);
   }
@@ -52,7 +59,17 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         request.attemptId !== String(request.expectedRevision + 1) || request.evidence !== JSON.stringify(target)) return null;
     const prior = state.windReliquary;
     let record;
-    if (target.kind === 'council-return') {
+    if (target.kind === 'observatory-return') {
+      if (prior?.observatory !== CLOUD_OBSERVATORY.gate || prior.observatoryReturn ||
+          !trial.prepareObservatoryReturn(request.expectedRevision)) return null;
+      record = { ...prior, observatoryReturn: CLOUD_OBSERVATORY_RETURN.gate };
+    } else if (target.kind === 'observatory') {
+      if (prior?.workshop !== WIND_WORKSHOP.gate || prior.observatory || !trial.prepareObservatory(request.expectedRevision)) return null;
+      record = { ...prior, observatory: CLOUD_OBSERVATORY.gate };
+    } else if (target.kind === 'workshop') {
+      if (prior?.archive !== WIND_ARCHIVE.gate || prior.workshop || !trial.prepareWorkshop(request.expectedRevision)) return null;
+      record = { ...prior, workshop: WIND_WORKSHOP.gate };
+    } else if (target.kind === 'council-return') {
       if (prior?.council !== GALE_COUNCIL.gate || prior.councilReturn || !trial.prepareCouncilReturn(request.expectedRevision)) return null;
       record = { ...prior, councilReturn: GALE_COUNCIL_RETURN.gate };
     } else if (target.kind === 'council') {

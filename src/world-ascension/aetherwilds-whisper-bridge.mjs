@@ -12,12 +12,15 @@ const roof = Math.max(...room.cells.map(point => point.y));
 const key = (x, y, z) => [x, y, z].join(',');
 export const WIND_ARCHIVE_GATE = Object.freeze({ x: exit + 1, z: center.z });
 
-function mountRoom(source, site, roofHeight, requireNatural, put) {
-  const authored = new Map(source.cells.map(({ x, y, z, material }) =>
-    [key(site.x + z, site.y + y, site.z - x), material]));
+export function mountAetherwildsRoom(source, site, roofHeight, requireNatural, put, east = true) {
+  const position = ({ x, z }) => east ? [site.x + z, site.z - x] : [site.x + x, site.z + z];
+  const authored = new Map(source.cells.map(point => {
+    const [x, z] = position(point);
+    return [key(x, site.y + point.y, z), point.material];
+  }));
   for (const point of source.cells) {
     if (point.y !== 0) continue;
-    const x = site.x + point.z, z = site.z - point.x;
+    const [x, z] = position(point);
     requireNatural(x, z, site.y + roofHeight);
     for (let y = site.y; y <= site.y + roofHeight; y++) put(x, y, z, authored.get(key(x, y, z)) ?? air);
   }
@@ -43,7 +46,7 @@ export function createAetherwildsWhisperBridge(world, gallery) {
     if (protectedAetherwildsRoomColumn(world, arrival, { biome: room.biome, x, z, floor, top }))
       throw Error('Whisper Bridge conflicts with protected terrain');
   }
-  mountRoom(room, center, roof, requireNatural, put);
+  mountAetherwildsRoom(room, center, roof, requireNatural, put);
   for (let x = WHISPER_GATE.x + 1; x < entry; x++) {
     for (let z = center.z - 1; z <= center.z + 1; z++) {
       requireNatural(x, z, floor + 4);
@@ -75,7 +78,7 @@ export function createAetherwildsWindArchive(world, bridge) {
       throw Error('Wind Archive requires the protected Whisper Bridge exit');
   }
   const arrival = world.arrival(), materials = new Map(), changed = [];
-  mountRoom(source, site, roof, (x, z, top) => {
+  mountAetherwildsRoom(source, site, roof, (x, z, top) => {
     if (protectedAetherwildsRoomColumn(world, arrival, { biome: source.biome, x, z, floor: site.y, top }))
       throw Error('Wind Archive conflicts with protected terrain');
   }, (x, y, z, material) => {
