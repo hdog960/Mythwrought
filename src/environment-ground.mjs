@@ -49,6 +49,7 @@ export const WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR='mythwrought-world-as
 export const WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR='mythwrought-world-ascension-v39';
 export const WORLD_ASCENSION_DEEP_STAIR_GENERATOR='mythwrought-world-ascension-v40';
 export const WORLD_ASCENSION_LOWEST_STAIR_GENERATOR='mythwrought-world-ascension-v41';
+export const WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR='mythwrought-world-ascension-v42';
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||
@@ -72,7 +73,8 @@ export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GE
   generator===WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR||
   generator===WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR||generator===WORLD_ASCENSION_WORLDSCAR_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR||generator===WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR||
-  generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
+  generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||
+  generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR;
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
   isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);

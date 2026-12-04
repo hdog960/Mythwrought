@@ -1,4 +1,4 @@
-import {isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR} from './environment-ground.mjs';
+import {isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -583,7 +583,8 @@ function start(nonblockStage=null,developmentHost=null){
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
     (world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
       world.base?.generationProfile?.generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||
-      world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
+      world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||
+      world.base?.generationProfile?.generator===WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR);
   let committedMobRoster=developmentHost?.canonicalRoster;
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
@@ -1384,7 +1385,8 @@ function start(nonblockStage=null,developmentHost=null){
   function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
     if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return new Float32Array();
-    const original=section>=0?meshChunk(world,cx,cz,section,readBlock):meshDepthSection(world,cx,cz,section,readBlock);
+    const original=section>=0?meshChunk(world,cx,cz,section,readBlock):
+      meshDepthSection(world,cx,cz,section,readBlock,world.base?.aetherwildsGatewayMaterial);
     const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
     const combined=combineVertices(pack3Mesh,manual14AtChunk(cx,cz,section).opaque);
     return section>0?combineVertices(combined,upperPack5Override??world.pack5Layer?.upperMesh?.(key)??new Float32Array()):combined;
@@ -2371,7 +2373,7 @@ function start(nonblockStage=null,developmentHost=null){
         ? sceneryHit.sceneId.split(':').at(-1).replaceAll('-',' ').toUpperCase()+
           ' · '+sceneryHit.distance.toFixed(1)+'m\nMINE = REMOVE SCENERY'
         : focused?.hit?
-        (BLOCK_NAMES[focused.block]||'block').toUpperCase()+' · '+focused.distance.toFixed(1)+'m'+
+        (BLOCK_NAMES[focused.block]||world.base?.aetherwildsGatewayMaterialName?.(focused.block)||'block').toUpperCase()+' · '+focused.distance.toFixed(1)+'m'+
         '\n'+(focused.canPlace?'GOLD = BUILD SPACE':'PLACE BLOCKED'):
         'LOOK AT A BLOCK';
       if(display!==lastTargetText){
