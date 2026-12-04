@@ -32,13 +32,16 @@ function nativeAnimal(id, displayName, template, home, flying) {
       return [...shape.positions.subarray(i, i + 3), r * shade, g * shade, b * shade, wing ? 4 : 0];
     });
   }));
-  return Object.freeze({ id, biome: original.biome, home: Object.freeze(home), species, mesh });
+  return Object.freeze({ id, biome: original.biome, hostile: original.hostile, warning: original.behavior,
+    home: Object.freeze(home), species, mesh });
 }
 
 const meadow = nativeAnimal('aw:meadow-glider', 'Meadow Glider', 'cloudfinch', [-1960.5, 34, -2026.5], true);
 const lantern = nativeAnimal('aw:bark-lantern', 'Bark Lantern', 'fox', [-2221.5, 42, -1837.5], false);
 const hopper = nativeAnimal('aw:prism-hopper', 'Prism Hopper', 'rabbit', [-1961.5, 33, -2477.5], false);
 const skitter = nativeAnimal('aw:spore-skitter', 'Spore Skitter', 'giant-spider', [-1964.5, 48, -1584.5], false);
+const wraithling = nativeAnimal('aw:mire-wraithling', 'Mire Wraithling', 'thornwraith', [-810.5, 39, -688.5], false);
+const hornback = nativeAnimal('aw:dune-hornback', 'Dune Hornback', 'ashfang', [-2286.5, 26, -2351.5], false);
 const cover = Object.freeze([
   { cell: [-2222, 42, -1836], material: 'aw:amber-frond' },
   { cell: [-2223, 42, -1836], material: 'aw:rootbell' },
@@ -46,14 +49,14 @@ const cover = Object.freeze([
 const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
 const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',
   'important', 'juvenile', 'randomState'];
-const sourceAnimals = seed => seed === 19 ? [meadow, lantern, hopper, skitter] : [meadow];
+const sourceAnimals = seed => seed === 19 ? [meadow, lantern, hopper, skitter, wraithling, hornback] : [meadow];
 const exact = (value, fields) => value && Object.keys(value).length === fields.length &&
   fields.every(field => Object.hasOwn(value, field));
 const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
 export function validAetherwildsWildlife(checkpoint, seed) {
   const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
-  const legacyCapacity = seed === 19 && (capacity === 2 || capacity === 3);
+  const legacyCapacity = seed === 19 && (capacity === 2 || capacity === 3 || capacity === 4);
   if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) ||
       !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== capacity || !Array.isArray(checkpoint.entities) ||
       checkpoint.entities.length < 1 || checkpoint.entities.length > capacity ||
@@ -106,10 +109,10 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   const renderer = createLiveMobRenderer(gl, new Map([...definitions.values()].map(animal => [animal.id, animal.mesh])));
   const actorIds = new Map(checkpoint?.entities.map(actor => [actor.species, actor.id]));
   actorIds.set(meadow.id, gliderId);
-  const behavior = new Map(animals.map(animal => [animal.id, { tick: 0, intent: 'forage' }]));
+  const behavior = new Map(animals.map(animal => [animal.id,
+    { tick: 0, intent: animal.hostile ? 'patrol' : 'forage', elapsed: 0, cooldown: 0, phase: null }]));
   const hold = { direction: [0, 0], mode: 'fly', vertical: 0 };
   const still = { direction: [0, 0], mode: 'walk' };
-  const attackState = { elapsed: 0, cooldown: 0, phase: null };
   let player;
   const target = { id: 'player', height: 1.72,
     get position() { return [player.x, player.feet, player.z]; },
@@ -117,35 +120,36 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     settleDamage: event => health?.settle(event),
   };
   const canStrike = (actor, position) => actor && query.residentAt(actor.position) && query.residentAt(position) &&
-    Math.hypot(...actor.position.map((value, axis) => value - position[axis])) <= actor.species.combat.reach &&
+    Math.hypot(...actor.position.map((value, axis) => value - position[axis])) <= Math.min(3, actor.species.combat.reach) &&
     query.lineOfSight([actor.position[0], actor.position[1] + actor.species.body.height * .72, actor.position[2]],
       [position[0], position[1] + target.height * .72, position[2]]);
-  function skitterMovement(actor, seconds, combat, distance, home, state) {
+  function hostileMovement(actor, seconds, combat, distance, animal, state) {
     const [x, y, z] = actor.position;
+    const { home } = animal;
     const returning = Math.hypot(x - home[0], z - home[2]) > 4.5;
     const [dx, dz] = returning ? unit(home[0] - x, home[2] - z) : distance <= 3 && target.alive ?
       unit(player.x - x, player.z - z) : [Math.cos(state.tick / 40), Math.sin(state.tick / 40)];
     const inReach = !returning && target.alive && canStrike(actor, target.position);
     const pathClear = inReach || query.grounded([x + dx * .35, y, z + dz * .35], actor.species.body);
-    const intent = nativeIntent(skitter.id, { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
+    const intent = nativeIntent(animal.id, { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
       distance, tick: state.tick, threat: target.alive, pathClear })?.kind ?? 'hold';
     state.intent = intent;
-    attackState.cooldown = Math.max(0, attackState.cooldown - seconds);
-    attackState.phase = null;
+    state.cooldown = Math.max(0, state.cooldown - seconds);
+    state.phase = null;
     if (intent === 'request-owner-attack' && inReach) {
-      if (attackState.cooldown > 0) return still;
-      attackState.elapsed += seconds;
-      attackState.phase = 'prepare-attack';
-      if (attackState.elapsed >= actor.species.combat.windup) {
-        attackState.elapsed = 0;
-        attackState.cooldown = actor.species.combat.cooldown;
-        attackState.phase = 'attack';
+      if (state.cooldown > 0) return still;
+      state.elapsed += seconds;
+      state.phase = 'prepare-attack';
+      if (state.elapsed >= actor.species.combat.windup) {
+        state.elapsed = 0;
+        state.cooldown = actor.species.combat.cooldown;
+        state.phase = 'attack';
         combat.onAttack(actor, target);
       }
       return still;
     }
-    attackState.elapsed = 0;
-    if (intent === 'sleep' || intent === 'hold' || (!returning && (intent === 'spore-warning' || !target.alive))) return still;
+    state.elapsed = 0;
+    if (intent === 'sleep' || intent === 'hold' || (!returning && (intent === animal.warning || !target.alive))) return still;
     return { direction: [dx, dz], mode: 'walk', pace: intent === 'request-owner-attack' ? .68 : .24 };
   }
   function advance(nextPlayer, seconds) {
@@ -168,7 +172,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     const isLantern = id === lantern.id, canHop = id === hopper.id, flying = id === meadow.id;
     const state = behavior.get(id), tick = state.tick++;
     const distance = Math.hypot(player.x - x, player.feet - y, player.z - z);
-    if (id === skitter.id) return skitterMovement(actor, seconds, combat, distance, home, state);
+    if (animal.hostile) return hostileMovement(actor, seconds, combat, distance, animal, state);
     const threat = distance < 8 && query.lineOfSight([x, y + (isLantern ? 1.15 : .45), z], [player.x, player.feet + 1.35, player.z]);
     const returnHome = Math.hypot(x - home[0], z - home[2]) > 4.5;
     const fleeing = threat && !returnHome;
@@ -203,27 +207,31 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   });
   function observed(animal) {
     const actor = engine.get(actorIds.get(animal.id));
-    return actor && { id: actor.id, species: animal.id, originalHome: animal.home, position: actor.position,
-      motion: actor.motionMode, intent: behavior.get(animal.id).intent, state: actor.state,
-      ...(animal === skitter ? { attack: attackState.phase } : {}),
+    if (!actor) return null;
+    const { intent, phase } = behavior.get(animal.id);
+    return { id: actor.id, species: animal.id, originalHome: animal.home, position: actor.position,
+      motion: actor.motionMode, intent, state: actor.state, ...(animal.hostile ? { attack: phase } : {}),
       clearance: query.volume(actor.position, animal.species.body),
       modelVertices: animal.mesh.length / 7 };
   }
   return Object.freeze({
     advance,
     authorizesDamage(event, pose) {
-      const actor = engine.get(actorIds.get(skitter.id));
-      return Boolean(actor && event?.type === 'damage' && event.target === target.id && event.source === actor.id &&
-        event.amount === skitter.species.combat.damage && (actor.state === 'active' || actor.state === 'idle') &&
+      const actor = engine.get(event?.source);
+      return Boolean(actor?.species.classification === 'hostile' && event.type === 'damage' && event.target === target.id &&
+        event.amount === actor.species.combat.damage && (actor.state === 'active' || actor.state === 'idle') &&
         canStrike(actor, [pose.x, pose.feet, pose.z]));
     },
     draw(camera) {
-      return renderer.render(engine.all().map(actor => ({ ...actor,
-        visual: (actor.species.id === skitter.id && attackState.phase) || behavior.get(actor.species.id).intent })), camera);
+      return renderer.render(engine.all().map(actor => {
+        const { phase, intent } = behavior.get(actor.species.id);
+        return { ...actor, visual: phase ?? intent };
+      }), camera);
     },
     snapshot() {
       return { meadowGlider: observed(meadow) ?? null, barkLantern: observed(lantern) ?? null,
-        prismHopper: observed(hopper) ?? null, sporeSkitter: observed(skitter) ?? null };
+        prismHopper: observed(hopper) ?? null, sporeSkitter: observed(skitter) ?? null,
+        mireWraithling: observed(wraithling) ?? null, duneHornback: observed(hornback) ?? null };
     },
     checkpoint: () => engine.checkpoint(),
     close() { combat.clearProjectiles(); engine.dispose(); renderer.dispose(); },

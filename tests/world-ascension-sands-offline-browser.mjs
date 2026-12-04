@@ -85,12 +85,13 @@ const aetherwildsWildlifeSave = process.argv.includes('--aetherwilds-wildlife-sa
 const aetherwildsPrismHopper = process.argv.includes('--aetherwilds-prism-hopper');
 const aetherwildsCanonicalHealth = process.argv.includes('--aetherwilds-canonical-health');
 const aetherwildsSporeSkitter = process.argv.includes('--aetherwilds-spore-skitter');
+const aetherwildsHostileRoster = process.argv.includes('--aetherwilds-hostile-roster');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
-  aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsPosition;
+  aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
@@ -323,6 +324,10 @@ if (aetherwildsPrismHopper) {
 }
 if (aetherwildsSporeSkitter) {
   const previous = JSON.parse(await readPortable('aetherwilds-prism-hopper-browser.json'));
+  crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsHostileRoster) {
+  const previous = JSON.parse(await readPortable('aetherwilds-spore-skitter-browser.json'));
   crossingFixture.canonical = previous.canonical;
 }
 if (crossingFixture) {
@@ -591,7 +596,63 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsSporeSkitter) {
+  if (aetherwildsHostileRoster) {
+    const roster = ['meadowGlider', 'barkLantern', 'prismHopper', 'sporeSkitter', 'mireWraithling', 'duneHornback'];
+    const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
+    const wildlife = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    const encounters = [
+      { actor: 'mireWraithling', species: 'aw:mire-wraithling', intent: 'shadow-stalk', damage: 7, modelVertices: 180,
+        home: [-810.5, 39, -688.5], viewer: [-814, 39, -689, { offsetX: 0, offsetZ: .9 }], yaw: Math.PI / 2, goal: -813.07 },
+      { actor: 'duneHornback', species: 'aw:dune-hornback', intent: 'charge-warning', damage: 8, modelVertices: 252,
+        home: [-2286.5, 26, -2351.5], viewer: [-2284, 26, -2352, { offsetX: .75, offsetZ: 0 }], yaw: -Math.PI / 2, goal: -2285.25 },
+    ];
+    await page.waitForFunction(() => window.__mythwroughtTest.mobStatus()?.healthAuthority === 'canonical');
+    const results = [];
+    for (const { actor, species, intent, damage, modelVertices, home, viewer, yaw, goal } of encounters) {
+      startPhase('observe ' + species + ' and approach through original supported terrain');
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), viewer);
+      await page.waitForFunction(({ actor, intent }) => JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife)
+        [actor]?.intent === intent, { actor, intent }, { timeout: 15000 });
+      const warning = (await wildlife())[actor], before = await readHarvest();
+      assert.equal(warning.species, species);
+      assert.deepEqual(warning.originalHome, home);
+      assert.equal(warning.modelVertices, modelVertices);
+      assert.equal(warning.clearance, 'clear');
+      const health = JSON.parse(before.state).health.health;
+      const approached = await walkAetherwilds(yaw, 'x', Math.sign(yaw), goal);
+      assert.equal(approached.error, 0);
+      await page.waitForFunction(health => window.__mythwroughtTest.mobStatus().health < health, health, { timeout: 20000 });
+      const settled = await readHarvest();
+      const receipt = settled.receipts.slice(before.revision).find(row => row.request.source === 'health:event');
+      assert.ok(receipt);
+      assert.equal(JSON.parse(receipt.request.evidence).source, warning.id);
+      assert.equal(JSON.parse(receipt.outcome).healthAfter, health - damage);
+      results.push({ warning, approached, receipt });
+    }
+    startPhase('retreat to solid ground, save six actors and cold reopen the same candidate offline');
+    await walkAetherwilds(Math.PI / 2, 'x', 1, -2282);
+    await saveWithMenu();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state), savedPosition = state.aetherwildsPosition;
+    assert.equal(savedPosition.wildlife.maxEntities, 6);
+    assert.deepEqual(savedPosition.wildlife.entities.map(actor => actor.id),
+      [...prior.entities.map(actor => actor.id), ...results.map(result => result.warning.id)]);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds(), retained = await wildlife();
+    assert.equal(restored.pose.x, savedPosition.pose.x);
+    assert.equal(restored.pose.z, savedPosition.pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(roster.map(actor => retained[actor].id), savedPosition.wildlife.entities.map(actor => actor.id));
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.mobStatus().health), state.health.health);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      results, restored, retained, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsSporeSkitter) {
     const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
     const home = [-1964.5, 48, -1584.5];
     const wildlife = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
