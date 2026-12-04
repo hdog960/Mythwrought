@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6842c6f8eac67a033f63af8448d304ee245d406f",
+  "head": "8f207fa27e6a04710591887bfcb1de39c30920d9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The closed Chromium game recovers the v39 Civilization road and reopens with native movement",
+  "phase": "Village placement revalidates mutual plot and approach reservations",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The pinned v39 village placement is exported from the original native survey and authenticated by its prior placement hash. The loopback game refuses modified and stale road stages, repairs an interrupted road base write, waits for strict IndexedDB receipt 2, moves with the stock forward control and reopens the same cobble. The ordinary same-seed slot kept its sentinel.",
+  "done": "The native cohort owner checks each exact pose against the other buildings' footprints and approaches whenever it revalidates. Native v2 and v39 each reject a pair of independently valid overlapping plots and a repeated canonical building before creating a witness or changing an owner. Both valid cohorts still commit the exact previously authenticated bytes.",
   "blocker": "Catalog entries remain provisional. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Harden shared placement preflight, advance qualified natural settlements and the remaining UNI and World Ascension requirements.",
-  "next": "Update the cohort owner to enforce mutual plot and approach reservations when it revalidates the exact candidate before save. Continue to regional villages and town services using authenticated Builder versions.",
+  "remaining": "Develop and qualify additional naturally generated regional settlement cohorts, the remaining UNI and World Ascension work, and the combined Alpha gates.",
+  "next": "Add a second authenticated service to the temperate town with its own approach links. Keep both house routes, the existing paved road and the Theater service exact through replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Re-exported the v39 road and compared its native evidence byte-for-byte with the previously verified report.",
-    "Chromium passed tests/civ-closed-game-browser.mjs --v39-village=PATH against candidate 20261204-world-ascension-middle-stair-rc2."
+    "audit-village-cohort.mjs BUILDER_CHECKOUT --cohort-preflight passed on v2 and with --current-profile on v39.",
+    "The v77 manifest still verifies all 520 source assets."
   ],
   "files": [
-    "tools/civilization/audit-village-cohort.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-browser.json"
+    "src/civilization/cohort-placement.mjs",
+    "src/civilization/village-plot.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-mutual-cohort-reservations.json"
   ],
   "recovery": [
-    "Generate PATH with audit-village-cohort.mjs BUILDER_CHECKOUT --road --current-profile --stage=PATH. Placement hash is pinned by civ-v39-village-startup-native.json. The actual game is exercised through the closed development-only route."
+    "Builder source remains adcdef7351e4c18a0129c50624cad4f7889e828b. The v2 and v39 witness SHA-256 values match their respective previous reports."
   ]
 }
