@@ -9,7 +9,8 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
   WORLD_ASCENSION_OASIS_GENERATOR, WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,
-  WORLD_ASCENSION_LOST_TEMPLE_GENERATOR, WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LOST_TEMPLE_GENERATOR, WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,
+  WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -25,19 +26,22 @@ const desertDiscoveries = process.argv.includes('--desert-discoveries');
 const frostfire = process.argv.includes('--frostfire-shrine');
 const lostTemple = process.argv.includes('--lost-temple');
 const hollowSun = process.argv.includes('--hollow-sun');
-const mineFromWalk = lostTemple || hollowSun;
-const basinSeed = frostfire ? 19777 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun ? 42 : -743, historicSeed = 2026;
+const twinMaw = process.argv.includes('--twin-maw');
+const mineFromWalk = lostTemple || hollowSun || twinMaw;
+const basinSeed = frostfire ? 19777 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw ? 42 : -743, historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
-assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun].filter(Boolean).length <= 1);
+assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw].filter(Boolean).length <= 1);
 const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235], material: 275,
   walkFrom: [573, 8, 1237], approach: [576, 8, 1237], generator: WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR } :
   lostTemple ? { name: 'Lost Temple', cell: [1730, 6, 1185], material: 261,
   walkFrom: [1734, 9, 1175], approach: [1734, 5, 1185], generator: WORLD_ASCENSION_LOST_TEMPLE_GENERATOR } :
   hollowSun ? { name: 'Hollow Sun', cell: [428, 8, -154], material: 262,
   walkFrom: [424, 7, -150], approach: [429, 7, -150], generator: WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR } :
+  twinMaw ? { name: 'Twin-Maw Sentinel', cell: [708, 10, 163], material: 261,
+  walkFrom: [704, 9, 165], approach: [709, 9, 165], generator: WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR } :
   desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 60], material: 262,
   walkFrom: [687, 9, 59], approach: [687, 9, 62], generator: WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR } :
   lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material: 262,
@@ -52,9 +56,11 @@ const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235], 
   approach: [-190, 7, -586], generator: WORLD_ASCENSION_WILDS_GENERATOR } : null;
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
+const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
 const activeGenerator = landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
 const historical = frostfire ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, historicEdit]] :
+  twinMaw ? [[historicSeed, WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR, historicEdit]] :
   hollowSun ? [[historicSeed, WORLD_ASCENSION_LOST_TEMPLE_GENERATOR, historicEdit]] :
   lostTemple ? [[historicSeed, WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR, historicEdit]] :
   desertDiscoveries ? [[historicSeed, WORLD_ASCENSION_OASIS_GENERATOR, historicEdit]] :
@@ -182,6 +188,22 @@ try {
     if (!lostTemple) return;
     for (const [x, y, z, material] of templeSection) assert.equal(await readCell([x, y, z]), material);
   };
+  async function walkApproach({ walkFrom, approach }) {
+    await page.evaluate(({ walkFrom, approach: [x, y, z] }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...walkFrom);
+      game.aimAtStagedPoint(x + .5 + Math.sign(x - walkFrom[0]), y + 1.55, z + .5 + Math.sign(z - walkFrom[2]));
+    }, { walkFrom, approach });
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(({ approach: [x, y, z], mineFromWalk }) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z &&
+          (!mineFromWalk || Math.abs(pose.feet - y) < .1);
+      }, { approach, mineFromWalk });
+    } finally { await page.keyboard.up('w'); }
+  }
 
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + '?production-ui=1', { waitUntil: 'domcontentloaded' });
@@ -211,26 +233,12 @@ try {
     await reload(basinSeed, activeGenerator);
     await verifyTempleSection();
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] :
+    const preservedGround = frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
-    const preservedMaterial = desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : 0;
+    const preservedMaterial = desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
-    if (landmark.walkFrom) {
-      await page.evaluate(({ walkFrom, approach: [x, y, z] }) => {
-        const game = window.__mythwroughtTest;
-        game.teleportCave(...walkFrom);
-        game.aimAtStagedPoint(x + .5 + Math.sign(x - walkFrom[0]), y + 1.55, z + .5 + Math.sign(z - walkFrom[2]));
-      }, landmark);
-      await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-      await page.keyboard.down('w');
-      try {
-        await page.waitForFunction(({ approach: [x, y, z], mineFromWalk }) => {
-          const pose = window.__mythwroughtTest.m5ObservedPose();
-          return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z &&
-            (!mineFromWalk || Math.abs(pose.feet - y) < .1);
-        }, { approach: landmark.approach, mineFromWalk });
-      } finally { await page.keyboard.up('w'); }
-    }
+    if (twinMaw) await walkApproach(firstMaw);
+    if (landmark.walkFrom) await walkApproach(landmark);
     await aim(landmark.cell, 'targetBlock', landmark.cell, mineFromWalk ? null : landmark.approach);
     if (frostbound || frostAtlas) await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.upperGpuOwners) > 0);
     const water = lostOasis ? await (await page.waitForFunction(() =>
@@ -295,6 +303,7 @@ try {
         lostOasis ? { oasisSourcePreserved: [...preservedGround, preservedMaterial], renderedWaterSections: water } :
         lostTemple ? { naturalFloorChamberAndRoof: templeSection } :
         hollowSun ? { ringCrownPreserved: [...preservedGround, preservedMaterial] } :
+        twinMaw ? { firstMaw: { from: firstMaw.walkFrom, to: firstMaw.approach }, firstCrestPreserved: [...preservedGround, preservedMaterial] } :
         frostAtlas ? { snowdriftPreserved: [...preservedGround, preservedMaterial] } : { dryBasinBaselinePreserved: true }),
       ...(landmark.walkFrom ? { nativeWalk: { from: landmark.walkFrom, to: landmark.approach } } : {}),
       historicalSaves: historical.map(([seed, generator, edit]) => ({

@@ -20,13 +20,14 @@ export const WORLD_ASCENSION_OASIS_GENERATOR='mythwrought-world-ascension-v9';
 export const WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR='mythwrought-world-ascension-v10';
 export const WORLD_ASCENSION_LOST_TEMPLE_GENERATOR='mythwrought-world-ascension-v11';
 export const WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR='mythwrought-world-ascension-v12';
+export const WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR='mythwrought-world-ascension-v13';
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||
   generator===WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR||
   generator===WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR||generator===WORLD_ASCENSION_OASIS_GENERATOR||
   generator===WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR||generator===WORLD_ASCENSION_LOST_TEMPLE_GENERATOR||
-  generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR;
+  generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR||generator===WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR;
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
   isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);

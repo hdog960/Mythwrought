@@ -7,6 +7,9 @@ import { surveyLostTemple } from './lost-temple.mjs';
 import { surveyThreeMoonObservatory } from './three-moon-observatory.mjs';
 import { surveyHollowSun } from './hollow-sun.mjs';
 import { surveyDesertCelestialForm } from './desert-celestial-forms.mjs';
+import { surveyTwinMawSentinel } from './twin-maw-sentinel.mjs';
+import { surveyDesertWorldwyrm } from './desert-worldwyrm.mjs';
+import { surveyDesertFallenGiant } from './fallen-stone-giant.mjs';
 
 const dryCaps = new Set([rock.pale, rock.red, rock.hardpan, rock.salt, rock.sandstone, rock.banded]);
 const ribs = [[-2, 0], [-1, 0], [-1, 1], [0, 0], [0, -1], [1, 0], [1, 1], [2, 0]];
@@ -53,6 +56,13 @@ const tileSize = 128, margin = 20, width = tileSize - 2 * margin;
 const maxProbes = 512, cacheTiles = 32;
 const smallRadius = Math.max(...[...ribs, ...fragments].map(([run, cross]) => Math.max(Math.abs(run), Math.abs(cross))));
 const mediumRadius = 9;
+const colossalRadius = 19;
+// Small rolls 2 and 3 belong to the basin and sandstone arch owners.
+const smallSlots = [
+  { survey: surveyDesertDiscovery, family: 'exposed-fossil' },
+  { survey: surveyDesertDiscovery, family: 'buried-fragment' },
+];
+const colossalSlots = [{ survey: surveyDesertWorldwyrm }, { survey: surveyDesertFallenGiant }];
 
 function tileHash(seed, tx, tz) {
   let hash = Math.imul(seed, 0x9e3779b1) ^ Math.imul(tx, 0x7feb352d) ^ Math.imul(tz, 0x846ca68b);
@@ -61,7 +71,7 @@ function tileHash(seed, tx, tz) {
 }
 
 export function createAscensionDesertDiscoveries(world, readNatural, reservedAt, {
-  includeLostTemple = false, includeCelestial = false,
+  includeLostTemple = false, includeCelestial = false, includeMonuments = false,
 } = {}) {
   const source = { seed: world.seed, get: readNatural, edits: new Map(), environmentCaves: world.environmentCaves,
     _columnPlan: world._columnPlan.bind(world), _oasisNear: world._oasisNear.bind(world) };
@@ -71,19 +81,21 @@ export function createAscensionDesertDiscoveries(world, readNatural, reservedAt,
     { survey: surveyDesertCelestialForm, family: 'singing-spires' },
     { survey: surveyDesertCelestialForm, family: 'serpent-altars' },
   ] : [];
+  if (includeMonuments) mediumSlots[4] = { survey: surveyTwinMawSentinel };
   if (includeLostTemple) mediumSlots[5] = { survey: surveyLostTemple };
-  const edge = margin - (mediumSlots.length ? mediumRadius : smallRadius);
-  const maxY = includeCelestial ? 19 : 17;
+  const edge = margin - (includeMonuments ? colossalRadius : mediumSlots.length ? mediumRadius : smallRadius);
+  const maxY = includeMonuments ? 20 : includeCelestial ? 19 : 17;
   let lastTileX, lastTileZ, lastResult;
 
   function surveyTile(tx, tz) {
-    const hash = tileHash(source.seed, tx, tz), ticket = hash % 100, variant = (hash >>> 16) & 3;
+    const hash = tileHash(source.seed, tx, tz), ticket = hash % 100;
     const medium = ticket >= 2 && ticket < 12 ? mediumSlots[(hash >>> 20) % 6] : undefined;
-    // The original terrain catalog reserves small rolls 2 and 3 for the basin and arch.
-    if (!medium && (ticket < 12 || ticket >= 37 || variant > 1)) return null;
-    const family = medium ? medium.family : variant === 0 ? 'exposed-fossil' : 'buried-fragment';
-    const survey = medium?.survey ?? surveyDesertDiscovery;
-    const radius = medium ? mediumRadius : smallRadius;
+    const colossal = includeMonuments && ticket < 2 ? colossalSlots[(hash >>> 19) & 1] : undefined;
+    const small = ticket >= 12 && ticket < 37 ? smallSlots[(hash >>> 16) & 3] : undefined;
+    const entry = colossal ?? medium ?? small;
+    if (!entry) return null;
+    const { survey, family } = entry;
+    const radius = colossal ? colossalRadius : medium ? mediumRadius : smallRadius;
     for (let index = 0; index < maxProbes; index++) {
       const cell = ((hash >>> 8) + index * 193) % (width * width);
       const x = tx * tileSize + margin + cell % width;
@@ -93,11 +105,12 @@ export function createAscensionDesertDiscoveries(world, readNatural, reservedAt,
       const axis = (hash + index) % 2 === 0 ? 'x' : 'z';
       const plan = survey(source, { x, z, axis, family, reservedAt });
       if (!plan) continue;
-      const route = plan.route ?? plan.approach;
+      const routes = plan.routes ?? [plan.route ?? plan.approach];
       const bearing = plan.axis ?? 'z';
       const cells = new Map(plan.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
       const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? readNatural(x, y, z) };
-      if (walkDesertDiscoveryApproach(view, route, bearing) && walkDesertDiscoveryApproach(view, route.toReversed(), bearing))
+      if (routes.every(route => walkDesertDiscoveryApproach(view, route, bearing) &&
+        walkDesertDiscoveryApproach(view, route.toReversed(), bearing)))
         return { cells, x, z, radius, low: Math.min(...plan.cells.map(cell => cell[1])), high: Math.max(...plan.cells.map(cell => cell[1])) };
     }
     return null;
