@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d876206a49bd13370f095808d13ef8d0a55922c5",
+  "head": "3f5c54520a5017d0df37f003b6628d7c9b9eeecf",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The v39 temperate town reopens four buildings through four strict receipts",
+  "phase": "Willowspan reopens as a fifth town building and exposes the exact witness budget limit",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "A second native service stage records the exact Shrine save while retaining the 2 MiB cap. The closed Chromium game waits for the Shrine's own GI2 receipt 4. It cold reopens both services, walks through all four original doors, preserves receipts 1–3 byte-for-byte and leaves the public same-seed slot intact.",
-  "blocker": "The four town buildings remain provisional toward the 12–16 building target. Physical iPhone qualification and separate creator production approval remain open.",
-  "remaining": "Qualify additional town buildings and natural settlements in other biomes, continue UNI and World Ascension integration, and close the combined Alpha gates.",
-  "next": "Fit an authenticated residential district addition and measure the next exact owner witness against the 2 MiB budget. Preserve all existing stage formats and receipt identities.",
+  "done": "The authenticated Willowspan Garden Court House fits the v39 town with 734 foundation cells. Its reopened native save retains every prior construction row, verifies 478 walk positions and eight paired doors, and walks the 59-position district route both ways. The existing 2 MiB cap refuses the full next witness, so no durable admission occurred.",
+  "blocker": "The full legacy witness exceeds 2 MiB on the fifth building. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Fit the fifth-building witness inside the existing budget, verify its strict transaction, and continue natural settlement populations and the combined Alpha gates.",
+  "next": "Implement a bounded lossless witness representation for larger placements. Preserve exact native owner bytes, the 2 MiB stored limit, and byte-identical old stage formats and receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Current-profile native stage export matches the earlier native evidence byte-for-byte. Exact placement, Theater and Shrine hashes recorded.",
-    "Chromium passed tests/civ-closed-game-browser.mjs --temperate-town=PATH and replayed all four scoped strict receipts after cold reopening."
+    "audit-temperate-town-residence.mjs BUILDER_CHECKOUT PATH --small verified native replay and reproduced the actual encoder refusal.",
+    "The same audit without --small sampled three pinned medium houses and preserved the authenticated four-building baseline."
   ],
   "files": [
-    "tools/civilization/audit-temperate-town.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-service-stages.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-temple-browser.json"
+    "tools/civilization/audit-temperate-town-residence.mjs",
+    "tools/civilization/village-plot-replay.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-residence-native.json"
   ],
   "recovery": [
-    "Reproduce PATH via audit-temperate-town.mjs BUILDER_CHECKOUT --current-profile --temple --stage=PATH. Shrine stage 1833098 bytes, SHA-256 975b032a3a97cd36acc52a6689569b49bd2ab669b591574c433c765bd7de9d25. The game path is development-only."
+    "Use the pinned v39 two-service bundle from audit-temperate-town.mjs BUILDER_CHECKOUT --current-profile --temple --stage=PATH. Willowspan source r1:house:temperate:small:017, SHA-256 924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708."
   ]
 }
