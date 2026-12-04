@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsRegionalFinalLoops = process.argv.includes('--aetherwilds-regional-final-loops');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -114,7 +115,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
-  aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsRegionalFinalLoops || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -411,6 +412,10 @@ if (aetherwildsRegionalWorkshops) {
   const councils = JSON.parse(await readPortable('aetherwilds-regional-councils-browser.json'));
   crossingFixture.canonical = councils.canonical;
 }
+if (aetherwildsRegionalFinalLoops) {
+  const workshops = JSON.parse(await readPortable('aetherwilds-regional-workshops-browser.json'));
+  crossingFixture.canonical = workshops.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -695,8 +700,76 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsRegionalWorkshops) {
-    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+  const regionalFeedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+  const openRegionalGate = async (name, portal) => {
+    await page.evaluate(([[sx, sy, sz], [x, y, z]]) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(sx, sy + 1, sz);
+      game.aimAtStagedPoint(x + .5, y + 2.5, z + .5);
+    }, portal);
+    await page.getByRole('button', { name: 'Open ' + name, exact: true }).tap();
+    await regionalFeedback(name + ' opened');
+    return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
+  };
+
+  if (aetherwildsRegionalFinalLoops) {
+    const rooms = [
+      [1, ['Root observatory', [[-1734, -59, -614], [-1734, -59, -615]]],
+        ['Heartwood vault', [[-1866, -57, -692], [-1866, -57, -691]]], ['Canopy retreat', [[-1866, -57, -660], [-1866, -57, -659]]],
+        ['Canopy retreat', [[-1878, -57, -658], [-1878, -57, -659]]]],
+      [2, ['Cap observatory', [[-1831, -51, -3330], [-1830, -51, -3330]]],
+        ['Mycelium vault', [[-1783, -44, -3384], [-1782, -44, -3384]]], ['Gill retreat', [[-1723, -42, -3386], [-1722, -42, -3386]]],
+        ['Gill retreat', [[-1690, -40, -3385], [-1691, -40, -3385]]]],
+      [4, ['Aurora observatory', [[-1180, -53, -1965], [-1181, -53, -1965]]],
+        ['Lumen vault', [[-1265, -55, -2103], [-1264, -55, -2103]]], ['Prism retreat', [[-1232, -58, -2106], [-1231, -58, -2106]]],
+        ['Prism retreat', [[-1230, -58, -2091], [-1231, -58, -2091]]]],
+      [5, ['Titan observatory', [[-417, -66, -2584], [-418, -66, -2584]]],
+        ['Sun vault', [[-491, -66, -2596], [-491, -66, -2597]]], ['Dune retreat', [[-491, -66, -2630], [-491, -66, -2631]]],
+        ['Dune retreat', [[-505, -66, -2632], [-505, -66, -2631]]]],
+      [3, ['Eclipse observatory', [[1304, -66, 463], [1305, -66, 463]]],
+        ['Veil vault', [[1297, -66, 498], [1296, -66, 498]]], ['Shadow retreat', [[1267, -66, 498], [1266, -66, 498]]],
+        ['Shadow retreat', [[1265, -66, 484], [1266, -66, 484]]]],
+    ];
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const prior = JSON.parse(crossingFixture.canonical.state), permissions = [];
+    for (const [biome, [observatory, observatoryDoor], [vault, vaultDoor], [retreat, retreatDoor], [, returnDoor]] of rooms) {
+      startPhase('close the ' + observatory + ' loop and open ' + vault + ' and ' + retreat);
+      const archiveLoop = await openRegionalGate(observatory + ' return', observatoryDoor);
+      assert.deepEqual(archiveLoop, { biome, ...prior.regionalBranches[biome], observatoryReturn: 'return-verified' });
+      const vaultReceipt = await openRegionalGate(vault, vaultDoor);
+      assert.deepEqual(vaultReceipt, { biome, ...prior.regionalCouncils[biome], vault: 'vault-admission' });
+      const retreatReceipt = await openRegionalGate(retreat, retreatDoor);
+      assert.deepEqual(retreatReceipt, { ...vaultReceipt, retreat: 'retreat-admission' });
+      const councilLoop = await openRegionalGate(retreat + ' return', returnDoor);
+      assert.deepEqual(councilLoop, { ...retreatReceipt, retreatReturn: 'return-verified' });
+      permissions.push({ archiveLoop, councilLoop });
+    }
+    startPhase('walk all four legs of the Shadow retreat return to the Eclipse council');
+    await walkAetherwilds(Math.PI / 2, 'x', 1, 1267.42);
+    await walkAetherwilds(Math.PI, 'z', -1, 483.57);
+    await walkAetherwilds(Math.PI / 2, 'x', 1, 1300.42);
+    const arrival = await walkAetherwilds(0, 'z', 1, 490.62);
+    assert.ok(arrival.pose.onGround && arrival.error === 0 && Math.abs(arrival.pose.feet + 65) < .06);
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Eclipse council');
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), pose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 21);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    startPhase('cold reopen Eclipse council with all original regional loops authorized');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds();
+    assert.deepEqual([restored.pose.x, restored.pose.feet, restored.pose.z], [pose.x, pose.feet, pose.z]);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      permissions, arrival, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsRegionalWorkshops) {
     const fixtures = [
       [1, 'Sap workshop', [[-1741, -59, -643], [-1741, -59, -642]],
         'Root observatory', [[-1741, -59, -619], [-1741, -59, -618]]],
@@ -709,26 +782,16 @@ try {
       [5, 'Bone workshop', [[-447, -66, -2576], [-446, -66, -2576]],
         'Titan observatory', [[-421, -66, -2576], [-420, -66, -2576]]],
     ];
-    const activate = async (name, portal) => {
-      await page.evaluate(([[sx, sy, sz], [x, y, z]]) => {
-        const game = window.__mythwroughtTest;
-        game.teleportCave(sx, sy + 1, sz);
-        game.aimAtStagedPoint(x + .5, y + 2.5, z + .5);
-      }, portal);
-      await page.getByRole('button', { name: 'Open ' + name, exact: true }).tap();
-      await feedback(name + ' opened');
-      return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
-    };
-    await feedback('Restored your Aetherwilds position');
+    await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     const permissions = [];
     for (const [biome, workshop, workshopDoor, observatory, observatoryDoor] of fixtures) {
       startPhase('open the original ' + workshop + ' and ' + observatory);
-      const work = await activate(workshop, workshopDoor);
+      const work = await openRegionalGate(workshop, workshopDoor);
       assert.equal(work.biome, biome);
       assert.equal(work.workshop, 'workshop-admission');
       assert.equal(work.returnGate, 'return-verified');
-      const sky = await activate(observatory, observatoryDoor);
+      const sky = await openRegionalGate(observatory, observatoryDoor);
       assert.deepEqual(sky, { ...work, observatory: 'observatory-admission' });
       permissions.push(sky);
     }
@@ -737,7 +800,7 @@ try {
     assert.ok(arrival.pose.onGround && arrival.error === 0);
     await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Titan observatory');
     await saveWithMenu();
-    await feedback('Aetherwilds position saved');
+    await regionalFeedback('Aetherwilds position saved');
     const canonical = await readHarvest(), state = JSON.parse(canonical.state), pose = state.aetherwildsPosition.pose;
     assert.equal(canonical.revision, crossingFixture.canonical.revision + 11);
     assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
@@ -746,7 +809,7 @@ try {
     startPhase('cold reopen Titan observatory with all ten original rooms authorized');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await aetherwildsSceneReady();
-    await feedback('Restored your Aetherwilds position');
+    await regionalFeedback('Restored your Aetherwilds position');
     const restored = await inspectAetherwilds();
     assert.equal(restored.pose.x, pose.x);
     assert.equal(restored.pose.z, pose.z);

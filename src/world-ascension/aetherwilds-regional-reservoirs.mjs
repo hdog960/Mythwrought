@@ -1,7 +1,8 @@
 import { dungeonGraph14, dungeonRoom14, optionalTransition14 } from '../aetherwilds/dungeon-fourteen.mjs';
+import { dungeonGraph15, dungeonRoom15, optionalTransition15 } from '../aetherwilds/dungeon-fifteen.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
-import { createAetherwildsDungeonReturn } from './aetherwilds-dungeon-return.mjs';
+import { mountAetherwildsDungeonReturn } from './aetherwilds-dungeon-return.mjs';
 import { mountAetherwildsBranchRoom } from './aetherwilds-dungeon-room.mjs';
 
 const sites = [
@@ -44,18 +45,79 @@ const returnSites = {
     turns: [[-491, -2572, -66], [-490, -2572, -67], [-490, -2573, -68], [-489, -2573, -69],
       [-489, -2571, -71], [-489, -2514, -71], [-489, -2513, -70], [-485, -2513, -66]] },
 };
-export const REGIONAL_COUNCIL_STAGES = Object.freeze(['reservoir', 'council', 'returnGate']);
-export const REGIONAL_RESERVOIR_EDGES = Object.freeze(Object.fromEntries(sites.map(({ biome }) =>
-  [biome, Object.freeze(Object.fromEntries(dungeonGraph14(biome).edges.slice(6).map((edge, index) =>
-    [REGIONAL_COUNCIL_STAGES[index], edge])))])));
+const optionalRooms = {
+  1: {
+    vault: { center: [-1866, -57, -675], rotation: 0, portal: [-1866, -57, -691, 1, 'aw:root-porcelain'],
+      turns: [] },
+    retreat: { center: [-1866, -57, -642], rotation: 0, portal: [-1866, -57, -660, 0],
+      turns: [] },
+  },
+  2: {
+    vault: { center: [-1739, -42, -3386], rotation: 3, portal: [-1782, -44, -3384, 1, 'aw:spore-marble'],
+      turns: [[-1781, -3384, -44], [-1765, -3384, -44], [-1764, -3384, -43], [-1764, -3385, -43],
+        [-1764, -3386, -42], [-1762, -3386, -40], [-1758, -3386, -40], [-1756, -3386, -42]] },
+    retreat: { center: [-1673, -40, -3388], rotation: 3, portal: [-1723, -42, -3386, 0],
+      turns: [[-1722, -3386, -42], [-1701, -3386, -42], [-1701, -3391, -42], [-1700, -3391, -41],
+        [-1700, -3392, -40], [-1698, -3392, -38], [-1692, -3392, -38], [-1692, -3390, -38],
+        [-1692, -3388, -40]] },
+  },
+  3: {
+    vault: { center: [1281, -66, 498], rotation: 1, portal: [1296, -66, 498, 1, 'aw:mire-marble'],
+      turns: [] },
+    retreat: { center: [1250, -66, 498], rotation: 1, portal: [1267, -66, 498, 0],
+      turns: [] },
+  },
+  4: {
+    vault: { center: [-1247, -58, -2106], rotation: 3, portal: [-1264, -55, -2103, 1, 'aw:aurora-brick'],
+      turns: [[-1263, -2103, -55], [-1263, -2106, -58]] },
+    retreat: { center: [-1214, -58, -2106], rotation: 3, portal: [-1232, -58, -2106, 0],
+      turns: [] },
+  },
+  5: {
+    vault: { center: [-491, -66, -2614], rotation: 2, portal: [-491, -66, -2597, 1, 'aw:bone-brick'],
+      turns: [] },
+    retreat: { center: [-491, -66, -2649], rotation: 2, portal: [-491, -66, -2630, 0],
+      turns: [] },
+  },
+};
+const retreatReturns = {
+  1: { source: { portal: [-1878, -57, -659], stance: [-1878, -57, -658], wall: 'aw:elder-porcelain' },
+    destination: { portal: [-1876, -57, -695], stance: [-1875, -57, -695], wall: 'aw:root-porcelain' },
+    turns: [[-1878, -660, -57], [-1878, -662, -57], [-1879, -662, -57], [-1879, -695, -57],
+      [-1877, -695, -57]] },
+  2: { source: { portal: [-1691, -40, -3385], stance: [-1690, -40, -3385], wall: 'aw:cap-porcelain' },
+    destination: { portal: [-1782, -44, -3382], stance: [-1783, -44, -3382], wall: 'aw:spore-marble' },
+    turns: [[-1692, -3385, -40], [-1692, -3384, -39], [-1692, -3383, -39], [-1692, -3382, -38],
+      [-1694, -3382, -36], [-1698, -3382, -36], [-1703, -3382, -41], [-1717, -3382, -41], [-1723, -3382, -47], [-1750, -3382, -47], [-1758, -3382, -55], [-1770, -3382, -55], [-1781, -3382, -44]] },
+  3: { source: { portal: [1266, -66, 484], stance: [1265, -66, 484], wall: 'aw:mist-porcelain' },
+    destination: { portal: [1300, -66, 489], stance: [1300, -66, 490], wall: 'aw:mire-marble' },
+    turns: [[1267, 484, -66], [1267, 483, -66], [1300, 483, -66], [1300, 488, -66]] },
+  4: { source: { portal: [-1231, -58, -2091], stance: [-1230, -58, -2091], wall: 'aw:opal-porcelain' },
+    destination: { portal: [-1264, -55, -2096], stance: [-1265, -55, -2096], wall: 'aw:aurora-brick' },
+    turns: [[-1232, -2091, -58], [-1232, -2092, -59], [-1233, -2092, -60], [-1233, -2091, -61],
+      [-1235, -2091, -63], [-1260, -2091, -63], [-1261, -2091, -62], [-1261, -2092, -61], [-1262, -2092, -60], [-1262, -2093, -59], [-1263, -2093, -58], [-1263, -2096, -55]] },
+  5: { source: { portal: [-505, -66, -2631], stance: [-505, -66, -2632], wall: 'aw:titan-porcelain' },
+    destination: { portal: [-507, -66, -2593], stance: [-507, -66, -2592], wall: 'aw:bone-brick' },
+    turns: [[-505, -2630, -66], [-507, -2630, -68], [-507, -2627, -71], [-507, -2599, -71],
+      [-507, -2594, -66]] },
+};
+export const REGIONAL_COUNCIL_STAGES = Object.freeze(['reservoir', 'council', 'returnGate', 'vault', 'retreat', 'retreatReturn']);
+export const REGIONAL_COUNCIL_PREVIOUS = Object.freeze({ council: 'reservoir', returnGate: 'council',
+  vault: 'council', retreat: 'vault', retreatReturn: 'retreat' });
+export const REGIONAL_RESERVOIR_EDGES = Object.freeze(Object.fromEntries(sites.map(({ biome }) => {
+  const edges = [...dungeonGraph14(biome).edges.slice(6), ...dungeonGraph15(biome).edges.slice(12)];
+  return [biome, Object.freeze(Object.fromEntries(edges.map((edge, index) => [REGIONAL_COUNCIL_STAGES[index], edge])))];
+})));
 
-const air = 'aw:air', opening = [1, 2, 3];
+const opening = [1, 2, 3];
 const directions = [[0, 1], [-1, 0], [0, -1], [1, 0]];
 
 export function createAetherwildsRegionalReservoirs(world, prior) {
   const mounted = new Map(), prepared = new Map(), layers = [];
   const rooms = sites.map(spec => ({ ...spec, room: dungeonRoom14(spec.biome, 0),
-    council: { ...councilSites[spec.biome], biome: spec.biome, rotation: spec.rotation, room: dungeonRoom14(spec.biome, 1) } }));
+    council: { ...councilSites[spec.biome], biome: spec.biome, rotation: spec.rotation, room: dungeonRoom14(spec.biome, 1) },
+    vault: { ...optionalRooms[spec.biome].vault, biome: spec.biome, room: dungeonRoom15(spec.biome, 2) },
+    retreat: { ...optionalRooms[spec.biome].retreat, biome: spec.biome, room: dungeonRoom15(spec.biome, 3) } }));
   const ownerKey = (biome, stage) => biome + ':' + stage;
   function cell(x, y, z) {
     for (const room of layers) {
@@ -64,26 +126,20 @@ export function createAetherwildsRegionalReservoirs(world, prior) {
     }
   }
   const occupied = (x, y, z) => cell(x, y, z) ?? prior(x, y, z);
-  function mountReturn({ biome, council }) {
-    const { source, destination, turns } = returnSites[biome];
-    const exactPortal = ({ portal: [x, y, z], stance: [sx, sy, sz], wall, inner }) =>
-      opening.every(dy => occupied(x, y + dy, z) === wall && occupied(sx, sy + dy, sz) === air &&
-        (!inner || occupied(inner[0], inner[1] + dy, inner[2]) === inner[3]));
-    if (!exactPortal(source) || !exactPortal(destination))
-      throw Error(council.room.name + ' requires the original council and trial return walls');
-    const portal = { x: source.portal[0], z: source.portal[2] };
-    const exit = { x: destination.portal[0], z: destination.portal[2],
-      ...(destination.inner ? { inner: { x: destination.inner[0], z: destination.inner[2] } } : {}) };
-    return createAetherwildsDungeonReturn(world, { room: council.room, name: council.room.name + ' return passage',
-      portal, exit, turns, occupied });
-  }
   function prepare(biome, revision, stage = 'reservoir') {
     const site = rooms.find(site => site.biome === biome), edge = REGIONAL_RESERVOIR_EDGES[biome]?.[stage];
-    const preceding = REGIONAL_COUNCIL_STAGES[REGIONAL_COUNCIL_STAGES.indexOf(stage) - 1];
-    if (!site || !optionalTransition14(biome, { ...edge, dimension: DIMENSION, resident: true,
+    const preceding = REGIONAL_COUNCIL_PREVIOUS[stage];
+    const advance = stage === 'vault' || stage === 'retreat' || stage === 'retreatReturn' ?
+      optionalTransition15 : optionalTransition14;
+    if (!site || !advance(biome, { ...edge, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision }) || preceding && !mounted.has(ownerKey(biome, preceding))) return false;
     const id = ownerKey(biome, stage);
-    if (!prepared.has(id)) prepared.set(id, stage === 'returnGate' ? mountReturn(site) : mountAetherwildsBranchRoom(world, stage === 'reservoir' ? site : site.council, occupied));
+    if (!prepared.has(id)) {
+      const room = stage === 'returnGate' ? mountAetherwildsDungeonReturn(world, site.council.room, returnSites[biome], occupied) :
+        stage === 'retreatReturn' ? mountAetherwildsDungeonReturn(world, site.retreat.room, retreatReturns[biome], occupied) :
+          mountAetherwildsBranchRoom(world, stage === 'reservoir' ? site : site[stage], occupied);
+      prepared.set(id, room);
+    }
     return true;
   }
   function open(biome, revision, stage = 'reservoir') {
@@ -95,26 +151,31 @@ export function createAetherwildsRegionalReservoirs(world, prior) {
     layers.unshift(room);
     return room.changed;
   }
+  function doorAt(site, stage) {
+    if (stage === 'returnGate' || stage === 'retreatReturn') {
+      const isTrialReturn = stage === 'returnGate';
+      const { portal: aim, stance, wall: material } = (isTrialReturn ? returnSites : retreatReturns)[site.biome].source;
+      return { aim, stance, name: (isTrialReturn ? site.council : site.retreat).room.name + ' return', material };
+    }
+    const spec = stage === 'reservoir' ? site : site[stage];
+    const [x, y, z, depth, wall, inner] = spec.portal, [dx, dz] = directions[spec.rotation];
+    const sx = x - depth * dx, sz = z - depth * dz, aimX = sx + dx, aimZ = sz + dz;
+    return { aim: [aimX, y, aimZ], stance: [sx, y, sz], name: spec.room.name,
+      material: depth === 2 ? inner : depth === 1 ? wall : world.surface(aimX, aimZ).stone };
+  }
   function observe(player, eye, facing, resident, terrain) {
     if (!player?.onGround) return null;
-    for (const { biome, room, portal, rotation, council } of rooms) {
-      const stage = REGIONAL_COUNCIL_STAGES.find(stage => !mounted.has(ownerKey(biome, stage)));
-      if (!stage) continue;
-      const [dx, dz] = directions[rotation];
-      const [x, y, z, depth, wall, inner] = stage === 'council' ? council.portal : portal;
-      const source = stage === 'returnGate' ? returnSites[biome].source : null;
-      const [sx, sy, sz] = source?.stance ?? [x - depth * dx, y, z - depth * dz];
-      const [aimX, aimY, aimZ] = source?.portal ?? [sx + dx, y, sz + dz];
-      const material = source?.wall ?? (depth === 2 ? inner : depth === 1 ? wall : world.surface(aimX, aimZ).stone);
+    for (const site of rooms) for (const stage of REGIONAL_COUNCIL_STAGES) {
+      const biome = site.biome, preceding = REGIONAL_COUNCIL_PREVIOUS[stage];
+      if (mounted.has(ownerKey(biome, stage)) || preceding && !mounted.has(ownerKey(biome, preceding))) continue;
+      const { aim: [aimX, aimY, aimZ], stance: [sx, sy, sz], name, material } = doorAt(site, stage);
       if (Math.floor(player.x) !== sx || Math.floor(player.z) !== sz ||
           Math.abs(player.feet - sy - 1) > .06 || terrain.material(terrain.getVisual(aimX, aimY + 1, aimZ))?.id !== material ||
           !resident(sx, sy, sz)) continue;
       const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
         terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
-      if (hit && hit.cell[0] === aimX && hit.cell[2] === aimZ && opening.includes(hit.cell[1] - aimY) && resident(...hit.cell)) {
-        const name = stage === 'reservoir' ? room.name : council.room.name + (stage === 'returnGate' ? ' return' : '');
+      if (hit && hit.cell[0] === aimX && hit.cell[2] === aimZ && opening.includes(hit.cell[1] - aimY) && resident(...hit.cell))
         return { kind: 'regional-reservoir', biome, name, cell: hit.cell, ...(stage === 'reservoir' ? {} : { stage }) };
-      }
     }
     return null;
   }

@@ -26,6 +26,18 @@ export function dungeonCorridorColumns(turns) {
   return path;
 }
 
+export function mountAetherwildsDungeonReturn(world, room, { source, destination, turns }, occupied) {
+  const exactPortal = ({ portal: [x, y, z], stance: [sx, sy, sz], wall, inner }) =>
+    [1, 2, 3].every(dy => occupied(x, y + dy, z) === wall && occupied(sx, sy + dy, sz) === air &&
+      (!inner || occupied(inner[0], inner[1] + dy, inner[2]) === inner[3]));
+  if (!exactPortal(source) || !exactPortal(destination))
+    throw Error(room.name + ' requires the original return walls');
+  const [x, , z] = destination.portal;
+  const exit = { x, z, ...(destination.inner ? { inner: { x: destination.inner[0], z: destination.inner[2] } } : {}) };
+  return createAetherwildsDungeonReturn(world, { room, name: room.name + ' return passage',
+    portal: { x: source.portal[0], z: source.portal[2] }, exit, turns, occupied });
+}
+
 export function createAetherwildsDungeonReturn(world, { room, name, portal, exit, turns, occupied }) {
   const arrival = world.arrival(), materials = new Map(), route = dungeonCorridorColumns(turns);
   const shell = allocation17()[BIOMES.indexOf(room.biome)].ids.at(-1);

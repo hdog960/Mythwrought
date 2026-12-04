@@ -1,6 +1,6 @@
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { REGIONAL_BRANCH_PREVIOUS, REGIONAL_BRANCH_STAGES, REGIONAL_CROSSING_EDGES } from './aetherwilds-regional-crossings.mjs';
-import { REGIONAL_COUNCIL_STAGES, REGIONAL_RESERVOIR_EDGES } from './aetherwilds-regional-reservoirs.mjs';
+import { REGIONAL_COUNCIL_PREVIOUS, REGIONAL_COUNCIL_STAGES, REGIONAL_RESERVOIR_EDGES } from './aetherwilds-regional-reservoirs.mjs';
 
 const crossingId = state => state.crossing?.player.dimension === DIMENSION && !state.crossing.pending &&
   state.crossing.lastCrossingId;
@@ -10,13 +10,12 @@ const regionalProgress = (state, biome) => [
 ][biome];
 
 function createBranchOwner(actorId, { observe, branch, source, field, stages, edges, qualifies, previous }) {
-  const predecessor = stage => previous ? previous[stage] : stages[stages.indexOf(stage) - 1];
   function validate(records, state) {
     return records && typeof records === 'object' && Object.keys(records).length > 0 &&
       Object.entries(records).every(([key, record]) => {
         if (!Object.hasOwn(edges, key) || !qualifies(regionalProgress(state, Number(key))) || !record) return false;
         return Object.hasOwn(record, stages[0]) && Object.entries(record).every(([stage, gate]) => {
-          const prior = predecessor(stage);
+          const prior = previous[stage];
           return Object.hasOwn(edges[key], stage) && edges[key][stage].gate === gate &&
             (!prior || Object.hasOwn(record, prior));
         });
@@ -53,6 +52,6 @@ export function createAetherwildsRegionalCrossingOwner(actorId, { observe, cross
 }
 export function createAetherwildsRegionalReservoirOwner(actorId, { observe, reservoirs }) {
   return createBranchOwner(actorId, { observe, branch: reservoirs, source: 'aetherwilds:regional-reservoir',
-    field: 'regionalCouncils', stages: REGIONAL_COUNCIL_STAGES, edges: REGIONAL_RESERVOIR_EDGES,
+    field: 'regionalCouncils', stages: REGIONAL_COUNCIL_STAGES, edges: REGIONAL_RESERVOIR_EDGES, previous: REGIONAL_COUNCIL_PREVIOUS,
     qualifies: record => (record?.memory ?? record?.relays ?? record?.puzzle)?.complete === true });
 }

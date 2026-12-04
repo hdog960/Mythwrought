@@ -5,7 +5,7 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 import { mountAetherwildsRoom } from './aetherwilds-whisper-bridge.mjs';
-import { createAetherwildsDungeonReturn, dungeonCorridorColumns } from './aetherwilds-dungeon-return.mjs';
+import { createAetherwildsDungeonReturn, dungeonCorridorColumns, mountAetherwildsDungeonReturn } from './aetherwilds-dungeon-return.mjs';
 import { mountAetherwildsBranchRoom } from './aetherwilds-dungeon-room.mjs';
 
 const placements = [
@@ -82,11 +82,32 @@ const optionalRooms = {
       turns: [] },
   },
 };
-export const REGIONAL_BRANCH_STAGES = Object.freeze(['crossing', 'archive', 'returnGate', 'workshop', 'observatory']);
+const observatoryReturns = {
+  1: { source: { portal: [-1734, -59, -615], stance: [-1734, -59, -614], wall: 'aw:elder-porcelain' },
+    destination: { portal: [-1730, -59, -642], stance: [-1730, -59, -643], wall: 'aw:rootstone-tile' },
+    turns: [[-1734, -616, -59], [-1734, -618, -59], [-1732, -618, -59], [-1732, -620, -59],
+      [-1730, -620, -59], [-1730, -641, -59]] },
+  2: { source: { portal: [-1830, -51, -3330], stance: [-1831, -51, -3330], wall: 'aw:cap-porcelain' },
+    destination: { portal: [-1741, -45, -3333], stance: [-1740, -45, -3333], wall: 'aw:sporestone-tile' },
+    turns: [[-1829, -3330, -51], [-1826, -3330, -54], [-1768, -3330, -54], [-1762, -3330, -60],
+      [-1754, -3330, -60], [-1742, -3330, -48], [-1742, -3333, -45]] },
+  3: { source: { portal: [1305, -66, 463], stance: [1304, -66, 463], wall: 'aw:mist-porcelain' },
+    destination: { portal: [1329, -66, 461], stance: [1329, -66, 462], wall: 'aw:hauntstone-tile' },
+    turns: [[1306, 463, -66], [1306, 459, -70], [1307, 459, -71], [1327, 459, -71],
+      [1328, 459, -70], [1328, 458, -69], [1329, 458, -68], [1329, 460, -66]] },
+  4: { source: { portal: [-1181, -53, -1965], stance: [-1180, -53, -1965], wall: 'aw:opal-porcelain' },
+    destination: { portal: [-1213, -51, -1963], stance: [-1213, -51, -1964], wall: 'aw:prism-marble' },
+    turns: [[-1182, -1965, -53], [-1185, -1965, -56], [-1185, -1964, -57], [-1186, -1964, -58],
+      [-1208, -1964, -58], [-1210, -1964, -56], [-1210, -1963, -55], [-1211, -1963, -54], [-1211, -1962, -53], [-1213, -1962, -51]] },
+  5: { source: { portal: [-418, -66, -2584], stance: [-417, -66, -2584], wall: 'aw:titan-porcelain' },
+    destination: { portal: [-446, -66, -2591], stance: [-447, -66, -2591], wall: 'aw:goldstone-tile' },
+    turns: [[-419, -2584, -66], [-419, -2591, -66], [-445, -2591, -66]] },
+};
+export const REGIONAL_BRANCH_STAGES = Object.freeze(['crossing', 'archive', 'returnGate', 'workshop', 'observatory', 'observatoryReturn']);
 export const REGIONAL_BRANCH_PREVIOUS = Object.freeze({ archive: 'crossing', returnGate: 'archive',
-  workshop: 'archive', observatory: 'workshop' });
+  workshop: 'archive', observatory: 'workshop', observatoryReturn: 'observatory' });
 export const REGIONAL_CROSSING_EDGES = Object.freeze(Object.fromEntries(placements.map(({ biome }) => {
-  const edges = [...dungeonGraph13(biome).edges.slice(3, 6), ...dungeonGraph15(biome).edges.slice(9, 11)];
+  const edges = [...dungeonGraph13(biome).edges.slice(3, 6), ...dungeonGraph15(biome).edges.slice(9, 12)];
   return [biome, Object.freeze(Object.fromEntries(edges.map((edge, index) => [REGIONAL_BRANCH_STAGES[index], edge])))];
 })));
 
@@ -185,11 +206,12 @@ export function createAetherwildsRegionalCrossings(world, prior) {
     const site = sites.find(site => site.biome === biome), edge = REGIONAL_CROSSING_EDGES[biome]?.[stage];
     const preceding = REGIONAL_BRANCH_PREVIOUS[stage];
     const optionalRoom = stage === 'workshop' || stage === 'observatory';
-    const advance = optionalRoom ? optionalTransition15 : optionalTransition13;
+    const advance = optionalRoom || stage === 'observatoryReturn' ? optionalTransition15 : optionalTransition13;
     if (!site || !advance(biome, { ...edge, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision }) || preceding && !mounted.has(ownerKey(biome, preceding))) return false;
     const id = ownerKey(biome, stage);
     if (!prepared.has(id)) prepared.set(id, optionalRoom ? mountAetherwildsBranchRoom(world, site[stage], occupied) :
+      stage === 'observatoryReturn' ? mountAetherwildsDungeonReturn(world, site.observatory.room, observatoryReturns[biome], occupied) :
       stage === 'returnGate' ? mountReturn(site) : mount(stage === 'crossing' ? site : site.archive));
     return true;
   }
@@ -214,6 +236,10 @@ export function createAetherwildsRegionalCrossings(world, prior) {
     if (stage === 'returnGate') {
       const [x, y, z, sx, sz, material] = returns[site.biome].source;
       return { wall: [x, y, z], stance: [sx, y, sz], name: site.archive.room.name + ' return', material };
+    }
+    if (stage === 'observatoryReturn') {
+      const { portal: wall, stance, wall: material } = observatoryReturns[site.biome].source;
+      return { wall, stance, name: site.observatory.room.name + ' return', material };
     }
     const room = site[stage], [x, y, z, depth, shell] = room.portal, [dx, dz] = directions[room.rotation];
     const sx = x - depth * dx, sz = z - depth * dz;
