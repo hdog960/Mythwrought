@@ -1264,6 +1264,13 @@ function start(nonblockStage=null,developmentHost=null){
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     let windTrialBusy=false,windBells=null,rootMazeState=null,sporeTrialState=null;
+    let regionalTrialState={},shadowElapsed=0,shadowTickBase=0;
+    const shadowTick=()=>shadowTickBase+Math.floor(shadowElapsed/1.5);
+    const regionalTrialLabels={
+      shadow:{name:'Shadow trial',action:'Pulse %s shadow rune',status:'Shadow timing'},
+      facet:{name:'Facet trial',action:'Rotate %s facet mirror',status:'Facet alignment'},
+      counterweight:{name:'Sandstone trial',action:'Set %s counterweight',status:'Sun counterweights'},
+    };
     let positionSaveBusy=false,creatureStrikeBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
     let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
@@ -1362,14 +1369,21 @@ function start(nonblockStage=null,developmentHost=null){
       return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
         nativeDimension?.aimedHostile(eye(),facing())??null:null;
     }
-    function readTrialAction(){
+    function readTrialAction(admitObservation=false){
       const pose=shrinePlayer();
-      if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy)return null;
-      const target=arrivalTerrain.observeTrial(pose,eye(),facing(),nativeDimension.resident);
-      if(!target||!readPosition()||target.kind==='bell'&&windBells?.complete||
+      if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy||!readPosition())return null;
+      const origin=eye(), direction=facing();
+      const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState);
+      if(!target&&admitObservation){
+        // Prefetch the source geometry. Owner actions still require a fresh resident hit.
+        const candidate=arrivalTerrain.regionalTrials?.observe(pose,origin,direction,()=>true,arrivalTerrain,regionalTrialState);
+        if(candidate)nativeDimension.requestObservation(pose,candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
+      }
+      if(!target||target.kind==='bell'&&windBells?.complete||
          target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
          target.kind==='spore-toggle'&&sporeTrialState?.relays.complete||
          target.kind==='spore-gallery'&&!sporeTrialState?.relays.complete||
+         target.kind==='regional-device'&&target.region==='shadow'&&shadowTick()<=regionalTrialState.shadow?.puzzle.lastTick||
          target.kind==='root-recall'&&(!rootMazeState?.cueObserved||rootMazeState.memory.complete))return null;
       return target;
     }
@@ -1474,7 +1488,7 @@ function start(nonblockStage=null,developmentHost=null){
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
-              return target&&!target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
+              return target&&!target.region&&!target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
             },trial:arrivalTerrain.trial},
             rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
               const target=readTrialAction();
@@ -1484,6 +1498,10 @@ function start(nonblockStage=null,developmentHost=null){
               const target=readTrialAction();
               return target?.kind.startsWith('spore-')?target:null;
             },trial:arrivalTerrain.sporeTrial},
+            regionalTrial:arrivalTerrain.regionalTrials&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.region?target:null;
+            },trials:arrivalTerrain.regionalTrials.trials,readTick:shadowTick},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
@@ -1504,7 +1522,10 @@ function start(nonblockStage=null,developmentHost=null){
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
       trialButton.hidden=!trialTarget;
       if(trialTarget){
-        const label=trialTarget.kind==='spore-entry'?'Open Spore Lantern gate':
+        const regional=regionalTrialLabels[trialTarget.region];
+        const label=regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
+          regional.action.replace('%s',['first','second','third'][trialTarget.ordinal])):
+          trialTarget.kind==='spore-entry'?'Open Spore Lantern gate':
           trialTarget.kind==='spore-toggle'?'Toggle '+['first','second','third'][trialTarget.ordinal]+' spore relay':
           trialTarget.kind==='spore-gallery'?'Open Mycelial Gallery':trialTarget.kind==='spore-sanctum'?'Inspect Mycelial Gallery':
           trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
@@ -1581,6 +1602,17 @@ function start(nonblockStage=null,developmentHost=null){
         const sanctum=state.sporeTrial.sanctum?arrivalTerrain.sporeTrial.openSanctum(saved.revision):[];
         nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
       }
+      if(state.regionalTrials){
+        if(state.regionalTrials.shadow&&!regionalTrialState.shadow){
+          const last=state.regionalTrials.shadow.puzzle.lastTick;
+          // A prior timing window expires when the play session closes.
+          shadowTickBase=last===null?0:last+5;
+        }
+        regionalTrialState=state.regionalTrials;
+        const {trials}=arrivalTerrain.regionalTrials;
+        const changed=Object.keys(regionalTrialState).flatMap(region=>trials[region].openTrial());
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
         rodMesh=aetherwildsRodVertices(installed.a);
@@ -1652,11 +1684,13 @@ function start(nonblockStage=null,developmentHost=null){
         }
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
+        if(regionalTrialState.shadow&&!regionalTrialState.shadow.puzzle.complete&&shrinePlayer()&&
+           arrivalTerrain.regionalTrials.trials.shadow.contains(player))shadowElapsed+=dt;
         const target=readStrike(),plant=target?null:readPlant();
         const label=target?target.species.displayName+' · Attack with Mine':plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
-        updateControls(readTrialAction());
+        updateControls(readTrialAction(true));
         return;
       }
       const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
@@ -1764,12 +1798,21 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.disabled=true;
       try{
         const owner=await openRelicOwner(),root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
-        const result=await (root?owner.actOnRootMaze():spore?owner.actOnSporeTrial():owner.actOnWindTrial());
+        const regional=regionalTrialLabels[target.region];
+        const result=await (regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
+          spore?owner.actOnSporeTrial():owner.actOnWindTrial());
         if(!result.ok){message(root?'The Root Maze action could not be recorded. Try again.':
           spore?'The Spore Lantern action could not be recorded. Try again.':
+          regional?'The '+regional.name+' action could not be recorded. Try again.':
           'The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
-        const {action,bells,memory,relays}=JSON.parse(result.receipt.outcome);
+        const {action,bells,memory,relays,puzzle}=JSON.parse(result.receipt.outcome);
+        if(regional){
+          const progress=target.region==='shadow'?puzzle.progress+'/3':puzzle.values.join(' ');
+          message(action==='regional-entry'?regional.name+' gate opened':regional.status+
+            (puzzle.complete?' verified':' · '+progress));
+          return;
+        }
         if(spore){
           message(action==='spore-entry'?'Spore Lantern gate opened':action==='spore-gallery'?'Mycelial Gallery opened':
             action==='spore-sanctum'?'Bloom Sanctum opened':relays.complete?'Spore relays aligned':

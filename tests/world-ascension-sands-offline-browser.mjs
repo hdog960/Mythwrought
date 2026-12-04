@@ -85,6 +85,7 @@ const aetherwildsCanopyGallery = process.argv.includes('--aetherwilds-canopy-gal
 const aetherwildsHeartwoodSanctum = process.argv.includes('--aetherwilds-heartwood-sanctum');
 const aetherwildsSporeTrial = process.argv.includes('--aetherwilds-spore-trial');
 const aetherwildsFungalRooms = process.argv.includes('--aetherwilds-fungal-rooms');
+const aetherwildsRegionalTrials = process.argv.includes('--aetherwilds-regional-trials');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -101,7 +102,7 @@ const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn ||
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
-  aetherwildsFungalRooms ||
+  aetherwildsFungalRooms || aetherwildsRegionalTrials ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -358,6 +359,10 @@ if (aetherwildsSporeTrial) {
 if (aetherwildsFungalRooms) {
   const trial = JSON.parse(await readPortable('aetherwilds-spore-trial-browser.json'));
   crossingFixture.canonical = trial.canonical;
+}
+if (aetherwildsRegionalTrials) {
+  const fungal = JSON.parse(await readPortable('aetherwilds-fungal-rooms-browser.json'));
+  crossingFixture.canonical = fungal.canonical;
 }
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
@@ -643,7 +648,81 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsFungalRooms) {
+  if (aetherwildsRegionalTrials) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    const fixture = [
+      { region: 'shadow', trial: 'Shadow trial', action: ordinal => 'Pulse ' + ordinal + ' shadow rune',
+        status: 'Shadow timing', gate: [1298, -63, 545], devices: [1308, 1314, 1320], times: [1, 1, 1] },
+      { region: 'facet', trial: 'Facet trial', action: ordinal => 'Rotate ' + ordinal + ' facet mirror',
+        status: 'Facet alignment', gate: [-1284, -48, -2047], devices: [-1275, -1269, -1264], times: [2, 1, 2] },
+      { region: 'counterweight', trial: 'Sandstone trial', action: ordinal => 'Set ' + ordinal + ' counterweight',
+        status: 'Sun counterweights', gate: [-499, -65, -2528], devices: [-490, -485, -480], times: [2, 2, 2] },
+    ];
+    const stages = [];
+    await feedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    for (const { region, trial, action, status, gate, devices, times } of fixture) {
+      startPhase('open and solve the original ' + trial + ' using resident native devices');
+      const [x, y, z] = gate;
+      await page.evaluate(([X, Y, Z]) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(X - 2, Y, Z);
+        game.aimAtStagedPoint(X + .5, Y + 1.5, Z + .5);
+      }, gate);
+      await page.getByRole('button', { name: 'Open ' + trial + ' gate' }).tap();
+      await feedback(trial + ' gate opened');
+      const values = [0, 0, 0], activations = [];
+      for (const [index, device] of devices.entries()) {
+        const pose = await walkAetherwilds(Math.PI / 2, 'x', 1, device + .35);
+        assert.ok(pose.error === 0 && pose.pose.onGround);
+        await page.evaluate(([X, Y, Z]) => window.__mythwroughtTest.aimAtStagedPoint(X + .5, Y + 1.5, Z - .5),
+          [device, y, z]);
+        for (let count = 0; count < times[index]; count++) {
+          await page.getByRole('button', { name: action(['first', 'second', 'third'][index]) }).tap();
+          values[index]++;
+          const complete = index === 2 && values[index] === times[index];
+          const progress = region === 'shadow' ? (index + 1) + '/3' : values.join(' ');
+          await feedback(status + (complete ? ' verified' : ' · ' + progress));
+          const saved = await readHarvest(), receipt = saved.receipts.at(-1);
+          activations.push({ revision: receipt.revision, witness: JSON.parse(receipt.request.evidence),
+            puzzle: JSON.parse(receipt.outcome).puzzle });
+          assert.equal(activations.at(-1).puzzle.complete, complete);
+        }
+      }
+      if (region === 'shadow') {
+        const ticks = activations.map(entry => entry.puzzle.lastTick);
+        assert.ok(ticks.slice(1).every((tick, index) => tick > ticks[index] && tick - ticks[index] <= 4));
+      }
+      if (region === 'counterweight') {
+        assert.equal(new Set(activations.map(({ witness }) => witness.target.weight.join(','))).size, 6);
+        const { owners } = await inspectAetherwilds();
+        assert.ok(owners.keys.includes('-31,-159,-4') && owners.owners <= 12);
+      }
+      stages.push({ region, activations });
+    }
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state);
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 18);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    assert.deepEqual(state.regionalTrials.facet.puzzle.values, [2, 1, 2]);
+    assert.deepEqual(state.regionalTrials.counterweight.puzzle.values, [2, 2, 2]);
+    assert.ok(Object.values(state.regionalTrials).every(trial => trial.puzzle.complete));
+
+    startPhase('cold reopen the same three authorized regional trials and native position offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), canonical);
+    const restored = await inspectAetherwilds(), pose = state.aetherwildsPosition.pose;
+    assert.equal(restored.pose.x, pose.x);
+    assert.equal(restored.pose.z, pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      stages, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsFungalRooms) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     startPhase('walk to the protected trial wall and open the original Mycelial Gallery');
     await feedback('Restored your Aetherwilds position');

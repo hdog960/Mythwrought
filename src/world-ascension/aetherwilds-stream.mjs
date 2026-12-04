@@ -23,19 +23,14 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
     return supportedRegions(body)?.every(region => owners.has(region.key) && !blocking.has(region.key)) === true;
   }
   const combined = () => new Map([...mainResidents, ...Array.from(owners.values(), owner => ['aw:' + owner.key, owner])]);
-  function admit(current, next, now) {
-    const motion = supportedRegions(next);
-    const feetNow = supportedRegions(current);
-    if (!motion || !feetNow) return false;
-    const desired = motion.find(region => !owners.has(region.key));
-    if (!desired || !retry.ready(desired.key, now)) return false;
-    const occupied = new Set([...feetNow, ...motion].map(region => region.key));
+  function admitRegion(desired, occupied, now) {
+    if (!retry.ready(desired.key, now)) return false;
     const plan = combined();
     const section = desired.kind === 'upper' ? desired.section + 1 : desired.section;
     const distance = owner => Math.abs(owner.cx - desired.cx) + Math.abs(owner.cz - desired.cz) +
       Math.abs(owner.section - section);
     try {
-      // One new source mesh per frame. An authenticated empty owner still
+      // One source mesh per admission. An authenticated empty owner still
       // admits the swept body, without occupying a nonempty GPU slot.
       const vertices = meshChunk(desired.cx, desired.cz, section, desired.key);
       const item = { key: desired.key, section, cx: desired.cx, cz: desired.cz, vertices, water: empty };
@@ -65,10 +60,26 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       retired += retiring.length;
       peakStagedBytes = Math.max(peakStagedBytes, budget.staged, vertices.byteLength);
       retry.success(item.key);
+      return true;
     } catch (error) {
       retry.fail(desired.key, now, error.message);
+      return false;
     }
-    return contains(next);
+  }
+  function admit(current, next, now) {
+    const motion = supportedRegions(next), feetNow = supportedRegions(current);
+    if (!motion || !feetNow) return false;
+    const desired = motion.find(region => !owners.has(region.key));
+    return Boolean(desired &&
+      admitRegion(desired, new Set([...feetNow, ...motion].map(region => region.key)), now) && contains(next));
+  }
+  function requestObservation(pose, cells, now) {
+    const support = supportedRegions(pose);
+    if (!support || !contains(pose)) return false;
+    const witnesses = cells.map(cell => physicalRegionAt(...cell));
+    if (witnesses.some(region => !region)) return false;
+    const desired = witnesses.find(region => !owners.has(region.key));
+    return !desired || admitRegion(desired, new Set([...support, ...witnesses].map(region => region.key)), now);
   }
   function approach(current, next, now) {
     if (!contains(next)) return admit(current, next, now);
@@ -118,5 +129,5 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       bytes: resident.reduce((total, owner) => total + ownerBytes(owner), 0),
       peakStagedBytes, loaded, retired, refreshed, keys: [...owners.keys()] };
   }
-  return Object.freeze({ contains, approach, preparePosition, owners, stats, requestRefresh, refresh });
+  return Object.freeze({ contains, approach, preparePosition, owners, stats, requestObservation, requestRefresh, refresh });
 }

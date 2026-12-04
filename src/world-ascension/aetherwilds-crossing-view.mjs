@@ -97,7 +97,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
   }
   return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
     approach: stream.approach, preparePosition: stream.preparePosition, stats: stream.stats,
-    requestRefresh: stream.requestRefresh,
+    requestRefresh: stream.requestRefresh, requestObservation: stream.requestObservation,
     resident: actorView.resident,
     wildlife: () => ({ meadowGlider: null, barkLantern: null, prismHopper: null, sporeSkitter: null,
       mireWraithling: null, duneHornback: null, ...fauna?.snapshot(),
