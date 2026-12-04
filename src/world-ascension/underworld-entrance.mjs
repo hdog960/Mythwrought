@@ -1,13 +1,19 @@
 import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
 import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
+import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
+import { planGeneratedMiddleStairs } from '../living-underworld/generated-middle-stair.mjs';
+import { measureMiddleStairStaging } from '../living-underworld/middle-stair-staging.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { stepPlayer } from '../physics.mjs';
-import { baseBlock, collides, worldKey } from '../voxel.mjs';
+import { Pack2LiveWorld } from '../pack2-world.mjs';
+import { baseBlock, chunkCoord, collides, worldKey } from '../voxel.mjs';
 
 const entries = new Map();
 const nearbyEntries = new Map();
+const middleEntries = new Map();
+const middleRegions = [[1, 0], [-1, 1]];
 const nearbyRegions = [[-1, 0], [0, -1]];
 const controller = { collides, stepPlayer };
 
@@ -46,12 +52,7 @@ export function nearbyAscensionEntrance(world, rawAt) {
   const { seed } = world;
   if (nearbyEntries.has(seed)) return nearbyEntries.get(seed);
   const biomeAt = (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains';
-  const source = {
-    naturalAt: (x, y, z) => world.naturalAndLandmarkBlock(x, y, z),
-    authoredAt: (x, y, z) => world.environmentCaves.get(x, y, z),
-    protectedAt: (x, y, z) => rawAt(x, y, z) !== baseBlock(x, y, z, seed) ||
-      world.naturalUnderworldCutAt(x, y, z) || world.shatteredPeaksDiscoveryReserves(x, y, z)
-  };
+  const source = composedEntranceSource(world, rawAt);
   const getPack2State = (x, y, z) => world.environmentWaterState(x, y, z);
   const options = { source, sourceId: world.generationProfile.generator, biomeAt, requiredBiome: 'plains',
     controller, getPack2State, limit: 8 };
@@ -78,6 +79,50 @@ export function nearbyAscensionEntrance(world, rawAt) {
   return entrance;
 }
 
+function composedEntranceSource(world, rawAt) {
+  const { seed } = world;
+  return {
+    naturalAt: (x, y, z) => world.naturalAndLandmarkBlock(x, y, z),
+    authoredAt: (x, y, z) => world.environmentCaves.get(x, y, z),
+    protectedAt: (x, y, z) => rawAt(x, y, z) !== baseBlock(x, y, z, seed) ||
+      world.naturalUnderworldCutAt(x, y, z) || world.shatteredPeaksDiscoveryReserves(x, y, z)
+  };
+}
+
+// Use at most one new staircase per profile. Its depth owner windows must
+// remain separate from any already generated entrance.
+export function middleAscensionEntrance(world, rawAt, priorEntrances) {
+  const { seed } = world;
+  if (middleEntries.has(seed)) return middleEntries.get(seed);
+  const source = composedEntranceSource(world, rawAt);
+  const composed = new Pack2LiveWorld(world);
+  const options = { source, sourceId: world.generationProfile.generator,
+    biomeAt: (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains',
+    getPack2State: (x, y, z) => composed.getPack2State(x, y, z) };
+  const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
+  let entrance = null;
+  for (const [rx, rz] of middleRegions) {
+    const { candidates } = planGeneratedMiddleStairs(composed, rx, rz, options);
+    let best = null;
+    for (const candidate of candidates) {
+      if (candidate.cuts.size > ownedCarves) continue;
+      const rows = actualGallerySectionCosts(candidate.cuts, source.naturalAt);
+      if (rows.some(row => row.faces > perChunkFaceGrowth) ||
+          priorEntrances.some(prior => prior.sharesOwnerWindow(rows))) continue;
+      const { stagingFaces } = measureMiddleStairStaging(rows);
+      if (stagingFaces <= faceGrowth && (!best || stagingFaces < best.stagingFaces)) {
+        best = { candidate, stagingFaces };
+      }
+    }
+    if (!best) continue;
+    entrance = indexedEntrance(best.candidate.cuts, best.candidate.openings);
+    break;
+  }
+  middleEntries.set(seed, entrance);
+  if (middleEntries.size > 4) middleEntries.delete(middleEntries.keys().next().value);
+  return entrance;
+}
+
 function indexedEntrance(cuts, openings) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   const surfaceColumns = new Set();
@@ -92,6 +137,11 @@ function indexedEntrance(cuts, openings) {
   return Object.freeze({
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),
+    // A five-owner window can span four chunk steps. The one-cell face
+    // halo of the old cut can affect one further owner.
+    sharesOwnerWindow: rows => rows.some(({ cx, cz }) =>
+      cx >= chunkCoord(low[0]) - 5 && cx <= chunkCoord(high[0]) + 5 &&
+      cz >= chunkCoord(low[2]) - 5 && cz <= chunkCoord(high[2]) + 5),
     opensAt: (x, z) => openings.has(x + ',' + z),
     surfaceCutsAt: (x, z) => surfaceColumns.has(x + ',' + z)
   });
