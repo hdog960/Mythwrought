@@ -12,17 +12,24 @@ export function editableDungeonColumn(world, room, arrival, prior, x, z, ground,
   for (let y = ground; y <= top; y++) if (prior(x, y, z) !== undefined) return false;
   return true;
 }
-export function createAetherwildsDungeonReturn(world, { room, name, portal, exit, turns, occupied }) {
-  const arrival = world.arrival(), materials = new Map(), route = [turns[0]];
-  const shell = allocation17()[BIOMES.indexOf(room.biome)].ids.at(-1);
-  const put = (x, y, z, material) => materials.set(key(x, y, z), { x, y, z, material });
-  for (let index = 1; index < turns.length; index++) {
-    const [x, z, ground] = turns[index - 1], [X, Z, G] = turns[index];
-    const distance = Math.abs(X - x) + Math.abs(Z - z);
-    for (let d = 1; d <= distance; d++) route.push([
-      x + Math.sign(X - x) * d, z + Math.sign(Z - z) * d, ground + (G - ground) * d / distance,
+export function dungeonCorridorColumns(turns) {
+  if (turns.length === 0) return [];
+  const path = [turns[0]];
+  for (let i = 1; i < turns.length; i++) {
+    const [fromX, fromZ, fromY] = turns[i - 1], [toX, toZ, toY] = turns[i];
+    const distance = Math.abs(toX - fromX) + Math.abs(toZ - fromZ);
+    for (let step = 1; step <= distance; step++) path.push([
+      fromX + Math.sign(toX - fromX) * step, fromZ + Math.sign(toZ - fromZ) * step,
+      fromY + (toY - fromY) * step / distance,
     ]);
   }
+  return path;
+}
+
+export function createAetherwildsDungeonReturn(world, { room, name, portal, exit, turns, occupied }) {
+  const arrival = world.arrival(), materials = new Map(), route = dungeonCorridorColumns(turns);
+  const shell = allocation17()[BIOMES.indexOf(room.biome)].ids.at(-1);
+  const put = (x, y, z, material) => materials.set(key(x, y, z), { x, y, z, material });
   const walked = new Map(route.map(([x, z, ground]) => [column(x, z), ground]));
   for (const [x, z, ground] of route) {
     if (!editableDungeonColumn(world, room, arrival, occupied, x, z, ground, ground + 4))

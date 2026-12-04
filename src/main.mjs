@@ -1266,6 +1266,7 @@ function start(nonblockStage=null,developmentHost=null){
     let windTrialBusy=false,windBells=null,rootMazeState=null,sporeTrialState=null;
     let regionalTrialState={},shadowElapsed=0,shadowTickBase=0;
     const shadowTick=()=>shadowTickBase+Math.floor(shadowElapsed/1.5);
+    const regionalBranchActions={'regional-crossing':'actOnRegionalCrossing','regional-reservoir':'actOnRegionalReservoir'};
     const regionalTrialLabels={
       shadow:{name:'Shadow trial',action:'Pulse %s shadow rune',status:'Shadow timing',
         gallery:'Mourning Gallery',sanctum:'Eclipse Sanctum'},
@@ -1379,7 +1380,8 @@ function start(nonblockStage=null,developmentHost=null){
       const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState);
       if(!target&&admitObservation){
         // Prefetch the source geometry. Owner actions still require a fresh resident hit.
-        const candidate=arrivalTerrain.regionalCrossings?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
+        const candidate=arrivalTerrain.regionalReservoirs?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
+          arrivalTerrain.regionalCrossings?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
           arrivalTerrain.regionalTrials?.observe(pose,origin,direction,()=>true,arrivalTerrain,regionalTrialState);
         if(candidate?.cell)nativeDimension.requestObservation(pose,
           candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
@@ -1494,7 +1496,7 @@ function start(nonblockStage=null,developmentHost=null){
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
-              return target&&!target.region&&target.kind!=='regional-crossing'&&
+              return target&&!target.region&&!regionalBranchActions[target.kind]&&
                 !target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
             },trial:arrivalTerrain.trial},
             rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
@@ -1513,6 +1515,10 @@ function start(nonblockStage=null,developmentHost=null){
               const target=readTrialAction();
               return target?.kind==='regional-crossing'?target:null;
             },crossings:arrivalTerrain.regionalCrossings},
+            regionalReservoir:arrivalTerrain.regionalReservoirs&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind==='regional-reservoir'?target:null;
+            },reservoirs:arrivalTerrain.regionalReservoirs},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
@@ -1534,7 +1540,7 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.hidden=!trialTarget;
       if(trialTarget){
         const regional=regionalTrialLabels[trialTarget.region];
-        const label=trialTarget.kind==='regional-crossing'?'Open '+trialTarget.name:
+        const label=regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
           regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
           trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
           trialTarget.kind==='regional-sanctum'?'Inspect '+regional.gallery:
@@ -1635,6 +1641,10 @@ function start(nonblockStage=null,developmentHost=null){
       }
       if(state.regionalBranches){
         const changed=arrivalTerrain.regionalCrossings.restore(state.regionalBranches,saved.revision);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(state.regionalCouncils){
+        const changed=arrivalTerrain.regionalReservoirs.restore(state.regionalCouncils,saved.revision);
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
@@ -1823,16 +1833,16 @@ function start(nonblockStage=null,developmentHost=null){
       try{
         const owner=await openRelicOwner(),root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
         const regional=regionalTrialLabels[target.region];
-        const regionalCrossing=target.kind==='regional-crossing';
-        const result=await (regionalCrossing?owner.actOnRegionalCrossing():regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
+        const regionalBranch=regionalBranchActions[target.kind];
+        const result=await (regionalBranch?owner[regionalBranch]():regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
           spore?owner.actOnSporeTrial():owner.actOnWindTrial());
         if(!result.ok){message(root?'The Root Maze action could not be recorded. Try again.':
           spore?'The Spore Lantern action could not be recorded. Try again.':
           regional?'The '+regional.name+' action could not be recorded. Try again.':
-          regionalCrossing?'The '+target.name+' action could not be recorded. Try again.':
+          regionalBranch?'The '+target.name+' action could not be recorded. Try again.':
           'The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
-        if(regionalCrossing){
+        if(regionalBranch){
           message(target.name+' opened');
           return;
         }

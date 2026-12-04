@@ -92,6 +92,7 @@ const aetherwildsRegionalTrials = process.argv.includes('--aetherwilds-regional-
 const aetherwildsRegionalRooms = process.argv.includes('--aetherwilds-regional-rooms');
 const aetherwildsRegionalCrossings = process.argv.includes('--aetherwilds-regional-crossings');
 const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regional-archives');
+const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -109,7 +110,8 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
   aetherwildsWindObservatory || aetherwildsWindVault ||
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
-  aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings || aetherwildsRegionalArchives ||
+  aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
+  aetherwildsRegionalArchives || aetherwildsRegionalReservoirs ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -395,6 +397,10 @@ if (aetherwildsRegionalArchives) {
   const crossings = JSON.parse(await readPortable('aetherwilds-regional-crossings-browser.json'));
   crossingFixture.canonical = crossings.canonical;
 }
+if (aetherwildsRegionalReservoirs) {
+  const archives = JSON.parse(await readPortable('aetherwilds-regional-archives-browser.json'));
+  crossingFixture.canonical = archives.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -679,7 +685,55 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsRegionalArchives) {
+  if (aetherwildsRegionalReservoirs) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    const sites = [
+      { biome: 1, name: 'Sap reservoir', stance: [-1804, -56, -704], wall: [-1805, -56, -704], axis: 'x', goal: -1805.35 },
+      { biome: 2, name: 'Spore reservoir', stance: [-1788, -45, -3280], wall: [-1788, -45, -3281], axis: 'z', goal: -3282.35 },
+      { biome: 3, name: 'Mist cistern', stance: [1314, -63, 535], wall: [1314, -63, 534], axis: 'z', goal: 520.65 },
+      { biome: 4, name: 'Prism reservoir', stance: [-1273, -48, -2058], wall: [-1273, -48, -2059], axis: 'z', goal: -2060.35 },
+      { biome: 5, name: 'Titan cistern', stance: [-493, -65, -2540], wall: [-493, -65, -2541], axis: 'z', goal: -2556.35 },
+    ];
+    await feedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const passages = [];
+    for (const { biome, name, stance, wall, axis, goal } of sites) {
+      startPhase('open the original ' + name + ' from its verified trial');
+      await page.evaluate(([stance, [x, y, z]]) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...stance);
+        game.aimAtStagedPoint(x + .5, y + 1.5, z + .5);
+      }, [stance, wall]);
+      await page.getByRole('button', { name: 'Open ' + name, exact: true }).tap();
+      await feedback(name + ' opened');
+      const receipt = JSON.parse((await readHarvest()).receipts.at(-1).outcome);
+      assert.deepEqual(receipt, { biome, reservoir: 'reservoir-admission' });
+      const passage = await walkAetherwilds(axis === 'x' ? -Math.PI / 2 : Math.PI, axis, -1, goal);
+      assert.ok(passage.pose.onGround && passage.error === 0);
+      passages.push({ name, receipt, passage });
+    }
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Titan cistern');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state), pose = state.aetherwildsPosition.pose;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 6);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    assert.deepEqual(state.regionalBranches, JSON.parse(crossingFixture.canonical.state).regionalBranches);
+
+    startPhase('cold reopen the exact Titan cistern save and all five authorized reservoirs');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.pose.x, pose.x);
+    assert.equal(restored.pose.z, pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      passages, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsRegionalArchives) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     const sites = [
       { biome: 1, archive: 'Elder archive', chamber: [[-1732,-58,-663],[-1732,-58,-662]],

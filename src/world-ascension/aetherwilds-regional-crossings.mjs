@@ -4,7 +4,7 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 import { mountAetherwildsRoom } from './aetherwilds-whisper-bridge.mjs';
-import { createAetherwildsDungeonReturn } from './aetherwilds-dungeon-return.mjs';
+import { createAetherwildsDungeonReturn, dungeonCorridorColumns } from './aetherwilds-dungeon-return.mjs';
 
 const placements = [
   { biome: 1, portal: [-1733, -57, -692, 1, 'aw:elder-heartbrick'], center: [-1732, -59, -676],
@@ -57,20 +57,6 @@ const neighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const key = (x, y, z) => [x, y, z].join(',');
 const column = (x, z) => x + ',' + z;
 
-function corridorColumns(turns) {
-  if (turns.length === 0) return [];
-  const path = [turns[0]];
-  for (let i = 1; i < turns.length; i++) {
-    const [fromX, fromZ, fromY] = turns[i - 1], [toX, toZ, toY] = turns[i];
-    const distance = Math.abs(toX - fromX) + Math.abs(toZ - fromZ);
-    for (let step = 1; step <= distance; step++) path.push([
-      fromX + Math.sign(toX - fromX) * step, fromZ + Math.sign(toZ - fromZ) * step,
-      fromY + (toY - fromY) * step / distance,
-    ]);
-  }
-  return path;
-}
-
 export function createAetherwildsRegionalCrossings(world, prior) {
   const sites = placements.map(spec => {
     const { biome } = spec, sign = spec.portal[3], archive = archives[biome];
@@ -97,7 +83,7 @@ export function createAetherwildsRegionalCrossings(world, prior) {
     const authoredRoof = Math.max(...room.cells.map(point => point.y));
     const width = Math.max(...room.cells.map(point => Math.abs(point.x)));
     const [entry, exit] = room.entrances.map(point => cz + sign * point.z);
-    const route = corridorColumns(turns), first = route[0] ?? [cx, entry, floor];
+    const route = dungeonCorridorColumns(turns), first = route[0] ?? [cx, entry, floor];
     const last = route.at(-1) ?? [gateX, gateZ, gateY];
     if (first[0] !== gateX || first[1] !== gateZ + sign || first[2] !== gateY ||
         last[0] !== cx || last[1] !== entry - sign || last[2] !== floor)
