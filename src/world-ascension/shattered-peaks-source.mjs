@@ -77,6 +77,8 @@ export function createAscensionPeaks(baseline, readOriginal, sky, entrance, read
   }
 
   return Object.freeze({
+    terraceColumn: (x, z) => hasPeakCandidate(Math.floor(x / 16), Math.floor(z / 16)) ? peaks().terraceColumn(x, z) : null,
+    originalNatural: (x, y, z) => peaks().originalNatural(x, y, z),
     get(x, y, z) {
       if (y < 3 || ![x, y, z].every(Number.isSafeInteger) ||
           !hasPeakCandidate(Math.floor(x / 16), Math.floor(z / 16))) return BLOCK.AIR;
