@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
-import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -70,7 +70,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(useFreshSeed, peaksSeed);
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
-  await settle(page, peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  await settle(page, peaksSeed, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
   await firstRun.close();
 
   phase = 'historical profile preparation';
@@ -115,7 +115,7 @@ try {
   assert.equal(await page.locator('#newWorld').count(), 1);
   await page.locator('#menu').click();
   await page.locator('#newWorld').click();
-  await settle(page, peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  await settle(page, peaksSeed, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
   assert.deepEqual(await save(historicSeed), originalV1);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile('nonblock-stage-assets.json', 'utf8'));
@@ -135,7 +135,7 @@ try {
 
   phase = 'offline foothill streaming';
   await context.setOffline(true);
-  await reload(peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  await reload(peaksSeed, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
   assert.equal(await cell(crest), 505);
   const readUpperView = () => page.locator('#scene').evaluate(scene => ({
     owners: Number(scene.dataset.loadedChunks), upperGpuOwners: Number(scene.dataset.upperGpuOwners),
@@ -177,11 +177,11 @@ try {
   await page.locator('#menu').click();
   await page.locator('#advancedMenu > summary').click();
   await page.locator('#save').click();
-  const v2 = await save(peaksSeed);
-  assert.deepEqual(JSON.parse(v2[0]).edits, [[...crest, 0]]);
-  await reload(peaksSeed, WORLD_ASCENSION_PEAKS_GENERATOR);
+  const current = await save(peaksSeed);
+  assert.deepEqual(JSON.parse(current[0]).edits, [[...crest, 0]]);
+  await reload(peaksSeed, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
   assert.equal(await cell(crest), 0);
-  assert.deepEqual(await save(peaksSeed), v2);
+  assert.deepEqual(await save(peaksSeed), current);
 
   phase = 'historical v1 offline reopening';
   await page.evaluate(({ seed, key }) => localStorage.setItem(key, String(seed)), {
@@ -192,7 +192,7 @@ try {
   assert.deepEqual(await save(historicSeed), originalV1);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-    historicSeed, peaksSeed, firstRunCreatedV2: true, normalNewWorldCreatedV2: true,
+    historicSeed, peaksSeed, generator: WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, firstRunCreatedCurrent: true, normalNewWorldCreatedCurrent: true,
     approach, approachView, crest, crestView,
     offlineMiningReplay: true, historicalV1BytesPreserved: true }, null, 2));
 } catch (error) {

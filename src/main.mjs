@@ -1,4 +1,4 @@
-import {isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain} from './environment-ground.mjs';
+import {isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -164,7 +164,7 @@ async function startLatestProductionWorld(){
       }
       if(seed===null)throw Error('No safe unused world seed available');
       const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:WORLD_ASCENSION_PEAKS_GENERATOR,storage:raw});
+      const loaded=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,storage:raw});
       const stored=saveM2World(scope,loaded.world);
       if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
       setMountainV8Active(raw,true);
@@ -3619,7 +3619,7 @@ function start(nonblockStage=null,developmentHost=null){
     if(storageReadOnly||!save())throw Error('Save current world before creating a new seed');
     const former=world;
     const {createMountainV8IsolatedWorld}=await import('./manual-biomes/mountain-v8-new-world-admission.mjs');
-    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:WORLD_ASCENSION_PEAKS_GENERATOR,storage:rawStorage});
+    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator:WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,storage:rawStorage});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const stored=saveM2World(mountainV8Storage(rawStorage),loaded.world);
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);

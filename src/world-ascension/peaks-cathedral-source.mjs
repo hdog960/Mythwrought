@@ -11,6 +11,9 @@ import { surveyVaultOfStone } from './vault-of-stone.mjs';
 import { surveyDragonspineRidge } from './dragonspine-ridge.mjs';
 import { surveySleepingColossus } from './sleeping-colossus.mjs';
 import { surveyWorldscar } from './worldscar.mjs';
+import { surveyStarwatchObservatory } from './starwatch-observatory.mjs';
+import { surveyLostValley } from './lost-valley.mjs';
+import { surveyMarbleLabyrinth } from './marble-labyrinth.mjs';
 
 const tileSize = 128, margin = 3, width = tileSize - 2 * margin;
 const variants = 6, probes = 8192, tileLimit = 32;
@@ -38,11 +41,18 @@ function tileHash(seed, tx, tz) {
 const worldscar = { regions: ['broken-ridges', 'emerald-highlands', 'crystal-escarpments', 'crown-peaks'],
   low: 21, high: 166, survey: surveyWorldscar, poses: axisPoses };
 
+const starwatchObservatory = { regions: ['crown-peaks', 'broken-ridges', 'emerald-highlands'],
+  low: 21, high: 212, survey: surveyStarwatchObservatory, poses: axisPoses };
+const lostValley = { regions: ['emerald-highlands', 'ironpine-highlands', 'skywater-basins', 'broken-ridges', 'crystal-escarpments'],
+  low: 16, high: 160, survey: surveyLostValley, poses: axisPoses };
+const marbleLabyrinth = { regions: ['broken-ridges', 'crown-peaks', 'crystal-escarpments'],
+  low: 23, high: 228, survey: surveyMarbleLabyrinth, poses: [0, 1, 2, 3].map(turn => ({ turn })) };
+
 export function createAscensionPeaksDiscoveries(world, peaks, read, {
-  includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge, includeSleepingColossus, includeWorldscar
+  includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge, includeSleepingColossus, includeWorldscar, includeFinalPeaks
 } = {}) {
   const { seed } = world;
-  const minimumY = includeWorldscar ? 22 : includeEchoingHall ? 25 : 27;
+  const minimumY = includeFinalPeaks ? 17 : includeWorldscar ? 22 : includeEchoingHall ? 25 : 27;
   const source = { seed, get: read, originalNatural: peaks.originalNatural, terraceColumn: peaks.terraceColumn,
     edits: new Map(), environmentCaves: world.environmentCaves };
   const tiles = new Map();
@@ -70,16 +80,19 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, {
         const formation = recipe.survey(terrain, { x, z, ...pose, reservedAt });
         if (!formation) continue;
         const supports = [...formation.footings, ...(formation.roof ?? []), ...(formation.rim ?? [])];
-        if (![...formation.cells, ...formation.route, ...supports].every(inside)) continue;
+        const paths = [formation.route, ...(formation.loops ?? [])];
+        if (![...formation.cells, ...paths.flat(), ...supports].every(inside)) continue;
         const cells = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
         const shaped = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? terrain.get(x, y, z) };
-        const route = formation.route.map(([x, feet, z]) => ({ x, feet, z }));
-        if (traverseRetainedDescent(shaped, route).reached !== route.length ||
-            traverseRetainedDescent(shaped, route.toReversed()).reached !== route.length) continue;
+        if (!paths.every(path => {
+          const route = path.map(([x, feet, z]) => ({ x, feet, z }));
+          return traverseRetainedDescent(shaped, route).reached === route.length &&
+            traverseRetainedDescent(shaped, route.toReversed()).reached === route.length;
+        })) continue;
         const owners = new Set(formation.cells.map(([x, y, z]) => physicalRegionAt(x, y, z).key));
         const reserved = new Set(cells.keys());
         for (const point of supports) reserved.add(worldKey(...point));
-        for (const [x, feet, z] of formation.route)
+        for (const [x, feet, z] of paths.flat())
           for (const offset of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + offset, z));
         const xs = formation.cells.map(([x]) => x), ys = formation.cells.map(([, y]) => y), zs = formation.cells.map(([, , z]) => z);
         return { cells, owners, reserved, minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys),
@@ -106,6 +119,12 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, {
     }
     if (includeSleepingColossus && (roll & 15) === 8) add(sleepingColossus);
     if (includeWorldscar && (roll & 15) === 9) add(worldscar);
+    if (includeFinalPeaks) {
+      const territory = roll & 15;
+      if (territory === 11) add(starwatchObservatory);
+      if (territory === 12) add(lostValley);
+      if (territory === 4) add(marbleLabyrinth);
+    }
     return formations;
 
     function add(recipe) {
