@@ -71,7 +71,8 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
-const aetherwildsRod = process.argv.includes('--aetherwilds-rod');
+const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
+const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
 const aetherwildsRelic = aetherwildsArrival || aetherwildsOre || process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
@@ -626,10 +627,53 @@ try {
         assert.deepEqual(await readAggregate(), crafted);
         assert.deepEqual(await saved(basinSeed), savedOre);
         assert.deepEqual(errors, []);
-        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-          site, firstOreRecovery: recovered.revision, craftedRevision: crafted.revision, receipt: crafted.receipts.at(-1),
-          inventory: JSON.parse(crafted.state).inventory, atomicAbort: true, insufficientInputsHidden: true,
-          exactColdReplay: true }, null, 2));
+        if (aetherwildsPair) {
+          startPhase('place and pair the crafted Lightning Rod at its native anchor');
+          const pair = { id: 'aw:pair:19:122:-27:146', a: { dimension: 'main', x: 123, y: -26, z: 145 },
+            b: { dimension: 'aetherwilds_v1', x: -1964, y: 34, z: -2030 } };
+          const rodApproach = [122, -26, 144];
+          const aimAnchor = () => page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(123.5, -25.3, 145.5));
+          const visibleRod = () => page.waitForFunction(() => Number(document.querySelector('#scene').dataset.aetherwildsRodVertices) === 228);
+          await walkApproach({ walkFrom, approach: rodApproach, centered: true });
+          await aimAnchor();
+          const place = page.getByRole('button', { name: 'Place Lightning Rod' });
+          await place.waitFor();
+          assert.ok((await place.boundingBox()).height >= 44);
+          const stance = await position();
+          await place.tap();
+          await page.waitForFunction(() => document.querySelector('#status').textContent === 'Placed and paired Lightning Rod');
+          await visibleRod();
+          const installed = await readAggregate();
+          assert.equal(installed.revision, 13);
+          assert.deepEqual(installed.receipts.slice(0, 12), crafted.receipts);
+          assert.deepEqual(JSON.parse(installed.state).rodInstallation, pair);
+          assert.equal(JSON.parse(installed.state).inventory['aetherwilds-lightning-rod'], 0);
+          assert.deepEqual(JSON.parse(installed.receipts.at(-1).outcome), { installed: pair });
+
+          startPhase('reopen the visible native rod and protect its original footing offline');
+          await reload(basinSeed, activeGenerator);
+          await walkApproach({ walkFrom, approach: rodApproach, centered: true });
+          await aimAnchor();
+          await visibleRod();
+          await page.getByRole('button', { name: 'Inspect placed Lightning Rod' }).tap();
+          await page.waitForFunction(() => document.querySelector('#status').textContent === 'Lightning Rod is paired');
+          const foot = [123, -27, 145];
+          await aim(foot, 'targetBlock', foot, null);
+          await page.locator('#dig').tap();
+          await page.waitForFunction(() => document.querySelector('#status').textContent === 'The paired Lightning Rod needs its footing and clear space.');
+          assert.equal(await readCell(foot), 600);
+          assert.deepEqual(await readAggregate(), installed);
+          assert.deepEqual(await saved(basinSeed), savedOre);
+          assert.deepEqual(errors, []);
+          console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+            pair, stance, durableRevision: installed.revision, preservedRecipe: crafted.receipts.at(-1),
+            canonical: installed, worldBytes: savedOre, rodVertices: 228, footing: [...foot, 600], exactColdReplay: true }, null, 2));
+        } else {
+          console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+            site, firstOreRecovery: recovered.revision, craftedRevision: crafted.revision, receipt: crafted.receipts.at(-1),
+            inventory: JSON.parse(crafted.state).inventory, atomicAbort: true, insufficientInputsHidden: true,
+            exactColdReplay: true }, null, 2));
+        }
       } else {
         await reload(basinSeed, activeGenerator);
         assert.deepEqual(await readAggregate(), final);

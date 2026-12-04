@@ -6,6 +6,7 @@ import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 
 const source = 'aetherwilds:gateway-relic';
 const craftSource = 'aetherwilds:lightning-rod';
+const installSource = 'aetherwilds:rod-installation';
 const actorId = 'ordinary-player';
 const item = 'aetherheart';
 const reach = 4.5;
@@ -19,7 +20,7 @@ function craftInventory(inventory) {
 }
 
 export function privateAetherwildsRodStatus(state) {
-  return state.inventory[output] === 1 ? 'crafted' :
+  return state.rodInstallation ? 'installed' : state.inventory[output] === 1 ? 'crafted' :
     !state.ore?.pending && craftInventory(state.inventory) ? 'ready' : 'missing-materials';
 }
 
@@ -43,7 +44,7 @@ export function observeAetherwildsPedestal(world, player, eye, facing, resident,
   return { site, revision };
 }
 
-export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter, oreHost }) {
+export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readPedestal, verifyWriter, oreHost, rodHost }) {
   const scope = { worldId: 'world:' + seed, profileId: 'private-aetherwilds', generation: WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR };
   const current = () => verifyWriter() === true;
   const observe = () => {
@@ -52,6 +53,17 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   };
   const evidence = revision => JSON.stringify({ siteId: site.id, pedestal: site.pedestal, revision });
   const rodClaim = site.id + ':rod';
+  const installationClaim = site.id + ':rod-installed';
+  const atAnchor = () => {
+    const observed = current() ? rodHost?.observeAnchor() : null;
+    return observed?.pair && observed.pair === rodHost.pair ? observed : null;
+  };
+  const installEvidence = revision => JSON.stringify({ pair: rodHost.pair, revision });
+  function matchesInstallation(request) {
+    const at = atAnchor();
+    return at && request.source === installSource && request.attemptId === installationClaim &&
+      request.sourceRevision === 'terrain:' + at.revision && request.evidence === installEvidence(at.revision);
+  }
   const matches = (request, expectedSource, attemptId) => {
     const at = observe();
     return at && request.source === expectedSource && request.attemptId === attemptId &&
@@ -63,10 +75,13 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     const state = JSON.parse(raw);
     const count = state.claimedSite === null ? 0 : state.claimedSite === site.id ? 1 : -1;
     if (count < 0 || !state.inventory ||
-        Object.keys(state).length !== (Object.hasOwn(state, 'ore') ? 3 : 2)) return false;
+        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation'))) return false;
     if (Object.hasOwn(state, 'ore') && !ore?.validate(state.ore)) return false;
     const acquired = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}) };
-    const expected = state.inventory[output] === 1 ? craftInventory(acquired) : acquired;
+    const hasInstallation = Object.hasOwn(state, 'rodInstallation');
+    if (hasInstallation && (!rodHost || JSON.stringify(state.rodInstallation) !== JSON.stringify(rodHost.pair))) return false;
+    const expected = state.inventory[output] === 1 || hasInstallation ? craftInventory(acquired) : acquired;
+    if (hasInstallation && expected) expected[output] = 0;
     return Boolean(expected) && Object.keys(state.inventory).length === Object.keys(expected).length &&
       Object.entries(expected).every(([name, quantity]) => state.inventory[name] === quantity);
   }
@@ -76,6 +91,12 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     plan(request, raw) {
       const state = JSON.parse(raw);
       if (ore?.handles(request.source)) return ore.plan(request, state);
+      if (request.source === installSource) {
+        if (!matchesInstallation(request) || state.ore?.pending || privateAetherwildsRodStatus(state) !== 'crafted') return null;
+        return { claim: installationClaim, state: JSON.stringify({ ...state,
+          inventory: { ...state.inventory, [output]: 0 }, rodInstallation: rodHost.pair }),
+          outcome: JSON.stringify({ installed: rodHost.pair }) };
+      }
       if (request.source === craftSource) {
         if (!matches(request, craftSource, rodClaim) || privateAetherwildsRodStatus(state) !== 'ready') return null;
         return { claim: rodClaim, state: JSON.stringify({ ...state, inventory: craftInventory(state.inventory) }),
@@ -92,7 +113,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
         inventory: { ...state.inventory, [item]: 1 } }), outcome: JSON.stringify({ item, quantity: 1 }) };
     },
     commitGuard: (prior, _next, request) => Boolean(request && (ore?.handles(request.source) ?
-      ore.plan(request, JSON.parse(JSON.parse(prior).state)) : request.source === craftSource ?
+      ore.plan(request, JSON.parse(JSON.parse(prior).state)) : request.source === installSource ?
+        matchesInstallation(request) : request.source === craftSource ?
         matches(request, craftSource, rodClaim) : matches(request, source, site.id))),
   });
   async function prepare(allowInitialization) {
@@ -126,5 +148,17 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     } : {}),
     claim: () => settlePedestal(source, site.id, true),
     craftRod: () => settlePedestal(craftSource, rodClaim, false),
+    async installRod() {
+      const at = atAnchor();
+      if (!at) return { ok: false, reason: 'rod-anchor-unavailable' };
+      const snapshot = await owner.snapshot();
+      if (!snapshot.ok) return snapshot;
+      if (atAnchor()?.revision !== at.revision) return { ok: false, reason: 'rod-anchor-changed' };
+      const prior = JSON.parse(snapshot.raw).receipts.find(receipt => receipt.claim === installationClaim);
+      return prior ? owner.recover(prior.request) : owner.commit({
+        actorId, source: installSource, attemptId: installationClaim, expectedRevision: snapshot.revision,
+        sourceRevision: 'terrain:' + at.revision, evidence: installEvidence(at.revision),
+      });
+    },
   });
 }

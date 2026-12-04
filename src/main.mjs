@@ -86,6 +86,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
+import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -1254,6 +1255,8 @@ function start(nonblockStage=null,developmentHost=null){
   }
   function mountRelicRuntime(relicWorld,relicSite){
     let oreInFlight=false,oreNeedsRecovery=false,recovery,ownerPromise;
+    let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials';
+    let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
     const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
     const resident=(x,y,z)=>{
@@ -1291,26 +1294,49 @@ function start(nonblockStage=null,developmentHost=null){
     craftButton.className='action';
     craftButton.hidden=true;
     craftButton.textContent='Craft Lightning Rod';
-    controls.append(button,craftButton);
+    const installButton=document.createElement('button');
+    installButton.type='button';
+    installButton.className='action';
+    installButton.hidden=true;
+    installButton.textContent='Place Lightning Rod';
+    controls.append(button,craftButton,installButton);
     canvas.parentElement.append(controls);
-    const openRelicOwner=()=>ownerPromise??=openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-      seed:relicWorld.seed,readPedestal,verifyWriter,oreHost}).catch(error=>{
-      ownerPromise=null;
-      throw error;
-    });
+    const readAnchor=()=>verifyWriter()&&pair?
+      observeAetherwildsRodAnchor(relicWorld,pair,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    const openRelicOwner=()=>ownerPromise??=import('./world-ascension/aetherwilds-arrival.mjs')
+      .then(({createAetherwildsArrival})=>{
+        const {arrival}=createAetherwildsArrival(relicWorld.seed);
+        pair=aetherwildsRodPair(relicSite,arrival);
+        return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
+          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor}});
+      }).catch(error=>{
+        ownerPromise=null;
+        throw error;
+      });
     const recoverOre=()=>recovery??=openRelicOwner().then(owner=>owner.recoverOre()).catch(()=>{
       recovery=null;
       return {ok:false,reason:'ore-recovery-unavailable'};
     });
+    const updateControls=()=>{
+      button.hidden=!pedestalReachable;
+      craftButton.hidden=!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
+      craftButton.textContent=craftedStatus==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
+      installButton.hidden=!anchorReachable||craftedStatus!=='crafted'&&craftedStatus!=='installed';
+      installButton.textContent=installed?'Inspect placed Lightning Rod':'Place Lightning Rod';
+      controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden;
+    };
     const syncControls=async()=>{
       const owner=await openRelicOwner();
       const saved=await owner.read();
       if(!saved.ok)return;
       const state=JSON.parse(saved.state);
       if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
-      const craft=privateAetherwildsRodStatus(state);
-      craftButton.hidden=craft==='missing-materials';
-      craftButton.textContent=craft==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
+      craftedStatus=privateAetherwildsRodStatus(state);
+      if(!installed&&state.rodInstallation){
+        installed=state.rodInstallation;
+        rodMesh=aetherwildsRodVertices(installed.a);
+      }
+      updateControls();
     };
     const recoverHarvest=async()=>{
       oreInFlight=true;
@@ -1352,13 +1378,17 @@ function start(nonblockStage=null,developmentHost=null){
         if(!result.ok){
           oreNeedsRecovery=true;
           message('Gateway ore needs save recovery.');
+        }else{
+          if(result.receipt&&JSON.parse(result.receipt.outcome).quantity)message('Recovered gateway ore');
+          return syncControls();
         }
-        else if(result.receipt&&JSON.parse(result.receipt.outcome).quantity)message('Recovered gateway ore');
-      });
-      const hidden=!readPedestal();
-      if(controls.hidden===hidden)return;
-      controls.hidden=hidden;
-      if(!hidden)void syncControls().catch(()=>{});
+      }).catch(()=>{});
+      const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
+      if(pedestalReachable===atPedestal&&anchorReachable===atRod)return;
+      pedestalReachable=atPedestal;
+      anchorReachable=atRod;
+      updateControls();
+      if(atPedestal||atRod)void syncControls().catch(()=>{});
     };
     button.onclick=async event=>{
       if(!readPedestal())return;
@@ -1391,11 +1421,43 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
+    installButton.onclick=async event=>{
+      if(!readAnchor()||oreInFlight||oreNeedsRecovery)return;
+      installButton.disabled=true;
+      try{
+        const result=await (await openRelicOwner()).installRod();
+        if(result.ok){
+          message(result.replayed?'Lightning Rod is paired':'Placed and paired Lightning Rod');
+          await syncControls();
+        }else message('The Lightning Rod needs its original gateway footing.');
+      }catch{message('The Lightning Rod could not be placed. Try again.');}
+      finally{
+        installButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
     return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,
-      get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},close(){
-      controls.remove();
-      void ownerPromise?.then(owner=>owner.close(),()=>{});
-    }};
+      get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
+      protects(cell){
+        return Boolean(installed&&cell&&aetherwildsRodFootprint(installed).some(point=>point.join(',')===cell.join(',')));
+      },
+      drawRod(){
+        if(!installed||!rodMesh||!resident(installed.a.x,installed.a.y,installed.a.z))return 0;
+        if(!rodBuffer||!gl.isBuffer(rodBuffer))rodBuffer=uploadChunkBuffer(gl,rodMesh);
+        gl.bindBuffer(gl.ARRAY_BUFFER,rodBuffer);
+        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
+        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
+        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
+        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+        gl.drawArrays(gl.TRIANGLES,0,rodMesh.length/9);
+        return rodMesh.length/9;
+      },
+      close(){
+        controls.remove();
+        if(rodBuffer&&!gl.isContextLost()&&gl.isBuffer(rodBuffer))gl.deleteBuffer(rodBuffer);
+        void ownerPromise?.then(owner=>owner.close(),()=>{});
+      },
+    };
   }
   window.addEventListener('pagehide',()=>{
     relicRuntime?.close();
@@ -1878,6 +1940,10 @@ function start(nonblockStage=null,developmentHost=null){
     }
     const physicalState=inspectBlockTarget(world,eye(),facing(),selected,player,
       isPack3BlockId(selected)?pack3Yaw:selectedRotation);
+    if(relicRuntime?.protects(mode==='mine'?physicalState.hit:physicalState.adjacent)){
+      message('The paired Lightning Rod needs its footing and clear space.');
+      return;
+    }
     if(mode==='place'&&hasLiveScenery()&&physicalState.adjacent){
       const cell=physicalState.adjacent;
       if(stagedScene()?.bodyIntersects([...cell,...cell.map(n=>n+1)])){
@@ -2439,6 +2505,8 @@ function start(nonblockStage=null,developmentHost=null){
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
         gl.drawArrays(gl.TRIANGLES,0,c.count);
       }
+      if(relicRuntime)canvas.dataset.aetherwildsRodVertices=String(relicRuntime.drawRod());
+      else delete canvas.dataset.aetherwildsRodVertices;
       canvas.dataset.veilreachPhysicalCulled=String(upperCulled);
       canvas.dataset.veilreachPhysicalCulledVertices=String(upperCulledVertices);
       canvas.dataset.veilreachGroundCulled=String(groundCulled);
