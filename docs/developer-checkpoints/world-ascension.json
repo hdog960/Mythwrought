@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a02f0700cf6f2198cfee2287bbd36bf555c5475d",
+  "head": "b42e960b0405ea5c3ed2f1604cafe18df0d1a950",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies the Vault of Stone and Dragonspine Ridge in v34",
+  "phase": "World Ascension qualifies the Sleeping Colossus in v35",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "The Vault uses 237 exact native air cuts and six slate markers with 69 intact roof cells, 87 footholds and the original 17-position walk. Dragonspine Ridge keeps 134 exact cells, 22 native footings and its 21-position walk. Both native routes pass in each direction. The Vault and Echoing Hall coexist in one tile with every older Hall cell and route preserved. Installed Chromium verified 510 assets, entered the carved Vault on foot, mined slate and reopened the exact edit and historical v33 save offline.",
-  "blocker": "The existing Home Screen shortcut still requires the physical iPhone qualification and creator production release gates.",
-  "remaining": "Mount the Sleeping Colossus and remaining Shattered Peaks discoveries, then advance the broader ordinary regional, UNI, Civilization, physical iPhone and production release gates.",
-  "next": "Mount the exact Sleeping Colossus on signed seeds -743 and 10301. Both original atlas selections fit v34 terrain exactly. Reconcile the Worldscar separately against receiving upper terrain before cutting any rift.",
+  "done": "The original Sleeping Colossus atlas places all 342 and 345 source cells while preserving 95 native footings and the 23-position route on each signed seed. Native movement passes both directions. Both grounded views remain within the eight-upper-owner and 25-total-owner limits. Installed Chromium walked beside the colossus, mined gneiss and cold reopened the exact v35 and historical v34 saves. Earlier Shattered Peaks routes and edits remain covered by the preceding published milestones.",
+  "blocker": "Alpha 1.0 and the existing Home Screen shortcut still depend on physical iPhone qualification and the creator production release gate. The original Worldscar site overlaps protected Veilreach owners and the receiving terrain legitimately excludes its original mountain there.",
+  "remaining": "Qualify the Worldscar and later Shattered Peaks discoveries, then continue the outstanding regional, UNI, Civilization, physical iPhone and production gates.",
+  "next": "Use the original Worldscar survey on compatible receiving terrain. Keep the Veilreach sky veto and the exact existing read/write owners. Find a supported receiving site, preserve the source rift and native descent, and qualify it before publishing a carve.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --vault-and-ridge",
-    "Installed Chromium --vault-of-stone verified 510 public asset digests, stock walking and Mine in the carved native route, the previous Hall crest and exact v34 and historical v33 offline saves.",
-    "16 focused update and atomic-cache checks passed and stage v69 manifest checked."
+    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --sleeping-colossus",
+    "Installed Chromium --sleeping-colossus verified 511 public asset digests, stock walking and Mine, the Y41 crest and exact v35 and historical v34 offline saves.",
+    "16 focused update and atomic-cache checks passed and stage v70 manifest checked."
   ],
   "files": [
-    "src/world-ascension/vault-of-stone.mjs",
-    "src/world-ascension/dragonspine-ridge.mjs",
+    "src/world-ascension/sleeping-colossus.mjs",
     "src/world-ascension/peaks-cathedral-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/peaks-vault-ridge-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/peaks-vault-ridge-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/sleeping-colossus-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/sleeping-colossus-browser.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-peaks-vault-ridge-rc1, stage v69 manifest SHA-256 568758670d0f2cfe80bb17f5dfc1e09b936dd2d3256ab32bc8640ff86a72d45d.",
-    "Sleeping Colossus original v9: seed -743 tile [6,-9], origin [878,47,-1124], crest [878,56,-1122], 342 cells at probe 911. Seed 10301 tile [4,5], origin [624,31,666], crest [626,41,666], 345 cells at probe 1138. Both have zero conflicts, mismatched footings or route differences over v34.",
-    "Worldscar original v10 seed -743 tile [8,-10], origin [1088,26,-1179], 537 rows at probe 4491. Receiving v34 differs at every reported treatment, all 111 footings and all 25 route positions. Find a compatible original survey pose and keep existing sky and terrain ownership intact."
+    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-sleeping-colossus-rc1, stage v70 manifest SHA-256 5f448514dfd70540960970e468b8cf581bcc0d8f98efeea8a23c40298ef1df60.",
+    "The archived Worldscar is seed -743 tile [8,-10] at [1088,26,-1179], source v10 probe 4491. Receiving terrain differs at all 537 authored cells, 111 footings and 25 route stations.",
+    "The four neighboring physical chunks [68,-74], [68,-73], [67,-74], [67,-73] all have original Veilreach sky owners. The existing sky and ordinary mountain compositor guards must remain intact while an alternate site is chosen.",
+    "A focused source-v10 survey of four additional assigned tiles around the signed mountain regions on seeds -743 and 10301 returned no Worldscar layout. Broaden the seeded search or continue another source-compatible regional discovery while the Worldscar remains unresolved."
   ]
 }
