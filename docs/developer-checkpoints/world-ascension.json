@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3307aaf6eaf1bbfe8206c2a1931107f80a25cc86",
+  "head": "9d5e7dde11ad01136a6e66fcd9af7b8851c330a5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The second v39 town opens through durable placement and paved road receipts",
+  "phase": "Canonical UNI combat, loot and handcraft reopen on the current v39 profile",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Bramblebend and Meadowford reopen together on seed -743 with 133 cobbles and 135 native route positions. The closed game repairs the interrupted road write, waits for strict receipt 2 and enters both original north doors after cold reopening. The public same-seed slot remains exact.",
-  "blocker": "The second town remains a two-house provisional district. Physical iPhone qualification and separate creator production approval are pending.",
-  "remaining": "Develop a broader natural settlement cohort and more regional sites, continue UNI and World Ascension integration, and close the integrated Alpha gates.",
-  "next": "Continue UNI integration on v39 by exercising the canonical creature and inventory owners in an authenticated current-profile save. Carry both town proofs forward as the foundation for additional natural services.",
+  "done": "The v78 closed game recovers the authenticated v39 settlement and adopts the original canonical creature roster under the existing lease. Stock Mine earns Dry Twigs and the existing Inventory action consumes two for a Splitwood Slat. Cold Chromium reopening keeps the exact receipts, construction owner data and visible inventory.",
+  "blocker": "UNI is qualified in the isolated development host. Physical iPhone qualification and separate creator production approval are pending.",
+  "remaining": "Qualify existing ordinary-save roster adoption under the same scoped writer rules, continue source-backed UNI integration, and close the remaining World Ascension, Civilization and Alpha gates.",
+  "next": "Prepare an exact-copy rehearsal of ordinary-save canonical roster adoption on the current v39 profile. Prove prior native roster bytes, previous-good recovery and same-slot exclusivity before any admission change.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-temperate-town-medium.mjs BUILDER_CHECKOUT --district --stage=PATH passed native replay for the two houses and the 133 original paving cells.",
-    "Chromium passed tests/civ-closed-game-browser.mjs --second-town=PATH on v78 and verified exact receipts, road and entrances."
+    "Native durable audit with --current-profile verified the exact v39 village record and original UNI receipt.",
+    "Chromium passed tests/civ-closed-game-browser.mjs --starter-handcraft against the v39 durable fixture, with cold loot and inventory replay."
   ],
   "files": [
-    "tools/civilization/audit-temperate-town-medium.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-paved-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-paved-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-durable-startup.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-starter-handcraft-browser.json"
   ],
   "recovery": [
-    "Seed -743, site civ:surface-v1:-743:2:0, candidate 20261204-world-ascension-middle-stair-rc3. Exact native placement SHA-256 b427e5f2e0f65217f3cb1b1551ef3b6d84d3331c955da55f8a416909f1657e0d."
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. v39 placement SHA-256 31f5d59f2ada40533d9c540d61fbe1bbc44926142426c2e083161edde28a9c4b. Candidate 20261204-world-ascension-middle-stair-rc3."
   ]
 }
