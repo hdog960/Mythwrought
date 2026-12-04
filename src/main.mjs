@@ -34,7 +34,7 @@ import {normalizedStick,safePointerDelta,stickLookDelta,selectedLookMode,isWorld
 import {chunkKey,editAffectedChunks} from './chunks.mjs';
 import {desertSeamEditAffectedChunks} from './manual-biomes/desert-seam-invalidation.mjs';
 import {calculateGripWidth,normalizeControlSize} from './layout.mjs';
-import {newPlayer,stepPlayer,findSafeSpawn} from './physics.mjs';
+import {newPlayer,stepPlayer,findSafeSpawn,waterImmersion} from './physics.mjs';
 import {applyBlockAction,inspectBlockTarget,intersectsPlayerBlock,BLOCK_NAMES} from './blocks.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block} from './biome130-registry.mjs';
 import {Pack2LiveWorld,loadPack2LiveWorld,savePack2LiveWorld,pack2ExportBundle,pack2ImportBundle} from './pack2-world.mjs';
@@ -3910,6 +3910,7 @@ function start(nonblockStage=null,developmentHost=null){
       // M5 read-only local browser acceptance: no displacement/rotation methods.
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
+      observedWaterImmersion(){return waterImmersion(world,player);},
       civFishingReview(){return fishingReview;},
       gpuUploadFaults(){return [...gpuRetry.faults.entries()].map(([key,value])=>({key,...value}));},
       // Localhost-only acceptance uses actual edit+save and never synthetic
