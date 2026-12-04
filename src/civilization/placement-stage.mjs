@@ -4,6 +4,7 @@ import { saveFingerprint } from '../persistence.mjs';
 import { worldSlotKey } from '../seeds.mjs';
 import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave } from './placement-save-repair.mjs';
+import { settlementClassAtRegion } from './site-discovery.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const stageVersion = 1;
@@ -11,8 +12,11 @@ const roadStageVersion = 2;
 const serviceStageVersion = 3;
 const extensionStageVersion = 4;
 const compactStageVersion = 5;
+const cohortStageVersion = 6;
 const stageFormats = [stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion];
 const maxStageLength = 2 * 1024 * 1024;
+const legacyPlotLimit = 8;
+const cohortPlotLimits = { village: legacyPlotLimit, town: 16, city: 30 };
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
 const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
 
@@ -33,7 +37,13 @@ function hasScope(stage, scope) {
   return stage.site === scope.site && stage.seed === scope.seed && stage.generator === scope.generator;
 }
 
-function validateStage(stage, version) {
+function cohortPlotLimit(site, seed) {
+  const [rx, rz] = site.split(':').slice(3).map(Number);
+  if (![rx, rz].every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) return 0;
+  return cohortPlotLimits[settlementClassAtRegion(seed, rx, rz)];
+}
+
+function validateStage(stage, version, cohort = false) {
   const { site, seed, generator, plots, before, staged } = stage;
   const expectedFields = version === roadStageVersion ? [...fields, 'road'] :
     version === serviceStageVersion ? [...fields, 'service'] : version === extensionStageVersion ? [...fields, 'extension'] : fields;
@@ -41,7 +51,7 @@ function validateStage(stage, version) {
       !Number.isInteger(seed) || seed !== (seed | 0) || !isWorldAscensionGenerator(generator) ||
       typeof site !== 'string' || !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) ||
       !site.startsWith('civ:surface-v1:' + seed + ':') ||
-      !Array.isArray(plots) || plots.length < 1 || plots.length > 8)
+      !Array.isArray(plots) || plots.length < 1 || plots.length > (cohort ? cohortPlotLimit(site, seed) : legacyPlotLimit))
     throw Error('Invalid village stage scope');
   const ids = new Set();
   for (const { canonicalId, sourceVersion, origin, turns } of plots) {
@@ -109,12 +119,47 @@ function packStage(stage, format) {
     staged: { ...staged, base: compactBase(staged.base, before.base[0]) } };
 }
 
-function unpackStage({ format, ...stage }) {
+// New construction often keeps most of the previous native save byte-for-byte.
+// Retain the shared prefix and suffix, with the changed span kept verbatim.
+function packBaseSpan(reference, value) {
+  if (typeof value !== 'string' || typeof reference !== 'string') return value;
+  const sharedLength = Math.min(reference.length, value.length);
+  let prefix = 0, suffix = 0;
+  while (prefix < sharedLength && reference[prefix] === value[prefix]) prefix++;
+  while (suffix < sharedLength - prefix && reference.at(-suffix - 1) === value.at(-suffix - 1)) suffix++;
+  const replacement = value.slice(prefix, value.length - suffix);
+  return replacement.length + 32 < value.length ? [prefix, suffix, replacement] : value;
+}
+
+function unpackBaseSpan(reference, value) {
+  if (!Array.isArray(value)) return value;
+  const [prefix, suffix, replacement] = value;
+  if (value.length !== 3 || typeof reference !== 'string' ||
+      ![prefix, suffix].every(length => Number.isSafeInteger(length) && length >= 0) ||
+      prefix + suffix > reference.length || typeof replacement !== 'string' ||
+      prefix + suffix + replacement.length > maxStageLength) throw Error('Invalid settlement base span');
+  return reference.slice(0, prefix) + replacement + reference.slice(reference.length - suffix);
+}
+
+function packCohortStage(stage, format) {
+  const packed = packStage(stage, format);
+  const reference = packed.before.base[0];
+  packed.before.base[2] = packBaseSpan(reference, packed.before.base[2]);
+  packed.staged.base[0] = packBaseSpan(reference, packed.staged.base[0]);
+  return packed;
+}
+
+function unpackStage({ format, ...stage }, cohort = false) {
   if (!stageFormats.includes(format)) throw Error('Invalid compact stage format');
+  if (cohort) {
+    const reference = stage.before.base[0];
+    stage.before.base[2] = unpackBaseSpan(reference, stage.before.base[2]);
+    stage.staged.base[0] = unpackBaseSpan(reference, stage.staged.base[0]);
+  }
   const base = expandBase(stage.before.base);
   stage.before.base = base;
   stage.staged.base = expandBase(stage.staged.base, base[0]);
-  validateStage(stage, format);
+  validateStage(stage, format, cohort);
   return stage;
 }
 
@@ -131,12 +176,18 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
     road !== undefined ? roadStageVersion : stageVersion;
   const stage = { site, seed, generator, plots, before, staged, ...(road === undefined ? {} : { road }),
     ...(service === undefined ? {} : { service }), ...(extension === undefined ? {} : { extension }) };
-  validateStage(stage, version);
-  const record = stageRecord(version, stage);
-  if (record.length <= maxStageLength) return record;
-  const compact = stageRecord(compactStageVersion, packStage(stage, version));
-  if (compact.length > maxStageLength) throw Error('Village stage exceeds its save budget');
-  return compact;
+  const cohort = plots.length > legacyPlotLimit;
+  validateStage(stage, version, cohort);
+  if (!cohort) {
+    const record = stageRecord(version, stage);
+    if (record.length <= maxStageLength) return record;
+    const compact = stageRecord(compactStageVersion, packStage(stage, version));
+    if (compact.length <= maxStageLength) return compact;
+    validateStage(stage, version, true);
+  }
+  const packed = stageRecord(cohortStageVersion, packCohortStage(stage, version));
+  if (packed.length > maxStageLength) throw Error('Village stage exceeds its save budget');
+  return packed;
 }
 
 export function matchesVillagePlacementPlans(record, scope, plans) {
@@ -149,10 +200,11 @@ function decodeStage(record) {
   try {
     if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
     const { version, checksum, raw } = JSON.parse(record);
-    if ((!stageFormats.includes(version) && version !== compactStageVersion) ||
+    if ((!stageFormats.includes(version) && version !== compactStageVersion && version !== cohortStageVersion) ||
         typeof raw !== 'string' || saveFingerprint(raw) !== checksum) return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
-    if (version === compactStageVersion) return { state: 'verified', stage: unpackStage(stage) };
+    if (version === compactStageVersion || version === cohortStageVersion)
+      return { state: 'verified', stage: unpackStage(stage, version === cohortStageVersion) };
     validateStage(stage, version);
     return { state: 'verified', stage };
   } catch {

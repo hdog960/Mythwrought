@@ -23,6 +23,11 @@ function siteRoll(seed, x, z, salt) {
   return (n ^ (n >>> 16)) >>> 0;
 }
 
+export function settlementClassAtRegion(seed, regionX, regionZ) {
+  const roll = siteRoll(seed, regionX, regionZ, 71571) % 100;
+  return roll < 7 ? 'city' : roll < 28 ? 'town' : 'village';
+}
+
 export function settlementBiomeAt(x, z, seed) {
   const name = v6BiomeAt(x, z, seed)?.name;
   return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
@@ -66,8 +71,7 @@ export function discoverSettlementSite(world, regionX, regionZ) {
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
 
-  const roll = siteRoll(seed, regionX, regionZ, 71571) % 100;
-  const classification = roll < 7 ? 'city' : roll < 28 ? 'town' : 'village';
+  const classification = settlementClassAtRegion(seed, regionX, regionZ);
   const { radius, relief } = siteLimits[classification];
   const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
   const x = regionX * spacing + spacing / 2 + offset(9553);
