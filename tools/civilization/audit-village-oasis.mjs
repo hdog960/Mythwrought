@@ -15,8 +15,8 @@ import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey
 import { replaySavedVillageFishingShore, replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
 const [builder, extensionPath, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && extensionPath && [undefined, '--cohort', '--fishing-source', '--same-world-shore'].includes(mode) && !extra.length,
-  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort, --fishing-source or --same-world-shore');
+assert.ok(builder && extensionPath && [undefined, '--cohort', '--cohort-service', '--fishing-source', '--same-world-shore'].includes(mode) && !extra.length,
+  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort, --cohort-service, --fishing-source or --same-world-shore');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
 const canonicalId = 'r1:house:desert:small:015', sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
@@ -85,7 +85,7 @@ const water = new Set(oasis.water.map(({ at: [x, , z] }) => x + ',' + z));
 assert.ok(walk.route.every(([x, , z]) => !water.has(x + ',' + z)));
 const firstPlot = { plan, overlay, approach };
 let result;
-if (mode === '--cohort') {
+if (mode === '--cohort' || mode === '--cohort-service') {
   const secondId = 'r1:house:desert:small:016', secondVersion = '79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9';
   const secondSource = await readHouse(secondId, secondVersion);
   const protectedPath = new Set([...walk.route, ...approach].map(([x, , z]) => x + ',' + z));
@@ -111,10 +111,45 @@ if (mode === '--cohort') {
   assert.deepEqual(road.at(-1), start);
   assert.ok(road.slice(1, -1).every(([x, , z]) => !reserved(x, z) && !coversColumn(otherPlan, x, z)));
   const protectedOther = new Set(otherApproach.map(([x, , z]) => x + ',' + z));
+  const roadReserved = (x, z) => reserved(x, z) || coversColumn(otherPlan, x, z) || protectedOther.has(x + ',' + z);
+  let service;
+  if (mode === '--cohort-service') {
+    const { service: id } = privateRedwashPlacement;
+    const version = 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b';
+    const { blueprint, fixture } = await catalog.inspectPlacementSource(id, version);
+    assert.equal(hash(JSON.stringify(blueprint)), version);
+    assert.equal(fixture.qualification, 'provisional');
+    assert.equal(await catalog.loadBlueprint(id, { settlement: 'village', version }), null);
+    assert.equal(hash(await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence))),
+      fixture.testedSite.evidenceSha256);
+    const placement = createPlacementContract(fixture.placement);
+    const roadIndex = Math.floor(road.length / 2), anchor = road[roadIndex];
+    const occupiedRoad = new Set(road.map(([x, , z]) => x + ',' + z));
+    const isReserved = (x, z) => roadReserved(x, z) || occupiedRoad.has(x + ',' + z) || water.has(x + ',' + z);
+    let connection;
+    const survey = surveyHearthVillagePlot(world, site, placement, planBuildingPlacement, {
+      radius: 40, centers: [[2032, 10, -435], [2045, 10, -418], [2055, 10, -485],
+        [2010, 9, -385], [1980, 10, -478], [2030, 10, -533]], isReserved, tradeApproach: true,
+      acceptPlacement({ plan: servicePlan, approaches: [lane] }) {
+        const link = findVillageConnection(world, site, anchor, lane.at(-1),
+          (x, z) => isReserved(x, z) || coversColumn(servicePlan, x, z));
+        if (!link?.forward.ok || !link.reverse.ok) return false;
+        connection = link.route;
+        return true;
+      },
+    });
+    assert.ok(survey.candidate, JSON.stringify(survey.refusals));
+    assert.deepEqual(survey.candidate.plan.origin, [2027, 13, -397]);
+    assert.equal(survey.candidate.plan.turns, 1);
+    assert.equal(connection.length, 83);
+    const { traceTradeNavigation } = await import(pathToFileURL(resolve(builder, 'tools/building-pool/trace-trade-navigation.mjs')));
+    service = { blueprint, candidate: survey.candidate, roadIndex, connection, traceTradeNavigation,
+      prepare: getWorld => prepareHearthVillagePlacement(getWorld, site, placement, planBuildingPlacement, survey.candidate,
+        { isReserved, tradeApproach: true }) };
+  }
   const replay = await replayVillageRoad({ world, site, route: road, plots: [firstPlot,
     { plan: otherPlan, overlay: secondSource.overlay, approach: otherApproach }],
-    reserved: (x, z) => reserved(x, z) || coversColumn(otherPlan, x, z) || protectedOther.has(x + ',' + z),
-    doorCrossing: hearthsDoorCrossing, waterAccess: { route: walk.route, oasis } });
+    reserved: roadReserved, doorCrossing: hearthsDoorCrossing, waterAccess: { route: walk.route, oasis }, service });
   result = { secondPlot: { canonicalId: secondId, sourceVersion: secondVersion, origin: otherPlan.origin,
     approach: otherApproach, foundationCells: otherPlan.foundationCells }, road, replay };
 } else {

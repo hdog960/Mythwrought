@@ -312,7 +312,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess }) {
+export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service }) {
   const prepared = await stageVillagePlots(world, plots);
   const { staged } = prepared;
   const before = { edits: staged.save().edits, pack2: staged.pack2Snapshot().cells };
@@ -363,10 +363,36 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     ...walkHouse(loaded, plot, doorCrossing) })) : null;
   const oasisWalk = waterAccess ? replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis) : null;
   assert.deepEqual(replaySnapshot(loaded, reloaded, staged), snapshot);
+  const serviceReplay = service ? replayOasisVillageService(world, prepared, service, poses, waterAccess) : null;
   return { ...snapshot, paving: 'limestone-cobbled-walk',
     roadCells: cells.length, roadSha256: sha256(cells), roadEnds,
     ...(houses ? { houses } : {}), ...(oasisWalk ? { waterAccess: oasisWalk } : {}),
+    ...(serviceReplay ? { service: serviceReplay } : {}),
     forward, reverse, originalConstructionPreserved: true, reservedAndStaleRefused: true };
+}
+
+function replayOasisVillageService(world, prepared, service, roadPoses, waterAccess) {
+  const { staged, layers } = prepared;
+  const { blueprint, candidate, prepare, connection, roadIndex, traceTradeNavigation } = service;
+  const prior = constructionRows(staged, layers);
+  const preflight = prepare(() => staged);
+  assert.equal(preflight.ok, true, preflight.reason);
+  assert.equal(preflight.recheck().ok, true);
+  const { plan, approaches } = candidate, orient = tradePlacementTransform(blueprint, plan);
+  const { doors, doorCells } = placeVillageTrade(staged, layers, blueprint, candidate, orient);
+  const { loaded, reloaded } = reopenVillage(world, prepared);
+  assertConstructionRetained(prior, constructionRows(loaded, reloaded));
+  const travel = verifyTradeTravel(loaded, { blueprint, plan, approaches, orient, doors, doorCells }, traceTradeNavigation, 355);
+  const route = connection.map(([x, feet, z]) => ({ x, feet, z }));
+  route[0] = roadPoses[roadIndex];
+  const forward = traverseRetainedDescent(loaded, route), reverse = traverseRetainedDescent(loaded, route.toReversed());
+  assert.equal(forward.reached, route.length, JSON.stringify(forward));
+  assert.equal(reverse.reached, route.length, JSON.stringify(reverse));
+  const water = replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis, null, true);
+  const upper = upperConstruction(loaded, [...blueprint.voxels.map(({ x, y, z }) => orient([x, y, z])), ...doorCells]);
+  return { canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns,
+    foundationCells: plan.foundationCells, approaches, connection, linkedAt: roadPoses[roadIndex], forward, reverse, ...travel,
+    ...upper, water, priorConstructionRetained: true, snapshot: replaySnapshot(loaded, reloaded, staged) };
 }
 
 export function replayVillageService({ blueprint, contract, candidate, site, connection, houseReserved, reserved, planBuildingPlacement,
