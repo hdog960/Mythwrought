@@ -154,7 +154,7 @@ if (mode) {
       import(pathToFileURL(resolve(source, 'tools/building-pool/trace-trade-navigation.mjs'))),
     ]);
   let fixture;
-  replay = replayVillageExtension({ serviceFixture, expectedServiceSha256, seed, site, additions, planBuildingPlacement, waterAccess,
+  replay = replayVillageExtension({ sourceFixture: serviceFixture, expectedSourceSha256: expectedServiceSha256, seed, site, additions, planBuildingPlacement, waterAccess,
     buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation,
     captureStage: extensionPath ? result => { fixture = result; } : undefined });
   if (extensionPath) await writeFile(extensionPath, JSON.stringify(fixture) + '\n', { flag: 'wx' });

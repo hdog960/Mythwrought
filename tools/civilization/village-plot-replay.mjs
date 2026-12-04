@@ -587,14 +587,15 @@ export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlac
     revertedEditRefused: true, saveBytesPreserved: true };
 }
 
-export function replayVillageExtension({ serviceFixture, expectedServiceSha256, seed, site, additions, planBuildingPlacement,
+export function replayVillageExtension({ sourceFixture, expectedSourceSha256, seed, site, additions, planBuildingPlacement,
   buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage, measureStage,
-  preparePlot = prepareHearthVillagePlacement, extension = 'first-six' }) {
-  assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), expectedServiceSha256);
-  const identity = villagePlacementStageScope(serviceFixture.record);
-  const { stage: serviceStage } = openVillagePlacementStage(serviceFixture.record, { ...identity, seed, site: site.id });
-  assert.ok(serviceStage?.service && serviceStage.service === serviceFixture.blueprint.id, 'Invalid verified service stage');
-  const { staged: original, plots: previousPlots, generator } = serviceStage;
+  preparePlot = prepareHearthVillagePlacement, extension = 'first-six', retainedRoutes = [] }) {
+  assert.equal(createHash('sha256').update(sourceFixture.record).digest('hex'), expectedSourceSha256);
+  const identity = villagePlacementStageScope(sourceFixture.record);
+  const { stage: previousStage } = openVillagePlacementStage(sourceFixture.record, { ...identity, seed, site: site.id });
+  assert.ok(previousStage?.extension || (previousStage?.service && previousStage.service === sourceFixture.blueprint?.id),
+    'Invalid verified predecessor stage');
+  const { staged: original, plots: previousPlots, generator } = previousStage;
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
@@ -617,18 +618,20 @@ export function replayVillageExtension({ serviceFixture, expectedServiceSha256, 
   });
   const { loaded, reloaded } = reopenVillage(staged, { storage, staged, layers });
   assertConstructionRetained(prior, constructionRows(loaded, reloaded));
+  function walkLink(route) {
+    const points = route.map(([x, feet, z]) => loaded.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ?
+      pavedRoadPosition(loaded, x, feet, z) : { x, feet, z });
+    const forward = traverseRetainedDescent(loaded, points), reverse = traverseRetainedDescent(loaded, points.toReversed());
+    assert.ok(forward.ok && reverse.ok, 'Linked settlement route');
+    return { forward, reverse };
+  }
   const buildings = placed.map(placement => {
     const travel = placement.overlay ? walkHouse(loaded, placement, hearthsDoorCrossing) :
       verifyTradeTravel(loaded, placement, traceTradeNavigation, 542);
-    const links = placement.links.map(({ route }) => {
-      const points = route.map(([x, feet, z]) => loaded.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ?
-        pavedRoadPosition(loaded, x, feet, z) : { x, feet, z });
-      const forward = traverseRetainedDescent(loaded, points), reverse = traverseRetainedDescent(loaded, points.toReversed());
-      assert.ok(forward.ok && reverse.ok, placement.plan.canonicalId + ' connection');
-      return { forward, reverse };
-    });
+    const links = placement.links.map(({ route }) => walkLink(route));
     return { id: placement.plan.canonicalId, ...travel, links };
   });
+  const retained = placed.length ? retainedRoutes.map(walkLink) : [];
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
   let stage;
   if ((captureStage || measureStage) && placed.length) {
@@ -662,11 +665,15 @@ export function replayVillageExtension({ serviceFixture, expectedServiceSha256, 
         const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
           door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
           candidate: row.candidate, door: row.doorCells[0] });
-        captureStage({ record, builds, access: buildings[0].exterior?.[0] ?? buildings[0].exteriorWalk });
+        const neighborhood = placed.filter(row => row.overlay).map(({ plan, approach, links }) => ({
+          plan, approaches: [approach], routes: links.map(({ route }) => route),
+        }));
+        captureStage({ record, builds, neighborhood, access: buildings[0].exterior?.[0] ?? buildings[0].exteriorWalk });
       }
     }
   }
   return { ...replaySnapshot(loaded, reloaded, staged), buildings,
+    ...(retained.length ? { retainedRoutes: retained } : {}),
     ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true,
     ...(waterAccess ? { water: replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis, null, true) } : {}),
     ...(stage ? { stage } : {}) };

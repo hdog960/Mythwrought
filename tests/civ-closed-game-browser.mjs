@@ -118,6 +118,15 @@ if (secondServiceFixture) {
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
 const townResidence = Boolean((currentTown || secondTown?.secondService) && extensionFixture);
+const followupArg = process.argv.find(arg => arg.startsWith('--village-followup='));
+assert.ok(!followupArg || (secondTown?.secondService && townResidence), 'A follow-up uses the staged second-town residence');
+const followupFixture = followupArg ? JSON.parse(await readFile(followupArg.slice('--village-followup='.length), 'utf8')) : null;
+if (followupFixture) {
+  const evidence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04',
+    'civ-v39-second-town-additional-residence-native.json'), 'utf8'));
+  assert.equal(createHash('sha256').update(followupFixture.record).digest('hex'), evidence.residence.stage.sha256);
+  assert.equal(JSON.parse(followupFixture.record).version, evidence.residence.stage.format);
+}
 if (townResidence) {
   const residenceEvidence = secondTown ? 'civ-v39-second-town-residence-native.json' : 'civ-v39-town-compact-residence.json';
   const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', residenceEvidence), 'utf8'));
@@ -174,7 +183,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence, copiedRoster }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture, townResidence, copiedRoster }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -409,7 +418,7 @@ try {
           return receipts.map(result => result.receipt);
         } finally { owner.close(); }
       },
-      async stageExtension(adopted) {
+      async stageExtension({ adopted = false, followup = false } = {}) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { housePositions, placeHouse } = await load('civilization/hearth-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
@@ -417,10 +426,12 @@ try {
         const { inspectVillagePlacementStage, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension } =
           await load('civilization/placement-stage.mjs');
         const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
-        const { record, builds, access } = extensionFixture;
+        const { record, builds, access } = followup ? followupFixture : extensionFixture;
         const { extension } = villagePlacementStageExtension(record);
         const { placement, request: service, requests } = window.service;
-        const history = adopted ? [...requests, window.latestRosterAdoption] : requests;
+        const prior = followup ? window.extension : null;
+        const predecessor = prior?.request ?? service;
+        const history = prior ? [...prior.history, predecessor] : adopted ? [...requests, window.latestRosterAdoption] : requests;
         const recovered = () => inspectVillagePlacementStage(worldStorage, record, identity).state === 'staged';
         const options = { storage: rawStorage, isolated: true, scope: identity,
           verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
@@ -429,13 +440,14 @@ try {
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
-        if (extension !== (townResidence ? 'town-residence' : 'first-six') ||
-            builds.length !== (townResidence ? 1 : 3) || !window.fixture.serviceRecovered())
-          throw Error('Extension does not match the qualified service save');
+        const expected = followup ? 'town-residence-followup' : townResidence ? 'town-residence' : 'first-six';
+        if (extension !== expected || builds.length !== (townResidence ? 1 : 3) ||
+            !(prior ? prior.recovered() : window.fixture.serviceRecovered()))
+          throw Error('Extension does not match the qualified predecessor save');
         const previous = await openOwner(() => null);
         let original;
         const finalized = await withReconciledVillageWorld({ ...options, seed, generator,
-          readCommittedReceipt: value => value === service.evidence ? previous.recover(service) : null }, async status => {
+          readCommittedReceipt: value => value === predecessor.evidence ? previous.recover(predecessor) : null }, async status => {
           original = await previous.read();
           return status;
         }).finally(() => previous.close());
@@ -707,7 +719,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence, copiedRoster });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture, townResidence, copiedRoster });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -747,13 +759,22 @@ try {
     assert.deepEqual(await setup.evaluate(() => window.fixture.commitService()), [1, 2, 3, 4]);
   }
   const priorRoster = rosterBeforeExtension ? await setup.evaluate(() => window.fixture.adoptRoster(false)) : null;
-  const extensionResult = extensionFixture ? await setup.evaluate(adopted => window.fixture.stageExtension(adopted), rosterBeforeExtension) : null;
-  if (extensionResult) {
+  const firstExtension = extensionFixture ?
+    await setup.evaluate(adopted => window.fixture.stageExtension({ adopted }), rosterBeforeExtension) : null;
+  if (firstExtension) {
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
   }
+  const additionalExtension = followupFixture ? await setup.evaluate(() => window.fixture.stageExtension({ followup: true })) : null;
+  if (additionalExtension) {
+    await first.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
+    await setup.evaluate(() => window.fixture.commitExtension());
+  }
+  const extensionResult = additionalExtension ?? firstExtension;
   const adoption = canonical ? await setup.evaluate(({ natural, starterCohort, fiberLure, rodRoute }) =>
     window.fixture.adoptRoster(natural, starterCohort, fiberLure, rodRoute),
   { natural, starterCohort, fiberLure, rodRoute: reedRod ? rodRoute : null }) : null;
@@ -822,9 +843,11 @@ try {
     for (const door of extensionResult.doors)
       assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
     if (townResidence) {
-      const { access: { from: [x, feet, z] }, doors: [at] } = extensionResult;
-      const cross = Math.floor(x) === at[0] ? 0 : 2;
-      await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+      const arrivals = additionalExtension ? [firstExtension, additionalExtension] : [extensionResult];
+      for (const { access: { from: [x, feet, z] }, doors: [at] } of arrivals) {
+        const cross = Math.floor(x) === at[0] ? 0 : 2;
+        await enterService(reopened, { at, cross, lane: cross === 0 ? x : z, approach: [Math.floor(x), feet, Math.floor(z)] });
+      }
     } else {
       await reopened.evaluate(({ access: { from }, doors: [door] }) => {
         const [x, feet, z] = from;
@@ -856,7 +879,8 @@ try {
     }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
-    assert.deepEqual(receipts, priorRoster || townResidence ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
+    const expectedReceiptCount = additionalExtension ? 6 : priorRoster || townResidence ? 5 : 4;
+    assert.deepEqual(receipts, Array.from({ length: expectedReceiptCount }, (_, index) => index + 1));
     if (oasisVillage) assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
@@ -864,6 +888,7 @@ try {
       chromium: browser.version(), seed, ...extensionResult, receipts,
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
       ...(townResidence ? { generator: identity.generator, classification: 'town', compactWitness: true, roadCount: roadResult.count } : {}),
+      ...(additionalExtension ? { previousResidence: firstExtension, bothResidenceEntrancesReopened: true } : {}),
       ...(oasisVillage ? { nativeWaterCell: [2002, 7, -526], pavingCount: roadResult.count } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
