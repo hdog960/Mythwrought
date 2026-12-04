@@ -84,7 +84,7 @@ import * as nonblockGeometry from './nonblock/candidate-scene.mjs';
 import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
-import {observeAetherwildsPedestal,openPrivateAetherwildsRelic} from './world-ascension/aetherwilds-relic-claim.mjs';
+import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
@@ -1253,7 +1253,7 @@ function start(nonblockStage=null,developmentHost=null){
     relicRuntime=site?.artifactEligible?mountRelicRuntime(world,site):null;
   }
   function mountRelicRuntime(relicWorld,relicSite){
-    let oreInFlight=false,recovery,ownerPromise;
+    let oreInFlight=false,oreNeedsRecovery=false,recovery,ownerPromise;
     const readRevision=createMobSourceRevision(relicWorld);
     const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
     const resident=(x,y,z)=>{
@@ -1286,7 +1286,12 @@ function start(nonblockStage=null,developmentHost=null){
     button.type='button';
     button.className='action';
     button.textContent='Claim Aetherheart';
-    controls.append(button);
+    const craftButton=document.createElement('button');
+    craftButton.type='button';
+    craftButton.className='action';
+    craftButton.hidden=true;
+    craftButton.textContent='Craft Lightning Rod';
+    controls.append(button,craftButton);
     canvas.parentElement.append(controls);
     const openRelicOwner=()=>ownerPromise??=openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
       seed:relicWorld.seed,readPedestal,verifyWriter,oreHost}).catch(error=>{
@@ -1297,32 +1302,63 @@ function start(nonblockStage=null,developmentHost=null){
       recovery=null;
       return {ok:false,reason:'ore-recovery-unavailable'};
     });
+    const syncControls=async()=>{
+      const owner=await openRelicOwner();
+      const saved=await owner.read();
+      if(!saved.ok)return;
+      const state=JSON.parse(saved.state);
+      if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
+      const craft=privateAetherwildsRodStatus(state);
+      craftButton.hidden=craft==='missing-materials';
+      craftButton.textContent=craft==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
+    };
+    const recoverHarvest=async()=>{
+      oreInFlight=true;
+      try{
+        recovery=null;
+        const result=await recoverOre();
+        oreNeedsRecovery=!result.ok;
+        message(!result.ok?'Gateway ore needs save recovery.':
+          result.receipt&&JSON.parse(result.receipt.outcome).quantity?'Recovered gateway ore':'Gateway ore is ready.');
+      }finally{oreInFlight=false;}
+    };
     const harvest=async(cell,apply)=>{
       oreInFlight=true;
       try{
         const ready=await recoverOre();
-        if(!ready.ok){message('Gateway ore needs save recovery.');return;}
+        if(!ready.ok){
+          oreNeedsRecovery=true;
+          message('Gateway ore needs save recovery.');
+          return;
+        }
         const result=await (await openRelicOwner()).harvest(cell,apply);
         if(result.ok&&result.receipt){
           const {item,quantity}=JSON.parse(result.receipt.outcome);
           if(quantity)message('Collected '+(item==='veil-metal'?'Veil Metal':'Luminal Stone'));
           else message('Ore left in place. Aim at the block and try again.');
-        }else message(result.reason==='ore-save-needs-recovery'?
-          'Gateway ore needs save recovery.':'Gateway ore was not collected.');
-      }catch{message('Gateway ore was not collected. Try again.');}
+        }else{
+          oreNeedsRecovery=result.reason==='ore-save-needs-recovery';
+          message(oreNeedsRecovery?'Gateway ore needs save recovery.':'Gateway ore was not collected.');
+        }
+        if(!controls.hidden)await syncControls();
+      }catch{
+        oreNeedsRecovery=true;
+        message('Gateway ore was not collected. Try again.');
+      }
       finally{oreInFlight=false;}
     };
     const refresh=()=>{
       if(verifyWriter()&&!recovery&&!oreInFlight)void recoverOre().then(result=>{
-        if(!result.ok)message('Gateway ore needs save recovery.');
+        if(!result.ok){
+          oreNeedsRecovery=true;
+          message('Gateway ore needs save recovery.');
+        }
         else if(result.receipt&&JSON.parse(result.receipt.outcome).quantity)message('Recovered gateway ore');
       });
       const hidden=!readPedestal();
       if(controls.hidden===hidden)return;
       controls.hidden=hidden;
-      if(!hidden)void openRelicOwner().then(owner=>owner.read()).then(saved=>{
-        if(saved.ok&&JSON.parse(saved.state).claimedSite===relicSite.id)button.textContent='Inspect pedestal';
-      }).catch(()=>{});
+      if(!hidden)void syncControls().catch(()=>{});
     };
     button.onclick=async event=>{
       if(!readPedestal())return;
@@ -1330,8 +1366,8 @@ function start(nonblockStage=null,developmentHost=null){
       try{
         const result=await (await openRelicOwner()).claim();
         if(result.ok){
-          button.textContent='Inspect pedestal';
           message(result.replayed?'Aetherheart already collected':'Collected Aetherheart');
+          await syncControls();
         }else message('The pedestal must be reached to claim its relic.');
       }catch{
         message('The Aetherheart could not be recorded. Try again.');
@@ -1340,7 +1376,23 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
-    return {site:relicSite,verifyWriter,harvest,refresh,get busy(){return oreInFlight;},close(){
+    craftButton.onclick=async event=>{
+      if(!readPedestal()||oreInFlight||oreNeedsRecovery)return;
+      craftButton.disabled=true;
+      try{
+        const result=await (await openRelicOwner()).craftRod();
+        if(result.ok){
+          message(result.replayed?'Lightning Rod already crafted':'Crafted Lightning Rod');
+          await syncControls();
+        }else message('The Lightning Rod needs an Aetherheart, three Veil Metal and two Luminal Stone.');
+      }catch{message('The Lightning Rod could not be crafted. Try again.');}
+      finally{
+        craftButton.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,
+      get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},close(){
       controls.remove();
       void ownerPromise?.then(owner=>owner.close(),()=>{});
     }};
@@ -1754,6 +1806,10 @@ function start(nonblockStage=null,developmentHost=null){
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
     syncRelicRuntime();
     if(relicRuntime&&(relicRuntime.busy||!relicRuntime.verifyWriter()))return;
+    if(relicRuntime?.needsRecovery){
+      void relicRuntime.recoverHarvest();
+      return;
+    }
     if(mode==='mine'&&fishingEquipped){
       fishingReview=null;
       presentPrivateFishing(privateFishing.action(Math.floor(performance.now())));

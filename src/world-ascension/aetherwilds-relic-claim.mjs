@@ -1,13 +1,27 @@
-import { planRelicEligibility } from '../aetherwilds/gateway.mjs';
+import { planRelicEligibility, ROD_RECIPE_PROPOSAL } from '../aetherwilds/gateway.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK, collides, raycast } from '../voxel.mjs';
 import { createPrivateAetherwildsOre } from './aetherwilds-ore.mjs';
 
 const source = 'aetherwilds:gateway-relic';
+const craftSource = 'aetherwilds:lightning-rod';
 const actorId = 'ordinary-player';
 const item = 'aetherheart';
 const reach = 4.5;
+const { inputs, output } = ROD_RECIPE_PROPOSAL;
+
+function craftInventory(inventory) {
+  if (inventory[output] || !inputs.every(({ item, quantity }) => inventory[item] >= quantity)) return null;
+  const next = { ...inventory };
+  for (const { item, quantity } of inputs) next[item] -= quantity;
+  return { ...next, [output]: 1 };
+}
+
+export function privateAetherwildsRodStatus(state) {
+  return state.inventory[output] === 1 ? 'crafted' :
+    !state.ore?.pending && craftInventory(state.inventory) ? 'ready' : 'missing-materials';
+}
 
 export function observeAetherwildsPedestal(world, player, eye, facing, resident, readRevision) {
   const site = world.base?.aetherwildsGatewaySite;
@@ -37,9 +51,10 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     return at?.site === site ? at : null;
   };
   const evidence = revision => JSON.stringify({ siteId: site.id, pedestal: site.pedestal, revision });
-  const matches = request => {
+  const rodClaim = site.id + ':rod';
+  const matches = (request, expectedSource, attemptId) => {
     const at = observe();
-    return at && request.source === source && request.attemptId === site.id &&
+    return at && request.source === expectedSource && request.attemptId === attemptId &&
       request.sourceRevision === 'terrain:' + at.revision && request.evidence === evidence(at.revision) ? at : null;
   };
   const ore = oreHost && createPrivateAetherwildsOre({ site, actorId, ...oreHost });
@@ -47,11 +62,12 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   function validate(raw) {
     const state = JSON.parse(raw);
     const count = state.claimedSite === null ? 0 : state.claimedSite === site.id ? 1 : -1;
-    if (count < 0 || state.inventory?.[item] !== count ||
+    if (count < 0 || !state.inventory ||
         Object.keys(state).length !== (Object.hasOwn(state, 'ore') ? 3 : 2)) return false;
     if (Object.hasOwn(state, 'ore') && !ore?.validate(state.ore)) return false;
-    const expected = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}) };
-    return Object.keys(state.inventory).length === Object.keys(expected).length &&
+    const acquired = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}) };
+    const expected = state.inventory[output] === 1 ? craftInventory(acquired) : acquired;
+    return Boolean(expected) && Object.keys(state.inventory).length === Object.keys(expected).length &&
       Object.entries(expected).every(([name, quantity]) => state.inventory[name] === quantity);
   }
   const owner = await openGameplayTransactions({ indexedDB, scope,
@@ -60,7 +76,12 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     plan(request, raw) {
       const state = JSON.parse(raw);
       if (ore?.handles(request.source)) return ore.plan(request, state);
-      const at = matches(request);
+      if (request.source === craftSource) {
+        if (!matches(request, craftSource, rodClaim) || privateAetherwildsRodStatus(state) !== 'ready') return null;
+        return { claim: rodClaim, state: JSON.stringify({ ...state, inventory: craftInventory(state.inventory) }),
+          outcome: JSON.stringify({ inputs, output: { item: output, quantity: 1 } }) };
+      }
+      const at = matches(request, source, site.id);
       if (!at) return null;
       const proposal = planRelicEligibility({ gateway: { ...site, ok: true },
         observation: { siteId: site.id, loaded: true, pedestalReachable: true, claimed: state.claimedSite !== null,
@@ -71,7 +92,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
         inventory: { ...state.inventory, [item]: 1 } }), outcome: JSON.stringify({ item, quantity: 1 }) };
     },
     commitGuard: (prior, _next, request) => Boolean(request && (ore?.handles(request.source) ?
-      ore.plan(request, JSON.parse(JSON.parse(prior).state)) : matches(request))),
+      ore.plan(request, JSON.parse(JSON.parse(prior).state)) : request.source === craftSource ?
+        matches(request, craftSource, rodClaim) : matches(request, source, site.id))),
   });
   async function prepare(allowInitialization) {
     const snapshot = await owner.snapshot();
@@ -79,6 +101,18 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     if (!allowInitialization()) return { ok: false, reason: 'source-unavailable' };
     const initialized = await owner.initialize();
     return initialized.ok || initialized.reason === 'already-initialized' ? owner.snapshot() : initialized;
+  }
+  async function settlePedestal(action, claim, initialize) {
+    const at = observe();
+    if (!at) return { ok: false, reason: 'pedestal-unavailable' };
+    const snapshot = await (initialize ? prepare(observe) : owner.snapshot());
+    if (!snapshot.ok) return snapshot;
+    if (observe()?.revision !== at.revision) return { ok: false, reason: 'pedestal-changed' };
+    const prior = JSON.parse(snapshot.raw).receipts.find(receipt => receipt.claim === claim);
+    return prior ? owner.recover(prior.request) : owner.commit({
+      actorId, source: action, attemptId: claim, expectedRevision: snapshot.revision,
+      sourceRevision: 'terrain:' + at.revision, evidence: evidence(at.revision),
+    });
   }
   return Object.freeze({
     close: owner.close,
@@ -90,17 +124,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
         return snapshot.ok ? ore.harvest(owner, cell, mine) : snapshot;
       },
     } : {}),
-    async claim() {
-      const at = observe();
-      if (!at) return { ok: false, reason: 'pedestal-unavailable' };
-      const snapshot = await prepare(observe);
-      if (!snapshot.ok) return snapshot;
-      if (observe()?.revision !== at.revision) return { ok: false, reason: 'pedestal-changed' };
-      const prior = JSON.parse(snapshot.raw).receipts.find(receipt => receipt.claim === site.id);
-      return prior ? owner.recover(prior.request) : owner.commit({
-        actorId, source, attemptId: site.id, expectedRevision: snapshot.revision,
-        sourceRevision: 'terrain:' + at.revision, evidence: evidence(at.revision),
-      });
-    },
+    claim: () => settlePedestal(source, site.id, true),
+    craftRod: () => settlePedestal(craftSource, rodClaim, false),
   });
 }

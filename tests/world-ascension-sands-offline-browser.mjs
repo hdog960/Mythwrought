@@ -68,7 +68,8 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
-const aetherwildsOre = process.argv.includes('--aetherwilds-ore');
+const aetherwildsRod = process.argv.includes('--aetherwilds-rod');
+const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
 const aetherwildsRelic = aetherwildsOre || process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-v42-gateway-native.json', import.meta.url), 'utf8')) : null;
@@ -294,10 +295,11 @@ try {
     const put = IDBObjectStore.prototype.put;
     IDBObjectStore.prototype.put = function (value, key) {
       const request = put.call(this, value, key);
-      if (window.rejectGatewayOreCredit && typeof value === 'string' && this.name === 'profiles' &&
-          JSON.parse(value).receipts?.at(-1)?.claim.startsWith('aw:gateway:v2:19:122:-27:146:ore:')) {
-        this.transaction.abort();
-      }
+      if (typeof value !== 'string' || this.name !== 'profiles' ||
+          (!window.rejectGatewayOreCredit && !window.rejectGatewayRod)) return request;
+      const claim = JSON.parse(value).receipts?.at(-1)?.claim;
+      if (window.rejectGatewayOreCredit && claim?.startsWith('aw:gateway:v2:19:122:-27:146:ore:') ||
+          window.rejectGatewayRod && claim === 'aw:gateway:v2:19:122:-27:146:rod') this.transaction.abort();
       return request;
     };
   });
@@ -464,7 +466,7 @@ try {
     const original = await saved(basinSeed);
     const walkFrom = [122, -26, 138], approach = [122, -26, 142], pedestal = [122, -24, 146];
     const site = 'aw:gateway:v2:19:122:-27:146';
-    const button = page.locator('.world-context-actions button');
+    const button = page.locator('.world-context-actions button:first-child');
     const position = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
     const aimPedestal = point => page.evaluate(point => window.__mythwroughtTest.aimAt(...point), point);
     const readAggregate = () => page.evaluate(async ({ scope, prefix, generator }) => {
@@ -510,6 +512,13 @@ try {
         { material: 'Luminal Stone', cell: [118, -26, 146], from: [120, -26, 146] },
         { material: 'Veil Metal', cell: [120, -20, 149], from: [120, -26, 149] },
       ];
+      if (aetherwildsRod) {
+        await walkApproach({ walkFrom, approach, centered: true });
+        await aimPedestal(pedestal);
+        await page.getByRole('button', { name: 'Inspect pedestal' }).waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Craft Lightning Rod' }).isVisible(), false);
+        assert.equal((await readAggregate()).revision, 1);
+      }
       startPhase('interrupt the first ore credit after the stock Mine save');
       await reload(basinSeed, activeGenerator);
       await page.evaluate(() => { window.rejectGatewayOreCredit = true; });
@@ -547,35 +556,73 @@ try {
       assert.deepEqual(JSON.parse(savedOre[0]).edits, cells.map(({ cell }) => [...cell, 0])
         .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]));
       assert.equal(savedOre[1], original[1]);
-      await reload(basinSeed, activeGenerator);
-      assert.deepEqual(await readAggregate(), final);
-      assert.deepEqual(await saved(basinSeed), savedOre);
+      if (aetherwildsRod) {
+        startPhase('craft the exact Lightning Rod recipe at the original pedestal');
+        await walkApproach({ walkFrom, approach, centered: true });
+        await aimPedestal(pedestal);
+        const craft = page.getByRole('button', { name: 'Craft Lightning Rod' });
+        await craft.waitFor();
+        await page.evaluate(() => { window.rejectGatewayRod = true; });
+        await craft.tap();
+        await page.waitForFunction(() => document.querySelector('#status').textContent === 'The Lightning Rod could not be crafted. Try again.');
+        assert.deepEqual(await readAggregate(), final);
 
-      startPhase('switch live to the v42 world and back through the actual seed menu');
-      const initialPage = await page.evaluate(() => performance.timeOrigin);
-      async function switchTo(seed, generator) {
-        await page.locator('#menu').click();
-        await page.locator('#seedInput').fill(String(seed));
-        await page.locator('#switchWorld').click();
-        await settle(seed, generator);
-        if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+        await page.evaluate(() => { window.rejectGatewayRod = false; });
+        await craft.tap();
+        await page.waitForFunction(() => document.querySelector('#status').textContent === 'Crafted Lightning Rod');
+        const crafted = await readAggregate();
+        assert.equal(crafted.revision, 12);
+        assert.deepEqual(crafted.receipts.slice(0, -1), final.receipts);
+        assert.deepEqual(JSON.parse(crafted.state).inventory, {
+          aetherheart: 0, 'veil-metal': 0, 'luminal-stone': 0, 'aetherwilds-lightning-rod': 1,
+        });
+        assert.deepEqual(JSON.parse(crafted.receipts.at(-1).outcome), {
+          inputs: [{ item: 'aetherheart', quantity: 1 }, { item: 'veil-metal', quantity: 3 }, { item: 'luminal-stone', quantity: 2 }],
+          output: { item: 'aetherwilds-lightning-rod', quantity: 1 },
+        });
+        await reload(basinSeed, activeGenerator);
+        await walkApproach({ walkFrom, approach, centered: true });
+        await aimPedestal(pedestal);
+        await page.getByRole('button', { name: 'Inspect Lightning Rod' }).tap();
+        await page.waitForFunction(() => document.querySelector('#status').textContent === 'Lightning Rod already crafted');
+        assert.deepEqual(await readAggregate(), crafted);
+        assert.deepEqual(await saved(basinSeed), savedOre);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+          site, firstOreRecovery: recovered.revision, craftedRevision: crafted.revision, receipt: crafted.receipts.at(-1),
+          inventory: JSON.parse(crafted.state).inventory, atomicAbort: true, insufficientInputsHidden: true,
+          exactColdReplay: true }, null, 2));
+      } else {
+        await reload(basinSeed, activeGenerator);
+        assert.deepEqual(await readAggregate(), final);
+        assert.deepEqual(await saved(basinSeed), savedOre);
+
+        startPhase('switch live to the v42 world and back through the actual seed menu');
+        const initialPage = await page.evaluate(() => performance.timeOrigin);
+        async function switchTo(seed, generator) {
+          await page.locator('#menu').click();
+          await page.locator('#seedInput').fill(String(seed));
+          await page.locator('#switchWorld').click();
+          await settle(seed, generator);
+          if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+        }
+        const [oldSeed, oldGenerator, oldEdit] = historical[0];
+        await switchTo(oldSeed, oldGenerator);
+        assert.equal(await button.count(), 0);
+        assert.equal(await readCell(oldEdit.slice(0, 3)), oldEdit[3]);
+        assert.deepEqual(await saved(oldSeed), originals.get(oldSeed));
+        await switchTo(basinSeed, activeGenerator);
+        assert.equal(await page.evaluate(() => performance.timeOrigin), initialPage);
+        await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), [122, -26, 143]);
+        await aimPedestal(pedestal);
+        await page.getByRole('button', { name: 'Inspect pedestal' }).waitFor({ state: 'visible' });
+        assert.deepEqual(await readAggregate(), final);
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+          site, cells, interruptedRevision: interrupted.revision, recoveredRevision: recovered.revision,
+          finalRevision: final.revision, preservedAetherheartReceipt: final.receipts[0],
+          inventory: JSON.parse(final.state).inventory, edits: JSON.parse(savedOre[0]).edits, exactColdReplay: true, stockWorldSwitch: true }, null, 2));
       }
-      const [oldSeed, oldGenerator, oldEdit] = historical[0];
-      await switchTo(oldSeed, oldGenerator);
-      assert.equal(await button.count(), 0);
-      assert.equal(await readCell(oldEdit.slice(0, 3)), oldEdit[3]);
-      assert.deepEqual(await saved(oldSeed), originals.get(oldSeed));
-      await switchTo(basinSeed, activeGenerator);
-      assert.equal(await page.evaluate(() => performance.timeOrigin), initialPage);
-      await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), [122, -26, 143]);
-      await aimPedestal(pedestal);
-      await page.getByRole('button', { name: 'Inspect pedestal' }).waitFor({ state: 'visible' });
-      assert.deepEqual(await readAggregate(), final);
-      assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-        site, cells, interruptedRevision: interrupted.revision, recoveredRevision: recovered.revision,
-        finalRevision: final.revision, preservedAetherheartReceipt: final.receipts[0],
-        inventory: JSON.parse(final.state).inventory, edits: JSON.parse(savedOre[0]).edits, exactColdReplay: true, stockWorldSwitch: true }, null, 2));
     } else {
       startPhase('stale Aetherheart evidence cannot commit');
       const stale = await page.evaluate(async ({ scope, site }) => {
