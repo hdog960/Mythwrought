@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsElderwoodWorkers = process.argv.includes('--aetherwilds-elderwood-workers');
 const aetherwildsElderwoodWorkplaces = process.argv.includes('--aetherwilds-elderwood-workplaces');
 const aetherwildsRegionalFinalLoops = process.argv.includes('--aetherwilds-regional-final-loops');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
@@ -116,7 +117,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
-  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -421,6 +422,10 @@ if (aetherwildsElderwoodWorkplaces) {
   const loops = JSON.parse(await readPortable('aetherwilds-regional-final-loops-browser.json'));
   crossingFixture.canonical = loops.canonical;
 }
+if (aetherwildsElderwoodWorkers) {
+  const workplaces = JSON.parse(await readPortable('aetherwilds-elderwood-workplaces-browser.json'));
+  crossingFixture.canonical = workplaces.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -717,7 +722,72 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsElderwoodWorkplaces) {
+  if (aetherwildsElderwoodWorkers) {
+    const roles = [
+      { id: 'aw:leaf-weaver', intent: 'weave-fiber', entrance: [-2260, 46, -1892], watch: [-2264, 46, -1897],
+        station: [-2264.5, 46, -1897.5] },
+      { id: 'aw:seed-trader', intent: 'offer-trade', entrance: [-2177, 55, -1777], watch: [-2179, 55, -1785],
+        station: [-2179.5, 55, -1785.5] },
+      { id: 'aw:canopy-healer', intent: 'offer-aid', entrance: [-2300, 51, -1927], watch: [-2302, 51, -1932],
+        station: [-2302.5, 51, -1932.5] },
+      { id: 'aw:root-archivist', intent: 'share-lore', entrance: [-2260, 34, -1791], watch: [-2262, 34, -1797],
+        station: [-2262.5, 34, -1797.5] },
+    ];
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
+    const observation = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    const observed = [];
+    for (const { id, intent, entrance, watch, station } of roles) {
+      startPhase('watch ' + id.slice(3) + ' reach the original workstation');
+      await page.evaluate(({ entrance, watch, station }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...entrance);
+        game.teleportCave(...watch);
+        game.aimAtStagedPoint(station[0], station[1] + .9, station[2]);
+      }, { entrance, watch, station });
+      await page.waitForFunction(({ id, intent }) => {
+        const scene = document.querySelector('#scene');
+        const wildlife = JSON.parse(scene.dataset.aetherwildsWildlife);
+        if (wildlife.error) throw Error(wildlife.error);
+        return wildlife.draws > 0 && wildlife.workplaceActors.some(actor => actor.species === id && actor.intent === intent);
+      }, { id, intent }, { timeout: 45000 });
+      const snapshot = await observation();
+      const actor = snapshot.workplaceActors.find(row => row.species === id);
+      assert.ok(Math.hypot(...actor.position.map((coordinate, axis) => coordinate - station[axis])) < .1);
+      assert.equal(actor.clearance, 'clear');
+      assert.equal(actor.modelVertices, 252);
+      observed.push(actor);
+    }
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest();
+    const savedState = JSON.parse(canonical.state).aetherwildsPosition;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    assert.deepEqual(savedState.wildlife.entities.slice(0, prior.entities.length).map(entity => [entity.id, entity.species]),
+      prior.entities.map(entity => [entity.id, entity.species]));
+    for (const actor of observed)
+      assert.equal(savedState.wildlife.entities.find(entity => entity.species === actor.species).id, actor.id);
+    startPhase('cold reopen the original Elderwood role identities');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await page.waitForFunction(() => {
+      const frame = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      return frame.workplaceActors?.some(actor => actor.species === 'aw:root-archivist' && actor.intent === 'share-lore');
+    });
+    const restored = await observation();
+    assert.deepEqual(restored.workplaceActors.map(entity => [entity.id, entity.species]),
+      observed.map(entity => [entity.id, entity.species]).sort((a, b) =>
+        ['aw:root-archivist', 'aw:leaf-weaver', 'aw:seed-trader', 'aw:canopy-healer'].indexOf(a[1]) -
+        ['aw:root-archivist', 'aw:leaf-weaver', 'aw:seed-trader', 'aw:canopy-healer'].indexOf(b[1])));
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      observed, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsElderwoodWorkplaces) {
     const sites = [
       { name: 'Rootloom atelier', entrance: [-2260, 46, -1892], x: -2268.6 },
       { name: 'Sapwood barter arcade', entrance: [-2177, 55, -1777], x: -2180.6 },

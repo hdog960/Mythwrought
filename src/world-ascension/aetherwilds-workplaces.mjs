@@ -2,12 +2,12 @@ import { architecture18 } from '../aetherwilds/architecture-eighteen.mjs';
 import { architecture19 } from '../aetherwilds/architecture-nineteen.mjs';
 
 const air = 'aw:air';
-const layouts = [
-  [() => architecture19(1, 1), [-2269, 33, -1791]],
-  [() => architecture19(1, 0), [-2276, 45, -1892]],
-  [() => architecture18(1, 0), [-2185, 54, -1777]],
-  [() => architecture18(1, 1), [-2311, 50, -1927]],
-];
+export const ELDERWOOD_WORKPLACES = Object.freeze([
+  ['aw:root-archivist', () => architecture19(1, 1), [-2269, 33, -1791]],
+  ['aw:leaf-weaver', () => architecture19(1, 0), [-2276, 45, -1892]],
+  ['aw:seed-trader', () => architecture18(1, 0), [-2185, 54, -1777]],
+  ['aw:canopy-healer', () => architecture18(1, 1), [-2311, 50, -1927]],
+].map(([id, build, center]) => Object.freeze({ id, build, center: Object.freeze(center) })));
 const column = (x, z) => x + ',' + z;
 const key = (x, y, z) => x + ',' + y + ',' + z;
 
@@ -80,7 +80,7 @@ function mountWorkplace(world, room, [cx, floor, cz]) {
 }
 
 export function createAetherwildsWorkplaces(world) {
-  const placed = layouts.map(([build, center]) => mountWorkplace(world, build(), center)).filter(Boolean);
+  const placed = ELDERWOOD_WORKPLACES.map(({ build, center }) => mountWorkplace(world, build(), center)).filter(Boolean);
   return Object.freeze({
     cell(x, y, z) {
       for (const workplace of placed) {

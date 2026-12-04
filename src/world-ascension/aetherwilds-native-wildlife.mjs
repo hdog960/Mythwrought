@@ -1,10 +1,11 @@
 import { NATIVE_CREATURES, nativeIntent } from '../aetherwilds/native-creatures.mjs';
 import { aimedCreature } from '../mobs/behavior.mjs';
 import { MobCombat } from '../mobs/combat.mjs';
-import { MobEngine } from '../mobs/engine.mjs';
+import { DEFAULT_ACTIVE_MOBS, MobEngine } from '../mobs/engine.mjs';
 import { createLiveMobRenderer } from '../mobs/live-render.mjs';
 import { getSpecies } from '../mobs/species.mjs';
 import { createWorldQuery } from '../mobs/world-query.mjs';
+import { advanceWorkplaceActor, ELDERWOOD_WORKERS, workerPositionIsValid } from './aetherwilds-workplace-actors.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
 import { BLOCK } from '../voxel.mjs';
@@ -50,7 +51,9 @@ const cover = Object.freeze([
 const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
 const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',
   'important', 'juvenile', 'randomState'];
-const sourceAnimals = seed => seed === 19 ? [meadow, lantern, hopper, skitter, wraithling, hornback] : [meadow];
+const seed19Actors = [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS];
+const sourceAnimals = seed => seed === 19 ? seed19Actors : [meadow];
+const activeCapacity = capacity => Math.min(capacity, DEFAULT_ACTIVE_MOBS);
 const exact = (value, fields) => value && Object.keys(value).length === fields.length &&
   fields.every(field => Object.hasOwn(value, field));
 const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
@@ -66,9 +69,9 @@ function validCreatureHealth(row, animal) {
 
 export function validAetherwildsWildlife(checkpoint, seed) {
   const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
-  const legacyCapacity = seed === 19 && (capacity === 2 || capacity === 3 || capacity === 4);
+  const legacyCapacity = seed === 19 && [2, 3, 4, 6].includes(capacity);
   if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) ||
-      !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== capacity || !Array.isArray(checkpoint.entities) ||
+      !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== activeCapacity(capacity) || !Array.isArray(checkpoint.entities) ||
       checkpoint.entities.length < 1 || checkpoint.entities.length > capacity ||
       checkpoint.next !== checkpoint.entities.length || checkpoint.entities[0]?.species !== meadow.id) return false;
   const allowed = animals.slice(0, capacity);
@@ -81,8 +84,9 @@ export function validAetherwildsWildlife(checkpoint, seed) {
     const [x, y, z] = animal.home;
     return exact(row, actorFields) && row.id === prefix + (index + 1).toString(36) &&
       vector(row.origin) && row.origin.every((coordinate, axis) => coordinate === animal.home[axis]) &&
-      vector(row.position) && Math.hypot(row.position[0] - x, row.position[2] - z) <= 6 &&
-      Math.abs(row.position[1] - y) <= 5 && vector(row.velocity) && row.velocity.every(value => Math.abs(value) <= 16) &&
+      vector(row.position) && (animal.route ? workerPositionIsValid(animal, row.position) :
+        Math.hypot(row.position[0] - x, row.position[2] - z) <= 6 && Math.abs(row.position[1] - y) <= 5) &&
+      vector(row.velocity) && row.velocity.every(value => Math.abs(value) <= 16) &&
       Number.isFinite(row.yaw) && Math.abs(row.yaw) <= Math.PI &&
       ['active', 'idle', 'dormant', 'downed'].includes(row.state) && validCreatureHealth(row, animal) &&
       row.homeChunk === null && row.important === false &&
@@ -106,11 +110,13 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   const definitions = new Map(animals.map(animal => [animal.id, animal]));
   const resolveSpecies = id => definitions.get(id)?.species ?? null;
   if (checkpoint && !validAetherwildsWildlife(checkpoint, seed)) throw Error('Invalid saved native wildlife');
-  const engine = checkpoint ? MobEngine.fromCheckpoint(query,
-    { ...checkpoint, maxEntities: definitions.size, maxActive: definitions.size }, { resolveSpecies }) :
-    new MobEngine(query, seed, { maxEntities: definitions.size, maxActive: definitions.size, resolveSpecies });
-  function validHabitat({ home, biome, species }) {
-    return terrain.biomeAt(home[0], home[2]) === biome && query.grounded(home, species.body);
+  const capacity = { maxEntities: definitions.size, maxActive: activeCapacity(definitions.size) };
+  const engine = checkpoint ? MobEngine.fromCheckpoint(query, { ...checkpoint, ...capacity }, { resolveSpecies }) :
+    new MobEngine(query, seed, { ...capacity, resolveSpecies });
+  function validHabitat({ home, biome, species, workplace }) {
+    const [x, feet, z] = home;
+    return terrain.biomeAt(x, z) === biome && query.grounded(home, species.body) &&
+      (!workplace || terrain.nearbyLandmark({ x, feet, z, onGround: true }) === workplace);
   }
   const gliderId = checkpoint ? checkpoint.entities[0].id : validHabitat(meadow) && engine.spawn(meadow.id, meadow.home);
   if (!gliderId) {
@@ -121,7 +127,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   const actorIds = new Map(checkpoint?.entities.map(actor => [actor.species, actor.id]));
   actorIds.set(meadow.id, gliderId);
   const behavior = new Map(animals.map(animal => [animal.id,
-    { tick: 0, intent: animal.hostile ? 'patrol' : 'forage', elapsed: 0, cooldown: 0, phase: null }]));
+    { tick: 0, intent: animal.route ? 'travel-to-workplace' : animal.hostile ? 'patrol' : 'forage', elapsed: 0, cooldown: 0, phase: null }]));
   const hold = { direction: [0, 0], mode: 'fly', vertical: 0 };
   const still = { direction: [0, 0], mode: 'walk' };
   let player;
@@ -182,6 +188,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     const animal = definitions.get(id), { home, species } = animal;
     const isLantern = id === lantern.id, canHop = id === hopper.id, flying = id === meadow.id;
     const state = behavior.get(id), tick = state.tick++;
+    if (animal.route) return advanceWorkplaceActor(animal, actor, state, view.resident);
     const distance = Math.hypot(player.x - x, player.feet - y, player.z - z);
     if (animal.hostile) return hostileMovement(actor, seconds, combat, distance, animal, state);
     const threat = distance < 8 && query.lineOfSight([x, y + (isLantern ? 1.15 : .45), z], [player.x, player.feet + 1.35, player.z]);
@@ -252,7 +259,8 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     snapshot() {
       return { meadowGlider: observed(meadow) ?? null, barkLantern: observed(lantern) ?? null,
         prismHopper: observed(hopper) ?? null, sporeSkitter: observed(skitter) ?? null,
-        mireWraithling: observed(wraithling) ?? null, duneHornback: observed(hornback) ?? null };
+        mireWraithling: observed(wraithling) ?? null, duneHornback: observed(hornback) ?? null,
+      workplaceActors: animals.filter(animal => animal.route).map(observed).filter(Boolean) };
     },
     checkpoint: () => engine.checkpoint(),
     close() { combat.clearProjectiles(); engine.dispose(); renderer.dispose(); },
