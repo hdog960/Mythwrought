@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "ac90f438e6a4568c8117722a45ff105bbb06ce56",
+  "head": "fe0b640fbd4bec81e6b9719d0d465a947c40da25",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The second temperate town adds the original Theater with a fourth compact save receipt",
+  "phase": "The second town opens its fifth building and v83 qualifies the installed upgrade from current production",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Pinned Theater geometry at [1843,9,315] adds 558 authored walk positions and two native links of 10 and 11 positions to the Jeweler's paths. The two medium houses, 133 cobbles and Jeweler stay exact. The closed v82 game verified the compact fourth receipt and cold-reopened the Theater entrances while all earlier receipts remained exact.",
-  "blocker": "Natural lots and connections must satisfy the original terrain, collision and storage budgets. Physical iPhone qualification and separate creator production approval remain open.",
-  "remaining": "Grow the second town beyond its four provisional buildings and complete its citizen, economy and production admission gates. The original town needs 12 to 16 buildings.",
-  "next": "Generalize the existing compact town residence audit to read the second town's verified Theater stage, then survey a bounded cohort of original medium houses with exact links to the paved road and current service approaches.",
+  "done": "The original small residence adds 478 authored walk positions and a 145-position natural link in each direction. It extends the Theater's compact saved stage into a fifth strict receipt and keeps earlier receipts exact after a cold browser reopen. A separate same-origin Chromium install kept the old offline shell when the update omitted a dependency, then installed all 521 public assets and reopened exact historical edits offline.",
+  "blocker": "Current CIV stage formats accept at most eight building identities. Town and city work needs larger bounded cohorts without exceeding the same storage budget. Physical iPhone qualification and separate creator release approval remain open.",
+  "remaining": "The second town has five provisional buildings of the 12 to 16 required. Continue settlement capacity, production qualification and the remaining Alpha programs.",
+  "next": "Qualify a larger settlement witness format with exact byte reconstruction under the current 2 MiB budget, keeping the historical format readers. Use it to extend the signed districts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The native --district --service --second-service stage verified all previous construction and routes, 558 Theater positions, and the new routes in both directions.",
-    "The Chromium --second-town fixture reopened both houses and both services through strict receipts 1 to 4. Common format validation verifies compact stages.",
-    "Exact first placement, paving and Jeweler hashes matched checkpoint 173."
+    "The second-town --small --stage native rehearsal verified the real residence, both directions of the connection, eight authored door pairs and exact journal recovery.",
+    "Chromium v83 focused residence extension opened the door and recovered receipts 1 to 5.",
+    "The focused --upgrade-only run on the exact production 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f checkout verified the incomplete-update refusal and full same-origin offline upgrade.",
+    "The 16 cache and update tests passed. Manifest verification passed for all 523 staged assets."
   ],
   "files": [
-    "tools/civilization/audit-temperate-town-medium.mjs",
-    "tools/civilization/town-service-survey.mjs",
-    "tools/civilization/village-plot-replay.mjs",
+    "src/civilization/placement-stage.mjs",
+    "tools/civilization/audit-temperate-town-residence.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-four-buildings-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-four-buildings-browser.json"
+    "tests/veilreach-home-screen-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/v83-installed-production-upgrade.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-residence-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-residence-browser.json"
   ],
   "recovery": [
-    "Rebuild the second-town fixture with --stage=PATH. Theater service record SHA-256 df05fe52f583a1f6af418d11af7d8e87baf31a3cc939632800a0b7182756f8da, format 5.",
-    "The independent lowest Underworld probe refused the existing drifting stair shapes in both signed current deep sites. A different source-supported fourth-layer approach is needed."
+    "Development candidate 20261204-civ-compact-stage-rc1, stage v83, manifest SHA-256 cad309e65ff0128c3d044e497511130037eb85c5cf60cea4ec4419c79ca6fdd6.",
+    "The residence stage SHA-256 is 297a2b1d751c9d30242f09c150d3bce8f6f80336e96beaecc116fc9b1eff3a75. Recreate it with --second-town --small and the pinned second-town Theater fixture."
   ]
 }
