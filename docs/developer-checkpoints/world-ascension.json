@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b42e960b0405ea5c3ed2f1604cafe18df0d1a950",
+  "head": "a740bcebe1627f648ec78694de09a9944e0f2d74",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies the Sleeping Colossus in v35",
-  "session": "alpha-20261204-personal-frostbound-02",
+  "phase": "World Ascension qualifies both Worldscar sites in v36",
+  "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The original Sleeping Colossus atlas places all 342 and 345 source cells while preserving 95 native footings and the 23-position route on each signed seed. Native movement passes both directions. Both grounded views remain within the eight-upper-owner and 25-total-owner limits. Installed Chromium walked beside the colossus, mined gneiss and cold reopened the exact v35 and historical v34 saves. Earlier Shattered Peaks routes and edits remain covered by the preceding published milestones.",
-  "blocker": "Alpha 1.0 and the existing Home Screen shortcut still depend on physical iPhone qualification and the creator production release gate. The original Worldscar site overlaps protected Veilreach owners and the receiving terrain legitimately excludes its original mountain there.",
-  "remaining": "Qualify the Worldscar and later Shattered Peaks discoveries, then continue the outstanding regional, UNI, Civilization, physical iPhone and production gates.",
-  "next": "Use the original Worldscar survey on compatible receiving terrain. Keep the Veilreach sky veto and the exact existing read/write owners. Find a supported receiving site, preserve the source rift and native descent, and qualify it before publishing a carve.",
+  "done": "The pinned v10 Worldscar survey places both receiving-compatible sites without disturbing protected Veilreach. Seeds -743 and 10301 retain 85 footings, 26 rim cells and the native 25-station routes in both directions. Installed Chromium walked into the rift, mined gneiss and offline reopened the exact v36 edit and v35 historical save. The creator redirected the unclaimed Business release to Personal and the continuity tool records that procedure.",
+  "blocker": "Alpha 1.0 and the Home Screen shortcut still require physical iPhone qualification and separate creator production release approval.",
+  "remaining": "Mount Starwatch Observatory, Lost Valley and Marble Labyrinth, verify regular fresh and New World creation with the current candidate, then advance the remaining Alpha regional, UNI, Civilization and release gates.",
+  "next": "Mount the final three discoveries in one bounded Shattered Peaks profile and verify ordinary first launch and New World creation. The installed fixture bypasses an unresolved old generator identifier in src/main.mjs used by both real creation paths. Preserve v36 and earlier profiles.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --sleeping-colossus",
-    "Installed Chromium --sleeping-colossus verified 511 public asset digests, stock walking and Mine, the Y41 crest and exact v35 and historical v34 offline saves.",
-    "16 focused update and atomic-cache checks passed and stage v70 manifest checked."
+    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --worldscar reproduced both source sites, native walks, save round trips and affected meshes within budget.",
+    "Installed Chromium --worldscar verified all 512 public asset digests, normal walking and Mine, the Y24 opening and exact v36 and historical v35 offline saves.",
+    "16 targeted update/cache tests and the continuity recovery rehearsal passed. Stage v71 manifest checked."
   ],
   "files": [
-    "src/world-ascension/sleeping-colossus.mjs",
+    "src/world-ascension/worldscar.mjs",
     "src/world-ascension/peaks-cathedral-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/sleeping-colossus-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/sleeping-colossus-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "tools/devkit/continuity.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/worldscar-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/worldscar-browser.json"
   ],
   "recovery": [
-    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-sleeping-colossus-rc1, stage v70 manifest SHA-256 5f448514dfd70540960970e468b8cf581bcc0d8f98efeea8a23c40298ef1df60.",
-    "The archived Worldscar is seed -743 tile [8,-10] at [1088,26,-1179], source v10 probe 4491. Receiving terrain differs at all 537 authored cells, 111 footings and 25 route stations.",
-    "The four neighboring physical chunks [68,-74], [68,-73], [67,-74], [67,-73] all have original Veilreach sky owners. The existing sky and ordinary mountain compositor guards must remain intact while an alternate site is chosen.",
-    "A focused source-v10 survey of four additional assigned tiles around the signed mountain regions on seeds -743 and 10301 returned no Worldscar layout. Broaden the seeded search or continue another source-compatible regional discovery while the Worldscar remains unresolved."
+    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-worldscar-rc1, stage v71 manifest SHA-256 13839b8dc269dd529f62c3ac8878659119d4129e27d15c2e31603ba85f1e02b1.",
+    "The original Worldscar tile [8,-10] on seed -743 remains excluded. Compatible v10 sites are tiles [-6,-1] and [-12,-22] on seeds -743 and 10301.",
+    "Read-only reconnaissance found matching source cells and routes at Starwatch v11 seed 10301 tile [-13,-10], Lost Valley v12 seed -743 tile [2,-11], and Marble Labyrinth v13 seed 10301 tile [-5,-1]. The latter has two 25-station loops to reserve and verify in both directions."
   ]
 }
