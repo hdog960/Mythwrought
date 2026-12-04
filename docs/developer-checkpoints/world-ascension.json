@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "114465dc6d5bac89f18d53a8e641d9436c98ff50",
+  "head": "20f29cbe7647d1244eb73b41d7b1c3a6c8afd0f5",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Native Aetherwilds movement now streams terrain beyond the original arrival",
+  "phase": "The original Aetherwilds Rosebell is now gatherable in the installed game",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The paired dimension session admits new authored native mesh owners for the swept player body and prefetches the adjacent physical region as the player approaches it. The upper GPU owner and byte limits include any retained main-world upper owners, and old resources retire only after a checked upload. The original return rod owner remains resident. The installed offline game walked south across two chunk boundaries, walked back and returned through the authored rod with the main save bytes preserved.",
-  "blocker": "The new streaming and crossing are still private to the exact seed-19 candidate. The original authored flora are drawn and passable but remain unharvestable through the game. Creator production approval and physical iPhone qualification remain separate.",
-  "remaining": "Connect native Aetherwilds flora gathering and durable gameplay position, then integrate original creature, dungeon and progression owners and the wider Alpha release track.",
-  "next": "Reuse the exact pinned harvest-sixteen.mjs planner to collect a visible naturally generated Rosebell at [-1966,34,-2026] in Aetherwilds. Validate a current resident, grounded natural sightline and the original symbolic proposal, then atomically persist one item and the cell's harvested marker in the same private aggregate. Invalidate just its original mesh owner and verify the normal action and offline cold recovery.",
+  "done": "The existing Mine control gathers a naturally generated, resident Rosebell using the exact original source proposal and a grounded shape-accurate sightline. One strict canonical receipt records both the original cell's harvested marker and one Rosebell Petal. Only that resident visual owner is rebuilt, keeping the original rod and other owners intact. The plant stays absent with one unchanged Petal after the offline cold start. The main world's save bytes were preserved.",
+  "blocker": "The Aetherwilds area and inventory still run under the private seed-19 development profile. The current offline start restores the committed crossing landing, and a durable gameplay position away from the landing still needs integration.",
+  "remaining": "Persist the current active Aetherwilds gameplay position through the stock Save menu, then integrate original creatures, further harvesting and dungeon progression, the remaining Alpha roadmaps and the final Home Screen release.",
+  "next": "Bind a grounded resident Aetherwilds position save to the exact current successful crossing. Use the normal Save action, preserve actual orientation and current planet coordinates in the same authority, and rebuild sufficient source owners before admitting the restored body. Verify a cold offline restart at a stepped-beyond-arrival position, and make sure a later return and reentry cannot adopt the previous visit's stale position.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-stream verified two southern native chunk boundaries and return around the retained rod, exact offline saves and SHA-256 of all 572 cached public sources.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/shared-world-height-h3-budget.test.mjs passed 20 cases. Manifest and git diff --check passed.",
-    "Native scout authenticated the natural south path and the original harvest symbols Rosebell, Cloud Clover and Sun Grass near the original landing."
+    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-harvest verified the original Rosebell targeting, one stock Mine grant, one mesh owner update, exact duplicate refusal, original rod intact, offline reopen and original main save bytes. All 574 cached public sources passed digest verification.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. The exact pinned harvest source matched byte-for-byte and stage manifest and git diff --check passed."
   ],
   "files": [
+    "src/aetherwilds/harvest-sixteen.mjs",
+    "src/world-ascension/aetherwilds-local-harvest.mjs",
+    "src/world-ascension/aetherwilds-arrival.mjs",
     "src/world-ascension/aetherwilds-stream.mjs",
-    "src/world-ascension/aetherwilds-crossing-view.mjs",
-    "src/main.mjs",
+    "src/world-ascension/aetherwilds-relic-claim.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-streamed-walk-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-rosebell-harvest-browser.json"
   ],
   "recovery": [
-    "Development release 20261204-aw-native-stream-rc1 stage v105. Manifest SHA-256 25545c634644342769a7a5c2ea456321c7638cfc8e504ee5dde6c19c4397a6da.",
-    "Pinned original Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb. Exact authentic return rod remains at [-1964,34,-2030]. New original southern meshes admit ['sky:-123,-126,0','sky:-123,-125,0'] from the normal game controls.",
-    "The existing v103 paired rod report includes its authentic input aggregate and terrain bytes. v104 paired crossing report includes its authenticated round-trip aggregate and exact source/target receipts."
+    "Development release 20261204-aw-rosebell-harvest-rc1 stage v106. Manifest SHA-256 0c09ea0c53c731692d6704402d5afe2fb3507db3e2ddc61629e964663a656347.",
+    "Original flora cell [-1966,34,-2026], symbolic 'aw:rosebell', item 'rosebell-petal' from exact source 8540637a96455919916bc54a32531982a2790ffb. Browser report includes the exact private aggregate at the active dimension stage and can seed the next test."
   ]
 }
