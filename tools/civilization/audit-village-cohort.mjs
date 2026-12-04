@@ -6,16 +6,19 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
 import { surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
-import { WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 
-const [sourceRoot, mode, uniRoot, ...extra] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const currentProfile = args.at(-1) === '--current-profile';
+if (currentProfile) args.pop();
+const [sourceRoot, mode, uniRoot, ...extra] = args;
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
 assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--road', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
   (usesUni ? uniRoot : uniRoot === undefined),
-  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout.');
+  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile to use v39.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -49,7 +52,8 @@ const sources = await Promise.all(pins.map(async ([id, version]) => {
 const contracts = sources.map(source => source.contract);
 
 const seed = 180;
-const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_PEAKS_GENERATOR)));
+const generator = currentProfile ? WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
+const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const observed = [];
 let witness, qualification;

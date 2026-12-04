@@ -133,6 +133,8 @@ Append `--startup <detached-uni-checkout>` to exercise startup of the native pro
 
 Reuse the disposable Web Storage file left by the `--durable` command and run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=<fixture-file> tests/civ-placement-startup-browser.mjs <detached-uni-checkout>`. In Chromium the second tab could not take the native save lock while the first tab held it. Closing the first tab released the lock and preserved its journal. The second tab repaired the exact physical bytes and blocked startup until the strict IndexedDB UNI receipt committed and reopened through a new connection. The recovery admitted startup once and cleared only the witness. The ordinary same-seed slot retained its original bytes. [Browser storage and startup evidence](VILLAGE_COHORT_BROWSER_EVIDENCE.json)
 
+Append `--current-profile` to the cohort's `--road` and `--startup UNI_CHECKOUT` commands to run the same two original house contracts on the current v39 profile. All 66 cobbles and 68 walk positions replay in both directions. The exact 343,310-byte placement stage recovers after an interrupted base write. Startup waits for the scoped UNI receipt and preserves every physical save owner. The catalog still withholds production admission. [v39 native road](../developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-native.json) · [v39 native startup](../developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json)
+
 ## Main-game save ownership
 
 | Live game path | Native writer under the Civilization save-slot lock |
