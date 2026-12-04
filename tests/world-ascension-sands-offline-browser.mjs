@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsElderwoodWorkplaces = process.argv.includes('--aetherwilds-elderwood-workplaces');
 const aetherwildsRegionalFinalLoops = process.argv.includes('--aetherwilds-regional-final-loops');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
@@ -115,7 +116,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
-  aetherwildsRegionalFinalLoops || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -416,6 +417,10 @@ if (aetherwildsRegionalFinalLoops) {
   const workshops = JSON.parse(await readPortable('aetherwilds-regional-workshops-browser.json'));
   crossingFixture.canonical = workshops.canonical;
 }
+if (aetherwildsElderwoodWorkplaces) {
+  const loops = JSON.parse(await readPortable('aetherwilds-regional-final-loops-browser.json'));
+  crossingFixture.canonical = loops.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -712,7 +717,65 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsRegionalFinalLoops) {
+  if (aetherwildsElderwoodWorkplaces) {
+    const sites = [
+      { name: 'Rootloom atelier', entrance: [-2260, 46, -1892], x: -2268.6 },
+      { name: 'Sapwood barter arcade', entrance: [-2177, 55, -1777], x: -2180.6 },
+      { name: 'Rootward infirmary', entrance: [-2300, 51, -1927], x: -2303.6 },
+    ];
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const buildings = [];
+    for (const { name, entrance, x } of sites) {
+      startPhase('walk into the original ' + name);
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entrance);
+      const arrived = await walkAetherwilds(-Math.PI / 2, 'x', -1, x);
+      await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, name);
+      assert.ok(arrived.pose.onGround && arrived.error === 0 && arrived.vertices > 0);
+      buildings.push({ name, ...arrived });
+    }
+    startPhase('climb from natural terrain into the original Sap record house');
+    await page.evaluate(() => window.__mythwroughtTest.teleportCave(-2258, 32, -1791));
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, 0));
+    await page.locator('#scene').focus();
+    const steps = [];
+    for (const [x, feet] of [[-2258.52, 33], [-2259.52, 34]]) {
+      await page.keyboard.down('w');
+      try {
+        await page.keyboard.press('Space');
+        const landing = await page.waitForFunction(({ x, feet }) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && pose.x <= x && Math.abs(pose.feet - feet) < .07 ? pose : false;
+        }, { x, feet }, { timeout: 18000 });
+        steps.push(await landing.jsonValue());
+        await landing.dispose();
+      } finally { await page.keyboard.up('w'); }
+    }
+    // The path beyond the other doorway remains open. Park inside the original floor plan for the Save check.
+    await page.evaluate(() => window.__mythwroughtTest.teleportCave(-2261, 34, -1791));
+    const arrived = await walkAetherwilds(Math.PI, 'z', -1, -1794.55);
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Sap record house');
+    assert.ok(arrived.pose.onGround && arrived.error === 0 && arrived.vertices > 0);
+    buildings.push({ name: 'Sap record house', steps, ...arrived });
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), pose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    startPhase('cold reopen the original Sap record house with the previous dungeon receipts intact');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Sap record house');
+    const restored = await inspectAetherwilds();
+    assert.deepEqual([restored.pose.x, restored.pose.feet, restored.pose.z], [pose.x, pose.feet, pose.z]);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      buildings, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsRegionalFinalLoops) {
     const rooms = [
       [1, ['Root observatory', [[-1734, -59, -614], [-1734, -59, -615]]],
         ['Heartwood vault', [[-1866, -57, -692], [-1866, -57, -691]]], ['Canopy retreat', [[-1866, -57, -660], [-1866, -57, -659]]],
