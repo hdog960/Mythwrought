@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "3f5c54520a5017d0df37f003b6628d7c9b9eeecf",
+  "head": "27ff63994f8c0ebd04f8d55d40b88cd96a9bebd7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Willowspan reopens as a fifth town building and exposes the exact witness budget limit",
+  "phase": "A lossless Willowspan placement witness fits the existing 2 MiB bound",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The authenticated Willowspan Garden Court House fits the v39 town with 734 foundation cells. Its reopened native save retains every prior construction row, verifies 478 walk positions and eight paired doors, and walks the 59-position district route both ways. The existing 2 MiB cap refuses the full next witness, so no durable admission occurred.",
-  "blocker": "The full legacy witness exceeds 2 MiB on the fifth building. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Fit the fifth-building witness inside the existing budget, verify its strict transaction, and continue natural settlement populations and the combined Alpha gates.",
-  "next": "Implement a bounded lossless witness representation for larger placements. Preserve exact native owner bytes, the 2 MiB stored limit, and byte-identical old stage formats and receipts.",
+  "done": "The v5 compact fallback references exact native base data already stored in the witness. Willowspan's record uses 1,177,837 bytes. The stage decoder identifies prior, staged and journal-recoverable states, refuses a malformed compact header and reconstructs each owner byte on authorized repair. Existing below-limit records still emit their original format and bytes.",
+  "blocker": "The fifth building still needs browser receipt qualification. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Verify the fifth town building through strict IndexedDB and closed Chromium on the v78 shell, then continue the remaining natural settlement and Alpha requirements.",
+  "next": "Load the compact residence fixture in the closed v39 town. Use canonical stage decoding and the existing receipt owner to prove receipt 5, the house entrance, previous receipts and exact save replay.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-temperate-town-residence.mjs BUILDER_CHECKOUT PATH --small verified native replay and reproduced the actual encoder refusal.",
-    "The same audit without --small sampled three pinned medium houses and preserved the authenticated four-building baseline."
+    "audit-temperate-town-residence.mjs BUILDER_CHECKOUT TWO_SERVICE_BUNDLE --small --stage=PATH passed exact native interrupted-write recovery.",
+    "Archived v1, v3 and v4 records round-tripped byte-for-byte. A malformed compact journal was refused even after recomputing its checksum.",
+    "Sixteen app update and atomic cache tests passed. v78 verifies 520 staged source assets."
   ],
   "files": [
+    "src/civilization/placement-stage.mjs",
     "tools/civilization/audit-temperate-town-residence.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-residence-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-compact-residence.json"
   ],
   "recovery": [
-    "Use the pinned v39 two-service bundle from audit-temperate-town.mjs BUILDER_CHECKOUT --current-profile --temple --stage=PATH. Willowspan source r1:house:temperate:small:017, SHA-256 924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708."
+    "Candidate 20261204-world-ascension-middle-stair-rc3, v78 manifest SHA-256 f1ca92ff81dba45c100b44dc168802a0a78fbef95b724bd011ca5a503998363a. Residence fixture SHA-256 d4514db675b48efb76a75f8295f9575e41079a688a98d7befb11cf462197bc35."
   ]
 }
