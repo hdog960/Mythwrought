@@ -1,6 +1,7 @@
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { WIND_ARCHIVE, WIND_BRIDGE, WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_RETURN, WIND_SANCTUM } from './aetherwilds-wind-reliquary.mjs';
+import { GALE_COUNCIL, GALE_COUNCIL_RETURN, WIND_ARCHIVE, WIND_BRIDGE, WIND_CISTERN, WIND_ENTRY, WIND_RELIQUARY_SITE,
+  WIND_RETURN, WIND_SANCTUM } from './aetherwilds-wind-reliquary.mjs';
 
 const source = 'aetherwilds:wind-reliquary';
 const initialBells = puzzleStart22(0, 0);
@@ -26,13 +27,20 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
     const bridge = record && Object.hasOwn(record, 'bridge');
     const archive = record && Object.hasOwn(record, 'archive');
     const returnGate = record && Object.hasOwn(record, 'returnGate');
+    const cistern = record && Object.hasOwn(record, 'cistern');
+    const council = record && Object.hasOwn(record, 'council');
+    const councilReturn = record && Object.hasOwn(record, 'councilReturn');
     if (!exact(record, ['site', 'gate', 'bells', ...(sanctum ? ['sanctum'] : []),
-      ...(bridge ? ['bridge'] : []), ...(archive ? ['archive'] : []), ...(returnGate ? ['returnGate'] : [])]) ||
+      ...(bridge ? ['bridge'] : []), ...(archive ? ['archive'] : []), ...(returnGate ? ['returnGate'] : []),
+      ...(cistern ? ['cistern'] : []), ...(council ? ['council'] : []), ...(councilReturn ? ['councilReturn'] : [])]) ||
         record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate ||
         sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true) ||
         bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate) ||
         archive && (!bridge || record.archive !== WIND_ARCHIVE.gate) ||
-        returnGate && (!archive || record.returnGate !== WIND_RETURN.gate))
+        returnGate && (!archive || record.returnGate !== WIND_RETURN.gate) ||
+        cistern && (record.cistern !== WIND_CISTERN.gate || record.bells?.complete !== true) ||
+        council && (!cistern || record.council !== GALE_COUNCIL.gate) ||
+        councilReturn && (!council || record.councilReturn !== GALE_COUNCIL_RETURN.gate))
       return false;
     return validSequentialTrial(record.bells, initialBells, WIND_ENTRY.to);
   }
@@ -44,7 +52,16 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         request.attemptId !== String(request.expectedRevision + 1) || request.evidence !== JSON.stringify(target)) return null;
     const prior = state.windReliquary;
     let record;
-    if (target.kind === 'return') {
+    if (target.kind === 'council-return') {
+      if (prior?.council !== GALE_COUNCIL.gate || prior.councilReturn || !trial.prepareCouncilReturn(request.expectedRevision)) return null;
+      record = { ...prior, councilReturn: GALE_COUNCIL_RETURN.gate };
+    } else if (target.kind === 'council') {
+      if (prior?.cistern !== WIND_CISTERN.gate || prior.council || !trial.prepareCouncil(request.expectedRevision)) return null;
+      record = { ...prior, council: GALE_COUNCIL.gate };
+    } else if (target.kind === 'cistern') {
+      if (!prior?.bells.complete || prior.cistern || !trial.prepareCistern(prior.bells, request.expectedRevision)) return null;
+      record = { ...prior, cistern: WIND_CISTERN.gate };
+    } else if (target.kind === 'return') {
       if (prior?.archive !== WIND_ARCHIVE.gate || prior.returnGate || !trial.prepareReturn(request.expectedRevision)) return null;
       record = { ...prior, returnGate: WIND_RETURN.gate };
     } else if (target.kind === 'archive') {

@@ -80,6 +80,7 @@ const aetherwildsGaleSanctum = process.argv.includes('--aetherwilds-gale-sanctum
 const aetherwildsWhisperBridge = process.argv.includes('--aetherwilds-whisper-bridge');
 const aetherwildsWindArchive = process.argv.includes('--aetherwilds-wind-archive');
 const aetherwildsWindReturn = process.argv.includes('--aetherwilds-wind-return');
+const aetherwildsWindCouncil = process.argv.includes('--aetherwilds-wind-council');
 const aetherwildsRootMaze = process.argv.includes('--aetherwilds-root-maze');
 const aetherwildsCanopyGallery = process.argv.includes('--aetherwilds-canopy-gallery');
 const aetherwildsHeartwoodSanctum = process.argv.includes('--aetherwilds-heartwood-sanctum');
@@ -101,7 +102,7 @@ const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn ||
+  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
@@ -340,6 +341,10 @@ if (aetherwildsWindArchive) {
 if (aetherwildsWindReturn) {
   const archive = JSON.parse(await readPortable('aetherwilds-wind-archive-browser.json'));
   crossingFixture.canonical = archive.canonical;
+}
+if (aetherwildsWindCouncil) {
+  const rooms = JSON.parse(await readPortable('aetherwilds-regional-rooms-browser.json'));
+  crossingFixture.canonical = rooms.canonical;
 }
 if (aetherwildsRootMaze) {
   const previous = JSON.parse(await readPortable('aetherwilds-wind-return-browser.json'));
@@ -653,7 +658,63 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsRegionalRooms) {
+  if (aetherwildsWindCouncil) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    const aim = (x, y, z) => page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(...point), [x, y, z]);
+    startPhase('open the original Wind Cistern from the supported Wind Reliquary trial');
+    await feedback('Restored your Aetherwilds position');
+    await page.evaluate(() => window.__mythwroughtTest.teleportCave(-1791, -50, -2240));
+    await aim(-1790.5, -48.5, -2238.5);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await page.getByRole('button', { name: 'Open Wind Cistern', exact: true }).tap();
+    await feedback('Wind Cistern opened');
+    const cistern = await readHarvest(), cisternReceipt = JSON.parse(cistern.receipts.at(-1).outcome);
+    assert.equal(cisternReceipt.cistern, 'reservoir-admission');
+
+    startPhase('walk through the original Cistern and open the Gale Council gate');
+    const cisternExit = await walkAetherwilds(0, 'z', 1, -2210.66);
+    await aim(-1790.5, -48.5, -2209.5);
+    await page.getByRole('button', { name: 'Open Gale Council', exact: true }).tap();
+    await feedback('Gale Council opened');
+    const council = await readHarvest(), councilReceipt = JSON.parse(council.receipts.at(-1).outcome);
+    assert.equal(councilReceipt.council, 'council-admission');
+
+    startPhase('open the separate Council return and walk into its protected steps');
+    const axis = await walkAetherwilds(0, 'z', 1, -2195.66);
+    const nearReturn = await walkAetherwilds(Math.PI / 2, 'x', 1, -1780.67);
+    await aim(-1779.5, -48.5, -2195.5);
+    await page.getByRole('button', { name: 'Open Gale Council return', exact: true }).tap();
+    await feedback('Gale Council return opened');
+    const returnReceipt = JSON.parse((await readHarvest()).receipts.at(-1).outcome);
+    assert.equal(returnReceipt.councilReturn, 'return-verified');
+    assert.equal(returnReceipt.returnGate, 'return-verified');
+    const exit = await walkAetherwilds(Math.PI / 2, 'x', 1, -1778.65);
+    const firstStep = await walkAetherwilds(Math.PI, 'z', -1, -2196.37);
+    const secondStep = await walkAetherwilds(Math.PI / 2, 'x', 1, -1777.65);
+    assert.ok([cisternExit, axis, nearReturn, exit, firstStep, secondStep].every(result =>
+      result.pose.onGround && result.error === 0));
+    assert.ok(Math.abs(secondStep.pose.feet + 52) < .06);
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Gale Council return passage');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), pose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 4);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('cold reopen inside the original Council return after all three commits');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.pose.x, pose.x);
+    assert.equal(restored.pose.z, pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      cisternReceipt, councilReceipt, returnReceipt, secondStep, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsRegionalRooms) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     const sites = [
       { region: 'shadow', gallery: 'Mourning Gallery', sanctum: 'Eclipse Sanctum',

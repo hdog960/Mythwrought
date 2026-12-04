@@ -1384,6 +1384,7 @@ function start(nonblockStage=null,developmentHost=null){
           candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
       }
       if(!target||target.kind==='bell'&&windBells?.complete||
+         target.kind==='cistern'&&!windBells?.complete||
          target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
          target.kind==='spore-toggle'&&sporeTrialState?.relays.complete||
          target.kind==='spore-gallery'&&!sporeTrialState?.relays.complete||
@@ -1537,6 +1538,8 @@ function start(nonblockStage=null,developmentHost=null){
           trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
           trialTarget.kind==='root-gallery'?'Open Canopy Gallery':trialTarget.kind==='root-sanctum'?'Inspect Canopy Gallery':
           trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
+          trialTarget.kind==='cistern'?'Open Wind Cistern':trialTarget.kind==='council'?'Open Gale Council':
+          trialTarget.kind==='council-return'?'Open Gale Council return':
           trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
           trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
           'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
@@ -1591,7 +1594,11 @@ function start(nonblockStage=null,developmentHost=null){
         const bridge=state.windReliquary.bridge?arrivalTerrain.trial.openBridge(saved.revision):[];
         const archive=state.windReliquary.archive?arrivalTerrain.trial.openArchive(saved.revision):[];
         const returnPassage=state.windReliquary.returnGate?arrivalTerrain.trial.openReturn(saved.revision):[];
-        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum,...bridge,...archive,...returnPassage],{blockMotion:true});
+        const cistern=state.windReliquary.cistern?arrivalTerrain.trial.openCistern(state.windReliquary.bells,saved.revision):[];
+        const council=state.windReliquary.council?arrivalTerrain.trial.openCouncil(saved.revision):[];
+        const councilReturn=state.windReliquary.councilReturn?arrivalTerrain.trial.openCouncilReturn(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum,...bridge,...archive,...returnPassage,
+          ...cistern,...council,...councilReturn],{blockMotion:true});
         windBells=state.windReliquary.bells;
       }
       if(state.rootMaze){
@@ -1837,7 +1844,9 @@ function start(nonblockStage=null,developmentHost=null){
             memory.complete?'Root Memory complete':memory.progress?'Root Memory · '+memory.progress+'/3':'Root Memory reset');
           return;
         }
-        message(action==='return'?'Cloud Gallery return opened':action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
+        message(action==='cistern'?'Wind Cistern opened':action==='council'?'Gale Council opened':
+          action==='council-return'?'Gale Council return opened':
+          action==='return'?'Cloud Gallery return opened':action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
           action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
       }catch{message('The Wind Reliquary action could not be recorded. Try again.');}

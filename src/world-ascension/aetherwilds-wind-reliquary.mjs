@@ -1,6 +1,7 @@
 import { DUNGEON_THEMES11 } from '../aetherwilds/dungeon-morphology-eleven.mjs';
 import { dungeonAdvance12, dungeonGraph12 } from '../aetherwilds/dungeons-twelve.mjs';
 import { dungeonGraph13, optionalTransition13 } from '../aetherwilds/dungeon-thirteen.mjs';
+import { dungeonGraph14, optionalTransition14 } from '../aetherwilds/dungeon-fourteen.mjs';
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
 import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
@@ -10,6 +11,8 @@ import { createAetherwildsCloudGallery } from './aetherwilds-cloud-gallery.mjs';
 import { createAetherwildsGaleSanctum } from './aetherwilds-gale-sanctum.mjs';
 import { createAetherwildsWhisperBridge, createAetherwildsWindArchive, WHISPER_GATE, WIND_ARCHIVE_GATE } from './aetherwilds-whisper-bridge.mjs';
 import { createAetherwildsWindReturn, WIND_RETURN_PORTAL } from './aetherwilds-wind-return.mjs';
+import { createAetherwildsWindCistern, createAetherwildsGaleCouncil, createAetherwildsGaleCouncilReturn,
+  WIND_CISTERN_PORTAL, GALE_COUNCIL_PORTAL, GALE_COUNCIL_RETURN_PORTAL } from './aetherwilds-wind-council.mjs';
 
 // The seed-19 route from the original Verdant cave reaches this supported anchor.
 // Only this issued placement and its original closed gate are mounted here.
@@ -22,6 +25,7 @@ export const WIND_SANCTUM = dungeonGraph12(0).edges[2];
 export const WIND_BRIDGE = dungeonGraph13(0).edges.find(edge => edge.gate === 'crossing-admission');
 export const WIND_ARCHIVE = dungeonGraph13(0).edges.find(edge => edge.gate === 'archive-admission');
 export const WIND_RETURN = dungeonGraph13(0).edges.find(edge => edge.gate === 'return-verified');
+export const [WIND_CISTERN, GALE_COUNCIL, GALE_COUNCIL_RETURN] = dungeonGraph14(0).edges.slice(6);
 export const WIND_BELL_NAMES = Object.freeze(['Low bell', 'Middle bell', 'High bell']);
 export const WIND_BELL_SEQUENCE = Object.freeze(puzzle22(0).goal.map(index => WIND_BELL_NAMES[index]));
 const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
@@ -29,6 +33,7 @@ const matchesCell = (cell, point) => cell[0] === point.x && cell[1] === point.y 
 export function createAetherwildsWindReliquary(composed) {
   let view, openView, gallery, sanctum, preparedSanctum, bridge, preparedBridge, archive, preparedArchive;
   let returnPassage, preparedReturn;
+  let cistern, preparedCistern, council, preparedCouncil, councilReturn, preparedCouncilReturn;
   function originalView() {
     if (view) return view;
     const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
@@ -42,12 +47,17 @@ export function createAetherwildsWindReliquary(composed) {
   function priorCell(x, y, z) {
     return archive?.cell(x, y, z) ?? bridge?.cell(x, y, z) ?? sanctum?.cell(x, y, z) ?? gallery?.cell(x, y, z);
   }
-  function cell(x, y, z) {
-    const afterTrial = returnPassage?.cell(x, y, z) ?? priorCell(x, y, z);
-    if (afterTrial !== undefined) return afterTrial;
+  function trialCell(x, y, z) {
     if (x < bounds.L || x > bounds.R || z < bounds.F || z > bounds.B || y < bounds.minY || y > bounds.maxY)
-      return composed.cell(x, y, z);
+      return undefined;
     return originalView().cell(x, y, z);
+  }
+  function occupied(x, y, z) {
+    return council?.cell(x, y, z) ?? cistern?.cell(x, y, z) ??
+      returnPassage?.cell(x, y, z) ?? priorCell(x, y, z) ?? trialCell(x, y, z);
+  }
+  function cell(x, y, z) {
+    return councilReturn?.cell(x, y, z) ?? occupied(x, y, z) ?? composed.cell(x, y, z);
   }
   function prepareTrial() {
     openView ??= undergroundPuzzle27(composed, originalView().plan, { experimental: true, open: true });
@@ -116,7 +126,54 @@ export function createAetherwildsWindReliquary(composed) {
     returnPassage = preparedReturn;
     return returnPassage.changed;
   }
+  function prepareCistern(bells, revision) {
+    if (!view?.open || bells?.complete !== true || !optionalTransition14(0, { ...WIND_CISTERN,
+      dimension: DIMENSION, resident: true, pending: false, revision,
+      ownerProof: bells.result === 'request-owner-puzzle-verification' })) return false;
+    preparedCistern ??= createAetherwildsWindCistern(composed, trialCell, occupied);
+    return true;
+  }
+  function openCistern(bells, revision) {
+    if (cistern) return [];
+    if (!prepareCistern(bells, revision)) throw Error('The original Wind Cistern cannot open');
+    cistern = preparedCistern;
+    return cistern.changed;
+  }
+  function prepareCouncil(revision) {
+    if (!cistern || !optionalTransition14(0, { ...GALE_COUNCIL, dimension: DIMENSION, resident: true,
+      pending: false, revision, ownerProof: true })) return false;
+    preparedCouncil ??= createAetherwildsGaleCouncil(composed, cistern, occupied);
+    return true;
+  }
+  function openCouncil(revision) {
+    if (council) return [];
+    if (!prepareCouncil(revision)) throw Error('The original Gale Council cannot open');
+    council = preparedCouncil;
+    return council.changed;
+  }
+  function prepareCouncilReturn(revision) {
+    if (!council || !optionalTransition14(0, { ...GALE_COUNCIL_RETURN, dimension: DIMENSION, resident: true,
+      pending: false, revision, ownerProof: true })) return false;
+    preparedCouncilReturn ??= createAetherwildsGaleCouncilReturn(composed, council, trialCell, occupied);
+    return true;
+  }
+  function openCouncilReturn(revision) {
+    if (councilReturn) return [];
+    if (!prepareCouncilReturn(revision)) throw Error('The original Gale Council return cannot open');
+    councilReturn = preparedCouncilReturn;
+    return councilReturn.changed;
+  }
   function observe(player, eye, facing, resident, terrain) {
+    const branch = council && !councilReturn ? GALE_COUNCIL_RETURN_PORTAL : cistern && !council ? GALE_COUNCIL_PORTAL :
+      view?.open && !cistern ? WIND_CISTERN_PORTAL : null;
+    if (branch && player?.onGround && Math.floor(player.x) === branch.fromX && Math.floor(player.z) === branch.fromZ &&
+        Math.abs(player.feet - anchor.y) <= .06 && resident(branch.fromX, anchor.y - 1, branch.fromZ)) {
+      const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
+        terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
+      if (hit && hit.cell[0] === branch.x && hit.cell[2] === branch.z && hit.cell[1] >= anchor.y &&
+          hit.cell[1] <= anchor.y + 2 && resident(...hit.cell))
+        return { kind: council ? 'council-return' : cistern ? 'council' : 'cistern', cell: hit.cell };
+    }
     const portal = archive && !returnPassage ? WIND_RETURN_PORTAL : bridge && !archive ? WIND_ARCHIVE_GATE :
       sanctum && !bridge ? WHISPER_GATE : null;
     if (portal && player?.onGround && Math.floor(player.x) === portal.x - 1 &&
@@ -155,11 +212,13 @@ export function createAetherwildsWindReliquary(composed) {
   }
   function entranceName({ x, feet, z, onGround }) {
     const pose = { x, feet, z, onGround };
-    return returnPassage?.nameAt(pose) ?? archive?.nameAt(pose) ?? bridge?.nameAt(pose) ??
+    return councilReturn?.nameAt(pose) ?? council?.nameAt(pose) ?? cistern?.nameAt(pose) ??
+      returnPassage?.nameAt(pose) ?? archive?.nameAt(pose) ?? bridge?.nameAt(pose) ??
       sanctum?.nameAt(pose) ?? gallery?.nameAt(pose) ??
       (onGround && Math.abs(x - anchor.x - .5) <= 6 && Math.abs(z - anchor.z - .5) <= 2 &&
         Math.abs(feet - anchor.y) <= 1 ? DUNGEON_THEMES11[0] : null);
   }
   return Object.freeze({ metadata: composed.metadata, cell, entranceName, observe, prepareTrial, openTrial, admitGallery,
-    prepareSanctum, openSanctum, prepareBridge, openBridge, prepareArchive, openArchive, prepareReturn, openReturn, ring });
+    prepareSanctum, openSanctum, prepareBridge, openBridge, prepareArchive, openArchive, prepareReturn, openReturn,
+    prepareCistern, openCistern, prepareCouncil, openCouncil, prepareCouncilReturn, openCouncilReturn, ring });
 }
