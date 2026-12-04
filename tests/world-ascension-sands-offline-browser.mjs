@@ -8,7 +8,7 @@ import { GAME_RELEASE } from '../src/app-update.mjs';
 import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
   WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
-  WORLD_ASCENSION_OASIS_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_OASIS_GENERATOR, WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -20,13 +20,16 @@ const fixture = '/prepare-test-profiles';
 const frostAtlas = process.argv.includes('--frost-atlas');
 const sandstoneArch = process.argv.includes('--sandstone-arch');
 const lostOasis = process.argv.includes('--lost-oasis');
-const basinSeed = lostOasis ? 10301 : frostAtlas ? 42 : -743, historicSeed = 2026;
+const desertDiscoveries = process.argv.includes('--desert-discoveries');
+const basinSeed = lostOasis ? 10301 : frostAtlas || desertDiscoveries ? 42 : -743, historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
-assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis].filter(Boolean).length <= 1);
-const landmark = lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material: 262,
+assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries].filter(Boolean).length <= 1);
+const landmark = desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 60], material: 262,
+  walkFrom: [687, 9, 59], approach: [687, 9, 62], generator: WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR } :
+  lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material: 262,
   walkFrom: [560, 6, 31], approach: [560, 6, 34], generator: WORLD_ASCENSION_OASIS_GENERATOR } :
   sandstoneArch ? { name: 'Sandstone Arch', cell: [1729, 15, 1059], material: 262,
   walkFrom: [1732, 12, 1054], approach: [1732, 12, 1057], generator: WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR } :
@@ -38,7 +41,9 @@ const landmark = lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material:
   approach: [-190, 7, -586], generator: WORLD_ASCENSION_WILDS_GENERATOR } : null;
 const historicV3Seed = 10301;
 const activeGenerator = landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
-const historical = lostOasis ? [[historicSeed, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR, historicEdit]] :
+const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
+const historical = desertDiscoveries ? [[historicSeed, WORLD_ASCENSION_OASIS_GENERATOR, historicEdit]] :
+  lostOasis ? [[historicSeed, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR, historicEdit]] :
   sandstoneArch ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, historicEdit]] :
   frostAtlas ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, historicEdit]] :
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
@@ -179,8 +184,8 @@ try {
     const coldStart = performance.now();
     await reload(basinSeed, activeGenerator);
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
-    const preservedMaterial = lostOasis ? 76 : frostAtlas ? 273 : 0;
+    const preservedGround = desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
+    const preservedMaterial = desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
     if (landmark.walkFrom) {
       await page.evaluate(({ walkFrom, approach: [x, y, z] }) => {
@@ -205,13 +210,24 @@ try {
     const renderer = await rendererBudget();
     await page.locator('#dig').tap();
     assert.equal(await readCell(landmark.cell), 0);
+    let fossilRenderer;
+    if (fossil) {
+      startPhase('offline Exposed Fossil Mine');
+      assert.equal(await readCell(fossil.cell), fossil.material);
+      await aim(fossil.cell, 'targetBlock', fossil.cell, fossil.approach);
+      fossilRenderer = await rendererBudget();
+      await page.locator('#dig').tap();
+      assert.equal(await readCell(fossil.cell), 0);
+    }
     await saveWithMenu();
     const mined = await saved(basinSeed);
-    assert.deepEqual(JSON.parse(mined[0]).edits, [[...landmark.cell, 0]]);
+    const edits = fossil ? [[...fossil.cell, 0], [...landmark.cell, 0]] : [[...landmark.cell, 0]];
+    assert.deepEqual(JSON.parse(mined[0]).edits, edits);
     assert.equal(mined[1], originalProfile);
     startPhase('offline candidate save replay');
     await reload(basinSeed, activeGenerator);
     assert.equal(await readCell(landmark.cell), 0);
+    if (fossil) assert.equal(await readCell(fossil.cell), 0);
     assert.equal(await readCell(preservedGround), preservedMaterial);
     assert.deepEqual(await saved(basinSeed), mined);
 
@@ -228,7 +244,9 @@ try {
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
-      ...(lostOasis ? { oasisSourcePreserved: [...preservedGround, preservedMaterial], renderedWaterSections: water } :
+      ...(fossil ? { titanPreserved: [...preservedGround, preservedMaterial], fossil: { name: fossil.name, approach: fossil.approach,
+        naturalBlock: [...fossil.cell, fossil.material], minedEdit: [...fossil.cell, 0], renderer: fossilRenderer } } :
+        lostOasis ? { oasisSourcePreserved: [...preservedGround, preservedMaterial], renderedWaterSections: water } :
         frostAtlas ? { snowdriftPreserved: [...preservedGround, preservedMaterial] } : { dryBasinBaselinePreserved: true }),
       ...(landmark.walkFrom ? { nativeWalk: { from: landmark.walkFrom, to: landmark.approach } } : {}),
       historicalSaves: historical.map(([seed, generator, edit]) => ({
