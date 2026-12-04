@@ -84,6 +84,7 @@ import * as nonblockGeometry from './nonblock/candidate-scene.mjs';
 import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
+import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
@@ -1500,7 +1501,7 @@ function start(nonblockStage=null,developmentHost=null){
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             readArchivist:()=>readWorkplaceAction('archivist-lore'),
-            readSeedTrader:()=>readWorkplaceAction('seed-exchange'),
+            readSeedTrader:()=>readWorkplaceAction('seed-exchange'),readLeafWeaver:()=>readWorkplaceAction('leaf-weaving'),
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
               return target&&!target.region&&!regionalBranchActions[target.kind]&&
@@ -1549,6 +1550,7 @@ function start(nonblockStage=null,developmentHost=null){
         const regional=regionalTrialLabels[trialTarget.region];
         const label=trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
           trialTarget.kind==='seed-exchange'?'Trade Rootbell Nectar for Moon Burr Seed':
+          trialTarget.kind==='leaf-weaving'?'Weave 2 Hush Fibers':
           regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
           regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
           trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
@@ -1846,12 +1848,14 @@ function start(nonblockStage=null,developmentHost=null){
           message(result.ok?ROOT_ARCHIVIST_LORE:'Face the Root Archivist at his record shelf to speak.');
           return;
         }
-        if(target.kind==='seed-exchange'){
-          const result=await owner.exchangeElderwoodSeed();
-          if(result.ok){
-            message('Traded Rootbell Nectar for a Moon Burr Seed.');
-          }else message(result.reason==='missing-rootbell-nectar'?'Bring Rootbell Nectar to trade for a Moon Burr Seed.':
-            'Face the Seed Trader at the exchange counter to trade.');
+        if(target.kind==='seed-exchange'||target.kind==='leaf-weaving'){
+          const weaving=target.kind==='leaf-weaving';
+          const entry=weaving?LEAF_WEAVING:SEED_EXCHANGE;
+          const result=await owner.performWorkplaceInventory(entry.source);
+          if(result.ok)message(weaving?'Wove Hush Fiber into Woven Fiber.':'Traded Rootbell Nectar for a Moon Burr Seed.');
+          else if(result.reason===entry.shortage)
+            message(weaving?'Bring 2 Hush Fibers to weave.':'Bring Rootbell Nectar to trade for a Moon Burr Seed.');
+          else message(weaving?'Face the Leaf Weaver at the loom.':'Face the Seed Trader at the exchange counter to trade.');
           return;
         }
         const root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
@@ -1900,6 +1904,7 @@ function start(nonblockStage=null,developmentHost=null){
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
       }catch{message(target.kind==='archivist-lore'?'The Root Archivist conversation could not be saved. Try again.':
         target.kind==='seed-exchange'?'The seed exchange could not be saved. Try again.':
+        target.kind==='leaf-weaving'?'The weaving could not be saved. Try again.':
         'The Wind Reliquary action could not be recorded. Try again.');}
       finally{
         windTrialBusy=false;

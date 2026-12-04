@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsLeafWeaving = process.argv.includes('--aetherwilds-leaf-weaving');
 const aetherwildsSeedExchange = process.argv.includes('--aetherwilds-seed-exchange');
 const aetherwildsArchivist = process.argv.includes('--aetherwilds-archivist');
 const aetherwildsElderwoodWorkers = process.argv.includes('--aetherwilds-elderwood-workers');
@@ -120,7 +121,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
-  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -437,6 +438,10 @@ if (aetherwildsSeedExchange) {
   const archivist = JSON.parse(await readPortable('aetherwilds-archivist-browser.json'));
   crossingFixture.canonical = archivist.canonical;
 }
+if (aetherwildsLeafWeaving) {
+  const seedTrade = JSON.parse(await readPortable('aetherwilds-seed-exchange-browser.json'));
+  crossingFixture.canonical = seedTrade.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -733,7 +738,68 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsSeedExchange) {
+  if (aetherwildsLeafWeaving) {
+    const weave = page.getByRole('button', { name: 'Weave 2 Hush Fibers', exact: true });
+    const weaver = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-2264, 46, -1897);
+      game.aimAtStagedPoint(-2264.5, 46.98, -1897.5);
+    });
+    const specimens = [
+      { stance: [-728, 24, -637], aim: [-728.5, 25.5, -636.5], cell: [-729, 25, -637] },
+      { stance: [-728, 11, -610], aim: [-728.5, 10.5, -609.5], cell: [-729, 10, -610] },
+    ];
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    startPhase('harvest two original Dreadmire Hush Thistles with the stock Mine control');
+    for (const { stance, aim, cell } of specimens) {
+      await page.evaluate(({ stance, aim }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...stance);
+        game.aimAtStagedPoint(...aim);
+      }, { stance, aim });
+      await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Hush Thistle · Gather with Mine');
+      await page.locator('#dig').tap();
+      await regionalFeedback('Gathered Hush Fiber');
+      assert.deepEqual(JSON.parse((await readHarvest()).state).harvestedFlora.at(-1),
+        { cell, plant: 'aw:hush-thistle', item: 'hush-fiber' });
+    }
+    const gathered = await readHarvest(), baseline = JSON.parse(gathered.state);
+    assert.equal(gathered.revision, crossingFixture.canonical.revision + 2);
+    assert.equal(baseline.inventory['hush-fiber'], 2);
+    assert.deepEqual(gathered.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    startPhase('weave the two natural fibers at the original Elderwood loom');
+    await weaver();
+    await weave.tap();
+    await regionalFeedback('Wove Hush Fiber into Woven Fiber.');
+    const payment = await readHarvest(), crafted = JSON.parse(payment.state);
+    assert.equal(payment.revision, gathered.revision + 1);
+    assert.equal(crafted.elderwoodWeavings, 1);
+    assert.equal(crafted.elderwoodTrades, baseline.elderwoodTrades);
+    assert.equal(crafted.elderwoodLore, baseline.elderwoodLore);
+    assert.deepEqual(crafted.inventory, { ...baseline.inventory, 'hush-fiber': 0, 'woven-fiber': 1 });
+    assert.deepEqual(payment.receipts.slice(0, gathered.revision), gathered.receipts);
+    await weave.tap();
+    await regionalFeedback('Bring 2 Hush Fibers to weave.');
+    assert.deepEqual(await readHarvest(), payment);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest();
+    assert.equal(canonical.revision, payment.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, payment.revision), payment.receipts);
+    startPhase('cold reopen the exact weaving and old seed exchange receipts');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await weaver();
+    await weave.tap();
+    await regionalFeedback('Bring 2 Hush Fibers to weave.');
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      specimens, weaving: JSON.parse(payment.receipts.at(-1).outcome), canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsSeedExchange) {
     const exchange = page.getByRole('button', { name: 'Trade Rootbell Nectar for Moon Burr Seed', exact: true });
     const comparePrior = (actual, expected) => assert.deepEqual(actual.receipts.slice(0, expected.revision), expected.receipts);
     const trader = () => page.evaluate(() => {
