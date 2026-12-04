@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5a3b9c8c8d4bbbe493e97a33d060e7cfb5a46faf",
+  "head": "6b39302d670e7c9164137f685a29ad90d51603ad",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV / live Redwash merchant access authenticated by the strict original service receipt.",
+  "phase": "World Ascension / original Forgotten Sands Sandstone Arches mounted under immutable v8.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "The closed game recovers the exact Redwash service receipt after witness finalization. Real forward input through the southern doorway reaches the supported authored counter at [-2613,13,-1901] after a cold reopen of the six-building settlement. Access is granted only at grounded arrival and is revoked by a reverted terrain write. The full physical image, original receipts (1–4) and ordinary seed bytes stayed exact. The shell verifies 455 stage assets.",
-  "blocker": "Adventure #556 supplies quote and reserve logic. No admitted denomination or merchant stock owner has been authenticated for Redwash. Endurance and Harvest source still label the exact Trail Ration acquisition pending. A closed game result cannot grant production admission.",
-  "remaining": "Original Redwash purchase or sale with genuine currency and stock, acquisition for trail ration, additional Civilizations and all remaining Alpha gates. Physical iPhone acceptance for Frostbound and Floating Fix remains open.",
-  "next": "Mount the original Forgotten Sands Sandstone Arch under a distinct immutable World Ascension profile using the original tile roll and supported terrain access. An independent native probe already found exact origins, layouts and 17-point walks from the original source on both v2 and v7 at seeds -743 and 10301. Preserve v7 Frostbound, v3 basin and current New World identity. Continue the original Redwash commerce authority when an authenticated stock and denomination are available.",
+  "done": "The exact original Sandstone Arch algorithm and small-discovery tile roll now mount in v8 with a 512-probe limit and 32-tile cache per world. Both signed sites retain original generation hashes, 136 and 140 material voxels, 12 natural footings each and bidirectional native walks over all 17 positions. Each site touches two existing ground mesh owners and stays at or below Y19. A mined voxel reopened as one schema-1 edit and restoration cleared it. Both signed Dry Basin samples, three exact Frostbound samples, older v7 generated air and save bytes remain exact. Ordinary New World still uses v2.",
+  "blocker": "v8 native and cache validation are complete for the arch family. Installed cold-reload and iPhone gates remain open. Redwash trade still needs authenticated merchant stock, denomination and provision acquisition.",
+  "remaining": "A targeted installed v8 offline touch replay, target-device acceptance, additional original Forgotten Sands discovery families, and the remaining consolidated CIV, UNI and World Ascension integration.",
+  "next": "Add the signed v8 Sandstone Arch path to the existing installed-world Chromium replay. Use a verified reachable natural arch voxel, native touch Mine and cold offline reload. Reopen a historical v7 save exactly and keep the Dry Basin sample intact. Continue the inherited Forgotten Sands discoveries or an independent supported UNI gate after publication.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium 156: tests/civ-closed-game-browser.mjs --village-service=REDWASH --village-extension=FIRST_SIX --redwash-counter against the original seed-180 disposable store passed. After an initial early-epoch failure, access is bound after scenery streaming at authorized grounded arrival.",
-    "Recreated the exact 2 MiB-bounded first-six witness and matched c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673. Exact Redwash digest f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706.",
-    "16/16 focused app update and atomic cache checks passed. git diff --check clean."
+    "node tools/world-ascension/audit-sandstone-arches.mjs FORGOTTEN_SANDS_CHECKOUT passed both original landform survey schedules, exact received layouts, native forward/reverse walking, source-protected footings, four measured ground mesh owners, mine/save/restore and earlier profile checks.",
+    "16/16 focused app update and atomic cache tests passed. Stage 20261204-v31 verifies 456 assets. Node syntax and git diff checks pass."
   ],
   "files": [
-    "src/civilization/game-host-fixture.mjs",
-    "src/civilization/redwash-counter.mjs",
+    "src/world-ascension/sandstone-arch.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/environment-ground.mjs",
+    "src/persistence.mjs",
     "src/main.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/redwash-live-counter.json"
+    "tools/world-ascension/audit-sandstone-arches.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/sandstone-arches-v8-native.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Follow exact continuity status. Use the existing durable village audit, then tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT --stage REDWASH and tools/civilization/audit-village-extension.mjs BUILDER_CHECKOUT --stage REDWASH FIRST_SIX. Receipts and provision model remain scoped to the private settlement.",
-    "Forgotten Sands original source is 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Signed Sandstone Arch layouts are on seed -743 tile [13,8] at [1732,10,1059] and seed 10301 tile [11,12] at [1484,8,1643]. Original survey uses landforms catalog and finds them at probes 8 and 1."
+    "Follow exact continuity status on the authoritative branch. Protected original Forgotten Sands source is 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Candidate game is 20261204-world-ascension-sandstone-rc1. Use the exact audit fixtures and earlier profile witness from the committed evidence.",
+    "Seed -743 arch center is [1732,10,1059], crest voxel [1732,19,1059,262]; seed 10301 arch center is [1484,8,1643], crest voxel [1484,17,1643,262]. Find a reachable bank side voxel for the next native touch Mine run. Keep production inactive until separately authorized."
   ]
 }
