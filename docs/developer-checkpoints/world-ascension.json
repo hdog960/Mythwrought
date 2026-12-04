@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "01993fe1ab35fd1518ec9812a3790fc9bdd9614d",
+  "head": "4ae3cfdaf7d2d1deb4399f4d796ddc9a678944a6",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The signed Willowchoir altar discovery is playable through touch",
+  "phase": "Willowchoir supports canonical join and leave through real touch input",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The private game now shows a 44-pixel Read inscription button when the active player reaches the receipt-backed altar. It uses the same canonical discovery owner, provides retry feedback if strict storage aborts, displays discovery by the original covenant name, and recovers existing discovery feedback after a cold reopen. Chromium touch input performed each step. Original city placement receipts and ordinary and private world bytes stayed exact.",
-  "blocker": "The signed city and the Willowchoir covenant association remain private development fixtures. Physical iPhone and production decisions remain separate gates.",
-  "remaining": "Complete the canonical affiliation lifecycle, then connect actual devotion and appropriate services to authenticated gameplay. The larger Alpha roadmap and physical iPhone acceptance remain open.",
-  "next": "Compose the original Divinity pending allegiance reservation, action and clear routes using the exact prior discovery receipt. Let the player deliberately join or leave through the signed temple control, preserving cold discovery, pending recovery and the other gameplay aggregates.",
+  "done": "The private signed city now exposes a deliberate Join or Leave control after discovery. Its original UNI reserve, action, clear and headroom owners preserve the authenticated visit and discovery receipt. In Chromium an interrupted action cleared as denied, then a new touch joined at revision 6. Cold reopening preserved the exact affiliation, and a separate touch left at revision 9 with one recorded join and zero devotion. The earlier v93 discovery opened byte-for-byte, and a pending clear from an interrupted successful join recovered away from the altar under strict IndexedDB.",
+  "blocker": "The original Willowchoir-to-Wandering-Light association is private fixture policy. Production still requires original physical iPhone acceptance and the creator release decision.",
+  "remaining": "Connect an actual post-affiliation discovery to the original devotion activity rules, while preserving native and ordinary save owners. Full city generation, services, actors and independent Alpha workstreams remain open.",
+  "next": "Use the authored Central willow choir court point at [-1966,10,-1162] as a distinct first physical landmark observation in the signed city fixture. A native 14-position corridor connects the altar and court in both directions. Bind the one-time committed world discovery to the original Wandering Light activity reducer and verify cold persistence.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Chromium --temple-discovery --temple-touch tested hidden control away from the altar, interrupted native IndexedDB, retry, touch discovery, cold receipt feedback and no duplicate grant.",
-    "The v93 manifest and 16 cache and update checks passed."
+    "Chromium --temple-discovery --temple-touch --temple-affiliation proved refused distance, actual touch controls, strict abort and clear, cold exact join and deliberate leave.",
+    "The focused legacy browser harness used the exact v93 implementation, preserved its discovery receipt, interrupted the new clear and reopened it away from the site. The 16 cache and update tests and v94 manifest passed."
   ],
   "files": [
-    "src/main.mjs",
+    "src/age-of-integration/private-temple-affiliation.mjs",
     "src/age-of-integration/private-temple-discovery.mjs",
-    "styles.css",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-v41-temple-inscription-browser.json"
+    "src/civilization/willowchoir-altar.mjs",
+    "src/main.mjs",
+    "tests/civ-temple-affiliation-legacy-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v41-temple-affiliation-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v94-temple-affiliation-legacy.json"
   ],
   "recovery": [
-    "Add --temple-touch to the checkpoint 191 command using the existing signed city stages. Development release 20261204-civ-temple-inscription-rc1, 538 assets, v93 manifest SHA-256 40800b25879e01482588dc95f50e7fb9e777f157f1dc246b0997e013fd38f4fe."
+    "Add --temple-affiliation to the checkpoint 192 Chromium command. The short standalone legacy harness requires the preserved v93 development commit and the existing system Chromium.",
+    "Development release 20261204-civ-temple-affiliation-rc1, 541 staged assets, stage v94, manifest SHA-256 26077b5856427cbf3627fd4d3d99d16999e66b9abc39b2459f16ce16964e7a88."
   ]
 }
