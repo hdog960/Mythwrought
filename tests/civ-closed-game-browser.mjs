@@ -24,7 +24,8 @@ const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
 const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
 const fiberLure = process.argv.includes('--starter-fiber-lure');
-const reedRod = process.argv.includes('--starter-reed-rod');
+const fishingKit = process.argv.includes('--starter-fishing-kit');
+const reedRod = fishingKit || process.argv.includes('--starter-reed-rod');
 const rodBirths = [
   { observer: [79.5, -29, 103.5], region: { cx: 5, cz: 6, section: -2, feet: -29 }, ticks: 16,
     species: 'goblin', origin: [84.5, -29, 102.5], stance: [80, -29, 100] },
@@ -35,6 +36,13 @@ const rodBirths = [
   { observer: [63.5, -38, 83.5], region: { cx: 4, cz: 5, section: -3, feet: -38 }, ticks: 36,
     species: 'goblin', origin: [65.5, -36, 91.5], stance: [63, -36, 90] },
 ];
+const kitStances = [[77, -29, 100], [76, -29, 100], [71, -31, 103], [63, -36, 90]];
+const rodRoute = fishingKit ? { births: [...rodBirths.map((row, index) => ({ ...row, stance: kitStances[index] })),
+  { observer: [89.5, -26, 104.5], region: { cx: 5, cz: 6, section: -2, feet: -26 }, ticks: 24,
+    species: 'wraith', origin: [94.5, -25, 104.5] },
+  { observer: [82.5, -28, 104.5], region: { cx: 5, cz: 6, section: -2, feet: -28 }, ticks: 27,
+    species: 'giant-spider', origin: [94.5, -29, 103.5], stance: [92, -29, 103] },
+], wake: [78.5, -29, 99.5], wakeTicks: 5 } : { births: rodBirths, wake: [73.5, -30, 104.5], wakeTicks: 6 };
 const terminalCombat = starterCohort || fiberLure || reedRod || process.argv.includes('--starter-loot');
 const attack = terminalCombat || recovery || process.argv.includes('--starter-attack');
 assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
@@ -385,7 +393,7 @@ try {
           return receipts.map(entry => entry.receipt.revision);
         } finally { tx.close(); }
       },
-      async adoptRoster(natural, cohort = false, fiberLure = false, rodBirths = null) {
+      async adoptRoster(natural, cohort = false, fiberLure = false, rodRoute = null) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey, readNativeStarterBirth } = await load('mobs/live-game.mjs');
         const { createMobSourceRevision } = await load('mobs/source-edit-epoch.mjs');
@@ -407,6 +415,7 @@ try {
         }, async (result, saves) => {
           const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
           const { x, feet, z } = findSafeSpawn(world, 0, 3);
+          const rodBirths = rodRoute?.births;
           const point = rodBirths?.[0].origin ?? (fiberLure ? [105.5, -60, 93.5] : natural ? [103.5, -61, 98.5] : [x, feet, z]);
           let observer = rodBirths?.[0].observer ?? (fiberLure ? [104.5, -59, 88.5] : natural ? [96.5, -65, 104.5] : point);
           const makeSession = () => createLiveMobSession({ world, seed, storage: worldStorage,
@@ -416,7 +425,8 @@ try {
             biomeAt: () => natural ? 'cave' : 'plains', caveAt: () => ({ underground: natural }),
             skyAt: () => natural ? { light: .29, dayPhase: 'night' } : { light: .8, dayPhase: 'day' },
             playerAt: () => observer, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent,
-            spawnOnFirstVisit: natural, trackNaturalStarter: natural, starterWitnessLimit: rodBirths ? 4 : cohort ? 2 : 1 });
+            spawnOnFirstVisit: natural, trackNaturalStarter: natural,
+            starterWitnessLimit: rodBirths?.filter(row => row.stance).length ?? (cohort ? 2 : 1) });
           const adopt = (session, birth) => adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
             session, storage: worldStorage, isCurrent: saves.isCurrent,
             ...(Array.isArray(birth) ? { starterBirthIds: birth } : { starterBirthId: birth }) });
@@ -446,22 +456,26 @@ try {
             if (!session.save()) throw Error('Could not save original creature roster');
             let id, eligible, rodTargets;
             if (rodBirths) {
-              eligible = rodBirths.map(({ observer: next, region, ticks, species, origin }, index) => {
+              const stances = new Map();
+              for (const [index, { observer: next, region, ticks, species, origin, stance }] of rodBirths.entries()) {
                 observer = next;
                 for (let tick = 0; tick < ticks; tick++) session.advance(.1, [region]);
-                const nextId = 'mob-50-' + (index + 1), birth = readNativeStarterBirth(session, nextId);
-                if (birth?.species !== species || JSON.stringify(birth.origin) !== JSON.stringify(origin))
+                const nextId = 'mob-50-' + (index + 1), actor = session.engine.get(nextId);
+                const birth = readNativeStarterBirth(session, nextId);
+                if (actor?.species.id !== species || JSON.stringify(actor.origin) !== JSON.stringify(origin) ||
+                    (stance ? birth?.species !== species : birth !== null))
                   throw Error('Native birth differed at ' + nextId);
-                return nextId;
-              });
-              observer = [73.5, -30, 104.5];
-              for (let tick = 0; tick < 6; tick++) session.advance(.1, []);
-              rodTargets = eligible.map((targetId, index) => {
+                if (stance) stances.set(nextId, stance);
+              }
+              eligible = [...stances.keys()];
+              observer = rodRoute.wake;
+              for (let tick = 0; tick < rodRoute.wakeTicks; tick++) session.advance(.1, []);
+              rodTargets = eligible.map(targetId => {
                 const actor = session.engine.get(targetId);
                 if (!['active', 'idle'].includes(actor?.state)) throw Error('Original ecology did not wake ' + targetId);
                 const [x, y, z] = actor.position;
                 return { id: targetId, label: actor.species.displayName, position: actor.position, state: actor.state,
-                  health: actor.health, aim: [x, y + actor.species.body.height * .58, z], stance: rodBirths[index].stance };
+                  health: actor.health, aim: [x, y + actor.species.body.height * .58, z], stance: stances.get(targetId) };
               });
               id = eligible[0];
             } else {
@@ -565,9 +579,9 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
   }
-  const adoption = canonical ? await setup.evaluate(({ natural, starterCohort, fiberLure, rodBirths }) =>
-    window.fixture.adoptRoster(natural, starterCohort, fiberLure, rodBirths),
-  { natural, starterCohort, fiberLure, rodBirths: reedRod ? rodBirths : null }) : null;
+  const adoption = canonical ? await setup.evaluate(({ natural, starterCohort, fiberLure, rodRoute }) =>
+    window.fixture.adoptRoster(natural, starterCohort, fiberLure, rodRoute),
+  { natural, starterCohort, fiberLure, rodRoute: reedRod ? rodRoute : null }) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
@@ -703,10 +717,11 @@ try {
     if (natural && !reedRod) assert.deepEqual(adoption.starterBirth, { id: adoption.id, species: starterSpecies, origin: adoption.point,
       homeChunk: fiberLure ? '6,5,-4' : '6,6,-4', observer: fiberLure ? [104.5, -59, 88.5] : [96.5, -65, 104.5], worldRevision: 0 });
     if (reedRod) {
-      assert.equal(adoption.starterBirths.length, 4);
+      const expectedBirths = rodRoute.births.flatMap((row, index) => row.stance ? [{ ...row, id: 'mob-50-' + (index + 1) }] : []);
+      assert.equal(adoption.starterBirths.length, expectedBirths.length);
       for (const [index, birth] of adoption.starterBirths.entries()) {
-        const { species, origin, observer, region } = rodBirths[index];
-        assert.deepEqual(birth, { id: 'mob-50-' + (index + 1), species, origin, observer,
+        const { id, species, origin, observer, region } = expectedBirths[index];
+        assert.deepEqual(birth, { id, species, origin, observer,
           worldRevision: 0, homeChunk: [region.cx, region.cz, region.section].join(',') });
       }
     }
@@ -819,26 +834,51 @@ try {
           lootReceipts.set(target.id, defeated.lootReceipt);
         }
         const funded = await combatState();
-        assert.deepEqual(funded.inventory.stock, { 'artifice:material:dry-twig': 4, 'artifice:material:plant-fiber': 3,
+        assert.deepEqual(funded.inventory.stock, { 'artifice:material:dry-twig': 4, 'artifice:material:plant-fiber': fishingKit ? 5 : 3,
           'artifice:material:flint-shard': 2 });
-        assert.equal(funded.inventory.revision, 4);
-        assert.equal(funded.revision, 44);
+        assert.equal(funded.inventory.revision, fishingKit ? 5 : 4);
+        assert.equal(funded.revision, fishingKit ? 53 : 44);
+        const wraith = fishingKit ? await combatState('mob-50-5') : null;
+        if (wraith) {
+          assert.ok(wraith.health > 0);
+          assert.equal(wraith.lootReceipt, undefined);
+        }
         await active.locator('#menu').tap();
         await active.locator('#advancedMenu > summary').tap();
         assert.equal(await craft.isEnabled(), true);
         await craft.tap();
         await panel.getByText('Crafted Reed Fishing Rod.', { exact: true }).waitFor();
         assert.equal(await craft.isDisabled(), true);
-        hit = await combatState();
-        assert.equal(hit.revision, 45);
-        assert.equal(hit.inventory.revision, 5);
-        assert.deepEqual(hit.inventory.stock, { 'artifice:material:dry-twig': 1, 'artifice:material:flint-shard': 1,
-          'artifice:tool:reed-fishing-rod': 1 });
-        assert.equal(hit.priorDigest, aggregate.priorDigest);
-        assert.equal(hit.rodReceipt.request.source, id);
-        assert.equal(hit.receipts.filter(source => source === id).length, 1);
-        assert.equal(JSON.parse(hit.rodReceipt.request.evidence).elapsedTicks, 20);
+        const rod = await combatState();
+        assert.equal(rod.revision, fishingKit ? 54 : 45);
+        assert.equal(rod.inventory.revision, fishingKit ? 6 : 5);
+        const leftovers = { 'artifice:material:dry-twig': 1, 'artifice:material:flint-shard': 1,
+          'artifice:tool:reed-fishing-rod': 1 };
+        assert.deepEqual(rod.inventory.stock, fishingKit ? { ...leftovers, 'artifice:material:plant-fiber': 2 } : leftovers);
+        assert.equal(rod.priorDigest, aggregate.priorDigest);
+        assert.equal(rod.rodReceipt.request.source, id);
+        assert.equal(rod.receipts.filter(source => source === id).length, 1);
+        assert.equal(JSON.parse(rod.rodReceipt.request.evidence).elapsedTicks, 20);
+        hit = rod;
         const visible = ['1 × Dry Twig', '1 × Flint Shard', '1 × Reed Fishing Rod'];
+        if (fishingKit) {
+          const lure = panel.getByRole('button', { name: 'Craft Fiber Lure' });
+          const lureId = 'artifice:recipe:fiber-lure';
+          assert.equal(await lure.isEnabled(), true);
+          await lure.tap();
+          await panel.getByText('Crafted Fiber Lure.', { exact: true }).waitFor();
+          assert.equal(await lure.isDisabled(), true);
+          hit = await combatState();
+          assert.equal(hit.revision, 55);
+          assert.equal(hit.inventory.revision, 7);
+          assert.deepEqual(hit.inventory.stock, { ...leftovers, 'artifice:consumable:fiber-lure': 1 });
+          assert.equal(hit.priorDigest, aggregate.priorDigest);
+          assert.deepEqual(hit.rodReceipt, rod.rodReceipt);
+          assert.equal(hit.lureReceipt.request.source, lureId);
+          assert.equal(hit.receipts.filter(source => source === lureId).length, 1);
+          assert.equal(JSON.parse(hit.lureReceipt.request.evidence).elapsedTicks, 5);
+          visible.push('1 × Fiber Lure');
+        }
         for (const label of visible) assert.ok(await panel.getByText(label, { exact: true }).isVisible());
         await active.close();
         active = await openApp();
@@ -846,12 +886,18 @@ try {
         await waitCombat(active);
         assert.deepEqual(await combatState(), hit);
         for (const [actorId, receipt] of lootReceipts) assert.deepEqual((await combatState(actorId)).lootReceipt, receipt);
+        if (wraith) {
+          const reopenedWraith = await combatState('mob-50-5');
+          assert.equal(reopenedWraith.health, wraith.health);
+          assert.equal(reopenedWraith.lootReceipt, undefined);
+        }
         await active.locator('#menu').tap();
         await active.locator('#advancedMenu > summary').tap();
         for (const label of visible) assert.ok(await active.getByRole('region', { name: 'Inventory' })
           .getByText(label, { exact: true }).isVisible());
         handcraft = { births: adoption.starterBirths, before: funded.inventory.stock, after: hit.inventory.stock,
-          receipt: hit.rodReceipt, lootReceipts: [...lootReceipts.values()], visibleInventory: visible };
+          receipt: hit.rodReceipt, lootReceipts: [...lootReceipts.values()], visibleInventory: visible,
+          ...(fishingKit ? { lureReceipt: hit.lureReceipt, unrelatedWraithHealth: wraith.health } : {}) };
       } else if (recovery) {
         const pending = await interrupt(active, 'mob:starter-nonlethal-hit');
         assert.deepEqual(pending, { ...aggregate, revision: 3, attackPending: pending.attackPending,

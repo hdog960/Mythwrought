@@ -27,7 +27,7 @@ const TERRAIN_BIOMES=Object.freeze({
 const modelIds=new Set(speciesRegistry.map(x=>x.id));
 const starterHostiles=new Set(['goblin','zombie','skeleton','giant-spider']);
 const nativeStarterReaders=new WeakMap();
-export const NATIVE_STARTER_WITNESS_LIMIT=4;
+export const NATIVE_STARTER_WITNESS_LIMIT=5;
 if(modelIds.size!==LIVE_MOB_COUNT || speciesRegistry.some(s=>s.implementation!=='preview'))
   throw Error('All 40 creature definitions must be gameplay implemented');
 
