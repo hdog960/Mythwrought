@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8f207fa27e6a04710591887bfcb1de39c30920d9",
+  "head": "1c5eb7f64096afb8b88b6011c9ec7047ac1e0f35",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Village placement revalidates mutual plot and approach reservations",
+  "phase": "A second native service extends the v39 temperate town",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The native cohort owner checks each exact pose against the other buildings' footprints and approaches whenever it revalidates. Native v2 and v39 each reject a pair of independently valid overlapping plots and a repeated canonical building before creating a witness or changing an owner. Both valid cohorts still commit the exact previously authenticated bytes.",
-  "blocker": "Catalog entries remain provisional. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Develop and qualify additional naturally generated regional settlement cohorts, the remaining UNI and World Ascension work, and the combined Alpha gates.",
-  "next": "Add a second authenticated service to the temperate town with its own approach links. Keep both house routes, the existing paved road and the Theater service exact through replay.",
+  "done": "The original Pearvesper Orchard Door Shrine reopens beside both houses and the Theater on seed 180. Two independent approaches join the 59-cell paved road on 113- and 116-position links that run both ways. All 416 Shrine positions are verified. The two house routes, Theater report and existing construction remain exact.",
+  "blocker": "The town has four provisional buildings toward the required 12–16. Catalog production admission, physical iPhone qualification and separate creator production approval remain open.",
+  "remaining": "Stage a durable Shrine transaction and verify the four-building town in the closed game. Continue natural regional settlement, UNI, World Ascension and combined Alpha gates.",
+  "next": "Capture the Shrine as a second exact service stage and integrate its own GI2 receipt into the closed Chromium town, preserving the three existing receipts and physical save owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "audit-village-cohort.mjs BUILDER_CHECKOUT --cohort-preflight passed on v2 and with --current-profile on v39.",
-    "The v77 manifest still verifies all 520 source assets."
+    "audit-temperate-town.mjs BUILDER_CHECKOUT --temple --current-profile passed with a 6,912-byte upper owner and exact prior service replay.",
+    "The historical v2 --theater --stage=PATH report reproduced byte-for-byte."
   ],
   "files": [
-    "src/civilization/cohort-placement.mjs",
-    "src/civilization/village-plot.mjs",
+    "tools/civilization/audit-temperate-town.mjs",
     "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-mutual-cohort-reservations.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-temple-native.json"
   ],
   "recovery": [
-    "Builder source remains adcdef7351e4c18a0129c50624cad4f7889e828b. The v2 and v39 witness SHA-256 values match their respective previous reports."
+    "The Builder source is adcdef7351e4c18a0129c50624cad4f7889e828b. Shrine r2:temple:temperate:small:03 uses version 8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1. The medium Jeweler and small Temple 04 did not qualify in the sampled district."
   ]
 }
