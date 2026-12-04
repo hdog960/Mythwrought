@@ -1,5 +1,11 @@
+import { CHUNK_SIZE } from '../voxel.mjs';
 import { architecture18 } from '../aetherwilds/architecture-eighteen.mjs';
 import { architecture19 } from '../aetherwilds/architecture-nineteen.mjs';
+
+import { architecture20 } from '../aetherwilds/architecture-twenty.mjs';
+import { architecture21 } from '../aetherwilds/architecture-twentyone.mjs';
+import { elevatedOverlay21, elevatedRefuge21 } from '../aetherwilds/elevated-refuge-twentyone.mjs';
+import { elevatedFamily22, familyOverlay22 } from '../aetherwilds/elevated-family-twentytwo.mjs';
 
 const air = 'aw:air';
 export const ELDERWOOD_WORKPLACES = Object.freeze([
@@ -16,6 +22,22 @@ const catchmentSites = [
   [4, [-1922, 40, -2476], 1],
   [5, [-2341, 28, -2350], 1],
 ];
+const refugeSites = [
+  [0, -1914, -2074],
+  [1, -2257, -1861],
+  [2, -1928, -1514],
+  [3, -776, -712],
+  [4, -1997, -2513],
+  [5, -2274, -2387],
+];
+const familySites = [
+  [0, 'exchange', architecture18, 0, -1890, -1978],
+  [1, 'forge', architecture20, 0, -2245, -1743],
+  [2, 'records', architecture19, 1, -2036, -1490],
+  [3, 'triage', architecture18, 1, -798, -630],
+  [4, 'cooking', architecture20, 2, -1913, -2561],
+  [5, 'dye', architecture21, 1, -2346, -2411],
+];
 const column = (x, z) => x + ',' + z;
 const key = (x, y, z) => x + ',' + y + ',' + z;
 
@@ -23,17 +45,8 @@ function mountWorkplace(world, room, [cx, floor, cz], rotation = 1) {
   const cos = 1 - rotation, sin = rotation;
   const translate = (x, z) => [cx + cos * x - sin * z, cz + sin * x + cos * z];
   const footprint = room.cells.filter(cell => cell.y === 0);
-  const cells = new Map(), floors = new Set();
-  const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-  function put(x, y, z, id) {
-    min[0] = Math.min(min[0], x);
-    min[1] = Math.min(min[1], y);
-    min[2] = Math.min(min[2], z);
-    max[0] = Math.max(max[0], x);
-    max[1] = Math.max(max[1], y);
-    max[2] = Math.max(max[2], z);
-    cells.set(key(x, y, z), id);
-  }
+  const cells = [], floors = new Set();
+  const put = (x, y, z, material) => cells.push({ x, y, z, material });
   const putPier = (x, z, ground, top, material) => {
     if (world.cell(x, ground, z) === air) return false;
     for (let y = ground + 1; y <= top; y++) if (world.cell(x, y, z) !== air) return false;
@@ -77,15 +90,29 @@ function mountWorkplace(world, room, [cx, floor, cz], rotation = 1) {
     }
     if (!attached) return null;
   }
-  const [minX, minY, minZ] = min, [maxX, maxY, maxZ] = max;
+  return workplaceLayer(cells, floors, floor, room.name);
+}
+
+function workplaceLayer(geometry, floors, floor, name) {
+  const cells = new Map();
+  let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+  for (const { x, y, z, material } of geometry) {
+    cells.set(key(x, y, z), material);
+    minX = Math.min(minX, x);
+    minY = Math.min(minY, y);
+    minZ = Math.min(minZ, z);
+    maxX = Math.max(maxX, x);
+    maxY = Math.max(maxY, y);
+    maxZ = Math.max(maxZ, z);
+  }
   return {
-    minY, maxY,
+    minX, minY, minZ, maxX, maxY, maxZ,
     cell(x, y, z) {
       if (x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ) return cells.get(key(x, y, z));
     },
     nameAt({ x, feet, z, onGround }) {
       return onGround && Math.abs(feet - floor - 1) <= .1 &&
-        floors.has(column(Math.floor(x), Math.floor(z))) ? room.name : null;
+        floors.has(column(Math.floor(x), Math.floor(z))) ? name : null;
     },
   };
 }
@@ -95,18 +122,48 @@ export function createAetherwildsWorkplaces(world) {
     ...ELDERWOOD_WORKPLACES.map(({ build, center }) => mountWorkplace(world, build(), center)),
     ...catchmentSites.map(([biome, center, rotation]) => mountWorkplace(world, architecture18(biome, 2), center, rotation)),
   ].filter(Boolean);
+  function admit(plan, room, overlay) {
+    if (plan.building !== room.id || overlay.cells.some(({ x, y, z }) =>
+      placed.some(layer => layer.cell(x, y, z) !== undefined))) return;
+    const floors = new Set(room.cells.filter(cell => cell.y === 0).map(({ x, z }) => column(plan.x + x, plan.z + z)));
+    placed.push(workplaceLayer(overlay.cells, floors, plan.y, room.name));
+  }
+  for (const [biome, x, z] of refugeSites) {
+    const plan = elevatedRefuge21(world, x, z, { experimental: true });
+    if (plan) admit(plan, architecture21(biome, 0), elevatedOverlay21(world, plan, { experimental: true }));
+  }
+  for (const [biome, family, make, variant, x, z] of familySites) {
+    const plan = elevatedFamily22(world, x, z, { experimental: true, family });
+    if (plan) admit(plan, make(biome, variant), familyOverlay22(world, plan, { experimental: true }));
+  }
+
   const minY = Math.min(...placed.map(site => site.minY)), maxY = Math.max(...placed.map(site => site.maxY));
+  const byChunk = new Map();
+  const chunkKey = (x, z) => column(Math.floor(x / CHUNK_SIZE), Math.floor(z / CHUNK_SIZE));
+  for (const layer of placed) {
+    const minCX = Math.floor(layer.minX / CHUNK_SIZE), minCZ = Math.floor(layer.minZ / CHUNK_SIZE);
+    const maxCX = Math.floor(layer.maxX / CHUNK_SIZE), maxCZ = Math.floor(layer.maxZ / CHUNK_SIZE);
+    for (let cz = minCZ; cz <= maxCZ; cz++) for (let cx = minCX; cx <= maxCX; cx++) {
+      const key = column(cx, cz), layers = byChunk.get(key) ?? [];
+      layers.push(layer);
+      byChunk.set(key, layers);
+    }
+  }
   return Object.freeze({
     cell(x, y, z) {
       if (y < minY || y > maxY) return undefined;
-      for (const workplace of placed) {
-        const cell = workplace.cell(x, y, z);
+      const layers = byChunk.get(chunkKey(x, z));
+      if (!layers) return undefined;
+      for (const layer of layers) {
+        const cell = layer.cell(x, y, z);
         if (cell !== undefined) return cell;
       }
     },
     nameAt(pose) {
-      for (const workplace of placed) {
-        const name = workplace.nameAt(pose);
+      const layers = byChunk.get(chunkKey(pose.x, pose.z));
+      if (!layers) return null;
+      for (const layer of layers) {
+        const name = layer.nameAt(pose);
         if (name) return name;
       }
       return null;
