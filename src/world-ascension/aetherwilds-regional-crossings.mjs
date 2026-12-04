@@ -1,10 +1,12 @@
 import { dungeonGraph13, dungeonRoom13, optionalTransition13 } from '../aetherwilds/dungeon-thirteen.mjs';
+import { dungeonGraph15, dungeonRoom15, optionalTransition15 } from '../aetherwilds/dungeon-fifteen.mjs';
 import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 import { mountAetherwildsRoom } from './aetherwilds-whisper-bridge.mjs';
 import { createAetherwildsDungeonReturn, dungeonCorridorColumns } from './aetherwilds-dungeon-return.mjs';
+import { mountAetherwildsBranchRoom } from './aetherwilds-dungeon-room.mjs';
 
 const placements = [
   { biome: 1, portal: [-1733, -57, -692, 1, 'aw:elder-heartbrick'], center: [-1732, -59, -676],
@@ -47,13 +49,50 @@ const returns = {
     turns: [[-476, -2575, -66], [-477, -2575, -66], [-477, -2544, -66], [-474, -2544, -66],
       [-474, -2543, -66]] },
 };
-export const REGIONAL_BRANCH_STAGES = Object.freeze(['crossing', 'archive', 'returnGate']);
-export const REGIONAL_CROSSING_EDGES = Object.freeze(Object.fromEntries(placements.map(({ biome }) =>
-  [biome, Object.freeze(Object.fromEntries(dungeonGraph13(biome).edges.slice(3).map((edge, index) =>
-    [REGIONAL_BRANCH_STAGES[index], edge])))])));
+const optionalRooms = {
+  1: {
+    workshop: { center: [-1741, -59, -630], rotation: 0, portal: [-1741, -59, -642, 1, 'aw:rootstone-tile'],
+      turns: [] },
+    observatory: { center: [-1740, -59, -604], rotation: 0, portal: [-1741, -59, -619, 0],
+      turns: [[-1741, -618, -59], [-1740, -618, -59]] },
+  },
+  2: {
+    workshop: { center: [-1755, -44, -3328], rotation: 1, portal: [-1741, -45, -3327, 1, 'aw:sporestone-tile'],
+      turns: [[-1742, -3327, -45], [-1742, -3328, -44]] },
+    observatory: { center: [-1843, -51, -3327], rotation: 1, portal: [-1767, -44, -3328, 0],
+      turns: [[-1768, -3328, -44], [-1777, -3328, -44], [-1780, -3328, -47], [-1780, -3326, -49],
+      [-1781, -3326, -50], [-1786, -3326, -50], [-1791, -3326, -55], [-1825, -3326, -55], [-1828, -3326, -52], [-1828, -3327, -51]] },
+  },
+  3: {
+    workshop: { center: [1317, -66, 467], rotation: 1, portal: [1328, -66, 467, 1, 'aw:hauntstone-tile'],
+      turns: [] },
+    observatory: { center: [1294, -66, 467], rotation: 1, portal: [1307, -66, 467, 0],
+      turns: [] },
+  },
+  4: {
+    workshop: { center: [-1197, -53, -1968], rotation: 3, portal: [-1210, -51, -1970, 1, 'aw:prism-marble'],
+      turns: [[-1209, -1970, -51], [-1209, -1968, -53]] },
+    observatory: { center: [-1168, -53, -1968], rotation: 3, portal: [-1186, -53, -1968, 0],
+      turns: [[-1185, -1968, -53], [-1182, -1968, -53]] },
+  },
+  5: {
+    workshop: { center: [-433, -66, -2576], rotation: 3, portal: [-446, -66, -2576, 1, 'aw:goldstone-tile'],
+      turns: [] },
+    observatory: { center: [-406, -66, -2576], rotation: 3, portal: [-421, -66, -2576, 0],
+      turns: [] },
+  },
+};
+export const REGIONAL_BRANCH_STAGES = Object.freeze(['crossing', 'archive', 'returnGate', 'workshop', 'observatory']);
+export const REGIONAL_BRANCH_PREVIOUS = Object.freeze({ archive: 'crossing', returnGate: 'archive',
+  workshop: 'archive', observatory: 'workshop' });
+export const REGIONAL_CROSSING_EDGES = Object.freeze(Object.fromEntries(placements.map(({ biome }) => {
+  const edges = [...dungeonGraph13(biome).edges.slice(3, 6), ...dungeonGraph15(biome).edges.slice(9, 11)];
+  return [biome, Object.freeze(Object.fromEntries(edges.map((edge, index) => [REGIONAL_BRANCH_STAGES[index], edge])))];
+})));
 
 const air = 'aw:air', opening = [1, 2, 3];
 const neighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const directions = [[0, 1], [-1, 0], [0, -1], [1, 0]];
 const key = (x, y, z) => [x, y, z].join(',');
 const column = (x, z) => x + ',' + z;
 
@@ -61,7 +100,9 @@ export function createAetherwildsRegionalCrossings(world, prior) {
   const sites = placements.map(spec => {
     const { biome } = spec, sign = spec.portal[3], archive = archives[biome];
     return { ...spec, room: dungeonRoom13(biome, 0),
-      archive: { ...archive, biome, room: dungeonRoom13(biome, 1), portal: [...archive.exit, sign] } };
+      archive: { ...archive, biome, room: dungeonRoom13(biome, 1), portal: [...archive.exit, sign] },
+      workshop: { ...optionalRooms[biome].workshop, biome, room: dungeonRoom15(biome, 0) },
+      observatory: { ...optionalRooms[biome].observatory, biome, room: dungeonRoom15(biome, 1) } };
   });
   const mounted = new Map(), prepared = new Map(), layers = [];
   const arrival = world.arrival();
@@ -142,12 +183,14 @@ export function createAetherwildsRegionalCrossings(world, prior) {
   }
   function prepare(biome, revision, stage = 'crossing') {
     const site = sites.find(site => site.biome === biome), edge = REGIONAL_CROSSING_EDGES[biome]?.[stage];
-    const preceding = REGIONAL_BRANCH_STAGES[REGIONAL_BRANCH_STAGES.indexOf(stage) - 1];
-    if (!site || !optionalTransition13(biome, { ...edge, dimension: DIMENSION, resident: true,
+    const preceding = REGIONAL_BRANCH_PREVIOUS[stage];
+    const optionalRoom = stage === 'workshop' || stage === 'observatory';
+    const advance = optionalRoom ? optionalTransition15 : optionalTransition13;
+    if (!site || !advance(biome, { ...edge, dimension: DIMENSION, resident: true,
       pending: false, ownerProof: true, revision }) || preceding && !mounted.has(ownerKey(biome, preceding))) return false;
     const id = ownerKey(biome, stage);
-    if (!prepared.has(id)) prepared.set(id, stage === 'returnGate' ? mountReturn(site) :
-      mount(stage === 'crossing' ? site : site.archive));
+    if (!prepared.has(id)) prepared.set(id, optionalRoom ? mountAetherwildsBranchRoom(world, site[stage], occupied) :
+      stage === 'returnGate' ? mountReturn(site) : mount(stage === 'crossing' ? site : site.archive));
     return true;
   }
   function open(biome, revision, stage = 'crossing') {
@@ -159,23 +202,37 @@ export function createAetherwildsRegionalCrossings(world, prior) {
     layers.unshift(room);
     return room.changed;
   }
+  function doorAt(site, stage) {
+    const [gateX, gateY, gateZ, sign, material] = site.portal;
+    if (stage === 'crossing')
+      return { wall: [gateX, gateY, gateZ], stance: [gateX, gateY, gateZ - sign], name: site.room.name, material };
+    if (stage === 'archive') {
+      const [x, y, z] = site.archive.exit;
+      return { wall: [x, y, z + sign], stance: [x, y, z], name: site.archive.room.name,
+        material: world.surface(x, z + sign).stone };
+    }
+    if (stage === 'returnGate') {
+      const [x, y, z, sx, sz, material] = returns[site.biome].source;
+      return { wall: [x, y, z], stance: [sx, y, sz], name: site.archive.room.name + ' return', material };
+    }
+    const room = site[stage], [x, y, z, depth, shell] = room.portal, [dx, dz] = directions[room.rotation];
+    const sx = x - depth * dx, sz = z - depth * dz;
+    return { wall: [sx + dx, y, sz + dz], stance: [sx, y, sz], name: room.room.name,
+      material: depth ? shell : world.surface(x + dx, z + dz).stone };
+  }
   function observe(player, eye, facing, resident, terrain) {
     if (!player?.onGround) return null;
-    for (const { biome, room, portal, archive } of sites) {
-      const stage = REGIONAL_BRANCH_STAGES.find(stage => !mounted.has(ownerKey(biome, stage)));
-      if (!stage) continue;
-      const [X, Y, Z, sign, wall] = portal, [ax, ay, az] = archive.exit;
-      const [x, floor, z, fromX, fromZ, expectedWall] = stage === 'crossing' ? [X, Y, Z, X, Z - sign, wall] :
-        stage === 'archive' ? [ax, ay, az + sign, ax, az, world.surface(ax, az + sign).stone] : returns[biome].source;
-      if (Math.floor(player.x) !== fromX || Math.floor(player.z) !== fromZ ||
-          Math.abs(player.feet - floor - 1) > .06 || terrain.material(terrain.getVisual(x, floor + 1, z))?.id !== expectedWall ||
-          !resident(fromX, floor, fromZ)) continue;
+    const px = Math.floor(player.x), pz = Math.floor(player.z);
+    for (const site of sites) for (const stage of REGIONAL_BRANCH_STAGES) {
+      const biome = site.biome, preceding = REGIONAL_BRANCH_PREVIOUS[stage];
+      if (mounted.has(ownerKey(biome, stage)) || preceding && !mounted.has(ownerKey(biome, preceding))) continue;
+      const { wall: [x, y, z], stance: [sx, sy, sz], name, material } = doorAt(site, stage);
+      if (px !== sx || pz !== sz || Math.abs(player.feet - sy - 1) > .06 || !resident(sx, sy, sz) ||
+          terrain.material(terrain.getVisual(x, y + 1, z))?.id !== material) continue;
       const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
         terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
-      if (hit && hit.cell[0] === x && hit.cell[2] === z && opening.includes(hit.cell[1] - floor) && resident(...hit.cell)) {
-        const name = stage === 'crossing' ? room.name : archive.room.name + (stage === 'returnGate' ? ' return' : '');
+      if (hit && hit.cell[0] === x && hit.cell[2] === z && opening.includes(hit.cell[1] - y) && resident(...hit.cell))
         return { kind: 'regional-crossing', biome, name, cell: hit.cell, ...(stage === 'crossing' ? {} : { stage }) };
-      }
     }
     return null;
   }

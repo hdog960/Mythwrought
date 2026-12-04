@@ -1,5 +1,5 @@
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { REGIONAL_BRANCH_STAGES, REGIONAL_CROSSING_EDGES } from './aetherwilds-regional-crossings.mjs';
+import { REGIONAL_BRANCH_PREVIOUS, REGIONAL_BRANCH_STAGES, REGIONAL_CROSSING_EDGES } from './aetherwilds-regional-crossings.mjs';
 import { REGIONAL_COUNCIL_STAGES, REGIONAL_RESERVOIR_EDGES } from './aetherwilds-regional-reservoirs.mjs';
 
 const crossingId = state => state.crossing?.player.dimension === DIMENSION && !state.crossing.pending &&
@@ -9,14 +9,17 @@ const regionalProgress = (state, biome) => [
   state.regionalTrials?.facet, state.regionalTrials?.counterweight,
 ][biome];
 
-function createBranchOwner(actorId, { observe, branch, source, field, stages, edges, qualifies }) {
+function createBranchOwner(actorId, { observe, branch, source, field, stages, edges, qualifies, previous }) {
+  const predecessor = stage => previous ? previous[stage] : stages[stages.indexOf(stage) - 1];
   function validate(records, state) {
     return records && typeof records === 'object' && Object.keys(records).length > 0 &&
       Object.entries(records).every(([key, record]) => {
         if (!Object.hasOwn(edges, key) || !qualifies(regionalProgress(state, Number(key))) || !record) return false;
-        const length = Object.keys(record).length, expected = stages.slice(0, length);
-        return expected.length > 0 && expected.length === length &&
-          expected.every(stage => record[stage] === edges[key][stage].gate);
+        return Object.hasOwn(record, stages[0]) && Object.entries(record).every(([stage, gate]) => {
+          const prior = predecessor(stage);
+          return Object.hasOwn(edges[key], stage) && edges[key][stage].gate === gate &&
+            (!prior || Object.hasOwn(record, prior));
+        });
       });
   }
   function plan(request, state) {
@@ -45,7 +48,7 @@ function createBranchOwner(actorId, { observe, branch, source, field, stages, ed
 }
 export function createAetherwildsRegionalCrossingOwner(actorId, { observe, crossings }) {
   return createBranchOwner(actorId, { observe, branch: crossings, source: 'aetherwilds:regional-crossing',
-    field: 'regionalBranches', stages: REGIONAL_BRANCH_STAGES, edges: REGIONAL_CROSSING_EDGES,
+    field: 'regionalBranches', stages: REGIONAL_BRANCH_STAGES, edges: REGIONAL_CROSSING_EDGES, previous: REGIONAL_BRANCH_PREVIOUS,
     qualifies: record => record?.gallery === 'trial-verified' });
 }
 export function createAetherwildsRegionalReservoirOwner(actorId, { observe, reservoirs }) {
