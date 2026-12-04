@@ -54,6 +54,7 @@ import {FrameHistory,gripClearance,probeTemporaryStorage,formatPreflightReport} 
 import {installGameplayRecorder} from './gameplay-recorder.mjs';
 import {installGameUpdater} from './app-update.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
+import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
 import {createLiveMobRenderer} from './mobs/live-render.mjs';
 import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
@@ -577,55 +578,90 @@ function start(nonblockStage=null,developmentHost=null){
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
+  let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0;
+  const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
+    world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
   let committedMobRoster=developmentHost?.canonicalRoster;
   function resetLiveMobSession(){
-    mobSession?.dispose();mobSession=null;mobEnvironment=null;
-    mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
-    try{
-      mobSession=createLiveMobSession({
-        world,seed:world.seed,storage:localStorage,
-        canonicalRoster:committedMobRoster,
-        sourceRevision:createMobSourceRevision(world),
-        worldKind:caveSession?'cave':'normal',
-        spawnOnFirstVisit:combinedWorld(),
-        resident:(cx,cz,section)=>chunks.has(depthMeshKey(cx,cz,section)),
-        biomeAt:point=>{
-          // Every genuine deep mined shaft is underground, not just the
-          // separately saved opt-in Cave World profile.
-          if(point[1]<-3.5)return 'cave';
-          const region=hasValidatedV6SkyProfile(world)?
-            resolveV6SkyBiome(world,point[0],point[2]):
-            resolveS6Biome(world,point[0],point[2],s6Source);
-          return region?.name??'plains';
-        },
-        caveAt:point=>({underground:point[1]<-3.5}),
-        skyAt:point=>{
-          const sunlight=mobEnvironment??sampleSkyAtmosphere(
-            sampleSkyClock(skyClock,performance.now()));
-          const under=point[1]<-3.5;
-          return {light:under?.29:Math.max(.42,Math.min(1,sunlight.daylight)),
-            dayPhase:sunlight.daylight>.8?'day':sunlight.daylight<.17?'night':
-              sunlight.elevation>=0?'dawn':'dusk'};
-        },
-        playerAt:()=>[player.x,player.feet,player.z],
-        allowWrites:()=>!storageReadOnly,
-        onPlayerDamage:event=>{
-          if(event.down){
-            mobSession?.revive();
-            respawnPrototype();
-            message('CREATURE ENCOUNTER · returned safely to spawn');
-          }else if(event.health<50){
-            message('CREATURE ATTACK · health '+Math.ceil(event.health)+'/100');
-          }
+    releaseLiveMobSession(false);
+    mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
+    const options={
+      world,seed:world.seed,storage:localStorage,
+      canonicalRoster:committedMobRoster,
+      sourceRevision:createMobSourceRevision(world),
+      worldKind:caveSession?'cave':'normal',
+      spawnOnFirstVisit:combinedWorld(),
+      resident:(cx,cz,section)=>chunks.has(depthMeshKey(cx,cz,section)),
+      biomeAt:point=>{
+        // Every genuine deep mined shaft is underground, not just the
+        // separately saved opt-in Cave World profile.
+        if(point[1]<-3.5)return 'cave';
+        const region=hasValidatedV6SkyProfile(world)?
+          resolveV6SkyBiome(world,point[0],point[2]):
+          resolveS6Biome(world,point[0],point[2],s6Source);
+        return region?.name??'plains';
+      },
+      caveAt:point=>({underground:point[1]<-3.5}),
+      skyAt:point=>{
+        const sunlight=mobEnvironment??sampleSkyAtmosphere(
+          sampleSkyClock(skyClock,performance.now()));
+        const under=point[1]<-3.5;
+        return {light:under?.29:Math.max(.42,Math.min(1,sunlight.daylight)),
+          dayPhase:sunlight.daylight>.8?'day':sunlight.daylight<.17?'night':
+            sunlight.elevation>=0?'dawn':'dusk'};
+      },
+      playerAt:()=>[player.x,player.feet,player.z],
+      allowWrites:()=>!storageReadOnly,
+      onPlayerDamage:event=>{
+        if(event.down){
+          mobSession?.revive();
+          respawnPrototype();
+          message('CREATURE ENCOUNTER · returned safely to spawn');
+        }else if(event.health<50){
+          message('CREATURE ATTACK · health '+Math.ceil(event.health)+'/100');
         }
-      });
-    }catch(error){
-      mobSession=null;console.error('MYTHWROUGHT CREATURE SYSTEM UNAVAILABLE',error);
+      }
+    };
+    function unavailable(error){
+      mobRuntimeError='Creature writer unavailable';
+      canvas.dataset.mobWriter='unavailable';
+      console.error('MYTHWROUGHT CREATURE SYSTEM UNAVAILABLE',error);
     }
+    if(!usesMobWriterLease()){
+      delete canvas.dataset.mobWriter;
+      try{mobSession=createLiveMobSession(options);}
+      catch(error){unavailable(error);}
+      return;
+    }
+
+    const epoch=mobWriterEpoch;
+    canvas.dataset.mobWriter='pending';
+    mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
+      if(epoch!==mobWriterEpoch)return;
+      const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true});
+      if(epoch!==mobWriterEpoch){await writer?.close();return;}
+      if(!writer){
+        canvas.dataset.mobWriter='busy';
+        mobRuntimeError='Another tab is using this creature roster';
+        return;
+      }
+      mobWriter=writer;
+      mobSession=writer.session;
+      canvas.dataset.mobWriter='active';
+    }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
-  function disposeLiveMobSession(){
-    if(mobSession){mobSession.save();mobSession.dispose();mobSession=null;}
+  function releaseLiveMobSession(save){
+    mobWriterEpoch++;
+    if(mobWriter){
+      mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
+      mobWriter=null;
+    }else if(mobSession){
+      if(save)mobSession.save();
+      mobSession.dispose();
+    }
+    mobSession=null;
   }
+  function disposeLiveMobSession(){releaseLiveMobSession(true);}
   function restartMobRenderer(){
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{mobRenderer=createLiveMobRenderer(gl);mobRuntimeError=null;}
@@ -650,8 +686,8 @@ function start(nonblockStage=null,developmentHost=null){
   document.getElementById('advancedTools').append(mobActions);
   const mobInfo=mobActions.querySelector('#mobInfo');
   mobActions.querySelector('#mobInteract').onclick=()=>{
-    const result=mobRuntimeError||!mobRenderer?'Creature simulation paused for GPU safety':
-      mobSession?.interact()??'Creature runtime not available';
+    const result=mobRuntimeError||(!mobRenderer?'Creature simulation paused for GPU safety':
+      mobSession?.interact()??'Creature runtime not available');
     mobInfo.textContent=result;mobSession?.save();message(result);
   };
   for(const [id,action] of [
@@ -2488,6 +2524,7 @@ function start(nonblockStage=null,developmentHost=null){
       cancelAllPointers();
       if(mirrorEnabled&&pendingMirrors.size)flushMirror();
     }else if(!graphicsLost){
+      if(canvas.dataset.mobWriter==='busy'&&usesMobWriterLease())resetLiveMobSession();
       lastFrame=performance.now(); // never simulate hidden time as movement
       frameDriver.resume();
     }
@@ -3881,7 +3918,8 @@ function start(nonblockStage=null,developmentHost=null){
   });
   window.addEventListener('pagehide',()=>{
     veilreachDistance.invalidate(graphicsLost);
-    mobSession?.save();
+    if(usesMobWriterLease())disposeLiveMobSession();
+    else mobSession?.save();
     if(graphicsLost)caveFarGpu?.resetForLostContext();
     else caveFarGpu?.invalidate();
     frameDriver.pause();
@@ -3894,8 +3932,9 @@ function start(nonblockStage=null,developmentHost=null){
     // Already-verified localStorage remains authoritative on force quit.
     if(mirrorEnabled&&pendingMirrors.size)flushMirror();
   });
-  window.addEventListener('pageshow',()=>{
+  window.addEventListener('pageshow',event=>{
     // iOS Safari BFCache restoration can resume without rerunning this module.
+    if(event.persisted&&usesMobWriterLease())resetLiveMobSession();
     if(!document.hidden&&!graphicsLost){
       lastFrame=performance.now();
       frameDriver.resume();
