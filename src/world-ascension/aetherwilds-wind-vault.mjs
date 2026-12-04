@@ -4,7 +4,7 @@ import { dungeonRoom15 } from '../aetherwilds/dungeon-fifteen.mjs';
 import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 import { mountAetherwildsRoom } from './aetherwilds-whisper-bridge.mjs';
-import { createAetherwildsVerdantReturn } from './aetherwilds-wind-council.mjs';
+import { createAetherwildsDungeonReturn } from './aetherwilds-dungeon-return.mjs';
 
 const air = 'aw:air', rock = 'aw:verdant-stone', shell = allocation17()[0].ids.at(-1);
 const councilWall = MATERIAL14[0][0], retreatWall = MATERIAL15[0][0];
@@ -87,6 +87,6 @@ export function createAetherwildsGaleRetreatReturn(world, retreat, council, occu
       council.cell(councilExit.x, -51 + dy, councilExit.z) !== councilWall ||
       council.cell(councilExit.x - 1, -51 + dy, councilExit.z) !== air;
   })) throw Error('Gale retreat return requires the original retreat and Council portals');
-  return createAetherwildsVerdantReturn(world, { room: galeRetreat, name: 'Gale retreat return passage',
+  return createAetherwildsDungeonReturn(world, { room: galeRetreat, name: 'Gale retreat return passage',
     portal, exit: councilExit, turns: returnTurns, occupied });
 }

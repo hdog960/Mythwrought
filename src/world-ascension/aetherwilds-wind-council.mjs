@@ -1,11 +1,10 @@
 import { dungeonRoom14 } from '../aetherwilds/dungeon-fourteen.mjs';
 import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
-import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
+import { createAetherwildsDungeonReturn, editableDungeonColumn } from './aetherwilds-dungeon-return.mjs';
 
 const floor = -51, cx = -1791;
 const air = 'aw:air', shell = allocation17()[0].ids.at(-1), rock = 'aw:verdant-stone';
 const opening = [floor + 1, floor + 2, floor + 3];
-const neighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const key = (x, y, z) => [x, y, z].join(',');
 const column = (x, z) => x + ',' + z;
 export const WIND_CISTERN_PORTAL = Object.freeze({ x: cx, z: -2239, fromX: cx, fromZ: -2240 });
@@ -17,11 +16,6 @@ const turns = [
   [-1777, -2199, -56], [-1777, -2202, -56], [-1777, -2205, -59], [-1777, -2230, -59], [-1777, -2238, -51],
 ];
 
-function editable(world, room, arrival, prior, x, z, ground, top) {
-  if (protectedAetherwildsRoomColumn(world, arrival, { biome: room.biome, x, z, floor: ground, top })) return false;
-  for (let y = ground; y <= top; y++) if (prior(x, y, z) !== undefined) return false;
-  return true;
-}
 function mountRoom(world, room, cz, prior, corridor) {
   const arrival = world.arrival(), materials = new Map(), footprint = new Set();
   const roof = Math.max(...room.cells.map(point => point.y)), width = Math.max(...room.cells.map(point => Math.abs(point.x)));
@@ -29,7 +23,7 @@ function mountRoom(world, room, cz, prior, corridor) {
   const edited = (x, y, z, material) => materials.set(key(x, y, z), { x, y, z, material });
   const authored = new Map(room.cells.map(({ x, y, z, material }) => [key(cx + x, floor + y, cz + z), material]));
   function check(x, z, top) {
-    if (!editable(world, room, arrival, prior, x, z, floor, top))
+    if (!editableDungeonColumn(world, room, arrival, prior, x, z, floor, top))
       throw Error(room.name + ' conflicts with protected native terrain');
   }
   for (const point of room.cells) {
@@ -90,53 +84,6 @@ export function createAetherwildsGaleCouncilReturn(world, council, trialCell, oc
       council.cell(portal.fromX, y, portal.fromZ) !== air ||
       trialCell(trialExit.x, y, trialExit.z) !== shell || trialCell(trialExit.x, y, trialExit.z - 1) !== air))
     throw Error('Gale Council return requires the two original closed portals');
-  return createAetherwildsVerdantReturn(world, { room, name: 'Gale Council return passage',
+  return createAetherwildsDungeonReturn(world, { room, name: 'Gale Council return passage',
     portal, exit: trialExit, turns, occupied });
-}
-
-export function createAetherwildsVerdantReturn(world, { room, name, portal, exit, turns, occupied }) {
-  const arrival = world.arrival(), materials = new Map(), route = [turns[0]];
-  const put = (x, y, z, material) => materials.set(key(x, y, z), { x, y, z, material });
-  for (let index = 1; index < turns.length; index++) {
-    const [x, z, ground] = turns[index - 1], [X, Z, G] = turns[index];
-    const distance = Math.abs(X - x) + Math.abs(Z - z);
-    for (let d = 1; d <= distance; d++) route.push([
-      x + Math.sign(X - x) * d, z + Math.sign(Z - z) * d, ground + (G - ground) * d / distance,
-    ]);
-  }
-  const walked = new Map(route.map(([x, z, ground]) => [column(x, z), ground]));
-  for (const [x, z, ground] of route) {
-    if (!editable(world, room, arrival, occupied, x, z, ground, ground + 4))
-      throw Error(name + ' crosses protected terrain at ' + column(x, z));
-    for (let dy = 0; dy <= 4; dy++) put(x, ground + dy, z, dy === 0 || dy === 4 ? shell : air);
-    for (const [dx, dz] of neighbors) {
-      const X = x + dx, Z = z + dz;
-      if (walked.has(column(X, Z)) || X === portal.x && Z === portal.z || X === exit.x && Z === exit.z) continue;
-      for (let dy = 1; dy <= 3; dy++) {
-        const y = ground + dy, existing = occupied(X, y, Z);
-        if (existing !== undefined && existing !== air || world.cell(X, y, Z) === rock) continue;
-        if (!editable(world, room, arrival, occupied, X, Z, ground, ground + 4))
-          throw Error(name + ' would open a protected cave at ' + column(X, Z));
-        put(X, y, Z, shell);
-      }
-    }
-  }
-  for (let dy = 1; dy <= 3; dy++) {
-    put(portal.x, route[0][2] + dy, portal.z, air);
-    put(exit.x, route.at(-1)[2] + dy, exit.z, air);
-  }
-  const cells = [...materials.values()], changed = cells.map(({ x, y, z }) => [x, y, z]);
-  const minX = Math.min(...cells.map(cell => cell.x)), maxX = Math.max(...cells.map(cell => cell.x));
-  const minY = Math.min(...cells.map(cell => cell.y)), maxY = Math.max(...cells.map(cell => cell.y));
-  const minZ = Math.min(...cells.map(cell => cell.z)), maxZ = Math.max(...cells.map(cell => cell.z));
-  return Object.freeze({ changed,
-    cell(x, y, z) {
-      if (x < minX || x > maxX || y < minY || y > maxY || z < minZ || z > maxZ) return undefined;
-      return materials.get(key(x, y, z))?.material;
-    },
-    nameAt({ x, feet, z, onGround }) {
-      const ground = walked.get(column(Math.floor(x), Math.floor(z)));
-      return onGround && Math.abs(feet - ground - 1) <= .1 ? name : null;
-    },
-  });
 }

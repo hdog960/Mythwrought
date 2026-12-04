@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-aw-regional-crossings-rc1';
-const ASSET_RELEASE='20261204-aw-regional-crossings-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-aw-regional-archives-rc1';
+const ASSET_RELEASE='20261204-aw-regional-archives-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -87,6 +87,7 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/aetherwilds-spore-trial.mjs",
   "./src/world-ascension/aetherwilds-regional-trials.mjs",
   "./src/world-ascension/aetherwilds-regional-crossings.mjs",
+  "./src/world-ascension/aetherwilds-dungeon-return.mjs",
   "./src/world-ascension/aetherwilds-regional-crossing-owner.mjs",
   "./src/world-ascension/aetherwilds-regional-rooms.mjs",
   "./src/world-ascension/aetherwilds-regional-trial-owner.mjs",

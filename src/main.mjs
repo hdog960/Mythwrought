@@ -1634,8 +1634,7 @@ function start(nonblockStage=null,developmentHost=null){
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(state.regionalBranches){
-        const changed=Object.keys(state.regionalBranches).flatMap(biome=>
-          arrivalTerrain.regionalCrossings.open(Number(biome),saved.revision));
+        const changed=arrivalTerrain.regionalCrossings.restore(state.regionalBranches,saved.revision);
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){

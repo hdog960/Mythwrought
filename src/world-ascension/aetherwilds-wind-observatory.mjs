@@ -4,7 +4,7 @@ import { dungeonRoom15 } from '../aetherwilds/dungeon-fifteen.mjs';
 import { allocation17 } from '../aetherwilds/materials-seventeen.mjs';
 import { protectedAetherwildsRoomColumn } from './aetherwilds-cloud-gallery.mjs';
 import { mountAetherwildsRoom } from './aetherwilds-whisper-bridge.mjs';
-import { createAetherwildsVerdantReturn } from './aetherwilds-wind-council.mjs';
+import { createAetherwildsDungeonReturn } from './aetherwilds-dungeon-return.mjs';
 
 const x = -1664, floor = -51;
 const opening = [floor + 1, floor + 2, floor + 3];
@@ -72,6 +72,6 @@ export function createAetherwildsCloudObservatoryReturn(world, hall, archive, oc
       hall.cell(portal.fromX, y, portal.fromZ) !== air || archive.cell(archiveExit.x, y, archiveExit.z) !== archiveWall ||
       archive.cell(archiveExit.x, y, archiveExit.z - 1) !== air))
     throw Error('Cloud observatory return requires the two original room portals');
-  return createAetherwildsVerdantReturn(world, { room: observatory, name: 'Cloud observatory return passage',
+  return createAetherwildsDungeonReturn(world, { room: observatory, name: 'Cloud observatory return passage',
     portal, exit: archiveExit, turns, occupied });
 }
