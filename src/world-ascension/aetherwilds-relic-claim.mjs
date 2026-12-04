@@ -8,6 +8,7 @@ import { createAetherwildsHarvestOwner } from './aetherwilds-local-harvest.mjs';
 import { createAetherwildsPositionOwner } from './aetherwilds-position.mjs';
 import { createAetherwildsFirstPairOwner } from './aetherwilds-first-pair-owner.mjs';
 import { createAetherwildsWindTrialOwner } from './aetherwilds-wind-trial-owner.mjs';
+import { createAetherwildsRootMazeOwner } from './aetherwilds-root-maze-owner.mjs';
 import { createAetherwildsHealthHost, validAetherwildsHealth } from './aetherwilds-health-owner.mjs';
 
 const source = 'aetherwilds:gateway-relic';
@@ -82,19 +83,21 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     rodHost.readWildlife ?? (() => null), rodHost.readStrike);
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
   const windTrial = rodHost?.windTrial && createAetherwildsWindTrialOwner(actorId, rodHost.windTrial);
+  const rootMaze = rodHost?.rootMaze && createAetherwildsRootMazeOwner(actorId, rodHost.rootMaze);
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
   function validate(raw) {
     const state = JSON.parse(raw);
     const hasInstallation = Object.hasOwn(state, 'rodInstallation');
     const count = state.claimedSite === null ? 0 : state.claimedSite === site.id ? 1 : -1;
     if (count < 0 || !state.inventory ||
-        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation')) + Number(Object.hasOwn(state, 'crossing')) + Number(Object.hasOwn(state, 'harvestedFlora')) + Number(Object.hasOwn(state, 'aetherwildsPosition')) + Number(Object.hasOwn(state, 'firstPair')) + Number(Object.hasOwn(state, 'windReliquary')) + Number(Object.hasOwn(state, 'health')) + Number(Object.hasOwn(state, 'healthPending'))) return false;
+        Object.keys(state).length !== 2 + Number(Object.hasOwn(state, 'ore')) + Number(Object.hasOwn(state, 'rodInstallation')) + Number(Object.hasOwn(state, 'crossing')) + Number(Object.hasOwn(state, 'harvestedFlora')) + Number(Object.hasOwn(state, 'aetherwildsPosition')) + Number(Object.hasOwn(state, 'firstPair')) + Number(Object.hasOwn(state, 'windReliquary')) + Number(Object.hasOwn(state, 'rootMaze')) + Number(Object.hasOwn(state, 'health')) + Number(Object.hasOwn(state, 'healthPending'))) return false;
     if (!validAetherwildsHealth(state)) return false;
     if (Object.hasOwn(state, 'ore') && !ore?.validate(state.ore)) return false;
     if (Object.hasOwn(state, 'firstPair') && (!hasInstallation || !firstPair?.validate(state.firstPair))) return false;
     if (Object.hasOwn(state, 'aetherwildsPosition') && (!state.crossing || !position?.validate(state.aetherwildsPosition))) return false;
     if (Object.hasOwn(state, 'harvestedFlora') && (!hasInstallation || !flora?.validate(state.harvestedFlora))) return false;
     if (Object.hasOwn(state, 'windReliquary') && (!state.crossing || !windTrial?.validate(state.windReliquary))) return false;
+    if (Object.hasOwn(state, 'rootMaze') && (!state.crossing || !rootMaze?.validate(state.rootMaze))) return false;
     const acquired = { [item]: count, ...(state.ore ? ore.oreCounts(state.ore.mined) : {}),
       ...(state.harvestedFlora ? flora.counts(state.harvestedFlora) : {}) };
     if (hasInstallation && (!rodHost || JSON.stringify(state.rodInstallation) !== JSON.stringify(rodHost.pair))) return false;
@@ -115,6 +118,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (position?.handles(request.source)) return position.plan(request, state);
       if (firstPair?.handles(request.source)) return firstPair.plan(request, state);
       if (windTrial?.handles(request.source)) return windTrial.plan(request, state);
+      if (rootMaze?.handles(request.source)) return rootMaze.plan(request, state);
       if (request.source === installSource) {
         if (!matchesInstallation(request) || state.ore?.pending || privateAetherwildsRodStatus(state) !== 'crafted') return null;
         return { claim: installationClaim, state: JSON.stringify({ ...state,
@@ -144,6 +148,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (position?.handles(request.source)) return Boolean(position.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (firstPair?.handles(request.source)) return Boolean(firstPair.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (windTrial?.handles(request.source)) return Boolean(windTrial.plan(request, JSON.parse(JSON.parse(prior).state)));
+      if (rootMaze?.handles(request.source)) return Boolean(rootMaze.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (crossing?.handles(request.source)) return crossing.verifiesPrior(prior, request) &&
         Boolean(crossing.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (request.source === installSource) return Boolean(matchesInstallation(request));
@@ -191,6 +196,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     ...(position ? { savePosition: () => position.save(owner), strikeCreature: () => position.strike(owner) } : {}),
     ...(firstPair ? { pairRod: () => firstPair.pairRod(owner) } : {}),
     ...(windTrial ? { actOnWindTrial: () => windTrial.act(owner) } : {}),
+    ...(rootMaze ? { actOnRootMaze: () => rootMaze.act(owner) } : {}),
     claim: () => settlePedestal(source, site.id, true),
     craftRod: () => settlePedestal(craftSource, rodClaim, false),
     async installRod() {

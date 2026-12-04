@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-aw-wind-return-rc1';
-const ASSET_RELEASE='20261204-aw-wind-return-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-aw-root-maze-rc1';
+const ASSET_RELEASE='20261204-aw-root-maze-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -77,6 +77,8 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/aetherwilds-gale-sanctum.mjs",
   "./src/world-ascension/aetherwilds-whisper-bridge.mjs",
   "./src/world-ascension/aetherwilds-wind-return.mjs",
+  "./src/world-ascension/aetherwilds-root-maze.mjs",
+  "./src/world-ascension/aetherwilds-root-maze-owner.mjs",
   "./src/aetherwilds/architecture-eleven.mjs",
   "./src/aetherwilds/architecture-fifteen.mjs",
   "./src/aetherwilds/architecture-fourteen.mjs",

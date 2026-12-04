@@ -80,6 +80,7 @@ const aetherwildsGaleSanctum = process.argv.includes('--aetherwilds-gale-sanctum
 const aetherwildsWhisperBridge = process.argv.includes('--aetherwilds-whisper-bridge');
 const aetherwildsWindArchive = process.argv.includes('--aetherwilds-wind-archive');
 const aetherwildsWindReturn = process.argv.includes('--aetherwilds-wind-return');
+const aetherwildsRootMaze = process.argv.includes('--aetherwilds-root-maze');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -94,7 +95,7 @@ const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn ||
+  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsRootMaze ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -331,6 +332,10 @@ if (aetherwildsWindArchive) {
 if (aetherwildsWindReturn) {
   const archive = JSON.parse(await readPortable('aetherwilds-wind-archive-browser.json'));
   crossingFixture.canonical = archive.canonical;
+}
+if (aetherwildsRootMaze) {
+  const previous = JSON.parse(await readPortable('aetherwilds-wind-return-browser.json'));
+  crossingFixture.canonical = previous.canonical;
 }
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
@@ -616,7 +621,58 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsWindReturn) {
+  if (aetherwildsRootMaze) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    startPhase('bring the original Elderwood Root Maze gate into view on its real supported interior floor');
+    await feedback('Restored your Aetherwilds position');
+    const entrance = await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      const pose = game.teleportCave(-1792, -56, -712);
+      game.aimAtStagedPoint(-1791.5, -54.5, -710.5);
+      return pose;
+    });
+    const gate = page.getByRole('button', { name: 'Open Root Maze gate' });
+    await gate.waitFor({ state: 'visible' });
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await gate.tap();
+    await feedback('Root Maze gate opened');
+
+    startPhase('read the original Root Memory cue in the entry room, then use the real first two devices');
+    await walkAetherwilds(Math.PI, 'z', -1, -722.55);
+    await page.getByRole('button', { name: 'Read Root Memory' }).tap();
+    await feedback('Middle root · Far root · Near root');
+    const recall = async (name, heading, direction, z, interactionZ, message) => {
+      const pose = await walkAetherwilds(heading, 'z', direction, z);
+      assert.equal(pose.error, 0);
+      await page.evaluate(Z => window.__mythwroughtTest.aimAtStagedPoint(-1790.5, -54.5, Z), interactionZ);
+      await page.getByRole('button', { name: 'Recall ' + name }).tap();
+      await feedback(message);
+      return pose;
+    };
+    const middle = await recall('middle root', 0, 1, -696.55, -696.5, 'Root Memory · 1/3');
+    const far = await recall('far root', 0, 1, -691.55, -691.5, 'Root Memory · 2/3');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const partial = await readHarvest();
+    assert.equal(JSON.parse(partial.state).rootMaze.memory.progress, 2);
+
+    startPhase('reopen the actual cue and progress offline, then finish the original third root action');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), partial);
+    const near = await recall('near root', Math.PI, -1, -701.42, -701.5, 'Root Memory complete');
+    const canonical = await readHarvest(), root = JSON.parse(canonical.state).rootMaze;
+    assert.equal(root.cueObserved, true);
+    assert.ok(root.memory.complete);
+    assert.equal(root.memory.result, 'request-owner-puzzle-verification');
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 6);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      entrance, middle, far, near, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsWindReturn) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     startPhase('reach the sealed east Archive portal from the saved chamber with ordinary movement');
     await feedback('Restored your Aetherwilds position');

@@ -90,6 +90,7 @@ import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observ
 import {stageAetherwildsCrossingView} from './world-ascension/aetherwilds-crossing-view.mjs';
 import {aetherwildsItemName,observeAetherwildsHarvest} from './world-ascension/aetherwilds-local-harvest.mjs';
 import {WIND_BELL_NAMES,WIND_BELL_SEQUENCE} from './world-ascension/aetherwilds-wind-reliquary.mjs';
+import {ROOT_MAZE_CUE,ROOT_MAZE_MARKERS} from './world-ascension/aetherwilds-root-maze.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -1262,7 +1263,7 @@ function start(nonblockStage=null,developmentHost=null){
     let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
-    let windTrialBusy=false,windBells=null;
+    let windTrialBusy=false,windBells=null,rootMazeState=null;
     let positionSaveBusy=false,creatureStrikeBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
     let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
@@ -1361,11 +1362,13 @@ function start(nonblockStage=null,developmentHost=null){
       return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
         nativeDimension?.aimedHostile(eye(),facing())??null:null;
     }
-    function readWindTrial(){
+    function readTrialAction(){
       const pose=shrinePlayer();
       if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy)return null;
       const target=arrivalTerrain.observeTrial(pose,eye(),facing(),nativeDimension.resident);
-      return target&&!(target.kind==='bell'&&windBells?.complete)&&readPosition()?target:null;
+      if(!target||!readPosition()||target.kind==='bell'&&windBells?.complete||
+         target.kind==='root-recall'&&(!rootMazeState?.cueObserved||rootMazeState.memory.complete))return null;
+      return target;
     }
     function currentCrossingPose(){
       if(!verifyWriter()||!installed||!shrinePlayer()?.onGround||canonicalHealth?.project()?.health===0)return null;
@@ -1466,7 +1469,14 @@ function start(nonblockStage=null,developmentHost=null){
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
-            windTrial:arrivalTerrain.trial&&{observe:readWindTrial,trial:arrivalTerrain.trial},
+            windTrial:arrivalTerrain.trial&&{observe:()=>{
+              const target=readTrialAction();
+              return target&&!target.kind.startsWith('root-')?target:null;
+            },trial:arrivalTerrain.trial},
+            rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind.startsWith('root-')?target:null;
+            },trial:arrivalTerrain.rootMaze},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
@@ -1487,7 +1497,9 @@ function start(nonblockStage=null,developmentHost=null){
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
       trialButton.hidden=!trialTarget;
       if(trialTarget){
-        const label=trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
+        const label=trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
+          trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
+          trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
           trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
           'Ring '+WIND_BELL_NAMES[trialTarget.ordinal].toLowerCase();
         if(trialButton.textContent!==label)trialButton.textContent=label;
@@ -1543,6 +1555,11 @@ function start(nonblockStage=null,developmentHost=null){
         const returnPassage=state.windReliquary.returnGate?arrivalTerrain.trial.openReturn(saved.revision):[];
         nativeDimension?.requestRefresh([...changed,...gallery,...sanctum,...bridge,...archive,...returnPassage],{blockMotion:true});
         windBells=state.windReliquary.bells;
+      }
+      if(state.rootMaze){
+        rootMazeState=state.rootMaze;
+        const changed=arrivalTerrain.rootMaze.openTrial();
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
@@ -1619,7 +1636,7 @@ function start(nonblockStage=null,developmentHost=null){
         const label=target?target.species.displayName+' · Attack with Mine':plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
           arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
-        updateControls(readWindTrial());
+        updateControls(readTrialAction());
         return;
       }
       const atPedestal=Boolean(readPedestal()),atRod=Boolean(readAnchor());
@@ -1717,14 +1734,26 @@ function start(nonblockStage=null,developmentHost=null){
       finally{view.pauseWildlife(false);positionSaveBusy=false;creatureStrikeBusy=false;}
     };
     trialButton.onclick=async event=>{
-      if(windTrialBusy||!readWindTrial())return;
+      const target=windTrialBusy?null:readTrialAction();
+      if(!target)return;
+      if(target.kind==='root-cue'&&rootMazeState?.cueObserved){
+        message(ROOT_MAZE_CUE.join(' · '));
+        return;
+      }
       windTrialBusy=true;
       trialButton.disabled=true;
       try{
-        const result=await (await openRelicOwner()).actOnWindTrial();
-        if(!result.ok){message('The Wind Reliquary action could not be recorded. Try again.');return;}
+        const owner=await openRelicOwner(),root=target.kind.startsWith('root-');
+        const result=await (root?owner.actOnRootMaze():owner.actOnWindTrial());
+        if(!result.ok){message(root?'The Root Maze action could not be recorded. Try again.':
+          'The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
-        const {action,bells}=JSON.parse(result.receipt.outcome);
+        const {action,bells,memory}=JSON.parse(result.receipt.outcome);
+        if(root){
+          message(action==='root-entry'?'Root Maze gate opened':action==='root-cue'?ROOT_MAZE_CUE.join(' · '):
+            memory.complete?'Root Memory complete':memory.progress?'Root Memory · '+memory.progress+'/3':'Root Memory reset');
+          return;
+        }
         message(action==='return'?'Cloud Gallery return opened':action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
           action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');

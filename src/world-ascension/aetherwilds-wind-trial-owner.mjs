@@ -7,6 +7,19 @@ const initialBells = puzzleStart22(0, 0);
 const exact = (record, fields) => record && Object.keys(record).length === fields.length &&
   fields.every(field => Object.hasOwn(record, field));
 
+export function validSequentialTrial(puzzle, initial, room) {
+  const initialFields = Object.keys(initial);
+  if (puzzle?.revision === 0) return exact(puzzle, initialFields) &&
+    initialFields.every(key => JSON.stringify(puzzle[key]) === JSON.stringify(initial[key]));
+  return exact(puzzle, [...initialFields, 'expectedRevision', 'result']) && puzzle.room === room &&
+    puzzle.kind === initial.kind && Number.isSafeInteger(puzzle.revision) && puzzle.revision > 0 &&
+    puzzle.expectedRevision === puzzle.revision - 1 && Array.isArray(puzzle.values) &&
+    puzzle.values.length === 3 && puzzle.values.every(value => value === 0) && puzzle.lastTick === null &&
+    Number.isInteger(puzzle.progress) && puzzle.progress >= 0 && puzzle.progress <= Math.min(3, puzzle.revision) &&
+    puzzle.complete === (puzzle.progress === 3) &&
+    puzzle.result === (puzzle.complete ? 'request-owner-puzzle-verification' : 'candidate-puzzle-progress');
+}
+
 export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
   function validate(record) {
     const sanctum = record && Object.hasOwn(record, 'sanctum');
@@ -21,17 +34,7 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         archive && (!bridge || record.archive !== WIND_ARCHIVE.gate) ||
         returnGate && (!archive || record.returnGate !== WIND_RETURN.gate))
       return false;
-    const { bells } = record;
-    const initialFields = Object.keys(initialBells);
-    if (bells?.revision === 0) return exact(bells, initialFields) &&
-      initialFields.every(key => JSON.stringify(bells[key]) === JSON.stringify(initialBells[key]));
-    return exact(bells, [...initialFields, 'expectedRevision', 'result']) && bells.room === WIND_ENTRY.to &&
-      bells.kind === initialBells.kind && Number.isSafeInteger(bells.revision) && bells.revision > 0 &&
-      bells.expectedRevision === bells.revision - 1 && Array.isArray(bells.values) &&
-      bells.values.length === 3 && bells.values.every(value => value === 0) && bells.lastTick === null &&
-      Number.isInteger(bells.progress) && bells.progress >= 0 && bells.progress <= Math.min(3, bells.revision) &&
-      bells.complete === (bells.progress === 3) &&
-      bells.result === (bells.complete ? 'request-owner-puzzle-verification' : 'candidate-puzzle-progress');
+    return validSequentialTrial(record.bells, initialBells, WIND_ENTRY.to);
   }
   const standingCrossing = state => state.crossing?.player.dimension === DIMENSION && !state.crossing.pending &&
     state.crossing.lastCrossingId;

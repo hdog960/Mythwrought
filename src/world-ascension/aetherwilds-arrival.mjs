@@ -8,6 +8,7 @@ import { DREAD_FLORA, FUNGAL_MORE } from '../aetherwilds/content-eight.mjs';
 import { FLORA9 } from '../aetherwilds/content-nine.mjs';
 import { FLORA10 } from '../aetherwilds/content-ten.mjs';
 import { createAetherwildsWindReliquary } from './aetherwilds-wind-reliquary.mjs';
+import { createAetherwildsRootMaze } from './aetherwilds-root-maze.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -32,8 +33,11 @@ export function createAetherwildsArrival(seed) {
   const provider = createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true });
   const composed = createComposedWorld(provider, { expandedMorphology: true });
   const reliquary = seed === 19 ? createAetherwildsWindReliquary(composed) : null;
+  const rootMaze = seed === 19 ? createAetherwildsRootMaze(composed) : null;
+  const source = reliquary ? { ...reliquary,
+    cell: (x, y, z) => rootMaze.cell(x, y, z) ?? reliquary.cell(x, y, z) } : composed;
   const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
-  const reader = createNumericReader(reliquary ?? composed, mapping, { approved: true });
+  const reader = createNumericReader(source, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
   const rendered = new Map();
   const harvested = new Set();
@@ -141,9 +145,10 @@ export function createAetherwildsArrival(seed) {
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, nearCaveMouth, harvestRevision: () => harvestEpoch,
-    nearbyLandmark: pose => reliquary?.entranceName(pose) ?? null,
-    observeTrial: (pose, eye, facing, resident) => reliquary?.observe(pose, eye, facing, resident, terrain) ?? null,
-    trial: reliquary,
+    nearbyLandmark: pose => rootMaze?.nameAt(pose) ?? reliquary?.entranceName(pose) ?? null,
+    observeTrial: (pose, eye, facing, resident) => rootMaze?.observe(pose, eye, facing, resident, terrain) ??
+      reliquary?.observe(pose, eye, facing, resident, terrain) ?? null,
+    trial: reliquary, rootMaze,
     biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
     metadata: reader.metadata });
   return terrain;
