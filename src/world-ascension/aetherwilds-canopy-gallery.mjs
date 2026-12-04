@@ -38,6 +38,10 @@ export function createAetherwildsCanopyGallery(world, maze) {
   }
   for (const [x, y, z] of wall) put(x, y, z, air);
   return Object.freeze({ changed: [...materials.values()].map(({ x, y, z }) => [x, y, z]),
+    observe({ x, feet, z, onGround }) {
+      return onGround && Math.floor(x) === center.x && Math.floor(z) === center.z &&
+        Math.abs(feet - center.y - 1) <= .06 ? { x: center.x, y: center.y + 1, z: center.z } : null;
+    },
     cell(x, y, z) {
       if (x < CANOPY_GATE.x || x > end || y < center.y - 5 || y > center.y + roof || Math.abs(z - center.z) > 16)
         return undefined;

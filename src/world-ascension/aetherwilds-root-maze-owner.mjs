@@ -1,6 +1,6 @@
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
-import { ROOT_GALLERY, ROOT_MAZE_ENTRY, ROOT_MAZE_SITE } from './aetherwilds-root-maze.mjs';
+import { ROOT_GALLERY, ROOT_MAZE_ENTRY, ROOT_MAZE_SITE, ROOT_SANCTUM } from './aetherwilds-root-maze.mjs';
 import { validSequentialTrial } from './aetherwilds-wind-trial-owner.mjs';
 
 const source = 'aetherwilds:root-maze';
@@ -11,11 +11,13 @@ const crossingId = state => state.crossing?.player.dimension === DIMENSION && !s
 export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
   function validate(record) {
     const gallery = record && Object.hasOwn(record, 'gallery');
-    return record && Object.keys(record).length === (gallery ? 5 : 4) && record.site === ROOT_MAZE_SITE &&
+    const sanctum = record && Object.hasOwn(record, 'sanctum');
+    return record && Object.keys(record).length === 4 + Number(gallery) + Number(sanctum) && record.site === ROOT_MAZE_SITE &&
       record.gate === ROOT_MAZE_ENTRY.gate && typeof record.cueObserved === 'boolean' &&
       validSequentialTrial(record.memory, initial, ROOT_MAZE_ENTRY.to) &&
       (record.cueObserved || record.memory.revision === 0) &&
-      (!gallery || record.gallery === ROOT_GALLERY.gate && record.memory.complete);
+      (!gallery || record.gallery === ROOT_GALLERY.gate && record.memory.complete) &&
+      (!sanctum || gallery && record.sanctum === ROOT_SANCTUM.gate);
   }
   function plan(request, state) {
     const crossing = crossingId(state), target = observe();
@@ -36,6 +38,9 @@ export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
     } else if (target.kind === 'root-gallery') {
       if (!prior?.memory.complete || prior.gallery || !trial.prepareGallery(prior.memory, request.expectedRevision)) return null;
       record = { ...prior, gallery: ROOT_GALLERY.gate };
+    } else if (target.kind === 'root-sanctum') {
+      if (prior?.gallery !== ROOT_GALLERY.gate || prior.sanctum || !trial.prepareSanctum(request.expectedRevision)) return null;
+      record = { ...prior, sanctum: ROOT_SANCTUM.gate };
     } else return null;
     return { claim: ROOT_MAZE_SITE + ':' + request.attemptId,
       state: JSON.stringify({ ...state, rootMaze: record }), outcome: JSON.stringify({ action: target.kind, ...record }) };

@@ -5,18 +5,20 @@ import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/reg
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { CANOPY_GATE, createAetherwildsCanopyGallery } from './aetherwilds-canopy-gallery.mjs';
+import { createAetherwildsHeartwoodSanctum } from './aetherwilds-heartwood-sanctum.mjs';
 
 const anchor = { x: -1792, y: -56, z: -734 };
 const bounds = { L: -1805, R: -1779, F: -733, B: -686, minY: -57, maxY: -48 };
 export const ROOT_MAZE_SITE = 'aw:underground25:entry-trial:2082165618:-1792:-56:-734:0';
 export const ROOT_MAZE_ENTRY = dungeonGraph12(1).edges[0];
 export const ROOT_GALLERY = dungeonGraph12(1).edges[1];
+export const ROOT_SANCTUM = dungeonGraph12(1).edges[2];
 export const ROOT_MAZE_MARKERS = Object.freeze(['Near root', 'Middle root', 'Far root']);
 export const ROOT_MAZE_CUE = Object.freeze(puzzle22(1).goal.map(index => ROOT_MAZE_MARKERS[index]));
 const sameCell = (cell, point) => cell[0] === point.x && cell[1] === point.y && cell[2] === point.z;
 
 export function createAetherwildsRootMaze(composed) {
-  let view, prepared, gallery, preparedGallery;
+  let view, prepared, gallery, preparedGallery, sanctum, preparedSanctum;
   function originalView() {
     if (view) return view;
     const { plan } = diagnoseUnderground25(composed, anchor.x, anchor.y, anchor.z,
@@ -28,7 +30,7 @@ export function createAetherwildsRootMaze(composed) {
     return view;
   }
   function cell(x, y, z) {
-    const successor = gallery?.cell(x, y, z);
+    const successor = sanctum?.cell(x, y, z) ?? gallery?.cell(x, y, z);
     if (successor !== undefined) return successor;
     if (x < bounds.L || x > bounds.R || z < bounds.F || z > bounds.B || y < bounds.minY || y > bounds.maxY) return undefined;
     return originalView().cell(x, y, z);
@@ -56,7 +58,22 @@ export function createAetherwildsRootMaze(composed) {
     gallery = preparedGallery;
     return gallery.changed;
   }
+  function prepareSanctum(revision) {
+    if (!gallery || !dungeonAdvance12(1, { ...ROOT_SANCTUM, dimension: DIMENSION, resident: true,
+      pending: false, revision, ownerProof: true })) return false;
+    preparedSanctum ??= createAetherwildsHeartwoodSanctum(composed, gallery);
+    return Boolean(preparedSanctum);
+  }
+  function openSanctum(revision) {
+    if (sanctum) return [];
+    if (!prepareSanctum(revision)) throw Error('The original Heartwood Sanctum cannot open');
+    sanctum = preparedSanctum;
+    return sanctum.changed;
+  }
   function observe(player, eye, direction, resident, terrain) {
+    const galleryPosition = player && !sanctum && gallery?.observe(player);
+    if (galleryPosition && resident(galleryPosition.x, galleryPosition.y - 1, galleryPosition.z))
+      return { kind: 'root-sanctum', position: galleryPosition };
     if (!player?.onGround || Math.abs(player.feet - anchor.y) > .06 || player.x < bounds.L ||
         player.x > bounds.R + 1 || player.z < bounds.F || player.z > bounds.B + 1) return null;
     const current = originalView(), position = { x: Math.floor(player.x), y: anchor.y, z: Math.floor(player.z) };
@@ -83,10 +100,12 @@ export function createAetherwildsRootMaze(composed) {
       dimension: DIMENSION, room: ROOT_MAZE_ENTRY.to, resident: true, pending: false });
   }
   function nameAt({ x, feet, z, onGround }) {
-    const galleryName = gallery?.nameAt({ x, feet, z, onGround });
+    const pose = { x, feet, z, onGround };
+    const galleryName = sanctum?.nameAt(pose) ?? gallery?.nameAt(pose);
     if (galleryName) return galleryName;
     return onGround && x >= bounds.L && x <= bounds.R + 1 && z >= anchor.z - 3 && z <= bounds.B + 1 &&
       Math.abs(feet - anchor.y) <= .1 ? 'Root Maze' : null;
   }
-  return Object.freeze({ cell, prepareTrial, openTrial, prepareGallery, openGallery, observe, recall, nameAt });
+  return Object.freeze({ cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
+    observe, recall, nameAt });
 }

@@ -1499,7 +1499,7 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.hidden=!trialTarget;
       if(trialTarget){
         const label=trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
-          trialTarget.kind==='root-gallery'?'Open Canopy Gallery':
+          trialTarget.kind==='root-gallery'?'Open Canopy Gallery':trialTarget.kind==='root-sanctum'?'Inspect Canopy Gallery':
           trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
           trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
           trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
@@ -1562,7 +1562,8 @@ function start(nonblockStage=null,developmentHost=null){
         rootMazeState=state.rootMaze;
         const changed=arrivalTerrain.rootMaze.openTrial();
         const gallery=state.rootMaze.gallery?arrivalTerrain.rootMaze.openGallery(state.rootMaze.memory,saved.revision):[];
-        nativeDimension?.requestRefresh([...changed,...gallery],{blockMotion:true});
+        const sanctum=state.rootMaze.sanctum?arrivalTerrain.rootMaze.openSanctum(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
@@ -1754,7 +1755,7 @@ function start(nonblockStage=null,developmentHost=null){
         const {action,bells,memory}=JSON.parse(result.receipt.outcome);
         if(root){
           message(action==='root-entry'?'Root Maze gate opened':action==='root-cue'?ROOT_MAZE_CUE.join(' · '):
-            action==='root-gallery'?'Canopy Gallery opened':
+            action==='root-gallery'?'Canopy Gallery opened':action==='root-sanctum'?'Heartwood Sanctum opened':
             memory.complete?'Root Memory complete':memory.progress?'Root Memory · '+memory.progress+'/3':'Root Memory reset');
           return;
         }
