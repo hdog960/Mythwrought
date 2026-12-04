@@ -1,12 +1,12 @@
 import { createCanonicalDurableStarterCombat } from './canonical-durable-starter-combat.mjs';
 import { openExclusiveGameplayWorld } from './exclusive-gameplay-world.mjs';
+import { privateCivilizationActor as actorId, readPrivateInventory, replacePrivateInventory } from './private-inventory-ports.mjs';
 import { validPrivateCivilizationState } from './private-roster-adoption.mjs';
 
-const actorId = 'civ-builder';
 const deny = () => false;
 const unavailable = () => null;
 const unmounted = Object.freeze({ authorize: deny, route: unavailable, headroom: deny, owner: Object.freeze({}) });
-const starterWrites = new Set(['mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear']);
+const starterWrites = new Set(['mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:starter-lethal-hit', 'mob:attack-clear']);
 
 export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirth, canAttack, attackPending }) {
   let input = null;
@@ -21,7 +21,7 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
       adventure: { ...unmounted, authorize: (before, after, request) => verifyLease() === true && starterWrites.has(request.source) },
       divinity: unmounted,
     },
-    combat: { world, readLegacy: unavailable, verifyLegacy: deny, readInventory: unavailable, replaceInventory: unavailable,
+    combat: { world, readLegacy: unavailable, verifyLegacy: deny, readInventory: readPrivateInventory, replaceInventory: replacePrivateInventory,
       verifyNatural: mob => mob.id === starterBirth.id && mob.species.id === starterBirth.species &&
         mob.homeChunk === starterBirth.homeChunk && mob.origin.every((coordinate, i) => coordinate === starterBirth.origin[i]) },
   });

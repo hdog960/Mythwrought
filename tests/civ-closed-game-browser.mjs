@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
+import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
@@ -16,7 +17,9 @@ const rosterBeforeExtension = process.argv.includes('--roster-before-extension')
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
-const attack = recovery || process.argv.includes('--starter-attack');
+const terminalCombat = process.argv.includes('--starter-loot');
+const attack = terminalCombat || recovery || process.argv.includes('--starter-attack');
+assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
 const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
 assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
@@ -447,7 +450,9 @@ try {
           const priorDigest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', priorReceipts))]
             .map(byte => byte.toString(16).padStart(2, '0')).join('');
           return { revision: snapshot.revision, settlement, attackPending, inventory,
-            health: engine.entities.find(actor => actor.id === id).health, receipts: receipts.map(receipt => receipt.request.source),
+            health: engine.entities.find(actor => actor.id === id)?.health ?? null,
+            receipts: receipts.map(receipt => receipt.request.source),
+            ...(inventory ? { lootReceipt: receipts.find(receipt => receipt.claim === 'loot:' + id) } : {}),
             priorDigest,
             clearStatuses: receipts.filter(receipt => receipt.request.source === 'mob:attack-clear')
               .map(receipt => JSON.parse(receipt.outcome).status) };
@@ -622,11 +627,12 @@ try {
       return opened;
     }
     async function swing(page, expected) {
+      const previous = await page.locator('#status').textContent();
       await page.locator('#dig').tap();
-      const status = await page.waitForFunction(() => {
+      const status = await page.waitForFunction(previous => {
         const text = document.querySelector('#status').textContent;
-        return /Hit Goblin|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
-      });
+        return text !== previous && /Hit Goblin|Defeated Goblin|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
+      }, previous);
       assert.equal(await status.jsonValue(), expected);
     }
     async function interrupt(page, source) {
@@ -679,6 +685,38 @@ try {
           receipts: [...reconciled.receipts, 'mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:attack-clear'],
           clearStatuses: ['cancelled', 'committed', 'committed'] });
         interruptions = { pending, cancelled, committed, reconciled };
+      } else if (terminalCombat) {
+        for (const health of [23, 15, 7]) {
+          await swing(active, 'Hit Goblin · ' + health + ' health');
+          assert.equal(await displayedHealth(active), health);
+          assert.equal((await combatState()).inventory, undefined);
+        }
+        const table = lootTables.find(candidate => candidate.sourceRef === 'goblin');
+        const claim = 'loot:' + adoption.id;
+        const loot = resolvePreview(table, { authority: 'isolated-preview', sourceRef: 'goblin', claimId: claim,
+          seed: 'seed-' + (seed >>> 0).toString(36) }, known, mobIds);
+        assert.ok(loot.ok && loot.awards.length > 0);
+        await swing(active, 'Defeated Goblin · ' + loot.awards.map(({ itemId, quantity }) =>
+          quantity + ' × ' + itemId.split(':').at(-1).replaceAll('-', ' ')).join(', '));
+        assert.equal(await displayedHealth(active), null);
+        hit = await combatState();
+        assert.equal(hit.revision, 14);
+        assert.equal(hit.health, null);
+        assert.equal(hit.attackPending, null);
+        assert.equal(hit.priorDigest, aggregate.priorDigest);
+        assert.equal(hit.lootReceipt.claim, claim);
+        assert.equal(hit.lootReceipt.revision, 13);
+        assert.deepEqual(JSON.parse(hit.lootReceipt.outcome).awards, loot.awards);
+        assert.equal(hit.inventory.revision, 1);
+        assert.deepEqual(hit.inventory.stock, Object.fromEntries(loot.awards.map(({ itemId, quantity }) => [itemId, quantity])));
+        assert.deepEqual(hit.receipts.slice(-3), ['mob:attack-reserve', 'mob:starter-lethal-hit', 'mob:attack-clear']);
+        assert.equal(hit.receipts.filter(source => source === 'mob:starter-lethal-hit').length, 1);
+        await active.close();
+        active = await openApp();
+        await expectHost(active, 'active');
+        await waitCombat(active);
+        assert.equal(await active.evaluate(id => window.__mythwroughtTest.mobPersistedRoster().some(actor => actor.id === id), adoption.id), false);
+        assert.deepEqual(await combatState(), hit);
       } else {
         await swing(active, 'Hit Goblin · 23 health');
         assert.equal(await displayedHealth(active), 23);
@@ -698,9 +736,10 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await active.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
-      nativeDrawOnColdReopen: true, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
+      nativeDrawOnColdReopen: !terminalCombat, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
       ...(natural ? { starterBirth: adoption.starterBirth, manualSpawnRefused: true, staleSourceRevoked: true } : {}),
-      ...(attack ? { nativeMineCommitted: true, coldHealth: 23, combat: hit } : {}),
+      ...(attack ? { nativeMineCommitted: true, coldHealth: terminalCombat ? null : 23, combat: hit } : {}),
+      ...(terminalCombat ? { coldDefeatAndLootPreserved: true } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {

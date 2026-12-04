@@ -1020,8 +1020,11 @@ function start(nonblockStage=null,developmentHost=null){
       if(!canonical.ok||!canonical.roster){message('Creature roster needs to reopen');return;}
       committedMobRoster=canonical.roster;
       resetLiveMobSession();
-      const {healthAfter}=JSON.parse(result.receipt.outcome);
-      message('Hit '+target.species.displayName+' · '+healthAfter+' health');
+      const {kind,healthAfter,awards}=JSON.parse(result.receipt.outcome);
+      if(kind==='starter-mob-defeat'){
+        const loot=awards.map(({itemId,quantity})=>quantity+' × '+itemId.split(':').at(-1).replaceAll('-',' '));
+        message('Defeated '+target.species.displayName+(loot.length?' · '+loot.join(', '):''));
+      }else message('Hit '+target.species.displayName+' · '+healthAfter+' health');
     }catch{if(!starterCombatClosed)message('Creature roster needs to reopen');}
   }
   function look(dx,dy,scale=.008){

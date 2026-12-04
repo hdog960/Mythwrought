@@ -1,4 +1,5 @@
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
+import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { readPrivateCreatureRoster, validPrivateCivilizationState } from '../age-of-integration/private-roster-adoption.mjs';
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
@@ -11,7 +12,6 @@ import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptRoute } from './placement-stage.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
-const actorId = 'civ-builder';
 
 export function civFixtureStorage(raw, indexedDB) {
   const rawStorage = prefixedStorage(raw, namespace);
