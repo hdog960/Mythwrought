@@ -49,6 +49,32 @@ const variants = [
   { name: 'two-cell route-center gallery clearance', radius: 0, headroom: 2, corners: false },
 ];
 const sharedHalo = auditSharedSingleEditHaloBound();
+function measureNativeStaging(original, view, costs, budget) {
+  const { edit, staged } = budget.peakEdit;
+  const before = meshReadOnlySharedBatch(view, staged);
+  const baseline = meshReadOnlySharedBatch(original, staged);
+  const id = view.get(...edit);
+  const edited = Object.create(view, {
+    get: { value(x, y, z) {
+      return x === edit[0] && y === edit[1] && z === edit[2] ? id === BLOCK.AIR ? BLOCK.STONE : BLOCK.AIR : view.get(x, y, z);
+    } }
+  });
+  const after = meshReadOnlySharedBatch(edited, staged);
+  assert.ok(before.ok && baseline.ok && after.ok);
+  const vertices = mesh => Buffer.from(mesh.vertices.buffer, mesh.vertices.byteOffset, mesh.vertices.byteLength);
+  const pendingGrowth = after.meshes.map((mesh, i) => ({
+    key: mesh.key,
+    faces: mesh.vertices.length / 54,
+    stagedGrowth: vertices(mesh).equals(vertices(before.meshes[i])) ? 0
+      : Math.max(0, (mesh.vertices.length - baseline.meshes[i].vertices.length) / 54)
+  }));
+  const byOwner = new Map(costs.map(row => [row.key, row.faces]));
+  const resident = budget.peakEdit.faces - staged.reduce((sum, key) => sum + (byOwner.get(key) ?? 0), 0);
+  const actualStagingFaces = resident + pendingGrowth.reduce((sum, row) => sum + row.stagedGrowth, 0);
+  return { edit, editValue: id, originalReads: baseline.calls, beforeReads: before.calls, editedReads: after.calls,
+    sharedHalo: after.theoretical, resident, actualStagingFaces, pendingGrowth };
+}
+
 function connectSurface(receiving, cuts) {
   const { seed, base } = receiving;
   const source = {
@@ -95,10 +121,29 @@ function connectSurface(receiving, cuts) {
   const toMiddle = [...plan.route.toReversed(), ...cross,
     ...route.slice(0, route.length - socket.joined.length).toReversed()];
   const down = traverseRetainedDescent(view, toMiddle), up = traverseRetainedDescent(view, toMiddle.toReversed());
-  const middleBudget = auditGalleryEngineWorkingSet(actualGallerySectionCosts(union, source.naturalAt));
+  const costs = actualGallerySectionCosts(union, source.naturalAt);
+  const middleBudget = auditGalleryEngineWorkingSet(costs);
+  // Qualify a direct middle-level connection independently from the upper socket branch.
+  const directCuts = new Set([...plan.cuts, ...bridgeCuts, ...[...cuts].filter(key => interlayer.air.has(key))]);
+  for (const { x, feet, z } of toMiddle) for (let dy = 0; dy < 3; dy++) {
+    const key = [x, feet + dy, z].join(',');
+    if (union.has(key)) directCuts.add(key);
+  }
+  assert.ok([...supports, ...plan.support].every(key => !directCuts.has(key)));
+  const direct = Object.create(receiving, {
+    get: { value(x, y, z) { return directCuts.has(`${x},${y},${z}`) ? BLOCK.AIR : receiving.get(x, y, z); } }
+  });
+  const directDown = traverseRetainedDescent(direct, toMiddle);
+  const directUp = traverseRetainedDescent(direct, toMiddle.toReversed());
+  const directCosts = actualGallerySectionCosts(directCuts, source.naturalAt);
+  const directBudget = auditGalleryEngineWorkingSet(directCosts);
+  const directProjection = { cuts: directCuts.size, down: directDown, up: directUp,
+    residentFaces: directBudget.maxResidentFaces, stagingFaces: directBudget.maxEditStagedFaces,
+    nativeEdit: measureNativeStaging(receiving, direct, directCosts, directBudget) };
   return { region: [-3, -9], probes, entrance: plan.route.at(-1), hub, approach, bridgeCuts: bridgeCuts.size,
     entranceCuts: plan.cuts.size, totalCuts: union.size, stations: toMiddle.length, up, down,
-    residentFaces: middleBudget.maxResidentFaces, stagingFaces: middleBudget.maxEditStagedFaces };
+    residentFaces: middleBudget.maxResidentFaces, stagingFaces: middleBudget.maxEditStagedFaces,
+    nativeEdit: measureNativeStaging(receiving, view, costs, middleBudget), directProjection };
 }
 
 const results = variants.map(({ name, radius, headroom, corners }) => {
@@ -122,27 +167,7 @@ const results = variants.map(({ name, radius, headroom, corners }) => {
   assert.ok([...supports].every(key => !cuts.has(key)));
   let native;
   if (up.ok && down.ok && budget.maxEditStagedFaces <= 3500) {
-    const { edit, staged } = budget.peakEdit;
-    const before = meshReadOnlySharedBatch(view, staged);
-    const baseline = meshReadOnlySharedBatch(original, staged);
-    const id = view.get(...edit);
-    const edited = Object.create(view, {
-      get: { value(x, y, z) {
-        return x === edit[0] && y === edit[1] && z === edit[2] ? id === BLOCK.AIR ? BLOCK.STONE : BLOCK.AIR : view.get(x, y, z);
-      } }
-    });
-    const after = meshReadOnlySharedBatch(edited, staged);
-    assert.ok(before.ok && baseline.ok && after.ok);
-    const vertices = mesh => Buffer.from(mesh.vertices.buffer, mesh.vertices.byteOffset, mesh.vertices.byteLength);
-    const pendingGrowth = after.meshes.map((mesh, i) => ({
-      key: mesh.key,
-      faces: mesh.vertices.length / 54,
-      stagedGrowth: vertices(mesh).equals(vertices(before.meshes[i])) ? 0
-        : Math.max(0, (mesh.vertices.length - baseline.meshes[i].vertices.length) / 54)
-    }));
-    const byOwner = new Map(costs.map(row => [row.key, row.faces]));
-    const resident = budget.peakEdit.faces - staged.reduce((sum, key) => sum + (byOwner.get(key) ?? 0), 0);
-    const actualStagingFaces = resident + pendingGrowth.reduce((sum, row) => sum + row.stagedGrowth, 0);
+    const nativeStaging = measureNativeStaging(original, view, costs, budget);
 
     const receiving = new Pack2LiveWorld(new FourRegionWorld(original.seed, fourRegionProfile(original.seed, receivingGenerator)));
     const matches = key => {
@@ -159,8 +184,7 @@ const results = variants.map(({ name, radius, headroom, corners }) => {
       get: { value(x, y, z) { return cuts.has(`${x},${y},${z}`) ? BLOCK.AIR : receiving.get(x, y, z); } }
     });
     const fitUp = traverseRetainedDescent(fitted, route), fitDown = traverseRetainedDescent(fitted, route.toReversed());
-    native = { edit, editValue: id, originalReads: baseline.calls, beforeReads: before.calls, editedReads: after.calls,
-      sharedHalo: after.theoretical, resident, actualStagingFaces, pendingGrowth, receivingGenerator,
+    native = { ...nativeStaging, receivingGenerator,
       changedSupports, changedCuts, protectedCuts, fitUp, fitDown,
       surface: connectSurface(receiving, cuts) };
     assert.deepEqual(receiving.save().edits, []);

@@ -242,7 +242,116 @@
             "reason": null
           },
           "residentFaces": 2571,
-          "stagingFaces": 4250
+          "stagingFaces": 4250,
+          "nativeEdit": {
+            "edit": [
+              -625,
+              -20,
+              -2160
+            ],
+            "editValue": 3,
+            "originalReads": 30176,
+            "beforeReads": 30130,
+            "editedReads": 30130,
+            "sharedHalo": 30600,
+            "resident": 2571,
+            "actualStagingFaces": 3833,
+            "pendingGrowth": [
+              {
+                "key": "-40,-136,-1",
+                "faces": 0,
+                "stagedGrowth": 0
+              },
+              {
+                "key": "-40,-136,-2",
+                "faces": 1,
+                "stagedGrowth": 1
+              },
+              {
+                "key": "-40,-135,-1",
+                "faces": 316,
+                "stagedGrowth": 316
+              },
+              {
+                "key": "-40,-135,-2",
+                "faces": 386,
+                "stagedGrowth": 386
+              },
+              {
+                "key": "-39,-135,-1",
+                "faces": 423,
+                "stagedGrowth": 0
+              },
+              {
+                "key": "-39,-135,-2",
+                "faces": 559,
+                "stagedGrowth": 559
+              }
+            ]
+          },
+          "directProjection": {
+            "cuts": 1514,
+            "down": {
+              "ok": true,
+              "frames": 4248,
+              "reached": 193,
+              "reason": null
+            },
+            "up": {
+              "ok": true,
+              "frames": 2844,
+              "reached": 193,
+              "reason": null
+            },
+            "residentFaces": 1809,
+            "stagingFaces": 3025,
+            "nativeEdit": {
+              "edit": [
+                -625,
+                -52,
+                -2160
+              ],
+              "editValue": 8,
+              "originalReads": 30176,
+              "beforeReads": 30140,
+              "editedReads": 30140,
+              "sharedHalo": 30600,
+              "resident": 1809,
+              "actualStagingFaces": 2904,
+              "pendingGrowth": [
+                {
+                  "key": "-40,-136,-3",
+                  "faces": 0,
+                  "stagedGrowth": 0
+                },
+                {
+                  "key": "-40,-136,-4",
+                  "faces": 47,
+                  "stagedGrowth": 47
+                },
+                {
+                  "key": "-40,-135,-3",
+                  "faces": 522,
+                  "stagedGrowth": 522
+                },
+                {
+                  "key": "-40,-135,-4",
+                  "faces": 518,
+                  "stagedGrowth": 518
+                },
+                {
+                  "key": "-39,-135,-3",
+                  "faces": 127,
+                  "stagedGrowth": 0
+                },
+                {
+                  "key": "-39,-135,-4",
+                  "faces": 8,
+                  "stagedGrowth": 8
+                }
+              ]
+            }
+          }
         }
       },
       "residentFaces": 2064,
