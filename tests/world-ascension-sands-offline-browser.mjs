@@ -84,6 +84,7 @@ const aetherwildsRootMaze = process.argv.includes('--aetherwilds-root-maze');
 const aetherwildsCanopyGallery = process.argv.includes('--aetherwilds-canopy-gallery');
 const aetherwildsHeartwoodSanctum = process.argv.includes('--aetherwilds-heartwood-sanctum');
 const aetherwildsSporeTrial = process.argv.includes('--aetherwilds-spore-trial');
+const aetherwildsFungalRooms = process.argv.includes('--aetherwilds-fungal-rooms');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -100,6 +101,7 @@ const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn ||
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
+  aetherwildsFungalRooms ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -352,6 +354,10 @@ if (aetherwildsHeartwoodSanctum) {
 if (aetherwildsSporeTrial) {
   const sanctum = JSON.parse(await readPortable('aetherwilds-heartwood-browser.json'));
   crossingFixture.canonical = sanctum.canonical;
+}
+if (aetherwildsFungalRooms) {
+  const trial = JSON.parse(await readPortable('aetherwilds-spore-trial-browser.json'));
+  crossingFixture.canonical = trial.canonical;
 }
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
@@ -637,7 +643,56 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsSporeTrial) {
+  if (aetherwildsFungalRooms) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    startPhase('walk to the protected trial wall and open the original Mycelial Gallery');
+    await feedback('Restored your Aetherwilds position');
+    const gatePose = await walkAetherwilds(Math.PI / 2, 'x', 1, -1763.77);
+    await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(-1762.5, -43.5, -3270.5));
+    const gate = page.getByRole('button', { name: 'Open Mycelial Gallery' });
+    await gate.waitFor({ state: 'visible' });
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await gate.tap();
+    await feedback('Mycelial Gallery opened');
+    const opened = await readHarvest();
+    assert.equal(JSON.parse(opened.receipts.at(-1).outcome).gallery, 'trial-verified');
+
+    startPhase('inspect the actual Mycelial Gallery and walk the original Bloom Sanctum approach');
+    const gallery = await walkAetherwilds(Math.PI / 2, 'x', 1, -1746.67);
+    await page.getByRole('button', { name: 'Inspect Mycelial Gallery' }).tap();
+    await feedback('Bloom Sanctum opened');
+    const admitted = await readHarvest();
+    assert.equal(JSON.parse(admitted.receipts.at(-1).outcome).sanctum, 'gallery-verified');
+    const turns = [];
+    for (const [yaw, axis, direction, target] of [
+      [Math.PI / 2, 'x', 1, -1698.64], [Math.PI, 'z', -1, -3272.37],
+      [Math.PI / 2, 'x', 1, -1697.64], [Math.PI, 'z', -1, -3274.37],
+      [Math.PI / 2, 'x', 1, -1692.64], [0, 'z', 1, -3270.64],
+    ]) turns.push(await walkAetherwilds(yaw, axis, direction, target));
+    const arrival = await walkAetherwilds(Math.PI / 2, 'x', 1, -1674.66);
+    assert.ok([gatePose, gallery, ...turns, arrival].every(result => result.error === 0 && result.pose.onGround));
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Bloom sanctum');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state);
+    assert.deepEqual(state.sporeTrial.relays, JSON.parse(crossingFixture.canonical.state).sporeTrial.relays);
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 3);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('reopen both Fungal room permissions and the exact Bloom save offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds(), pose = state.aetherwildsPosition.pose;
+    assert.equal(restored.pose.x, pose.x);
+    assert.equal(restored.pose.z, pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      gatePose, gallery, turns, arrival, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsSporeTrial) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     startPhase('open the original Fungal Spore Lantern gate on supported native terrain');
     await feedback('Restored your Aetherwilds position');

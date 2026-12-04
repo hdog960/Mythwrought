@@ -1369,6 +1369,7 @@ function start(nonblockStage=null,developmentHost=null){
       if(!target||!readPosition()||target.kind==='bell'&&windBells?.complete||
          target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
          target.kind==='spore-toggle'&&sporeTrialState?.relays.complete||
+         target.kind==='spore-gallery'&&!sporeTrialState?.relays.complete||
          target.kind==='root-recall'&&(!rootMazeState?.cueObserved||rootMazeState.memory.complete))return null;
       return target;
     }
@@ -1505,6 +1506,7 @@ function start(nonblockStage=null,developmentHost=null){
       if(trialTarget){
         const label=trialTarget.kind==='spore-entry'?'Open Spore Lantern gate':
           trialTarget.kind==='spore-toggle'?'Toggle '+['first','second','third'][trialTarget.ordinal]+' spore relay':
+          trialTarget.kind==='spore-gallery'?'Open Mycelial Gallery':trialTarget.kind==='spore-sanctum'?'Inspect Mycelial Gallery':
           trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
           trialTarget.kind==='root-gallery'?'Open Canopy Gallery':trialTarget.kind==='root-sanctum'?'Inspect Canopy Gallery':
           trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
@@ -1575,7 +1577,9 @@ function start(nonblockStage=null,developmentHost=null){
       if(state.sporeTrial){
         sporeTrialState=state.sporeTrial;
         const changed=arrivalTerrain.sporeTrial.openTrial();
-        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+        const gallery=state.sporeTrial.gallery?arrivalTerrain.sporeTrial.openGallery(state.sporeTrial.relays,saved.revision):[];
+        const sanctum=state.sporeTrial.sanctum?arrivalTerrain.sporeTrial.openSanctum(saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
@@ -1767,7 +1771,8 @@ function start(nonblockStage=null,developmentHost=null){
         await syncControls();
         const {action,bells,memory,relays}=JSON.parse(result.receipt.outcome);
         if(spore){
-          message(action==='spore-entry'?'Spore Lantern gate opened':relays.complete?'Spore relays aligned':
+          message(action==='spore-entry'?'Spore Lantern gate opened':action==='spore-gallery'?'Mycelial Gallery opened':
+            action==='spore-sanctum'?'Bloom Sanctum opened':relays.complete?'Spore relays aligned':
             'Spore relays · '+relays.values.join(' '));
           return;
         }
