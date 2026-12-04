@@ -26,6 +26,7 @@ export const WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR='mythwrought-world-ascensi
 export const WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR='mythwrought-world-ascension-v16';
 export const WORLD_ASCENSION_WILDS_STARFALL_GENERATOR='mythwrought-world-ascension-v17';
 export const WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR='mythwrought-world-ascension-v18';
+export const WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR='mythwrought-world-ascension-v19';
 export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GENERATOR||
   generator===WORLD_ASCENSION_PEAKS_GENERATOR||generator===WORLD_ASCENSION_SANDS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_GENERATOR||
@@ -35,7 +36,7 @@ export const isWorldAscensionGenerator=generator=>generator===WORLD_ASCENSION_GE
   generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR||generator===WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR||generator===WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR||
   generator===WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR||generator===WORLD_ASCENSION_WILDS_STARFALL_GENERATOR||
-  generator===WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR;
+  generator===WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR;
 export const isVeilreachGenerator=generator=>generator===VEILREACH_V1_GENERATOR||generator===VEILREACH_GENERATOR||
   isWorldAscensionGenerator(generator);
 export const usesMountainV8Terrain=generator=>generator===M8_MOUNTAIN_GENERATOR||isVeilreachGenerator(generator);

@@ -3,6 +3,8 @@ import { surveyGlacierBridge, surveyWhisperingStones, surveyFrozenWorldwyrm, sur
 import { surveySleepingTitan } from '../frostbound/sleeping-titan.mjs';
 import { surveyFrostfireShrine } from '../frostbound/frostfire-shrine.mjs';
 import { surveyBrokenCrown } from '../frostbound/broken-crown.mjs';
+import { surveyEverfrozenFalls } from '../frostbound/everfrozen-falls.mjs';
+import { surveyFrostboundGateway } from '../frostbound/frostbound-gateway.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
@@ -25,6 +27,8 @@ const additionalFamilies = [
   { weight: whiteExpanseWeight, survey: surveyFrostfireShrine, variants: turns },
 ];
 const brokenCrown = { weight: whiteExpanseWeight, survey: surveyBrokenCrown, variants: turns };
+const falls = { weight: glacierlandsWeight, survey: surveyEverfrozenFalls, variants: turns };
+const gateway = { weight: glacierlandsWeight, survey: surveyFrostboundGateway, variants: turns };
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -32,7 +36,8 @@ function tileHash(seed, x, z) {
   return (n ^ (n >>> 16)) >>> 0;
 }
 
-function walkable(world, formation) {
+function inspectFormationWalk(world, formation, cells) {
+  const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? world.get(x, y, z) };
   const xAxis = formation.axis === 'x';
   function walk(route) {
     const [x, feet, z] = route[0], end = route.at(-1), component = xAxis ? 0 : 2;
@@ -42,37 +47,52 @@ function walkable(world, formation) {
     const along = () => xAxis ? player.x : player.z;
     let frames = 0;
     while ((end[component] + .5 - along()) * direction > .1 && frames < 300) {
-      const step = stepPlayer(world, player, { forward: 1 }, 1 / 60);
-      if (step.hitWall || collides(world, player.x, player.feet, player.z)) return false;
+      const step = stepPlayer(view, player, { forward: 1 }, 1 / 60);
+      if (step.hitWall || collides(view, player.x, player.feet, player.z)) return 0;
       frames++;
     }
-    for (let tick = 0; tick < 25; tick++) stepPlayer(world, player, {}, 1 / 60);
+    for (let tick = 0; tick < 25; tick++) stepPlayer(view, player, {}, 1 / 60);
     return frames > 0 && frames < 300 && player.onGround && Math.abs(player.feet - end[1]) < .16 &&
-      Math.abs(end[component] + .5 - along()) < .5;
+      Math.abs(end[component] + .5 - along()) < .5 ? frames : 0;
   }
-  return walk(formation.route) && walk(formation.route.toReversed());
+  const forward = walk(formation.route), reverse = forward && walk(formation.route.toReversed());
+  return reverse ? { forward, reverse } : null;
 }
 
-export function createAscensionFrostboundLandmarks(world, readNatural, readExpansion, readBrokenCrown) {
+const formationCells = formation => new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
+
+export function createAscensionFrostboundLandmarks(world, readNatural, readExpansion, readBrokenCrown, readPasses) {
   const { seed } = world;
   const source = { seed, get: readNatural, edits: new Map(), _columnPlan: world._columnPlan.bind(world),
     environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
       ? BLOCK.AIR : world.environmentCaves.get(x, y, z) } };
   const expanded = readExpansion && { ...source, get: readExpansion };
   const crownSource = readBrokenCrown && { ...source, get: readBrokenCrown };
+  const fallsSource = readPasses && { ...source, get: readPasses };
+  const gatewaySource = readPasses && { ...source, get: (x, y, z) => readCell(x, y, z, 'falls') ?? readPasses(x, y, z) };
+  // Preserve the original family indices in Frostbound atlas catalogs 5, 6 and 8.
+  const layers = {
+    baseline: { terrain: source, select: roll => catalog[roll % catalog.length], prior: [] },
+    expanded: { terrain: expanded, select: roll => additionalFamilies[roll % (catalog.length + additionalFamilies.length) - catalog.length], prior: [] },
+    crown: { terrain: crownSource, select: roll => roll % 8 === 7 ? brokenCrown : null, prior: [] },
+    falls: { terrain: fallsSource, select: roll => roll % 9 === 8 ? falls : null, prior: ['baseline', 'expanded', 'crown'] },
+    gateway: { terrain: gatewaySource, select: roll => roll % 11 === 10 ? gateway : null, prior: ['baseline', 'expanded', 'crown', 'falls'] },
+  };
   const tiles = new Map();
   let activeTile;
 
   function surveyTile(tx, tz, layer) {
     const offset = tileHash(seed, tx, tz);
     if (offset % 4 !== 0) return null;
-    const roll = offset >>> 20;
-    const candidate = layer === 'crown' ? (roll % 8 === 7 ? brokenCrown : null) :
-      layer === 'expanded' ? additionalFamilies[roll % (catalog.length + additionalFamilies.length) - catalog.length]
-      : catalog[roll % catalog.length];
-    if (!candidate) return null;
+    const { terrain, select, prior } = layers[layer];
+    const candidate = select(offset >>> 20);
+    if (!terrain || !candidate) return null;
     const { weight, survey, variants } = candidate;
-    const terrain = layer === 'crown' ? crownSource : layer === 'expanded' ? expanded : source;
+    const reservedAt = (x, y, z) => {
+      const key = worldKey(x, y, z);
+      return prior.some(previous => tileAt(x, z, previous)?.reserved.has(key));
+    };
+    const inspectWalk = (world, formation) => inspectFormationWalk(world, formation, formationCells(formation));
     for (let start = 0; start < maxProbes; start += variants.length) {
       const slot = start / variants.length;
       // All original variants at this slot share the same immutable weight.
@@ -82,11 +102,10 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
       if (weight(x, z, seed) < .72) continue;
       for (let probe = start; probe < Math.min(start + variants.length, maxProbes); probe++) {
         const variant = (probe + (offset >>> 8)) % variants.length;
-        const formation = survey(terrain, { x, z, ...variants[variant] });
+        const formation = survey(terrain, { x, z, ...variants[variant], reservedAt, inspectWalk });
         if (!formation) continue;
-        const cells = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
-        const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? terrain.get(x, y, z) };
-        if (!walkable(view, formation)) continue;
+        const cells = formationCells(formation);
+        if (!formation.walk && !inspectFormationWalk(terrain, formation, cells)) continue;
         const upper = new Set();
         let minX = Infinity, minY = Infinity, minZ = Infinity;
         let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
@@ -97,7 +116,10 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
           const owner = physicalRegionAt(x, y, z);
           if (owner.kind === 'upper') upper.add(owner.key);
         }
-        return { cells, upper, minX, minY, minZ, maxX, maxY, maxZ,
+        const reserved = readPasses ? new Set(cells.keys()) : null;
+        if (reserved) for (const [x, feet, z] of formation.route)
+          for (const dy of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + dy, z));
+        return { cells, upper, reserved, minX, minY, minZ, maxX, maxY, maxZ,
           ...(formation.name === 'Frostfire Shrine' ? { frostfire: Object.freeze([...formation.anchor]) } : {}) };
       }
     }
@@ -150,13 +172,15 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
     get: (x, y, z) => readCell(x, y, z, 'baseline'),
     ...(expanded ? { getExpansion: (x, y, z) => readCell(x, y, z, 'expanded'), frostfireNear } : {}),
     ...(crownSource ? { getBrokenCrown: (x, y, z) => readCell(x, y, z, 'crown') } : {}),
+    ...(readPasses ? { getPasses: (x, y, z) => readCell(x, y, z, 'gateway') ?? readCell(x, y, z, 'falls') } : {}),
     occupied(key) {
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
       if (!match) return false;
       const x = Number(match[1]) * 16, z = Number(match[2]) * 16;
       return [x, z].every(Number.isSafeInteger) && (tileAt(x, z)?.upper.has(key) === true ||
         Boolean(expanded && tileAt(x, z, 'expanded')?.upper.has(key)) ||
-        Boolean(crownSource && tileAt(x, z, 'crown')?.upper.has(key)));
+        Boolean(crownSource && tileAt(x, z, 'crown')?.upper.has(key)) ||
+        Boolean(readPasses && (tileAt(x, z, 'falls')?.upper.has(key) || tileAt(x, z, 'gateway')?.upper.has(key))));
     },
   });
 }
