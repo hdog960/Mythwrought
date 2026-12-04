@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-civ-oasis-redwash-rc1';
-const ASSET_RELEASE='20261204-civ-oasis-redwash-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-frostbound-relics-rc1';
+const ASSET_RELEASE='20261204-world-ascension-frostbound-relics-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -100,6 +100,8 @@ const SOURCE_ASSETS=[
   "./src/frostbound/broken-crown.mjs",
   "./src/frostbound/everfrozen-falls.mjs",
   "./src/frostbound/frostbound-gateway.mjs",
+  "./src/frostbound/mammoth-graveyard.mjs",
+  "./src/frostbound/giants-stairway.mjs",
   "./src/frostbound/frostfire-effects.mjs",
   "./src/world-ascension/surface-columns.mjs",
   "./src/frostbound/winter-ground-cover.mjs",

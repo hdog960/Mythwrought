@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR as crown,
   WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR as frostboundPasses,
+  WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR as frostboundRelics,
   WORLD_ASCENSION_WILDS_STARFALL_GENERATOR as starfall } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -15,10 +16,11 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode, ...extra] = process.argv.slice(2);
-assert.ok(source && [undefined, '--passes'].includes(mode) && extra.length === 0,
-  'Pass the clean detached Frostbound checkout and optional --passes');
-const passes = mode === '--passes';
-const current = passes ? frostboundPasses : crown, previous = passes ? crown : starfall;
+assert.ok(source && [undefined, '--passes', '--relics'].includes(mode) && extra.length === 0,
+  'Pass the clean detached Frostbound checkout and optional --passes or --relics');
+const passes = mode === '--passes', relics = mode === '--relics';
+const current = relics ? frostboundRelics : passes ? frostboundPasses : crown;
+const previous = relics ? frostboundPasses : passes ? crown : starfall;
 const sourceHead = '9546093f7681f1dafc960318e369d0b9af0b43e2';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -38,7 +40,11 @@ function scan(world, tile, version) {
 }
 
 const cases = [];
-const fixtures = passes ? [
+const fixtures = relics ? [
+  [7, 'Mammoth Graveyard', 179, [-8, 5], [-981, 10, 683], 119, 200, 19, 256],
+  [7, 'Mammoth Graveyard', -2026, [-12, 1], [-1472, 7, 150], 100, 195, 19, 256],
+  [10, "Giant's Stairway", 179, [18, 15], [2350, 8, 1990], 634, 33, 17, 228],
+] : passes ? [
   [6, 'Everfrozen Falls', 195, [-2, 4], [-164, 8, 540], 2082, 18, 7, 87],
   [8, 'Frostbound Gateway', 179, [-10, 2], [-1197, 9, 347], 70, 53, 13, 172],
   [8, 'Frostbound Gateway', -28480, [-18, 6], [-2238, 9, 867], 105, 63, 13, 172],
@@ -52,13 +58,35 @@ for (const [version, family, seed, tile, origin, probes, cells, length, frames] 
   assert.equal(exact.state, 'admitted');
   assert.equal(exact.probes, probes);
   assert.deepEqual(exact.walk, { forward: frames, reverse: frames });
-  const { formation } = exact;
+  let { formation } = exact;
   assert.deepEqual(formation.origin, origin);
   assert.equal(formation.cells.length, cells);
   assert.equal(formation.route.length, length);
   const profile = fourRegionProfile(seed, current);
   const old = new FourRegionWorld(seed, fourRegionProfile(seed, previous)), world = new FourRegionWorld(seed, profile);
   const initial = world.save(), historical = old.save();
+  let selection;
+  if (relics && seed === -2026) {
+    const blocked = [[-1472, 9, 147], [-1472, 10, 143]];
+    for (const cell of blocked) {
+      assert.ok(exact.formation.route.some(point => point.every((coordinate, index) => coordinate === cell[index])));
+      assert.equal(old.get(...cell), 276);
+      assert.equal(world.get(...cell), 276);
+    }
+    const shrine = old.frostfireNear(-1472, 147);
+    assert.ok(shrine);
+    assert.deepEqual(world.frostfireNear(-1472, 147), shrine);
+    const receiving = scan({ seed, edits: old.edits, forestSourceVersion: previous, _columnPlan: old._columnPlan.bind(old),
+      get: old.get.bind(old), environmentCaves: { get: (x, y, z) => old.naturalUnderworldCutAt(x, y, z) ? BLOCK.AIR :
+        old.environmentCaves.get(x, y, z) } }, tile, version);
+    assert.equal(receiving.state, 'admitted');
+    assert.equal(receiving.probes, 112);
+    assert.deepEqual(receiving.formation.origin, [-1475, 8, 156]);
+    assert.equal(receiving.formation.cells.length, cells);
+    selection = { originalOrigin: origin, originalProbes: probes, origin: receiving.formation.origin,
+      probes: receiving.probes, retainedShrine: shrine, retainedBlueIce: blocked };
+    formation = receiving.formation;
+  }
   for (const [x, y, z, id] of formation.cells) {
     assert.equal(old.get(x, y, z), BLOCK.AIR);
     assert.equal(world.get(x, y, z), id);
@@ -94,7 +122,8 @@ for (const [version, family, seed, tile, origin, probes, cells, length, frames] 
   assert.equal(reopened.set(a, y, b, id), true);
   assert.deepEqual(reopened.save(), initial);
   assert.deepEqual(old.save(), historical);
-  cases.push({ family, seed, tile, origin, probes, cells, layoutSha256: digest(formation), inheritedWalk: exact.walk,
+  cases.push({ family, seed, tile, origin: formation.origin, probes: selection?.probes ?? probes,
+    cells, layoutSha256: digest(formation), inheritedWalk: exact.walk, ...(selection ? { selection } : {}),
     route: formation.route, forward, reverse, meshes, residents: resident.length, removedAndRestored: [a, y, b, id] });
 }
 const retainedFiles = [
@@ -115,13 +144,14 @@ const wilds = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-04/wilds-starfall-v17-native.json', import.meta.url)));
 const [x, y, z, id] = wilds.minedAndRestored;
 assert.equal(new FourRegionWorld(wilds.seed, fourRegionProfile(wilds.seed, current)).get(x, y, z), id);
-if (passes) {
-  const { cases } = JSON.parse(await readFile(new URL(
-    '../../docs/developer-checkpoints/evidence/2026-12-04/frostbound-broken-crown-native.json', import.meta.url)));
-  for (const { seed, removedAndRestored: cell } of cases) {
-    const successor = new FourRegionWorld(seed, fourRegionProfile(seed, current));
-    assert.equal(successor.get(...cell.slice(0, 3)), cell[3]);
-    retained.push({ seed, family: 'Broken Crown', cell });
+if (passes || relics) {
+  for (const file of ['frostbound-broken-crown-native.json', ...(relics ? ['frostbound-passes-native.json'] : [])]) {
+    const { cases } = JSON.parse(await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url)));
+    for (const { seed, family = 'Broken Crown', removedAndRestored: cell } of cases) {
+      const successor = new FourRegionWorld(seed, fourRegionProfile(seed, current));
+      assert.equal(successor.get(...cell.slice(0, 3)), cell[3]);
+      retained.push({ seed, family, cell });
+    }
   }
 }
 console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), previous, current,
