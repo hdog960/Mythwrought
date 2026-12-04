@@ -1,4 +1,4 @@
-import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../environment-ground.mjs';
 import { mobSaveKey } from '../mobs/live-game.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
@@ -16,7 +16,8 @@ function realmScope(world) {
   const seed = world?.seed;
   const profileId = world?.base?.generationProfile?.generator;
   if (!Number.isInteger(seed) || seed !== (seed | 0) ||
-      (profileId !== WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR && profileId !== WORLD_ASCENSION_DEEP_STAIR_GENERATOR)) return null;
+      (profileId !== WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR && profileId !== WORLD_ASCENSION_DEEP_STAIR_GENERATOR &&
+        profileId !== WORLD_ASCENSION_LOWEST_STAIR_GENERATOR)) return null;
   return { worldId: 'world:' + seed, profileId, generation: 'ordinary-roster-v1' };
 }
 

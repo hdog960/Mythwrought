@@ -1,4 +1,4 @@
-import {isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR} from './environment-ground.mjs';
+import {isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR} from './environment-ground.mjs';
 import {VEILREACH_DISTANCE_OFFSET} from './veilreach/distance.mjs';
 import {createVeilreachMountedRenderer} from './veilreach/native-volume-mounted.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -582,7 +582,8 @@ function start(nonblockStage=null,developmentHost=null){
   let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
     (world.base?.generationProfile?.generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
-      world.base?.generationProfile?.generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR);
+      world.base?.generationProfile?.generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||
+      world.base?.generationProfile?.generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR);
   let committedMobRoster=developmentHost?.canonicalRoster;
   function resetLiveMobSession(){
     releaseLiveMobSession(false);

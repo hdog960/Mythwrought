@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { WORLD_ASCENSION_DEEP_STAIR_GENERATOR as generator,
-  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR as priorGenerator,
+import { WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
+  WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR as baseGenerator } from '../../src/environment-ground.mjs';
 import { planGeneratedMiddleStairs } from '../../src/living-underworld/generated-middle-stair.mjs';
-import { planGeneratedDeepStair } from '../../src/living-underworld/generated-deep-stair.mjs';
+import { planGeneratedDeepStair, planGeneratedLowestStair } from '../../src/living-underworld/generated-deep-stair.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { baseBlock, BLOCK } from '../../src/voxel.mjs';
 
+const lowest = process.argv.includes('--lowest');
+const generator = lowest ? WORLD_ASCENSION_LOWEST_STAIR_GENERATOR : WORLD_ASCENSION_DEEP_STAIR_GENERATOR;
+const priorGenerator = lowest ? WORLD_ASCENSION_DEEP_STAIR_GENERATOR : WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
 const coordinates = key => key.split(',').map(Number);
 const { cases } = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-04/underworld-mounted-middle-stair-native.json', import.meta.url), 'utf8'));
@@ -44,20 +47,29 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
   }
   assert.equal(deep.shape, 8);
   assert.equal(deep.joinIndex, 0);
-  const added = [...deep.cuts].filter(key => !middle.cuts.has(key));
+  const stair = lowest ? planGeneratedLowestStair(composed, rx, rz, deep, source, () => false) : deep;
+  assert.ok(stair, `No supported lowest stair on seed ${seed}`);
+  const predecessor = lowest ? deep : middle;
+  if (lowest) {
+    for (const key of predecessor.supports) assert.equal(world.get(...coordinates(key)), prior.get(...coordinates(key)));
+    for (const key of predecessor.cuts) assert.equal(world.get(...coordinates(key)), BLOCK.AIR);
+    assert.equal(traverseRetainedDescent(world, deep.route).reached, deep.route.length);
+    assert.equal(traverseRetainedDescent(world, deep.route.toReversed()).reached, deep.route.length);
+  }
+  const added = [...stair.cuts].filter(key => !predecessor.cuts.has(key));
   assert.ok(added.length > 0);
   for (const key of added) {
     const at = coordinates(key);
     assert.notEqual(prior.get(...at), BLOCK.AIR);
     assert.equal(world.get(...at), BLOCK.AIR);
   }
-  const up = traverseRetainedDescent(world, deep.route), down = traverseRetainedDescent(world, deep.route.toReversed());
-  assert.equal(up.reached, deep.route.length);
-  assert.equal(down.reached, deep.route.length);
+  const up = traverseRetainedDescent(world, stair.route), down = traverseRetainedDescent(world, stair.route.toReversed());
+  assert.equal(up.reached, stair.route.length);
+  assert.equal(down.reached, stair.route.length);
   assert.deepEqual(world.save(), prior.save());
-  const stable = deep.route.slice(1, 8).findIndex((pose, index) => pose.feet === deep.route[index].feet);
+  const stable = stair.route.slice(1, 8).findIndex((pose, index) => pose.feet === stair.route[index].feet);
   assert.ok(stable >= 0);
-  const from = deep.route[stable], at = deep.route[stable + 1];
+  const from = stair.route[stable], at = stair.route[stable + 1];
   let wall;
   for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
     for (const distance of [1, 2, 3]) {
@@ -79,8 +91,9 @@ for (const { seed, region: [rx, rz], shape, stations } of cases) {
   assert.deepEqual(reloaded.save(), saved);
   assert.equal(reloaded.get(...floor), floorMaterial);
   assert.equal(prior.get(...wall), material);
-  results.push({ seed, region: [rx, rz], deepMounted: true, shape: deep.shape, joinIndex: deep.joinIndex,
-    stations: deep.route.length, newCuts: added.length, residentFaces: deep.residentFaces, stagingFaces: deep.stagingFaces,
+  results.push({ seed, region: [rx, rz], deepMounted: true,
+    ...(lowest ? { lowestMounted: true, priorDeepStations: deep.route.length } : {}), shape: stair.shape, joinIndex: stair.joinIndex,
+    stations: stair.route.length, newCuts: added.length, residentFaces: stair.residentFaces, stagingFaces: stair.stagingFaces,
     up, down, priorMiddleStations: middle.route.length, mining: { walkFrom: [from.x, from.feet, from.z],
       approach: [at.x, at.feet, at.z], wall, material, floor, floorMaterial }, exactOfflineSavePayload: saved });
 }

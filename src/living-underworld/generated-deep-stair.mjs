@@ -12,19 +12,35 @@ const coordinates = key => key.split(',').map(Number);
 // Prioritize the lowest-cost body in both signed native surveys. The search
 // does not encode a seed or an absolute site.
 const shapeOrder = [8, 7, 4, 11, 0, 1, 2, 3, 5, 6, 9, 10];
+const deepShapes = shapeOrder.map(shape => ({ shape, spec: DRIFTING_STAIR_SPECS[shape] }));
+// The lowest corridor has different lateral drift. These offsets passed the
+// full native route and staging checks on the two signed receiving worlds.
+const lowestShapes = [[2, -2, -2], [0, 0, 1]].map(([shape, dx, dz]) => {
+  const original = DRIFTING_STAIR_SPECS[shape];
+  return { shape, spec: [...original.slice(0, 5), original[5] + dx, original[6] + dz, ...original.slice(7)] };
+});
 const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
 const walkingPoint = ({ x, y, z }) => ({ x, feet: y, z });
 
 export function planGeneratedDeepStair(world, rx, rz, middle, source, conflicts) {
-  const { seed } = world;
-  const { layers: [, middleLayer, deep] } = planUnderworldRegion(seed, rx, rz);
-  const existing = (x, y, z) => middle.cuts.has(`${x},${y},${z}`) ? BLOCK.AIR : world.get(x, y, z);
-  const clearNatural = (key, point, id) => !middle.supports.has(key) && isCandidateGeologyMaterial(id) &&
-    networkAirAt(seed, ...point) && !source.protectedAt(...point) && source.authoredAt(...point) === undefined;
-  const { room } = deep;
+  const { layers: [, above, below] } = planUnderworldRegion(world.seed, rx, rz);
+  return planLowerStair(world, middle, above, below, deepShapes, source, conflicts);
+}
 
-  for (const shape of shapeOrder) {
-    const body = driftingStairBody(deep.hub, middleLayer.hub, DRIFTING_STAIR_SPECS[shape]);
+export function planGeneratedLowestStair(world, rx, rz, deep, source, conflicts) {
+  const { layers: [, , above, below] } = planUnderworldRegion(world.seed, rx, rz);
+  return planLowerStair(world, deep, above, below, lowestShapes, source, conflicts);
+}
+
+function planLowerStair(world, retained, above, below, shapes, source, conflicts) {
+  const { seed } = world;
+  const existing = (x, y, z) => retained.cuts.has(`${x},${y},${z}`) ? BLOCK.AIR : world.get(x, y, z);
+  const clearNatural = (key, point, id) => !retained.supports.has(key) && isCandidateGeologyMaterial(id) &&
+    networkAirAt(seed, ...point) && !source.protectedAt(...point) && source.authoredAt(...point) === undefined;
+  const { room } = below;
+
+  for (const { shape, spec } of shapes) {
+    const body = driftingStairBody(below.hub, above.hub, spec);
     const landing = body[0];
     if (((landing.x - room.x) / room.rx) ** 2 + ((landing.y - room.y) / room.ry) ** 2 +
         ((landing.z - room.z) / room.rz) ** 2 > 1) continue;
@@ -40,11 +56,11 @@ export function planGeneratedDeepStair(world, rx, rz, middle, source, conflicts)
       return true;
     });
     if (!clear || ![...footprint.support].every(key => isCandidateGeologyMaterial(existing(...coordinates(key))))) continue;
-    if (bodyCuts.size + middle.cuts.size > ownedCarves) continue;
+    if (bodyCuts.size + retained.cuts.size > ownedCarves) continue;
 
-    const keep = new Set([...footprint.support, ...middle.supports]);
-    // The first eight middle stations are in the inspected hub approach.
-    for (const [joinIndex, { x, feet: y, z }] of middle.route.slice(0, 8).entries()) {
+    const keep = new Set([...footprint.support, ...retained.supports]);
+    // The first eight retained stations lie in the inspected hub approach.
+    for (const [joinIndex, { x, feet: y, z }] of retained.route.slice(0, 8).entries()) {
       const bridge = connectSupportedStair(body.at(-1), { x, y, z }, key => {
         if (keep.has(key)) return false;
         const point = coordinates(key), id = existing(...point);
@@ -54,21 +70,21 @@ export function planGeneratedDeepStair(world, rx, rz, middle, source, conflicts)
 
       const cuts = new Set(bodyCuts);
       for (const key of bridge.cuts) if (existing(...coordinates(key)) !== BLOCK.AIR) cuts.add(key);
-      const combined = new Set([...middle.cuts, ...cuts]);
+      const combined = new Set([...retained.cuts, ...cuts]);
       if (combined.size > ownedCarves) continue;
       const rows = actualGallerySectionCosts(combined, source.naturalAt);
       if (rows.some(row => row.faces > perChunkFaceGrowth) || conflicts(rows)) continue;
       const budget = measureMiddleStairStaging(rows);
       if (budget.stagingFaces > faceGrowth) continue;
 
-      const route = [...body.map(walkingPoint), ...bridge.route.map(walkingPoint), ...middle.route.slice(joinIndex + 1)];
+      const route = [...body.map(walkingPoint), ...bridge.route.map(walkingPoint), ...retained.route.slice(joinIndex + 1)];
       const overlay = Object.create(world, {
         get: { value: (x, y, z) => combined.has(`${x},${y},${z}`) ? BLOCK.AIR : world.get(x, y, z) },
       });
       const up = traverseRetainedDescent(overlay, route), down = traverseRetainedDescent(overlay, route.toReversed());
       if (!up.ok || !down.ok) continue;
-      if (!traverseRetainedDescent(overlay, middle.route).ok || !traverseRetainedDescent(overlay, middle.route.toReversed()).ok) continue;
-      return { shape, joinIndex, route, cuts: combined, ...budget };
+      if (!traverseRetainedDescent(overlay, retained.route).ok || !traverseRetainedDescent(overlay, retained.route.toReversed()).ok) continue;
+      return { shape, joinIndex, route, cuts: combined, supports: new Set([...keep, ...bridge.supports]), ...budget };
     }
   }
   return null;
