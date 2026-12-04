@@ -192,12 +192,12 @@ export async function replayVillageOasis({ world, overlay, plan, approach, doorC
   return { snapshot, house, ...waterWalk };
 }
 
-function replayOasisWalk(world, route, oasis, original = null) {
+function replayOasisWalk(world, route, oasis, original = null, observeFishing = Boolean(original)) {
   const waterCells = oasis.water.map(({ at }) => at);
   assert.deepEqual(readNaturalOasisWater(world, waterCells), oasis.water);
   const positions = route.map(([x, feet, z]) => ({ x, feet, z }));
   let groundPose;
-  const controller = original ? { collides, stepPlayer(world, player, input, dt) {
+  const controller = observeFishing ? { collides, stepPlayer(world, player, input, dt) {
     stepPlayer(world, player, input, dt);
     groundPose = { ...player };
   } } : undefined;
@@ -207,9 +207,9 @@ function replayOasisWalk(world, route, oasis, original = null) {
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
   const result = { forward, reverse, waterSha256: sha256(oasis.water) };
+  const shore = route.at(-1);
+  if (observeFishing) result.fishingSource = inspectOasisShore(world, shore, groundPose, waterCells);
   if (original) {
-    const shore = route.at(-1);
-    result.fishingSource = inspectOasisShore(world, shore, groundPose, waterCells);
     const expected = { base: original.save(), pack2: original.pack2Snapshot() };
     assert.equal(original.pack2Cells.size, 0);
     const fresh = inspectOasisShore(original, shore, groundPose, waterCells);
@@ -272,14 +272,31 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
     occluder, unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
-export function surveySavedVillageOases(extensionFixture, point) {
+function inspectSavedVillage(extensionFixture, inspect) {
   const { seed, staged } = JSON.parse(JSON.parse(extensionFixture.record).raw);
   const storage = storageForVillageImage(seed, staged);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
   mountConstruction(world, storage);
-  const result = surveyVillageOases(world, point);
+  const result = inspect(world);
   assert.deepEqual(readVillagePlacementSave(storage, seed), staged);
   return result;
+}
+
+export function surveySavedVillageOases(extensionFixture, point) {
+  return inspectSavedVillage(extensionFixture, world => surveyVillageOases(world, point));
+}
+
+export function replaySavedVillageFishingShore(extensionFixture, route, center) {
+  return inspectSavedVillage(extensionFixture, world => {
+    const { oases } = surveyVillageOases(world, route.at(-1));
+    const oasis = oases.find(candidate => JSON.stringify(candidate.center) === JSON.stringify(center));
+    assert.ok(oasis, 'Expected the original local oasis');
+    const before = { base: world.save(), pack2: world.pack2Snapshot() };
+    const walk = replayOasisWalk(world, route, oasis, null, true);
+    assert.deepEqual(readNaturalOasisWater(world, oasis.water.map(({ at }) => at)), oasis.water);
+    assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
+    return { center, retainedWater: oasis.water.length, route, ...walk };
+  });
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {

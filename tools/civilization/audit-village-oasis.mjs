@@ -12,11 +12,11 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { privateRedwashPlacement } from '../../src/civilization/redwash-counter.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey.mjs';
-import { replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
+import { replaySavedVillageFishingShore, replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
 const [builder, extensionPath, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && extensionPath && [undefined, '--cohort', '--fishing-source'].includes(mode) && !extra.length,
-  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort or --fishing-source');
+assert.ok(builder && extensionPath && [undefined, '--cohort', '--fishing-source', '--same-world-shore'].includes(mode) && !extra.length,
+  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort, --fishing-source or --same-world-shore');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
 const canonicalId = 'r1:house:desert:small:015', sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
@@ -30,6 +30,18 @@ assert.equal(hash(original.record), extensionSha256);
 const redwash = surveySavedVillageOases(original, privateRedwashPlacement.point);
 assert.equal(redwash.oases.length, 0);
 assert.ok(redwash.trials.some(trial => trial.state === 'source-refused'));
+
+if (mode === '--same-world-shore') {
+  const route = [[2596, 8, 509], [2596, 8, 508], [2596, 8, 507], [2596, 8, 506]];
+  const shore = replaySavedVillageFishingShore(original, route, [2601, 6, 508]);
+  const { source } = shore.fishingSource;
+  assert.equal(source.seed, 180);
+  assert.equal(source.generator, generator);
+  assert.equal(source.units, 8);
+  const report = JSON.stringify({ sourceHead, extensionSha256, ...shore, nativeSavePreserved: true }, null, 2);
+  await new Promise(resolve => process.stdout.write(report + '\n', resolve));
+  process.exit(0);
+}
 
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ openUnifiedBuildingCatalog }, { createPlacementContract, planBuildingPlacement },
