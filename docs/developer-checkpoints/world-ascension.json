@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "cd004daed38379a38bb7132defe1a9943309557d",
+  "head": "6f901c21109bbd7dfce44ed49319ec0bf608944c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension / bounded v7 Frostbound atlas lookups and identical native terrain.",
-  "session": "alpha-20261203-personal-civ-extension-01",
-  "operator": "personal",
-  "done": "Removed repeated tile map lookup and out-of-formation voxel key generation from the active atlas path. Cold native 25-owner mesh medians fell 559→526 ms at Sleeping Titan, 508→462 ms at Frostfire Shrine and 567→504 ms at Frozen Worldwyrm. The mesh digests are byte-identical in every sample. Exact signed layouts, native walks and mine/save replay still pass. Older source-owned landmark cells and the 32-tile limit are retained.",
-  "blocker": "The new release candidate has exact native and PWA atomic-cache evidence. A fresh installed-game replay and physical iPhone performance are still open. The existing World Ascension profile default is subject to those gates.",
-  "remaining": "Complete the original Alpha workstreams, the canonical CIV merchant and item authorities, the target-device Frostbound and Floating Fix gates, ordinary World Ascension integration and separately approved publication.",
-  "next": "Run one targeted installed v7 Frostbound offline replay for the optimized package and prepare the signed physical iPhone acceptance recipe. In parallel when device input is pending, advance an independent original Alpha gate such as bounded CIV natural wall surveying or approved Aetherwilds material-owner qualification. Reuse the recent exact browser roster and Redwash evidence.",
+  "phase": "World Ascension / installed Frostbound v7 replay and physical device preparation; CIV / natural wall contact survey.",
+  "session": "alpha-20261204-business-alpha-03",
+  "operator": "business",
+  "done": "Replayed the optimized v7 RC2 game offline in Chromium 156 after checking all 450 installed game assets. Stock touch Mine on Sleeping Titan persisted exactly across cold reopen, the source snowdrift persisted, and the historical seed-2026 v6 save and profile remained byte-exact. Preserved the exact iPhone candidate recipe and verified import bundles for seeds 42 and 179. Surveyed 500 positions and rotations at five existing city candidates. All stopped at sampled authored flatness or bearing conditions before full volume planning. No game runtime or authored limits changed in this milestone.",
+  "blocker": "Frostbound physical iPhone and governed release availability remain open. The existing five tested city locations yielded zero shortlisted flat wall poses. The Redwash counter has verified native access, while commerce depends on the canonical item and transaction owners.",
+  "remaining": "Physical iPhone acceptance and ordinary profile promotion, original natural city placement, canonical UNI inventory/merchant service and remaining CIV, UNI, World Ascension and Floating Fix gates.",
+  "next": "Advance the original canonical inventory authority in the closed game and connect it to verified gameplay, then use it for Redwash commerce. Reuse exact Redwash counter and roster extension evidence. For walls, retain the original foundation and render limits, shortlist additional same-biome perimeters, and only carry promising poses to complete protected-volume planning. iPhone reviewer can follow the committed RC2 recipe when available.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/measure-frostbound-approach.mjs . 3 BASELINE_CHECKOUT passed three alternating native samples each at the signed Titan, Shrine and Worldwyrm. Every measured mesh digest, resident owner count and opaque byte count matched.",
-    "node tools/world-ascension/audit-frostbound-landmarks.mjs ORIGINAL_FROSTBOUND_CHECKOUT --catalog-v3-mounted preserved both exact native layouts, walks, save edits and four historical landmarks.",
-    "The focused update and atomic PWA suite passed 16/16. Manifest verified 452 staged assets. Rule #501 focused qualification and #492, #498, #509 preserved."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --frost-atlas on exact f7e68a3a2b58c63cef5b6e8834b1ba43073e6932: pass; Linux 24,399 ms cold route with 25 owners, three occupied upper owners, and 22,680 upper GPU bytes.",
+    "Node 24 read both native M2 fixture exports back and verified original v7 representative cells. SHA-256 checked both fixture files and browser report.",
+    "node tools/civilization/audit-wall-flat-contacts.mjs RECEIVER_CHECKOUT BUILDER_CHECKOUT from the same original inputs: 500 poses, 307 uneven, 193 first surface refusal, zero writes. Syntax and git diff checks pass. Reused Personal RC2 native evidence under #501."
   ],
   "files": [
-    "src/world-ascension/frostbound-landmarks.mjs",
-    "tools/world-ascension/measure-frostbound-approach.mjs",
-    "src/app-update.mjs",
-    "sw-m5.js",
-    "sw-nonblock-stage.js",
-    "index.html",
-    "nonblock-stage-assets.json",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-03/frostbound-atlas-v7-lookup.json"
+    "docs/civilization/WALL_FLAT_CONTACT_SURVEY_EVIDENCE.json",
+    "tools/civilization/audit-wall-flat-contacts.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-atlas-rc2-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-atlas-rc2-iphone.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-v7-device-inputs/"
   ],
   "recovery": [
-    "Resume from GitHub continuity status and keep exact owner sequencing. For performance comparison detach the listed baseline and use the exact original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2.",
-    "The current branch retains the CIV counter and roster extension checkpoint. The release candidate and tests are development qualification. Physical iPhone and explicit production approval remain recorded gates."
+    "Use live continuity status on the single authoritative branch. Business recovered exact f7e68a3a2b58c63cef5b6e8834b1ba43073e6932 with creator authorization. Earlier unpublished Business village files were preserved locally and superseded by the canonical Personal six-building, counter and roster checkpoints.",
+    "Review exact workflow input pins. Use receiver f7e68a3a2b58c63cef5b6e8834b1ba43073e6932 and original Builder adcdef7351e4c18a0129c50624cad4f7889e828b to rerun the bounded flat wall screen. Use the authored RC2 iPhone recipe and the two committed verified import bundles."
   ]
 }

@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "sequence": 70,
+  "sequence": 71,
   "active": {
     "operator": "business",
     "session": "alpha-20261204-business-alpha-03"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "recover",
-    "previousSession": "alpha-20261203-personal-civ-extension-01",
-    "authorization": "Creator reply in this Codex conversation explicitly confirms Personal stopped writing and is unavailable and authorizes Business to recover f7e68a3a2b58c63cef5b6e8834b1ba43073e6932.",
-    "reason": "Recover the exact authorized checkpoint after the Personal session became unavailable. Its published implementation and evidence remain the continuation base.",
-    "previousHead": "f7e68a3a2b58c63cef5b6e8834b1ba43073e6932"
+    "type": "checkpoint",
+    "codeHead": "6f901c21109bbd7dfce44ed49319ec0bf608944c",
+    "previousHead": "916c9193edf670a57231248bf0ce6e531b13bf71"
   }
 }
