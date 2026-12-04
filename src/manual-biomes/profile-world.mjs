@@ -22,6 +22,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR,WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR,WORLD_ASCENSION_WILDS_STARFALL_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR,WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
@@ -108,6 +109,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR,WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR,
@@ -199,7 +201,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const frostboundLabyrinth=identity.generator===WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR;
+      const frostboundTomb=identity.generator===WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR;
+      const frostboundLabyrinth=frostboundTomb||identity.generator===WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR;
       const frostboundRelics=frostboundLabyrinth||identity.generator===WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR;
       const frostboundPasses=frostboundRelics||identity.generator===WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR;
       const brokenCrown=frostboundPasses||identity.generator===WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR;
@@ -246,6 +249,7 @@ export class FourRegionWorld extends VoxelWorld{
           readPasses:frostboundPasses?(x,y,z)=>this.#withoutFrostboundPasses(x,y,z):null,
           readRelics:frostboundRelics?(x,y,z)=>this.#withoutFrostboundRelics(x,y,z):null,
           readLabyrinthAndSpire:frostboundLabyrinth?(x,y,z)=>this.#withoutLabyrinthAndSpire(x,y,z):null,
+          readTombAndLeviathan:frostboundTomb?(x,y,z)=>this.#withoutTombAndLeviathan(x,y,z):null,
         });
       }
       if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
@@ -432,6 +436,9 @@ export class FourRegionWorld extends VoxelWorld{
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
   naturalAndLandmarkBlock(x,y,z){
+    return this.#frostboundLandmarks?.getTombAndLeviathan?.(x,y,z)??this.#withoutTombAndLeviathan(x,y,z);
+  }
+  #withoutTombAndLeviathan(x,y,z){
     return this.#frostboundLandmarks?.getLabyrinthAndSpire?.(x,y,z)??this.#withoutLabyrinthAndSpire(x,y,z);
   }
   #withoutLabyrinthAndSpire(x,y,z){
