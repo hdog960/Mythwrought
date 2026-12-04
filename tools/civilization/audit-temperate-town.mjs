@@ -180,8 +180,6 @@ if (stagePath || temple) {
     prepareRoad: prepareTownRoad, service, extendService, capture: stagePath ? records => Object.assign(stages, records) : undefined });
   assert.equal(replay.roadCells, road.length - 2);
   if (temple) replay.templeSearch = templeSearch;
-  // Browser staging ends with the existing Theater receipt. The temple
-  // extension is reported by its native replay until its receipt is wired.
   if (stagePath) await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
 } else {
   replay = await replayVillageCohort({ world, site, plots, connection: road, doorCrossing: hearthsDoorCrossing });

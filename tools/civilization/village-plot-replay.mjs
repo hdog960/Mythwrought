@@ -379,7 +379,10 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     scope, plans, capture,
   });
   const extraService = extendService?.(serviceReplay.loaded, service);
-  const extension = extraService && replayRoadService(world, prepared, extraService, poses, waterAccess);
+  const extension = extraService && replayRoadService(world, prepared, extraService, poses, waterAccess, capture && {
+    scope, plans: [...plans, service.candidate.plan],
+    capture: ({ service }) => capture({ secondService: service }),
+  });
   if (extension) {
     serviceReplay.verify(extension.loaded);
     for (const plot of prepared.positioned) walkHouse(extension.loaded, plot, doorCrossing);

@@ -73,7 +73,10 @@ const sha256 = createHash('sha256').update(record).digest('hex');
 const v39Evidence = v39Village ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json'), 'utf8')) : null;
 if (v39Village) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
-assert.equal(sha256, v39Evidence?.startup.receipt.recordSha256 ?? (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
+const currentTown = temperateTown && identity.generator === WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR;
+const townStages = currentTown ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-service-stages.json'), 'utf8')) : null;
+assert.equal(sha256, v39Evidence?.startup.receipt.recordSha256 ?? townStages?.placement.sha256 ?? (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
   oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
   '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1'));
 const reference = villagePlacementReceiptReference(identity, sha256);
@@ -87,7 +90,14 @@ if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serv
 if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
-  '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
+  townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
+const secondServiceFixture = temperateTown?.secondService ?? null;
+if (townStages) assert.ok(serviceFixture && secondServiceFixture, 'The current town requires both signed services');
+if (secondServiceFixture) {
+  assert.equal(createHash('sha256').update(JSON.stringify(secondServiceFixture.blueprint)).digest('hex'),
+    '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1');
+  assert.equal(createHash('sha256').update(secondServiceFixture.record).digest('hex'), townStages?.secondService.sha256);
+}
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
 const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
@@ -138,7 +148,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, extensionFixture }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -274,28 +284,30 @@ try {
           } finally { tx.close(); }
         });
       },
-      async stageService() {
+      async stageService(followup = false) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
         const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
         const { villagePlacementReceiptReference } = await load('civilization/placement-stage.mjs');
-        const { blueprint, candidate, record: stagedRecord } = serviceFixture;
+        const { blueprint, candidate, record: stagedRecord } = followup ? secondServiceFixture : serviceFixture;
         const { staged, service } = JSON.parse(JSON.parse(stagedRecord).raw);
         if (service !== blueprint.id || candidate.plan.canonicalId !== service) throw Error('Foreign service fixture');
         const placement = civFixtureReceiptRequest(site, reference), scope = civFixtureReceiptScope(seed, generator);
         const road = { ...placement, source: 'civ:road', attemptId: site + ':road', expectedRevision: 1,
           evidence: villagePlacementReceiptReference(identity, window.road.digest, 'road') };
+        const earlier = followup ? window.service.requests : [placement, road];
+        const predecessor = earlier.at(-1);
         const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }), plan: () => null });
         const options = { storage: rawStorage, isolated: true, scope: identity,
           verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
         const finalized = await withReconciledVillageWorld({ ...options, seed, generator,
-          readCommittedReceipt: evidence => evidence === road.evidence ? tx.recover(road) : null },
+          readCommittedReceipt: evidence => evidence === predecessor.evidence ? tx.recover(predecessor) : null },
         result => result).finally(() => tx.close());
-        if (!finalized.ok) throw Error('Road finalization refused');
+        if (!finalized.ok) throw Error('Prior stage finalization refused');
         const result = await withVillagePlacementOwner(options, async owner => {
-          if (owner.prepare(stagedRecord).state !== 'prior') throw Error('Road bytes differ from the service baseline');
+          if (owner.prepare(stagedRecord).state !== 'prior') throw Error('Owner bytes differ from the service baseline');
           return owner.apply(writes => {
             const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
             const manual14 = createManual14SavedBridge(world, writes), pack5 = createPack5LiveAdapter(world, { storage: writes });
@@ -313,7 +325,8 @@ try {
         const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
           .map(byte => byte.toString(16).padStart(2, '0')).join('');
         const evidence = villagePlacementReceiptReference(identity, digest, 'service', service);
-        const request = { ...placement, source: 'civ:service', attemptId: site + ':service:' + service, expectedRevision: 2, evidence };
+        const request = { ...placement, source: 'civ:service', attemptId: site + ':service:' + service,
+          expectedRevision: predecessor.expectedRevision + 1, evidence };
         const door = candidate.plan.entrances[0].at, approach = candidate.approaches[0].at(-1);
         const doors = blueprint.openings.filter(row => row.type === 'entrance');
         const orient = tradePlacementTransform(blueprint, candidate.plan);
@@ -323,7 +336,7 @@ try {
           return { at, facing, cross, lane: orient([x + .6, y, z + .5], 0)[cross],
             approach: candidate.approaches[index].at(-1) };
         });
-        window.service = { staged, request, road, placement };
+        window.service = { staged, request, road, placement, requests: [...earlier, request] };
         return { digest, service, door, approach, entrances,
           ...(service === 'r2:butcher:desert:small:01' ? {
             counterApproach: entrances[1].approach, counterLane: entrances[1].lane,
@@ -333,7 +346,7 @@ try {
         return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.service.staged);
       },
       async commitService() {
-        const { request, road, placement } = window.service;
+        const { request, requests } = window.service;
         const scope = civFixtureReceiptScope(seed, generator);
         return withVillagePlacementOwner({ storage: rawStorage, isolated: true, scope: identity,
           verifyWriteAuthority: value => value.seed === seed && value.generator === generator }, async owner => {
@@ -344,26 +357,26 @@ try {
               ? { claim: request.attemptId, state, outcome: request.evidence } : null,
           });
           try {
-            const oldPlacement = await tx.recover(placement), oldRoad = await tx.recover(road);
-            if (!oldPlacement.ok || !oldRoad.ok) throw Error('Existing house or road receipt missing');
+            const earlier = await Promise.all(requests.slice(0, -1).map(entry => tx.recover(entry)));
+            if (earlier.some(entry => !entry.ok || !entry.replayed)) throw Error('An earlier receipt is missing');
             const result = await tx.commit(request);
-            const receipts = await Promise.all([placement, road, request].map(entry => tx.recover(entry)));
+            const receipts = await Promise.all(requests.map(entry => tx.recover(entry)));
             if (!result.ok || receipts.some(entry => !entry.ok || !entry.replayed) ||
-                JSON.stringify(receipts.slice(0, 2)) !== JSON.stringify([oldPlacement, oldRoad]))
-              throw Error('Service, road and placement receipts did not recover');
+                JSON.stringify(receipts.slice(0, -1)) !== JSON.stringify(earlier))
+              throw Error('Service receipts did not recover with their predecessors');
             return receipts.map(entry => entry.receipt.revision);
           } finally { tx.close(); }
         });
       },
       async readServiceReceipts() {
-        const { placement, road, request: service } = window.service;
+        const { placement, requests } = window.service;
         const scope = civFixtureReceiptScope(seed, generator);
         const owner = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => raw === JSON.stringify({ settlement: site }), plan: () => null });
         try {
-          const receipts = await Promise.all([placement, road, service].map(request => owner.recover(request)));
+          const receipts = await Promise.all(requests.map(request => owner.recover(request)));
           if (receipts.some(result => !result.ok || !result.replayed)) throw Error('Service receipt recovery differs');
           return receipts.map(result => result.receipt);
         } finally { owner.close(); }
@@ -603,7 +616,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture, extensionFixture });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -633,6 +646,14 @@ try {
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     assert.deepEqual(await setup.evaluate(() => window.fixture.commitService()), [1, 2, 3]);
+  }
+  const townEarlierReceipts = secondServiceFixture ? await setup.evaluate(() => window.fixture.readServiceReceipts()) : null;
+  const secondServiceResult = secondServiceFixture ? await setup.evaluate(() => window.fixture.stageService(true)) : null;
+  if (secondServiceResult) {
+    await first.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitService()), [1, 2, 3, 4]);
   }
   const priorRoster = rosterBeforeExtension ? await setup.evaluate(() => window.fixture.adoptRoster(false)) : null;
   const extensionResult = extensionFixture ? await setup.evaluate(adopted => window.fixture.stageExtension(adopted), rosterBeforeExtension) : null;
@@ -761,11 +782,18 @@ try {
       redwash = await walkToCounter(reopened, serviceResult, serviceFixture.point, serviceFixture.candidate.plan.sourceVersion);
       assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
     }
+    if (secondServiceResult) {
+      for (const entrance of secondServiceResult.entrances) await enterService(reopened, entrance);
+      assert.deepEqual(priorReceipts.slice(0, 3), townEarlierReceipts);
+      assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    }
     if (priorReceipts) assert.deepEqual(await setup.evaluate(() => window.fixture.readServiceReceipts()), priorReceipts);
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
-      chromium: browser.version(), seed, ...serviceResult, receipts: [1, 2, 3],
+            chromium: browser.version(), seed, ...serviceResult, receipts: secondServiceResult ? [1, 2, 3, 4] : [1, 2, 3],
+      ...(secondServiceResult ? { generator: identity.generator, secondService: secondServiceResult,
+        mountHeldForSecondServiceReceipt: true } : {}),
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
       ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}),
       ...(temperateTown ? { classification: 'town', southEntrances: entrances, roadCount: roadResult.count } : {}) }, null, 2));
