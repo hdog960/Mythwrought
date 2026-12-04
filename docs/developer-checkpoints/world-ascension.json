@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "522c6c7a318148e683c6ad4e8f94c3a5016725f2",
+  "head": "5fcd6023e72f5a94f39ffcc24b0cc18457b90559",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension / installed v8 Sandstone Arch walk, native touch Mine and historical save replay.",
+  "phase": "World Ascension / native Forgotten Sands Lost Oasis waystones and preserved water in immutable v9.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "One targeted Chromium 156 installed v8 scenario verified all 454 public assets, used forward input from [1732,12,1054] to [1732,12,1057], and removed original arch sandstone [1729,15,1059,262] with touch Mine. Cold offline reopen kept the one canonical edit and the v3 Dry Basin sample. A v7 seed-2026 historical edit, profile and save stayed byte-exact. The Linux SwiftShader walk and readiness measured 16,240 ms with 25 ground owners and no occupied upper owners. The implementation is unchanged from the exact native v8 milestone.",
-  "blocker": "No physical iPhone result yet. Redwash live access is ready, while original commerce requires authenticated stock, denomination and provision acquisition.",
-  "remaining": "Physical target-device qualification, next Forgotten Sands families and original region gates, remaining CIV and UNI authorities, and the Alpha release path.",
-  "next": "Mount the exact original Lost Oasis waystones under a distinct immutable receiving profile. The original oasis catalog already matched both v8 receiving layouts with 49 native water cells apiece, at seed 10301 tile [4,0], origin [566,4,34] and seed -743 tile [-16,20], origin [-2023,7,2625]. Preserve original water-owner serialization, dry access, existing v8 arches and regular New World identity. Run focused native and installed checks for the new source only.",
+  "done": "Mounted the original Lost Oasis source with the original site's settled walk selection. Both signed sites preserve their authored coordinates, layout hashes, 12 source waystone voxels and six original footings. Both 11-position dry approaches pass in both directions. All 49 native water cells and 60,696 water mesh bytes per site match v8, and no Pack 2 edits were produced. Existing v8 sandstone arch voxels remain present, and a new waystone edit reopens and restores through original schema-1. Ordinary New World stays v2.",
+  "blocker": "Lost Oases are native-qualified with installed v9 replay and physical devices open. CIV live Redwash counter awaits authentic stock, denomination, and ration acquisition.",
+  "remaining": "Installed v9 offline native Mine and water replay, target iPhone acceptance, additional World Ascension families, and remaining CIV, UNI, Floating Fix and Alpha qualification work.",
+  "next": "Add one installed v9 offline scenario to the existing browser harness. Use the seed-10301 Lost Oasis dry bank for native travel and Mine on a verified, reachable waystone voxel. Verify the existing water source and mesh scope, the one exact mined delta, and the v8 earlier save during an offline cold reopen. Then continue the remaining original regional and UNI gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --sandstone-arch passed exactly once. Node syntax and git diff checks pass. Native v8 and 16 focused cache checks from prior checkpoint apply to unchanged game source."
+    "node tools/world-ascension/audit-lost-oases.mjs FORGOTTEN_SANDS_CHECKOUT passed exact two-site catalog hashes and native geometry, original water sources and mesh bytes, original v8 arch samples, native controller walks, protection and save replay. Mount bounds follow actual authored waystone extent and tile acceptance uses original straight walk completion.",
+    "16/16 focused app update and atomic cache checks pass. Stage 20261204-v32 verifies 457 public staging hashes. Node syntax and git diff --check pass."
   ],
   "files": [
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/sandstone-arches-v8-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/world-ascension/lost-oasis.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/environment-ground.mjs",
+    "src/persistence.mjs",
+    "src/main.mjs",
+    "tools/world-ascension/audit-lost-oases.mjs",
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/lost-oases-v9-native.json"
   ],
   "recovery": [
-    "Use live continuity status and the exact owner. For the v8 replay candidate use 20261204-world-ascension-sandstone-rc1 and the --sandstone-arch scenario. Source 6b39302d670e7c9164137f685a29ad90d51603ad contains the tested v8 implementation.",
-    "The original Lost Oasis geometry and catalog are in source 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54, src/manual-biomes/forgotten-sands-lost-oasis.mjs and forgotten-sands-discovery-distribution.mjs. Original accepted probes are 2 and 4, original walks 143 frames both ways, with 12 waystone cells and six footings per site."
+    "Use exact continuity status. The immutable game candidate ID is 20261204-world-ascension-oasis-rc1. Pin Forgotten Sands 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54 for the audit.",
+    "Seed 10301 native oasis center [566,4,34], source marker [559,9,30,262], tile [4,0], two probes. Seed -743 center [-2023,7,2625], source marker [-2016,12,2629,262], tile [-16,20], four probes. Use the preserved runtime test template instead of rerunning unrelated gates."
   ]
 }
