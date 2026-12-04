@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "db22ae97678cd207503978eb18f7338d99271a22",
+  "head": "45e1cf4653f7fd9832d75b58b72f80e0b63d4560",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 original regional Aetherwilds catchment architecture",
+  "phase": "Alpha 1.0 MW05 original Aetherwilds wayside refuges and raised civic architecture",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted the six original regional catchment structures on clear natural terrain in the seed-19 fixture. The original catchment stations, materials and both entrances remain exact. The protected supports and approach steps occupy only newly available air. All four earlier Elderwood workplaces remain accessible.",
-  "blocker": "No blocker for development. Physical iPhone Home Screen qualification and creator authorization still gate production promotion.",
-  "remaining": "Mount original elevated, surface and aerial architecture, connect their original services where appropriate, and continue wildlife, natural resources, progression and Alpha qualification.",
-  "next": "Recover and use the original pinned elevated placement owners to mount six wayside refuges and six distinct raised workplace families without changing the base terrain.",
+  "done": "Recovered four exact original Aetherwilds modules from the pinned source and used their issued placement plans to mount six wayside refuges and six distinct raised civic structures in the seed-19 fixture. Native routes reach both entrances and the original stations while keeping foundations and all additions in previously unoccupied cells. Structure lookups are indexed by the existing terrain chunk size.",
+  "blocker": "No blocker for development. Physical iPhone Home Screen qualification and creator release authorization still gate production promotion.",
+  "remaining": "Mount the original aerial architecture, connect genuine island access and its services, and continue the original wildlife, resources, occupations and Alpha qualification.",
+  "next": "Mount twelve surveyed original aerial grain lockers and lanterns on separate natural seed-19 islands using the original Aetherwilds aerial-family placement owner, then qualify their real resident geometry and movement.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native released movement passed 225 route positions in each direction across twelve original entrances and their controls. The native proof checked 7,142 authored voxels, 154 support points, and 29,366 preserved occupied terrain or flora cells.",
-    "The installed browser verified all 633 cached public assets, entered all six original catchments with stock movement, and cold reopened Dune catchment house at canonical revision 161 with exact earlier inventory, receipts and main-world save bytes.",
+    "Native released movement verified 484 route positions both ways through 24 original entrances and their stations. Exact original plans matched 12,845 authored cells, 13,463 total additions in raw air, and 48 protected support posts.",
+    "Installed Chromium verified all 637 cached public assets, entered the Gale refuge, Lumen cookhouse, Dune dye court and Root forge, and cold reopened the Root forge at canonical revision 162 with prior inventory, receipts and the exact main-world save.",
     "Sixteen focused updater and atomic-cache checks passed."
   ],
   "files": [
+    "src/aetherwilds/architecture-twenty.mjs",
+    "src/aetherwilds/architecture-twentyone.mjs",
+    "src/aetherwilds/elevated-refuge-twentyone.mjs",
+    "src/aetherwilds/elevated-family-twentytwo.mjs",
     "src/world-ascension/aetherwilds-workplaces.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-catchments-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-catchments-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-elevated-sites-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-elevated-sites-browser.json"
   ],
   "recovery": [
-    "Use release 20261204-aw-regional-catchments-rc1, stage 20261204-v149, v43 seed 19. Stage manifest SHA-256 3ee4433a0d4f115d9ade8b783c8186485cf860662eba6f885b5edbc22d2f3e85.",
-    "Original Aetherwilds source pin 8540637a96455919916bc54a32531982a2790ffb. The exact Home Screen endpoint still opens the approved production release. Normal New World creates v41."
+    "Use release 20261204-aw-elevated-sites-rc1, stage 20261204-v150, v43 seed 19. Stage manifest SHA-256 cfecafa8a699dd0440f93ecc02f0cb82a580c8d473befef71140b9c7b93034e7.",
+    "Original source pin 8540637a96455919916bc54a32531982a2790ffb. Normal New World v41 and the approved Home Screen production endpoint continue using their original releases."
   ]
 }
