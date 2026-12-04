@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d6f017ec55359802df7a9c092ab168243dfa96d1",
+  "head": "5a3b9c8c8d4bbbe493e97a33d060e7cfb5a46faf",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "UNI / live atomic starter defeat and first canonical inventory credit in the closed game.",
+  "phase": "CIV / live Redwash merchant access authenticated by the strict original service receipt.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "The private game now uses original UNI durable combat and Artifice loot for the admitted natural Goblin. Three nonlethal native swings left inventory empty. The fourth used strict IndexedDB to delete the actor and credit exactly two dry twigs under a single loot claim at revision 13. Clear committed at 14. Cold startup verifies the original deterministic award, exact committed stock and absence of the actor; the placement and adoption receipts, terrain and legacy/ordinary sidecars remain exact. Historical empty private saves still open without changing their aggregate bytes.",
-  "blocker": "Adventure PR #556 provides the authenticated quote and reserved trade reducer source. A mounted Redwash merchant stock and currency authority is still needed for live trade. The new inventory route currently accepts only the signed starter's original drop table.",
-  "remaining": "Canonical merchant stock and denomination, Redwash settlement, broader natural sources and canonical inventory paths, complete CIV and original Alpha workstreams, and target iPhone acceptance.",
-  "next": "Reuse the original Adventure quote and reserved settlement reducers. Bind the exact Redwash service receipt and the native accessible counter in the real game before presenting a trade. Authenticate actual denomination and merchant stock acquisition before allowing writes; continue independent natural settlement or World Ascension integration if economy authority remains open. Keep the original physical-device release gates.",
+  "done": "The closed game recovers the exact Redwash service receipt after witness finalization. Real forward input through the southern doorway reaches the supported authored counter at [-2613,13,-1901] after a cold reopen of the six-building settlement. Access is granted only at grounded arrival and is revoked by a reverted terrain write. The full physical image, original receipts (1–4) and ordinary seed bytes stayed exact. The shell verifies 455 stage assets.",
+  "blocker": "Adventure #556 supplies quote and reserve logic. No admitted denomination or merchant stock owner has been authenticated for Redwash. Endurance and Harvest source still label the exact Trail Ration acquisition pending. A closed game result cannot grant production admission.",
+  "remaining": "Original Redwash purchase or sale with genuine currency and stock, acquisition for trail ration, additional Civilizations and all remaining Alpha gates. Physical iPhone acceptance for Frostbound and Floating Fix remains open.",
+  "next": "Mount the original Forgotten Sands Sandstone Arch under a distinct immutable World Ascension profile using the original tile roll and supported terrain access. An independent native probe already found exact origins, layouts and 17-point walks from the original source on both v2 and v7 at seeds -743 and 10301. Preserve v7 Frostbound, v3 basin and current New World identity. Continue the original Redwash commerce authority when an authenticated stock and denomination are available.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=FIXTURE_FILE tests/civ-closed-game-browser.mjs --starter-loot passed on original seed-180 two-house store: 31→23→15→7→defeated, one original dry-twig award and exact cold replay. The first harness attempt sampled an earlier status message; the passing test waits for a fresh update.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16; stage 20261204-v29 verifies 453 asset hashes. git diff --check and Node syntax checks pass."
+    "Closed Chromium 156: tests/civ-closed-game-browser.mjs --village-service=REDWASH --village-extension=FIRST_SIX --redwash-counter against the original seed-180 disposable store passed. After an initial early-epoch failure, access is bound after scenery streaming at authorized grounded arrival.",
+    "Recreated the exact 2 MiB-bounded first-six witness and matched c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673. Exact Redwash digest f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706.",
+    "16/16 focused app update and atomic cache checks passed. git diff --check clean."
   ],
   "files": [
-    "src/age-of-integration/private-inventory-ports.mjs",
-    "src/age-of-integration/private-roster-adoption.mjs",
-    "src/age-of-integration/private-starter-combat.mjs",
     "src/civilization/game-host-fixture.mjs",
+    "src/civilization/redwash-counter.mjs",
     "src/main.mjs",
     "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-native-starter-loot.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/redwash-live-counter.json"
   ],
   "recovery": [
-    "Follow the live continuity status. The committed evidence records receipt 13 and revision 14. Recreate the disposable durable two-house store with tools/civilization/audit-village-cohort.mjs against exact Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d; the witness SHA-256 is 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
-    "Business retains the exact session to keep working. For a normal handoff finish the verified milestone and use the continuity release command to Personal. For an interrupted session, record the creator's authorization of the exact current head."
+    "Follow exact continuity status. Use the existing durable village audit, then tools/civilization/audit-village-service.mjs BUILDER_CHECKOUT --stage REDWASH and tools/civilization/audit-village-extension.mjs BUILDER_CHECKOUT --stage REDWASH FIRST_SIX. Receipts and provision model remain scoped to the private settlement.",
+    "Forgotten Sands original source is 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Signed Sandstone Arch layouts are on seed -743 tile [13,8] at [1732,10,1059] and seed 10301 tile [11,12] at [1484,8,1643]. Original survey uses landforms catalog and finds them at probes 8 and 1."
   ]
 }
