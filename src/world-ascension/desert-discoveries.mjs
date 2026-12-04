@@ -4,6 +4,9 @@ import { M3_DESERT_IDS as rock } from '../manual-biomes/desert-m3.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { walkDesertDiscoveryApproach } from './lost-oasis.mjs';
 import { surveyLostTemple } from './lost-temple.mjs';
+import { surveyThreeMoonObservatory } from './three-moon-observatory.mjs';
+import { surveyHollowSun } from './hollow-sun.mjs';
+import { surveyDesertCelestialForm } from './desert-celestial-forms.mjs';
 
 const dryCaps = new Set([rock.pale, rock.red, rock.hardpan, rock.salt, rock.sandstone, rock.banded]);
 const ribs = [[-2, 0], [-1, 0], [-1, 1], [0, 0], [0, -1], [1, 0], [1, 1], [2, 0]];
@@ -49,7 +52,7 @@ export function surveyDesertDiscovery(world, { x, z, axis, family, reservedAt = 
 const tileSize = 128, margin = 20, width = tileSize - 2 * margin;
 const maxProbes = 512, cacheTiles = 32;
 const smallRadius = Math.max(...[...ribs, ...fragments].map(([run, cross]) => Math.max(Math.abs(run), Math.abs(cross))));
-const templeRadius = 9;
+const mediumRadius = 9;
 
 function tileHash(seed, tx, tz) {
   let hash = Math.imul(seed, 0x9e3779b1) ^ Math.imul(tx, 0x7feb352d) ^ Math.imul(tz, 0x846ca68b);
@@ -57,20 +60,30 @@ function tileHash(seed, tx, tz) {
   return (hash ^ (hash >>> 16)) >>> 0;
 }
 
-export function createAscensionDesertDiscoveries(world, readNatural, reservedAt, includeLostTemple = false) {
+export function createAscensionDesertDiscoveries(world, readNatural, reservedAt, {
+  includeLostTemple = false, includeCelestial = false,
+} = {}) {
   const source = { seed: world.seed, get: readNatural, edits: new Map(), environmentCaves: world.environmentCaves,
     _columnPlan: world._columnPlan.bind(world), _oasisNear: world._oasisNear.bind(world) };
   const tiles = new Map();
+  const mediumSlots = includeCelestial ? [
+    { survey: surveyThreeMoonObservatory }, { survey: surveyHollowSun },
+    { survey: surveyDesertCelestialForm, family: 'singing-spires' },
+    { survey: surveyDesertCelestialForm, family: 'serpent-altars' },
+  ] : [];
+  if (includeLostTemple) mediumSlots[5] = { survey: surveyLostTemple };
+  const edge = margin - (mediumSlots.length ? mediumRadius : smallRadius);
+  const maxY = includeCelestial ? 19 : 17;
   let lastTileX, lastTileZ, lastResult;
 
   function surveyTile(tx, tz) {
     const hash = tileHash(source.seed, tx, tz), ticket = hash % 100, variant = (hash >>> 16) & 3;
-    const temple = includeLostTemple && ticket >= 2 && ticket < 12 && (hash >>> 20) % 6 === 5;
+    const medium = ticket >= 2 && ticket < 12 ? mediumSlots[(hash >>> 20) % 6] : undefined;
     // The original terrain catalog reserves small rolls 2 and 3 for the basin and arch.
-    if (!temple && (ticket < 12 || ticket >= 37 || variant > 1)) return null;
-    const family = variant === 0 ? 'exposed-fossil' : 'buried-fragment';
-    const survey = temple ? surveyLostTemple : surveyDesertDiscovery;
-    const radius = temple ? templeRadius : smallRadius;
+    if (!medium && (ticket < 12 || ticket >= 37 || variant > 1)) return null;
+    const family = medium ? medium.family : variant === 0 ? 'exposed-fossil' : 'buried-fragment';
+    const survey = medium?.survey ?? surveyDesertDiscovery;
+    const radius = medium ? mediumRadius : smallRadius;
     for (let index = 0; index < maxProbes; index++) {
       const cell = ((hash >>> 8) + index * 193) % (width * width);
       const x = tx * tileSize + margin + cell % width;
@@ -81,9 +94,10 @@ export function createAscensionDesertDiscoveries(world, readNatural, reservedAt,
       const plan = survey(source, { x, z, axis, family, reservedAt });
       if (!plan) continue;
       const route = plan.route ?? plan.approach;
+      const bearing = plan.axis ?? 'z';
       const cells = new Map(plan.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
       const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? readNatural(x, y, z) };
-      if (walkDesertDiscoveryApproach(view, route, axis) && walkDesertDiscoveryApproach(view, route.toReversed(), axis))
+      if (walkDesertDiscoveryApproach(view, route, bearing) && walkDesertDiscoveryApproach(view, route.toReversed(), bearing))
         return { cells, x, z, radius, low: Math.min(...plan.cells.map(cell => cell[1])), high: Math.max(...plan.cells.map(cell => cell[1])) };
     }
     return null;
@@ -91,11 +105,10 @@ export function createAscensionDesertDiscoveries(world, readNatural, reservedAt,
 
   return Object.freeze({
     get(x, y, z) {
-      if (y < 3 || y > 17 || !Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z)) return undefined;
+      if (y < 3 || y > maxY || !Number.isSafeInteger(x) || !Number.isSafeInteger(y) || !Number.isSafeInteger(z)) return undefined;
       const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
       if (Math.max(Math.abs(tx), Math.abs(tz)) > 7800) return undefined;
       const localX = x - tx * tileSize, localZ = z - tz * tileSize;
-      const edge = margin - (includeLostTemple ? templeRadius : smallRadius);
       if (localX < edge || localZ < edge || localX >= tileSize - edge || localZ >= tileSize - edge) return undefined;
       if (tx !== lastTileX || tz !== lastTileZ) {
         const key = tx + ',' + tz;

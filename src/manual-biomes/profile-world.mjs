@@ -18,6 +18,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   VEILREACH_V1_GENERATOR,WORLD_ASCENSION_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,
   WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,
+  WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
@@ -102,7 +103,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
-  WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
+  WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
   M3_FOUR_REGION_GENERATOR,M2_FOUR_REGION_GENERATOR
 ]);
@@ -184,7 +185,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const lostTemple=identity.generator===WORLD_ASCENSION_LOST_TEMPLE_GENERATOR;
+      const celestial=identity.generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR;
+      const lostTemple=celestial||identity.generator===WORLD_ASCENSION_LOST_TEMPLE_GENERATOR;
       const desertDiscoveries=lostTemple||identity.generator===WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR;
       const lostOases=desertDiscoveries||identity.generator===WORLD_ASCENSION_OASIS_GENERATOR;
       const sandstoneArches=lostOases||identity.generator===WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR;
@@ -206,7 +208,7 @@ export class FourRegionWorld extends VoxelWorld{
       }
       if(desertDiscoveries){
         this.#desertDiscoveries=createAscensionDesertDiscoveries(this,(x,y,z)=>this.#withoutDesertDiscoveries(x,y,z),
-          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z),lostTemple);
+          (x,y,z)=>this.naturalUnderworldCutAt(x,y,z),{includeLostTemple:lostTemple,includeCelestial:celestial});
       }
       if(wilds)
         this.#wildsLandmarks=createAscensionWildsLandmarks(this,(x,y,z)=>this.#withoutWildsLandmarks(x,y,z));

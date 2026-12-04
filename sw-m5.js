@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-uni-material-handcraft-rc1';
-const ASSET_RELEASE='20261204-uni-material-handcraft-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-celestial-rc1';
+const ASSET_RELEASE='20261204-world-ascension-celestial-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -34,6 +34,9 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/lost-oasis.mjs",
   "./src/world-ascension/desert-discoveries.mjs",
   "./src/world-ascension/lost-temple.mjs",
+  "./src/world-ascension/three-moon-observatory.mjs",
+  "./src/world-ascension/hollow-sun.mjs",
+  "./src/world-ascension/desert-celestial-forms.mjs",
   "./src/age-of-integration/gameplay-transactions.mjs",
   "./src/age-of-integration/canonical-roster-owner.mjs",
   "./src/age-of-integration/original-mob-writer-retirement.mjs",
