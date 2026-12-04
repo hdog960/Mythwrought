@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9fb54f3241b7bc6f207acd2e9cdb8defc2c0c38e",
+  "head": "de0a942e64e030ad464a4c8a5d1101f59bca3725",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "New rod installations use the original first-pair planner",
+  "phase": "Aetherwilds natural Verdant cave traversal and cold underground save",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "A newly crafted rod now installs unpaired. A separate normal touch action checks the real main rod and the loaded, safe and unedited authored counterpart, then commits the exact original first-pair command through the canonical owner. Crossing is gated on this receipt for new rods. The installed offline game reopened the exact pair and used it to reach the original Verdant landing, with the original main terrain save preserved. Existing paired saves retain their original receipts.",
-  "blocker": "Pairing and the native Aetherwilds loop are still scoped to the development candidate. No production release or physical iPhone Home Screen approval has occurred.",
-  "remaining": "Integrate the original Verdant natural cave route and dungeon progression, followed by the remaining Alpha content and release qualifications.",
-  "next": "Use the measured original seed-19 Verdant entrance route to connect exploration to native cave traversal. The original surface route passed 304 native positions both ways from the composed arrival to [-2024,27,-2272]. Its original natural ramp passed another 201 positions both ways to [-1824,-56,-2272]. Use an existing bounded player/navigation entry point and qualify actual installed browser movement across the ramp's vertical mesh seam before dungeon mounting.",
+  "done": "On the v110 development shell the stock compass stays live in Aetherwilds and the genuine Verdant cave mouth shows its discovery hint. Native streaming retains both the collision body and its support owner across the surface and first depth sections. Actual Chromium movement reached the mouth, descended the original north Verdant ramp, saved through the stock menu, restored the same underground pose offline and walked back up. The main-world save and prior gameplay receipts stayed exact. The source survey also admitted the original Wind Reliquary entry and trial in reachable seed-19 rock under the unchanged roof, floor and terrain protections.",
+  "blocker": "Production deployment and physical iPhone Home Screen qualification remain open.",
+  "remaining": "Mount the original two-room Verdant layout in the development world. Integrate the original trial gate, wind-bell action and canonical progress through the existing owner before advancing other room variants and the remaining Alpha gates.",
+  "next": "Use pinned Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb and its diagnoseUnderground25 and undergroundPuzzle27 contracts to mount the authenticated entry-trial plan at [-1821,-50,-2249] rotation 3. The exact source witness preserves a 27-position natural approach from the ramp floor, reaches the closed three-cell gate after 51 positions, and completes 67 positions both ways with the original gate opened by the source oracle. Prepare the closed Wind Reliquary first, stream its actual lower terrain from both sides of the chunk seam, and qualify installed input before wiring gate and bell receipts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-first-pair passed unpaired installation, exact original first-pair receipt, cold offline replay then actual crossing, preserved terrain bytes and all 579 public cached SHA-256 digests.",
-    "Sixteen existing update and atomic-cache checks passed. The exact pinned Aetherwilds session-03 suite passed 198839 original checks. Stage manifest, syntax and diff whitespace passed.",
-    "A native scout replayed the 304-position actual terrain approach in 4541 outbound and 4415 return frames, and the exact original 201-position ramp in 4396 outbound and 2825 return frames."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-cave",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs, 16 passed",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check, 581 indexed assets and 579 independently hashed public assets in Chromium",
+    "The Foundry v1.0.0 dabb244a580ad1bd19aa724534d73756734b8663, debug --scope src/world-ascension --strict --deep, 56 files and zero findings",
+    "Native pinned entry-trial planner and released movement, 27 natural approach positions, 51 closed and 67 open positions verified both ways, exact 3-cell gate rejection"
   ],
   "files": [
-    "src/aetherwilds/first-pair.mjs",
-    "src/world-ascension/aetherwilds-first-pair-owner.mjs",
-    "src/world-ascension/aetherwilds-crossing-owner.mjs",
-    "src/world-ascension/aetherwilds-relic-claim.mjs",
     "src/main.mjs",
+    "src/world-ascension/aetherwilds-arrival.mjs",
+    "src/world-ascension/aetherwilds-crossing-view.mjs",
+    "src/world-ascension/aetherwilds-stream.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-original-first-pair-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-verdant-surface-route.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-verdant-cave-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-wind-reliquary-native.json"
   ],
   "recovery": [
-    "Development release 20261204-aw-original-first-pair-rc1 stage v109. Manifest SHA-256 23e9cc4be4c7e36a61c9c417ad79287d4b6a2e68d996b9d107916fb178e69c61. Exact original source 8540637a96455919916bc54a32531982a2790ffb.",
-    "Native first-pair lineage derives the pre-install record from the complete v103 authenticated receipt prefix, then stages current physical endpoints. Earlier installed records retain their active crossing compatibility.",
-    "Original Verdant ramp composition entrance(-8,-9) identifies x=-2016, z=-2272, start=-2024, end=-1824, start floor=26, bottom floor=-57. The committed scout route is the exact surface connector to that entrance."
+    "Release 20261204-aw-verdant-cave-rc1, stage 20261204-v110, manifest SHA-256 487fd2d194bab1aa5059aa9b78aa1d716e44013880600c62eead109604b97bd0.",
+    "Use the committed native Wind Reliquary witness to skip the cave placement survey. The original three-room and four-room full spines have separate sites. The 72 tested compact-four placements within this first ramp neighborhood were rejected by roof or ramp protection.",
+    "The Foundry scan ran read-only from a separate pinned checkout. Mythwrought keeps its own installed service-worker and gameplay checks."
   ]
 }
