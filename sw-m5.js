@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-aw-verdant-cave-rc1';
-const ASSET_RELEASE='20261204-aw-verdant-cave-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-aw-wind-reliquary-rc1';
+const ASSET_RELEASE='20261204-aw-wind-reliquary-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -50,6 +50,27 @@ const SOURCE_ASSETS=[
   "./src/aetherwilds/first-pair.mjs",
   "./src/aetherwilds/harvest-sixteen.mjs",
   "./src/aetherwilds/native-creatures.mjs",
+  "./src/aetherwilds/architecture-eight.mjs",
+  "./src/aetherwilds/architecture-eighteen.mjs",
+  "./src/aetherwilds/architecture-nine.mjs",
+  "./src/aetherwilds/architecture-nineteen.mjs",
+  "./src/aetherwilds/architecture-seventeen.mjs",
+  "./src/aetherwilds/architecture-ten.mjs",
+  "./src/aetherwilds/catalog-sixteen.mjs",
+  "./src/aetherwilds/civilization-ten.mjs",
+  "./src/aetherwilds/dungeon-fifteen.mjs",
+  "./src/aetherwilds/dungeon-fourteen.mjs",
+  "./src/aetherwilds/dungeon-function-twenty.mjs",
+  "./src/aetherwilds/dungeon-morphology-eleven.mjs",
+  "./src/aetherwilds/dungeon-thirteen.mjs",
+  "./src/aetherwilds/dungeons-twelve.mjs",
+  "./src/aetherwilds/experimental-boundary-sixteen.mjs",
+  "./src/aetherwilds/functionality-nineteen.mjs",
+  "./src/aetherwilds/puzzle-devices-twentythree.mjs",
+  "./src/aetherwilds/puzzles-twentytwo.mjs",
+  "./src/aetherwilds/regional-underground-twentyseven.mjs",
+  "./src/aetherwilds/underground-admission-twentyfive.mjs",
+  "./src/world-ascension/aetherwilds-wind-reliquary.mjs",
   "./src/aetherwilds/architecture-eleven.mjs",
   "./src/aetherwilds/architecture-fifteen.mjs",
   "./src/aetherwilds/architecture-fourteen.mjs",

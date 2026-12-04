@@ -1506,7 +1506,7 @@ function start(nonblockStage=null,developmentHost=null){
       if(nativeDimension){
         const plant=readPlant();
         const label=plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
-          arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'';
+          arrivalTerrain.nearbyLandmark(player)??(arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'');
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
         updateControls();
         return;

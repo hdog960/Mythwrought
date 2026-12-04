@@ -72,12 +72,14 @@ const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
 const aetherwildsCave = process.argv.includes('--aetherwilds-cave');
+const aetherwildsReliquary = process.argv.includes('--aetherwilds-reliquary');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsCrossing = aetherwildsCave || aetherwildsFirstPair || aetherwildsGlider || aetherwildsPosition || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
+const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsGlider || aetherwildsPosition;
+const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -279,7 +281,7 @@ if (aetherwildsFirstPair) {
   crossingFixture.canonical = { ...canonical, revision: 12, state: JSON.stringify(state),
     receipts: canonical.receipts.slice(0, 12) };
 }
-if (aetherwildsCave || aetherwildsGlider || aetherwildsPosition) {
+if (aetherwildsField) {
   const harvestFixture = JSON.parse(await readPortable('aetherwilds-rosebell-harvest-browser.json'));
   crossingFixture.canonical = harvestFixture.canonical;
 }
@@ -488,7 +490,7 @@ try {
 
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1'), { waitUntil: 'domcontentloaded' });
-  if (aetherwildsCave || aetherwildsGlider || aetherwildsPosition) {
+  if (aetherwildsField) {
     await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
   } else await settle(basinSeed, activeGenerator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
@@ -526,38 +528,73 @@ try {
     });
   }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
 
-  if (aetherwildsCave) {
-    const inspect = () => page.evaluate(() => {
+  const inspectAetherwilds = () => page.evaluate(() => {
       const scene = document.querySelector('#scene'), gl = scene.getContext('webgl2');
       return { pose: window.__mythwroughtTest.m5ObservedPose(),
         owners: JSON.parse(scene.dataset.aetherwildsOwners), vertices: Number(scene.dataset.aetherwildsRenderedVertices),
         fog: [...gl.getParameter(gl.COLOR_CLEAR_VALUE)], error: gl.getError(),
         compass: document.querySelector('#compass').textContent };
-    });
-    const sceneReady = () => page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1' &&
-      Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) > 0);
-    const walk = async (yaw, axis, direction, goal) => {
-      await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, -.12), yaw);
-      await page.locator('#scene').focus();
-      await page.keyboard.down('w');
-      try {
-        await page.waitForFunction(({ axis, direction, goal }) => {
-          const pose = window.__mythwroughtTest.m5ObservedPose();
-          return pose.onGround && direction * (pose[axis] - goal) >= 0;
-        }, { axis, direction, goal }, { timeout: 60000 });
-      } finally { await page.keyboard.up('w'); }
-      return inspect();
-    };
+  });
+  const aetherwildsSceneReady = () => page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1' &&
+    Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) > 0);
+  const walkAetherwilds = async (yaw, axis, direction, goal) => {
+    await page.evaluate(angle => window.__mythwroughtTest.setOrientation(angle, -.12), yaw);
+    await page.locator('#scene').focus();
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(({ axis, direction, goal }) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && direction * (pose[axis] - goal) >= 0;
+      }, { axis, direction, goal }, { timeout: 60000 });
+    } finally { await page.keyboard.up('w'); }
+    return inspectAetherwilds();
+  };
+
+  if (aetherwildsReliquary) {
+    startPhase('walk from the authenticated natural cave onto the original Wind Reliquary floor');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    const original = JSON.parse(await readPortable('aetherwilds-wind-reliquary-native.json'));
+    const { x, y, z } = original.plan.route[0];
+    const fixtureStart = await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [x, y, z]);
+    const entered = await walkAetherwilds(Math.PI / 2, 'x', 1, x + 3);
+    assert.equal(await page.locator('#targetInfo').textContent(), 'Wind Reliquary');
+    assert.ok(entered.vertices > 0 && entered.error === 0);
+
+    startPhase('the original closed gate blocks real movement before the trial room');
+    const gateX = original.gate[0].x;
+    await walkAetherwilds(Math.PI / 2, 'x', 1, gateX - .4);
+    await page.keyboard.down('w');
+    try {
+      // Give physical movement several additional frames after reaching the gate.
+      await page.evaluate(async () => {
+        for (let frame = 0; frame < 16; frame++) await new Promise(resolve => requestAnimationFrame(resolve));
+      });
+    } finally { await page.keyboard.up('w'); }
+    const blocked = await inspectAetherwilds();
+    assert.ok(blocked.pose.x >= gateX - .41 && blocked.pose.x <= gateX - .27 && blocked.pose.onGround);
+    assert.ok(blocked.owners.keys.includes('-113,-141,-3') && blocked.owners.owners <= 12 && blocked.error === 0);
+    assert.ok(blocked.owners.peakStagedBytes <= 2097152);
+
+    startPhase('return through the same naturally connected entrance');
+    const returned = await walkAetherwilds(-Math.PI / 2, 'x', -1, x + .65);
+    assert.ok(returned.pose.onGround && Math.abs(returned.pose.feet - y) < .02 && returned.error === 0);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      fixtureStart, entered, gate: original.gate, blocked, returned, savedGameplayPreserved: true }, null, 2));
+  } else if (aetherwildsCave) {
 
     startPhase('find the original Verdant cave mouth from the final surface approach');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-    await sceneReady();
+    await aetherwildsSceneReady();
     const route = JSON.parse(await readPortable('aetherwilds-verdant-surface-route.json'));
     const { feet, z } = route.at(-1);
     const approach = route.at(-5);
     const mouthStart = await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point),
       [approach.x, approach.feet, approach.z]);
-    const mouth = await walk(Math.PI, 'z', -1, z + 1.5);
+    const mouth = await walkAetherwilds(Math.PI, 'z', -1, z + 1.5);
     assert.equal(Math.round(mouth.pose.feet), feet);
     assert.equal(mouth.compass, 'N · 000°');
     assert.equal(mouth.error, 0);
@@ -565,7 +602,7 @@ try {
 
     startPhase('walk the original cave ramp across the surface and depth mesh seam');
     const rampStart = await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [-1962, 1, z]);
-    const down = await walk(Math.PI / 2, 'x', 1, -1940.5);
+    const down = await walkAetherwilds(Math.PI / 2, 'x', 1, -1940.5);
     assert.ok(down.pose.feet < -6 && !down.pose.creative && down.vertices > 0);
     assert.ok(down.owners.keys.some(key => key.endsWith(',-1')));
     assert.ok(down.owners.owners <= 12 && down.owners.peakStagedBytes <= 2097152);
@@ -579,12 +616,12 @@ try {
 
     startPhase('restore the original underground position offline and walk back up the seam');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-    await sceneReady();
+    await aetherwildsSceneReady();
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Restored your Aetherwilds position');
-    const restored = await inspect();
+    const restored = await inspectAetherwilds();
     assert.ok(Math.hypot(restored.pose.x - savedPose.x, restored.pose.z - savedPose.z) < .01 &&
       Math.abs(restored.pose.feet - savedPose.feet) < .01);
-    const up = await walk(-Math.PI / 2, 'x', -1, -1961.5);
+    const up = await walkAetherwilds(-Math.PI / 2, 'x', -1, -1961.5);
     assert.ok(up.pose.feet >= .99 && up.vertices > 0 && up.error === 0);
     assert.equal(up.compass, 'W · 270°');
     assert.deepEqual(await readHarvest(), savedState);

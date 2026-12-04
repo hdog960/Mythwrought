@@ -7,6 +7,7 @@ import { ELDER_MORE, FUNGAL_FLORA } from '../aetherwilds/content-seven.mjs';
 import { DREAD_FLORA, FUNGAL_MORE } from '../aetherwilds/content-eight.mjs';
 import { FLORA9 } from '../aetherwilds/content-nine.mjs';
 import { FLORA10 } from '../aetherwilds/content-ten.mjs';
+import { createAetherwildsWindReliquary } from './aetherwilds-wind-reliquary.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -30,8 +31,9 @@ export function createAetherwildsArrival(seed) {
     throw Error('Original Aetherwilds material scope is incomplete');
   const provider = createAetherwildsProvider({ worldSeed: seed, isolatedCandidate: true });
   const composed = createComposedWorld(provider, { expandedMorphology: true });
+  const reliquary = seed === 19 ? createAetherwildsWindReliquary(composed) : null;
   const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
-  const reader = createNumericReader(composed, mapping, { approved: true });
+  const reader = createNumericReader(reliquary ?? composed, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
   const rendered = new Map();
   const harvested = new Set();
@@ -139,6 +141,7 @@ export function createAetherwildsArrival(seed) {
 
   return Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    nearbyLandmark: pose => reliquary?.entranceName(pose) ?? null,
     biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
     metadata: reader.metadata });
 }
