@@ -17,6 +17,8 @@ import { paveVillageRoad, prepareVillageRoad } from '../../src/civilization/vill
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
+import { openOasisShoreAccess } from '../../src/civilization/oasis-shore-access.mjs';
+import { settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -29,7 +31,7 @@ import { pack5SidecarKey } from '../../src/pack5-integration/sidecar-storage.mjs
 import { SAVE_JOURNAL_SUFFIX } from '../../src/persistence.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../../src/seeds.mjs';
-import { BLOCK, chunkCoord, collides, meshChunk } from '../../src/voxel.mjs';
+import { BLOCK, chunkCoord, collides, meshChunk, raycast } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
 import { readNaturalOasisWater, surveyVillageOases } from './village-oasis-survey.mjs';
@@ -179,26 +181,74 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
   return { ...snapshot, ...walking, snapshotSha256 };
 }
 
-export async function replayVillageOasis({ world, overlay, plan, approach, doorCrossing, route, oasis }) {
+export async function replayVillageOasis({ world, overlay, plan, approach, doorCrossing, route, oasis, fishingSource }) {
   assert.deepEqual(route[0], approach.at(-1));
   const prepared = await stageVillagePlots(world, [{ overlay, plan, approach }]);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const snapshot = replaySnapshot(loaded, reloaded, prepared.staged);
-  const waterWalk = replayOasisWalk(loaded, route, oasis);
+  const waterWalk = replayOasisWalk(loaded, route, oasis, fishingSource);
   const house = walkHouse(loaded, prepared.positioned[0], doorCrossing);
   assert.deepEqual(replaySnapshot(loaded, reloaded, prepared.staged), snapshot);
   return { snapshot, house, ...waterWalk };
 }
 
-function replayOasisWalk(world, route, oasis) {
+function replayOasisWalk(world, route, oasis, fishingSource = false) {
   const waterCells = oasis.water.map(({ at }) => at);
   assert.deepEqual(readNaturalOasisWater(world, waterCells), oasis.water);
   const positions = route.map(([x, feet, z]) => ({ x, feet, z }));
-  const forward = traverseRetainedDescent(world, positions), reverse = traverseRetainedDescent(world, positions.toReversed());
+  let groundPose;
+  const controller = fishingSource ? { collides, stepPlayer(world, player, input, dt) {
+    stepPlayer(world, player, input, dt);
+    groundPose = { ...player };
+  } } : undefined;
+  const forward = traverseRetainedDescent(world, positions, controller);
+  const reverse = traverseRetainedDescent(world, positions.toReversed());
   assert.ok(forward.ok && reverse.ok);
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
-  return { forward, reverse, waterSha256: sha256(oasis.water) };
+  const source = fishingSource ? inspectOasisShore(world, route.at(-1), groundPose, waterCells) : null;
+  return { forward, reverse, waterSha256: sha256(oasis.water), ...(source ? { fishingSource: source } : {}) };
+}
+
+function inspectOasisShore(world, shore, arrival, waterCells) {
+  const eye = [arrival.x, arrival.feet + 1.55, arrival.z];
+  const seen = waterCells.find(cell => {
+    const direction = cell.map((position, index) => position + .5 - eye[index]);
+    return raycast(world, eye, direction, 6)?.hit.every((value, index) => value === cell[index]);
+  });
+  assert.ok(seen, 'Original controller must reach a shore with a clear water ray');
+  const [dx, dy, dz] = seen.map((point, index) => point + .5 - eye[index]);
+  const aimed = { ...arrival, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) };
+  const profile = world.base.generationProfile.generator, worldId = 'civ:oasis:' + world.seed;
+  const generation = 'native-village-oasis', sourceRevision = 0;
+  let active = world, pose = aimed, resident = true;
+  const observe = openOasisShoreAccess({ getWorld: () => active, readPlayer: () => pose, shore,
+    readAuthority: cell => ({ world: worldId, profile, generation, revision: sourceRevision, cell, worldRef: world,
+      resident, allowed: true, protected: settlementCellProtected(world, ...cell) }) });
+  const request = { world: worldId, profile, cell: seen, expectedRevision: sourceRevision };
+  const accepted = observe(request);
+  assert.equal(accepted.eligible, true, JSON.stringify({ accepted, shore, eye, seen }));
+  assert.equal(accepted.units, 8);
+  assert.deepEqual(observe({ ...request, source: accepted.source }), accepted);
+  assert.equal(observe({ ...request, expectedRevision: 1 }).reason, 'stale-source');
+  resident = false;
+  assert.equal(observe(request).reason, 'unloaded');
+  resident = true;
+  pose = { ...aimed, onGround: false };
+  assert.equal(observe(request).eligible, false);
+  pose = { ...aimed, yaw: aimed.yaw + Math.PI };
+  assert.equal(observe(request).eligible, false);
+  pose = aimed;
+  active = null;
+  assert.equal(observe(request).eligible, false);
+  active = world;
+  const edit = [shore[0], shore[1] + 4, shore[2]], prior = world.get(...edit);
+  assert.equal(prior, BLOCK.AIR);
+  assert.equal(world.set(...edit, BLOCK.STONE), true);
+  assert.equal(world.set(...edit, prior), true);
+  assert.equal(observe(request).eligible, false);
+  return { shore, nativeArrival: [arrival.x, arrival.feet, arrival.z], source: accepted,
+    unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
 export function surveySavedVillageOases(extensionFixture, point) {

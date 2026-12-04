@@ -15,8 +15,8 @@ import { findVillageOasisWalk, surveyVillageOases } from './village-oasis-survey
 import { replayVillageOasis, replayVillageRoad, surveySavedVillageOases } from './village-plot-replay.mjs';
 
 const [builder, extensionPath, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && extensionPath && (mode === undefined || mode === '--cohort') && !extra.length,
-  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort');
+assert.ok(builder && extensionPath && [undefined, '--cohort', '--fishing-source'].includes(mode) && !extra.length,
+  'Pass the detached Builder checkout, exact six-building fixture and optional --cohort or --fishing-source');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const extensionSha256 = 'c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673';
 const canonicalId = 'r1:house:desert:small:015', sourceVersion = '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78';
@@ -106,7 +106,8 @@ if (mode === '--cohort') {
   result = { secondPlot: { canonicalId: secondId, sourceVersion: secondVersion, origin: otherPlan.origin,
     approach: otherApproach, foundationCells: otherPlan.foundationCells }, road, replay };
 } else {
-  result = { replay: await replayVillageOasis({ world, ...firstPlot, doorCrossing: hearthsDoorCrossing, route: walk.route, oasis }) };
+  result = { replay: await replayVillageOasis({ world, ...firstPlot, doorCrossing: hearthsDoorCrossing, route: walk.route, oasis,
+    fishingSource: mode === '--fishing-source' }) };
 }
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, originalWorld);
 console.log(JSON.stringify({ sourceHead, generator, canonicalId, sourceVersion,
