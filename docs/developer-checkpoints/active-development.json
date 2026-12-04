@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "sequence": 110,
-  "active": null,
-  "nextOperator": "business",
+  "sequence": 111,
+  "active": {
+    "operator": "business",
+    "session": "alpha-20261204-business-alpha-04"
+  },
+  "nextOperator": null,
   "lastAction": {
-    "type": "release",
-    "previousSession": "alpha-20261204-personal-titanveil-01",
-    "previousHead": "5b0269cabde1482dd1e5740fc6cecbc6fc05aa77"
+    "type": "claim",
+    "previousHead": "80a7d92293697d46df3f3d3cb0983b01b749504e"
   }
 }
