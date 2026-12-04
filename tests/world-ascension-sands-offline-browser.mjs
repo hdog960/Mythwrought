@@ -80,11 +80,12 @@ const aetherwildsGaleSanctum = process.argv.includes('--aetherwilds-gale-sanctum
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
+const aetherwildsBarkLantern = process.argv.includes('--aetherwilds-bark-lantern');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsPosition;
+  aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -928,7 +929,7 @@ try {
       unpairedRevision: placed.revision, pairRevision: paired.revision, originalFirstPair: command,
       crossing: entered.receipts.at(-1), canonical: entered, originalSavePreserved: true,
       exactColdReplay: true }, null, 2));
-  } else if (aetherwildsGlider) {
+  } else if (aetherwildsGlider || aetherwildsBarkLantern) {
     startPhase('the authored Meadow Glider moves and renders in the offline native world');
     const cold = await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(cold.fromServiceWorker());
@@ -961,11 +962,38 @@ try {
     await page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(point[0], point[1] + .45, point[2]),
       flown.meadowGlider.position);
     assert.equal(await page.locator('#scene').evaluate(canvas => canvas.getContext('webgl2').getError()), 0);
+    let elderwood;
+    if (aetherwildsBarkLantern) {
+      startPhase('the authentic Bark Lantern moves toward natural Elderwood cover in the same native actor runtime');
+      assert.equal(flown.barkLantern, null);
+      const home = [-2221.5, 42, -1837.5];
+      const fixtureStart = await page.evaluate(home => {
+        const game = window.__mythwroughtTest, pose = game.teleportCave(-2219, 42, -1837);
+        game.aimAtStagedPoint(home[0], home[1] + 1.1, home[2]);
+        return pose;
+      }, home);
+      const observed = await page.waitForFunction(home => {
+        const raw = document.querySelector('#scene').dataset.aetherwildsWildlife;
+        const frame = raw && JSON.parse(raw), actor = frame?.barkLantern;
+        return frame?.error || frame?.actors === 1 && actor?.intent === 'seek-shelter' &&
+          actor.clearance === 'clear' && actor.position[2] >= home[2] + .35 ? frame : null;
+      }, home, { timeout: 30000 });
+      const frame = await observed.jsonValue();
+      await observed.dispose();
+      assert.equal(frame.error, null);
+      assert.equal(frame.barkLantern.species, 'aw:bark-lantern');
+      assert.deepEqual(frame.barkLantern.originalHome, home);
+      assert.equal(frame.barkLantern.motion, 'walk');
+      assert.equal(frame.barkLantern.modelVertices, 144);
+      assert.equal(frame.meadowGlider.id, flown.meadowGlider.id);
+      assert.equal(await page.locator('#scene').evaluate(canvas => canvas.getContext('webgl2').getError()), 0);
+      elderwood = { fixtureStart, frame };
+    }
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
-      first, flown, originalGameplayStatePreserved: true }, null, 2));
+      first, flown, elderwood, originalGameplayStatePreserved: true }, null, 2));
   } else if (aetherwildsPosition) {
     startPhase('save the actual Aetherwilds position past a streamed boundary');
     const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());

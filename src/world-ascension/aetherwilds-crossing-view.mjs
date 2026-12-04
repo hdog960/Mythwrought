@@ -2,7 +2,7 @@ import { forwardVector } from '../camera.mjs';
 import { stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { aetherwildsRodVertices } from './aetherwilds-rod.mjs';
 import { createAetherwildsStream } from './aetherwilds-stream.mjs';
-import { createAetherwildsMeadowGlider } from './aetherwilds-meadow-glider.mjs';
+import { createAetherwildsWildlife } from './aetherwilds-native-wildlife.mjs';
 import { admitUpperGpuBatch } from '../world-height-budget.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
@@ -30,7 +30,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
   }, mainResidents, initialOwners, budget, new Set([key]));
   const { owners, contains } = stream;
   const actorView = { resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key) };
-  let glider, gliderError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
+  let fauna, faunaError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
   const skyFog = [.57, .69, .73], caveFog = [.053, .068, .088];
   const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
   function ready() {
@@ -77,14 +77,14 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
       gl.drawArrays(gl.TRIANGLES, 0, count);
       total += count;
     }
-    if (!glider && !gliderError) {
-      try { glider = createAetherwildsMeadowGlider(gl, terrain, actorView); }
-      catch (error) { gliderError = error.message; }
+    if (!fauna && !faunaError) {
+      try { fauna = createAetherwildsWildlife(gl, terrain, actorView); }
+      catch (error) { faunaError = error.message; }
     }
-    if (glider) {
+    if (fauna) {
       animationTime += dt;
-      glider.advance(player, dt);
-      animalFrame = glider.draw({ eye: [player.x, player.feet + 1.55, player.z],
+      fauna.advance(player, dt);
+      animalFrame = fauna.draw({ eye: [player.x, player.feet + 1.55, player.z],
         forward: forwardVector(yaw, pitch), right: [-Math.cos(yaw), 0, Math.sin(yaw)],
         up: [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)],
         light: [1, 1, 1], fog, aspect: width / height, time: animationTime,
@@ -96,9 +96,9 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     approach: stream.approach, preparePosition: stream.preparePosition, stats: stream.stats,
     requestRefresh: stream.requestRefresh,
     resident: actorView.resident,
-    wildlife: () => ({ meadowGlider: glider?.snapshot() ?? null, error: gliderError ?? null, ...animalFrame }),
+    wildlife: () => ({ meadowGlider: null, barkLantern: null, ...fauna?.snapshot(), error: faunaError ?? null, ...animalFrame }),
     close() {
-      glider?.close();
+      fauna?.close();
       if (!gl.isContextLost()) for (const { buffer } of owners.values()) if (buffer && gl.isBuffer(buffer)) gl.deleteBuffer(buffer);
     },
   });
