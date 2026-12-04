@@ -1,9 +1,10 @@
 import { privateHandcraftRecipes, privateInventoryItems } from '../age-of-integration/private-inventory-ports.mjs';
+import { hasPrivateFishingKit } from './private-oasis-fishing.mjs';
 
 const itemNames = new Map(privateInventoryItems.map(({ id, name }) => [id, name]));
 const itemLabel = ({ itemId, quantity }) => `${quantity} × ${itemNames.get(itemId) ?? itemId}`;
 
-export function mountPrivateInventory(root, inventory, craft) {
+export function mountPrivateInventory(root, inventory, craft, fishing) {
   const { ownerDocument: doc } = root;
   const section = doc.createElement('section');
   const title = doc.createElement('h2');
@@ -23,6 +24,16 @@ export function mountPrivateInventory(root, inventory, craft) {
   feedback.setAttribute('role', 'status');
   section.append(title, empty, items, actions, feedback);
   root.querySelector(':scope > summary').after(section);
+  const equip = doc.createElement('button');
+  if (fishing) {
+    equip.type = 'button';
+    items.after(equip);
+    equip.addEventListener('click', () => {
+      if (!hasPrivateFishingKit(current) || crafting) return;
+      fishing.toggle();
+      refreshActions();
+    });
+  }
 
   const canAfford = recipe => recipe.ingredients.every(({ itemId, quantity }) =>
     (current?.stock[itemId] ?? 0) >= quantity);
@@ -54,6 +65,11 @@ export function mountPrivateInventory(root, inventory, craft) {
 
   function refreshActions() {
     for (const { recipe, button } of controls) button.disabled = crafting || !canAfford(recipe);
+    if (fishing) {
+      equip.hidden = !hasPrivateFishingKit(current);
+      equip.disabled = equip.hidden || crafting;
+      equip.textContent = fishing.equipped() ? 'Unequip Fishing Kit' : 'Equip Fishing Kit';
+    }
   }
   function update(inventory) {
     current = inventory;

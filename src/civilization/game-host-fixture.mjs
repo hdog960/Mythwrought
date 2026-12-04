@@ -12,6 +12,7 @@ import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacement } from './redwash-counter.mjs';
 import { mountPrivateInventory } from './private-inventory-view.mjs';
+import { openPrivateOasisFishing } from './private-oasis-fishing.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 
@@ -107,7 +108,9 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
           starterBirths: canonical.starterBirths, canAttack, observeCraft, attackPending: canonical.attackPending });
       } : null;
-      return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory, connectStarter, connectRedwash });
+      const connectFishing = connectStarter ? ports => openPrivateOasisFishing({ ...ports, scope, verifyLease: saves.isCurrent }) : null;
+      return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory,
+        connectStarter, connectRedwash, connectFishing });
     });
   }
 
@@ -127,7 +130,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     }
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
-      connectRedwash: canonical.connectRedwash, inventory: canonical.inventory,
+      connectRedwash: canonical.connectRedwash, connectFishing: canonical.connectFishing, inventory: canonical.inventory,
       mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });
 }

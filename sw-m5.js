@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-uni-fishing-kit-rc1';
-const ASSET_RELEASE='20261204-uni-fishing-kit-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-uni-oasis-action-rc1';
+const ASSET_RELEASE='20261204-uni-oasis-action-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -66,6 +66,12 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/private-starter-combat.mjs",
   "./src/civilization/game-host-fixture.mjs",
   "./src/civilization/private-inventory-view.mjs",
+  "./src/civilization/private-oasis-fishing.mjs",
+  "./src/civilization/oasis-shore-access.mjs",
+  "./src/liquids/water/content/fishing-observation.mjs",
+  "./src/liquids/water/content/original-oasis-fishing.mjs",
+  "./src/age-of-harvest/activity.mjs",
+  "./src/age-of-harvest/fishing-owner-observer.mjs",
   "./src/civilization/redwash-counter.mjs",
   "./src/civilization/trade-materializer.mjs",
   "./src/civilization/placement-owner.mjs",

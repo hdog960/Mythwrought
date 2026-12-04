@@ -10,6 +10,7 @@ import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-sto
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
 import { villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
@@ -24,7 +25,8 @@ const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
 const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
 const fiberLure = process.argv.includes('--starter-fiber-lure');
-const fishingKit = process.argv.includes('--starter-fishing-kit');
+const fishingAction = process.argv.includes('--oasis-fishing-action');
+const fishingKit = fishingAction || process.argv.includes('--starter-fishing-kit');
 const reedRod = fishingKit || process.argv.includes('--starter-reed-rod');
 const rodBirths = [
   { observer: [79.5, -29, 103.5], region: { cx: 5, cz: 6, section: -2, feet: -29 }, ticks: 16,
@@ -895,9 +897,71 @@ try {
         await active.locator('#advancedMenu > summary').tap();
         for (const label of visible) assert.ok(await active.getByRole('region', { name: 'Inventory' })
           .getByText(label, { exact: true }).isVisible());
+        let fishing;
+        if (fishingAction) {
+          const shore = [2596, 8, 506], cell = [2598, 6, 509];
+          const savedBeforeFishing = await setup.evaluate(() => window.fixture.sourceDigest());
+          await active.getByRole('button', { name: 'Equip Fishing Kit' }).tap();
+          await active.locator('#closeHelp').tap();
+          await active.evaluate(({ shore, cell }) => {
+            const game = window.__mythwroughtTest;
+            game.teleportCave(...shore, { offsetZ: .59791635526386 });
+            game.aimAt(...cell);
+          }, { shore, cell });
+          await active.waitForFunction(() => {
+            const game = window.__mythwroughtTest;
+            return game.m5ObservedPose().onGround && game.block(2598, 6, 509) === 76;
+          });
+          const cast = active.getByRole('button', { name: 'Cast', exact: true });
+          await active.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAt(x - 4, feet, z), shore);
+          await cast.click();
+          await active.getByText('Fishing needs an equipped kit and a clear view of nearby natural water', { exact: true }).waitFor();
+          await active.evaluate(cell => window.__mythwroughtTest.aimAt(...cell), cell);
+          // The resident source enters through the native streamed owner, not
+          // through the collision getter that can see unstreamed terrain.
+          const owner = runtimeMeshKey(Math.floor(cell[0] / 16), Math.floor(cell[2] / 16), runtimeSectionForY(cell[1]));
+          await active.waitForFunction(owner => window.__mythwroughtTest.m5ObservedPose().onGround &&
+            window.__mythwroughtTest.snapshot().chunks.includes(owner), owner);
+          const reel = await cast.evaluate(button => new Promise(resolve => {
+            const status = document.querySelector('#status');
+            const observer = new MutationObserver(() => {
+              if (button.getAttribute('aria-label') === 'Reel in') {
+                observer.disconnect();
+                clearTimeout(timeout);
+                button.click();
+                resolve(status.textContent);
+              }
+            });
+            const timeout = setTimeout(() => {
+              observer.disconnect();
+              resolve(status.textContent);
+            }, 8000);
+            observer.observe(button, { attributes: true, attributeFilter: ['aria-label'] });
+            button.click();
+          }));
+          assert.equal(reel, 'Successful reel · catch settlement pending');
+          const review = await active.evaluate(() => window.__mythwroughtTest.civFishingReview());
+          assert.deepEqual(review, { version: 'harvest-activity-v1', world: 'world:180', profile: identity.generator, actor: 'civ-builder',
+            attempt: review.attempt, source: 'oasis:civ-host-fixture:180:2598:6:509', kind: 'fishing', cell,
+            expectedRevision: review.expectedRevision, outcome: 'catch-request' });
+          assert.match(review.attempt, /^private-fishing:[0-9a-f-]{36}$/);
+          assert.ok(Number.isSafeInteger(review.expectedRevision));
+          assert.deepEqual(await combatState(), hit);
+          assert.deepEqual(await setup.evaluate(() => window.fixture.sourceDigest()), savedBeforeFishing);
+          await active.close();
+          active = await openApp();
+          await expectHost(active, 'active');
+          await waitCombat(active);
+          await active.getByRole('button', { name: 'Mine targeted block' }).waitFor();
+          assert.equal(await active.evaluate(() => window.__mythwroughtTest.civFishingReview()), null);
+          assert.deepEqual(await combatState(), hit);
+          fishing = { shore, review, turnRefused: true, inventoryUnchanged: true, physicalSaveUnchanged: true,
+            coldReopenHasNoActiveCast: true };
+        }
         handcraft = { births: adoption.starterBirths, before: funded.inventory.stock, after: hit.inventory.stock,
           receipt: hit.rodReceipt, lootReceipts: [...lootReceipts.values()], visibleInventory: visible,
-          ...(fishingKit ? { lureReceipt: hit.lureReceipt, unrelatedWraithHealth: wraith.health } : {}) };
+          ...(fishingKit ? { lureReceipt: hit.lureReceipt, unrelatedWraithHealth: wraith.health } : {}),
+          ...(fishing ? { fishing } : {}) };
       } else if (recovery) {
         const pending = await interrupt(active, 'mob:starter-nonlethal-hit');
         assert.deepEqual(pending, { ...aggregate, revision: 3, attackPending: pending.attackPending,

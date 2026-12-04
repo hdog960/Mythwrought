@@ -1013,7 +1013,46 @@ function start(nonblockStage=null,developmentHost=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
-  const updatePrivateInventory=developmentHost?.mountInventory?.(document.getElementById('advancedMenu'),developmentHost.inventory,craftPrivateItem);
+  let privateInventory=developmentHost?.inventory, fishingEquipped=false, fishingReview=null;
+  const privateFishing=developmentHost?.connectFishing?.({
+    getWorld:()=>world, readPlayer:()=>starterInputActive()?player:null, readInventory:()=>privateInventory,
+    isEquipped:()=>fishingEquipped,
+    isResident:([x,y,z])=>{
+      const section=runtimeSectionForY(y);
+      return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+    }
+  });
+  const renderPrivateInventory=developmentHost?.mountInventory?.(document.getElementById('advancedMenu'),
+    privateInventory,craftPrivateItem,privateFishing?{equipped:()=>fishingEquipped,toggle:()=>{
+      fishingEquipped=!fishingEquipped;
+      clearPrivateCast();
+      showFishingControl();
+    }}:null);
+  function updatePrivateInventory(inventory){
+    privateInventory=inventory;
+    renderPrivateInventory?.(inventory);
+  }
+  function showFishingControl(stage){
+    const button=document.getElementById('dig');
+    const label=fishingEquipped?(stage==='bite'?'Reel in':stage==='cast'?'Reel early':'Cast'): 'Mine targeted block';
+    button.textContent=fishingEquipped?(stage==='cast'||stage==='bite'?'REEL':'CAST'):'MINE';
+    button.setAttribute('aria-label',label);
+  }
+  function clearPrivateCast(){
+    if(privateFishing?.cancel())showFishingControl();
+  }
+  function presentPrivateFishing(result){
+    if(!result)return;
+    showFishingControl(result.stage);
+    if(result.stage==='cast')message('Cast · wait for a bite');
+    else if(result.stage==='bite')message('Bite! Reel in');
+    else if(result.stage==='submitted'){
+      fishingReview=result.request;
+      message('Successful reel · catch settlement pending');
+    }else if(result.reason==='early-reel')message('Reeled too early');
+    else if(result.reason==='missed-bite')message('Missed the bite');
+    else message('Fishing needs an equipped kit and a clear view of nearby natural water');
+  }
   function observePrivateCraft(){
     return help.hidden||!document.getElementById('advancedMenu').open||storageReadOnly||document.hidden||graphicsLost||g2Active()||
       !player.onGround||!(mobSession?.status().health>0)?null:[player.x,player.feet,player.z];
@@ -1435,6 +1474,11 @@ function start(nonblockStage=null,developmentHost=null){
     // No world mutation behind settings, during app suspension, or on lost WebGL.
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
+    if(mode==='mine'&&fishingEquipped){
+      fishingReview=null;
+      presentPrivateFishing(privateFishing.action(Math.floor(performance.now())));
+      return;
+    }
     if(mode==='place'&&creativeSpawnSpecies){
       const species=getSpecies(creativeSpawnSpecies),target=raycast(world,eye(),facing(),6);
       if(!g2CreativeEnabled||!species||!target?.adjacent||!mobSession||!mobRenderer||mobRuntimeError){
@@ -1800,6 +1844,7 @@ function start(nonblockStage=null,developmentHost=null){
   }
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+    if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     if(!veilreachDistance.canStartFrame()){
       // Input and swept collision continue while the previous image renders.
       // The same resident-region checks still guard every flight step.
@@ -2431,6 +2476,7 @@ function start(nonblockStage=null,developmentHost=null){
   document.addEventListener('visibilitychange',()=>{
     miningTrace?.resetContinuity();
     if(document.hidden){
+      clearPrivateCast();
       frameDriver.pause();
       frameHistory.frame(performance.now(),false);
       cancelAllPointers();
@@ -2980,6 +3026,7 @@ function start(nonblockStage=null,developmentHost=null){
     };
   }
   document.getElementById('menu').onclick=()=>{
+    clearPrivateCast();
     gameplayRecorder?.interrupt('Settings opened');cancelAllPointers();
     document.getElementById('advancedMenu').open=false;
     miningTrace?.resetContinuity();
@@ -3790,6 +3837,7 @@ function start(nonblockStage=null,developmentHost=null){
     e.preventDefault();
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
+    clearPrivateCast();
     skyVao=null; // Context owns invalid handles; initializeGpuPipeline rebuilds it.
     mobRenderer=null;
     veilreachDistance.invalidate(true);
@@ -3862,6 +3910,7 @@ function start(nonblockStage=null,developmentHost=null){
       // M5 read-only local browser acceptance: no displacement/rotation methods.
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
+      civFishingReview(){return fishingReview;},
       gpuUploadFaults(){return [...gpuRetry.faults.entries()].map(([key,value])=>({key,...value}));},
       // Localhost-only acceptance uses actual edit+save and never synthetic
       // screenshot fixtures. Production Pages never exposes this diagnostic.
