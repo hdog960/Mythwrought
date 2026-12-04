@@ -7,6 +7,8 @@ import { surveyEverfrozenFalls } from '../frostbound/everfrozen-falls.mjs';
 import { surveyFrostboundGateway } from '../frostbound/frostbound-gateway.mjs';
 import { surveyMammothGraveyard } from '../frostbound/mammoth-graveyard.mjs';
 import { surveyGiantsStairway } from '../frostbound/giants-stairway.mjs';
+import { surveyCrystalLabyrinth } from '../frostbound/crystal-labyrinth.mjs';
+import { surveyShatteredSpire } from '../frostbound/shattered-spire.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
@@ -33,7 +35,10 @@ const falls = { weight: glacierlandsWeight, survey: surveyEverfrozenFalls, varia
 const gateway = { weight: glacierlandsWeight, survey: surveyFrostboundGateway, variants: turns };
 const mammoth = { weight: whiteExpanseWeight, survey: surveyMammothGraveyard, variants: turns };
 const stairway = { weight: glacierlandsWeight, survey: surveyGiantsStairway, variants: turns };
+const labyrinth = { weight: glacierlandsWeight, survey: surveyCrystalLabyrinth, variants: turns };
+const spire = { weight: glacierlandsWeight, survey: surveyShatteredSpire, variants: turns };
 const passLayers = ['baseline', 'expanded', 'crown', 'falls', 'gateway'];
+const relicLayers = [...passLayers, 'mammoth', 'stairway'];
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -42,7 +47,7 @@ function tileHash(seed, x, z) {
 }
 
 function inspectFormationWalk(world, formation, cells) {
-  const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? world.get(x, y, z) };
+  const view = formationView(world, cells);
   const xAxis = formation.axis === 'x';
   function walk(route) {
     const [x, feet, z] = route[0], end = route.at(-1), component = xAxis ? 0 : 2;
@@ -65,8 +70,11 @@ function inspectFormationWalk(world, formation, cells) {
 }
 
 const formationCells = formation => new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
+const formationView = (world, cells) => ({ get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? world.get(x, y, z) });
 
-export function createAscensionFrostboundLandmarks(world, readNatural, readExpansion, readBrokenCrown, readPasses, readRelics) {
+export function createAscensionFrostboundLandmarks(world, readNatural, {
+  readExpansion, readBrokenCrown, readPasses, readRelics, readLabyrinthAndSpire,
+} = {}) {
   const { seed } = world;
   const source = { seed, get: readNatural, edits: new Map(), _columnPlan: world._columnPlan.bind(world),
     environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
@@ -77,6 +85,9 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
   const gatewaySource = readPasses && { ...source, get: (x, y, z) => readCell(x, y, z, 'falls') ?? readPasses(x, y, z) };
   const mammothSource = readRelics && { ...source, get: readRelics };
   const stairwaySource = readRelics && { ...source, get: (x, y, z) => readCell(x, y, z, 'mammoth') ?? readRelics(x, y, z) };
+  const labyrinthSource = readLabyrinthAndSpire && { ...source, get: readLabyrinthAndSpire };
+  const spireSource = readLabyrinthAndSpire && { ...source, get: (x, y, z) =>
+    readCell(x, y, z, 'labyrinth') ?? readLabyrinthAndSpire(x, y, z) };
   // Each successor keeps its authored family index in the original atlas.
   const layers = {
     baseline: { terrain: source, select: roll => catalog[roll % catalog.length], prior: [] },
@@ -86,6 +97,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
     gateway: { terrain: gatewaySource, select: roll => roll % 11 === 10 ? gateway : null, prior: ['baseline', 'expanded', 'crown', 'falls'] },
     mammoth: { terrain: mammothSource, select: roll => roll % 10 === 9 ? mammoth : null, prior: passLayers },
     stairway: { terrain: stairwaySource, select: roll => roll % 13 === 12 ? stairway : null, prior: [...passLayers, 'mammoth'] },
+    labyrinth: { terrain: labyrinthSource, select: roll => roll % 14 === 13 ? labyrinth : null, prior: relicLayers },
+    spire: { terrain: spireSource, select: roll => roll % 15 === 14 ? spire : null, prior: [...relicLayers, 'labyrinth'] },
   };
   const tiles = new Map();
   let activeTile;
@@ -102,6 +115,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
       return prior.some(previous => tileAt(x, z, previous)?.reserved.has(key));
     };
     const inspectWalk = (world, formation) => inspectFormationWalk(world, formation, formationCells(formation));
+    const projectFormation = (world, formation) => formationView(world, formationCells(formation));
     for (let start = 0; start < maxProbes; start += variants.length) {
       const slot = start / variants.length;
       // All original variants at this slot share the same immutable weight.
@@ -111,7 +125,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
       if (weight(x, z, seed) < .72) continue;
       for (let probe = start; probe < Math.min(start + variants.length, maxProbes); probe++) {
         const variant = (probe + (offset >>> 8)) % variants.length;
-        const formation = survey(terrain, { x, z, ...variants[variant], reservedAt, inspectWalk });
+        const formation = survey(terrain, { x, z, ...variants[variant], reservedAt, inspectWalk, projectFormation });
         if (!formation) continue;
         const cells = formationCells(formation);
         if (!formation.walk && !inspectFormationWalk(terrain, formation, cells)) continue;
@@ -156,7 +170,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
   }
 
   function readCell(x, y, z, layer) {
-    if (y < 3 || y > maxLandmarkY || ![x, y, z].every(Number.isSafeInteger)) return undefined;
+    if (y < 3 || y > (layer === 'spire' ? 28 : maxLandmarkY) || ![x, y, z].every(Number.isSafeInteger)) return undefined;
     const formation = tileAt(x, z, layer);
     if (!formation || x < formation.minX || x > formation.maxX || y < formation.minY || y > formation.maxY ||
         z < formation.minZ || z > formation.maxZ) return undefined;
@@ -183,6 +197,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
     ...(crownSource ? { getBrokenCrown: (x, y, z) => readCell(x, y, z, 'crown') } : {}),
     ...(readPasses ? { getPasses: (x, y, z) => readCell(x, y, z, 'gateway') ?? readCell(x, y, z, 'falls') } : {}),
     ...(readRelics ? { getRelics: (x, y, z) => readCell(x, y, z, 'stairway') ?? readCell(x, y, z, 'mammoth') } : {}),
+    ...(readLabyrinthAndSpire ? { getLabyrinthAndSpire: (x, y, z) =>
+      readCell(x, y, z, 'spire') ?? readCell(x, y, z, 'labyrinth') } : {}),
     occupied(key) {
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
       if (!match) return false;
@@ -191,7 +207,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
         Boolean(expanded && tileAt(x, z, 'expanded')?.upper.has(key)) ||
         Boolean(crownSource && tileAt(x, z, 'crown')?.upper.has(key)) ||
         Boolean(readPasses && (tileAt(x, z, 'falls')?.upper.has(key) || tileAt(x, z, 'gateway')?.upper.has(key))) ||
-        Boolean(readRelics && (tileAt(x, z, 'mammoth')?.upper.has(key) || tileAt(x, z, 'stairway')?.upper.has(key))));
+        Boolean(readRelics && (tileAt(x, z, 'mammoth')?.upper.has(key) || tileAt(x, z, 'stairway')?.upper.has(key))) ||
+        Boolean(readLabyrinthAndSpire && (tileAt(x, z, 'labyrinth')?.upper.has(key) || tileAt(x, z, 'spire')?.upper.has(key))));
     },
   });
 }
