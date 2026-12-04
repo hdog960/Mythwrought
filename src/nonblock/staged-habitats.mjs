@@ -3,7 +3,8 @@ import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
 import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator,WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
-  WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR} from '../environment-ground.mjs';
+  WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {addFrostboundScenery} from '../frostbound/frostbound-scenery.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
@@ -276,7 +277,7 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
   const generator=world.generationProfile.generator;
   const includeRoster=generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR||
     generator===WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR||generator===WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR||
-    generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR;
+    generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR||generator===WORLD_ASCENSION_ECHOING_HALL_GENERATOR;
   const includeDebris=includeRoster||generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
   return includeDebris||generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR?
     addFrostboundScenery(world,cx,cz,layout,{includeDebris,includeRoster}):layout;

@@ -27,11 +27,12 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,ENVIRONMENT_GROUND,
   WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
-import {createAscensionGlassCathedrals} from '../world-ascension/peaks-cathedral-source.mjs';
+import {createAscensionPeaksDiscoveries} from '../world-ascension/peaks-cathedral-source.mjs';
 import {createAscensionPeaks,createPeaksBaselineReader} from '../world-ascension/shattered-peaks-source.mjs';
 import {createAscensionDryBasins} from '../world-ascension/dry-basin.mjs';
 import {createAscensionDesertDiscoveries} from '../world-ascension/desert-discoveries.mjs';
@@ -115,6 +116,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
   WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,
@@ -174,7 +176,7 @@ export class FourRegionWorld extends VoxelWorld{
   #wildsCanopies;
   #frostboundLandmarks;
   #frostboundForest;
-  #peaksCathedrals;
+  #peaksDiscoveries;
   #frostboundDetails;
   constructor(seed,profile=fourRegionProfile(seed),{maxCachedColumns=MAX_COLUMNS,experimentalEnchantedTrees=false}={}){
     super(seed);
@@ -218,7 +220,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const glassCathedral=identity.generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR;
+      const echoingHall=identity.generator===WORLD_ASCENSION_ECHOING_HALL_GENERATOR;
+      const glassCathedral=echoingHall||identity.generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR;
       const frostboundTallForest=glassCathedral||identity.generator===WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR;
       const frostboundForest=frostboundTallForest||identity.generator===WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR;
       const frostboundGrove=frostboundForest||identity.generator===WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR||
@@ -281,8 +284,8 @@ export class FourRegionWorld extends VoxelWorld{
           readGrove:frostboundGrove?(x,y,z)=>this.#withoutFrostfatherGrove(x,y,z):null,
         });
       }
-      if(glassCathedral)this.#peaksCathedrals=createAscensionGlassCathedrals(this,this.#ascensionPeaks,
-        (x,y,z)=>this.#withoutGlassCathedrals(x,y,z));
+      if(glassCathedral)this.#peaksDiscoveries=createAscensionPeaksDiscoveries(this,this.#ascensionPeaks,
+        (x,y,z)=>this.#withoutPeaksDiscoveries(x,y,z),{includeEchoingHall:echoingHall});
       if(frostboundForest)this.#frostboundForest=createFrostboundForest(this,
         (x,y,z)=>this.#withoutFrostboundForest(x,y,z),{includeUpper:frostboundTallForest});
       if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
@@ -483,9 +486,9 @@ export class FourRegionWorld extends VoxelWorld{
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
   naturalAndLandmarkBlock(x,y,z){
-    return this.#peaksCathedrals?.get(x,y,z)??this.#withoutGlassCathedrals(x,y,z);
+    return this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
   }
-  #withoutGlassCathedrals(x,y,z){
+  #withoutPeaksDiscoveries(x,y,z){
     return this.#frostboundForest?.get(x,y,z)??this.#withoutFrostboundForest(x,y,z);
   }
   #withoutFrostboundForest(x,y,z){
@@ -682,7 +685,7 @@ export class FourRegionWorld extends VoxelWorld{
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
-  surfaceApproachUpperOccupied(key){return this.#peaksCathedrals?.occupied(key)||this.#frostboundForest?.occupied(key)||this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||
+  surfaceApproachUpperOccupied(key){return this.#peaksDiscoveries?.occupied(key)||this.#frostboundForest?.occupied(key)||this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||
     this.#frostboundLandmarks?.occupied(key)||this.#wildsCanopies?.occupied(key)||this.#wildsUncommonLandmarks?.occupied(key)||
     this.#wildsObservatories?.occupied(key)||this.#wildsStarfallAltars?.occupied(key)||false;}
   surfaceFrostboundCrownOccupied(key){return this.#frostboundForest?.occupied(key)||
