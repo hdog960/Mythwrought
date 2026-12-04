@@ -57,6 +57,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
       ? BLOCK.AIR : world.environmentCaves.get(x, y, z) } };
   const expanded = readExpansion && { ...source, get: readExpansion };
   const tiles = new Map();
+  let activeTile;
 
   function surveyTile(tx, tz, expansion) {
     const offset = tileHash(seed, tx, tz);
@@ -81,11 +82,16 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
         const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? terrain.get(x, y, z) };
         if (!walkable(view, formation)) continue;
         const upper = new Set();
+        let minX = Infinity, minY = Infinity, minZ = Infinity;
+        let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
         for (const [x, y, z] of formation.cells) {
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+          minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
           const owner = physicalRegionAt(x, y, z);
           if (owner.kind === 'upper') upper.add(owner.key);
         }
-        return { cells, upper };
+        return { cells, upper, minX, minY, minZ, maxX, maxY, maxZ };
       }
     }
     return null;
@@ -93,20 +99,31 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
 
   function tileAt(x, z, expansion = false) {
     const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
-    if (Math.max(Math.abs(tx), Math.abs(tz)) > 78000) return null;
-    const key = tx + ',' + tz;
-    if (!tiles.has(key)) {
-      if (tiles.size === cacheLimit) tiles.delete(tiles.keys().next().value);
-      tiles.set(key, {});
+    let tile = activeTile;
+    // A mesh queries many voxels from the same tile. Keep the most recent
+    // lookup in the existing cache, including tiles without a formation.
+    if (tile?.tx !== tx || tile.tz !== tz) {
+      if (Math.max(Math.abs(tx), Math.abs(tz)) > 78000) return null;
+      const key = tx + ',' + tz;
+      tile = tiles.get(key);
+      if (!tile) {
+        if (tiles.size === cacheLimit) tiles.delete(tiles.keys().next().value);
+        tile = { tx, tz };
+        tiles.set(key, tile);
+      }
+      activeTile = tile;
     }
-    const tile = tiles.get(key), layer = expansion ? 'expanded' : 'baseline';
+    const layer = expansion ? 'expanded' : 'baseline';
     if (!Object.hasOwn(tile, layer)) tile[layer] = surveyTile(tx, tz, expansion);
     return tile[layer];
   }
 
   function readCell(x, y, z, expansion) {
     if (y < 3 || y > maxLandmarkY || ![x, y, z].every(Number.isSafeInteger)) return undefined;
-    return tileAt(x, z, expansion)?.cells.get(worldKey(x, y, z));
+    const formation = tileAt(x, z, expansion);
+    if (!formation || x < formation.minX || x > formation.maxX || y < formation.minY || y > formation.maxY ||
+        z < formation.minZ || z > formation.maxZ) return undefined;
+    return formation.cells.get(worldKey(x, y, z));
   }
 
   return Object.freeze({
