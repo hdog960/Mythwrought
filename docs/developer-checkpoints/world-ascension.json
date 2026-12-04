@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9d5e7dde11ad01136a6e66fcd9af7b8851c330a5",
+  "head": "f8e24168027cb3c63c07a8d25738f98b1db719b2",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Canonical UNI combat, loot and handcraft reopen on the current v39 profile",
+  "phase": "A copied ordinary v39 roster recovers and reopens through canonical UNI",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The v78 closed game recovers the authenticated v39 settlement and adopts the original canonical creature roster under the existing lease. Stock Mine earns Dry Twigs and the existing Inventory action consumes two for a Splitwood Slat. Cold Chromium reopening keeps the exact receipts, construction owner data and visible inventory.",
-  "blocker": "UNI is qualified in the isolated development host. Physical iPhone qualification and separate creator production approval are pending.",
-  "remaining": "Qualify existing ordinary-save roster adoption under the same scoped writer rules, continue source-backed UNI integration, and close the remaining World Ascension, Civilization and Alpha gates.",
-  "next": "Prepare an exact-copy rehearsal of ordinary-save canonical roster adoption on the current v39 profile. Prove prior native roster bytes, previous-good recovery and same-slot exclusivity before any admission change.",
+  "done": "The closed Chromium host copies the exact ordinary v39 roster and previous-good backup under the existing scoped roster lock. After simulating corruption in the copy, the rehearsal verifies and explicitly restores the previous-good bytes, then adopts them through the original UNI owner. Both original sidecars and the physical settlement remain exact, and contending writers for the ordinary roster and private world are refused.",
+  "blocker": "The verified recovery and adoption are still a closed development rehearsal. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Attach scoped writer exclusion to the real development host for current saves. Continue eligible UNI, Civilization, World Ascension and integrated Alpha work.",
+  "next": "Attach the existing native roster lock to current-profile gameplay startup and world transitions. Keep retired projections and historical save policies intact, and prove two ordinary game tabs on the same v39 slot cannot both publish a roster.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native durable audit with --current-profile verified the exact v39 village record and original UNI receipt.",
-    "Chromium passed tests/civ-closed-game-browser.mjs --starter-handcraft against the v39 durable fixture, with cold loot and inventory replay."
+    "Chromium passed tests/civ-closed-game-browser.mjs --copied-ordinary-roster with the existing authenticated v39 --durable storage fixture. Exact canonical SHA-256 matches the original previous-good copy after cold reopening.",
+    "Focused syntax and diff checks passed."
   ],
   "files": [
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-durable-startup.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-starter-handcraft-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-v39-ordinary-roster-copy.json"
   ],
   "recovery": [
-    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. v39 placement SHA-256 31f5d59f2ada40533d9c540d61fbe1bbc44926142426c2e083161edde28a9c4b. Candidate 20261204-world-ascension-middle-stair-rc3."
+    "Generate the durable v39 fixture with audit-village-cohort.mjs BUILDER_CHECKOUT --durable UNI_CHECKOUT --current-profile and a fresh Node Web Storage file. Candidate 20261204-world-ascension-middle-stair-rc3."
   ]
 }
