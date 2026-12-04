@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "12aad3afe53071e91c8b3376b7fb4ad275a01f24",
+  "head": "ffbfffc92cd750f246a98014c2035e8988db5f79",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies the complete Frostbound decoration roster in v28",
+  "phase": "World Ascension mounts four original Frostbound surface trees in v29",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "Mounted the original winter ground pockets and needle-mounted icicles alongside the twenty landmark families and already qualified debris. The native census found all 17 supported scenery families in 12 windows across five signed seeds and all seven physical decoration families. Prior layouts were exact and every window kept the existing 27-placement ceiling. Installed Chromium verified 501 public assets, mined the new woodland shrub and reopened the exact scene and historical terrain bytes offline.",
-  "blocker": "Alpha 1.0 and production delivery to the existing Home Screen shortcut still require the physical iPhone and creator release gates.",
-  "remaining": "Qualify the rest of the Frostbound forest species against ordinary receiving terrain, then continue the unresolved regional, UNI, Civilization, physical device and release gates.",
-  "next": "Compare the current Snow S17 forest owner against the original Frostbound S2-S4 lattice. Start with the original surface snowpine, silver birch, winter willow and blackfrost where each tree can preserve the existing terrain, caves and landmark routes. Preserve v28 save bytes and all shared renderer limits. Keep upper Frostspire and Glacier Fir reserved for their bounded owner qualification.",
+  "done": "Restored the original bounded surface forest lattice and source shapes for snowpine, silver birch, winter willow and blackfrost. Eight signed placements compare 637 exact source voxels, retain every footing and reopen ordinary schema-1 wood edits. All cells remain within the surface height envelope. The v25 Frostfather Grove proof remains byte-identical. Installed Chromium verified 503 public assets, mined the silver-birch trunk and reopened its exact removal and historical v28 terrain offline.",
+  "blocker": "The production Home Screen update still requires the physical iPhone and creator release gates.",
+  "remaining": "Mount the original upper forest lattice, then advance broader ordinary regional integration, UNI, Civilization, the physical iPhone and the release gates.",
+  "next": "Mount the original upper Frostbound forest sites, including Frostspire and Glacier Fir. Keep the original sparse owner lattice and per-tree two-owner cap, maintain the full canopy without clipping from the ground and preserve Frostfather visibility and prior layouts.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostbound-roster.mjs ../mythwrought-frostbound",
-    "Installed Chromium --frostbound-roster verified 501 public cache assets, stock woodland shrub Mine, exact offline scenery tombstone and unchanged terrain, and the historical v27 save.",
-    "16 focused update and atomic-cache checks passed. Stage v63 manifest checked."
+    "node tools/world-ascension/audit-frostbound-surface-forest.mjs ../mythwrought-frostbound",
+    "The pinned Frostfather Grove audit is byte-identical after extracting the common native tree generator.",
+    "Installed Chromium --frostbound-forest verified 503 public assets, stock silver-birch Mine and exact v29 and historical v28 cold saves.",
+    "16 focused update and atomic-cache checks passed. Stage v64 manifest checked."
   ],
   "files": [
-    "src/frostbound/frostbound-scenery.mjs",
-    "src/nonblock/staged-habitats.mjs",
-    "tools/world-ascension/audit-frostbound-roster.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-roster-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-roster-browser.json",
-    "docs/civilization/CONTINUATION.md"
+    "src/frostbound/forest-trees.mjs",
+    "src/world-ascension/frostbound-surface-forest.mjs",
+    "tools/world-ascension/audit-frostbound-surface-forest.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-surface-forest-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-surface-forest-browser.json"
   ],
   "recovery": [
-    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-roster-rc1, stage v63 manifest SHA-256 a502e9ead2dae16becb8e6a350159b51dc933c34a0c8eb47fcfe39bab06d21b2.",
-    "The original forest uses s2-forest.mjs and s2-trees.mjs. The exact six-region donor adjusts family rolls in s4-frostwood and s4-silverwood-barrens. Keep the existing original ancient Frostfather Grove and its physical owner. The v28 phase does not authorize a default generator swap or production deployment."
+    "Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2, candidate 20261204-world-ascension-frostbound-forest-rc1, stage v64 manifest SHA-256 5c9dbc4ab6abcab600843610905187a3d18c075b946547b03dbebe0080b1c124.",
+    "Upper source-compatible Frostspire witnesses: seed -28480 chunk [92,102], floor [1480,7,1640], height 20, 108 cells; seed 5 chunk [-10,18], floor [-152,7,296], height 25, 121 cells. Glacier Fir seed 5 chunk [-13,33], floor [-200,5,536], height 24, 272 cells; seed -84 chunk [-6,19], floor [-88,10,312], height 21, 261 cells."
   ]
 }
