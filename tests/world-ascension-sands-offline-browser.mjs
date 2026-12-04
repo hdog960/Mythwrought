@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsCatchments = process.argv.includes('--aetherwilds-catchments');
 const aetherwildsCanopyAid = process.argv.includes('--aetherwilds-canopy-aid');
 const aetherwildsLeafWeaving = process.argv.includes('--aetherwilds-leaf-weaving');
 const aetherwildsSeedExchange = process.argv.includes('--aetherwilds-seed-exchange');
@@ -122,7 +123,8 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
   aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
-  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsLeafWeaving || aetherwildsCanopyAid ||
+  aetherwildsCatchments || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -447,6 +449,10 @@ if (aetherwildsCanopyAid) {
   const injured = JSON.parse(await readPortable('aetherwilds-canonical-health-browser.json'));
   crossingFixture.canonical = injured.canonical;
 }
+if (aetherwildsCatchments) {
+  const woven = JSON.parse(await readPortable('aetherwilds-leaf-weaving-browser.json'));
+  crossingFixture.canonical = woven.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -743,7 +749,45 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsCanopyAid) {
+  if (aetherwildsCatchments) {
+    const sites = [
+      { name: 'Raincatch pump court', entrance: [-1919, 37, -2004], axis: 'x', goal: -1922.6, direction: -1 },
+      { name: 'Bough catchment house', entrance: [-2234, 46, -1902], axis: 'z', goal: -1898.4, direction: 1 },
+      { name: 'Spore catchment house', entrance: [-2005, 47, -1616], axis: 'z', goal: -1613.4, direction: 1 },
+      { name: 'Fen catchment house', entrance: [-755, 28, -673], axis: 'x', goal: -758.6, direction: -1 },
+      { name: 'Prism catchment house', entrance: [-1909, 41, -2476], axis: 'x', goal: -1912.6, direction: -1 },
+      { name: 'Dune catchment house', entrance: [-2330, 29, -2350], axis: 'x', goal: -2333.6, direction: -1 },
+    ];
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const buildings = [];
+    for (const { name, entrance, axis, goal, direction } of sites) {
+      startPhase('walk into the original ' + name);
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), entrance);
+      const arrived = await walkAetherwilds(axis === 'x' ? -Math.PI / 2 : 0, axis, direction, goal);
+      await page.waitForFunction(expected => document.querySelector('#targetInfo').textContent === expected, name);
+      assert.ok(arrived.pose.onGround && arrived.error === 0 && arrived.vertices > 0);
+      buildings.push({ name, ...arrived });
+    }
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), pose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    startPhase('cold reopen the original Dune catchment house with prior inventory intact');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Dune catchment house');
+    const restored = await inspectAetherwilds();
+    assert.deepEqual([restored.pose.x, restored.pose.feet, restored.pose.z], [pose.x, pose.feet, pose.z]);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      buildings, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsCanopyAid) {
     const aid = page.getByRole('button', { name: 'Ask Canopy Healer for aid', exact: true });
     const cot = () => page.evaluate(() => {
       const game = window.__mythwroughtTest;
