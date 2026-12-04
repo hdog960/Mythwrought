@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a44efc66cabe97bb8f395e54db9c076d850787b1",
+  "head": "f0b7298393e585343d5be4e652361fe3718a7155",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension v12 reproduces all four original desert celestial landmarks",
+  "phase": "World Ascension v12 installed Hollow Sun offline qualification",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "Mounted native Three-Moon Observatory, Hollow Sun, Singing Spires and Serpent Altars in immutable v12, with original placements, terrain protections, source cells, sight lines, walks and save edits exact against the archived catalog. Shared discovery cache remains bounded at 32 terrain tiles. Candidate shell generated and 16 targeted cache checks passed.",
-  "blocker": "Physical iPhone and production are creator gates. Public New World remains on the signed v2 profile. No blocker to further development.",
-  "remaining": "The installed Chromium offline Hollow Sun walk and Mine is still running. Other Alpha scope includes CIV production admission and living settlements, UNI gameplay and progression, remaining World Ascension landmarks, Floating Fix, physical iPhone and creator acceptance/publication.",
-  "next": "Complete the installed --hollow-sun route and publish its exact offline replay. Then mount the final original medium Twin-Maw Sentinel and colossal Fossilized Worldwyrm and Fallen Stone Giant within the same bounded catalog. Read-only final catalog pilots already match signed source origins.",
+  "done": "Installed Chromium verified all 464 public assets. The player walked under the original Hollow Sun on seed 42, touch-mined the banded sandstone from the arrived pose, and reopened cold offline with the exact edit and original ring crown. The earlier seed-2026 v11 save and profile remained byte-exact. The four archived celestial layouts and native walks are preserved in checkpoint 88.",
+  "blocker": "Physical iPhone and production acceptance remain pending.",
+  "remaining": "Final Forgotten Sands medium and colossal content, remaining broader World Ascension, CIV catalog and settlement completion, UNI broader gameplay and persistence, Floating Fix, physical iPhone qualification and creator release gates.",
+  "next": "Mount the original Twin-Maw Sentinel and both colossal remains in an immutable successor. The final archive already matched Twin-Maw on seeds 42 and -743, Fallen Stone Giant on -743 and 10301, and Fossilized Worldwyrm on 10301. Keep both of the Sentinel's real passages and reuse the existing bounded terrain owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-desert-celestial against exact protected Forgotten Sands tree. Four archived layouts have 56, 119, 71 and 53 cells. Both-direction walks, sighting/crown traces, native Mesh owners and edited/clear save replay passed.",
-    "Earlier Lost Temple chamber/roof, small finds, Frostbound and oasis samples match v11 and v12. 16 app-update/atomic-cache tests passed. v40 manifest has 466 verified source assets. git diff --check."
+    "Installed Chromium --hollow-sun, 464 cached public asset SHA-256 digests, native walk and touch Mine, exact v12 and v11 offline reopening, 25 ground owners and 20,740 ms Linux SwiftShader observation.",
+    "Native v12 four-site, scoped app-update and atomic cache checks documented in the exact parent checkpoint."
   ],
   "files": [
-    "src/world-ascension/three-moon-observatory.mjs",
-    "src/world-ascension/hollow-sun.mjs",
-    "src/world-ascension/desert-celestial-forms.mjs",
-    "src/world-ascension/desert-discoveries.mjs",
-    "tools/world-ascension/audit-desert-celestial.mjs",
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/civilization/CONTINUATION.md"
+    "docs/civilization/CONTINUATION.md",
+    "docs/developer-checkpoints/evidence/2026-12-04/desert-celestial-v12-browser.json",
+    "tests/world-ascension-sands-offline-browser.mjs"
   ],
   "recovery": [
-    "Current native evidence is docs/developer-checkpoints/evidence/2026-12-04/desert-celestial-v12-native.json. Installed check command is CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --hollow-sun.",
-    "Archived Forgotten Sands source checkout at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Signed v12 types use the final original medium slot modulo six. Earlier world files remain isolated by generator.",
-    "The local in-flight Chrome report is /workspace/scratch/mythwrought-desert-celestial-browser.json. For a fresh owner, use the reproducible command rather than relying on the ephemeral file. Native original v13 pilots are in /workspace/scratch/mythwrought-sands-colossal-pilot.jsonl."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --hollow-sun. Native and browser evidence are linked together in CONTINUATION.md.",
+    "Protected original source commit 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Native final remains pilot in /workspace/scratch/mythwrought-sands-colossal-pilot.jsonl, reproducible using surveyDesertDiscoveryTile with catalog terrain and 64-probe slices.",
+    "No production deployment was performed. The creator's default New World stays on the qualified v2 candidate until the review gate is complete."
   ]
 }
