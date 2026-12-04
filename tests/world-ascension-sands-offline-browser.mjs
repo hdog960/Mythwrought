@@ -32,7 +32,7 @@ const wildsCanopy = process.argv.includes('--wilds-canopy');
 const wildsUncommon = process.argv.includes('--wilds-uncommon');
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon;
 const basinSeed = frostfire || wildsCanopy ? 19777 :
-  wildsUncommon ? 179 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw ? 42 : -743, historicSeed = 2026;
+  wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw ? 42 : -743, historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
@@ -49,8 +49,8 @@ const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235], 
   walkFrom: [704, 9, 165], approach: [709, 9, 165], generator: WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR } :
   wildsCanopy ? { name: 'Titanveil', cell: [-45, 8, -587], material: 402,
   walkFrom: [-51, 6, -590], approach: [-47, 7, -590], generator: WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR } :
-  wildsUncommon ? { name: 'Druid Sanctuary', cell: [-216, 12, -694], material: 408,
-  walkFrom: [-218, 12, -691], approach: [-218, 12, -696], generator: WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR } :
+  wildsUncommon ? { name: 'Hollow Tree Sanctuary', cell: [-137, 7, -757], material: 408,
+  walkFrom: [-144, 7, -759], approach: [-139, 7, -759], generator: WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR } :
   desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 60], material: 262,
   walkFrom: [687, 9, 59], approach: [687, 9, 62], generator: WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR } :
   lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material: 262,
@@ -249,10 +249,10 @@ try {
     assert.equal(await readCell(landmark.cell), landmark.material);
     const preservedGround = frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
       wildsCanopy ? [-44, 42, -587] :
-      wildsUncommon ? [19, 11, -374] :
+      wildsUncommon ? [-136, 13, -760] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
     const preservedMaterial = desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 :
-      wildsCanopy || wildsUncommon ? 410 : 0;
+      wildsCanopy ? 410 : wildsUncommon ? 5 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
     if (twinMaw) await walkApproach(firstMaw);
     if (landmark.walkFrom) await walkApproach(landmark);
@@ -322,7 +322,7 @@ try {
         hollowSun ? { ringCrownPreserved: [...preservedGround, preservedMaterial] } :
         twinMaw ? { firstMaw: { from: firstMaw.walkFrom, to: firstMaw.approach }, firstCrestPreserved: [...preservedGround, preservedMaterial] } :
         wildsCanopy ? { titanveilCapPreserved: [...preservedGround, preservedMaterial] } :
-        wildsUncommon ? { historicTreePreserved: [...preservedGround, preservedMaterial] } :
+        wildsUncommon ? { sanctuaryCrownPreserved: [...preservedGround, preservedMaterial] } :
         frostAtlas ? { snowdriftPreserved: [...preservedGround, preservedMaterial] } : { dryBasinBaselinePreserved: true }),
       ...(landmark.walkFrom ? { nativeWalk: { from: landmark.walkFrom, to: landmark.approach } } : {}),
       historicalSaves: historical.map(([seed, generator, edit]) => ({
