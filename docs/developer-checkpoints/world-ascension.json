@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e543d2d8ba74a98c0cc3a2fb218125b99a205d16",
+  "head": "87a054d00890a5bf5ea06b5cc295793d5cbd8da3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Civilization reads native mountain terraces and preserves Shattered Peaks discoveries",
+  "phase": "Civilization surveys the complete original city wall perimeters on v37 terrain",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "CIV site surveying reads the v37 native Shattered Peaks terrace height and refuses protected structure cells, cave cuts, route clearances, floor support, roofs, rim and the Starwatch central sightline. The signed native witness finds Y47 and Y57 columns and preserves both source worlds. The pinned v37 installed Chromium build verified ordinary first launch and New World creation, 515 exact assets, Y127 mining, offline replay and historical v1 bytes.",
-  "blocker": "The current mount verifies bearing terrain and reserves authored cells. It still needs a full naturally generated settlement and the project still has independent physical iPhone and creator production release gates.",
-  "remaining": "Qualify actual high-altitude settlement plots and authored wall circuits, finish the remaining World Ascension and UNI gameplay work, and complete all Alpha and production gates.",
-  "next": "Apply the same surface and ownership rules to the original oriented Builder perimeter contracts. Shortlist a fully supported natural city-wall pose, then use the native planner and route controller to qualify exact gate approaches. Keep the existing zero-rise and limited-fill criteria.",
+  "done": "Nine of eleven signed historical districts remained eligible on v37. The oriented natural-ground survey checked 6,084 poses for the exact Desert, Enchanted Forest and Snow wall versions. All failed the original surface or equal-height foundation rules. The read-only audit leaves save bytes unchanged and feeds any flat shortlist into the pinned planner.",
+  "blocker": "The nine tested city districts had no compatible wall pose. The exact authored zero-rise and one-cell fill limits still apply. Physical iPhone qualification and creator production approval are open.",
+  "remaining": "Find alternate city districts for the three original wall circuits and qualify the complete connected settlements. Continue the independent Underworld and UNI production integration tasks.",
+  "next": "Qualify an independent Living Underworld continuation using its original supported entrance or gallery source on the current receiving terrain. Keep the original starting cut, cave vetoes and depth mesh limits.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/civ-peaks-terrace.test.mjs tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed all 17 tests. Stage v73 manifest checked.",
-    "Installed Chromium evidence names exact v37 implementation 17728ca74018f7c698d61f3ad53ff0023e236a99 and verifies ordinary player-facing world creation and offline save replay."
+    "node tools/civilization/audit-wall-perimeter.mjs ../mythwrought-cross-codex-cold-builder against the pinned wall versions and current v37 world."
   ],
   "files": [
-    "src/civilization/site-discovery.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "src/world-ascension/peaks-cathedral-source.mjs",
-    "src/world-ascension/starwatch-observatory.mjs",
-    "tests/civ-peaks-terrace.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/peaks-atlas-browser.json"
+    "tools/civilization/audit-wall-perimeter.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-wall-perimeter-v37.json",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Current candidate 20261204-alpha-civilization-terrace-survey-rc1, stage v73 manifest SHA-256 fd43923ea287c11de32f7b5fd35c0d91d9b0879e374c793f46941ae5403b1522.",
-    "Historic V2 city and wall intake are read-only evidence. Three of four checked old mountain site witnesses were refused on exact v37 terrain and seed 42 village at region [-2,2] remained eligible. Re-survey the current profile before adopting any old plot.",
-    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b. The archived Shalegate wall requires matching naturally flat contacts. Use the original planWallPlacement after terrain shortlist rather than raising the fill or rise allowances."
+    "Builder source adcdef7351e4c18a0129c50624cad4f7889e828b. This is a tooling and evidence milestone. Current staged runtime candidate remains 20261204-alpha-civilization-terrace-survey-rc1.",
+    "Historical districts are pinned by docs/developer-checkpoints/evidence/2026-12-04/civ-site-distribution.json. The 13 by 13 grid uses eight-cell increments and all four orientations. Results apply only to that surveyed area."
   ]
 }
