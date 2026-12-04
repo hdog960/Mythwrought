@@ -21,13 +21,16 @@ const frostAtlas = process.argv.includes('--frost-atlas');
 const sandstoneArch = process.argv.includes('--sandstone-arch');
 const lostOasis = process.argv.includes('--lost-oasis');
 const desertDiscoveries = process.argv.includes('--desert-discoveries');
-const basinSeed = lostOasis ? 10301 : frostAtlas || desertDiscoveries ? 42 : -743, historicSeed = 2026;
+const frostfire = process.argv.includes('--frostfire-shrine');
+const basinSeed = frostfire ? 19777 : lostOasis ? 10301 : frostAtlas || desertDiscoveries ? 42 : -743, historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
-assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries].filter(Boolean).length <= 1);
-const landmark = desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 60], material: 262,
+assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire].filter(Boolean).length <= 1);
+const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235], material: 275,
+  walkFrom: [573, 8, 1237], approach: [576, 8, 1237], generator: WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR } :
+  desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 60], material: 262,
   walkFrom: [687, 9, 59], approach: [687, 9, 62], generator: WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR } :
   lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material: 262,
   walkFrom: [560, 6, 31], approach: [560, 6, 34], generator: WORLD_ASCENSION_OASIS_GENERATOR } :
@@ -42,13 +45,16 @@ const landmark = desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 
 const historicV3Seed = 10301;
 const activeGenerator = landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = desertDiscoveries ? [[historicSeed, WORLD_ASCENSION_OASIS_GENERATOR, historicEdit]] :
+const historical = frostfire ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, historicEdit]] :
+  desertDiscoveries ? [[historicSeed, WORLD_ASCENSION_OASIS_GENERATOR, historicEdit]] :
   lostOasis ? [[historicSeed, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR, historicEdit]] :
   sandstoneArch ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, historicEdit]] :
   frostAtlas ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, historicEdit]] :
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
+const frostfireImport = frostfire ? await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/frostbound-v7-device-inputs/frostfire-shrine.json'), 'utf8') : null;
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -85,13 +91,18 @@ try {
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
-  await page.evaluate(async ({ scope, profiles, basinSeed }) => {
-    const { createMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
+  await page.evaluate(async ({ scope, profiles, basinSeed, frostfireImport }) => {
+    const { createMountainV8IsolatedWorld, importMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
     const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
     const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
     const { SELECTED_SEED_KEY } = await import(scope + 'src/seeds.mjs');
     const storage = mountainV8Storage(localStorage);
     for (const [seed, generator, edit] of profiles) {
+      if (seed === basinSeed && frostfireImport) {
+        const { world } = await importMountainV8IsolatedWorld(frostfireImport, { confirmed: true });
+        if (world.seed !== seed || world.base.generationProfile.generator !== generator) throw Error('Frostfire import changed profile identity');
+        continue;
+      }
       const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
       if (edit && !world.set(...edit)) throw Error('Could not record historical edit for ' + generator);
       const result = saveM2World(storage, world);
@@ -99,7 +110,7 @@ try {
     }
     storage.setItem(SELECTED_SEED_KEY, String(basinSeed));
     setMountainV8Active(localStorage, true);
-  }, { scope, basinSeed, profiles: [...historical, [basinSeed, activeGenerator]] });
+  }, { scope, basinSeed, profiles: [...historical, [basinSeed, activeGenerator]], frostfireImport });
 
   const saved = seed => {
     const key = V8_STORAGE_PREFIX + worldSlotKey(seed);
@@ -184,14 +195,15 @@ try {
     const coldStart = performance.now();
     await reload(basinSeed, activeGenerator);
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
+    const preservedGround = frostfire ? [575, 12, 1235] :
+      desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
     const preservedMaterial = desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
     if (landmark.walkFrom) {
       await page.evaluate(({ walkFrom, approach: [x, y, z] }) => {
         const game = window.__mythwroughtTest;
         game.teleportCave(...walkFrom);
-        game.aimAtStagedPoint(x + .5, y + 1.55, z + 1.5);
+        game.aimAtStagedPoint(x + .5 + Math.sign(x - walkFrom[0]), y + 1.55, z + .5 + Math.sign(z - walkFrom[2]));
       }, landmark);
       await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
       await page.keyboard.down('w');
@@ -206,10 +218,16 @@ try {
     if (frostbound || frostAtlas) await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.upperGpuOwners) > 0);
     const water = lostOasis ? await (await page.waitForFunction(() =>
       Number(document.querySelector('#scene').dataset.waterSections) || false)).jsonValue() : null;
+    if (frostfire) await page.waitForFunction(() => {
+      const scene = document.querySelector('#scene').dataset;
+      return Number(scene.frostfireEmitters) === 2 && Number(scene.frostfireVertices) === 96 &&
+        Number(scene.nonblockEffects) <= 16 && window.__mythwroughtTest.mobAcceptanceSnapshot().glError === 0;
+    });
     const coldReadyMs = Math.round(performance.now() - coldStart);
     const renderer = await rendererBudget();
     await page.locator('#dig').tap();
     assert.equal(await readCell(landmark.cell), 0);
+    if (frostfire) await page.waitForFunction(() => document.querySelector('#scene').dataset.frostfireEmitters === '0');
     let fossilRenderer;
     if (fossil) {
       startPhase('offline Exposed Fossil Mine');
@@ -230,6 +248,15 @@ try {
     if (fossil) assert.equal(await readCell(fossil.cell), 0);
     assert.equal(await readCell(preservedGround), preservedMaterial);
     assert.deepEqual(await saved(basinSeed), mined);
+    if (frostfire) {
+      await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), landmark.approach);
+      await page.waitForFunction(([x, , z]) => {
+        const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
+        const pose = game.m5ObservedPose();
+        return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z &&
+          Number(scene.loadedChunks) === 25 && scene.frostfireEmitters === '0' && scene.frostfireVertices === '0';
+      }, landmark.approach);
+    }
 
     for (const profile of historical) await historicalReplay(profile);
     if (wilds) {
@@ -244,7 +271,8 @@ try {
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
-      ...(fossil ? { titanPreserved: [...preservedGround, preservedMaterial], fossil: { name: fossil.name, approach: fossil.approach,
+      ...(frostfire ? { frostfire: { emitters: 2, vertices: 96, originalSupportRequired: true, disappearedAfterMineAndReopen: true } } :
+        fossil ? { titanPreserved: [...preservedGround, preservedMaterial], fossil: { name: fossil.name, approach: fossil.approach,
         naturalBlock: [...fossil.cell, fossil.material], minedEdit: [...fossil.cell, 0], renderer: fossilRenderer } } :
         lostOasis ? { oasisSourcePreserved: [...preservedGround, preservedMaterial], renderedWaterSections: water } :
         frostAtlas ? { snowdriftPreserved: [...preservedGround, preservedMaterial] } : { dryBasinBaselinePreserved: true }),

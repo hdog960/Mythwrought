@@ -9,6 +9,7 @@ import { physicalRegionAt } from '../world-height.mjs';
 // The first four-family tile catalog from Frostbound 9546093f7.
 const tileSize = 128, margin = 16, width = tileSize - 2 * margin, area = width * width;
 const maxProbes = 4096, cacheLimit = 32, maxLandmarkY = 27;
+const effectRange = 24;
 const axes = [{ axis: 'x' }, { axis: 'z' }];
 const turns = [0, 1, 2, 3].map(turn => ({ turn }));
 const catalog = [
@@ -91,7 +92,8 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
           const owner = physicalRegionAt(x, y, z);
           if (owner.kind === 'upper') upper.add(owner.key);
         }
-        return { cells, upper, minX, minY, minZ, maxX, maxY, maxZ };
+        return { cells, upper, minX, minY, minZ, maxX, maxY, maxZ,
+          ...(formation.name === 'Frostfire Shrine' ? { frostfire: Object.freeze([...formation.anchor]) } : {}) };
       }
     }
     return null;
@@ -126,9 +128,23 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
     return formation.cells.get(worldKey(x, y, z));
   }
 
+  // Rendering only inspects placements already qualified by resident terrain.
+  function frostfireNear(x, z) {
+    let nearest = null, best = effectRange * effectRange;
+    for (let tz = Math.floor((z - effectRange) / tileSize); tz <= Math.floor((z + effectRange) / tileSize); tz++) {
+      for (let tx = Math.floor((x - effectRange) / tileSize); tx <= Math.floor((x + effectRange) / tileSize); tx++) {
+        const anchor = tiles.get(tx + ',' + tz)?.expanded?.frostfire;
+        if (!anchor || Math.abs(anchor[0]) >= 10_000 || Math.abs(anchor[2]) >= 10_000) continue;
+        const distance = (anchor[0] + .5 - x) ** 2 + (anchor[2] + .5 - z) ** 2;
+        if (distance < best) { nearest = anchor; best = distance; }
+      }
+    }
+    return nearest;
+  }
+
   return Object.freeze({
     get: (x, y, z) => readCell(x, y, z, false),
-    ...(expanded ? { getExpansion: (x, y, z) => readCell(x, y, z, true) } : {}),
+    ...(expanded ? { getExpansion: (x, y, z) => readCell(x, y, z, true), frostfireNear } : {}),
     occupied(key) {
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
       if (!match) return false;

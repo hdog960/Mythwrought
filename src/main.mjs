@@ -79,7 +79,8 @@ import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
 import {exportPack3Portable,inspectPack3Portable,restorePack3Portable} from './builder-assets/pack3-portable.mjs';
 import {createCaveFarWallGpu} from './manual-caves/c6-far-wall-gpu.mjs';
 import * as nonblockGeometry from './nonblock/candidate-scene.mjs';
-import {environmentalWaterEffects,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
+import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
+import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
@@ -233,10 +234,12 @@ function start(nonblockStage=null,developmentHost=null){
   let nonblockWorld,nonblockChunk,nonblockScene,nonblockBuffer,nonblockDrawKey='',nonblockVertexCount=0;
   let nonblockParents=new Set();
   let effectBuffer,effectBytes=0,effectVertexCount=0,lastEffectUpload=-Infinity,worldEffects=null;
+  let frostfireAnchor=null,frostfireEffects=null;
   function retireLiveScenery(){
     if(nonblockBuffer)gl.deleteBuffer(nonblockBuffer);
     nonblockWorld=null;nonblockScene=null;nonblockBuffer=null;nonblockVertexCount=0;nonblockDrawKey='';
     nonblockParents.clear();effectVertexCount=0;lastEffectUpload=-Infinity;worldEffects=null;
+    frostfireAnchor=null;frostfireEffects=null;
     for(const key of ['nonblockVertices','nonblockInstances','nonblockFarInstances',
       'nonblockGpuBytes','nonblockDrawCalls','nonblockEffects','nonblockEffectVertices','nonblockWaterEffects'])
       canvas.dataset[key]='0';
@@ -344,20 +347,32 @@ function start(nonblockStage=null,developmentHost=null){
     return hit;
   }
   const emptyEffects={instances:0,vertices:new Float32Array()};
-  function drawStagedEffects(now,sampleEffects,waterChunks){
+  function combineEffects(first,second){
+    if(!second.instances)return first;
+    if(!first.instances)return second;
+    const vertices=new Float32Array(first.vertices.length+second.vertices.length);
+    vertices.set(first.vertices);vertices.set(second.vertices,first.vertices.length);
+    return {instances:first.instances+second.instances,vertices};
+  }
+  function drawStagedEffects(now,sampleEffects,waterChunks,allowFrostfire){
     if(now-lastEffectUpload>=65){
       lastEffectUpload=now;
       const parents=nonblockBuffer?nonblockParents:new Set();
       const state={seconds:now/1000,seed:world.seed,viewer:eye(),parents};
       let effects=sampleEffects?.(state)??emptyEffects;
-      const water=waterChunks?.length?environmentalWaterEffects(world,waterChunks,state.viewer,16-effects.instances):[];
-      canvas.dataset.nonblockWaterEffects=String(water.length);
-      if(water.length){
-        const wet=prepareCandidateEffects(water)(state);
-        const vertices=new Float32Array(effects.vertices.length+wet.vertices.length);
-        vertices.set(effects.vertices);vertices.set(wet.vertices,effects.vertices.length);
-        effects={instances:effects.instances+wet.instances,vertices};
+      const nearby=allowFrostfire?world.base.frostfireNear(player.x,player.z):null;
+      const anchor=nearby&&chunks.has(runtimeMeshKey(chunkCoord(nearby[0]),chunkCoord(nearby[2]),0))?nearby:null;
+      if(anchor!==frostfireAnchor){
+        frostfireAnchor=anchor;
+        frostfireEffects=anchor?prepareFrostfireShrineEffects(world,{anchor}):null;
       }
+      const fire=effects.instances<=MAX_EFFECTS-2?frostfireEffects?.(state)??emptyEffects:emptyEffects;
+      effects=combineEffects(effects,fire);
+      canvas.dataset.frostfireEmitters=String(fire.instances);
+      canvas.dataset.frostfireVertices=String(fire.vertices.length/9);
+      const water=waterChunks?.length?environmentalWaterEffects(world,waterChunks,state.viewer,MAX_EFFECTS-effects.instances):[];
+      canvas.dataset.nonblockWaterEffects=String(water.length);
+      if(water.length)effects=combineEffects(effects,prepareCandidateEffects(water)(state));
       const {vertices}=effects;
       effectVertexCount=vertices.length/9;
       canvas.dataset.nonblockEffects=String(effects.instances);
@@ -2112,11 +2127,13 @@ function start(nonblockStage=null,developmentHost=null){
       canvas.dataset.veilreachWaterCulledVertices=String(waterCulledVertices);
       const effects=nonblockStage?.effects??worldEffects;
       const wet=combinedWorld()&&!nonblockStage?.effects?waterChunks:null;
-      if(effects||wet?.length)drawStagedEffects(now,effects,wet);
+      const drawFrostfire=!nonblockStage&&world.base?.hasFrostfireShrines;
+      if(effects||wet?.length||drawFrostfire)drawStagedEffects(now,effects,wet,drawFrostfire);
       else if(effectVertexCount){
         effectVertexCount=0;lastEffectUpload=-Infinity;
         canvas.dataset.nonblockEffects='0';canvas.dataset.nonblockEffectVertices='0';
         canvas.dataset.nonblockWaterEffects='0';
+        canvas.dataset.frostfireEmitters='0';canvas.dataset.frostfireVertices='0';
       }
       // A faint world-space targeted-block outline, never a HUD covering the scene.
       const focused=help.hidden&&!sceneryHit?inspectBlockTarget(world,eye(),facing(),selected,player,selectedRotation):null;

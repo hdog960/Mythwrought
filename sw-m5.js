@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-uni-handcraft-rc1';
-const ASSET_RELEASE='20261204-uni-handcraft-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-frostfire-rc1';
+const ASSET_RELEASE='20261204-world-ascension-frostfire-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -75,6 +75,7 @@ const SOURCE_ASSETS=[
   "./src/frostbound/landmark-formations.mjs",
   "./src/frostbound/sleeping-titan.mjs",
   "./src/frostbound/frostfire-shrine.mjs",
+  "./src/frostbound/frostfire-effects.mjs",
   "./src/world-ascension/surface-columns.mjs",
   "./src/frostbound/winter-ground-cover.mjs",
   "./src/world-ascension/underworld-entrance.mjs",

@@ -545,6 +545,8 @@ export class FourRegionWorld extends VoxelWorld{
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||this.#frostboundLandmarks?.occupied(key)||false;}
   surfaceApproachUpperOccupied(key){return this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||this.#frostboundLandmarks?.occupied(key)||false;}
+  get hasFrostfireShrines(){return this.#frostboundLandmarks?.frostfireNear!==undefined;}
+  frostfireNear(x,z){return this.#frostboundLandmarks?.frostfireNear?.(x,z)??null;}
   get hasNaturalNonCubeShapes(){return usesMountainV8Terrain(this.profile.generator);}
   get cachedBiomeColumns(){return this._biomeColumns.size;}
   get generationProfile(){return this.profile;}
