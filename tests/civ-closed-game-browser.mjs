@@ -725,6 +725,8 @@ try {
           clearStatuses: ['cancelled', 'committed', 'committed'] });
         interruptions = { pending, cancelled, committed, reconciled };
       } else if (terminalCombat) {
+        const inventoryLabel = '2 × Dry Twig';
+        assert.equal(await active.locator('#civInventory p').textContent(), 'No items yet.');
         for (const health of [23, 15, 7]) {
           await swing(active, 'Hit Goblin · ' + health + ' health');
           assert.equal(await displayedHealth(active), health);
@@ -750,12 +752,23 @@ try {
         assert.deepEqual(hit.inventory.stock, Object.fromEntries(loot.awards.map(({ itemId, quantity }) => [itemId, quantity])));
         assert.deepEqual(hit.receipts.slice(-3), ['mob:attack-reserve', 'mob:starter-lethal-hit', 'mob:attack-clear']);
         assert.equal(hit.receipts.filter(source => source === 'mob:starter-lethal-hit').length, 1);
+        async function expectInventory(page) {
+          await page.locator('#menu').tap();
+          await page.locator('#advancedMenu > summary').tap();
+          const panel = page.getByRole('region', { name: 'Inventory' });
+          assert.equal(await panel.getByRole('listitem').count(), 1);
+          const item = panel.getByText(inventoryLabel, { exact: true });
+          assert.ok(await item.isVisible());
+          assert.equal(await panel.locator('p').isVisible(), false);
+        }
+        await expectInventory(active);
         await active.close();
         active = await openApp();
         await expectHost(active, 'active');
         await waitCombat(active);
         assert.equal(await active.evaluate(id => window.__mythwroughtTest.mobPersistedRoster().some(actor => actor.id === id), adoption.id), false);
         assert.deepEqual(await combatState(), hit);
+        await expectInventory(active);
       } else {
         await swing(active, 'Hit Goblin · 23 health');
         assert.equal(await displayedHealth(active), 23);
@@ -778,7 +791,8 @@ try {
       nativeDrawOnColdReopen: !terminalCombat, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
       ...(natural ? { starterBirth: adoption.starterBirth, manualSpawnRefused: true, staleSourceRevoked: true } : {}),
       ...(attack ? { nativeMineCommitted: true, coldHealth: terminalCombat ? null : 23, combat: hit } : {}),
-      ...(terminalCombat ? { coldDefeatAndLootPreserved: true } : {}),
+      ...(terminalCombat ? { coldDefeatAndLootPreserved: true, visibleInventory: '2 × Dry Twig',
+        inventoryUpdatedOnAwardAndReopen: true } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {

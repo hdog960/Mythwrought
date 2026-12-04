@@ -995,6 +995,7 @@ function start(nonblockStage=null,developmentHost=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
+  const updatePrivateInventory=developmentHost?.mountInventory?.(document.getElementById('advancedMenu'),developmentHost.inventory);
   let redwashCounter=null;
   function readRedwashAccess(){
     if(redwashCounter)return redwashCounter.read();
@@ -1030,6 +1031,7 @@ function start(nonblockStage=null,developmentHost=null){
       if(starterCombatClosed)return;
       if(!canonical.ok||!canonical.roster){message('Creature roster needs to reopen');return;}
       committedMobRoster=canonical.roster;
+      updatePrivateInventory?.(canonical.inventory);
       resetLiveMobSession();
       const {kind,healthAfter,awards}=JSON.parse(result.receipt.outcome);
       if(kind==='starter-mob-defeat'){

@@ -159,6 +159,8 @@ Use `--starter-attack-recovery` to exercise two strict IndexedDB write interrupt
 
 Use `--starter-loot` for the original UNI atomic defeat and Artifice drop table in the closed game. Three native Mine swings reduced the natural Goblin from 31 to 7 health with empty inventory. The fourth removed the Goblin and credited two dry twigs in the same strict transaction at revision 13. Revision 14 cleared the attack reservation. Cold Chromium startup verified the receipt, original table, persisted roster and exact inventory bytes, with one loot claim. The terrain and earlier receipts stayed exact. The route is scoped to the signed private starter and uses the existing canonical aggregate. [Starter loot evidence](../developer-checkpoints/evidence/2026-12-04/uni-native-starter-loot.json)
 
+The closed game's Advanced Settings inventory reads the same verified UNI aggregate. Chromium opened the panel through the real game menu and displayed **2 × Dry Twig** immediately after the award and after a cold reopen. The name comes from the exact original Artifice material catalog. The existing inventory and receipt bytes provide the panel's contents. [Visible inventory evidence](../developer-checkpoints/evidence/2026-12-04/uni-private-inventory-browser.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh

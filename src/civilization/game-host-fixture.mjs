@@ -11,6 +11,7 @@ import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs
 import { withReconciledVillageWorld } from './placement-owner.mjs';
 import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
 import { openPrivateRedwashCounter, privateRedwashPlacement } from './redwash-counter.mjs';
+import { mountPrivateInventory } from './private-inventory-view.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 
@@ -106,7 +107,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
         return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
           starterBirth: canonical.starterBirth, canAttack, attackPending: canonical.attackPending });
       } : null;
-      return run(result, saves, { readRoster, roster: canonical.roster, connectStarter, connectRedwash });
+      return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory, connectStarter, connectRedwash });
     });
   }
 
@@ -126,6 +127,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
     }
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
       canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
-      connectRedwash: canonical.connectRedwash });
+      connectRedwash: canonical.connectRedwash, inventory: canonical.inventory,
+      mountInventory: canonical.connectStarter ? mountPrivateInventory : null });
   });
 }

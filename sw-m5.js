@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-desert-discoveries-rc1';
-const ASSET_RELEASE='20261204-world-ascension-desert-discoveries-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-uni-private-inventory-rc1';
+const ASSET_RELEASE='20261204-uni-private-inventory-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -39,6 +39,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/private-roster-adoption.mjs",
   "./src/age-of-integration/private-inventory-ports.mjs",
   "./src/age-of-artifice/lr/loot.mjs",
+  "./src/age-of-artifice/rm/catalog.mjs",
   "./src/age-of-discovery/adventure-commit-guard.mjs",
   "./src/age-of-divinity/pending-plans.mjs",
   "./src/age-of-integration/atomic-starter-defeat.mjs",
@@ -54,6 +55,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/unified-pending-guard.mjs",
   "./src/age-of-integration/private-starter-combat.mjs",
   "./src/civilization/game-host-fixture.mjs",
+  "./src/civilization/private-inventory-view.mjs",
   "./src/civilization/redwash-counter.mjs",
   "./src/civilization/trade-materializer.mjs",
   "./src/civilization/placement-owner.mjs",

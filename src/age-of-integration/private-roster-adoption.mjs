@@ -102,7 +102,7 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           (!Object.hasOwn(outcome, 'starterBirth') || outcome.starterBirth) &&
           rosterReceiptMatches(receipts, adoption, outcome.starterBirth, { original: outcome.checksum, checksum: source.checksum,
             settlement, seed, generator: scope.profileId, inventory, payload }))
-        return { ok: true, roster, starterBirth: outcome.starterBirth, attackPending };
+        return { ok: true, roster, starterBirth: outcome.starterBirth, attackPending, inventory };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
   } finally {
