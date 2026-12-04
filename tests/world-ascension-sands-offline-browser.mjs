@@ -82,6 +82,7 @@ const aetherwildsWindArchive = process.argv.includes('--aetherwilds-wind-archive
 const aetherwildsWindReturn = process.argv.includes('--aetherwilds-wind-return');
 const aetherwildsWindCouncil = process.argv.includes('--aetherwilds-wind-council');
 const aetherwildsWindObservatory = process.argv.includes('--aetherwilds-wind-observatory');
+const aetherwildsWindVault = process.argv.includes('--aetherwilds-wind-vault');
 const aetherwildsRootMaze = process.argv.includes('--aetherwilds-root-maze');
 const aetherwildsCanopyGallery = process.argv.includes('--aetherwilds-canopy-gallery');
 const aetherwildsHeartwoodSanctum = process.argv.includes('--aetherwilds-heartwood-sanctum');
@@ -104,7 +105,7 @@ const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsWindCouncil ||
-  aetherwildsWindObservatory ||
+  aetherwildsWindObservatory || aetherwildsWindVault ||
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
@@ -351,6 +352,10 @@ if (aetherwildsWindCouncil) {
 if (aetherwildsWindObservatory) {
   const council = JSON.parse(await readPortable('aetherwilds-wind-council-browser.json'));
   crossingFixture.canonical = council.canonical;
+}
+if (aetherwildsWindVault) {
+  const observatory = JSON.parse(await readPortable('aetherwilds-wind-observatory-browser.json'));
+  crossingFixture.canonical = observatory.canonical;
 }
 if (aetherwildsRootMaze) {
   const previous = JSON.parse(await readPortable('aetherwilds-wind-return-browser.json'));
@@ -664,7 +669,64 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsWindObservatory) {
+  if (aetherwildsWindVault) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    const aim = (x, y, z) => page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(...point), [x, y, z]);
+    startPhase('open Petal vault from the original Gale Council');
+    await feedback('Restored your Aetherwilds position');
+    await page.evaluate(() => window.__mythwroughtTest.teleportCave(-1791, -50, -2190));
+    await aim(-1790.5, -48.5, -2188.5);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await page.getByRole('button', { name: 'Open Petal vault', exact: true }).tap();
+    await feedback('Petal vault opened');
+    const vault = JSON.parse((await readHarvest()).receipts.at(-1).outcome);
+    assert.equal(vault.vault, 'vault-admission');
+
+    startPhase('walk through the original vault and down into Gale retreat');
+    const vaultExit = await walkAetherwilds(0, 'z', 1, -2160.67);
+    await aim(-1790.5, -48.5, -2159.5);
+    await page.getByRole('button', { name: 'Open Gale retreat', exact: true }).tap();
+    await feedback('Gale retreat opened');
+    const retreat = JSON.parse((await readHarvest()).receipts.at(-1).outcome);
+    assert.equal(retreat.retreat, 'retreat-admission');
+    const south = await walkAetherwilds(0, 'z', 1, -2156.66);
+    const east = await walkAetherwilds(Math.PI / 2, 'x', 1, -1785.65);
+    assert.ok(Math.abs(east.pose.feet + 58) < .06);
+    const entry = await walkAetherwilds(0, 'z', 1, -2154.66);
+
+    startPhase('open the original retreat return at its lower portal and walk the lower passage');
+    const returnDoor = await walkAetherwilds(Math.PI / 2, 'x', 1, -1781.66);
+    await aim(-1781.5, -56.5, -2155.5);
+    await page.getByRole('button', { name: 'Open Gale retreat return', exact: true }).tap();
+    await feedback('Gale retreat return opened');
+    const returnReceipt = JSON.parse((await readHarvest()).receipts.at(-1).outcome);
+    assert.equal(returnReceipt.retreatReturn, 'return-verified');
+    assert.equal(returnReceipt.observatoryReturn, 'return-verified');
+    assert.equal(returnReceipt.councilReturn, 'return-verified');
+    assert.equal(returnReceipt.returnGate, 'return-verified');
+    const passage = await walkAetherwilds(Math.PI, 'z', -1, -2180.37);
+    assert.ok([vaultExit, south, east, entry, returnDoor, passage].every(result => result.pose.onGround && result.error === 0));
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Gale retreat return passage');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), pose = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 4);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('cold reopen in the original retreat return with all Verdant permissions');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.pose.x, pose.x);
+    assert.equal(restored.pose.z, pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      vaultExit, south, east, entry, returnDoor, passage, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsWindObservatory) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     const aim = (x, y, z) => page.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(...point), [x, y, z]);
     startPhase('open the original Wind instrument workshop from the Wind Archive');

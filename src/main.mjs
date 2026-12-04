@@ -1538,6 +1538,8 @@ function start(nonblockStage=null,developmentHost=null){
           trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
           trialTarget.kind==='root-gallery'?'Open Canopy Gallery':trialTarget.kind==='root-sanctum'?'Inspect Canopy Gallery':
           trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
+          trialTarget.kind==='vault'?'Open Petal vault':trialTarget.kind==='retreat'?'Open Gale retreat':
+          trialTarget.kind==='retreat-return'?'Open Gale retreat return':
           trialTarget.kind==='workshop'?'Open Wind instrument workshop':trialTarget.kind==='observatory'?'Open Cloud observatory':
           trialTarget.kind==='observatory-return'?'Open Cloud observatory return':
           trialTarget.kind==='cistern'?'Open Wind Cistern':trialTarget.kind==='council'?'Open Gale Council':
@@ -1590,20 +1592,8 @@ function start(nonblockStage=null,developmentHost=null){
         nativeDimension?.requestRefresh(changedCells);
       }
       if(state.windReliquary&&(!windBells||state.windReliquary.bells.revision>=windBells.revision)){
-        const changed=arrivalTerrain.trial.openTrial();
-        const gallery=arrivalTerrain.trial.admitGallery(state.windReliquary.bells,saved.revision);
-        const sanctum=state.windReliquary.sanctum?arrivalTerrain.trial.openSanctum(saved.revision):[];
-        const bridge=state.windReliquary.bridge?arrivalTerrain.trial.openBridge(saved.revision):[];
-        const archive=state.windReliquary.archive?arrivalTerrain.trial.openArchive(saved.revision):[];
-        const returnPassage=state.windReliquary.returnGate?arrivalTerrain.trial.openReturn(saved.revision):[];
-        const cistern=state.windReliquary.cistern?arrivalTerrain.trial.openCistern(state.windReliquary.bells,saved.revision):[];
-        const council=state.windReliquary.council?arrivalTerrain.trial.openCouncil(saved.revision):[];
-        const councilReturn=state.windReliquary.councilReturn?arrivalTerrain.trial.openCouncilReturn(saved.revision):[];
-        const workshop=state.windReliquary.workshop?arrivalTerrain.trial.openWorkshop(saved.revision):[];
-        const observatory=state.windReliquary.observatory?arrivalTerrain.trial.openObservatory(saved.revision):[];
-        const observatoryReturn=state.windReliquary.observatoryReturn?arrivalTerrain.trial.openObservatoryReturn(saved.revision):[];
-        nativeDimension?.requestRefresh([...changed,...gallery,...sanctum,...bridge,...archive,...returnPassage,
-          ...cistern,...council,...councilReturn,...workshop,...observatory,...observatoryReturn],{blockMotion:true});
+        const changed=arrivalTerrain.trial.restoreProgress(state.windReliquary,saved.revision);
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
         windBells=state.windReliquary.bells;
       }
       if(state.rootMaze){
@@ -1849,7 +1839,9 @@ function start(nonblockStage=null,developmentHost=null){
             memory.complete?'Root Memory complete':memory.progress?'Root Memory · '+memory.progress+'/3':'Root Memory reset');
           return;
         }
-        message(action==='workshop'?'Wind instrument workshop opened':action==='observatory'?'Cloud observatory opened':
+        message(action==='vault'?'Petal vault opened':action==='retreat'?'Gale retreat opened':
+          action==='retreat-return'?'Gale retreat return opened':
+          action==='workshop'?'Wind instrument workshop opened':action==='observatory'?'Cloud observatory opened':
           action==='observatory-return'?'Cloud observatory return opened':
           action==='cistern'?'Wind Cistern opened':action==='council'?'Gale Council opened':
           action==='council-return'?'Gale Council return opened':

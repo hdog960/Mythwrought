@@ -1,7 +1,8 @@
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { CLOUD_OBSERVATORY, CLOUD_OBSERVATORY_RETURN, GALE_COUNCIL, GALE_COUNCIL_RETURN, WIND_ARCHIVE, WIND_BRIDGE, WIND_CISTERN,
-  WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_RETURN, WIND_SANCTUM, WIND_WORKSHOP } from './aetherwilds-wind-reliquary.mjs';
+import { CLOUD_OBSERVATORY, CLOUD_OBSERVATORY_RETURN, GALE_COUNCIL, GALE_COUNCIL_RETURN, GALE_RETREAT, GALE_RETREAT_RETURN,
+  PETAL_VAULT, WIND_ARCHIVE, WIND_BRIDGE, WIND_CISTERN, WIND_ENTRY, WIND_RELIQUARY_SITE, WIND_RETURN, WIND_SANCTUM,
+  WIND_WORKSHOP } from './aetherwilds-wind-reliquary.mjs';
 
 const source = 'aetherwilds:wind-reliquary';
 const initialBells = puzzleStart22(0, 0);
@@ -33,10 +34,14 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
     const workshop = record && Object.hasOwn(record, 'workshop');
     const observatory = record && Object.hasOwn(record, 'observatory');
     const observatoryReturn = record && Object.hasOwn(record, 'observatoryReturn');
+    const vault = record && Object.hasOwn(record, 'vault');
+    const retreat = record && Object.hasOwn(record, 'retreat');
+    const retreatReturn = record && Object.hasOwn(record, 'retreatReturn');
     if (!exact(record, ['site', 'gate', 'bells', ...(sanctum ? ['sanctum'] : []),
       ...(bridge ? ['bridge'] : []), ...(archive ? ['archive'] : []), ...(returnGate ? ['returnGate'] : []),
       ...(cistern ? ['cistern'] : []), ...(council ? ['council'] : []), ...(councilReturn ? ['councilReturn'] : []),
-      ...(workshop ? ['workshop'] : []), ...(observatory ? ['observatory'] : []), ...(observatoryReturn ? ['observatoryReturn'] : [])]) ||
+      ...(workshop ? ['workshop'] : []), ...(observatory ? ['observatory'] : []), ...(observatoryReturn ? ['observatoryReturn'] : []),
+      ...(vault ? ['vault'] : []), ...(retreat ? ['retreat'] : []), ...(retreatReturn ? ['retreatReturn'] : [])]) ||
         record.site !== WIND_RELIQUARY_SITE || record.gate !== WIND_ENTRY.gate ||
         sanctum && (record.sanctum !== WIND_SANCTUM.gate || record.bells?.complete !== true) ||
         bridge && (!sanctum || record.bridge !== WIND_BRIDGE.gate) ||
@@ -47,7 +52,10 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         councilReturn && (!council || record.councilReturn !== GALE_COUNCIL_RETURN.gate) ||
         workshop && (!archive || record.workshop !== WIND_WORKSHOP.gate) ||
         observatory && (!workshop || record.observatory !== CLOUD_OBSERVATORY.gate) ||
-        observatoryReturn && (!observatory || record.observatoryReturn !== CLOUD_OBSERVATORY_RETURN.gate))
+        observatoryReturn && (!observatory || record.observatoryReturn !== CLOUD_OBSERVATORY_RETURN.gate) ||
+        vault && (!council || record.vault !== PETAL_VAULT.gate) ||
+        retreat && (!vault || record.retreat !== GALE_RETREAT.gate) ||
+        retreatReturn && (!retreat || record.retreatReturn !== GALE_RETREAT_RETURN.gate))
       return false;
     return validSequentialTrial(record.bells, initialBells, WIND_ENTRY.to);
   }
@@ -59,7 +67,17 @@ export function createAetherwildsWindTrialOwner(actorId, { observe, trial }) {
         request.attemptId !== String(request.expectedRevision + 1) || request.evidence !== JSON.stringify(target)) return null;
     const prior = state.windReliquary;
     let record;
-    if (target.kind === 'observatory-return') {
+    if (target.kind === 'retreat-return') {
+      if (prior?.retreat !== GALE_RETREAT.gate || prior.retreatReturn ||
+          !trial.prepareRetreatReturn(request.expectedRevision)) return null;
+      record = { ...prior, retreatReturn: GALE_RETREAT_RETURN.gate };
+    } else if (target.kind === 'retreat') {
+      if (prior?.vault !== PETAL_VAULT.gate || prior.retreat || !trial.prepareRetreat(request.expectedRevision)) return null;
+      record = { ...prior, retreat: GALE_RETREAT.gate };
+    } else if (target.kind === 'vault') {
+      if (prior?.council !== GALE_COUNCIL.gate || prior.vault || !trial.prepareVault(request.expectedRevision)) return null;
+      record = { ...prior, vault: PETAL_VAULT.gate };
+    } else if (target.kind === 'observatory-return') {
       if (prior?.observatory !== CLOUD_OBSERVATORY.gate || prior.observatoryReturn ||
           !trial.prepareObservatoryReturn(request.expectedRevision)) return null;
       record = { ...prior, observatoryReturn: CLOUD_OBSERVATORY_RETURN.gate };
