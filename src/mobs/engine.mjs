@@ -226,11 +226,11 @@ export class MobEngine {
     };
   }
 
-  static fromCheckpoint(world, state) {
+  static fromCheckpoint(world, state, { resolveSpecies = getSpecies } = {}) {
     if (!state || !limits(state.seed,-2147483648,2147483647) ||
         !limits(state.next,0,Number.MAX_SAFE_INTEGER-1) || !Array.isArray(state.entities) ||
         state.entities.length > state.maxEntities) throw TypeError('Invalid mob engine checkpoint');
-    const engine=new MobEngine(world,state.seed,{maxEntities:state.maxEntities,maxActive:state.maxActive});
+    const engine=new MobEngine(world,state.seed,{maxEntities:state.maxEntities,maxActive:state.maxActive,resolveSpecies});
     const identityPrefix='mob-'+(state.seed>>>0).toString(36)+'-';
     engine.#next=state.next;
     for (const row of state.entities) {
@@ -239,7 +239,7 @@ export class MobEngine {
       const serial=Number.parseInt(key,36);
       if (!limits(serial,1,state.next) || serial.toString(36)!==key || engine.#entities.has(row.id))
         throw TypeError('Invalid or duplicate mob identity');
-      const species=getSpecies(row.species);
+      const species=resolveSpecies(row.species);
       if (species?.implementation!=='preview' || !Object.hasOwn(transitions,row.state) ||
           !validPoint(row.origin) || !validPoint(row.position) || !validPoint(row.velocity) ||
           row.velocity.some(value=>Math.abs(value)>16) || !Number.isFinite(row.yaw) ||

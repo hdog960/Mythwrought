@@ -77,7 +77,8 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const ore = oreHost && createPrivateAetherwildsOre({ site, actorId, ...oreHost });
   const crossing = rodHost?.crossing && createAetherwildsCrossingOwner({ pair: rodHost.pair, actorId, ...rodHost.crossing });
   const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, rodHost.readPlant);
-  const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, rodHost.readPosition);
+  const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
+    rodHost.readWildlife ?? (() => null));
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
   const windTrial = rodHost?.windTrial && createAetherwildsWindTrialOwner(actorId, rodHost.windTrial);
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });

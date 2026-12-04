@@ -31,6 +31,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
   const { owners, contains } = stream;
   const actorView = { resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key) };
   let fauna, faunaError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
+  let restoredWildlife = null, wildlifePaused = false;
   const skyFog = [.57, .69, .73], caveFog = [.053, .068, .088];
   const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
   function ready() {
@@ -78,12 +79,14 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
       total += count;
     }
     if (!fauna && !faunaError) {
-      try { fauna = createAetherwildsWildlife(gl, terrain, actorView); }
+      try { fauna = createAetherwildsWildlife(gl, terrain, actorView, restoredWildlife); }
       catch (error) { faunaError = error.message; }
     }
     if (fauna) {
-      animationTime += dt;
-      fauna.advance(player, dt);
+      if (!wildlifePaused && dt > 0) {
+        animationTime += dt;
+        fauna.advance(player, dt);
+      }
       animalFrame = fauna.draw({ eye: [player.x, player.feet + 1.55, player.z],
         forward: forwardVector(yaw, pitch), right: [-Math.cos(yaw), 0, Math.sin(yaw)],
         up: [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)],
@@ -97,6 +100,11 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     requestRefresh: stream.requestRefresh,
     resident: actorView.resident,
     wildlife: () => ({ meadowGlider: null, barkLantern: null, ...fauna?.snapshot(), error: faunaError ?? null, ...animalFrame }),
+    captureWildlife: () => fauna?.checkpoint() ?? restoredWildlife,
+    restoreWildlife(checkpoint) {
+      if (!fauna) restoredWildlife = checkpoint;
+    },
+    pauseWildlife(paused) { wildlifePaused = paused; },
     close() {
       fauna?.close();
       if (!gl.isContextLost()) for (const { buffer } of owners.values()) if (buffer && gl.isBuffer(buffer)) gl.deleteBuffer(buffer);

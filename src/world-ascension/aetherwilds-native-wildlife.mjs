@@ -40,12 +40,38 @@ const cover = Object.freeze([
   { cell: [-2222, 42, -1836], material: 'aw:amber-frond' },
   { cell: [-2223, 42, -1836], material: 'aw:rootbell' },
 ]);
+const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
+const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',
+  'important', 'juvenile', 'randomState'];
+const sourceAnimals = seed => seed === 19 ? [meadow, lantern] : [meadow];
+const exact = (value, fields) => value && Object.keys(value).length === fields.length &&
+  fields.every(field => Object.hasOwn(value, field));
+const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+
+export function validAetherwildsWildlife(checkpoint, seed) {
+  const animals = sourceAnimals(seed), capacity = animals.length;
+  if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) || checkpoint.maxEntities !== capacity ||
+      checkpoint.maxActive !== capacity || !Array.isArray(checkpoint.entities) ||
+      checkpoint.entities.length < 1 || checkpoint.entities.length > capacity ||
+      checkpoint.next !== checkpoint.entities.length) return false;
+  const prefix = 'mob-' + (seed >>> 0).toString(36) + '-';
+  return checkpoint.entities.every((row, index) => {
+    const animal = animals[index], [x, y, z] = animal.home;
+    return exact(row, actorFields) && row.id === prefix + (index + 1).toString(36) && row.species === animal.id &&
+      vector(row.origin) && row.origin.every((coordinate, axis) => coordinate === animal.home[axis]) &&
+      vector(row.position) && Math.hypot(row.position[0] - x, row.position[2] - z) <= 6 &&
+      Math.abs(row.position[1] - y) <= 5 && vector(row.velocity) && row.velocity.every(value => Math.abs(value) <= 16) &&
+      Number.isFinite(row.yaw) && Math.abs(row.yaw) <= Math.PI && ['active', 'idle', 'dormant'].includes(row.state) &&
+      row.health === animal.species.combat.health && row.homeChunk === null && row.important === false &&
+      row.juvenile === false && Number.isInteger(row.randomState) && row.randomState >= 0 && row.randomState <= 0xffffffff;
+  });
+}
 const unit = (x, z) => {
   const distance = Math.hypot(x, z);
   return distance > .0001 ? [x / distance, z / distance] : [0, 0];
 };
 
-export function createAetherwildsWildlife(gl, terrain, view) {
+export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null) {
   // Only the authored solid cells take part in creature navigation.
   const world = { get: (x, y, z) => terrain.world.get(x, y, z) === BLOCK.AIR ? BLOCK.AIR : BLOCK.STONE };
   const query = createWorldQuery(world, {
@@ -53,20 +79,23 @@ export function createAetherwildsWildlife(gl, terrain, view) {
     resident: (cx, cz, section) => view.resident(cx * 16, runtimeSectionBounds(section).minY, cz * 16),
     revision: terrain.harvestRevision,
   });
-  const definitions = new Map([[meadow.id, meadow]]);
-  if (terrain.world.seed === 19) definitions.set(lantern.id, lantern);
-  const engine = new MobEngine(query, terrain.world.seed, { maxEntities: definitions.size, maxActive: definitions.size,
-    resolveSpecies: id => definitions.get(id)?.species ?? null });
+  const seed = terrain.world.seed, animals = sourceAnimals(seed);
+  const definitions = new Map(animals.map(animal => [animal.id, animal]));
+  const resolveSpecies = id => definitions.get(id)?.species ?? null;
+  if (checkpoint && !validAetherwildsWildlife(checkpoint, seed)) throw Error('Invalid saved native wildlife');
+  const engine = checkpoint ? MobEngine.fromCheckpoint(query, checkpoint, { resolveSpecies }) :
+    new MobEngine(query, seed, { maxEntities: definitions.size, maxActive: definitions.size, resolveSpecies });
   function validHabitat({ home, biome, species }) {
     return terrain.biomeAt(home[0], home[2]) === biome && query.grounded(home, species.body);
   }
-  const gliderId = validHabitat(meadow) && engine.spawn(meadow.id, meadow.home);
+  const gliderId = checkpoint ? checkpoint.entities[0].id : validHabitat(meadow) && engine.spawn(meadow.id, meadow.home);
   if (!gliderId) {
     engine.dispose();
     throw Error('Original Meadow Glider habitat is not clear and resident');
   }
   const renderer = createLiveMobRenderer(gl, new Map([...definitions.values()].map(animal => [animal.id, animal.mesh])));
-  let lanternId = null, gliderTick = 0, lanternTick = 0, gliderIntent = 'forage', lanternIntent = 'forage';
+  let lanternId = checkpoint?.entities[1]?.id ?? null;
+  let gliderTick = 0, lanternTick = 0, gliderIntent = 'forage', lanternIntent = 'forage';
   const hold = { direction: [0, 0], mode: 'fly', vertical: 0 };
   function advance(player, seconds) {
     if (!lanternId && definitions.has(lantern.id) && Math.hypot(player.x - lantern.home[0], player.z - lantern.home[2]) < 24 &&
@@ -123,6 +152,7 @@ export function createAetherwildsWildlife(gl, terrain, view) {
       return { meadowGlider: observed(meadow, gliderId, gliderIntent) ?? null,
         barkLantern: observed(lantern, lanternId, lanternIntent) ?? null };
     },
+    checkpoint: () => engine.checkpoint(),
     close() { engine.dispose(); renderer.dispose(); },
   });
 }

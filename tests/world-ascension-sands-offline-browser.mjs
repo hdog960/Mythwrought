@@ -81,11 +81,13 @@ const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsBarkLantern = process.argv.includes('--aetherwilds-bark-lantern');
+const aetherwildsWildlifeSave = process.argv.includes('--aetherwilds-wildlife-save');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern || aetherwildsPosition;
+  aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsWildlifeSave || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -577,7 +579,61 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsGpuRecovery) {
+  if (aetherwildsWildlifeSave) {
+    const original = JSON.parse(await readPortable('aetherwilds-bark-lantern-browser.json'));
+    const home = original.elderwood.frame.barkLantern.originalHome;
+    const wildlife = async () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
+    const cold = async () => {
+      assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+      await aetherwildsSceneReady();
+    };
+    startPhase('save both original actors at stable world positions through the stock Save action');
+    await cold();
+    const fixture = original.elderwood.fixtureStart;
+    await page.evaluate(({ fixture, home }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(fixture.x), Math.floor(fixture.feet), Math.floor(fixture.z));
+      game.aimAtStagedPoint(home[0], home[1] + 1.1, home[2]);
+    }, { fixture, home });
+    await page.waitForFunction(point => {
+      const frame = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      return frame.barkLantern?.clearance === 'clear' && frame.barkLantern.position[2] > point[2] + 1.55;
+    }, home, { timeout: 30000 });
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const state = await readHarvest(), savedPosition = JSON.parse(state.state).aetherwildsPosition;
+    const before = await wildlife();
+    const [glider, lantern] = savedPosition.wildlife.entities;
+    assert.equal(state.revision, 17);
+    assert.deepEqual(state.receipts.slice(0, 16), crossingFixture.canonical.receipts);
+    assert.equal(glider.id, before.meadowGlider.id);
+    assert.equal(lantern.id, before.barkLantern.id);
+    assert.deepEqual(lantern.position, before.barkLantern.position);
+    assert.deepEqual(glider.position, before.meadowGlider.position);
+    await page.locator('#save').click();
+    await feedback('Aetherwilds position saved');
+    assert.deepEqual(await readHarvest(), state);
+
+    startPhase('reopen both original actor identities in the cold installed Elderwood scene');
+    await cold();
+    await feedback('Restored your Aetherwilds position');
+    await page.waitForFunction(saved => {
+      const frame = JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife);
+      return frame.barkLantern?.id === saved.id && frame.barkLantern.clearance === 'clear' && frame.actors === 1;
+    }, lantern);
+    const restored = await wildlife();
+    assert.equal(restored.error, null);
+    assert.equal(restored.meadowGlider.id, glider.id);
+    assert.ok(Math.hypot(...restored.meadowGlider.position.map((value, axis) => value - glider.position[axis])) < .6);
+    assert.ok(Math.hypot(...restored.barkLantern.position.map((value, axis) => value - lantern.position[axis])) < .45);
+    assert.equal(await page.locator('#scene').evaluate(canvas => canvas.getContext('webgl2').getError()), 0);
+    assert.deepEqual(await readHarvest(), state);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      savedPosition, before, restored, canonical: state, duplicateSaveUnchanged: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsGpuRecovery) {
     startPhase('reopen the original sanctum and lose the real WebGL context with the menu open');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await aetherwildsSceneReady();

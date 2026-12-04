@@ -1263,6 +1263,7 @@ function start(nonblockStage=null,developmentHost=null){
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     let windTrialBusy=false,windBells=null;
+    let positionSaveBusy=false,savedNativeWildlife=null;
     const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
@@ -1381,6 +1382,7 @@ function start(nonblockStage=null,developmentHost=null){
       let pose=null;
       if(active){
         nativeDimension=ensureDestination();
+        nativeDimension.restoreWildlife(savedNativeWildlife);
         if(savedPose&&!collides(nativeDimension.world,savedPose.x,savedPose.feet,savedPose.z)&&
            collides(nativeDimension.world,savedPose.x,savedPose.feet-.05,savedPose.z)&&
            nativeDimension.preparePosition(savedPose,performance.now()))pose=savedPose;
@@ -1419,6 +1421,7 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
+            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,
             windTrial:arrivalTerrain.trial&&{observe:readWindTrial,trial:arrivalTerrain.trial},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
@@ -1451,6 +1454,7 @@ function start(nonblockStage=null,developmentHost=null){
       const saved=await owner.read();
       if(!saved.ok)return;
       const state=JSON.parse(saved.state);
+      savedNativeWildlife=state.aetherwildsPosition?.wildlife??null;
       if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
       craftedStatus=privateAetherwildsRodStatus(state);
       if(state.harvestedFlora?.length){
@@ -1631,7 +1635,7 @@ function start(nonblockStage=null,developmentHost=null){
       }
     };
     crossButton.onclick=async event=>{
-      if(crossingBusy||oreInFlight||harvestInFlight||windTrialBusy||oreNeedsRecovery||!currentCrossingPose())return;
+      if(crossingBusy||oreInFlight||harvestInFlight||windTrialBusy||positionSaveBusy||oreNeedsRecovery||!currentCrossingPose())return;
       crossingBusy=true;
       crossButton.disabled=true;
       try{
@@ -1653,18 +1657,26 @@ function start(nonblockStage=null,developmentHost=null){
       }
     };
     const savePosition=async()=>{
+      if(positionSaveBusy||!nativeDimension)return;
+      const savedView=nativeDimension;
+      positionSaveBusy=true;
+      savedView.pauseWildlife(true);
       try{
         const result=await (await openRelicOwner()).savePosition();
+        if(result.ok&&result.receipt)savedNativeWildlife=JSON.parse(result.receipt.outcome).wildlife??null;
         const text=result.ok?'Aetherwilds position saved':'Stand on solid terrain to save your Aetherwilds position.';
         saveHealth.textContent=text;
         message(text);
       }catch{message('The Aetherwilds position could not be saved. Try again.');}
+      finally{savedView.pauseWildlife(false);positionSaveBusy=false;}
     };
     return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,savePosition,
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
       restoreGraphics(){
         if(!nativeDimension)return;
+        const wildlife=nativeDimension.captureWildlife();
         nativeDimension=ensureDestination();
+        nativeDimension.restoreWildlife(wildlife);
         if(!nativeDimension.preparePosition(player,performance.now()))
           throw Error('The active Aetherwilds terrain could not be restored');
       },
@@ -2522,7 +2534,7 @@ function start(nonblockStage=null,developmentHost=null){
         const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
         canvas.dataset.aetherwildsRenderedVertices=String(nativeDimension.draw(player,width,height,program,
-          {atPos,atColor,atUv,atMat},U,dt));
+          {atPos,atColor,atUv,atMat},U,help.hidden&&!exploration.isOpen()?dt:0));
         canvas.dataset.aetherwildsWildlife=JSON.stringify(nativeDimension.wildlife());
         canvas.dataset.aetherwildsOwners=JSON.stringify(nativeDimension.stats());
         canvas.dataset.playerGrounded=String(player.onGround);
