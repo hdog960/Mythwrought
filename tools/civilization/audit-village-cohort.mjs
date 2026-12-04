@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
@@ -12,13 +12,14 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 
 const args = process.argv.slice(2);
+const exportPath = args.at(-1)?.startsWith('--stage=') ? args.pop().slice('--stage='.length) : null;
 const currentProfile = args.at(-1) === '--current-profile';
 if (currentProfile) args.pop();
 const [sourceRoot, mode, uniRoot, ...extra] = args;
 const usesUni = ['--gi2', '--durable', '--finalize', '--startup'].includes(mode);
 assert.ok(sourceRoot && !extra.length && [undefined, '--replay', '--road', '--stage', '--gi2', '--durable', '--partial', '--cohort-preflight', '--finalize', '--startup'].includes(mode) &&
-  (usesUni ? uniRoot : uniRoot === undefined),
-  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile to use v39.');
+  (usesUni ? uniRoot : uniRoot === undefined) && (exportPath === null || (mode === '--road' && exportPath)),
+  'Pass the detached Builder checkout and optional --replay, --road, --stage, --gi2, --durable, --partial, --cohort-preflight, --finalize or --startup. GI2, durable, finalize and startup modes also need a detached UNI checkout. Append --current-profile to use v39 and --stage=PATH after --road to export a browser fixture.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: sourceRoot, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -116,8 +117,11 @@ for (let rz = -4; rz <= 4 && !witness; rz++) for (let rx = -4; rx <= 4 && !witne
         qualification = await replayVillageCohort({ world, plots, connection: connection.route, doorCrossing: hearthsDoorCrossing });
       } else if (mode === '--road') {
         const reservations = candidates.map(reserve);
+        const stage = {};
         qualification = await replayVillageRoad({ world, plots, site, route: connection.route,
-          reserved: (x, z) => reservations.some(check => check(x, z)) });
+          reserved: (x, z) => reservations.some(check => check(x, z)),
+          capture: exportPath ? records => Object.assign(stage, records) : undefined });
+        if (exportPath) await writeFile(exportPath, JSON.stringify(stage) + '\n', { flag: 'wx' });
       } else {
         qualification = await auditVillageCohortStage({ world, plots, site: site.id, reviewReceipt,
           durably: mode === '--durable', resumePartial: mode === '--partial', cohort,

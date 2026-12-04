@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
+import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
@@ -19,8 +20,10 @@ const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
 const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
 const temperateTown = townArg ? JSON.parse(await readFile(townArg.slice('--temperate-town='.length), 'utf8')) : null;
-assert.ok([oasisVillage, temperateTown, serviceArg].filter(Boolean).length <= 1, 'Choose one settlement fixture');
-const stagedSettlement = oasisVillage ?? temperateTown;
+const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
+const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-village='.length), 'utf8')) : null;
+assert.ok([oasisVillage, temperateTown, v39Village, serviceArg].filter(Boolean).length <= 1, 'Choose one settlement fixture');
+const stagedSettlement = oasisVillage ?? temperateTown ?? v39Village;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const redwashCounter = process.argv.includes('--redwash-counter');
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
@@ -61,15 +64,18 @@ const canonical = natural || process.argv.includes('--canonical-roster');
 assert.ok(!stagedSettlement || !canonical, 'The staged witness covers the settlement path');
 assert.ok(stagedSettlement || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = stagedSettlement ? null : mountainV8Storage(localStorage);
-const seed = oasisVillage ? 42 : temperateTown ? 180 : Number(source.getItem(SELECTED_SEED_KEY));
+const seed = oasisVillage ? 42 : stagedSettlement ? 180 : Number(source.getItem(SELECTED_SEED_KEY));
 const record = stagedSettlement?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
 const identity = villagePlacementStageScope(record);
 assert.equal(identity.site, oasisVillage ? 'civ:surface-v1:42:2:-1' : temperateTown ? 'civ:surface-v1:180:4:0' : 'civ:surface-v1:180:-4:-3');
 assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
-assert.equal(sha256, temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
+const v39Evidence = v39Village ? JSON.parse(await readFile(resolve(root,
+  'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json'), 'utf8')) : null;
+if (v39Village) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
+assert.equal(sha256, v39Evidence?.startup.receipt.recordSha256 ?? (temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
   oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
-  '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
+  '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1'));
 const reference = villagePlacementReceiptReference(identity, sha256);
 const roadWitness = stagedSettlement?.road ??
   (settlementRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
@@ -807,7 +813,7 @@ try {
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
-      chromium: browser.version(), seed, priorPlacementSha256: sha256, ...roadResult,
+      chromium: browser.version(), seed, generator: identity.generator, priorPlacementSha256: sha256, ...roadResult,
       roadReceiptRevision: 2, priorPlacementReceiptPreserved: true, changedStageRefused: true, staleSourceRefused: true,
       interruptedPrimaryRepaired: true, mountHeldForRoadReceipt: true, realForwardControlFrom: start,
       realForwardControlTo: next, nativeRoadReopened: true,

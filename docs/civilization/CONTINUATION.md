@@ -135,6 +135,8 @@ Reuse the disposable Web Storage file left by the `--durable` command and run `C
 
 Append `--current-profile` to the cohort's `--road` and `--startup UNI_CHECKOUT` commands to run the same two original house contracts on the current v39 profile. All 66 cobbles and 68 walk positions replay in both directions. The exact 343,310-byte placement stage recovers after an interrupted base write. Startup waits for the scoped UNI receipt and preserves every physical save owner. The catalog still withholds production admission. [v39 native road](../developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-native.json) · [v39 native startup](../developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json)
 
+Append `--current-profile --stage=PATH` after `--road` to export the exact v39 placement and road for `tests/civ-closed-game-browser.mjs --v39-village=PATH`. The loopback game recovered an interrupted road write and waited for strict IndexedDB receipt 2. Native keyboard movement crossed the cold-reopened cobble, both placement receipts remained valid and the ordinary same-seed slot kept its exact bytes. [v39 closed-game evidence](../developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-browser.json)
+
 ## Main-game save ownership
 
 | Live game path | Native writer under the Civilization save-slot lock |
