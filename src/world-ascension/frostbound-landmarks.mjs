@@ -2,6 +2,7 @@ import { glacierlandsWeight, silverwoodWeight, whiteExpanseWeight } from '../fro
 import { surveyGlacierBridge, surveyWhisperingStones, surveyFrozenWorldwyrm, surveyCrownOfWinter } from '../frostbound/landmark-formations.mjs';
 import { surveySleepingTitan } from '../frostbound/sleeping-titan.mjs';
 import { surveyFrostfireShrine } from '../frostbound/frostfire-shrine.mjs';
+import { surveyBrokenCrown } from '../frostbound/broken-crown.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
@@ -23,6 +24,7 @@ const additionalFamilies = [
   { weight: whiteExpanseWeight, survey: surveySleepingTitan, variants: turns },
   { weight: whiteExpanseWeight, survey: surveyFrostfireShrine, variants: turns },
 ];
+const brokenCrown = { weight: whiteExpanseWeight, survey: surveyBrokenCrown, variants: turns };
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -51,23 +53,26 @@ function walkable(world, formation) {
   return walk(formation.route) && walk(formation.route.toReversed());
 }
 
-export function createAscensionFrostboundLandmarks(world, readNatural, readExpansion) {
+export function createAscensionFrostboundLandmarks(world, readNatural, readExpansion, readBrokenCrown) {
   const { seed } = world;
   const source = { seed, get: readNatural, edits: new Map(), _columnPlan: world._columnPlan.bind(world),
     environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
       ? BLOCK.AIR : world.environmentCaves.get(x, y, z) } };
   const expanded = readExpansion && { ...source, get: readExpansion };
+  const crownSource = readBrokenCrown && { ...source, get: readBrokenCrown };
   const tiles = new Map();
   let activeTile;
 
-  function surveyTile(tx, tz, expansion) {
+  function surveyTile(tx, tz, layer) {
     const offset = tileHash(seed, tx, tz);
     if (offset % 4 !== 0) return null;
-    const candidate = expansion ? additionalFamilies[(offset >>> 20) % (catalog.length + additionalFamilies.length) - catalog.length]
-      : catalog[(offset >>> 20) % catalog.length];
+    const roll = offset >>> 20;
+    const candidate = layer === 'crown' ? (roll % 8 === 7 ? brokenCrown : null) :
+      layer === 'expanded' ? additionalFamilies[roll % (catalog.length + additionalFamilies.length) - catalog.length]
+      : catalog[roll % catalog.length];
     if (!candidate) return null;
     const { weight, survey, variants } = candidate;
-    const terrain = expansion ? expanded : source;
+    const terrain = layer === 'crown' ? crownSource : layer === 'expanded' ? expanded : source;
     for (let start = 0; start < maxProbes; start += variants.length) {
       const slot = start / variants.length;
       // All original variants at this slot share the same immutable weight.
@@ -99,7 +104,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
     return null;
   }
 
-  function tileAt(x, z, expansion = false) {
+  function tileAt(x, z, layer = 'baseline') {
     const tx = Math.floor(x / tileSize), tz = Math.floor(z / tileSize);
     let tile = activeTile;
     // A mesh queries many voxels from the same tile. Keep the most recent
@@ -115,14 +120,13 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
       }
       activeTile = tile;
     }
-    const layer = expansion ? 'expanded' : 'baseline';
-    if (!Object.hasOwn(tile, layer)) tile[layer] = surveyTile(tx, tz, expansion);
+    if (!Object.hasOwn(tile, layer)) tile[layer] = surveyTile(tx, tz, layer);
     return tile[layer];
   }
 
-  function readCell(x, y, z, expansion) {
+  function readCell(x, y, z, layer) {
     if (y < 3 || y > maxLandmarkY || ![x, y, z].every(Number.isSafeInteger)) return undefined;
-    const formation = tileAt(x, z, expansion);
+    const formation = tileAt(x, z, layer);
     if (!formation || x < formation.minX || x > formation.maxX || y < formation.minY || y > formation.maxY ||
         z < formation.minZ || z > formation.maxZ) return undefined;
     return formation.cells.get(worldKey(x, y, z));
@@ -143,14 +147,16 @@ export function createAscensionFrostboundLandmarks(world, readNatural, readExpan
   }
 
   return Object.freeze({
-    get: (x, y, z) => readCell(x, y, z, false),
-    ...(expanded ? { getExpansion: (x, y, z) => readCell(x, y, z, true), frostfireNear } : {}),
+    get: (x, y, z) => readCell(x, y, z, 'baseline'),
+    ...(expanded ? { getExpansion: (x, y, z) => readCell(x, y, z, 'expanded'), frostfireNear } : {}),
+    ...(crownSource ? { getBrokenCrown: (x, y, z) => readCell(x, y, z, 'crown') } : {}),
     occupied(key) {
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
       if (!match) return false;
       const x = Number(match[1]) * 16, z = Number(match[2]) * 16;
       return [x, z].every(Number.isSafeInteger) && (tileAt(x, z)?.upper.has(key) === true ||
-        Boolean(expanded && tileAt(x, z, true)?.upper.has(key)));
+        Boolean(expanded && tileAt(x, z, 'expanded')?.upper.has(key)) ||
+        Boolean(crownSource && tileAt(x, z, 'crown')?.upper.has(key)));
     },
   });
 }
