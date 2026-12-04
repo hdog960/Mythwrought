@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b0e33bdc263fe26cdbf1691de06e7a0fd9220b07",
+  "head": "a44efc66cabe97bb8f395e54db9c076d850787b1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV second desert village connects two exact houses to its natural oasis",
+  "phase": "World Ascension v12 reproduces all four original desert celestial landmarks",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "The seed-42 v2 candidate mounts the exact original Hearth 015 and 016 contracts, uses 58 original limestone paving cells across a 60-position shared route and connects that route to the native 90-position oasis walk. Original save owners reopen both houses and paving, all 712 authored interior walk cells, both actual entrances and all 49 source water cells. Stale and reserved paving refused. The older seed-180 six-building snapshot stayed exact.",
-  "blocker": "Builder contracts remain provisional; a playable device and production release require creator gates. Source water and native habitat access are now witnessed on a second site. Prepared water and Redwash stock/currency/acquisition remain open.",
-  "remaining": "CIV production catalog and settlement gates, larger civil networks, citizen and economy authority; remaining UNI progress, regional World Ascension content, Floating Fix, physical iPhone and creator acceptance/publication.",
-  "next": "Mount the next original Forgotten Sands medium celestial structures in an immutable World Ascension successor. Compare exact archived layouts and native walks under the existing bounded terrain cache, then use a focused installed/offline journey. Continue independent CIV and UNI gates.",
+  "done": "Mounted native Three-Moon Observatory, Hollow Sun, Singing Spires and Serpent Altars in immutable v12, with original placements, terrain protections, source cells, sight lines, walks and save edits exact against the archived catalog. Shared discovery cache remains bounded at 32 terrain tiles. Candidate shell generated and 16 targeted cache checks passed.",
+  "blocker": "Physical iPhone and production are creator gates. Public New World remains on the signed v2 profile. No blocker to further development.",
+  "remaining": "The installed Chromium offline Hollow Sun walk and Mine is still running. Other Alpha scope includes CIV production admission and living settlements, UNI gameplay and progression, remaining World Ascension landmarks, Floating Fix, physical iPhone and creator acceptance/publication.",
+  "next": "Complete the installed --hollow-sun route and publish its exact offline replay. Then mount the final original medium Twin-Maw Sentinel and colossal Fossilized Worldwyrm and Fallen Stone Giant within the same bounded catalog. Read-only final catalog pilots already match signed source origins.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native --cohort audit reused seed-42 v2 and exact original Builder source, verified 58 paving cells, road walk ticks 934/999, both stocked source house layouts and 712 walk cells, retained 90-position oasis route and exact 49 source water cells.",
-    "The original seed-180 fixture snapshot and the new staged base/Pack 2/Manual 14/Pack 5 atoms replayed exactly; git diff --check."
+    "Native audit-desert-celestial against exact protected Forgotten Sands tree. Four archived layouts have 56, 119, 71 and 53 cells. Both-direction walks, sighting/crown traces, native Mesh owners and edited/clear save replay passed.",
+    "Earlier Lost Temple chamber/roof, small finds, Frostbound and oasis samples match v11 and v12. 16 app-update/atomic-cache tests passed. v40 manifest has 466 verified source assets. git diff --check."
   ],
   "files": [
-    "tools/civilization/audit-village-oasis.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-village-oasis-cohort-native.json"
+    "src/world-ascension/three-moon-observatory.mjs",
+    "src/world-ascension/hollow-sun.mjs",
+    "src/world-ascension/desert-celestial-forms.mjs",
+    "src/world-ascension/desert-discoveries.mjs",
+    "tools/world-ascension/audit-desert-celestial.mjs",
+    "tests/world-ascension-sands-offline-browser.mjs",
+    "docs/civilization/CONTINUATION.md"
   ],
   "recovery": [
-    "Run node tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT EXTENSION_FIXTURE --cohort. Protected Builder at adcdef7351e4c18a0129c50624cad4f7889e828b; fixture raw SHA c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673.",
-    "The native proof lists both exact plan origins and both route arrays. Signed house save digest e0b57ec89f170339b5252ea8025691007c1e437c304e271e44912f93d259654f.",
-    "Protected original Forgotten Sands checkout /workspace/scratch/mythwrought-forgotten-sands at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Lost Temple v11 and prior browser evidence remain in CONTINUATION.md."
+    "Current native evidence is docs/developer-checkpoints/evidence/2026-12-04/desert-celestial-v12-native.json. Installed check command is CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --hollow-sun.",
+    "Archived Forgotten Sands source checkout at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Signed v12 types use the final original medium slot modulo six. Earlier world files remain isolated by generator.",
+    "The local in-flight Chrome report is /workspace/scratch/mythwrought-desert-celestial-browser.json. For a fresh owner, use the reproducible command rather than relying on the ephemeral file. Native original v13 pilots are in /workspace/scratch/mythwrought-sands-colossal-pilot.jsonl."
   ]
 }
