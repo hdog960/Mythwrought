@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "de0a942e64e030ad464a4c8a5d1101f59bca3725",
+  "head": "f137a40078c684d29d0de7f488fed0712bf73d27",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Aetherwilds natural Verdant cave traversal and cold underground save",
+  "phase": "Original Wind Reliquary pair mounted in the native Verdant cave",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "On the v110 development shell the stock compass stays live in Aetherwilds and the genuine Verdant cave mouth shows its discovery hint. Native streaming retains both the collision body and its support owner across the surface and first depth sections. Actual Chromium movement reached the mouth, descended the original north Verdant ramp, saved through the stock menu, restored the same underground pose offline and walked back up. The main-world save and prior gameplay receipts stayed exact. The source survey also admitted the original Wind Reliquary entry and trial in reachable seed-19 rock under the unchanged roof, floor and terrain protections.",
-  "blocker": "Production deployment and physical iPhone Home Screen qualification remain open.",
-  "remaining": "Mount the original two-room Verdant layout in the development world. Integrate the original trial gate, wind-bell action and canonical progress through the existing owner before advancing other room variants and the remaining Alpha gates.",
-  "next": "Use pinned Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb and its diagnoseUnderground25 and undergroundPuzzle27 contracts to mount the authenticated entry-trial plan at [-1821,-50,-2249] rotation 3. The exact source witness preserves a 27-position natural approach from the ramp floor, reaches the closed three-cell gate after 51 positions, and completes 67 positions both ways with the original gate opened by the source oracle. Prepare the closed Wind Reliquary first, stream its actual lower terrain from both sides of the chunk seam, and qualify installed input before wiring gate and bell receipts.",
+  "done": "The seed-19 development world mounts the exact original entry and wind-bell trial chambers at the protected site identified in checkpoint 209. All 8,736 overlay cells match the original material and collision data, including the closed three-cell trial gate. Stock Chromium movement entered from the native cave, met the closed gate and walked back through the same entrance offline. Canonical gameplay and the main world save stayed byte-exact. Original source dependencies match pinned commit 8540637a96455919916bc54a32531982a2790ffb.",
+  "blocker": "The desktop-installed development candidate passed the read-only chamber route. Trial interaction, production approval and actual iPhone Home Screen qualification are still open.",
+  "remaining": "Wire the original entry-verified gate and wind-bell sequence through the canonical gameplay store. Then qualify the broader dungeon, settlement and release requirements already on the Alpha roadmap.",
+  "next": "Connect the grounded, loaded player at the Wind Reliquary gate to the original entry-verified graph edge through the current Aetherwilds gameplay owner. Commit the exact open overlay, refresh its mesh before movement is admitted, and restore the same gate state offline. Implement the actual three authored bell targets using undergroundDeviceStep27 and the original wind-bells order and durable progress. Preserve all original terrain, source authority and prior save schemas.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-cave",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs, 16 passed",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check, 581 indexed assets and 579 independently hashed public assets in Chromium",
-    "The Foundry v1.0.0 dabb244a580ad1bd19aa724534d73756734b8663, debug --scope src/world-ascension --strict --deep, 56 files and zero findings",
-    "Native pinned entry-trial planner and released movement, 27 natural approach positions, 51 closed and 67 open positions verified both ways, exact 3-cell gate rejection"
+    "Native comparison of 17,472 exact material and collision observations, plus replay of the original 51-position closed route and the three-cell gate blockade",
+    "Scoped original GPU mesh qualification, maximum 198,504 bytes per affected owner",
+    "Installed Chromium --aetherwilds-reliquary, offline real movement through the entry, closed gate enforcement and return, 600 verified public assets",
+    "16 application update and offline cache checks, plus the v111 manifest check",
+    "The Foundry v1.0.0 read-only deep scans of src/aetherwilds and src/world-ascension"
   ],
   "files": [
-    "src/main.mjs",
+    "src/world-ascension/aetherwilds-wind-reliquary.mjs",
     "src/world-ascension/aetherwilds-arrival.mjs",
-    "src/world-ascension/aetherwilds-crossing-view.mjs",
-    "src/world-ascension/aetherwilds-stream.mjs",
+    "src/aetherwilds/regional-underground-twentyseven.mjs",
+    "src/aetherwilds/underground-admission-twentyfive.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-verdant-cave-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-wind-reliquary-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-wind-reliquary-mounted.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-wind-reliquary-browser.json"
   ],
   "recovery": [
-    "Release 20261204-aw-verdant-cave-rc1, stage 20261204-v110, manifest SHA-256 487fd2d194bab1aa5059aa9b78aa1d716e44013880600c62eead109604b97bd0.",
-    "Use the committed native Wind Reliquary witness to skip the cave placement survey. The original three-room and four-room full spines have separate sites. The 72 tested compact-four placements within this first ramp neighborhood were rejected by roof or ramp protection.",
-    "The Foundry scan ran read-only from a separate pinned checkout. Mythwrought keeps its own installed service-worker and gameplay checks."
+    "Release 20261204-aw-wind-reliquary-rc1, stage 20261204-v111, manifest SHA-256 1c4f5e4a9d3daaf62d4102507b7dfe5b744ca10055746417380f75462d195e4e.",
+    "Use the committed seed-19 native and installed browser witnesses. Exact protected route, room centers, gate positions, original symbolic materials and full bell targets are recorded in aetherwilds-wind-reliquary-native.json.",
+    "Twenty new protected source files were copied byte-for-byte and all 32 dependencies of regional-underground-twentyseven.mjs were compared against the pinned Git tree. The stage cache explicitly pins all 21 new runtime entries, including the receiving adapter."
   ]
 }
