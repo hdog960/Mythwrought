@@ -84,6 +84,7 @@ import * as nonblockGeometry from './nonblock/candidate-scene.mjs';
 import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
+import {observeAetherwildsPedestal,openPrivateAetherwildsRelic} from './world-ascension/aetherwilds-relic-claim.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -1178,7 +1179,7 @@ function start(nonblockStage=null,developmentHost=null){
   let templeControls=null,refreshTempleControls=null;
   if(developmentHost?.connectTempleDiscovery){
     templeControls=document.createElement('div');
-    templeControls.className='temple-actions';
+    templeControls.className='world-context-actions';
     templeControls.hidden=true;
     const inscriptionButton=document.createElement('button');
     inscriptionButton.type='button';
@@ -1240,6 +1241,61 @@ function start(nonblockStage=null,developmentHost=null){
     };
     window.addEventListener('pagehide',()=>{
       void templeOwnerPromise?.then(owner=>owner.close(),()=>{});
+    },{once:true});
+  }
+  const relicSite=loopback&&isolatedMountain&&world.base?.aetherwildsGatewaySite;
+  let refreshRelicControl=null;
+  if(relicSite?.artifactEligible){
+    const relicWorld=world;
+    const readRevision=createMobSourceRevision(relicWorld);
+    const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
+    const resident=(x,y,z)=>{
+      const section=runtimeSectionForY(y);
+      return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+    };
+    const readPedestal=()=>verifyWriter()&&mobSession?.status().health>0?
+      observeAetherwildsPedestal(relicWorld,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    const controls=document.createElement('div');
+    controls.className='world-context-actions';
+    controls.hidden=true;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='action';
+    button.textContent='Claim Aetherheart';
+    controls.append(button);
+    canvas.parentElement.append(controls);
+    let ownerPromise;
+    const openRelicOwner=()=>ownerPromise??=openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
+      seed:relicWorld.seed,readPedestal,verifyWriter}).catch(error=>{
+      ownerPromise=null;
+      throw error;
+    });
+    refreshRelicControl=()=>{
+      const hidden=!readPedestal();
+      if(controls.hidden===hidden)return;
+      controls.hidden=hidden;
+      if(!hidden)void openRelicOwner().then(owner=>owner.read()).then(saved=>{
+        if(saved.ok&&JSON.parse(saved.state).claimedSite===relicSite.id)button.textContent='Inspect pedestal';
+      }).catch(()=>{});
+    };
+    button.onclick=async event=>{
+      if(!readPedestal())return;
+      button.disabled=true;
+      try{
+        const result=await (await openRelicOwner()).claim();
+        if(result.ok){
+          button.textContent='Inspect pedestal';
+          message(result.replayed?'Aetherheart already collected':'Collected Aetherheart');
+        }else message('The pedestal must be reached to claim its relic.');
+      }catch{
+        message('The Aetherheart could not be recorded. Try again.');
+      }finally{
+        button.disabled=false;
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      }
+    };
+    window.addEventListener('pagehide',()=>{
+      void ownerPromise?.then(owner=>owner.close(),()=>{});
     },{once:true});
   }
   let starterCombat=null,starterCombatClosed=false;
@@ -2015,6 +2071,7 @@ function start(nonblockStage=null,developmentHost=null){
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
+    refreshRelicControl?.();
     if(templeControls){
       updateCourtDiscovery();
       const hidden=!readWillowchoirVisit();

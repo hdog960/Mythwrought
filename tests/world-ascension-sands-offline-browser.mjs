@@ -23,7 +23,8 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,
   WORLD_ASCENSION_WORLDSCAR_GENERATOR, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -67,6 +68,7 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
+const aetherwildsRelic = process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-v42-gateway-native.json', import.meta.url), 'utf8')) : null;
 const deepRoute = deepStair || lowestStair;
@@ -79,7 +81,7 @@ const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
   brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus || worldscar || nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway;
-const basinSeed = nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+const basinSeed = aetherwildsRelic ? 19 : nearbyUnderworld || middleStair || deepRoute || aetherwildsGateway ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -91,7 +93,7 @@ assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscov
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
   frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery,
   frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary,
-  vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld, middleStair, deepStair, lowestStair, aetherwildsGateway].filter(Boolean).length <= 1);
+  vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld, middleStair, deepStair, lowestStair, aetherwildsGateway, aetherwildsRelic].filter(Boolean).length <= 1);
 const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatewayWitness.mounted.cell,
   material: gatewayWitness.mounted.original, walkFrom: [141, -30, 120], approach: [141, -30, 124],
   generator: WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR } :
@@ -165,7 +167,7 @@ const landmark = aetherwildsGateway ? { name: 'Aetherwilds gateway', cell: gatew
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
+const activeGenerator = aetherwildsRelic ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR : frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
   frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
   frostboundScenery ? WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR :
   landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
@@ -185,7 +187,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = aetherwildsGateway ? [[historicSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
+const historical = aetherwildsRelic ? [[historicSeed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, historicEdit]] :
+  aetherwildsGateway ? [[historicSeed, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, historicEdit]] :
   lowestStair ? [[historicSeed, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, historicEdit]] :
   deepStair ? [[historicSeed, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, historicEdit]] :
   middleStair ? [[historicSeed, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, historicEdit]] :
@@ -224,7 +227,8 @@ const historical = aetherwildsGateway ? [[historicSeed, WORLD_ASCENSION_LOWEST_S
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = aetherwildsGateway ? 'aetherwilds-v42-device-inputs/gateway.json' :
+const portableProfile = aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-site.json' :
+  aetherwildsGateway ? 'aetherwilds-v42-device-inputs/gateway.json' :
   lowestStair ? 'underworld-v41-device-inputs/lowest-stair.json' :
   deepStair ? 'underworld-v40-device-inputs/deep-stair.json' :
   middleStair ? 'underworld-v39-device-inputs/middle-stair.json' :
@@ -369,7 +373,7 @@ try {
     if (!lostTemple) return;
     for (const [x, y, z, material] of templeSection) assert.equal(await readCell([x, y, z]), material);
   };
-  async function walkApproach({ walkFrom, approach }) {
+  async function walkApproach({ walkFrom, approach, centered = false }) {
     await page.evaluate(({ walkFrom, approach: [x, y, z] }) => {
       const game = window.__mythwroughtTest;
       game.teleportCave(...walkFrom);
@@ -378,11 +382,12 @@ try {
     await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
     await page.keyboard.down('w');
     try {
-      await page.waitForFunction(({ approach: [x, y, z], mineFromWalk }) => {
+      await page.waitForFunction(({ approach: [x, y, z], mineFromWalk, centered }) => {
         const pose = window.__mythwroughtTest.m5ObservedPose();
         return pose.onGround && Math.floor(pose.x) === x && Math.floor(pose.z) === z &&
-          (!mineFromWalk || Math.abs(pose.feet - y) < .1);
-      }, { approach, mineFromWalk });
+          (!mineFromWalk || Math.abs(pose.feet - y) < .1) &&
+          (!centered || Math.abs(pose.z - z - .5) < .25);
+      }, { approach, mineFromWalk, centered });
     } finally { await page.keyboard.up('w'); }
   }
 
@@ -443,7 +448,95 @@ try {
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  if (sceneryRemoval) {
+  if (aetherwildsRelic) {
+    const original = await saved(basinSeed);
+    const walkFrom = [122, -26, 138], approach = [122, -26, 142], pedestal = [122, -24, 146];
+    const site = 'aw:gateway:v2:19:122:-27:146';
+    const button = page.locator('.world-context-actions button');
+    const position = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    const aimPedestal = point => page.evaluate(point => window.__mythwroughtTest.aimAt(...point), point);
+    const readAggregate = () => page.evaluate(async ({ scope, prefix, generator }) => {
+      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(prefix + GAMEPLAY_DB);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const transaction = db.transaction(GAMEPLAY_STORE);
+          const row = transaction.objectStore(GAMEPLAY_STORE).get(JSON.stringify(['world:19', 'private-aetherwilds', generator]));
+          transaction.oncomplete = () => { db.close(); resolve(JSON.parse(row.result)); };
+          transaction.onabort = () => { db.close(); reject(transaction.error); };
+        };
+      });
+    }, { scope, prefix: V8_STORAGE_PREFIX, generator: activeGenerator });
+    startPhase('stale Aetherheart evidence cannot commit');
+    const stale = await page.evaluate(async ({ scope, site }) => {
+      const { openPrivateAetherwildsRelic } = await import(scope + 'src/world-ascension/aetherwilds-relic-claim.mjs');
+      const { prefixedDatabaseFactory } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const gateway = { id: site, pedestal: { x: 122, y: -24, z: 146 }, artifactEligible: true };
+      let observations = 0;
+      const owner = await openPrivateAetherwildsRelic({
+        indexedDB: prefixedDatabaseFactory(indexedDB, 'test-stale-relic:'),
+        site: gateway, seed: 19, verifyWriter: () => true,
+        readPedestal: () => ({ site: gateway, revision: observations++ < 4 ? 8 : 9 }),
+      });
+      try {
+        const attempt = await owner.claim();
+        return { attempt, stored: await owner.read(), observations };
+      } finally {
+        owner.close();
+      }
+    }, { scope, site });
+    assert.deepEqual(stale, { attempt: { ok: false, reason: 'commit-guard-denied' },
+      stored: { ok: true, revision: 0, state: '{"claimedSite":null,"inventory":{"aetherheart":0}}' }, observations: 5 });
+    startPhase('offline Aetherheart claim from the native gateway');
+    await reload(basinSeed, activeGenerator);
+    assert.equal(await button.isVisible(), false);
+    await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), walkFrom);
+    await aimPedestal(pedestal);
+    assert.equal(await button.isVisible(), false);
+    await walkApproach({ walkFrom, approach, centered: true });
+    await aimPedestal(pedestal);
+    await button.waitFor({ state: 'visible' });
+    const stance = await position();
+    assert.ok(stance.onGround && !stance.creative && Math.floor(stance.z) === approach[2]);
+    const bounds = await button.boundingBox();
+    assert.ok(bounds.height >= 44);
+    await button.tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
+    const settled = await readAggregate();
+    assert.equal(settled.revision, 1);
+    assert.deepEqual(JSON.parse(settled.state), { claimedSite: site, inventory: { aetherheart: 1 } });
+    assert.equal(settled.receipts[0].claim, site);
+    await button.tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
+    assert.deepEqual(await readAggregate(), settled);
+
+    startPhase('offline cold retry of the original Aetherheart receipt');
+    await reload(basinSeed, activeGenerator);
+    await walkApproach({ walkFrom, approach, centered: true });
+    await aimPedestal(pedestal);
+    await page.getByRole('button', { name: 'Inspect pedestal' }).tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
+    assert.deepEqual(await readAggregate(), settled);
+    assert.deepEqual(await saved(basinSeed), original);
+
+    startPhase('mined pedestal support disables the relic action');
+    const support = [122, -26, 146];
+    await aim(support, 'targetBlock', support, null);
+    await page.locator('#dig').tap();
+    assert.equal(await readCell(support), 0);
+    await aimPedestal(pedestal);
+    await button.waitFor({ state: 'hidden' });
+    assert.deepEqual(await readAggregate(), settled);
+    for (const profile of historical) await historicalReplay(profile);
+    assert.equal(await button.count(), 0);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length, staleCommitRefused: true,
+      generator: activeGenerator, site, pedestal, walkFrom, stance, touchHeight: bounds.height, receipt: settled.receipts[0],
+      inventory: JSON.parse(settled.state).inventory, exactColdReplay: true, brokenPedestalDenied: true,
+      historicalSaveDigest: digest(originals.get(historicSeed)) }, null, 2));
+  } else if (sceneryRemoval) {
     const original = await saved(basinSeed);
     const targets = frostboundRoster ? [
       { name: 'Woodland shrub', stance: [-90, 11, 387], aim: [-87.4975548, 11.3600001, 387.4675903],
