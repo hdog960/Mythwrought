@@ -23,9 +23,11 @@ const recovery = process.argv.includes('--starter-attack-recovery');
 const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
 const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
-const terminalCombat = starterCohort || process.argv.includes('--starter-loot');
+const fiberLure = process.argv.includes('--starter-fiber-lure');
+const terminalCombat = starterCohort || fiberLure || process.argv.includes('--starter-loot');
 const attack = terminalCombat || recovery || process.argv.includes('--starter-attack');
 assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
+assert.ok(!fiberLure || !starterCohort, 'Fiber Lure uses its own natural actor fixture');
 const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
 assert.ok(process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
@@ -372,7 +374,7 @@ try {
           return receipts.map(entry => entry.receipt.revision);
         } finally { tx.close(); }
       },
-      async adoptRoster(natural, cohort = false) {
+      async adoptRoster(natural, cohort = false, fiberLure = false) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey, readNativeStarterBirth } = await load('mobs/live-game.mjs');
         const { createMobSourceRevision } = await load('mobs/source-edit-epoch.mjs');
@@ -394,8 +396,8 @@ try {
         }, async (result, saves) => {
           const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
           const { x, feet, z } = findSafeSpawn(world, 0, 3);
-          const point = natural ? [103.5, -61, 98.5] : [x, feet, z];
-          let observer = natural ? [96.5, -65, 104.5] : point;
+          const point = fiberLure ? [105.5, -60, 93.5] : natural ? [103.5, -61, 98.5] : [x, feet, z];
+          let observer = fiberLure ? [104.5, -59, 88.5] : natural ? [96.5, -65, 104.5] : point;
           const makeSession = () => createLiveMobSession({ world, seed, storage: worldStorage,
             resident: (cx, cz, section) => !natural || (section === -4 && Math.abs(cx - 6) <= 1 && Math.abs(cz - 6) <= 1),
             biomeAt: () => natural ? 'cave' : 'plains', caveAt: () => ({ underground: natural }),
@@ -406,10 +408,11 @@ try {
             session, storage: worldStorage, isCurrent: saves.isCurrent,
             ...(Array.isArray(birth) ? { starterBirthIds: birth } : { starterBirthId: birth }) });
           const letEcologySpawn = session => {
-            for (let tick = 0; tick < 5; tick++) session.advance(.1, [{ cx: 6, cz: 6, section: -4, feet: observer[1] }]);
-            return session.engine.all().find(actor => actor.species.id === 'goblin' && actor.homeChunk === '6,6,-4');
+            const cz = fiberLure ? 5 : 6, ticks = fiberLure ? 26 : 5;
+            for (let tick = 0; tick < ticks; tick++) session.advance(.1, [{ cx: 6, cz, section: -4, feet: observer[1] }]);
+            return session.engine.all().find(actor => actor.species.id === (fiberLure ? 'zombie' : 'goblin') && actor.homeChunk === `6,${cz},-4`);
           };
-          if (natural) {
+          if (natural && !fiberLure) {
             const trial = makeSession();
             try {
               const manual = trial.engine.spawn('goblin', point, { homeChunk: '6,6,-4' });
@@ -472,12 +475,14 @@ try {
             .map(byte => byte.toString(16).padStart(2, '0')).join('');
           const craftReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:splitwood-slat');
           const pegReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:wooden-peg');
+          const lureReceipt = receipts.find(receipt => receipt.request.source === 'artifice:recipe:fiber-lure');
           return { revision: snapshot.revision, settlement, attackPending, inventory,
             health: engine.entities.find(actor => actor.id === id)?.health ?? null,
             receipts: receipts.map(receipt => receipt.request.source),
             ...(inventory ? { lootReceipt: receipts.find(receipt => receipt.claim === 'loot:' + id) } : {}),
             ...(craftReceipt ? { craftReceipt } : {}),
             ...(pegReceipt ? { pegReceipt } : {}),
+            ...(lureReceipt ? { lureReceipt } : {}),
             priorDigest,
             clearStatuses: receipts.filter(receipt => receipt.request.source === 'mob:attack-clear')
               .map(receipt => JSON.parse(receipt.outcome).status) };
@@ -523,8 +528,8 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
   }
-  const adoption = canonical ? await setup.evaluate(({ natural, starterCohort }) => window.fixture.adoptRoster(natural, starterCohort),
-    { natural, starterCohort }) : null;
+  const adoption = canonical ? await setup.evaluate(({ natural, starterCohort, fiberLure }) =>
+    window.fixture.adoptRoster(natural, starterCohort, fiberLure), { natural, starterCohort, fiberLure }) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
@@ -655,20 +660,23 @@ try {
     assert.equal(before.ordinary, 'ordinary creature primary sentinel');
     assert.ok(before.backup);
     assert.equal(adoption.revision, 2);
-    if (natural) assert.deepEqual(adoption.starterBirth, { id: adoption.id, species: 'goblin', origin: adoption.point,
-      homeChunk: '6,6,-4', observer: [96.5, -65, 104.5], worldRevision: 0 });
+    const starterSpecies = fiberLure ? 'zombie' : 'goblin';
+    const starterName = fiberLure ? 'Zombie' : 'Goblin';
+    if (natural) assert.deepEqual(adoption.starterBirth, { id: adoption.id, species: starterSpecies, origin: adoption.point,
+      homeChunk: fiberLure ? '6,5,-4' : '6,6,-4', observer: fiberLure ? [104.5, -59, 88.5] : [96.5, -65, 104.5], worldRevision: 0 });
     async function expectProjected(page) {
-      if (natural) await page.evaluate(() => window.__mythwroughtTest.teleportCave(104, -61, 98));
+      if (natural) await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), fiberLure ? [104, -60, 92] : [104, -61, 98]);
       await page.waitForFunction(id => window.__mythwroughtTest.mobRoster().some(actor => actor.id === id), adoption.id);
-      const actor = await page.evaluate(({ id, point }) => {
+      const actor = await page.evaluate(({ id, point, fiberLure }) => {
         const game = window.__mythwroughtTest;
-        game.aimAt(...point.map(Math.floor));
+        if (fiberLure) game.aimAtStagedPoint(point[0], point[1] + .8, point[2]);
+        else game.aimAt(...point.map(Math.floor));
         return { status: game.mobStatus(), actor: game.mobRoster().find(actor => actor.id === id) };
-      }, adoption);
+      }, { ...adoption, fiberLure });
       assert.equal(actor.status.projection, 'uni-committed');
       assert.equal(actor.status.readonly, true);
       assert.equal(actor.status.damaged, false);
-      assert.deepEqual(actor.actor, { id: adoption.id, species: natural ? 'goblin' : 'glownewt', position: adoption.point, state: 'idle' });
+      assert.deepEqual(actor.actor, { id: adoption.id, species: natural ? starterSpecies : 'glownewt', position: adoption.point, state: 'idle' });
       await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.mobDrawCalls) > 0);
       return actor.actor;
     }
@@ -720,7 +728,7 @@ try {
     if (attack) {
       await waitCombat(active);
       const aggregate = await combatState();
-      assert.equal(aggregate.health, 31);
+      assert.equal(aggregate.health, fiberLure ? 32 : 31);
       if (recovery) {
         const pending = await interrupt(active, 'mob:starter-nonlethal-hit');
         assert.deepEqual(pending, { ...aggregate, revision: 3, attackPending: pending.attackPending,
@@ -748,20 +756,21 @@ try {
           clearStatuses: ['cancelled', 'committed', 'committed'] });
         interruptions = { pending, cancelled, committed, reconciled };
       } else if (terminalCombat) {
-        let inventoryLabels = ['2 × Dry Twig'];
+        const awardLabel = fiberLure ? '2 × Plant Fiber' : '2 × Dry Twig';
+        let inventoryLabels = [awardLabel];
         assert.equal(await active.locator('#civInventoryEmpty').textContent(), 'No items yet.');
         assert.equal(await active.locator('#civInventory button:enabled').count(), 0);
-        for (const health of [23, 15, 7]) {
-          await swing(active, 'Hit Goblin · ' + health + ' health');
+        for (const health of [aggregate.health - 8, aggregate.health - 16, aggregate.health - 24]) {
+          await swing(active, `Hit ${starterName} · ${health} health`);
           assert.equal(await displayedHealth(active), health);
           assert.equal((await combatState()).inventory, undefined);
         }
-        const table = lootTables.find(candidate => candidate.sourceRef === 'goblin');
+        const table = lootTables.find(candidate => candidate.sourceRef === starterSpecies);
         const claim = 'loot:' + adoption.id;
-        const loot = resolvePreview(table, { authority: 'isolated-preview', sourceRef: 'goblin', claimId: claim,
+        const loot = resolvePreview(table, { authority: 'isolated-preview', sourceRef: starterSpecies, claimId: claim,
           seed: 'seed-' + (seed >>> 0).toString(36) }, known, mobIds);
         assert.ok(loot.ok && loot.awards.length > 0);
-        await swing(active, 'Defeated Goblin · ' + loot.awards.map(({ itemId, quantity }) =>
+        await swing(active, `Defeated ${starterName} · ` + loot.awards.map(({ itemId, quantity }) =>
           quantity + ' × ' + itemId.split(':').at(-1).replaceAll('-', ' ')).join(', '));
         assert.equal(await displayedHealth(active), null);
         hit = await combatState();
@@ -785,6 +794,27 @@ try {
           assert.equal(await panel.locator('#civInventoryEmpty').isVisible(), false);
         }
         await expectInventory(active);
+        if (fiberLure) {
+          const panel = active.getByRole('region', { name: 'Inventory' });
+          const craft = panel.getByRole('button', { name: 'Craft Fiber Lure' });
+          assert.deepEqual(hit.inventory.stock, { 'artifice:material:plant-fiber': 2 });
+          assert.equal(await craft.isEnabled(), true);
+          await craft.tap();
+          await panel.getByText('Crafted Fiber Lure.', { exact: true }).waitFor();
+          assert.equal(await craft.isDisabled(), true);
+          const crafted = await combatState();
+          assert.deepEqual(crafted.inventory.stock, { 'artifice:consumable:fiber-lure': 1 });
+          assert.equal(crafted.inventory.revision, 2);
+          assert.equal(crafted.revision, 15);
+          assert.equal(crafted.priorDigest, hit.priorDigest);
+          assert.deepEqual(crafted.lootReceipt, hit.lootReceipt);
+          assert.equal(crafted.lureReceipt.revision, 15);
+          assert.equal(JSON.parse(crafted.lureReceipt.request.evidence).elapsedTicks, 5);
+          inventoryLabels = ['1 × Fiber Lure'];
+          handcraft = { before: hit.inventory.stock, after: crafted.inventory.stock, receipt: crafted.lureReceipt,
+            visibleInventory: inventoryLabels };
+          hit = crafted;
+        }
         if (starterCohort) {
           const second = { id: 'mob-50-2', species: 'zombie', origin: [105.5, -60, 93.5], homeChunk: '6,5,-4',
             observer: [104.5, -59, 88.5], worldRevision: 0 };
@@ -847,7 +877,7 @@ try {
             handcraft = { before: stock, after: crafted.inventory.stock, receipt: crafted.craftReceipt, visibleInventory: inventoryLabels };
             if (materialHandcraft) {
               const peg = panel.getByRole('button', { name: 'Craft Wooden Peg' });
-              assert.equal(await panel.getByRole('button', { name: /^Craft / }).count(), 8);
+              assert.equal(await panel.getByRole('button', { name: /^Craft / }).count(), 9);
               assert.equal(await peg.isEnabled(), true);
               assert.equal(await panel.getByRole('button', { name: 'Craft Flint Flake' }).isDisabled(), true);
               await armInterruptedWrite(active, 'artifice:recipe:wooden-peg');
@@ -908,9 +938,10 @@ try {
     console.log(JSON.stringify({ release: await active.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, recordSha256: sha256, revision: adoption.revision, actor,
       nativeDrawOnColdReopen: !terminalCombat, canonicalReadOnly: true, legacyAndOrdinarySidecarsUnchanged: true,
-      ...(natural ? { starterBirth: adoption.starterBirth, manualSpawnRefused: true, staleSourceRevoked: true } : {}),
+      ...(natural ? { starterBirth: adoption.starterBirth,
+        ...(!fiberLure ? { manualSpawnRefused: true, staleSourceRevoked: true } : {}) } : {}),
       ...(attack ? { nativeMineCommitted: true, coldHealth: terminalCombat ? null : 23, combat: hit } : {}),
-      ...(terminalCombat ? { coldDefeatAndLootPreserved: true, visibleInventory: '2 × Dry Twig',
+      ...(terminalCombat ? { coldDefeatAndLootPreserved: true, visibleInventory: fiberLure ? '2 × Plant Fiber' : '2 × Dry Twig',
         inventoryUpdatedOnAwardAndReopen: true } : {}),
       ...(cohortResult ? { cohort: cohortResult } : {}),
       ...(handcraft ? { handcraft, handcraftReopened: true } : {}),

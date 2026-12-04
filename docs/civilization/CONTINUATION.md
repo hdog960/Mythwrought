@@ -177,6 +177,8 @@ Use `--starter-handcraft` to spend two earned Dry Twigs through the closed game'
 
 Use `--material-handcraft` on the same durable Chromium fixture for the eight original raw-material handcraft recipes. The player spent two earned Dry Twigs on the Splitwood Slat and attempted to turn the remaining twig into Wooden Pegs. One interrupted IndexedDB write preserved the prior inventory and receipt. The retried action spent that twig once, credited two pegs, and reopened with the slat, pegs and all earlier receipts exact. Native checks also exercise every admitted recipe and reproduce the earlier slat-only receipt and inventory bytes. [Material handcraft browser evidence](../developer-checkpoints/evidence/2026-12-04/uni-material-handcraft-browser.json) · [Native recipe evidence](../developer-checkpoints/evidence/2026-12-04/uni-material-handcraft-native.json)
 
+Use `--starter-fiber-lure` on the same fixture to exercise the original Harvest Fiber Lure recipe through the private CP and GI2 owners. The first native ecology birth in cave owner `6,5,-4` is a Zombie. Its original loot roll grants two Plant Fiber when defeated with stock Mine. Crafting debits both fibers after five ticks and credits one Fiber Lure at strict receipt 15. Cold reopening keeps the exact loot and craft receipts, the visible lure and the original construction save. The isolated craft receipt covers acquisition of the lure. Rod acquisition, bait consumption, fishing actions and catch settlement remain open. [Fiber Lure browser evidence](../developer-checkpoints/evidence/2026-12-04/uni-fiber-lure-browser.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh

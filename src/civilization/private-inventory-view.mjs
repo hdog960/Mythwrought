@@ -1,8 +1,7 @@
-import { catalog } from '../age-of-artifice/rm/catalog.mjs';
-import { privateHandcraftRecipes } from '../age-of-integration/private-inventory-ports.mjs';
+import { privateHandcraftRecipes, privateInventoryItems } from '../age-of-integration/private-inventory-ports.mjs';
 
-const materialNames = new Map(catalog.map(({ id, name }) => [id, name]));
-const itemLabel = ({ itemId, quantity }) => `${quantity} × ${materialNames.get(itemId) ?? itemId}`;
+const itemNames = new Map(privateInventoryItems.map(({ id, name }) => [id, name]));
+const itemLabel = ({ itemId, quantity }) => `${quantity} × ${itemNames.get(itemId) ?? itemId}`;
 
 export function mountPrivateInventory(root, inventory, craft) {
   const { ownerDocument: doc } = root;
@@ -31,7 +30,7 @@ export function mountPrivateInventory(root, inventory, craft) {
     const row = doc.createElement('div');
     const button = doc.createElement('button');
     const requirements = doc.createElement('span');
-    const outputName = recipe.outputs.map(({ itemId }) => materialNames.get(itemId)).join(', ');
+    const outputName = recipe.outputs.map(({ itemId }) => itemNames.get(itemId)).join(', ');
     button.type = 'button';
     button.textContent = 'Craft ' + outputName;
     requirements.id = 'civHandcraftRequirements' + index;

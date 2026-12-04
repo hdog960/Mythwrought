@@ -1,6 +1,8 @@
 import { craftPreview, known as craftItems, recipes } from '../age-of-artifice/cp/craft.mjs';
 import { known, lootTables, mobIds, resolvePreview } from '../age-of-artifice/lr/loot.mjs';
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
+import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
+import { harvestRecipes } from '../age-of-harvest/starter-recipes.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -9,8 +11,12 @@ const capacity = Object.freeze(Object.fromEntries(known.map(id => [id, 100])));
 const empty = Object.freeze({ revision: 0, stock: Object.freeze({}), capacity });
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-const materials = new Map(catalog.map(item => [item.id, item.stackMax]));
-export const privateHandcraftRecipes = Object.freeze(recipes.filter(recipe =>
+const fiberLure = findHarvestItem('artifice:consumable:fiber-lure');
+const fiberLureRecipe = harvestRecipes.find(recipe => recipe.id === 'artifice:recipe:fiber-lure');
+export const privateInventoryItems = Object.freeze([...catalog, fiberLure]);
+const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
+const privateCraftItems = Object.freeze([...craftItems, fiberLure.id]);
+export const privateHandcraftRecipes = Object.freeze([...recipes, fiberLureRecipe].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, recipe]));
@@ -64,7 +70,7 @@ export function craftPrivateHandcraft(inventory, recipe, attemptId, elapsedTicks
   const result = craftPreview({ ...inventory, capacity, applied: [] }, {
     authority: 'isolated-preview', expectedRevision: inventory.revision, transactionId: attemptId,
     recipeId: recipe.id, stationRef: recipe.stationRef, elapsedTicks,
-  }, [recipe], craftItems);
+  }, [recipe], privateCraftItems);
   if (!result.ok) return null;
   const { revision, stock } = result.state;
   return { revision, stock: Object.fromEntries(Object.entries(stock).filter(([, count]) => count > 0)), capacity };
