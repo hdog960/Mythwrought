@@ -50,6 +50,7 @@ export function createAetherwildsDungeonReturn(world, { room, name, portal, exit
   for (let dy = 1; dy <= 3; dy++) {
     put(portal.x, route[0][2] + dy, portal.z, air);
     put(exit.x, route.at(-1)[2] + dy, exit.z, air);
+    if (exit.inner) put(exit.inner.x, route.at(-1)[2] + dy, exit.inner.z, air);
   }
   const cells = [...materials.values()], changed = cells.map(({ x, y, z }) => [x, y, z]);
   const minX = Math.min(...cells.map(cell => cell.x)), maxX = Math.max(...cells.map(cell => cell.x));

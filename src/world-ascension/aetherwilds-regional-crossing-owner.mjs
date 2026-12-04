@@ -1,6 +1,6 @@
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { REGIONAL_BRANCH_STAGES, REGIONAL_CROSSING_EDGES } from './aetherwilds-regional-crossings.mjs';
-import { REGIONAL_RESERVOIR_EDGES } from './aetherwilds-regional-reservoirs.mjs';
+import { REGIONAL_COUNCIL_STAGES, REGIONAL_RESERVOIR_EDGES } from './aetherwilds-regional-reservoirs.mjs';
 
 const crossingId = state => state.crossing?.player.dimension === DIMENSION && !state.crossing.pending &&
   state.crossing.lastCrossingId;
@@ -50,6 +50,6 @@ export function createAetherwildsRegionalCrossingOwner(actorId, { observe, cross
 }
 export function createAetherwildsRegionalReservoirOwner(actorId, { observe, reservoirs }) {
   return createBranchOwner(actorId, { observe, branch: reservoirs, source: 'aetherwilds:regional-reservoir',
-    field: 'regionalCouncils', stages: ['reservoir'], edges: REGIONAL_RESERVOIR_EDGES,
+    field: 'regionalCouncils', stages: REGIONAL_COUNCIL_STAGES, edges: REGIONAL_RESERVOIR_EDGES,
     qualifies: record => (record?.memory ?? record?.relays ?? record?.puzzle)?.complete === true });
 }
