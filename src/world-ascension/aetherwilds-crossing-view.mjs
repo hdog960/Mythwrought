@@ -104,6 +104,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health 
       error: faunaError ?? null, ...animalFrame }),
     authorizesDamage: (event, player) => fauna?.authorizesDamage(event, player) === true,
     aimedHostile: (eye, forward) => fauna?.aimedHostile(eye, forward) ?? null,
+    aimedArchivist: (eye, forward) => fauna?.aimedArchivist(eye, forward) ?? null,
     applyStrike: (id, before, after) => fauna?.applyStrike(id, before, after) === true,
     captureWildlife: () => fauna?.checkpoint() ?? restoredWildlife,
     restoreWildlife(checkpoint) {

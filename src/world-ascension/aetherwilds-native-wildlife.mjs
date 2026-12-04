@@ -239,6 +239,13 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
         (actor.state === 'active' || actor.state === 'idle') && query.residentAt(actor.position));
       return aimedCreature(actors, query, eye, forward);
     },
+    aimedArchivist(eye, forward) {
+      const id = 'aw:root-archivist', actor = engine.get(actorIds.get(id));
+      if (!actor || actor.state !== 'idle' || behavior.get(id)?.intent !== 'share-lore' ||
+          !query.residentAt(actor.position)) return null;
+      return aimedCreature([actor], query, eye, forward) ?
+        { kind: 'archivist-lore', id: actor.id, species: id } : null;
+    },
     applyStrike(id, before, after) {
       const actor = engine.get(id);
       return actor?.health === after || actor?.health === before &&

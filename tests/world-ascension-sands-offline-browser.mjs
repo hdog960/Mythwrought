@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsArchivist = process.argv.includes('--aetherwilds-archivist');
 const aetherwildsElderwoodWorkers = process.argv.includes('--aetherwilds-elderwood-workers');
 const aetherwildsElderwoodWorkplaces = process.argv.includes('--aetherwilds-elderwood-workplaces');
 const aetherwildsRegionalFinalLoops = process.argv.includes('--aetherwilds-regional-final-loops');
@@ -117,7 +118,7 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
-  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers || aetherwildsArchivist || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -426,6 +427,10 @@ if (aetherwildsElderwoodWorkers) {
   const workplaces = JSON.parse(await readPortable('aetherwilds-elderwood-workplaces-browser.json'));
   crossingFixture.canonical = workplaces.canonical;
 }
+if (aetherwildsArchivist) {
+  const workers = JSON.parse(await readPortable('aetherwilds-elderwood-workers-browser.json'));
+  crossingFixture.canonical = workers.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -722,7 +727,47 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsElderwoodWorkers) {
+  if (aetherwildsArchivist) {
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    const speech = 'Root Archivist · Read the Root Memory in the trial chamber, then recall its order to open the Canopy Gallery.';
+    const talk = page.getByRole('button', { name: 'Talk to Root Archivist', exact: true });
+    const aim = () => page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(-2262.5, 34.98, -1797.5));
+    startPhase('refuse a conversation while looking away from the Root Archivist');
+    await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-2262, 34, -1797);
+      game.setOrientation(Math.PI / 2, 0);
+    });
+    assert.equal(await talk.isVisible(), false);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    startPhase('speak to the resident Root Archivist using the stock action control');
+    await aim();
+    await talk.tap();
+    await regionalFeedback(speech);
+    const canonical = await readHarvest(), state = JSON.parse(canonical.state);
+    assert.equal(canonical.revision, crossingFixture.canonical.revision + 1);
+    assert.equal(state.elderwoodLore, 'root-memory-trial');
+    assert.deepEqual(state.inventory, JSON.parse(crossingFixture.canonical.state).inventory);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+    await talk.tap();
+    await regionalFeedback(speech);
+    assert.deepEqual(await readHarvest(), canonical);
+    startPhase('cold reopen the archivist story in the installed offline game');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await aim();
+    await talk.tap();
+    await regionalFeedback(speech);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.error, 0);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      speech, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsElderwoodWorkers) {
     const roles = [
       { id: 'aw:leaf-weaver', intent: 'weave-fiber', entrance: [-2260, 46, -1892], watch: [-2264, 46, -1897],
         station: [-2264.5, 46, -1897.5] },

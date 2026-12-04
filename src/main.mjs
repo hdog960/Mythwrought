@@ -84,6 +84,7 @@ import * as nonblockGeometry from './nonblock/candidate-scene.mjs';
 import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnvironmentalEffects,readCandidateEffectLayout} from './nonblock/candidate-effects.mjs';
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
+import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair,aetherwildsRodVertices,observeAetherwildsRodAnchor} from './world-ascension/aetherwilds-rod.mjs';
@@ -1373,11 +1374,14 @@ function start(nonblockStage=null,developmentHost=null){
       return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
         nativeDimension?.aimedHostile(eye(),facing())??null:null;
     }
+    function readArchivist(){
+      return nativeDimension&&readPosition()&&!crossingBusy?nativeDimension.aimedArchivist(eye(),facing()):null;
+    }
     function readTrialAction(admitObservation=false){
       const pose=shrinePlayer();
       if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy||!readPosition())return null;
       const origin=eye(), direction=facing();
-      const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState);
+      const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState)??nativeDimension.aimedArchivist(origin,direction);
       if(!target&&admitObservation){
         // Prefetch the source geometry. Owner actions still require a fresh resident hit.
         const candidate=arrivalTerrain.regionalReservoirs?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
@@ -1493,7 +1497,7 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
-            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
+            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readArchivist,
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
               return target&&!target.region&&!regionalBranchActions[target.kind]&&
@@ -1540,7 +1544,8 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.hidden=!trialTarget;
       if(trialTarget){
         const regional=regionalTrialLabels[trialTarget.region];
-        const label=regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
+        const label=trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
+          regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
           regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
           trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
           trialTarget.kind==='regional-sanctum'?'Inspect '+regional.gallery:
@@ -1831,7 +1836,13 @@ function start(nonblockStage=null,developmentHost=null){
       windTrialBusy=true;
       trialButton.disabled=true;
       try{
-        const owner=await openRelicOwner(),root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
+        const owner=await openRelicOwner();
+        if(target.kind==='archivist-lore'){
+          const result=await owner.readArchivistLore();
+          message(result.ok?ROOT_ARCHIVIST_LORE:'Face the Root Archivist at his record shelf to speak.');
+          return;
+        }
+        const root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
         const regional=regionalTrialLabels[target.region];
         const regionalBranch=regionalBranchActions[target.kind];
         const result=await (regionalBranch?owner[regionalBranch]():regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
@@ -1875,7 +1886,8 @@ function start(nonblockStage=null,developmentHost=null){
           action==='return'?'Cloud Gallery return opened':action==='archive'?'Wind Archive opened':action==='bridge'?'Whisper Bridge opened':action==='gallery'?'Gale sanctum opened':
           action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
-      }catch{message('The Wind Reliquary action could not be recorded. Try again.');}
+      }catch{message(target.kind==='archivist-lore'?'The Root Archivist conversation could not be saved. Try again.':
+        'The Wind Reliquary action could not be recorded. Try again.');}
       finally{
         windTrialBusy=false;
         trialButton.disabled=false;
