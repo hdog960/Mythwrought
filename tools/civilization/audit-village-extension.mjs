@@ -8,11 +8,15 @@ import { findVillageConnection } from '../../src/civilization/village-connection
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { surveyVillageOases } from './village-oasis-survey.mjs';
+import { privateRedwashPlacementFor } from '../../src/civilization/redwash-counter.mjs';
 
 const [source, mode, servicePath, extensionPath, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length && (mode === '--stage' ? servicePath && extensionPath :
-  mode === '--replay' ? servicePath && !extensionPath : !mode && !servicePath),
-  'Pass the exact detached Builder checkout and optional --replay REDWASH_FIXTURE or --stage REDWASH_FIXTURE EXTENSION_FIXTURE');
+const oasis = ['--oasis-replay', '--oasis-stage'].includes(mode);
+const staging = ['--stage', '--oasis-stage'].includes(mode);
+assert.ok(source && !extra.length && (staging ? servicePath && extensionPath :
+  ['--replay', '--oasis-replay'].includes(mode) ? servicePath && !extensionPath : !mode && !servicePath),
+  'Pass the exact detached Builder checkout and optional --replay or --stage with a Redwash fixture. Use --oasis-replay or --oasis-stage with the seed-42 stages bundle.');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -25,13 +29,22 @@ const json = async url => JSON.parse(await readFile(url, 'utf8'));
 const catalog = await openUnifiedBuildingCatalog({ readJson: json });
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const evidence = file => json(new URL('../../docs/civilization/' + file, import.meta.url));
-const bases = await evidence('VILLAGE_COHORT_EVIDENCE.json'), redwash = await evidence('VILLAGE_REDWASH_PLOT_EVIDENCE.json');
+const oasisStages = oasis ? await json(servicePath) : null;
+const archived = oasis ? await json(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/civ-oasis-redwash-native.json', import.meta.url)) : null;
+const waterVillage = archived?.candidate;
+const bases = oasis ? { sourceHead: archived.sourceHead, seed: 42, generator: archived.generator, witness: oasisStages.road } :
+  await evidence('VILLAGE_COHORT_EVIDENCE.json');
+const redwash = oasis ? { ...waterVillage.replay.service, sourceHead: archived.sourceHead, site: waterVillage.site.id,
+  roadLink: { route: waterVillage.replay.service.connection } } : await evidence('VILLAGE_REDWASH_PLOT_EVIDENCE.json');
 const { seed, generator, witness: { site, buildings, connection } } = bases;
 assert.equal(bases.sourceHead, sourceHead);
 assert.equal(redwash.sourceHead, sourceHead);
 assert.equal(redwash.site, site.id);
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const snapshot = JSON.stringify(world.save());
+const expectedServiceSha256 = privateRedwashPlacementFor(seed, generator)?.digest;
+assert.ok(expectedServiceSha256);
+if (oasis) assert.equal(sha256(oasisStages.service.record), expectedServiceSha256);
 
 async function inspect(id, version) {
   const { blueprint, fixture } = await catalog.inspectPlacementSource(id, version);
@@ -52,14 +65,28 @@ const footprints = [...buildings.map(building => building.plan.bounds), {
 const contains = ({ min, max }, x, z) => x >= min[0] && x < max[0] && z >= min[2] && z < max[2];
 const columnKey = (x, z) => x + ',' + z;
 const path = new Map();
+const protectedWater = new Set(waterVillage?.route.map(([x, , z]) => columnKey(x, z)) ?? []);
+let waterAccess;
+if (waterVillage) {
+  const [wx, , wz] = waterVillage.oasis;
+  for (let x = wx - 7; x <= wx + 7; x++) for (let z = wz - 7; z <= wz + 7; z++) protectedWater.add(columnKey(x, z));
+  const { oases } = surveyVillageOases(world, waterVillage.route.at(-1));
+  const natural = oases.find(candidate => candidate.center.every((coordinate, index) => coordinate === waterVillage.oasis[index]));
+  assert.ok(natural);
+  waterAccess = { route: waterVillage.route, oasis: natural };
+}
 function remember(routes) {
   for (const route of routes) for (const point of route) path.set(columnKey(point[0], point[2]), point);
 }
-remember([connection.route, redwash.roadLink.route, ...redwash.approaches, ...buildings.flatMap(building => building.approaches)]);
-const reserved = (x, z) => footprints.some(bounds => contains(bounds, x, z)) || path.has(columnKey(x, z));
+remember(oasis ? [connection.route, ...redwash.approaches, redwash.roadLink.route, ...buildings.flatMap(building => building.approaches)] :
+  [connection.route, redwash.roadLink.route, ...redwash.approaches, ...buildings.flatMap(building => building.approaches)]);
+const reserved = (x, z) => footprints.some(bounds => contains(bounds, x, z)) ||
+  path.has(columnKey(x, z)) || protectedWater.has(columnKey(x, z));
 const north = connection.route[0], south = connection.route.at(-1), east = redwash.roadLink.route.at(-1);
-const centers = [east, south, site.center, [north[0] - 48, north[1], north[2]], [north[0], north[1], north[2] + 48],
-  [south[0], south[1], south[2] - 48], [east[0] + 48, east[1], east[2]]];
+const centers = oasis ? [[2101, 10, -481], [2148, 8, -452], [2070, 8, -529], [2120, 8, -507],
+  [2120, 8, -361], [1980, 8, -535], [1960, 8, -558], [1940, 8, -500]] :
+  [east, south, site.center, [north[0] - 48, north[1], north[2]], [north[0], north[1], north[2] + 48],
+    [south[0], south[1], south[2] - 48], [east[0] + 48, east[1], east[2]]];
 const pins = [
   ['r2:temple:desert:small:03', 'd5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0', true],
   ['r1:house:desert:small:012', '215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33', false],
@@ -68,6 +95,9 @@ const pins = [
 const placements = [], additions = [];
 for (const [id, version, tradeApproach] of pins) {
   const { blueprint, contract, testedSite } = await inspect(id, version);
+  const signed = oasis ? { 'r2:temple:desert:small:03': [2099, 11, -392], 'r1:house:desert:small:012': [2072, 7, -435] }[id] : null;
+  const [width, , depth] = contract.dimensions;
+  const searchCenters = signed ? [[signed[0] + Math.floor(depth / 2), signed[1], signed[2] + Math.floor(width / 2)]] : centers;
   let links;
   function connect({ plan, approaches }) {
     const localApproaches = new Set(approaches.flat().map(([x, , z]) => columnKey(x, z)));
@@ -89,7 +119,7 @@ for (const [id, version, tradeApproach] of pins) {
     return true;
   }
   const result = surveyHearthVillagePlot(world, site, contract, planBuildingPlacement,
-    { radius: 32, centers, isReserved: reserved, tradeApproach, acceptPlacement: connect });
+    { radius: signed ? 4 : 32, centers: searchCenters, isReserved: reserved, tradeApproach, acceptPlacement: connect });
   if (!result.candidate) {
     placements.push({ id, version, attempts: result.attempts, refusals: result.refusals });
     continue;
@@ -100,7 +130,8 @@ for (const [id, version, tradeApproach] of pins) {
   const { plan, approaches, approachFill = [] } = result.candidate;
   if (mode) {
     const oldBounds = [...footprints], oldPaths = new Set(path.keys());
-    const priorReserved = (x, z) => oldPaths.has(columnKey(x, z)) || oldBounds.some(bounds => contains(bounds, x, z));
+    const priorReserved = (x, z) => oldPaths.has(columnKey(x, z)) || protectedWater.has(columnKey(x, z)) ||
+      oldBounds.some(bounds => contains(bounds, x, z));
     additions.push({ blueprint, contract, candidate: result.candidate, reserved: priorReserved, tradeApproach, links });
   }
   footprints.push(plan.bounds);
@@ -111,17 +142,19 @@ for (const [id, version, tradeApproach] of pins) {
 }
 assert.equal(JSON.stringify(world.save()), snapshot);
 assert.equal(placements.filter(row => row.plan).length, 3, JSON.stringify(placements.filter(row => !row.plan)));
-assert.deepEqual(placements.map(row => row.plan.origin), [[-2726, 8, -1923], [-2588, 13, -1890], [-2634, 11, -2044]]);
+assert.deepEqual(placements.map(row => row.plan.origin), oasis ?
+  [[2099, 11, -392], [2072, 7, -435], [2165, 10, -489]] :
+  [[-2726, 8, -1923], [-2588, 13, -1890], [-2634, 11, -2044]]);
 let replay;
 if (mode) {
   const [serviceFixture, { replayVillageExtension }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }] =
     await Promise.all([
-      json(servicePath), import('./village-plot-replay.mjs'),
+      oasis ? oasisStages.service : json(servicePath), import('./village-plot-replay.mjs'),
       import(pathToFileURL(resolve(source, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
       import(pathToFileURL(resolve(source, 'tools/building-pool/trace-trade-navigation.mjs'))),
     ]);
   let fixture;
-  replay = replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
+  replay = replayVillageExtension({ serviceFixture, expectedServiceSha256, seed, site, additions, planBuildingPlacement, waterAccess,
     buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation,
     captureStage: extensionPath ? result => { fixture = result; } : undefined });
   if (extensionPath) await writeFile(extensionPath, JSON.stringify(fixture) + '\n', { flag: 'wx' });

@@ -55,7 +55,7 @@ assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
 assert.ok([fiberLure, starterCohort, reedRod].filter(Boolean).length <= 1, 'Choose one natural actor fixture');
 const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
-assert.ok(!oasisVillage || !canonical && !extensionArg, 'The oasis witness covers the seed-42 service path');
+assert.ok(!oasisVillage || !canonical, 'The oasis witness covers the seed-42 settlement path');
 assert.ok(oasisVillage || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
 const source = oasisVillage ? null : mountainV8Storage(localStorage);
 const seed = oasisVillage ? 42 : Number(source.getItem(SELECTED_SEED_KEY));
@@ -77,7 +77,9 @@ if (oasisVillage) assert.equal(createHash('sha256').update(serviceFixture.record
   '33d516dc2c4253c32a0db0b2cff10eb9129bc0772424df71b944fe3d42af4fc2');
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
-const counterWitness = redwashCounter ? JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
+const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
+  sourceVersion: serviceFixture.candidate.plan.sourceVersion, canonicalId: serviceFixture.candidate.plan.canonicalId } :
+  JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 let rows;
 if (oasisVillage) {
@@ -690,11 +692,13 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
     assert.deepEqual(receipts, priorRoster ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
+    if (oasisVillage) assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...extensionResult, receipts,
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
+      ...(oasisVillage ? { nativeWaterCell: [2002, 7, -526], pavingCount: roadResult.count } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));

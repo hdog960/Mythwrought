@@ -13,7 +13,7 @@ import { classifyVillagePlacementRecovery } from '../../src/civilization/placeme
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
-import { paveVillageRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
+import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
@@ -356,14 +356,7 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
   for (const { at, id } of roadEnds) assert.equal(loaded.get(...at), id);
   const poses = route.map(([x, feet, z], index) => {
     if (index === 0 || index === route.length - 1) return { x, feet, z };
-    let low = feet - 1, high = feet;
-    // Use the original player-body collider to read the authored cobble height.
-    for (let i = 0; i < 12; i++) {
-      const mid = (low + high) / 2;
-      if (collides(loaded, x + .5, mid, z + .5)) low = mid;
-      else high = mid;
-    }
-    return { x, feet: high, z };
+    return pavedRoadPosition(loaded, x, feet, z);
   });
   const forward = traverseRetainedDescent(loaded, poses), reverse = traverseRetainedDescent(loaded, poses.toReversed());
   assert.equal(forward.reached, route.length);
@@ -381,6 +374,17 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     ...(houses ? { houses } : {}), ...(oasisWalk ? { waterAccess: oasisWalk } : {}),
     ...(serviceReplay ? { service: serviceReplay } : {}),
     forward, reverse, originalConstructionPreserved: true, reservedAndStaleRefused: true };
+}
+
+// Use the original player-body collider to read the authored cobble height.
+function pavedRoadPosition(world, x, feet, z) {
+  let low = feet - 1, high = feet;
+  for (let index = 0; index < 12; index++) {
+    const mid = (low + high) / 2;
+    if (collides(world, x + .5, mid, z + .5)) low = mid;
+    else high = mid;
+  }
+  return { x, feet: high, z };
 }
 
 function replayOasisVillageService(world, prepared, service, roadPoses, waterAccess, stage) {
@@ -548,10 +552,9 @@ export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlac
     revertedEditRefused: true, saveBytesPreserved: true };
 }
 
-export function replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
-  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, captureStage }) {
-  assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
-    'f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706');
+export function replayVillageExtension({ serviceFixture, expectedServiceSha256, seed, site, additions, planBuildingPlacement,
+  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, waterAccess, captureStage }) {
+  assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), expectedServiceSha256);
   const { staged: original, plots: previousPlots, generator } = JSON.parse(JSON.parse(serviceFixture.record).raw);
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
@@ -578,7 +581,8 @@ export function replayVillageExtension({ serviceFixture, seed, site, additions, 
     const travel = placement.overlay ? walkHouse(loaded, placement, hearthsDoorCrossing) :
       verifyTradeTravel(loaded, placement, traceTradeNavigation, 542);
     const links = placement.links.map(({ route }) => {
-      const points = route.map(([x, feet, z]) => ({ x, feet, z }));
+      const points = route.map(([x, feet, z]) => loaded.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ?
+        pavedRoadPosition(loaded, x, feet, z) : { x, feet, z });
       const forward = traverseRetainedDescent(loaded, points), reverse = traverseRetainedDescent(loaded, points.toReversed());
       assert.ok(forward.ok && reverse.ok, placement.plan.canonicalId + ' connection');
       return { forward, reverse };
@@ -599,6 +603,7 @@ export function replayVillageExtension({ serviceFixture, seed, site, additions, 
   }
   return { ...replaySnapshot(loaded, reloaded, staged), buildings,
     ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true,
+    ...(waterAccess ? { water: replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis, null, true) } : {}),
     ...(stage ? { stage } : {}) };
 }
 
