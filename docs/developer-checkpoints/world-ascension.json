@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f7fce33701b223acc22c76c905dd7ef59b59338a",
+  "head": "280f3227dc56ea5472e166eaf6d2f7f949d4d6ad",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV qualifies the first original town service and south-facing entrances",
+  "phase": "World Ascension qualifies Crystal Labyrinth and Shattered Spire in v21",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The exact temperate Theater joins the two seed-180 Hearth residences and the paved district through 27- and 26-position native paths. Its 1394 foundation cells, four verified stairs and 558 original navigation positions survive native reopening. Chromium waits for strict service receipt 3, enters both south-facing doors with stock input, and reopens exact earlier receipt and physical state bytes.",
-  "blocker": "Town production remains unqualified. Its first three authored buildings and native road are verified; the market, trade and citizen authorities are still open.",
-  "remaining": "Add the remaining town buildings, stock and population, and qualify wider CIV production admission. UNI catch settlement, further Frostbound, device and creator release gates remain open.",
-  "next": "Resume Frostbound with original Crystal Labyrinth and Shattered Spire. The v20 original scout matches Labyrinth at seed 19777 tile [-18,0], [-2235,11,19] probe 174, and Spire at seed 179 tile [18,8], [2386,7,1041] probe 121. Use the original winding walk and bounded atlas; keep the earlier blue ice that conflicts with the archived seed -743 and -77 placements and audit their viable successor locations separately.",
+  "done": "The original 41-position Crystal Labyrinth and two-shard Shattered Spire mount in an immutable v21 profile. Two earlier terrain conflicts advance to valid original survey alternatives without changing the occupied ice. Four native signed placements pass original save and two-way walk, and both Spire upper meshes are 1296 bytes. Installed Chromium imports and cold reopens both landmarks offline through the original controls and stage v56.",
+  "blocker": "The seven remaining original Frostbound families still need their bounded placement and runtime qualification. Device timings and creator release approval are independent.",
+  "remaining": "Further Frostbound atlas families, public New World rollout qualification, CIV settlement generation and admissions, UNI catch and commerce, the physical iPhone and creator release gates remain open.",
+  "next": "Mount Frozen Leviathan and Winter King's Tomb using the pinned original surveys and the v21 receiving terrain. Native first-pass probes produce Leviathan 540 voxels at seed 179 [-467,7,1713] probe 94 and 535 at seed -28480 [335,8,1938] probe 295. Tomb selects 183 at seed 25 [66,9,678] probe 41 and exact 182 at seed -142 [80,7,661] probe 113. Preserve all occupied earlier formations and prior approach cells.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-temperate-town.mjs --stage=PATH --theater verified exact source and retained physical save, both doors, 558 positions and native two-way links. Seed-42 --cohort-service regression output remained byte-exact.",
-    "Chromium --temperate-town=THEATER_BUNDLE waited for the strict service receipt and used native forward movement through both reopened south-facing doors. Confirmed exact receipts 1,2,3, scope and older physical bytes. Runtime and v55 assets verified."
+    "Native audit-broken-crown.mjs --labyrinth verifies two signed examples per family, earlier natural coverage, bounded physical stream, exact save delta and restore.",
+    "Installed Chromium --frostbound-labyrinth verifies both portable imports, 489 public asset digests, native approaches and mining, cold replay of both edits and historical v20. Sixteen scoped cache/update checks."
   ],
   "files": [
-    "src/civilization/village-plot.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "tools/civilization/audit-temperate-town.mjs",
-    "tools/civilization/village-plot-replay.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-theater-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-temperate-town-theater-browser.json"
+    "src/frostbound/crystal-labyrinth.mjs",
+    "src/frostbound/shattered-spire.mjs",
+    "src/world-ascension/frostbound-landmarks.mjs",
+    "tools/world-ascension/audit-broken-crown.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-labyrinth-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-labyrinth-browser.json"
   ],
   "recovery": [
-    "Use Builder pin adcdef7351e4c18a0129c50624cad4f7889e828b and documented --stage=PATH --theater command. Bundle SHA-256 f7254178bff2e64e64f6133eba42a13c0a07eb183466dc3a0c86bab9ae943d7b and service witness 72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410.",
-    "Frostbound pin 9546093f7681f1dafc960318e369d0b9af0b43e2. Labyrinth seed -743 advances from [1390,11,-156] probe 201 to [1384,10,-145] probe 609 with 166 cells; existing ice at [1391,11,-161] obstructs the signed candidate. Spire seed -77 advances from [2403,7,16] probe 69 to [2398,7,26] probe 90 with 122 cells; retain the existing blue ice at [2402,7,20]."
+    "Pinned Frostbound 9546093f7681f1dafc960318e369d0b9af0b43e2. Package 20261204-world-ascension-frostbound-labyrinth-rc1, v56 manifest SHA-256 1303fb3f78fd10bee9590ef8eeaa5b13b682f15f83c4e81cfc8451de26945791. Portable inputs in frostbound-v21-device-inputs.",
+    "Use original v9 Leviathan tile [-4,13] on seed 179 and [2,15] on seed -28480. Original v13 Tomb tile [0,5] on both seeds 25 and -142. Signed originals and probe limits in pinned tests/frostbound/s9-landmark-tiles.test.mjs."
   ]
 }
