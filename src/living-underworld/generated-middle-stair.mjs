@@ -12,7 +12,7 @@ const cardinal = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 const cellKey = ({ x, y, z }) => [x, y, z].join(',');
 
-function connectUpper(terminal, upper, canClear, canSupport) {
+export function connectSupportedStair(terminal, upper, canClear, canSupport) {
   const first = { point: terminal, route: [], cuts: new Set(), supports: new Set() };
   const queue = [first], seen = new Set();
   const terminalKey = cellKey(terminal);
@@ -105,7 +105,7 @@ export function planGeneratedMiddleStairs(world, rx, rz, { source, sourceId, bio
     const terminal = stair.at(-1);
     const kept = new Set([...footprint.support, ...entrance.support]);
     const existingCuts = new Set([...cuts, ...entrance.cuts]);
-    const connector = connectUpper(terminal, upper, key => {
+    const connector = connectSupportedStair(terminal, upper, key => {
       const point = coordinates(key), id = world.get(...point);
       return !kept.has(key) && (existingCuts.has(key) || id === BLOCK.AIR ||
         (networkAirAt(seed, ...point) && !unsafe(point, id)));

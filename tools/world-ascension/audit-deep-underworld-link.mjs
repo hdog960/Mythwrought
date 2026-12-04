@@ -5,7 +5,7 @@ import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR as generator,
 import { compileGalleryConstructionFootprint } from '../../src/living-underworld/combined-stair-footprints.mjs';
 import { DRIFTING_STAIR_SPECS, driftingStairBody } from '../../src/living-underworld/drifting-stair-shape.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../../src/living-underworld/entrance-mesh-costs.mjs';
-import { planGeneratedMiddleStairs } from '../../src/living-underworld/generated-middle-stair.mjs';
+import { connectSupportedStair, planGeneratedMiddleStairs } from '../../src/living-underworld/generated-middle-stair.mjs';
 import { measureMiddleStairStaging } from '../../src/living-underworld/middle-stair-staging.mjs';
 import { isCandidateGeologyMaterial } from '../../src/living-underworld/protected-entrance-envelope.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -15,6 +15,7 @@ import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { baseBlock, BLOCK } from '../../src/voxel.mjs';
 
+const withConnector = process.argv.includes('--connector');
 const coordinates = key => key.split(',').map(Number);
 const { cases } = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-04/underworld-mounted-middle-stair-native.json', import.meta.url), 'utf8'));
@@ -45,8 +46,9 @@ for (const { seed, region: [rx, rz], shape: middleShape, stations, low } of case
 
   const { layers: [, middleLayer, deep] } = planUnderworldRegion(seed, rx, rz);
   const refusals = {}, bodyRefusals = {}, qualified = [], bodies = [];
-  const targets = [{ index: -1, point: middleLayer.hub }, ...middle.route.slice(0, 4).map(({ x, feet: y, z }, index) =>
-    ({ index, point: { x, y, z } }))];
+  const mountedJoins = middle.route.slice(0, withConnector ? 8 : 4).map(({ x, feet: y, z }, index) =>
+    ({ index, point: { x, y, z } }));
+  const targets = withConnector ? mountedJoins : [{ index: -1, point: middleLayer.hub }, ...mountedJoins];
   let tested = 0;
   for (const [shape, original] of DRIFTING_STAIR_SPECS.entries()) {
     for (const { index: joinIndex, point: join } of targets) {
@@ -56,14 +58,14 @@ for (const { seed, region: [rx, rz], shape: middleShape, stations, low } of case
       const { x, y, z } = join;
       tested++;
       const spec = [...original];
-      if (!bodyOnly) spec[1] = 0;
-      const body = driftingStairBody(deep.hub, join, spec);
+      if (!bodyOnly && !withConnector) spec[1] = 0;
+      const body = driftingStairBody(deep.hub, withConnector ? middleLayer.hub : join, spec);
       const end = body.at(-1);
-      if (!bodyOnly && (end?.y !== y || Math.abs(end.x - x) + Math.abs(end.z - z) > 6)) {
+      if (!bodyOnly && !withConnector && (end?.y !== y || Math.abs(end.x - x) + Math.abs(end.z - z) > 6)) {
         refuse('join-out-of-range');
         continue;
       }
-      const route = bodyOnly ? body : body.map(point => ({ x: point.x + x - end.x, y: point.y, z: point.z + z - end.z }));
+      const route = bodyOnly || withConnector ? body : body.map(point => ({ x: point.x + x - end.x, y: point.y, z: point.z + z - end.z }));
       const landing = route[0], room = deep.room;
       if (((landing.x - room.x) / room.rx) ** 2 + ((landing.y - room.y) / room.ry) ** 2 +
           ((landing.z - room.z) / room.rz) ** 2 > 1) {
@@ -97,6 +99,23 @@ for (const { seed, region: [rx, rz], shape: middleShape, stations, low } of case
         refuse('missing-natural-support');
         continue;
       }
+      let connectorLength = 0;
+      if (withConnector) {
+        const keep = new Set([...footprint.support, ...middle.supports]);
+        const bridge = connectSupportedStair(end, join, key => {
+          if (keep.has(key)) return false;
+          const point = coordinates(key), id = world.get(...point);
+          return cuts.has(key) || id === BLOCK.AIR || (networkAirAt(seed, ...point) &&
+            isCandidateGeologyMaterial(id) && !source.protectedAt(...point) && source.authoredAt(...point) === undefined);
+        }, key => !cuts.has(key) && isCandidateGeologyMaterial(world.get(...coordinates(key))));
+        if (!bridge) {
+          refuse('supported-connector-refused');
+          continue;
+        }
+        connectorLength = bridge.route.length;
+        for (const key of bridge.cuts) if (world.get(...coordinates(key)) !== BLOCK.AIR) cuts.add(key);
+        route.push(...bridge.route);
+      }
       const joined = route.map(({ x, y, z }) => ({ x, feet: y, z }));
       if (!bodyOnly) joined.push(...middle.route.slice(joinIndex + 1));
       const overlay = Object.create(world, {
@@ -107,12 +126,17 @@ for (const { seed, region: [rx, rz], shape: middleShape, stations, low } of case
         refuse('native-route-refused');
         continue;
       }
+      if (withConnector) {
+        assert.ok([...middle.supports].every(key => !cuts.has(key)));
+        assert.equal(traverseRetainedDescent(overlay, middle.route).reached, middle.route.length);
+        assert.equal(traverseRetainedDescent(overlay, middle.route.toReversed()).reached, middle.route.length);
+      }
       const combined = new Set([...middle.cuts, ...cuts]);
       const rows = actualGallerySectionCosts(combined, priorSource.naturalAt);
       const budget = measureMiddleStairStaging(rows);
       const maximumOwnerFaces = Math.max(0, ...rows.map(row => row.faces));
       const fits = combined.size <= ownedCarves && maximumOwnerFaces <= perChunkFaceGrowth && budget.stagingFaces <= faceGrowth;
-      (bodyOnly ? bodies : qualified).push({ shape, joinIndex, newCuts: cuts.size, combinedCuts: combined.size,
+      (bodyOnly ? bodies : qualified).push({ shape, joinIndex, ...(withConnector ? { connectorLength } : {}), newCuts: cuts.size, combinedCuts: combined.size,
         deepLanding: landing, stations: joined.length, up, down, maximumOwnerFaces, ...budget, fits });
     }
   }

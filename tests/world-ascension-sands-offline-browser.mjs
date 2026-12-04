@@ -22,7 +22,7 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR, WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
   WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,
   WORLD_ASCENSION_WORLDSCAR_GENERATOR, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
-  WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -63,12 +63,16 @@ const vaultOfStone = process.argv.includes('--vault-of-stone');
 const sleepingColossus = process.argv.includes('--sleeping-colossus');
 const worldscar = process.argv.includes('--worldscar');
 const middleStair = process.argv.includes('--middle-stair');
+const deepStair = process.argv.includes('--deep-stair');
+const deepWitness = deepStair ? JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-04/underworld-mounted-deep-stair-native.json', import.meta.url), 'utf8'))
+  .results.find(row => row.seed === 180).mining : null;
 const nearbyUnderworld = process.argv.includes('--nearby-underworld');
 const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster;
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
-  brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus || worldscar || nearbyUnderworld || middleStair;
-const basinSeed = nearbyUnderworld || middleStair ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+  brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus || worldscar || nearbyUnderworld || middleStair || deepStair;
+const basinSeed = nearbyUnderworld || middleStair || deepStair ? 180 : worldscar ? -743 : sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -78,8 +82,10 @@ const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
-  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary, vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld, middleStair].filter(Boolean).length <= 1);
-const landmark = middleStair ? { name: 'Generated Underworld middle stair', cell: [382, -63, 129], material: 8,
+  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary, vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld, middleStair, deepStair].filter(Boolean).length <= 1);
+const landmark = deepStair ? { name: 'Generated Underworld deep stair', cell: deepWitness.wall, material: deepWitness.material,
+  walkFrom: deepWitness.walkFrom, approach: deepWitness.approach, generator: WORLD_ASCENSION_DEEP_STAIR_GENERATOR } :
+  middleStair ? { name: 'Generated Underworld middle stair', cell: [382, -63, 129], material: 8,
   walkFrom: [383, -64, 131], approach: [382, -64, 131], generator: WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } :
   nearbyUnderworld ? { name: 'Nearby Underworld entrance', cell: [-64, -3, 169], material: 3,
   walkFrom: [-65, -5, 171], approach: [-64, -4, 171], generator: WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR } :
@@ -166,7 +172,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = middleStair ? [[historicSeed, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, historicEdit]] :
+const historical = deepStair ? [[historicSeed, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, historicEdit]] :
+  middleStair ? [[historicSeed, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR, historicEdit]] :
   nearbyUnderworld ? [[historicSeed, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, historicEdit]] :
   worldscar ? [[historicSeed, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR, historicEdit]] :
   sleepingColossus ? [[historicSeed, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR, historicEdit]] :
@@ -202,7 +209,8 @@ const historical = middleStair ? [[historicSeed, WORLD_ASCENSION_UNDERWORLD_ENTR
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = middleStair ? 'underworld-v39-device-inputs/middle-stair.json' :
+const portableProfile = deepStair ? 'underworld-v40-device-inputs/deep-stair.json' :
+  middleStair ? 'underworld-v39-device-inputs/middle-stair.json' :
   nearbyUnderworld ? 'underworld-v38-device-inputs/nearby-entrance.json' :
   worldscar ? 'shattered-peaks-v36-device-inputs/worldscar.json' :
   sleepingColossus ? 'shattered-peaks-v35-device-inputs/sleeping-colossus.json' :
@@ -487,7 +495,7 @@ try {
     await reload(basinSeed, activeGenerator);
     await verifyTempleSection();
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = middleStair ? [382, -65, 131] : nearbyUnderworld ? [-64, -5, 171] : worldscar ? [-670, 23, -99] : sleepingColossus ? [630, 28, 670] : vaultOfStone ? [-391, 34, -144] : crystalSanctuary ? [-392, 54, -25] : echoingHall ? [-391, 62, -57] : glassCathedral ? [-362, 31, 7] : frostboundTallForest ? [-392, 10, 488] : frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
+    const preservedGround = deepStair ? deepWitness.floor : middleStair ? [382, -65, 131] : nearbyUnderworld ? [-64, -5, 171] : worldscar ? [-670, 23, -99] : sleepingColossus ? [630, 28, 670] : vaultOfStone ? [-391, 34, -144] : crystalSanctuary ? [-392, 54, -25] : echoingHall ? [-391, 62, -57] : glassCathedral ? [-362, 31, 7] : frostboundTallForest ? [-392, 10, 488] : frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
       frostboundLabyrinth ? [2402, 7, 20] : mammothGraveyard ? [-1472, 9, 147] :
       frostboundPasses ? [-2240, 8, 867] : brokenCrown ? [1609, 10, 1678] :
       frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
@@ -497,7 +505,7 @@ try {
       wildsStarfall ? [1595, 15, -224] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
     const crest = worldscar ? [-667, 35, -98, 503] : sleepingColossus ? [626, 41, 666, 504] : crystalSanctuary ? [-396, 63, -21, 5] : echoingHall ? [-391, 70, -54, 504] : glassCathedral ? [-362, 41, 9, 5] : frostboundTallForest ? [-392, 39, 488, 370] : frostboundGrove ? [1480, 65, 1736, 4] : frostboundTempleGlacier ? [-108, 21, 363, 275] : frostboundCathedral ? [59, 24, 616, 275] : null;
-    const preservedMaterial = middleStair ? 8 : nearbyUnderworld ? 3 : worldscar ? 500 : sleepingColossus ? 501 : vaultOfStone ? 500 : crystalSanctuary ? 505 : echoingHall ? 504 : glassCathedral ? 505 : frostboundTallForest || frostboundForest || frostboundGrove ? 272 : frostboundTempleGlacier ? 272 : frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
+    const preservedMaterial = deepStair ? deepWitness.floorMaterial : middleStair ? 8 : nearbyUnderworld ? 3 : worldscar ? 500 : sleepingColossus ? 501 : vaultOfStone ? 500 : crystalSanctuary ? 505 : echoingHall ? 504 : glassCathedral ? 505 : frostboundTallForest || frostboundForest || frostboundGrove ? 272 : frostboundTempleGlacier ? 272 : frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
       desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 :
       wildsCanopy ? 410 : wildsUncommon || wildsMonument ? 5 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
@@ -531,12 +539,12 @@ try {
     await page.locator('#dig').tap();
     assert.equal(await readCell(landmark.cell), 0);
     let depthEditOwners;
-    if (nearbyUnderworld || middleStair) {
+    if (nearbyUnderworld || middleStair || deepStair) {
       const owners = await page.waitForFunction(deep => {
         const keys = document.querySelector('#scene').dataset.lastEditedChunks?.split(';') ?? [];
         if (deep) return keys.some(key => key.split(',').length === 3) && keys;
         return keys.some(key => key.split(',').length === 2) && keys.some(key => key.endsWith(',-1')) && keys;
-      }, middleStair);
+      }, middleStair || deepStair);
       depthEditOwners = await owners.jsonValue();
       await owners.dispose();
     }
@@ -619,7 +627,7 @@ try {
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
-      ...(middleStair ? { retainedStairFloor: [...preservedGround, preservedMaterial], depthEditOwners } :
+      ...((middleStair || deepStair) ? { retainedStairFloor: [...preservedGround, preservedMaterial], depthEditOwners } :
         nearbyUnderworld ? { retainedEntranceFloor: [...preservedGround, preservedMaterial],
         nearbyChamber: [-105, -30, 154, 0], startingChamber: [150, -31, 128, 0], depthEditOwners } :
         worldscar ? { retainedMountainFloor: [...preservedGround, preservedMaterial], crest, openRift: [-670, 24, -99, 0] } :

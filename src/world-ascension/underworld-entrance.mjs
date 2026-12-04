@@ -3,6 +3,7 @@ import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
 import { planGeneratedMiddleStairs } from '../living-underworld/generated-middle-stair.mjs';
+import { planGeneratedDeepStair } from '../living-underworld/generated-deep-stair.mjs';
 import { measureMiddleStairStaging } from '../living-underworld/middle-stair-staging.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -91,9 +92,10 @@ function composedEntranceSource(world, rawAt) {
 
 // Use at most one new staircase per profile. Its depth owner windows must
 // remain separate from any already generated entrance.
-export function middleAscensionEntrance(world, rawAt, priorEntrances) {
+export function middleAscensionEntrance(world, rawAt, priorEntrances, { includeDeep = false } = {}) {
   const { seed } = world;
-  if (middleEntries.has(seed)) return middleEntries.get(seed);
+  const key = world.generationProfile.generator + ':' + seed;
+  if (middleEntries.has(key)) return middleEntries.get(key);
   const source = composedEntranceSource(world, rawAt);
   const composed = new Pack2LiveWorld(world);
   const options = { source, sourceId: world.generationProfile.generator,
@@ -115,10 +117,12 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances) {
       }
     }
     if (!best) continue;
-    entrance = indexedEntrance(best.candidate.cuts, best.candidate.openings);
+    const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, best.candidate, source,
+      rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows))) : null;
+    entrance = indexedEntrance(deep?.cuts ?? best.candidate.cuts, best.candidate.openings);
     break;
   }
-  middleEntries.set(seed, entrance);
+  middleEntries.set(key, entrance);
   if (middleEntries.size > 4) middleEntries.delete(middleEntries.keys().next().value);
   return entrance;
 }
