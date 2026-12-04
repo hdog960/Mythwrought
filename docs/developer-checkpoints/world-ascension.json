@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4cda4a0376aa49318abc95d654c0d74408969a83",
+  "head": "d30cf8216d09727f36915b4a52f24c5ce9c8e9e7",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,24 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The installed development shell selects v39 through ordinary world creation",
+  "phase": "Pinned Civilization village and road retain their native placement and startup on v39",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Stock first launch and the normal New World control now select the v39 profile. In installed Chromium both paths exposed the generated Underworld stair on seed 180. Offline reopening preserved the exact new v39 and historical v1 save bytes.",
-  "blocker": "Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Advance Civilization and UNI on the current profile and continue the remaining World Ascension and combined Alpha release gates.",
-  "next": "Use the pinned Builder cohort to qualify the Civilization village and road transaction on v39. Continue eligible integration work with inherited authority and production gates intact.",
+  "done": "The two exact Builder house versions stage on ordinary v39 terrain in seed 180. The native reopened player walks all 68 positions across 66 cobbles both ways. The native startup audit recovers an interrupted base write, refuses foreign or damaged evidence and waits for the exact v39-scoped UNI receipt. No ordinary save was written.",
+  "blocker": "Catalog entries remain provisional. Physical iPhone qualification and separate creator production approval remain pending.",
+  "remaining": "Run the live development game against the v39 village placement and road, then continue Civilization, UNI, and combined Alpha qualification.",
+  "next": "Export the signed v39 native placement witness and use the existing closed game route to verify strict browser receipt, road and native movement on the current generator.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Installed Chromium passed tests/world-ascension-peaks-offline-browser.mjs --creation-only with 518 digest-verified public assets and exact cold offline replay.",
-    "16 focused app update and atomic offline cache tests passed. Generated v77 manifest verified."
+    "audit-village-cohort.mjs BUILDER_CHECKOUT --road --current-profile passed.",
+    "audit-village-cohort.mjs BUILDER_CHECKOUT --startup UNI_CHECKOUT --current-profile passed."
   ],
   "files": [
-    "src/main.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/underworld-middle-stair-stock-creation.json"
+    "tools/civilization/audit-village-cohort.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-road-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-village-startup-native.json"
   ],
   "recovery": [
-    "Candidate 20261204-world-ascension-middle-stair-rc2, stage v77 manifest SHA-256 71ad6829c8252791ef632ac37afec3f8723f860766ae724306b3e63854fd6931.",
-    "An uncommitted exploratory v39 Builder road probe passed; reproduce it as a tracked CIV audit before attributing results to the project."
+    "Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. The v39 stage hash is 31f5d59f2ada40533d9c540d61fbe1bbc44926142426c2e083161edde28a9c4b. The audit keeps v2 as its historical default."
   ]
 }
