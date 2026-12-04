@@ -29,7 +29,7 @@ function mount(world, room, cz, occupied, portal, through) {
     for (let y = floor; y <= top; y++) if (occupied(x, y, z) !== undefined)
       throw Error(room.name + ' overlaps an original room');
   }
-  mountAetherwildsRoom(room, { x, y: floor, z: cz }, roof, (x, z, top) => requireNatural(x, z, top), put, false);
+  mountAetherwildsRoom(room, { x, y: floor, z: cz }, roof, (x, z, top) => requireNatural(x, z, top), put, 0);
   if (through) {
     for (let z = portal.z; z < entry; z++) {
       requireNatural(x, z, floor + 4);

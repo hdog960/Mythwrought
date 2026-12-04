@@ -34,7 +34,7 @@ function mount(world, room, center, occupied, corridor = []) {
     for (let y = floor; y <= top; y++) if (occupied(x, y, z) !== undefined)
       throw Error(room.name + ' overlaps an original room at ' + key(x, y, z));
   }
-  mountAetherwildsRoom(room, center, roof, (x, z, top) => requireNatural(x, z, center.y, top), put, false);
+  mountAetherwildsRoom(room, center, roof, (x, z, top) => requireNatural(x, z, center.y, top), put, 0);
   const path = new Set(corridor.map(([x, z]) => column(x, z)));
   for (const [x, z, floor] of corridor) {
     requireNatural(x, z, floor, floor + 5);

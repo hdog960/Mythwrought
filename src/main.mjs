@@ -1379,7 +1379,8 @@ function start(nonblockStage=null,developmentHost=null){
       const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState);
       if(!target&&admitObservation){
         // Prefetch the source geometry. Owner actions still require a fresh resident hit.
-        const candidate=arrivalTerrain.regionalTrials?.observe(pose,origin,direction,()=>true,arrivalTerrain,regionalTrialState);
+        const candidate=arrivalTerrain.regionalCrossings?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
+          arrivalTerrain.regionalTrials?.observe(pose,origin,direction,()=>true,arrivalTerrain,regionalTrialState);
         if(candidate?.cell)nativeDimension.requestObservation(pose,
           candidate.weight?[candidate.cell,candidate.weight]:[candidate.cell],performance.now());
       }
@@ -1493,7 +1494,8 @@ function start(nonblockStage=null,developmentHost=null){
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
-              return target&&!target.region&&!target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
+              return target&&!target.region&&target.kind!=='regional-crossing'&&
+                !target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
             },trial:arrivalTerrain.trial},
             rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
               const target=readTrialAction();
@@ -1507,6 +1509,10 @@ function start(nonblockStage=null,developmentHost=null){
               const target=readTrialAction();
               return target?.region?target:null;
             },trials:arrivalTerrain.regionalTrials.trials,readTick:shadowTick},
+            regionalCrossing:arrivalTerrain.regionalCrossings&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind==='regional-crossing'?target:null;
+            },crossings:arrivalTerrain.regionalCrossings},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
@@ -1528,7 +1534,8 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.hidden=!trialTarget;
       if(trialTarget){
         const regional=regionalTrialLabels[trialTarget.region];
-        const label=regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
+        const label=trialTarget.kind==='regional-crossing'?'Open '+trialTarget.name:
+          regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
           trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
           trialTarget.kind==='regional-sanctum'?'Inspect '+regional.gallery:
           regional.action.replace('%s',['first','second','third'][trialTarget.ordinal])):
@@ -1624,6 +1631,11 @@ function start(nonblockStage=null,developmentHost=null){
           const sanctum=record.sanctum?trial.openSanctum(saved.revision):[];
           return [...gate,...gallery,...sanctum];
         });
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+      }
+      if(state.regionalBranches){
+        const changed=Object.keys(state.regionalBranches).flatMap(biome=>
+          arrivalTerrain.regionalCrossings.open(Number(biome),saved.revision));
         nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
@@ -1812,13 +1824,19 @@ function start(nonblockStage=null,developmentHost=null){
       try{
         const owner=await openRelicOwner(),root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
         const regional=regionalTrialLabels[target.region];
-        const result=await (regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
+        const regionalCrossing=target.kind==='regional-crossing';
+        const result=await (regionalCrossing?owner.actOnRegionalCrossing():regional?owner.actOnRegionalTrial():root?owner.actOnRootMaze():
           spore?owner.actOnSporeTrial():owner.actOnWindTrial());
         if(!result.ok){message(root?'The Root Maze action could not be recorded. Try again.':
           spore?'The Spore Lantern action could not be recorded. Try again.':
           regional?'The '+regional.name+' action could not be recorded. Try again.':
+          regionalCrossing?'The '+target.name+' action could not be recorded. Try again.':
           'The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
+        if(regionalCrossing){
+          message(target.name+' opened');
+          return;
+        }
         const {action,bells,memory,relays,puzzle}=JSON.parse(result.receipt.outcome);
         if(regional){
           const progress=target.region==='shadow'?puzzle.progress+'/3':puzzle.values.join(' ');

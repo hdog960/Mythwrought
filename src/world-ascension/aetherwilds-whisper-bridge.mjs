@@ -12,8 +12,9 @@ const roof = Math.max(...room.cells.map(point => point.y));
 const key = (x, y, z) => [x, y, z].join(',');
 export const WIND_ARCHIVE_GATE = Object.freeze({ x: exit + 1, z: center.z });
 
-export function mountAetherwildsRoom(source, site, roofHeight, requireNatural, put, east = true) {
-  const position = ({ x, z }) => east ? [site.x + z, site.z - x] : [site.x + x, site.z + z];
+export function mountAetherwildsRoom(source, site, roofHeight, requireNatural, put, rotation = 3) {
+  const [axisX, axisZ] = [[1, 0], [0, 1], [-1, 0], [0, -1]][rotation];
+  const position = ({ x, z }) => [site.x + axisX * x - axisZ * z, site.z + axisZ * x + axisX * z];
   const authored = new Map(source.cells.map(point => {
     const [x, z] = position(point);
     return [key(x, site.y + point.y, z), point.material];

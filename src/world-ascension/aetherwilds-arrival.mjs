@@ -11,6 +11,7 @@ import { createAetherwildsWindReliquary } from './aetherwilds-wind-reliquary.mjs
 import { createAetherwildsRootMaze } from './aetherwilds-root-maze.mjs';
 import { createAetherwildsSporeTrial } from './aetherwilds-spore-trial.mjs';
 import { createAetherwildsRegionalTrials } from './aetherwilds-regional-trials.mjs';
+import { createAetherwildsRegionalCrossings } from './aetherwilds-regional-crossings.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -38,9 +39,10 @@ export function createAetherwildsArrival(seed) {
   const rootMaze = seed === 19 ? createAetherwildsRootMaze(composed) : null;
   const sporeTrial = seed === 19 ? createAetherwildsSporeTrial(composed) : null;
   const regionalTrials = seed === 19 ? createAetherwildsRegionalTrials(composed) : null;
+  const localRooms = (x, y, z) => regionalTrials.cell(x, y, z) ?? sporeTrial.cell(x, y, z) ?? rootMaze.cell(x, y, z);
+  const regionalCrossings = seed === 19 ? createAetherwildsRegionalCrossings(composed, localRooms) : null;
   const source = reliquary ? { ...reliquary,
-    cell: (x, y, z) => regionalTrials.cell(x, y, z) ?? sporeTrial.cell(x, y, z) ??
-      rootMaze.cell(x, y, z) ?? reliquary.cell(x, y, z) } : composed;
+    cell: (x, y, z) => regionalCrossings.cell(x, y, z) ?? localRooms(x, y, z) ?? reliquary.cell(x, y, z) } : composed;
   const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
   const reader = createNumericReader(source, mapping, { approved: true });
   const byId = new Map(descriptors.map(material => [mapping[material.id], material]));
@@ -150,14 +152,15 @@ export function createAetherwildsArrival(seed) {
 
   const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, nearCaveMouth, harvestRevision: () => harvestEpoch,
-    nearbyLandmark: pose => regionalTrials?.nameAt(pose) ?? sporeTrial?.nameAt(pose) ??
+    nearbyLandmark: pose => regionalCrossings?.nameAt(pose) ?? regionalTrials?.nameAt(pose) ?? sporeTrial?.nameAt(pose) ??
       rootMaze?.nameAt(pose) ?? reliquary?.entranceName(pose) ?? null,
     observeTrial: (pose, eye, facing, resident, records) =>
+      regionalCrossings?.observe(pose, eye, facing, resident, terrain) ??
       regionalTrials?.observe(pose, eye, facing, resident, terrain, records) ??
       sporeTrial?.observe(pose, eye, facing, resident, terrain) ??
       rootMaze?.observe(pose, eye, facing, resident, terrain) ??
       reliquary?.observe(pose, eye, facing, resident, terrain) ?? null,
-    trial: reliquary, rootMaze, sporeTrial, regionalTrials,
+    trial: reliquary, rootMaze, sporeTrial, regionalTrials, regionalCrossings,
     biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
     metadata: reader.metadata });
   return terrain;
