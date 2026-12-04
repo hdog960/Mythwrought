@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5959448296fc8ec16ca5cc5824685d88304d9a02",
+  "head": "eb05bbe5b2f7699a93824b0becfc841173e70d9b",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension mounts frost berries and snow-laden boughs in v26",
+  "phase": "World Ascension mounts Frostbound roots, branches and snow-covered logs in v27",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "The ordinary scenery planner places the exact authored frost berry and snow-laden bough on verified current Frostbound caps and conifer needles. The bound remains three placements per chunk and 27 in the live window. Two signed native fixtures preserved every existing placement, matched the authored meshes and removed the new objects through the ordinary scenery sidecar. Chromium verified all 499 public assets and replayed both stock Mine removals offline without changing the terrain bytes or historical v25 save.",
-  "blocker": "The Home Screen production update still requires physical iPhone qualification and creator release approval.",
-  "remaining": "Mount the original exposed root, fallen branch and collidable snow-covered log. Reconcile the complete Frostbound decoration and forest rosters. The wider World Ascension, UNI, Civilization and physical iPhone gates remain open.",
-  "next": "Mount the original exposed root, fallen branch and snow-covered log under the same ordinary scenery owner. Preserve all established locations, water banks and paths. The log must depend on all three natural snowcaps and disappear when an end support is removed.",
+  "done": "Mounted the original exposed root, fallen branch and collidable snow-covered log through the ordinary scenery owner. Both signed test seeds matched all three original meshes and retained every existing placement. The log retains its four authored collider boxes, relies on three natural snowcaps and stays off reserved Frostbound paths. Removing either end support removes its collider after native reopening. The installed browser confirmed the live log collision, removed it with stock Mine and reopened the exact removal offline without changing the terrain bytes.",
+  "blocker": "The production Home Screen update still needs physical iPhone qualification and the creator release approval.",
+  "remaining": "Reconcile and census all 24 original Frostbound decoration families in the receiving profile, including the inherited winter ground pockets and needle-mounted icicles. The complete regional and forest distribution, UNI, Civilization and physical iPhone gates remain open.",
+  "next": "Use the original Frostbound S3 ground slots to qualify the inherited snow scenery and needle-mounted icicle, keeping all earlier placements and the 27-object resident limit. Census the complete roster against the pinned source.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostbound-scenery.mjs ../mythwrought-frostbound",
-    "Installed Chromium --frostbound-scenery verified 499 cached assets, stock Mine for both scenery families, exact primary and backup tombstones, exact terrain bytes and cold reopening of historical v25.",
-    "16 focused update and offline-cache checks passed. Stage v61 manifest checked."
+    "node tools/world-ascension/audit-frostbound-debris.mjs ../mythwrought-frostbound",
+    "Installed Chromium --frostbound-debris verified 501 public assets, a live collision, stock Mine, matching save sidecar bytes, offline clearance after reopening and exact historical v26 terrain bytes.",
+    "30 focused update, atomic-cache and scenery runtime checks passed. Stage v62 manifest checked."
   ],
   "files": [
+    "src/frostbound/forest-debris.mjs",
+    "src/frostbound/fallen-log.mjs",
     "src/frostbound/frostbound-scenery.mjs",
-    "src/frostbound/frost-berries.mjs",
-    "src/frostbound/snow-laden-bough.mjs",
-    "src/nonblock/staged-habitats.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-scenery-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-scenery-browser.json"
+    "src/nonblock/candidate-scene.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-debris-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-debris-browser.json"
   ],
   "recovery": [
-    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-scenery-rc1, stage v61 manifest SHA-256 fe47982b7fefca65539c247d8bae36845d94a120a36dda7cbc70ae46f6faf6cc.",
-    "The original forest-debris.mjs exports the exposed root, fallen branch and snow-covered log. The production scene descriptor currently depends on one ground support; register the two additional end supports for the log. Keep the existing Frostbound route reservation prior to selecting a solid decoration."
+    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-debris-rc1, stage v62 manifest SHA-256 4799a28d2d8f64487c3be4212a05c69699a71cd0adfb0663679f378d4d57da1f.",
+    "The installed log witness uses seed -28480 anchor [1493,9,1605] over exact supports [1493,8,1604..1606]. All three debris families also passed on signed seed 5. The grounds use three original S3 pockets [3,8], [8,3] and [8,12] for the nine inherited scene IDs. The authored canopy icicle and bough use source chunk choices 0 and 1 and require 2.2 blocks of clearance."
   ]
 }
