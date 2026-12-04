@@ -995,6 +995,17 @@ function start(nonblockStage=null,developmentHost=null){
   }catch(_){}
   const eye=()=>[player.x,player.feet+1.55,player.z];
   const facing=()=>forwardVector(player.yaw,player.pitch);
+  let redwashCounter=null;
+  function readRedwashAccess(){
+    if(redwashCounter)return redwashCounter.read();
+    const candidate=developmentHost?.connectRedwash?.(()=>world,()=>
+      storageReadOnly||document.hidden||graphicsLost||g2Active()?null:player);
+    const access=candidate?.read()??null;
+    // Scenery collision mounts with the visible chunks. Capture the epoch on
+    // the first supported arrival, after the native counter floor is resident.
+    if(access)redwashCounter=candidate;
+    return access;
+  }
   let starterCombat=null,starterCombatClosed=false;
   const starterInputActive=()=>!starterCombatClosed&&!storageReadOnly&&!document.hidden&&!graphicsLost&&
     help.hidden&&!exploration.isOpen()&&!g2Active()&&mobSession?.status().health>0;
@@ -4038,6 +4049,7 @@ function start(nonblockStage=null,developmentHost=null){
         scene:canvas.dataset.skyDrawn,renderedFrames:Number(canvas.dataset.renderedFrames)
       };},
       mobSourceRevision(){return mobSession?.query.revision()??null;},
+      redwashAccess:readRedwashAccess,
       mobStatus(){return mobSession?.status()??null;},
       mobRoster(){return mobSession?.drawEntities().map(m=>({id:m.id,species:m.species.id,position:m.position,state:m.state}))??[];},
       mobCommittedHealth(id){return committedMobRoster===undefined?null:

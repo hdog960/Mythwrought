@@ -9,7 +9,8 @@ import { readFourRegionProfile } from '../manual-biomes/profile-storage.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey, worldSeedFromText } from '../seeds.mjs';
 import { withReconciledVillageWorld } from './placement-owner.mjs';
-import { villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { villagePlacementReceiptReference, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { openPrivateRedwashCounter, privateRedwashPlacement } from './redwash-counter.mjs';
 
 const namespace = 'mythwrought-civ-host-fixture-v1:';
 
@@ -91,12 +92,21 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const readRoster = () => readPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed: slot, isCurrent: saves.isCurrent });
       const canonical = await readRoster();
       if (!canonical.ok) return canonical;
+      let connectRedwash = null;
+      if (slot === privateRedwashPlacement.scope.seed && generator === privateRedwashPlacement.scope.generator) {
+        const { scope, digest, service } = privateRedwashPlacement;
+        const evidence = villagePlacementReceiptReference(scope, digest, 'service', service);
+        const receipt = await readCommittedReceipt(databaseFactory, slot, generator, evidence);
+        if (receipt?.ok && receipt.replayed && saves.isCurrent()) {
+          connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
+        }
+      }
       const connectStarter = canonical.starterBirth ? async (world, canAttack) => {
         const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
         return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
           starterBirth: canonical.starterBirth, canAttack, attackPending: canonical.attackPending });
       } : null;
-      return run(result, saves, { readRoster, roster: canonical.roster, connectStarter });
+      return run(result, saves, { readRoster, roster: canonical.roster, connectStarter, connectRedwash });
     });
   }
 
@@ -115,6 +125,7 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       }
     }
     return start({ result, rawStorage, storage: routeStorage(seed, worldStorage, saves), databaseFactory, switchSavedWorld,
-      canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster });
+      canonicalRoster: canonical.roster, connectStarter: canonical.connectStarter, readRoster: canonical.readRoster,
+      connectRedwash: canonical.connectRedwash });
   });
 }

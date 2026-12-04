@@ -5,6 +5,20 @@ import { tradePlacementTransform } from './trade-materializer.mjs';
 const redwashId = 'r2:butcher:desert:small:01';
 const redwashVersion = 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b';
 
+// The closed fixture can reopen after the large placement witness is finalized.
+// Its exact strict service receipt identifies this reviewed Builder source.
+export const privateRedwashPlacement = Object.freeze({
+  scope: Object.freeze({ site: 'civ:surface-v1:180:-4:-3', seed: 180, generator: 'mythwrought-world-ascension-v2' }),
+  service: redwashId,
+  digest: 'f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706',
+  point: Object.freeze([-2613, 13, -1901]),
+});
+
+export function openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease }) {
+  if (getWorld()?.seed !== privateRedwashPlacement.scope.seed || verifyLease() !== true) return null;
+  return observeCounter(getWorld, readPlayer, verifyLease, privateRedwashPlacement.point);
+}
+
 // This is a read-side adapter. The canonical host supplies the current source
 // receipt and observed player pose before asking a merchant to authorize trade.
 export function openRedwashCounter({ getWorld, readPlayer, isCurrentPlacement, blueprint, plan }) {
@@ -22,17 +36,21 @@ export function openRedwashCounter({ getWorld, readPlayer, isCurrentPlacement, b
   const nativeFloor = blueprint.nativeMaterialOverrides?.find(({ at: [x, y, z] }) =>
     x === target.x && y === target.y - 1 && z === target.z);
   if (localFloor?.material !== 'pack2:013' || nativeFloor?.asset !== 'live:wood') return null;
+  const orient = tradePlacementTransform(blueprint, placement);
+  const point = Object.freeze(orient([target.x, target.y, target.z]));
+  return observeCounter(getWorld, readPlayer, () => isCurrentPlacement(placement), point);
+}
+
+function observeCounter(getWorld, readPlayer, isCurrent, point) {
   const world = getWorld();
   if (typeof world?.get !== 'function') return null;
   const revision = createMobSourceRevision(world);
   const sourceRevision = revision();
-  const orient = tradePlacementTransform(blueprint, placement);
-  const [x, feet, z] = orient([target.x, target.y, target.z]);
+  const [x, feet, z] = point;
   if (world.get(x, feet - 1, z) !== BLOCK.WOOD) return null;
-  const point = Object.freeze([x, feet, z]);
 
   function read() {
-    if (isCurrentPlacement(placement) !== true) return null;
+    if (isCurrent() !== true) return null;
     const pose = readPlayer();
     if (getWorld() !== world || revision() !== sourceRevision ||
         pose?.onGround !== true || ![pose.x, pose.feet, pose.z].every(Number.isFinite) ||

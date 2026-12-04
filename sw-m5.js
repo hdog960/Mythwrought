@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-uni-starter-loot-rc1';
-const ASSET_RELEASE='20261204-uni-starter-loot-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-civ-redwash-access-rc1';
+const ASSET_RELEASE='20261204-civ-redwash-access-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -51,6 +51,8 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/unified-pending-guard.mjs",
   "./src/age-of-integration/private-starter-combat.mjs",
   "./src/civilization/game-host-fixture.mjs",
+  "./src/civilization/redwash-counter.mjs",
+  "./src/civilization/trade-materializer.mjs",
   "./src/civilization/placement-owner.mjs",
   "./src/civilization/placement-recovery.mjs",
   "./src/civilization/placement-save-repair.mjs",

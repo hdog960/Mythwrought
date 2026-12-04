@@ -13,6 +13,8 @@ import { villagePlacementStageScope, villagePlacementReceiptReference } from '..
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
+const redwashCounter = process.argv.includes('--redwash-counter');
+assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
@@ -38,6 +40,7 @@ if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serv
   'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
+const counterWitness = redwashCounter ? JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 const rows = Array.from({ length: source.length }, (_, index) => {
   const key = source.key(index);
@@ -245,8 +248,11 @@ try {
         const evidence = villagePlacementReceiptReference(identity, digest, 'service', service);
         const request = { ...placement, source: 'civ:service', attemptId: site + ':service:' + service, expectedRevision: 2, evidence };
         const door = candidate.plan.entrances[0].at, approach = candidate.approaches[0].at(-1);
+        const southDoor = blueprint.openings.filter(row => row.type === 'entrance')[1];
+        const orient = tradePlacementTransform(blueprint, candidate.plan);
+        const counterLane = orient([southDoor.x + .6, southDoor.y, southDoor.z + .5], 0)[2];
         window.service = { staged, request, road, placement };
-        return { digest, service, door, approach };
+        return { digest, service, door, approach, counterApproach: candidate.approaches[1].at(-1), counterLane };
       },
       serviceRecovered() {
         return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.service.staged);
@@ -528,6 +534,37 @@ try {
         return pose.onGround && pose.x < x;
       }, extensionResult.doors[0], { timeout: 20000 });
     } finally { await reopened.keyboard.up('w'); }
+    let redwash;
+    if (counterWitness) {
+      const point = counterWitness.access.point;
+      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
+      await reopened.evaluate(({ counterApproach, counterLane, point }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...counterApproach, { offsetZ: counterLane - Math.floor(counterLane) });
+        game.aimAtStagedPoint(point[0] + .5, point[1] + 1.55, counterLane);
+      }, { ...serviceResult, point });
+      await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashAccess()), null);
+      await reopened.keyboard.down('w');
+      try {
+        const access = await reopened.waitForFunction(() => window.__mythwroughtTest.redwashAccess(), undefined, { timeout: 20000 });
+        redwash = await access.jsonValue();
+        assert.deepEqual(redwash.point, point);
+        assert.equal(redwash.sourceVersion, counterWitness.sourceVersion);
+        assert.equal(redwash.canonicalId, counterWitness.canonicalId);
+      } catch (error) {
+        const pose = await reopened.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+        throw Error('Redwash native counter walk ended at ' + JSON.stringify(pose), { cause: error });
+      } finally { await reopened.keyboard.up('w'); }
+      const edit = [point[0], 31, point[2]];
+      const revoked = await reopened.evaluate(edit => {
+        const game = window.__mythwroughtTest;
+        if (!game.redwashAccess() || game.block(...edit) !== 0 || !game.editBiomeCell(...edit, 3) || !game.editBiomeCell(...edit, 0))
+          throw Error('Could not exercise counter terrain revision');
+        return game.redwashAccess();
+      }, edit);
+      assert.equal(revoked, null);
+    }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
     assert.deepEqual(receipts, priorRoster ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
@@ -536,6 +573,8 @@ try {
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...extensionResult, receipts,
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
+      ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
+        awayRefused: true, revertedEditRefused: true } } : {}),
       ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
   } else if (serviceResult) {
     await first.close();
