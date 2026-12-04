@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "bb2434da8256bfb02157ca237ab8a0baee1d7f9f",
+  "head": "efbd40a454930668859198bc6a84fcce71cf8f76",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 MW05 original Elderwood occupation workplaces",
+  "phase": "Alpha 1.0 MW05 live original Elderwood occupations",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted four exact original Elderwood structures in the v43 seed-19 developer fixture. Sap record house, Rootloom atelier, Sapwood barter arcade and Rootward infirmary retain their original stations and both entrances. Raised supports and approach steps occupy previously clear space and keep natural terrain and flora intact.",
-  "blocker": "No blocker for continued development. The production shortcut remains on its approved release pending creator authorization and physical iPhone Home Screen qualification.",
-  "remaining": "Admit the four original Elderwood roles through the shared actor runtime, then connect their actual service actions. Additional Aetherwilds content, broader generation and physical device qualification remain open.",
-  "next": "Mount Root Archivist, Leaf Weaver, Seed Trader and Canopy Healer as persistent native actors and qualify their exact occupation routes at the original resident workstations.",
+  "done": "Root Archivist, Leaf Weaver, Seed Trader and Canopy Healer now enter the same native actor runtime as the starter Aetherwilds wildlife. The workers follow their exact original station routes inside the four admitted workplaces and retain distinct identities in the canonical save. The prior six-creature save version remains compatible.",
+  "blocker": "No blocker for continued development. The installed qualification is the v43 seed-19 developer fixture. Physical iPhone Home Screen acceptance and creator release authorization remain open.",
+  "remaining": "Connect the actual worker services and remaining occupations. Reconcile wider Aetherwilds wildlife, natural geometry and progression with the original roadmap. Full Alpha qualification remains open.",
+  "next": "Connect the Root Archivist's original share-lore action to a fresh physical actor observation and durable gameplay receipt, then extend settlement services using canonical owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native original controller walked through both entrances of all four workplaces, reached the exact four original station approaches, and returned. It checked 6,372 authored cells, 108 support points and 17,981 preserved occupied terrain and flora cells in the scoped volumes.",
-    "Chromium verified all 629 cached public assets, physically entered all four workplaces, climbed from natural terrain into the Sap record house, and recovered the same pose offline at canonical revision 151. The previous dungeon receipts and original main-world save were exact.",
-    "Sixteen focused app-update and atomic cache checks passed. Foundry v1.0.0 reported zero findings across 81 World Ascension modules at published checkpoint 241."
+    "The native shared MobEngine completed all four original routes, resumed every route from an in-motion canonical checkpoint, preserved prior identities, and rejected a worker position outside its route. Entity capacity was ten with at most eight active.",
+    "Chromium verified 630 cached public assets, rendered all four original roles at the correct stations, and cold reopened the same identities and working archivist at canonical revision 152 with the prior main-world save intact.",
+    "Twenty-four focused updater, atomic cache and existing mob render budget checks passed. Foundry v1.0.0 scanned 82 World Ascension modules at published checkpoint 242 with zero findings."
   ],
   "files": [
+    "src/world-ascension/aetherwilds-workplace-actors.mjs",
     "src/world-ascension/aetherwilds-workplaces.mjs",
-    "src/world-ascension/aetherwilds-arrival.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-elderwood-workplaces-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-elderwood-workplaces-browser.json"
+    "src/world-ascension/aetherwilds-native-wildlife.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-elderwood-workers-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-elderwood-workers-browser.json"
   ],
   "recovery": [
-    "Use game release 20261204-aw-elderwood-workplaces-rc1, stage 20261204-v143 and v43 seed 19. Stage manifest SHA-256 11d3640bad327eaa30f335800fb5dede90b402469f926383b0973190e75e144f.",
+    "Use release 20261204-aw-elderwood-workers-rc1, stage 20261204-v144, v43 seed 19. Stage manifest SHA-256 a086d19b791cf8d63cbc80ba623947df9714d3d5f00ae4abd75b018a768b8547.",
     "Original Aetherwilds source pin 8540637a96455919916bc54a32531982a2790ffb. Normal New World v41 and the approved Home Screen production endpoint remain unchanged."
   ]
 }
