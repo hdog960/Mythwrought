@@ -65,10 +65,12 @@ export function planWildsLandmark(ground,cx,cz,treeRows,regionAt){
  return null;
 }
 
-export function createAscensionWildsLandmarks(world, readNatural, { protectApproaches = false } = {}) {
+export function createAscensionWildsLandmarks(world, readNatural, {
+  protectApproaches = false, uncommon = false, reservedAt,
+} = {}) {
   const { seed } = world;
   const ground = { seed, get: readNatural, _columnPlan: world._columnPlan.bind(world),
-    environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
+    environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z) || reservedAt?.(x, y, z)
       ? BLOCK.AIR : world.environmentCaves.get(x, y, z) } };
   const regionAt = (x, z) => v6BiomeAt(x, z, seed)?.name === 'enchanted' ? wildsRegionIndex(x, z, seed) : null;
   const chunks = new Map(), treeRows = new Map();
@@ -77,7 +79,7 @@ export function createAscensionWildsLandmarks(world, readNatural, { protectAppro
     // The live immutable reader already includes source-owned trees. Leave
     // the separate research tree overlay out while retaining its terrain veto.
     const plan = planWildsLandmark(ground, cx, cz, treeRows, regionAt);
-    if (!plan || plan.id >= 6) return null;
+    if (!plan || (plan.id >= 6) !== uncommon) return null;
     const rows = new Map(plan.cells.map(([x, y, z, id]) => [key(x, y, z), id]));
     const view = { wildsSource: ground, get: (x, y, z) => rows.get(key(x, y, z)) ?? readNatural(x, y, z) };
     if (!inspectWildsLandmarkWalk(view, plan, { centered: true })) return null;

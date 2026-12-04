@@ -19,6 +19,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,
   WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,
   WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR,WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR,
+  WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
@@ -104,6 +105,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR,
   WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR,WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR,WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,WORLD_ASCENSION_LOST_TEMPLE_GENERATOR,
   WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,WORLD_ASCENSION_OASIS_GENERATOR,WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GENERATOR,WORLD_ASCENSION_WILDS_GENERATOR,WORLD_ASCENSION_SANDS_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,WORLD_ASCENSION_GENERATOR,VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,SNOW_P1_GENERATOR,ENCHANTED_P2_GENERATOR,M7_ENVIRONMENT_GENERATOR,M6_BALANCED_GENERATOR,M5_EXPERIMENTAL_GENERATOR,FOUR_REGION_GENERATOR,
@@ -143,6 +145,7 @@ export class FourRegionWorld extends VoxelWorld{
   #lostOases;
   #desertDiscoveries;
   #wildsLandmarks;
+  #wildsUncommonLandmarks;
   #wildsCanopies;
   #frostboundLandmarks;
   #frostboundDetails;
@@ -188,7 +191,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const canopies=identity.generator===WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR;
+      const uncommon=identity.generator===WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR;
+      const canopies=uncommon||identity.generator===WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR;
       const monuments=canopies||identity.generator===WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR;
       const celestial=monuments||identity.generator===WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR;
       const lostTemple=celestial||identity.generator===WORLD_ASCENSION_LOST_TEMPLE_GENERATOR;
@@ -228,6 +232,8 @@ export class FourRegionWorld extends VoxelWorld{
       if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
         (x,y,z)=>this.naturalUnderworldCutAt(x,y,z)||this.environmentCaves.get(x,y,z)!==undefined||
           this.#wildsLandmarks.reserves(x,y,z));
+      if(uncommon)this.#wildsUncommonLandmarks=createAscensionWildsLandmarks(this,(x,y,z)=>this.#withoutUncommonWilds(x,y,z),
+        {uncommon:true,reservedAt:(x,y,z)=>this.#wildsLandmarks.reserves(x,y,z)});
       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
@@ -399,6 +405,9 @@ export class FourRegionWorld extends VoxelWorld{
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
   naturalAndLandmarkBlock(x,y,z){
+    return this.#wildsUncommonLandmarks?.get(x,y,z)??this.#withoutUncommonWilds(x,y,z);
+  }
+  #withoutUncommonWilds(x,y,z){
     return this.#wildsCanopies?.get(x,y,z)??this.#withoutWildsCanopies(x,y,z);
   }
   #withoutWildsCanopies(x,y,z){
@@ -560,7 +569,7 @@ export class FourRegionWorld extends VoxelWorld{
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
   surfaceApproachUpperOccupied(key){return this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||
-    this.#frostboundLandmarks?.occupied(key)||this.#wildsCanopies?.occupied(key)||false;}
+    this.#frostboundLandmarks?.occupied(key)||this.#wildsCanopies?.occupied(key)||this.#wildsUncommonLandmarks?.occupied(key)||false;}
   get hasFrostfireShrines(){return this.#frostboundLandmarks?.frostfireNear!==undefined;}
   frostfireNear(x,z){return this.#frostboundLandmarks?.frostfireNear?.(x,z)??null;}
   get hasNaturalNonCubeShapes(){return usesMountainV8Terrain(this.profile.generator);}
