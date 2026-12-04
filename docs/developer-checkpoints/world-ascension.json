@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "837d065f683b3f066d72818867ee9e506c428f02",
+  "head": "0196f508a8708285e61c3c40657ebb6503cd5abb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Wilds v17 iPhone acceptance prepared from exact installed evidence",
-  "session": "alpha-20261204-personal-titanveil-01",
-  "operator": "personal",
-  "done": "Published the complete v47 device recipe and two immutable portable inputs. Native export, inspection and disposable import of seed-2026 v16 and seed-42 v17 passed, with original profile and save bytes preserved when the new seed became selected. Duplicate seeds were refused. The exact v17 browser install, source report, route and stock Mine evidence are linked from the device recipe. All authored development, evidence and handoff files are committed.",
-  "blocker": "This workspace has no physical target iPhone or separate production acceptance. Latest v17 package is a candidate on the authorized development branch. Mountain wall and house measurements rule out the tested footprints under original limits.",
-  "remaining": "Physical iPhone evidence and creator production approval are outstanding. Alpha engineering is still in progress, including remaining regions, authentic fishing gear and catch settlement, and physical CIV placements and full settlement gates.",
-  "next": "Business can claim the released development branch and continue an original alternate CIV geometry and terrain pairing or the canonical fishing gear acquisition. When a device reviewer is available, use the signed v47 recipe for the actual Home Screen gate. Keep the production approval separate.",
+  "phase": "UNI Reed Fishing Rod earned, crafted and reopened in the closed game",
+  "session": "alpha-20261204-business-alpha-04",
+  "operator": "business",
+  "done": "The private Inventory now uses the original Harvest Reed Fishing Rod catalog and 20-tick recipe through existing Artifice CP and UNI GI2. Two naturally born goblins, one giant spider and one skeleton supplied 4 Dry Twigs, 3 Plant Fiber and 2 Flint Shards via stock Mine. One craft at receipt 45 produced the rod and cold reopening kept the item, leftovers, all four loot receipts and the original village save.",
+  "blocker": "The published v47 device test requires the target iPhone. The rod milestone covers acquisition and canonical item replay. The original fishing action and bait settlement need the next integration steps.",
+  "remaining": "Joint rod and Fiber Lure acquisition in one scoped inventory, a live natural-water fishing action, and catch settlement; ongoing CIV, other UNI and World Ascension work; physical iPhone acceptance and separate creator release approval.",
+  "next": "Qualify the rod and lure together in one replayable inventory using additional original ecology loot, and confirm a genuine shore in that world. This enables the pinned Harvest cast/bite/reel observer before the catch settlement. Continue independent CIV and World Ascension gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native portable v16/v17 export and exact inspection, isolated import and duplicate refusal, original bytes preserved, target and roof source cells verified. Existing installed v17 results reused. Stage manifest and diff checked."
+    "Closed Chromium --starter-reed-rod used four verified original ecology births, stock Mine, 14 attacks, 4 strict loot receipts, and one native 20-tick handcraft at revision 45. Cold reopening verified exact combined inventory and receipts.",
+    "16 scoped app-update and atomic-cache tests; v48 generated 478 verified source assets; git diff --check."
   ],
   "files": [
+    "src/age-of-integration/private-inventory-ports.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/wilds-v17-iphone.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/wilds-v17-device-inputs/history-v16.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/wilds-v17-device-inputs/starfall-v17.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-reed-fishing-rod-browser.json"
   ],
   "recovery": [
-    "Exact candidate runtime ecb9edc23ac23bfd2927259b06ade12316d05947, release 20261204-world-ascension-starfall-rc1, stage 20261204-v47. Manifest SHA-256 3482193e48946dd798c3c4b3b1eab0d8fde86e15b30e35f1118160fd227aebf3. Both portable inputs and procedure are in the repository.",
-    "The continuity status, linked source receipts, signed mountain terrain and v17 browser evidence are self-contained. No pending browser runs, scratch data or local-only implementation are required to resume the published assignment."
+    "The existing disposable seed-180 durable fixture recipe remains in CONTINUATION.md. Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=FIXTURE_FILE tests/civ-closed-game-browser.mjs --starter-reed-rod. Exact evidence and birth schedule are committed.",
+    "The exact Harvest recipe and item source files are in src/age-of-harvest. Protected UNI source is 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Keep existing 4-actor receipt compatibility and the prior fiber-lure reproduction.",
+    "The public v47 physical-device recipe and imported seeds remain pinned in docs/developer-checkpoints/evidence/2026-12-04/wilds-v17-iphone.md."
   ]
 }
