@@ -20,7 +20,7 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,
   WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR, WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
-  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -58,11 +58,12 @@ const glassCathedral = process.argv.includes('--glass-cathedral');
 const echoingHall = process.argv.includes('--echoing-hall');
 const crystalSanctuary = process.argv.includes('--crystal-sanctuary');
 const vaultOfStone = process.argv.includes('--vault-of-stone');
+const sleepingColossus = process.argv.includes('--sleeping-colossus');
 const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster;
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
-  brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone;
-const basinSeed = vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+  brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove || glassCathedral || echoingHall || crystalSanctuary || vaultOfStone || sleepingColossus;
+const basinSeed = sleepingColossus ? 10301 : vaultOfStone ? -743 : crystalSanctuary || echoingHall ? 10301 : glassCathedral ? -743 : frostboundTallForest ? 5 : frostboundRoster ? -84 : sceneryRemoval || frostboundGrove || frostboundForest ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -72,8 +73,10 @@ const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
-  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary, vaultOfStone].filter(Boolean).length <= 1);
-const landmark = vaultOfStone ? { name: 'The Vault of Stone', cell: [-395, 36, -144], material: 504,
+  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary, vaultOfStone, sleepingColossus].filter(Boolean).length <= 1);
+const landmark = sleepingColossus ? { name: 'The Sleeping Colossus', cell: [630, 31, 668], material: 505,
+  walkFrom: [635, 29, 670], approach: [630, 29, 670], generator: WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR } :
+  vaultOfStone ? { name: 'The Vault of Stone', cell: [-395, 36, -144], material: 504,
   walkFrom: [-391, 35, -156], approach: [-391, 35, -144], generator: WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR } :
   crystalSanctuary ? { name: 'The Crystal Sanctuary', cell: [-390, 55, -25], material: 5,
   walkFrom: [-392, 56, -29], approach: [-392, 55, -25], generator: WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR } :
@@ -152,7 +155,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = vaultOfStone ? [[historicSeed, WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR, historicEdit]] :
+const historical = sleepingColossus ? [[historicSeed, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR, historicEdit]] :
+  vaultOfStone ? [[historicSeed, WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR, historicEdit]] :
   crystalSanctuary ? [[historicSeed, WORLD_ASCENSION_ECHOING_HALL_GENERATOR, historicEdit]] :
   echoingHall ? [[historicSeed, WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR, historicEdit]] :
   glassCathedral ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR, historicEdit]] :
@@ -184,7 +188,8 @@ const historical = vaultOfStone ? [[historicSeed, WORLD_ASCENSION_PEAKS_SANCTUAR
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = vaultOfStone ? 'shattered-peaks-v34-device-inputs/vault-of-stone.json' :
+const portableProfile = sleepingColossus ? 'shattered-peaks-v35-device-inputs/sleeping-colossus.json' :
+  vaultOfStone ? 'shattered-peaks-v34-device-inputs/vault-of-stone.json' :
   crystalSanctuary ? 'shattered-peaks-v33-device-inputs/crystal-sanctuary.json' :
   echoingHall ? 'shattered-peaks-v32-device-inputs/echoing-hall.json' :
   glassCathedral ? 'shattered-peaks-v31-device-inputs/glass-cathedral.json' :
@@ -465,7 +470,7 @@ try {
     await reload(basinSeed, activeGenerator);
     await verifyTempleSection();
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = vaultOfStone ? [-391, 34, -144] : crystalSanctuary ? [-392, 54, -25] : echoingHall ? [-391, 62, -57] : glassCathedral ? [-362, 31, 7] : frostboundTallForest ? [-392, 10, 488] : frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
+    const preservedGround = sleepingColossus ? [630, 28, 670] : vaultOfStone ? [-391, 34, -144] : crystalSanctuary ? [-392, 54, -25] : echoingHall ? [-391, 62, -57] : glassCathedral ? [-362, 31, 7] : frostboundTallForest ? [-392, 10, 488] : frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
       frostboundLabyrinth ? [2402, 7, 20] : mammothGraveyard ? [-1472, 9, 147] :
       frostboundPasses ? [-2240, 8, 867] : brokenCrown ? [1609, 10, 1678] :
       frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
@@ -474,8 +479,8 @@ try {
       wildsObservatory ? [-200, 21, -579] :
       wildsStarfall ? [1595, 15, -224] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
-    const crest = crystalSanctuary ? [-396, 63, -21, 5] : echoingHall ? [-391, 70, -54, 504] : glassCathedral ? [-362, 41, 9, 5] : frostboundTallForest ? [-392, 39, 488, 370] : frostboundGrove ? [1480, 65, 1736, 4] : frostboundTempleGlacier ? [-108, 21, 363, 275] : frostboundCathedral ? [59, 24, 616, 275] : null;
-    const preservedMaterial = vaultOfStone ? 500 : crystalSanctuary ? 505 : echoingHall ? 504 : glassCathedral ? 505 : frostboundTallForest || frostboundForest || frostboundGrove ? 272 : frostboundTempleGlacier ? 272 : frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
+    const crest = sleepingColossus ? [626, 41, 666, 504] : crystalSanctuary ? [-396, 63, -21, 5] : echoingHall ? [-391, 70, -54, 504] : glassCathedral ? [-362, 41, 9, 5] : frostboundTallForest ? [-392, 39, 488, 370] : frostboundGrove ? [1480, 65, 1736, 4] : frostboundTempleGlacier ? [-108, 21, 363, 275] : frostboundCathedral ? [59, 24, 616, 275] : null;
+    const preservedMaterial = sleepingColossus ? 501 : vaultOfStone ? 500 : crystalSanctuary ? 505 : echoingHall ? 504 : glassCathedral ? 505 : frostboundTallForest || frostboundForest || frostboundGrove ? 272 : frostboundTempleGlacier ? 272 : frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral ? 276 : brokenCrown ? 272 :
       desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 :
       wildsCanopy ? 410 : wildsUncommon || wildsMonument ? 5 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
@@ -582,7 +587,7 @@ try {
       seed: basinSeed, generator: activeGenerator, landmark: landmark.name, approach: landmark.approach,
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
-      ...(vaultOfStone || crystalSanctuary || echoingHall || glassCathedral ? { retainedMountainFloor: [...preservedGround, preservedMaterial], crest } :
+      ...(sleepingColossus || vaultOfStone || crystalSanctuary || echoingHall || glassCathedral ? { retainedMountainFloor: [...preservedGround, preservedMaterial], crest } :
         frostboundTallForest || frostboundForest ? { retainedTreeFooting: [...preservedGround, preservedMaterial], crest } :
         frostboundGrove ? { retainedRootSupport: [...preservedGround, preservedMaterial], crest } :
         frostboundTempleGlacier ? { naturalGlacierFloor: [...preservedGround, preservedMaterial], crest, sunkenTemple: companionResult } :

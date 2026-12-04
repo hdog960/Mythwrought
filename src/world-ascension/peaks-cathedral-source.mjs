@@ -9,6 +9,7 @@ import { surveyObsidianCrown } from './obsidian-crown.mjs';
 import { surveyCrystalSanctuary } from './crystal-sanctuary.mjs';
 import { surveyVaultOfStone } from './vault-of-stone.mjs';
 import { surveyDragonspineRidge } from './dragonspine-ridge.mjs';
+import { surveySleepingColossus } from './sleeping-colossus.mjs';
 
 const tileSize = 128, margin = 3, width = tileSize - 2 * margin;
 const variants = 6, probes = 8192, tileLimit = 32;
@@ -23,6 +24,9 @@ const vaultOfStone = { region: 'broken-ridges', low: 31, high: 240, survey: surv
   poses: [0, 1, 2, 3].map(turn => ({ turn })) };
 const dragonspineRidge = { regions: ['broken-ridges', 'crown-peaks'], low: 26, high: 152,
   survey: surveyDragonspineRidge, poses: axisPoses };
+const sleepingColossus = { regions: ['ironpine-highlands', 'emerald-highlands', 'broken-ridges', 'crown-peaks'],
+  low: 26, high: 146, survey: surveySleepingColossus,
+  poses: ['x', 'z'].flatMap(axis => [-1, 1].map(direction => ({ axis, direction }))) };
 
 function tileHash(seed, tx, tz) {
   let hash = Math.imul(seed, 0x9e3779b1) ^ Math.imul(tx, 0x7feb352d) ^ Math.imul(tz, 0x846ca68b);
@@ -30,7 +34,7 @@ function tileHash(seed, tx, tz) {
   return (hash ^ (hash >>> 16)) >>> 0;
 }
 
-export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge } = {}) {
+export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge, includeSleepingColossus } = {}) {
   const { seed } = world;
   const source = { seed, get: read, originalNatural: peaks.originalNatural, terraceColumn: peaks.terraceColumn,
     edits: new Map(), environmentCaves: world.environmentCaves };
@@ -91,6 +95,7 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
       if ((roll & 3) === 2) add(vaultOfStone);
       if ((roll & 7) === 6) add(dragonspineRidge);
     }
+    if (includeSleepingColossus && (roll & 15) === 8) add(sleepingColossus);
     return formations;
 
     function add(recipe) {

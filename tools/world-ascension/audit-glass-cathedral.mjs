@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR as cathedral,
   WORLD_ASCENSION_ECHOING_HALL_GENERATOR as hall, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR as forest,
-  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR as vaultRidge } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR as vaultRidge, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR as colossus } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BLOCK, chunkWindow, meshChunk } from '../../src/voxel.mjs';
@@ -14,12 +14,13 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode] = process.argv.slice(2);
-assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary' || mode === '--vault-and-ridge');
+assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary' || mode === '--vault-and-ridge' || mode === '--sleeping-colossus');
 const echoingHall = mode === '--echoing-hall';
 const crownAndSanctuary = mode === '--crown-and-sanctuary';
 const vaultAndRidge = mode === '--vault-and-ridge';
-const current = vaultAndRidge ? vaultRidge : crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
-const previous = vaultAndRidge ? sanctuaries : crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
+const sleepingColossus = mode === '--sleeping-colossus';
+const current = sleepingColossus ? colossus : vaultAndRidge ? vaultRidge : crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
+const previous = sleepingColossus ? vaultRidge : vaultAndRidge ? sanctuaries : crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
 const sourceHead = '0f415334a1d965e097824e144f861e089989bfcd';
 assert.ok(source, 'Pass the pinned Shattered Peaks source checkout');
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
@@ -96,6 +97,21 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
     footings: formation.footings, ...(roof ? { roof: formation.roof, cuts: formation.cells.filter(([, , , id]) => id === BLOCK.AIR).length } : {}),
     route: formation.route, forward, reverse,
     residents: residents.length, upperResidents: occupied.length, meshes };
+}
+
+if (sleepingColossus) {
+  const cases = [
+    { seed: -743, tile: [6, -9], origin: [878, 47, -1124], crest: [878, 56, -1122], probes: 911, cells: 342,
+      version: 9, family: 'The Sleeping Colossus', footings: 95, stations: 23 },
+    { seed: 10301, tile: [4, 5], origin: [624, 31, 666], crest: [626, 41, 666], probes: 1138, cells: 345,
+      version: 9, family: 'The Sleeping Colossus', footings: 95, stations: 23 },
+  ].map(auditSite);
+  const world = new FourRegionWorld(-743, fourRegionProfile(-743, current));
+  const preserved = [[-391, 36, -144, BLOCK.AIR], [-395, 36, -144, 504], [-669, 48, -141, 504],
+    [-362, 41, 9, BLOCK.CRYSTAL]];
+  for (const [x, y, z, id] of preserved) assert.equal(world.get(x, y, z), id);
+  console.log(JSON.stringify({ sourceHead, generator: current, previous, cases, preserved }, null, 2));
+  process.exit(0);
 }
 
 if (vaultAndRidge) {
