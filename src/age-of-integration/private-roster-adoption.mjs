@@ -32,7 +32,7 @@ function verifyStarterInRoster(birth, payload) {
     ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
 }
 
-function rosterReceiptMatches(receipts, adoption, birth, original, checksum, settlement) {
+function rosterReceiptMatches(receipts, adoption, birth, original, checksum, settlement, seed, generator) {
   let current = original;
   for (const receipt of receipts.slice(adoption.revision)) {
     switch (receipt.request.source) {
@@ -41,10 +41,13 @@ function rosterReceiptMatches(receipts, adoption, birth, original, checksum, set
         if (!birth) return false;
         break;
       case 'civ:road':
-      case 'civ:service': {
+      case 'civ:service':
+      case 'civ:extension': {
         const reference = JSON.parse(receipt.outcome);
         const route = villagePlacementReceiptRoute(receipt.outcome);
-        if (reference.site !== settlement || receipt.claim !== route.claim || receipt.request.source !== route.source ||
+        if (reference.site !== settlement || reference.seed !== seed || reference.generator !== generator ||
+            typeof reference.digest !== 'string' || !/^[a-f0-9]{64}$/.test(reference.digest) ||
+            receipt.claim !== route.claim || receipt.request.attemptId !== route.claim || receipt.request.source !== route.source ||
             receipt.request.evidence !== receipt.outcome) return false;
         break;
       }
@@ -83,7 +86,8 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
           adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
           outcome.seed === seed && payload.engine.seed === seed &&
           (!Object.hasOwn(outcome, 'starterBirth') || verifyStarterInRoster(outcome.starterBirth, payload)) &&
-          rosterReceiptMatches(receipts, adoption, outcome.starterBirth, outcome.checksum, source.checksum, settlement))
+          rosterReceiptMatches(receipts, adoption, outcome.starterBirth, outcome.checksum, source.checksum,
+            settlement, seed, scope.profileId))
         return { ok: true, roster, starterBirth: outcome.starterBirth, attackPending };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');

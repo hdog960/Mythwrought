@@ -12,6 +12,8 @@ import { villagePlacementStageScope, villagePlacementReceiptReference } from '..
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
+const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
+assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const attack = recovery || process.argv.includes('--starter-attack');
@@ -269,12 +271,13 @@ try {
           } finally { tx.close(); }
         });
       },
-      async stageExtension() {
+      async stageExtension(adopted) {
         const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
         const { housePositions, placeHouse } = await load('civilization/hearth-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
         const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
         const { villagePlacementReceiptReference, villagePlacementReceiptRoute } = await load('civilization/placement-stage.mjs');
+        const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { record, builds, access } = extensionFixture;
         const { staged, extension, plots } = JSON.parse(JSON.parse(record).raw);
         const { placement, road, request: service } = window.service;
@@ -283,14 +286,20 @@ try {
         const scope = civFixtureReceiptScope(seed, generator);
         const openOwner = plan => openGameplayTransactions({ indexedDB: databaseFactory, scope,
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
-          canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }), plan });
+          canInitialize: () => false, initialState: '{}',
+          validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
         if (extension !== 'first-six' || plots.length !== 6 || builds.length !== 3 || !window.fixture.serviceRecovered())
           throw Error('Extension does not match the qualified Redwash save');
         const previous = await openOwner(() => null);
+        let original;
         const finalized = await withReconciledVillageWorld({ ...options, seed, generator,
-          readCommittedReceipt: value => value === service.evidence ? previous.recover(service) : null }, status => status)
-          .finally(() => previous.close());
+          readCommittedReceipt: value => value === service.evidence ? previous.recover(service) : null }, async status => {
+          original = await previous.read();
+          return status;
+        }).finally(() => previous.close());
         if (!finalized.ok) throw Error('Redwash receipt did not finalize');
+        if (!original.ok || original.revision !== (adopted ? 4 : 3) || JSON.parse(original.state).attackPending != null)
+          throw Error('Extension source aggregate is unavailable');
         const result = await withVillagePlacementOwner(options, async owner => {
           if (owner.prepare(record).state !== 'prior') throw Error('Redwash bytes differ from the extension baseline');
           return owner.apply(writes => {
@@ -315,18 +324,19 @@ try {
           .map(byte => byte.toString(16).padStart(2, '0')).join('');
         const evidence = villagePlacementReceiptReference(identity, digest, 'extension', extension);
         const { source, claim } = villagePlacementReceiptRoute(evidence);
-        const request = { ...placement, source, attemptId: claim, expectedRevision: 3, evidence };
-        window.extension = { staged, request, history: [placement, road, service], options, openOwner };
+        const request = { ...placement, source, attemptId: claim, expectedRevision: original.revision, evidence };
+        const history = adopted ? [placement, road, service, window.latestRosterAdoption] : [placement, road, service];
+        window.extension = { staged, request, history, options, openOwner, originalState: original.state };
         return { digest, stageBytes: bytes.length, extension, doors: builds.map(build => build.door), access };
       },
       extensionRecovered() {
         return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.extension.staged);
       },
       async commitExtension() {
-        const { request, history, options, openOwner } = window.extension;
+        const { request, history, options, openOwner, originalState } = window.extension;
         return withVillagePlacementOwner(options, async owner => {
           const tx = await openOwner((candidate, state) => candidate.evidence === request.evidence &&
-            owner.read().state === 'staged' && window.fixture.extensionRecovered()
+            owner.read().state === 'staged' && state === originalState && window.fixture.extensionRecovered()
             ? { claim: request.attemptId, state, outcome: request.evidence } : null);
           try {
             const original = await Promise.all(history.map(entry => tx.recover(entry)));
@@ -338,12 +348,14 @@ try {
         });
       },
       async extensionReceipts() {
-        const { request, history, openOwner, originalReceipts } = window.extension;
+        const { request, history, openOwner, originalReceipts, originalState } = window.extension;
         const tx = await openOwner(() => null);
         try {
           const receipts = await Promise.all([...history, request].map(entry => tx.recover(entry)));
+          const after = await tx.read();
           if (receipts.some(entry => !entry.ok || !entry.replayed) ||
-              JSON.stringify(receipts.slice(0, 3)) !== JSON.stringify(originalReceipts)) throw Error('Prior village receipts changed after extension');
+              JSON.stringify(receipts.slice(0, history.length)) !== JSON.stringify(originalReceipts) ||
+              !after.ok || after.state !== originalState) throw Error('Prior village receipts or aggregate bytes changed after extension');
           return receipts.map(entry => entry.receipt.revision);
         } finally { tx.close(); }
       },
@@ -355,12 +367,13 @@ try {
         const key = mobSaveKey(seed), scope = civFixtureReceiptScope(seed, generator);
         const request = civFixtureReceiptRequest(site, reference);
         const readCommittedReceipt = async evidence => {
-          if (evidence !== reference) throw Error('Incorrect physical placement reference');
+          const placement = [request, window.service?.request].find(row => row?.evidence === evidence);
+          if (!placement) throw Error('Incorrect physical placement reference');
           const tx = await openGameplayTransactions({ indexedDB: databaseFactory, scope,
             readContext: () => ({ ...scope, actorId: request.actorId, mode: 'survival', active: true, writable: true }),
             canInitialize: () => false, initialState: '{}', validateState: raw => raw === '{}' || validPrivateCivilizationState(raw),
             plan: () => null });
-          try { return await tx.recover(request); }
+          try { return await tx.recover(placement); }
           finally { tx.close(); }
         };
         return withReconciledVillageWorld({ storage: rawStorage, isolated: true, seed, generator,
@@ -405,6 +418,7 @@ try {
             if (!id) throw Error('Original creature did not spawn');
             const adoption = await adopt(session, natural ? id : undefined);
             if (!adoption.ok) throw Error('Roster adoption refused: ' + JSON.stringify(adoption));
+            window.latestRosterAdoption = adoption.receipt.request;
             if (session.save() || session.engine.spawn('glownewt', point) !== null) throw Error('Legacy writer was still active');
             worldStorage.setItem(key, 'retired legacy primary sentinel');
             localStorage.setItem(key, 'ordinary creature primary sentinel');
@@ -471,7 +485,8 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     assert.deepEqual(await setup.evaluate(() => window.fixture.commitService()), [1, 2, 3]);
   }
-  const extensionResult = extensionFixture ? await setup.evaluate(() => window.fixture.stageExtension()) : null;
+  const priorRoster = rosterBeforeExtension ? await setup.evaluate(() => window.fixture.adoptRoster(false)) : null;
+  const extensionResult = extensionFixture ? await setup.evaluate(adopted => window.fixture.stageExtension(adopted), rosterBeforeExtension) : null;
   if (extensionResult) {
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
@@ -488,6 +503,11 @@ try {
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
+    if (priorRoster) {
+      assert.equal(priorRoster.revision, 4);
+      await reopened.waitForFunction(id => window.__mythwroughtTest.mobRoster().some(actor => actor.id === id), priorRoster.id);
+      assert.equal((await setup.evaluate(() => window.fixture.rosterSidecars())).primary, 'retired legacy primary sentinel');
+    }
     for (const door of extensionResult.doors)
       assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
     await reopened.evaluate(({ access: { from }, doors: [door] }) => {
@@ -505,12 +525,13 @@ try {
     } finally { await reopened.keyboard.up('w'); }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
-    assert.deepEqual(receipts, [1, 2, 3, 4]);
+    assert.deepEqual(receipts, priorRoster ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...extensionResult, receipts,
-      mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true }, null, 2));
+      mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
+      ...(priorRoster ? { coldAdoptedActor: priorRoster.id, rosterAdoptionBeforeExtension: true } : {}) }, null, 2));
   } else if (serviceResult) {
     await first.close();
     const reopened = await openApp();
