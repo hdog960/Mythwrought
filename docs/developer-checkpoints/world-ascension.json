@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9f6cbfcdbed3327a4f77a0393d67d33008ad0632",
+  "head": "af5b31adcdafed81aecdbd2cd92ff48cfbe73f4e",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Aetherwilds field positions now persist through the normal Save control",
+  "phase": "The original Meadow Glider now lives in the native Aetherwilds view",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The normal Save button stores the actual grounded Aetherwilds pose under the already committed crossing and preserves the original gateway and harvest receipts. Identical repeated saves recover the same position without adding a receipt. The installed game cold rebuilt the native owners for the actual remote field pose beyond the initial landing, restored position and look, and kept the Rosebell harvest and main-world bytes exactly.",
-  "blocker": "Field position, crossing and gathering are private development functionality on v43 seed 19. The physical iPhone Home Screen check and the creator release decision remain separate gates.",
-  "remaining": "Admit the original Aetherwilds wildlife, dungeons and progression through native owners, continue the remaining Alpha gameplay tracks and qualify the production release.",
-  "next": "Qualify the exact original Verdant Highlands Meadow Glider from the pinned Aetherwilds source through the existing native mob engine and renderer. Use its real original body and palette, a physically supported resident natural spawn and nativeIntent behavior. Avoid global overworld catalogue changes and verify real movement and terrain clearance in the normal Aetherwilds view.",
+  "done": "The exact pinned Meadow Glider model and native intent now use the shared MobEngine, native resident terrain query and existing instanced creature shader. The original Verdant habitat admits a genuine supported body at [-1960.5,34,-2026.5], using the original four-box geometry and palette. The installed game drew the same original actor and observed actual glide-away motion with clear collision. The ordinary 40-creature catalogue and existing crossing and gathering records retained their exact behavior.",
+  "blocker": "The player can cross, gather, save and observe the Meadow Glider in the private v43 seed-19 profile. The Meadow Glider is transient. The existing development paired-binding owner has not yet called the separate original first-pair reservation planner.",
+  "remaining": "Bind the original first-pair reservation planner to the actual foreground rods before admitting new first crossings. Continue wildlife persistence, original dungeon progression and remaining Alpha integrations, then qualify the production release.",
+  "next": "Mount the pinned first-pair.mjs planner for new installations. Require the native main anchor, loaded original composed arrival and exact unedited support before pairing both rods. Preserve existing authenticated crossed saves and their receipt histories. Verify one fresh deliberate pairing and the field save recovery through stock installed controls.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-position verified the exact previously harvested world state, real movement beyond the original four-owner footprint, stock Save, exact retry without a new receipt, field position cold recovery and all 575 installed offline asset digests.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. Stage manifest, syntax and diff whitespace passed."
+    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-glider observed the original 144-vertex instanced model, one live rendered actor, genuine glide-away movement, clear native collision and unchanged genuine prior gameplay aggregate. Verified all 577 installed public asset digests.",
+    "Existing mobility, spawn fence, original engine and cache checks passed 39 cases. The native-creatures source matches its pinned bytes, stage manifest and git diff --check passed."
   ],
   "files": [
-    "src/world-ascension/aetherwilds-position.mjs",
-    "src/world-ascension/aetherwilds-relic-claim.mjs",
-    "src/main.mjs",
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-field-position-browser.json"
+    "src/aetherwilds/native-creatures.mjs",
+    "src/world-ascension/aetherwilds-meadow-glider.mjs",
+    "src/world-ascension/aetherwilds-crossing-view.mjs",
+    "src/mobs/engine.mjs",
+    "src/mobs/world-query.mjs",
+    "src/mobs/live-render.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-meadow-glider-browser.json"
   ],
   "recovery": [
-    "Development release 20261204-aw-field-save-rc1 stage v107. Manifest SHA-256 8062da2e5199b89f94b7c4d9af52aa9b645f4051ec8821698ca15459b0b921be.",
-    "Exact original wildlife source 8540637a96455919916bc54a32531982a2790ffb: src/aetherwilds/native-creatures.mjs includes aw:meadow-glider and its original forage and glide-away intent. The existing engine and renderer are in src/mobs/engine.mjs and src/mobs/live-render.mjs.",
-    "Authenticated crossing and harvest fixtures remain in aetherwilds-paired-crossing-browser.json and aetherwilds-rosebell-harvest-browser.json. Paired rod v103 report retains exact primary world bytes."
+    "Development release 20261204-aw-meadow-glider-rc1 stage v108. Manifest SHA-256 d99c3f0245af20fb6180b9b4bd38048ac247d0ee58a0bc7bf7ccfc7d97a73deb.",
+    "Pinned original source 8540637a96455919916bc54a32531982a2790ffb. first-pair.mjs verifies supported native main rod, arrival provider output, an unedited resident counterpart and an exact adjacent natural landing. Its output is an intent, so reserve/commit each ownership change using the existing strict gameplay owner.",
+    "The archived v103 paired rod browser report contains the genuine pre-pair craft and post-pair receipt history. Use its v103 raw terrain save and use the complete v106/v107 reports when checking compatibility for already crossed profiles."
   ]
 }
