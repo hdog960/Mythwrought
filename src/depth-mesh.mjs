@@ -35,7 +35,7 @@ export function createSharedMeshBlockReader(world,maxEntries){
     return value;
   };
 }
-export function meshDepthSection(world,cx,cz,section,readBlock=(x,y,z)=>world.get(x,y,z)){
+export function meshDepthSection(world,cx,cz,section,readBlock=(x,y,z)=>world.get(x,y,z),readScopedMaterial){
   if(!world||typeof world.get!=='function'||![cx,cz,section].every(Number.isInteger)||section>=0)
     throw Error('Invalid deep mesh request');
   const bounds=sectionBounds(section);
@@ -112,7 +112,7 @@ export function meshDepthSection(world,cx,cz,section,readBlock=(x,y,z)=>world.ge
           }
           continue;
         }
-        const naturalGround=environmentGround(id)??mountainV8Material(id);
+        const naturalGround=environmentGround(id)??mountainV8Material(id)??readScopedMaterial?.(id,x,y,z);
         const color=naturalGround?.color??COLORS[id]??COLORS[3];
         for(const face of FACES){
           const neighbor=blockAt(x+face.d[0],y+face.d[1],z+face.d[2]);

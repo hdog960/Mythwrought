@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../src/environment-ground.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../src/living-underworld/entrance-mesh-costs.mjs';
 import { isCandidateGeologyMaterial } from '../src/living-underworld/protected-entrance-envelope.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -16,7 +16,8 @@ import { auditGatewayConnectors } from './aetherwilds-gateway-connectors.mjs';
 
 const [root, mode, ...extra] = process.argv.slice(2);
 assert.ok(root, 'Pass the clean detached Aetherwilds checkout');
-assert.ok(extra.length === 0 && [undefined, '--connectors', '--surface-route'].includes(mode));
+assert.ok(extra.length === 0 && [undefined, '--connectors', '--surface-route', '--current-surface-route'].includes(mode));
+const current = mode === '--current-surface-route';
 const sourceHead = '8540637a96455919916bc54a32531982a2790ffb';
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -88,7 +89,7 @@ function audit(generator) {
       withinCarveLimits, routes };
     if (materialCatalog) {
       const anchor = { x: upper.hub.x + 8, feet: upper.hub.y, z: upper.hub.z };
-      const surfaceStart = mode === '--surface-route' ? { x: 65, feet: 7, z: 151 } : null;
+      const surfaceStart = current || mode === '--surface-route' ? { x: 65, feet: 7, z: 151 } : null;
       witness.connectors = auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor, surfaceStart);
     }
     return { siteId, caveSourceId: 'living-underworld:initial-chamber', revision: expected,
@@ -103,16 +104,15 @@ function audit(generator) {
   return witness;
 }
 
-const v1 = audit(WORLD_ASCENSION_GENERATOR);
-const v2 = audit(WORLD_ASCENSION_PEAKS_GENERATOR);
-assert.deepEqual(v2, v1);
-assert.equal(v1.blockedCells, 49);
-assert.equal(v1.protectedCuts, 0);
-assert.equal(v1.outsideNetwork, 0);
-assert.equal(v1.supportingFloorCells, v1.floorContacts);
-assert.ok(v1.withinCarveLimits);
-assert.ok(v1.routes.every(route => route.open && !route.supported && route.outward.ok && route.inward.ok));
-assert.ok(v1.routes.every(route => route.routeCellsInBlueprint === 9));
+const generators = current ? [WORLD_ASCENSION_LOWEST_STAIR_GENERATOR] : [WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR];
+const first = audit(generators[0]);
+for (const generator of generators.slice(1)) assert.deepEqual(audit(generator), first);
+assert.equal(first.blockedCells, 49);
+assert.equal(first.protectedCuts, 0);
+assert.equal(first.outsideNetwork, 0);
+assert.equal(first.supportingFloorCells, first.floorContacts);
+assert.ok(first.withinCarveLimits);
+assert.ok(first.routes.every(route => route.open && !route.supported && route.outward.ok && route.inward.ok));
+assert.ok(first.routes.every(route => route.routeCellsInBlueprint === 9));
 console.log(JSON.stringify({ sourceHead, sourceTree: git('rev-parse', 'HEAD^{tree}'), seed, site,
-  generators: [WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR],
-  ...v1, productionAdmitted: false, savesChanged: false }, null, 2));
+  generators, ...first, productionAdmitted: false, savesChanged: false }, null, 2));
