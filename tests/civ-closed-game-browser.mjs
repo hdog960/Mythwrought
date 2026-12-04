@@ -37,6 +37,8 @@ const settlementRoad = Boolean(serviceArg || stagedSettlement) || process.argv.i
 const recovery = process.argv.includes('--starter-attack-recovery');
 const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
+const productionFunding = process.argv.includes('--production-funding');
+assert.ok(!productionFunding || starterHandcraft && !materialHandcraft, 'Production funding uses the original starter handcraft');
 const starterCohort = starterHandcraft || process.argv.includes('--starter-loot-cohort');
 const fiberLure = process.argv.includes('--starter-fiber-lure');
 const fishingAction = process.argv.includes('--oasis-fishing-action');
@@ -179,7 +181,8 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const url = 'http://127.0.0.1:' + server.address().port;
-const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '');
+const app = url + scope + '?civ-host-fixture=1' + (redwashCommerce ? '&redwash-commerce-fixture=1' : '') +
+  (productionFunding ? '&production-funding-fixture=1' : '');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const errors = [];
 let browser;
@@ -1137,11 +1140,11 @@ try {
     const combatState = (id = adoption.id) => setup.evaluate(id => window.fixture.combatState(id), id);
     const waitCombat = page => page.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
     const displayedHealth = page => page.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id);
-    async function reopen(page) {
+    async function reopen(page, actorExpected = true) {
       await page.close();
       const opened = await openApp();
       await expectHost(opened, 'active');
-      assert.deepEqual(await expectProjected(opened), actor);
+      if (actorExpected) assert.deepEqual(await expectProjected(opened), actor);
       if (attack) await waitCombat(opened);
       return opened;
     }
@@ -1525,6 +1528,46 @@ try {
     } else {
       active = await reopen(active);
     }
+    let earnings;
+    if (productionFunding) {
+      const sourceRequest = handcraft.receipt.request;
+      const terms = { merchantId: 'fixture:merchant', itemId: 'artifice:material:dry-twig', currencyRef: 'fixture:currency',
+        catalogRevision: 'fixture:catalog:1', valuationRevision: 'fixture:valuation:1', stockPolicyRevision: 'fixture:stock:1',
+        stockCapacity: 10, stock: 0, playerFunds: 0, merchantFunds: 0, items: 0,
+        productionFunding: { recipeId: sourceRequest.source, fundRef: 'fixture:production-treasury', revision: 'fixture:production:1',
+          units: 50, treasury: 100 } };
+      const openFunding = page => page.evaluate(async terms => {
+        window.fixtureFunding = await window.__mythwroughtTest.openProductionFunding(terms);
+      }, terms);
+      const fund = (page, request) => page.evaluate(request => window.fixtureFunding.fund(request), request);
+      const readFunds = page => page.evaluate(async () => {
+        const state = await window.fixtureFunding.read();
+        if (!state.ok) throw Error('Production funding state is unavailable');
+        return state;
+      });
+      await openFunding(active);
+      const prior = await readFunds(active);
+      assert.equal(prior.revision, 0);
+      assert.equal((await fund(active, { ...sourceRequest, evidence: 'different handcraft witness' })).reason,
+        'unverified-production-receipt');
+      assert.deepEqual(await readFunds(active), prior);
+      const awarded = await fund(active, sourceRequest);
+      assert.equal(awarded.ok, true, awarded.reason);
+      assert.equal(awarded.receipt.revision, 1);
+      const outcome = JSON.parse(awarded.receipt.outcome);
+      assert.equal(outcome.sourceReceipt, handcraft.receipt.claim);
+      assert.equal(outcome.units, 50);
+      const funded = await readFunds(active);
+      assert.deepEqual(JSON.parse(funded.state).economy, { wallet: 50, funds: 0, stock: 0, revision: 0, treasury: 50 });
+      const beforeCold = await combatState();
+      active = await reopen(active, false);
+      await openFunding(active);
+      assert.deepEqual(await readFunds(active), funded);
+      assert.deepEqual(await fund(active, sourceRequest), { ok: true, replayed: true, receipt: awarded.receipt });
+      assert.deepEqual(await combatState(), beforeCold);
+      earnings = { fixtureTerms: true, outcome, treasury: 50, wallet: 50, receipt: awarded.receipt.revision,
+        coldExactRecovery: true, sameCraftCannotFundTwice: true, nativeInventoryPreserved: true };
+    }
     assert.deepEqual(await rosterSidecars(), before);
     assert.ok((await state()).physicalRecovered);
     assert.deepEqual(errors, []);
@@ -1541,6 +1584,7 @@ try {
         inventoryUpdatedOnAwardAndReopen: true } : {}),
       ...(cohortResult ? { cohort: cohortResult } : {}),
       ...(handcraft ? { handcraft, handcraftReopened: true } : {}),
+      ...(earnings ? { earnings } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else if (temperateCity) {

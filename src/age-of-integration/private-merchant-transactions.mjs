@@ -1,5 +1,6 @@
 import { planAtomicTradeCancellation } from '../age-of-discovery/atomic-trade-cancellation.mjs';
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
+import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planPendingClear, planPendingReservation } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
@@ -13,8 +14,11 @@ const route = request => request.source.split(':').at(-1);
 
 // The private host supplies its approved offer and observes the actual counter.
 // All trade state and receipts belong to the existing strict UNI writer.
-export async function openPrivateMerchantTransactions({ indexedDB, scope, terms, readCounter, verifyLease }) {
-  const offer = Object.freeze({ ...terms });
+export async function openPrivateMerchantTransactions({ indexedDB, scope, terms, readCounter, verifyLease, readProductionReceipt }) {
+  const offer = Object.freeze(structuredClone(terms));
+  const production = offer.productionFunding;
+  if (production && (typeof readProductionReceipt !== 'function' || !natural(production.treasury) ||
+      !natural(production.units) || production.units === 0)) throw Error('Invalid production funding policy');
   const { itemId, merchantId, currencyRef, catalogRevision, valuationRevision, stockPolicyRevision, stockCapacity } = offer;
   const context = () => ({ ...scope, actorId, mode: 'survival', active: verifyLease() === true, writable: true });
   const inventory = readPrivateInventory('{}', actorId);
@@ -22,6 +26,7 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
     throw Error('Invalid merchant stock policy');
   const initial = { policy: offer, adventure: { pendingTrade: null }, economy: {
     wallet: offer.playerFunds, funds: offer.merchantFunds, stock: offer.stock, revision: 0,
+    ...(production ? { treasury: production.treasury } : {}),
   } };
   const initialState = replacePrivateInventory(JSON.stringify(initial), actorId, { ...inventory,
     stock: offer.items ? { [itemId]: offer.items } : {}, revision: 1 });
@@ -29,7 +34,8 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
     const state = JSON.parse(raw), { economy } = state;
     return equal(state.policy, offer) && Boolean(state.adventure && Object.hasOwn(state.adventure, 'pendingTrade')) &&
       Boolean(state.inventory && validPrivateInventory(state.inventory)) &&
-      [economy?.wallet, economy?.funds, economy?.stock, economy?.revision].every(natural) && economy.stock <= stockCapacity;
+      [economy?.wallet, economy?.funds, economy?.stock, economy?.revision].every(natural) && economy.stock <= stockCapacity &&
+      (production ? natural(economy.treasury) && economy.treasury <= production.treasury : economy.treasury === undefined);
   }
   function counter() {
     const access = verifyLease() === true ? readCounter() : null;
@@ -43,10 +49,11 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
     return { side, quantity, itemId, merchantId, revision: economy.revision, stock: economy.stock,
       baseUnits: offer.baseUnits, regionBps: offer.regionBps, rarityBps: offer.rarityBps, conditionBps: offer.conditionBps };
   }
-  let committedSnapshot = null, reviewed = null, busy = false;
+  let committedSnapshot = null, reviewed = null, fundingProof = null, busy = false;
   const host = { scope, readContext: context, canInitialize: () => verifyLease() === true, initialState, validateState,
     commitGuard: createAdventureCommitGuard({ upstreamGuard: () => true, route, headroom: () => true,
-      authorize: (before, after, request) => request && (['clear', 'cancel'].includes(route(request)) || observe(request)) === true }),
+      authorize: (before, after, request) => request &&
+        (['clear', 'cancel'].includes(route(request)) || (route(request) === 'fund' ? fundingProof !== null : observe(request))) === true }),
     verifyReservation: (request, pending) => observe(request) && equal(pending, reviewed?.pending),
     reservationClaim: request => request.attemptId,
     verifyPending: pending => pending.actionKind === 'trade' && pending.request.actorId === actorId,
@@ -65,7 +72,7 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
       const state = JSON.parse(raw), inv = readPrivateInventory(raw, actorId);
       const stock = { ...inv.stock, [itemId]: (inv.stock[itemId] ?? 0) + plan.playerItemDelta };
       if (!stock[itemId]) delete stock[itemId];
-      const economy = { wallet: state.economy.wallet + plan.playerCurrencyDelta, funds: state.economy.funds + plan.merchantCurrencyDelta,
+      const economy = { ...state.economy, wallet: state.economy.wallet + plan.playerCurrencyDelta, funds: state.economy.funds + plan.merchantCurrencyDelta,
         stock: state.economy.stock + plan.merchantStockDelta, revision: state.economy.revision + 1 };
       return replacePrivateInventory(JSON.stringify({ ...state, economy }), actorId,
         { ...inv, stock, revision: inv.revision + 1 });
@@ -76,11 +83,13 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
         next.economy.funds - old.economy.funds === plan.merchantCurrencyDelta &&
         next.economy.stock - old.economy.stock === plan.merchantStockDelta &&
         (next.inventory.stock[itemId] ?? 0) - (old.inventory.stock[itemId] ?? 0) === plan.playerItemDelta &&
-        next.inventory.revision === old.inventory.revision + 1 && next.economy.revision === old.economy.revision + 1;
+        next.inventory.revision === old.inventory.revision + 1 && next.economy.revision === old.economy.revision + 1 &&
+        next.economy.treasury === old.economy.treasury;
     },
     tradeClaim: request => request.attemptId,
     plan(request, rawState) {
       const kind = route(request);
+      if (kind === 'fund') return planFunding(request, rawState);
       if (kind === 'reserve') return planPendingReservation(request, rawState, reviewed?.pending, host);
       if (kind === 'action') return planReservedTrade(request, rawState, host);
       if (kind !== 'clear' && kind !== 'cancel') return null;
@@ -97,6 +106,27 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
       return plan({ raw: committedSnapshot, host, transition: gameplayTransition, request, rawState, ports });
     },
   };
+  function planFunding(request, raw) {
+    if (!fundingProof || request.evidence !== fundingProof.evidence || request.attemptId !== fundingProof.claim) return null;
+    const state = JSON.parse(raw), { economy } = state;
+    const common = { scope: { ...scope, actorId }, currencyRef, policyRevision: production.revision,
+      sourceRevision: request.sourceRevision, sourceRef: production.recipeId, fundRef: production.fundRef,
+      kind: 'acquisition' };
+    const facts = { ...common, mode: 'survival', active: verifyLease() === true, authorized: true,
+      aggregateRevision: request.expectedRevision, playerBalance: economy.wallet, fundBalance: economy.treasury,
+      units: production.units, claimed: false, semanticId: fundingProof.claim, activity: 'production',
+      sourceCommitted: true, sourceReviewOnly: false, sourceReceiptId: fundingProof.receipt.claim };
+    const result = planEconomicTransfer({ ...common, attemptId: request.attemptId,
+      expectedAggregateRevision: request.expectedRevision, expectedUnits: production.units }, facts,
+    (claim, frame) => claim.attemptId === fundingProof.claim && frame.sourceReceiptId === fundingProof.receipt.claim);
+    if (!result.ok) return null;
+    const { playerDelta, fundDelta } = result.plan;
+    return { claim: fundingProof.claim, state: JSON.stringify({ ...state, economy: { ...economy,
+      wallet: economy.wallet + playerDelta, treasury: economy.treasury + fundDelta,
+    } }), outcome: JSON.stringify({ kind: 'adventure-production-funding', sourceReceipt: fundingProof.receipt.claim,
+      sourceReceiptRevision: fundingProof.receipt.revision, currencyRef, units: playerDelta }) };
+  }
+
   const owner = await openGameplayTransactions({ indexedDB, ...host });
   try {
     const existing = await owner.read();
@@ -160,6 +190,21 @@ export async function openPrivateMerchantTransactions({ indexedDB, scope, terms,
         } finally { reviewed = null; }
       });
     },
+    ...(production ? { fund: sourceRequest => exclusive(async () => {
+      const receipt = await readProductionReceipt(sourceRequest, production.recipeId);
+      if (!receipt || verifyLease() !== true) return { ok: false, reason: 'unverified-production-receipt' };
+      const snapshot = await owner.snapshot();
+      if (!snapshot.ok) return snapshot;
+      const claim = 'earn:' + receipt.claim;
+      const prior = JSON.parse(snapshot.raw).receipts.find(row => row.claim === claim);
+      if (prior) return { ok: true, replayed: true, receipt: prior };
+      const evidence = JSON.stringify({ claim: receipt.claim, revision: receipt.revision, recipeId: production.recipeId });
+      fundingProof = { receipt, claim, evidence };
+      try {
+        return await owner.commit({ actorId, source: 'civ:commerce:fund', attemptId: claim, expectedRevision: snapshot.revision,
+          sourceRevision: receipt.request.sourceRevision, evidence });
+      } finally { fundingProof = null; }
+    }) } : {}),
     recover: () => exclusive(finish),
     read: () => owner.read(),
     receipts: (afterRevision = 0) => owner.receiptPage(actorId, afterRevision),
