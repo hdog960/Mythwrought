@@ -1,8 +1,9 @@
 import {BLOCK,terrainHeight,worldKey} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
-import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator} from '../environment-ground.mjs';
+import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator,WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
+import {addFrostboundScenery} from '../frostbound/frostbound-scenery.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
 import {M3_DESERT_IDS} from '../manual-biomes/desert-m3.mjs';
 import {M4_PHYSICAL_MATERIALS} from '../manual-biomes/three-regions-m4.mjs';
@@ -268,7 +269,10 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
     const families=habitats.get(habitat).families;
     requests.push({habitat,column:[x,z],sceneId:families[(hash>>>12)%families.length],variant:hash%4});
   }
-  return Number.isInteger(options.caveSection)?cave:[...planStagedHabitat(world,requests,options),...props];
+  if(Number.isInteger(options.caveSection))return cave;
+  const layout=[...planStagedHabitat(world,requests,options),...props];
+  return world.generationProfile.generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR?
+    addFrostboundScenery(world,cx,cz,layout):layout;
 }
 
 const winterPockets=[[6,8,FROST_LICHEN_SCENE,42],[10,7,RIMED_SEEDHEADS_SCENE,38]];
