@@ -16,6 +16,7 @@ import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillag
 import { paveVillageRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { WORLD_ASCENSION_SANDS_GENERATOR } from '../../src/environment-ground.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -322,6 +323,54 @@ function upperConstruction(loaded, cells) {
     maximumUpperBytes = Math.max(maximumUpperBytes, total);
   }
   return { upperSections: sections.size, maximumUpperBytes };
+}
+
+export function auditRedwashCounter(serviceFixture, extensionFixture, verifyPlacement) {
+  const { blueprint, candidate: { plan, approaches } } = serviceFixture;
+  const { seed, staged } = JSON.parse(JSON.parse(extensionFixture.record).raw);
+  const storage = storageForVillageImage(seed, staged);
+  const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
+  mountConstruction(world, storage);
+  const before = readVillagePlacementSave(storage, seed);
+  const orient = tradePlacementTransform(blueprint, plan);
+  const door = blueprint.openings.filter(row => row.type === 'entrance')[1];
+  const lane = orient([door.x + .6, door.y, door.z + .5], 0)[2];
+  const exterior = walkExterior(world, approaches[1], plan.entrances[1].at, lane);
+  let pose = { x: exterior.from[0], feet: exterior.from[1], z: exterior.from[2], onGround: true };
+  let active = world, current = true;
+  const open = () => openRedwashCounter({ getWorld: () => active, readPlayer: () => pose, blueprint, plan,
+    isCurrentPlacement: row => current && verifyPlacement(row) });
+  const counter = open();
+  assert.ok(counter);
+  assert.equal(counter.read(), null, 'Outside the counter cell');
+
+  const [x, feet, z] = exterior.to;
+  pose = { x, feet, z, yaw: -Math.PI / 2, vX: 0, vZ: 0, vY: 0, onGround: true, coyote: 0, jumpBuffer: 0 };
+  const target = [counter.point[0] + .5, counter.point[1], counter.point[2] + .5];
+  for (let i = 0; i < 180 && !counter.read(); i++) {
+    pose.yaw = Math.atan2(target[0] - pose.x, target[2] - pose.z);
+    assert.equal(stepPlayer(world, pose, { forward: 1 }, 1 / 60).hitWall, false, 'Native counter approach');
+  }
+  assert.deepEqual(counter.read()?.point, counter.point);
+  const arrived = { ...pose };
+  pose.onGround = false;
+  assert.equal(counter.read(), null);
+  pose = arrived;
+  current = false;
+  assert.equal(counter.read(), null);
+  current = true;
+  active = null;
+  assert.equal(counter.read(), null);
+  active = world;
+  const edit = [counter.point[0], 31, counter.point[2]];
+  assert.equal(world.get(...edit), BLOCK.AIR);
+  assert.equal(world.set(...edit, BLOCK.STONE), true);
+  assert.equal(world.set(...edit, BLOCK.AIR), true);
+  assert.equal(counter.read(), null);
+  assert.deepEqual(readVillagePlacementSave(storage, seed), before);
+  return { point: counter.point, arrival: [arrived.x, arrived.feet, arrived.z], nativeWalked: true,
+    outsideRefused: true, airborneRefused: true, revokedPlacementRefused: true, foreignWorldRefused: true,
+    revertedEditRefused: true, saveBytesPreserved: true };
 }
 
 export function replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
