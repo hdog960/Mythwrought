@@ -320,7 +320,7 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, capture,
+export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, extendService, capture,
   prepareRoad = prepareVillageRoad }) {
   const prepared = await stageVillagePlots(world, plots);
   const { staged, storage } = prepared;
@@ -375,13 +375,23 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     ...walkHouse(loaded, plot, doorCrossing) })) : null;
   const oasisWalk = waterAccess ? replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis) : null;
   assert.deepEqual(replaySnapshot(loaded, reloaded, staged), snapshot);
-  const serviceReplay = service ? replayRoadService(world, prepared, service, poses, waterAccess, capture && {
+  const serviceReplay = service && replayRoadService(world, prepared, service, poses, waterAccess, capture && {
     scope, plans, capture,
-  }) : null;
+  });
+  const extraService = extendService?.(serviceReplay.loaded, service);
+  const extension = extraService && replayRoadService(world, prepared, extraService, poses, waterAccess);
+  if (extension) {
+    serviceReplay.verify(extension.loaded);
+    for (const plot of prepared.positioned) walkHouse(extension.loaded, plot, doorCrossing);
+    for (const route of [poses, poses.toReversed()]) {
+      assert.equal(traverseRetainedDescent(extension.loaded, route).reached, route.length);
+    }
+  }
   return { ...snapshot, paving: 'limestone-cobbled-walk',
     roadCells: cells.length, roadSha256: sha256(cells), roadEnds,
     ...(houses ? { houses } : {}), ...(oasisWalk ? { waterAccess: oasisWalk } : {}),
-    ...(serviceReplay ? { service: serviceReplay } : {}),
+    ...(serviceReplay ? { service: serviceReplay.report } : {}),
+    ...(extension ? { extension: { ...extension.report, priorHouseRoadAndServiceRoutesRetained: true } } : {}),
     forward, reverse, originalConstructionPreserved: true, reservedAndStaleRefused: true };
 }
 
@@ -416,22 +426,27 @@ function replayRoadService(world, prepared, service, roadPoses, waterAccess, sta
     }) } });
   }
   assertConstructionRetained(prior, constructionRows(loaded, reloaded));
-  const travel = verifyTradeTravel(loaded, { blueprint, plan, approaches, orient, doors, doorCells }, traceTradeNavigation,
-    expectedNavigation);
-  const [firstLink, ...otherLinks] = connections.map(({ route: connection, roadIndex }) => {
-    const route = connection.map(([x, feet, z]) => ({ x, feet, z }));
-    const linkedAt = roadPoses[roadIndex];
-    route[0] = linkedAt;
-    const forward = traverseRetainedDescent(loaded, route), reverse = traverseRetainedDescent(loaded, route.toReversed());
-    assert.equal(forward.reached, route.length, JSON.stringify(forward));
-    assert.equal(reverse.reached, route.length, JSON.stringify(reverse));
-    return { connection, linkedAt, forward, reverse };
-  });
+  function verify(targetWorld) {
+    const travel = verifyTradeTravel(targetWorld, { blueprint, plan, approaches, orient, doors, doorCells }, traceTradeNavigation,
+      expectedNavigation);
+    const [firstLink, ...otherLinks] = connections.map(({ route: connection, roadIndex }) => {
+      const route = connection.map(([x, feet, z]) => ({ x, feet, z }));
+      const linkedAt = roadPoses[roadIndex];
+      route[0] = linkedAt;
+      const forward = traverseRetainedDescent(targetWorld, route), reverse = traverseRetainedDescent(targetWorld, route.toReversed());
+      assert.equal(forward.reached, route.length, JSON.stringify(forward));
+      assert.equal(reverse.reached, route.length, JSON.stringify(reverse));
+      return { connection, linkedAt, forward, reverse };
+    });
+    return { ...firstLink, ...(otherLinks.length ? { otherLinks } : {}), ...travel };
+  }
+
+  const travel = verify(loaded);
   const water = waterAccess && replayOasisWalk(loaded, waterAccess.route, waterAccess.oasis, null, true);
   const upper = upperConstruction(loaded, [...blueprint.voxels.map(({ x, y, z }) => orient([x, y, z])), ...doorCells]);
-  return { canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns,
-    foundationCells: plan.foundationCells, approaches, ...firstLink, ...(otherLinks.length ? { otherLinks } : {}), ...travel,
-    ...upper, ...(water ? { water } : {}), priorConstructionRetained: true, snapshot: replaySnapshot(loaded, reloaded, staged) };
+  return { loaded, verify, report: { canonicalId: plan.canonicalId, sourceVersion: plan.sourceVersion, origin: plan.origin, turns: plan.turns,
+    foundationCells: plan.foundationCells, approaches, ...travel,
+    ...upper, ...(water ? { water } : {}), priorConstructionRetained: true, snapshot: replaySnapshot(loaded, reloaded, staged) } };
 }
 
 export function replayVillageService({ blueprint, contract, candidate, site, connection, houseReserved, reserved, planBuildingPlacement,
