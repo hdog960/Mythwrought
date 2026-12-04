@@ -413,6 +413,10 @@ Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands
 
 Append `--peaks-atlas` to the native Shattered Peaks audit for v37. Starwatch Observatory keeps 385 source cells and the original open sky. The Lost Valley keeps 138 source cells and the uncut path. Marble Labyrinth keeps 395 source cells, 114 roof cells and both 25-station loops. The original controller completes all five paths in both directions. The v36 Worldscar and historical save checks still pass. Both fresh install and standard New World now select the current candidate profile. [Native v37 evidence](../developer-checkpoints/evidence/2026-12-04/peaks-atlas-native.json)
 
+The v37 installed Chromium run used the stock initial creation and New World flows, verified 515 public assets, and mined the Y127 summit while offline. The exact v37 edit and v1 historical save reopened unchanged. The foothill and summit each held 25 residents and eight upper owners. [Installed v37 evidence](../developer-checkpoints/evidence/2026-12-04/peaks-atlas-browser.json)
+
+Civilization now surveys the receiving v37 mountain terraces at their actual heights. The targeted native check finds supported columns at Y47 and Y57 on seed −743. The Worldscar's cut, floor, rim and marker are protected from settlement use. Starwatch's authored view up to Y57 also stays clear. Historical survey profiles keep their prior surface bounds. No terrain edits are made during the survey. Run `node --test tests/civ-peaks-terrace.test.mjs`.
+
 ## Next engineering decision
 
 Use a small authenticated village cohort as the first placement slice. Bind one candidate settlement to existing exact-version building contracts, real access routes and revision-checked world placement. The wall refusals justify a separate perimeter-based terrain search with oriented footprint samples and source-protected foundations. Preserve inherited fill and renderer limits. Advance UNI canonical actor and gameplay integration alongside those CIV foundations. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest.

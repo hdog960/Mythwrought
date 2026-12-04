@@ -1,5 +1,5 @@
 import { WORLD_MAX_Y } from '../depth.mjs';
-import { isWorldAscensionGenerator } from '../environment-ground.mjs';
+import { isWorldAscensionGenerator, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -32,12 +32,17 @@ export function settlementCellProtected(world, x, y, z) {
   const at = [x, y, z];
   return base.edits.has(worldKey(x, y, z)) || base.naturalUnderworldCutAt(x, y, z) ||
     base.environmentCaves.get(x, y, z) !== undefined ||
+    (base.generationProfile?.generator === WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR &&
+      base.shatteredPeaksDiscoveryReserves(x, y, z)) ||
     Boolean(world.manual14Layer?.get?.(at) || world.pack3Runtime?.get?.(at) ||
       world.pack5Layer?.cell?.(at));
 }
 
 export function readSettlementBearingColumn(world, x, z) {
-  for (let y = WORLD_MAX_Y; y >= 2; y--) {
+  const base = world.base ?? world;
+  const terrace = base.generationProfile?.generator === WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR
+    ? base.shatteredPeaksTerraceTopY(x, z) : undefined;
+  for (let y = Math.max(WORLD_MAX_Y, terrace ?? WORLD_MAX_Y); y >= 2; y--) {
     const id = world.get(x, y, z);
     if (id === BLOCK.AIR) continue;
     if (id === 76 && world.getPack2State?.(x, y, z)?.source)

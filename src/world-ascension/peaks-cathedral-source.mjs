@@ -1,6 +1,6 @@
 // The original discovery atlas supplies bounded, per-region mountain probes.
 import { BLOCK, worldKey } from '../voxel.mjs';
-import { physicalRegionAt } from '../world-height.mjs';
+import { physicalRegionAt, PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { planMountainSubregionAt } from '../manual-biomes/shattered-peaks-subregions.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { surveyGlassCathedral } from './glass-cathedral.mjs';
@@ -79,9 +79,9 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, {
         if (!pose) continue;
         const formation = recipe.survey(terrain, { x, z, ...pose, reservedAt });
         if (!formation) continue;
-        const supports = [...formation.footings, ...(formation.roof ?? []), ...(formation.rim ?? [])];
+        const retained = [...formation.footings, ...(formation.roof ?? []), ...(formation.rim ?? []), ...(formation.clearance ?? [])];
         const paths = [formation.route, ...(formation.loops ?? [])];
-        if (![...formation.cells, ...paths.flat(), ...supports].every(inside)) continue;
+        if (![...formation.cells, ...paths.flat(), ...retained].every(inside)) continue;
         const cells = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
         const shaped = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? terrain.get(x, y, z) };
         if (!paths.every(path => {
@@ -91,7 +91,7 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, {
         })) continue;
         const owners = new Set(formation.cells.map(([x, y, z]) => physicalRegionAt(x, y, z).key));
         const reserved = new Set(cells.keys());
-        for (const point of supports) reserved.add(worldKey(...point));
+        for (const point of retained) reserved.add(worldKey(...point));
         for (const [x, feet, z] of paths.flat())
           for (const offset of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + offset, z));
         const xs = formation.cells.map(([x]) => x), ys = formation.cells.map(([, y]) => y), zs = formation.cells.map(([, , z]) => z);
@@ -154,6 +154,11 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, {
         if (result !== undefined) return result;
       }
       return undefined;
+    },
+    reserves(x, y, z) {
+      if (y < minimumY - 1 || y > PHYSICAL_MAX_Y || ![x, y, z].every(Number.isSafeInteger)) return false;
+      const key = worldKey(x, y, z);
+      return tile(x, z).some(plan => plan.reserved.has(key));
     },
     occupied(key) {
       const match = /^sky:(-?\d+),(-?\d+),[0-9]+$/.exec(key);

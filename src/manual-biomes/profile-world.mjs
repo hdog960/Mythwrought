@@ -498,6 +498,12 @@ export class FourRegionWorld extends VoxelWorld{
     }
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
+  shatteredPeaksTerraceTopY(x,z){
+    return this.#ascensionPeaks?.terraceColumn(x,z)?.topY;
+  }
+  shatteredPeaksDiscoveryReserves(x,y,z){
+    return this.#peaksDiscoveries?.reserves(x,y,z)===true;
+  }
   naturalAndLandmarkBlock(x,y,z){
     return this.#peaksDiscoveries?.get(x,y,z)??this.#withoutPeaksDiscoveries(x,y,z);
   }

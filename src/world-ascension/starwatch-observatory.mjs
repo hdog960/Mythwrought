@@ -56,8 +56,12 @@ export function surveyStarwatchObservatory(world, { x, z, axis, reservedAt = () 
       cells.push([a, y, b, y === floor && (u === 0 || v === 0) ? material.gneiss : material.slate]);
     }
   }
-  for (let y = floor + 1; y <= floor + 20; y++) if (!clear(x, y, z)) return null;
+  const sightline = [];
+  for (let y = floor + 1; y <= floor + 20; y++) {
+    if (!clear(x, y, z)) return null;
+    sightline.push([x, y, z]);
+  }
   const [a, b] = at(3, 3);
-  return { name: 'The Starwatch Observatory', origin: [x, floor, z], axis, cells, footings, route,
+  return { name: 'The Starwatch Observatory', origin: [x, floor, z], axis, cells, footings, route, clearance: sightline,
     marker: [x, floor, z], crest: [a, floor + 1, b] };
 }
