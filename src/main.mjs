@@ -1259,7 +1259,7 @@ function start(nonblockStage=null,developmentHost=null){
   }
   function mountRelicRuntime(relicWorld,relicSite){
     let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
-    let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials';
+    let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
     const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
@@ -1389,6 +1389,17 @@ function start(nonblockStage=null,developmentHost=null){
       canvas.dataset.activeDimension=point.dimension;
       return Boolean(pose);
     }
+    function observeFirstPair(rod){
+      if(rod.dimension===pair.a.dimension){
+        if(!readAnchor()||!installed||!rodBuffer||!gl.isBuffer(rodBuffer))return null;
+        return {loaded:true,rod:true,pairId:null,firstPairEligible:pairStatus==='unpaired'};
+      }
+      const target=destination?.inspectRod(rod);
+      if(!target?.loaded||!target.safe)return null;
+      const unedited=arrivalTerrain.getVisual(rod.x,rod.y,rod.z)===BLOCK.AIR&&
+        arrivalTerrain.getVisual(rod.x,rod.y+1,rod.z)===BLOCK.AIR;
+      return {loaded:true,unedited,placementSafe:target.safe,pairId:null};
+    }
     function nearReturn(){
       const point=currentCrossingPose();
       return point?.dimension===pair.b.dimension&&Math.abs(point.x-pair.b.x)+
@@ -1400,7 +1411,8 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
-            crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod}}});
+            crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
+            firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
         ownerPromise=null;
         throw error;
@@ -1414,8 +1426,8 @@ function start(nonblockStage=null,developmentHost=null){
       craftButton.hidden=Boolean(nativeDimension)||!pedestalReachable||craftedStatus==='missing-materials'||craftedStatus==='installed';
       craftButton.textContent=craftedStatus==='crafted'?'Inspect Lightning Rod':'Craft Lightning Rod';
       installButton.hidden=Boolean(nativeDimension)||!anchorReachable||craftedStatus!=='crafted'&&craftedStatus!=='installed';
-      installButton.textContent=installed?'Inspect placed Lightning Rod':'Place Lightning Rod';
-      crossButton.hidden=!installed||!(nativeDimension?nearReturn():anchorReachable);
+      installButton.textContent=pairStatus==='unpaired'?'Pair Lightning Rod':installed?'Inspect placed Lightning Rod':'Place Lightning Rod';
+      crossButton.hidden=pairStatus!=='paired'||!(nativeDimension?nearReturn():anchorReachable);
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
       controls.hidden=button.hidden&&craftButton.hidden&&installButton.hidden&&crossButton.hidden;
     };
@@ -1434,6 +1446,7 @@ function start(nonblockStage=null,developmentHost=null){
         installed=state.rodInstallation;
         rodMesh=aetherwildsRodVertices(installed.a);
       }
+      pairStatus=installed?(state.firstPair===null?'unpaired':'paired'):'none';
       updateControls();
     };
     const recoverHarvest=async()=>{
@@ -1540,16 +1553,25 @@ function start(nonblockStage=null,developmentHost=null){
       }
     };
     installButton.onclick=async event=>{
-      if(!readAnchor()||oreInFlight||oreNeedsRecovery)return;
+      if(!readAnchor()||crossingBusy||oreInFlight||oreNeedsRecovery)return;
+      const pairing=pairStatus==='unpaired';
       installButton.disabled=true;
+      crossingBusy=pairing;
       try{
-        const result=await (await openRelicOwner()).installRod();
+        const owner=await openRelicOwner();
+        if(pairing)ensureDestination();
+        const result=await (pairing?owner.pairRod():owner.installRod());
         if(result.ok){
-          message(result.replayed?'Lightning Rod is paired':'Placed and paired Lightning Rod');
           await syncControls();
-        }else message('The Lightning Rod needs its original gateway footing.');
-      }catch{message('The Lightning Rod could not be placed. Try again.');}
-      finally{
+          if(pairing)message('Paired Lightning Rod');
+          else if(result.replayed)message('Lightning Rod is paired');
+          else message('Placed Lightning Rod');
+        }else message(pairing?'Both original rod sites must be ready.':'The Lightning Rod needs its original gateway footing.');
+      }catch{
+        message(pairing?'The Lightning Rod could not be paired. Try again.':'The Lightning Rod could not be placed. Try again.');
+      }finally{
+        if(pairing){destination?.close();destination=null;}
+        crossingBusy=false;
         installButton.disabled=false;
         if(event.detail>0)canvas.focus({preventScroll:true});
       }

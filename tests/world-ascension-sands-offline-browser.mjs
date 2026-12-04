@@ -71,11 +71,12 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
+const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsCrossing = aetherwildsGlider || aetherwildsPosition || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
+const aetherwildsCrossing = aetherwildsFirstPair || aetherwildsGlider || aetherwildsPosition || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -267,6 +268,16 @@ const portableProfile = aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
 const crossingFixture = aetherwildsCrossing ? JSON.parse(await readPortable('aetherwilds-paired-rod-browser.json')) : null;
+if (aetherwildsFirstPair) {
+  const { canonical, preservedRecipe } = crossingFixture;
+  const state = JSON.parse(canonical.state);
+  assert.deepEqual(canonical.receipts[11], preservedRecipe);
+  assert.equal(state.inventory['aetherwilds-lightning-rod'], 0);
+  delete state.rodInstallation;
+  state.inventory['aetherwilds-lightning-rod'] = 1;
+  crossingFixture.canonical = { ...canonical, revision: 12, state: JSON.stringify(state),
+    receipts: canonical.receipts.slice(0, 12) };
+}
 if (aetherwildsGlider || aetherwildsPosition) {
   const harvestFixture = JSON.parse(await readPortable('aetherwilds-rosebell-harvest-browser.json'));
   crossingFixture.canonical = harvestFixture.canonical;
@@ -514,7 +525,54 @@ try {
     });
   }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
 
-  if (aetherwildsGlider) {
+  if (aetherwildsFirstPair) {
+    startPhase('install an unpaired rod from the recorded recipe before requesting the original first pair');
+    const approach = async () => {
+      await walkApproach({ walkFrom: [122, -26, 138], approach: [122, -26, 144], centered: true });
+      await page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(123.5, -25.3, 145.5));
+    };
+    const enter = page.getByRole('button', { name: 'Enter Aetherwilds' });
+    await reload(basinSeed, activeGenerator);
+    const prior = await readHarvest();
+    assert.equal(prior.revision, 12);
+    await approach();
+    await page.getByRole('button', { name: 'Place Lightning Rod' }).tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Placed Lightning Rod');
+    await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.aetherwildsRodVertices) === 228);
+    const placed = await readHarvest();
+    assert.equal(placed.revision, 13);
+    assert.equal(JSON.parse(placed.state).firstPair, null);
+    assert.equal(await enter.isVisible(), false);
+
+    startPhase('qualify both native rod endpoints and commit the exact original first-pair command');
+    await page.getByRole('button', { name: 'Pair Lightning Rod' }).tap();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Paired Lightning Rod');
+    const paired = await readHarvest();
+    const command = JSON.parse(paired.state).firstPair;
+    assert.equal(paired.revision, 14);
+    assert.deepEqual(command, { type: 'reserve-first-dimensional-pair', expectedRevision: 13,
+      id: 'aw:pair:19:122:-27:146:first-pair', source: crossingFixture.pair.a, counterpart: crossingFixture.pair.b,
+      arrival: { dimension: 'aetherwilds_v1', x: -1965, y: 34, z: -2030 } });
+    assert.deepEqual(JSON.parse(paired.receipts.at(-1).outcome), command);
+    assert.deepEqual(paired.receipts.slice(0, 13), placed.receipts);
+
+    startPhase('cold reopen the original pair and cross through the normal game');
+    await reload(basinSeed, activeGenerator);
+    await approach();
+    assert.deepEqual(await readHarvest(), paired);
+    await enter.tap();
+    await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
+    const entered = await readHarvest();
+    assert.equal(entered.revision, 16);
+    assert.deepEqual(entered.receipts.slice(0, 14), paired.receipts);
+    assert.deepEqual(JSON.parse(entered.state).crossing.player, command.arrival);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      unpairedRevision: placed.revision, pairRevision: paired.revision, originalFirstPair: command,
+      crossing: entered.receipts.at(-1), canonical: entered, originalSavePreserved: true,
+      exactColdReplay: true }, null, 2));
+  } else if (aetherwildsGlider) {
     startPhase('the authored Meadow Glider moves and renders in the offline native world');
     const cold = await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(cold.fromServiceWorker());
@@ -946,14 +1004,19 @@ try {
           assert.ok((await place.boundingBox()).height >= 44);
           const stance = await position();
           await place.tap();
-          await page.waitForFunction(() => document.querySelector('#status').textContent === 'Placed and paired Lightning Rod');
+          await page.waitForFunction(() => document.querySelector('#status').textContent === 'Placed Lightning Rod');
           await visibleRod();
+          const unpaired = await readAggregate();
+          assert.equal(unpaired.revision, 13);
+          assert.equal(JSON.parse(unpaired.state).firstPair, null);
+          await page.getByRole('button', { name: 'Pair Lightning Rod' }).tap();
+          await page.waitForFunction(() => document.querySelector('#status').textContent === 'Paired Lightning Rod');
           const installed = await readAggregate();
-          assert.equal(installed.revision, 13);
+          assert.equal(installed.revision, 14);
           assert.deepEqual(installed.receipts.slice(0, 12), crafted.receipts);
           assert.deepEqual(JSON.parse(installed.state).rodInstallation, pair);
           assert.equal(JSON.parse(installed.state).inventory['aetherwilds-lightning-rod'], 0);
-          assert.deepEqual(JSON.parse(installed.receipts.at(-1).outcome), { installed: pair });
+          assert.deepEqual(JSON.parse(installed.receipts[12].outcome), { installed: pair });
 
           startPhase('reopen the visible native rod and protect its original footing offline');
           await reload(basinSeed, activeGenerator);

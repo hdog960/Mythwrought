@@ -38,7 +38,7 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
     claim, state: encode(state), outcome: encode(result),
   });
   function plan(request, state) {
-    if (!state.rodInstallation || request.sourceRevision !== 'pair:' + pair.id) return null;
+    if (!state.rodInstallation || state.firstPair === null || request.sourceRevision !== 'pair:' + pair.id) return null;
     const crossing = state.crossing ?? initial;
     const revision = request.expectedRevision;
     const current = { ...crossing, revision };
