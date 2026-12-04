@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2da313ba435b7c10c92006f1607ad43afee9cdb8",
+  "head": "4bdb58a4846d0704453fc6c3118a8635b27e21d3",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "UNI original Fiber Lure crafts from natural starter loot in the closed game",
+  "phase": "All 619 original eager Builder versions verify through bounded reads",
   "session": "alpha-20261204-personal-titanveil-01",
   "operator": "personal",
-  "done": "Seed-180 native ecology produced Zombie mob-50-1 in physical cave owner 6,5,-4. Stock Mine defeats it and commits the original Artifice award of two Plant Fiber. The closed inventory's original Harvest recipe spends both fibers after five active ticks and credits one Fiber Lure under strict receipt 15. Cold Chromium reopens the exact lure, acquisition receipts, earlier physical save and legacy sidecars. The v44 shell has 474 source-verified staged assets.",
-  "blocker": "The existing four-actor fixture cannot supply the full combined rod and lure inputs with its current one-award loot tables. A separate authentic material acquisition route is needed. The Builder audit showed 65 records in 11 groups depend on a compiled-cells-and-source version scheme or share groups with such records.",
-  "remaining": "Qualify the Reed Fishing Rod's original materials and acquisition, live observed fishing actions, bait consumption and catch settlement. Correct and qualify the original Builder source version scheme in the 11 rejected producer groups. Broader Alpha work and physical iPhone and release acceptance remain open.",
-  "next": "Implement the original Builder compiled-cells version verification with a separately pinned exact JSON payload digest. Rebuild only the 11 affected producer groups and carry forward the 96 verified group receipts. Then continue authentic fishing equipment acquisition.",
+  "done": "The first resumed audit verified 554 versions in 96 groups. Eleven groups failed because 18 archived records use a producer-blob-plus-compiled-geometry version. The loader now independently verifies exact payload bytes and the inherited compiled version. A focused rebuild verified all 65 outstanding versions and retained 96 prior group receipts. All 619 versions in 107 groups now verify, with zero refused groups and zero production admissions.",
+  "blocker": "Builder source qualification is complete. Physical placement, mobile qualification and creator admission for original building versions remain open.",
+  "remaining": "CIV placement and gameplay admission, original gear materials and fishing settlement, and remaining Alpha gates including physical iPhone and creator release.",
+  "next": "Publish the completed Wilds monument terrain and renderer survey, then implement the smallest viable original multi-owner monument integration or advance authentic rod material acquisition.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Targeted Chromium --starter-fiber-lure with the original durable CIV fixture. Natural Zombie birth, stock Mine, exact loot, original five-tick recipe, strict receipt and cold reopen all passed.",
-    "Focused native CP proof rejects early and duplicate unfunded craft. 16 app-update/atomic-cache tests, build-stage-cache-manifest --check (474 assets), exact source imports and git diff --check."
+    "Exact pinned Builder adcdef7351e4c18a0129c50624cad4f7889e828b. Rebuilt only 11 failed groups, 65 exact versions, 83161088 new geometry bytes. Reused 96 verified group receipts.",
+    "Verified unchanged raw JSON manifests, corrupted payload refusal and compiled geometry refusal even when the transport digest matches the changed payload. Stage v44 manifest check and git diff --check passed."
   ],
   "files": [
-    "src/age-of-integration/private-inventory-ports.mjs",
-    "src/civilization/private-inventory-view.mjs",
-    "src/age-of-harvest/item-catalog.mjs",
-    "src/age-of-harvest/starter-recipes.mjs",
-    "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-fiber-lure-browser.json"
+    "src/civilization/bounded-building-source.mjs",
+    "tools/civilization/build-bounded-builder-source.mjs",
+    "tools/civilization/audit-bounded-builder-catalog.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-bounded-builder-first-resume.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-bounded-builder-repaired.json"
   ],
   "recovery": [
-    "Exact original Harvest definitions from 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=FIXTURE tests/civ-closed-game-browser.mjs --starter-fiber-lure. The original CIV fixture record SHA is in the committed report.",
-    "The completed first resumed Builder index is /workspace/work/mythwrought-personal-20261204-evidence/bounded-builder-index.json. Verified 554/619 versions and 96/107 groups. Rejected groups first failed at the same raw-JSON-version assumption. The repair and exact report will be published separately."
+    "Published repaired index SHA-256 70fedd066f4bbc59de5a3b1c021613323d9bd562ad953ce620965bf1c3596d20. Reproduce node tools/civilization/audit-bounded-builder-catalog.mjs BUILDER_CHECKOUT FRESH_OUTPUT_DIRECTORY --resume-refused docs/developer-checkpoints/evidence/2026-12-04/civ-bounded-builder-first-resume.json.",
+    "Use the committed receipts to reproduce the catalog without requiring Personal scratch files. The live candidate loader still has no production admissions."
   ]
 }
