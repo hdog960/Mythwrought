@@ -48,6 +48,10 @@ const cover = Object.freeze([
   { cell: [-2222, 42, -1836], material: 'aw:amber-frond' },
   { cell: [-2223, 42, -1836], material: 'aw:rootbell' },
 ]);
+const ELDERWOOD_WORKPLACE_ACTIONS = [
+  { species: 'aw:root-archivist', intent: 'share-lore', kind: 'archivist-lore' },
+  { species: 'aw:seed-trader', intent: 'offer-trade', kind: 'seed-exchange' },
+];
 const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
 const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',
   'important', 'juvenile', 'randomState'];
@@ -239,12 +243,17 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
         (actor.state === 'active' || actor.state === 'idle') && query.residentAt(actor.position));
       return aimedCreature(actors, query, eye, forward);
     },
-    aimedArchivist(eye, forward) {
-      const id = 'aw:root-archivist', actor = engine.get(actorIds.get(id));
-      if (!actor || actor.state !== 'idle' || behavior.get(id)?.intent !== 'share-lore' ||
-          !query.residentAt(actor.position)) return null;
-      return aimedCreature([actor], query, eye, forward) ?
-        { kind: 'archivist-lore', id: actor.id, species: id } : null;
+    aimedWorkplaceActor(eye, forward) {
+      const ready = ELDERWOOD_WORKPLACE_ACTIONS.flatMap(({ species, intent }) => {
+        const actor = engine.get(actorIds.get(species));
+        return actor?.state === 'idle' && behavior.get(species)?.intent === intent &&
+          query.residentAt(actor.position) ? [actor] : [];
+      });
+      const target = aimedCreature(ready, query, eye, forward);
+      if (!target) return null;
+      const species = target.species.id;
+      return { kind: ELDERWOOD_WORKPLACE_ACTIONS.find(action => action.species === species).kind,
+        id: target.id, species };
     },
     applyStrike(id, before, after) {
       const actor = engine.get(id);

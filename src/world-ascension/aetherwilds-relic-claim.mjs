@@ -12,6 +12,7 @@ import { createAetherwildsRootMazeOwner } from './aetherwilds-root-maze-owner.mj
 import { createAetherwildsSporeTrialOwner } from './aetherwilds-spore-trial-owner.mjs';
 import { createAetherwildsRegionalTrialOwner } from './aetherwilds-regional-trial-owner.mjs';
 import { createAetherwildsRegionalCrossingOwner, createAetherwildsRegionalReservoirOwner } from './aetherwilds-regional-crossing-owner.mjs';
+import { applyElderwoodSeedExchanges, createAetherwildsSeedTraderOwner } from './aetherwilds-seed-exchange.mjs';
 import { createAetherwildsArchivistOwner } from './aetherwilds-archivist-lore.mjs';
 import { createAetherwildsHealthHost, validAetherwildsHealth } from './aetherwilds-health-owner.mjs';
 
@@ -93,9 +94,10 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const regionalCrossing = rodHost?.regionalCrossing && createAetherwildsRegionalCrossingOwner(actorId, rodHost.regionalCrossing);
   const regionalReservoir = rodHost?.regionalReservoir && createAetherwildsRegionalReservoirOwner(actorId, rodHost.regionalReservoir);
   const archivist = rodHost?.readArchivist && createAetherwildsArchivistOwner(actorId, rodHost.readArchivist);
+  const seedTrader = rodHost?.readSeedTrader && createAetherwildsSeedTraderOwner(actorId, rodHost.readSeedTrader);
   const initial = JSON.stringify({ claimedSite: null, inventory: { [item]: 0 } });
   const optionalState = ['ore', 'rodInstallation', 'crossing', 'harvestedFlora', 'aetherwildsPosition', 'firstPair',
-    'windReliquary', 'rootMaze', 'sporeTrial', 'regionalTrials', 'regionalBranches', 'regionalCouncils', 'elderwoodLore', 'health', 'healthPending'];
+    'windReliquary', 'rootMaze', 'sporeTrial', 'regionalTrials', 'regionalBranches', 'regionalCouncils', 'elderwoodLore', 'elderwoodTrades', 'health', 'healthPending'];
   function validate(raw) {
     const state = JSON.parse(raw);
     const hasInstallation = Object.hasOwn(state, 'rodInstallation');
@@ -118,8 +120,12 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       ...(state.harvestedFlora ? flora.counts(state.harvestedFlora) : {}) };
     if (hasInstallation && (!rodHost || JSON.stringify(state.rodInstallation) !== JSON.stringify(rodHost.pair))) return false;
     if (Object.hasOwn(state, 'crossing') && (!hasInstallation || !crossing?.validate(state.crossing))) return false;
-    const expected = state.inventory[output] === 1 || hasInstallation ? craftInventory(acquired) : acquired;
+    let expected = state.inventory[output] === 1 || hasInstallation ? craftInventory(acquired) : acquired;
     if (hasInstallation && expected) expected[output] = 0;
+    if (Object.hasOwn(state, 'elderwoodTrades')) {
+      if (!seedTrader || !state.crossing) return false;
+      expected = applyElderwoodSeedExchanges(expected, state.elderwoodTrades);
+    }
     return Boolean(expected) && Object.keys(state.inventory).length === Object.keys(expected).length &&
       Object.entries(expected).every(([name, quantity]) => state.inventory[name] === quantity);
   }
@@ -140,6 +146,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (regionalCrossing?.handles(request.source)) return regionalCrossing.plan(request, state);
       if (regionalReservoir?.handles(request.source)) return regionalReservoir.plan(request, state);
       if (archivist?.handles(request.source)) return archivist.plan(request, state);
+      if (seedTrader?.handles(request.source)) return seedTrader.plan(request, state);
       if (request.source === installSource) {
         if (!matchesInstallation(request) || state.ore?.pending || privateAetherwildsRodStatus(state) !== 'crafted') return null;
         return { claim: installationClaim, state: JSON.stringify({ ...state,
@@ -175,6 +182,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       if (regionalCrossing?.handles(request.source)) return Boolean(regionalCrossing.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (regionalReservoir?.handles(request.source)) return Boolean(regionalReservoir.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (archivist?.handles(request.source)) return Boolean(archivist.plan(request, JSON.parse(JSON.parse(prior).state)));
+      if (seedTrader?.handles(request.source)) return Boolean(seedTrader.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (crossing?.handles(request.source)) return crossing.verifiesPrior(prior, request) &&
         Boolean(crossing.plan(request, JSON.parse(JSON.parse(prior).state)));
       if (request.source === installSource) return Boolean(matchesInstallation(request));
@@ -228,6 +236,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
     ...(regionalCrossing ? { actOnRegionalCrossing: () => regionalCrossing.act(owner) } : {}),
     ...(regionalReservoir ? { actOnRegionalReservoir: () => regionalReservoir.act(owner) } : {}),
     ...(archivist ? { readArchivistLore: () => archivist.speak(owner) } : {}),
+    ...(seedTrader ? { exchangeElderwoodSeed: () => seedTrader.trade(owner) } : {}),
     claim: () => settlePedestal(source, site.id, true),
     craftRod: () => settlePedestal(craftSource, rodClaim, false),
     async installRod() {

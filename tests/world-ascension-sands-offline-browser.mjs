@@ -95,6 +95,7 @@ const aetherwildsRegionalArchives = process.argv.includes('--aetherwilds-regiona
 const aetherwildsRegionalReservoirs = process.argv.includes('--aetherwilds-regional-reservoirs');
 const aetherwildsRegionalCouncils = process.argv.includes('--aetherwilds-regional-councils');
 const aetherwildsRegionalWorkshops = process.argv.includes('--aetherwilds-regional-workshops');
+const aetherwildsSeedExchange = process.argv.includes('--aetherwilds-seed-exchange');
 const aetherwildsArchivist = process.argv.includes('--aetherwilds-archivist');
 const aetherwildsElderwoodWorkers = process.argv.includes('--aetherwilds-elderwood-workers');
 const aetherwildsElderwoodWorkplaces = process.argv.includes('--aetherwilds-elderwood-workplaces');
@@ -118,7 +119,8 @@ const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsW
   aetherwildsRootMaze || aetherwildsCanopyGallery || aetherwildsHeartwoodSanctum || aetherwildsSporeTrial ||
   aetherwildsFungalRooms || aetherwildsRegionalTrials || aetherwildsRegionalRooms || aetherwildsRegionalCrossings ||
   aetherwildsRegionalArchives || aetherwildsRegionalReservoirs || aetherwildsRegionalCouncils || aetherwildsRegionalWorkshops ||
-  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers || aetherwildsArchivist || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
+  aetherwildsRegionalFinalLoops || aetherwildsElderwoodWorkplaces || aetherwildsElderwoodWorkers ||
+  aetherwildsArchivist || aetherwildsSeedExchange || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
@@ -431,6 +433,10 @@ if (aetherwildsArchivist) {
   const workers = JSON.parse(await readPortable('aetherwilds-elderwood-workers-browser.json'));
   crossingFixture.canonical = workers.canonical;
 }
+if (aetherwildsSeedExchange) {
+  const archivist = JSON.parse(await readPortable('aetherwilds-archivist-browser.json'));
+  crossingFixture.canonical = archivist.canonical;
+}
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
@@ -727,7 +733,75 @@ try {
     return JSON.parse((await readHarvest()).receipts.at(-1).outcome);
   };
 
-  if (aetherwildsArchivist) {
+  if (aetherwildsSeedExchange) {
+    const exchange = page.getByRole('button', { name: 'Trade Rootbell Nectar for Moon Burr Seed', exact: true });
+    const comparePrior = (actual, expected) => assert.deepEqual(actual.receipts.slice(0, expected.revision), expected.receipts);
+    const trader = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-2179, 55, -1785);
+      game.aimAtStagedPoint(-2179.5, 55.98, -1785.5);
+    });
+    const fromPlant = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(-2224, 42, -1836);
+      game.aimAtStagedPoint(-2222.5, 42.5, -1835.5);
+    });
+    const missing = 'Bring Rootbell Nectar to trade for a Moon Burr Seed.';
+    await regionalFeedback('Restored your Aetherwilds position');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    startPhase('refuse the Seed Trader exchange without nectar');
+    await trader();
+    await exchange.tap();
+    await regionalFeedback(missing);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    startPhase('harvest a naturally generated Rootbell with the stock Mine control');
+    await fromPlant();
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Rootbell · Gather with Mine');
+    await page.locator('#dig').tap();
+    await regionalFeedback('Gathered Rootbell Nectar');
+    const gathered = await readHarvest(), baseline = JSON.parse(gathered.state);
+    assert.equal(gathered.revision, crossingFixture.canonical.revision + 1);
+    assert.deepEqual(baseline.harvestedFlora.at(-1), {
+      cell: [-2223, 42, -1836], plant: 'aw:rootbell', item: 'rootbell-nectar',
+    });
+    assert.equal(baseline.inventory['rootbell-nectar'], 1);
+    comparePrior(gathered, crossingFixture.canonical);
+
+    startPhase('exchange the original Rootbell Nectar for a Moon Burr Seed');
+    await trader();
+    await exchange.tap();
+    await regionalFeedback('Traded Rootbell Nectar for a Moon Burr Seed.');
+    const traded = await readHarvest(), after = JSON.parse(traded.state);
+    assert.equal(traded.revision, gathered.revision + 1);
+    assert.equal(after.elderwoodTrades, 1);
+    assert.equal(after.elderwoodLore, baseline.elderwoodLore);
+    assert.deepEqual(after.inventory, { ...baseline.inventory, 'rootbell-nectar': 0, 'moon-burr-seed': 1 });
+    comparePrior(traded, gathered);
+    await exchange.tap();
+    await regionalFeedback(missing);
+    assert.deepEqual(await readHarvest(), traded);
+    await saveWithMenu();
+    await regionalFeedback('Aetherwilds position saved');
+    const canonical = await readHarvest();
+    assert.equal(canonical.revision, traded.revision + 1);
+    comparePrior(canonical, traded);
+    startPhase('cold reopen the Seed Trader exchange with the exact inventory');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await regionalFeedback('Restored your Aetherwilds position');
+    await trader();
+    await exchange.tap();
+    await regionalFeedback(missing);
+    assert.deepEqual(await readHarvest(), canonical);
+    await fromPlant();
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent !== 'Rootbell · Gather with Mine');
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      harvested: baseline.harvestedFlora.at(-1), exchange: JSON.parse(traded.receipts.at(-1).outcome),
+      canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsArchivist) {
     await regionalFeedback('Restored your Aetherwilds position');
     assert.deepEqual(await readHarvest(), crossingFixture.canonical);
     const speech = 'Root Archivist · Read the Root Memory in the trial chamber, then recall its order to open the Canopy Gallery.';

@@ -1374,14 +1374,15 @@ function start(nonblockStage=null,developmentHost=null){
       return verifyWriter()&&shrinePlayer()?.onGround&&!crossingBusy&&canonicalHealth?.project()?.health>0?
         nativeDimension?.aimedHostile(eye(),facing())??null:null;
     }
-    function readArchivist(){
-      return nativeDimension&&readPosition()&&!crossingBusy?nativeDimension.aimedArchivist(eye(),facing()):null;
+    function readWorkplaceAction(kind){
+      const target=readPosition()?nativeDimension.aimedWorkplaceActor(eye(),facing()):null;
+      return target?.kind===kind?target:null;
     }
     function readTrialAction(admitObservation=false){
       const pose=shrinePlayer();
       if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy||!readPosition())return null;
       const origin=eye(), direction=facing();
-      const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState)??nativeDimension.aimedArchivist(origin,direction);
+      const target=arrivalTerrain.observeTrial(pose,origin,direction,nativeDimension.resident,regionalTrialState)??nativeDimension.aimedWorkplaceActor(origin,direction);
       if(!target&&admitObservation){
         // Prefetch the source geometry. Owner actions still require a fresh resident hit.
         const candidate=arrivalTerrain.regionalReservoirs?.observe(pose,origin,direction,()=>true,arrivalTerrain)??
@@ -1497,7 +1498,9 @@ function start(nonblockStage=null,developmentHost=null){
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
           seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,healthHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
-            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,readArchivist,
+            readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
+            readArchivist:()=>readWorkplaceAction('archivist-lore'),
+            readSeedTrader:()=>readWorkplaceAction('seed-exchange'),
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
               return target&&!target.region&&!regionalBranchActions[target.kind]&&
@@ -1545,6 +1548,7 @@ function start(nonblockStage=null,developmentHost=null){
       if(trialTarget){
         const regional=regionalTrialLabels[trialTarget.region];
         const label=trialTarget.kind==='archivist-lore'?'Talk to Root Archivist':
+          trialTarget.kind==='seed-exchange'?'Trade Rootbell Nectar for Moon Burr Seed':
           regionalBranchActions[trialTarget.kind]?'Open '+trialTarget.name:
           regional?(trialTarget.kind==='regional-entry'?'Open '+regional.name+' gate':
           trialTarget.kind==='regional-gallery'?'Open '+regional.gallery:
@@ -1842,6 +1846,14 @@ function start(nonblockStage=null,developmentHost=null){
           message(result.ok?ROOT_ARCHIVIST_LORE:'Face the Root Archivist at his record shelf to speak.');
           return;
         }
+        if(target.kind==='seed-exchange'){
+          const result=await owner.exchangeElderwoodSeed();
+          if(result.ok){
+            message('Traded Rootbell Nectar for a Moon Burr Seed.');
+          }else message(result.reason==='missing-rootbell-nectar'?'Bring Rootbell Nectar to trade for a Moon Burr Seed.':
+            'Face the Seed Trader at the exchange counter to trade.');
+          return;
+        }
         const root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
         const regional=regionalTrialLabels[target.region];
         const regionalBranch=regionalBranchActions[target.kind];
@@ -1887,6 +1899,7 @@ function start(nonblockStage=null,developmentHost=null){
           action==='entry'?'Trial open · '+WIND_BELL_SEQUENCE.join(' · '):
           bells.complete?'Wind-bell trial complete':bells.progress?'Wind bells · '+bells.progress+'/3':'Wind bells reset');
       }catch{message(target.kind==='archivist-lore'?'The Root Archivist conversation could not be saved. Try again.':
+        target.kind==='seed-exchange'?'The seed exchange could not be saved. Try again.':
         'The Wind Reliquary action could not be recorded. Try again.');}
       finally{
         windTrialBusy=false;
