@@ -473,6 +473,10 @@ The explicit v39 profile mounts a supported middle stair from one of two neighbo
 
 The v77 development shell selects v39 on first launch and through the regular New World button. Both stock flows produced the generated stair on seed 180. The installed Chromium session verified all 518 public assets and reopened the exact newly created v39 bytes and an older v1 save offline. [Stock creation evidence](../developer-checkpoints/evidence/2026-12-04/underworld-middle-stair-stock-creation.json)
 
+The same installed `--middle-stair` scenario on v80 verifies all 520 cached public assets. The original controller walks at Y−64, Mine removes the natural wall at Y−63, and both the v39 edit and historical v38 save reopen offline. [v80 installed evidence](../developer-checkpoints/evidence/2026-12-04/underworld-v80-installed-middle-stair.json)
+
+Run `audit-deep-underworld-link.mjs` to survey the next original network layer. Seven bare stair bodies walk both ways on seeds 180 and −743 and stay within the 3,500-face staging limit even alongside the mounted middle stair. All 144 attempted direct joins to the mounted routes fail the footprint, range or original network checks. The bodies still need a supported connector at the middle-layer hub. The survey preserves the existing saves. [Deep stair body survey](../developer-checkpoints/evidence/2026-12-04/underworld-deep-stair-body-survey.json)
+
 ## Next engineering decision
 
 Use a small authenticated village cohort as the first placement slice. Bind one candidate settlement to existing exact-version building contracts, real access routes and revision-checked world placement. The wall refusals justify a separate perimeter-based terrain search with oriented footprint samples and source-protected foundations. Preserve inherited fill and renderer limits. Advance UNI canonical actor and gameplay integration alongside those CIV foundations. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest.
