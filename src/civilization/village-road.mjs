@@ -8,8 +8,16 @@ export const VILLAGE_ROAD_PAVING_ID = 71;
 
 /** Plan a paved connection between the existing, separately protected approaches. */
 export function prepareVillageRoad(world, { site, route, reserved }) {
+  return prepareSettlementRoad(world, site, route, reserved, 'village');
+}
+
+export function prepareTownRoad(world, { site, route, reserved }) {
+  return prepareSettlementRoad(world, site, route, reserved, 'town');
+}
+
+function prepareSettlementRoad(world, site, route, reserved, classification) {
   const base = world.base ?? world;
-  if (!isWorldAscensionGenerator(base.generationProfile?.generator) || site?.classification !== 'village' ||
+  if (!isWorldAscensionGenerator(base.generationProfile?.generator) || site?.classification !== classification ||
       typeof reserved !== 'function' || !Array.isArray(route) || route.length < 3 ||
       !route.every(point => Array.isArray(point) && point.length === 3 && point.every(Number.isSafeInteger))) return null;
 

@@ -320,7 +320,8 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
 }
 
-export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, capture }) {
+export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, capture,
+  prepareRoad = prepareVillageRoad }) {
   const prepared = await stageVillagePlots(world, plots);
   const { staged, storage } = prepared;
   const scope = { site: site.id, seed: world.seed, generator: world.base.generationProfile.generator };
@@ -330,16 +331,16 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
     capture({ placement: encodeVillagePlacementStage({ ...scope, plans, before: prepared.before,
       staged: readVillagePlacementSave(storage, world.seed) }), road: {
       site, connection: { route }, buildings: plots.map(({ plan, approach }) => ({ plan, approaches: [approach] })),
-      reservedRoute: waterAccess.route,
+      reservedRoute: waterAccess?.route ?? [],
     } });
   }
   const before = { edits: staged.save().edits, pack2: staged.pack2Snapshot().cells };
   const roadEnds = [route[0], route.at(-1)].map(([x, feet, z]) => ({ at: [x, feet - 1, z], id: staged.get(x, feet - 1, z) }));
   const [, [reservedX, , reservedZ]] = route;
-  assert.equal(prepareVillageRoad(staged, { site, route, reserved: (x, z) =>
+  assert.equal(prepareRoad(staged, { site, route, reserved: (x, z) =>
     reserved(x, z) || (x === reservedX && z === reservedZ) }), null);
 
-  const plan = () => prepareVillageRoad(staged, { site, route, reserved });
+  const plan = () => prepareRoad(staged, { site, route, reserved });
   const initial = plan();
   assert.ok(initial?.isCurrent());
   const testCell = initial.cells[0], [px, py, pz] = testCell.at;

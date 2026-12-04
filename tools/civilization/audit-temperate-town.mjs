@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
@@ -9,11 +9,14 @@ import { findVillageConnection } from '../../src/civilization/village-connection
 import { WORLD_ASCENSION_PEAKS_GENERATOR as generator } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { prepareTownRoad, prepareVillageRoad } from '../../src/civilization/village-road.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { replayVillageCohort } from './village-plot-replay.mjs';
+import { replayVillageCohort, replayVillageRoad } from './village-plot-replay.mjs';
 
-const [builder, ...extra] = process.argv.slice(2);
-assert.ok(builder && extra.length === 0, 'Pass the original detached Builder checkout');
+const [builder, stageFlag, ...extra] = process.argv.slice(2);
+const stagePath = stageFlag?.startsWith('--stage=') && stageFlag.slice('--stage='.length);
+assert.ok(builder && (!stageFlag || stagePath) && extra.length === 0,
+  'Pass the original detached Builder checkout, optionally with --stage=PATH');
 const { builderHead, builderTree, inherited } = await openPinnedBuilderSources(builder);
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ createPlacementContract, planBuildingPlacement }, { buildHearthsDoorSuccessor, hearthsDoorCrossing }] =
@@ -72,7 +75,23 @@ assert.ok(prepareHearthTownPlacement(() => world, site, second.contract, planBui
   { isReserved: reserved }).ok);
 const plots = [initial, added].map(({ candidate }, index) => ({ plan: candidate.plan, approach: candidate.approaches[0],
   overlay: sources[index].overlay }));
-const replay = await replayVillageCohort({ world, site, plots, connection: road, doorCrossing: hearthsDoorCrossing });
+let replay;
+if (stagePath) {
+  const secondLane = added.candidate.approaches[0];
+  const roadReserved = (x, z) => reserved(x, z) || covers(added.candidate.plan.bounds, x, z) ||
+    secondLane.some(([a, , b]) => x === a && z === b);
+  const pavedLink = findVillageConnection(world, site, start, secondLane.at(-1), roadReserved);
+  assert.ok(pavedLink?.forward.ok && pavedLink.reverse.ok);
+  road = pavedLink.route;
+  assert.equal(prepareVillageRoad(world, { site, route: road, reserved: roadReserved }), null);
+  const stages = {};
+  replay = await replayVillageRoad({ world, site, plots, route: road, reserved: roadReserved, doorCrossing: hearthsDoorCrossing,
+    prepareRoad: prepareTownRoad, capture: records => Object.assign(stages, records) });
+  assert.equal(replay.roadCells, road.length - 2);
+  await writeFile(stagePath, JSON.stringify(stages) + '\n', { flag: 'wx' });
+} else {
+  replay = await replayVillageCohort({ world, site, plots, connection: road, doorCrossing: hearthsDoorCrossing });
+}
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, builderTree, generator, site,
   plots: [initial, added].map(({ attempts, refusals, candidate }) => ({ attempts, refusals, orientation: candidate.plan.turns,

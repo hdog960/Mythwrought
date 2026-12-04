@@ -3,7 +3,7 @@ import { SELECTED_SEED_KEY } from '../seeds.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
-import { paveVillageRoad, prepareVillageRoad } from './village-road.mjs';
+import { paveVillageRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 
 function copySlot(seed, snapshot) {
   const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
@@ -24,10 +24,13 @@ const writeRoad = (storage, scope, cells) => {
   return saveM2World(storage, world);
 };
 
-export function prepareVillageRoadPlacement({ getWorld, storage, site, route, reserved, plots }) {
+export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepareVillageRoad, options);
+export const prepareTownRoadPlacement = options => prepareRoadPlacement(prepareTownRoad, options);
+
+function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, reserved, plots }) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
-  const plan = prepareVillageRoad(world, { site, route, reserved });
+  const plan = prepareRoad(world, { site, route, reserved });
   if (!plan) return { ok: false, state: 'road-preflight' };
   const before = readVillagePlacementSave(storage, seed);
   if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))

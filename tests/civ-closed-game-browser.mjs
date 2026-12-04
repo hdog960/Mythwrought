@@ -17,13 +17,16 @@ const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
 const oasisArg = process.argv.find(arg => arg.startsWith('--oasis-village='));
 const oasisVillage = oasisArg ? JSON.parse(await readFile(oasisArg.slice('--oasis-village='.length), 'utf8')) : null;
-assert.ok(!oasisVillage || !serviceArg, 'Choose one Redwash fixture');
+const townArg = process.argv.find(arg => arg.startsWith('--temperate-town='));
+const temperateTown = townArg ? JSON.parse(await readFile(townArg.slice('--temperate-town='.length), 'utf8')) : null;
+assert.ok([oasisVillage, temperateTown, serviceArg].filter(Boolean).length <= 1, 'Choose one settlement fixture');
+const stagedSettlement = oasisVillage ?? temperateTown;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const redwashCounter = process.argv.includes('--redwash-counter');
 assert.ok(!redwashCounter || extensionArg, 'The Redwash counter requires the original six-building fixture');
 const rosterBeforeExtension = process.argv.includes('--roster-before-extension');
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
-const villageRoad = Boolean(serviceArg || oasisVillage) || process.argv.includes('--village-road');
+const settlementRoad = Boolean(serviceArg || stagedSettlement) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const materialHandcraft = process.argv.includes('--material-handcraft');
 const starterHandcraft = materialHandcraft || process.argv.includes('--starter-handcraft');
@@ -55,20 +58,21 @@ assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
 assert.ok([fiberLure, starterCohort, reedRod].filter(Boolean).length <= 1, 'Choose one natural actor fixture');
 const natural = attack || process.argv.includes('--natural-starter');
 const canonical = natural || process.argv.includes('--canonical-roster');
-assert.ok(!oasisVillage || !canonical, 'The oasis witness covers the seed-42 settlement path');
-assert.ok(oasisVillage || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
-const source = oasisVillage ? null : mountainV8Storage(localStorage);
-const seed = oasisVillage ? 42 : Number(source.getItem(SELECTED_SEED_KEY));
-const record = oasisVillage?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
+assert.ok(!stagedSettlement || !canonical, 'The staged witness covers the settlement path');
+assert.ok(stagedSettlement || process.execArgv.some(arg => arg.startsWith('--localstorage-file=')), 'Pass the disposable --durable Web Storage file');
+const source = stagedSettlement ? null : mountainV8Storage(localStorage);
+const seed = oasisVillage ? 42 : temperateTown ? 180 : Number(source.getItem(SELECTED_SEED_KEY));
+const record = stagedSettlement?.placement ?? source.getItem(villagePlacementWitnessKey(seed));
 const identity = villagePlacementStageScope(record);
-assert.equal(identity.site, oasisVillage ? 'civ:surface-v1:42:2:-1' : 'civ:surface-v1:180:-4:-3');
+assert.equal(identity.site, oasisVillage ? 'civ:surface-v1:42:2:-1' : temperateTown ? 'civ:surface-v1:180:4:0' : 'civ:surface-v1:180:-4:-3');
 assert.equal(identity.seed, seed);
 const sha256 = createHash('sha256').update(record).digest('hex');
-assert.equal(sha256, oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
+assert.equal(sha256, temperateTown ? '0d000cef593c30f8a47c2c7f797b5fceafdce89b1148d23bf5fbe563b17c1ac0' :
+  oasisVillage ? '333ad6cebee1b57bf2483d086ff61e98e2470dccd38168c08a4eb09b1b70c6a6' :
   '908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1');
 const reference = villagePlacementReceiptReference(identity, sha256);
-const roadWitness = oasisVillage?.road ??
-  (villageRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
+const roadWitness = stagedSettlement?.road ??
+  (settlementRoad ? JSON.parse(await readFile(resolve(root, 'docs/civilization/VILLAGE_COHORT_EVIDENCE.json'), 'utf8')).witness : null);
 const serviceFixture = oasisVillage?.service ??
   (serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null);
 if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
@@ -82,7 +86,7 @@ const counterWitness = redwashCounter ? oasisVillage ? { access: { point: servic
   JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
 if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 let rows;
-if (oasisVillage) {
+if (stagedSettlement) {
   const { before, staged } = JSON.parse(JSON.parse(record).raw);
   rows = [[SELECTED_SEED_KEY, String(seed)], [villagePlacementWitnessKey(seed), record]];
   // Resume a witnessed interruption just before the base primary write.
@@ -188,7 +192,8 @@ try {
         if (!result.ok) throw Error('Receipt commit refused: ' + JSON.stringify(result));
       },
       async stageRoad() {
-        const { prepareVillageRoadPlacement } = await load('civilization/road-placement.mjs');
+        const { prepareVillageRoadPlacement, prepareTownRoadPlacement } = await load('civilization/road-placement.mjs');
+        const prepareRoad = roadWitness.site.classification === 'town' ? prepareTownRoadPlacement : prepareVillageRoadPlacement;
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
         const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
         const { V8_STORAGE_PREFIX } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -213,7 +218,7 @@ try {
           x >= min[0] && x < max[0] && z >= min[2] && z < max[2]);
         const roads = { getWorld: () => world, storage: worldStorage, site: roadWitness.site,
           route: roadWitness.connection.route, reserved, plots };
-        const preflight = prepareVillageRoadPlacement(roads);
+        const preflight = prepareRoad(roads);
         if (!preflight.ok) throw Error('Road preflight failed: ' + JSON.stringify(preflight));
         if ((await preflight.place({ ...options, record: preflight.record + ' ' })).state !== 'unmatched-stage')
           throw Error('Changed road stage was accepted');
@@ -221,7 +226,7 @@ try {
         if (!world.set(...cell, prior === 3 ? 0 : 3) || !world.set(...cell, prior) ||
             (await preflight.place({ ...options, record: preflight.record })).state !== 'stale-road')
           throw Error('Road stage survived a terrain edit');
-        const prepared = prepareVillageRoadPlacement(roads);
+        const prepared = prepareRoad(roads);
         if (!prepared.ok || prepared.record !== preflight.record) throw Error('Road source did not deterministically recover');
         const failingStorage = { ...rawStorage, setItem(name, value) {
           if (name === V8_STORAGE_PREFIX + key) throw Error('Injected road base primary failure');
@@ -597,9 +602,9 @@ try {
   const repaired = await state();
   assert.ok(repaired.witness && repaired.physicalRecovered);
   await setup.evaluate(() => window.fixture.commit());
-  const roadResult = villageRoad ? await setup.evaluate(() => window.fixture.stageRoad()) : null;
-  if (villageRoad) {
-    assert.equal(roadResult.count, oasisVillage ? 58 : 66);
+  const roadResult = settlementRoad ? await setup.evaluate(() => window.fixture.stageRoad()) : null;
+  if (settlementRoad) {
+    assert.equal(roadResult.count, oasisVillage ? 58 : temperateTown ? 59 : 66);
     await first.reload({ waitUntil: 'domcontentloaded' });
     await expectHost(first, 'receipt-unverified');
     assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
@@ -735,7 +740,7 @@ try {
       chromium: browser.version(), seed, ...serviceResult, receipts: [1, 2, 3],
       mountHeldForServiceReceipt: true, nativeApproachReopened: true, earlierReceiptsPreserved: true,
       ...(redwash ? { redwash, placementSha256: sha256, nativeWaterCell: [2002, 7, -526], roadCount: roadResult.count } : {}) }, null, 2));
-  } else if (villageRoad) {
+  } else if (settlementRoad) {
     assert.equal(await first.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     const start = roadWitness.connection.route[2], next = roadWitness.connection.route[3];
     await first.evaluate(({ start, next }) => {
@@ -755,13 +760,35 @@ try {
     await expectHost(reopened, 'active');
     assert.equal(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), roadResult.cell), 71);
     assert.equal(await setup.evaluate(() => window.fixture.roadRecovered()), true);
+    const northEntrances = [];
+    if (temperateTown) for (const { plan, approaches: [lane] } of roadWitness.buildings) {
+      const door = plan.entrances[0];
+      assert.equal(door.facing, 'north');
+      assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door.at));
+      const approach = lane.at(-1);
+      await reopened.evaluate(({ approach, door }) => {
+        const game = window.__mythwroughtTest;
+        game.teleportCave(...approach, { offsetX: .6 });
+        game.aimAtStagedPoint(door[0] + .6, door[1] + 1.55, door[2] + 1.5);
+      }, { approach, door: door.at });
+      await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await reopened.keyboard.down('w');
+      try {
+        await reopened.waitForFunction(([x, feet, z]) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && Math.floor(pose.x) === x && Math.abs(pose.feet - feet) < .025 && pose.z >= z + 1;
+        }, door.at, { timeout: 20000 });
+      } finally { await reopened.keyboard.up('w'); }
+      northEntrances.push({ canonicalId: plan.canonicalId, approach, door: door.at });
+    }
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, priorPlacementSha256: sha256, ...roadResult,
       roadReceiptRevision: 2, priorPlacementReceiptPreserved: true, changedStageRefused: true, staleSourceRefused: true,
       interruptedPrimaryRepaired: true, mountHeldForRoadReceipt: true, realForwardControlFrom: start,
-      realForwardControlTo: next, nativeRoadReopened: true }, null, 2));
+      realForwardControlTo: next, nativeRoadReopened: true,
+      ...(temperateTown ? { classification: 'town', northEntrances } : {}) }, null, 2));
   } else if (canonical) {
     const rosterSidecars = () => setup.evaluate(() => window.fixture.rosterSidecars());
     const before = await rosterSidecars();
