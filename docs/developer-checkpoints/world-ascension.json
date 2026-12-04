@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6f901c21109bbd7dfce44ed49319ec0bf608944c",
+  "head": "d6f017ec55359802df7a9c092ab168243dfa96d1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension / installed Frostbound v7 replay and physical device preparation; CIV / natural wall contact survey.",
+  "phase": "UNI / live atomic starter defeat and first canonical inventory credit in the closed game.",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "Replayed the optimized v7 RC2 game offline in Chromium 156 after checking all 450 installed game assets. Stock touch Mine on Sleeping Titan persisted exactly across cold reopen, the source snowdrift persisted, and the historical seed-2026 v6 save and profile remained byte-exact. Preserved the exact iPhone candidate recipe and verified import bundles for seeds 42 and 179. Surveyed 500 positions and rotations at five existing city candidates. All stopped at sampled authored flatness or bearing conditions before full volume planning. No game runtime or authored limits changed in this milestone.",
-  "blocker": "Frostbound physical iPhone and governed release availability remain open. The existing five tested city locations yielded zero shortlisted flat wall poses. The Redwash counter has verified native access, while commerce depends on the canonical item and transaction owners.",
-  "remaining": "Physical iPhone acceptance and ordinary profile promotion, original natural city placement, canonical UNI inventory/merchant service and remaining CIV, UNI, World Ascension and Floating Fix gates.",
-  "next": "Advance the original canonical inventory authority in the closed game and connect it to verified gameplay, then use it for Redwash commerce. Reuse exact Redwash counter and roster extension evidence. For walls, retain the original foundation and render limits, shortlist additional same-biome perimeters, and only carry promising poses to complete protected-volume planning. iPhone reviewer can follow the committed RC2 recipe when available.",
+  "done": "The private game now uses original UNI durable combat and Artifice loot for the admitted natural Goblin. Three nonlethal native swings left inventory empty. The fourth used strict IndexedDB to delete the actor and credit exactly two dry twigs under a single loot claim at revision 13. Clear committed at 14. Cold startup verifies the original deterministic award, exact committed stock and absence of the actor; the placement and adoption receipts, terrain and legacy/ordinary sidecars remain exact. Historical empty private saves still open without changing their aggregate bytes.",
+  "blocker": "Adventure PR #556 provides the authenticated quote and reserved trade reducer source. A mounted Redwash merchant stock and currency authority is still needed for live trade. The new inventory route currently accepts only the signed starter's original drop table.",
+  "remaining": "Canonical merchant stock and denomination, Redwash settlement, broader natural sources and canonical inventory paths, complete CIV and original Alpha workstreams, and target iPhone acceptance.",
+  "next": "Reuse the original Adventure quote and reserved settlement reducers. Bind the exact Redwash service receipt and the native accessible counter in the real game before presenting a trade. Authenticate actual denomination and merchant stock acquisition before allowing writes; continue independent natural settlement or World Ascension integration if economy authority remains open. Keep the original physical-device release gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands-offline-browser.mjs --frost-atlas on exact f7e68a3a2b58c63cef5b6e8834b1ba43073e6932: pass; Linux 24,399 ms cold route with 25 owners, three occupied upper owners, and 22,680 upper GPU bytes.",
-    "Node 24 read both native M2 fixture exports back and verified original v7 representative cells. SHA-256 checked both fixture files and browser report.",
-    "node tools/civilization/audit-wall-flat-contacts.mjs RECEIVER_CHECKOUT BUILDER_CHECKOUT from the same original inputs: 500 poses, 307 uneven, 193 first surface refusal, zero writes. Syntax and git diff checks pass. Reused Personal RC2 native evidence under #501."
+    "CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=FIXTURE_FILE tests/civ-closed-game-browser.mjs --starter-loot passed on original seed-180 two-house store: 31→23→15→7→defeated, one original dry-twig award and exact cold replay. The first harness attempt sampled an earlier status message; the passing test waits for a fresh update.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16/16; stage 20261204-v29 verifies 453 asset hashes. git diff --check and Node syntax checks pass."
   ],
   "files": [
+    "src/age-of-integration/private-inventory-ports.mjs",
+    "src/age-of-integration/private-roster-adoption.mjs",
+    "src/age-of-integration/private-starter-combat.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/main.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/civilization/WALL_FLAT_CONTACT_SURVEY_EVIDENCE.json",
-    "tools/civilization/audit-wall-flat-contacts.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-atlas-rc2-browser.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-atlas-rc2-iphone.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-v7-device-inputs/"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-native-starter-loot.json"
   ],
   "recovery": [
-    "Use live continuity status on the single authoritative branch. Business recovered exact f7e68a3a2b58c63cef5b6e8834b1ba43073e6932 with creator authorization. Earlier unpublished Business village files were preserved locally and superseded by the canonical Personal six-building, counter and roster checkpoints.",
-    "Review exact workflow input pins. Use receiver f7e68a3a2b58c63cef5b6e8834b1ba43073e6932 and original Builder adcdef7351e4c18a0129c50624cad4f7889e828b to rerun the bounded flat wall screen. Use the authored RC2 iPhone recipe and the two committed verified import bundles."
+    "Follow the live continuity status. The committed evidence records receipt 13 and revision 14. Recreate the disposable durable two-house store with tools/civilization/audit-village-cohort.mjs against exact Builder adcdef7351e4c18a0129c50624cad4f7889e828b and UNI 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d; the witness SHA-256 is 908309b5819f61b7d0aaaab855972b45b5850728de2471131a75e95cbe633ba1.",
+    "Business retains the exact session to keep working. For a normal handoff finish the verified milestone and use the continuity release command to Personal. For an interrupted session, record the creator's authorization of the exact current head."
   ]
 }
