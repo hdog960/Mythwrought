@@ -84,12 +84,13 @@ const aetherwildsBarkLantern = process.argv.includes('--aetherwilds-bark-lantern
 const aetherwildsWildlifeSave = process.argv.includes('--aetherwilds-wildlife-save');
 const aetherwildsPrismHopper = process.argv.includes('--aetherwilds-prism-hopper');
 const aetherwildsCanonicalHealth = process.argv.includes('--aetherwilds-canonical-health');
+const aetherwildsSporeSkitter = process.argv.includes('--aetherwilds-spore-skitter');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
   aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
-  aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsPosition;
+  aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsCanonicalHealth || aetherwildsFirstPair ||
   aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
@@ -319,6 +320,10 @@ if (aetherwildsGpuRecovery) {
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
   crossingFixture.canonical = field.canonical;
+}
+if (aetherwildsSporeSkitter) {
+  const previous = JSON.parse(await readPortable('aetherwilds-prism-hopper-browser.json'));
+  crossingFixture.canonical = previous.canonical;
 }
 if (crossingFixture) {
   const prepared = JSON.parse(imports[basinSeed]);
@@ -586,7 +591,62 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsCanonicalHealth) {
+  if (aetherwildsSporeSkitter) {
+    const prior = JSON.parse(crossingFixture.canonical.state).aetherwildsPosition.wildlife;
+    const home = [-1964.5, 48, -1584.5];
+    const wildlife = () => page.locator('#scene').evaluate(scene => JSON.parse(scene.dataset.aetherwildsWildlife));
+    startPhase('admit the original Fungal Expanse hostile model and observe its warning outside melee range');
+    await page.waitForFunction(() => window.__mythwroughtTest.mobStatus()?.healthAuthority === 'canonical');
+    await page.evaluate(() => window.__mythwroughtTest.teleportCave(-1968, 48, -1585, { offsetZ: .9 }));
+    await page.waitForFunction(() => JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife)
+      .sporeSkitter?.intent === 'spore-warning');
+    const warning = await wildlife();
+    assert.equal(warning.error, null);
+    assert.equal(warning.sporeSkitter.species, 'aw:spore-skitter');
+    assert.deepEqual(warning.sporeSkitter.originalHome, home);
+    assert.equal(warning.sporeSkitter.modelVertices, 216);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+
+    startPhase('walk into the original creature attack and recover at the resident return rod');
+    const approach = await walkAetherwilds(Math.PI / 2, 'x', 1, -1965.75);
+    assert.equal(approach.error, 0);
+    await page.waitForFunction(() => window.__mythwroughtTest.mobStatus().health < 100, undefined, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelector('#status').textContent ===
+      'CREATURE ENCOUNTER · returned safely to the lightning rod', undefined, { timeout: 120000 });
+    const recovered = await inspectAetherwilds(), canonical = await readHarvest();
+    const state = JSON.parse(canonical.state), savedPosition = state.aetherwildsPosition;
+    const events = canonical.receipts.filter(receipt => receipt.request.source === 'health:event');
+    assert.deepEqual(JSON.parse(events[0].outcome).healthAfter, 94);
+    assert.ok(events.filter(row => JSON.parse(row.outcome).kind === 'damage')
+      .every(row => JSON.parse(row.request.evidence).source === warning.sporeSkitter.id));
+    assert.equal(JSON.parse(events.at(-2).outcome).down, true);
+    assert.equal(JSON.parse(events.at(-1).outcome).kind, 'revive');
+    assert.equal(state.health.health, 100);
+    assert.equal(state.healthPending, null);
+    assert.equal(savedPosition.pose.x, -1964.5);
+    assert.equal(savedPosition.pose.z, -2029.5);
+    assert.equal(recovered.pose.x, savedPosition.pose.x);
+    assert.equal(recovered.pose.z, savedPosition.pose.z);
+    assert.deepEqual(savedPosition.wildlife.entities.map(actor => actor.id),
+      [...prior.entities.map(actor => actor.id), warning.sporeSkitter.id]);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('cold offline reopen retains the safe rod position, full health, and all four original actor identities');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await page.waitForFunction(() => window.__mythwroughtTest.mobStatus()?.health === 100);
+    const restored = await inspectAetherwilds(), retained = await wildlife();
+    assert.equal(restored.pose.x, savedPosition.pose.x);
+    assert.equal(restored.pose.z, savedPosition.pose.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual([retained.meadowGlider.id, retained.barkLantern.id, retained.prismHopper.id, retained.sporeSkitter.id],
+      savedPosition.wildlife.entities.map(actor => actor.id));
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      warning, recovered, restored, retained, weatheredHits: events.length - 1, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsCanonicalHealth) {
     startPhase('attach the original health authority to a legacy Aetherwilds save without adding a receipt');
     await reload(basinSeed, activeGenerator);
     await page.waitForFunction(() => window.__mythwroughtTest.mobStatus()?.healthAuthority === 'canonical');

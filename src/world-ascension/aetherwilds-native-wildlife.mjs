@@ -1,4 +1,5 @@
 import { NATIVE_CREATURES, nativeIntent } from '../aetherwilds/native-creatures.mjs';
+import { MobCombat } from '../mobs/combat.mjs';
 import { MobEngine } from '../mobs/engine.mjs';
 import { createLiveMobRenderer } from '../mobs/live-render.mjs';
 import { getSpecies } from '../mobs/species.mjs';
@@ -37,6 +38,7 @@ function nativeAnimal(id, displayName, template, home, flying) {
 const meadow = nativeAnimal('aw:meadow-glider', 'Meadow Glider', 'cloudfinch', [-1960.5, 34, -2026.5], true);
 const lantern = nativeAnimal('aw:bark-lantern', 'Bark Lantern', 'fox', [-2221.5, 42, -1837.5], false);
 const hopper = nativeAnimal('aw:prism-hopper', 'Prism Hopper', 'rabbit', [-1961.5, 33, -2477.5], false);
+const skitter = nativeAnimal('aw:spore-skitter', 'Spore Skitter', 'giant-spider', [-1964.5, 48, -1584.5], false);
 const cover = Object.freeze([
   { cell: [-2222, 42, -1836], material: 'aw:amber-frond' },
   { cell: [-2223, 42, -1836], material: 'aw:rootbell' },
@@ -44,14 +46,14 @@ const cover = Object.freeze([
 const sceneFields = ['seed', 'next', 'maxEntities', 'maxActive', 'entities'];
 const actorFields = ['id', 'species', 'origin', 'position', 'velocity', 'yaw', 'state', 'health', 'homeChunk',
   'important', 'juvenile', 'randomState'];
-const sourceAnimals = seed => seed === 19 ? [meadow, lantern, hopper] : [meadow];
+const sourceAnimals = seed => seed === 19 ? [meadow, lantern, hopper, skitter] : [meadow];
 const exact = (value, fields) => value && Object.keys(value).length === fields.length &&
   fields.every(field => Object.hasOwn(value, field));
 const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
 
 export function validAetherwildsWildlife(checkpoint, seed) {
   const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
-  const legacyCapacity = seed === 19 && capacity === 2;
+  const legacyCapacity = seed === 19 && (capacity === 2 || capacity === 3);
   if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) ||
       !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== capacity || !Array.isArray(checkpoint.entities) ||
       checkpoint.entities.length < 1 || checkpoint.entities.length > capacity ||
@@ -78,7 +80,7 @@ const unit = (x, z) => {
   return distance > .0001 ? [x / distance, z / distance] : [0, 0];
 };
 
-export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null) {
+export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, health = null) {
   // Only the authored solid cells take part in creature navigation.
   const world = { get: (x, y, z) => terrain.world.get(x, y, z) === BLOCK.AIR ? BLOCK.AIR : BLOCK.STONE };
   const query = createWorldQuery(world, {
@@ -106,7 +108,48 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null) 
   actorIds.set(meadow.id, gliderId);
   const behavior = new Map(animals.map(animal => [animal.id, { tick: 0, intent: 'forage' }]));
   const hold = { direction: [0, 0], mode: 'fly', vertical: 0 };
-  function advance(player, seconds) {
+  const still = { direction: [0, 0], mode: 'walk' };
+  const attackState = { elapsed: 0, cooldown: 0, phase: null };
+  let player;
+  const target = { id: 'player', height: 1.72,
+    get position() { return [player.x, player.feet, player.z]; },
+    get alive() { return health?.current() > 0; },
+    settleDamage: event => health?.settle(event),
+  };
+  const canStrike = (actor, position) => actor && query.residentAt(actor.position) && query.residentAt(position) &&
+    Math.hypot(...actor.position.map((value, axis) => value - position[axis])) <= actor.species.combat.reach &&
+    query.lineOfSight([actor.position[0], actor.position[1] + actor.species.body.height * .72, actor.position[2]],
+      [position[0], position[1] + target.height * .72, position[2]]);
+  function skitterMovement(actor, seconds, combat, distance, home, state) {
+    const [x, y, z] = actor.position;
+    const returning = Math.hypot(x - home[0], z - home[2]) > 4.5;
+    const [dx, dz] = returning ? unit(home[0] - x, home[2] - z) : distance <= 3 && target.alive ?
+      unit(player.x - x, player.z - z) : [Math.cos(state.tick / 40), Math.sin(state.tick / 40)];
+    const inReach = !returning && target.alive && canStrike(actor, target.position);
+    const pathClear = inReach || query.grounded([x + dx * .35, y, z + dz * .35], actor.species.body);
+    const intent = nativeIntent(skitter.id, { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
+      distance, tick: state.tick, threat: target.alive, pathClear })?.kind ?? 'hold';
+    state.intent = intent;
+    attackState.cooldown = Math.max(0, attackState.cooldown - seconds);
+    attackState.phase = null;
+    if (intent === 'request-owner-attack' && inReach) {
+      if (attackState.cooldown > 0) return still;
+      attackState.elapsed += seconds;
+      attackState.phase = 'prepare-attack';
+      if (attackState.elapsed >= actor.species.combat.windup) {
+        attackState.elapsed = 0;
+        attackState.cooldown = actor.species.combat.cooldown;
+        attackState.phase = 'attack';
+        combat.onAttack(actor, target);
+      }
+      return still;
+    }
+    attackState.elapsed = 0;
+    if (intent === 'sleep' || intent === 'hold' || (!returning && (intent === 'spore-warning' || !target.alive))) return still;
+    return { direction: [dx, dz], mode: 'walk', pace: intent === 'request-owner-attack' ? .68 : .24 };
+  }
+  function advance(nextPlayer, seconds) {
+    player = nextPlayer;
     for (const animal of animals) {
       const { id, home } = animal;
       if (actorIds.has(id) || Math.hypot(player.x - home[0], player.z - home[2]) >= 24 ||
@@ -117,59 +160,72 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null) 
     for (const actor of engine.all()) {
       if (actor.state === 'dormant' && view.resident(...actor.position)) engine.transition(actor.id, 'idle');
     }
-    engine.advance(seconds, actor => {
-      const [x, y, z] = actor.position, { id } = actor.species;
-      const animal = definitions.get(id), { home, species } = animal;
-      const isLantern = id === lantern.id, canHop = id === hopper.id, flying = id === meadow.id;
-      const state = behavior.get(id), tick = state.tick++;
-      const distance = Math.hypot(player.x - x, player.feet - y, player.z - z);
-      const threat = distance < 8 && query.lineOfSight([x, y + (isLantern ? 1.15 : .45), z], [player.x, player.feet + 1.35, player.z]);
-      const returnHome = Math.hypot(x - home[0], z - home[2]) > 4.5;
-      const fleeing = threat && !returnHome;
-      let direction;
-      if (isLantern && fleeing) {
-        const shelter = cover.find(({ cell, material }) => view.resident(...cell) &&
-          terrain.material(terrain.getVisual(...cell))?.id === material);
-        direction = shelter && Math.hypot(shelter.cell[0] + .5 - x, shelter.cell[2] + .5 - z) > .25 ?
-          unit(shelter.cell[0] + .5 - x, shelter.cell[2] + .5 - z) : [0, 0];
-      } else {
-        direction = returnHome ? unit(home[0] - x, home[2] - z) :
-          fleeing ? unit(x - player.x, z - player.z) : [Math.cos(tick / 40), Math.sin(tick / 40)];
-      }
-      const vertical = flying ? Math.max(-.6, Math.min(.6, home[1] + (fleeing ? 1.45 : .18) - y)) : 0;
-      const step = [x + direction[0] * .35, y + vertical * .22, z + direction[1] * .35];
-      const pathClear = isLantern ? query.grounded(step, species.body) : query.volume(step, species.body) === 'clear';
-      const command = nativeIntent(animal.id, { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
-        distance, tick, threat: fleeing, pathClear });
-      const intent = command?.kind ?? 'hold';
-      state.intent = intent;
-      const stopped = intent === 'hold' || intent === 'sleep';
-      if (!flying) {
-        const jump = canHop && intent === 'hop-away' && tick % 24 === 0 ? .68 : 0;
-        const pace = intent === 'seek-shelter' ? .65 : intent === 'hop-away' ? .76 : .24;
-        return { direction: stopped ? [0, 0] : direction, mode: 'walk', pace, jump };
-      }
-      return stopped ? hold :
-        { direction, mode: 'fly', vertical, pace: intent === 'glide-away' ? .7 : .22 };
-    });
+    combat.advance(seconds, target);
   }
+  function decide(actor, seconds, combat) {
+    const [x, y, z] = actor.position, { id } = actor.species;
+    const animal = definitions.get(id), { home, species } = animal;
+    const isLantern = id === lantern.id, canHop = id === hopper.id, flying = id === meadow.id;
+    const state = behavior.get(id), tick = state.tick++;
+    const distance = Math.hypot(player.x - x, player.feet - y, player.z - z);
+    if (id === skitter.id) return skitterMovement(actor, seconds, combat, distance, home, state);
+    const threat = distance < 8 && query.lineOfSight([x, y + (isLantern ? 1.15 : .45), z], [player.x, player.feet + 1.35, player.z]);
+    const returnHome = Math.hypot(x - home[0], z - home[2]) > 4.5;
+    const fleeing = threat && !returnHome;
+    let direction;
+    if (isLantern && fleeing) {
+      const shelter = cover.find(({ cell, material }) => view.resident(...cell) &&
+        terrain.material(terrain.getVisual(...cell))?.id === material);
+      direction = shelter && Math.hypot(shelter.cell[0] + .5 - x, shelter.cell[2] + .5 - z) > .25 ?
+        unit(shelter.cell[0] + .5 - x, shelter.cell[2] + .5 - z) : [0, 0];
+    } else {
+      direction = returnHome ? unit(home[0] - x, home[2] - z) :
+        fleeing ? unit(x - player.x, z - player.z) : [Math.cos(tick / 40), Math.sin(tick / 40)];
+    }
+    const vertical = flying ? Math.max(-.6, Math.min(.6, home[1] + (fleeing ? 1.45 : .18) - y)) : 0;
+    const step = [x + direction[0] * .35, y + vertical * .22, z + direction[1] * .35];
+    const pathClear = isLantern ? query.grounded(step, species.body) : query.volume(step, species.body) === 'clear';
+    const command = nativeIntent(animal.id, { biome: terrain.biomeAt(x, z), resident: view.resident(x, y, z),
+      distance, tick, threat: fleeing, pathClear });
+    const intent = command?.kind ?? 'hold';
+    state.intent = intent;
+    const stopped = intent === 'hold' || intent === 'sleep';
+    if (!flying) {
+      const jump = canHop && intent === 'hop-away' && tick % 24 === 0 ? .68 : 0;
+      const pace = intent === 'seek-shelter' ? .65 : intent === 'hop-away' ? .76 : .24;
+      return { direction: stopped ? [0, 0] : direction, mode: 'walk', pace, jump };
+    }
+    return stopped ? hold :
+      { direction, mode: 'fly', vertical, pace: intent === 'glide-away' ? .7 : .22 };
+  }
+  const combat = new MobCombat(engine, query, {
+    advance: (seconds, context) => engine.advance(seconds, (actor, step) => decide(actor, step, context)),
+  });
   function observed(animal) {
     const actor = engine.get(actorIds.get(animal.id));
     return actor && { id: actor.id, species: animal.id, originalHome: animal.home, position: actor.position,
       motion: actor.motionMode, intent: behavior.get(animal.id).intent, state: actor.state,
+      ...(animal === skitter ? { attack: attackState.phase } : {}),
       clearance: query.volume(actor.position, animal.species.body),
       modelVertices: animal.mesh.length / 7 };
   }
   return Object.freeze({
     advance,
+    authorizesDamage(event, pose) {
+      const actor = engine.get(actorIds.get(skitter.id));
+      return Boolean(actor && event?.type === 'damage' && event.target === target.id && event.source === actor.id &&
+        event.amount === skitter.species.combat.damage && (actor.state === 'active' || actor.state === 'idle') &&
+        canStrike(actor, [pose.x, pose.feet, pose.z]));
+    },
     draw(camera) {
-      return renderer.render(engine.all().map(actor => ({ ...actor, visual: behavior.get(actor.species.id).intent })), camera);
+      return renderer.render(engine.all().map(actor => ({ ...actor,
+        visual: (actor.species.id === skitter.id && attackState.phase) || behavior.get(actor.species.id).intent })), camera);
     },
     snapshot() {
       return { meadowGlider: observed(meadow) ?? null, barkLantern: observed(lantern) ?? null,
-        prismHopper: observed(hopper) ?? null };
+        prismHopper: observed(hopper) ?? null, sporeSkitter: observed(skitter) ?? null };
     },
     checkpoint: () => engine.checkpoint(),
-    close() { engine.dispose(); renderer.dispose(); },
+    close() { combat.clearProjectiles(); engine.dispose(); renderer.dispose(); },
   });
 }

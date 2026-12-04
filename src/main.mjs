@@ -1265,21 +1265,29 @@ function start(nonblockStage=null,developmentHost=null){
     let windTrialBusy=false,windBells=null;
     let positionSaveBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
+    let healthRecovery=null,healthRealm=null,healthActiveTime=0;
     const rodRetry=new GpuUploadRetry();
     let pedestalReachable=false,anchorReachable=false;
     const readRevision=createMobSourceRevision(relicWorld);
     const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
     const healthHost={
       legacyHealth:()=>mobSession?.status().health,
-      now:()=>Math.floor((mobSession?.status().elapsed??0)*1000),
+      now:()=>Math.floor(healthActiveTime*1000),
       authorizeDamage(event){
-        if(nativeDimension||!shrinePlayer()||event?.type!=='damage'||event.target!=='player')return false;
+        if(!shrinePlayer()||crossingBusy||event?.type!=='damage'||event.target!=='player')return false;
+        if(nativeDimension)return nativeDimension.authorizesDamage(event,player);
         const source=mobSession?.engine.get(event.source);
         return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
           mobSession.query.residentAt(source.position);
       },
       candidateRespawn(){
-        if(nativeDimension||!shrinePlayer())return false;
+        if(!shrinePlayer()||crossingBusy)return false;
+        if(nativeDimension){
+          const arrival=nativeDimension.arrival;
+          return Math.hypot(player.x-arrival.x,player.z-arrival.z)<.05&&Math.abs(player.feet-arrival.feet)<.05&&
+            Boolean(readPosition()&&nativeDimension.inspectRod(pair.b)?.safe);
+        }
+        if(healthRealm!=='main')return false;
         const spawn=newPlayer(relicWorld);
         return Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&Math.abs(player.feet-spawn.feet)<.2&&
           !collides(relicWorld,player.x,player.feet,player.z);
@@ -1356,7 +1364,7 @@ function start(nonblockStage=null,developmentHost=null){
       return target&&!(target.kind==='bell'&&windBells?.complete)&&readPosition()?target:null;
     }
     function currentCrossingPose(){
-      if(!verifyWriter()||!installed||!shrinePlayer()?.onGround)return null;
+      if(!verifyWriter()||!installed||!shrinePlayer()?.onGround||canonicalHealth?.project()?.health===0)return null;
       const active=nativeDimension;
       if(active){
         if(!active.ready()||!active.contains(player)||!collides(active.world,player.x,player.feet-.05,player.z))return null;
@@ -1379,7 +1387,17 @@ function start(nonblockStage=null,developmentHost=null){
       if(destination?.ready())return destination;
       destination?.close();
       if(graphicsLost||gl.isContextLost())throw Error('Aetherwilds renderer is unavailable');
-      destination=stageAetherwildsCrossingView(gl,arrivalTerrain,chunks);
+      const view=stageAetherwildsCrossingView(gl,arrivalTerrain,chunks,{
+        current:()=>nativeDimension===view?canonicalHealth?.project()?.health:null,
+        async settle(event){
+          if(nativeDimension!==view||!canonicalHealth?.isCurrent())return null;
+          const result=await canonicalHealth.settleDamage(event);
+          if(nativeDimension===view&&result?.status==='committed'&&result.playEffect&&result.health.health<50)
+            message('CREATURE ATTACK · health '+Math.ceil(result.health.health)+'/100');
+          return result;
+        },
+      });
+      destination=view;
       return destination;
     }
     function ensureMainLanding(){
@@ -1414,6 +1432,7 @@ function start(nonblockStage=null,developmentHost=null){
         yaw:active?-Math.PI*.75:0,pitch:0},{vX:0,vY:0,vZ:0,onGround:true});
       seedLabel.textContent=active?'AETHERWILDS':'WORLD '+world.seed;
       canvas.dataset.activeDimension=point.dimension;
+      healthRealm=point.dimension;
       return Boolean(pose);
     }
     function observeFirstPair(rod){
@@ -1470,17 +1489,35 @@ function start(nonblockStage=null,developmentHost=null){
       if(!canonicalHealth?.isCurrent())canonicalHealth=await owner.bindHealth();
       if(!canonicalHealth||!mobSession?.useCanonicalHealth(canonicalHealth))return;
       healthSession=mobSession;
-      if(canonicalHealth.project()?.health===0&&!nativeDimension){
-        respawnPrototype();
-        await canonicalHealth.revive();
-      }
     })().catch(()=>{}).finally(()=>{healthBinding=null;});
+    const recoverPlayerHealth=()=>{
+      if(healthRecovery||crossingBusy||positionSaveBusy||!shrinePlayer()||
+         canonicalHealth?.project()?.health!==0)return;
+      const view=nativeDimension;
+      if(healthRealm!==(view?view.arrival.dimension:'main'))return;
+      healthRecovery=(async()=>{
+        if(view){
+          const {x,feet,z}=view.arrival;
+          const pose={x,feet:feet+.001,z,yaw:-Math.PI*.75,pitch:0};
+          if(!view.preparePosition(pose,performance.now())||!view.inspectRod(pair.b)?.safe)return;
+          cancelAllPointers();
+          Object.assign(player,pose,{vX:0,vY:0,vZ:0,onGround:true});
+          view.pauseWildlife(true);
+          const saved=await (await openRelicOwner()).savePosition();
+          if(!saved.ok||nativeDimension!==view)return;
+          if(saved.receipt)savedNativeWildlife=JSON.parse(saved.receipt.outcome).wildlife??null;
+        }else respawnPrototype();
+        const result=await canonicalHealth.revive();
+        if(view&&result?.status==='committed')message('CREATURE ENCOUNTER · returned safely to the lightning rod');
+      })().catch(()=>{}).finally(()=>{view?.pauseWildlife(false);healthRecovery=null;});
+    };
     const syncControls=async()=>{
       const owner=await openRelicOwner();
       const saved=await owner.read();
       if(!saved.ok)return;
-      await bindHealth(owner);
       const state=JSON.parse(saved.state);
+      healthRealm=state.crossing?.player.dimension??'main';
+      await bindHealth(owner);
       savedNativeWildlife=state.aetherwildsPosition?.wildlife??null;
       if(state.claimedSite===relicSite.id)button.textContent='Inspect pedestal';
       craftedStatus=privateAetherwildsRodStatus(state);
@@ -1537,10 +1574,12 @@ function start(nonblockStage=null,developmentHost=null){
       }
       finally{oreInFlight=false;}
     };
-    const refresh=()=>{
-      if(verifyWriter()&&canonicalHealth&&(healthSession!==mobSession||
-         canonicalHealth.project()?.health===0&&!nativeDimension&&shrinePlayer()))
-        void openRelicOwner().then(bindHealth).catch(()=>{});
+    const refresh=dt=>{
+      if(verifyWriter()){
+        if(shrinePlayer()&&!crossingBusy)healthActiveTime+=dt;
+        if(canonicalHealth&&healthSession!==mobSession)void openRelicOwner().then(bindHealth).catch(()=>{});
+        recoverPlayerHealth();
+      }
       if(verifyWriter()&&!recovery&&!oreInFlight)void recoverOre().then(result=>{
         if(!result.ok){
           oreNeedsRecovery=true;
@@ -1687,7 +1726,7 @@ function start(nonblockStage=null,developmentHost=null){
       }
     };
     const savePosition=async()=>{
-      if(positionSaveBusy||!nativeDimension)return;
+      if(positionSaveBusy||healthRecovery||!nativeDimension)return;
       const savedView=nativeDimension;
       positionSaveBusy=true;
       savedView.pauseWildlife(true);
@@ -1701,6 +1740,7 @@ function start(nonblockStage=null,developmentHost=null){
       finally{savedView.pauseWildlife(false);positionSaveBusy=false;}
     };
     return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,savePosition,
+      get playerDown(){return canonicalHealth?.project()?.health===0;},
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
       restoreGraphics(){
         if(!nativeDimension)return;
@@ -2557,10 +2597,10 @@ function start(nonblockStage=null,developmentHost=null){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     syncRelicRuntime();
-    relicRuntime?.refresh();
+    relicRuntime?.refresh(dt);
     if(nativeDimension){
       if(!document.hidden&&!graphicsLost){
-        if(help.hidden&&!exploration.isOpen())move(dt);
+        if(help.hidden&&!exploration.isOpen()&&!relicRuntime?.playerDown)move(dt);
         updateCompass();
         const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}

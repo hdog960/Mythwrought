@@ -7,7 +7,7 @@ import { admitUpperGpuBatch } from '../world-height-budget.mjs';
 import { physicalRegionAt } from '../world-height.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 
-export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
+export function stageAetherwildsCrossingView(gl, terrain, mainResidents, health = null) {
   const { arrival, world } = terrain;
   const { batch } = terrain.stageArrival();
   const key = physicalRegionAt(arrival.rod.x, arrival.rod.y, arrival.rod.z).key;
@@ -79,7 +79,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
       total += count;
     }
     if (!fauna && !faunaError) {
-      try { fauna = createAetherwildsWildlife(gl, terrain, actorView, restoredWildlife); }
+      try { fauna = createAetherwildsWildlife(gl, terrain, actorView, restoredWildlife, health); }
       catch (error) { faunaError = error.message; }
     }
     if (fauna) {
@@ -99,8 +99,9 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     approach: stream.approach, preparePosition: stream.preparePosition, stats: stream.stats,
     requestRefresh: stream.requestRefresh,
     resident: actorView.resident,
-    wildlife: () => ({ meadowGlider: null, barkLantern: null, prismHopper: null, ...fauna?.snapshot(),
+    wildlife: () => ({ meadowGlider: null, barkLantern: null, prismHopper: null, sporeSkitter: null, ...fauna?.snapshot(),
       error: faunaError ?? null, ...animalFrame }),
+    authorizesDamage: (event, player) => fauna?.authorizesDamage(event, player) === true,
     captureWildlife: () => fauna?.checkpoint() ?? restoredWildlife,
     restoreWildlife(checkpoint) {
       if (!fauna) restoredWildlife = checkpoint;
