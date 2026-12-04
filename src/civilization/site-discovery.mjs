@@ -1,7 +1,7 @@
 import { WORLD_MAX_Y } from '../depth.mjs';
 import { isWorldAscensionGenerator, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
@@ -16,7 +16,7 @@ const siteLimits = {
 };
 const latestTerraces = new Set([WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR]);
+  WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR]);
 const bearingMaterial = id => id !== BLOCK.AIR &&
   (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
 

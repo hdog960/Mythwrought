@@ -9,7 +9,7 @@ import { applyBlockAction, BLOCK_NAMES, BUILD_MATERIALS } from '../../src/blocks
 import { MANUAL_FIVE_PACK_NUMERIC_IDS } from '../../src/builder-assets/manual-five-pack.mjs';
 import { readRegisteredSnapshot } from '../../src/creative-integration/registry-snapshot.mjs';
 import { meshDepthSection } from '../../src/depth-mesh.mjs';
-import { ENVIRONMENT_GROUND, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,
+import { ENVIRONMENT_GROUND, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as priorGenerator } from '../../src/environment-ground.mjs';
 import { GALLERY_CONSTRUCTION_LIMITS } from '../../src/living-underworld/entrance-mesh-costs.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -20,21 +20,25 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { PACK2_LIVE_IDS } from '../../src/pack2-integration.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { VEILREACH_GRASS_ID } from '../../src/veilreach/flora.mjs';
-import { BLOCK, raycast, worldKey } from '../../src/voxel.mjs';
+import { BLOCK, collides, raycast, worldKey } from '../../src/voxel.mjs';
 import { createAetherwildsGatewayMaterials } from '../../src/world-ascension/aetherwilds-gateway-materials.mjs';
 import { auditGatewayConnectors } from '../../dev-recovery/aetherwilds-gateway-connectors.mjs';
 
 const [root, mode, portable, ...extra] = process.argv.slice(2);
-const mounted = mode === '--mounted';
+const relic = mode === '--relic-site';
+const mounted = mode === '--mounted' || relic;
 assert.ok(root && !extra.length && (mounted || mode === undefined && portable === undefined),
-  'Pass the pinned Aetherwilds checkout, with optional --mounted and portable output');
-const generator = mounted ? WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR : priorGenerator;
+  'Pass the pinned Aetherwilds checkout, with optional --mounted or --relic-site and portable output');
+const generator = relic ? WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR :
+  mounted ? WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR : priorGenerator;
 const sourceHead = '8540637a96455919916bc54a32531982a2790ffb';
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
 assert.equal(git('status', '--porcelain'), '');
 const moduleAt = file => import(pathToFileURL(resolve(root, 'src/aetherwilds', file)));
-const [{ gatewayBlueprint }, { CANDIDATE_MATERIALS }] = await Promise.all([moduleAt('gateway.mjs'), moduleAt('material-port.mjs')]);
+const [{ gatewayBlueprint, planRelicEligibility }, { CANDIDATE_MATERIALS }] = await Promise.all([
+  moduleAt('gateway.mjs'), moduleAt('material-port.mjs'),
+]);
 const creative = readRegisteredSnapshot();
 const occupied = new Set([...Object.values(BLOCK), ...Object.keys(BLOCK_NAMES).map(Number), ...BUILD_MATERIALS,
   ...MANUAL_FIVE_PACK_NUMERIC_IDS, ...BIOME130_REGISTERED_IDS, ...PACK2_LIVE_IDS, ...Object.values(ENVIRONMENT_GROUND),
@@ -46,13 +50,15 @@ assert.throws(() => createAetherwildsGatewayMaterials(CANDIDATE_MATERIALS, [...r
   /Invalid scoped Aetherwilds gateway material/);
 assert.equal(materials.id('toString'), undefined);
 
-const seed = 180, site = { x: 141, y: -31, z: 128 };
+const seed = relic ? 19 : 180;
+const site = relic ? { x: 122, y: -27, z: 146 } : { x: 141, y: -31, z: 128 };
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, priorGenerator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
 const { hub } = planUnderworldRegion(seed, 0, 0).layers[0];
 const blueprint = gatewayBlueprint();
+const surface = relic ? { x: 61, feet: 7, z: 123 } : { x: 65, feet: 7, z: 151 };
 const geometry = auditGatewayConnectors(world, site, blueprint, CANDIDATE_MATERIALS,
-  { x: hub.x + 8, feet: hub.y, z: hub.z }, { x: 65, feet: 7, z: 151 });
+  { x: hub.x + 8, feet: hub.y, z: hub.z }, surface, relic ? [24, 160, 80, 180, -36, 12] : undefined);
 const placed = new Map();
 const counts = new Map();
 for (const { x, y, z, material } of blueprint.cells) {
@@ -111,6 +117,7 @@ assert.equal(shaded.size, materials.entries.length);
 assert.ok(mesh.reduce((total, row) => total + Math.max(0, row.faceGrowth), 0) <= GALLERY_CONSTRUCTION_LIMITS.faceGrowth);
 assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 let replay;
+let relicWitness;
 if (mounted) {
   const pristine = exportM2World(projected);
   const start = geometry.surfaceAccess.complete[0].end;
@@ -120,6 +127,29 @@ if (mounted) {
   const original = materials.id('aw:aetherstone');
   const player = { x: eye[0], feet: start.feet, z: eye[2] };
   assert.equal(projected.get(...cell), original);
+  const metadata = projected.base.aetherwildsGatewaySite;
+  assert.deepEqual(metadata.origin, site);
+  assert.equal(metadata.artifactEligible, relic);
+  if (relic) {
+    const { x, y, z } = metadata.pedestal;
+    const sightline = [x + .5 - eye[0], y + .5 - eye[1], z + .5 - eye[2]];
+    assert.equal(projected.get(x, y, z), BLOCK.AIR);
+    assert.equal(projected.get(x, y - 1, z), materials.id('aw:veil-metal'));
+    assert.equal(collides(projected, player.x, player.feet, player.z), false);
+    assert.equal(collides(projected, player.x, player.feet - .002, player.z), true);
+    assert.ok(Math.hypot(...sightline) < 5);
+    assert.equal(raycast(projected, eye, sightline, Math.hypot(...sightline)), null);
+    const observation = { siteId: metadata.id, loaded: true, pedestalReachable: true, claimed: false, revision: 0 };
+    const eligibility = planRelicEligibility({ gateway: { ...metadata, ok: true }, observation });
+    assert.ok(eligibility.ok);
+    assert.equal(eligibility.command.itemProposal, 'aetherheart');
+    assert.deepEqual(planRelicEligibility({ gateway: { ...metadata, ok: true }, observation: { ...observation, claimed: true } }),
+      { ok: false, reason: 'not-eligible' });
+    const historical = new FourRegionWorld(seed, fourRegionProfile(seed, WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR));
+    assert.equal(historical.aetherwildsGatewaySite, undefined);
+    relicWitness = { siteId: metadata.id, pedestal: metadata.pedestal, itemProposal: eligibility.command.itemProposal,
+      sightlineMeters: Math.hypot(...sightline), priorClaimRefused: true, historicalV42Preserved: true };
+  }
   const edited = applyBlockAction(projected, eye, direction, 'mine', BLOCK.STONE, player, () => {});
   assert.ok(edited.ok, edited.reason);
   assert.equal(projected.get(...cell), BLOCK.AIR);
@@ -146,4 +176,5 @@ console.log(JSON.stringify({ sourceHead, generator, seed, site, sourceBlueprintS
   paths, mesh, newOccupiedCells: geometry.newOccupiedCells, symbolicFaceGrowth: geometry.positiveFaceGrowth,
   protectedTerrainUnchanged: true, authoredMaterialsAcceptedByScopedMesh: true, ordinaryPlacementRefused: true,
   ...(replay ? { mounted: replay } : {}),
+  ...(relicWitness ? { relic: relicWitness } : {}),
   productionAdmitted: false }, null, 2));

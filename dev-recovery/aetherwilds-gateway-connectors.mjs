@@ -47,15 +47,15 @@ function connectionPath(view, site, start, goal) {
   }).route;
 }
 
-function surfacePath(view, world, start, anchor) {
+function surfacePath(view, world, start, anchor, bounds = [56, 163, 106, 178, -34, 9]) {
+  const [minX, maxX, minZ, maxZ, minFeet, maxFeet] = bounds;
   return findStandingPath(view, start, anchor, function* (point) {
     for (const [dx, dz] of stairOffsets) {
       const x = point.x + dx, z = point.z + dz;
-      // The witness covers the existing seed-180 mouth and starting chamber.
-      if (x < 56 || x > 163 || z < 106 || z > 178) continue;
+      if (x < minX || x > maxX || z < minZ || z > maxZ) continue;
       for (const dy of [0, -1, 1]) {
         const feet = point.feet + dy;
-        if (feet < -34 || feet > 9 || !stairSourceNeighbors.some(([a, b]) =>
+        if (feet < minFeet || feet > maxFeet || !stairSourceNeighbors.some(([a, b]) =>
           world.base.naturalUnderworldCutAt(x + a, feet, z + b) ||
           world.base.naturalUnderworldCutAt(x + a, feet + 1, z + b))) continue;
         yield { x, feet, z };
@@ -91,7 +91,7 @@ function addedFaces(world, added) {
 
 // Replay the exact symbolic collision geometry. The terrain and item owners
 // retain all material registration, writes and relic eligibility.
-export function auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor, surfaceStart = null) {
+export function auditGatewayConnectors(world, site, blueprint, materialCatalog, anchor, surfaceStart = null, surfaceBounds) {
   const materials = new Map();
   const positions = new Set(), added = new Map();
   const asWorld = ({ x, y, z }) => [site.x + x, site.y + y, site.z + z];
@@ -167,8 +167,8 @@ export function auditGatewayConnectors(world, site, blueprint, materialCatalog, 
     newOccupiedCells: added.size, ownerFaces, positiveFaceGrowth, routes,
   };
   if (surfaceStart) {
-    const prior = surfacePath(world, world, surfaceStart, anchor);
-    const projected = surfacePath(view, world, surfaceStart, anchor);
+    const prior = surfacePath(world, world, surfaceStart, anchor, surfaceBounds);
+    const projected = surfacePath(view, world, surfaceStart, anchor, surfaceBounds);
     const divergence = prior.route.findIndex((point, index) =>
       index >= projected.route.length || localKey(point) !== localKey(projected.route[index]));
     witness.surfaceAccess = {

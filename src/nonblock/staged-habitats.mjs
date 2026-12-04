@@ -8,7 +8,7 @@ import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator,WORLD_ASCENSION_FROSTB
   WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,
   WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR} from '../environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,isAetherwildsGatewayGenerator} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {addFrostboundScenery} from '../frostbound/frostbound-scenery.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
@@ -287,7 +287,7 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
     generator===WORLD_ASCENSION_WORLDSCAR_GENERATOR||generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR||
     generator===WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR||generator===WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR||
     generator===WORLD_ASCENSION_DEEP_STAIR_GENERATOR||generator===WORLD_ASCENSION_LOWEST_STAIR_GENERATOR||
-    generator===WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR;
+    isAetherwildsGatewayGenerator(generator);
   const includeDebris=includeRoster||generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
   return includeDebris||generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR?
     addFrostboundScenery(world,cx,cz,layout,{includeDebris,includeRoster}):layout;

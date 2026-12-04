@@ -4,8 +4,10 @@ import { networkAirAt } from '../living-underworld/worldwide-network.mjs';
 import { BLOCK, worldKey } from '../voxel.mjs';
 import { createAetherwildsGatewayMaterials } from './aetherwilds-gateway-materials.mjs';
 
-const site = Object.freeze({ x: 141, y: -31, z: 128 });
-const bounds = Object.freeze({ minX: 135, maxX: 147, minY: -31, maxY: -22, minZ: 120, maxZ: 136 });
+const sourcesBySeed = new Map([
+  [180, { site: Object.freeze({ x: 141, y: -31, z: 128 }), occupied: 49, artifactEligible: false }],
+  [19, { site: Object.freeze({ x: 122, y: -27, z: 146 }), occupied: 50, artifactEligible: true }],
+]);
 // These four exact descriptors come from the pinned Aetherwilds material port.
 const source = [
   { id: 'aw:aetherstone', palette: ['#758798', '#b6c6cd'], boxes: [[0, 0, 0, 1, 1, 1]], solid: true },
@@ -21,9 +23,11 @@ const names = Object.freeze({
   'aw:veil-metal': 'Veil metal',
 });
 
-export function createAscensionAetherwildsGateway(world, readPrior) {
+export function createAscensionAetherwildsGateway(world, readPrior, { includeRelicSite = false } = {}) {
   const { seed } = world;
-  if (seed !== 180 || world.edits.size !== 0) return null;
+  const admission = sourcesBySeed.get(seed);
+  if (!admission || admission.artifactEligible && !includeRelicSite || world.edits.size !== 0) return null;
+  const { site } = admission;
   let placed;
   const result = planBoundGateway({ seed, site, revision: 0, observe(origin, shape, siteId) {
     const local = new Map();
@@ -41,7 +45,7 @@ export function createAscensionAetherwildsGateway(world, readPrior) {
       if (code === undefined) return null;
       local.set(worldKey(x, y, z), code);
     }
-    if (occupied !== 49 || local.size !== 353) return null;
+    if (occupied !== admission.occupied || local.size !== 353) return null;
     for (const entrance of shape.entrances) {
       const x = origin.x + entrance.x, feet = origin.y + entrance.y, z = origin.z + entrance.z;
       if (readPrior(x, feet, z) !== BLOCK.AIR || readPrior(x, feet + 1, z) !== BLOCK.AIR ||
@@ -57,13 +61,15 @@ export function createAscensionAetherwildsGateway(world, readPrior) {
       newGeneration: true, ownerApproved: true, caveReachable: true, unedited: true,
       reservationClear: true, supported: true, clearVolume: true };
   } });
-  if (!result.ok) return null;
-  const { minX, maxX, minY, maxY, minZ, maxZ } = bounds;
+  if (!result.ok || result.artifactEligible !== admission.artifactEligible) return null;
+  const pedestal = Object.freeze({ x: site.x + result.shape.pedestal.x,
+    y: site.y + result.shape.pedestal.y, z: site.z + result.shape.pedestal.z });
   return Object.freeze({
     get(x, y, z) {
-      if (y < minY || y > maxY || x < minX || x > maxX || z < minZ || z > maxZ) return undefined;
+      if (y < site.y || y > site.y + 9 || Math.abs(x - site.x) > 6 || Math.abs(z - site.z) > 8) return undefined;
       return placed.get(worldKey(x, y, z));
     },
+    site: Object.freeze({ id: result.id, origin: site, pedestal, artifactEligible: result.artifactEligible }),
     material: catalogue.read,
     name(id) { return names[catalogue.read(id)?.symbol]; },
   });
