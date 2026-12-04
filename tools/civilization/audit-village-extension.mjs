@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
@@ -9,9 +9,10 @@ import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../sr
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
-const [source, mode, servicePath, ...extra] = process.argv.slice(2);
-assert.ok(source && !extra.length && (mode === '--replay' ? servicePath : !mode && !servicePath),
-  'Pass the exact detached Builder checkout and optional --replay REDWASH_FIXTURE');
+const [source, mode, servicePath, extensionPath, ...extra] = process.argv.slice(2);
+assert.ok(source && !extra.length && (mode === '--stage' ? servicePath && extensionPath :
+  mode === '--replay' ? servicePath && !extensionPath : !mode && !servicePath),
+  'Pass the exact detached Builder checkout and optional --replay REDWASH_FIXTURE or --stage REDWASH_FIXTURE EXTENSION_FIXTURE');
 const sourceHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
@@ -119,8 +120,11 @@ if (mode) {
       import(pathToFileURL(resolve(source, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs'))),
       import(pathToFileURL(resolve(source, 'tools/building-pool/trace-trade-navigation.mjs'))),
     ]);
+  let fixture;
   replay = replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
-    buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation });
+    buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation,
+    captureStage: extensionPath ? result => { fixture = result; } : undefined });
+  if (extensionPath) await writeFile(extensionPath, JSON.stringify(fixture) + '\n', { flag: 'wx' });
 }
 console.log(JSON.stringify({ sourceHead, seed, generator, site: site.id, centers, placements,
   connectedBuildings: buildings.length + 1 + placements.length, productionAdmitted: false, ...(replay ? { replay } : {}) }, null, 2));

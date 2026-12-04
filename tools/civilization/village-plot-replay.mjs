@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { WATER_CANDIDATE_ID, waterCell } from '../../src/block-packs/pack-2/water.mjs';
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
-import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
 import { prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
@@ -32,7 +32,6 @@ import { BLOCK, chunkCoord, collides, meshChunk } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
 
-const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL };
 const sha256 = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function mountConstruction(world, storage) {
@@ -44,49 +43,6 @@ function mountConstruction(world, storage) {
   world.pack5Layer = pack5.layer;
   world.pack5Collision = pack5.collision;
   return { manual14, pack5 };
-}
-
-function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
-  const originalEditCount = world.save().edits.length;
-  for (const { x, z, fromY, toYExclusive } of plan.foundation) {
-    for (let y = fromY; y < toYExclusive; y++) {
-      assert.equal(world.get(x, y, z), BLOCK.AIR);
-      assert.equal(world.set(x, y, z, BLOCK.STONE), true);
-    }
-  }
-  assert.equal(world.save().edits.length, originalEditCount + plan.foundationCells);
-  for (const cell of overlay.staticPlacements.filter(cell => Object.hasOwn(liveIds, cell.asset))) {
-    const position = at(cell.at);
-    assert.equal(world.get(...position), BLOCK.AIR);
-    assert.equal(world.set(...position, liveIds[cell.asset]), true);
-  }
-  const manualRows = [];
-  for (const cell of overlay.staticPlacements.filter(cell => !Object.hasOwn(liveIds, cell.asset))) {
-    const shape = resolveManualFivePackAsset(cell.asset, { orientation: cell.orientation, variant: cell.variant });
-    const orientation = (shape.orientation + plan.turns) % 4;
-    const position = at(cell.at);
-    if (shape.sourcePack === 2) {
-      const rotation = cell.asset === 'pack2:022' ? 0 : orientation;
-      assert.equal(world.placePack2(...position, shape.numericId, { rotation }), true);
-    } else if (shape.sourcePack === 4) {
-      manualRows.push({ at: position, asset: cell.asset, numericId: shape.numericId, orientation });
-    } else {
-      assert.equal(shape.sourcePack, 5);
-      const result = pack5.layer.place(cell.asset, position, orientation, shape.variant);
-      assert.equal(result.ok, true, result.reason);
-    }
-  }
-  const manual = manual14.placeMany(manualRows);
-  assert.equal(manual.ok, true, manual.reason);
-  for (const door of overlay.doors) {
-    const rotation = (door.yaw + plan.turns) % 4;
-    const state = { rotation, open: true };
-    const shape = resolveManualFivePackAsset(door.asset, { orientation: rotation, state });
-    for (const cell of door.cells) {
-      assert.equal(world.placePack2(...at(cell), shape.numericId, state), true);
-    }
-  }
-  pack5.save();
 }
 
 function walkExterior(world, approach, [doorX, doorY, doorZ], crossingZ) {
@@ -108,19 +64,6 @@ function walkExterior(world, approach, [doorX, doorY, doorZ], crossingZ) {
   assert.ok(direction * (p.x - inside) >= 0 && Math.abs(p.feet - doorY) < .01 && p.onGround);
   assert.equal(collides(world, p.x, p.feet, p.z), false);
   return { frames, stepUps, from: [x + .5, feet, crossingZ], to: [p.x, p.feet, p.z] };
-}
-
-function housePositions(overlay, plan) {
-  const [x, y, z] = plan.origin;
-  const { width, depth } = overlay.original.footprint;
-  assert.ok(plan.turns === 1 || plan.turns === 3);
-  assert.equal(plan.entrances[0].facing, plan.turns === 3 ? 'west' : 'east');
-  const playerAt = plan.turns === 3
-    ? ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx]
-    : ([dx, dy, dz]) => [x + depth - dz, y + dy, z + dx];
-  // Rotate cell centers by the same continuous transform, then recover cells.
-  const at = ([dx, dy, dz]) => playerAt([dx + .5, dy, dz + .5]).map(Math.floor);
-  return { at, playerAt };
 }
 
 function memoryStorage() {
@@ -382,10 +325,10 @@ function upperConstruction(loaded, cells) {
 }
 
 export function replayVillageExtension({ serviceFixture, seed, site, additions, planBuildingPlacement,
-  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation }) {
+  buildHearthsDoorSuccessor, hearthsDoorCrossing, traceTradeNavigation, captureStage }) {
   assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
     'f015a2b8d698270d94a8634c938d4f8652146adb721954c16157cb7347b2f706');
-  const { staged: original } = JSON.parse(JSON.parse(serviceFixture.record).raw);
+  const { staged: original, plots: previousPlots, generator } = JSON.parse(JSON.parse(serviceFixture.record).raw);
   const storage = storageForVillageImage(seed, original);
   const { world: staged } = openM2World(storage, planM2WorldChoice(String(seed)));
   const layers = mountConstruction(staged, storage), prior = constructionRows(staged, layers);
@@ -398,7 +341,7 @@ export function replayVillageExtension({ serviceFixture, seed, site, additions, 
       const orient = tradePlacementTransform(blueprint, plan);
       const doors = placeVillageTrade(staged, layers, blueprint, candidate, orient);
       const cells = blueprint.voxels.map(({ x, y, z }) => orient([x, y, z]));
-      return { blueprint, plan, approaches, orient, links, cells, ...doors };
+      return { blueprint, candidate, plan, approaches, orient, links, cells, ...doors };
     }
     const overlay = buildHearthsDoorSuccessor(blueprint), { at, playerAt } = housePositions(overlay, plan);
     placeHouse(staged, layers, overlay, plan, at);
@@ -419,8 +362,20 @@ export function replayVillageExtension({ serviceFixture, seed, site, additions, 
     return { id: placement.plan.canonicalId, ...travel, links };
   });
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
+  let stage;
+  if (captureStage) {
+    const record = encodeVillagePlacementStage({ site: site.id, seed, generator,
+      plans: [...previousPlots, ...placed.map(row => row.plan)], before: original,
+      staged: readVillagePlacementSave(storage, seed), extension: 'first-six' });
+    stage = { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex') };
+    const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
+      door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
+      candidate: row.candidate, door: row.doorCells[0] });
+    captureStage({ record, builds, access: buildings[0].exterior[0] });
+  }
   return { ...replaySnapshot(loaded, reloaded, staged), buildings,
-    ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true };
+    ...upperConstruction(loaded, placed.flatMap(placement => placement.cells)), priorConstructionRetained: true,
+    ...(stage ? { stage } : {}) };
 }
 
 export async function auditVillageCohortStage({ world, plots, site, reviewReceipt, durably, resumePartial, cohort, finalize, startup }) {

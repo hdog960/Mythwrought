@@ -1,0 +1,64 @@
+import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { BLOCK } from '../voxel.mjs';
+
+const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL };
+
+function requirePlacement(ok, reason) {
+  if (!ok) throw Error(reason);
+}
+
+export function placeHouse(world, { manual14, pack5 }, overlay, plan, at) {
+  const originalEditCount = world.save().edits.length;
+  for (const { x, z, fromY, toYExclusive } of plan.foundation) {
+    for (let y = fromY; y < toYExclusive; y++) {
+      requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'House foundation is occupied');
+      requirePlacement(world.set(x, y, z, BLOCK.STONE), 'House foundation was refused');
+    }
+  }
+  requirePlacement(world.save().edits.length === originalEditCount + plan.foundationCells, 'House foundation differs from its plan');
+  for (const cell of overlay.staticPlacements.filter(cell => Object.hasOwn(liveIds, cell.asset))) {
+    const position = at(cell.at);
+    requirePlacement(world.get(...position) === BLOCK.AIR, 'House voxel is occupied');
+    requirePlacement(world.set(...position, liveIds[cell.asset]), 'Native house voxel was refused');
+  }
+  const manualRows = [];
+  for (const cell of overlay.staticPlacements.filter(cell => !Object.hasOwn(liveIds, cell.asset))) {
+    const shape = resolveManualFivePackAsset(cell.asset, { orientation: cell.orientation, variant: cell.variant });
+    const orientation = (shape.orientation + plan.turns) % 4;
+    const position = at(cell.at);
+    if (shape.sourcePack === 2) {
+      const rotation = cell.asset === 'pack2:022' ? 0 : orientation;
+      requirePlacement(world.placePack2(...position, shape.numericId, { rotation }), 'House Pack 2 placement was refused');
+    } else if (shape.sourcePack === 4) {
+      manualRows.push({ at: position, asset: cell.asset, numericId: shape.numericId, orientation });
+    } else {
+      requirePlacement(shape.sourcePack === 5, 'Unknown house material owner');
+      const result = pack5.layer.place(cell.asset, position, orientation, shape.variant);
+      requirePlacement(result.ok, result.reason);
+    }
+  }
+  const manual = manual14.placeMany(manualRows);
+  requirePlacement(manual.ok, manual.reason);
+  for (const door of overlay.doors) {
+    const rotation = (door.yaw + plan.turns) % 4;
+    const state = { rotation, open: true };
+    const shape = resolveManualFivePackAsset(door.asset, { orientation: rotation, state });
+    for (const cell of door.cells) {
+      requirePlacement(world.placePack2(...at(cell), shape.numericId, state), 'House door was refused');
+    }
+  }
+  pack5.save();
+}
+
+export function housePositions(overlay, plan) {
+  const [x, y, z] = plan.origin;
+  const { width, depth } = overlay.original.footprint;
+  requirePlacement(plan.turns === 1 || plan.turns === 3, 'House source turn is unsupported');
+  requirePlacement(plan.entrances[0].facing === (plan.turns === 3 ? 'west' : 'east'), 'House entrance differs from its plan');
+  const playerAt = plan.turns === 3
+    ? ([dx, dy, dz]) => [x + dz, y + dy, z + width - dx]
+    : ([dx, dy, dz]) => [x + depth - dz, y + dy, z + dx];
+  // Rotate cell centers by the same continuous transform, then recover cells.
+  const at = ([dx, dy, dz]) => playerAt([dx + .5, dy, dz + .5]).map(Math.floor);
+  return { at, playerAt };
+}

@@ -117,8 +117,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         try {
           const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
           const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-          const { kind, service } = villagePlacementStageExtension(record);
-          const reference = villagePlacementReceiptReference(identity, digest, kind, service);
+          const { kind, service, extension } = villagePlacementStageExtension(record);
+          const reference = villagePlacementReceiptReference(identity, digest, kind, extension ?? service);
           const { source, claim } = villagePlacementReceiptRoute(reference);
           requireCurrent();
           const result = await readCommittedReceipt(reference);

@@ -11,6 +11,7 @@ import { villagePlacementStageScope, villagePlacementReceiptReference } from '..
 
 const root = resolve(import.meta.dirname, '..'), scope = '/Mythwrought/';
 const serviceArg = process.argv.find(arg => arg.startsWith('--village-service='));
+const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
 const attack = recovery || process.argv.includes('--starter-attack');
@@ -30,6 +31,9 @@ const roadWitness = villageRoad ? JSON.parse(await readFile(resolve(root, 'docs/
 const serviceFixture = serviceArg ? JSON.parse(await readFile(serviceArg.slice('--village-service='.length), 'utf8')) : null;
 if (serviceFixture) assert.equal(createHash('sha256').update(JSON.stringify(serviceFixture.blueprint)).digest('hex'),
   'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b');
+assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
+const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
+if (extensionFixture) assert.ok(Buffer.byteLength(extensionFixture.record) <= 2 * 1024 * 1024);
 const rows = Array.from({ length: source.length }, (_, index) => {
   const key = source.key(index);
   return [key, source.getItem(key)];
@@ -61,7 +65,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, extensionFixture }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -265,6 +269,84 @@ try {
           } finally { tx.close(); }
         });
       },
+      async stageExtension() {
+        const { placeVillageTrade, tradePlacementTransform } = await load('civilization/trade-materializer.mjs');
+        const { housePositions, placeHouse } = await load('civilization/hearth-materializer.mjs');
+        const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
+        const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
+        const { villagePlacementReceiptReference, villagePlacementReceiptRoute } = await load('civilization/placement-stage.mjs');
+        const { record, builds, access } = extensionFixture;
+        const { staged, extension, plots } = JSON.parse(JSON.parse(record).raw);
+        const { placement, road, request: service } = window.service;
+        const options = { storage: rawStorage, isolated: true, scope: identity,
+          verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
+        const scope = civFixtureReceiptScope(seed, generator);
+        const openOwner = plan => openGameplayTransactions({ indexedDB: databaseFactory, scope,
+          readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
+          canInitialize: () => false, initialState: '{}', validateState: raw => raw === JSON.stringify({ settlement: site }), plan });
+        if (extension !== 'first-six' || plots.length !== 6 || builds.length !== 3 || !window.fixture.serviceRecovered())
+          throw Error('Extension does not match the qualified Redwash save');
+        const previous = await openOwner(() => null);
+        const finalized = await withReconciledVillageWorld({ ...options, seed, generator,
+          readCommittedReceipt: value => value === service.evidence ? previous.recover(service) : null }, status => status)
+          .finally(() => previous.close());
+        if (!finalized.ok) throw Error('Redwash receipt did not finalize');
+        const result = await withVillagePlacementOwner(options, async owner => {
+          if (owner.prepare(record).state !== 'prior') throw Error('Redwash bytes differ from the extension baseline');
+          return owner.apply(writes => {
+            const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
+            const manual14 = createManual14SavedBridge(world, writes), pack5 = createPack5LiveAdapter(world, { storage: writes });
+            if (manual14.blocked) throw Error('Original construction sidecar is unavailable');
+            world.manual14Layer = manual14.layer;
+            world.manual14Collision = manual14.collision;
+            world.pack5Layer = pack5.layer;
+            world.pack5Collision = pack5.collision;
+            for (const build of builds) {
+              if (build.blueprint) placeVillageTrade(world, { manual14, pack5 }, build.blueprint, build.candidate,
+                tradePlacementTransform(build.blueprint, build.candidate.plan));
+              else placeHouse(world, { manual14, pack5 }, build.overlay, build.plan, housePositions(build.overlay, build.plan).at);
+            }
+            if (!saveM2World(writes, world).ok) throw Error('Extension save refused');
+          });
+        });
+        if (result.state !== 'staged') throw Error('Extension diverged from native bytes: ' + result.state);
+        const bytes = new TextEncoder().encode(record);
+        const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+          .map(byte => byte.toString(16).padStart(2, '0')).join('');
+        const evidence = villagePlacementReceiptReference(identity, digest, 'extension', extension);
+        const { source, claim } = villagePlacementReceiptRoute(evidence);
+        const request = { ...placement, source, attemptId: claim, expectedRevision: 3, evidence };
+        window.extension = { staged, request, history: [placement, road, service], options, openOwner };
+        return { digest, stageBytes: bytes.length, extension, doors: builds.map(build => build.door), access };
+      },
+      extensionRecovered() {
+        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.extension.staged);
+      },
+      async commitExtension() {
+        const { request, history, options, openOwner } = window.extension;
+        return withVillagePlacementOwner(options, async owner => {
+          const tx = await openOwner((candidate, state) => candidate.evidence === request.evidence &&
+            owner.read().state === 'staged' && window.fixture.extensionRecovered()
+            ? { claim: request.attemptId, state, outcome: request.evidence } : null);
+          try {
+            const original = await Promise.all(history.map(entry => tx.recover(entry)));
+            if (original.some(entry => !entry.ok || !entry.replayed)) throw Error('Original village receipts have changed');
+            const result = await tx.commit(request);
+            if (!result.ok) throw Error('Extension receipt refused: ' + result.reason);
+            window.extension.originalReceipts = original;
+          } finally { tx.close(); }
+        });
+      },
+      async extensionReceipts() {
+        const { request, history, openOwner, originalReceipts } = window.extension;
+        const tx = await openOwner(() => null);
+        try {
+          const receipts = await Promise.all([...history, request].map(entry => tx.recover(entry)));
+          if (receipts.some(entry => !entry.ok || !entry.replayed) ||
+              JSON.stringify(receipts.slice(0, 3)) !== JSON.stringify(originalReceipts)) throw Error('Prior village receipts changed after extension');
+          return receipts.map(entry => entry.receipt.revision);
+        } finally { tx.close(); }
+      },
       async adoptRoster(natural) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { createLiveMobSession, mobSaveKey } = await load('mobs/live-game.mjs');
@@ -358,7 +440,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture, extensionFixture });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -389,13 +471,47 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.serviceRecovered()), true);
     assert.deepEqual(await setup.evaluate(() => window.fixture.commitService()), [1, 2, 3]);
   }
+  const extensionResult = extensionFixture ? await setup.evaluate(() => window.fixture.stageExtension()) : null;
+  if (extensionResult) {
+    await first.reload({ waitUntil: 'domcontentloaded' });
+    await expectHost(first, 'receipt-unverified');
+    assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
+    await setup.evaluate(() => window.fixture.commitExtension());
+  }
   const adoption = canonical ? await setup.evaluate(natural => window.fixture.adoptRoster(natural), natural) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
   assert.equal((await state()).witness, false);
 
-  if (serviceResult) {
+  if (extensionResult) {
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    for (const door of extensionResult.doors)
+      assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
+    await reopened.evaluate(({ access: { from }, doors: [door] }) => {
+      const [x, feet, z] = from;
+      window.__mythwroughtTest.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetZ: z - Math.floor(z) });
+      window.__mythwroughtTest.aimAt(door[0], door[1], z - .5);
+    }, extensionResult);
+    await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    await reopened.keyboard.down('w');
+    try {
+      await reopened.waitForFunction(([x]) => {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        return pose.onGround && pose.x < x;
+      }, extensionResult.doors[0], { timeout: 20000 });
+    } finally { await reopened.keyboard.up('w'); }
+    assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
+    const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
+    assert.deepEqual(receipts, [1, 2, 3, 4]);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
+      chromium: browser.version(), seed, ...extensionResult, receipts,
+      mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true }, null, 2));
+  } else if (serviceResult) {
     await first.close();
     const reopened = await openApp();
     await expectHost(reopened, 'active');
