@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e254973b14ce8de833831fbc8710e5387c5bd5f0",
+  "head": "067bb4d2ed84fc23f46beaee1e7417281973da95",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "UNI and CIV earn the original fishing kit together in seed 180",
+  "phase": "UNI and CIV mount original Harvest fishing at a natural oasis",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The closed game tracks five original natural starter births, excluding the intervening Wraith. Stock Mine earns four Dry Twigs, five Plant Fiber and two Flint Shards. The original 20-tick rod and five-tick lure handcrafts commit through GI2 at revisions 54 and 55. A cold Chromium reopen keeps both pieces of gear visible, all five exact loot claims, earlier receipts and the original physical save. Verified cache v49 contains 478 source assets.",
-  "blocker": "The natural oasis is independently verified in this seed. An overland route from Redwash and a durable catch remain unqualified.",
-  "remaining": "Bind the earned kit to the original oasis cast/bite/reel on the live lease, then reconcile catch mapping, bait debit, rod wear and durable settlement. CIV admissions, further UNI and World Ascension gates remain open, including physical iPhone and creator production approval.",
-  "next": "Port the exact UNI Harvest observer and timing from the pinned source. Bind actual equipped stock and live foreground, native ground/reach and resident natural water to cast, bite and reel. Guard the resulting request for GI2.",
+  "done": "The closed seed-180 game equips both legitimately crafted gear items, listens to the actual resident native-water owner and uses the exact Harvest cast, bite and reel code. The marked shore yields the original request for [2598,6,509]. Turning away is refused. Cold reopen preserves the earned inventory, original village bytes and exact earlier receipts. Complete offline package v50 covers 484 verified source assets.",
+  "blocker": "Harvest reserves Oasis Perch as candidate-only with an explicit pending population mapping. A private cast currently stops at its observed request, before catch credit and bait or rod changes.",
+  "remaining": "Durable catch needs the original Oasis Perch population mapping, bait consumption and rod wear approval under one GI2 owner. Wider CIV placement, UNI gameplay, WA atlas and device gates remain open.",
+  "next": "While the fishing settlement owner mapping is open, mount the original World Ascension Broken Crown family behind a new immutable profile. Original Frostbound atlas v5 and the v17 receiving terrain already agree at signed seeds 179 and -2026, with 58 and 64 cells and 13-position passages. Preserve older Frostbound, Sands and Wilds profiles.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Closed Chromium WebGL2 and real IndexedDB via tests/civ-closed-game-browser.mjs --starter-fishing-kit on the disposable original seed-180 two-house save. Cold verified one rod, one lure, one twig and one shard, exact durable receipts and unrelated Wraith.",
-    "16 app update and unified atomic-cache checks. v49 manifest 478 verified sources, browser runner syntax and git diff --check."
+    "Real closed-game Chromium --oasis-fishing-action earns, equips, casts, reacts to a bite, reels and cold reopens. Verifies actual loaded world owner, turned-away refusal and exact unchanged aggregate and construction save.",
+    "17 pinned Harvest behavior tests and 16 current app-update and atomic-cache checks. Syntax, v50 source manifest and git diff --check."
   ],
   "files": [
-    "src/mobs/live-game.mjs",
+    "src/civilization/private-oasis-fishing.mjs",
+    "src/civilization/oasis-shore-access.mjs",
+    "src/civilization/game-host-fixture.mjs",
+    "src/age-of-harvest/activity.mjs",
+    "src/age-of-harvest/fishing-owner-observer.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-fishing-kit-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-oasis-action-browser.json"
   ],
   "recovery": [
-    "Recreate the original seed-180 disposable Web Storage using the --durable placement proof in CONTINUATION.md, then run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=FIXTURE_FILE tests/civ-closed-game-browser.mjs --starter-fishing-kit.",
-    "Use liquid owner proof civ-seed180-fishing-shore.json, seed 180, shore [2596,8,506], natural water [2598,6,509]. Harvest source is 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d."
+    "Use the published original seed-180 Web Storage setup and --oasis-fishing-action in CONTINUATION.md. Shore [2596,8,506], source [2598,6,509]. Exact original Harvest sources at 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d.",
+    "Broken Crown pinned source 9546093f7681f1dafc960318e369d0b9af0b43e2, src/frostbound/s7-broken-crown.mjs, tile selection src/frostbound/s9-landmark-tiles.mjs. Signed tuples in tests/frostbound/s9-landmark-tiles.test.mjs: seed 179 tile [-4,13] origin [-456,8,1691] probe 49, seed -2026 tile [12,13] origin [1614,9,1680] probe 75. Prior probe matched current v17 terrain in both."
   ]
 }
