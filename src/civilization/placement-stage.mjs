@@ -10,6 +10,8 @@ const stageVersion = 1;
 const roadStageVersion = 2;
 const serviceStageVersion = 3;
 const extensionStageVersion = 4;
+const compactStageVersion = 5;
+const stageFormats = [stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion];
 const maxStageLength = 2 * 1024 * 1024;
 const fields = ['site', 'seed', 'generator', 'plots', 'before', 'staged'];
 const placementIdentity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
@@ -70,6 +72,57 @@ function validateStage(stage, version) {
     throw Error('Staged village save belongs to a different world');
 }
 
+function validJournalHeader(header) {
+  return header && typeof header === 'object' && Object.keys(header).length === 3 &&
+    Number.isSafeInteger(header.version) && Number.isSafeInteger(header.seed) &&
+    typeof header.checksum === 'string';
+}
+
+// The native base journal can embed the same full save as its primary.
+// Referencing that copy and the previous primary keeps owner bytes exact.
+function compactBase([primary, journal, backup], previousPrimary) {
+  if (typeof journal === 'string' && typeof primary === 'string') {
+    try {
+      const { version, seed, checksum } = JSON.parse(journal);
+      const header = { version, seed, checksum };
+      if (validJournalHeader(header) && JSON.stringify({ ...header, raw: primary }) === journal) journal = header;
+    } catch {
+      // Historical noncanonical bytes keep their original representation.
+    }
+  }
+  return [primary, journal, typeof previousPrimary === 'string' && backup === previousPrimary ? false : backup];
+}
+
+function expandBase(base, previousPrimary) {
+  if (!Array.isArray(base) || base.length !== 3) throw Error('Invalid compact base image');
+  const [primary, journal, backup] = base;
+  const previous = backup === false ? previousPrimary : backup;
+  if (journal === null || typeof journal === 'string') return [primary, journal, previous];
+  if (typeof primary !== 'string' || !validJournalHeader(journal)) throw Error('Invalid compact journal');
+  const { version, seed, checksum } = journal;
+  return [primary, JSON.stringify({ version, seed, checksum, raw: primary }), previous];
+}
+
+function packStage(stage, format) {
+  const { before, staged } = stage;
+  return { format, ...stage, before: { ...before, base: compactBase(before.base) },
+    staged: { ...staged, base: compactBase(staged.base, before.base[0]) } };
+}
+
+function unpackStage({ format, ...stage }) {
+  if (!stageFormats.includes(format)) throw Error('Invalid compact stage format');
+  const base = expandBase(stage.before.base);
+  stage.before.base = base;
+  stage.staged.base = expandBase(stage.staged.base, base[0]);
+  validateStage(stage, format);
+  return stage;
+}
+
+function stageRecord(version, stage) {
+  const raw = JSON.stringify(stage);
+  return JSON.stringify({ version, checksum: saveFingerprint(raw), raw });
+}
+
 // Serialize observed owner bytes for the caller's existing durable transaction
 // owner. The checksum verifies integrity; authority comes from that owner.
 export function encodeVillagePlacementStage({ site, seed, generator, plans, before, staged, road, service, extension }) {
@@ -79,10 +132,11 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
   const stage = { site, seed, generator, plots, before, staged, ...(road === undefined ? {} : { road }),
     ...(service === undefined ? {} : { service }), ...(extension === undefined ? {} : { extension }) };
   validateStage(stage, version);
-  const raw = JSON.stringify(stage);
-  const record = JSON.stringify({ version, checksum: saveFingerprint(raw), raw });
-  if (record.length > maxStageLength) throw Error('Village stage exceeds its save budget');
-  return record;
+  const record = stageRecord(version, stage);
+  if (record.length <= maxStageLength) return record;
+  const compact = stageRecord(compactStageVersion, packStage(stage, version));
+  if (compact.length > maxStageLength) throw Error('Village stage exceeds its save budget');
+  return compact;
 }
 
 export function matchesVillagePlacementPlans(record, scope, plans) {
@@ -95,10 +149,10 @@ function decodeStage(record) {
   try {
     if (typeof record !== 'string' || record.length > maxStageLength) return { state: 'invalid-stage' };
     const { version, checksum, raw } = JSON.parse(record);
-    if (![stageVersion, roadStageVersion, serviceStageVersion, extensionStageVersion].includes(version) ||
-        typeof raw !== 'string' || saveFingerprint(raw) !== checksum)
-      return { state: 'invalid-stage' };
+    if ((!stageFormats.includes(version) && version !== compactStageVersion) ||
+        typeof raw !== 'string' || saveFingerprint(raw) !== checksum) return { state: 'invalid-stage' };
     const stage = JSON.parse(raw);
+    if (version === compactStageVersion) return { state: 'verified', stage: unpackStage(stage) };
     validateStage(stage, version);
     return { state: 'verified', stage };
   } catch {

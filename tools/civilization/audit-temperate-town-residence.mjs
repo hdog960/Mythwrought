@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR } from '../../src/environment-ground.mjs';
@@ -9,9 +9,13 @@ import { findVillageConnection } from '../../src/civilization/village-connection
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { replayVillageExtension } from './village-plot-replay.mjs';
 
-const [builder, fixturePath, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && fixturePath && !extra.length && (mode === undefined || mode === '--small'),
-  'Pass the pinned Builder checkout and exact v39 town service bundle. Use --small for the smaller authenticated alternative.');
+const [builder, fixturePath, ...flags] = process.argv.slice(2);
+const small = flags.includes('--small');
+const stageFlag = flags.find(flag => flag.startsWith('--stage='));
+const stagePath = stageFlag?.slice('--stage='.length);
+assert.ok(builder && fixturePath && (!stageFlag || stagePath) &&
+  new Set(flags).size === flags.length && flags.every(flag => flag === '--small' || flag === stageFlag),
+  'Pass the pinned Builder checkout and exact v39 town service bundle. Use --small for the smaller alternative and --stage=PATH for its witness.');
 const evidence = file => new URL('../../docs/developer-checkpoints/evidence/2026-12-04/' + file, import.meta.url);
 const parse = async file => JSON.parse(await readFile(file, 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -45,7 +49,7 @@ for (const route of [connection, ...[service, extension].flatMap(placement =>
 const anchors = [...pathCells.values()];
 const reserved = (x, z) => pathCells.has(x + ',' + z) || reservedPlots.some(covers => covers(x, z));
 
-const pins = mode === '--small' ? [
+const pins = small ? [
   ['r1:house:temperate:small:017', '924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708'],
 ] : [
   ['r1:house:temperate:medium:011', '841d225a4010f9808d7ffa0531e68ec1ada2a896fdf5978989a1d4350c4df125'],
@@ -72,7 +76,7 @@ function additions(terrain) {
   for (const { blueprint, contract } of sources) {
     let link;
     const result = surveyHearthTownPlot(terrain, site, contract, planBuildingPlacement, {
-      radius: mode === '--small' ? 48 : 32, centers, isReserved: reserved,
+      radius: small ? 48 : 32, centers, isReserved: reserved,
       acceptPlacement(candidate) {
         const own = hearthPlotReservation(candidate);
         const end = candidate.approaches[0].at(-1);
@@ -95,8 +99,14 @@ function additions(terrain) {
   return [];
 }
 
+let captured;
 const residence = replayVillageExtension({ serviceFixture: bundle.secondService, expectedServiceSha256: hashes.secondService.sha256,
   seed: 180, site, additions, planBuildingPlacement, buildHearthsDoorSuccessor, hearthsDoorCrossing,
-  measureStage: true, preparePlot: prepareHearthTownPlacement, extension: 'town-residence' });
+  measureStage: true, preparePlot: prepareHearthTownPlacement, extension: 'town-residence',
+  captureStage: stagePath ? stage => { captured = stage; } : undefined });
+if (stagePath) {
+  assert.ok(captured, 'No residence passed the stage budget');
+  await writeFile(stagePath, JSON.stringify(captured) + '\n', { flag: 'wx' });
+}
 console.log(JSON.stringify({ builderHead, site: site.id, generator: qualification.generator, surveys, residence,
   productionAdmitted: false }, null, 2));

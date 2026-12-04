@@ -628,22 +628,37 @@ export function replayVillageExtension({ serviceFixture, expectedServiceSha256, 
   assert.deepEqual(loaded.pack2Snapshot(), staged.pack2Snapshot());
   let stage;
   if ((captureStage || measureStage) && placed.length) {
+    const scope = { site: site.id, seed, generator };
+    const reopenedBytes = readVillagePlacementSave(storage, seed);
     let record;
     try {
-      record = encodeVillagePlacementStage({ site: site.id, seed, generator,
+      record = encodeVillagePlacementStage({ ...scope,
         plans: [...previousPlots, ...placed.map(row => row.plan)], before: original,
-        staged: readVillagePlacementSave(storage, seed), extension });
+        staged: reopenedBytes, extension });
     } catch (error) {
       if (captureStage || error.message !== 'Village stage exceeds its save budget') throw error;
       stage = { rejected: error.message };
     }
     if (record) {
       stage = { bytes: Buffer.byteLength(record), sha256: createHash('sha256').update(record).digest('hex') };
+      if (measureStage) {
+        assert.equal(inspectVillagePlacementStage(storageForVillageImage(seed, original), record, scope).state, 'prior');
+        assert.equal(inspectVillagePlacementStage(storage, record, scope).state, 'staged');
+        const broken = storageForVillageImage(seed, reopenedBytes);
+        broken.setItem(worldSlotKey(seed), original.base[0]);
+        assert.equal(inspectVillagePlacementStage(broken, record, scope).state, 'journal-recoverable');
+        assert.deepEqual(repairVillagePlacementStage(broken, record, scope, () => false),
+          { ok: false, state: 'write-authority' });
+        assert.deepEqual(repairVillagePlacementStage(broken, record, scope, () => true),
+          { ok: true, state: 'staged', repaired: true });
+        assert.deepEqual(readVillagePlacementSave(broken, seed), reopenedBytes);
+        stage = { ...stage, format: JSON.parse(record).version, exactJournalRepair: true };
+      }
       if (captureStage) {
         const builds = placed.map(row => row.overlay ? { overlay: row.overlay, plan: row.plan,
           door: row.at(row.overlay.doors[0].cells[0]) } : { blueprint: row.blueprint,
           candidate: row.candidate, door: row.doorCells[0] });
-        captureStage({ record, builds, access: buildings[0].exterior[0] });
+        captureStage({ record, builds, access: buildings[0].exterior?.[0] ?? buildings[0].exteriorWalk });
       }
     }
   }
