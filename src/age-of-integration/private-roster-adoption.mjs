@@ -1,8 +1,8 @@
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
-import { privateCivilizationActor as actorId, matchesStarterInventory, validPrivateInventory } from './private-inventory-ports.mjs';
+import { privateCivilizationActor as actorId, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
-import { readNativeStarterBirth } from '../mobs/live-game.mjs';
+import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
 import { villagePlacementReceiptRoute } from '../civilization/placement-stage.mjs';
 
 const adoptionSource = 'mob:adopt-legacy-roster';
@@ -33,13 +33,17 @@ function verifyStarterInRoster(birth, payload) {
     ['idle', 'active'].includes(actor.state) && !payload.creativeSpawnIds?.includes(actor.id);
 }
 
-function rosterReceiptMatches(receipts, adoption, birth, { original, checksum, settlement, seed, generator, inventory, payload }) {
-  let current = original, defeated = false;
+function rosterReceiptMatches(receipts, adoption, births, { original, checksum, settlement, seed, generator, inventory, payload }) {
+  let current = original;
+  const starters = new Map(births.map(birth => [birth.id, birth]));
+  const defeated = new Set();
+  const stock = {};
+  if (starters.size !== births.length) return false;
   for (const receipt of receipts.slice(adoption.revision)) {
     switch (receipt.request.source) {
       case 'mob:attack-reserve':
       case 'mob:attack-clear':
-        if (!birth) return false;
+        if (!births.length) return false;
         break;
       case 'civ:road':
       case 'civ:service':
@@ -54,28 +58,34 @@ function rosterReceiptMatches(receipts, adoption, birth, { original, checksum, s
       }
       case 'mob:starter-nonlethal-hit': {
         const outcome = JSON.parse(receipt.outcome);
-        if (!birth || defeated || outcome.kind !== 'starter-mob-hit' || outcome.mobId !== birth.id ||
+        if (!starters.has(outcome.mobId) || defeated.has(outcome.mobId) || outcome.kind !== 'starter-mob-hit' ||
             outcome.rosterBefore !== current || JSON.parse(receipt.request.evidence).rosterChecksum !== current) return false;
         current = outcome.rosterAfter;
         break;
       }
       case 'mob:starter-lethal-hit': {
         const outcome = JSON.parse(receipt.outcome);
-        if (!birth || defeated || outcome.kind !== 'starter-mob-defeat' || outcome.deathId !== birth.id ||
+        const birth = starters.get(outcome.deathId);
+        if (!birth || defeated.has(birth.id) || outcome.kind !== 'starter-mob-defeat' ||
             outcome.speciesId !== birth.species || outcome.actorId !== actorId || outcome.healthAfter !== 0 ||
             receipt.claim !== 'loot:' + birth.id || outcome.rosterBefore !== current ||
             JSON.parse(receipt.request.evidence).rosterChecksum !== current ||
-            !matchesStarterInventory(inventory, outcome, receipt.claim, seed)) return false;
+            outcome.inventoryRevision !== defeated.size + 1) return false;
+        const awards = verifyStarterAward(outcome, receipt.claim, seed);
+        if (!awards) return false;
+        for (const { itemId, quantity } of awards) stock[itemId] = (stock[itemId] ?? 0) + quantity;
         current = outcome.rosterAfter;
-        defeated = true;
+        defeated.add(birth.id);
         break;
       }
       default: return false;
     }
   }
   if (current !== checksum) return false;
-  if (defeated) return !payload.engine.entities.some(entry => entry.id === birth.id);
-  return inventory === undefined && (!birth || verifyStarterInRoster(birth, payload));
+  if (defeated.size ? inventory?.revision !== defeated.size || JSON.stringify(inventory.stock) !== JSON.stringify(stock) : inventory !== undefined)
+    return false;
+  return births.every(birth => defeated.has(birth.id) ? !payload.engine.entities.some(entry => entry.id === birth.id) :
+    verifyStarterInRoster(birth, payload));
 }
 
 export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurrent }) {
@@ -96,13 +106,16 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
     try {
       const outcome = JSON.parse(adoption.outcome), source = JSON.parse(roster);
       const payload = JSON.parse(source.payload);
+      const births = Object.hasOwn(outcome, 'starterBirths') ? outcome.starterBirths :
+        Object.hasOwn(outcome, 'starterBirth') ? [outcome.starterBirth] : [];
       if (adoption.request.source === adoptionSource && adoption.request.evidence === outcome.checksum &&
           adoption.revision === adoption.request.expectedRevision + 1 && outcome.kind === 'legacy-roster-adopted' &&
           outcome.seed === seed && payload.engine.seed === seed &&
-          (!Object.hasOwn(outcome, 'starterBirth') || outcome.starterBirth) &&
-          rosterReceiptMatches(receipts, adoption, outcome.starterBirth, { original: outcome.checksum, checksum: source.checksum,
+          Array.isArray(births) && births.length <= NATIVE_STARTER_WITNESS_LIMIT &&
+          (!Object.hasOwn(outcome, 'starterBirths') || births.length > 1 && !Object.hasOwn(outcome, 'starterBirth')) &&
+          rosterReceiptMatches(receipts, adoption, births, { original: outcome.checksum, checksum: source.checksum,
             settlement, seed, generator: scope.profileId, inventory, payload }))
-        return { ok: true, roster, starterBirth: outcome.starterBirth, attackPending, inventory };
+        return { ok: true, roster, starterBirths: births, attackPending, inventory };
     } catch { /* A malformed aggregate cannot authorize an original writer. */ }
     return fail('roster-receipt');
   } finally {
@@ -112,10 +125,14 @@ export async function readPrivateCreatureRoster({ indexedDB, scope, seed, isCurr
 
 // The caller already holds the private host lease and owns the only legacy
 // session. This adapter adopts a roster into that world's existing UNI aggregate.
-export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, session, storage, isCurrent, starterBirthId } = {}) {
+export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, session, storage, isCurrent, starterBirthId, starterBirthIds } = {}) {
   if (typeof isCurrent !== 'function' || isCurrent() !== true) return fail('write-authority');
-  const birth = starterBirthId === undefined ? null : readNativeStarterBirth(session, starterBirthId);
-  if (starterBirthId !== undefined && birth === null) return fail('starter-birth-unverified');
+  if (starterBirthIds !== undefined && (!Array.isArray(starterBirthIds) || starterBirthIds.length < 2 ||
+      starterBirthIds.length > NATIVE_STARTER_WITNESS_LIMIT || new Set(starterBirthIds).size !== starterBirthIds.length ||
+      starterBirthId !== undefined)) return fail('starter-birth-unverified');
+  const ids = starterBirthIds ?? (starterBirthId === undefined ? [] : [starterBirthId]);
+  const births = ids.map(id => readNativeStarterBirth(session, id));
+  if (births.some(birth => !birth)) return fail('starter-birth-unverified');
   let owner, retired, tx;
   try {
     tx = await openGameplayTransactions({ indexedDB, scope,
@@ -123,10 +140,12 @@ export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, sessi
       canInitialize: () => false, initialState: '{}', validateState: validPrivateCivilizationState,
       plan: (request, raw) => {
         const proposed = owner?.migrationPlan(request, rosterField(raw)) ?? null;
-        if (!proposed || !birth) return proposed;
+        if (!proposed || !births.length) return proposed;
         const { roster } = JSON.parse(proposed.state);
-        if (!verifyStarterInRoster(birth, JSON.parse(JSON.parse(roster).payload))) return null;
-        return { ...proposed, outcome: JSON.stringify({ ...JSON.parse(proposed.outcome), starterBirth: birth }) };
+        const payload = JSON.parse(JSON.parse(roster).payload);
+        if (!births.every(birth => verifyStarterInRoster(birth, payload))) return null;
+        const birthEvidence = births.length === 1 ? { starterBirth: births[0] } : { starterBirths: births };
+        return { ...proposed, outcome: JSON.stringify({ ...JSON.parse(proposed.outcome), ...birthEvidence }) };
       },
       commitGuard: (before, after, request) => {
         if (!owner || request?.source !== adoptionSource) return false;
@@ -145,7 +164,7 @@ export async function adoptPrivateCreatureRoster({ indexedDB, scope, seed, sessi
       return fail('placement-receipt');
 
     const worldQuery = session.query, revision = worldQuery.revision();
-    if (birth && (birth.worldRevision !== revision || readNativeStarterBirth(session, birth.id) !== birth))
+    if (births.some(birth => birth.worldRevision !== revision || readNativeStarterBirth(session, birth.id) !== birth))
       return fail('starter-birth-stale');
     const currentWorld = () => isCurrent() === true && worldQuery.revision() === revision;
     retired = retireOriginalMobWriter({ session, storage, scope, seed,

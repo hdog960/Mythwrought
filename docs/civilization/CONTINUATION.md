@@ -161,6 +161,8 @@ Use `--starter-loot` for the original UNI atomic defeat and Artifice drop table 
 
 The closed game's Advanced Settings inventory reads the same verified UNI aggregate. Chromium opened the panel through the real game menu and displayed **2 × Dry Twig** immediately after the award and after a cold reopen. The name comes from the exact original Artifice material catalog. The existing inventory and receipt bytes provide the panel's contents. [Visible inventory evidence](../developer-checkpoints/evidence/2026-12-04/uni-private-inventory-browser.json)
 
+Use `--starter-loot-cohort` to exercise two actual natural births in adjacent native cave chunks. The same UNI adoption commit verifies the original Goblin and Zombie. Stock Mine settles both deaths using distinct original Artifice loot claims. The game shows **3 × Dry Twig** after the two awards and after cold reopen, with both actors removed and the earlier loot receipt exact. The existing single-starter record form remains supported. [Cohort combat and inventory evidence](../developer-checkpoints/evidence/2026-12-04/uni-native-starter-cohort.json)
+
 ## Reproduce the Shattered Peaks comparison
 
 ```sh

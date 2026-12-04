@@ -34,13 +34,10 @@ export function replacePrivateInventory(raw, actor, inventory) {
   return validPrivateInventory(inventory) ? JSON.stringify({ ...state, inventory }) : null;
 }
 
-// The first private inventory can only derive from the one admitted starter's
-// original Artifice award. Verify the receipt with the same deterministic table.
-export function matchesStarterInventory(inventory, outcome, claim, seed) {
-  if (inventory?.revision !== 1 || outcome.inventoryRevision !== inventory.revision) return false;
+// Reopen from the original Artifice table and receipt, never from unverified quantities.
+export function verifyStarterAward(outcome, claim, seed) {
   const table = lootTables.find(candidate => candidate.sourceRef === outcome.speciesId);
   const award = resolvePreview(table, { authority: 'isolated-preview', sourceRef: outcome.speciesId,
     claimId: claim, seed: 'seed-' + (seed >>> 0).toString(36) }, known, mobIds);
-  return award.ok && outcome.tableId === award.tableId && same(award.awards, outcome.awards) &&
-    same(inventory.stock, Object.fromEntries(award.awards.map(({ itemId, quantity }) => [itemId, quantity])));
+  return award.ok && outcome.tableId === award.tableId && same(award.awards, outcome.awards) ? award.awards : null;
 }

@@ -27,6 +27,7 @@ const TERRAIN_BIOMES=Object.freeze({
 const modelIds=new Set(speciesRegistry.map(x=>x.id));
 const starterHostiles=new Set(['goblin','zombie','skeleton','giant-spider']);
 const nativeStarterReaders=new WeakMap();
+export const NATIVE_STARTER_WITNESS_LIMIT=4;
 if(modelIds.size!==LIVE_MOB_COUNT || speciesRegistry.some(s=>s.implementation!=='preview'))
   throw Error('All 40 creature definitions must be gameplay implemented');
 
@@ -56,7 +57,7 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision,canonicalRoster,trackNaturalStarter=false
+  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -69,7 +70,9 @@ export function createLiveMobSession({
   // overwrite an independently created sidecar after this session loaded.
   const projection=canonicalRoster!==undefined;
   const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
-  let nativeStarterBirth;
+  if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
+    throw TypeError('Invalid natural starter witness limit');
+  const nativeStarterBirths=trackBirth?new Map():null;
   let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=100,lastStored=null,elapsed=0;
   // Original M7 ground IDs 400–410 are physical full cubes, but the generic
   // source mob shape reader treats them as unknown. The current owner approves
@@ -192,11 +195,11 @@ export function createLiveMobSession({
     const observer=player.position;
     const revision=trackBirth?query.revision():null;
     const {spawned}=ecology.advance(dt,observer,regions);
-    if(trackBirth&&!nativeStarterBirth&&spawned&&revision===query.revision()&&canAct()){
+    if(nativeStarterBirths&&nativeStarterBirths.size<starterWitnessLimit&&spawned&&revision===query.revision()&&canAct()){
       const birth=engine.get(spawned);
       if(birth?.homeChunk&&starterHostiles.has(birth.species.id)){
-        nativeStarterBirth=Object.freeze({id:birth.id,species:birth.species.id,origin:Object.freeze([...birth.origin]),
-          homeChunk:birth.homeChunk,observer:Object.freeze([...observer]),worldRevision:revision});
+        nativeStarterBirths.set(birth.id,Object.freeze({id:birth.id,species:birth.species.id,origin:Object.freeze([...birth.origin]),
+          homeChunk:birth.homeChunk,observer:Object.freeze([...observer]),worldRevision:revision}));
       }
     }
     const peers=engine.all();
@@ -437,10 +440,11 @@ export function createLiveMobSession({
     toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
     get query(){return query;}, get engine(){return rosterView;}};
   if(trackBirth)nativeStarterReaders.set(session,id=>{
-    if(nativeStarterBirth?.id!==id||!canAct()||query.revision()!==nativeStarterBirth.worldRevision)return null;
+    const birth=nativeStarterBirths.get(id);
+    if(!birth||!canAct()||query.revision()!==birth.worldRevision)return null;
     const actor=engine.get(id);
     return actor&&['idle','active'].includes(actor.state)&&!actor.important&&!actor.juvenile?
-      nativeStarterBirth:null;
+      birth:null;
   });
   return session;
 }

@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
+import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
@@ -19,7 +20,8 @@ const rosterBeforeExtension = process.argv.includes('--roster-before-extension')
 assert.ok(!rosterBeforeExtension || extensionArg, 'Roster-before-extension mode requires the six-building fixture');
 const villageRoad = Boolean(serviceArg) || process.argv.includes('--village-road');
 const recovery = process.argv.includes('--starter-attack-recovery');
-const terminalCombat = process.argv.includes('--starter-loot');
+const starterCohort = process.argv.includes('--starter-loot-cohort');
+const terminalCombat = starterCohort || process.argv.includes('--starter-loot');
 const attack = terminalCombat || recovery || process.argv.includes('--starter-attack');
 assert.ok(!terminalCombat || !recovery, 'Choose one combat scenario');
 const natural = attack || process.argv.includes('--natural-starter');
@@ -368,9 +370,9 @@ try {
           return receipts.map(entry => entry.receipt.revision);
         } finally { tx.close(); }
       },
-      async adoptRoster(natural) {
+      async adoptRoster(natural, cohort = false) {
         const { adoptPrivateCreatureRoster, validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
-        const { createLiveMobSession, mobSaveKey } = await load('mobs/live-game.mjs');
+        const { createLiveMobSession, mobSaveKey, readNativeStarterBirth } = await load('mobs/live-game.mjs');
         const { createMobSourceRevision } = await load('mobs/source-edit-epoch.mjs');
         const { findSafeSpawn } = await load('physics.mjs');
         const key = mobSaveKey(seed), scope = civFixtureReceiptScope(seed, generator);
@@ -391,15 +393,16 @@ try {
           const { world } = openM2World(saves, planM2WorldChoice(String(seed)));
           const { x, feet, z } = findSafeSpawn(world, 0, 3);
           const point = natural ? [103.5, -61, 98.5] : [x, feet, z];
-          const observer = natural ? [96.5, -65, 104.5] : point;
+          let observer = natural ? [96.5, -65, 104.5] : point;
           const makeSession = () => createLiveMobSession({ world, seed, storage: worldStorage,
             resident: (cx, cz, section) => !natural || (section === -4 && Math.abs(cx - 6) <= 1 && Math.abs(cz - 6) <= 1),
             biomeAt: () => natural ? 'cave' : 'plains', caveAt: () => ({ underground: natural }),
             skyAt: () => natural ? { light: .29, dayPhase: 'night' } : { light: .8, dayPhase: 'day' },
             playerAt: () => observer, sourceRevision: createMobSourceRevision(world), allowWrites: saves.isCurrent,
-            spawnOnFirstVisit: natural, trackNaturalStarter: natural });
-          const adopt = (session, starterBirthId) => adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
-            session, storage: worldStorage, isCurrent: saves.isCurrent, starterBirthId });
+            spawnOnFirstVisit: natural, trackNaturalStarter: natural, starterWitnessLimit: cohort ? 2 : 1 });
+          const adopt = (session, birth) => adoptPrivateCreatureRoster({ indexedDB: databaseFactory, scope, seed,
+            session, storage: worldStorage, isCurrent: saves.isCurrent,
+            ...(Array.isArray(birth) ? { starterBirthIds: birth } : { starterBirthId: birth }) });
           const letEcologySpawn = session => {
             for (let tick = 0; tick < 5; tick++) session.advance(.1, [{ cx: 6, cz: 6, section: -4, feet: observer[1] }]);
             return session.engine.all().find(actor => actor.species.id === 'goblin' && actor.homeChunk === '6,6,-4');
@@ -425,13 +428,23 @@ try {
             if (!session.save()) throw Error('Could not save original creature roster');
             const id = natural ? letEcologySpawn(session)?.id : session.engine.spawn('glownewt', point);
             if (!id) throw Error('Original creature did not spawn');
-            const adoption = await adopt(session, natural ? id : undefined);
+            let eligible = natural ? id : undefined;
+            if (cohort) {
+              observer = [104.5, -59, 88.5];
+              for (let tick = 0; tick < 26; tick++) session.advance(.1, [{ cx: 6, cz: 5, section: -4, feet: observer[1] }]);
+              const second = session.engine.all().find(actor => actor.species.id === 'zombie' && readNativeStarterBirth(session, actor.id));
+              if (!second || !readNativeStarterBirth(session, id)) throw Error('Both original ecological births are required');
+              if ((await adopt(session, [id, id])).state !== 'starter-birth-unverified') throw Error('Duplicate cohort admitted');
+              eligible = [id, second.id];
+            }
+            const adoption = await adopt(session, eligible);
             if (!adoption.ok) throw Error('Roster adoption refused: ' + JSON.stringify(adoption));
             window.latestRosterAdoption = adoption.receipt.request;
             if (session.save() || session.engine.spawn('glownewt', point) !== null) throw Error('Legacy writer was still active');
             worldStorage.setItem(key, 'retired legacy primary sentinel');
             localStorage.setItem(key, 'ordinary creature primary sentinel');
-            return { id, point, revision: adoption.revision, starterBirth: JSON.parse(adoption.receipt.outcome).starterBirth };
+            const { starterBirth, starterBirths } = JSON.parse(adoption.receipt.outcome);
+            return { id, point, revision: adoption.revision, starterBirth: starterBirth ?? starterBirths?.[0], starterBirths };
           } finally { session.dispose(); }
         });
       },
@@ -504,7 +517,8 @@ try {
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     await setup.evaluate(() => window.fixture.commitExtension());
   }
-  const adoption = canonical ? await setup.evaluate(natural => window.fixture.adoptRoster(natural), natural) : null;
+  const adoption = canonical ? await setup.evaluate(({ natural, starterCohort }) => window.fixture.adoptRoster(natural, starterCohort),
+    { natural, starterCohort }) : null;
   await first.reload({ waitUntil: 'domcontentloaded' });
   await expectHost(first, 'active');
   assert.equal(await first.evaluate(() => window.__mythwroughtTest.fourBiomeProfile().seed), seed);
@@ -653,8 +667,8 @@ try {
       return actor.actor;
     }
     const actor = await expectProjected(first);
-    let active = first, hit, interruptions;
-    const combatState = () => setup.evaluate(id => window.fixture.combatState(id), adoption.id);
+    let active = first, hit, interruptions, cohortResult;
+    const combatState = (id = adoption.id) => setup.evaluate(id => window.fixture.combatState(id), id);
     const waitCombat = page => page.waitForFunction(() => document.querySelector('#scene').dataset.civCombat === 'ready');
     const displayedHealth = page => page.evaluate(id => window.__mythwroughtTest.mobCommittedHealth(id), adoption.id);
     async function reopen(page) {
@@ -670,7 +684,7 @@ try {
       await page.locator('#dig').tap();
       const status = await page.waitForFunction(previous => {
         const text = document.querySelector('#status').textContent;
-        return text !== previous && /Hit Goblin|Defeated Goblin|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
+        return text !== previous && /Hit (Goblin|Zombie)|Defeated (Goblin|Zombie)|Creature attack is unavailable|Creature roster needs to reopen/.test(text) && text;
       }, previous);
       assert.equal(await status.jsonValue(), expected);
     }
@@ -725,7 +739,7 @@ try {
           clearStatuses: ['cancelled', 'committed', 'committed'] });
         interruptions = { pending, cancelled, committed, reconciled };
       } else if (terminalCombat) {
-        const inventoryLabel = '2 × Dry Twig';
+        let inventoryLabels = ['2 × Dry Twig'];
         assert.equal(await active.locator('#civInventory p').textContent(), 'No items yet.');
         for (const health of [23, 15, 7]) {
           await swing(active, 'Hit Goblin · ' + health + ' health');
@@ -756,18 +770,57 @@ try {
           await page.locator('#menu').tap();
           await page.locator('#advancedMenu > summary').tap();
           const panel = page.getByRole('region', { name: 'Inventory' });
-          assert.equal(await panel.getByRole('listitem').count(), 1);
-          const item = panel.getByText(inventoryLabel, { exact: true });
-          assert.ok(await item.isVisible());
+          assert.equal(await panel.getByRole('listitem').count(), inventoryLabels.length);
+          for (const label of inventoryLabels) assert.ok(await panel.getByText(label, { exact: true }).isVisible());
           assert.equal(await panel.locator('p').isVisible(), false);
         }
         await expectInventory(active);
+        if (starterCohort) {
+          const second = { id: 'mob-50-2', species: 'zombie', origin: [105.5, -60, 93.5], homeChunk: '6,5,-4',
+            observer: [104.5, -59, 88.5], worldRevision: 0 };
+          assert.deepEqual(adoption.starterBirths, [adoption.starterBirth, second]);
+          await active.locator('#closeHelp').tap();
+          await active.evaluate(({ origin }) => {
+            const game = window.__mythwroughtTest;
+            game.teleportCave(104, -60, 92);
+            game.aimAtStagedPoint(origin[0], origin[1] + .8, origin[2]);
+          }, second);
+          await active.waitForFunction(id => window.__mythwroughtTest.mobRoster().some(entry => entry.id === id), second.id);
+          assert.equal((await combatState(second.id)).health, 32);
+          for (const health of [24, 16, 8]) await swing(active, 'Hit Zombie · ' + health + ' health');
+          const originalTable = lootTables.find(candidate => candidate.sourceRef === second.species);
+          const award = resolvePreview(originalTable, { authority: 'isolated-preview', sourceRef: second.species,
+            claimId: 'loot:' + second.id, seed: 'seed-' + (seed >>> 0).toString(36) }, known, mobIds);
+          assert.ok(award.ok && award.awards.length > 0);
+          await swing(active, 'Defeated Zombie · ' + award.awards.map(({ itemId, quantity }) =>
+            quantity + ' × ' + itemId.split(':').at(-1).replaceAll('-', ' ')).join(', '));
+          const final = await combatState(second.id);
+          assert.equal(final.revision, 26);
+          assert.equal(final.health, null);
+          assert.equal(final.attackPending, null);
+          assert.equal(final.inventory.revision, 2);
+          assert.equal(final.priorDigest, aggregate.priorDigest);
+          const stock = { ...hit.inventory.stock };
+          for (const { itemId, quantity } of award.awards) stock[itemId] = (stock[itemId] ?? 0) + quantity;
+          assert.deepEqual(final.inventory.stock, stock);
+          assert.deepEqual(JSON.parse(final.lootReceipt.outcome).awards, award.awards);
+          assert.equal(final.lootReceipt.revision, 25);
+          assert.equal(final.receipts.filter(source => source === 'mob:starter-lethal-hit').length, 2);
+          const afterFirst = await combatState();
+          assert.deepEqual(afterFirst.lootReceipt, hit.lootReceipt);
+          inventoryLabels = Object.entries(stock).map(([id, quantity]) =>
+            quantity + ' × ' + materialCatalog.find(item => item.id === id).name);
+          await expectInventory(active);
+          cohortResult = { births: adoption.starterBirths, second: final, visibleInventory: inventoryLabels, earlierLootPreserved: true };
+          hit = afterFirst;
+        }
         await active.close();
         active = await openApp();
         await expectHost(active, 'active');
         await waitCombat(active);
         assert.equal(await active.evaluate(id => window.__mythwroughtTest.mobPersistedRoster().some(actor => actor.id === id), adoption.id), false);
         assert.deepEqual(await combatState(), hit);
+        if (cohortResult) assert.deepEqual(await combatState(cohortResult.births[1].id), cohortResult.second);
         await expectInventory(active);
       } else {
         await swing(active, 'Hit Goblin · 23 health');
@@ -793,6 +846,7 @@ try {
       ...(attack ? { nativeMineCommitted: true, coldHealth: terminalCombat ? null : 23, combat: hit } : {}),
       ...(terminalCombat ? { coldDefeatAndLootPreserved: true, visibleInventory: '2 × Dry Twig',
         inventoryUpdatedOnAwardAndReopen: true } : {}),
+      ...(cohortResult ? { cohort: cohortResult } : {}),
       ...(recovery ? { interruptions, subsequentNativeMine: true } : {}),
       physicalPlacementUnchanged: true }, null, 2));
   } else {

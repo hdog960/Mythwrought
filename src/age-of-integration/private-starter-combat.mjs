@@ -8,7 +8,7 @@ const unavailable = () => null;
 const unmounted = Object.freeze({ authorize: deny, route: unavailable, headroom: deny, owner: Object.freeze({}) });
 const starterWrites = new Set(['mob:attack-reserve', 'mob:starter-nonlethal-hit', 'mob:starter-lethal-hit', 'mob:attack-clear']);
 
-export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirth, canAttack, attackPending }) {
+export async function openPrivateStarterCombat({ scope, locks, indexedDB, world, verifyLease, starterBirths, canAttack, attackPending }) {
   let input = null;
   const capture = createCanonicalDurableStarterCombat({ actorId, readInput: () => input,
     verifyInput: witness => canAttack() === true && witness.worldRevision === world.revision(),
@@ -22,8 +22,8 @@ export async function openPrivateStarterCombat({ scope, locks, indexedDB, world,
       divinity: unmounted,
     },
     combat: { world, readLegacy: unavailable, verifyLegacy: deny, readInventory: readPrivateInventory, replaceInventory: replacePrivateInventory,
-      verifyNatural: mob => mob.id === starterBirth.id && mob.species.id === starterBirth.species &&
-        mob.homeChunk === starterBirth.homeChunk && mob.origin.every((coordinate, i) => coordinate === starterBirth.origin[i]) },
+      verifyNatural: mob => starterBirths.some(birth => mob.id === birth.id && mob.species.id === birth.species &&
+        mob.homeChunk === birth.homeChunk && mob.origin.every((coordinate, i) => coordinate === birth.origin[i])) },
   });
   const owner = await openExclusiveGameplayWorld({ locks, indexedDB, ports: capture.ports });
   async function close() {

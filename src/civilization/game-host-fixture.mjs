@@ -102,10 +102,10 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
           connectRedwash = (getWorld, readPlayer) => openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: saves.isCurrent });
         }
       }
-      const connectStarter = canonical.starterBirth ? async (world, canAttack) => {
+      const connectStarter = canonical.starterBirths?.length ? async (world, canAttack) => {
         const { openPrivateStarterCombat } = await import('../age-of-integration/private-starter-combat.mjs');
         return openPrivateStarterCombat({ scope, locks, indexedDB: databaseFactory, world, verifyLease: saves.isCurrent,
-          starterBirth: canonical.starterBirth, canAttack, attackPending: canonical.attackPending });
+          starterBirths: canonical.starterBirths, canAttack, attackPending: canonical.attackPending });
       } : null;
       return run(result, saves, { readRoster, roster: canonical.roster, inventory: canonical.inventory, connectStarter, connectRedwash });
     });
