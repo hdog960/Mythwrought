@@ -7,6 +7,8 @@ import { architecture21 } from '../aetherwilds/architecture-twentyone.mjs';
 import { elevatedOverlay21, elevatedRefuge21 } from '../aetherwilds/elevated-refuge-twentyone.mjs';
 import { elevatedFamily22, familyOverlay22 } from '../aetherwilds/elevated-family-twentytwo.mjs';
 
+import { aerialOverlay22, planAerial22 } from '../aetherwilds/aerial-family-twentytwo.mjs';
+
 const air = 'aw:air';
 export const ELDERWOOD_WORKPLACES = Object.freeze([
   ['aw:root-archivist', () => architecture19(1, 1), [-2269, 33, -1791]],
@@ -37,6 +39,20 @@ const familySites = [
   [3, 'triage', architecture18, 1, -798, -630],
   [4, 'cooking', architecture20, 2, -1913, -2561],
   [5, 'dye', architecture21, 1, -2346, -2411],
+];
+const skySites = [
+  [-10, -9, 4],
+  [-4, -22, 5],
+  [-15, -9, 4],
+  [-5, -5, 5],
+  [-11, -9, 4],
+  [-10, -8, 5],
+  [-3, -4, 4],
+  [-8, -20, 5],
+  [-17, -15, 4],
+  [-17, -11, 5],
+  [-4, -16, 4],
+  [-2, -12, 5],
 ];
 const column = (x, z) => x + ',' + z;
 const key = (x, y, z) => x + ',' + y + ',' + z;
@@ -123,7 +139,7 @@ export function createAetherwildsWorkplaces(world) {
     ...catchmentSites.map(([biome, center, rotation]) => mountWorkplace(world, architecture18(biome, 2), center, rotation)),
   ].filter(Boolean);
   function admit(plan, room, overlay) {
-    if (plan.building !== room.id || overlay.cells.some(({ x, y, z }) =>
+    if ((plan.building ?? plan.blueprint?.id) !== room.id || overlay.cells.some(({ x, y, z }) =>
       placed.some(layer => layer.cell(x, y, z) !== undefined))) return;
     const floors = new Set(room.cells.filter(cell => cell.y === 0).map(({ x, z }) => column(plan.x + x, plan.z + z)));
     placed.push(workplaceLayer(overlay.cells, floors, plan.y, room.name));
@@ -135,6 +151,11 @@ export function createAetherwildsWorkplaces(world) {
   for (const [biome, family, make, variant, x, z] of familySites) {
     const plan = elevatedFamily22(world, x, z, { experimental: true, family });
     if (plan) admit(plan, make(biome, variant), familyOverlay22(world, plan, { experimental: true }));
+  }
+
+  for (const [i, j, family] of skySites) {
+    const plan = planAerial22(world, i, j, { experimental: true, family });
+    if (plan) admit(plan, plan.blueprint, aerialOverlay22(world, plan, { experimental: true }));
   }
 
   const minY = Math.min(...placed.map(site => site.minY)), maxY = Math.max(...placed.map(site => site.maxY));
