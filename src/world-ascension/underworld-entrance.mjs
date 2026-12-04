@@ -1,3 +1,4 @@
+import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
 import { WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { surveyUnderworldEntrance } from '../living-underworld/ordinary-surface-entrance.mjs';
@@ -6,6 +7,8 @@ import { stepPlayer } from '../physics.mjs';
 import { baseBlock, collides, worldKey } from '../voxel.mjs';
 
 const entries = new Map();
+const nearbyEntries = new Map();
+const nearbyRegions = [[-1, 0], [0, -1]];
 const controller = { collides, stepPlayer };
 
 // Compile one initial region once per seed. The cold generation result
@@ -35,6 +38,43 @@ export function initialAscensionEntrance(world, rawAt) {
   ) : null;
   entries.set(seed, entrance);
   if (entries.size > 4) entries.delete(entries.keys().next().value);
+  return entrance;
+}
+
+// Search at most two adjacent regions in the fully composed, unedited world.
+export function nearbyAscensionEntrance(world, rawAt) {
+  const { seed } = world;
+  if (nearbyEntries.has(seed)) return nearbyEntries.get(seed);
+  const biomeAt = (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains';
+  const source = {
+    naturalAt: (x, y, z) => world.naturalAndLandmarkBlock(x, y, z),
+    authoredAt: (x, y, z) => world.environmentCaves.get(x, y, z),
+    protectedAt: (x, y, z) => rawAt(x, y, z) !== baseBlock(x, y, z, seed) ||
+      world.naturalUnderworldCutAt(x, y, z) || world.shatteredPeaksDiscoveryReserves(x, y, z)
+  };
+  const getPack2State = (x, y, z) => world.environmentWaterState(x, y, z);
+  const options = { source, sourceId: world.generationProfile.generator, biomeAt, requiredBiome: 'plains',
+    controller, getPack2State, limit: 8 };
+  let entrance = null;
+  for (const [rx, rz] of nearbyRegions) {
+    let cursor = null, result;
+    do {
+      result = surveyUnderworldEntrance(seed, rx, rz, { ...options, cursor });
+      cursor = result.cursor;
+    } while (cursor);
+    if (!result.plan) continue;
+    const plan = result.plan;
+    const cuts = admitEntranceChamber(seed, plan, source, getPack2State);
+    if (!cuts) continue;
+    if ([...cuts].some(key => {
+      const [x, y, z] = key.split(',').map(Number);
+      return y >= LEGACY_WORLD_MIN_Y && biomeAt(x, z) !== 'plains';
+    })) continue;
+    entrance = indexedEntrance(cuts, plan.openings);
+    break;
+  }
+  nearbyEntries.set(seed, entrance);
+  if (nearbyEntries.size > 4) nearbyEntries.delete(nearbyEntries.keys().next().value);
   return entrance;
 }
 

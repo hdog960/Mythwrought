@@ -29,10 +29,10 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
   WORLD_ASCENSION_ECHOING_HALL_GENERATOR,WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,
   WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,
-  WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
+  WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
-import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
+import {initialAscensionEntrance,nearbyAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
 import {createAscensionPeaksDiscoveries} from '../world-ascension/peaks-cathedral-source.mjs';
 import {createAscensionPeaks,createPeaksBaselineReader} from '../world-ascension/shattered-peaks-source.mjs';
@@ -118,6 +118,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
   WORLD_ASCENSION_WORLDSCAR_GENERATOR,
   WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,
@@ -169,6 +170,7 @@ export function validateFourRegionProfile(input,seed){
 export class FourRegionWorld extends VoxelWorld{
   #upperSource;
   #ascensionEntrance;
+  #ascensionNearbyEntrance;
   #mirrorfrostPond;
   #ascensionPeaks;
   #peaksRaw;
@@ -227,7 +229,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const finalPeaks=identity.generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
+      const nearbyUnderworld=identity.generator===WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR;
+      const finalPeaks=nearbyUnderworld||identity.generator===WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
       const worldscar=finalPeaks||identity.generator===WORLD_ASCENSION_WORLDSCAR_GENERATOR;
       const sleepingColossus=worldscar||identity.generator===WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR;
       const peaksVaultRidge=sleepingColossus||identity.generator===WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR;
@@ -315,8 +318,10 @@ export class FourRegionWorld extends VoxelWorld{
           {id:15,sourceVersion:WORLD_ASCENSION_WILDS_STARFALL_GENERATOR});
       }
       this.naturalDepthOpening=(x,z)=>this.#ascensionEntrance?.opensAt(x,z)||
+        this.#ascensionNearbyEntrance?.opensAt(x,z)||
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y,z)===BLOCK.AIR&&
         this.environmentCaves.get(x,LEGACY_WORLD_MIN_Y-1,z)===BLOCK.AIR;
+      if(nearbyUnderworld)this.#ascensionNearbyEntrance=nearbyAscensionEntrance(this,this._snowSource.raw);
     }
   }
   _columnPlan(x,z){
@@ -571,7 +576,7 @@ export class FourRegionWorld extends VoxelWorld{
     return peak!==BLOCK.AIR?peak:this.#originalTerrain(x,y,z);
   }
   #originalTerrain(x,y,z){
-    if(this.#ascensionEntrance?.cutsAt(x,y,z))return BLOCK.AIR;
+    if(this.naturalUnderworldCutAt(x,y,z))return BLOCK.AIR;
     const cave=this.environmentCaves?.get(x,y,z);
     if(cave!==undefined)return cave;
     const base=this.#peaksRaw?.(x,y,z)??super.naturalAndLandmarkBlock(x,y,z);
@@ -700,7 +705,9 @@ export class FourRegionWorld extends VoxelWorld{
     if(y<=WORLD_MAX_Y||!this.#upperSource||this.edits.has(worldKey(x,y,z)))return [];
     return this.#upperSource.supportedCells(x,y,z).filter(cell=>!this.edits.has(worldKey(...cell)));
   }
-  naturalUnderworldCutAt(x,y,z){return this.#ascensionEntrance?.cutsAt(x,y,z)??false;}
+  naturalUnderworldCutAt(x,y,z){
+    return this.#ascensionEntrance?.cutsAt(x,y,z)||this.#ascensionNearbyEntrance?.cutsAt(x,y,z)||false;
+  }
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
