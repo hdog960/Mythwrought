@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "5268cc40b5a7ba1428925134dd0fa6e7f53aa6ce",
+  "head": "8af061208edf17164871173b859f5726c7730f8c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 / all six original native Aetherwilds starter creatures",
+  "phase": "Alpha 1.0 / durable native creature defense through the stock Mine control",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Mounted the exact original Mire Wraithling and Dune Hornback bodies, palettes and warning intents. Both player encounters take place on real grounded terrain and use the shared MobCombat port and canonical health. Real damage changed health from 100 to 93 and then to 85. The stock Save and cold offline reopen kept the exact six actor IDs, health and old terrain save bytes.",
-  "blocker": "A physical iPhone Home Screen qualification and the creator's production release approval are open.",
-  "remaining": "Connect the remaining original Aetherwilds live gameplay and source-backed dungeon progression, then continue the inherited Alpha integration and release gates.",
-  "next": "Trace the original Aetherwilds host-facing interaction contract and connect the existing player creature action to native encounters through the guarded owner. Preserve the six-actor save and current terrain.",
+  "done": "The existing Mine action can strike a grounded, resident and visible Aetherwilds hostile through the same owner that saves the player's position and six-actor roster. A rejected transaction preserved the previously committed roster and full creature health. Five real passes took the Dune Hornback from 37 to 0, the downed original ID remained in the roster and survived a cold offline reopen.",
+  "blocker": "Physical iPhone Home Screen qualification and creator production release approval are open.",
+  "remaining": "Mount the remaining original Aetherwilds dungeon rooms and owner progression, then continue inherited Alpha feature, integration and release gates.",
+  "next": "Survey and mount the original Verdant Whisper Bridge chamber from the completed Cloud Gallery using the source dungeonGraph13 crossing-admission edge and protected natural corridor. Retain the existing three primary gates and save compatibility.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "16 targeted app-update and atomic cache tests passed.",
-    "Installed Chromium v43 verified all 608 cached public assets, two original hostile behaviors and real damage, the prior four actor IDs, and cold offline restoration of all six with unchanged original world save bytes."
+    "24 focused combat, roster, update and atomic cache checks passed.",
+    "Installed Chromium v43 verified 608 public cache assets, the rejected native strike case and five real stock Mine strikes, then reopened the original six-actor roster offline with the same downed actor and old terrain bytes."
   ],
   "files": [
+    "src/mobs/behavior.mjs",
+    "src/mobs/live-game.mjs",
+    "src/main.mjs",
     "src/world-ascension/aetherwilds-native-wildlife.mjs",
-    "src/world-ascension/aetherwilds-crossing-view.mjs",
-    "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-starter-roster-browser.json"
+    "src/world-ascension/aetherwilds-position.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-creature-strike-browser.json"
   ],
   "recovery": [
-    "Personal session alpha-20261204-personal-worldscar-03 on draft PR #564. Developer candidate v43 seed 19. Regular New World stays on v41.",
-    "Canonical browser aggregate revision 84 is a complete six-actor snapshot at the safe Golden Savannah retreat. Stage v122 manifest SHA-256 b1952921942517e13ff672e187d3001379d75c4a46e05fb9237d8dad82081c83.",
-    "Spore Skitter uses the original Giant Spider combat profile, Mire Wraithling uses Thornwraith timing capped by the dimension 3-block intent, and Dune Hornback uses Ashfang combat. All three Aetherwilds silhouettes, habitat sources and intent names are inherited exactly."
+    "Personal session alpha-20261204-personal-worldscar-03 on draft PR #564. Developer v43 seed 19. Ordinary New World still v41.",
+    "Exact source dungeon-thirteen.mjs at Aetherwilds pin 8540637a96455919916bc54a32531982a2790ffb defines the original 1464-cell Whisper Bridge chamber. A read-only survey found the rotated room footprint clear at center [-1680,-51,-2249]; the east exit corridor from Cloud Gallery still needs its own protected-site and physics checks.",
+    "Stage v123 manifest SHA-256 701f711fa4368febbb379da6a92216d5180b0c44c1603f4660a09a397e5dfaae. The Foundry v1.0.0 strict static check found zero findings in 45 original Aetherwilds source modules at checkpoint 221."
   ]
 }
