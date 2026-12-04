@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d7bdd76f175d04846b418aa62ab517f05deaeb2b",
+  "head": "b0e33bdc263fe26cdbf1691de06e7a0fd9220b07",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV native house and oasis route qualified on second desert site",
+  "phase": "CIV second desert village connects two exact houses to its natural oasis",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "Authenticated the six-building seed-180 save and checked the native oasis candidates within 168 blocks of Redwash. The original water planner refused the local candidate and the exact snapshot stayed intact. A separate real seed-42 site qualifies the exact provisional Hearth 015 after a flatter entrance selection. All native save owners reopened the house. The player controller entered it and walked the 90-position path to the original oasis bank in both directions while all 49 water source cells remained exact.",
-  "blocker": "The six-building Redwash village needs a different source or regional supply route. Original prepared-water and trade authorities remain open. The new site and original Builder source are provisional.",
-  "remaining": "CIV catalog production admission, additional settlement diversity, regional resource access and trade; broader UNI progression and World Ascension regional content, Floating Fix, physical iPhone and creator acceptance/publication.",
-  "next": "Continue the newly qualified seed-42 village by verifying a second exact Hearth layout with shared native access and roads. Preserve the natural oasis source, and continue independent UNI and World Ascension gates.",
+  "done": "The seed-42 v2 candidate mounts the exact original Hearth 015 and 016 contracts, uses 58 original limestone paving cells across a 60-position shared route and connects that route to the native 90-position oasis walk. Original save owners reopen both houses and paving, all 712 authored interior walk cells, both actual entrances and all 49 source water cells. Stale and reserved paving refused. The older seed-180 six-building snapshot stayed exact.",
+  "blocker": "Builder contracts remain provisional; a playable device and production release require creator gates. Source water and native habitat access are now witnessed on a second site. Prepared water and Redwash stock/currency/acquisition remain open.",
+  "remaining": "CIV production catalog and settlement gates, larger civil networks, citizen and economy authority; remaining UNI progress, regional World Ascension content, Floating Fix, physical iPhone and creator acceptance/publication.",
+  "next": "Mount the next original Forgotten Sands medium celestial structures in an immutable World Ascension successor. Compare exact archived layouts and native walks under the existing bounded terrain cache, then use a focused installed/offline journey. Continue independent CIV and UNI gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native audit-village-oasis with exact Builder commit and canonical six-building fixture. Verified both original site decisions and house native save replay. New route has 90 positions and takes 1,433/1,359 native ticks. Archived doors and 318 source walk cells were checked.",
-    "All 49 original source cells preserved through the house save and reopening. Original six-building saved owners remain byte-exact. git diff --check."
+    "Native --cohort audit reused seed-42 v2 and exact original Builder source, verified 58 paving cells, road walk ticks 934/999, both stocked source house layouts and 712 walk cells, retained 90-position oasis route and exact 49 source water cells.",
+    "The original seed-180 fixture snapshot and the new staged base/Pack 2/Manual 14/Pack 5 atoms replayed exactly; git diff --check."
   ],
   "files": [
     "tools/civilization/audit-village-oasis.mjs",
-    "tools/civilization/village-oasis-survey.mjs",
     "tools/civilization/village-plot-replay.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-village-oasis-native.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-village-oasis-cohort-native.json"
   ],
   "recovery": [
-    "Original Builder source adcdef7351e4c18a0129c50624cad4f7889e828b and Hearth 015 exact source 691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78.",
-    "Canonical six-building V4 fixture SHA-256 c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673. Regenerate with the exact published stage commands in CONTINUATION.md. The Linux scratch file is /workspace/scratch/mythwrought-first-six-canonical-fixture.json.",
-    "Seed-42 v2 site civ:surface-v1:42:2:-1, house at [2026,14,-468], oasis center [2002,7,-527] and dry access [2004,9,-523]. Complete route and water digest in the committed native evidence."
+    "Run node tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT EXTENSION_FIXTURE --cohort. Protected Builder at adcdef7351e4c18a0129c50624cad4f7889e828b; fixture raw SHA c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673.",
+    "The native proof lists both exact plan origins and both route arrays. Signed house save digest e0b57ec89f170339b5252ea8025691007c1e437c304e271e44912f93d259654f.",
+    "Protected original Forgotten Sands checkout /workspace/scratch/mythwrought-forgotten-sands at 51f2c39cad4e5e61661d774dd33fc1fc5cd6bc54. Lost Temple v11 and prior browser evidence remain in CONTINUATION.md."
   ]
 }
