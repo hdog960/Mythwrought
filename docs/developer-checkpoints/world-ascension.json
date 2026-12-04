@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a740bcebe1627f648ec78694de09a9944e0f2d74",
+  "head": "17728ca74018f7c698d61f3ad53ff0023e236a99",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension qualifies both Worldscar sites in v36",
+  "phase": "World Ascension mounts the final three Shattered Peaks discoveries in v37",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The pinned v10 Worldscar survey places both receiving-compatible sites without disturbing protected Veilreach. Seeds -743 and 10301 retain 85 footings, 26 rim cells and the native 25-station routes in both directions. Installed Chromium walked into the rift, mined gneiss and offline reopened the exact v36 edit and v35 historical save. The creator redirected the unclaimed Business release to Personal and the continuity tool records that procedure.",
-  "blocker": "Alpha 1.0 and the Home Screen shortcut still require physical iPhone qualification and separate creator production release approval.",
-  "remaining": "Mount Starwatch Observatory, Lost Valley and Marble Labyrinth, verify regular fresh and New World creation with the current candidate, then advance the remaining Alpha regional, UNI, Civilization and release gates.",
-  "next": "Mount the final three discoveries in one bounded Shattered Peaks profile and verify ordinary first launch and New World creation. The installed fixture bypasses an unresolved old generator identifier in src/main.mjs used by both real creation paths. Preserve v36 and earlier profiles.",
+  "done": "The three pinned source sites reproduce 385 Starwatch Observatory, 138 Lost Valley and 395 Marble Labyrinth cells. All entry routes and both 25-station labyrinth loops walk both ways. The native preservation audit checks the open observatory sky, 114 original roof cells, Worldscar and historic v36 saves. Fresh installation and the original New World button now use the current receiving profile.",
+  "blocker": "The native v37 milestone is complete. The full installed Chromium run is still active in this workspace. Alpha completion and the Home Screen shortcut also require physical iPhone qualification and separate production release approval.",
+  "remaining": "Advance Civilization and UNI integration against the current receiving terrain and finish the outstanding Underworld, regional, combined Alpha, physical iPhone and release gates.",
+  "next": "Enable CIV bearing surveys to recognize authentic current Shattered Peaks terraces above Y19 while refusing protected discovery cells. Verify the result on untouched natural terraces and the Worldscar floor, route and rim on the signed v37 seed. Keep the historical plot evidence on the historical profile.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --worldscar reproduced both source sites, native walks, save round trips and affected meshes within budget.",
-    "Installed Chromium --worldscar verified all 512 public asset digests, normal walking and Mine, the Y24 opening and exact v36 and historical v35 offline saves.",
-    "16 targeted update/cache tests and the continuity recovery rehearsal passed. Stage v71 manifest checked."
+    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --peaks-atlas reproduced all three protected source sites and relevant native movement, historical save and mesh checks.",
+    "16 targeted update/cache tests passed and stage v72 manifest checked."
   ],
   "files": [
-    "src/world-ascension/worldscar.mjs",
+    "src/main.mjs",
     "src/world-ascension/peaks-cathedral-source.mjs",
-    "tools/devkit/continuity.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/worldscar-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/worldscar-browser.json"
+    "src/world-ascension/starwatch-observatory.mjs",
+    "src/world-ascension/lost-valley.mjs",
+    "src/world-ascension/marble-labyrinth.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/peaks-atlas-native.json"
   ],
   "recovery": [
-    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-worldscar-rc1, stage v71 manifest SHA-256 13839b8dc269dd529f62c3ac8878659119d4129e27d15c2e31603ba85f1e02b1.",
-    "The original Worldscar tile [8,-10] on seed -743 remains excluded. Compatible v10 sites are tiles [-6,-1] and [-12,-22] on seeds -743 and 10301.",
-    "Read-only reconnaissance found matching source cells and routes at Starwatch v11 seed 10301 tile [-13,-10], Lost Valley v12 seed -743 tile [2,-11], and Marble Labyrinth v13 seed 10301 tile [-5,-1]. The latter has two 25-station loops to reserve and verify in both directions."
+    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-peaks-atlas-rc1, stage v72 manifest SHA-256 a97c9ceb01502deb099eb080f94ccd8c9a38ac7cc5486fb590dee5c49872ebf0.",
+    "CIV scouting on v37 seed -743 found natural supported surface Y47 at [-657,-97] and Y57 at [-650,-92]. The previous survey scans from the original Y19 legacy ceiling and returned null at both. The Worldscar maintained accessible route feet Y24 at [-670,-99] and the natural Y35 rim at [-667,-98]. These discovery supports and route should be excluded from CIV claims.",
+    "In-flight browser command: CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-peaks-offline-browser.mjs against implementation 17728ca. Await its result or rerun that exact input if interrupted."
   ]
 }
