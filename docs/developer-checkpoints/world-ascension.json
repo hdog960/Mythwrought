@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "04e488d52a821df1b0d58ee4d9b0e6ad00589b2e",
+  "head": "1a3ae9e928391d12360d03b1a4ea239bc21aa2be",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV bounded source adapter proves the original 15 General Stores versions",
+  "phase": "CIV bounded source batch-verified 492 original designs across 83 groups",
   "session": "alpha-20261204-business-alpha-03",
   "operator": "business",
-  "done": "A version-pinned build tool extracts each exact original eager layout into one content-addressed file. The original catalog opens all 3,030 identities with no geometry reads, loads the 15 General Stores independently through its existing source port and retains the original two-load cap and duplicate request coalescing. Wrong producer identity, stale version, altered bytes and oversized reads fail closed. The largest General Stores file is 172,000 bytes.",
-  "blocker": "Original production admissions require structural, functional, visual, placement and approval receipts. The adapter supplies exact geometry access for the proved cohort.",
-  "remaining": "Round out the 619 eager versions across 107 groups, then qualify full original evidence and approval for CIV production admission. CIV world generation, living settlements and economy; UNI and broader World Ascension; Floating Fix, physical iPhone and creator release gates remain open.",
-  "next": "Apply the same bounded builder to the remaining effective eager producers in reproducible batches. Verify fixed archive source blobs and article versions without changing the frozen catalog. Preserve exact records for any source that needs a separate historical checkout or adapter.",
+  "done": "Added a reproducible two-process batch reader for Builder's 107 effective eager producers. It calls the original catalog and the version-pinned bounded adapter for each family. A durable snapshot records 492 independently verified versions across 83 completed groups, retaining exact source file, producer blob and manifest digest. The largest recorded per-version payload is 6,897,044 bytes.",
+  "blocker": "Bulk verification still exercises original large exported producers. Catalog publication keeps its original receipt gates. An independent Wilds canopy implementation is being qualified in an isolated checkout under the same Business ownership.",
+  "remaining": "The remainder of the 619-version bulk scan is still running. Final verified counts and explicit original source failures are pending. CIV admission, settlement and economy; other Alpha scope, Floating Fix, physical iPhone and creator acceptance/publication remain open.",
+  "next": "Finish the in-flight original eager producer scan and publish the final outcome, separating any historical source refusals. Finish reusable native and installed Chromium qualification of the ten original Wilds canopies in the isolated development checkout and bring those verified changes onto the authoritative branch.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The General Stores archive compiled, reopened 15/15 exact source bytes through the actual original catalog API, and retained all 3,030 identity metadata rows. Checked one read per item, simultaneous cap, duplicate coalescing, and denial for unapproved load/placement, tampering and oversized files.",
-    "Manifest SHA-256 4f0acb79052e7a77ab1a60cc9a4b162ea2702ef299099d919017a7f4786cc175, total source geometry bytes 1,476,541. git diff --check."
+    "Early batch snapshot 83 completed groups, 492 original archive geometries, actual original catalog loading and exact bytes. Each completed group wrote its manifest only after source, version, size, hashes and the bounded loader checks passed.",
+    "git diff --check. The scheduled full batch currently remains active; no inferred pass for its unfinished groups."
   ],
   "files": [
-    "src/civilization/bounded-building-source.mjs",
+    "tools/civilization/audit-bounded-builder-catalog.mjs",
+    "tools/civilization/pinned-builder-sources.mjs",
     "tools/civilization/build-bounded-builder-source.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-general-stores-bounded.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-bounded-builder-progress.json"
   ],
   "recovery": [
-    "Run node tools/civilization/build-bounded-builder-source.mjs BUILDER_CHECKOUT src/building-pool/roadmap-2a/m1-general-stores.mjs M1_GENERAL_STORES FRESH_OUTPUT_DIRECTORY. Rebuilds exact content-addressed files and does not edit the checkout.",
-    "Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b. Original M1_GENERAL_STORES producer blob b4f54484ea0ec088d262c7bb46f23aaa30b793e1. The original admission contract is in archived src/building-pool/unified/catalog.mjs."
+    "Complete local scan uses node tools/civilization/audit-bounded-builder-catalog.mjs BUILDER_CHECKOUT FRESH_OUTPUT_DIRECTORY. Exact protected Builder commit adcdef7351e4c18a0129c50624cad4f7889e828b.",
+    "Rolling artifacts are in /workspace/scratch/mythwrought-builder-bounded-all; final in-flight stdout is /workspace/scratch/mythwrought-builder-bounded-all.json. Record the final exact catalog index when the process exits.",
+    "Wilds work in detached /workspace/scratch/mythwrought-wilds-canopy-stage based on published 365fa3880d69f41e9daca4539cf68f1906f6620f. Protected Wilds archive 276148350f66b86eae277d6d6faad86af83f4c25. Native evidence scratch /workspace/scratch/mythwrought-wilds-canopies-native.json, installed test --wilds-canopy running."
   ]
 }
