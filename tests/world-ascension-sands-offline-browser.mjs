@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arrival.mjs';
 import { traverseRetainedDescent } from '../src/living-underworld/retained-switchback-descent-route.mjs';
+import { physicalRegionAt } from '../src/world-height.mjs';
 import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SANDS_GENERATOR,
   WORLD_ASCENSION_WILDS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GENERATOR, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR, WORLD_ASCENSION_SANDSTONE_ARCH_GENERATOR,
@@ -76,13 +77,14 @@ const aetherwildsReliquary = process.argv.includes('--aetherwilds-reliquary');
 const aetherwildsWindTrial = process.argv.includes('--aetherwilds-wind-trial');
 const aetherwildsCloudGallery = process.argv.includes('--aetherwilds-cloud-gallery');
 const aetherwildsGaleSanctum = process.argv.includes('--aetherwilds-gale-sanctum');
+const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
 const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsGlider || aetherwildsPosition;
+  aetherwildsGaleSanctum || aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsPosition;
 const aetherwildsCrossing = aetherwildsField || aetherwildsFirstPair || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
@@ -303,6 +305,10 @@ if (windWitness) {
 if (aetherwildsGaleSanctum) {
   const gallery = JSON.parse(await readPortable('aetherwilds-cloud-gallery-browser.json'));
   crossingFixture.canonical = gallery.canonical;
+}
+if (aetherwildsGpuRecovery) {
+  const sanctum = JSON.parse(await readPortable('aetherwilds-gale-sanctum-browser.json'));
+  crossingFixture.canonical = sanctum.canonical;
 }
 if (crossingFixture) {
   const prepared = JSON.parse(imports[basinSeed]);
@@ -570,7 +576,59 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsGaleSanctum) {
+  if (aetherwildsGpuRecovery) {
+    startPhase('reopen the original sanctum and lose the real WebGL context with the menu open');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Restored your Aetherwilds position');
+    await page.locator('#menu').click();
+    const readGraphics = () => page.evaluate(() => {
+      const { graphics, frameDriver } = window.__mythwroughtTest.snapshot();
+      return { graphics, driver: frameDriver };
+    });
+    const before = await inspectAetherwilds(), active = await readGraphics();
+    const bodyKey = physicalRegionAt(before.pose.x, before.pose.feet, before.pose.z).key;
+    assert.ok(before.owners.keys.includes(bodyKey));
+    await page.evaluate(() => {
+      const gl = document.querySelector('#scene').getContext('webgl2');
+      const extension = gl.getExtension('WEBGL_lose_context');
+      if (!extension) throw Error('WebGL context-loss extension unavailable');
+      window.__mythwroughtContextTest = extension;
+      extension.loseContext();
+    });
+    await page.waitForFunction(() => window.__mythwroughtTest.snapshot().graphics.lost);
+    const lost = await readGraphics();
+    assert.equal(lost.graphics.lossCount, 1);
+    assert.equal(lost.driver.running, false);
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+
+    startPhase('rebuild the active native section before any movement can load it');
+    await page.evaluate(() => {
+      delete document.querySelector('#scene').dataset.aetherwildsOwners;
+      window.__mythwroughtContextTest.restoreContext();
+    });
+    await page.waitForFunction(key => {
+      const scene = document.querySelector('#scene'), stats = window.__mythwroughtTest.snapshot();
+      const owners = JSON.parse(scene.dataset.aetherwildsOwners ?? '{}');
+      return stats.graphics.restoredCount === 1 && !stats.graphics.lost && owners.keys?.includes(key) &&
+        Number(scene.dataset.aetherwildsRenderedVertices) > 0;
+    }, bodyKey, { timeout: 30000 });
+    const rebuilt = await inspectAetherwilds(), recovered = await readGraphics();
+    assert.deepEqual(rebuilt.pose, before.pose);
+    assert.equal(rebuilt.error, 0);
+    assert.ok(rebuilt.owners.keys.includes('sky:-123,-127,0') && rebuilt.owners.loaded >= 1 && recovered.graphics.shaderReady);
+    assert.equal(recovered.driver.wakeCount, active.driver.wakeCount + 1);
+    assert.ok(await page.locator('#closeHelp').isVisible());
+    await page.locator('#closeHelp').click();
+    const advanced = await walkAetherwilds(0, 'z', 1, rebuilt.pose.z + 2);
+    assert.ok(advanced.pose.onGround && advanced.vertices > 0 && advanced.error === 0);
+    assert.equal(await page.locator('#targetInfo').textContent(), 'Gale sanctum');
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      bodyKey, before, lost, rebuilt, recovered, advanced, originalSavePreserved: true }, null, 2));
+  } else if (aetherwildsGaleSanctum) {
     const original = JSON.parse(await readPortable('aetherwilds-gale-sanctum-native.json'));
     const feedback = message => page.waitForFunction(text => document.querySelector('#status').textContent === text, message);
     const cold = async () => {

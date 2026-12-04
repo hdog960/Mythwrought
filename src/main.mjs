@@ -1662,7 +1662,12 @@ function start(nonblockStage=null,developmentHost=null){
     };
     return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,savePosition,
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
-      restoreGraphics(){if(nativeDimension)nativeDimension=ensureDestination();},
+      restoreGraphics(){
+        if(!nativeDimension)return;
+        nativeDimension=ensureDestination();
+        if(!nativeDimension.preparePosition(player,performance.now()))
+          throw Error('The active Aetherwilds terrain could not be restored');
+      },
       protects(cell){
         return Boolean(installed&&cell&&aetherwildsRodFootprint(installed).some(point=>point.join(',')===cell.join(',')));
       },
