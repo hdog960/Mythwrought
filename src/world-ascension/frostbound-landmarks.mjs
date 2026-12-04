@@ -14,6 +14,7 @@ import { surveyWinterKingsTomb } from '../frostbound/winter-kings-tomb.mjs';
 import { surveyIceboundFortress } from '../frostbound/icebound-fortress.mjs';
 import { surveyCathedralOfEternalWinter } from '../frostbound/cathedral-of-eternal-winter.mjs';
 import { SUNKEN_TEMPLE_WATER, surveySunkenTemple } from '../frostbound/sunken-temple.mjs';
+import { FROSTFATHER_MAX_Y, surveyFrostfatherGrove } from '../frostbound/frostfather-grove.mjs';
 import { surveyHollowGlacier } from '../frostbound/hollow-glacier.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { BLOCK, chunkCoord, collides, worldKey } from '../voxel.mjs';
@@ -49,12 +50,13 @@ const fortress = { weight: whiteExpanseWeight, survey: surveyIceboundFortress, v
 const cathedral = { weight: whiteExpanseWeight, survey: surveyCathedralOfEternalWinter, variants: turns };
 const temple = { weight: mirrorfrostWeight, survey: surveySunkenTemple, variants: axes };
 const glacier = { weight: glacierlandsWeight, survey: surveyHollowGlacier, variants: turns };
+const grove = { survey: surveyFrostfatherGrove };
 const passLayers = ['baseline', 'expanded', 'crown', 'falls', 'gateway'];
 const relicLayers = [...passLayers, 'mammoth', 'stairway'];
 const labyrinthLayers = [...relicLayers, 'labyrinth', 'spire'];
 const tombLayers = [...labyrinthLayers, 'leviathan', 'tomb'];
 const cathedralLayers = [...tombLayers, 'fortress', 'cathedral'];
-const maxYByLayer = { spire: 28, cathedral: 31 };
+const maxYByLayer = { spire: 28, cathedral: 31, grove: FROSTFATHER_MAX_Y };
 
 function tileHash(seed, x, z) {
   let n = Math.imul(seed, 0x9e3779b1) ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b);
@@ -90,7 +92,7 @@ const formationView = (world, cells) => ({ get: (x, y, z) => cells.get(worldKey(
 
 export function createAscensionFrostboundLandmarks(world, readNatural, {
   readExpansion, readBrokenCrown, readPasses, readRelics, readLabyrinthAndSpire, readTombAndLeviathan,
-  readFortressAndCathedral, readTempleAndGlacier,
+  readFortressAndCathedral, readTempleAndGlacier, readGrove,
 } = {}) {
   const { seed } = world;
   const source = { seed, get: readNatural, edits: new Map(), _columnPlan: world._columnPlan.bind(world),
@@ -114,6 +116,7 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
   const templeSource = readTempleAndGlacier && { ...source, get: readTempleAndGlacier };
   const glacierSource = readTempleAndGlacier && { ...source, get: (x, y, z) =>
     readCell(x, y, z, 'temple') ?? readTempleAndGlacier(x, y, z) };
+  const groveSource = readGrove && { ...source, get: readGrove };
   // Each successor keeps its authored family index in the original atlas.
   const layers = {
     baseline: { terrain: source, select: roll => catalog[roll % catalog.length], prior: [] },
@@ -131,9 +134,35 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
     cathedral: { terrain: cathedralSource, select: roll => roll % 18 === 17 ? cathedral : null, prior: [...tombLayers, 'fortress'] },
     temple: { terrain: templeSource, select: roll => roll % 19 === 18 ? temple : null, prior: cathedralLayers },
     glacier: { terrain: glacierSource, select: roll => roll % 20 === 19 ? glacier : null, prior: [...cathedralLayers, 'temple'] },
+    grove: { terrain: groveSource, select: roll => roll % 7 === 6 ? grove : null, prior: [...cathedralLayers, 'temple', 'glacier'] },
   };
   const tiles = new Map();
   let activeTile;
+
+  function* formationCandidates(tx, tz, offset, terrain, candidate, options) {
+    const { weight, survey, variants } = candidate;
+    if (candidate === grove) {
+      for (let probe = 0; probe < 64; probe++) {
+        const slot = (offset + probe * 19) % 64;
+        const formation = survey(terrain, tx * 8 + slot % 8, tz * 8 + Math.floor(slot / 8), options);
+        if (formation && [...formation.cells, ...formation.route].every(([x, , z]) =>
+          Math.floor(x / tileSize) === tx && Math.floor(z / tileSize) === tz)) yield formation;
+      }
+      return;
+    }
+    for (let start = 0; start < maxProbes; start += variants.length) {
+      // All original variants at this slot share the same immutable weight.
+      const cell = (offset + start / variants.length * 191) % area;
+      const x = tx * tileSize + margin + cell % width;
+      const z = tz * tileSize + margin + Math.floor(cell / width);
+      if (weight(x, z, seed) < .72) continue;
+      for (let probe = start; probe < Math.min(start + variants.length, maxProbes); probe++) {
+        const variant = (probe + (offset >>> 8)) % variants.length;
+        const formation = survey(terrain, { x, z, ...variants[variant], ...options });
+        if (formation) yield formation;
+      }
+    }
+  }
 
   function surveyTile(tx, tz, layer) {
     const offset = tileHash(seed, tx, tz);
@@ -141,52 +170,40 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
     const { terrain, select, prior } = layers[layer];
     const candidate = select(offset >>> 20);
     if (!terrain || !candidate) return null;
-    const { weight, survey, variants } = candidate;
     const reservedAt = (x, y, z) => {
       const key = worldKey(x, y, z);
       return prior.some(previous => tileAt(x, z, previous)?.reserved.has(key));
     };
     const inspectWalk = (world, formation) => inspectFormationWalk(world, formation, formationCells(formation));
     const projectFormation = (world, formation) => formationView(world, formationCells(formation));
-    for (let start = 0; start < maxProbes; start += variants.length) {
-      const slot = start / variants.length;
-      // All original variants at this slot share the same immutable weight.
-      const cell = (offset + slot * 191) % area;
-      const x = tx * tileSize + margin + cell % width;
-      const z = tz * tileSize + margin + Math.floor(cell / width);
-      if (weight(x, z, seed) < .72) continue;
-      for (let probe = start; probe < Math.min(start + variants.length, maxProbes); probe++) {
-        const variant = (probe + (offset >>> 8)) % variants.length;
-        const formation = survey(terrain, { x, z, ...variants[variant], reservedAt, inspectWalk, projectFormation });
-        if (!formation) continue;
-        const cells = formationCells(formation);
-        if (!formation.walk && !inspectFormationWalk(terrain, formation, cells)) continue;
-        const upper = new Set();
-        let minX = Infinity, minY = Infinity, minZ = Infinity;
-        let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
-        const liquid = formation.liquid ?? [];
-        const waterEntries = liquid.length ? new Map() : null;
-        for (const [x, y, z] of liquid) {
-          const key = worldKey(x, y, z), chunk = worldKey(chunkCoord(x), 0, chunkCoord(z));
-          cells.set(key, SUNKEN_TEMPLE_WATER.id);
-          if (!waterEntries.has(chunk)) waterEntries.set(chunk, []);
-          waterEntries.get(chunk).push([key, SUNKEN_TEMPLE_WATER]);
-        }
-        for (const [x, y, z] of waterEntries ? [...formation.cells, ...liquid] : formation.cells) {
-          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-          minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-          minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
-          const owner = physicalRegionAt(x, y, z);
-          if (owner.kind === 'upper') upper.add(owner.key);
-        }
-        const reserved = readPasses ? new Set(cells.keys()) : null;
-        if (reserved) for (const [x, feet, z] of formation.route)
-          for (const dy of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + dy, z));
-        if (formation.bankSteps) for (const point of formation.bankSteps) reserved.add(worldKey(...point));
-        return { cells, upper, reserved, minX, minY, minZ, maxX, maxY, maxZ,
-          ...(waterEntries ? { waterEntries } : {}),
-          ...(formation.name === 'Frostfire Shrine' ? { frostfire: Object.freeze([...formation.anchor]) } : {}) };
+    for (const formation of formationCandidates(tx, tz, offset, terrain, candidate, { reservedAt, inspectWalk, projectFormation })) {
+      const cells = formationCells(formation);
+      if (!formation.walk && !inspectFormationWalk(terrain, formation, cells)) continue;
+      const upper = new Set();
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      const liquid = formation.liquid ?? [];
+      const waterEntries = liquid.length ? new Map() : null;
+      for (const [x, y, z] of liquid) {
+        const key = worldKey(x, y, z), chunk = worldKey(chunkCoord(x), 0, chunkCoord(z));
+        cells.set(key, SUNKEN_TEMPLE_WATER.id);
+        if (!waterEntries.has(chunk)) waterEntries.set(chunk, []);
+        waterEntries.get(chunk).push([key, SUNKEN_TEMPLE_WATER]);
       }
+      for (const [x, y, z] of waterEntries ? [...formation.cells, ...liquid] : formation.cells) {
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+        const owner = physicalRegionAt(x, y, z);
+        if (owner.kind === 'upper') upper.add(owner.key);
+      }
+      const reserved = readPasses ? new Set(cells.keys()) : null;
+      if (reserved) for (const [x, feet, z] of formation.route)
+        for (const dy of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + dy, z));
+      if (formation.bankSteps) for (const point of formation.bankSteps) reserved.add(worldKey(...point));
+      return { cells, upper, reserved, minX, minY, minZ, maxX, maxY, maxZ,
+        ...(waterEntries ? { waterEntries } : {}),
+        ...(formation.name === 'Frostfire Shrine' ? { frostfire: Object.freeze([...formation.anchor]) } : {}) };
     }
     return null;
   }
@@ -233,6 +250,13 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
     return nearest;
   }
 
+  function groveCrownOccupied(key) {
+    const match = /^sky:(-?\d+),(-?\d+),[0-3]$/.exec(key);
+    if (!match) return false;
+    const x = Number(match[1]) * 16, z = Number(match[2]) * 16;
+    return [x, z].every(Number.isSafeInteger) && tileAt(x, z, 'grove')?.upper.has(key) === true;
+  }
+
   return Object.freeze({
     get: (x, y, z) => readCell(x, y, z, 'baseline'),
     ...(expanded ? { getExpansion: (x, y, z) => readCell(x, y, z, 'expanded'), frostfireNear } : {}),
@@ -250,7 +274,9 @@ export function createAscensionFrostboundLandmarks(world, readNatural, {
       templeWaterState: (x, y, z) => readCell(x, y, z, 'temple') === SUNKEN_TEMPLE_WATER.id ? SUNKEN_TEMPLE_WATER : null,
       templeWaterEntries: (cx, cz) => tileAt(cx * 16, cz * 16, 'temple')?.waterEntries?.get(worldKey(cx, 0, cz)) ?? [],
     } : {}),
+    ...(groveSource ? { getGrove: (x, y, z) => readCell(x, y, z, 'grove'), groveCrownOccupied } : {}),
     occupied(key) {
+      if (groveSource && groveCrownOccupied(key)) return true;
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(key);
       if (!match) return false;
       const x = Number(match[1]) * 16, z = Number(match[2]) * 16;

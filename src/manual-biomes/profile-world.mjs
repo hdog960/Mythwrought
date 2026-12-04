@@ -23,7 +23,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FROSTBOUND_BROKEN_CROWN_GENERATOR,WORLD_ASCENSION_FROSTBOUND_PASSES_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_RELICS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR,
-  WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,
+  WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
@@ -110,6 +110,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
@@ -204,7 +205,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const frostboundTempleGlacier=identity.generator===WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR;
+      const frostboundGrove=identity.generator===WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR;
+      const frostboundTempleGlacier=frostboundGrove||identity.generator===WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR;
       const frostboundCathedral=frostboundTempleGlacier||identity.generator===WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR;
       const frostboundTomb=frostboundCathedral||identity.generator===WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR;
       const frostboundLabyrinth=frostboundTomb||identity.generator===WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR;
@@ -257,6 +259,7 @@ export class FourRegionWorld extends VoxelWorld{
           readTombAndLeviathan:frostboundTomb?(x,y,z)=>this.#withoutTombAndLeviathan(x,y,z):null,
           readFortressAndCathedral:frostboundCathedral?(x,y,z)=>this.#withoutFortressAndCathedral(x,y,z):null,
           readTempleAndGlacier:frostboundTempleGlacier?(x,y,z)=>this.#withoutTempleAndGlacier(x,y,z):null,
+          readGrove:frostboundGrove?(x,y,z)=>this.#withoutFrostfatherGrove(x,y,z):null,
         });
       }
       if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
@@ -446,6 +449,9 @@ export class FourRegionWorld extends VoxelWorld{
     return cells.get(worldKey(x,y,z))??BLOCK.AIR;
   }
   naturalAndLandmarkBlock(x,y,z){
+    return this.#frostboundLandmarks?.getGrove?.(x,y,z)??this.#withoutFrostfatherGrove(x,y,z);
+  }
+  #withoutFrostfatherGrove(x,y,z){
     return this.#frostboundLandmarks?.getTempleAndGlacier?.(x,y,z)??this.#withoutTempleAndGlacier(x,y,z);
   }
   #withoutTempleAndGlacier(x,y,z){
@@ -639,6 +645,7 @@ export class FourRegionWorld extends VoxelWorld{
   surfaceApproachUpperOccupied(key){return this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||
     this.#frostboundLandmarks?.occupied(key)||this.#wildsCanopies?.occupied(key)||this.#wildsUncommonLandmarks?.occupied(key)||
     this.#wildsObservatories?.occupied(key)||this.#wildsStarfallAltars?.occupied(key)||false;}
+  surfaceFrostfatherCrownOccupied(key){return this.#frostboundLandmarks?.groveCrownOccupied?.(key)??false;}
   get hasFrostfireShrines(){return this.#frostboundLandmarks?.frostfireNear!==undefined;}
   frostfireNear(x,z){return this.#frostboundLandmarks?.frostfireNear?.(x,z)??null;}
   get hasNaturalNonCubeShapes(){return usesMountainV8Terrain(this.profile.generator);}
