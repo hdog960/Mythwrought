@@ -1,6 +1,6 @@
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
-import { ROOT_MAZE_ENTRY, ROOT_MAZE_SITE } from './aetherwilds-root-maze.mjs';
+import { ROOT_GALLERY, ROOT_MAZE_ENTRY, ROOT_MAZE_SITE } from './aetherwilds-root-maze.mjs';
 import { validSequentialTrial } from './aetherwilds-wind-trial-owner.mjs';
 
 const source = 'aetherwilds:root-maze';
@@ -10,10 +10,12 @@ const crossingId = state => state.crossing?.player.dimension === DIMENSION && !s
 
 export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
   function validate(record) {
-    return record && Object.keys(record).length === 4 && record.site === ROOT_MAZE_SITE &&
+    const gallery = record && Object.hasOwn(record, 'gallery');
+    return record && Object.keys(record).length === (gallery ? 5 : 4) && record.site === ROOT_MAZE_SITE &&
       record.gate === ROOT_MAZE_ENTRY.gate && typeof record.cueObserved === 'boolean' &&
       validSequentialTrial(record.memory, initial, ROOT_MAZE_ENTRY.to) &&
-      (record.cueObserved || record.memory.revision === 0);
+      (record.cueObserved || record.memory.revision === 0) &&
+      (!gallery || record.gallery === ROOT_GALLERY.gate && record.memory.complete);
   }
   function plan(request, state) {
     const crossing = crossingId(state), target = observe();
@@ -31,6 +33,9 @@ export function createAetherwildsRootMazeOwner(actorId, { observe, trial }) {
       const memory = prior?.cueObserved && trial.recall(prior.memory, target);
       if (!memory) return null;
       record = { ...prior, memory };
+    } else if (target.kind === 'root-gallery') {
+      if (!prior?.memory.complete || prior.gallery || !trial.prepareGallery(prior.memory, request.expectedRevision)) return null;
+      record = { ...prior, gallery: ROOT_GALLERY.gate };
     } else return null;
     return { claim: ROOT_MAZE_SITE + ':' + request.attemptId,
       state: JSON.stringify({ ...state, rootMaze: record }), outcome: JSON.stringify({ action: target.kind, ...record }) };

@@ -1367,6 +1367,7 @@ function start(nonblockStage=null,developmentHost=null){
       if(!pose||!nativeDimension||!arrivalTerrain?.trial||crossingBusy)return null;
       const target=arrivalTerrain.observeTrial(pose,eye(),facing(),nativeDimension.resident);
       if(!target||!readPosition()||target.kind==='bell'&&windBells?.complete||
+         target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
          target.kind==='root-recall'&&(!rootMazeState?.cueObserved||rootMazeState.memory.complete))return null;
       return target;
     }
@@ -1498,6 +1499,7 @@ function start(nonblockStage=null,developmentHost=null){
       trialButton.hidden=!trialTarget;
       if(trialTarget){
         const label=trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
+          trialTarget.kind==='root-gallery'?'Open Canopy Gallery':
           trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
           trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
           trialTarget.kind==='gallery'?'Inspect Cloud Gallery':trialTarget.kind==='entry'?'Open trial gate':
@@ -1559,7 +1561,8 @@ function start(nonblockStage=null,developmentHost=null){
       if(state.rootMaze){
         rootMazeState=state.rootMaze;
         const changed=arrivalTerrain.rootMaze.openTrial();
-        nativeDimension?.requestRefresh(changed,{blockMotion:true});
+        const gallery=state.rootMaze.gallery?arrivalTerrain.rootMaze.openGallery(state.rootMaze.memory,saved.revision):[];
+        nativeDimension?.requestRefresh([...changed,...gallery],{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
@@ -1751,6 +1754,7 @@ function start(nonblockStage=null,developmentHost=null){
         const {action,bells,memory}=JSON.parse(result.receipt.outcome);
         if(root){
           message(action==='root-entry'?'Root Maze gate opened':action==='root-cue'?ROOT_MAZE_CUE.join(' · '):
+            action==='root-gallery'?'Canopy Gallery opened':
             memory.complete?'Root Memory complete':memory.progress?'Root Memory · '+memory.progress+'/3':'Root Memory reset');
           return;
         }

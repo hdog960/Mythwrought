@@ -81,6 +81,7 @@ const aetherwildsWhisperBridge = process.argv.includes('--aetherwilds-whisper-br
 const aetherwildsWindArchive = process.argv.includes('--aetherwilds-wind-archive');
 const aetherwildsWindReturn = process.argv.includes('--aetherwilds-wind-return');
 const aetherwildsRootMaze = process.argv.includes('--aetherwilds-root-maze');
+const aetherwildsCanopyGallery = process.argv.includes('--aetherwilds-canopy-gallery');
 const aetherwildsGpuRecovery = process.argv.includes('--aetherwilds-gpu-recovery');
 const aetherwildsFirstPair = process.argv.includes('--aetherwilds-first-pair');
 const aetherwildsGlider = process.argv.includes('--aetherwilds-glider');
@@ -95,7 +96,8 @@ const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
 const aetherwildsField = aetherwildsCave || aetherwildsReliquary || aetherwildsWindTrial || aetherwildsCloudGallery ||
-  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn || aetherwildsRootMaze ||
+  aetherwildsGaleSanctum || aetherwildsWhisperBridge || aetherwildsWindArchive || aetherwildsWindReturn ||
+  aetherwildsRootMaze || aetherwildsCanopyGallery ||
   aetherwildsGpuRecovery || aetherwildsGlider || aetherwildsBarkLantern ||
   aetherwildsWildlifeSave || aetherwildsPrismHopper || aetherwildsSporeSkitter || aetherwildsHostileRoster ||
   aetherwildsCreatureStrike || aetherwildsPosition;
@@ -336,6 +338,10 @@ if (aetherwildsWindReturn) {
 if (aetherwildsRootMaze) {
   const previous = JSON.parse(await readPortable('aetherwilds-wind-return-browser.json'));
   crossingFixture.canonical = previous.canonical;
+}
+if (aetherwildsCanopyGallery) {
+  const maze = JSON.parse(await readPortable('aetherwilds-root-maze-browser.json'));
+  crossingFixture.canonical = maze.canonical;
 }
 if (aetherwildsPrismHopper) {
   const field = JSON.parse(await readPortable('aetherwilds-wildlife-save-browser.json'));
@@ -621,7 +627,66 @@ try {
     return inspectAetherwilds();
   };
 
-  if (aetherwildsRootMaze) {
+  if (aetherwildsCanopyGallery) {
+    const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
+    startPhase('open the original Canopy Gallery after reopening a verified Root Memory save');
+    await feedback('Restored your Aetherwilds position');
+    const door = await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      const pose = game.teleportCave(-1780, -56, -704);
+      game.aimAtStagedPoint(-1778.5, -54.5, -703.5);
+      return pose;
+    });
+    const gate = page.getByRole('button', { name: 'Open Canopy Gallery' });
+    await gate.waitFor({ state: 'visible' });
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await gate.tap();
+    await feedback('Canopy Gallery opened');
+    const opened = await readHarvest(), receipt = opened.receipts.at(-1);
+    assert.equal(JSON.parse(receipt.outcome).gallery, 'trial-verified');
+    assert.equal(opened.revision, crossingFixture.canonical.revision + 1);
+
+    startPhase('use the stock controller to pass under the protected strata and jump up all five corridor steps');
+    const below = await walkAetherwilds(Math.PI / 2, 'x', 1, -1756.68);
+    assert.equal(below.error, 0);
+    assert.ok(Math.abs(below.pose.feet + 61) < .06);
+    const landings = [];
+    for (let index = 0; index < 5; index++) {
+      await page.locator('#scene').focus();
+      await page.keyboard.down('w');
+      try {
+        await page.keyboard.press('Space');
+        await page.waitForFunction(({ x, feet }) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && pose.x >= x && pose.feet >= feet - .07;
+        }, { x: -1755.55 + index, feet: -60 + index }, { timeout: 18000 });
+      } finally { await page.keyboard.up('w'); }
+      const landing = await inspectAetherwilds();
+      assert.equal(landing.error, 0);
+      landings.push(landing.pose);
+    }
+    const arrival = await walkAetherwilds(Math.PI / 2, 'x', 1, -1738.72);
+    await page.waitForFunction(() => document.querySelector('#targetInfo').textContent === 'Canopy gallery');
+    await saveWithMenu();
+    await feedback('Aetherwilds position saved');
+    const canonical = await readHarvest(), position = JSON.parse(canonical.state).aetherwildsPosition.pose;
+    assert.equal(canonical.revision, opened.revision + 1);
+    assert.deepEqual(canonical.receipts.slice(0, crossingFixture.canonical.revision), crossingFixture.canonical.receipts);
+
+    startPhase('restore the admitted Canopy Gallery and its supported player position offline');
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await aetherwildsSceneReady();
+    await feedback('Restored your Aetherwilds position');
+    const restored = await inspectAetherwilds();
+    assert.equal(restored.pose.x, position.x);
+    assert.equal(restored.pose.z, position.z);
+    assert.equal(restored.error, 0);
+    assert.deepEqual(await readHarvest(), canonical);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      door, receipt, below, landings, arrival, restored, canonical, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsRootMaze) {
     const feedback = text => page.waitForFunction(expected => document.querySelector('#status').textContent === expected, text);
     startPhase('bring the original Elderwood Root Maze gate into view on its real supported interior floor');
     await feedback('Restored your Aetherwilds position');
