@@ -431,6 +431,8 @@ The direct desert entrance and middle-level stair also pass as a 1,514-cut proje
 
 Run `node tools/world-ascension/audit-generated-middle-stair.mjs UNDERWORLD_CANDIDATE_CHECKOUT` to test fixed translations of the original stair. The exact seed-179 site reproduces the 193-position connected route and its 3,025 staged-face budget. The remaining 1,939 placements across four native worlds fail the middle chamber, protected source or natural entrance tests. A generated stair needs the original drifting shape to follow each region's actual upper and middle hubs. [Generated terrain comparison](../developer-checkpoints/evidence/2026-12-04/generated-middle-stair.json)
 
+The same audit accepts `--drifting` to test the original twelve shape recipes against actual upper and middle hubs. The 2,364 placements across four seeds failed the staircase footprint, natural source, entrance or native walk checks. The previously qualified direct seed-179 route still reproduces with a 3,025-face staging bound. [Drifting stair comparison](../developer-checkpoints/evidence/2026-12-04/generated-drifting-middle-stair.json)
+
 ## Next engineering decision
 
 Use a small authenticated village cohort as the first placement slice. Bind one candidate settlement to existing exact-version building contracts, real access routes and revision-checked world placement. The wall refusals justify a separate perimeter-based terrain search with oriented footprint samples and source-protected foundations. Preserve inherited fill and renderer limits. Advance UNI canonical actor and gameplay integration alongside those CIV foundations. Finish Floating Fix device acceptance before activating Veilreach expansion. The creator controls production publication and the one-week Alpha playtest.

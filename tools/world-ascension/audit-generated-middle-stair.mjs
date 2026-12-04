@@ -14,10 +14,12 @@ import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { stepPlayer } from '../../src/physics.mjs';
 import { BLOCK, baseBlock, collides } from '../../src/voxel.mjs';
+import { DRIFTING_STAIR_SPECS, driftingStairBody } from './drifting-stair-shape.mjs';
 
-const [root, ...extra] = process.argv.slice(2);
+const [root, mode, ...extra] = process.argv.slice(2);
+const drifting = mode === '--drifting';
 const sourceHead = '9d8e601384dc8c5e0d225e0f885220b8abd2a475';
-assert.ok(root && !extra.length, 'Pass the clean exact Underworld candidate checkout');
+assert.ok(root && !extra.length && (!mode || drifting), 'Pass the pinned Underworld checkout and optional --drifting');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), sourceHead);
 assert.equal(git('status', '--porcelain'), '');
@@ -34,6 +36,32 @@ const rotations = [
   ([x, y, z]) => [z, y, -x],
 ];
 const coordinates = key => key.split(',').map(Number);
+const cardinal = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+function connectUpper(terminal, upper, canStand) {
+  const key = ({ x, y, z }) => [x, y, z].join(',');
+  const queue = [terminal], prior = new Map([[key(terminal), null]]);
+  const goal = key(upper);
+  for (let i = 0; i < queue.length && i < 700 && !prior.has(goal); i++) {
+    const point = queue[i];
+    for (const [dx, dz] of cardinal) for (const dy of [0, 1]) {
+      const next = { x: point.x + dx, y: point.y + dy, z: point.z + dz };
+      const id = key(next);
+      if (Math.abs(next.x - upper.x) > 8 || Math.abs(next.z - upper.z) > 8 ||
+          next.y > upper.y || prior.has(id) || !canStand(next, point)) continue;
+      prior.set(id, key(point));
+      queue.push(next);
+    }
+  }
+  if (!prior.has(goal)) return null;
+  const path = [];
+  for (let last = goal; prior.get(last) !== null; last = prior.get(last)) {
+    const [x, y, z] = coordinates(last);
+    path.push({ x, y, z });
+  }
+  return path.reverse();
+}
+
 const outcomes = [];
 for (const seed of [179, 180, -743, 10301]) {
   const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
@@ -47,7 +75,8 @@ for (const seed of [179, 180, -743, 10301]) {
   const biomeAt = (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains';
   const getPack2State = (x, y, z) => world.getPack2State(x, y, z);
   const regions = [];
-  for (let z = -5; z <= 5; z++) for (let x = -5; x <= 5; x++) regions.push([x, z]);
+  const radius = drifting ? 3 : 5;
+  for (let z = -radius; z <= radius; z++) for (let x = -radius; x <= radius; x++) regions.push([x, z]);
   regions.sort(([ax, az], [bx, bz]) => Math.hypot(ax, az) - Math.hypot(bx, bz) || ax - bx || az - bz);
   if (seed === 179) regions.unshift([-3, -9]);
   const refusals = {};
@@ -62,8 +91,11 @@ for (const seed of [179, 180, -743, 10301]) {
       const [dx, dy, dz] = rotate(offset);
       return { x: upper.x + dx, y: upper.y + dy, z: upper.z + dz };
     });
-    for (const [turns, rotate] of rotations.entries()) {
-      const stair = stationsFor(rotate), landing = stair[0];
+    const shapes = drifting ? DRIFTING_STAIR_SPECS.map(spec => driftingStairBody(layers[1].hub, upper, spec)) :
+      rotations.map(stationsFor);
+    let survey, probes = 0;
+    for (const [shape, stair] of shapes.entries()) {
+      const landing = stair[0];
       if (((landing.x-middle.x)/middle.rx)**2+((landing.y-middle.y)/middle.ry)**2+((landing.z-middle.z)/middle.rz)**2 > 1) {
         refuse('middle-landing-outside-network');
         continue;
@@ -91,33 +123,49 @@ for (const seed of [179, 180, -743, 10301]) {
         refuse(validAir ? 'protected-stair-support' : 'protected-stair-clearance');
         continue;
       }
-      let cursor, survey, probes = 0;
-      do {
-        survey = surveyUnderworldEntrance(seed, rx, rz, { source, sourceId: generator, biomeAt,
-          controller: { stepPlayer, collides }, getPack2State, cursor, limit: 8 });
-        cursor = survey.cursor;
-        probes += survey.probes;
-      } while (cursor);
+      if (!survey) {
+        let cursor;
+        do {
+          survey = surveyUnderworldEntrance(seed, rx, rz, { source, sourceId: generator, biomeAt,
+            controller: { stepPlayer, collides }, getPack2State, cursor, limit: 8 });
+          cursor = survey.cursor;
+          probes += survey.probes;
+        } while (cursor);
+      }
       if (!survey.plan) {
         refuse('natural-entrance-refused');
         continue;
       }
       const entrance = survey.plan;
       const terminal = stair.at(-1);
-      const direction = [Math.sign(upper.x - terminal.x), Math.sign(upper.z - terminal.z)];
-      assert.ok(Math.abs(direction[0]) + Math.abs(direction[1]) === 1 && terminal.y === upper.y);
-      while (stair.at(-1).x !== upper.x || stair.at(-1).z !== upper.z) {
-        const p = stair.at(-1);
-        stair.push({ x: p.x + direction[0], y: upper.y, z: p.z + direction[1] });
+      const kept = new Set([...footprint.support, ...entrance.support]);
+      const alreadyOpen = (x, y, z) => cuts.has([x,y,z].join(',')) ||
+        entrance.cuts.has([x,y,z].join(',')) || world.get(x, y, z) === BLOCK.AIR;
+      const canClear = (x, y, z) => {
+        const point = [x, y, z];
+        return alreadyOpen(...point) || (!kept.has(point.join(',')) && networkAirAt(seed, ...point) &&
+          !unsafe(point, world.get(...point)));
+      };
+      const connector = connectUpper(terminal, upper, (next, previous) => {
+        const { x, y, z } = next, floor = [x, y - 1, z];
+        return !alreadyOpen(...floor) && !unsafe(floor, world.get(...floor)) &&
+          [0, 1, 2].every(offset => canClear(x, y + offset, z)) &&
+          (y === previous.y || canClear(previous.x, previous.y + 2, previous.z));
+      });
+      if (!connector) {
+        refuse('hub-connector-refused');
+        continue;
       }
+      const bodyLength = stair.length;
+      stair.push(...connector);
       const joined = [...stair.map(({ x, y, z }) => ({ x, feet: y, z })), ...entrance.route.slice(1)];
       const joinedCuts = new Set([...cuts, ...entrance.cuts]);
       const supports = new Set([...footprint.support, ...entrance.support]);
-      let connector = true;
-      for (const { x, y, z } of stair.slice(moves.length)) {
+      let connectorSafe = true;
+      for (const { x, y, z } of stair.slice(bodyLength - 1)) {
         const floor = [x, y - 1, z], id = world.get(...floor);
         if (id === BLOCK.AIR || unsafe(floor, id) || joinedCuts.has(floor.join(','))) {
-          connector = false;
+          connectorSafe = false;
           break;
         }
         supports.add(floor.join(','));
@@ -125,12 +173,12 @@ for (const seed of [179, 180, -743, 10301]) {
           const point = [x, y + dy, z], key = point.join(',');
           const id = world.get(...point);
           if (id === BLOCK.AIR || joinedCuts.has(key)) continue;
-          if (!networkAirAt(seed, ...point) || unsafe(point, id)) { connector = false; break; }
+          if (!networkAirAt(seed, ...point) || unsafe(point, id)) { connectorSafe = false; break; }
           joinedCuts.add(key);
         }
-        if (!connector) break;
+        if (!connectorSafe) break;
       }
-      if (!connector || [...supports].some(key => joinedCuts.has(key))) {
+      if (!connectorSafe || [...supports].some(key => joinedCuts.has(key))) {
         refuse('hub-connector-refused');
         continue;
       }
@@ -146,7 +194,7 @@ for (const seed of [179, 180, -743, 10301]) {
       const rows = actualGallerySectionCosts(joinedCuts, source.naturalAt);
       const budget = auditGalleryEngineWorkingSet(rows);
       const faceLimit = GALLERY_CONSTRUCTION_LIMITS.faceGrowth;
-      outcomes.push({ seed, region: [rx, rz], turns, probes, stations: joined.length, cuts: joinedCuts.size,
+      outcomes.push({ seed, region: [rx, rz], shape, probes, stations: joined.length, cuts: joinedCuts.size,
         up, down, residentFaces: budget.maxResidentFaces, stagingFaces: budget.maxEditStagedFaces,
         withinFaceLimit: budget.maxEditStagedFaces <= faceLimit });
       if (budget.maxEditStagedFaces <= faceLimit) found++;
@@ -156,4 +204,4 @@ for (const seed of [179, 180, -743, 10301]) {
   outcomes.push({ seed, refusals });
   assert.deepEqual(world.save().edits, []);
 }
-console.log(JSON.stringify({ sourceHead, generator, outcomes }, null, 2));
+console.log(JSON.stringify({ sourceHead, generator, drifting, outcomes }, null, 2));
