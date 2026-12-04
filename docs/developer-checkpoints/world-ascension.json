@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1b5820e5d7e9ef76621a0582ce4009a36935e30e",
+  "head": "e254973b14ce8de833831fbc8710e5387c5bd5f0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV and UNI qualify the original natural fishing shore in the rod world",
+  "phase": "UNI and CIV earn the original fishing kit together in seed 180",
   "session": "alpha-20261204-business-alpha-04",
   "operator": "business",
-  "done": "The exact six-building seed-180 save has an independently verified natural oasis shore. Native movement walked four supported positions in both directions. The pinned liquid observer reaches eight units at [2598,6,509] from [2596,8,506], refuses an obstructed, stale or unavailable source, and preserves all 49 water cells and the exact settlement save.",
-  "blocker": "The prior Redwash search refused local oasis placement. The new shore proof covers its local approach within the same world, while the continuous overland route from Redwash remains open.",
-  "remaining": "Fund the rod and lure together, bind earned gear to the natural shore through the live host, and integrate the original cast/reel and catch settlement. CIV, further UNI and World Ascension gates, physical iPhone and creator production approval remain open.",
-  "next": "Use the verified native seed-180 extended ecology schedule. It produces a second Giant Spider with its own two-fiber Artifice claim after the original four rod sources. Admit five tracked starter witnesses within the bounded original roster for a combined rod/lure fixture, and verify both crafts and their exact cold replay.",
+  "done": "The closed game tracks five original natural starter births, excluding the intervening Wraith. Stock Mine earns four Dry Twigs, five Plant Fiber and two Flint Shards. The original 20-tick rod and five-tick lure handcrafts commit through GI2 at revisions 54 and 55. A cold Chromium reopen keeps both pieces of gear visible, all five exact loot claims, earlier receipts and the original physical save. Verified cache v49 contains 478 source assets.",
+  "blocker": "The natural oasis is independently verified in this seed. An overland route from Redwash and a durable catch remain unqualified.",
+  "remaining": "Bind the earned kit to the original oasis cast/bite/reel on the live lease, then reconcile catch mapping, bait debit, rod wear and durable settlement. CIV admissions, further UNI and World Ascension gates remain open, including physical iPhone and creator production approval.",
+  "next": "Port the exact UNI Harvest observer and timing from the pinned source. Bind actual equipped stock and live foreground, native ground/reach and resident natural water to cast, bite and reel. Guard the resulting request for GI2.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Node audit-village-oasis with --same-world-shore on the authenticated canonical six-building fixture. Native route 44 ticks in each direction, eight original water units, 49 exact source cells and earlier saves preserved, invalid ray and source revision refused. git diff --check."
+    "Closed Chromium WebGL2 and real IndexedDB via tests/civ-closed-game-browser.mjs --starter-fishing-kit on the disposable original seed-180 two-house save. Cold verified one rod, one lure, one twig and one shard, exact durable receipts and unrelated Wraith.",
+    "16 app update and unified atomic-cache checks. v49 manifest 478 verified sources, browser runner syntax and git diff --check."
   ],
   "files": [
-    "tools/civilization/audit-village-oasis.mjs",
-    "tools/civilization/village-plot-replay.mjs",
+    "src/mobs/live-game.mjs",
+    "tests/civ-closed-game-browser.mjs",
     "docs/civilization/CONTINUATION.md",
-    "docs/developer-checkpoints/evidence/2026-12-04/civ-seed180-fishing-shore.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/uni-fishing-kit-browser.json"
   ],
   "recovery": [
-    "Run node tools/civilization/audit-village-oasis.mjs BUILDER_CHECKOUT EXTENSION_FIXTURE --same-world-shore. Canonical V4 witness SHA-256 c873dd1374f13e92429fb89f6dc70804b00cffafe63fc8b5b12f9ec445462673; reproducible published fixture command in CONTINUATION.md.",
-    "Rod receipt browser case --starter-reed-rod is in checkpoint 112. Exploratory native schedule /workspace/scratch/mythwrought-native-fishing-kit-wake-pilot.json has the extra natural Wraith and Giant Spider; the Wraith is outside the starter capture scope. The signed browser fixture must confirm the upgraded path before claiming gear completion."
+    "Recreate the original seed-180 disposable Web Storage using the --durable placement proof in CONTINUATION.md, then run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --experimental-webstorage --localstorage-file=FIXTURE_FILE tests/civ-closed-game-browser.mjs --starter-fishing-kit.",
+    "Use liquid owner proof civ-seed180-fishing-shore.json, seed 180, shore [2596,8,506], natural water [2598,6,509]. Harvest source is 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d."
   ]
 }
