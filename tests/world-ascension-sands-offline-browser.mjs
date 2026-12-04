@@ -68,7 +68,8 @@ const middleStair = process.argv.includes('--middle-stair');
 const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
-const aetherwildsRelic = process.argv.includes('--aetherwilds-relic');
+const aetherwildsOre = process.argv.includes('--aetherwilds-ore');
+const aetherwildsRelic = aetherwildsOre || process.argv.includes('--aetherwilds-relic');
 const gatewayWitness = aetherwildsGateway ? JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-v42-gateway-native.json', import.meta.url), 'utf8')) : null;
 const deepRoute = deepStair || lowestStair;
@@ -289,6 +290,17 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const context = await browser.newContext({ viewport: { width: 956, height: 440 }, isMobile: true, hasTouch: true });
+  if (aetherwildsOre) await context.addInitScript(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, key) {
+      const request = put.call(this, value, key);
+      if (window.rejectGatewayOreCredit && typeof value === 'string' && this.name === 'profiles' &&
+          JSON.parse(value).receipts?.at(-1)?.claim.startsWith('aw:gateway:v2:19:122:-27:146:ore:')) {
+        this.transaction.abort();
+      }
+      return request;
+    };
+  });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url + fixture);
@@ -469,73 +481,170 @@ try {
         };
       });
     }, { scope, prefix: V8_STORAGE_PREFIX, generator: activeGenerator });
-    startPhase('stale Aetherheart evidence cannot commit');
-    const stale = await page.evaluate(async ({ scope, site }) => {
-      const { openPrivateAetherwildsRelic } = await import(scope + 'src/world-ascension/aetherwilds-relic-claim.mjs');
-      const { prefixedDatabaseFactory } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
-      const gateway = { id: site, pedestal: { x: 122, y: -24, z: 146 }, artifactEligible: true };
-      let observations = 0;
-      const owner = await openPrivateAetherwildsRelic({
-        indexedDB: prefixedDatabaseFactory(indexedDB, 'test-stale-relic:'),
-        site: gateway, seed: 19, verifyWriter: () => true,
-        readPedestal: () => ({ site: gateway, revision: observations++ < 4 ? 8 : 9 }),
-      });
-      try {
-        const attempt = await owner.claim();
-        return { attempt, stored: await owner.read(), observations };
-      } finally {
-        owner.close();
+    if (aetherwildsOre) {
+      startPhase('load the published v99 Aetherheart receipt with the new ore owner');
+      const prior = JSON.parse(await readPortable('aetherwilds-v43-relic-claim-browser.json'));
+      await page.evaluate(async ({ scope, prefix, generator, prior }) => {
+        const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(prefix + GAMEPLAY_DB, 1);
+          request.onupgradeneeded = () => request.result.createObjectStore(GAMEPLAY_STORE);
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const db = request.result, transaction = db.transaction(GAMEPLAY_STORE, 'readwrite', { durability: 'strict' });
+            const key = JSON.stringify(['world:19', 'private-aetherwilds', generator]);
+            transaction.objectStore(GAMEPLAY_STORE).add(JSON.stringify({ version: 1, scope: key,
+              revision: 1, state: JSON.stringify({ claimedSite: prior.site, inventory: prior.inventory }),
+              receipts: [prior.receipt] }), key);
+            transaction.oncomplete = () => { db.close(); resolve(); };
+            transaction.onabort = () => { db.close(); reject(transaction.error); };
+          };
+        });
+      }, { scope, prefix: V8_STORAGE_PREFIX, generator: activeGenerator, prior });
+      assert.deepEqual((await readAggregate()).receipts, [prior.receipt]);
+
+      const cells = [
+        { material: 'Veil Metal', cell: [120, -20, 143], from: [120, -26, 143] },
+        { material: 'Veil Metal', cell: [124, -20, 143], from: [124, -26, 143] },
+        { material: 'Luminal Stone', cell: [118, -26, 145], from: [119, -26, 146] },
+        { material: 'Luminal Stone', cell: [118, -26, 146], from: [120, -26, 146] },
+        { material: 'Veil Metal', cell: [120, -20, 149], from: [120, -26, 149] },
+      ];
+      startPhase('interrupt the first ore credit after the stock Mine save');
+      await reload(basinSeed, activeGenerator);
+      await page.evaluate(() => { window.rejectGatewayOreCredit = true; });
+      const first = cells[0];
+      await aim(first.cell, 'targetBlock', first.cell, first.from);
+      await page.locator('#dig').tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Gateway ore was not collected. Try again.');
+      assert.equal(await readCell(first.cell), 0);
+      const interrupted = await readAggregate();
+      assert.equal(interrupted.revision, 2);
+      assert.deepEqual(JSON.parse(interrupted.state).ore.pending.cell, first.cell);
+      assert.deepEqual(JSON.parse(interrupted.state).inventory, prior.inventory);
+      assert.deepEqual(JSON.parse((await saved(basinSeed))[0]).edits, [[...first.cell, 0]]);
+
+      startPhase('recover the exact ore credit on a cold boot away from the gateway');
+      await reload(basinSeed, activeGenerator);
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Recovered gateway ore');
+      const recovered = await readAggregate();
+      assert.equal(recovered.revision, 3);
+      assert.deepEqual(JSON.parse(recovered.state).inventory, { aetherheart: 1, 'veil-metal': 1 });
+      assert.equal(JSON.parse(recovered.state).ore.pending, null);
+      startPhase('mine the remaining four original recipe materials with the stock touch control');
+      for (const { material, cell, from } of cells.slice(1)) {
+        await aim(cell, 'targetBlock', cell, from);
+        await page.locator('#dig').tap();
+        await page.waitForFunction(({ text, cell }) => document.querySelector('#status').textContent === text &&
+          window.__mythwroughtTest.block(...cell) === 0, { text: 'Collected ' + material, cell });
+        assert.equal(await readCell(cell), 0);
       }
-    }, { scope, site });
-    assert.deepEqual(stale, { attempt: { ok: false, reason: 'commit-guard-denied' },
-      stored: { ok: true, revision: 0, state: '{"claimedSite":null,"inventory":{"aetherheart":0}}' }, observations: 5 });
-    startPhase('offline Aetherheart claim from the native gateway');
-    await reload(basinSeed, activeGenerator);
-    assert.equal(await button.isVisible(), false);
-    await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), walkFrom);
-    await aimPedestal(pedestal);
-    assert.equal(await button.isVisible(), false);
-    await walkApproach({ walkFrom, approach, centered: true });
-    await aimPedestal(pedestal);
-    await button.waitFor({ state: 'visible' });
-    const stance = await position();
-    assert.ok(stance.onGround && !stance.creative && Math.floor(stance.z) === approach[2]);
-    const bounds = await button.boundingBox();
-    assert.ok(bounds.height >= 44);
-    await button.tap();
-    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
-    const settled = await readAggregate();
-    assert.equal(settled.revision, 1);
-    assert.deepEqual(JSON.parse(settled.state), { claimedSite: site, inventory: { aetherheart: 1 } });
-    assert.equal(settled.receipts[0].claim, site);
-    await button.tap();
-    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
-    assert.deepEqual(await readAggregate(), settled);
+      const final = await readAggregate(), savedOre = await saved(basinSeed);
+      assert.equal(final.revision, 11);
+      assert.equal(JSON.parse(final.state).ore.pending, null);
+      assert.deepEqual(JSON.parse(final.state).inventory, { aetherheart: 1, 'veil-metal': 3, 'luminal-stone': 2 });
+      assert.deepEqual(final.receipts[0], prior.receipt);
+      assert.deepEqual(JSON.parse(savedOre[0]).edits, cells.map(({ cell }) => [...cell, 0])
+        .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]));
+      assert.equal(savedOre[1], original[1]);
+      await reload(basinSeed, activeGenerator);
+      assert.deepEqual(await readAggregate(), final);
+      assert.deepEqual(await saved(basinSeed), savedOre);
 
-    startPhase('offline cold retry of the original Aetherheart receipt');
-    await reload(basinSeed, activeGenerator);
-    await walkApproach({ walkFrom, approach, centered: true });
-    await aimPedestal(pedestal);
-    await page.getByRole('button', { name: 'Inspect pedestal' }).tap();
-    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
-    assert.deepEqual(await readAggregate(), settled);
-    assert.deepEqual(await saved(basinSeed), original);
+      startPhase('switch live to the v42 world and back through the actual seed menu');
+      const initialPage = await page.evaluate(() => performance.timeOrigin);
+      async function switchTo(seed, generator) {
+        await page.locator('#menu').click();
+        await page.locator('#seedInput').fill(String(seed));
+        await page.locator('#switchWorld').click();
+        await settle(seed, generator);
+        if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').click();
+      }
+      const [oldSeed, oldGenerator, oldEdit] = historical[0];
+      await switchTo(oldSeed, oldGenerator);
+      assert.equal(await button.count(), 0);
+      assert.equal(await readCell(oldEdit.slice(0, 3)), oldEdit[3]);
+      assert.deepEqual(await saved(oldSeed), originals.get(oldSeed));
+      await switchTo(basinSeed, activeGenerator);
+      assert.equal(await page.evaluate(() => performance.timeOrigin), initialPage);
+      await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), [122, -26, 143]);
+      await aimPedestal(pedestal);
+      await page.getByRole('button', { name: 'Inspect pedestal' }).waitFor({ state: 'visible' });
+      assert.deepEqual(await readAggregate(), final);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+        site, cells, interruptedRevision: interrupted.revision, recoveredRevision: recovered.revision,
+        finalRevision: final.revision, preservedAetherheartReceipt: final.receipts[0],
+        inventory: JSON.parse(final.state).inventory, edits: JSON.parse(savedOre[0]).edits, exactColdReplay: true, stockWorldSwitch: true }, null, 2));
+    } else {
+      startPhase('stale Aetherheart evidence cannot commit');
+      const stale = await page.evaluate(async ({ scope, site }) => {
+        const { openPrivateAetherwildsRelic } = await import(scope + 'src/world-ascension/aetherwilds-relic-claim.mjs');
+        const { prefixedDatabaseFactory } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
+        const gateway = { id: site, pedestal: { x: 122, y: -24, z: 146 }, artifactEligible: true };
+        let observations = 0;
+        const owner = await openPrivateAetherwildsRelic({
+          indexedDB: prefixedDatabaseFactory(indexedDB, 'test-stale-relic:'),
+          site: gateway, seed: 19, verifyWriter: () => true,
+          readPedestal: () => ({ site: gateway, revision: observations++ < 4 ? 8 : 9 }),
+        });
+        try {
+          const attempt = await owner.claim();
+          return { attempt, stored: await owner.read(), observations };
+        } finally {
+          owner.close();
+        }
+      }, { scope, site });
+      assert.deepEqual(stale, { attempt: { ok: false, reason: 'commit-guard-denied' },
+        stored: { ok: true, revision: 0, state: '{"claimedSite":null,"inventory":{"aetherheart":0}}' }, observations: 5 });
+      startPhase('offline Aetherheart claim from the native gateway');
+      await reload(basinSeed, activeGenerator);
+      assert.equal(await button.isVisible(), false);
+      await page.evaluate(from => window.__mythwroughtTest.teleportCave(...from), walkFrom);
+      await aimPedestal(pedestal);
+      assert.equal(await button.isVisible(), false);
+      await walkApproach({ walkFrom, approach, centered: true });
+      await aimPedestal(pedestal);
+      await button.waitFor({ state: 'visible' });
+      const stance = await position();
+      assert.ok(stance.onGround && !stance.creative && Math.floor(stance.z) === approach[2]);
+      const bounds = await button.boundingBox();
+      assert.ok(bounds.height >= 44);
+      await button.tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Collected Aetherheart');
+      const settled = await readAggregate();
+      assert.equal(settled.revision, 1);
+      assert.deepEqual(JSON.parse(settled.state), { claimedSite: site, inventory: { aetherheart: 1 } });
+      assert.equal(settled.receipts[0].claim, site);
+      await button.tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
+      assert.deepEqual(await readAggregate(), settled);
 
-    startPhase('mined pedestal support disables the relic action');
-    const support = [122, -26, 146];
-    await aim(support, 'targetBlock', support, null);
-    await page.locator('#dig').tap();
-    assert.equal(await readCell(support), 0);
-    await aimPedestal(pedestal);
-    await button.waitFor({ state: 'hidden' });
-    assert.deepEqual(await readAggregate(), settled);
-    for (const profile of historical) await historicalReplay(profile);
-    assert.equal(await button.count(), 0);
-    assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length, staleCommitRefused: true,
-      generator: activeGenerator, site, pedestal, walkFrom, stance, touchHeight: bounds.height, receipt: settled.receipts[0],
-      inventory: JSON.parse(settled.state).inventory, exactColdReplay: true, brokenPedestalDenied: true,
-      historicalSaveDigest: digest(originals.get(historicSeed)) }, null, 2));
+      startPhase('offline cold retry of the original Aetherheart receipt');
+      await reload(basinSeed, activeGenerator);
+      await walkApproach({ walkFrom, approach, centered: true });
+      await aimPedestal(pedestal);
+      await page.getByRole('button', { name: 'Inspect pedestal' }).tap();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherheart already collected');
+      assert.deepEqual(await readAggregate(), settled);
+      assert.deepEqual(await saved(basinSeed), original);
+
+      startPhase('mined pedestal support disables the relic action');
+      const support = [122, -26, 146];
+      await aim(support, 'targetBlock', support, null);
+      await page.locator('#dig').tap();
+      assert.equal(await readCell(support), 0);
+      await aimPedestal(pedestal);
+      await button.waitFor({ state: 'hidden' });
+      assert.deepEqual(await readAggregate(), settled);
+      for (const profile of historical) await historicalReplay(profile);
+      assert.equal(await button.count(), 0);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length, staleCommitRefused: true,
+        generator: activeGenerator, site, pedestal, walkFrom, stance, touchHeight: bounds.height, receipt: settled.receipts[0],
+        inventory: JSON.parse(settled.state).inventory, exactColdReplay: true, brokenPedestalDenied: true,
+        historicalSaveDigest: digest(originals.get(historicSeed)) }, null, 2));
+    }
   } else if (sceneryRemoval) {
     const original = await saved(basinSeed);
     const targets = frostboundRoster ? [
@@ -814,6 +923,7 @@ try {
   }
 } catch (error) {
   const state = await page?.evaluate(() => ({ notice: document.querySelector('#notice')?.textContent,
+    feedback: document.querySelector('#status')?.textContent,
     pose: window.__mythwroughtTest?.m5ObservedPose(), profile: window.__mythwroughtTest?.fourBiomeProfile(),
     scene: { ...document.querySelector('#scene')?.dataset } })).catch(() => undefined);
   console.error(JSON.stringify({ phase, state, errors }));

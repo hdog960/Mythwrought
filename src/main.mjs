@@ -85,6 +85,7 @@ import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnv
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic} from './world-ascension/aetherwilds-relic-claim.mjs';
+import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
 
 // Separate historical Cave World slots keep their original storage identity.
 const CAVE_PROFILE_PREFIX='mythwrought-caves-v1-seed-';
@@ -1243,10 +1244,16 @@ function start(nonblockStage=null,developmentHost=null){
       void templeOwnerPromise?.then(owner=>owner.close(),()=>{});
     },{once:true});
   }
-  const relicSite=loopback&&isolatedMountain&&world.base?.aetherwildsGatewaySite;
-  let refreshRelicControl=null;
-  if(relicSite?.artifactEligible){
-    const relicWorld=world;
+  let relicRuntime=null,relicRuntimeWorld=null;
+  function syncRelicRuntime(){
+    if(!loopback||!isolatedMountain||relicRuntimeWorld===world)return;
+    relicRuntime?.close();
+    relicRuntimeWorld=world;
+    const site=world.base?.aetherwildsGatewaySite;
+    relicRuntime=site?.artifactEligible?mountRelicRuntime(world,site):null;
+  }
+  function mountRelicRuntime(relicWorld,relicSite){
+    let oreInFlight=false,recovery,ownerPromise;
     const readRevision=createMobSourceRevision(relicWorld);
     const verifyWriter=()=>world===relicWorld&&!storageReadOnly&&mobWriter?.isCurrent()===true;
     const resident=(x,y,z)=>{
@@ -1255,6 +1262,23 @@ function start(nonblockStage=null,developmentHost=null){
     };
     const readPedestal=()=>verifyWriter()&&mobSession?.status().health>0?
       observeAetherwildsPedestal(relicWorld,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    const oreHost={
+      observeOre(cell){
+        if(!verifyWriter()||!shrinePlayer()?.onGround||pack5Mode||fishingEquipped||
+          !resident(...cell)||relicWorld.edits.has(cell.join(',')))return null;
+        const target=inspectBlockTarget(relicWorld,eye(),facing(),selected,player,selectedRotation);
+        if(!target.canMine||target.hit?.join(',')!==cell.join(','))return null;
+        const symbol=relicWorld.base.aetherwildsGatewayMaterial(target.block)?.symbol;
+        return isAetherwildsRecipeOre(relicSite,cell,symbol)?{symbol,revision:readRevision()}:null;
+      },
+      readDurableWorld(requireCurrent=false){
+        const saved=loadWorldSafe(localStorage,relicWorld.seed);
+        if(saved.source!=='primary'&&saved.source!=='journal')return null;
+        const data=saved.world.save();
+        return !requireCurrent||JSON.stringify(data)===JSON.stringify(relicWorld.save())?data:null;
+      },
+      currentIsAir:cell=>relicWorld.get(...cell)===BLOCK.AIR,
+    };
     const controls=document.createElement('div');
     controls.className='world-context-actions';
     controls.hidden=true;
@@ -1264,13 +1288,35 @@ function start(nonblockStage=null,developmentHost=null){
     button.textContent='Claim Aetherheart';
     controls.append(button);
     canvas.parentElement.append(controls);
-    let ownerPromise;
     const openRelicOwner=()=>ownerPromise??=openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-      seed:relicWorld.seed,readPedestal,verifyWriter}).catch(error=>{
+      seed:relicWorld.seed,readPedestal,verifyWriter,oreHost}).catch(error=>{
       ownerPromise=null;
       throw error;
     });
-    refreshRelicControl=()=>{
+    const recoverOre=()=>recovery??=openRelicOwner().then(owner=>owner.recoverOre()).catch(()=>{
+      recovery=null;
+      return {ok:false,reason:'ore-recovery-unavailable'};
+    });
+    const harvest=async(cell,apply)=>{
+      oreInFlight=true;
+      try{
+        const ready=await recoverOre();
+        if(!ready.ok){message('Gateway ore needs save recovery.');return;}
+        const result=await (await openRelicOwner()).harvest(cell,apply);
+        if(result.ok&&result.receipt){
+          const {item,quantity}=JSON.parse(result.receipt.outcome);
+          if(quantity)message('Collected '+(item==='veil-metal'?'Veil Metal':'Luminal Stone'));
+          else message('Ore left in place. Aim at the block and try again.');
+        }else message(result.reason==='ore-save-needs-recovery'?
+          'Gateway ore needs save recovery.':'Gateway ore was not collected.');
+      }catch{message('Gateway ore was not collected. Try again.');}
+      finally{oreInFlight=false;}
+    };
+    const refresh=()=>{
+      if(verifyWriter()&&!recovery&&!oreInFlight)void recoverOre().then(result=>{
+        if(!result.ok)message('Gateway ore needs save recovery.');
+        else if(result.receipt&&JSON.parse(result.receipt.outcome).quantity)message('Recovered gateway ore');
+      });
       const hidden=!readPedestal();
       if(controls.hidden===hidden)return;
       controls.hidden=hidden;
@@ -1294,10 +1340,16 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
-    window.addEventListener('pagehide',()=>{
+    return {site:relicSite,verifyWriter,harvest,refresh,get busy(){return oreInFlight;},close(){
+      controls.remove();
       void ownerPromise?.then(owner=>owner.close(),()=>{});
-    },{once:true});
+    }};
   }
+  window.addEventListener('pagehide',()=>{
+    relicRuntime?.close();
+    relicRuntime=null;
+    relicRuntimeWorld=null;
+  });
   let starterCombat=null,starterCombatClosed=false;
   const starterInputActive=()=>!starterCombatClosed&&!storageReadOnly&&!document.hidden&&!graphicsLost&&
     help.hidden&&!exploration.isOpen()&&!g2Active()&&mobSession?.status().health>0;
@@ -1700,6 +1752,8 @@ function start(nonblockStage=null,developmentHost=null){
     // No world mutation behind settings, during app suspension, or on lost WebGL.
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
+    syncRelicRuntime();
+    if(relicRuntime&&(relicRuntime.busy||!relicRuntime.verifyWriter()))return;
     if(mode==='mine'&&fishingEquipped){
       fishingReview=null;
       presentPrivateFishing(privateFishing.action(Math.floor(performance.now())));
@@ -1889,31 +1943,39 @@ function start(nonblockStage=null,developmentHost=null){
       rotation:selectedRotation,
       allowAffectedCell:c=>!manual14.supportsLegacyCell(c)&&!pack5Builder?.supportsLegacyCell(c)
     });
-    const result=traceMeasure?traceMeasure('applyBlockAction',apply):apply();
-    miningTrace?.mark(result.ok?'voxelApplied':'voxelRejected',{block:result.block??null});
-    if(result.requiresRecovery){storageReadOnly=true;clearCreativeHistory();}
-    editFeedback=recordWorldEditFeedback(editFeedback,result,performance.now(),inspection);
-    if(!result.ok){message(result.reason);return;}
-    changed=true;
-    const persisted=save();
-    miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
-    // A failed cave write may have a recoverable pending journal. Never
-    // append history or continue mutating it until the profile is reopened.
-    if(caveSession&&!persisted){storageReadOnly=true;clearCreativeHistory();}
-    if(persisted&&historyBefore&&!historyBefore.foreign&&historyCell.join(',')===result.cell.join(',')){
-      if(!result.affectedCells?.length)recordCreativeOwner('voxel',historyCell,historyBefore);
-      else try{
-        const cells=result.affectedCells;
-        if(!batchBefore||cells.length>512||new Set(cells.map(c=>c.join(','))).size!==cells.length)throw Error('Untracked batch');
-        const before=cells.map(c=>batchBefore.get(c.join(','))),after=cells.map(c=>creativeOwnerState('voxel',c));
-        if([...before,...after].some(d=>!d||d.foreign||d.pack2))throw Error('Mixed owner');
-        creativeHistory.record({worldToken:g2Token(),owner:'voxel-batch',target:cells,before,after});
-        creativeInventory?.syncHistory();
-      }catch(_){clearCreativeHistory();}
-    }else clearCreativeHistory();
-    const label=BLOCK_NAMES[result.block]||'block';
-    const action=mode==='mine'?'Removed':'Placed';
-    message(action+' '+label+(persisted?' · saved':' · save failed, export backup'));
+    function commitVoxel(){
+      const result=traceMeasure?traceMeasure('applyBlockAction',apply):apply();
+      miningTrace?.mark(result.ok?'voxelApplied':'voxelRejected',{block:result.block??null});
+      if(result.requiresRecovery){storageReadOnly=true;clearCreativeHistory();}
+      editFeedback=recordWorldEditFeedback(editFeedback,result,performance.now(),inspection);
+      if(!result.ok){message(result.reason);return;}
+      changed=true;
+      const persisted=save();
+      miningTrace?.mark(persisted?'voxelSaved':'voxelSaveFailed',{block:result.block??null,meshOwners:lastEditMeshKeys.slice()});
+      // A failed cave write may have a recoverable pending journal. Never
+      // append history or continue mutating it until the profile is reopened.
+      if(caveSession&&!persisted){storageReadOnly=true;clearCreativeHistory();}
+      if(persisted&&historyBefore&&!historyBefore.foreign&&historyCell.join(',')===result.cell.join(',')){
+        if(!result.affectedCells?.length)recordCreativeOwner('voxel',historyCell,historyBefore);
+        else try{
+          const cells=result.affectedCells;
+          if(!batchBefore||cells.length>512||new Set(cells.map(c=>c.join(','))).size!==cells.length)throw Error('Untracked batch');
+          const before=cells.map(c=>batchBefore.get(c.join(','))),after=cells.map(c=>creativeOwnerState('voxel',c));
+          if([...before,...after].some(d=>!d||d.foreign||d.pack2))throw Error('Mixed owner');
+          creativeHistory.record({worldToken:g2Token(),owner:'voxel-batch',target:cells,before,after});
+          creativeInventory?.syncHistory();
+        }catch(_){clearCreativeHistory();}
+      }else clearCreativeHistory();
+      const label=BLOCK_NAMES[result.block]||'block';
+      const action=mode==='mine'?'Removed':'Placed';
+      message(action+' '+label+(persisted?' · saved':' · save failed, export backup'));
+    }
+    if(mode==='mine'&&relicRuntime&&physicalState.hit&&
+       isAetherwildsRecipeOre(relicRuntime.site,physicalState.hit,world.base.aetherwildsGatewayMaterial(physicalState.block)?.symbol)){
+      void relicRuntime.harvest(physicalState.hit,commitVoxel);
+      return;
+    }
+    commitVoxel();
   }
   let lastStreamingCenter='';
   let wanted=new Set();
@@ -2071,7 +2133,8 @@ function start(nonblockStage=null,developmentHost=null){
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
-    refreshRelicControl?.();
+    syncRelicRuntime();
+    relicRuntime?.refresh();
     if(templeControls){
       updateCourtDiscovery();
       const hidden=!readWillowchoirVisit();

@@ -1,0 +1,128 @@
+{
+  "release": "20261204-aw-gateway-ore-rc1",
+  "chromium": "156.0.8078.79",
+  "offlineAssets": 545,
+  "site": "aw:gateway:v2:19:122:-27:146",
+  "cells": [
+    {
+      "material": "Veil Metal",
+      "cell": [
+        120,
+        -20,
+        143
+      ],
+      "from": [
+        120,
+        -26,
+        143
+      ]
+    },
+    {
+      "material": "Veil Metal",
+      "cell": [
+        124,
+        -20,
+        143
+      ],
+      "from": [
+        124,
+        -26,
+        143
+      ]
+    },
+    {
+      "material": "Luminal Stone",
+      "cell": [
+        118,
+        -26,
+        145
+      ],
+      "from": [
+        119,
+        -26,
+        146
+      ]
+    },
+    {
+      "material": "Luminal Stone",
+      "cell": [
+        118,
+        -26,
+        146
+      ],
+      "from": [
+        120,
+        -26,
+        146
+      ]
+    },
+    {
+      "material": "Veil Metal",
+      "cell": [
+        120,
+        -20,
+        149
+      ],
+      "from": [
+        120,
+        -26,
+        149
+      ]
+    }
+  ],
+  "interruptedRevision": 2,
+  "recoveredRevision": 3,
+  "finalRevision": 11,
+  "preservedAetherheartReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:19:122:-27:146",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:19:122:-27:146\",\"pedestal\":{\"x\":122,\"y\":-24,\"z\":146},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:19:122:-27:146",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "inventory": {
+    "aetherheart": 1,
+    "veil-metal": 3,
+    "luminal-stone": 2
+  },
+  "edits": [
+    [
+      118,
+      -26,
+      145,
+      0
+    ],
+    [
+      118,
+      -26,
+      146,
+      0
+    ],
+    [
+      120,
+      -20,
+      143,
+      0
+    ],
+    [
+      120,
+      -20,
+      149,
+      0
+    ],
+    [
+      124,
+      -20,
+      143,
+      0
+    ]
+  ],
+  "exactColdReplay": true,
+  "stockWorldSwitch": true
+}
