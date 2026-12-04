@@ -1263,7 +1263,7 @@ function start(nonblockStage=null,developmentHost=null){
     let oreInFlight=false,oreNeedsRecovery=false,harvestInFlight=false,recovery,ownerPromise;
     let pair=null,installed=null,rodMesh=null,rodBuffer=null,craftedStatus='missing-materials',pairStatus='none';
     let arrivalTerrain=null,destination=null,restoredLocation=false;
-    let windTrialBusy=false,windBells=null,rootMazeState=null;
+    let windTrialBusy=false,windBells=null,rootMazeState=null,sporeTrialState=null;
     let positionSaveBusy=false,creatureStrikeBusy=false,savedNativeWildlife=null;
     let canonicalHealth=null,healthBinding=null,healthSession=null;
     let healthRecovery=null,healthRealm=null,healthActiveTime=0,nativeDamagePending=null;
@@ -1368,6 +1368,7 @@ function start(nonblockStage=null,developmentHost=null){
       const target=arrivalTerrain.observeTrial(pose,eye(),facing(),nativeDimension.resident);
       if(!target||!readPosition()||target.kind==='bell'&&windBells?.complete||
          target.kind==='root-gallery'&&!rootMazeState?.memory.complete||
+         target.kind==='spore-toggle'&&sporeTrialState?.relays.complete||
          target.kind==='root-recall'&&(!rootMazeState?.cueObserved||rootMazeState.memory.complete))return null;
       return target;
     }
@@ -1472,12 +1473,16 @@ function start(nonblockStage=null,developmentHost=null){
             readWildlife:()=>nativeDimension?.captureWildlife()??savedNativeWildlife,readStrike,
             windTrial:arrivalTerrain.trial&&{observe:()=>{
               const target=readTrialAction();
-              return target&&!target.kind.startsWith('root-')?target:null;
+              return target&&!target.kind.startsWith('root-')&&!target.kind.startsWith('spore-')?target:null;
             },trial:arrivalTerrain.trial},
             rootMaze:arrivalTerrain.rootMaze&&{observe:()=>{
               const target=readTrialAction();
               return target?.kind.startsWith('root-')?target:null;
             },trial:arrivalTerrain.rootMaze},
+            sporeTrial:arrivalTerrain.sporeTrial&&{observe:()=>{
+              const target=readTrialAction();
+              return target?.kind.startsWith('spore-')?target:null;
+            },trial:arrivalTerrain.sporeTrial},
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod},
             firstPair:{readPose:currentCrossingPose,readArrival:()=>arrivalTerrain.arrival,observe:observeFirstPair}}});
       }).catch(error=>{
@@ -1498,7 +1503,9 @@ function start(nonblockStage=null,developmentHost=null){
       crossButton.textContent=nativeDimension?'Return through the rod':'Enter Aetherwilds';
       trialButton.hidden=!trialTarget;
       if(trialTarget){
-        const label=trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
+        const label=trialTarget.kind==='spore-entry'?'Open Spore Lantern gate':
+          trialTarget.kind==='spore-toggle'?'Toggle '+['first','second','third'][trialTarget.ordinal]+' spore relay':
+          trialTarget.kind==='root-entry'?'Open Root Maze gate':trialTarget.kind==='root-cue'?'Read Root Memory':
           trialTarget.kind==='root-gallery'?'Open Canopy Gallery':trialTarget.kind==='root-sanctum'?'Inspect Canopy Gallery':
           trialTarget.kind==='root-recall'?'Recall '+ROOT_MAZE_MARKERS[trialTarget.ordinal].toLowerCase():
           trialTarget.kind==='return'?'Open Cloud Gallery return':trialTarget.kind==='archive'?'Open Wind Archive':trialTarget.kind==='bridge'?'Open Whisper Bridge':
@@ -1564,6 +1571,11 @@ function start(nonblockStage=null,developmentHost=null){
         const gallery=state.rootMaze.gallery?arrivalTerrain.rootMaze.openGallery(state.rootMaze.memory,saved.revision):[];
         const sanctum=state.rootMaze.sanctum?arrivalTerrain.rootMaze.openSanctum(saved.revision):[];
         nativeDimension?.requestRefresh([...changed,...gallery,...sanctum],{blockMotion:true});
+      }
+      if(state.sporeTrial){
+        sporeTrialState=state.sporeTrial;
+        const changed=arrivalTerrain.sporeTrial.openTrial();
+        nativeDimension?.requestRefresh(changed,{blockMotion:true});
       }
       if(!installed&&state.rodInstallation){
         installed=state.rodInstallation;
@@ -1747,12 +1759,18 @@ function start(nonblockStage=null,developmentHost=null){
       windTrialBusy=true;
       trialButton.disabled=true;
       try{
-        const owner=await openRelicOwner(),root=target.kind.startsWith('root-');
-        const result=await (root?owner.actOnRootMaze():owner.actOnWindTrial());
+        const owner=await openRelicOwner(),root=target.kind.startsWith('root-'),spore=target.kind.startsWith('spore-');
+        const result=await (root?owner.actOnRootMaze():spore?owner.actOnSporeTrial():owner.actOnWindTrial());
         if(!result.ok){message(root?'The Root Maze action could not be recorded. Try again.':
+          spore?'The Spore Lantern action could not be recorded. Try again.':
           'The Wind Reliquary action could not be recorded. Try again.');return;}
         await syncControls();
-        const {action,bells,memory}=JSON.parse(result.receipt.outcome);
+        const {action,bells,memory,relays}=JSON.parse(result.receipt.outcome);
+        if(spore){
+          message(action==='spore-entry'?'Spore Lantern gate opened':relays.complete?'Spore relays aligned':
+            'Spore relays · '+relays.values.join(' '));
+          return;
+        }
         if(root){
           message(action==='root-entry'?'Root Maze gate opened':action==='root-cue'?ROOT_MAZE_CUE.join(' · '):
             action==='root-gallery'?'Canopy Gallery opened':action==='root-sanctum'?'Heartwood Sanctum opened':
