@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f1be523283bd8662bd0bf3273e2907a0f8b10ca2",
+  "head": "254e9c8db717b4167a985de24e2ec00b88b54444",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "A crafted Lightning Rod is installed and paired at the original gateway",
+  "phase": "The installed game crosses into the original Aetherwilds terrain and returns",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "Seed 19's actual touch control installs the one crafted Lightning Rod at [123,-26,145] when the native main gateway support and sightline are current. The private canonical receipt consumes the rod and binds the exact authored Aetherwilds return rod [-1964,34,-2030], preserving the complete recipe history. The 228-vertex rod renders at its installed site, the original footing is protected from Mine, and the exact installation reopened offline without changing the terrain save.",
-  "blocker": "Pair placement is private v43 and records exact endpoints. Crossing, active dimension movement and public Home Screen release still need implementation or qualification.",
-  "remaining": "Use the now-paired rods to integrate loaded destination admission and persistent two-phase movement and return. Keep expanding the original dimension and complete the other Alpha 1.0 work and production qualification.",
-  "next": "Connect the pinned planCrossing, planCrossingCommit and recoverCrossing to the canonical paired-rod transaction with actual resident owners for the original Aetherwilds landing and main gateway. Commit durable intent before moving either way, retain the source on interrupted intent, cold-recover a committed destination and use the game controller for movement in the staged destination. Reuse the committed browser artifact's authentic canonical aggregate and worldBytes to avoid repeating the entire recipe route.",
+  "done": "The original paired-rod planner now controls a two-phase private crossing from seed 19's real gateway. IndexedDB records the exact intent before committing the destination, and the original source's return planner runs against the actual corresponding resident and supported rods. The normal game renders the four-owner Verdant landing and uses the native controller in both worlds. An interrupted commit retained the main gateway, a cold offline start recovered the committed destination, and the authentic return restored the exact main landing. The v103 rod history and schema-1 overworld save remained byte-for-byte intact.",
+  "blocker": "The playable dimension session is private to the seed-19 development candidate and initially bounded to four original physical mesh owners. Aetherwilds exploration, harvesting, creatures, dungeon progression and promotion still need integration.",
+  "remaining": "Expand Aetherwilds beyond the bounded arrival residency, persist gameplay progress and dimension state, and qualify the remaining content and original Alpha release gates. Ordinary fresh worlds still require the full release integration and physical iPhone acceptance.",
+  "next": "Replace the arrival-only four-owner movement fence with bounded axis-neighbor streaming using the existing upper memory and upload controls. Preserve the reachable return rod and perform one native walk across the current footprint boundary and back. Then mount original local flora acquisition and restore progressed dimension position through the canonical owner.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-pair passed actual touch placement, 228 rendered rod vertices, verified native footing protection, exact cold replay of revision 13 and all 569 cached asset digests.",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. Manifest and git diff --check passed.",
-    "An isolated check of the original crossing planner showed the main and composed Aetherwilds coordinates satisfy both directions and a nonresident destination observation is refused. This check supplies no live crossing authority."
+    "node tests/world-ascension-sands-offline-browser.mjs --aetherwilds-crossing verified authenticated v103 rod recovery, deliberate aborted destination write, exact main source recovery, actual main-to-Aetherwilds control, native movement, blocked main map ownership, offline restored dimension, and real return through the authored rod. All 571 public cached sources passed digest verification.",
+    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs passed 16 cases. Stage manifest, syntax and git diff --check passed."
   ],
   "files": [
-    "src/world-ascension/aetherwilds-rod.mjs",
+    "src/world-ascension/aetherwilds-crossing-owner.mjs",
+    "src/world-ascension/aetherwilds-crossing-view.mjs",
     "src/world-ascension/aetherwilds-relic-claim.mjs",
     "src/main.mjs",
     "tests/world-ascension-sands-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-paired-rod-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-paired-crossing-browser.json"
   ],
   "recovery": [
-    "Development release 20261204-aw-rod-pair-rc1 stage v103. Manifest SHA-256 d4d5a620304f13a9fbac86bb28ddd8f8cc7e0ef0820d99d11c2bda032d64923d. The browser evidence contains the exact revision-13 canonical aggregate and schema-1 bytes.",
-    "Pair ID aw:pair:19:122:-27:146. Source rod [123,-26,145] and safe foot landing [122,-26,144]. Destination rod [-1964,34,-2030] and true composed landing [-1964.5,34,-2029.5]. Four authored arrival owners occupy 1754352 bytes. Original source 8540637a96455919916bc54a32531982a2790ffb."
+    "Development release 20261204-aw-paired-crossing-rc1 stage v104. Manifest SHA-256 c5210cab5a40a0165ba48ed915c87aafbf00c6320e97e950136151ee09d2a061.",
+    "Pinned original Aetherwilds source 8540637a96455919916bc54a32531982a2790ffb. Browser replay imports the authenticated v103 rod aggregate and primary terrain bytes from aetherwilds-paired-rod-browser.json.",
+    "Source and destination preserve exact authored coordinates: native main player [122.5,-25.999,144.5], original Verdant arrival [-1964.5,34,-2029.5]. Live dimension includes 48960 packed vertices, including the return rod, across four native owners."
   ]
 }
