@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-alpha-natural-water-ray-rc1';
-const ASSET_RELEASE='20261204-alpha-natural-water-ray-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-world-ascension-starfall-rc1';
+const ASSET_RELEASE='20261204-world-ascension-starfall-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -80,7 +80,7 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/wilds-monuments.mjs",
   "./src/world-ascension/wilds-monument-site.mjs",
   "./src/world-ascension/wilds-monument-tiles.mjs",
-  "./src/world-ascension/wilds-observatory-source.mjs",
+  "./src/world-ascension/wilds-monument-source.mjs",
   "./src/world-ascension/wilds-canopies.mjs",
   "./src/world-ascension/wilds-families.mjs",
   "./src/world-ascension/wilds-family-materials.mjs",

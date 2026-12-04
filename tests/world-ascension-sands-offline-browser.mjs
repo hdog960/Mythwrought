@@ -11,7 +11,8 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_OASIS_GENERATOR, WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR,
   WORLD_ASCENSION_LOST_TEMPLE_GENERATOR, WORLD_ASCENSION_DESERT_CELESTIAL_GENERATOR,
   WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR, WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR,
-  WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR, WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR, WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR,
+  WORLD_ASCENSION_WILDS_STARFALL_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -31,16 +32,18 @@ const twinMaw = process.argv.includes('--twin-maw');
 const wildsCanopy = process.argv.includes('--wilds-canopy');
 const wildsUncommon = process.argv.includes('--wilds-uncommon');
 const wildsObservatory = process.argv.includes('--wilds-observatory');
-const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsObservatory;
+const wildsStarfall = process.argv.includes('--wilds-starfall');
+const wildsMonument = wildsObservatory || wildsStarfall;
+const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument;
 const basinSeed = frostfire || wildsCanopy ? 19777 :
-  wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsObservatory ? 42 : -743,
+  wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = 2026;
 const floor = [619, 5, -108], refill = [619, 6, -108], approach = [620, 6, -108];
 const historicEdit = [450, 256, 450, 3];
 const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
-  wildsCanopy, wildsUncommon, wildsObservatory].filter(Boolean).length <= 1);
+  wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall].filter(Boolean).length <= 1);
 const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235], material: 275,
   walkFrom: [573, 8, 1237], approach: [576, 8, 1237], generator: WORLD_ASCENSION_FROSTBOUND_ATLAS_GENERATOR } :
   lostTemple ? { name: 'Lost Temple', cell: [1730, 6, 1185], material: 261,
@@ -55,6 +58,8 @@ const landmark = frostfire ? { name: 'Frostfire Shrine', cell: [575, 11, 1235], 
   walkFrom: [-144, 7, -759], approach: [-139, 7, -759], generator: WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR } :
   wildsObservatory ? { name: 'Amethyst Observatory', cell: [-195, 11, -583], material: 400,
   walkFrom: [-200, 10, -589], approach: [-200, 10, -582], generator: WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR } :
+  wildsStarfall ? { name: 'Starfall Altar', cell: [1600, 9, -233], material: 400,
+  walkFrom: [1595, 8, -239], approach: [1595, 8, -232], generator: WORLD_ASCENSION_WILDS_STARFALL_GENERATOR } :
   desertDiscoveries ? { name: 'Buried Fragment', cell: [685, 11, 60], material: 262,
   walkFrom: [687, 9, 59], approach: [687, 9, 62], generator: WORLD_ASCENSION_DESERT_DISCOVERIES_GENERATOR } :
   lostOasis ? { name: 'Lost Oasis', cell: [559, 9, 30], material: 262,
@@ -73,6 +78,7 @@ const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
 const activeGenerator = landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
 const historical = frostfire ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROUND_GENERATOR, historicEdit]] :
+  wildsStarfall ? [[historicSeed, WORLD_ASCENSION_WILDS_OBSERVATORY_GENERATOR, historicEdit]] :
   wildsObservatory ? [[historicSeed, WORLD_ASCENSION_WILDS_UNCOMMON_GENERATOR, historicEdit]] :
   wildsUncommon ? [[historicSeed, WORLD_ASCENSION_WILDS_CANOPIES_GENERATOR, historicEdit]] :
   wildsCanopy ? [[historicSeed, WORLD_ASCENSION_DESERT_MONUMENTS_GENERATOR, historicEdit]] :
@@ -256,9 +262,10 @@ try {
       wildsCanopy ? [-44, 42, -587] :
       wildsUncommon ? [-136, 13, -760] :
       wildsObservatory ? [-200, 21, -579] :
+      wildsStarfall ? [1595, 15, -224] :
       desertDiscoveries ? [-359, 12, 674] : lostOasis ? [566, 4, 34] : frostAtlas ? [-365, 12, 675] : refill;
     const preservedMaterial = desertDiscoveries ? 278 : lostOasis ? 76 : frostAtlas ? 273 : hollowSun ? 261 : twinMaw ? 262 :
-      wildsCanopy ? 410 : wildsUncommon || wildsObservatory ? 5 : 0;
+      wildsCanopy ? 410 : wildsUncommon || wildsMonument ? 5 : 0;
     assert.equal(await readCell(preservedGround), preservedMaterial);
     if (twinMaw) await walkApproach(firstMaw);
     if (landmark.walkFrom) await walkApproach(landmark);
@@ -331,6 +338,7 @@ try {
         wildsCanopy ? { titanveilCapPreserved: [...preservedGround, preservedMaterial] } :
         wildsUncommon ? { sanctuaryCrownPreserved: [...preservedGround, preservedMaterial] } :
         wildsObservatory ? { observatoryRoofPreserved: [...preservedGround, preservedMaterial] } :
+        wildsStarfall ? { starfallCrestPreserved: [...preservedGround, preservedMaterial] } :
         frostAtlas ? { snowdriftPreserved: [...preservedGround, preservedMaterial] } : { dryBasinBaselinePreserved: true }),
       ...(landmark.walkFrom ? { nativeWalk: { from: landmark.walkFrom, to: landmark.approach } } : {}),
       historicalSaves: historical.map(([seed, generator, edit]) => ({

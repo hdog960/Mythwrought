@@ -29,9 +29,9 @@ export function surveyWildsMonumentSite(world, { id, x, z, turn, allowFootingRel
   const center = world._columnPlan(x, z);
   const floor = Math.max(...center.keys());
   if (!soil.has(center.get(floor))) return null;
-  // The Observatory has four outer pillars. Check their necessary support
+  // The Observatory and Starfall Altar have four outer pillars. Check their support
   // before allocating the complete archived geometry and reserved corridor.
-  if (id === 12 && !allowFootingRelief) {
+  if ((id === 12 || id === 15) && !allowFootingRelief) {
     const [dx, dz] = turn % 2 === 0 ? [5, 4] : [4, 5];
     for (const a of [x - dx, x + dx]) for (const c of [z - dz, z + dz]) {
       const column = world._columnPlan(a, c);
