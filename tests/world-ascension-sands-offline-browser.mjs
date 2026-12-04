@@ -71,9 +71,10 @@ const deepStair = process.argv.includes('--deep-stair');
 const lowestStair = process.argv.includes('--lowest-stair');
 const aetherwildsGateway = process.argv.includes('--aetherwilds-gateway');
 const aetherwildsArrival = process.argv.includes('--aetherwilds-arrival');
+const aetherwildsPosition = process.argv.includes('--aetherwilds-position');
 const aetherwildsHarvest = process.argv.includes('--aetherwilds-harvest');
 const aetherwildsStream = process.argv.includes('--aetherwilds-stream');
-const aetherwildsCrossing = aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
+const aetherwildsCrossing = aetherwildsPosition || aetherwildsHarvest || aetherwildsStream || process.argv.includes('--aetherwilds-crossing');
 const aetherwildsPair = process.argv.includes('--aetherwilds-pair');
 const aetherwildsRod = aetherwildsPair || process.argv.includes('--aetherwilds-rod');
 const aetherwildsOre = aetherwildsRod || process.argv.includes('--aetherwilds-ore');
@@ -265,6 +266,10 @@ const portableProfile = aetherwildsRelic ? 'aetherwilds-v43-device-inputs/relic-
 const readPortable = path => readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', path), 'utf8');
 const imports = portableProfile ? { [basinSeed]: await readPortable(portableProfile) } : {};
 const crossingFixture = aetherwildsCrossing ? JSON.parse(await readPortable('aetherwilds-paired-rod-browser.json')) : null;
+if (aetherwildsPosition) {
+  const harvestFixture = JSON.parse(await readPortable('aetherwilds-rosebell-harvest-browser.json'));
+  crossingFixture.canonical = harvestFixture.canonical;
+}
 if (crossingFixture) {
   const prepared = JSON.parse(imports[basinSeed]);
   prepared.world = JSON.parse(crossingFixture.worldBytes[0]);
@@ -470,7 +475,9 @@ try {
 
   startPhase(activeGenerator + ' shell installation');
   await page.goto(url + scope + (aetherwildsArrival ? '?local-arrival-audit=1' : '?production-ui=1'), { waitUntil: 'domcontentloaded' });
-  await settle(basinSeed, activeGenerator);
+  if (aetherwildsPosition) {
+    await page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1');
+  } else await settle(basinSeed, activeGenerator);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
   const manifest = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json'), 'utf8'));
   const assets = Object.entries(manifest.assets).filter(([name]) =>
@@ -492,26 +499,71 @@ try {
   console.error('Verified the SHA-256 digest of all ' + assets.length + ' cached public assets');
   await context.setOffline(true);
 
-  if (aetherwildsHarvest) {
+  const readHarvest = () => page.evaluate(async ({ scope, prefix, key }) => {
+    const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open(prefix + GAMEPLAY_DB);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
+        const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
+        transaction.oncomplete = () => { db.close(); resolve(JSON.parse(request.result)); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
+      };
+    });
+  }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
+
+  if (aetherwildsPosition) {
+    startPhase('save the actual Aetherwilds position past a streamed boundary');
+    const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    const sceneReady = () => page.waitForFunction(() => document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1' &&
+      Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) > 0);
+    await sceneReady();
+    assert.deepEqual(await readHarvest(), crossingFixture.canonical);
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.08));
+    await page.locator('#scene').focus();
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(() => {
+        const moved = window.__mythwroughtTest.m5ObservedPose();
+        return moved.onGround && moved.z >= -2011;
+      }, undefined, { timeout: 90000 });
+    } finally { await page.keyboard.up('w'); }
+    await saveWithMenu();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Aetherwilds position saved');
+    const state = await readHarvest(), record = JSON.parse(state.state).aetherwildsPosition;
+    assert.equal(state.revision, 17);
+    assert.ok(record.pose.z >= -2011);
+    assert.equal(record.crossingId, JSON.parse(state.state).crossing.lastCrossingId);
+    assert.deepEqual(state.receipts.slice(0, 16), crossingFixture.canonical.receipts);
+    const savePos = await pose();
+    assert.equal(savePos.z, record.pose.z);
+    await page.locator('#save').click();
+    assert.deepEqual(await readHarvest(), state);
+
+    startPhase('rebuild remote native owners and restore the exact field position offline');
+    const cold = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(cold.fromServiceWorker());
+    await sceneReady();
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Restored your Aetherwilds position');
+    const resumed = await pose();
+    assert.ok(Math.hypot(resumed.x - savePos.x, resumed.z - savePos.z) < .01 && Math.abs(resumed.feet - savePos.feet) < .01);
+    assert.equal(resumed.yaw, savePos.yaw);
+    const resident = await page.locator('#scene').evaluate(node => JSON.parse(node.dataset.aetherwildsOwners));
+    assert.ok(resident.keys.includes('sky:-123,-126,0') && resident.keys.includes('sky:-123,-127,0'));
+    assert.deepEqual(await readHarvest(), state);
+    assert.deepEqual(await saved(basinSeed), crossingFixture.worldBytes);
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), offlineAssets: assets.length,
+      savePos, resumed, record, receipt: state.receipts.at(-1), canonical: state, resident,
+      exactColdReplay: true, mainSavePreserved: true }, null, 2));
+  } else if (aetherwildsHarvest) {
     startPhase('gather a naturally generated original Rosebell through stock Mine');
     const hint = page.locator('#targetInfo');
     const aimRosebell = () => page.evaluate(() => window.__mythwroughtTest.aimAtStagedPoint(-1965.5, 34.67, -2025.5));
     const waitAetherwilds = () => page.waitForFunction(() =>
       document.querySelector('#scene').dataset.activeDimension === 'aetherwilds_v1' &&
       Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices) > 0);
-    const readHarvest = () => page.evaluate(async ({ scope, prefix, key }) => {
-      const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
-      return new Promise((resolve, reject) => {
-        const open = indexedDB.open(prefix + GAMEPLAY_DB);
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const db = open.result, transaction = db.transaction(GAMEPLAY_STORE);
-          const request = transaction.objectStore(GAMEPLAY_STORE).get(key);
-          transaction.oncomplete = () => { db.close(); resolve(JSON.parse(request.result)); };
-          transaction.onabort = () => { db.close(); reject(transaction.error); };
-        };
-      });
-    }, { scope, prefix: V8_STORAGE_PREFIX, key: crossingFixture.canonical.scope });
     const readStream = () => page.locator('#scene').evaluate(scene => ({ count: Number(scene.dataset.aetherwildsRenderedVertices),
       ...JSON.parse(scene.dataset.aetherwildsOwners) }));
     await reload(basinSeed, activeGenerator);

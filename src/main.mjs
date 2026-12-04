@@ -1314,6 +1314,13 @@ function start(nonblockStage=null,developmentHost=null){
     canvas.parentElement.append(controls);
     const readAnchor=()=>verifyWriter()&&pair?
       observeAetherwildsRodAnchor(relicWorld,pair,shrinePlayer(),eye(),facing(),resident,readRevision):null;
+    function readPosition(){
+      if(!nativeDimension||!verifyWriter()||!player.onGround||document.hidden||graphicsLost||crossingBusy||
+         !nativeDimension.ready()||!nativeDimension.contains(player)||
+         !collides(nativeDimension.world,player.x,player.feet-.05,player.z))return null;
+      const {x,feet,z,yaw,pitch}=player;
+      return {x,feet,z,yaw,pitch};
+    }
     function readPlant(){
       if(!verifyWriter()||!nativeDimension||crossingBusy)return null;
       return observeAetherwildsHarvest(arrivalTerrain,shrinePlayer(),eye(),facing(),nativeDimension.resident);
@@ -1357,21 +1364,30 @@ function start(nonblockStage=null,developmentHost=null){
       }
       if(!inspectCrossingRod(pair.a)?.safe)throw Error('The gateway return landing is unavailable');
     }
-    function applyCrossingLocation(point){
-      if(!point)return;
+    function applyCrossingLocation(point,savedPose=null){
       const active=point.dimension===pair.b.dimension;
-      if(active)nativeDimension=ensureDestination();
-      else{
+      let pose=null;
+      if(active){
+        nativeDimension=ensureDestination();
+        if(savedPose&&!collides(nativeDimension.world,savedPose.x,savedPose.feet,savedPose.z)&&
+           collides(nativeDimension.world,savedPose.x,savedPose.feet-.05,savedPose.z)){
+          const required=physicalBodyRegions(savedPose)??[];
+          for(let remaining=required.length;remaining>0&&!nativeDimension.contains(savedPose);remaining--)
+            nativeDimension.approach(savedPose,savedPose,performance.now());
+          if(nativeDimension.contains(savedPose))pose=savedPose;
+        }
+      }else{
         ensureMainLanding();
         nativeDimension=null;
         destination?.close();destination=null;
       }
       mobSession?.dismount();
       cancelAllPointers();
-      Object.assign(player,{x:point.x+.5,feet:point.y+.001,z:point.z+.5,
-        vX:0,vY:0,vZ:0,onGround:true,yaw:active?-Math.PI*.75:0,pitch:0});
+      Object.assign(player,pose??{x:point.x+.5,feet:point.y+.001,z:point.z+.5,
+        yaw:active?-Math.PI*.75:0,pitch:0},{vX:0,vY:0,vZ:0,onGround:true});
       seedLabel.textContent=active?'AETHERWILDS':'WORLD '+world.seed;
       canvas.dataset.activeDimension=point.dimension;
+      return Boolean(pose);
     }
     function nearReturn(){
       const point=currentCrossingPose();
@@ -1383,7 +1399,7 @@ function start(nonblockStage=null,developmentHost=null){
         arrivalTerrain=createAetherwildsArrival(relicWorld.seed);
         pair=aetherwildsRodPair(relicSite,arrivalTerrain.arrival);
         return openPrivateAetherwildsRelic({indexedDB:databaseFactory,site:relicSite,
-          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,
+          seed:relicWorld.seed,readPedestal,verifyWriter,oreHost,rodHost:{pair,observeAnchor:readAnchor,readPlant,readPosition,
             crossing:{readPose:currentCrossingPose,observe:inspectCrossingRod}}});
       }).catch(error=>{
         ownerPromise=null;
@@ -1467,10 +1483,13 @@ function start(nonblockStage=null,developmentHost=null){
             restoredLocation=true;
             const saved=await (await openRelicOwner()).recoverCrossing();
             if(!saved.ok){message('The crossing needs save recovery.');return;}
-            const point=JSON.parse(saved.state).crossing?.player;
+            const state=JSON.parse(saved.state),point=state.crossing?.player;
             if(point){
-              applyCrossingLocation(point);
-              message(point.dimension===pair.b.dimension?'Returned to your Aetherwilds landing':'Recovered the gateway crossing');
+              const savedPose=state.aetherwildsPosition?.crossingId===state.crossing.lastCrossingId?
+                state.aetherwildsPosition.pose:null;
+              const restored=applyCrossingLocation(point,savedPose);
+              message(point.dimension===pair.b.dimension?(restored?'Restored your Aetherwilds position':
+                'Returned to your Aetherwilds landing'):'Recovered the gateway crossing');
             }
           });
         }
@@ -1570,7 +1589,15 @@ function start(nonblockStage=null,developmentHost=null){
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
-    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,
+    const savePosition=async()=>{
+      try{
+        const result=await (await openRelicOwner()).savePosition();
+        const text=result.ok?'Aetherwilds position saved':'Stand on solid terrain to save your Aetherwilds position.';
+        saveHealth.textContent=text;
+        message(text);
+      }catch{message('The Aetherwilds position could not be saved. Try again.');}
+    };
+    return {site:relicSite,verifyWriter,harvest,refresh,recoverHarvest,gather,savePosition,
       get busy(){return oreInFlight;},get needsRecovery(){return oreNeedsRecovery;},
       restoreGraphics(){if(nativeDimension)nativeDimension=ensureDestination();},
       protects(cell){
@@ -3633,7 +3660,10 @@ function start(nonblockStage=null,developmentHost=null){
     // Return keyboard/gamepad-like input focus to world after closing modal.
     canvas.focus({preventScroll:true});
   };
-  document.getElementById('save').onclick=()=>{if(save())message('World edits verified and saved');};
+  document.getElementById('save').onclick=()=>{
+    if(nativeDimension){void relicRuntime?.savePosition();return;}
+    if(save())message('World edits verified and saved');
+  };
   // User-initiated diagnostics only; no world write, migration, auto-repair or
   // fabricated physical-device acceptance. On-screen report can be copied on iOS.
   const auditReport=document.getElementById('auditReport');
