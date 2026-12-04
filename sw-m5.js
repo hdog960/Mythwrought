@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261204-aw-prism-hopper-rc1';
-const ASSET_RELEASE='20261204-aw-prism-hopper-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261204-uni-canonical-health-port-rc1';
+const ASSET_RELEASE='20261204-uni-canonical-health-port-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -138,6 +138,10 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/exclusive-gameplay-world.mjs",
   "./src/age-of-integration/guarded-gameplay-host.mjs",
   "./src/age-of-integration/health-reservation.mjs",
+  "./src/age-of-integration/player-health-lifecycle.mjs",
+  "./src/age-of-integration/health-commit-ack.mjs",
+  "./src/age-of-integration/canonical-mob-health.mjs",
+  "./src/age-of-integration/reserved-mob-health.mjs",
   "./src/age-of-integration/nonlethal-starter-hit.mjs",
   "./src/age-of-integration/starter-attack-producer.mjs",
   "./src/age-of-integration/starter-combat-ports.mjs",

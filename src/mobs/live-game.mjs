@@ -14,6 +14,8 @@ import {PopulationManager} from './ecology.mjs';
 import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionForY} from '../depth.mjs';
+import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
+import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
 
 export const LIVE_MOB_COUNT=40;
 export const LIVE_MOB_ACTIVE_LIMIT=DEFAULT_ACTIVE_MOBS;
@@ -57,7 +59,7 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
-  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1
+  sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -65,6 +67,9 @@ export function createLiveMobSession({
     typeof skyAt!=='function'||typeof caveAt!=='function'||
     typeof playerAt!=='function')
     throw TypeError('Invalid live mob host');
+  if(canonicalHealth!==null&&(!['isCurrent','project','settleDamage','revive','recover','refresh','cancelPending','retire']
+    .every(key=>typeof canonicalHealth?.[key]==='function')||canonicalHealth.isCurrent()!==true||!canonicalHealth.project()))
+    throw TypeError('Invalid canonical health lease');
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
@@ -73,7 +78,8 @@ export function createLiveMobSession({
   if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
     throw TypeError('Invalid natural starter witness limit');
   const nativeStarterBirths=trackBirth?new Map():null;
-  let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=100,lastStored=null,elapsed=0;
+  let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=canonicalHealth===null?100:null,lastStored=null,elapsed=0;
+  const playerHealth=()=>canonicalHealth===null?health:canonicalHealth.project()?.health??null;
   // Original M7 ground IDs 400–410 are physical full cubes, but the generic
   // source mob shape reader treats them as unknown. The current owner approves
   // historical M7, Enchanted P2, Snow P1 and Mountain V8 exact profiles.
@@ -167,7 +173,7 @@ export function createLiveMobSession({
     // Creative egg transaction must still propagate an unexpected authority
     // exception to the existing rollback/quarantine handler.
     if(disposed||readOnly)return false;
-    try{return world.seed===seed&&allowWrites()===true;}
+    try{return world.seed===seed&&allowWrites()===true&&(canonicalHealth===null||canonicalHealth.isCurrent()===true);}
     catch(error){
       if(quarantineOnAuthorityError)throw error;
       return false;
@@ -176,9 +182,17 @@ export function createLiveMobSession({
   const player={
     id:OWNER,height:1.72,threatening:true,
     get position(){return playerAt();},
-    get alive(){return health>0;},
+    get alive(){return playerHealth()>0;},
+    ...(canonicalHealth===null?{}:{async settleDamage(event){
+      if(!canAct())return null;
+      const ack=await canonicalHealth.settleDamage(event);
+      if(!canAct())return null;
+      if(ack?.status==='committed'&&ack.playEffect===true)onPlayerDamage({health:ack.health.health,
+        amount:ack.outcome.healthBefore-ack.outcome.healthAfter,down:ack.outcome.down});
+      return ack;
+    }}),
     damage(amount){
-      if(!canAct()||health<=0||damageCooldown>0||
+      if(canonicalHealth!==null||!canAct()||health<=0||damageCooldown>0||
          !Number.isFinite(amount)||amount<=0)return false;
       health=Math.max(0,health-amount);
       damageCooldown=.7;
@@ -190,7 +204,7 @@ export function createLiveMobSession({
     if(!canAct()||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
     elapsed+=dt;
-    damageCooldown=Math.max(0,damageCooldown-dt);
+    if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     companions.advance(dt);animals.advance(dt);
     const observer=player.position;
     const revision=trackBirth?query.revision():null;
@@ -423,20 +437,31 @@ export function createLiveMobSession({
       lastStored=value;return true;
     }catch(error){readOnly=true;damaged=true;return false;}
   }
-  function revive(){if(disposed||projection)return health;health=100;damageCooldown=2;return health;}
+  function revive(){
+    if(disposed||projection)return playerHealth();
+    if(canonicalHealth!==null)return canAct()?canonicalHealth.revive():Promise.resolve(null);
+    health=100;damageCooldown=2;return health;
+  }
   function status(){return {
     enabled:!disposed,species:LIVE_MOB_COUNT,counts:engine.counts(),
-    health,readonly:readOnly,damaged,companions:companions.slots().length,
+    health:playerHealth(),readonly:readOnly,damaged,companions:companions.slots().length,
     mounted:Boolean(riderPosition()),creativeSpawned:creativeSpawnIds.size,gpuSafe:true,elapsed,
     ...(projection?{projection:'uni-committed'}:{})
   };}
   function dispose(){
     if(disposed)return;
     disposed=true; // Revoke old-world authority before engine removal events.
+    canonicalHealth?.retire();
+    combat.clearProjectiles();
     engine.dispose();
   }
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,
+    ...(canonicalHealth===null?{}:{
+      recoverHealth:()=>canAct()?canonicalHealth.recover():Promise.resolve(null),
+      refreshHealth:()=>canAct()?canonicalHealth.refresh():Promise.resolve(false),
+      cancelPendingHealth:()=>canAct()?canonicalHealth.cancelPending():Promise.resolve(null)
+    }),
     toggleMount,dismount,riderPosition,steerMount,breedNearby,companionOrder,
     get query(){return query;}, get engine(){return rosterView;}};
   if(trackBirth)nativeStarterReaders.set(session,id=>{
@@ -447,4 +472,10 @@ export function createLiveMobSession({
       birth:null;
   });
   return session;
+}
+
+export async function openCanonicalLiveMobSession(options,authority){
+  const canonicalHealth=await (authority?.reservationMode===true?openReservedMobHealth(authority):openCanonicalMobHealth(authority));
+  try{return createLiveMobSession({...options,canonicalHealth});}
+  catch(error){canonicalHealth.retire();throw error;}
 }
