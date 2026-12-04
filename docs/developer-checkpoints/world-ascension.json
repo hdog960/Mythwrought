@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "494fdb844164ceb404f6282a21101bfb617113b2",
+  "head": "ac90f438e6a4568c8117722a45ff105bbb06ce56",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "The v40 development profile qualifies closed Civilization startup and original UNI combat and crafting",
+  "phase": "The second temperate town adds the original Theater with a fourth compact save receipt",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The seed-180 two-house placement recovers an interrupted save under the native journal on v40. Chromium on v82 cold reopens immutable placement and loot receipts, one Splitwood Slat and one Dry Twig following strict handcraft receipt 27. Earlier v39 reproduction keeps its own exact fixture.",
-  "blocker": "The v40 Civilization and handcraft validation is a closed development fixture. Physical iPhone qualification and separate creator production approval remain pending.",
-  "remaining": "Complete remaining original development roadmap lanes, including larger CIV districts, inventory and commerce authority, deeper Underworld and physical release gates.",
-  "next": "Continue a bounded original content slice. Check exact inherited Underworld lowest-layer sources for compatible supported geometry, or advance the second town through the existing service and plot owners.",
+  "done": "Pinned Theater geometry at [1843,9,315] adds 558 authored walk positions and two native links of 10 and 11 positions to the Jeweler's paths. The two medium houses, 133 cobbles and Jeweler stay exact. The closed v82 game verified the compact fourth receipt and cold-reopened the Theater entrances while all earlier receipts remained exact.",
+  "blocker": "Natural lots and connections must satisfy the original terrain, collision and storage budgets. Physical iPhone qualification and separate creator production approval remain open.",
+  "remaining": "Grow the second town beyond its four provisional buildings and complete its citizen, economy and production admission gates. The original town needs 12 to 16 buildings.",
+  "next": "Generalize the existing compact town residence audit to read the second town's verified Theater stage, then survey a bounded cohort of original medium houses with exact links to the paved road and current service approaches.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "tools/civilization/audit-village-cohort.mjs --durable with pinned Builder and UNI and --deep-profile reopened the exact placement receipt in a new process.",
-    "tests/civ-closed-game-browser.mjs --starter-handcraft passed on the disposable v40 native saves with no browser errors.",
-    "Node syntax and git diff --check passed."
+    "The native --district --service --second-service stage verified all previous construction and routes, 558 Theater positions, and the new routes in both directions.",
+    "The Chromium --second-town fixture reopened both houses and both services through strict receipts 1 to 4. Common format validation verifies compact stages.",
+    "Exact first placement, paving and Jeweler hashes matched checkpoint 173."
   ],
   "files": [
-    "tools/civilization/audit-village-cohort.mjs",
+    "tools/civilization/audit-temperate-town-medium.mjs",
+    "tools/civilization/town-service-survey.mjs",
+    "tools/civilization/village-plot-replay.mjs",
     "tests/civ-closed-game-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v40-durable-startup.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/uni-v40-starter-handcraft-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-four-buildings-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/civ-v39-second-town-four-buildings-browser.json"
   ],
   "recovery": [
-    "Recreate the disposable v40 browser input using the documented --durable command and --deep-profile. The authorized v82 dev release remains 20261204-underworld-deep-stair-rc2."
+    "Rebuild the second-town fixture with --stage=PATH. Theater service record SHA-256 df05fe52f583a1f6af418d11af7d8e87baf31a3cc939632800a0b7182756f8da, format 5.",
+    "The independent lowest Underworld probe refused the existing drifting stair shapes in both signed current deep sites. A different source-supported fourth-layer approach is needed."
   ]
 }
