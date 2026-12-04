@@ -56,7 +56,7 @@ const regionSamples = [0, 64, 127], cacheTiles = 32;
 
 // Keep the original catalog's straight walk and settled end pose for deciding
 // which approach to mount. A successful waypoint walk alone can select a different bank.
-function walkOasisApproach(world, route, axis) {
+export function walkDesertDiscoveryApproach(world, route, axis) {
   const [x, feet, z] = route[0], end = route.at(-1), component = axis === 'x' ? 0 : 2;
   const direction = Math.sign(end[component] - route[0][component]);
   const yaw = axis === 'x' ? direction * Math.PI / 2 : direction > 0 ? 0 : Math.PI;
@@ -97,7 +97,7 @@ export function createAscensionLostOases(world, readNatural, reservedAt) {
       if (!plan || plan.cells.some(([, y]) => y > WORLD_MAX_Y)) continue;
       const cells = new Map(plan.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
       const view = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? readNatural(x, y, z) };
-      if (walkOasisApproach(view, plan.approach, plan.axis) && walkOasisApproach(view, plan.approach.toReversed(), plan.axis))
+      if (walkDesertDiscoveryApproach(view, plan.approach, plan.axis) && walkDesertDiscoveryApproach(view, plan.approach.toReversed(), plan.axis))
         return { cells, x, z, low: Math.min(...plan.cells.map(cell => cell[1])), high: Math.max(...plan.cells.map(cell => cell[1])) };
     }
     return null;
