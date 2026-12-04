@@ -38,28 +38,39 @@ const rotations = [
 const coordinates = key => key.split(',').map(Number);
 const cardinal = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-function connectUpper(terminal, upper, canStand) {
-  const key = ({ x, y, z }) => [x, y, z].join(',');
-  const queue = [terminal], prior = new Map([[key(terminal), null]]);
-  const goal = key(upper);
-  for (let i = 0; i < queue.length && i < 700 && !prior.has(goal); i++) {
-    const point = queue[i];
+const cellKey = ({ x, y, z }) => [x, y, z].join(',');
+
+function connectUpper(terminal, upper, canClear, canSupport) {
+  const first = { point: terminal, route: [], cuts: new Set(), supports: new Set() };
+  const queue = [first], seen = new Set();
+  const terminalKey = cellKey(terminal);
+  const goal = cellKey(upper);
+  const distance = p => Math.max(upper.y - p.y, Math.abs(p.x - upper.x) + Math.abs(p.z - upper.z));
+  for (let i = 0; queue.length && i < 700; i++) {
+    queue.sort((a, b) => a.route.length + distance(a.point) - b.route.length - distance(b.point) ||
+      distance(a.point) - distance(b.point));
+    const { point, route, cuts, supports } = queue.shift();
+    if (cellKey(point) === goal) return { route, cuts, supports };
     for (const [dx, dz] of cardinal) for (const dy of [0, 1]) {
       const next = { x: point.x + dx, y: point.y + dy, z: point.z + dz };
-      const id = key(next);
-      if (Math.abs(next.x - upper.x) > 8 || Math.abs(next.z - upper.z) > 8 ||
-          next.y > upper.y || prior.has(id) || !canStand(next, point)) continue;
-      prior.set(id, key(point));
-      queue.push(next);
+      const { x, y, z } = next;
+      if (Math.abs(x - upper.x) > 8 || Math.abs(z - upper.z) > 8 || y > upper.y) continue;
+      const floor = [x, y - 1, z].join(',');
+      const clearance = [[x, y, z].join(','), [x, y + 1, z].join(',')];
+      // The controller crosses the lower tread before it reaches the upper one.
+      if (dy) clearance.push([point.x, point.y + 2, point.z].join(','));
+      if (cuts.has(floor) || clearance.includes(floor) || !canSupport(floor) ||
+          clearance.some(key => supports.has(key) || !canClear(key))) continue;
+      const nextCuts = new Set([...cuts, ...clearance]), nextSupports = new Set([...supports, floor]);
+      const nextKey = cellKey(next);
+      if (nextKey === terminalKey || route.some(p => cellKey(p) === nextKey)) continue;
+      const key = nextKey + '|' + [...nextCuts].sort().join(';') + '|' + [...nextSupports].sort().join(';');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      queue.push({ point: next, route: [...route, next], cuts: nextCuts, supports: nextSupports });
     }
   }
-  if (!prior.has(goal)) return null;
-  const path = [];
-  for (let last = goal; prior.get(last) !== null; last = prior.get(last)) {
-    const [x, y, z] = coordinates(last);
-    path.push({ x, y, z });
-  }
-  return path.reverse();
+  return null;
 }
 
 const outcomes = [];
@@ -79,7 +90,7 @@ for (const seed of [179, 180, -743, 10301]) {
   for (let z = -radius; z <= radius; z++) for (let x = -radius; x <= radius; x++) regions.push([x, z]);
   regions.sort(([ax, az], [bx, bz]) => Math.hypot(ax, az) - Math.hypot(bx, bz) || ax - bx || az - bz);
   if (seed === 179) regions.unshift([-3, -9]);
-  const refusals = {};
+  const refusals = {}, nearestFailures = [];
   let found = 0;
   function refuse(reason) {
     refusals[reason] = (refusals[reason] ?? 0) + 1;
@@ -139,49 +150,29 @@ for (const seed of [179, 180, -743, 10301]) {
       const entrance = survey.plan;
       const terminal = stair.at(-1);
       const kept = new Set([...footprint.support, ...entrance.support]);
-      const alreadyOpen = (x, y, z) => cuts.has([x,y,z].join(',')) ||
-        entrance.cuts.has([x,y,z].join(',')) || world.get(x, y, z) === BLOCK.AIR;
-      const canClear = (x, y, z) => {
-        const point = [x, y, z];
-        return alreadyOpen(...point) || (!kept.has(point.join(',')) && networkAirAt(seed, ...point) &&
-          !unsafe(point, world.get(...point)));
-      };
-      const connector = connectUpper(terminal, upper, (next, previous) => {
-        const { x, y, z } = next, floor = [x, y - 1, z];
-        return !alreadyOpen(...floor) && !unsafe(floor, world.get(...floor)) &&
-          [0, 1, 2].every(offset => canClear(x, y + offset, z)) &&
-          (y === previous.y || canClear(previous.x, previous.y + 2, previous.z));
+      const existingCuts = new Set([...cuts, ...entrance.cuts]);
+      const connector = connectUpper(terminal, upper, key => {
+        const point = coordinates(key), id = world.get(...point);
+        return !kept.has(key) && (existingCuts.has(key) || id === BLOCK.AIR ||
+          (networkAirAt(seed, ...point) && !unsafe(point, id)));
+      }, key => {
+        const point = coordinates(key), id = world.get(...point);
+        return id !== BLOCK.AIR && !existingCuts.has(key) && !unsafe(point, id);
       });
       if (!connector) {
         refuse('hub-connector-refused');
         continue;
       }
-      const bodyLength = stair.length;
-      stair.push(...connector);
-      const joined = [...stair.map(({ x, y, z }) => ({ x, feet: y, z })), ...entrance.route.slice(1)];
-      const joinedCuts = new Set([...cuts, ...entrance.cuts]);
-      const supports = new Set([...footprint.support, ...entrance.support]);
-      let connectorSafe = true;
-      for (const { x, y, z } of stair.slice(bodyLength - 1)) {
-        const floor = [x, y - 1, z], id = world.get(...floor);
-        if (id === BLOCK.AIR || unsafe(floor, id) || joinedCuts.has(floor.join(','))) {
-          connectorSafe = false;
-          break;
-        }
-        supports.add(floor.join(','));
-        for (let dy = 0; dy < 2; dy++) {
-          const point = [x, y + dy, z], key = point.join(',');
-          const id = world.get(...point);
-          if (id === BLOCK.AIR || joinedCuts.has(key)) continue;
-          if (!networkAirAt(seed, ...point) || unsafe(point, id)) { connectorSafe = false; break; }
-          joinedCuts.add(key);
-        }
-        if (!connectorSafe) break;
-      }
-      if (!connectorSafe || [...supports].some(key => joinedCuts.has(key))) {
+      const joinedCuts = new Set(existingCuts);
+      for (const key of connector.cuts) if (world.get(...coordinates(key)) !== BLOCK.AIR) joinedCuts.add(key);
+      const supports = new Set([...kept, ...connector.supports]);
+      if ([...supports].some(key => joinedCuts.has(key))) {
         refuse('hub-connector-refused');
         continue;
       }
+      const hubIndex = stair.length + connector.route.length - 1;
+      const joined = [...stair, ...connector.route].map(({ x, y, z }) => ({ x, feet: y, z }));
+      joined.push(...entrance.route.slice(1));
       const view = Object.create(world, {
         get: { value(x, y, z) { return joinedCuts.has(`${x},${y},${z}`) ? BLOCK.AIR : world.get(x, y, z); } }
       });
@@ -189,6 +180,17 @@ for (const seed of [179, 180, -743, 10301]) {
       const down = traverseRetainedDescent(view, joined.toReversed());
       if (!up.ok || !down.ok) {
         refuse('native-route-refused');
+        for (const [direction, replay] of [['up', up], ['down', down]]) {
+          if (replay.ok) continue;
+          const index = direction === 'up' ? replay.reached : joined.length - 1 - replay.reached;
+          const segment = index < stair.length ? 'body' : index <= hubIndex ? 'connector' : 'entrance';
+          const step = direction === 'up' ? 1 : -1;
+          nearestFailures.push({ region: [rx, rz], shape, direction, segment, stations: joined.length,
+            reached: replay.reached, reason: replay.reason, from: joined[index - step] ?? null,
+            to: joined[index], blockedAt: replay.blockedAt ?? null });
+        }
+        nearestFailures.sort((a, b) => b.reached / b.stations - a.reached / a.stations);
+        nearestFailures.length = Math.min(nearestFailures.length, 6);
         continue;
       }
       const rows = actualGallerySectionCosts(joinedCuts, source.naturalAt);
@@ -201,7 +203,7 @@ for (const seed of [179, 180, -743, 10301]) {
     }
     if (found >= 2) break;
   }
-  outcomes.push({ seed, refusals });
+  outcomes.push({ seed, refusals, nearestFailures });
   assert.deepEqual(world.save().edits, []);
 }
 console.log(JSON.stringify({ sourceHead, generator, drifting, outcomes }, null, 2));
