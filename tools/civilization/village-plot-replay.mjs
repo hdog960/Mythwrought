@@ -32,6 +32,7 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../../src/seeds.mjs';
 import { BLOCK, chunkCoord, collides, meshChunk } from '../../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { UPPER_SECTION_BYTES } from '../../src/world-height-budget.mjs';
+import { readNaturalOasisWater, surveyVillageOases } from './village-oasis-survey.mjs';
 
 const sha256 = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -176,6 +177,33 @@ export async function replayVillagePlot({ world, overlay, plan, approach, doorCr
   const walking = walkHouse(loaded, prepared.positioned[0], doorCrossing);
   const { snapshotSha256, ...snapshot } = replaySnapshot(loaded, reloaded, prepared.staged);
   return { ...snapshot, ...walking, snapshotSha256 };
+}
+
+export async function replayVillageOasis({ world, overlay, plan, approach, doorCrossing, route, oasis }) {
+  assert.deepEqual(route[0], approach.at(-1));
+  const prepared = await stageVillagePlots(world, [{ overlay, plan, approach }]);
+  const { loaded, reloaded } = reopenVillage(world, prepared);
+  const snapshot = replaySnapshot(loaded, reloaded, prepared.staged);
+  const waterCells = oasis.water.map(({ at }) => at);
+  assert.deepEqual(readNaturalOasisWater(loaded, waterCells), oasis.water);
+  const positions = route.map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = traverseRetainedDescent(loaded, positions), reverse = traverseRetainedDescent(loaded, positions.toReversed());
+  assert.ok(forward.ok && reverse.ok);
+  assert.equal(forward.reached, route.length);
+  assert.equal(reverse.reached, route.length);
+  const house = walkHouse(loaded, prepared.positioned[0], doorCrossing);
+  assert.deepEqual(replaySnapshot(loaded, reloaded, prepared.staged), snapshot);
+  return { snapshot, house, forward, reverse, waterSha256: sha256(oasis.water) };
+}
+
+export function surveySavedVillageOases(extensionFixture, point) {
+  const { seed, staged } = JSON.parse(JSON.parse(extensionFixture.record).raw);
+  const storage = storageForVillageImage(seed, staged);
+  const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
+  mountConstruction(world, storage);
+  const result = surveyVillageOases(world, point);
+  assert.deepEqual(readVillagePlacementSave(storage, seed), staged);
+  return result;
 }
 
 export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {
