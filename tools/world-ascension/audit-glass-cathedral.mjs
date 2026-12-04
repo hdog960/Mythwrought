@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR as cathedral,
   WORLD_ASCENSION_ECHOING_HALL_GENERATOR as hall, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR as forest,
-  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR as vaultRidge } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BLOCK, chunkWindow, meshChunk } from '../../src/voxel.mjs';
@@ -14,11 +14,12 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode] = process.argv.slice(2);
-assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary');
+assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary' || mode === '--vault-and-ridge');
 const echoingHall = mode === '--echoing-hall';
 const crownAndSanctuary = mode === '--crown-and-sanctuary';
-const current = crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
-const previous = crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
+const vaultAndRidge = mode === '--vault-and-ridge';
+const current = vaultAndRidge ? vaultRidge : crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
+const previous = vaultAndRidge ? sanctuaries : crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
 const sourceHead = '0f415334a1d965e097824e144f861e089989bfcd';
 assert.ok(source, 'Pass the pinned Shattered Peaks source checkout');
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
@@ -31,7 +32,7 @@ const [{ ShatteredPeaksStrataWorld }, { surveyShatteredPeaksDiscoveryTile }, { s
 const digest = mesh => createHash('sha256').update(new Uint8Array(mesh.buffer)).digest('hex');
 
 function auditSite({ seed, tile, origin, probes, cells, crest, version = echoingHall ? 4 : 3,
-  family = echoingHall ? 'The Echoing Hall' : 'The Glass Cathedral', footings = echoingHall ? 14 : 10, stations = 13 }) {
+  family = echoingHall ? 'The Echoing Hall' : 'The Glass Cathedral', footings = echoingHall ? 14 : 10, roof = 0, stations = 13 }) {
   const donor = new ShatteredPeaksStrataWorld(seed);
   let scan, cursor, examined = 0;
   do {
@@ -44,7 +45,9 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
   assert.equal(examined, probes);
   const formation = scan.discovery;
   assert.deepEqual(formation.origin, origin);
-  assert.deepEqual(formation.crest, crest);
+  const pinnacle = formation.crest ?? formation.marker;
+  assert.deepEqual(pinnacle, crest);
+  assert.equal((formation.roof ?? []).length, roof);
   assert.equal(formation.cells.length, cells);
   assert.equal(formation.footings.length, footings);
   assert.equal(formation.route.length, stations);
@@ -52,12 +55,13 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
   const world = new FourRegionWorld(seed, profile);
   const old = new FourRegionWorld(seed, fourRegionProfile(seed, previous));
   for (const [x, y, z, id] of formation.cells) {
-    assert.equal(old.get(x, y, z), BLOCK.AIR);
+    assert.equal(old.get(x, y, z), roof ? donor.get(x, y, z) : BLOCK.AIR);
+    if (id === BLOCK.AIR) assert.notEqual(old.get(x, y, z), BLOCK.AIR);
     assert.equal(world.get(x, y, z), id);
     assert.equal(world.naturalUnderworldCutAt(x, y, z), false);
     assert.equal(world.environmentCaves.get(x, y, z), undefined);
   }
-  for (const feet of formation.footings) assert.equal(world.get(...feet), old.get(...feet));
+  for (const point of [...formation.footings, ...(formation.roof ?? [])]) assert.equal(world.get(...point), old.get(...point));
   const route = formation.route.map(([x, feet, z]) => ({ x, feet, z }));
   const forward = traverseRetainedDescent(world, route), reverse = traverseRetainedDescent(world, route.toReversed());
   assert.equal(forward.reached, route.length);
@@ -80,17 +84,44 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
   }
   assert.equal(meshes.length, owners.size);
   assert.ok(meshes.reduce((total, buffer) => total + buffer.bytes, 0) <= UPPER_STAGE_BYTES);
-  const initial = world.save(), crestBlock = [...formation.crest, world.get(...formation.crest)];
-  assert.equal(world.set(...formation.crest, BLOCK.AIR), true);
+  const initial = world.save(), crestBlock = [...pinnacle, world.get(...pinnacle)];
+  assert.equal(world.set(...pinnacle, BLOCK.AIR), true);
   const reopened = restoreFourRegionWorld(world.save(), profile);
-  assert.equal(reopened.get(...formation.crest), BLOCK.AIR);
-  assert.deepEqual(reopened.save().edits, [[...formation.crest, BLOCK.AIR]]);
+  assert.equal(reopened.get(...pinnacle), BLOCK.AIR);
+  assert.deepEqual(reopened.save().edits, [[...pinnacle, BLOCK.AIR]]);
   assert.equal(reopened.set(...crestBlock), true);
   assert.deepEqual(reopened.save(), initial);
   assert.deepEqual(old.save(), initial);
   return { seed, tile, probes: examined, origin: formation.origin, crest: crestBlock, cells: formation.cells.length,
-    footings: formation.footings, route: formation.route, forward, reverse,
+    footings: formation.footings, ...(roof ? { roof: formation.roof, cuts: formation.cells.filter(([, , , id]) => id === BLOCK.AIR).length } : {}),
+    route: formation.route, forward, reverse,
     residents: residents.length, upperResidents: occupied.length, meshes };
+}
+
+if (vaultAndRidge) {
+  const cases = [
+    { seed: -743, tile: [-4, -2], origin: [-391, 34, -148], crest: [-395, 36, -144], probes: 350, cells: 243,
+      version: 7, family: 'The Vault of Stone', footings: 87, roof: 69, stations: 17 },
+    { seed: -743, tile: [-6, -2], origin: [-672, 31, -141], crest: [-669, 48, -141], probes: 1620, cells: 134,
+      version: 8, family: 'Dragonspine Ridge', footings: 22, stations: 21 },
+  ].map(auditSite);
+  const retained = [[-743, -402, 37, -162, 504], [-743, -362, 41, 9, BLOCK.CRYSTAL], [10301, -396, 63, -21, BLOCK.CRYSTAL]];
+  for (const [seed, x, y, z, id] of retained)
+    assert.equal(new FourRegionWorld(seed, fourRegionProfile(seed, current)).get(x, y, z), id);
+  const donor = new ShatteredPeaksStrataWorld(-743), world = new FourRegionWorld(-743, fourRegionProfile(-743, current));
+  let scan, cursor;
+  do {
+    scan = surveyShatteredPeaksDiscoveryTile(donor, -4, -2, { cursor, version: 4, limit: 64 });
+    cursor = scan.cursor;
+  } while (cursor);
+  assert.equal(scan.family, 'The Echoing Hall');
+  for (const [x, y, z, id] of scan.discovery.cells) assert.equal(world.get(x, y, z), id);
+  const route = scan.discovery.route.map(([x, feet, z]) => ({ x, feet, z }));
+  assert.equal(traverseRetainedDescent(world, route).reached, route.length);
+  assert.equal(traverseRetainedDescent(world, route.toReversed()).reached, route.length);
+  const retainedHall = { seed: -743, tile: [-4, -2], cells: scan.discovery.cells.length, route: scan.discovery.route };
+  console.log(JSON.stringify({ sourceHead, generator: current, previous, cases, retained, retainedHall }, null, 2));
+  process.exit(0);
 }
 
 if (crownAndSanctuary) {

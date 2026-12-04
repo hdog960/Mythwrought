@@ -7,6 +7,8 @@ import { surveyGlassCathedral } from './glass-cathedral.mjs';
 import { surveyEchoingHall } from './echoing-hall.mjs';
 import { surveyObsidianCrown } from './obsidian-crown.mjs';
 import { surveyCrystalSanctuary } from './crystal-sanctuary.mjs';
+import { surveyVaultOfStone } from './vault-of-stone.mjs';
+import { surveyDragonspineRidge } from './dragonspine-ridge.mjs';
 
 const tileSize = 128, margin = 3, width = tileSize - 2 * margin;
 const variants = 6, probes = 8192, tileLimit = 32;
@@ -17,6 +19,10 @@ const axisPoses = ['x', 'z'].map(axis => ({ axis }));
 const echoingHall = { region: 'broken-ridges', low: 25, high: 136, survey: surveyEchoingHall, poses: axisPoses };
 const obsidianCrown = { region: 'crown-peaks', low: 25, high: 133, survey: surveyObsidianCrown, poses: axisPoses };
 const crystalSanctuary = { region: 'crystal-escarpments', low: 25, high: 133, survey: surveyCrystalSanctuary, poses: axisPoses };
+const vaultOfStone = { region: 'broken-ridges', low: 31, high: 240, survey: surveyVaultOfStone,
+  poses: [0, 1, 2, 3].map(turn => ({ turn })) };
+const dragonspineRidge = { regions: ['broken-ridges', 'crown-peaks'], low: 26, high: 152,
+  survey: surveyDragonspineRidge, poses: axisPoses };
 
 function tileHash(seed, tx, tz) {
   let hash = Math.imul(seed, 0x9e3779b1) ^ Math.imul(tx, 0x7feb352d) ^ Math.imul(tz, 0x846ca68b);
@@ -24,29 +30,34 @@ function tileHash(seed, tx, tz) {
   return (hash ^ (hash >>> 16)) >>> 0;
 }
 
-export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEchoingHall, includeCrownAndSanctuary } = {}) {
+export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge } = {}) {
   const { seed } = world;
   const source = { seed, get: read, originalNatural: peaks.originalNatural, terraceColumn: peaks.terraceColumn,
     edits: new Map(), environmentCaves: world.environmentCaves };
   const tiles = new Map();
   let active;
 
-  function survey(tx, tz, roll, recipe, earlier = null) {
-    const terrain = earlier ? { ...source, get: (x, y, z) => earlier.cells.get(worldKey(x, y, z)) ?? read(x, y, z) } : source;
+  function survey(tx, tz, roll, recipe, earlier = noDiscoveries) {
+    const terrain = earlier.length ? { ...source, get: (x, y, z) => {
+      const key = worldKey(x, y, z);
+      for (const plan of earlier) if (plan.cells.has(key)) return plan.cells.get(key);
+      return read(x, y, z);
+    } } : source;
     const inside = ([x, , z]) => Math.floor(x / tileSize) === tx && Math.floor(z / tileSize) === tz;
     const reservedAt = (x, y, z) => world.naturalUnderworldCutAt(x, y, z) ||
-      earlier?.reserved.has(worldKey(x, y, z)) === true;
+      earlier.some(plan => plan.reserved.has(worldKey(x, y, z)));
     for (let start = 0; start < probes; start += variants) {
       const index = (roll + start / variants * 191) % (width * width);
       const x = tx * tileSize + margin + index % width, z = tz * tileSize + margin + Math.floor(index / width);
-      if (planMountainSubregionAt(x, z, seed) !== recipe.region) continue;
+      const region = planMountainSubregionAt(x, z, seed);
+      if (recipe.regions ? !recipe.regions.includes(region) : region !== recipe.region) continue;
       const terrace = peaks.terraceColumn(x, z);
       if (!terrace || terrace.topY < recipe.low || terrace.topY > recipe.high) continue;
       for (let i = start; i < Math.min(start + variants, probes); i++) {
         const pose = recipe.poses[(i + (roll >>> 13)) % variants];
         if (!pose) continue;
         const formation = recipe.survey(terrain, { x, z, ...pose, reservedAt });
-        if (!formation || ![...formation.cells, ...formation.route, ...formation.footings].every(inside)) continue;
+        if (!formation || ![...formation.cells, ...formation.route, ...formation.footings, ...(formation.roof ?? [])].every(inside)) continue;
         const cells = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
         const shaped = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? terrain.get(x, y, z) };
         const route = formation.route.map(([x, feet, z]) => ({ x, feet, z }));
@@ -54,7 +65,7 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
             traverseRetainedDescent(shaped, route.toReversed()).reached !== route.length) continue;
         const owners = new Set(formation.cells.map(([x, y, z]) => physicalRegionAt(x, y, z).key));
         const reserved = new Set(cells.keys());
-        for (const point of formation.footings) reserved.add(worldKey(...point));
+        for (const point of [...formation.footings, ...(formation.roof ?? [])]) reserved.add(worldKey(...point));
         for (const [x, feet, z] of formation.route)
           for (const offset of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + offset, z));
         const xs = formation.cells.map(([x]) => x), ys = formation.cells.map(([, y]) => y), zs = formation.cells.map(([, , z]) => z);
@@ -74,10 +85,18 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
     if (includeCrownAndSanctuary) {
       const territory = roll & 7;
       const recipe = territory === 7 ? obsidianCrown : territory === 2 ? crystalSanctuary : null;
-      const addition = recipe ? survey(tx, tz, roll, recipe, earlier) : null;
-      if (addition) formations.push(addition);
+      if (recipe) add(recipe);
+    }
+    if (includeVaultAndRidge) {
+      if ((roll & 3) === 2) add(vaultOfStone);
+      if ((roll & 7) === 6) add(dragonspineRidge);
     }
     return formations;
+
+    function add(recipe) {
+      const addition = survey(tx, tz, roll, recipe, formations);
+      if (addition) formations.push(addition);
+    }
   }
 
   function tile(x, z) {

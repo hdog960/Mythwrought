@@ -28,6 +28,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,WORLD_ASCENSION_FROSTBOUND_FOREST_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR,WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
   WORLD_ASCENSION_ECHOING_HALL_GENERATOR,WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,
+  WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
@@ -116,6 +117,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,
   WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,
   WORLD_ASCENSION_ECHOING_HALL_GENERATOR,
   WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR,
@@ -221,7 +223,8 @@ export class FourRegionWorld extends VoxelWorld{
           this.#mirrorfrostPond.get(x,y,z)??this.#originalTerrain(x,y,z),
           this.#upperSource,this.#ascensionEntrance,this.#peaksRaw);
       }
-      const peaksSanctuaries=identity.generator===WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR;
+      const peaksVaultRidge=identity.generator===WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR;
+      const peaksSanctuaries=peaksVaultRidge||identity.generator===WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR;
       const echoingHall=peaksSanctuaries||identity.generator===WORLD_ASCENSION_ECHOING_HALL_GENERATOR;
       const glassCathedral=echoingHall||identity.generator===WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR;
       const frostboundTallForest=glassCathedral||identity.generator===WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR;
@@ -287,7 +290,7 @@ export class FourRegionWorld extends VoxelWorld{
         });
       }
       if(glassCathedral)this.#peaksDiscoveries=createAscensionPeaksDiscoveries(this,this.#ascensionPeaks,
-        (x,y,z)=>this.#withoutPeaksDiscoveries(x,y,z),{includeEchoingHall:echoingHall,includeCrownAndSanctuary:peaksSanctuaries});
+        (x,y,z)=>this.#withoutPeaksDiscoveries(x,y,z),{includeEchoingHall:echoingHall,includeCrownAndSanctuary:peaksSanctuaries,includeVaultAndRidge:peaksVaultRidge});
       if(frostboundForest)this.#frostboundForest=createFrostboundForest(this,
         (x,y,z)=>this.#withoutFrostboundForest(x,y,z),{includeUpper:frostboundTallForest});
       if(canopies)this.#wildsCanopies=createAscensionWildsCanopies(this,(x,y,z)=>this.#withoutWildsCanopies(x,y,z),
