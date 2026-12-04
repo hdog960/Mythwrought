@@ -289,6 +289,12 @@ Run `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/world-ascension-sands
 
 The exact v15 manifest SHA-256 is `89d2ebb09bb38e2e72bfa29ef10bccd67c57dd413a94fb26b5e4e5854039d5dd`. The exercised browser fixture SHA-256 is `91d4dd1ec3ca48cebb3a77f367afa13ad4614c5893525974505f4351b5466df7`. Both match the staged checkout and supersede the mistyped digests in checkpoint sequence 98.
 
+### Multi-owner Wilds monuments
+
+Run `node tools/world-ascension/audit-wilds-monument-sites.mjs ENCHANTED_WILDS_CHECKOUT` against the pinned Wilds source. Both authentic Observatory layouts and the graded Overgrown Arcane Library passed the v15 terrain survey and original native round trips. The Observatory roof needs `sky:-13,-37,0` registered for the ground approach. With that registration in the read-only witness, the view kept 25 owners, five occupied upper sections and 363,096 upper bytes. The archived Starfall Altar and Sanctuary positions yielded to existing moon leaves. [Native monument survey](../developer-checkpoints/evidence/2026-12-04/wilds-monument-sites.json)
+
+Append `--tiles` to replay the original 128-block deterministic tile search in batches of up to 64 probes. On the receiving terrain, the first Observatory and Starfall Altar proposals passed at probes 233 and 212. An adjacent tile remained unresolved at 1,024 probes. The accepted scans took 560 ms and 524 ms on Linux Node in this run. Both surveys are read-only. Runtime scheduling and the actual installed package remain open. [Bounded tile evidence](../developer-checkpoints/evidence/2026-12-04/wilds-monument-tiles.json)
+
 ## Frostbound receiving profiles
 
 Run `node tools/world-ascension/audit-frostbound-landmarks.mjs <detached-frostbound-checkout>` at `9546093f7681f1dafc960318e369d0b9af0b43e2`. The original four-family catalog selected the same Frozen Worldwyrm, Crown of Winter, Glacier Bridge and Whispering Stones under v2 and v4 as in its research world. Probe counts, native walks and exact formation hashes matched using the existing source scan. The receiving controller walked the four 21-, 12-, 15- and 11-position routes both ways. Both upper landmarks stayed within the existing section sizes and a 25-owner terrain window with at most two occupied upper owners. Cold v4 survey observations ranged from 53 ms to 99 ms in this run, before any browser or device qualification. [Frostbound source audit](../developer-checkpoints/evidence/2026-12-03/frostbound-landmark-profile-audit.json)
