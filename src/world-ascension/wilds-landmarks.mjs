@@ -65,7 +65,7 @@ export function planWildsLandmark(ground,cx,cz,treeRows,regionAt){
  return null;
 }
 
-export function createAscensionWildsLandmarks(world, readNatural) {
+export function createAscensionWildsLandmarks(world, readNatural, { protectApproaches = false } = {}) {
   const { seed } = world;
   const ground = { seed, get: readNatural, _columnPlan: world._columnPlan.bind(world),
     environmentCaves: { get: (x, y, z) => world.naturalUnderworldCutAt(x, y, z)
@@ -81,7 +81,8 @@ export function createAscensionWildsLandmarks(world, readNatural) {
     const rows = new Map(plan.cells.map(([x, y, z, id]) => [key(x, y, z), id]));
     const view = { wildsSource: ground, get: (x, y, z) => rows.get(key(x, y, z)) ?? readNatural(x, y, z) };
     if (!inspectWildsLandmarkWalk(view, plan, { centered: true })) return null;
-    return { rows, upper: plan.cells.some(([, y]) => y > WORLD_MAX_Y) };
+    const reserved = protectApproaches ? new Set(plan.approach.map(point => key(...point))) : null;
+    return { rows, upper: plan.cells.some(([, y]) => y > WORLD_MAX_Y), reserved };
   }
 
   function chunk(cx, cz) {
@@ -99,6 +100,9 @@ export function createAscensionWildsLandmarks(world, readNatural) {
     get(x, y, z) {
       if (y < 1 || y > 25 || ![x, y, z].every(Number.isSafeInteger)) return undefined;
       return chunk(Math.floor(x / 16), Math.floor(z / 16))?.rows.get(key(x, y, z));
+    },
+    reserves(x, y, z) {
+      return y >= 1 && y <= 25 && chunk(Math.floor(x / 16), Math.floor(z / 16))?.reserved?.has(key(x, y, z)) === true;
     },
     occupied(owner) {
       const match = /^sky:(-?\d+),(-?\d+),0$/.exec(owner);
