@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "6c131565c00ab0435e38ea8a7ba2062baf21acb4",
+  "head": "ccd99c2836f077e417cc0efe132be846e852ad1a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,31 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension mounts Sunken Temple and Hollow Glacier in v24",
+  "phase": "World Ascension completes the twenty-family Frostbound landmark atlas in v25",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "Mounted the exact original signed Sunken Temples with 60 and 19 native water cells and both natural dry shelves intact. Production movement crossed both basins in both directions. Both Hollow Glaciers retain all 513 and 531 original structure voxels and qualify 21-position walks in both directions. Native water section entries, render geometry and ordinary saved edits replayed. Chromium verified the shell and Hollow Glacier offline Mine and exact reload. The first Sunken Temple browser run reached the far shore before its 30-second wait expired.",
-  "blocker": "Production and the Home Screen shortcut require target-device qualification and creator release approval.",
-  "remaining": "Complete the installed Temple round trip with the longer timeout. Frostfather Grove is the final original Frostbound atlas family. Full Alpha still needs wider World Ascension, generated Civilization, UNI settlements and physical iPhone qualification.",
-  "next": "Mount Frostfather Grove with its original ancient root owner and both eight-block snowpines. Use source atlas v4 signed seeds 179 and -28480. The exact original geometry fits established v24 terrain on both. Ensure the entire crown is resident from the ground route under the existing upper GPU limits.",
+  "done": "Frostfather Grove mounts the original ancient trees and both rooted snowpines on seeds 179 and -28480. Both 15-position routes pass native two-way movement. All three crown sections remain loaded from ground and low flight. Installed Chromium verified all 496 public assets, rendered the whole Y65 crown from the approach, mined the root and reopened the exact save and historical v24 bytes. The v24 browser rerun also passed both Sunken Temple swim directions, both v24 stock Mine actions, and historical v23 reopening.",
+  "blocker": "Production still requires physical iPhone qualification and explicit creator release approval.",
+  "remaining": "Reconcile the rest of the original Frostbound decorations and forest distribution. The wider World Ascension, UNI, Civilization and physical iPhone gates remain open.",
+  "next": "Mount the original Frostbound snow-laden bough and frost berry through the ordinary scenery owner. Preserve existing layout reservations, caps and profile bytes. Then reconcile the rooted debris and collidable log against the established Frostbound routes.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-frostbound-temple-glacier.mjs ../mythwrought-frostbound",
-    "node --test tests/app-update.test.mjs tests/unified-offline-atomic-cache.test.mjs tests/movement12-p2-body-water.test.mjs tests/movement12-p2-water-world.test.mjs (24 focused checks)",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check",
-    "Installed Chromium --frostbound-temple-glacier verified all 495 cached public assets and completed Hollow Glacier offline Mine and reload. Temple round-trip evidence is pending the longer wait."
+    "node tools/world-ascension/audit-frostfather-grove.mjs ../mythwrought-frostbound",
+    "Installed Chromium --frostbound-grove verified 496 public assets, stock walk/Mine, three upper crown owners at 293,976 bytes, and byte-exact cold v25 and v24 saves.",
+    "Installed Chromium --frostbound-temple-glacier at 6c131565c00ab0435e38ea8a7ba2062baf21acb4 verified 495 public assets, two real swims, both stock Mine actions and historical v23 bytes.",
+    "24 focused update, offline atomic cache and shared height checks passed. Stage v60 manifest checked."
   ],
   "files": [
-    "src/frostbound/sunken-temple.mjs",
-    "src/frostbound/hollow-glacier.mjs",
+    "src/frostbound/frostfather-grove.mjs",
     "src/world-ascension/frostbound-landmarks.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-temple-glacier-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-v24-device-inputs"
+    "src/world-height-stream.mjs",
+    "tools/world-ascension/audit-frostfather-grove.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostfather-grove-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostfather-grove-browser.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/frostbound-temple-glacier-browser.json"
   ],
   "recovery": [
-    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-temple-glacier-rc1, stage v59 manifest SHA-256 bcb7bab255c7e121967008538f4cf1e4634efccbdb367450663f78c6ee4c9a2c.",
-    "Grove source-v4 seed 179 tile [13,10], origin [1720,12,1336], probe 42, crown Y60. Seed -28480 tile [11,13], origin [1480,10,1736], probe 49, crown Y65. Each original root uses three upper sections and two lower pines with 128 voxels total."
+    "Original Frostbound source 9546093f7681f1dafc960318e369d0b9af0b43e2. Candidate 20261204-world-ascension-frostbound-grove-rc1, stage v60 manifest SHA-256 52ae641f0d59d0dcccab45cb3ac8352b47a54e0d4efa059f156155fa5dd98f65. Browser import uses -28480 because source witness 179 is the reserved starter seed.",
+    "All seven Frostbound physical detail witnesses are already represented by createAscensionFrostboundGroundDetails. The original 17 nonblock records in s3-scenery.mjs include the already mounted lichen and seedheads, the original bough, berry, three debris records and inherited generic scenery. Keep the 27-scene resident cap and native support semantics."
   ]
 }
