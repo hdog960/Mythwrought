@@ -100,6 +100,14 @@ if (secondServiceFixture) {
 }
 assert.ok(!extensionArg || serviceFixture, 'An extension requires the exact Redwash fixture');
 const extensionFixture = extensionArg ? JSON.parse(await readFile(extensionArg.slice('--village-extension='.length), 'utf8')) : null;
+const townResidence = Boolean(currentTown && extensionFixture);
+if (townResidence) {
+  const residence = JSON.parse(await readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04/civ-v39-town-compact-residence.json'), 'utf8'));
+  assert.equal(createHash('sha256').update(extensionFixture.record).digest('hex'), residence.residence.stage.sha256);
+  assert.equal(JSON.parse(extensionFixture.record).version, residence.residence.stage.format);
+} else if (extensionFixture) {
+  assert.equal(JSON.parse(JSON.parse(extensionFixture.record).raw).plots.length, 6);
+}
 const counterWitness = redwashCounter ? oasisVillage ? { access: { point: serviceFixture.point },
   sourceVersion: serviceFixture.candidate.plan.sourceVersion, canonicalId: serviceFixture.candidate.plan.canonicalId } :
   JSON.parse(await readFile(resolve(root, 'docs/civilization/REDWASH_COUNTER_ACCESS_EVIDENCE.json'), 'utf8')) : null;
@@ -148,7 +156,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 640, height: 340 }, hasTouch: true });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture }) => {
+  await setup.evaluate(async ({ scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence }) => {
     const load = path => import(scope + 'src/' + path);
     const { civFixtureStorage, civFixtureReceiptScope, civFixtureReceiptRequest } = await load('civilization/game-host-fixture.mjs');
     const { mountainV8Storage, setMountainV8Active } = await load('manual-biomes/mountain-v8-isolated-storage.mjs');
@@ -386,11 +394,14 @@ try {
         const { housePositions, placeHouse } = await load('civilization/hearth-materializer.mjs');
         const { createManual14SavedBridge } = await load('builder-assets/manual14-layer.mjs');
         const { createPack5LiveAdapter } = await load('pack5-integration/live-adapter.mjs');
-        const { villagePlacementReceiptReference, villagePlacementReceiptRoute } = await load('civilization/placement-stage.mjs');
+        const { inspectVillagePlacementStage, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension } =
+          await load('civilization/placement-stage.mjs');
         const { validPrivateCivilizationState } = await load('age-of-integration/private-roster-adoption.mjs');
         const { record, builds, access } = extensionFixture;
-        const { staged, extension, plots } = JSON.parse(JSON.parse(record).raw);
-        const { placement, road, request: service } = window.service;
+        const { extension } = villagePlacementStageExtension(record);
+        const { placement, request: service, requests } = window.service;
+        const history = adopted ? [...requests, window.latestRosterAdoption] : requests;
+        const recovered = () => inspectVillagePlacementStage(worldStorage, record, identity).state === 'staged';
         const options = { storage: rawStorage, isolated: true, scope: identity,
           verifyWriteAuthority: value => value.seed === seed && value.generator === generator };
         const scope = civFixtureReceiptScope(seed, generator);
@@ -398,8 +409,9 @@ try {
           readContext: () => ({ ...scope, actorId: placement.actorId, mode: 'survival', active: true, writable: true }),
           canInitialize: () => false, initialState: '{}',
           validateState: raw => validPrivateCivilizationState(raw) && JSON.parse(raw).settlement === site, plan });
-        if (extension !== 'first-six' || plots.length !== 6 || builds.length !== 3 || !window.fixture.serviceRecovered())
-          throw Error('Extension does not match the qualified Redwash save');
+        if (extension !== (townResidence ? 'town-residence' : 'first-six') ||
+            builds.length !== (townResidence ? 1 : 3) || !window.fixture.serviceRecovered())
+          throw Error('Extension does not match the qualified service save');
         const previous = await openOwner(() => null);
         let original;
         const finalized = await withReconciledVillageWorld({ ...options, seed, generator,
@@ -407,11 +419,11 @@ try {
           original = await previous.read();
           return status;
         }).finally(() => previous.close());
-        if (!finalized.ok) throw Error('Redwash receipt did not finalize');
-        if (!original.ok || original.revision !== (adopted ? 4 : 3) || JSON.parse(original.state).attackPending != null)
+        if (!finalized.ok) throw Error('Service receipt did not finalize');
+        if (!original.ok || original.revision !== history.length || JSON.parse(original.state).attackPending != null)
           throw Error('Extension source aggregate is unavailable');
         const result = await withVillagePlacementOwner(options, async owner => {
-          if (owner.prepare(record).state !== 'prior') throw Error('Redwash bytes differ from the extension baseline');
+          if (owner.prepare(record).state !== 'prior') throw Error('Service bytes differ from the extension baseline');
           return owner.apply(writes => {
             const { world } = openM2World(writes, planM2WorldChoice(String(seed)));
             const manual14 = createManual14SavedBridge(world, writes), pack5 = createPack5LiveAdapter(world, { storage: writes });
@@ -435,12 +447,11 @@ try {
         const evidence = villagePlacementReceiptReference(identity, digest, 'extension', extension);
         const { source, claim } = villagePlacementReceiptRoute(evidence);
         const request = { ...placement, source, attemptId: claim, expectedRevision: original.revision, evidence };
-        const history = adopted ? [placement, road, service, window.latestRosterAdoption] : [placement, road, service];
-        window.extension = { staged, request, history, options, openOwner, originalState: original.state };
+        window.extension = { recovered, request, history, options, openOwner, originalState: original.state };
         return { digest, stageBytes: bytes.length, extension, doors: builds.map(build => build.door), access };
       },
       extensionRecovered() {
-        return JSON.stringify(readVillagePlacementSave(worldStorage, seed)) === JSON.stringify(window.extension.staged);
+        return window.extension.recovered();
       },
       async commitExtension() {
         const { request, history, options, openOwner, originalState } = window.extension;
@@ -616,7 +627,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture });
+  }, { scope, rows, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, townResidence });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
@@ -730,19 +741,24 @@ try {
     }
     for (const door of extensionResult.doors)
       assert.ok(await reopened.evaluate(cell => window.__mythwroughtTest.block(...cell), door));
-    await reopened.evaluate(({ access: { from }, doors: [door] }) => {
-      const [x, feet, z] = from;
-      window.__mythwroughtTest.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetZ: z - Math.floor(z) });
-      window.__mythwroughtTest.aimAt(door[0], door[1], z - .5);
-    }, extensionResult);
-    await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-    await reopened.keyboard.down('w');
-    try {
-      await reopened.waitForFunction(([x]) => {
-        const pose = window.__mythwroughtTest.m5ObservedPose();
-        return pose.onGround && pose.x < x;
-      }, extensionResult.doors[0], { timeout: 20000 });
-    } finally { await reopened.keyboard.up('w'); }
+    if (townResidence) {
+      const { access: { from: [x, feet, z] }, doors: [at] } = extensionResult;
+      await enterService(reopened, { at, cross: 0, lane: x, approach: [Math.floor(x), feet, Math.floor(z)] });
+    } else {
+      await reopened.evaluate(({ access: { from }, doors: [door] }) => {
+        const [x, feet, z] = from;
+        window.__mythwroughtTest.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetZ: z - Math.floor(z) });
+        window.__mythwroughtTest.aimAt(door[0], door[1], z - .5);
+      }, extensionResult);
+      await reopened.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+      await reopened.keyboard.down('w');
+      try {
+        await reopened.waitForFunction(([x]) => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && pose.x < x;
+        }, extensionResult.doors[0], { timeout: 20000 });
+      } finally { await reopened.keyboard.up('w'); }
+    }
     let redwash;
     if (counterWitness) {
       const point = counterWitness.access.point;
@@ -759,13 +775,14 @@ try {
     }
     assert.equal(await setup.evaluate(() => window.fixture.extensionRecovered()), true);
     const receipts = await setup.evaluate(() => window.fixture.extensionReceipts());
-    assert.deepEqual(receipts, priorRoster ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
+    assert.deepEqual(receipts, priorRoster || townResidence ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
     if (oasisVillage) assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.block(2002, 7, -526)), 76);
     assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ release: await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content'),
       chromium: browser.version(), seed, ...extensionResult, receipts,
       mountHeldForExtensionReceipt: true, coldNativeAccess: true, earlierReceiptsPreserved: true,
+      ...(townResidence ? { generator: identity.generator, classification: 'town', compactWitness: true, roadCount: roadResult.count } : {}),
       ...(oasisVillage ? { nativeWaterCell: [2002, 7, -526], pavingCount: roadResult.count } : {}),
       ...(redwash ? { redwash: { ...redwash, serviceWitnessSha256: serviceResult.digest, nativeCounterWalk: true,
         awayRefused: true, revertedEditRefused: true } } : {}),
