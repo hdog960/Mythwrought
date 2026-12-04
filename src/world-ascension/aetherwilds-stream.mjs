@@ -1,10 +1,13 @@
 import { GpuUploadRetry, stageEditedChunkBuffers } from '../gpu-recovery.mjs';
 import { admitUpperGpuBatch, UPPER_GPU_OWNERS } from '../world-height-budget.mjs';
 import { physicalBodyRegions, physicalRegionAt } from '../world-height.mjs';
+import { BODY_HEIGHT } from '../voxel.mjs';
 
 const empty = new Float32Array();
 const maxRecords = 12;
 const ownerBytes = ({ count, waterCount }) => (count + waterCount) * 36;
+// Keep the supporting floor visible when it sits one layer below the body owner.
+const supportedRegions = body => physicalBodyRegions({ ...body, feet: body.feet - .05, height: BODY_HEIGHT + .05 });
 function residentHandle({ key, cx, cz, section, buffer, count, waterCount }) {
   return { key, cx, cz, section, buffer, count, waterCount };
 }
@@ -16,12 +19,12 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
   let loaded = 0, retired = 0, refreshed = 0, peakStagedBytes = initialBudget.staged;
 
   function contains(body) {
-    return physicalBodyRegions(body)?.every(region => owners.has(region.key)) === true;
+    return supportedRegions(body)?.every(region => owners.has(region.key)) === true;
   }
   const combined = () => new Map([...mainResidents, ...Array.from(owners.values(), owner => ['aw:' + owner.key, owner])]);
   function admit(current, next, now) {
-    const motion = physicalBodyRegions(next);
-    const feetNow = physicalBodyRegions(current);
+    const motion = supportedRegions(next);
+    const feetNow = supportedRegions(current);
     if (!motion || !feetNow) return false;
     const desired = motion.find(region => !owners.has(region.key));
     if (!desired || !retry.ready(desired.key, now)) return false;
@@ -58,7 +61,7 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       owners.set(item.key, residentHandle(uploaded));
       loaded++;
       retired += retiring.length;
-      peakStagedBytes = Math.max(peakStagedBytes, budget.staged);
+      peakStagedBytes = Math.max(peakStagedBytes, budget.staged, vertices.byteLength);
       retry.success(item.key);
     } catch (error) {
       retry.fail(desired.key, now, error.message);
@@ -80,6 +83,12 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       if (owners.has(key)) dirty.add(key);
     }
   }
+  function preparePosition(pose, now) {
+    const required = supportedRegions(pose);
+    for (let remaining = required?.length ?? 0; remaining > 0 && !contains(pose); remaining--)
+      admit(pose, pose, now);
+    return contains(pose);
+  }
   function refresh(now) {
     const key = dirty.values().next().value;
     if (!key || !retry.ready(key, now)) return;
@@ -94,7 +103,7 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       if (owner.buffer) gl.deleteBuffer(owner.buffer);
       dirty.delete(key);
       refreshed++;
-      peakStagedBytes = Math.max(peakStagedBytes, budget.staged);
+      peakStagedBytes = Math.max(peakStagedBytes, budget.staged, vertices.byteLength);
       retry.success(key);
     } catch (error) { retry.fail(key, now, error.message); }
   }
@@ -104,5 +113,5 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
       bytes: resident.reduce((total, owner) => total + ownerBytes(owner), 0),
       peakStagedBytes, loaded, retired, refreshed, keys: [...owners.keys()] };
   }
-  return Object.freeze({ contains, approach, owners, stats, requestRefresh, refresh });
+  return Object.freeze({ contains, approach, preparePosition, owners, stats, requestRefresh, refresh });
 }

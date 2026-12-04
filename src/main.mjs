@@ -1370,12 +1370,8 @@ function start(nonblockStage=null,developmentHost=null){
       if(active){
         nativeDimension=ensureDestination();
         if(savedPose&&!collides(nativeDimension.world,savedPose.x,savedPose.feet,savedPose.z)&&
-           collides(nativeDimension.world,savedPose.x,savedPose.feet-.05,savedPose.z)){
-          const required=physicalBodyRegions(savedPose)??[];
-          for(let remaining=required.length;remaining>0&&!nativeDimension.contains(savedPose);remaining--)
-            nativeDimension.approach(savedPose,savedPose,performance.now());
-          if(nativeDimension.contains(savedPose))pose=savedPose;
-        }
+           collides(nativeDimension.world,savedPose.x,savedPose.feet-.05,savedPose.z)&&
+           nativeDimension.preparePosition(savedPose,performance.now()))pose=savedPose;
       }else{
         ensureMainLanding();
         nativeDimension=null;
@@ -1509,7 +1505,8 @@ function start(nonblockStage=null,developmentHost=null){
       }).catch(()=>message('The crossing could not be reopened safely.'));
       if(nativeDimension){
         const plant=readPlant();
-        const label=plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':'';
+        const label=plant?aetherwildsItemName(plant.plant)+' · Gather with Mine':
+          arrivalTerrain.nearCaveMouth(player)?'Natural cave entrance':'';
         if(targetInfo.textContent!==label)targetInfo.textContent=label;
         updateControls();
         return;
@@ -2454,6 +2451,11 @@ function start(nonblockStage=null,developmentHost=null){
     }
     if(player.feet<WORLD_MIN_Y-12)respawnPrototype();
   }
+  function updateCompass(){
+    const deg=compassDegrees(player.yaw);
+    const heading=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' · '+String(deg).padStart(3,'0')+'°';
+    if(compass.textContent!==heading)compass.textContent=heading;
+  }
   function draw(now){
     if(!miningTrace)return drawOriginal(now);
     const eligible=!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost;
@@ -2467,6 +2469,7 @@ function start(nonblockStage=null,developmentHost=null){
     if(nativeDimension){
       if(!document.hidden&&!graphicsLost){
         if(help.hidden&&!exploration.isOpen())move(dt);
+        updateCompass();
         const {width,height}=bufferDimensions(canvas.clientWidth,canvas.clientHeight,renderPreset,devicePixelRatio||1);
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
         canvas.dataset.aetherwildsRenderedVertices=String(nativeDimension.draw(player,width,height,program,
@@ -2875,8 +2878,7 @@ function start(nonblockStage=null,developmentHost=null){
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
         gl.drawArrays(gl.LINES,0,outlineCount);
       }
-      const deg=compassDegrees(player.yaw);
-      compass.textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' · '+String(deg).padStart(3,'0')+'°';
+      updateCompass();
       canvas.dataset.skyDrawn='true';
       canvas.dataset.cameraYaw=String(player.yaw);
       canvas.dataset.cameraPitch=String(player.pitch);
@@ -4593,11 +4595,13 @@ function start(nonblockStage=null,developmentHost=null){
       teleportCave(x,y,z,{offsetX=.5,offsetZ=.5}={}){
         // Local regression-only camera for inspecting actual underground art.
         // Never accessible from the public GitHub Pages build.
-        if(![x,y,z].every(Number.isInteger)||![offsetX,offsetZ].every(value=>Number.isFinite(value)&&value>=0&&value<1)||
-           collides(world,x+offsetX,y+.01,z+offsetZ))
+        if(![x,y,z].every(Number.isInteger)||![offsetX,offsetZ].every(value=>Number.isFinite(value)&&value>=0&&value<1))
           throw Error('Unsafe local-only underground camera position');
-        Object.assign(player,{x:x+offsetX,feet:y+.01,z:z+offsetZ,
-          vX:0,vY:0,vZ:0,onGround:true});
+        const pose={x:x+offsetX,feet:y+.01,z:z+offsetZ}, realm=nativeDimension?.world??world;
+        if(collides(realm,pose.x,pose.feet,pose.z)||nativeDimension&&
+           (!collides(realm,pose.x,pose.feet-.05,pose.z)||!nativeDimension.preparePosition(pose,performance.now())))
+          throw Error('Unsafe local-only underground camera position');
+        Object.assign(player,pose,{vX:0,vY:0,vZ:0,onGround:true});
         jumpQueued=false;
         return {x:player.x,feet:player.feet,z:player.z};
       },

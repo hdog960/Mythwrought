@@ -129,7 +129,16 @@ export function createAetherwildsArrival(seed) {
     return { batch, budget };
   }
 
+  function nearCaveMouth({ x, feet, z, onGround }) {
+    if (!onGround) return false;
+    const i = Math.floor(x / 256), j = Math.floor(z / 256);
+    if (Math.abs(x - (i * 256 + 24.5)) > 8 || Math.abs(z - (j * 256 + 32.5)) > 8) return false;
+    const entrance = composed.entrance(i, j);
+    return Boolean(entrance && Math.abs(feet - (entrance.from + 1)) <= 3);
+  }
+
   return Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
-    applyHarvest, harvestRevision: () => harvestEpoch, biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
+    applyHarvest, nearCaveMouth, harvestRevision: () => harvestEpoch,
+    biomeAt: (x,z) => composed.surface(Math.floor(x),Math.floor(z)).biome,
     metadata: reader.metadata });
 }

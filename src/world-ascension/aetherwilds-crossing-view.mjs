@@ -31,6 +31,7 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
   const { owners, contains } = stream;
   const actorView = { resident: (x, y, z) => owners.has(physicalRegionAt(x, y, z)?.key) };
   let glider, gliderError, animalFrame = { draws: 0, actors: 0 }, animationTime = 0;
+  const skyFog = [.57, .69, .73], caveFog = [.053, .068, .088];
   const landing = Object.freeze({ dimension: arrival.dimension, x: Math.floor(arrival.x), y: arrival.feet, z: Math.floor(arrival.z) });
   function ready() {
     return !gl.isContextLost() && [...owners.values()].every(owner => owner.count === 0 || gl.isBuffer(owner.buffer));
@@ -46,9 +47,11 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     if (!ready()) return 0;
     stream.refresh(performance.now());
     const { yaw, pitch } = player;
+    const shade = Math.max(0, Math.min(1, (-player.feet - 3) / 12));
+    const fog = shade === 0 ? skyFog : skyFog.map((color, index) => color + (caveFog[index] - color) * shade);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, width, height);
-    gl.clearColor(.57, .69, .73, 1);
+    gl.clearColor(...fog, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.useProgram(program);
@@ -58,11 +61,11 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
     gl.uniform3fv(uniforms.uUp, [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)]);
     gl.uniform1f(uniforms.uAspect, width / height);
     gl.uniform1f(uniforms.uTan, Math.tan(Math.PI / 5));
-    gl.uniform3fv(uniforms.uFog, [.57, .69, .73]);
+    gl.uniform3fv(uniforms.uFog, fog);
     gl.uniform3fv(uniforms.uSkyLight, [1, 1, 1]);
     gl.uniform1f(uniforms.uArtQuality, 1);
     gl.uniform1f(uniforms.uVeilreachWorld, 0);
-    gl.uniform1f(uniforms.uCaveHaze, 0);
+    gl.uniform1f(uniforms.uCaveHaze, shade);
     let total = 0;
     for (const { buffer, count } of owners.values()) {
       if (!buffer || !count) continue;
@@ -84,13 +87,14 @@ export function stageAetherwildsCrossingView(gl, terrain, mainResidents) {
       animalFrame = glider.draw({ eye: [player.x, player.feet + 1.55, player.z],
         forward: forwardVector(yaw, pitch), right: [-Math.cos(yaw), 0, Math.sin(yaw)],
         up: [-Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), -Math.sin(pitch) * Math.cos(yaw)],
-        light: [1, 1, 1], fog: [.57, .69, .73], aspect: width / height, time: animationTime,
+        light: [1, 1, 1], fog, aspect: width / height, time: animationTime,
         restoreProgram: program });
     }
     return total;
   }
   return Object.freeze({ world, arrival, budget, ready, contains, inspectRod, draw,
-    approach: stream.approach, stats: stream.stats, requestRefresh: stream.requestRefresh,
+    approach: stream.approach, preparePosition: stream.preparePosition, stats: stream.stats,
+    requestRefresh: stream.requestRefresh,
     resident: actorView.resident,
     wildlife: () => ({ meadowGlider: glider?.snapshot() ?? null, error: gliderError ?? null, ...animalFrame }),
     close() {
