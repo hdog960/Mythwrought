@@ -10,6 +10,7 @@ import { surveyCrystalSanctuary } from './crystal-sanctuary.mjs';
 import { surveyVaultOfStone } from './vault-of-stone.mjs';
 import { surveyDragonspineRidge } from './dragonspine-ridge.mjs';
 import { surveySleepingColossus } from './sleeping-colossus.mjs';
+import { surveyWorldscar } from './worldscar.mjs';
 
 const tileSize = 128, margin = 3, width = tileSize - 2 * margin;
 const variants = 6, probes = 8192, tileLimit = 32;
@@ -34,8 +35,14 @@ function tileHash(seed, tx, tz) {
   return (hash ^ (hash >>> 16)) >>> 0;
 }
 
-export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge, includeSleepingColossus } = {}) {
+const worldscar = { regions: ['broken-ridges', 'emerald-highlands', 'crystal-escarpments', 'crown-peaks'],
+  low: 21, high: 166, survey: surveyWorldscar, poses: axisPoses };
+
+export function createAscensionPeaksDiscoveries(world, peaks, read, {
+  includeEchoingHall, includeCrownAndSanctuary, includeVaultAndRidge, includeSleepingColossus, includeWorldscar
+} = {}) {
   const { seed } = world;
+  const minimumY = includeWorldscar ? 22 : includeEchoingHall ? 25 : 27;
   const source = { seed, get: read, originalNatural: peaks.originalNatural, terraceColumn: peaks.terraceColumn,
     edits: new Map(), environmentCaves: world.environmentCaves };
   const tiles = new Map();
@@ -61,7 +68,9 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
         const pose = recipe.poses[(i + (roll >>> 13)) % variants];
         if (!pose) continue;
         const formation = recipe.survey(terrain, { x, z, ...pose, reservedAt });
-        if (!formation || ![...formation.cells, ...formation.route, ...formation.footings, ...(formation.roof ?? [])].every(inside)) continue;
+        if (!formation) continue;
+        const supports = [...formation.footings, ...(formation.roof ?? []), ...(formation.rim ?? [])];
+        if (![...formation.cells, ...formation.route, ...supports].every(inside)) continue;
         const cells = new Map(formation.cells.map(([x, y, z, id]) => [worldKey(x, y, z), id]));
         const shaped = { get: (x, y, z) => cells.get(worldKey(x, y, z)) ?? terrain.get(x, y, z) };
         const route = formation.route.map(([x, feet, z]) => ({ x, feet, z }));
@@ -69,7 +78,7 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
             traverseRetainedDescent(shaped, route.toReversed()).reached !== route.length) continue;
         const owners = new Set(formation.cells.map(([x, y, z]) => physicalRegionAt(x, y, z).key));
         const reserved = new Set(cells.keys());
-        for (const point of [...formation.footings, ...(formation.roof ?? [])]) reserved.add(worldKey(...point));
+        for (const point of supports) reserved.add(worldKey(...point));
         for (const [x, feet, z] of formation.route)
           for (const offset of [-1, 0, 1, 2]) reserved.add(worldKey(x, feet + offset, z));
         const xs = formation.cells.map(([x]) => x), ys = formation.cells.map(([, y]) => y), zs = formation.cells.map(([, , z]) => z);
@@ -96,6 +105,7 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
       if ((roll & 7) === 6) add(dragonspineRidge);
     }
     if (includeSleepingColossus && (roll & 15) === 8) add(sleepingColossus);
+    if (includeWorldscar && (roll & 15) === 9) add(worldscar);
     return formations;
 
     function add(recipe) {
@@ -118,7 +128,7 @@ export function createAscensionPeaksDiscoveries(world, peaks, read, { includeEch
   }
   return Object.freeze({
     get(x, y, z) {
-      if (y < (includeEchoingHall ? 25 : 27) || y > 228 || ![x, y, z].every(Number.isSafeInteger)) return undefined;
+      if (y < minimumY || y > 228 || ![x, y, z].every(Number.isSafeInteger)) return undefined;
       for (const plan of tile(x, z)) {
         if (x < plan.minX || x > plan.maxX || y < plan.minY || y > plan.maxY || z < plan.minZ || z > plan.maxZ) continue;
         const result = plan.cells.get(worldKey(x, y, z));

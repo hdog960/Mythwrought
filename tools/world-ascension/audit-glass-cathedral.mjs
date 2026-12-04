@@ -5,7 +5,8 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_GLASS_CATHEDRAL_GENERATOR as cathedral,
   WORLD_ASCENSION_ECHOING_HALL_GENERATOR as hall, WORLD_ASCENSION_FROSTBOUND_TALL_FOREST_GENERATOR as forest,
-  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR as vaultRidge, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR as colossus } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR as sanctuaries, WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR as vaultRidge, WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR as colossus,
+  WORLD_ASCENSION_WORLDSCAR_GENERATOR as worldscarGenerator } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../../src/manual-biomes/profile-world.mjs';
 import { BLOCK, chunkWindow, meshChunk } from '../../src/voxel.mjs';
@@ -14,13 +15,14 @@ import { UPPER_GPU_OWNERS, UPPER_STAGE_BYTES, validateUpperSectionGeometry } fro
 import { planHeightStream } from '../../src/world-height-stream.mjs';
 
 const [source, mode] = process.argv.slice(2);
-assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary' || mode === '--vault-and-ridge' || mode === '--sleeping-colossus');
+assert.ok(mode === undefined || mode === '--echoing-hall' || mode === '--crown-and-sanctuary' || mode === '--vault-and-ridge' || mode === '--sleeping-colossus' || mode === '--worldscar');
 const echoingHall = mode === '--echoing-hall';
 const crownAndSanctuary = mode === '--crown-and-sanctuary';
 const vaultAndRidge = mode === '--vault-and-ridge';
 const sleepingColossus = mode === '--sleeping-colossus';
-const current = sleepingColossus ? colossus : vaultAndRidge ? vaultRidge : crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
-const previous = sleepingColossus ? vaultRidge : vaultAndRidge ? sanctuaries : crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
+const worldscar = mode === '--worldscar';
+const current = worldscar ? worldscarGenerator : sleepingColossus ? colossus : vaultAndRidge ? vaultRidge : crownAndSanctuary ? sanctuaries : echoingHall ? hall : cathedral;
+const previous = worldscar ? colossus : sleepingColossus ? vaultRidge : vaultAndRidge ? sanctuaries : crownAndSanctuary ? hall : echoingHall ? cathedral : forest;
 const sourceHead = '0f415334a1d965e097824e144f861e089989bfcd';
 assert.ok(source, 'Pass the pinned Shattered Peaks source checkout');
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
@@ -33,7 +35,7 @@ const [{ ShatteredPeaksStrataWorld }, { surveyShatteredPeaksDiscoveryTile }, { s
 const digest = mesh => createHash('sha256').update(new Uint8Array(mesh.buffer)).digest('hex');
 
 function auditSite({ seed, tile, origin, probes, cells, crest, version = echoingHall ? 4 : 3,
-  family = echoingHall ? 'The Echoing Hall' : 'The Glass Cathedral', footings = echoingHall ? 14 : 10, roof = 0, stations = 13 }) {
+  family = echoingHall ? 'The Echoing Hall' : 'The Glass Cathedral', footings = echoingHall ? 14 : 10, roof = 0, rim = 0, stations = 13 }) {
   const donor = new ShatteredPeaksStrataWorld(seed);
   let scan, cursor, examined = 0;
   do {
@@ -49,6 +51,7 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
   const pinnacle = formation.crest ?? formation.marker;
   assert.deepEqual(pinnacle, crest);
   assert.equal((formation.roof ?? []).length, roof);
+  assert.equal((formation.rim ?? []).length, rim);
   assert.equal(formation.cells.length, cells);
   assert.equal(formation.footings.length, footings);
   assert.equal(formation.route.length, stations);
@@ -56,13 +59,14 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
   const world = new FourRegionWorld(seed, profile);
   const old = new FourRegionWorld(seed, fourRegionProfile(seed, previous));
   for (const [x, y, z, id] of formation.cells) {
-    assert.equal(old.get(x, y, z), roof ? donor.get(x, y, z) : BLOCK.AIR);
+    assert.equal(old.get(x, y, z), roof || rim ? donor.get(x, y, z) : BLOCK.AIR);
     if (id === BLOCK.AIR) assert.notEqual(old.get(x, y, z), BLOCK.AIR);
     assert.equal(world.get(x, y, z), id);
     assert.equal(world.naturalUnderworldCutAt(x, y, z), false);
     assert.equal(world.environmentCaves.get(x, y, z), undefined);
   }
-  for (const point of [...formation.footings, ...(formation.roof ?? [])]) assert.equal(world.get(...point), old.get(...point));
+  for (const point of [...formation.footings, ...(formation.roof ?? []), ...(formation.rim ?? [])])
+    assert.equal(world.get(...point), old.get(...point));
   const route = formation.route.map(([x, feet, z]) => ({ x, feet, z }));
   const forward = traverseRetainedDescent(world, route), reverse = traverseRetainedDescent(world, route.toReversed());
   assert.equal(forward.reached, route.length);
@@ -95,8 +99,27 @@ function auditSite({ seed, tile, origin, probes, cells, crest, version = echoing
   assert.deepEqual(old.save(), initial);
   return { seed, tile, probes: examined, origin: formation.origin, crest: crestBlock, cells: formation.cells.length,
     footings: formation.footings, ...(roof ? { roof: formation.roof, cuts: formation.cells.filter(([, , , id]) => id === BLOCK.AIR).length } : {}),
+    ...(rim ? { rim: formation.rim, marker: [...formation.marker, world.get(...formation.marker)],
+      cuts: formation.cells.filter(([, , , id]) => id === BLOCK.AIR).length } : {}),
     route: formation.route, forward, reverse,
     residents: residents.length, upperResidents: occupied.length, meshes };
+}
+
+if (worldscar) {
+  const cases = [
+    { seed: -743, tile: [-6, -1], origin: [-670, 23, -98], crest: [-667, 35, -98], probes: 964, cells: 513,
+      version: 10, family: 'The Worldscar', footings: 85, rim: 26, stations: 25 },
+    { seed: 10301, tile: [-12, -22], origin: [-1468, 30, -2706], crest: [-1474, 40, -2704], probes: 832, cells: 456,
+      version: 10, family: 'The Worldscar', footings: 85, rim: 26, stations: 25 },
+  ].map(auditSite);
+  const before = new FourRegionWorld(-743, fourRegionProfile(-743, previous));
+  const after = new FourRegionWorld(-743, fourRegionProfile(-743, current));
+  const skyVeto = [1088, 26, -1179];
+  assert.equal(after.get(...skyVeto), before.get(...skyVeto));
+  const priorColossus = [878, 56, -1122];
+  assert.equal(after.get(...priorColossus), 504);
+  console.log(JSON.stringify({ sourceHead, generator: current, previous, cases, skyVeto, priorColossus }, null, 2));
+  process.exit(0);
 }
 
 if (sleepingColossus) {

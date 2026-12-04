@@ -111,13 +111,20 @@ function run() {
     return append(head, state, { type: action }, next, null);
   }
   if (action === 'recover') {
-    assert.ok(state.active, 'Use claim when development authority is vacant');
     assert.ok(values.authorization?.trim() && values.reason?.trim(),
-      'Recovery requires an explicit creator authorization reference and a reason describing writer cessation');
+      'Recovery requires an explicit creator authorization reference and a reason');
     const next = actor(values.operator, values.session);
-    assert.notEqual(next.session, state.active.session, 'Use a new session ID for recovery');
-    return append(head, state, { type: action, previousSession: state.active.session,
-      authorization: values.authorization, reason: values.reason }, next, null);
+    const decision = { type: action, authorization: values.authorization, reason: values.reason };
+    if (state.active) {
+      assert.notEqual(next.session, state.active.session, 'Use a new session ID for recovery');
+      decision.previousSession = state.active.session;
+    } else {
+      assert.ok(state.lastAction?.type === 'release' && state.nextOperator && state.nextOperator !== next.operator,
+        'Use claim for vacant authority unless the creator redirected an unclaimed release');
+      assert.notEqual(next.session, state.lastAction.previousSession, 'Use a new session ID for recovery');
+      decision.releasedTo = state.nextOperator;
+    }
+    return append(head, state, decision, next, null);
   }
 
   requireOwner(state, values.session);

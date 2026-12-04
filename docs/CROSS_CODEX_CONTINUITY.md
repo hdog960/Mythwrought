@@ -52,6 +52,8 @@ The command validates the recorded owner, checks that local history advances the
    node tools/devkit/continuity.mjs recover --operator business --session RECOVERY_SESSION --expected VERIFIED_HEAD --authorization CREATOR_DECISION_REFERENCE --reason 'Creator verified that the prior session stopped before switching accounts.'
    ```
 
+If the creator reassigns an unclaimed release to the other operator, use the same recovery command with the exact vacant release head. Record the creator decision and explain the reassignment in the reason. Recovery records the former recipient and claims authority in one leased update.
+
 4. If a rejected push or old workspace contains unpublished work, keep its local commit or preserve it under a separate local recovery ref. Compare it against the published checkpoint and reapply only verified needed changes from the new active session. Avoid resetting, overwriting or force-pushing a stale workspace. Record anything unrecoverable honestly. The last published checkpoint is the guaranteed recovery point.
 
 ## Business Codex continuation prompt

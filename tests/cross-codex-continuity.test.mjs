@@ -90,4 +90,16 @@ test('independent repositories transfer both ways and recover interrupted owners
   assert.equal(claims.filter(result => result.status === 'fulfilled').length, 1);
   const winner = claims.findIndex(result => result.status === 'fulfilled');
   assert.equal(run(stale, 'status').state.active.session, contenders[winner].name);
+  const winningHead = run(stale, 'status').head;
+  const { clone, name } = contenders[winner];
+  const vacant = run(clone, 'release', '--to', 'business', ...session(name), ...expect(winningHead));
+  assert.throws(() => run(clone, 'recover', '--operator', 'personal', ...session('personal-03'),
+    ...expect(vacant.publishedHead), '--reason', 'Creator redirected the release'));
+  const redirected = run(clone, 'recover', '--operator', 'personal', ...session('personal-03'),
+    ...expect(vacant.publishedHead), '--authorization', 'Fixture creator decision',
+    '--reason', 'Creator ended the Business assignment before the release was claimed');
+  assert.deepEqual(redirected.active, { operator: 'personal', session: 'personal-03' });
+  assert.equal(redirected.lastAction.releasedTo, 'business');
+  assert.equal(redirected.lastAction.previousHead, vacant.publishedHead);
+  assert.equal(run(stale, 'status').checkpoint.head, code);
 });
