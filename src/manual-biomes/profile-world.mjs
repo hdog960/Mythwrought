@@ -25,6 +25,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,ENVIRONMENT_GROUND,
+  WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {initialAscensionEntrance} from '../world-ascension/underworld-entrance.mjs';
@@ -111,6 +112,7 @@ export const FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v4';
 export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
+  WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR,
@@ -210,7 +212,8 @@ export class FourRegionWorld extends VoxelWorld{
       }
       const frostboundGrove=identity.generator===WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR||
         identity.generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR||
-        identity.generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
+        identity.generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR||
+        identity.generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR;
       const frostboundTempleGlacier=frostboundGrove||identity.generator===WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR;
       const frostboundCathedral=frostboundTempleGlacier||identity.generator===WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR;
       const frostboundTomb=frostboundCathedral||identity.generator===WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR;

@@ -17,7 +17,7 @@ import { ENVIRONMENT_GROUND, WORLD_ASCENSION_PEAKS_GENERATOR, WORLD_ASCENSION_SA
   WORLD_ASCENSION_FROSTBOUND_LABYRINTH_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TOMB_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR, WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR,
   WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR, WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
-  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -48,11 +48,12 @@ const frostboundTempleGlacier = process.argv.includes('--frostbound-temple-glaci
 const frostboundGrove = process.argv.includes('--frostbound-grove');
 const frostboundScenery = process.argv.includes('--frostbound-scenery');
 const frostboundDebris = process.argv.includes('--frostbound-debris');
-const sceneryRemoval = frostboundScenery || frostboundDebris;
+const frostboundRoster = process.argv.includes('--frostbound-roster');
+const sceneryRemoval = frostboundScenery || frostboundDebris || frostboundRoster;
 const wildsMonument = wildsObservatory || wildsStarfall;
 const mineFromWalk = lostTemple || hollowSun || twinMaw || wildsCanopy || wildsUncommon || wildsMonument ||
   brokenCrown || frostboundPasses || mammothGraveyard || frostboundLabyrinth || frostboundTomb || frostboundCathedral || frostboundTempleGlacier || frostboundGrove;
-const basinSeed = sceneryRemoval || frostboundGrove ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
+const basinSeed = frostboundRoster ? -84 : sceneryRemoval || frostboundGrove ? -28480 : frostboundTempleGlacier ? 5 : frostboundCathedral ? 24 : frostboundLabyrinth ? -77 : frostboundPasses || frostboundTomb ? -28480 :
   brokenCrown || mammothGraveyard ? -2026 : frostfire || wildsCanopy ? 19777 :
   wildsUncommon ? -88 : lostOasis ? 10301 : frostAtlas || desertDiscoveries || hollowSun || twinMaw || wildsMonument ? 42 : -743,
   historicSeed = brokenCrown || mammothGraveyard ? 2048 : 2026;
@@ -62,7 +63,7 @@ const wilds = process.argv.includes('--wilds');
 const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
-  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris].filter(Boolean).length <= 1);
+  frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster].filter(Boolean).length <= 1);
 const landmark = frostboundGrove ? { name: 'Frostfather Grove', cell: [1480, 11, 1736], material: 4,
   walkFrom: [1473, 10, 1739], approach: [1479, 11, 1739], generator: WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR } :
   frostboundTempleGlacier ? { name: 'Hollow Glacier', cell: [-116, 12, 362], material: 276,
@@ -110,7 +111,8 @@ const landmark = frostboundGrove ? { name: 'Frostfather Grove', cell: [1480, 11,
 const historicV3Seed = 10301;
 const templeSection = [[1734, 4, 1185, 261], [1734, 6, 1185, 0], [1734, 8, 1185, 261]];
 const firstMaw = { walkFrom: [704, 9, 159], approach: [710, 10, 159] };
-const activeGenerator = frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
+const activeGenerator = frostboundRoster ? WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR :
+  frostboundDebris ? WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR :
   frostboundScenery ? WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR :
   landmark?.generator ?? WORLD_ASCENSION_SANDS_GENERATOR;
 const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, cell: [107, 9, 407], material: 276,
@@ -129,7 +131,8 @@ const companion = frostboundTempleGlacier ? { name: 'Sunken Temple', seed: 86, c
   frostboundPasses ? { name: 'Everfrozen Falls', seed: 195, cell: [-164, 7, 541], material: 275, footing: [-164, 8, 540, 272],
     walkFrom: [-167, 6, 544], approach: [-164, 6, 544], portable: 'frostbound-v19-device-inputs/everfrozen-falls.json' } : null;
 const fossil = desertDiscoveries ? { name: 'Exposed Fossil', cell: [544, 5, -188], material: 264, approach: [544, 6, -186] } : null;
-const historical = frostboundDebris ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR, historicEdit]] :
+const historical = frostboundRoster ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR, historicEdit]] :
+  frostboundDebris ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR, historicEdit]] :
   frostboundScenery ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_GROVE_GENERATOR, historicEdit]] :
   frostboundGrove ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_TEMPLE_GLACIER_GENERATOR, historicEdit]] :
   frostboundTempleGlacier ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND_CATHEDRAL_GENERATOR, historicEdit]] :
@@ -154,7 +157,8 @@ const historical = frostboundDebris ? [[historicSeed, WORLD_ASCENSION_FROSTBOUND
   frostbound ? [[10301, WORLD_ASCENSION_WILDS_GENERATOR, [152, 8, -730, 0]]] :
   [[historicSeed, WORLD_ASCENSION_PEAKS_GENERATOR, historicEdit]];
 if (wilds) historical.unshift([historicV3Seed, WORLD_ASCENSION_SANDS_GENERATOR, historicEdit]);
-const portableProfile = frostboundDebris ? 'frostbound-v27-device-inputs/frostbound-debris.json' :
+const portableProfile = frostboundRoster ? 'frostbound-v28-device-inputs/frostbound-roster.json' :
+  frostboundDebris ? 'frostbound-v27-device-inputs/frostbound-debris.json' :
   frostboundScenery ? 'frostbound-v26-device-inputs/frostbound-scenery.json' :
   frostboundGrove ? 'frostbound-v25-device-inputs/frostfather-grove.json' :
   frostboundTempleGlacier ? 'frostbound-v24-device-inputs/hollow-glacier.json' :
@@ -361,7 +365,10 @@ try {
 
   if (sceneryRemoval) {
     const original = await saved(basinSeed);
-    const targets = frostboundDebris ? [
+    const targets = frostboundRoster ? [
+      { name: 'Woodland shrub', stance: [-90, 11, 387], aim: [-87.4975548, 11.3600001, 387.4675903],
+        key: 'nb1:scene48%3Awoodland-shrub:-84:-88,11,387:0' },
+    ] : frostboundDebris ? [
       { name: 'Snow-covered log', stance: [1491, 8, 1605], aim: [1493.5, 9.265, 1605.5], collider: [1493, 9, 1605],
         key: 'nb1:frostbound%3As3%3Asnow-covered-log:-28480:1493,9,1605:1' },
     ] : [

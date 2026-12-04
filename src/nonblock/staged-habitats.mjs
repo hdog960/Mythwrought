@@ -2,7 +2,7 @@ import {BLOCK,terrainHeight,worldKey} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {M6_BALANCED_GENERATOR,isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
 import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator,WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR,
-  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR} from '../environment-ground.mjs';
+  WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR,WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {addFrostboundScenery} from '../frostbound/frostbound-scenery.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
@@ -273,9 +273,10 @@ export function planEnvironmentalScenery(world,cx,cz,options={}){
   if(Number.isInteger(options.caveSection))return cave;
   const layout=[...planStagedHabitat(world,requests,options),...props];
   const generator=world.generationProfile.generator;
-  const includeDebris=generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
+  const includeRoster=generator===WORLD_ASCENSION_FROSTBOUND_ROSTER_GENERATOR;
+  const includeDebris=includeRoster||generator===WORLD_ASCENSION_FROSTBOUND_DEBRIS_GENERATOR;
   return includeDebris||generator===WORLD_ASCENSION_FROSTBOUND_SCENERY_GENERATOR?
-    addFrostboundScenery(world,cx,cz,layout,{includeDebris}):layout;
+    addFrostboundScenery(world,cx,cz,layout,{includeDebris,includeRoster}):layout;
 }
 
 const winterPockets=[[6,8,FROST_LICHEN_SCENE,42],[10,7,RIMED_SEEDHEADS_SCENE,38]];
