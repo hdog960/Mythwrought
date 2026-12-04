@@ -6,6 +6,11 @@ import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR as receivingGenerator } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { admitEntranceChamber } from '../../src/living-underworld/entrance-chamber.mjs';
+import { surveyUnderworldEntrance } from '../../src/living-underworld/ordinary-surface-entrance.mjs';
+import { v6BiomeAt } from '../../src/manual-biomes/v6-balanced-biomes.mjs';
+import { stepPlayer } from '../../src/physics.mjs';
+import { baseBlock, collides } from '../../src/voxel.mjs';
 
 const [source, ...extra] = process.argv.slice(2);
 const sourceHead = '9d8e601384dc8c5e0d225e0f885220b8abd2a475';
@@ -44,6 +49,58 @@ const variants = [
   { name: 'two-cell route-center gallery clearance', radius: 0, headroom: 2, corners: false },
 ];
 const sharedHalo = auditSharedSingleEditHaloBound();
+function connectSurface(receiving, cuts) {
+  const { seed, base } = receiving;
+  const source = {
+    naturalAt: (x, y, z) => base.naturalAndLandmarkBlock(x, y, z),
+    authoredAt: (x, y, z) => base.environmentCaves.get(x, y, z),
+    protectedAt: (x, y, z) => base._snowSource.raw(x, y, z) !== baseBlock(x, y, z, seed) ||
+      base.shatteredPeaksDiscoveryReserves(x, y, z) || base.naturalUnderworldCutAt(x, y, z)
+  };
+  const biomeAt = (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains';
+  const getPack2State = (x, y, z) => receiving.getPack2State(x, y, z);
+  let survey, cursor, probes = 0;
+  do {
+    survey = surveyUnderworldEntrance(seed, -3, -9, { source, sourceId: receivingGenerator, biomeAt,
+      controller: { collides, stepPlayer }, getPack2State, limit: 8, cursor });
+    cursor = survey.cursor;
+    probes += survey.probes;
+  } while (cursor);
+  const plan = survey.plan;
+  assert.ok(plan, 'The native desert entrance did not reproduce');
+  const chamber = admitEntranceChamber(seed, plan, source, getPack2State);
+  assert.ok(chamber, 'The source-safe upper chamber did not reproduce');
+  const hub = plan.route[0], approach = socket.joined[0];
+  assert.deepEqual([hub.x, hub.feet, hub.z - approach.z], [approach.x, approach.feet, 3]);
+
+  const cross = [];
+  const bridgeCuts = new Set();
+  for (let z = hub.z - 1; z >= approach.z; z--) {
+    cross.push({ x: hub.x, feet: hub.feet, z });
+    const foundation = [hub.x, hub.feet - 1, z];
+    assert.notEqual(receiving.get(...foundation), BLOCK.AIR);
+    assert.ok(!cuts.has(foundation.join(',')) && !plan.cuts.has(foundation.join(',')));
+    for (let dy = 0; dy < 2; dy++) {
+      const point = [hub.x, hub.feet + dy, z], key = point.join(',');
+      if (receiving.get(...point) === BLOCK.AIR || cuts.has(key) || plan.cuts.has(key)) continue;
+      assert.ok(chamber.has(key), 'Connector escaped the approved chamber');
+      bridgeCuts.add(key);
+    }
+  }
+  const union = new Set([...cuts, ...plan.cuts, ...bridgeCuts]);
+  assert.ok([...supports, ...plan.support].every(key => !union.has(key)));
+  const view = Object.create(receiving, {
+    get: { value(x, y, z) { return union.has(`${x},${y},${z}`) ? BLOCK.AIR : receiving.get(x, y, z); } }
+  });
+  const toMiddle = [...plan.route.toReversed(), ...cross,
+    ...route.slice(0, route.length - socket.joined.length).toReversed()];
+  const down = traverseRetainedDescent(view, toMiddle), up = traverseRetainedDescent(view, toMiddle.toReversed());
+  const middleBudget = auditGalleryEngineWorkingSet(actualGallerySectionCosts(union, source.naturalAt));
+  return { region: [-3, -9], probes, entrance: plan.route.at(-1), hub, approach, bridgeCuts: bridgeCuts.size,
+    entranceCuts: plan.cuts.size, totalCuts: union.size, stations: toMiddle.length, up, down,
+    residentFaces: middleBudget.maxResidentFaces, stagingFaces: middleBudget.maxEditStagedFaces };
+}
+
 const results = variants.map(({ name, radius, headroom, corners }) => {
   const cuts = new Set(exact);
   for (const { x, feet, z } of route) {
@@ -104,7 +161,8 @@ const results = variants.map(({ name, radius, headroom, corners }) => {
     const fitUp = traverseRetainedDescent(fitted, route), fitDown = traverseRetainedDescent(fitted, route.toReversed());
     native = { edit, editValue: id, originalReads: baseline.calls, beforeReads: before.calls, editedReads: after.calls,
       sharedHalo: after.theoretical, resident, actualStagingFaces, pendingGrowth, receivingGenerator,
-      changedSupports, changedCuts, protectedCuts, fitUp, fitDown };
+      changedSupports, changedCuts, protectedCuts, fitUp, fitDown,
+      surface: connectSurface(receiving, cuts) };
     assert.deepEqual(receiving.save().edits, []);
   }
   return { name, cuts: cuts.size, digest: createHash('sha256').update([...cuts].sort().join('\n')).digest('hex'),

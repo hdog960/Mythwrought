@@ -78,8 +78,8 @@ const frostbound = process.argv.includes('--frostbound');
 assert.ok([wilds, frostbound, frostAtlas, sandstoneArch, lostOasis, desertDiscoveries, frostfire, lostTemple, hollowSun, twinMaw,
   wildsCanopy, wildsUncommon, wildsObservatory, wildsStarfall, brokenCrown, frostboundPasses, mammothGraveyard,
   frostboundLabyrinth, frostboundTomb, frostboundCathedral, frostboundTempleGlacier, frostboundGrove, frostboundScenery, frostboundDebris, frostboundRoster, frostboundForest, frostboundTallForest, glassCathedral, echoingHall, crystalSanctuary, vaultOfStone, sleepingColossus, worldscar, nearbyUnderworld].filter(Boolean).length <= 1);
-const landmark = nearbyUnderworld ? { name: 'Nearby Underworld entrance', cell: [-58, 1, 172], material: 2,
-  walkFrom: [-56, 1, 174], approach: [-58, 0, 174], generator: WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR } :
+const landmark = nearbyUnderworld ? { name: 'Nearby Underworld entrance', cell: [-64, -3, 169], material: 3,
+  walkFrom: [-65, -5, 171], approach: [-64, -4, 171], generator: WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR } :
   worldscar ? { name: 'The Worldscar', cell: [-673, 25, -101], material: 505,
   walkFrom: [-670, 26, -103], approach: [-670, 24, -100], generator: WORLD_ASCENSION_WORLDSCAR_GENERATOR } :
   sleepingColossus ? { name: 'The Sleeping Colossus', cell: [630, 31, 668], material: 505,
@@ -482,7 +482,7 @@ try {
     await reload(basinSeed, activeGenerator);
     await verifyTempleSection();
     assert.equal(await readCell(landmark.cell), landmark.material);
-    const preservedGround = nearbyUnderworld ? [-58, -1, 174] : worldscar ? [-670, 23, -99] : sleepingColossus ? [630, 28, 670] : vaultOfStone ? [-391, 34, -144] : crystalSanctuary ? [-392, 54, -25] : echoingHall ? [-391, 62, -57] : glassCathedral ? [-362, 31, 7] : frostboundTallForest ? [-392, 10, 488] : frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
+    const preservedGround = nearbyUnderworld ? [-64, -5, 171] : worldscar ? [-670, 23, -99] : sleepingColossus ? [630, 28, 670] : vaultOfStone ? [-391, 34, -144] : crystalSanctuary ? [-392, 54, -25] : echoingHall ? [-391, 62, -57] : glassCathedral ? [-362, 31, 7] : frostboundTallForest ? [-392, 10, 488] : frostboundForest ? [1464, 7, 1720] : frostboundGrove ? [1480, 10, 1736] : frostboundTempleGlacier ? [-114, 9, 363] : frostboundCathedral ? [65, 11, 606] : frostboundTomb ? [-2240, 11, 867] :
       frostboundLabyrinth ? [2402, 7, 20] : mammothGraveyard ? [-1472, 9, 147] :
       frostboundPasses ? [-2240, 8, 867] : brokenCrown ? [1609, 10, 1678] :
       frostfire ? [575, 12, 1235] : hollowSun ? [427, 19, -150] : twinMaw ? [706, 14, 159] :
@@ -525,6 +525,15 @@ try {
     const renderer = await rendererBudget();
     await page.locator('#dig').tap();
     assert.equal(await readCell(landmark.cell), 0);
+    let depthEditOwners;
+    if (nearbyUnderworld) {
+      const owners = await page.waitForFunction(() => {
+        const keys = document.querySelector('#scene').dataset.lastEditedChunks?.split(';') ?? [];
+        return keys.some(key => key.split(',').length === 2) && keys.some(key => key.endsWith(',-1')) && keys;
+      });
+      depthEditOwners = await owners.jsonValue();
+      await owners.dispose();
+    }
     if (frostfire) await page.waitForFunction(() => document.querySelector('#scene').dataset.frostfireEmitters === '0');
     let fossilRenderer;
     if (fossil) {
@@ -605,7 +614,7 @@ try {
       naturalBlock: [...landmark.cell, landmark.material], minedEdit: [...landmark.cell, 0], coldReadyMs,
       renderer, offlineMineReplayed: true,
       ...(nearbyUnderworld ? { retainedEntranceFloor: [...preservedGround, preservedMaterial],
-        nearbyChamber: [-105, -30, 154, 0], startingChamber: [150, -31, 128, 0] } :
+        nearbyChamber: [-105, -30, 154, 0], startingChamber: [150, -31, 128, 0], depthEditOwners } :
         worldscar ? { retainedMountainFloor: [...preservedGround, preservedMaterial], crest, openRift: [-670, 24, -99, 0] } :
         sleepingColossus || vaultOfStone || crystalSanctuary || echoingHall || glassCathedral ? { retainedMountainFloor: [...preservedGround, preservedMaterial], crest } :
         frostboundTallForest || frostboundForest ? { retainedTreeFooting: [...preservedGround, preservedMaterial], crest } :

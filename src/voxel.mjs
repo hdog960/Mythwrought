@@ -265,7 +265,7 @@ export class VoxelWorld{
     return world;
   }
 }
-export function meshChunk(world,cx,cz,upperSection=0){
+export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
   if(!Number.isSafeInteger(upperSection)||upperSection<0||upperSection>15)throw Error('Invalid upper mesh section');
   const bounds=upperSection?runtimeSectionBounds(upperSection):{minY:LEGACY_WORLD_MIN_Y,maxY:WORLD_MAX_Y};
   // A face check repeatedly visits the same neighboring voxel (often six
@@ -345,12 +345,12 @@ export function meshChunk(world,cx,cz,upperSection=0){
     if(x<minX||x>=minX+side||z<minZ||z>=minZ+side||y<minY||y>=minY+depth){
       const key=x+','+y+','+z;
       if(extra.has(key))return extra.get(key);
-      const id=world.get(x,y,z);extra.set(key,id);return id;
+      const id=readBlock(x,y,z);extra.set(key,id);return id;
     }
     const index=((x-minX)*side+(z-minZ))*depth+(y-minY);
     const cached=cells[index];
     if(cached!==65535)return cached;
-    const id=world.get(x,y,z);
+    const id=readBlock(x,y,z);
     cells[index]=id;
     return id;
   };

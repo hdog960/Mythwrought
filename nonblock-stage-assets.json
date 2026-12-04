@@ -1,5 +1,5 @@
 {
-  "version": "20261204-v74",
+  "version": "20261204-v75",
   "assets": {
     "./src/veilreach/generation.mjs": "b41e76c019cfa38fc07115a9b3858fa28f2c3ac30d2e104309c0552c91f6c198",
     "./src/veilreach/source.mjs": "21661792a1b511ca14222354568368137af5925a02a1c39cdbe1db00a1e60d45",
@@ -249,9 +249,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "73e897286e014f1e3fbc9240084594f4d55dfcc31a694fc61571eaf4273284a8",
+    "./": "aa9140edcd54de17e7d5b78d4a605e0c29d8cb702e37bee4067909c30d35d35c",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "73e897286e014f1e3fbc9240084594f4d55dfcc31a694fc61571eaf4273284a8",
+    "./index.html": "aa9140edcd54de17e7d5b78d4a605e0c29d8cb702e37bee4067909c30d35d35c",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -380,7 +380,7 @@
     "./src/creative-integration/g2-streaming.mjs": "f2db5f83e079023581d007bed7a58caa19f98f9b5af43ef62a0488402417609b",
     "./src/creative-integration/registry-snapshot.mjs": "7a29d5bd4e420c17da18c2af173f49715b6c26782757b15c80d953a817e2622e",
     "./src/creative-integration/registry-validation.mjs": "498e720731802cbb2d3d6fd745d7363185e5b8a57f2e0166357fc2aaff44c052",
-    "./src/depth-mesh.mjs": "552d31371daa30c7172bd861d3cf16db2be87f79ebc8a916eb66e8d7152a4bf3",
+    "./src/depth-mesh.mjs": "2b4055a8421f862ed4d47ebc3ae9e7b7453ad01e19930d2581e487da7e932d8e",
     "./src/depth.mjs": "b47d956c98e848f4e954b411ff0136a6d1df87d0107e2f1b1e78cd9eadc069f1",
     "./src/edit-echo.mjs": "ecf6c328f73bba5b3ada4024aefb89722723f1602ba0507de4727557f2f8ba34",
     "./src/edit-feedback.mjs": "22b157cc21043b9eafa6bccecc7964e7c2eac6ba58291f16c31bbec815a98ec5",
@@ -397,9 +397,9 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "8b7a022826a8d866e847d6d6f3387419b303f0d6c6d3cbf529c0c5af92889276",
+    "./src/app-update.mjs": "1a6ee544b66a30c119dffc43b11185c6f4332ac16bcc5bd13b3b581aac2b6cf4",
     "./src/gameplay-recorder.mjs": "1c8e3dbc676a18f2f6d9c15f12016592b86f955839cdd6c88ebce9e7d6788656",
-    "./src/main.mjs": "305ee84d6cbcf674f7f986f5fef35835ae3903e640ab68311ac2a76d2b7ed78a",
+    "./src/main.mjs": "544018cf9480eba6fd11d091a02bb62ea092fb72cab18d77b72d2f3f5f0485d9",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
     "./src/manual-biomes/desert-bilateral-rgb.mjs": "7819c6a5ada37da04267dd774e994649c874d891268fd80b71ecd4c7515b6b5e",
     "./src/manual-biomes/desert-seam-vertex-tint.mjs": "4eff1be29be0a18f87050f496d50fb07892b52bf4d69133160ba2a62e9e7ab0f",
@@ -473,7 +473,7 @@
     "./src/voxel-shape-interactions.mjs": "46049b127f4496ac72b780dc196c72dd581c25e79bd0462df5fcd475425962c9",
     "./src/voxel-trees.mjs": "bfd15de08ff5c7768f9985ab1564827a472ec5dfde48022ec7aca88f3bae4549",
     "./src/voxel-watchtower.mjs": "b157c18c15a66be513013afde4701d3d529027337da660f2b7156e6a1e57008a",
-    "./src/voxel.mjs": "ab6e3337b856a0d5fd88499db28de5dfbb79ecfa8b75844347a65f78952511c8",
+    "./src/voxel.mjs": "9db5e2b91015278751527655e31b67f241f44ee387b62558f051b79b996df4bc",
     "./src/floating-islands/sky-runtime-adapter.mjs": "608e4eb3e2f5536b9230c72a53ef0d0b1574e79caeccbd6928a42a50c1de163e",
     "./src/floating-islands/sky-source-mesh.mjs": "b22f0644bb6649dbc324677fe8ea8960145f5b0afdb830ad360a93d2ad0c5e06",
     "./src/world-height.mjs": "b8695447c4a642968415acf17c482bd154e885ea0d3e4daac1b355c58eb8ecae",
@@ -486,7 +486,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "326493a23e278ff7f3c38dcbfad7666bb9ef3a90c3a05e649c60a57007171898",
-    "./sw-m5.js": "5a314b5ff83af184e045765cca53e31e321959d76f7aabfaddafd80f0e1bdd7a",
+    "./sw-m5.js": "6f6eda98ada809a2a6cd5d32537fcab6252475502646a129501d585d09d58523",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -517,6 +517,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "2ca34f7378cbc861e4285b3580d54c684c3f13ac6a045fef1082d6dc7ca8e3fb"
+    "./sw-nonblock-stage.js": "914792823fd1861e7007404a62eff70d915faca9aefdf28b3ce1e7646cf6dc6f"
   }
 }

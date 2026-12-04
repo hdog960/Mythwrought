@@ -12,7 +12,8 @@ import {createCreativeHistory} from './creative-integration/creative-history.mjs
 import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-batch.mjs';
 import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,raycast,outlineVertices,collides} from './voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
-import {meshDepthSection} from './depth-mesh.mjs';
+import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
+import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream} from './world-height-stream.mjs';
 import {admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
@@ -1218,10 +1219,10 @@ function start(nonblockStage=null,developmentHost=null){
     combined.set(base);combined.set(extra,base.length);
     return combined;
   }
-  function meshPlayableChunk(cx,cz,section,upperPack5Override=null){
+  function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
     if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return new Float32Array();
-    const original=section>=0?meshChunk(world,cx,cz,section):meshDepthSection(world,cx,cz,section);
+    const original=section>=0?meshChunk(world,cx,cz,section,readBlock):meshDepthSection(world,cx,cz,section,readBlock);
     const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
     const combined=combineVertices(pack3Mesh,manual14AtChunk(cx,cz,section).opaque);
     return section>0?combineVertices(combined,upperPack5Override??world.pack5Layer?.upperMesh?.(key)??new Float32Array()):combined;
@@ -1269,13 +1270,18 @@ function start(nonblockStage=null,developmentHost=null){
     // before the edited source reaches the one-voxel physics seam. Preserve
     // existing depth/geometry refresh for all legacy or non-surface edits.
     const seen=new Set();
-    for(const [px,py,pz] of affectedCells??[[x,y,z]])
+    const cells=affectedCells??[[x,y,z]];
+    const readBlock=cells.length===1&&cells[0][1]<0?
+      createSharedMeshBlockReader(world,GALLERY_CONSTRUCTION_LIMITS.originalNaturalReads):undefined;
+    for(const [px,py,pz] of cells)
       for(const section of runtimeEditSections(py))
       for(const {cx,cz} of desertSeamEditAffectedChunks(world,px,pz,py)){
         const key=runtimeMeshKey(cx,cz,section);
         if(seen.has(key)||section<=0&&!chunks.has(key))continue;
         seen.add(key);
-        const vertices=traceMeasure?traceMeasure('cpuOpaqueMesh',()=>meshPlayableChunk(cx,cz,section)):meshPlayableChunk(cx,cz,section);
+        const vertices=traceMeasure?
+          traceMeasure('cpuOpaqueMesh',()=>meshPlayableChunk(cx,cz,section,null,readBlock)):
+          meshPlayableChunk(cx,cz,section,null,readBlock);
         const water=traceMeasure?traceMeasure('cpuWaterMesh',()=>meshPlayableWater(cx,cz,section)):meshPlayableWater(cx,cz,section);
         staged.add({key,cx,cz,section,vertices,water});
       }
