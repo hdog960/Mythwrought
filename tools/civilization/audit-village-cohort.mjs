@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
-import { surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+import { hearthPlotReservation as reserve, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
@@ -60,10 +60,6 @@ const observed = [];
 let witness, qualification;
 function contains({ min, max }, x, z) {
   return x >= min[0] && x < max[0] && z >= min[2] && z < max[2];
-}
-function reserve({ plan, approaches }) {
-  const route = new Set(approaches.flat().map(([x, , z]) => x + ',' + z));
-  return (x, z) => contains(plan.bounds, x, z) || route.has(x + ',' + z);
 }
 function record(result) {
   const { attempts, refusals, candidate } = result;

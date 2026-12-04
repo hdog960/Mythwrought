@@ -1,6 +1,6 @@
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { matchesVillagePlacementPlans } from './placement-stage.mjs';
-import { prepareHearthVillagePlacement } from './village-plot.mjs';
+import { hearthPlotReservation, prepareHearthVillagePlacement } from './village-plot.mjs';
 
 // Authorize the canonical native placement against the same geometry and
 // collision-source revision that were used for the preflight of every plot.
@@ -11,8 +11,13 @@ export function prepareHearthVillageCohort({ getWorld, site, plots, planBuilding
   if (!Array.isArray(plots) || plots.length < 1 || plots.length > 8)
     return { ok: false, state: 'invalid-cohort' };
   const plans = plots.map(({ candidate }) => structuredClone(candidate.plan));
-  const checks = plots.map(({ contract, candidate }) =>
-    prepareHearthVillagePlacement(getWorld, site, contract, planBuildingPlacement, candidate));
+  if (new Set(plans.map(plan => plan.canonicalId)).size !== plans.length)
+    return { ok: false, state: 'duplicate-building' };
+  const reserves = plots.map(({ candidate }) => hearthPlotReservation(candidate));
+  const checks = plots.map(({ contract, candidate }, index) => prepareHearthVillagePlacement(
+    getWorld, site, contract, planBuildingPlacement, candidate,
+    { isReserved: (x, z) => reserves.some((covers, other) => other !== index && covers(x, z)) }
+  ));
   const refused = checks.find(check => !check.ok);
   if (refused) return { ok: false, state: refused.reason };
 

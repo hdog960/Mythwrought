@@ -14,7 +14,7 @@ import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementS
 import { villagePlacementWitnessKey, withReconciledVillageWorld, withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { encodeVillagePlacementStage, inspectVillagePlacementStage, repairVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { paveVillageRoad, prepareVillageRoad, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { prepareHearthVillagePlacement } from '../../src/civilization/village-plot.mjs';
+import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openRedwashCounter } from '../../src/civilization/redwash-counter.mjs';
 import { openOasisShoreAccess } from '../../src/civilization/oasis-shore-access.mjs';
@@ -829,6 +829,21 @@ async function auditVillageCohortPreflight({ world, cohort, scope, prepared, rec
     assert.equal(world.set(...cell, BLOCK.AIR), true);
     assert.deepEqual(world.save(), snapshot);
   };
+  const [firstPlot, secondPlot] = cohort.plots;
+  const firstBounds = firstPlot.candidate.plan.bounds;
+  const { candidate: overlapping } = surveyHearthVillagePlot(world, cohort.site, secondPlot.contract,
+    cohort.planBuildingPlacement, { radius: 48, acceptPlacement({ plan: { bounds } }) {
+      return [0, 2].every(axis => bounds.min[axis] < firstBounds.max[axis] && bounds.max[axis] > firstBounds.min[axis]);
+    } });
+  assert.ok(overlapping, 'Expected two independently valid but overlapping plots on the signed terrain');
+  assert.equal(prepareHearthVillagePlacement(() => world, cohort.site, secondPlot.contract,
+    cohort.planBuildingPlacement, overlapping).ok, true);
+  const combined = plots => prepareHearthVillageCohort({ ...cohort, plots, getWorld: () => world });
+  assert.deepEqual(combined([firstPlot, { ...secondPlot, candidate: overlapping }]), { ok: false, state: 'plot-reserved' });
+  assert.deepEqual(combined([firstPlot, firstPlot]), { ok: false, state: 'duplicate-building' });
+  assert.equal(storage.getItem(witnessKey), null);
+  assert.deepEqual(readVillagePlacementSave(storage, seed), prepared.before);
+
   let activeWorld = world;
   const issue = () => {
     const preflight = prepareHearthVillageCohort({ ...cohort, getWorld: () => activeWorld });
@@ -870,6 +885,7 @@ async function auditVillageCohortPreflight({ world, cohort, scope, prepared, rec
   assert.equal(placed.state, 'staged');
   assert.deepEqual(readVillagePlacementSave(storage, seed), expected);
   return { recordSha256: createHash('sha256').update(record).digest('hex'),
+    overlappingPlotsRefusedBeforeWitness: true, duplicateBuildingsRefusedBeforeWitness: true,
     revertedEditRefusedBeforeWitness: true, worldSwitchRefusedBeforeWitness: true,
     differentVersionRefusedBeforeWitness: true, midPlacementRevocationPreservedSaves: true,
     validCohortPlacedExactOwnerBytes: true };

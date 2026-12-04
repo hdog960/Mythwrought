@@ -90,6 +90,11 @@ function orientedFootprint(contract, turns) {
   return turns % 2 === 0 ? [width, depth] : [depth, width];
 }
 
+export function hearthPlotReservation({ plan: { bounds: { min: [minX, , minZ], max: [maxX, , maxZ] } }, approaches }) {
+  const lanes = new Set(approaches.flat().map(([x, , z]) => x + ',' + z));
+  return (x, z) => (x >= minX && x < maxX && z >= minZ && z < maxZ) || lanes.has(x + ',' + z);
+}
+
 // Return a witnessed plot and its short natural approach for development only.
 // The caller supplies the pinned Builder planner and an inspected fixture contract.
 export function surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, options) {
