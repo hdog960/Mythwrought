@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "c1c7c38dab0e3a788fd8d24088308087d11058fa",
+  "head": "f15fb4db60c40208bd386fdfe31a67fe1c3bd2f0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Original UNI canonical health acknowledgement restored in the shared combat engine",
+  "phase": "Alpha 1.0 / Aetherwilds durable player health through the native crossing",
   "session": "alpha-20261204-personal-worldscar-03",
   "operator": "personal",
-  "done": "The exact pinned UNI health lifecycle, guarded reservation controller, acknowledgement and combat source are restored. The live MobEngine can now accept an opted-in canonical health authority while retaining the normal mob and roster behavior. A real native Goblin attack against the actual live-session player on voxel terrain reserved through GI2. Holding the write left health at 100 and produced no damage effect. Settlement committed the original 7 damage, projected health 93, acknowledged the effect exactly once and cleared its reservation. No legacy mob storage was written by the proof.",
-  "blocker": "The receiving live mob engine and original durable health port are qualified under controlled owner authority. The selected game profile still needs to opt in and share that authority with its native creatures.",
-  "remaining": "Mount this canonical health authority onto the active eligible Aetherwilds development world across its main and native positions. Then use the original resident Spore Skitter attack intent, authoritative damage and safe return/revival together. Alpha integration and physical-device release gates remain open.",
-  "next": "Bind the restored reserved health port to the same Aetherwilds v43 gameplay aggregate and existing single writer lease. Initialize lazily from the active real player health when a canonical Aetherwilds profile exists, preserve older aggregates, and give the main-world and native combat paths the same canonical projection. Before the first Spore Skitter attack, qualify actual scope, biological habitat in-game, LOS, cooldown and realm-correct revive proof. Use the measured Fungal native habitat from checkpoint 216.",
+  "done": "The developer v43 gateway uses the inherited UNI health reservation, event and clearance over its existing Gameplay transaction scope. The genuine main-world Goblin reduced the player from 100 to 93, and the stock Lightning Rod crossing and offline cold reopen retained that same authoritative health and legacy terrain bytes. Healthy legacy aggregate inspection adds no receipt. Early cooldown checks reject without reserving or adding a receipt.",
+  "blocker": "Physical iPhone Home Screen qualification and creator production approval remain release gates. Candidate work proceeds under Personal authority.",
+  "remaining": "Mount the original hostile Aetherwilds roster with verified native combat and rod recovery, then continue the pinned Alpha roadmap and exact release gates.",
+  "next": "Mount and qualify the original Fungal Expanse Spore Skitter using its source behavior, the same guarded player health, physical reach and line of sight, and a durable return-rod recovery.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "8 live MobEngine combat and roster cases, including a real Goblin fixture hit held across the durability boundary until acknowledgement",
-    "127 original UNI native assertions across canonical health projection, reserved health, health lifecycle and exact acknowledgement",
-    "16 application update and atomic offline tests and v119 manifest verification"
+    "24 combat, roster, update and atomic offline cache tests passed.",
+    "Targeted Gameplay transaction rehearsal verified lazy initialization, actual damage, cooldown refusal without a reservation, and subsequent committed damage.",
+    "Installed Chromium v43 browser verified all 608 cached public assets, real main-world Goblin damage, stock Lightning Rod crossing and cold offline health preservation."
   ],
   "files": [
-    "src/age-of-integration/canonical-mob-health.mjs",
-    "src/age-of-integration/reserved-mob-health.mjs",
-    "src/age-of-integration/player-health-lifecycle.mjs",
-    "src/age-of-integration/health-commit-ack.mjs",
-    "src/mobs/combat.mjs",
+    "src/world-ascension/aetherwilds-health-owner.mjs",
+    "src/world-ascension/aetherwilds-relic-claim.mjs",
+    "src/main.mjs",
     "src/mobs/live-game.mjs",
-    "tests/mobs/combat.test.mjs"
+    "docs/developer-checkpoints/evidence/2026-12-04/aetherwilds-canonical-health-browser.json"
   ],
   "recovery": [
-    "Release 20261204-uni-canonical-health-port-rc1, stage 20261204-v119, manifest SHA-256 98bfb39f60c9e217c281dd4bf1e075e2ea68c73887cf4c18f95682885b42d66c.",
-    "Original UNI pin 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. Five new or replaced original files are byte-exact, plus the already identical health-reservation.mjs. The receiving live-game file retains its later projection and natural starter witness behavior.",
-    "The tests use real GI2 transitions and the normal live combat engine with an exclusive controlled host. They do not claim mounted hostile Aetherwilds combat or a release gate pass."
+    "Personal session alpha-20261204-personal-worldscar-03 on PR #564. Normal world creation stays on v41 and this qualified candidate fixture uses v43 seed 19.",
+    "Health uses original UNI pin 57a119b6dd37ebb531ec53d6c6faa1bfce64d11d. The next Spore Skitter source home is [-1964.5,48,-1584.5] in Fungal Expanse on original Aetherwilds seed 19; safe viewer [-1967.5,48,-1584.5]."
   ]
 }
