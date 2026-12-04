@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "24a63006e2463a6669b521658aef7d9f7d1a7a26",
+  "head": "a02f0700cf6f2198cfee2287bbd36bf555c5475d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "World Ascension mounts the Obsidian Crown and Crystal Sanctuary in v33",
+  "phase": "World Ascension qualifies the Vault of Stone and Dragonspine Ridge in v34",
   "session": "alpha-20261204-personal-frostbound-02",
   "operator": "personal",
-  "done": "Mounted the exact original 47-voxel Obsidian Crown and 56-voxel Crystal Sanctuary. Both native routes pass in either direction and retain all footings. Sanctuary and the older Echoing Hall coexist within the same atlas tile, with all 153 Hall voxels and its two-way route preserved. Installed Chromium verified 508 public assets, walked the Sanctuary and mined a crystal before cold reopening its exact edit and the historical v32 save.",
-  "blocker": "Alpha 1.0 production publication still requires physical iPhone validation and creator release approval.",
-  "remaining": "Mount the Vault of Stone and Dragonspine Ridge, then continue later Shattered Peaks, other regional, UNI, Civilization and physical iPhone gates.",
-  "next": "Mount the original native Vault of Stone and Dragonspine Ridge sites. The Vault must use native AIR cuts and preserve its exact roof and floor and the earlier Hall in the same tile. Keep physical owners within the existing upper mesh limits.",
+  "done": "The Vault uses 237 exact native air cuts and six slate markers with 69 intact roof cells, 87 footholds and the original 17-position walk. Dragonspine Ridge keeps 134 exact cells, 22 native footings and its 21-position walk. Both native routes pass in each direction. The Vault and Echoing Hall coexist in one tile with every older Hall cell and route preserved. Installed Chromium verified 510 assets, entered the carved Vault on foot, mined slate and reopened the exact edit and historical v33 save offline.",
+  "blocker": "The existing Home Screen shortcut still requires the physical iPhone qualification and creator production release gates.",
+  "remaining": "Mount the Sleeping Colossus and remaining Shattered Peaks discoveries, then advance the broader ordinary regional, UNI, Civilization, physical iPhone and production release gates.",
+  "next": "Mount the exact Sleeping Colossus on signed seeds -743 and 10301. Both original atlas selections fit v34 terrain exactly. Reconcile the Worldscar separately against receiving upper terrain before cutting any rift.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --crown-and-sanctuary",
-    "Installed Chromium --crystal-sanctuary verified 508 public asset digests, a real approach and Mine, the Y63 Sanctuary and Y70 Hall crests, exact saved edit and historical v32 reopening.",
-    "16 focused update and atomic-cache checks passed and stage v68 manifest checked."
+    "node tools/world-ascension/audit-glass-cathedral.mjs ../mythwrought-peaks --vault-and-ridge",
+    "Installed Chromium --vault-of-stone verified 510 public asset digests, stock walking and Mine in the carved native route, the previous Hall crest and exact v34 and historical v33 offline saves.",
+    "16 focused update and atomic-cache checks passed and stage v69 manifest checked."
   ],
   "files": [
-    "src/world-ascension/obsidian-crown.mjs",
-    "src/world-ascension/crystal-sanctuary.mjs",
+    "src/world-ascension/vault-of-stone.mjs",
+    "src/world-ascension/dragonspine-ridge.mjs",
     "src/world-ascension/peaks-cathedral-source.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-04/peaks-sanctuaries-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-04/peaks-sanctuaries-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-04/peaks-vault-ridge-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-04/peaks-vault-ridge-browser.json"
   ],
   "recovery": [
-    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-peaks-sanctuaries-rc1, stage v68 manifest SHA-256 eca7b86f7c3dabc475e884f8d37ea336392cee784aa7b0e1e6d72567957be554.",
-    "On seed -743 Vault of Stone source v7 selects tile [-4,-2], origin [-391,34,-148], 243 original cut and marker rows at probe 350. Dragonspine Ridge source v8 selects tile [-6,-2], origin [-672,31,-141], crest [-669,48,-141], 134 rows at probe 1620. Both fit v33 source cells, supports and route exactly."
+    "Original Shattered Peaks source 0f415334a1d965e097824e144f861e089989bfcd. Candidate 20261204-world-ascension-peaks-vault-ridge-rc1, stage v69 manifest SHA-256 568758670d0f2cfe80bb17f5dfc1e09b936dd2d3256ab32bc8640ff86a72d45d.",
+    "Sleeping Colossus original v9: seed -743 tile [6,-9], origin [878,47,-1124], crest [878,56,-1122], 342 cells at probe 911. Seed 10301 tile [4,5], origin [624,31,666], crest [626,41,666], 345 cells at probe 1138. Both have zero conflicts, mismatched footings or route differences over v34.",
+    "Worldscar original v10 seed -743 tile [8,-10], origin [1088,26,-1179], 537 rows at probe 4491. Receiving v34 differs at every reported treatment, all 111 footings and all 25 route positions. Find a compatible original survey pose and keep existing sky and terrain ownership intact."
   ]
 }
